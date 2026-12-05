@@ -30,6 +30,7 @@ export async function buildApp({ dev = false } = {}) {
 	collectedCss.clear();
 	mkdirSync(outdir, { recursive: true });
 	for (const file of ["app.js", "app.css", "app.js.map"]) rmSync(join(outdir, file), { force: true });
+	rmSync(join(outdir, "chunks"), { recursive: true, force: true });
 
 	const result = await Bun.build({
 		entrypoints: [resolve(root, "src/main.imba")],
@@ -38,7 +39,9 @@ export async function buildApp({ dev = false } = {}) {
 		format: "esm",
 		minify: !dev,
 		sourcemap: dev ? "inline" : "linked",
-		naming: { entry: "app.[ext]", asset: "files/[name]-[hash].[ext]" },
+		// split so lazily imported code (node-vibrant in the Color studio) loads only when used
+		splitting: true,
+		naming: { entry: "app.[ext]", chunk: "chunks/[name]-[hash].[ext]", asset: "files/[name]-[hash].[ext]" },
 		define: { "process.env.NODE_ENV": JSON.stringify(dev ? "development" : "production") },
 		plugins: [imbaPlugin("browser")],
 	});

@@ -35,7 +35,7 @@ tag PropControl
 						type=(p.type == 'number' ? 'number' : 'text')
 						value=value
 						placeholder=(p.placeholder or '')
-						data-icon-list=(p.type == 'icon' ? 'yes' : null)
+						.is-icon-input=(p.type == 'icon')
 						@input=playground.set(key, e.target.value)
 					>
 
@@ -59,7 +59,7 @@ export tag PropsForm
 
 	# `list` is read-only as a DOM property, so it is set as an attribute here.
 	def rendered
-		for input in self.querySelectorAll('input[data-icon-list]')
+		for input in self.querySelectorAll('input.is-icon-input')
 			input.setAttribute('list', 'isn-icon-names') unless input.getAttribute('list')
 
 	<self.isn-PropsForm>

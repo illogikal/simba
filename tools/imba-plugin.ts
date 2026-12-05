@@ -52,6 +52,8 @@ export function imbaPlugin(platform: "node" | "browser" = "node"): BunPlugin {
 					sourcePath: path,
 					platform,
 					sourcemap: "inline",
+					// browser: CSS goes only to collectedCss (→ app.css), not also into the JS
+					...(platform === "browser" ? { styles: "extern" } : {}),
 				});
 
 				if (result.errors?.length) {

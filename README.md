@@ -4,6 +4,15 @@ The next version of **imba-spectrum**: Imba components styled by [Adobe Spectrum
 
 Every component is three Imba files: the tag (`button.imba`), Spectrum's CSS copied into Imba (`button.styles.imba`) and a mobx-state-tree store that carries all of its data (`button.store.imba`).
 
+The docs site has four guide pages, carried over from imba-spectrum:
+
+| Page | What it does |
+| --- | --- |
+| `/get-started` | Install, compile, theme, icons, first button, stores, restyling |
+| `/preview` | Every component on one page, with its presets and code |
+| `/variables` | All ~3,500 Spectrum variables: search, kind filters, swatches, var() chains, shareable URL |
+| `/colors` | Color studio: picker with opacity, formats, harmonies, colors from an image, saved palette, nearest Spectrum tokens |
+
 It starts with the **Button** (plus the **Icon** and **ProgressCircle** it needs), the **docs page** and the **editor**. Everything else from imba-spectrum is still to be moved over, one component at a time.
 
 It runs on the same toolchain as `framework-folder`: **Bun** + the Imba compiler plugin (`tools/imba-plugin.ts`), Biome and `bun test`.
@@ -11,7 +20,7 @@ It runs on the same toolchain as `framework-folder`: **Bun** + the Imba compiler
 ```bash
 bun install
 bun run dev        # http://localhost:4444 — rebuilds on change and reloads the page
-bun run test       # 54 tests
+bun run test       # 63 tests
 bun run check      # biome + Imba globals + styles up to date + typecheck + tests
 bun run styles     # regenerate the .styles.imba files from the @spectrum-css packages
 bun run build      # production build → public/assets
@@ -48,19 +57,21 @@ src/
     theme-store.ts              mobx-state-tree store: light/dark/system, medium/large, ltr/rtl, Express → classes on <html>
   components/
     button/
-      button.imba               the tag; its own rules in `css` blocks
-      button.styles.imba        Spectrum button CSS (+ Express theme) as Imba, generated
+      button.imba               the tag (no css: all styles are in button.styles.imba)
+      button.styles.imba        Spectrum button CSS (+ Express theme) as Imba, generated; the tag's own rules in its local section
       button.store.imba         ButtonStore: every field the button shows, plus derived views
       button.docs.ts            doc spec: props, presets, slots, events, mods
       button.preview.imba       renders the tag from playground values
-    icon/                       icon.imba · icon.styles.imba · icon.store.imba (also holds the loaded SVG) · icon-loader.ts
-    progress-circle/            progress-circle.imba · progress-circle.styles.imba · progress-circle.store.imba
+    icon/                       icon.imba · icon.styles.imba · icon.store.imba (also holds the loaded SVG) · icon.docs.ts · icon-loader.ts
+    progress-circle/            progress-circle.imba · progress-circle.styles.imba · progress-circle.store.imba · progress-circle.docs.ts
   docs/
     spec.ts                     the DocSpec format and value coercion
     codegen.ts · parse.ts       values → Imba code, and Imba code → values
     playground.ts               mobx-state-tree store built from a spec (form, code, presets, URL)
     registry.ts · previews.imba every documented component
     doc-page.imba               the page: stage, presets, tabs
+    pages/                      get-started · preview · variables (+ .store) · color-studio (+ .store)
+    css-vars.ts · color-tools.ts  logic of the variables page and the color studio
     props-form.imba · api-table.imba · mods-panel.imba · theme-switcher.imba · vision.imba
     docs.css                    site layout on Spectrum tokens
   editor/
@@ -115,20 +126,26 @@ The converter keeps Spectrum's selectors, order and values. It only rewrites wha
 - `transition: …` → its longhand properties (Imba turns the shorthand into its own tween system)
 - `inset: 0` → `inset-block` + `inset-inline` (Imba's `inset` also sets `position: absolute`)
 
-I checked the result in Chrome against Spectrum's own CSS: the same markup gives the same computed styles in every variant, size, state and theme. Don't edit the generated files; `bun run check` fails when they no longer match the installed package. Put a component's own rules in `css` blocks in its tag file (Imba scopes those to the tag, which also lets them override Spectrum):
+I checked the result in Chrome against Spectrum's own CSS: the same markup gives the same computed styles in every variant, size, state and theme. Don't edit the generated part; `bun run check` fails when it no longer matches the installed package. A component's own rules go in a **local section** at the end of the same file, which `bun run styles` keeps and the check ignores. The Button keeps all of its styles there; `button.imba` has no `css` of its own:
 
 ```imba
-# button.imba
-import './button.styles'
+# button.styles.imba
+# … generated Spectrum rules …
 
-export tag Button
-	css self d:inline-flex va:middle max-inline-size:100%
-	css .spectrum-Button.is-pending cursor:default
+# ==== Local styles of the Button tag (kept by `bun run styles`) ====
+global css .isn-Button
+	display: inline-flex
+	vertical-align: middle
+
+global css .isn-Button .spectrum-Button.is-pending
+	cursor: default
 ```
+
+Start every local selector with the tag's class (`.isn-Button`): that keeps the rules on that component and lets them override the Spectrum rules they refine.
 
 Restyle through Spectrum's `--mod-*` custom properties (the docs page lists them) rather than by overriding `.spectrum-*` selectors.
 
-One exception, documented in `button.imba`: `@spectrum-css/button` 14.x declares its static white/black colors *before* the base variant rules, so a static-white primary or outline button turned dark. The tag re-applies Spectrum's own static values in a scoped `css` block. Remove it when Spectrum fixes the order.
+One exception, in the Button's local section: `@spectrum-css/button` 14.x declares its static white/black colors *before* the base variant rules, so a static-white primary or outline button turned dark. The local section re-applies Spectrum's own static values under `.isn-Button`. Remove that block when Spectrum fixes the order.
 
 ## Component stores (`.store.imba`)
 
@@ -179,7 +196,7 @@ const off = theme.subscribe do(state) imba.commit!
 
 1. `bun add -d @spectrum-css/<name>`, add it to `SOURCES` in `tools/spectrum-to-imba.ts` and run `bun run styles` → `<name>.styles.imba`.
 2. `src/components/<name>/<name>.store.imba`: the model with every field the component shows (copy `button.store.imba`).
-3. `src/components/<name>/<name>.imba`: `import './<name>.styles'`, the tag rendering from `store`, its own rules in `css` blocks, and `connectStore(<Tag>, <Model>)` at the end.
+3. `src/components/<name>/<name>.imba`: `import './<name>.styles'`, the tag rendering from `store`, and `connectStore(<Tag>, <Model>)` at the end. Its own styles go in a `# ==== Local styles` section at the end of `<name>.styles.imba` (copy the Button's), under `.isn-<Name>`.
 4. `src/components/<name>/<name>.docs.ts`: the doc spec (copy `button.docs.ts`). Take `mods` from the package's `metadata.json`.
 5. `src/components/<name>/<name>.preview.imba`, then register it in `src/docs/previews.imba`, the spec in `src/docs/registry.ts`, and the export in `src/index.imba`.
 6. Add the component to `test/component-css.test.ts` and its store to `test/stores.test.ts`.
@@ -189,5 +206,6 @@ const off = theme.subscribe do(state) imba.commit!
 - A method that returns markup and is called inside another tag's render (`def body … <>…`) fails at runtime with "registerFunctionalSlot is not a function" in this Imba version. Use a sub-tag instead (see `PropControl` in `props-form.imba`).
 - `<select value=…>` is set before its options exist; also mark the option with `selected=`.
 - `list=` on `<input>` is a read-only DOM property; set it as an attribute after render.
+- `aria-label=null` (any attribute without a DOM property) is written as the text "null". Use the DOM property instead: `ariaLabel=null` removes the attribute. Same for `href`/`target` on links: render a separate branch without them.
 - In mobx-state-tree callbacks, name the parameter `store`, not `self` (`views(do(store) …)`): `self` is reserved in Imba.
 - `a?.b` is not optional chaining in Imba; use `a..b` / `a and a.b`. `bun run lint` fails if a global such as `fetch` compiles to `this.fetch`.

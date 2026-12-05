@@ -33,8 +33,8 @@ export tag Icon
 		<self.isn-Icon.spectrum-Icon.spectrum-Icon--size{store.size}
 			.isn-Icon--flipRtl=store.flip_rtl
 			role=(store.decorative ? null : 'img')
-			aria-label=(store.label or null)
-			aria-hidden=(store.decorative ? 'true' : null)
+			ariaLabel=(store.label or null)
+			ariaHidden=(store.decorative ? 'true' : null)
 		>
 			if store.svg
 				<svg viewBox=store.svg.viewBox focusable='false' innerHTML=store.svg.body>

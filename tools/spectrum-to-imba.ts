@@ -301,6 +301,20 @@ function packageDir(name: string): string {
 	return dirname(require.resolve(`${name}/package.json`));
 }
 
+/**
+ * Line that starts a file's hand-written section. Everything from it to the end of the file
+ * is the component's own styles: `bun run styles` keeps it and `--check` ignores it.
+ */
+export const LOCAL_MARKER = "# ==== Local styles";
+
+/** Splits a .styles.imba file into its generated Spectrum part and its local section ("" if none). */
+export function splitLocal(file: string): { generated: string; local: string } {
+	const at = file.indexOf(`\n${LOCAL_MARKER}`);
+	if (at < 0) return { generated: file, local: "" };
+	return { generated: file.slice(0, at + 1).replace(/\n+$/, "\n"), local: file.slice(at + 1) };
+}
+
+/** The generated Spectrum part of a .styles.imba file. */
 export function generate(source: StyleSource): string {
 	const dir = packageDir(source.package);
 	const version = JSON.parse(readFileSync(join(dir, "package.json"), "utf8")).version;
@@ -312,8 +326,8 @@ export function generate(source: StyleSource): string {
 #
 # Copied from ${source.package}@${version} (${source.files.join(", ")}) and converted
 # to Imba css by tools/spectrum-to-imba.ts. Regenerate with \`bun run styles\` after
-# updating the package instead of editing this file; put component-specific rules in
-# the component's own \`css\` blocks.
+# updating the package instead of editing this part. A component's own rules go in the
+# "${LOCAL_MARKER}" section at the end, if the file has one: regenerating keeps it.
 #
 # Copyright Adobe. Licensed under the Apache License, Version 2.0
 # <http://www.apache.org/licenses/LICENSE-2.0>. Distributed on an "AS IS" BASIS,
@@ -327,12 +341,14 @@ if (import.meta.main) {
 	let stale = 0;
 	for (const source of SOURCES) {
 		const path = join(root, source.out);
-		const next = generate(source);
 		let current = "";
 		try {
 			current = readFileSync(path, "utf8");
 		} catch {}
-		if (current === next) continue;
+		const { generated, local } = splitLocal(current);
+		const spectrum = generate(source);
+		if (generated === spectrum) continue;
+		const next = local ? `${spectrum}\n${local}` : spectrum;
 		if (check) {
 			stale++;
 			console.error(`${relative(root, path)} is out of date — run \`bun run styles\``);
