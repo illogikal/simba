@@ -1,0 +1,54 @@
+import { types } from 'mobx-state-tree'
+import { storeActions } from '../../lib/store-tag'
+import { loadIcon } from './icon-loader'
+
+export const ICON_SIZES = ['XXS', 'XS', 'S', 'M', 'L', 'XL', 'XXL']
+
+# Everything an Icon shows: which workflow icon, its size and label, and (volatile, not in
+# the snapshot) the SVG once it has loaded. `load` fetches the SVG for the current name;
+# a load that finishes after the name changed again is discarded.
+export const IconStore = types.model('IconStore', {
+	name: types.optional(types.string, '')
+	size: types.optional(types.enumeration('IconSize', ICON_SIZES), 'M')
+	label: types.optional(types.string, '')
+	flip_rtl: types.optional(types.boolean, no)
+}).volatile(do
+	{
+		svg: null
+		loaded_name: null
+		loading: no
+	}
+).views(do(store)
+	{
+		get decorative
+			!store.label
+
+		get needs_load
+			store.loaded_name != store.name
+	}
+).actions(do(store)
+	{
+		...storeActions(store)
+		# Fetches the SVG for `name`. Returns a promise that resolves once it is in `svg`
+		# (volatile state, so call imba.commit! after it; the Icon tag does).
+		load: do
+			const name = store.name
+			return Promise.resolve(store.svg) if store.loaded_name == name
+			store.loaded_name = name
+			store.svg = null
+			return Promise.resolve(null) unless name
+			store.loading = yes
+			loadIcon(name).then(do(icon) store.loaded(name, icon))
+		loaded: do(name, icon)
+			# a newer name may have been set while this one loaded
+			return null unless store.name == name and store.loaded_name == name
+			store.svg = icon
+			store.loading = no
+			icon
+	}
+)
+
+export def createIconStore values = {}
+	const store = IconStore.create!
+	store.update(values)
+	store

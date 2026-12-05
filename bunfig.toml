@@ -1,0 +1,5 @@
+# Compile .imba files on the fly for `bun run` and `bun test`.
+preload = ["./tools/preload.ts"]
+
+[test]
+preload = ["./tools/preload.ts"]

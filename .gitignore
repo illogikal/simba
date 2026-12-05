@@ -1,0 +1,7 @@
+node_modules/
+public/assets/
+.DS_Store
+*.log
+
+# Description of the next pull request (read by scripts/pr.zsh)
+pr-body.md

@@ -1,0 +1,25 @@
+.isn-CodeEditor {
+	position: relative;
+	display: block;
+	min-block-size: 220px;
+	border: var(--spectrum-border-width-100) solid var(--spectrum-gray-300);
+	border-radius: var(--spectrum-corner-radius-100);
+	overflow: hidden;
+}
+
+.isn-CodeEditor-host {
+	position: absolute;
+	inset: 0;
+}
+
+.isn-CodeEditor-message {
+	position: absolute;
+	inset: 0;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	margin: 0;
+	color: var(--spectrum-gray-700);
+	font-size: var(--spectrum-font-size-75);
+	pointer-events: none;
+}
