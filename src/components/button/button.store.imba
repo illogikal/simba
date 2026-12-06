@@ -7,6 +7,22 @@ export const BUTTON_SIZES = ['S', 'M', 'L', 'XL']
 export const BUTTON_STATIC_COLORS = ['none', 'white', 'black']
 export const BUTTON_TYPES = ['button', 'submit', 'reset']
 
+# The app-relative path of `href` when it points into this app, else null. Internal means
+# a path ("/docs", "?tab=2") or an absolute URL on the same origin. Protocol-relative
+# ("//cdn…"), other origins, other schemes (mailto:, tel:) and in-page anchors ("#top",
+# left to the browser so it scrolls) are not.
+export def internal_path href, origin = globalThis.location..origin
+	return null unless href and typeof href == 'string'
+	const url = href.trim!
+	return null if url.startsWith('//')
+	return url if url.startsWith('/') or url.startsWith('?')
+	return null unless origin and /^https?:\/\//i.test(url)
+	try
+		const parsed = new URL(url)
+		parsed.origin == origin ? (parsed.pathname + parsed.search + parsed.hash) : null
+	catch
+		null
+
 # Everything a Button shows, as a mobx-state-tree store. The Button tag reads all of its
 # data from one of these: pass your own (`<Button store=save_button>`) to drive the button
 # from anywhere, or set attributes (`<Button variant='negative'>`) and the tag keeps a store
@@ -41,9 +57,18 @@ export const ButtonStore = types.model('ButtonStore', {
 		get inert
 			store.disabled or store.pending
 
-		# renders an <a> with a working href
+		# renders an <a> that can be followed
 		get is_link
 			!!store.href and !store.disabled
+
+		# a link into this app that opens in the same tab: navigated with the router (route-to)
+		get route_path
+			return null unless store.is_link
+			return null if store.target and store.target != '_self'
+			internal_path(store.href)
+
+		get is_route
+			store.route_path != null
 
 		get link_target
 			store.is_link and store.target ? store.target : null

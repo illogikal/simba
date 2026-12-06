@@ -1,7 +1,7 @@
 # All of the ProgressCircle's styles: Spectrum's progress circle CSS, copied into Imba by
 # `bun run styles`, and the tag's own rules in the file's "Local styles" section.
 import './progress-circle.styles'
-import { ProgressCircleStore, createProgressCircleStore } from './progress-circle.store'
+import { ProgressCircleStore } from './progress-circle.store'
 import { connectStore, watchStore, unwatchStore } from '../../lib/store-tag'
 
 export { ProgressCircleStore, createProgressCircleStore, PROGRESS_CIRCLE_SIZES } from './progress-circle.store'

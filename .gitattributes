@@ -1,0 +1,4 @@
+# Generated files: GitHub collapses them in pull request diffs and leaves them out of language stats.
+# Regenerate the styles with `bun run styles`; edit only their "Local styles" section by hand.
+*.styles.imba linguist-generated=true
+bun.lock linguist-generated=true

@@ -15,12 +15,14 @@ The docs site has four guide pages, carried over from imba-spectrum:
 
 It starts with the **Button** (plus the **Icon** and **ProgressCircle** it needs), the **docs page** and the **editor**. Everything else from imba-spectrum is still to be moved over, one component at a time.
 
+The package's `dependencies` are only what the components need at runtime (Imba, mobx, mobx-state-tree, the workflow icons). The docs site's extras (Monaco, node-vibrant, tinycolor2) are devDependencies, so build the docs site with them installed. Imba is pinned to an exact alpha because each alpha can change the compiler's output. GitHub Actions runs `bun run check` and `bun run build` on every pull request (`.github/workflows/check.yml`).
+
 It runs on the same toolchain as `framework-folder`: **Bun** + the Imba compiler plugin (`tools/imba-plugin.ts`), Biome and `bun test`.
 
 ```bash
 bun install
 bun run dev        # http://localhost:4444 — rebuilds on change and reloads the page
-bun run test       # 65 tests
+bun run test       # 68 tests
 bun run check      # biome + Imba globals + styles up to date + typecheck + tests
 bun run styles     # regenerate the .styles.imba files from the @spectrum-css packages
 bun run build      # production build → public/assets
@@ -208,4 +210,7 @@ const off = theme.subscribe do(state) imba.commit!
 - `list=` on `<input>` is a read-only DOM property; set it as an attribute after render.
 - `aria-label=null` (any attribute without a DOM property) is written as the text "null". Use the DOM property instead: `ariaLabel=null` removes the attribute. Same for `href`/`target` on links: render a separate branch without them.
 - In mobx-state-tree callbacks, name the parameter `store`, not `self` (`views(do(store) …)`): `self` is reserved in Imba.
+- Inside `css`, Imba rewrites some names: `transition` and `inset` are shorthands of its own, and colour keywords such as `transparent` can be turned into theme colours. `tools/spectrum-to-imba.ts` already handles this; watch for it in hand-written local styles.
+- Imba raises specificity: global css gets `:not(._0)`, scoped css gets `:not(#_)`. Spectrum fixes in a Local styles section may need a matching selector to win.
+- The router catches clicks on any `<a href>` without `://` and without a `target`, including `mailto:` and `tel:`. Give such links the `external` class (the Button does). In-app links should use `route-to`; the Button picks it automatically for internal hrefs (`internal_path` in `button.store.imba`).
 - `a?.b` is not optional chaining in Imba; use `a..b` / `a and a.b`. `bun run lint` fails if a global such as `fetch` compiles to `this.fetch`.

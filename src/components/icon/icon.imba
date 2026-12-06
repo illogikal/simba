@@ -1,7 +1,7 @@
 # All of the Icon's styles: Spectrum's icon CSS, copied into Imba by `bun run styles`,
 # and the tag's own rules in the file's "Local styles" section.
 import './icon.styles'
-import { IconStore, createIconStore } from './icon.store'
+import { IconStore } from './icon.store'
 import { connectStore, watchStore, unwatchStore } from '../../lib/store-tag'
 
 export { IconStore, createIconStore, ICON_SIZES } from './icon.store'
