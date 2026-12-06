@@ -2,8 +2,8 @@
 #
 # Copied from @spectrum-css/progresscircle@5.2.0 (dist/index.css, dist/themes/express.css) and converted
 # to Imba css by tools/spectrum-to-imba.ts. Regenerate with `bun run styles` after
-# updating the package instead of editing this file; put component-specific rules in
-# the component's own `css` blocks.
+# updating the package instead of editing this part. A component's own rules go in the
+# "# ==== Local styles" section at the end, if the file has one: regenerating keeps it.
 #
 # Copyright Adobe. Licensed under the Apache License, Version 2.0
 # <http://www.apache.org/licenses/LICENSE-2.0>. Distributed on an "AS IS" BASIS,
@@ -372,3 +372,11 @@ global css .spectrum.spectrum--express
 	--system-progress-circle-track-border-color: var(--spectrum-gray-300)
 	--system-progress-circle-track-border-color-over-background: var(--spectrum-transparent-white-300)
 	--system-progress-circle-fill-border-color-over-background: var(--spectrum-transparent-white-900)
+
+# ==== Local styles of the ProgressCircle tag (kept by `bun run styles`) ====
+#
+# Everything the ProgressCircle adds to Spectrum. Spectrum's own rules are above.
+
+# keep its size inside flex containers (e.g. a pending Button)
+global css .isn-ProgressCircle
+	flex-shrink: 0

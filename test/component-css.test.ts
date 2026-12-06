@@ -15,7 +15,9 @@ import {
 	cssToImba,
 	expandTransition,
 	generate,
+	LOCAL_MARKER,
 	SOURCES,
+	splitLocal,
 } from "../tools/spectrum-to-imba";
 
 const root = resolve(import.meta.dir, "..");
@@ -67,11 +69,36 @@ describe("spectrum → imba conversion", () => {
 	});
 });
 
+describe("local section of a .styles.imba file", () => {
+	test("is split off the generated part and kept on regeneration", () => {
+		const file = `# generated\nglobal css .a\n\tcolor: red\n\n${LOCAL_MARKER} of X ====\nglobal css .isn-X\n\tgap: 1px\n`;
+		const { generated, local } = splitLocal(file);
+		expect(generated).toBe("# generated\nglobal css .a\n\tcolor: red\n");
+		expect(local).toStartWith(LOCAL_MARKER);
+		expect(`${generated}\n${local}`).toBe(file);
+		expect(splitLocal("# only generated\n")).toEqual({ generated: "# only generated\n", local: "" });
+	});
+
+	for (const [name, tagClass] of [
+		["button", "Button"],
+		["icon", "Icon"],
+		["progress-circle", "ProgressCircle"],
+	]) {
+		test(`${name}: every style is in ${name}.styles.imba, none in ${name}.imba`, () => {
+			const styles = readFileSync(join(root, `src/components/${name}/${name}.styles.imba`), "utf8");
+			expect(splitLocal(styles).local).toContain(`global css .isn-${tagClass}`);
+			const tag = readFileSync(join(root, `src/components/${name}/${name}.imba`), "utf8");
+			expect(tag).not.toMatch(/^\s*(global )?css\b/m);
+		});
+	}
+});
+
 describe("generated .styles.imba files", () => {
 	for (const source of SOURCES) {
 		test(`${source.out} is up to date with ${source.package} and compiles`, () => {
 			const file = readFileSync(join(root, source.out), "utf8");
-			expect(file).toBe(generate(source));
+			// the generated Spectrum part matches the package; a local section may follow
+			expect(splitLocal(file).generated).toBe(generate(source));
 			const result = compile(file, { sourcePath: source.out, platform: "browser" }) as any;
 			expect(result.errors ?? []).toEqual([]);
 			expect(result.css.length).toBeGreaterThan(1000);
@@ -85,19 +112,24 @@ const components = [
 		styles: "src/components/button/button.styles.imba",
 		spectrum: [".spectrum-Button--accent", ".spectrum-Button--staticWhite", ".spectrum.spectrum--express"],
 		// the tag's layout and the static-color fix that must beat Spectrum's base rules
-		local: ["display: inline-flex", ".spectrum-Button.spectrum-Button--staticWhite:not(#_)"],
+		local: [],
+		// the Button keeps all its styles in button.styles.imba: its layout and the static-color
+		// fix (under .isn-Button, so it outranks Spectrum's base rules) are in the local section
+		styles_local: ["display: inline-flex", ".isn-Button .spectrum-Button.spectrum-Button--staticWhite:not(._0)"],
 	},
 	{
 		file: "src/components/icon/icon.imba",
 		styles: "src/components/icon/icon.styles.imba",
 		spectrum: [".spectrum-Icon--sizeL", "fill: currentColor"],
-		local: ["flex-shrink: 0", '[dir="rtl"] .isn-Icon--flipRtl'],
+		local: [],
+		styles_local: [".isn-Icon:not(._0)", '[dir="rtl"] .isn-Icon--flipRtl'],
 	},
 	{
 		file: "src/components/progress-circle/progress-circle.imba",
 		styles: "src/components/progress-circle/progress-circle.styles.imba",
 		spectrum: [".spectrum-ProgressCircle--indeterminate", "@keyframes spectrum-fill-mask-1"],
-		local: ["flex-shrink: 0"],
+		local: [],
+		styles_local: [".isn-ProgressCircle:not(._0)"],
 	},
 ];
 
@@ -119,6 +151,11 @@ describe("components bring their Spectrum styles and their own Imba css", () => 
 				const local = collectedCss.get(join(root, component.file)) ?? "";
 				for (const selector of component.spectrum) expect(spectrum).toContain(selector);
 				for (const rule of component.local) expect(local).toContain(rule);
+				for (const rule of (component as { styles_local?: string[] }).styles_local ?? []) {
+					expect(spectrum).toContain(rule);
+				}
+				// Imba always emits `<tag-name> { display:block; }` for a tag; nothing else may be there
+				if (!component.local.length) expect(local.replace(/^[\w-]+ \{ display:block; \}\s*$/m, "").trim()).toBe("");
 			} finally {
 				rmSync(outdir, { recursive: true, force: true });
 			}
