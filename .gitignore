@@ -1,5 +1,5 @@
 node_modules/
-public/assets/
+apps/*/public/assets/
 .DS_Store
 *.log
 

@@ -34,7 +34,7 @@ const GLOBALS = [
 const pattern = new RegExp(`\\b(?:this|self)\\.(${GLOBALS.join("|")})\\b`, "g");
 
 let problems = 0;
-for await (const file of new Glob("src/**/*.imba").scan(".")) {
+for await (const file of new Glob("{packages,apps}/*/src/**/*.imba").scan(".")) {
 	const source = await Bun.file(file).text();
 	for (const platform of ["node", "browser"]) {
 		const result = compile(source, { sourcePath: file, platform }) as { js: string; errors?: any[] };

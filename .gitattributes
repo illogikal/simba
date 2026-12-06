@@ -2,3 +2,5 @@
 # Regenerate the styles with `bun run styles`; edit only their "Local styles" section by hand.
 *.styles.imba linguist-generated=true
 bun.lock linguist-generated=true
+*.d.imba.ts linguist-generated=true
+*.generated.* linguist-generated=true

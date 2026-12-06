@@ -15,19 +15,30 @@ The docs site has four guide pages, carried over from imba-spectrum:
 
 It starts with the **Button** (plus the **Icon** and **ProgressCircle** it needs), the **docs page** and the **editor**. Everything else from imba-spectrum is still to be moved over, one component at a time.
 
-The package's `dependencies` are only what the components need at runtime (Imba, mobx, mobx-state-tree, the workflow icons). The docs site's extras (Monaco, node-vibrant, tinycolor2) are devDependencies, so build the docs site with them installed. Imba is pinned to an exact alpha because each alpha can change the compiler's output. GitHub Actions runs `bun run check` and `bun run build` on every pull request (`.github/workflows/check.yml`).
+It is a Bun workspace of two packages:
 
-It runs on the same toolchain as `framework-folder`: **Bun** + the Imba compiler plugin (`tools/imba-plugin.ts`), Biome and `bun test`.
+- **`packages/components`** (`imba-spectrum-next`): the library. Its `dependencies` are only what the components need at runtime (Imba, mobx, mobx-state-tree, the workflow icons).
+- **`apps/docs`**: the docs site. It depends on the library (`workspace:*`) and holds everything else: the docs pages, the editor (Monaco), the color studio's libraries, the server, and each component's docs spec and preview.
+
+Imba is pinned to an exact alpha because each alpha can change the compiler's output. GitHub Actions runs `bun run check` and `bun run build` on every pull request (`.github/workflows/check.yml`).
+
+It runs on the same toolchain as `framework-folder`: **Bun** (the version in `packageManager` in package.json; CI uses the same) + the Imba compiler plugin (`tools/imba-plugin.ts`), Biome and `bun test`.
 
 ```bash
 bun install
 bun run dev        # http://localhost:4444 — rebuilds on change and reloads the page
-bun run test       # 68 tests
-bun run check      # biome + Imba globals + styles up to date + typecheck + tests
+bun run test       # 71 unit tests (packages/ and apps/)
+bun run check      # biome + Imba globals + styles, types and registry up to date + typecheck + tests
+bun run e2e        # browser smoke test of the built site (after `bun run build`; once: `bunx playwright install chromium`)
+bun run new <name> # add a component: Spectrum package, styles, tag, store, docs, preview, types
 bun run styles     # regenerate the .styles.imba files from the @spectrum-css packages
-bun run build      # production build → public/assets
+bun run types      # regenerate the .d.imba.ts types of the library's Imba modules
+bun run registry   # regenerate the docs site's component list (docs + previews)
+bun run test:scaffold  # check that `bun run new` still gives a working component (in a temp copy)
+bun run build      # production build of the docs → apps/docs/public/assets
 bun run start      # serve the production build
-bun run pr         # commit uncommitted changes and open a pull request (scripts/pr.zsh, needs `gh auth login`)
+bun run pr         # commit uncommitted changes and open a pull request (scripts/pr.zsh, needs `gh auth login`);
+                   # TODO.md and paths in PR_KEEP_LOCAL are never committed
 ```
 
 ## What changed from imba-spectrum
@@ -47,47 +58,54 @@ Kept from imba-spectrum: the Imba Monaco grammar and dark theme, the color-visio
 ## Layout
 
 ```
-server.ts                       Bun server: /assets, /icons/<Name>.svg, /icons/index.json, SPA fallback
-public/index.html
-src/
-  index.imba                    library entry: Button, Icon, ProgressCircle, theme
-  main.imba · app.imba          docs site entry and shell (sidebar, routes)
-  lib/store-tag.ts              store glue: `store` + one property per field on a tag, set/update/reset actions
-  theme/
-    theme.imba                  tokens + page base (global css)
-    tokens.styles.imba          Spectrum tokens, generated
-    theme-store.ts              mobx-state-tree store: light/dark/system, medium/large, ltr/rtl, Express → classes on <html>
-  components/
-    button/
-      button.imba               the tag (no css: all styles are in button.styles.imba)
-      button.styles.imba        Spectrum button CSS (+ Express theme) as Imba, generated; the tag's own rules in its local section
-      button.store.imba         ButtonStore: every field the button shows, plus derived views
-      button.docs.ts            doc spec: props, presets, slots, events, mods
-      button.preview.imba       renders the tag from playground values
-    icon/                       icon.imba · icon.styles.imba (+ local section) · icon.store.imba (also holds the loaded SVG) · icon.docs.ts · icon-loader.ts
-    progress-circle/            progress-circle.imba · progress-circle.styles.imba (+ local section) · progress-circle.store.imba · progress-circle.docs.ts
-  docs/
-    spec.ts                     the DocSpec format and value coercion
-    codegen.ts · parse.ts       values → Imba code, and Imba code → values
-    playground.ts               mobx-state-tree store built from a spec (form, code, presets, URL)
-    registry.ts · previews.imba every documented component
-    doc-page.imba               the page: stage, presets, tabs
-    pages/                      get-started · preview · variables (+ .store) · color-studio (+ .store)
-    css-vars.ts · color-tools.ts  logic of the variables page and the color studio
-    props-form.imba · api-table.imba · mods-panel.imba · theme-switcher.imba · vision.imba
-    docs.css                    site layout on Spectrum tokens
-  editor/
-    code-editor.imba            Monaco tag: debounced `change`, issue markers, theme-aware
-    monaco.ts                   Monaco bundle (built separately, loaded on first use)
-    imba-language.imba · imba-grammar.imba · imba-dark-theme.imba
-tools/                          spectrum-to-imba.ts, imba-plugin.ts, build.ts, dev.ts, preload.ts, check-imba-globals.ts
-test/                           docs logic, stores, theme/icons, styles + conversion, server
+package.json                    workspace root: the scripts, Biome, TypeScript, Playwright
+tools/                          every script: imba-plugin.ts · preload.ts (Bun runs .imba) · spectrum-to-imba.ts (`bun run styles`)
+                                · store-types.ts (`bun run types`) · docs-registry.ts (`bun run registry`) · new-component.ts
+                                · check-imba-globals.ts · test-scaffold.ts
+e2e/smoke.test.ts               browser smoke test of the built docs site
+packages/components/            the library, `imba-spectrum-next`
+  src/
+    index.imba                  everything: Button, Icon, ProgressCircle, theme, store helpers
+    lib/store-tag.ts            store glue: `store` + one property per field on a tag, set/update/reset actions
+    theme/
+      theme.imba                tokens + page base (global css); re-exports theme-store.ts
+      tokens.styles.imba        Spectrum tokens, generated
+      theme-store.ts            mobx-state-tree store: light/dark/system, medium/large, ltr/rtl, Express → classes on <html>
+    components/
+      button/
+        button.imba             the tag; re-exports everything from its store
+        button.styles.imba      Spectrum button CSS (+ Express theme) as Imba, generated; the tag's own rules in its local section
+        button.store.imba       ButtonStore: every field the button shows, plus derived views
+        *.d.imba.ts             TypeScript types of the two Imba modules, generated
+      icon/                     icon.imba · icon.styles.imba · icon.store.imba (also holds the loaded SVG) · icon-loader.ts
+      progress-circle/          progress-circle.imba · progress-circle.styles.imba · progress-circle.store.imba
+  test/                         stores, theme/icons, styles + conversion
+apps/docs/                      the docs site
+  server.ts                     Bun server: /assets, /icons/<Name>.svg, /icons/index.json, SPA fallback
+  public/index.html
+  tools/                        build.ts · dev.ts
+  src/
+    main.imba · app.imba        entry and shell (sidebar, routes)
+    components/                 docs.generated.ts · previews.generated.imba (`bun run registry`)
+    components/<name>/          <name>.docs.ts (props, presets, slots, events, mods) · <name>.preview.imba (renders the tag from playground values)
+    docs/
+      spec.ts                   the DocSpec format and value coercion
+      codegen.ts · parse.ts     values → Imba code, and Imba code → values
+      playground.ts             mobx-state-tree store built from a spec (form, code, presets, URL)
+      registry.ts               every documented component (list generated from src/components)
+      doc-page.imba             the page: stage, presets, tabs
+      pages/                    get-started · preview · variables (+ .store) · color-studio (+ .store)
+      css-vars.ts · color-tools.ts  logic of the variables page and the color studio
+      props-form.imba · api-table.imba · mods-panel.imba · theme-switcher.imba · vision.imba · docs.css
+    editor/                     code-editor.imba (Monaco tag) · monaco.ts (built separately) · imba-language (Monarch grammar from `imba/program`) · imba-dark-theme
+  test/                         docs logic, pages, server
 ```
 
 ## Using a component
 
 ```imba
-import { Button, createButtonStore, theme } from 'imba-spectrum-next'   # also brings the Spectrum tokens
+import { theme } from 'imba-spectrum-next/theme'                 # the Spectrum tokens + the theme store
+import { Button, createButtonStore } from 'imba-spectrum-next/button'   # a component, with everything from its store
 
 theme.apply!     # or put `spectrum spectrum--light spectrum--medium` on <html> yourself
 
@@ -105,6 +123,10 @@ const save = createButtonStore(label: 'Save', variant: 'accent')
 <Button store=save @click=(save.setPending(yes))>
 save.update(label: 'Saved', pending: no)      # the button re-renders
 ```
+
+`import … from 'imba-spectrum-next'` brings every component at once. Each component module re-exports everything from its store (`ButtonStore`, `createButtonStore`, `BUTTON_VARIANTS`, `internal_path` …), so import from the component, not from the `.store` file.
+
+A Button with an `href` into the app (`/path`, `?query`, or a same-origin URL) that opens in the same tab renders `<a route-to=…>`, so the Imba router navigates without reloading. Other links (other sites, `mailto:`, `target='_blank'`) keep a plain `href`.
 
 Icons are Spectrum workflow icons by name, fetched from `/icons/<Name>.svg` (served by `server.ts` from `@adobe/spectrum-css-workflow-icons`). Point them elsewhere with `setIconBaseUrl(url)`.
 
@@ -178,12 +200,23 @@ export const ButtonStore = types.model('ButtonStore', {
 - Derived values the template needs (`static_class`, `inert`, `is_link`, `accessible_label` …) are views on the store, so they are computed once and can be tested without a DOM (`test/stores.test.ts`).
 - `connectStore(Tag, Model)` in `src/lib/store-tag.ts` wires a tag to its model; reuse it for every new component.
 
-## Theme store
+## TypeScript types (`.d.imba.ts`)
 
-`src/theme/theme-store.ts` is a mobx-state-tree model (`ThemeModel`); `theme` is the page's instance, created by `createTheme()`.
+TypeScript can't read Imba, so `bun run types` (tools/store-types.ts) writes a `<name>.d.imba.ts` next to each of the library's Imba modules, which TypeScript uses for `import … from './button.imba'` (`allowArbitraryExtensions`). It loads each module and describes what it exports: a model's fields become a `ButtonProps` interface (with the enum values as literal types), the instance gets the views and actions, `createButtonStore` takes loose values, constants become literal tuples. `bun run check` fails when they are out of date.
+
+Views and actions whose type can't be read from a default instance (`null`, a function) state it in a comment at the end of their line:
 
 ```imba
-import { theme } from 'imba-spectrum-next'
+get route_path # type: string | null
+setPending: do(value) store.pending = !!value # type: (value: boolean) => void
+```
+
+## Theme store
+
+`packages/components/src/theme/theme-store.ts` is a mobx-state-tree model (`ThemeModel`); `theme` is the page's instance, created by `createTheme()`.
+
+```imba
+import { theme } from 'imba-spectrum-next/theme'
 
 theme.apply!                  # writes classes + dir on <html> and keeps them in sync
 theme.set('color', 'dark')    # 'light' | 'dark' | 'system'; also 'scale', 'dir', 'express'
@@ -196,12 +229,16 @@ const off = theme.subscribe do(state) imba.commit!
 
 ## Adding the next component
 
-1. `bun add -d @spectrum-css/<name>`, add it to `SOURCES` in `tools/spectrum-to-imba.ts` and run `bun run styles` → `<name>.styles.imba`.
-2. `src/components/<name>/<name>.store.imba`: the model with every field the component shows (copy `button.store.imba`).
-3. `src/components/<name>/<name>.imba`: `import './<name>.styles'`, the tag rendering from `store`, and `connectStore(<Tag>, <Model>)` at the end. Its own styles go in a `# ==== Local styles` section at the end of `<name>.styles.imba` (copy the Button's), under `.isn-<Name>`.
-4. `src/components/<name>/<name>.docs.ts`: the doc spec (copy `button.docs.ts`). Take `mods` from the package's `metadata.json`.
-5. `src/components/<name>/<name>.preview.imba`, then register it in `src/docs/previews.imba`, the spec in `src/docs/registry.ts`, and the export in `src/index.imba`.
-6. Add the component to `test/component-css.test.ts` and its store to `test/stores.test.ts`.
+```bash
+bun run new checkbox                          # package defaults to @spectrum-css/<name without dashes>
+bun run new action-button --spectrum actionbutton
+```
+
+`tools/new-component.ts` installs the Spectrum package, adds it to `SOURCES`, generates `<name>.styles.imba` with a local section, writes the tag, the store, the docs spec and the preview, exports the tag from index.imba, and regenerates the docs registry and the types. The new component already has a docs page at `/components/<name>` and is covered by the style tests. `bun run test:scaffold` (also in CI) checks that this keeps working. Then:
+
+1. Render Spectrum's markup in `<name>.imba` from `store`, and add the component's fields and views to `<name>.store.imba`.
+2. Describe the fields in `apps/docs/src/components/<name>/<name>.docs.ts` and add presets. `apps/docs/test/specs-match-stores.test.ts` fails until every store field is documented with the same kind, enum options and default.
+3. Add store tests to `packages/components/test/stores.test.ts`, then `bun run types && bun run check`.
 
 ## Imba notes
 
@@ -211,6 +248,7 @@ const off = theme.subscribe do(state) imba.commit!
 - `aria-label=null` (any attribute without a DOM property) is written as the text "null". Use the DOM property instead: `ariaLabel=null` removes the attribute. Same for `href`/`target` on links: render a separate branch without them.
 - In mobx-state-tree callbacks, name the parameter `store`, not `self` (`views(do(store) …)`): `self` is reserved in Imba.
 - Inside `css`, Imba rewrites some names: `transition` and `inset` are shorthands of its own, and colour keywords such as `transparent` can be turned into theme colours. `tools/spectrum-to-imba.ts` already handles this; watch for it in hand-written local styles.
+- Imba's compiler crashes on the `:lang(ja)` selector; write `@lang(ja)`. The style converter does this for Spectrum's CSS (first needed by `@spectrum-css/checkbox`).
 - Imba raises specificity: global css gets `:not(._0)`, scoped css gets `:not(#_)`. Spectrum fixes in a Local styles section may need a matching selector to win.
 - The router catches clicks on any `<a href>` without `://` and without a `target`, including `mailto:` and `tel:`. Give such links the `external` class (the Button does). In-app links should use `route-to`; the Button picks it automatically for internal hrefs (`internal_path` in `button.store.imba`).
 - `a?.b` is not optional chaining in Imba; use `a..b` / `a and a.b`. `bun run lint` fails if a global such as `fetch` compiles to `this.fetch`.
