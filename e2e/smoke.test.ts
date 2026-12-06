@@ -7,6 +7,7 @@
  * reloading the page while external links keep their href.
  */
 import { afterAll, beforeAll, describe, expect, test } from "bun:test";
+import { existsSync } from "node:fs";
 import { resolve } from "node:path";
 import { type Browser, chromium, type Page } from "playwright";
 import { docs } from "../apps/docs/src/docs/registry";
@@ -17,6 +18,9 @@ let server: ReturnType<typeof Bun.spawn>;
 let browser: Browser;
 
 beforeAll(async () => {
+	if (!existsSync(resolve(import.meta.dir, "../apps/docs/public/assets/app.js"))) {
+		throw new Error("No docs build: run `bun run build` before `bun run e2e`");
+	}
 	server = Bun.spawn(["bun", "server.ts"], {
 		cwd: resolve(import.meta.dir, "../apps/docs"),
 		env: { ...process.env, NODE_ENV: "production", PORT: String(PORT) },
@@ -93,6 +97,30 @@ describe("docs site", () => {
 		);
 		expect(await colours.jsonValue()).toBeGreaterThanOrEqual(3);
 		expect(errors).toEqual([]);
+		await page.close();
+	});
+
+	test("switching tabs while the editor loads leaves one editor", async () => {
+		const context = await browser.newContext(); // cold: Monaco not loaded yet
+		const page = await context.newPage();
+		await page.goto(`${base}/components/button`);
+		await page.waitForLoadState("networkidle");
+		const code = page.getByRole("tab", { name: "Code" });
+		await code.click();
+		await page.getByRole("tab", { name: "Options" }).click();
+		await code.click();
+		await page.locator(".monaco-editor").first().waitFor({ timeout: 15000 });
+		await page.waitForTimeout(1000);
+		expect(await page.locator(".monaco-editor").count()).toBe(1);
+		await context.close();
+	});
+
+	test("each page has its own title", async () => {
+		const { page } = await open("/components/button");
+		expect(await page.title()).toBe("Button · imba-spectrum-next");
+		await page.getByRole("link", { name: "Color studio" }).click();
+		await page.waitForURL(`${base}/colors`);
+		await page.waitForFunction(() => document.title.startsWith("Color studio"), undefined, { timeout: 3000 });
 		await page.close();
 	});
 

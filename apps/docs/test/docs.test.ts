@@ -172,3 +172,12 @@ describe("registry", () => {
 		expect(spec.mods!.every((m) => m.startsWith("--mod-button-"))).toBe(true);
 	});
 });
+
+describe("code generation edge cases", () => {
+	test("text with braces stays text (Imba interpolates {…} in double quotes)", () => {
+		const label = 'it\'s {x} \\ "q"';
+		const code = generateCode(buttonDocs, { ...defaults(buttonDocs), label });
+		expect(code).toContain("\\{x\\}");
+		expect(parseCode(buttonDocs, code).values.label).toBe(label);
+	});
+});

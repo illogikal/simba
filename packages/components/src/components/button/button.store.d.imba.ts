@@ -48,4 +48,4 @@ export declare const ButtonStore: StoreModel<ButtonProps, ButtonInstance>;
 
 export declare function createButtonStore(values?: { [K in keyof ButtonProps]?: unknown } & Record<string, unknown>): ButtonInstance;
 
-export declare const internal_path: (href: unknown, origin?: string) => string | null;
+export declare const internal_path: (href: unknown, base?: string) => string | null;

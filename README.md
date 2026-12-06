@@ -198,8 +198,8 @@ export const ButtonStore = types.model('ButtonStore', {
 - `<Button store=s>` uses your store; without one the tag creates its own. Either way every attribute (`variant=`, `label=` …) reads and writes the store. Put `store=` first when mixing them.
 - The tag re-renders when its store changes, wherever the change comes from.
 - `set` / `update` ignore values the model doesn't accept (an unknown variant, a string for a boolean) and `null` restores the default, so the store always holds something Spectrum can draw.
-- Derived values the template needs (`static_class`, `inert`, `is_link`, `accessible_label` …) are views on the store, so they are computed once and can be tested without a DOM (`test/stores.test.ts`).
-- `connectStore(Tag, Model)` in `src/lib/store-tag.ts` wires a tag to its model; reuse it for every new component.
+- Derived values the template needs (`static_class`, `inert`, `is_link`, `accessible_label` …) are views on the store, so they are computed once and can be tested without a DOM (`packages/components/test/stores.test.ts`).
+- `connectStore(Tag, Model)` in `packages/components/src/lib/store-tag.ts` wires a tag to its model; reuse it for every new component.
 
 ## TypeScript types (`.d.imba.ts`)
 

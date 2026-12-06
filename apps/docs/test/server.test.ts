@@ -37,4 +37,8 @@ describe("server", () => {
 		const res = await fetch(`${base}/assets/..%2f..%2fserver.ts`);
 		expect(res.status).toBe(404);
 	});
+
+	test("answers a malformed asset URL with 400, not a crash", async () => {
+		expect((await fetch(`${base}/assets/%E0%A4%A`)).status).toBe(400);
+	});
 });

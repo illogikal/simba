@@ -23,7 +23,7 @@ export tag ProgressCircle
 		.spectrum-ProgressCircle--indeterminate=store.is_indeterminate
 		.spectrum-ProgressCircle--staticWhite=store.static_white
 		role='progressbar'
-		ariaLabel=store.label
+		ariaLabel=(store.label or null)
 		ariaValueMin=(store.is_indeterminate ? null : '0')
 		ariaValueMax=(store.is_indeterminate ? null : '100')
 		ariaValueNow=(store.is_indeterminate ? null : String(store.clamped))

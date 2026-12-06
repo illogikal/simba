@@ -22,7 +22,7 @@ tag HomePage
 			"Imba components styled by Adobe Spectrum. Each component is three Imba files: the tag, "
 			"Spectrum's CSS copied into Imba (.styles.imba) and a mobx-state-tree store with all of its data (.store.imba). "
 			"Its page here has a live preview, options, a two-way code editor, the API and Spectrum's --mod-* overrides."
-		<CodeBlock title='Use a component' code="import \{ Button, theme \} from 'imba-spectrum-next'\n\ntheme.apply!\n\n<Button variant='accent' @click=save> \"Save\"">
+		<CodeBlock title='Use a component' code="import \{ theme \} from 'imba-spectrum-next/theme'\nimport \{ Button \} from 'imba-spectrum-next/button'\n\ntheme.apply!\n\n<Button variant='accent' @click=save> \"Save\"">
 		<div.isn-Cards>
 			for g in GUIDES
 				<a.isn-Card route-to=g.path>
@@ -50,9 +50,18 @@ tag NavLink
 			ariaCurrent=(imba.router.pathname == path ? 'page' : null)
 		> title
 
+# The browser tab's title for a path: the page's own name first.
+def page_title path
+	const name = docForPath(path)..name or GUIDES.find(do $1.path == path)..title
+	name ? "{name} · imba-spectrum-next" : 'imba-spectrum-next'
+
 export tag app-root
 	def mount
 		imba.router.on('change') do imba.commit!
+
+	def rendered
+		# screen readers announce the new title after a route change
+		globalThis.document.title = page_title(imba.router.pathname)
 
 	<self.isn-Site>
 		<header.isn-Site-header>
