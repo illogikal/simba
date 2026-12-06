@@ -90,7 +90,13 @@ export const server = Bun.serve({
 		}
 
 		if (pathname.startsWith("/assets/")) {
-			const file = inside(publicDir, decodeURIComponent(pathname));
+			let decoded: string;
+			try {
+				decoded = decodeURIComponent(pathname);
+			} catch {
+				return new Response("Bad request", { status: 400 });
+			}
+			const file = inside(publicDir, decoded);
 			if (!file || !existsSync(file) || !statSync(file).isFile()) return new Response("Not found", { status: 404 });
 			return new Response(Bun.file(file), {
 				headers: { "cache-control": dev ? "no-cache" : "public, max-age=3600" },

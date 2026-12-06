@@ -39,18 +39,22 @@ export tag CodeEditor
 	#applying = no
 	#timer = null
 	#unsubscribe = null
+	#mounts = 0
 
 	get monaco_theme
 		theme.resolvedColor == 'dark' ? 'imba-dark' : 'imba-light'
 
 	def mount
+		# Monaco loads asynchronously: when the tag is unmounted (and maybe mounted again) in
+		# the meantime, only the latest mount may create the editor
+		const current = ++#mounts
 		try
 			monaco = await load_monaco!
 		catch e
 			failed = e.message or String(e)
 			imba.commit!
 			return
-		return unless self.isConnected and $host
+		return unless current == #mounts and self.isConnected and $host and !editor
 		editor = monaco.editor.create($host,
 			value: value
 			language: language
@@ -77,6 +81,7 @@ export tag CodeEditor
 		imba.commit!
 
 	def unmount
+		#mounts++
 		globalThis.clearTimeout(#timer)
 		#unsubscribe..call!
 		editor..dispose!

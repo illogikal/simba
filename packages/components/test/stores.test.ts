@@ -157,7 +157,9 @@ describe("Button internal links", () => {
 	test("internal_path accepts app paths and same-origin URLs", () => {
 		expect(internal_path("/docs", o)).toBe("/docs");
 		expect(internal_path(" /a?b=1#c ", o)).toBe("/a?b=1#c");
-		expect(internal_path("?tab=2", o)).toBe("?tab=2");
+		expect(internal_path("?tab=2", o)).toBe("/?tab=2");
+		expect(internal_path("?tab=2", `${o}/docs/page?old=1`)).toBe("/docs/page?tab=2");
+		expect(internal_path("?tab=2")).toBe("/?tab=2"); // no page URL (tests, server)
 		expect(internal_path("https://app.test/x?y#z", o)).toBe("/x?y#z");
 	});
 	test("internal_path rejects everything else", () => {

@@ -1,6 +1,6 @@
 import { describe, expect, test } from "bun:test";
 import { isStateTreeNode } from "mobx-state-tree";
-import { isIconName, parseSvg } from "../src/components/icon/icon-loader";
+import { isIconName, loadIcon, parseSvg, setIconBaseUrl } from "../src/components/icon/icon-loader";
 import { createTheme, STORAGE_KEY, ThemeModel } from "../src/theme/theme.imba";
 
 function fakeRoot() {
@@ -122,5 +122,42 @@ describe("icons", () => {
 		);
 		expect(icon).toEqual({ viewBox: "0 0 20 20", body: '<path d="M1 1"/>' });
 		expect(parseSvg("not svg")).toBeNull();
+	});
+});
+
+describe("failures don't stick", () => {
+	test("the theme starts when reading localStorage throws (sandboxed frames)", async () => {
+		const original = Object.getOwnPropertyDescriptor(globalThis, "localStorage");
+		Object.defineProperty(globalThis, "localStorage", {
+			configurable: true,
+			get() {
+				throw new DOMException("denied", "SecurityError");
+			},
+		});
+		try {
+			expect(createTheme({ color: "dark" }).color).toBe("dark");
+		} finally {
+			if (original) Object.defineProperty(globalThis, "localStorage", original);
+			else delete (globalThis as { localStorage?: unknown }).localStorage;
+		}
+	});
+
+	test("an icon that failed to load (network error) is fetched again next time", async () => {
+		const realFetch = globalThis.fetch;
+		let calls = 0;
+		globalThis.fetch = (async () => {
+			calls++;
+			if (calls === 1) throw new TypeError("offline");
+			return new Response('<svg viewBox="0 0 20 20"><path d="M0 0"/></svg>');
+		}) as unknown as typeof fetch;
+		try {
+			setIconBaseUrl("https://icons.test");
+			expect(await loadIcon("Retry")).toBeNull();
+			expect((await loadIcon("Retry"))?.body).toContain("<path");
+			expect(calls).toBe(2);
+		} finally {
+			globalThis.fetch = realFetch;
+			setIconBaseUrl("/icons");
+		}
 	});
 });

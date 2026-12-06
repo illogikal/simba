@@ -139,13 +139,22 @@ export function sanitizeTheme(raw: unknown): SnapshotIn<typeof ThemeModel> {
 	return out;
 }
 
+/** The page's localStorage, or null where reading it throws (sandboxed frames, blocked storage). */
+function pageStorage(): Storage | null {
+	try {
+		return globalThis.localStorage ?? null;
+	} catch {
+		return null;
+	}
+}
+
 /**
  * Creates a theme store from `initial` over what localStorage holds, and saves every
  * change back. Pass `storage: null` to keep it in memory (tests, embedded pages).
  */
 export function createTheme(
 	initial: Partial<ThemeSnapshot> = {},
-	storage: Pick<Storage, "getItem" | "setItem"> | null = globalThis.localStorage ?? null,
+	storage: Pick<Storage, "getItem" | "setItem"> | null = pageStorage(),
 ): Theme {
 	let saved: unknown = {};
 	try {

@@ -51,7 +51,8 @@ export function generateCode(
 
 	const content = contentProp(spec);
 	const text = content ? String(values[content] ?? spec.props[content]!.default ?? "") : "";
-	const body = text ? ` ${JSON.stringify(text)}` : "";
+	// a double-quoted Imba string interpolates {…}: escape the braces
+	const body = text ? ` ${JSON.stringify(text).replace(/[{}]/g, "\\$&")}` : "";
 
 	const open =
 		attrs.length > MAX_INLINE_ATTRIBUTES

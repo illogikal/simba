@@ -12,12 +12,14 @@ export interface IconData {
 }
 
 const cache = new Map<string, Promise<IconData | null>>();
+let names: Promise<string[]> | null = null;
 let baseUrl = "/icons";
 
 /** Where icons are fetched from (default "/icons"). */
 export function setIconBaseUrl(url: string) {
 	baseUrl = url.replace(/\/$/, "");
 	cache.clear();
+	names = null;
 }
 
 export function isIconName(name: unknown): name is string {
@@ -46,19 +48,23 @@ export function loadIcon(name: string): Promise<IconData | null> {
 			.fetch(`${baseUrl}/${name}.svg`)
 			.then((res) => (res.ok ? res.text() : ""))
 			.then((svg) => (svg ? parseSvg(svg) : null))
-			.catch(() => null);
+			.catch(() => {
+				cache.delete(name); // a network error: try again next time
+				return null;
+			});
 		cache.set(name, entry);
 	}
 	return entry;
 }
-
-let names: Promise<string[]> | null = null;
 
 /** All icon names the server offers (for pickers). */
 export function loadIconNames(): Promise<string[]> {
 	names ||= globalThis
 		.fetch(`${baseUrl}/index.json`)
 		.then((res) => (res.ok ? res.json() : []))
-		.catch(() => []);
+		.catch(() => {
+			names = null; // a network error: try again next time
+			return [];
+		});
 	return names;
 }

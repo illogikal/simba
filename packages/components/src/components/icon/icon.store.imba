@@ -36,6 +36,7 @@ export const IconStore = types.model('IconStore', {
 			return Promise.resolve(store.svg) if store.loaded_name == name
 			store.loaded_name = name
 			store.svg = null
+			store.loading = no
 			return Promise.resolve(null) unless name
 			store.loading = yes
 			loadIcon(name).then(do(icon) store.loaded(name, icon))
