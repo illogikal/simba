@@ -372,3 +372,11 @@ global css .spectrum.spectrum--express
 	--system-progress-circle-track-border-color: var(--spectrum-gray-300)
 	--system-progress-circle-track-border-color-over-background: var(--spectrum-transparent-white-300)
 	--system-progress-circle-fill-border-color-over-background: var(--spectrum-transparent-white-900)
+
+# ==== Local styles of the ProgressCircle tag (kept by `bun run styles`) ====
+#
+# Everything the ProgressCircle adds to Spectrum. Spectrum's own rules are above.
+
+# keep its size inside flex containers (e.g. a pending Button)
+global css .isn-ProgressCircle
+	flex-shrink: 0

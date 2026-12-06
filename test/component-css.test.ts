@@ -79,12 +79,18 @@ describe("local section of a .styles.imba file", () => {
 		expect(splitLocal("# only generated\n")).toEqual({ generated: "# only generated\n", local: "" });
 	});
 
-	test("button.styles.imba has one, and button.imba has no css of its own", () => {
-		const styles = readFileSync(join(root, "src/components/button/button.styles.imba"), "utf8");
-		expect(splitLocal(styles).local).toContain("global css .isn-Button");
-		const tag = readFileSync(join(root, "src/components/button/button.imba"), "utf8");
-		expect(tag).not.toMatch(/^\s*(global )?css\b/m);
-	});
+	for (const [name, tagClass] of [
+		["button", "Button"],
+		["icon", "Icon"],
+		["progress-circle", "ProgressCircle"],
+	]) {
+		test(`${name}: every style is in ${name}.styles.imba, none in ${name}.imba`, () => {
+			const styles = readFileSync(join(root, `src/components/${name}/${name}.styles.imba`), "utf8");
+			expect(splitLocal(styles).local).toContain(`global css .isn-${tagClass}`);
+			const tag = readFileSync(join(root, `src/components/${name}/${name}.imba`), "utf8");
+			expect(tag).not.toMatch(/^\s*(global )?css\b/m);
+		});
+	}
 });
 
 describe("generated .styles.imba files", () => {
@@ -115,13 +121,15 @@ const components = [
 		file: "src/components/icon/icon.imba",
 		styles: "src/components/icon/icon.styles.imba",
 		spectrum: [".spectrum-Icon--sizeL", "fill: currentColor"],
-		local: ["flex-shrink: 0", '[dir="rtl"] .isn-Icon--flipRtl'],
+		local: [],
+		styles_local: [".isn-Icon:not(._0)", '[dir="rtl"] .isn-Icon--flipRtl'],
 	},
 	{
 		file: "src/components/progress-circle/progress-circle.imba",
 		styles: "src/components/progress-circle/progress-circle.styles.imba",
 		spectrum: [".spectrum-ProgressCircle--indeterminate", "@keyframes spectrum-fill-mask-1"],
-		local: ["flex-shrink: 0"],
+		local: [],
+		styles_local: [".isn-ProgressCircle:not(._0)"],
 	},
 ];
 

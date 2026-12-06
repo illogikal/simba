@@ -20,7 +20,7 @@ It runs on the same toolchain as `framework-folder`: **Bun** + the Imba compiler
 ```bash
 bun install
 bun run dev        # http://localhost:4444 — rebuilds on change and reloads the page
-bun run test       # 63 tests
+bun run test       # 65 tests
 bun run check      # biome + Imba globals + styles up to date + typecheck + tests
 bun run styles     # regenerate the .styles.imba files from the @spectrum-css packages
 bun run build      # production build → public/assets
@@ -62,8 +62,8 @@ src/
       button.store.imba         ButtonStore: every field the button shows, plus derived views
       button.docs.ts            doc spec: props, presets, slots, events, mods
       button.preview.imba       renders the tag from playground values
-    icon/                       icon.imba · icon.styles.imba · icon.store.imba (also holds the loaded SVG) · icon.docs.ts · icon-loader.ts
-    progress-circle/            progress-circle.imba · progress-circle.styles.imba · progress-circle.store.imba · progress-circle.docs.ts
+    icon/                       icon.imba · icon.styles.imba (+ local section) · icon.store.imba (also holds the loaded SVG) · icon.docs.ts · icon-loader.ts
+    progress-circle/            progress-circle.imba · progress-circle.styles.imba (+ local section) · progress-circle.store.imba · progress-circle.docs.ts
   docs/
     spec.ts                     the DocSpec format and value coercion
     codegen.ts · parse.ts       values → Imba code, and Imba code → values
@@ -126,7 +126,7 @@ The converter keeps Spectrum's selectors, order and values. It only rewrites wha
 - `transition: …` → its longhand properties (Imba turns the shorthand into its own tween system)
 - `inset: 0` → `inset-block` + `inset-inline` (Imba's `inset` also sets `position: absolute`)
 
-I checked the result in Chrome against Spectrum's own CSS: the same markup gives the same computed styles in every variant, size, state and theme. Don't edit the generated part; `bun run check` fails when it no longer matches the installed package. A component's own rules go in a **local section** at the end of the same file, which `bun run styles` keeps and the check ignores. The Button keeps all of its styles there; `button.imba` has no `css` of its own:
+I checked the result in Chrome against Spectrum's own CSS: the same markup gives the same computed styles in every variant, size, state and theme. Don't edit the generated part; `bun run check` fails when it no longer matches the installed package. A component's own rules go in a **local section** at the end of the same file, which `bun run styles` keeps and the check ignores. Every component keeps all of its styles there; the tag files (`button.imba`, `icon.imba`, `progress-circle.imba`) have no `css` of their own:
 
 ```imba
 # button.styles.imba

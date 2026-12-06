@@ -358,3 +358,22 @@ global css .spectrum-UIIcon-Asterisk200
 
 global css .spectrum-UIIcon-Asterisk300
 	--spectrum-icon-size: var(--spectrum-asterisk-icon-size-300)
+
+# ==== Local styles of the Icon tag (kept by `bun run styles`) ====
+#
+# Everything the Icon adds to Spectrum. Spectrum's own rules are above. Every selector
+# starts with .isn-Icon (the tag), so these only reach Icons.
+
+# The tag itself carries the .spectrum-Icon classes (so Spectrum selectors such as
+# `.spectrum-Icon + .spectrum-Button-label` match); the <svg> inside just fills it.
+global css .isn-Icon
+	flex-shrink: 0
+
+global css .isn-Icon > svg
+	display: block
+	inline-size: 100%
+	block-size: 100%
+
+# Mirror direction-dependent icons (flip_rtl) in right-to-left pages.
+global css [dir="rtl"] .isn-Icon--flipRtl > svg
+	transform: scaleX(-1)
