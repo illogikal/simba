@@ -1,6 +1,6 @@
 import { afterEach, describe, expect, test } from "bun:test";
 import { getSnapshot, isStateTreeNode } from "mobx-state-tree";
-import { ButtonStore, createButtonStore } from "../src/components/button/button.store.imba";
+import { ButtonStore, createButtonStore, internal_path } from "../src/components/button/button.store.imba";
 import { createIconStore } from "../src/components/icon/icon.store.imba";
 import { setIconBaseUrl } from "../src/components/icon/icon-loader";
 import { createProgressCircleStore } from "../src/components/progress-circle/progress-circle.store.imba";
@@ -150,5 +150,41 @@ describe("connectStore", () => {
 		unwatchStore(el);
 		other.set("label", "after unwatch");
 		expect(renders).toBe(2);
+	});
+});
+
+describe("Button internal links", () => {
+	const o = "https://app.test";
+	test("internal_path accepts app paths and same-origin URLs", () => {
+		expect(internal_path("/docs", o)).toBe("/docs");
+		expect(internal_path(" /a?b=1#c ", o)).toBe("/a?b=1#c");
+		expect(internal_path("?tab=2", o)).toBe("?tab=2");
+		expect(internal_path("https://app.test/x?y#z", o)).toBe("/x?y#z");
+	});
+	test("internal_path rejects everything else", () => {
+		for (const h of [
+			"",
+			"//cdn.test/a",
+			"https://other.test/x",
+			"mailto:a@b.c",
+			"tel:1",
+			"#top",
+			"docs",
+			"javascript:alert(1)",
+		])
+			expect(internal_path(h, o)).toBeNull();
+		expect(internal_path("https://app.test/x", undefined)).toBeNull();
+	});
+	test("is_route only for same-tab, enabled internal links", () => {
+		const s = createButtonStore({ href: "/docs" });
+		expect(s.is_route).toBe(true);
+		expect(s.route_path).toBe("/docs");
+		s.update({ target: "_blank" });
+		expect(s.is_route).toBe(false);
+		s.update({ target: "_self" });
+		expect(s.is_route).toBe(true);
+		s.update({ disabled: true });
+		expect(s.is_route).toBe(false);
+		expect(createButtonStore({ href: "https://x.test" }).is_route).toBe(false);
 	});
 });

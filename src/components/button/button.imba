@@ -1,7 +1,7 @@
 # All of the Button's styles: Spectrum's button CSS, copied into Imba by `bun run styles`,
 # and the tag's own rules in the file's "Local styles" section.
 import './button.styles'
-import { ButtonStore, createButtonStore } from './button.store'
+import { ButtonStore } from './button.store'
 import { connectStore, watchStore, unwatchStore } from '../../lib/store-tag'
 import { Icon } from '../icon/icon'
 import { ProgressCircle } from '../progress-circle/progress-circle'
@@ -40,8 +40,32 @@ export tag Button
 			e.stopImmediatePropagation!
 
 	<self.isn-Button @click.capture=guard>
-		if store.is_link
+		if store.is_route
+			# a link into this app: the router navigates without reloading the page
 			<a.spectrum-Button
+				.spectrum-Button--{store.variant}
+				.spectrum-Button--{store.treatment}
+				.spectrum-Button--size{store.size}
+				.{store.static_class}=store.static_class
+				.spectrum-Button--iconOnly=store.hide_label
+				.spectrum-Button--noWrap=store.no_wrap
+				.is-pending=store.pending
+				route-to=store.route_path
+				ariaDisabled=(store.inert ? 'true' : null)
+				ariaBusy=(store.pending ? 'true' : null)
+				ariaLabel=store.accessible_label
+			>
+				if store.show_icon_before
+					<Icon name=store.icon size=store.size>
+				unless store.hide_label
+					<span.spectrum-Button-label> <slot> store.label
+				if store.show_icon_after
+					<Icon name=store.icon size=store.size>
+				if store.pending
+					<ProgressCircle size='S' indeterminate static_white=(store.static_color == 'white') label='Pending'>
+		elif store.is_link
+			# any other link; `.external` stops the router from catching mailto:, tel: and similar
+			<a.spectrum-Button.external
 				.spectrum-Button--{store.variant}
 				.spectrum-Button--{store.treatment}
 				.spectrum-Button--size{store.size}

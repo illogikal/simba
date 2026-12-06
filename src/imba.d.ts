@@ -9,6 +9,7 @@ declare module "*.store.imba" {
 	export function createButtonStore(values?: Record<string, unknown>): any;
 	export function createIconStore(values?: Record<string, unknown>): any;
 	export function createProgressCircleStore(values?: Record<string, unknown>): any;
+	export function internal_path(href: unknown, origin?: string): string | null;
 }
 
 declare module "*.imba" {
