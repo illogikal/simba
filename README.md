@@ -27,9 +27,10 @@ It runs on the same toolchain as `framework-folder`: **Bun** (the version in `pa
 ```bash
 bun install
 bun run dev        # http://localhost:4444 — rebuilds on change and reloads the page
-bun run test       # 71 unit tests (packages/ and apps/)
+bun run test       # 71 unit tests (packages/ and apps/; `bun test` also works inside either folder)
 bun run check      # biome + Imba globals + styles, types and registry up to date + typecheck + tests
 bun run e2e        # browser smoke test of the built site (after `bun run build`; once: `bunx playwright install chromium`)
+                   # includes a Button layout snapshot: `bun run e2e --update-snapshots` after an intended change
 bun run new <name> # add a component: Spectrum package, styles, tag, store, docs, preview, types
 bun run styles     # regenerate the .styles.imba files from the @spectrum-css packages
 bun run types      # regenerate the .d.imba.ts types of the library's Imba modules
@@ -239,6 +240,16 @@ bun run new action-button --spectrum actionbutton
 1. Render Spectrum's markup in `<name>.imba` from `store`, and add the component's fields and views to `<name>.store.imba`.
 2. Describe the fields in `apps/docs/src/components/<name>/<name>.docs.ts` and add presets. `apps/docs/test/specs-match-stores.test.ts` fails until every store field is documented with the same kind, enum options and default.
 3. Add store tests to `packages/components/test/stores.test.ts`, then `bun run types && bun run check`.
+
+## Dependency updates
+
+Dependabot (`.github/dependabot.yml`) opens weekly PRs: the Spectrum packages together, the dev tools together, Imba and Playwright on their own. CI runs on each.
+
+- **A Spectrum package changed:** `styles --check` fails. Check out the PR branch, run `bun run styles` (and `bun run e2e`: the Button layout snapshot shows if anything moved), and commit the regenerated `.styles.imba` files.
+- **Imba changed:** it's a pinned alpha, so check the docs site in the browser too (`bun run dev`). The compiler's output can change between alphas.
+- **Playwright changed:** CI downloads the matching Chromium; locally run `bunx playwright install chromium`.
+
+A pre-commit hook (`.githooks/pre-commit`, turned on by `bun install`) runs Biome on the staged files and checks the generated component lists, so formatting slips fail before CI does. Skip it once with `git commit --no-verify`.
 
 ## Imba notes
 

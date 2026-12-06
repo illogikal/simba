@@ -12,6 +12,7 @@
 		"apps/*"
 	],
 	"scripts": {
+		"prepare": "git config core.hooksPath .githooks 2>/dev/null || true",
 		"dev": "bun run --cwd apps/docs dev",
 		"build": "bun run --cwd apps/docs build",
 		"start": "bun run --cwd apps/docs start",

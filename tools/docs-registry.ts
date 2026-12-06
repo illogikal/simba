@@ -1,8 +1,11 @@
 /**
- * Writes the docs site's list of components from the folders in apps/docs/src/components:
+ * Writes the lists of components from their folders:
  *
  *   apps/docs/src/components/docs.generated.ts         every `<name>.docs.ts` spec, in folder order
  *   apps/docs/src/components/previews.generated.imba   every `<name>.preview.imba` tag, by spec id
+ *   packages/components/src/index.imba                 the `export *` line of every component in
+ *                                                      packages/components/src/components (the block
+ *                                                      between its "---- components" comments)
  *
  *   bun run registry           write them
  *   bun run registry --check   fail when they are out of date (part of `bun run lint`)
@@ -46,9 +49,25 @@ ${entries.map((e) => `\t'${e.name}': ${e.preview}`).join("\n")}
 `,
 };
 
+// the library's entry: only the block between the markers is generated
+const libDir = resolve(import.meta.dir, "../packages/components/src");
+const indexPath = join(libDir, "index.imba");
+const BLOCK = /(# ---- components:[^\n]*\n)[\s\S]*?(# ---- end of components\n)/;
+const components = readdirSync(join(libDir, "components"), { withFileTypes: true })
+	.filter((d) => d.isDirectory())
+	.map((d) => d.name)
+	.sort();
+const index = readFileSync(indexPath, "utf8");
+if (!BLOCK.test(index)) throw new Error(`${indexPath}: the "# ---- components" block is missing`);
+const exportLines = components.map((name) => `export * from './components/${name}/${name}'\n`).join("");
+
+const outputs: Record<string, string> = Object.fromEntries(
+	Object.entries(files).map(([file, text]) => [join(dir, file), text]),
+);
+outputs[indexPath] = index.replace(BLOCK, (_m, start: string, end: string) => start + exportLines + end);
+
 let stale = 0;
-for (const [file, text] of Object.entries(files)) {
-	const path = join(dir, file);
+for (const [path, text] of Object.entries(outputs)) {
 	let current: string | null = null;
 	try {
 		current = readFileSync(path, "utf8");

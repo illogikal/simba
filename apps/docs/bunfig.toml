@@ -1,0 +1,5 @@
+# Same as the root bunfig.toml, so `bun test` and `bun run` also work from this folder.
+preload = ["../../tools/preload.ts"]
+
+[test]
+preload = ["../../tools/preload.ts"]
