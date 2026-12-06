@@ -1,0 +1,28 @@
+{
+	"name": "imba-spectrum-next",
+	"version": "0.1.0",
+	"description": "Imba components styled by Adobe Spectrum CSS, each with a mobx-state-tree store.",
+	"private": true,
+	"type": "module",
+	"exports": {
+		".": "./src/index.imba",
+		"./theme": "./src/theme/theme.imba",
+		"./store-tag": "./src/lib/store-tag.ts",
+		"./*": "./src/components/*/*.imba"
+	},
+	"files": [
+		"src"
+	],
+	"dependencies": {
+		"@adobe/spectrum-css-workflow-icons": "^5.0.0",
+		"imba": "2.0.0-alpha.254",
+		"mobx": "^6.16.1",
+		"mobx-state-tree": "^7.4.0"
+	},
+	"devDependencies": {
+		"@spectrum-css/button": "^14.2.0",
+		"@spectrum-css/icon": "^9.2.0",
+		"@spectrum-css/progresscircle": "^5.2.0",
+		"@spectrum-css/tokens": "^16.0.2"
+	}
+}

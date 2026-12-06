@@ -10,7 +10,20 @@
 		"resolveJsonModule": true,
 		"allowImportingTsExtensions": true,
 		"noEmit": true,
-		"skipLibCheck": true
+		"skipLibCheck": true,
+		"allowArbitraryExtensions": true
 	},
-	"include": ["src/**/*.ts", "tools/**/*.ts", "test/**/*.ts", "server.ts", "src/imba.d.ts"]
+	"include": [
+		"packages/*/src/**/*.ts",
+		"packages/*/tools/**/*.ts",
+		"packages/*/test/**/*.ts",
+		"apps/*/src/**/*.ts",
+		"apps/*/tools/**/*.ts",
+		"apps/*/test/**/*.ts",
+		"apps/*/server.ts",
+		"tools/**/*.ts",
+		"e2e/**/*.ts",
+		"packages/*/src/**/*.d.imba.ts",
+		"apps/*/src/**/*.d.ts"
+	]
 }

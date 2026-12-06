@@ -3,7 +3,39 @@
   "configVersion": 1,
   "workspaces": {
     "": {
+      "name": "imba-spectrum-next-workspace",
+      "devDependencies": {
+        "@biomejs/biome": "^2.3.0",
+        "@types/bun": "1.4.5",
+        "happy-dom": "^20.0.0",
+        "imba": "2.0.0-alpha.254",
+        "mobx-state-tree": "^7.4.0",
+        "playwright": "1.63.0",
+        "typescript": "^5.9.0",
+      },
+    },
+    "apps/docs": {
+      "name": "imba-spectrum-next-docs",
+      "version": "0.1.0",
+      "dependencies": {
+        "@adobe/spectrum-css-workflow-icons": "^5.0.0",
+        "imba": "2.0.0-alpha.254",
+        "imba-spectrum-next": "workspace:*",
+        "mobx-state-tree": "^7.4.0",
+        "monaco-editor": "^0.53.0",
+        "node-vibrant": "^4",
+        "tinycolor2": "^1.6.0",
+      },
+      "devDependencies": {
+        "@spectrum-css/button": "^14.2.0",
+        "@spectrum-css/icon": "^9.2.0",
+        "@spectrum-css/progresscircle": "^5.2.0",
+        "@types/tinycolor2": "^1.4.6",
+      },
+    },
+    "packages/components": {
       "name": "imba-spectrum-next",
+      "version": "0.1.0",
       "dependencies": {
         "@adobe/spectrum-css-workflow-icons": "^5.0.0",
         "imba": "2.0.0-alpha.254",
@@ -11,18 +43,10 @@
         "mobx-state-tree": "^7.4.0",
       },
       "devDependencies": {
-        "@biomejs/biome": "^2.3.0",
         "@spectrum-css/button": "^14.2.0",
         "@spectrum-css/icon": "^9.2.0",
         "@spectrum-css/progresscircle": "^5.2.0",
         "@spectrum-css/tokens": "^16.0.2",
-        "@types/bun": "1.4.5",
-        "@types/tinycolor2": "^1.4.6",
-        "happy-dom": "^20.0.0",
-        "monaco-editor": "^0.53.0",
-        "node-vibrant": "^4",
-        "tinycolor2": "^1.6.0",
-        "typescript": "^5.9.0",
       },
     },
   },
@@ -211,6 +235,10 @@
 
     "imba": ["imba@2.0.0-alpha.254", "", { "dependencies": { "chokidar": "^5.0.0", "colord": "^2.9.3", "dotenv": "^16.0.3", "envinfo": "^7.8.1", "esbuild": "^0.24.2", "get-port": "^5.1.1" }, "bin": { "imba": "bin/imba", "imbac": "bin/imbac" } }, "sha512-ZOyImRvLYt6wGmgdF6QrMGYwWDPoTbafxHJrmUas3sEr18/SudmQpk6O4XwpQabfo1n1tF2zMbkamnC+XU+qxQ=="],
 
+    "imba-spectrum-next": ["imba-spectrum-next@workspace:packages/components"],
+
+    "imba-spectrum-next-docs": ["imba-spectrum-next-docs@workspace:apps/docs"],
+
     "isomorphic-fetch": ["isomorphic-fetch@3.0.0", "", { "dependencies": { "node-fetch": "^2.6.1", "whatwg-fetch": "^3.4.1" } }, "sha512-qvUtwJ3j6qwsF3jLxkZ72qCgjMysPzDfeV240JHiGZsANBYd+EEuu35v7dfrJ9Up0Ak07D7GGSkGhCHTqg/5wA=="],
 
     "jpeg-js": ["jpeg-js@0.4.4", "", {}, "sha512-WZzeDOEtTOBK4Mdsar0IqEU5sMr3vSV2RqkAIzUEV2BHnUfKGyswWFPFwK5EeDo93K3FohSHbLAjj0s1Wzd+dg=="],
@@ -232,6 +260,10 @@
     "peek-readable": ["peek-readable@4.1.0", "", {}, "sha512-ZI3LnwUv5nOGbQzD9c2iDG6toheuXSZP5esSHBjopsXH4dg19soufvpUGA3uohi5anFtGb2lhAVdHzH6R/Evvg=="],
 
     "pixelmatch": ["pixelmatch@4.0.2", "", { "dependencies": { "pngjs": "^3.0.0" }, "bin": { "pixelmatch": "bin/pixelmatch" } }, "sha512-J8B6xqiO37sU/gkcMglv6h5Jbd9xNER7aHzpfRdNmV4IbQBzBpe4l9XmbG+xPF/znacgu2jfEw+wHffaq/YkXA=="],
+
+    "playwright": ["playwright@1.63.0", "", { "dependencies": { "playwright-core": "1.63.0" }, "bin": { "playwright": "cli.js" } }, "sha512-+7ziBLidS4NaNCdt57SUDT+wYmmd5fmiQejUic/kb+YsYSCPyOOE9sebzMjNmQrsnNpDJqd4WHvV/8lfKfUDUg=="],
+
+    "playwright-core": ["playwright-core@1.63.0", "", { "bin": { "playwright-core": "cli.js" } }, "sha512-rYCsBF/M5HjUch52bbtVONEFjv6Xu8sm8h72dNlR5bzIE1fvC/bxgspzkjSfU+MweEMmPM8KJebG6nnyxo5mCg=="],
 
     "pngjs": ["pngjs@6.0.0", "", {}, "sha512-TRzzuFRRmEoSW/p1KVAmiOgPco2Irlah+bGFCeNfJXxxYGwSw7YwAOAcd7X28K/m5bjBWKsC29KyoMfHbypayg=="],
 

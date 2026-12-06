@@ -20,6 +20,9 @@
 #
 # The title, branch name, commit message and PR description are generated from the
 # changed files unless you pass your own. Needs git and gh (gh auth login).
+#
+# Personal files are never committed: TODO.md, plus any paths in PR_KEEP_LOCAL
+# (space-separated, e.g. PR_KEEP_LOCAL="notes.md scratch/"). Their changes stay uncommitted.
 
 emulate -L zsh
 setopt err_exit pipe_fail no_unset extended_glob
@@ -140,14 +143,19 @@ fi
 # ---------------------------------------------------------------------- what changed
 # Stage into a temporary index so the analysis (and --dry-run) never touches yours.
 
+local -a keep_local=(TODO.md ${=${PR_KEEP_LOCAL:-}})
+local -a add_paths=(. ${keep_local/#/:!})
+
 local tmp_index; tmp_index="$(mktemp -t pr-index.XXXXXX)"
 trap 'rm -f "$tmp_index"' EXIT
 GIT_INDEX_FILE="$tmp_index" git read-tree HEAD
-GIT_INDEX_FILE="$tmp_index" git add -A
+GIT_INDEX_FILE="$tmp_index" git add -A -- $add_paths
 local -a changes
 changes=("${(@f)$(GIT_INDEX_FILE="$tmp_index" git diff --cached --name-status -M HEAD)}")
 changes=(${changes:#})
 (( ${#changes} )) || fail "No uncommitted changes to put in a pull request"
+local -a kept; kept=("${(@f)$(git status --porcelain -- $keep_local 2>/dev/null)}"); kept=(${kept:#})
+(( ${#kept} )) && info "Leaving uncommitted (kept local): ${(j:, :)${(@)kept#???}}"
 
 local -a added modified deleted renamed paths
 local line st p1 p2
@@ -337,7 +345,7 @@ if (( on_base )); then
 	git switch -q -c "$branch"
 fi
 
-git add -A
+git add -A -- $add_paths
 if ! git commit -q -F - <<<"$commit_msg"; then
 	git reset -q
 	(( on_base )) && { git switch -q "$base"; git branch -q -D "$branch"; }

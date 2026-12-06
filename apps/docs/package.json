@@ -1,0 +1,27 @@
+{
+	"name": "imba-spectrum-next-docs",
+	"version": "0.1.0",
+	"description": "Docs site for imba-spectrum-next: live previews, an options form, a code editor and the guide pages.",
+	"private": true,
+	"type": "module",
+	"scripts": {
+		"dev": "bun run tools/dev.ts",
+		"build": "bun run tools/build.ts",
+		"start": "NODE_ENV=production bun server.ts"
+	},
+	"dependencies": {
+		"@adobe/spectrum-css-workflow-icons": "^5.0.0",
+		"imba": "2.0.0-alpha.254",
+		"imba-spectrum-next": "workspace:*",
+		"mobx-state-tree": "^7.4.0",
+		"monaco-editor": "^0.53.0",
+		"node-vibrant": "^4",
+		"tinycolor2": "^1.6.0"
+	},
+	"devDependencies": {
+		"@spectrum-css/button": "^14.2.0",
+		"@spectrum-css/icon": "^9.2.0",
+		"@spectrum-css/progresscircle": "^5.2.0",
+		"@types/tinycolor2": "^1.4.6"
+	}
+}

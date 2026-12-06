@@ -27,11 +27,12 @@ import { readFileSync, writeFileSync } from "node:fs";
 import { createRequire } from "node:module";
 import { dirname, join, relative, resolve } from "node:path";
 
-const root = resolve(import.meta.dir, "..");
+// the component library: SOURCES paths and the @spectrum-css packages are its own
+const root = resolve(import.meta.dir, "../packages/components");
 const require = createRequire(join(root, "package.json"));
 
 export interface StyleSource {
-	/** generated file, relative to the project root */
+	/** generated file, relative to packages/components */
 	out: string;
 	/** what the styles are for, used in the header */
 	title: string;
@@ -185,6 +186,8 @@ export function convertSelector(selector: string): string {
 			part
 				.replace(/\s+/g, " ")
 				.replace(/:not\(/g, "@not(")
+				// Imba fails on `:lang(ja)`; its own form is `@lang(ja)`
+				.replace(/:lang\(/g, "@lang(")
 				.replace(PSEUDO_PATTERN, "@$1"),
 		)
 		.join(", ");
