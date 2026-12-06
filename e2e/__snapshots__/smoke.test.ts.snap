@@ -1,0 +1,170 @@
+// Bun Snapshot v1, https://bun.sh/docs/test/snapshots
+
+exports[`Button layout matches the snapshot 1`] = `
+{
+  "default": {
+    "after": 16,
+    "element": "button",
+    "height": 32,
+    "parts": [
+      {
+        "before": 16,
+        "kind": "label",
+        "top": 2,
+      },
+    ],
+  },
+  "disabled=true&href=/x": {
+    "after": 16,
+    "element": "a",
+    "height": 32,
+    "parts": [
+      {
+        "before": 16,
+        "kind": "label",
+        "top": 2,
+      },
+    ],
+  },
+  "href=/x&icon=Edit": {
+    "after": 16,
+    "element": "a",
+    "height": 32,
+    "parts": [
+      {
+        "before": 14,
+        "height": 20,
+        "kind": "icon",
+        "top": 6,
+        "width": 20,
+      },
+      {
+        "before": 6,
+        "kind": "label",
+        "top": 2,
+      },
+    ],
+  },
+  "href=https://e.com&size=L": {
+    "after": 20,
+    "element": "a",
+    "height": 40,
+    "parts": [
+      {
+        "before": 20,
+        "kind": "label",
+        "top": 2,
+      },
+    ],
+  },
+  "icon=Edit": {
+    "after": 16,
+    "element": "button",
+    "height": 32,
+    "parts": [
+      {
+        "before": 14,
+        "height": 20,
+        "kind": "icon",
+        "top": 6,
+        "width": 20,
+      },
+      {
+        "before": 6,
+        "kind": "label",
+        "top": 2,
+      },
+    ],
+  },
+  "icon=Edit&hide_label=true&label=Edit": {
+    "after": 6,
+    "element": "button",
+    "height": 32,
+    "parts": [
+      {
+        "before": 6,
+        "height": 20,
+        "kind": "icon",
+        "top": 6,
+        "width": 20,
+      },
+    ],
+  },
+  "icon=Edit&icon_after=true": {
+    "after": 16,
+    "element": "button",
+    "height": 32,
+    "parts": [
+      {
+        "before": 16,
+        "kind": "label",
+        "top": 2,
+      },
+      {
+        "before": 4,
+        "height": 20,
+        "kind": "icon",
+        "top": 6,
+        "width": 20,
+      },
+    ],
+  },
+  "pending=true": {
+    "after": 30,
+    "element": "button",
+    "height": 32,
+    "parts": [
+      {
+        "before": 16,
+        "kind": "label",
+        "top": 2,
+      },
+      {
+        "before": -30,
+        "height": 16,
+        "kind": "spinner",
+        "top": 8,
+        "width": 16,
+      },
+    ],
+  },
+  "pending=true&icon=Edit&size=XL": {
+    "after": 59,
+    "element": "button",
+    "height": 48,
+    "parts": [
+      {
+        "before": 20,
+        "height": 26,
+        "kind": "icon",
+        "top": 11,
+        "width": 26,
+      },
+      {
+        "before": 8,
+        "kind": "label",
+        "top": 2,
+      },
+      {
+        "before": -52,
+        "height": 16,
+        "kind": "spinner",
+        "top": 16,
+        "width": 16,
+      },
+    ],
+  },
+  "size=S&treatment=outline&variant=secondary": {
+    "after": 13,
+    "element": "button",
+    "height": 24,
+    "parts": [
+      {
+        "before": 13,
+        "kind": "label",
+        "top": 2,
+      },
+    ],
+  },
+}
+`;

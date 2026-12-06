@@ -1,0 +1,16 @@
+#!/bin/sh
+# Runs before every commit (set up by `bun install`: git config core.hooksPath .githooks).
+# Checks only what is staged, in a second or two; `bun run check` still runs everything.
+# Skip once with `git commit --no-verify`.
+set -e
+
+staged=$(git diff --cached --name-only --diff-filter=ACMR)
+[ -n "$staged" ] || exit 0
+
+# formatting and lint of the staged files Biome handles (it skips the rest)
+echo "$staged" | tr '\n' '\0' | xargs -0 bunx biome check --no-errors-on-unmatched --files-ignore-unknown=true
+
+# generated files: the lists of components must match the folders
+if echo "$staged" | grep -q "src/components/"; then
+	bun run --silent registry --check
+fi

@@ -4,8 +4,8 @@
  * - installs `@spectrum-css/<package>` (default: the name without dashes) in both workspaces
  * - adds it to SOURCES in tools/spectrum-to-imba.ts and generates
  *   `<name>.styles.imba`, with a Local styles section for the tag's own rules
- * - writes the tag, its store, its docs spec and its preview, exports the tag from index.imba
- *   and regenerates the docs registry (`bun run registry`)
+ * - writes the tag, its store, its docs spec and its preview, and regenerates the lists of
+ *   components (`bun run registry`: the docs registry and index.imba's exports)
  * - regenerates the TypeScript types (`bun run types`)
  *
  * Then: render the tag from `store`, add the fields and their docs, and run `bun run check`.
@@ -50,15 +50,6 @@ function edit(file: string, change: (text: string) => string) {
 	const next = change(text);
 	if (next === text) throw new Error(`could not update ${file}`);
 	writeFileSync(file, next);
-}
-
-/** Inserts `line` after the last line that matches `after`. */
-function insertAfterLast(text: string, after: RegExp, line: string): string {
-	const lines = text.split("\n");
-	const index = lines.findLastIndex((l) => after.test(l));
-	if (index < 0) return text;
-	lines.splice(index + 1, 0, line);
-	return lines.join("\n");
 }
 
 // 1. Spectrum's CSS package, in the library (styles) and the docs (metadata for the mods panel)
@@ -150,9 +141,6 @@ export tag ${Tag}
 
 connectStore(${Tag}, ${Tag}Store)
 `,
-);
-edit(join(lib, "src/index.imba"), (text) =>
-	insertAfterLast(text, /^export \* from '\.\/components\//, `export * from './components/${name}/${name}'`),
 );
 
 // 4. its docs page

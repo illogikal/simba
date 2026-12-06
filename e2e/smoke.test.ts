@@ -106,3 +106,57 @@ describe("docs site", () => {
 		}
 	});
 });
+
+/**
+ * The Button's geometry in a set of configurations: its height, and where its icon, label and
+ * spinner sit relative to its edges (paddings, gaps, sizes). Text widths are left out, so the
+ * snapshot holds across fonts; a Spectrum or Imba upgrade that moves anything shows up as a diff.
+ * Update with `bun run e2e --update-snapshots` after checking the change is intended.
+ */
+const BUTTON_CONFIGS = [
+	"",
+	"icon=Edit",
+	"icon=Edit&icon_after=true",
+	"icon=Edit&hide_label=true&label=Edit",
+	"pending=true",
+	"pending=true&icon=Edit&size=XL",
+	"size=S&treatment=outline&variant=secondary",
+	"href=/x&icon=Edit",
+	"href=https://e.com&size=L",
+	"disabled=true&href=/x",
+];
+
+describe("Button layout", () => {
+	test("matches the snapshot", async () => {
+		const layout: Record<string, unknown> = {};
+		const page = await browser.newPage();
+		for (const query of BUTTON_CONFIGS) {
+			await page.goto(`${base}/components/button?${query}`);
+			await page.waitForLoadState("networkidle");
+			layout[query || "default"] = await page.evaluate(() => {
+				const button = document.querySelector(".isn-Stage-canvas .spectrum-Button")!;
+				const b = button.getBoundingClientRect();
+				const parts = [...button.querySelectorAll(".spectrum-Icon, .spectrum-Button-label, .spectrum-ProgressCircle")];
+				// each part: the gap before it (from the button's start edge or the previous part), its
+				// top offset, and its size unless it is text; then the padding after the last part
+				let previous = b.left;
+				const boxes = parts.map((el) => {
+					const r = el.getBoundingClientRect();
+					const label = el.classList.contains("spectrum-Button-label");
+					const kind = label ? "label" : el.classList.contains("spectrum-Icon") ? "icon" : "spinner";
+					const box = { kind, before: Math.round(r.left - previous), top: Math.round(r.top - b.top) };
+					previous = r.right;
+					return label ? box : { ...box, width: Math.round(r.width), height: Math.round(r.height) };
+				});
+				return {
+					element: button.tagName.toLowerCase(),
+					height: Math.round(b.height),
+					parts: boxes,
+					after: Math.round(b.right - previous),
+				};
+			});
+		}
+		await page.close();
+		expect(layout).toMatchSnapshot();
+	});
+});
