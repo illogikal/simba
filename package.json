@@ -37,7 +37,7 @@
 		"@types/bun": "1.4.5",
 		"axe-core": "4.14.1",
 		"imba": "2.0.0-alpha.254",
-		"mobx-state-tree": "^7.4.0",
+		"mobx-state-tree": "^9.0.4",
 		"playwright": "1.63.0",
 		"typescript": "^5.9.0"
 	}
