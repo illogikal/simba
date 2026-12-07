@@ -104,7 +104,7 @@ describe("the source uses only keys that exist", () => {
 
 	test("no page text is left in the code", () => {
 		// tag content or a text attribute that starts with a word; file names, units and the brand are fine
-		const allowed = /^(imba-spectrum-next|next|Aa)$|[./]/;
+		const allowed = /^(simba|Aa)$|[./]/;
 		const found: string[] = [];
 		for (const { path, text } of files) {
 			if (!path.endsWith(".imba")) continue;

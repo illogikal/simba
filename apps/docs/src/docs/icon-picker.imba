@@ -1,4 +1,4 @@
-import { Icon, loadIconNames } from 'imba-spectrum-next/icon'
+import { Icon, loadIconNames } from 'simba/icon'
 import { t } from '../i18n/index'
 
 # Most icons shown at once: the list is filtered as you type, so this is plenty.

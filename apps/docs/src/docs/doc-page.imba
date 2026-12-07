@@ -7,7 +7,7 @@ import { ModsPanel } from './mods-panel'
 import { ApiTable } from './api-table'
 import { VisionFilters, VISION_MODES } from './vision'
 import { CodeEditor } from '../editor/code-editor'
-import { Button } from 'imba-spectrum-next/button'
+import { Button } from 'simba/button'
 import { t } from '../i18n/index'
 
 # labels: t("docPage.tabs.<id>"), t("docPage.backgrounds.<value>")

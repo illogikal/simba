@@ -13,7 +13,8 @@ const ja: Messages = {
 		colors: "カラースタジオ",
 	},
 	app: {
-		pageTitle: "%{name} · imba-spectrum-next",
+		brandName: "Simba",
+		pageTitle: "%{name} · simba",
 		components: "コンポーネント",
 		guides: "ガイド",
 		siteNav: "サイト",
@@ -279,7 +280,7 @@ const ja: Messages = {
 		code: "コード",
 		presets: "%{name} のプリセット",
 		description:
-			"imba-spectrum-next のすべてのコンポーネント。プリセットを切り替えてバリアントを確認したり、コードを開いてコピーしたり、コンポーネントのページですべてのオプションを確認したりできます。上部のテーマ切り替えもここに適用されます。",
+			"simba のすべてのコンポーネント。プリセットを切り替えてバリアントを確認したり、コードを開いてコピーしたり、コンポーネントのページですべてのオプションを確認したりできます。上部のテーマ切り替えもここに適用されます。",
 	},
 	codeBlock: {
 		copied: "コピーしました",
@@ -320,13 +321,13 @@ const ja: Messages = {
 		},
 		install: {
 			registry:
-				"このパッケージはGitHub Packagesに `@illogikal/imba-spectrum-next` として公開されています。パッケージを読み取れるGitHubトークン(`read:packages`)を `GITHUB_TOKEN` に設定し、`@illogikal` スコープをGitHubのレジストリに向けてください:",
+				"このパッケージはGitHub Packagesに `@illogikal/simba` として公開されています。パッケージを読み取れるGitHubトークン(`read:packages`)を `GITHUB_TOKEN` に設定し、`@illogikal` スコープをGitHubのレジストリに向けてください:",
 			manager: "パッケージマネージャー",
-			alias: "次に、プレーンな名前でインストールし、すべてのインポートが `imba-spectrum-next/…` になるようにします:",
+			alias: "次に、プレーンな名前でインストールし、すべてのインポートが `simba/…` になるようにします:",
 		},
 		compile: {
 			browser:
-				"このパッケージはコンパイル済みのJavaScriptではなくImbaのソースを配布しているため、ビルドは `node_modules/imba-spectrum-next` 内の.imbaファイルもコンパイルする必要があります。パッケージにはそれを行うBunプラグイン(`imba-spectrum-next/bun-plugin`)が含まれています。ブラウザ向けビルドで使用してください:",
+				"このパッケージはコンパイル済みのJavaScriptではなくImbaのソースを配布しているため、ビルドは `node_modules/simba` 内の.imbaファイルもコンパイルする必要があります。パッケージにはそれを行うBunプラグイン(`simba/bun-plugin`)が含まれています。ブラウザ向けビルドで使用してください:",
 			preload:
 				"Bunが直接実行するコード(サーバー、テスト)にも、`bunfig.toml` に記載されたプリロードファイル(`preload = ['./preload.ts']`)からプラグインが必要です:",
 		},

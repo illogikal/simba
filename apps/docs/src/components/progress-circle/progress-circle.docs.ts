@@ -1,11 +1,11 @@
 import metadata from "@spectrum-css/progresscircle/metadata.json";
-import { PROGRESS_CIRCLE_SIZES } from "imba-spectrum-next/progress-circle";
+import { PROGRESS_CIRCLE_SIZES } from "simba/progress-circle";
 import { defineDocs, enumOptions } from "../../docs/spec";
 
 export const progressCircleDocs = defineDocs({
 	id: "progress-circle",
 	tag: "ProgressCircle",
-	importFrom: "imba-spectrum-next/progress-circle",
+	importFrom: "simba/progress-circle",
 	spectrum: {
 		package: "@spectrum-css/progresscircle",
 		docs: "https://opensource.adobe.com/spectrum-css/?path=/docs/components-progress-circle--docs",

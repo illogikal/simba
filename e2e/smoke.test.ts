@@ -118,7 +118,7 @@ describe("docs site", () => {
 
 	test("each page has its own title", async () => {
 		const { page } = await open("/components/button");
-		expect(await page.title()).toBe("Button · imba-spectrum-next");
+		expect(await page.title()).toBe("Button · simba");
 		await page.getByRole("link", { name: "Color studio" }).click();
 		await page.waitForURL(`${base}/colors`);
 		await page.waitForFunction(() => document.title.startsWith("Color studio"), undefined, { timeout: 3000 });

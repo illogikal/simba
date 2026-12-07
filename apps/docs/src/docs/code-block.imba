@@ -1,4 +1,4 @@
-import { Button } from 'imba-spectrum-next/button'
+import { Button } from 'simba/button'
 import { highlight, languageFor } from './highlight'
 import { t } from '../i18n/index'
 

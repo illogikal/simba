@@ -15,16 +15,16 @@
       },
     },
     "apps/docs": {
-      "name": "imba-spectrum-next-docs",
+      "name": "simba-docs",
       "version": "0.1.0",
       "dependencies": {
         "@adobe/spectrum-css-workflow-icons": "^5.0.0",
         "i18n-js": "4.5.4",
         "imba": "2.0.0-alpha.254",
-        "imba-spectrum-next": "workspace:*",
         "mobx-state-tree": "^7.4.0",
         "monaco-editor": "^0.53.0",
         "node-vibrant": "^4",
+        "simba": "workspace:*",
         "tinycolor2": "^1.6.0",
       },
       "devDependencies": {
@@ -35,7 +35,7 @@
       },
     },
     "packages/components": {
-      "name": "imba-spectrum-next",
+      "name": "simba",
       "version": "0.1.0",
       "dependencies": {
         "@adobe/spectrum-css-workflow-icons": "^5.0.0",
@@ -232,10 +232,6 @@
 
     "imba": ["imba@2.0.0-alpha.254", "", { "dependencies": { "chokidar": "^5.0.0", "colord": "^2.9.3", "dotenv": "^16.0.3", "envinfo": "^7.8.1", "esbuild": "^0.24.2", "get-port": "^5.1.1" }, "bin": { "imba": "bin/imba", "imbac": "bin/imbac" } }, "sha512-ZOyImRvLYt6wGmgdF6QrMGYwWDPoTbafxHJrmUas3sEr18/SudmQpk6O4XwpQabfo1n1tF2zMbkamnC+XU+qxQ=="],
 
-    "imba-spectrum-next": ["imba-spectrum-next@workspace:packages/components"],
-
-    "imba-spectrum-next-docs": ["imba-spectrum-next-docs@workspace:apps/docs"],
-
     "isomorphic-fetch": ["isomorphic-fetch@3.0.0", "", { "dependencies": { "node-fetch": "^2.6.1", "whatwg-fetch": "^3.4.1" } }, "sha512-qvUtwJ3j6qwsF3jLxkZ72qCgjMysPzDfeV240JHiGZsANBYd+EEuu35v7dfrJ9Up0Ak07D7GGSkGhCHTqg/5wA=="],
 
     "jpeg-js": ["jpeg-js@0.4.4", "", {}, "sha512-WZzeDOEtTOBK4Mdsar0IqEU5sMr3vSV2RqkAIzUEV2BHnUfKGyswWFPFwK5EeDo93K3FohSHbLAjj0s1Wzd+dg=="],
@@ -279,6 +275,10 @@
     "regenerator-runtime": ["regenerator-runtime@0.13.11", "", {}, "sha512-kY1AZVr2Ra+t+piVaJ4gxaFaReZVH40AKNo7UCX6W+dEwBo/2oZJzqfuN1qLq1oL45o56cPaTXELwrTh8Fpggg=="],
 
     "safe-buffer": ["safe-buffer@5.2.1", "", {}, "sha512-rp3So07KcdmmKbGvgaNxQSJr7bGVSVk5S9Eq1F+ppbRo70+YeaDxkw5Dd8NPN+GD6bjnYm2VuPuCXmpuYvmCXQ=="],
+
+    "simba": ["simba@workspace:packages/components"],
+
+    "simba-docs": ["simba-docs@workspace:apps/docs"],
 
     "string_decoder": ["string_decoder@1.4.0", "", { "dependencies": { "safe-buffer": "~5.2.0" } }, "sha512-r8azg21Y67ckRmeG0hHol5CeDXMs4ZFkFT6eXMO39hX7khvJcopBcYTCeWZ0rQXkMoPh8lVdbjmsOMGL8krxRQ=="],
 

@@ -1,5 +1,5 @@
 import './code-editor.css'
-import { theme } from 'imba-spectrum-next/theme'
+import { theme } from 'simba/theme'
 import { t } from '../i18n/index'
 
 let monacoPromise = null
@@ -112,7 +112,7 @@ export tag CodeEditor
 				message: issue.message
 				severity: issue.severity == 'warning' ? monaco.MarkerSeverity.Warning : monaco.MarkerSeverity.Error
 			}
-		monaco.editor.setModelMarkers(model, 'imba-spectrum-next', markers)
+		monaco.editor.setModelMarkers(model, 'simba', markers)
 
 	def rendered
 		syncValue!

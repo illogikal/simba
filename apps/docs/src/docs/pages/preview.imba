@@ -3,7 +3,7 @@ import { docs } from '../registry'
 import { previews } from '../../components/previews.generated'
 import { createPlayground } from '../playground'
 import { CodeBlock } from '../code-block'
-import { Button } from 'imba-spectrum-next/button'
+import { Button } from 'simba/button'
 import { t } from '../../i18n/index'
 
 # One component: its preview, its presets as one-click chips, and its code.

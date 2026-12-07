@@ -1,7 +1,7 @@
 /**
  * Bun plugin that compiles `.imba` files with the Imba compiler. The library ships Imba
  * source, so an app that uses it needs this plugin: `import { imbaPlugin, collectedCss }
- * from 'imba-spectrum-next/bun-plugin'`.
+ * from 'simba/bun-plugin'`.
  *
  * - Runtime (tests, scripts, a server): register it in a preload file (`plugin(imbaPlugin("node"))`).
  * - Bundling (browser): pass it to `Bun.build({ plugins: [imbaPlugin("browser")] })`.

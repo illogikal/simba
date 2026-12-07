@@ -1,4 +1,4 @@
-# imba-spectrum-next
+# simba
 
 The next version of **imba-spectrum**: Imba components styled by [Adobe Spectrum CSS](https://opensource.adobe.com/spectrum-css/), with a docs site where every component has a live preview, an options form, a two-way code editor, its API and Spectrum's `--mod-*` overrides.
 
@@ -17,7 +17,7 @@ It starts with the **Button** (plus the **Icon** and **ProgressCircle** it needs
 
 It is a Bun workspace of two packages:
 
-- **`packages/components`** (`imba-spectrum-next`): the library. Its `dependencies` are only what the components need at runtime (Imba, mobx, mobx-state-tree, the workflow icons).
+- **`packages/components`** (`simba`): the library. Its `dependencies` are only what the components need at runtime (Imba, mobx, mobx-state-tree, the workflow icons).
 - **`apps/docs`**: the docs site. It depends on the library (`workspace:*`) and holds everything else: the docs pages, the editor (Monaco), the color studio's libraries, the server, and each component's docs spec and preview.
 
 Imba is pinned to an exact alpha because each alpha can change the compiler's output. GitHub Actions runs `bun run check` and `bun run build` on every pull request (`.github/workflows/check.yml`).
@@ -46,7 +46,7 @@ bun run pr         # commit uncommitted changes and open a pull request (scripts
 
 ## What changed from imba-spectrum
 
-| imba-spectrum | imba-spectrum-next |
+| imba-spectrum | simba |
 | --- | --- |
 | Spectrum CSS converted by hand into Imba style files (`buttonStyles.imba`) | Same idea, `button.styles.imba`, but **generated** from the installed `@spectrum-css/*` package by `bun run styles`, checked for staleness by `bun run check`, and verified to give the same computed styles as Spectrum's own CSS. Upgrading Spectrum is `bun update` + `bun run styles`. |
 | Props stored on each tag | One **mobx-state-tree store** per component (`button.store.imba`) carries all its data; pass your own (`<Button store=s>`) and change it from anywhere. |
@@ -66,7 +66,7 @@ tools/                          every script: package.ts (pack/publish) · test-
                                 · store-types.ts (`bun run types`) · docs-registry.ts (`bun run registry`) · new-component.ts
                                 · check-imba-globals.ts · test-scaffold.ts
 e2e/smoke.test.ts               browser smoke test of the built docs site
-packages/components/            the library, `imba-spectrum-next`
+packages/components/            the library, `simba`
   src/
     index.imba                  everything: Button, Icon, ProgressCircle, theme, store helpers
     lib/store-tag.ts            store glue: `store` + one property per field on a tag, set/update/reset actions
@@ -109,8 +109,8 @@ apps/docs/                      the docs site
 ## Using a component
 
 ```imba
-import { theme } from 'imba-spectrum-next/theme'                 # the Spectrum tokens + the theme store
-import { Button, createButtonStore } from 'imba-spectrum-next/button'   # a component, with everything from its store
+import { theme } from 'simba/theme'                 # the Spectrum tokens + the theme store
+import { Button, createButtonStore } from 'simba/button'   # a component, with everything from its store
 
 theme.apply!     # or put `spectrum spectrum--light spectrum--medium` on <html> yourself
 
@@ -129,7 +129,7 @@ const save = createButtonStore(label: 'Save', variant: 'accent')
 save.update(label: 'Saved', pending: no)      # the button re-renders
 ```
 
-`import … from 'imba-spectrum-next'` gives the theme, every store and the helpers, but no tags: a tag brings its CSS, so tags come one per component from `imba-spectrum-next/<name>`, and an app's stylesheet only holds the components it imports. For a prototype, `import { Button, Icon, theme } from 'imba-spectrum-next/all'` gives everything at once, with every component's CSS (Imba's CSS isn't tree-shaken, so unused components still count). Each component module re-exports everything from its store (`ButtonStore`, `createButtonStore`, `BUTTON_VARIANTS`, `internalPath` …), so import from the component, not from the `.store` file.
+`import … from 'simba'` gives the theme, every store and the helpers, but no tags: a tag brings its CSS, so tags come one per component from `simba/<name>`, and an app's stylesheet only holds the components it imports. For a prototype, `import { Button, Icon, theme } from 'simba/all'` gives everything at once, with every component's CSS (Imba's CSS isn't tree-shaken, so unused components still count). Each component module re-exports everything from its store (`ButtonStore`, `createButtonStore`, `BUTTON_VARIANTS`, `internalPath` …), so import from the component, not from the `.store` file.
 
 A Button with an `href` into the app (`/path`, `?query`, or a same-origin URL) that opens in the same tab renders `<a route-to=…>`, so the Imba router navigates without reloading. Other links (other sites, `mailto:`, `target='_blank'`) keep a plain `href`.
 
@@ -223,7 +223,7 @@ setPending: do(value) store.pending = !!value # type: (value: boolean) => void
 `packages/components/src/theme/theme-store.ts` is a mobx-state-tree model (`ThemeModel`); `theme` is the page's instance, created by `createTheme()`.
 
 ```imba
-import { theme } from 'imba-spectrum-next/theme'
+import { theme } from 'simba/theme'
 
 theme.apply!                  # writes classes + dir on <html> and keeps them in sync
 theme.set('color', 'dark')    # 'light' | 'dark' | 'system'; also 'scale', 'dir', 'express' (same set/update/reset as the component stores)
@@ -260,7 +260,7 @@ A language picker appears in the header once there are two. The choice is saved 
 
 ## Installing and publishing the library
 
-The library is published to GitHub Packages as `@illogikal/imba-spectrum-next` and installed under its plain name (`bun add imba-spectrum-next@npm:@illogikal/imba-spectrum-next`), so imports stay `imba-spectrum-next/…`. The registry setup for bun, npm, pnpm and yarn, and the build plugin it ships (`imba-spectrum-next/bun-plugin`), are on the docs site's **Get started** page (`apps/docs/src/docs/pages/get-started.imba`). To release: bump `version` in `packages/components/package.json`, merge, then push a tag `v<version>`; `.github/workflows/publish.yml` checks the tag matches, runs `bun run check` and publishes. `bun run test:package` (also in CI) installs the packed tarball into a fresh app outside the repo, builds it with the shipped plugin and checks a Button renders styled in Chromium.
+The library is published to GitHub Packages as `@illogikal/simba` and installed under its plain name (`bun add simba@npm:@illogikal/simba`), so imports stay `simba/…`. The registry setup for bun, npm, pnpm and yarn, and the build plugin it ships (`simba/bun-plugin`), are on the docs site's **Get started** page (`apps/docs/src/docs/pages/get-started.imba`). To release: bump `version` in `packages/components/package.json`, merge, then push a tag `v<version>`; `.github/workflows/publish.yml` checks the tag matches, runs `bun run check` and publishes. `bun run test:package` (also in CI) installs the packed tarball into a fresh app outside the repo, builds it with the shipped plugin and checks a Button renders styled in Chromium.
 
 ## Dependency updates
 

@@ -1,4 +1,4 @@
-import { Icon, IconStore } from 'imba-spectrum-next/icon'
+import { Icon, IconStore } from 'simba/icon'
 
 # Renders an Icon for the docs from the playground's values (see icon.docs.ts),
 # carried into the tag by one IconStore.

@@ -1,4 +1,4 @@
-import { Button, ButtonStore } from 'imba-spectrum-next/button'
+import { Button, ButtonStore } from 'simba/button'
 
 # Renders a Button for the docs page. The playground's values (see button.docs.ts) are
 # copied into one ButtonStore, which carries them into the Button — the same way an app

@@ -2,7 +2,7 @@
  * Generates the Imba snippet shown in the Code tab from a spec and the current values. The
  * component's data goes into its store, as the library intends, and the tag gets the store:
  *
- *   import { Button, createButtonStore } from 'imba-spectrum-next/button'
+ *   import { Button, createButtonStore } from 'simba/button'
  *
  *   const button = createButtonStore({ variant: 'negative', size: 'L', label: 'Delete' })
  *

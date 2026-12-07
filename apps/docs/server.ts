@@ -160,4 +160,4 @@ export const server = Bun.serve({
 	},
 });
 
-console.log(`imba-spectrum-next docs → http://localhost:${server.port}`);
+console.log(`simba docs → http://localhost:${server.port}`);

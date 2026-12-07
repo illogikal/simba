@@ -3,6 +3,7 @@ import { DocPage } from './docs/doc-page'
 import { ThemeSwitcher } from './docs/theme-switcher'
 import { CodeBlock } from './docs/code-block'
 import { t } from './i18n/index'
+import lion from './assets/lion.png'
 import { GetStartedPage } from './docs/pages/get-started'
 import { PreviewPage } from './docs/pages/preview'
 import { VariablesPage } from './docs/pages/variables'
@@ -18,10 +19,10 @@ const GUIDES = [
 
 tag HomePage
 	<self>
-		<h1.isn-H1> "imba-spectrum-next"
+		<h1.isn-H1> "simba"
 		<p.isn-DocPage-description>
 			t("app.home.description")
-		<CodeBlock title=t('app.home.useComponent') language='imba' code="import \{ theme \} from 'imba-spectrum-next/theme'\nimport \{ Button \} from 'imba-spectrum-next/button'\n\ntheme.apply!\n\n<Button variant='accent' @click=save> \"Save\"">
+		<CodeBlock title=t('app.home.useComponent') language='imba' code="import \{ theme \} from 'simba/theme'\nimport \{ Button \} from 'simba/button'\n\ntheme.apply!\n\n<Button variant='accent' @click=save> \"Save\"">
 		<div.isn-Cards>
 			for g in GUIDES
 				<a.isn-Card route-to=g.path>
@@ -54,7 +55,7 @@ tag NavLink
 def pageTitle path
 	const guide = GUIDES.find(do $1.path == path)
 	const title = docForPath(path)..name or (guide ? t(guide.key) : null)
-	title ? t("app.pageTitle", name: title) : 'imba-spectrum-next'
+	title ? t("app.pageTitle", name: title) : 'simba'
 
 export tag app-root
 	def mount
@@ -67,8 +68,8 @@ export tag app-root
 	<self.isn-Site>
 		<header.isn-Site-header>
 			<a.isn-Site-brand route-to='/'>
-				"imba-spectrum"
-				<small> "next"
+				<img.isn-Site-brandLogo src=lion alt="">
+				t("app.brandName")
 			<ThemeSwitcher>
 		<nav.isn-Site-nav aria-label=t('app.siteNav')>
 			<p.isn-Site-navHeading> t("app.guides")

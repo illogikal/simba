@@ -13,7 +13,8 @@ const es: Messages = {
 		colors: "Estudio de color",
 	},
 	app: {
-		pageTitle: "%{name} · imba-spectrum-next",
+		brandName: "Simba",
+		pageTitle: "%{name} · simba",
 		components: "Componentes",
 		guides: "Guías",
 		siteNav: "Sitio",
@@ -282,7 +283,7 @@ const es: Messages = {
 		code: "Código",
 		presets: "Preajustes de %{name}",
 		description:
-			"Todos los componentes de imba-spectrum-next. Cambie de preajuste para ver sus variantes, abra el código para copiarlo, o vaya a la página de un componente para ver todas las opciones. El selector de tema de arriba también se aplica aquí.",
+			"Todos los componentes de simba. Cambie de preajuste para ver sus variantes, abra el código para copiarlo, o vaya a la página de un componente para ver todas las opciones. El selector de tema de arriba también se aplica aquí.",
 	},
 	codeBlock: {
 		copied: "Copiado",
@@ -323,13 +324,13 @@ const es: Messages = {
 		},
 		install: {
 			registry:
-				"El paquete está en GitHub Packages como `@illogikal/imba-spectrum-next`. Apunte el ámbito `@illogikal` al registro de GitHub, con un token de GitHub que pueda leer paquetes (`read:packages`) en `GITHUB_TOKEN`:",
+				"El paquete está en GitHub Packages como `@illogikal/simba`. Apunte el ámbito `@illogikal` al registro de GitHub, con un token de GitHub que pueda leer paquetes (`read:packages`) en `GITHUB_TOKEN`:",
 			manager: "Gestor de paquetes",
-			alias: "Luego instálelo bajo su nombre simple, para que cada importación sea `imba-spectrum-next/…`:",
+			alias: "Luego instálelo bajo su nombre simple, para que cada importación sea `simba/…`:",
 		},
 		compile: {
 			browser:
-				"El paquete distribuye código fuente de Imba, no JavaScript compilado, así que su compilación también compila los archivos .imba dentro de `node_modules/imba-spectrum-next`. El paquete incluye el plugin de Bun que lo hace (`imba-spectrum-next/bun-plugin`); úselo para la compilación del navegador:",
+				"El paquete distribuye código fuente de Imba, no JavaScript compilado, así que su compilación también compila los archivos .imba dentro de `node_modules/simba`. El paquete incluye el plugin de Bun que lo hace (`simba/bun-plugin`); úselo para la compilación del navegador:",
 			preload:
 				"El código que Bun ejecuta directamente (un servidor, pruebas) también necesita el plugin, desde un archivo de precarga listado en `bunfig.toml` (`preload = ['./preload.ts']`):",
 		},

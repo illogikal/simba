@@ -1,11 +1,11 @@
 import metadata from "@spectrum-css/icon/metadata.json";
-import { ICON_SIZES } from "imba-spectrum-next/icon";
+import { ICON_SIZES } from "simba/icon";
 import { defineDocs, enumOptions } from "../../docs/spec";
 
 export const iconDocs = defineDocs({
 	id: "icon",
 	tag: "Icon",
-	importFrom: "imba-spectrum-next/icon",
+	importFrom: "simba/icon",
 	spectrum: {
 		package: "@spectrum-css/icon",
 		docs: "https://opensource.adobe.com/spectrum-css/?path=/docs/components-icon--docs",

@@ -7,7 +7,7 @@
  *                                                      (the block between its "---- components"
  *                                                      comments); tags are imported per component
  *   packages/components/src/all.imba                   the same block with every component's tag
- *                                                      module ('imba-spectrum-next/all')
+ *                                                      module ('simba/all')
  *
  *   bun run registry           write them
  *   bun run registry --check   fail when they are out of date (part of `bun run lint`)
@@ -60,9 +60,9 @@ const components = readdirSync(join(libDir, "components"), { withFileTypes: true
 	.map((d) => d.name)
 	.sort();
 const libEntries = {
-	// stores only: tags (and so their CSS) are imported per component, from 'imba-spectrum-next/<name>'
+	// stores only: tags (and so their CSS) are imported per component, from 'simba/<name>'
 	"index.imba": (name: string) => `export * from './components/${name}/${name}.store'\n`,
-	// every tag (each re-exports its store): 'imba-spectrum-next/all'
+	// every tag (each re-exports its store): 'simba/all'
 	"all.imba": (name: string) => `export * from './components/${name}/${name}'\n`,
 };
 

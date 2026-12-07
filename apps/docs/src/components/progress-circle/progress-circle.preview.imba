@@ -1,4 +1,4 @@
-import { ProgressCircle, ProgressCircleStore } from 'imba-spectrum-next/progress-circle'
+import { ProgressCircle, ProgressCircleStore } from 'simba/progress-circle'
 
 # Renders a ProgressCircle for the docs from the playground's values
 # (see progress-circle.docs.ts), carried into the tag by one ProgressCircleStore.

@@ -68,6 +68,9 @@ export async function buildApp({ dev = false } = {}) {
 		// split so lazily imported code (node-vibrant in the Color studio) loads only when used
 		splitting: true,
 		naming: { entry: "app-[hash].[ext]", chunk: "chunks/[name]-[hash].[ext]", asset: "files/[name]-[hash].[ext]" },
+		// asset imports (src/assets/lion.png) get a URL relative to the page, not the script,
+		// so without this they 404 on any route but "/"
+		publicPath: "/assets/",
 		define: { "process.env.NODE_ENV": JSON.stringify(dev ? "development" : "production") },
 		plugins: [imbaPlugin("browser")],
 	});

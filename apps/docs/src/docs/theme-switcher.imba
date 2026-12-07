@@ -1,4 +1,4 @@
-import { theme, THEME_OPTIONS } from 'imba-spectrum-next/theme'
+import { theme, THEME_OPTIONS } from 'simba/theme'
 import { t } from '../i18n/index'
 import { LanguageSwitcher } from './language-switcher'
 

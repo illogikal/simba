@@ -134,14 +134,14 @@ connectStore(${Tag}, ${Tag}Store)
 // 4. its docs page
 writeFileSync(
 	join(docsDir, `${name}.docs.ts`),
-	`${hasMetadata ? `import metadata from "${pkg}/metadata.json";\n` : ""}import { ${CONST}_SIZES } from "imba-spectrum-next/${name}";
+	`${hasMetadata ? `import metadata from "${pkg}/metadata.json";\n` : ""}import { ${CONST}_SIZES } from "simba/${name}";
 import { defineDocs, enumOptions } from "../../docs/spec";
 
 // Words (name, descriptions, preset names) are in apps/docs/src/i18n/locales/en.ts under components["${name}"].
 export const ${camel}Docs = defineDocs({
 	id: "${name}",
 	tag: "${Tag}",
-	importFrom: "imba-spectrum-next/${name}",
+	importFrom: "simba/${name}",
 	spectrum: {
 		package: "${pkg}",
 		docs: "https://opensource.adobe.com/spectrum-css/?path=/docs/components-${name}--docs",
@@ -188,7 +188,7 @@ writeFileSync(
 );
 writeFileSync(
 	join(docsDir, `${name}.preview.imba`),
-	`import { ${Tag}, ${Tag}Store } from 'imba-spectrum-next/${name}'
+	`import { ${Tag}, ${Tag}Store } from 'simba/${name}'
 
 # Renders a ${Tag} for the docs from the playground's values (see ${name}.docs.ts),
 # carried into the tag by one ${Tag}Store.

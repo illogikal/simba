@@ -13,7 +13,8 @@ const de: Messages = {
 		colors: "Farbstudio",
 	},
 	app: {
-		pageTitle: "%{name} · imba-spectrum-next",
+		brandName: "Simba",
+		pageTitle: "%{name} · simba",
 		components: "Komponenten",
 		guides: "Anleitungen",
 		siteNav: "Navigation",
@@ -283,7 +284,7 @@ const de: Messages = {
 		code: "Code",
 		presets: "%{name}-Voreinstellungen",
 		description:
-			"Jede Komponente in imba-spectrum-next. Wechseln Sie Voreinstellungen, um ihre Varianten zu sehen, öffnen Sie den Code, um ihn zu kopieren, oder gehen Sie zur Seite einer Komponente für alle Optionen. Der Theme-Umschalter oben gilt auch hier.",
+			"Jede Komponente in simba. Wechseln Sie Voreinstellungen, um ihre Varianten zu sehen, öffnen Sie den Code, um ihn zu kopieren, oder gehen Sie zur Seite einer Komponente für alle Optionen. Der Theme-Umschalter oben gilt auch hier.",
 	},
 	codeBlock: {
 		copied: "Kopiert",
@@ -324,14 +325,13 @@ const de: Messages = {
 		},
 		install: {
 			registry:
-				"Das Paket ist auf GitHub Packages als `@illogikal/imba-spectrum-next` verfügbar. Richten Sie den `@illogikal`-Scope auf GitHubs Registry aus, mit einem GitHub-Token, das Pakete lesen kann (`read:packages`), in `GITHUB_TOKEN`:",
+				"Das Paket ist auf GitHub Packages als `@illogikal/simba` verfügbar. Richten Sie den `@illogikal`-Scope auf GitHubs Registry aus, mit einem GitHub-Token, das Pakete lesen kann (`read:packages`), in `GITHUB_TOKEN`:",
 			manager: "Paketmanager",
-			alias:
-				"Installieren Sie es dann unter seinem einfachen Namen, sodass jeder Import `imba-spectrum-next/…` lautet:",
+			alias: "Installieren Sie es dann unter seinem einfachen Namen, sodass jeder Import `simba/…` lautet:",
 		},
 		compile: {
 			browser:
-				"Das Paket liefert Imba-Quellcode, kein kompiliertes JavaScript, also kompiliert Ihr Build auch die .imba-Dateien in `node_modules/imba-spectrum-next`. Das Paket bringt das Bun-Plugin mit, das dies erledigt (`imba-spectrum-next/bun-plugin`); verwenden Sie es für den Browser-Build:",
+				"Das Paket liefert Imba-Quellcode, kein kompiliertes JavaScript, also kompiliert Ihr Build auch die .imba-Dateien in `node_modules/simba`. Das Paket bringt das Bun-Plugin mit, das dies erledigt (`simba/bun-plugin`); verwenden Sie es für den Browser-Build:",
 			preload:
 				"Code, den Bun direkt ausführt (ein Server, Tests), benötigt das Plugin ebenfalls, aus einer Preload-Datei, die in `bunfig.toml` aufgeführt ist (`preload = ['./preload.ts']`):",
 		},

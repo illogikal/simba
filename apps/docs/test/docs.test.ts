@@ -28,7 +28,7 @@ describe("coerce", () => {
 describe("generateCode", () => {
 	test("the store's defaults give a bare store and the tag", () => {
 		expect(generateCode(spec, defaults(spec))).toBe(
-			"import { Button, createButtonStore } from 'imba-spectrum-next/button'\n\nconst button = createButtonStore!\n\n<Button store=button>\n",
+			"import { Button, createButtonStore } from 'simba/button'\n\nconst button = createButtonStore!\n\n<Button store=button>\n",
 		);
 	});
 

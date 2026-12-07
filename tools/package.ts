@@ -1,16 +1,16 @@
 /**
  * The component library as an installable package, on GitHub Packages (npm registry):
  *
- *   bun run package:pack       writes dist/illogikal-imba-spectrum-next-<version>.tgz (what would be published)
+ *   bun run package:pack       writes dist/illogikal-simba-<version>.tgz (what would be published)
  *   bun run package:publish    publishes it; needs NPM_CONFIG_TOKEN, a GitHub token with write:packages
  *
  * GitHub Packages only takes packages scoped to the repo's owner, so it is published as
- * @illogikal/imba-spectrum-next. Apps install it under its plain name, so every import stays
- * 'imba-spectrum-next/…' (see the Get started page):
+ * @illogikal/simba. Apps install it under its plain name, so every import stays
+ * 'simba/…' (see the Get started page):
  *
- *   bun add imba-spectrum-next@npm:@illogikal/imba-spectrum-next
+ *   bun add simba@npm:@illogikal/simba
  *
- * In the workspace the package stays `imba-spectrum-next` (packages/components); the published
+ * In the workspace the package stays `simba` (packages/components); the published
  * copy only differs in its name, its registry and having no devDependencies. Bump `version`
  * in packages/components/package.json before publishing.
  */
@@ -18,7 +18,7 @@ import { cpSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } f
 import { tmpdir } from "node:os";
 import { join, resolve } from "node:path";
 
-export const PACKAGE_NAME = "@illogikal/imba-spectrum-next";
+export const PACKAGE_NAME = "@illogikal/simba";
 const REGISTRY = "https://npm.pkg.github.com";
 
 const root = resolve(import.meta.dir, "..");
@@ -61,7 +61,7 @@ export function pack(): string {
 		);
 		writeFileSync(
 			join(stage, "README.md"),
-			`# imba-spectrum-next\n\nImba components styled by Adobe Spectrum CSS, each with a mobx-state-tree store.\n\nInstall under its plain name, so imports stay \`imba-spectrum-next/…\`:\n\n    bun add imba-spectrum-next@npm:${PACKAGE_NAME}\n\nSee the docs site's Get started page (repo: illogikal/simba) for the registry setup and the build plugin (\`imba-spectrum-next/bun-plugin\`).\n`,
+			`# simba\n\nImba components styled by Adobe Spectrum CSS, each with a mobx-state-tree store.\n\nInstall under its plain name, so imports stay \`simba/…\`:\n\n    bun add simba@npm:${PACKAGE_NAME}\n\nSee the docs site's Get started page (repo: illogikal/simba) for the registry setup and the build plugin (\`simba/bun-plugin\`).\n`,
 		);
 		mkdirSync(dist, { recursive: true });
 		const out = run(["bun", "pm", "pack", "--destination", dist, "--quiet"], stage).trim();

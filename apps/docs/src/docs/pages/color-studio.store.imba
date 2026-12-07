@@ -1,9 +1,9 @@
 import { types } from 'mobx-state-tree'
 import tinycolor from 'tinycolor2'
-import { storeActions } from 'imba-spectrum-next/store-tag'
+import { storeActions } from 'simba/store-tag'
 import { FORMATS, formatColor, harmonies as colorHarmonies, toHex8 } from '../color-tools'
 
-export const PALETTE_STORAGE_KEY = 'imba-spectrum-next:palette'
+export const PALETTE_STORAGE_KEY = 'simba:palette'
 
 def clamp n, min, max
 	Math.min(max, Math.max(min, Number(n) or 0))

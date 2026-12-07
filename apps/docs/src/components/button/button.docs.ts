@@ -1,17 +1,11 @@
 import metadata from "@spectrum-css/button/metadata.json";
-import {
-	BUTTON_SIZES,
-	BUTTON_STATIC_COLORS,
-	BUTTON_TREATMENTS,
-	BUTTON_TYPES,
-	BUTTON_VARIANTS,
-} from "imba-spectrum-next/button";
+import { BUTTON_SIZES, BUTTON_STATIC_COLORS, BUTTON_TREATMENTS, BUTTON_TYPES, BUTTON_VARIANTS } from "simba/button";
 import { defineDocs, enumOptions } from "../../docs/spec";
 
 export const buttonDocs = defineDocs({
 	id: "button",
 	tag: "Button",
-	importFrom: "imba-spectrum-next/button",
+	importFrom: "simba/button",
 	spectrum: {
 		package: "@spectrum-css/button",
 		docs: "https://opensource.adobe.com/spectrum-css/?path=/docs/components-button--docs",

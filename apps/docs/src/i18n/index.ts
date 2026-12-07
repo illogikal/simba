@@ -67,7 +67,7 @@ export function setLocale(code: string): boolean {
 	return true;
 }
 
-/** `lang` attribute plus the CJK font-stack switch (imba-spectrum-next/theme's `.lang-cjk` class), so
+/** `lang` attribute plus the CJK font-stack switch (simba/theme's `.lang-cjk` class), so
  * Japanese and Chinese render with Spectrum's CJK typeface instead of the Latin sans stack. */
 function applyLocaleToDOM(code: string): void {
 	if (!globalThis.document) return;
