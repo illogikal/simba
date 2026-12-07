@@ -13,7 +13,8 @@ const zh: Messages = {
 		colors: "色彩工作室",
 	},
 	app: {
-		pageTitle: "%{name} · imba-spectrum-next",
+		brandName: "Simba",
+		pageTitle: "%{name} · simba",
 		components: "组件",
 		guides: "指南",
 		siteNav: "站点",
@@ -277,7 +278,7 @@ const zh: Messages = {
 		code: "代码",
 		presets: "%{name} 的预设",
 		description:
-			"imba-spectrum-next 中的每个组件。切换预设可查看其变体,打开代码可复制,或前往组件页面查看全部选项。顶部的主题切换器在此处同样适用。",
+			"simba 中的每个组件。切换预设可查看其变体,打开代码可复制,或前往组件页面查看全部选项。顶部的主题切换器在此处同样适用。",
 	},
 	codeBlock: {
 		copied: "已复制",
@@ -318,13 +319,13 @@ const zh: Messages = {
 		},
 		install: {
 			registry:
-				"该包发布在 GitHub Packages 上,名为 `@illogikal/imba-spectrum-next`。请将 `@illogikal` 作用域指向 GitHub 的注册表,并在 `GITHUB_TOKEN` 中使用具备读取包权限(`read:packages`)的 GitHub token:",
+				"该包发布在 GitHub Packages 上,名为 `@illogikal/simba`。请将 `@illogikal` 作用域指向 GitHub 的注册表,并在 `GITHUB_TOKEN` 中使用具备读取包权限(`read:packages`)的 GitHub token:",
 			manager: "包管理器",
-			alias: "然后以其普通名称安装,这样每处导入都会是 `imba-spectrum-next/…`:",
+			alias: "然后以其普通名称安装,这样每处导入都会是 `simba/…`:",
 		},
 		compile: {
 			browser:
-				"该包提供的是 Imba 源代码而非编译好的 JavaScript,因此您的构建流程也需要编译 `node_modules/imba-spectrum-next` 内部的 .imba 文件。该包自带用于此目的的 Bun 插件(`imba-spectrum-next/bun-plugin`);请在浏览器构建中使用它:",
+				"该包提供的是 Imba 源代码而非编译好的 JavaScript,因此您的构建流程也需要编译 `node_modules/simba` 内部的 .imba 文件。该包自带用于此目的的 Bun 插件(`simba/bun-plugin`);请在浏览器构建中使用它:",
 			preload:
 				"Bun 直接运行的代码(服务器、测试)也需要该插件,可通过 `bunfig.toml` 中列出的预加载文件(`preload = ['./preload.ts']`)引入:",
 		},

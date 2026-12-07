@@ -38,7 +38,7 @@ export type Direction = Values<typeof THEME_OPTIONS.dir>;
 
 const values = <T extends readonly { value: string }[]>(options: T) => options.map((o) => o.value) as Values<T>[];
 
-export const STORAGE_KEY = "imba-spectrum-next:theme";
+export const STORAGE_KEY = "simba:theme";
 const THEME_CLASSES = ["spectrum--light", "spectrum--dark", "spectrum--medium", "spectrum--large", "spectrum--express"];
 
 export const ThemeModel = types

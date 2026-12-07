@@ -1,8 +1,8 @@
 import { onSnapshot } from 'mobx-state-tree'
 import { VariablesStore } from './variables.store'
 import { collectVariables, kindOf, KINDS, GROUPS, referenceOf } from '../css-vars'
-import { theme } from 'imba-spectrum-next/theme'
-import { Button } from 'imba-spectrum-next/button'
+import { theme } from 'simba/theme'
+import { Button } from 'simba/button'
 import { t } from '../../i18n/index'
 
 # Every --spectrum-* variable the page loaded (from the tokens in tokens.styles.imba),

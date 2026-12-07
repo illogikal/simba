@@ -3,9 +3,9 @@ import tinycolor from 'tinycolor2'
 import { createColorStudio, PALETTE_STORAGE_KEY } from './color-studio.store'
 import { FORMATS, nearestColors, readableOn } from '../color-tools'
 import { collectVariables, isScaleColorToken } from '../css-vars'
-import { theme } from 'imba-spectrum-next/theme'
-import { Button } from 'imba-spectrum-next/button'
-import { Icon } from 'imba-spectrum-next/icon'
+import { theme } from 'simba/theme'
+import { Button } from 'simba/button'
+import { Icon } from 'simba/icon'
 import { t } from '../../i18n/index'
 
 # labels: t("colorStudio.harmonies.<key>"), t("colorStudio.counts.<count key>")

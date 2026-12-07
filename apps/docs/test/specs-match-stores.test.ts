@@ -37,9 +37,9 @@ const SPEC_KIND: Record<string, string> = {
 describe("docs specs match the stores", () => {
 	for (const spec of docs) {
 		test(spec.id, async () => {
-			const mod = await import(`imba-spectrum-next/${spec.id}`);
+			const mod = await import(`simba/${spec.id}`);
 			const Model = mod[`${spec.tag}Store`];
-			expect(Model, `${spec.tag}Store exported by imba-spectrum-next/${spec.id}`).toBeDefined();
+			expect(Model, `${spec.tag}Store exported by simba/${spec.id}`).toBeDefined();
 			const fields = Model.properties as Record<string, { describe(): string }>;
 			const initial = Model.create();
 

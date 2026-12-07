@@ -202,7 +202,7 @@ describe("an app gets the CSS of the components it imports, and no other", () =>
 		expect(styles).toEqual(["src/theme/tokens.styles.imba"]);
 	});
 
-	test("'imba-spectrum-next/all': every tag, so every component's CSS", async () => {
+	test("'simba/all': every tag, so every component's CSS", async () => {
 		const styles = await stylesFor(
 			"import { Button, Icon, ProgressCircle, theme, createButtonStore } from '../all'\nconsole.log Button, Icon, ProgressCircle, theme, createButtonStore\n",
 		);

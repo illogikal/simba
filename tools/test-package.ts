@@ -31,13 +31,13 @@ writeFileSync(
 		name: "isn-test-app",
 		private: true,
 		type: "module",
-		dependencies: { "imba-spectrum-next": `file:${tarball}` },
+		dependencies: { simba: `file:${tarball}` },
 	}),
 );
 writeFileSync(
 	join(app, "main.imba"),
-	`import { theme } from 'imba-spectrum-next/theme'
-import { Button, createButtonStore } from 'imba-spectrum-next/button'
+	`import { theme } from 'simba/theme'
+import { Button, createButtonStore } from 'simba/button'
 
 theme.apply!
 const save = createButtonStore({ variant: 'negative', label: 'Delete' })
@@ -46,7 +46,7 @@ imba.mount <Button store=save>
 );
 writeFileSync(
 	join(app, "build.ts"),
-	`import { collectedCss, imbaPlugin } from "imba-spectrum-next/bun-plugin";
+	`import { collectedCss, imbaPlugin } from "simba/bun-plugin";
 const result = await Bun.build({ entrypoints: ["main.imba"], outdir: "out", target: "browser", plugins: [imbaPlugin("browser")] });
 if (!result.success) { for (const log of result.logs) console.error(log); process.exit(1); }
 await Bun.write("out/imba.css", [...collectedCss.values()].join("\\n"));

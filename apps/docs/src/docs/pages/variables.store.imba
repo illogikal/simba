@@ -1,5 +1,5 @@
 import { types } from 'mobx-state-tree'
-import { storeActions } from 'imba-spectrum-next/store-tag'
+import { storeActions } from 'simba/store-tag'
 import { filterVariables, KINDS, GROUPS, referenceChain } from '../css-vars'
 
 const KIND_VALUES = KINDS.map(do $1.value)

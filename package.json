@@ -1,5 +1,5 @@
 {
-	"name": "imba-spectrum-next-workspace",
+	"name": "simba-workspace",
 	"private": true,
 	"type": "module",
 	"description": "Imba components on Adobe Spectrum CSS, with a live docs site and editor. The next version of imba-spectrum.",

@@ -1,5 +1,5 @@
 # Browser entry of the docs site (bundled by tools/build.ts into public/assets/app-<hash>.js).
-import { theme } from 'imba-spectrum-next/theme'
+import { theme } from 'simba/theme'
 import './app'
 import { i18n } from './i18n/index'
 

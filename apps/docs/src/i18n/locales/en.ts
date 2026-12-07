@@ -11,7 +11,8 @@ export default {
 		colors: "Color studio",
 	},
 	app: {
-		pageTitle: "%{name} · imba-spectrum-next",
+		brandName: "Simba",
+		pageTitle: "%{name} · simba",
 		components: "Components",
 		guides: "Guides",
 		siteNav: "Site",
@@ -277,7 +278,7 @@ export default {
 		code: "Code",
 		presets: "%{name} presets",
 		description:
-			"Every component in imba-spectrum-next. Switch presets to see its variants, open the code to copy it, or go to a component's page for every option. The theme switcher at the top applies here too.",
+			"Every component in simba. Switch presets to see its variants, open the code to copy it, or go to a component's page for every option. The theme switcher at the top applies here too.",
 	},
 	codeBlock: {
 		copied: "Copied",
@@ -318,13 +319,13 @@ export default {
 		},
 		install: {
 			registry:
-				"The package is on GitHub Packages as `@illogikal/imba-spectrum-next`. Point the `@illogikal` scope at GitHub's registry, with a GitHub token that can read packages (`read:packages`) in `GITHUB_TOKEN`:",
+				"The package is on GitHub Packages as `@illogikal/simba`. Point the `@illogikal` scope at GitHub's registry, with a GitHub token that can read packages (`read:packages`) in `GITHUB_TOKEN`:",
 			manager: "Package manager",
-			alias: "Then install it under its plain name, so every import is `imba-spectrum-next/…`:",
+			alias: "Then install it under its plain name, so every import is `simba/…`:",
 		},
 		compile: {
 			browser:
-				"The package ships Imba source, not compiled JavaScript, so your build compiles the .imba files inside `node_modules/imba-spectrum-next` too. The package brings the Bun plugin that does it (`imba-spectrum-next/bun-plugin`); use it for the browser build:",
+				"The package ships Imba source, not compiled JavaScript, so your build compiles the .imba files inside `node_modules/simba` too. The package brings the Bun plugin that does it (`simba/bun-plugin`); use it for the browser build:",
 			preload:
 				"Code that Bun runs directly (a server, tests) needs the plugin too, from a preload file listed in `bunfig.toml` (`preload = ['./preload.ts']`):",
 		},

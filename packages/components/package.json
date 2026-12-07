@@ -1,5 +1,5 @@
 {
-	"name": "imba-spectrum-next",
+	"name": "simba",
 	"version": "0.1.0",
 	"description": "Imba components styled by Adobe Spectrum CSS, each with a mobx-state-tree store.",
 	"private": true,

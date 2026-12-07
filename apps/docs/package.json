@@ -1,7 +1,7 @@
 {
-	"name": "imba-spectrum-next-docs",
+	"name": "simba-docs",
 	"version": "0.1.0",
-	"description": "Docs site for imba-spectrum-next: live previews, an options form, a code editor and the guide pages.",
+	"description": "Docs site for simba: live previews, an options form, a code editor and the guide pages.",
 	"private": true,
 	"type": "module",
 	"scripts": {
@@ -13,10 +13,10 @@
 		"@adobe/spectrum-css-workflow-icons": "^5.0.0",
 		"i18n-js": "4.5.4",
 		"imba": "2.0.0-alpha.254",
-		"imba-spectrum-next": "workspace:*",
 		"mobx-state-tree": "^7.4.0",
 		"monaco-editor": "^0.53.0",
 		"node-vibrant": "^4",
+		"simba": "workspace:*",
 		"tinycolor2": "^1.6.0"
 	},
 	"devDependencies": {

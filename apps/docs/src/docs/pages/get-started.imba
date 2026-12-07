@@ -2,9 +2,9 @@ import { CodeBlock } from '../code-block'
 import { Rich } from '../rich'
 import { t } from '../../i18n/index'
 
-# The package is on GitHub Packages as @illogikal/imba-spectrum-next; it is installed under
-# its plain name (an npm alias), so imports stay 'imba-spectrum-next/…'.
-const PACKAGE = 'imba-spectrum-next@npm:@illogikal/imba-spectrum-next'
+# The package is on GitHub Packages as @illogikal/simba; it is installed under
+# its plain name (an npm alias), so imports stay 'simba/…'.
+const PACKAGE = 'simba@npm:@illogikal/simba'
 const NPMRC = '@illogikal:registry=https://npm.pkg.github.com\n//npm.pkg.github.com/:_authToken=$\{GITHUB_TOKEN\}'
 const MANAGERS = [
 	{ id: 'bun', label: 'bun', install: "bun add {PACKAGE}", config_file: 'bunfig.toml', config: '[install.scopes]\n"@illogikal" = \{ url = "https://npm.pkg.github.com/", token = "$GITHUB_TOKEN" \}' }
@@ -24,7 +24,7 @@ const SECTIONS = [
 	{ id: 'restyle' }
 ]
 
-# How to use imba-spectrum-next in an Imba app, from install to the first button.
+# How to use simba in an Imba app, from install to the first button.
 export tag GetStartedPage
 	manager = 'bun'
 
@@ -60,7 +60,7 @@ export tag GetStartedPage
 			<h2.isn-H2> t("getStarted.sections.compile")
 			<p> <Rich text=t("getStarted.compile.browser")>
 			<CodeBlock title='tools/build-client.ts' code="""
-import \{ imbaPlugin, collectedCss \} from 'imba-spectrum-next/bun-plugin'
+import \{ imbaPlugin, collectedCss \} from 'simba/bun-plugin'
 
 await Bun.build(\{
 	entrypoints: ['src/main.imba'],
@@ -75,13 +75,13 @@ await Bun.write('public/assets/app.css', [...collectedCss.values()].join('\\n'))
 			>
 
 			<p> <Rich text=t("getStarted.compile.preload")>
-			<CodeBlock title='preload.ts' code="import \{ plugin \} from 'bun'\nimport \{ imbaPlugin \} from 'imba-spectrum-next/bun-plugin'\n\nplugin(imbaPlugin('node'))">
+			<CodeBlock title='preload.ts' code="import \{ plugin \} from 'bun'\nimport \{ imbaPlugin \} from 'simba/bun-plugin'\n\nplugin(imbaPlugin('node'))">
 
 		<section id='theme'>
 			<h2.isn-H2> t("getStarted.sections.theme")
 			<p> <Rich text=t("getStarted.theme.apply")>
 			<CodeBlock title='src/main.imba' code="""
-import \{ theme \} from 'imba-spectrum-next/theme'
+import \{ theme \} from 'simba/theme'
 
 theme.apply!
 theme.set('color', 'system')   # 'light' | 'dark' | 'system'
@@ -112,7 +112,7 @@ if (icon) return new Response(Bun.file(`$\{iconDir\}/S2_Icon_$\{icon[1]\}_20_N.s
 			<h2.isn-H2> t("getStarted.sections.button")
 			<p> t("getStarted.button.attributes")
 			<CodeBlock title='src/app.imba' code="""
-import \{ Button \} from 'imba-spectrum-next/button'
+import \{ Button \} from 'simba/button'
 
 tag app
 	<self>
@@ -127,7 +127,7 @@ tag app
 			<h2.isn-H2> t("getStarted.sections.store")
 			<p> t("getStarted.store.intro")
 			<CodeBlock title='src/app.imba' code="""
-import \{ Button, createButtonStore \} from 'imba-spectrum-next/button'
+import \{ Button, createButtonStore \} from 'simba/button'
 
 const save = createButtonStore(label: 'Save')
 
