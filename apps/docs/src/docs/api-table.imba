@@ -6,7 +6,7 @@ export tag ApiTable
 	prop spec
 
 	<self.isn-ApiTable>
-		<h3.isn-H3> "Props"
+		<h2.isn-H3> "Props"
 		<table.isn-Table>
 			<thead> <tr>
 				<th> "Name"
@@ -18,10 +18,10 @@ export tag ApiTable
 					<tr>
 						<td> <code> key
 						<td> <code> typeLabel(p)
-						<td> <code> (p.content ? 'content' : formatValue(p.default))
+						<td> <code> formatValue(p.default)
 						<td> p.description
 		if spec.slots and spec.slots.length
-			<h3.isn-H3> "Slots"
+			<h2.isn-H3> "Slots"
 			<table.isn-Table>
 				<thead> <tr>
 					<th> "Name"
@@ -32,7 +32,7 @@ export tag ApiTable
 							<td> <code> s.name
 							<td> s.description
 		if spec.events and spec.events.length
-			<h3.isn-H3> "Events"
+			<h2.isn-H3> "Events"
 			<table.isn-Table>
 				<thead> <tr>
 					<th> "Name"

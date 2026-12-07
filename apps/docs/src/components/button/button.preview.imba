@@ -5,7 +5,7 @@ import { Button, ButtonStore } from 'imba-spectrum-next/button'
 # would drive a button from its own state.
 export tag ButtonPreview
 	prop values = {}
-	prop style_text = ''
+	prop styleText = ''
 
 	store = ButtonStore.create!
 
@@ -14,6 +14,6 @@ export tag ButtonPreview
 		<self>
 			<Button
 				store=store
-				style=style_text
+				style=styleText
 				@click.prevent.if(store.href)
 			>

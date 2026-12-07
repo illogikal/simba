@@ -4,11 +4,11 @@ import { ProgressCircle, ProgressCircleStore } from 'imba-spectrum-next/progress
 # (see progress-circle.docs.ts), carried into the tag by one ProgressCircleStore.
 export tag ProgressCirclePreview
 	prop values = {}
-	prop style_text = ''
+	prop styleText = ''
 
 	store = ProgressCircleStore.create!
 
 	def render
 		store.update(values)
 		<self>
-			<ProgressCircle store=store style=style_text>
+			<ProgressCircle store=store style=styleText>

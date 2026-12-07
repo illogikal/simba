@@ -14,7 +14,7 @@
  *   instance; a model instance (the `theme`) gets its model's type;
  * - arrays and strings become literal types, tag classes `CustomElementConstructor`;
  * - a view, action, volatile field or exported function can state its type in a `# type:` comment at
- *   the end of its line (`get route_path # type: string | null`, `setPending: do(value) … # type: (value: boolean) => void`);
+ *   the end of its line (`get routePath # type: string | null`, `setPending: do(value) … # type: (value: boolean) => void`);
  * - other functions and views become `any` / the type of their default value (`unknown` for null).
  */
 import { readFileSync, writeFileSync } from "node:fs";

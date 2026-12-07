@@ -8,16 +8,16 @@ export * from './icon.store'
 export { loadIcon, loadIconNames, setIconBaseUrl, isIconName } from './icon-loader'
 
 # A Spectrum workflow icon by name, drawn with currentColor. Its data lives in an
-# IconStore (icon.store.imba): <Icon name='Edit' size='M'> or <Icon store=my_icon>.
+# IconStore (icon.store.imba): <Icon name='Edit' size='M'> or <Icon store=myIcon>.
 export tag Icon
 	def load
 		await store.load!
 		imba.commit!
 
 	def render
-		load! if store.needs_load
+		load! if store.needsLoad
 		<self.isn-Icon.spectrum-Icon.spectrum-Icon--size{store.size}
-			.isn-Icon--flipRtl=store.flip_rtl
+			.isn-Icon--flipRtl=store.flipRtl
 			role=(store.decorative ? null : 'img')
 			ariaLabel=(store.label or null)
 			ariaHidden=(store.decorative ? 'true' : null)

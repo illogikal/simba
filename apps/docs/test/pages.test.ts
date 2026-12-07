@@ -78,14 +78,14 @@ describe("css variables", () => {
 			},
 			{ name: "--spectrum-gap", group: "medium", raw: "8px", resolved: "8px", kind: "size" },
 		];
-		const base = { search: "", kinds: [], group: "all", only_references: false };
+		const base = { search: "", kinds: [], group: "all", onlyReferences: false };
 		expect(filterVariables(vars, { ...base, search: "gray 800" }).map((v) => v.name)).toEqual([
 			"--spectrum-gray-800",
 			"--spectrum-x",
 		]);
 		expect(filterVariables(vars, { ...base, kinds: ["size"] })).toHaveLength(1);
 		expect(filterVariables(vars, { ...base, group: "light" })).toHaveLength(1);
-		expect(filterVariables(vars, { ...base, only_references: true }).map((v) => v.name)).toEqual(["--spectrum-x"]);
+		expect(filterVariables(vars, { ...base, onlyReferences: true }).map((v) => v.name)).toEqual(["--spectrum-x"]);
 	});
 
 	test("VariablesStore: filters, paging and the URL", () => {
@@ -99,9 +99,9 @@ describe("css variables", () => {
 		}));
 		store.load(vars);
 		expect(store.visible).toHaveLength(PAGE_SIZE);
-		expect(store.has_more).toBe(true);
+		expect(store.hasMore).toBe(true);
 		store.showMore();
-		expect(store.has_more).toBe(false);
+		expect(store.hasMore).toBe(false);
 		expect(store.sections.map(([g]: [string]) => g)).toEqual(["global", "light"]);
 
 		store.toggleKind("color");
@@ -151,7 +151,7 @@ describe("color studio", () => {
 		expect(studio.text).toBe("rgba(0, 255, 0, 0.5)");
 
 		studio.type("not a col");
-		expect(studio.draft_invalid).toBe(true);
+		expect(studio.draftInvalid).toBe(true);
 		expect(studio.color).toBe("#00ff0080");
 		studio.type("blue");
 		expect(studio.color).toBe("#0000ffff");
@@ -161,9 +161,9 @@ describe("color studio", () => {
 		studio.add("blue");
 		studio.add("#0000ff");
 		expect(studio.palette.length).toBe(2);
-		expect(studio.palette_css).toBe("--palette-1: rgb(255, 0, 0);\n--palette-2: rgb(0, 0, 255);");
-		studio.setCount("analogous_results", 500);
-		expect(studio.analogous_results).toBe(60);
+		expect(studio.paletteCss).toBe("--palette-1: rgb(255, 0, 0);\n--palette-2: rgb(0, 0, 255);");
+		studio.setCount("analogousResults", 500);
+		expect(studio.analogousResults).toBe(60);
 		expect(PALETTE_STORAGE_KEY).toContain("palette");
 	});
 });

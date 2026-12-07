@@ -42,7 +42,7 @@ ${entries.map((e) => `import { ${e.spec} } from "./${e.name}/${e.name}.docs";`).
 
 export const docs: DocSpec[] = [${entries.map((e) => e.spec).join(", ")}];
 `,
-	"previews.generated.imba": `${header("#")}# Each preview tag takes \`values\` (the playground's prop values) and \`style_text\` (the --mod-* overrides).
+	"previews.generated.imba": `${header("#")}# Each preview tag takes \`values\` (the playground's prop values) and \`styleText\` (the --mod-* overrides).
 ${entries.map((e) => `import { ${e.preview} } from './${e.name}/${e.name}.preview'`).join("\n")}
 
 export const previews = {

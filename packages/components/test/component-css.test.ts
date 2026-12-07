@@ -116,21 +116,21 @@ const components = [
 		local: [],
 		// the Button keeps all its styles in button.styles.imba: its layout and the static-color
 		// fix (under .isn-Button, so it outranks Spectrum's base rules) are in the local section
-		styles_local: ["display: inline-flex", ".isn-Button .spectrum-Button.spectrum-Button--staticWhite:not(._0)"],
+		stylesLocal: ["display: inline-flex", ".isn-Button .spectrum-Button.spectrum-Button--staticWhite:not(._0)"],
 	},
 	{
 		file: "src/components/icon/icon.imba",
 		styles: "src/components/icon/icon.styles.imba",
 		spectrum: [".spectrum-Icon--sizeL", "fill: currentColor"],
 		local: [],
-		styles_local: [".isn-Icon:not(._0)", '[dir="rtl"] .isn-Icon--flipRtl'],
+		stylesLocal: [".isn-Icon:not(._0)", '[dir="rtl"] .isn-Icon--flipRtl'],
 	},
 	{
 		file: "src/components/progress-circle/progress-circle.imba",
 		styles: "src/components/progress-circle/progress-circle.styles.imba",
 		spectrum: [".spectrum-ProgressCircle--indeterminate", "@keyframes spectrum-fill-mask-1"],
 		local: [],
-		styles_local: [".isn-ProgressCircle:not(._0)"],
+		stylesLocal: [".isn-ProgressCircle:not(._0)"],
 	},
 ];
 
@@ -152,7 +152,7 @@ describe("components bring their Spectrum styles and their own Imba css", () => 
 				const local = collectedCss.get(join(root, component.file)) ?? "";
 				for (const selector of component.spectrum) expect(spectrum).toContain(selector);
 				for (const rule of component.local) expect(local).toContain(rule);
-				for (const rule of (component as { styles_local?: string[] }).styles_local ?? []) {
+				for (const rule of (component as { stylesLocal?: string[] }).stylesLocal ?? []) {
 					expect(spectrum).toContain(rule);
 				}
 				// Imba always emits `<tag-name> { display:block; }` per tag; nothing else may be there

@@ -4,11 +4,11 @@ import { IconPicker } from './icon-picker'
 tag PropControl
 	prop playground
 	prop name
-	prop spec_prop
+	prop specProp
 
 	def render
 		const key = name
-		const p = spec_prop
+		const p = specProp
 		const value = playground.value(key)
 		const id = "prop-{playground.spec.id}-{key}"
 		<self[d:contents]>
@@ -22,7 +22,7 @@ tag PropControl
 					<span.isn-Field-label>
 						key
 						<span.isn-Changed> (playground.isDefault(key) ? '' : ' •')
-					<IconPicker input_id=id value=value placeholder=(p.placeholder or '') @pick=playground.set(key, e.detail)>
+					<IconPicker inputId=id value=value placeholder=(p.placeholder or '') @pick=playground.set(key, e.detail)>
 			elif p.type == 'enum'
 				<label.isn-Field for=id title=p.description>
 					<span.isn-Field-label>
@@ -62,4 +62,4 @@ export tag PropsForm
 			<fieldset.isn-PropsForm-group>
 				<legend.isn-PropsForm-legend> name
 				for [key, p] in entries
-					<PropControl playground=playground name=key spec_prop=p>
+					<PropControl playground=playground name=key specProp=p>

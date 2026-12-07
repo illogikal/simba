@@ -9,19 +9,23 @@
 import { applySnapshot, getSnapshot, type IAnyType, type Instance, types } from "mobx-state-tree";
 import { generateCode } from "./codegen";
 import { type Issue, parseCode } from "./parse";
-import { coerce, type DocSpec, enumValues, type PropValue } from "./spec";
+import { coerce, type DocSpec, enumValues, initialValue, type PropValue } from "./spec";
 
 function propType(spec: DocSpec, key: string): IAnyType {
 	const prop = spec.props[key]!;
+	// the playground starts at the example (sample text, an icon) where the spec gives one
+	const start = initialValue(prop);
 	switch (prop.type) {
 		case "boolean":
-			return types.optional(types.boolean, prop.default as boolean);
+			return types.optional(types.boolean, start as boolean);
 		case "number":
-			return types.optional(types.number, prop.default as number);
+			return prop.default === null
+				? types.optional(types.maybeNull(types.number), start as number | null)
+				: types.optional(types.number, start as number);
 		case "enum":
-			return types.optional(types.enumeration(`${spec.tag}.${key}`, enumValues(prop)), prop.default as string);
+			return types.optional(types.enumeration(`${spec.tag}.${key}`, enumValues(prop)), start as string);
 		default:
-			return types.optional(types.string, String(prop.default ?? ""));
+			return types.optional(types.string, String(start ?? ""));
 	}
 }
 
@@ -52,8 +56,10 @@ export function playgroundModel(spec: DocSpec) {
 			value(key: string): PropValue {
 				return (self.values as any)[key];
 			},
+			/** Whether the value is still the one the page started with (marked • in the form when not). */
 			isDefault(key: string): boolean {
-				return (self.values as any)[key] === spec.props[key]?.default;
+				const prop = spec.props[key];
+				return !!prop && (self.values as any)[key] === initialValue(prop);
 			},
 		}))
 		.views((self) => ({
@@ -64,7 +70,7 @@ export function playgroundModel(spec: DocSpec) {
 			get query(): string {
 				const params = new URLSearchParams();
 				for (const [key, value] of Object.entries(self.valueMap)) {
-					if (!self.isDefault(key)) params.set(key, String(value));
+					if (!self.isDefault(key)) params.set(key, value === null ? "" : String(value));
 				}
 				for (const [name, value] of self.mods.entries()) params.set(name, value);
 				return params.toString();

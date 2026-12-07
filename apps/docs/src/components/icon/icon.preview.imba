@@ -4,11 +4,11 @@ import { Icon, IconStore } from 'imba-spectrum-next/icon'
 # carried into the tag by one IconStore.
 export tag IconPreview
 	prop values = {}
-	prop style_text = ''
+	prop styleText = ''
 
 	store = IconStore.create!
 
 	def render
 		store.update(values)
 		<self>
-			<Icon store=store style=style_text>
+			<Icon store=store style=styleText>

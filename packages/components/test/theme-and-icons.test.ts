@@ -46,9 +46,9 @@ describe("theme store (mobx-state-tree)", () => {
 
 		theme.set("color", "system");
 		theme.setPrefersDark(false);
-		expect(theme.resolved_color).toBe("light");
+		expect(theme.resolvedColor).toBe("light");
 		theme.setPrefersDark(true);
-		expect(theme.resolved_color).toBe("dark");
+		expect(theme.resolvedColor).toBe("dark");
 	});
 
 	test("apply writes classes and dir, keeps unrelated classes, and follows later changes", () => {
@@ -74,7 +74,7 @@ describe("theme store (mobx-state-tree)", () => {
 		const theme = createTheme({ color: "system" }, null);
 		theme.setPrefersDark(false);
 		const seen: string[] = [];
-		const off = theme.subscribe((state) => seen.push(`${state.color}/${theme.resolved_color}`));
+		const off = theme.subscribe((state) => seen.push(`${state.color}/${theme.resolvedColor}`));
 
 		theme.setPrefersDark(true);
 		theme.set("color", "light");

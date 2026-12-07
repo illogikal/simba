@@ -34,32 +34,32 @@ export tag DocPage
 	background = 'auto'
 	vision = 'none'
 	copied = null
-	#spec_id = null
+	#specId = null
 	#dispose = null
-	#copy_timer = null
+	#copyTimer = null
 
-	def setup_playground
-		return if #spec_id == spec.id
+	def setupPlayground
+		return if #specId == spec.id
 		#dispose..call!
-		#spec_id = spec.id
+		#specId = spec.id
 		playground = createPlayground(spec, globalThis.location.search)
 		#dispose = onSnapshot(playground) do
-			write_url!
+			writeUrl!
 			imba.commit!
 
 	def unmount
 		#dispose..call!
-		#spec_id = null
+		#specId = null
 
-	def write_url
+	def writeUrl
 		const query = playground.query
 		const url = globalThis.location.pathname + (query ? "?{query}" : '') + globalThis.location.hash
 		globalThis.history.replaceState(globalThis.history.state, '', url)
 
-	get stage_background
+	get stageBackground
 		background == 'auto' ? playground.stage : background
 
-	get style_text
+	get styleText
 		Object.entries(playground.modMap).map(do([k, v]) "{k}: {v};").join(' ')
 
 	get issues
@@ -68,7 +68,7 @@ export tag DocPage
 			...playground.warnings.map(do(i) { ...i, severity: 'warning' })
 		]
 
-	def apply_code code
+	def applyCode code
 		playground.applyCode(code)
 		imba.commit!
 
@@ -78,18 +78,18 @@ export tag DocPage
 			copied = what
 		catch
 			copied = 'failed'
-		globalThis.clearTimeout(#copy_timer)
-		#copy_timer = globalThis.setTimeout((do
+		globalThis.clearTimeout(#copyTimer)
+		#copyTimer = globalThis.setTimeout((do
 			copied = null
 			imba.commit!
 		), 1500)
 		imba.commit!
 
-	def select_tab id
+	def selectTab id
 		tab = id
 		playground.clearIssues! if id != 'code'
 
-	def tab_keydown e
+	def tabKeydown e
 		const ids = TABS.map(do $1.id)
 		const i = ids.indexOf(tab)
 		let next = null
@@ -97,12 +97,12 @@ export tag DocPage
 		next = ids[(i - 1 + ids.length) % ids.length] if e.key == 'ArrowLeft'
 		if next
 			e.preventDefault!
-			select_tab(next)
+			selectTab(next)
 			imba.commit!
 			self.querySelector("#tab-{next}")..focus!
 
 	def render
-		setup_playground!
+		setupPlayground!
 		const Preview = previews[spec.id]
 		<self.isn-DocPage>
 			<VisionFilters>
@@ -135,15 +135,15 @@ export tag DocPage
 					<Button size='S' variant='secondary' treatment='outline' icon='Link' @click=copy(globalThis.location.href, 'link')>
 						copied == 'link' ? 'Link copied' : 'Copy link'
 					<Button size='S' variant='secondary' treatment='outline' @click=playground.reset!> 'Reset'
-				<div$stage.isn-Stage-canvas.isn-Stage-canvas--{stage_background}
+				<div$stage.isn-Stage-canvas.isn-Stage-canvas--{stageBackground}
 					style=(vision == 'none' ? '' : "filter: url(#isn-vision-{vision})")
 				>
 					if Preview
-						<{Preview} values=playground.valueMap style_text=style_text>
+						<{Preview} values=playground.valueMap styleText=styleText>
 					else
 						<p.isn-Help> "No preview for {spec.id}."
 
-			<div.isn-Tabs role='tablist' aria-label='Documentation sections' @keydown=tab_keydown>
+			<div.isn-Tabs role='tablist' aria-label='Documentation sections' @keydown=tabKeydown>
 				for t in TABS
 					<button.isn-Tab
 						id="tab-{t.id}"
@@ -153,7 +153,7 @@ export tag DocPage
 						aria-controls="panel-{t.id}"
 						tabIndex=(tab == t.id ? 0 : -1)
 						.is-selected=(tab == t.id)
-						@click=select_tab(t.id)
+						@click=selectTab(t.id)
 					> t.label
 
 			<section.isn-Panel id="panel-{tab}" role='tabpanel' aria-labelledby="tab-{tab}">
@@ -171,7 +171,7 @@ export tag DocPage
 									"Edit the code: the preview and options follow"
 							<Button size='S' variant='secondary' treatment='outline' icon='Copy' @click=copy(playground.code, 'code')>
 								copied == 'code' ? 'Copied' : 'Copy code'
-						<CodeEditor.isn-CodePanel-editor value=playground.code issues=issues @change=apply_code(e.detail)>
+						<CodeEditor.isn-CodePanel-editor value=playground.code issues=issues @change=applyCode(e.detail)>
 						if playground.errors.length
 							<ul.isn-Issues>
 								for issue in playground.errors
@@ -179,4 +179,4 @@ export tag DocPage
 				elif tab == 'api'
 					<ApiTable spec=spec>
 				elif tab == 'mods'
-					<ModsPanel playground=playground preview_root=$stage>
+					<ModsPanel playground=playground previewRoot=$stage>

@@ -1,9 +1,10 @@
 import { describe, expect, test } from "bun:test";
+import { compile } from "imba/compiler";
 import { buttonDocs } from "../src/components/button/button.docs";
 import { generateCode } from "../src/docs/codegen";
 import { parseCode, parseStyle } from "../src/docs/parse";
 import { createPlayground } from "../src/docs/playground";
-import { docForPath } from "../src/docs/registry";
+import { docForPath, docs } from "../src/docs/registry";
 import { coerce, defaults } from "../src/docs/spec";
 
 const spec = buttonDocs;
@@ -25,31 +26,37 @@ describe("coerce", () => {
 });
 
 describe("generateCode", () => {
-	test("defaults give a bare tag with the label as content", () => {
+	test("the store's defaults give a bare store and the tag", () => {
 		expect(generateCode(spec, defaults(spec))).toBe(
-			"import { Button } from 'imba-spectrum-next/button'\n\n<Button> \"Button\"\n",
+			"import { Button, createButtonStore } from 'imba-spectrum-next/button'\n\nconst button = createButtonStore!\n\n<Button store=button>\n",
 		);
 	});
 
-	test("only changed attributes are written; true booleans as flags", () => {
-		const code = generateCode(spec, { ...defaults(spec), variant: "negative", pending: true, label: "Delete" });
-		expect(code).toContain("<Button variant='negative' pending> \"Delete\"");
+	test("the playground starts from the examples, which are written into the store", () => {
+		expect(createPlayground(spec).code).toContain("const button = createButtonStore({ label: 'Button' })");
 	});
 
-	test("more than three attributes go one per line, mods as a style block", () => {
+	test("only changed values are written, inline up to three", () => {
+		const code = generateCode(spec, { ...defaults(spec), variant: "negative", pending: true, label: "Delete" });
+		expect(code).toContain("createButtonStore({ label: 'Delete', variant: 'negative', pending: yes })");
+	});
+
+	test("more than three values go one per line, mods as a style block on the tag", () => {
 		const code = generateCode(
 			spec,
 			{ ...defaults(spec), variant: "primary", treatment: "outline", size: "L", icon: "Edit" },
 			{ "--mod-button-border-radius": "4px" },
 		);
-		expect(code).toContain("<Button\n\ticon='Edit'\n\tvariant='primary'");
-		expect(code).toContain('\t[--mod-button-border-radius:4px]\n> "Button"');
+		expect(code).toContain(
+			"createButtonStore({\n\ticon: 'Edit'\n\tvariant: 'primary'\n\ttreatment: 'outline'\n\tsize: 'L'\n})",
+		);
+		expect(code).toContain("<Button store=button [--mod-button-border-radius:4px]>");
 	});
 
 	test("quotes in values are escaped", () => {
 		const code = generateCode(spec, { ...defaults(spec), href: "it's", label: 'say "hi"' });
-		expect(code).toContain("href='it\\'s'");
-		expect(code).toContain('"say \\"hi\\""');
+		expect(code).toContain("href: 'it\\'s'");
+		expect(code).toContain("label: 'say \"hi\"'");
 	});
 });
 
@@ -61,7 +68,7 @@ describe("parseCode", () => {
 			treatment: "outline",
 			size: "XL",
 			icon: "Add",
-			hide_label: true,
+			hideLabel: true,
 			label: 'It\'s "new"',
 		};
 		const mods = { "--mod-button-height": "48px", "--mod-button-font-family": "Georgia, serif" };
@@ -85,10 +92,13 @@ describe("parseCode", () => {
 	});
 
 	test("reports invalid values with their line, and unknown attributes as warnings", () => {
-		const result = parseCode(spec, `import x\n\n<Button\n\tsize='XXL'\n\tcolour='red'\n> "x"`);
+		const result = parseCode(
+			spec,
+			`import x\n\nconst button = createButtonStore({\n\tsize: 'XXL'\n\tcolour: 'red'\n})\n<Button store=button>`,
+		);
 		expect(result.ok).toBe(false);
 		expect(result.errors).toEqual([{ line: 4, message: "size: expected one of 'S', 'M', 'L', 'XL'" }]);
-		expect(result.warnings[0]).toEqual({ line: 5, message: 'Unknown attribute "colour" is ignored' });
+		expect(result.warnings[0]).toEqual({ line: 5, message: 'Unknown value "colour" is ignored' });
 	});
 
 	test("expressions are refused, not evaluated", () => {
@@ -147,15 +157,15 @@ describe("playground store", () => {
 	test("code follows the values", () => {
 		const pg = createPlayground(spec);
 		pg.set("label", "Save");
-		expect(pg.code).toContain('<Button> "Save"');
+		expect(pg.code).toContain("createButtonStore({ label: 'Save' })");
 		pg.reset();
-		expect(pg.code).toContain('<Button> "Button"');
+		expect(pg.code).toContain("createButtonStore({ label: 'Button' })");
 	});
 
 	test("stage turns dark for static white", () => {
 		const pg = createPlayground(spec);
 		expect(pg.stage).toBe("default");
-		pg.set("static_color", "white");
+		pg.set("staticColor", "white");
 		expect(pg.stage).toBe("dark");
 	});
 });
@@ -174,10 +184,45 @@ describe("registry", () => {
 });
 
 describe("code generation edge cases", () => {
-	test("text with braces stays text (Imba interpolates {…} in double quotes)", () => {
+	test("generated code compiles with Imba, and text stays text", () => {
 		const label = 'it\'s {x} \\ "q"';
-		const code = generateCode(buttonDocs, { ...defaults(buttonDocs), label });
-		expect(code).toContain("\\{x\\}");
-		expect(parseCode(buttonDocs, code).values.label).toBe(label);
+		for (const doc of docs) {
+			const code = generateCode(doc, { ...defaults(doc), [Object.keys(doc.props)[0]!]: label } as never);
+			const compiled = compile(code, { sourcePath: `${doc.id}.imba`, platform: "browser" });
+			expect(compiled.errors ?? []).toEqual([]);
+			expect(compiled.js).not.toContain(`\${x}`); // single quotes: no interpolation
+		}
+		expect(parseCode(buttonDocs, generateCode(buttonDocs, { ...defaults(buttonDocs), label })).values.label).toBe(
+			label,
+		);
 	});
+});
+
+describe("generated code parses back to the same values", () => {
+	// every value of every enum and boolean, and awkward strings, for every documented component
+	const STRINGS = ["", "x", "Save it", "a'b", 'q"t', "{y}", "back\\slash", "Edit"];
+	for (const spec of docs) {
+		test(spec.id, () => {
+			const keys = Object.keys(spec.props);
+			for (let round = 0; round < 24; round++) {
+				const values: Record<string, string | number | boolean> = {};
+				keys.forEach((key, i) => {
+					const prop = spec.props[key]!;
+					const n = round + i;
+					values[key] =
+						prop.type === "boolean"
+							? n % 2 === 0
+							: prop.type === "enum"
+								? prop.options![n % prop.options!.length]!.value
+								: prop.type === "number"
+									? (n * 7) % 101
+									: STRINGS[n % STRINGS.length]!;
+				});
+				const parsed = parseCode(spec, generateCode(spec, values));
+				expect(parsed.ok).toBe(true);
+				for (const key of keys)
+					expect(`${key}=${JSON.stringify(parsed.values[key])}`).toBe(`${key}=${JSON.stringify(values[key])}`);
+			}
+		});
+	}
 });

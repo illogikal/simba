@@ -15,20 +15,20 @@ tag ButtonContent
 	prop store
 
 	<self.isn-Button-content>
-		if store.show_icon_before
+		if store.showIconBefore
 			<Icon name=store.icon size=store.size>
-		unless store.hide_label
+		unless store.hideLabel
 			<span.spectrum-Button-label> <slot>
-		if store.show_icon_after
+		if store.showIconAfter
 			<Icon name=store.icon size=store.size>
 		if store.pending
-			<ProgressCircle size='S' indeterminate static_white=(store.static_color == 'white') label='Pending'>
+			<ProgressCircle size='S' indeterminate staticWhite=(store.staticColor == 'white') label='pending'>
 
 # Spectrum Button. All of its data lives in a ButtonStore (button.store.imba).
 #
 #   <Button> "Save"
 #   <Button variant='negative' treatment='outline' size='L' icon='Delete'> "Delete"
-#   <Button icon='Edit' hide_label label='Edit'>
+#   <Button icon='Edit' hideLabel label='Edit'>
 #   <Button href='/docs' variant='secondary'> "Read the docs"
 #
 #   const save = createButtonStore(label: 'Save')
@@ -47,38 +47,38 @@ export tag Button
 			e.stopImmediatePropagation!
 
 	<self.isn-Button @click.capture=guard>
-		if store.is_route
+		if store.isRoute
 			# a link into this app: the router navigates without reloading the page
 			<a.spectrum-Button
 				.spectrum-Button--{store.variant}
 				.spectrum-Button--{store.treatment}
 				.spectrum-Button--size{store.size}
-				.{store.static_class}=store.static_class
-				.spectrum-Button--iconOnly=store.hide_label
-				.spectrum-Button--noWrap=store.no_wrap
+				.{store.staticClass}=store.staticClass
+				.spectrum-Button--iconOnly=store.hideLabel
+				.spectrum-Button--noWrap=store.noWrap
 				.is-pending=store.pending
-				route-to=store.route_path
+				route-to=store.routePath
 				ariaDisabled=(store.inert ? 'true' : null)
 				ariaBusy=(store.pending ? 'true' : null)
-				ariaLabel=store.accessible_label
+				ariaLabel=store.accessibleLabel
 			>
 				<ButtonContent store=store> <slot> store.label
-		elif store.is_link
+		elif store.isLink
 			# any other link; `.external` stops the router from catching mailto:, tel: and similar
 			<a.spectrum-Button.external
 				.spectrum-Button--{store.variant}
 				.spectrum-Button--{store.treatment}
 				.spectrum-Button--size{store.size}
-				.{store.static_class}=store.static_class
-				.spectrum-Button--iconOnly=store.hide_label
-				.spectrum-Button--noWrap=store.no_wrap
+				.{store.staticClass}=store.staticClass
+				.spectrum-Button--iconOnly=store.hideLabel
+				.spectrum-Button--noWrap=store.noWrap
 				.is-pending=store.pending
 				href=store.href
-				target=(store.link_target or '')
-				rel=(store.link_rel or '')
+				target=(store.linkTarget or '')
+				rel=(store.linkRel or '')
 				ariaDisabled=(store.inert ? 'true' : null)
 				ariaBusy=(store.pending ? 'true' : null)
-				ariaLabel=store.accessible_label
+				ariaLabel=store.accessibleLabel
 			>
 				<ButtonContent store=store> <slot> store.label
 		elif store.href
@@ -87,12 +87,12 @@ export tag Button
 				.spectrum-Button--{store.variant}
 				.spectrum-Button--{store.treatment}
 				.spectrum-Button--size{store.size}
-				.{store.static_class}=store.static_class
-				.spectrum-Button--iconOnly=store.hide_label
-				.spectrum-Button--noWrap=store.no_wrap
+				.{store.staticClass}=store.staticClass
+				.spectrum-Button--iconOnly=store.hideLabel
+				.spectrum-Button--noWrap=store.noWrap
 				role='link'
 				ariaDisabled='true'
-				ariaLabel=store.accessible_label
+				ariaLabel=store.accessibleLabel
 			>
 				<ButtonContent store=store> <slot> store.label
 		else
@@ -100,15 +100,15 @@ export tag Button
 				.spectrum-Button--{store.variant}
 				.spectrum-Button--{store.treatment}
 				.spectrum-Button--size{store.size}
-				.{store.static_class}=store.static_class
-				.spectrum-Button--iconOnly=store.hide_label
-				.spectrum-Button--noWrap=store.no_wrap
+				.{store.staticClass}=store.staticClass
+				.spectrum-Button--iconOnly=store.hideLabel
+				.spectrum-Button--noWrap=store.noWrap
 				.is-pending=store.pending
 				type=store.type
 				disabled=store.disabled
 				ariaDisabled=(store.pending ? 'true' : null)
 				ariaBusy=(store.pending ? 'true' : null)
-				ariaLabel=store.accessible_label
+				ariaLabel=store.accessibleLabel
 			>
 				<ButtonContent store=store> <slot> store.label
 

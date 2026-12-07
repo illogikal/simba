@@ -5,3 +5,4 @@ apps/*/public/assets/
 
 # Description of the next pull request (read by scripts/pr.zsh)
 pr-body.md
+dist/

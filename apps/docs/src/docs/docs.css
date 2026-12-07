@@ -475,7 +475,7 @@
 	border-color: var(--spectrum-gray-500);
 }
 
-.isn-Card h3 {
+.isn-Card :is(h2, h3) {
 	margin: 0 0 6px;
 }
 

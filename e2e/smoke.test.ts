@@ -7,10 +7,11 @@
  * reloading the page while external links keep their href.
  */
 import { afterAll, beforeAll, describe, expect, test } from "bun:test";
-import { existsSync } from "node:fs";
+import { existsSync, readFileSync } from "node:fs";
 import { resolve } from "node:path";
 import { type Browser, chromium, type Page } from "playwright";
 import { docs } from "../apps/docs/src/docs/registry";
+import type { DocSpec } from "../apps/docs/src/docs/spec";
 
 const PORT = 4499;
 const base = `http://localhost:${PORT}`;
@@ -211,8 +212,8 @@ describe("docs site", () => {
 const BUTTON_CONFIGS = [
 	"",
 	"icon=Edit",
-	"icon=Edit&icon_after=true",
-	"icon=Edit&hide_label=true&label=Edit",
+	"icon=Edit&iconAfter=true",
+	"icon=Edit&hideLabel=true&label=Edit",
 	"pending=true",
 	"pending=true&icon=Edit&size=XL",
 	"size=S&treatment=outline&variant=secondary",
@@ -254,4 +255,105 @@ describe("Button layout", () => {
 		await page.close();
 		expect(layout).toMatchSnapshot();
 	});
+});
+
+const AXE = readFileSync(require.resolve("axe-core/axe.min.js"), "utf8");
+
+/** axe-core's accessibility violations on the page (or inside `selector`), as "rule: element". */
+async function axeViolations(page: Page, selector?: string): Promise<string[]> {
+	if (!(await page.evaluate(() => "axe" in window))) await page.addScriptTag({ content: AXE });
+	return page.evaluate(async (within) => {
+		const result = await (window as any).axe.run(within ?? document);
+		return result.violations.map((v: any) => `${v.id}: ${v.nodes[0].target.join(" ")} (${v.nodes.length}x)`);
+	}, selector);
+}
+
+/** The URL query that shows a preset on its component page. */
+function presetQuery(values: Record<string, unknown>): string {
+	return new URLSearchParams(Object.entries(values).map(([k, v]) => [k, String(v)])).toString();
+}
+
+describe("accessibility (axe-core)", () => {
+	for (const scheme of ["light", "dark"] as const) {
+		test(`every page, every tab of every component page, ${scheme}`, async () => {
+			const page = await browser.newPage({ colorScheme: scheme });
+			const found: string[] = [];
+			for (const path of ["/", ...pages]) {
+				await page.goto(base + path);
+				await page.waitForLoadState("networkidle");
+				for (const v of await axeViolations(page)) found.push(`${path} ${v}`);
+				for (const tab of await page.getByRole("tab").all()) {
+					if ((await tab.getAttribute("aria-selected")) === "true") continue;
+					await tab.click();
+					await page.waitForTimeout(400);
+					for (const v of await axeViolations(page)) found.push(`${path} [${await tab.innerText()}] ${v}`);
+				}
+			}
+			expect(found).toEqual([]);
+			await page.close();
+		}, 60000);
+	}
+
+	test("every preset of every component", async () => {
+		const page = await browser.newPage();
+		const found: string[] = [];
+		for (const spec of docs) {
+			for (const preset of spec.presets ?? []) {
+				await page.goto(`${base}/components/${spec.id}?${presetQuery(preset.values)}`);
+				await page.waitForLoadState("networkidle");
+				for (const v of await axeViolations(page, ".isn-Stage-canvas")) found.push(`${spec.id} "${preset.name}" ${v}`);
+			}
+		}
+		expect(found).toEqual([]);
+		await page.close();
+	}, 60000);
+
+	test("a pending button keeps its name", async () => {
+		const page = await browser.newPage();
+		for (const [query, name] of [
+			["label=Save&pending=true", "Save pending"],
+			["label=Save&icon=Edit&hideLabel=true&pending=true", "Save pending"],
+		]) {
+			await page.goto(`${base}/components/button?${query}`);
+			await page.locator(".isn-Stage-canvas").getByRole("button", { name, exact: true }).waitFor({ timeout: 3000 });
+		}
+		await page.close();
+	});
+});
+
+/**
+ * Every component's geometry in each of its presets: the component's size (its width only
+ * when it holds no text) and, for each Spectrum part inside it, its offset from the top and
+ * its size (left out for parts with text). Catches Spectrum or Imba upgrades that move things.
+ * Update with `bun run e2e --update-snapshots` after checking the change is intended.
+ */
+describe("component layout", () => {
+	for (const spec of docs as DocSpec[]) {
+		test(`${spec.id} presets match the snapshot`, async () => {
+			const page = await browser.newPage();
+			const layout: Record<string, unknown> = {};
+			for (const preset of spec.presets ?? []) {
+				await page.goto(`${base}/components/${spec.id}?${presetQuery(preset.values)}`);
+				await page.waitForLoadState("networkidle");
+				layout[preset.name] = await page.evaluate((tag) => {
+					const root = document.querySelector(`.isn-Stage-canvas .spectrum-${tag}`)!;
+					const r = root.getBoundingClientRect();
+					const box = (el: Element) => {
+						const b = el.getBoundingClientRect();
+						const text = (el.textContent ?? "").trim() !== "";
+						return text
+							? { top: Math.round(b.top - r.top), height: Math.round(b.height) }
+							: { top: Math.round(b.top - r.top), width: Math.round(b.width), height: Math.round(b.height) };
+					};
+					const parts = [...root.querySelectorAll("[class*='spectrum-']")].map((el) => ({
+						part: [...el.classList].find((c) => c.startsWith("spectrum-") && !c.includes("--")),
+						...box(el),
+					}));
+					return { ...box(root), parts };
+				}, spec.tag);
+			}
+			await page.close();
+			expect(layout).toMatchSnapshot();
+		});
+	}
 });

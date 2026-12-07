@@ -14,14 +14,14 @@ export tag VariablesPage
 
 	def mount
 		store.loadQuery(globalThis.location.search)
-		read_variables!
+		readVariables!
 		#off.push onSnapshot(store) do
-			write_url!
+			writeUrl!
 			imba.commit!
 		#off.push theme.subscribe do
 			# values differ per theme: resolve again after the classes changed
 			globalThis.requestAnimationFrame do
-				read_variables!
+				readVariables!
 				imba.commit!
 
 	def unmount
@@ -29,24 +29,24 @@ export tag VariablesPage
 			off!
 		#off = []
 
-	def write_url
+	def writeUrl
 		const query = store.query
 		globalThis.history.replaceState(globalThis.history.state, '', globalThis.location.pathname + (query ? "?{query}" : ''))
 
 	# Resolves each variable on a hidden probe that has its group's theme class, so the
 	# dark tokens show dark values even while the page is light.
-	def read_variables
+	def readVariables
 		const vars = collectVariables(globalThis.document.styleSheets)
 		const probes = {}
-		const color = theme.resolved_color
+		const color = theme.resolvedColor
 		const scale = theme.scale
-		const classes_for = do(group)
+		const classesFor = do(group)
 			const c = group == 'light' or group == 'dark' ? group : color
 			const s = group == 'medium' or group == 'large' ? group : scale
 			"spectrum spectrum--{c} spectrum--{s}"
 		for g in GROUPS
 			const probe = globalThis.document.createElement('div')
-			probe.className = classes_for(g.value)
+			probe.className = classesFor(g.value)
 			probe.hidden = yes
 			$probes.appendChild(probe)
 			probes[g.value] = globalThis.getComputedStyle(probe)
@@ -95,20 +95,20 @@ export tag VariablesPage
 				for k in KINDS
 					<button.isn-Chip
 						type='button'
-						aria-pressed=(store.kind_selected(k.value) ? 'true' : 'false')
-						.is-selected=store.kind_selected(k.value)
+						aria-pressed=(store.kindSelected(k.value) ? 'true' : 'false')
+						.is-selected=store.kindSelected(k.value)
 						@click=store.toggleKind(k.value)
 					> k.label
 			<label.isn-Check>
-				<input type='checkbox' checked=store.only_references @change=store.set('only_references', e.target.checked)>
+				<input type='checkbox' checked=store.onlyReferences @change=store.set('onlyReferences', e.target.checked)>
 				<span> "Only references"
 			<label.isn-Check>
-				<input type='checkbox' checked=store.show_chain @change=store.set('show_chain', e.target.checked)>
+				<input type='checkbox' checked=store.showChain @change=store.set('showChain', e.target.checked)>
 				<span> "Show var() chain"
 
 		<p.isn-Help aria-live='polite'>
 			"{store.filtered.length} of {store.total} variables"
-			if store.search or store.kinds.length or store.group != 'all' or store.only_references
+			if store.search or store.kinds.length or store.group != 'all' or store.onlyReferences
 				" · "
 				<a href='#' @click.prevent=store.clearFilters!> "Clear filters"
 
@@ -134,11 +134,11 @@ export tag VariablesPage
 							<div.isn-Var-value>
 								<code> v.resolved
 								if referenceOf(v.raw)
-									if store.show_chain
+									if store.showChain
 										<span.isn-Var-chain> store.chain(v.name).slice(1).join(' → ')
 									else
 										<span.isn-Var-chain> v.raw
-		if store.has_more
+		if store.hasMore
 			<Button variant='secondary' treatment='outline' @click=store.showMore!>
 				"Show more ({store.filtered.length - store.limit} left)"
 		if store.total and !store.filtered.length

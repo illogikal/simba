@@ -1,37 +1,46 @@
 /**
- * Generates the Imba snippet shown in the Code tab from a spec and the current values.
+ * Generates the Imba snippet shown in the Code tab from a spec and the current values. The
+ * component's data goes into its store, as the library intends, and the tag gets the store:
  *
- *   import { Button } from 'imba-spectrum-next/button'
+ *   import { Button, createButtonStore } from 'imba-spectrum-next/button'
  *
- *   <Button variant='negative' size='L' [--mod-button-border-radius:4px]> "Delete"
+ *   const button = createButtonStore({ variant: 'negative', size: 'L', label: 'Delete' })
  *
- * Attributes equal to their default are left out. More than three attributes
- * are written one per line.
+ *   <Button store=button [--mod-button-border-radius:4px]>
+ *
+ * Values equal to their default are left out. More than three are written one per line.
  */
-import { contentProp, type DocSpec, type PropValue } from "./spec";
+import type { DocSpec, PropValue } from "./spec";
 
-const MAX_INLINE_ATTRIBUTES = 3;
+const MAX_INLINE_ENTRIES = 3;
 
 export function quote(text: string): string {
 	return `'${text.replace(/\\/g, "\\\\").replace(/'/g, "\\'")}'`;
 }
 
 export function formatValue(value: PropValue): string {
+	if (value === null) return "null";
 	if (typeof value === "boolean") return value ? "yes" : "no";
 	if (typeof value === "number") return String(value);
 	return quote(value);
 }
 
-export function attributes(spec: DocSpec, values: Record<string, PropValue>): string[] {
+/** `key: value` for every value that differs from its default (content props included). */
+export function storeEntries(spec: DocSpec, values: Record<string, PropValue>): string[] {
 	const out: string[] = [];
 	for (const [key, prop] of Object.entries(spec.props)) {
-		if (prop.content) continue;
 		const value = values[key] ?? prop.default;
+		// an empty string that differs from a non-empty default is written too (`name: ''`),
+		// or reading the code back would bring the default back
 		if (value === prop.default) continue;
-		if (typeof value === "string" && value === "" && prop.type !== "enum") continue;
-		out.push(prop.type === "boolean" && value === true ? key : `${key}=${formatValue(value)}`);
+		out.push(`${key}: ${formatValue(value)}`);
 	}
 	return out;
+}
+
+/** The variable that holds the component's store: Button → button, ProgressCircle → progressCircle. */
+export function storeVariable(spec: DocSpec): string {
+	return spec.tag[0]!.toLowerCase() + spec.tag.slice(1);
 }
 
 export function styleBlock(mods: Record<string, string>): string | null {
@@ -45,19 +54,15 @@ export function generateCode(
 	values: Record<string, PropValue>,
 	mods: Record<string, string> = {},
 ): string {
-	const attrs = attributes(spec, values);
+	const factory = `create${spec.tag}Store`;
+	const variable = storeVariable(spec);
+	const entries = storeEntries(spec, values);
+	const create = !entries.length
+		? `${factory}!`
+		: entries.length > MAX_INLINE_ENTRIES
+			? `${factory}({\n${entries.map((e) => `\t${e}`).join("\n")}\n})`
+			: `${factory}({ ${entries.join(", ")} })`;
 	const style = styleBlock(mods);
-	if (style) attrs.push(style);
-
-	const content = contentProp(spec);
-	const text = content ? String(values[content] ?? spec.props[content]!.default ?? "") : "";
-	// a double-quoted Imba string interpolates {…}: escape the braces
-	const body = text ? ` ${JSON.stringify(text).replace(/[{}]/g, "\\$&")}` : "";
-
-	const open =
-		attrs.length > MAX_INLINE_ATTRIBUTES
-			? `<${spec.tag}\n${attrs.map((a) => `\t${a}`).join("\n")}\n>`
-			: `<${[spec.tag, ...attrs].join(" ")}>`;
-
-	return `import { ${spec.tag} } from '${spec.importFrom}'\n\n${open}${body}\n`;
+	const tag = `<${spec.tag} store=${variable}${style ? ` ${style}` : ""}>`;
+	return `import { ${spec.tag}, ${factory} } from '${spec.importFrom}'\n\nconst ${variable} = ${create}\n\n${tag}\n`;
 }

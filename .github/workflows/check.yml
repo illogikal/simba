@@ -31,6 +31,8 @@ jobs:
       - if: steps.browsers.outputs.cache-hit == 'true'
         run: bunx playwright install-deps chromium
       - run: bun run e2e
+      # the packed library in a fresh app outside the repo
+      - run: bun run test:package
 
   scaffold:
     runs-on: ubuntu-latest

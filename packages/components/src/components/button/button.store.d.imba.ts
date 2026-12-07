@@ -16,30 +16,30 @@ export interface ButtonProps {
 	variant: "accent" | "primary" | "secondary" | "negative";
 	treatment: "fill" | "outline";
 	size: "S" | "M" | "L" | "XL";
-	static_color: "none" | "white" | "black";
+	staticColor: "none" | "white" | "black";
 	label: string;
 	icon: string;
-	icon_after: boolean;
-	hide_label: boolean;
+	iconAfter: boolean;
+	hideLabel: boolean;
 	disabled: boolean;
 	pending: boolean;
-	no_wrap: boolean;
+	noWrap: boolean;
 	href: string;
 	target: string;
 	type: "button" | "submit" | "reset";
 }
 
 export interface ButtonInstance extends ButtonProps, StoreActions<ButtonProps>, IStateTreeNode {
-	readonly static_class: string | null;
+	readonly staticClass: string | null;
 	readonly inert: boolean;
-	readonly is_link: boolean;
-	readonly route_path: string | null;
-	readonly is_route: boolean;
-	readonly link_target: string | null;
-	readonly link_rel: string | null;
-	readonly accessible_label: string | null;
-	readonly show_icon_before: boolean;
-	readonly show_icon_after: boolean;
+	readonly isLink: boolean;
+	readonly routePath: string | null;
+	readonly isRoute: boolean;
+	readonly linkTarget: string | null;
+	readonly linkRel: string | null;
+	readonly accessibleLabel: string | null;
+	readonly showIconBefore: boolean;
+	readonly showIconAfter: boolean;
 	setPending: (value: boolean) => void;
 	setDisabled: (value: boolean) => void;
 }
@@ -48,4 +48,4 @@ export declare const ButtonStore: StoreModel<ButtonProps, ButtonInstance>;
 
 export declare function createButtonStore(values?: { [K in keyof ButtonProps]?: unknown } & Record<string, unknown>): ButtonInstance;
 
-export declare const internal_path: (href: unknown, base?: string) => string | null;
+export declare const internalPath: (href: unknown, base?: string) => string | null;

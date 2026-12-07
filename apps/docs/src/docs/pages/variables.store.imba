@@ -12,13 +12,13 @@ export const VariablesStore = types.model('VariablesStore', {
 	search: types.optional(types.string, '')
 	kinds: types.array(types.enumeration('VarKind', KIND_VALUES))
 	group: types.optional(types.enumeration('VarGroup', GROUP_VALUES), 'all')
-	only_references: types.optional(types.boolean, no)
-	show_chain: types.optional(types.boolean, no)
+	onlyReferences: types.optional(types.boolean, no)
+	showChain: types.optional(types.boolean, no)
 	limit: types.optional(types.number, PAGE_SIZE)
 }).volatile(do
 	{
 		vars: []
-		raw_by_name: new Map
+		rawByName: new Map
 	}
 ).views(do(store)
 	{
@@ -30,13 +30,13 @@ export const VariablesStore = types.model('VariablesStore', {
 				search: store.search
 				kinds: store.kinds.slice!
 				group: store.group
-				only_references: store.only_references
+				onlyReferences: store.onlyReferences
 			})
 
 		get visible
 			store.filtered.slice(0, store.limit)
 
-		get has_more
+		get hasMore
 			store.filtered.length > store.limit
 
 		# visible variables grouped as [[group, label, vars]] in GROUPS order
@@ -47,9 +47,9 @@ export const VariablesStore = types.model('VariablesStore', {
 				out.push([g.value, g.label, items]) if items.length
 			out
 
-		kind_selected: do(kind) store.kinds.includes(kind)
+		kindSelected: do(kind) store.kinds.includes(kind)
 
-		chain: do(name) referenceChain(name, store.raw_by_name)
+		chain: do(name) referenceChain(name, store.rawByName)
 
 		# non-default filters as a query string, for shareable links
 		get query
@@ -57,8 +57,8 @@ export const VariablesStore = types.model('VariablesStore', {
 			params.set('search', store.search) if store.search
 			params.set('kinds', store.kinds.join(',')) if store.kinds.length
 			params.set('group', store.group) if store.group != 'all'
-			params.set('only_references', 'true') if store.only_references
-			params.set('show_chain', 'true') if store.show_chain
+			params.set('onlyReferences', 'true') if store.onlyReferences
+			params.set('showChain', 'true') if store.showChain
 			params.toString!
 	}
 ).actions(do(store)
@@ -66,7 +66,7 @@ export const VariablesStore = types.model('VariablesStore', {
 		...storeActions(store)
 		load: do(vars)
 			store.vars = vars
-			store.raw_by_name = new Map(vars.map(do [$1.name, $1.raw]))
+			store.rawByName = new Map(vars.map(do [$1.name, $1.raw]))
 		toggleKind: do(kind)
 			return unless KIND_VALUES.includes(kind)
 			if store.kinds.includes(kind)
@@ -82,14 +82,14 @@ export const VariablesStore = types.model('VariablesStore', {
 			store.search = ''
 			store.kinds.clear!
 			store.group = 'all'
-			store.only_references = no
+			store.onlyReferences = no
 			store.limit = PAGE_SIZE
 		loadQuery: do(search)
 			const params = new URLSearchParams(search)
 			store.search = params.get('search') or ''
 			store.kinds.replace((params.get('kinds') or '').split(',').filter(do KIND_VALUES.includes($1)))
 			store.set('group', params.get('group') or 'all')
-			store.only_references = params.get('only_references') == 'true'
-			store.show_chain = params.get('show_chain') == 'true'
+			store.onlyReferences = params.get('onlyReferences') == 'true'
+			store.showChain = params.get('showChain') == 'true'
 	}
 )
