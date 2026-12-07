@@ -1,5 +1,5 @@
 import { types } from 'mobx-state-tree'
-import { storeActions } from '../../lib/store-tag'
+import { storeActions, storeFactory } from '../../lib/store-tag'
 
 export const PROGRESS_CIRCLE_SIZES = ['S', 'M', 'L']
 const SIZE_CLASSES = { S: 'small', M: 'medium', L: 'large' }
@@ -38,7 +38,5 @@ export const ProgressCircleStore = types.model('ProgressCircleStore', {
 	}
 )
 
-export def createProgressCircleStore values = {}
-	const store = ProgressCircleStore.create!
-	store.update(values)
-	store
+# A ProgressCircleStore from loose values (invalid ones are dropped instead of throwing).
+export const createProgressCircleStore = storeFactory(ProgressCircleStore)

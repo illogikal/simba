@@ -4,12 +4,16 @@
  * (`spectrum spectrum--light spectrum--medium`) that the @spectrum-css/tokens variables
  * hang off, plus the `dir` attribute.
  *
+ * - Same conventions as the component stores: snake_case fields and views, and the shared
+ *   `set(key, value)` / `update(values)` / `reset()` actions (invalid values are ignored,
+ *   `null` restores the default).
  * - The snapshot (color, scale, dir, express) is saved in localStorage on every change.
- * - "system" follows prefers-color-scheme live (`prefersDark` is volatile state).
+ * - "system" follows prefers-color-scheme live (`prefers_dark` is volatile state).
  * - `apply(root)` writes the classes now and keeps them in sync until its disposer runs.
  */
 import { reaction } from "mobx";
 import { addDisposer, getSnapshot, type Instance, onSnapshot, type SnapshotIn, types } from "mobx-state-tree";
+import { storeActions } from "../lib/store-tag";
 
 export const THEME_OPTIONS = {
 	color: [
@@ -46,7 +50,7 @@ export const ThemeModel = types
 	})
 	.volatile(() => ({
 		/** prefers-color-scheme: dark, kept up to date in the browser */
-		prefersDark: false,
+		prefers_dark: false,
 	}))
 	.views((self) => ({
 		/** The saved settings (what `set` changes and localStorage holds). */
@@ -54,13 +58,13 @@ export const ThemeModel = types
 			return getSnapshot(self);
 		},
 		/** "light" or "dark", after resolving "system" */
-		get resolvedColor(): "light" | "dark" {
-			return self.color === "system" ? (self.prefersDark ? "dark" : "light") : self.color;
+		get resolved_color(): "light" | "dark" {
+			return self.color === "system" ? (self.prefers_dark ? "dark" : "light") : self.color;
 		},
 	}))
 	.views((self) => ({
 		get classes(): string[] {
-			const classes = ["spectrum", `spectrum--${self.resolvedColor}`, `spectrum--${self.scale}`];
+			const classes = ["spectrum", `spectrum--${self.resolved_color}`, `spectrum--${self.scale}`];
 			if (self.express) classes.push("spectrum--express");
 			return classes;
 		},
@@ -78,25 +82,10 @@ export const ThemeModel = types
 		},
 	}))
 	.actions((self) => ({
-		/** Changes one setting. Values outside the options are ignored. */
-		set<K extends keyof ThemeSnapshot>(key: K, value: ThemeSnapshot[K]) {
-			switch (key) {
-				case "color":
-					if (values(THEME_OPTIONS.color).includes(value as ColorScheme)) self.color = value as ColorScheme;
-					break;
-				case "scale":
-					if (values(THEME_OPTIONS.scale).includes(value as Scale)) self.scale = value as Scale;
-					break;
-				case "dir":
-					if (values(THEME_OPTIONS.dir).includes(value as Direction)) self.dir = value as Direction;
-					break;
-				case "express":
-					self.express = value === true;
-					break;
-			}
-		},
+		/** set(key, value) · update(values) · reset(): values outside the options are ignored */
+		...storeActions(self),
 		setPrefersDark(value: boolean) {
-			self.prefersDark = value;
+			self.prefers_dark = value;
 		},
 		/** Writes the classes and `dir` onto `root` (default <html>) and keeps them in sync. Returns a disposer. */
 		apply(root: Element | undefined = globalThis.document?.documentElement): () => void {

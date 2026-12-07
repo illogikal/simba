@@ -1,5 +1,5 @@
 import { types } from 'mobx-state-tree'
-import { storeActions } from '../../lib/store-tag'
+import { storeActions, storeFactory } from '../../lib/store-tag'
 
 export const BUTTON_VARIANTS = ['accent', 'primary', 'secondary', 'negative']
 export const BUTTON_TREATMENTS = ['fill', 'outline']
@@ -103,7 +103,4 @@ export const ButtonStore = types.model('ButtonStore', {
 )
 
 # A ButtonStore from loose values (invalid ones are dropped instead of throwing).
-export def createButtonStore values = {}
-	const store = ButtonStore.create!
-	store.update(values)
-	store
+export const createButtonStore = storeFactory(ButtonStore)

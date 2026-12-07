@@ -36,7 +36,7 @@ bun run styles     # regenerate the .styles.imba files from the @spectrum-css pa
 bun run types      # regenerate the .d.imba.ts types of the library's Imba modules
 bun run registry   # regenerate the docs site's component list (docs + previews)
 bun run test:scaffold  # check that `bun run new` still gives a working component (in a temp copy)
-bun run build      # production build of the docs → apps/docs/public/assets
+bun run build      # production build of the docs → apps/docs/public/assets (hashed names + manifest.json)
 bun run start      # serve the production build
 bun run pr         # commit uncommitted changes and open a pull request (scripts/pr.zsh, needs `gh auth login`);
                    # TODO.md and paths in PR_KEEP_LOCAL are never committed
@@ -125,7 +125,7 @@ const save = createButtonStore(label: 'Save', variant: 'accent')
 save.update(label: 'Saved', pending: no)      # the button re-renders
 ```
 
-`import … from 'imba-spectrum-next'` brings every component at once. Each component module re-exports everything from its store (`ButtonStore`, `createButtonStore`, `BUTTON_VARIANTS`, `internal_path` …), so import from the component, not from the `.store` file.
+`import … from 'imba-spectrum-next'` gives the theme, every store and the helpers, but no tags: a tag brings its CSS, so tags come one per component from `imba-spectrum-next/<name>`, and an app's stylesheet only holds the components it imports. For a prototype, `import { Button, Icon, theme } from 'imba-spectrum-next/all'` gives everything at once, with every component's CSS (Imba's CSS isn't tree-shaken, so unused components still count). Each component module re-exports everything from its store (`ButtonStore`, `createButtonStore`, `BUTTON_VARIANTS`, `internal_path` …), so import from the component, not from the `.store` file.
 
 A Button with an `href` into the app (`/path`, `?query`, or a same-origin URL) that opens in the same tab renders `<a route-to=…>`, so the Imba router navigates without reloading. Other links (other sites, `mailto:`, `target='_blank'`) keep a plain `href`.
 
@@ -199,7 +199,8 @@ export const ButtonStore = types.model('ButtonStore', {
 - The tag re-renders when its store changes, wherever the change comes from.
 - `set` / `update` ignore values the model doesn't accept (an unknown variant, a string for a boolean) and `null` restores the default, so the store always holds something Spectrum can draw.
 - Derived values the template needs (`static_class`, `inert`, `is_link`, `accessible_label` …) are views on the store, so they are computed once and can be tested without a DOM (`packages/components/test/stores.test.ts`).
-- `connectStore(Tag, Model)` in `packages/components/src/lib/store-tag.ts` wires a tag to its model; reuse it for every new component.
+- `connectStore(Tag, Model)` in `packages/components/src/lib/store-tag.ts` wires a tag to its model: the `store` property, one property per field, and re-rendering whenever the store changes while the tag is mounted. A component's tag file needs nothing else (its own `mount`/`unmount` still run).
+- `export const createButtonStore = storeFactory(ButtonStore)` gives every component the same loose constructor.
 
 ## TypeScript types (`.d.imba.ts`)
 
@@ -220,8 +221,8 @@ setPending: do(value) store.pending = !!value # type: (value: boolean) => void
 import { theme } from 'imba-spectrum-next/theme'
 
 theme.apply!                  # writes classes + dir on <html> and keeps them in sync
-theme.set('color', 'dark')    # 'light' | 'dark' | 'system'; also 'scale', 'dir', 'express'
-theme.resolvedColor           # 'light' | 'dark' after resolving 'system'
+theme.set('color', 'dark')    # 'light' | 'dark' | 'system'; also 'scale', 'dir', 'express' (same set/update/reset as the component stores)
+theme.resolved_color          # 'light' | 'dark' after resolving 'system'
 theme.state                   # snapshot { color, scale, dir, express } — saved to localStorage
 const off = theme.subscribe do(state) imba.commit!
 ```

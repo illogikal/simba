@@ -6,6 +6,7 @@
 	"type": "module",
 	"exports": {
 		".": "./src/index.imba",
+		"./all": "./src/all.imba",
 		"./theme": "./src/theme/theme.imba",
 		"./store-tag": "./src/lib/store-tag.ts",
 		"./*": "./src/components/*/*.imba"

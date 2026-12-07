@@ -1,7 +1,7 @@
 /**
  * Generates the Imba snippet shown in the Code tab from a spec and the current values.
  *
- *   import { Button } from 'imba-spectrum-next'
+ *   import { Button } from 'imba-spectrum-next/button'
  *
  *   <Button variant='negative' size='L' [--mod-button-border-radius:4px]> "Delete"
  *

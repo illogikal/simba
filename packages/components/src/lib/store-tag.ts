@@ -2,10 +2,12 @@
  * Glue between Imba tags and their mobx-state-tree stores (button.store.imba etc.).
  *
  * - `storeActions(store)`: the `set` / `update` / `reset` actions every component store has.
+ * - `storeFactory(Model)`: `createButtonStore(values)`, a store from loose values.
  * - `connectStore(Tag, Model)`: gives the tag a `store` property (your instance, or one it
  *   creates) and one property per field of the model that reads and writes that store, so
- *   `<Button variant='negative'>` and `<Button store=s>` both work.
- * - `watchStore(el)` / `unwatchStore(el)`: re-render when the store changes, from anywhere.
+ *   `<Button variant='negative'>` and `<Button store=s>` both work. It also re-renders the
+ *   tag whenever its store changes, from anywhere, while it is mounted.
+ * - `watchStore(el)` / `unwatchStore(el)`: that re-rendering, for tags that wire it themselves.
  */
 import {
 	applySnapshot,
@@ -73,16 +75,40 @@ export function storeActions(store: IAnyStateTreeNode) {
 	};
 }
 
+/**
+ * A function that makes a store from loose values: invalid ones are dropped instead of
+ * throwing, unknown keys are ignored. `export const createButtonStore = storeFactory(ButtonStore)`.
+ */
+export function storeFactory<S>(model: { create(): S }): (values?: Record<string, unknown>) => S {
+	return (values = {}) => {
+		const store = model.create();
+		(store as { update(values: Record<string, unknown>): void }).update(values);
+		return store;
+	};
+}
+
 const STORE = Symbol("store");
 const OFF = Symbol("store-watch");
 const ON_CHANGE = Symbol("store-on-change");
 
 /**
- * Adds `store` and one accessor per model field to a tag class.
- * The tag can define `createStore()` to build its own default store.
+ * Adds `store` and one accessor per model field to a tag class, and re-renders the tag
+ * (`imba.commit`) whenever its store changes while it is mounted. The tag's own `mount` and
+ * `unmount` still run. A tag can define `createStore()` to build its default store
+ * differently; by default it is `Model.create()`.
  */
 export function connectStore(Tag: { prototype: any }, model: IAnyModelType) {
 	const proto = Tag.prototype;
+	const ownMount = proto.mount;
+	const ownUnmount = proto.unmount;
+	proto.mount = function (this: any, ...args: unknown[]) {
+		watchStore(this, () => (globalThis as { imba?: { commit(): void } }).imba?.commit());
+		return ownMount?.apply(this, args);
+	};
+	proto.unmount = function (this: any, ...args: unknown[]) {
+		unwatchStore(this);
+		return ownUnmount?.apply(this, args);
+	};
 	Object.defineProperty(proto, "store", {
 		configurable: true,
 		get() {

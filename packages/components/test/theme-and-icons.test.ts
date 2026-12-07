@@ -46,9 +46,9 @@ describe("theme store (mobx-state-tree)", () => {
 
 		theme.set("color", "system");
 		theme.setPrefersDark(false);
-		expect(theme.resolvedColor).toBe("light");
+		expect(theme.resolved_color).toBe("light");
 		theme.setPrefersDark(true);
-		expect(theme.resolvedColor).toBe("dark");
+		expect(theme.resolved_color).toBe("dark");
 	});
 
 	test("apply writes classes and dir, keeps unrelated classes, and follows later changes", () => {
@@ -74,7 +74,7 @@ describe("theme store (mobx-state-tree)", () => {
 		const theme = createTheme({ color: "system" }, null);
 		theme.setPrefersDark(false);
 		const seen: string[] = [];
-		const off = theme.subscribe((state) => seen.push(`${state.color}/${theme.resolvedColor}`));
+		const off = theme.subscribe((state) => seen.push(`${state.color}/${theme.resolved_color}`));
 
 		theme.setPrefersDark(true);
 		theme.set("color", "light");
@@ -159,5 +159,20 @@ describe("failures don't stick", () => {
 			globalThis.fetch = realFetch;
 			setIconBaseUrl("/icons");
 		}
+	});
+});
+
+describe("theme store conventions", () => {
+	test("set / update / reset work like the component stores", () => {
+		const theme = createTheme({}, null);
+		expect(theme.set("color", "dark")).toBe(true);
+		expect(theme.set("color", "purple")).toBe(false); // not an option: ignored
+		expect(theme.color).toBe("dark");
+		expect(theme.set("color", null)).toBe(true); // null restores the default
+		expect(theme.color).toBe("system");
+		theme.update({ scale: "large", dir: "rtl", nope: 1 } as never);
+		expect([theme.scale, theme.dir]).toEqual(["large", "rtl"]);
+		theme.reset();
+		expect(theme.state).toEqual({ color: "system", scale: "medium", dir: "ltr", express: false });
 	});
 });

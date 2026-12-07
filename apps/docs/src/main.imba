@@ -1,4 +1,4 @@
-# Browser entry of the docs site (bundled by tools/build.ts into public/assets/app.js).
+# Browser entry of the docs site (bundled by tools/build.ts into public/assets/app-<hash>.js).
 import { theme } from 'imba-spectrum-next/theme'
 import './app'
 
