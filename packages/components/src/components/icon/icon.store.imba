@@ -1,5 +1,5 @@
 import { types } from 'mobx-state-tree'
-import { storeActions } from '../../lib/store-tag'
+import { storeActions, storeFactory } from '../../lib/store-tag'
 import { loadIcon } from './icon-loader'
 
 export const ICON_SIZES = ['XXS', 'XS', 'S', 'M', 'L', 'XL', 'XXL']
@@ -49,7 +49,5 @@ export const IconStore = types.model('IconStore', {
 	}
 )
 
-export def createIconStore values = {}
-	const store = IconStore.create!
-	store.update(values)
-	store
+# An IconStore from loose values (invalid ones are dropped instead of throwing).
+export const createIconStore = storeFactory(IconStore)

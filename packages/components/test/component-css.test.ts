@@ -4,7 +4,7 @@
  * `css` blocks in `<name>.imba`.
  */
 import { describe, expect, test } from "bun:test";
-import { mkdtempSync, readdirSync, readFileSync, rmSync } from "node:fs";
+import { mkdtempSync, readdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join, resolve } from "node:path";
 import { compile } from "imba/compiler";
@@ -175,4 +175,51 @@ test("the theme brings the Spectrum tokens", () => {
 	const file = "src/theme/tokens.styles.imba";
 	const { css } = compile(readFileSync(join(root, file), "utf8"), { sourcePath: file, platform: "browser" }) as any;
 	for (const selector of [".spectrum--light", ".spectrum--dark", ".spectrum--large"]) expect(css).toContain(selector);
+});
+
+describe("an app gets the CSS of the components it imports, and no other", () => {
+	/** The style files whose CSS lands in the stylesheet of an app with this entry code. */
+	async function stylesFor(code: string): Promise<string[]> {
+		const dir = mkdtempSync(join(root, "src/.css-entry-")); // inside src, so relative imports resolve
+		try {
+			writeFileSync(join(dir, "entry.imba"), code);
+			collectedCss.clear();
+			const result = await Bun.build({ entrypoints: [join(dir, "entry.imba")], plugins: [imbaPlugin("browser")] });
+			expect(result.success).toBe(true);
+			return [...collectedCss.keys()]
+				.filter((file) => file.endsWith(".styles.imba"))
+				.map((file) => file.slice(root.length + 1))
+				.sort();
+		} finally {
+			rmSync(dir, { recursive: true, force: true });
+		}
+	}
+
+	test("the main entry: tokens only, no component CSS", async () => {
+		const styles = await stylesFor(
+			"import { theme, ButtonStore, createIconStore } from '../index'\nconsole.log theme, ButtonStore, createIconStore\n",
+		);
+		expect(styles).toEqual(["src/theme/tokens.styles.imba"]);
+	});
+
+	test("'imba-spectrum-next/all': every tag, so every component's CSS", async () => {
+		const styles = await stylesFor(
+			"import { Button, Icon, ProgressCircle, theme, createButtonStore } from '../all'\nconsole.log Button, Icon, ProgressCircle, theme, createButtonStore\n",
+		);
+		const components = readdirSync(join(root, "src/components")).map(
+			(name) => `src/components/${name}/${name}.styles.imba`,
+		);
+		expect(styles).toEqual([...components, "src/theme/tokens.styles.imba"].sort());
+	});
+
+	test("one component: its CSS and its dependencies' (a Button shows an Icon and a ProgressCircle)", async () => {
+		expect(await stylesFor("import { Icon } from '../components/icon/icon'\nconsole.log Icon\n")).toEqual([
+			"src/components/icon/icon.styles.imba",
+		]);
+		expect(await stylesFor("import { Button } from '../components/button/button'\nconsole.log Button\n")).toEqual([
+			"src/components/button/button.styles.imba",
+			"src/components/icon/icon.styles.imba",
+			"src/components/progress-circle/progress-circle.styles.imba",
+		]);
+	});
 });

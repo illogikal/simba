@@ -2,22 +2,13 @@
 # `bun run styles`, and the tag's own rules in the file's "Local styles" section.
 import './progress-circle.styles'
 import { ProgressCircleStore } from './progress-circle.store'
-import { connectStore, watchStore, unwatchStore } from '../../lib/store-tag'
+import { connectStore } from '../../lib/store-tag'
 
 export * from './progress-circle.store'
 
 # Spectrum progress circle. Its data lives in a ProgressCircleStore (progress-circle.store.imba):
 # <ProgressCircle size='S' indeterminate> or <ProgressCircle store=upload_progress>.
 export tag ProgressCircle
-	def createStore
-		ProgressCircleStore.create!
-
-	def mount
-		watchStore(self, do imba.commit!)
-
-	def unmount
-		unwatchStore(self)
-
 	<self.isn-ProgressCircle.spectrum-ProgressCircle
 		.spectrum-ProgressCircle--{store.size_class}
 		.spectrum-ProgressCircle--indeterminate=store.is_indeterminate

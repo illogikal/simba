@@ -38,7 +38,7 @@ export tag VariablesPage
 	def read_variables
 		const vars = collectVariables(globalThis.document.styleSheets)
 		const probes = {}
-		const color = theme.resolvedColor
+		const color = theme.resolved_color
 		const scale = theme.scale
 		const classes_for = do(group)
 			const c = group == 'light' or group == 'dark' ? group : color

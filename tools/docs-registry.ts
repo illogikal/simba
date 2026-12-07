@@ -3,9 +3,11 @@
  *
  *   apps/docs/src/components/docs.generated.ts         every `<name>.docs.ts` spec, in folder order
  *   apps/docs/src/components/previews.generated.imba   every `<name>.preview.imba` tag, by spec id
- *   packages/components/src/index.imba                 the `export *` line of every component in
- *                                                      packages/components/src/components (the block
- *                                                      between its "---- components" comments)
+ *   packages/components/src/index.imba                 the `export *` line of every component's store
+ *                                                      (the block between its "---- components"
+ *                                                      comments); tags are imported per component
+ *   packages/components/src/all.imba                   the same block with every component's tag
+ *                                                      module ('imba-spectrum-next/all')
  *
  *   bun run registry           write them
  *   bun run registry --check   fail when they are out of date (part of `bun run lint`)
@@ -49,22 +51,29 @@ ${entries.map((e) => `\t'${e.name}': ${e.preview}`).join("\n")}
 `,
 };
 
-// the library's entry: only the block between the markers is generated
+// the library's entries: only the block between the markers is generated
 const libDir = resolve(import.meta.dir, "../packages/components/src");
-const indexPath = join(libDir, "index.imba");
 const BLOCK = /(# ---- components:[^\n]*\n)[\s\S]*?(# ---- end of components\n)/;
 const components = readdirSync(join(libDir, "components"), { withFileTypes: true })
 	.filter((d) => d.isDirectory())
 	.map((d) => d.name)
 	.sort();
-const index = readFileSync(indexPath, "utf8");
-if (!BLOCK.test(index)) throw new Error(`${indexPath}: the "# ---- components" block is missing`);
-const exportLines = components.map((name) => `export * from './components/${name}/${name}'\n`).join("");
+const libEntries = {
+	// stores only: tags (and so their CSS) are imported per component, from 'imba-spectrum-next/<name>'
+	"index.imba": (name: string) => `export * from './components/${name}/${name}.store'\n`,
+	// every tag (each re-exports its store): 'imba-spectrum-next/all'
+	"all.imba": (name: string) => `export * from './components/${name}/${name}'\n`,
+};
 
 const outputs: Record<string, string> = Object.fromEntries(
 	Object.entries(files).map(([file, text]) => [join(dir, file), text]),
 );
-outputs[indexPath] = index.replace(BLOCK, (_m, start: string, end: string) => start + exportLines + end);
+for (const [file, line] of Object.entries(libEntries)) {
+	const path = join(libDir, file);
+	const text = readFileSync(path, "utf8");
+	if (!BLOCK.test(text)) throw new Error(`${path}: the "# ---- components" block is missing`);
+	outputs[path] = text.replace(BLOCK, (_m, begin: string, end: string) => begin + components.map(line).join("") + end);
+}
 
 let stale = 0;
 for (const [path, text] of Object.entries(outputs)) {

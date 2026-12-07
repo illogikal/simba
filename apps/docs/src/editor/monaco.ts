@@ -1,5 +1,5 @@
 /**
- * Monaco, built as its own bundle (public/assets/monaco/monaco.js + monaco.css) by
+ * Monaco, built as its own bundle (public/assets/monaco-<hash>/monaco.js + monaco.css) by
  * tools/build.ts. The docs app loads it on demand the first time an editor is shown,
  * so the 3 MB editor never slows down the first page load.
  *

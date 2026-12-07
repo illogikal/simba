@@ -3,8 +3,9 @@ import { theme } from 'imba-spectrum-next/theme'
 
 let monaco_promise = null
 
-# Loads the separately built Monaco bundle (see src/editor/monaco.ts) once.
-export def load_monaco base = '/assets/monaco/'
+# Loads the separately built Monaco bundle (see src/editor/monaco.ts) once, from the folder
+# of the current build (server.ts puts the build's manifest in the page as __ASSETS__).
+export def load_monaco base = (globalThis.__ASSETS__..monaco or '/assets/monaco/')
 	monaco_promise ||= new Promise do(resolve, reject)
 		unless globalThis.document.querySelector('link[data-monaco]')
 			const link = globalThis.document.createElement('link')
@@ -42,7 +43,7 @@ export tag CodeEditor
 	#mounts = 0
 
 	get monaco_theme
-		theme.resolvedColor == 'dark' ? 'imba-dark' : 'imba-light'
+		theme.resolved_color == 'dark' ? 'imba-dark' : 'imba-light'
 
 	def mount
 		# Monaco loads asynchronously: when the tag is unmounted (and maybe mounted again) in

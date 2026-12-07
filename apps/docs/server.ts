@@ -1,11 +1,13 @@
 /**
  * Docs server.
  *
- *   /assets/*            built client (tools/build.ts → public/assets)
+ *   /assets/*            built client (tools/build.ts → public/assets). Hashed names (app-<hash>.js,
+ *                        chunks/, monaco-<hash>/) are cached for a year; anything else is revalidated.
  *   /icons/<Name>.svg    Spectrum workflow icons (20px) from @adobe/spectrum-css-workflow-icons
  *   /icons/index.json    names of all icons
  *   /__dev               (development) server-sent events with the current build id
- *   anything else        public/index.html (the Imba router handles the path)
+ *   anything else        public/index.html with the current asset names from
+ *                        public/assets/manifest.json (the Imba router handles the path)
  */
 import { existsSync, readdirSync, readFileSync, statSync } from "node:fs";
 import { join, normalize, resolve, sep } from "node:path";
@@ -68,7 +70,49 @@ function devEvents(req: Request): Response {
 	});
 }
 
-const indexHtml = () => Bun.file(join(publicDir, "index.html"));
+/** Asset names of the current build, written by tools/build.ts to public/assets/manifest.json. */
+export interface Manifest {
+	/** "/assets/app-<hash>.js" */
+	js: string;
+	/** "/assets/app-<hash>.css" */
+	css: string;
+	/** "/assets/monaco-<hash>/" (with the trailing slash), or "" before Monaco is built */
+	monaco: string;
+}
+
+/**
+ * The page: index.html with `/assets/app.js` and `/assets/app.css` replaced by the built,
+ * hashed names, and the manifest handed to the app (`globalThis.__ASSETS__`, for Monaco).
+ * Without a manifest (nothing built yet) the template is returned as it is.
+ */
+export function pageHtml(template: string, manifest: Manifest | null): string {
+	if (!manifest?.js) return template;
+	return template
+		.replace('href="/assets/app.css"', `href="${manifest.css}"`)
+		.replace(
+			'<script type="module" src="/assets/app.js"></script>',
+			`<script>globalThis.__ASSETS__ = ${JSON.stringify(manifest)};</script>\n\t\t<script type="module" src="${manifest.js}"></script>`,
+		);
+}
+
+function readManifest(): Manifest | null {
+	try {
+		return JSON.parse(readFileSync(join(publicDir, "assets", "manifest.json"), "utf8")) as Manifest;
+	} catch {
+		return null;
+	}
+}
+
+// production: read once; development: read on every page load (the build changes it)
+let page: string | null = null;
+function indexHtml(): string {
+	if (page && !dev) return page;
+	page = pageHtml(readFileSync(join(publicDir, "index.html"), "utf8"), readManifest());
+	return page;
+}
+
+/** Hashed build output never changes, so browsers may keep it; the rest is revalidated. */
+const HASHED = /^\/assets\/(app-\w+\.(js|css)(\.map)?$|chunks\/|monaco-\w+\/)/;
 
 export const server = Bun.serve({
 	port,
@@ -99,11 +143,15 @@ export const server = Bun.serve({
 			const file = inside(publicDir, decoded);
 			if (!file || !existsSync(file) || !statSync(file).isFile()) return new Response("Not found", { status: 404 });
 			return new Response(Bun.file(file), {
-				headers: { "cache-control": dev ? "no-cache" : "public, max-age=3600" },
+				headers: {
+					"cache-control": !dev && HASHED.test(pathname) ? "public, max-age=31536000, immutable" : "no-cache",
+				},
 			});
 		}
 
-		return new Response(indexHtml(), { headers: { "content-type": "text/html; charset=utf-8" } });
+		return new Response(indexHtml(), {
+			headers: { "content-type": "text/html; charset=utf-8", "cache-control": "no-cache" },
+		});
 	},
 });
 

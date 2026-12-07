@@ -88,7 +88,7 @@ global css .isn-${Tag}
 writeFileSync(
 	join(libDir, `${name}.store.imba`),
 	`import { types } from 'mobx-state-tree'
-import { storeActions } from '../../lib/store-tag'
+import { storeActions, storeFactory } from '../../lib/store-tag'
 
 export const ${CONST}_SIZES = ['S', 'M', 'L', 'XL']
 
@@ -108,10 +108,7 @@ export const ${Tag}Store = types.model('${Tag}Store', {
 )
 
 # A ${Tag}Store from loose values (invalid ones are dropped instead of throwing).
-export def create${Tag}Store values = {}
-	const store = ${Tag}Store.create!
-	store.update(values)
-	store
+export const create${Tag}Store = storeFactory(${Tag}Store)
 `,
 );
 writeFileSync(
@@ -120,22 +117,13 @@ writeFileSync(
 # and the tag's own rules in the file's "Local styles" section.
 import './${name}.styles'
 import { ${Tag}Store } from './${name}.store'
-import { connectStore, watchStore, unwatchStore } from '../../lib/store-tag'
+import { connectStore } from '../../lib/store-tag'
 
 export * from './${name}.store'
 
 # Spectrum ${title}. All of its data lives in a ${Tag}Store (${name}.store.imba):
 # <${Tag} size='L'> "Label"  or  <${Tag} store=my_store>
 export tag ${Tag}
-	def createStore
-		${Tag}Store.create!
-
-	def mount
-		watchStore(self, do imba.commit!)
-
-	def unmount
-		unwatchStore(self)
-
 	<self.isn-${Tag}.spectrum-${Tag}.{store.size_class}>
 		<slot> store.label
 

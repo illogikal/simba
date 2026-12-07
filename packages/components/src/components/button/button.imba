@@ -2,7 +2,7 @@
 # and the tag's own rules in the file's "Local styles" section.
 import './button.styles'
 import { ButtonStore } from './button.store'
-import { connectStore, watchStore, unwatchStore } from '../../lib/store-tag'
+import { connectStore } from '../../lib/store-tag'
 import { Icon } from '../icon/icon'
 import { ProgressCircle } from '../progress-circle/progress-circle'
 
@@ -41,15 +41,6 @@ tag ButtonContent
 # and an external store can be mixed; put `store=` first. While pending or disabled, clicks
 # are swallowed before they reach your @click.
 export tag Button
-	def createStore
-		ButtonStore.create!
-
-	def mount
-		watchStore(self, do imba.commit!)
-
-	def unmount
-		unwatchStore(self)
-
 	def guard e
 		if store.inert
 			e.preventDefault!

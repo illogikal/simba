@@ -3,14 +3,14 @@
  * src/ changes), runs the
  * server with `bun --watch`, and the open page reloads itself after each rebuild.
  */
-import { existsSync, watch } from "node:fs";
+import { watch } from "node:fs";
 import { join, resolve } from "node:path";
-import { buildApp, buildMonaco } from "./build";
+import { buildApp, buildMonaco, monacoBuilt } from "./build";
 
 const root = resolve(import.meta.dir, "..");
 
 await buildApp({ dev: true }).catch((error) => console.error(error.message));
-if (!existsSync(join(root, "public/assets/monaco/monaco.js"))) {
+if (!monacoBuilt()) {
 	await buildMonaco({ dev: true }).catch((error) => console.error(error.message));
 }
 

@@ -18,7 +18,7 @@ let server: ReturnType<typeof Bun.spawn>;
 let browser: Browser;
 
 beforeAll(async () => {
-	if (!existsSync(resolve(import.meta.dir, "../apps/docs/public/assets/app.js"))) {
+	if (!existsSync(resolve(import.meta.dir, "../apps/docs/public/assets/manifest.json"))) {
 		throw new Error("No docs build: run `bun run build` before `bun run e2e`");
 	}
 	server = Bun.spawn(["bun", "server.ts"], {
@@ -122,6 +122,41 @@ describe("docs site", () => {
 		await page.waitForURL(`${base}/colors`);
 		await page.waitForFunction(() => document.title.startsWith("Color studio"), undefined, { timeout: 3000 });
 		await page.close();
+	});
+
+	test("a tag re-renders when its store changes from outside, and stops after unmount", async () => {
+		const { page, errors } = await open("/get-started");
+		const button = page.locator(".isn-CodeBlock .isn-Button").first();
+		// `pending` isn't set by the CodeBlock, so only the store change can turn it on
+		await button.evaluate((el: any) => el.store.set("pending", true));
+		await page.locator(".isn-CodeBlock .isn-Button .is-pending").first().waitFor({ timeout: 3000 });
+		const detached = await button.evaluate((el: any) => {
+			(window as any).__detachedStore = el.store;
+			return true;
+		});
+		expect(detached).toBe(true);
+		await page.getByRole("link", { name: "Color studio" }).click();
+		await page.waitForURL(`${base}/colors`);
+		// the unmounted button's store no longer triggers renders (and nothing throws)
+		await page.evaluate(() => (window as any).__detachedStore.set("pending", false));
+		await page.waitForTimeout(300);
+		expect(errors).toEqual([]);
+		await page.close();
+	});
+
+	test("built files have hashed names and are cached for good; the page is revalidated", async () => {
+		const page = await fetch(`${base}/components/button`);
+		expect(page.headers.get("cache-control")).toBe("no-cache");
+		const html = await page.text();
+		const js = /src="(\/assets\/app-\w+\.js)"/.exec(html)?.[1];
+		const css = /href="(\/assets\/app-\w+\.css)"/.exec(html)?.[1];
+		expect(js && css).toBeTruthy();
+		for (const asset of [js!, css!]) {
+			const res = await fetch(base + asset);
+			expect(res.status).toBe(200);
+			expect(res.headers.get("cache-control")).toBe("public, max-age=31536000, immutable");
+		}
+		expect((await fetch(`${base}/assets/app.js`)).status).toBe(404); // no unhashed copy left behind
 	});
 
 	test("external and mailto: Buttons keep their href", async () => {
