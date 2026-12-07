@@ -192,6 +192,21 @@ describe("docs site", () => {
 		await page.close();
 	});
 
+	test("code samples are highlighted, and show (and copy) exactly their code", async () => {
+		const { page, errors } = await open("/get-started");
+		const blocks = await page.evaluate(() =>
+			[...document.querySelectorAll(".isn-CodeBlock")].map((block: any) => ({
+				exact: block.querySelector("pre").textContent === block.code,
+				colored: block.querySelectorAll("[class^='isn-Code-']").length,
+			})),
+		);
+		expect(blocks.length).toBeGreaterThan(5);
+		expect(blocks.every((b) => b.exact)).toBe(true);
+		expect(blocks.every((b) => b.colored > 0)).toBe(true);
+		expect(errors).toEqual([]);
+		await page.close();
+	});
+
 	test("external and mailto: Buttons keep their href", async () => {
 		for (const href of ["https://example.com/", "mailto:a@b.test"]) {
 			const { page } = await open(`/components/button?href=${encodeURIComponent(href)}`);
@@ -335,6 +350,10 @@ describe("component layout", () => {
 			for (const preset of spec.presets ?? []) {
 				await page.goto(`${base}/components/${spec.id}?${presetQuery(preset.values)}`);
 				await page.waitForLoadState("networkidle");
+				// stop animations (an indeterminate spinner rotates its parts) so every run measures the same
+				await page.addStyleTag({
+					content: "*, *::before, *::after { animation: none !important; transition: none !important; }",
+				});
 				layout[preset.name] = await page.evaluate((tag) => {
 					const root = document.querySelector(`.isn-Stage-canvas .spectrum-${tag}`)!;
 					const r = root.getBoundingClientRect();

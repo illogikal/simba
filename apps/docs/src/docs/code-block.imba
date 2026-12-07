@@ -1,10 +1,14 @@
 import { Button } from 'imba-spectrum-next/button'
+import { highlight, languageFor } from './highlight'
 
-# A code sample with a Copy button.
+# A code sample with a Copy button, highlighted by highlight.ts. The language comes from the
+# title (a file name, or 'Terminal' for shell), or `language` when the title says nothing.
 #   <CodeBlock code="bun add …" title='Terminal'>
+#   <CodeBlock code=snippet title='Use a component' language='imba'>
 export tag CodeBlock
 	prop code = ''
 	prop title = ''
+	prop language = null
 	copied = no
 	#timer = null
 
@@ -26,4 +30,7 @@ export tag CodeBlock
 			<span.isn-CodeBlock-title> title
 			<Button size='S' variant='secondary' treatment='outline' icon='Copy' @click=copy>
 				copied ? 'Copied' : 'Copy'
-		<pre.isn-Pre> <code> code
+		# the tokens join back into exactly `code`, so what is copied is what is shown
+		<pre.isn-Pre> <code.isn-Code>
+			for token in highlight(code, language or languageFor(title))
+				<span className=(token.kind ? "isn-Code-{token.kind}" : '')> token.text
