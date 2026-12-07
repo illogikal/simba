@@ -20,7 +20,7 @@
 	"dependencies": {
 		"@adobe/spectrum-css-workflow-icons": "^5.0.0",
 		"imba": "2.0.0-alpha.254",
-		"mobx": "^6.16.1",
+		"mobx": "^7.1.8",
 		"mobx-state-tree": "^7.4.0"
 	},
 	"devDependencies": {
