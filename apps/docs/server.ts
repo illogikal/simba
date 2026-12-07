@@ -95,20 +95,25 @@ export function pageHtml(template: string, manifest: Manifest | null): string {
 		);
 }
 
+const manifestFile = join(publicDir, "assets", "manifest.json");
+
 function readManifest(): Manifest | null {
 	try {
-		return JSON.parse(readFileSync(join(publicDir, "assets", "manifest.json"), "utf8")) as Manifest;
+		return JSON.parse(readFileSync(manifestFile, "utf8")) as Manifest;
 	} catch {
 		return null;
 	}
 }
 
-// production: read once; development: read on every page load (the build changes it)
-let page: string | null = null;
+// The page is built once per build: a rebuild (new manifest) while the server runs must
+// not leave it pointing at the deleted files of the previous build.
+let page: { html: string; built: number } | null = null;
 function indexHtml(): string {
-	if (page && !dev) return page;
-	page = pageHtml(readFileSync(join(publicDir, "index.html"), "utf8"), readManifest());
-	return page;
+	const built = existsSync(manifestFile) ? statSync(manifestFile).mtimeMs : 0;
+	if (page?.built !== built) {
+		page = { html: pageHtml(readFileSync(join(publicDir, "index.html"), "utf8"), readManifest()), built };
+	}
+	return page.html;
 }
 
 /** Hashed build output never changes, so browsers may keep it; the rest is revalidated. */

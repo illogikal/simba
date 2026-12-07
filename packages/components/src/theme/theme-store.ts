@@ -4,11 +4,11 @@
  * (`spectrum spectrum--light spectrum--medium`) that the @spectrum-css/tokens variables
  * hang off, plus the `dir` attribute.
  *
- * - Same conventions as the component stores: snake_case fields and views, and the shared
+ * - Same conventions as the component stores: camelCase fields, views and actions, and the shared
  *   `set(key, value)` / `update(values)` / `reset()` actions (invalid values are ignored,
  *   `null` restores the default).
  * - The snapshot (color, scale, dir, express) is saved in localStorage on every change.
- * - "system" follows prefers-color-scheme live (`prefers_dark` is volatile state).
+ * - "system" follows prefers-color-scheme live (`prefersDark` is volatile state).
  * - `apply(root)` writes the classes now and keeps them in sync until its disposer runs.
  */
 import { reaction } from "mobx";
@@ -50,7 +50,7 @@ export const ThemeModel = types
 	})
 	.volatile(() => ({
 		/** prefers-color-scheme: dark, kept up to date in the browser */
-		prefers_dark: false,
+		prefersDark: false,
 	}))
 	.views((self) => ({
 		/** The saved settings (what `set` changes and localStorage holds). */
@@ -58,13 +58,13 @@ export const ThemeModel = types
 			return getSnapshot(self);
 		},
 		/** "light" or "dark", after resolving "system" */
-		get resolved_color(): "light" | "dark" {
-			return self.color === "system" ? (self.prefers_dark ? "dark" : "light") : self.color;
+		get resolvedColor(): "light" | "dark" {
+			return self.color === "system" ? (self.prefersDark ? "dark" : "light") : self.color;
 		},
 	}))
 	.views((self) => ({
 		get classes(): string[] {
-			const classes = ["spectrum", `spectrum--${self.resolved_color}`, `spectrum--${self.scale}`];
+			const classes = ["spectrum", `spectrum--${self.resolvedColor}`, `spectrum--${self.scale}`];
 			if (self.express) classes.push("spectrum--express");
 			return classes;
 		},
@@ -85,7 +85,7 @@ export const ThemeModel = types
 		/** set(key, value) · update(values) · reset(): values outside the options are ignored */
 		...storeActions(self),
 		setPrefersDark(value: boolean) {
-			self.prefers_dark = value;
+			self.prefersDark = value;
 		},
 		/** Writes the classes and `dir` onto `root` (default <html>) and keeps them in sync. Returns a disposer. */
 		apply(root: Element | undefined = globalThis.document?.documentElement): () => void {

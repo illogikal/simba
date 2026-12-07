@@ -1,7 +1,7 @@
 import { types } from 'mobx-state-tree'
 import tinycolor from 'tinycolor2'
 import { storeActions } from 'imba-spectrum-next/store-tag'
-import { FORMATS, formatColor, harmonies as color_harmonies, toHex8 } from '../color-tools'
+import { FORMATS, formatColor, harmonies as colorHarmonies, toHex8 } from '../color-tools'
 
 export const PALETTE_STORAGE_KEY = 'imba-spectrum-next:palette'
 
@@ -14,15 +14,15 @@ def clamp n, min, max
 export const ColorStudioStore = types.model('ColorStudioStore', {
 	color: types.optional(types.string, '#3b63fbff')
 	format: types.optional(types.enumeration('ColorFormat', FORMATS), 'HEX')
-	analogous_results: types.optional(types.number, 6)
-	analogous_slices: types.optional(types.number, 30)
-	monochrome_results: types.optional(types.number, 6)
+	analogousResults: types.optional(types.number, 6)
+	analogousSlices: types.optional(types.number, 30)
+	monochromeResults: types.optional(types.number, 6)
 	palette: types.array(types.string)
 }).volatile(do
 	{
 		draft: null
-		image_url: null
-		image_colors: []
+		imageUrl: null
+		imageColors: []
 	}
 ).views(do(store)
 	{
@@ -38,7 +38,7 @@ export const ColorStudioStore = types.model('ColorStudioStore', {
 		get opaque
 			tinycolor(store.color).setAlpha(1).toHexString!
 
-		get hue_color
+		get hueColor
 			tinycolor(h: store.hsv.h, s: 1, v: 1).toHexString!
 
 		get formatted
@@ -48,24 +48,24 @@ export const ColorStudioStore = types.model('ColorStudioStore', {
 		get text
 			store.draft == null ? store.formatted : store.draft
 
-		get draft_invalid
+		get draftInvalid
 			store.draft != null and !toHex8(store.draft)
 
 		get harmonies
-			color_harmonies(store.color, {
-				analogous: store.analogous_results
-				slices: store.analogous_slices
-				monochrome: store.monochrome_results
+			colorHarmonies(store.color, {
+				analogous: store.analogousResults
+				slices: store.analogousSlices
+				monochrome: store.monochromeResults
 			})
 
-		in_palette: do(color) store.palette.includes(toHex8(color))
+		inPalette: do(color) store.palette.includes(toHex8(color))
 
-		format_of: do(color) formatColor(color, store.format)
+		formatOf: do(color) formatColor(color, store.format)
 
-		get palette_text
+		get paletteText
 			store.palette.map(do formatColor($1, store.format)).join('\n')
 
-		get palette_css
+		get paletteCss
 			store.palette.map(do(c, i) "--palette-{i + 1}: {formatColor(c, store.format)};").join('\n')
 	}
 ).actions(do(store)
@@ -100,11 +100,11 @@ export const ColorStudioStore = types.model('ColorStudioStore', {
 		remove: do(value) store.palette.remove(value)
 		clearPalette: do store.palette.clear!
 		setImage: do(url, colors)
-			store.image_url = url
-			store.image_colors = colors
+			store.imageUrl = url
+			store.imageColors = colors
 		clearImage: do
-			store.image_url = null
-			store.image_colors = []
+			store.imageUrl = null
+			store.imageColors = []
 	}
 )
 

@@ -881,3 +881,9 @@ global css .isn-Button .spectrum-Button.spectrum-Button--staticWhite
 # the Button's content wrapper (ButtonContent in button.imba) takes no box of its own
 global css .isn-Button-content
 	display: contents
+
+# Spectrum hides the label while pending (visibility: hidden), which also drops it from the
+# accessible name: a pending "Save" was announced as just "Pending". Keep it in the name; it
+# stays invisible (Spectrum's opacity: 0), so the button reads "Save pending".
+global css .isn-Button .spectrum-Button.is-pending .spectrum-Button-label
+	visibility: visible

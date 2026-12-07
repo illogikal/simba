@@ -1,6 +1,6 @@
 import { afterEach, describe, expect, test } from "bun:test";
 import { getSnapshot, isStateTreeNode } from "mobx-state-tree";
-import { ButtonStore, createButtonStore, internal_path } from "../src/components/button/button.imba";
+import { ButtonStore, createButtonStore, internalPath } from "../src/components/button/button.imba";
 import { createIconStore, setIconBaseUrl } from "../src/components/icon/icon.imba";
 import { createProgressCircleStore } from "../src/components/progress-circle/progress-circle.imba";
 import { connectStore, unwatchStore, watchStore } from "../src/lib/store-tag";
@@ -13,14 +13,14 @@ describe("ButtonStore", () => {
 			variant: "accent",
 			treatment: "fill",
 			size: "M",
-			static_color: "none",
+			staticColor: "none",
 			label: "",
 			icon: "",
-			icon_after: false,
-			hide_label: false,
+			iconAfter: false,
+			hideLabel: false,
 			disabled: false,
 			pending: false,
-			no_wrap: false,
+			noWrap: false,
 			href: "",
 			target: "",
 			type: "button",
@@ -42,20 +42,20 @@ describe("ButtonStore", () => {
 	});
 
 	test("views derive what the tag renders", () => {
-		const store = createButtonStore({ static_color: "white", label: "Edit", icon: "Edit", hide_label: true });
-		expect(store.static_class).toBe("spectrum-Button--staticWhite");
-		expect(store.accessible_label).toBe("Edit");
-		expect(store.show_icon_before).toBe(true);
+		const store = createButtonStore({ staticColor: "white", label: "Edit", icon: "Edit", hideLabel: true });
+		expect(store.staticClass).toBe("spectrum-Button--staticWhite");
+		expect(store.accessibleLabel).toBe("Edit");
+		expect(store.showIconBefore).toBe(true);
 		expect(store.inert).toBe(false);
 		store.setPending(true);
 		expect(store.inert).toBe(true);
 
 		store.update({ href: "https://example.com", target: "_blank" });
-		expect(store.is_link).toBe(true);
-		expect(store.link_rel).toBe("noopener noreferrer");
+		expect(store.isLink).toBe(true);
+		expect(store.linkRel).toBe("noopener noreferrer");
 		store.setDisabled(true);
-		expect(store.is_link).toBe(false);
-		expect(store.link_target).toBeNull();
+		expect(store.isLink).toBe(false);
+		expect(store.linkTarget).toBeNull();
 	});
 });
 
@@ -75,13 +75,13 @@ describe("IconStore", () => {
 		setIconBaseUrl("https://icons.test");
 
 		const store = createIconStore({ name: "Edit", size: "L" });
-		expect(store.needs_load).toBe(true);
+		expect(store.needsLoad).toBe(true);
 		const icon = await store.load();
 		expect(requested).toEqual(["https://icons.test/Edit.svg"]);
 		expect(icon?.viewBox).toBe("0 0 20 20");
 		expect(store.svg?.body).not.toContain("fill");
-		expect(store.needs_load).toBe(false);
-		expect(getSnapshot(store)).toEqual({ name: "Edit", size: "L", label: "", flip_rtl: false });
+		expect(store.needsLoad).toBe(false);
+		expect(getSnapshot(store)).toEqual({ name: "Edit", size: "L", label: "", flipRtl: false });
 	});
 
 	test("a load that finishes after the name changed is discarded", async () => {
@@ -97,21 +97,21 @@ describe("IconStore", () => {
 		release();
 		expect(await first).toBeNull();
 		expect(store.svg).toBeNull();
-		expect(store.needs_load).toBe(true);
+		expect(store.needsLoad).toBe(true);
 	});
 });
 
 describe("ProgressCircleStore", () => {
 	test("indeterminate without a value; masks follow the value", () => {
 		const store = createProgressCircleStore({ size: "L" });
-		expect(store.is_indeterminate).toBe(true);
-		expect(store.size_class).toBe("large");
-		expect(store.mask1_style).toBe("");
+		expect(store.isIndeterminate).toBe(true);
+		expect(store.sizeClass).toBe("large");
+		expect(store.mask1Style).toBe("");
 
 		store.setValue(75);
-		expect(store.is_indeterminate).toBe(false);
-		expect(store.mask1_style).toBe("transform: rotate(180deg)");
-		expect(store.mask2_style).toBe("transform: rotate(90deg)");
+		expect(store.isIndeterminate).toBe(false);
+		expect(store.mask1Style).toBe("transform: rotate(180deg)");
+		expect(store.mask2Style).toBe("transform: rotate(90deg)");
 		store.setValue(150);
 		expect(store.clamped).toBe(100);
 	});
@@ -154,15 +154,15 @@ describe("connectStore", () => {
 
 describe("Button internal links", () => {
 	const o = "https://app.test";
-	test("internal_path accepts app paths and same-origin URLs", () => {
-		expect(internal_path("/docs", o)).toBe("/docs");
-		expect(internal_path(" /a?b=1#c ", o)).toBe("/a?b=1#c");
-		expect(internal_path("?tab=2", o)).toBe("/?tab=2");
-		expect(internal_path("?tab=2", `${o}/docs/page?old=1`)).toBe("/docs/page?tab=2");
-		expect(internal_path("?tab=2")).toBe("/?tab=2"); // no page URL (tests, server)
-		expect(internal_path("https://app.test/x?y#z", o)).toBe("/x?y#z");
+	test("internalPath accepts app paths and same-origin URLs", () => {
+		expect(internalPath("/docs", o)).toBe("/docs");
+		expect(internalPath(" /a?b=1#c ", o)).toBe("/a?b=1#c");
+		expect(internalPath("?tab=2", o)).toBe("/?tab=2");
+		expect(internalPath("?tab=2", `${o}/docs/page?old=1`)).toBe("/docs/page?tab=2");
+		expect(internalPath("?tab=2")).toBe("/?tab=2"); // no page URL (tests, server)
+		expect(internalPath("https://app.test/x?y#z", o)).toBe("/x?y#z");
 	});
-	test("internal_path rejects everything else", () => {
+	test("internalPath rejects everything else", () => {
 		for (const h of [
 			"",
 			"//cdn.test/a",
@@ -173,19 +173,30 @@ describe("Button internal links", () => {
 			"docs",
 			"javascript:alert(1)",
 		])
-			expect(internal_path(h, o)).toBeNull();
-		expect(internal_path("https://app.test/x", undefined)).toBeNull();
+			expect(internalPath(h, o)).toBeNull();
+		expect(internalPath("https://app.test/x", undefined)).toBeNull();
 	});
-	test("is_route only for same-tab, enabled internal links", () => {
+	test("isRoute only for same-tab, enabled internal links", () => {
 		const s = createButtonStore({ href: "/docs" });
-		expect(s.is_route).toBe(true);
-		expect(s.route_path).toBe("/docs");
+		expect(s.isRoute).toBe(true);
+		expect(s.routePath).toBe("/docs");
 		s.update({ target: "_blank" });
-		expect(s.is_route).toBe(false);
+		expect(s.isRoute).toBe(false);
 		s.update({ target: "_self" });
-		expect(s.is_route).toBe(true);
+		expect(s.isRoute).toBe(true);
 		s.update({ disabled: true });
-		expect(s.is_route).toBe(false);
-		expect(createButtonStore({ href: "https://x.test" }).is_route).toBe(false);
+		expect(s.isRoute).toBe(false);
+		expect(createButtonStore({ href: "https://x.test" }).isRoute).toBe(false);
+	});
+});
+
+describe("Button accessible name", () => {
+	test("icon-only buttons and pending buttons get an explicit name; others use their content", () => {
+		const name = (values: Record<string, unknown>) => createButtonStore(values).accessibleLabel;
+		expect(name({ label: "Save" })).toBeNull();
+		expect(name({ label: "Save", pending: true })).toBe("Save pending");
+		expect(name({ label: "Edit", icon: "Edit", hideLabel: true })).toBe("Edit");
+		expect(name({ icon: "Edit", hideLabel: true, pending: true })).toBe("Edit pending");
+		expect(name({ pending: true })).toBeNull(); // text in the tag's content: the content names it
 	});
 });

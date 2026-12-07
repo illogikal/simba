@@ -1,0 +1,28 @@
+# Publishes the component library to GitHub Packages as @illogikal/imba-spectrum-next when a
+# version tag is pushed: bump "version" in packages/components/package.json, merge, then
+#   git tag v0.1.0 && git push origin v0.1.0
+name: publish
+
+on:
+  push:
+    tags: ["v*"]
+
+permissions:
+  contents: read
+  packages: write
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: oven-sh/setup-bun@v2
+        with:
+          bun-version-file: package.json
+      - run: bun install --frozen-lockfile
+      - name: The tag matches the package version
+        run: test "v$(bun -p 'require("./packages/components/package.json").version')" = "$GITHUB_REF_NAME"
+      - run: bun run check
+      - run: bun run package:publish
+        env:
+          NPM_CONFIG_TOKEN: ${{ secrets.GITHUB_TOKEN }}

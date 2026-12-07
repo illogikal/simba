@@ -98,7 +98,7 @@ export const ${Tag}Store = types.model('${Tag}Store', {
 	label: types.optional(types.string, '')
 }).views(do(store)
 	{
-		get size_class
+		get sizeClass
 			"spectrum-${Tag}--size{store.size}"
 	}
 ).actions(do(store)
@@ -122,9 +122,9 @@ import { connectStore } from '../../lib/store-tag'
 export * from './${name}.store'
 
 # Spectrum ${title}. All of its data lives in a ${Tag}Store (${name}.store.imba):
-# <${Tag} size='L'> "Label"  or  <${Tag} store=my_store>
+# <${Tag} size='L'> "Label"  or  <${Tag} store=myStore>
 export tag ${Tag}
-	<self.isn-${Tag}.spectrum-${Tag}.{store.size_class}>
+	<self.isn-${Tag}.spectrum-${Tag}.{store.sizeClass}>
 		<slot> store.label
 
 connectStore(${Tag}, ${Tag}Store)
@@ -134,7 +134,8 @@ connectStore(${Tag}, ${Tag}Store)
 // 4. its docs page
 writeFileSync(
 	join(docsDir, `${name}.docs.ts`),
-	`${hasMetadata ? `import metadata from "${pkg}/metadata.json";\n` : ""}import type { DocSpec } from "../../docs/spec";
+	`${hasMetadata ? `import metadata from "${pkg}/metadata.json";\n` : ""}import { ${CONST}_SIZES } from "imba-spectrum-next/${name}";
+import { type DocSpec, enumOptions } from "../../docs/spec";
 
 export const ${camel}Docs: DocSpec = {
 	id: "${name}",
@@ -151,17 +152,13 @@ export const ${camel}Docs: DocSpec = {
 			type: "enum",
 			default: "M",
 			group: "Appearance",
-			options: [
-				{ value: "S", label: "Small" },
-				{ value: "M", label: "Medium" },
-				{ value: "L", label: "Large" },
-				{ value: "XL", label: "Extra large" },
-			],
+			options: enumOptions(${CONST}_SIZES),
 			description: "Size of the ${title}.",
 		},
 		label: {
 			type: "string",
-			default: "${Title}",
+			default: "",
+			example: "${Title}",
 			group: "Content",
 			description: "Text of the ${title}.",
 		},
@@ -179,14 +176,14 @@ writeFileSync(
 # carried into the tag by one ${Tag}Store.
 export tag ${Tag}Preview
 	prop values = {}
-	prop style_text = ''
+	prop styleText = ''
 
 	store = ${Tag}Store.create!
 
 	def render
 		store.update(values)
 		<self>
-			<${Tag} store=store style=style_text>
+			<${Tag} store=store style=styleText>
 `,
 );
 run(["bun", "run", "registry"], root);

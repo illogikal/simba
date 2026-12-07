@@ -9,10 +9,13 @@
 		"./all": "./src/all.imba",
 		"./theme": "./src/theme/theme.imba",
 		"./store-tag": "./src/lib/store-tag.ts",
+		"./bun-plugin": "./bun-plugin.ts",
 		"./*": "./src/components/*/*.imba"
 	},
 	"files": [
-		"src"
+		"src",
+		"bun-plugin.ts",
+		"!src/**/*.test.ts"
 	],
 	"dependencies": {
 		"@adobe/spectrum-css-workflow-icons": "^5.0.0",

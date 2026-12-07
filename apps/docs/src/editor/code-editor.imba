@@ -1,12 +1,12 @@
 import './code-editor.css'
 import { theme } from 'imba-spectrum-next/theme'
 
-let monaco_promise = null
+let monacoPromise = null
 
 # Loads the separately built Monaco bundle (see src/editor/monaco.ts) once, from the folder
 # of the current build (server.ts puts the build's manifest in the page as __ASSETS__).
-export def load_monaco base = (globalThis.__ASSETS__..monaco or '/assets/monaco/')
-	monaco_promise ||= new Promise do(resolve, reject)
+export def loadMonaco base = (globalThis.__ASSETS__..monaco or '/assets/monaco/')
+	monacoPromise ||= new Promise do(resolve, reject)
 		unless globalThis.document.querySelector('link[data-monaco]')
 			const link = globalThis.document.createElement('link')
 			link.rel = 'stylesheet'
@@ -15,7 +15,7 @@ export def load_monaco base = (globalThis.__ASSETS__..monaco or '/assets/monaco/
 			globalThis.document.head.appendChild(link)
 		const url = "{base}monaco.js"
 		import(url).then(do(mod) resolve(mod.monaco)).catch(do(e)
-			monaco_promise = null
+			monacoPromise = null
 			reject(e)
 		)
 
@@ -42,15 +42,15 @@ export tag CodeEditor
 	#unsubscribe = null
 	#mounts = 0
 
-	get monaco_theme
-		theme.resolved_color == 'dark' ? 'imba-dark' : 'imba-light'
+	get monacoTheme
+		theme.resolvedColor == 'dark' ? 'imba-dark' : 'imba-light'
 
 	def mount
 		# Monaco loads asynchronously: when the tag is unmounted (and maybe mounted again) in
 		# the meantime, only the latest mount may create the editor
 		const current = ++#mounts
 		try
-			monaco = await load_monaco!
+			monaco = await loadMonaco!
 		catch e
 			failed = e.message or String(e)
 			imba.commit!
@@ -59,7 +59,7 @@ export tag CodeEditor
 		editor = monaco.editor.create($host,
 			value: value
 			language: language
-			theme: monaco_theme
+			theme: monacoTheme
 			readOnly: readonly
 			automaticLayout: yes
 			minimap: { enabled: no }
@@ -76,9 +76,9 @@ export tag CodeEditor
 			return if #applying
 			globalThis.clearTimeout(#timer)
 			#timer = globalThis.setTimeout((do emit('change', editor.getValue!)), debounce)
-		editor.onDidBlurEditorText do sync_value!
-		#unsubscribe = theme.subscribe do monaco.editor.setTheme(monaco_theme)
-		sync_issues!
+		editor.onDidBlurEditorText do syncValue!
+		#unsubscribe = theme.subscribe do monaco.editor.setTheme(monacoTheme)
+		syncIssues!
 		imba.commit!
 
 	def unmount
@@ -88,7 +88,7 @@ export tag CodeEditor
 		editor..dispose!
 		editor = null
 
-	def sync_value
+	def syncValue
 		return unless editor
 		return if editor.hasTextFocus!
 		return if editor.getValue! == value
@@ -96,7 +96,7 @@ export tag CodeEditor
 		editor.setValue(value or '')
 		#applying = no
 
-	def sync_issues
+	def syncIssues
 		return unless editor and monaco
 		const model = editor.getModel!
 		const markers = (issues or []).map do(issue)
@@ -112,8 +112,8 @@ export tag CodeEditor
 		monaco.editor.setModelMarkers(model, 'imba-spectrum-next', markers)
 
 	def rendered
-		sync_value!
-		sync_issues!
+		syncValue!
+		syncIssues!
 		editor..updateOptions(readOnly: readonly)
 
 	<self.isn-CodeEditor>

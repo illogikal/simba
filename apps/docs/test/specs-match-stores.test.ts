@@ -2,8 +2,9 @@
  * Each docs spec (`<name>.docs.ts`) describes the same fields as its component's store
  * (`<name>.store.imba` in the library): every documented prop is a store field and the other
  * way round, with the same kind of value, the same enum options and the same default.
- * Text and nullable fields' defaults may differ: the docs show a sample (`"Button"`, a value of 50)
- * where the store starts empty.
+ * Every default must match, text and null included: generated code leaves defaults out, so
+ * a docs default that isn't the store's would make the sample code wrong. The playground's
+ * starting sample (`"Button"`, a value of 60) goes in the prop's `example` instead.
  */
 import { describe, expect, test } from "bun:test";
 import { docs } from "../src/docs/registry";
@@ -52,10 +53,7 @@ describe("docs specs match the stores", () => {
 						[...field.values!].sort(),
 					);
 				}
-				// text and nullable fields may start empty in the store and show a sample in the docs
-				if (field.kind !== "string" && initial[key] !== null) {
-					expect(prop.default, `${where}: default`).toBe(initial[key]);
-				}
+				expect(prop.default, `${where}: default`).toBe(initial[key]);
 			}
 		});
 	}

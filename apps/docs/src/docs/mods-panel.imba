@@ -3,7 +3,7 @@
 # Overrides go into the playground, so they also show up in the code and the URL.
 export tag ModsPanel
 	prop playground
-	prop preview_root = null
+	prop previewRoot = null
 	filter = ''
 	resolved = {}
 
@@ -12,16 +12,19 @@ export tag ModsPanel
 		(playground.spec.mods or []).filter do(name) !q or name.includes(q)
 
 	# The Spectrum variable a mod overrides: --mod-button-height → --spectrum-button-height
-	def spectrum_name name
+	def spectrumName name
 		name.replace(/^--mod-/, '--spectrum-')
 
+	# The component's own Spectrum element (`.spectrum-<Tag>`, e.g. .spectrum-ProgressCircle), where
+	# its --mod-* properties apply; the first Spectrum element as a fallback.
 	def measure
-		const root = preview_root and preview_root.querySelector('.spectrum-Button, [class*="spectrum-"]')
+		return unless previewRoot
+		const root = previewRoot.querySelector(".spectrum-{playground.spec.tag}") or previewRoot.querySelector('[class*="spectrum-"]')
 		return unless root
 		const styles = globalThis.getComputedStyle(root)
 		const next = {}
 		for name in (playground.spec.mods or [])
-			next[name] = styles.getPropertyValue(name).trim! or styles.getPropertyValue(spectrum_name(name)).trim!
+			next[name] = styles.getPropertyValue(name).trim! or styles.getPropertyValue(spectrumName(name)).trim!
 		resolved = next
 
 	def rendered

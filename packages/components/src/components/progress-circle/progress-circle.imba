@@ -7,25 +7,25 @@ import { connectStore } from '../../lib/store-tag'
 export * from './progress-circle.store'
 
 # Spectrum progress circle. Its data lives in a ProgressCircleStore (progress-circle.store.imba):
-# <ProgressCircle size='S' indeterminate> or <ProgressCircle store=upload_progress>.
+# <ProgressCircle size='S' indeterminate> or <ProgressCircle store=uploadProgress>.
 export tag ProgressCircle
 	<self.isn-ProgressCircle.spectrum-ProgressCircle
-		.spectrum-ProgressCircle--{store.size_class}
-		.spectrum-ProgressCircle--indeterminate=store.is_indeterminate
-		.spectrum-ProgressCircle--staticWhite=store.static_white
+		.spectrum-ProgressCircle--{store.sizeClass}
+		.spectrum-ProgressCircle--indeterminate=store.isIndeterminate
+		.spectrum-ProgressCircle--staticWhite=store.staticWhite
 		role='progressbar'
 		ariaLabel=(store.label or null)
-		ariaValueMin=(store.is_indeterminate ? null : '0')
-		ariaValueMax=(store.is_indeterminate ? null : '100')
-		ariaValueNow=(store.is_indeterminate ? null : String(store.clamped))
+		ariaValueMin=(store.isIndeterminate ? null : '0')
+		ariaValueMax=(store.isIndeterminate ? null : '100')
+		ariaValueNow=(store.isIndeterminate ? null : String(store.clamped))
 	>
 		<div.spectrum-ProgressCircle-track>
 		<div.spectrum-ProgressCircle-fills>
 			<div.spectrum-ProgressCircle-fillMask1>
-				<div.spectrum-ProgressCircle-fillSubMask1 style=store.mask1_style>
+				<div.spectrum-ProgressCircle-fillSubMask1 style=store.mask1Style>
 					<div.spectrum-ProgressCircle-fill>
 			<div.spectrum-ProgressCircle-fillMask2>
-				<div.spectrum-ProgressCircle-fillSubMask2 style=store.mask2_style>
+				<div.spectrum-ProgressCircle-fillSubMask2 style=store.mask2Style>
 					<div.spectrum-ProgressCircle-fill>
 
 connectStore(ProgressCircle, ProgressCircleStore)

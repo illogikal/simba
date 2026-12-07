@@ -1,10 +1,14 @@
 import { CodeBlock } from '../code-block'
 
+# The package is on GitHub Packages as @illogikal/imba-spectrum-next; it is installed under
+# its plain name (an npm alias), so imports stay 'imba-spectrum-next/…'.
+const PACKAGE = 'imba-spectrum-next@npm:@illogikal/imba-spectrum-next'
+const NPMRC = '@illogikal:registry=https://npm.pkg.github.com\n//npm.pkg.github.com/:_authToken=$\{GITHUB_TOKEN\}'
 const MANAGERS = [
-	{ id: 'bun', label: 'bun', install: 'bun add github:illogikal/simba' }
-	{ id: 'npm', label: 'npm', install: 'npm install github:illogikal/simba' }
-	{ id: 'pnpm', label: 'pnpm', install: 'pnpm add github:illogikal/simba' }
-	{ id: 'yarn', label: 'yarn', install: 'yarn add github:illogikal/simba' }
+	{ id: 'bun', label: 'bun', install: "bun add {PACKAGE}", config_file: 'bunfig.toml', config: '[install.scopes]\n"@illogikal" = \{ url = "https://npm.pkg.github.com/", token = "$GITHUB_TOKEN" \}' }
+	{ id: 'npm', label: 'npm', install: "npm install {PACKAGE}", config_file: '.npmrc', config: NPMRC }
+	{ id: 'pnpm', label: 'pnpm', install: "pnpm add {PACKAGE}", config_file: '.npmrc', config: NPMRC }
+	{ id: 'yarn', label: 'yarn', install: "yarn add {PACKAGE}", config_file: '.yarnrc.yml', config: 'npmScopes:\n  illogikal:\n    npmRegistryServer: "https://npm.pkg.github.com"\n    npmAuthToken: "$\{GITHUB_TOKEN\}"' }
 ]
 
 const SECTIONS = [
@@ -21,8 +25,8 @@ const SECTIONS = [
 export tag GetStartedPage
 	manager = 'bun'
 
-	get install
-		(MANAGERS.find(do $1.id == manager) or MANAGERS[0]).install
+	get current
+		MANAGERS.find(do $1.id == manager) or MANAGERS[0]
 
 	<self.isn-Guide>
 		<h1.isn-H1> "Get started"
@@ -37,7 +41,16 @@ export tag GetStartedPage
 
 		<section id='install'>
 			<h2.isn-H2> "1. Install"
-			<p> "The package lives in the private GitHub repo illogikal/simba, so install it from there (your git credentials must have access)."
+			<p>
+				"The package is on GitHub Packages as "
+				<code> "@illogikal/imba-spectrum-next"
+				". Point the "
+				<code> "@illogikal"
+				" scope at GitHub's registry, with a GitHub token that can read packages ("
+				<code> "read:packages"
+				") in "
+				<code> "GITHUB_TOKEN"
+				":"
 			<div.isn-Tabs.isn-Tabs--compact role='tablist' aria-label='Package manager'>
 				for m in MANAGERS
 					<button.isn-Tab
@@ -47,18 +60,23 @@ export tag GetStartedPage
 						.is-selected=(manager == m.id)
 						@click=(manager = m.id)
 					> m.label
-			<CodeBlock title='Terminal' code=install>
+			<CodeBlock title=current.config_file code=current.config>
+			<p>
+				"Then install it under its plain name, so every import is "
+				<code> "imba-spectrum-next/…"
+				":"
+			<CodeBlock title='Terminal' code=current.install>
 
 		<section id='compile'>
 			<h2.isn-H2> "2. Compile Imba from node_modules"
 			<p>
-				"The package ships Imba source, not compiled JavaScript. Your bundler must compile .imba files inside "
+				"The package ships Imba source, not compiled JavaScript, so your build compiles the .imba files inside "
 				<code> "node_modules/imba-spectrum-next"
-				" too. With Bun, use the same plugin as this repo ("
-				<code> "tools/imba-plugin.ts"
-				"), for the server through bunfig.toml and for the browser build:"
+				" too. The package brings the Bun plugin that does it ("
+				<code> "imba-spectrum-next/bun-plugin"
+				"); use it for the browser build:"
 			<CodeBlock title='tools/build-client.ts' code="""
-import \{ imbaPlugin, collectedCss \} from './imba-plugin'
+import \{ imbaPlugin, collectedCss \} from 'imba-spectrum-next/bun-plugin'
 
 await Bun.build(\{
 	entrypoints: ['src/main.imba'],
@@ -71,6 +89,14 @@ await Bun.build(\{
 await Bun.write('public/assets/app.css', [...collectedCss.values()].join('\\n'))
 """
 			>
+
+			<p>
+				"Code that Bun runs directly (a server, tests) needs the plugin too, from a preload file listed in "
+				<code> "bunfig.toml"
+				" ("
+				<code> "preload = ['./preload.ts']"
+				"):"
+			<CodeBlock title='preload.ts' code="import \{ plugin \} from 'bun'\nimport \{ imbaPlugin \} from 'imba-spectrum-next/bun-plugin'\n\nplugin(imbaPlugin('node'))">
 
 		<section id='theme'>
 			<h2.isn-H2> "3. Apply the theme"

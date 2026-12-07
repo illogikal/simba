@@ -1,7 +1,6 @@
 import metadata from "@spectrum-css/icon/metadata.json";
-import type { DocSpec } from "../../docs/spec";
-
-const SIZES = ["XXS", "XS", "S", "M", "L", "XL", "XXL"];
+import { ICON_SIZES } from "imba-spectrum-next/icon";
+import { type DocSpec, enumOptions } from "../../docs/spec";
 
 export const iconDocs: DocSpec = {
 	id: "icon",
@@ -17,7 +16,8 @@ export const iconDocs: DocSpec = {
 	props: {
 		name: {
 			type: "icon",
-			default: "Star",
+			default: "",
+			example: "Star",
 			group: "Icon",
 			placeholder: "e.g. Edit",
 			description: "Workflow icon name (`Edit`, `Delete`, `Star` …). The Icons field suggests every available name.",
@@ -26,7 +26,7 @@ export const iconDocs: DocSpec = {
 			type: "enum",
 			default: "M",
 			group: "Icon",
-			options: SIZES.map((value) => ({ value, label: value })),
+			options: enumOptions(ICON_SIZES, "raw"),
 			description: "Spectrum icon size.",
 		},
 		label: {
@@ -36,7 +36,7 @@ export const iconDocs: DocSpec = {
 			placeholder: "e.g. Favorite",
 			description: "Accessible name. Empty: the icon is decorative and hidden from screen readers.",
 		},
-		flip_rtl: {
+		flipRtl: {
 			type: "boolean",
 			default: false,
 			group: "Accessibility",
@@ -46,7 +46,7 @@ export const iconDocs: DocSpec = {
 	presets: [
 		{ name: "Default", values: {} },
 		{ name: "Large, labelled", values: { name: "Star", size: "XL", label: "Favorite" } },
-		{ name: "Direction-aware", values: { name: "ChevronRight", size: "L", flip_rtl: true } },
+		{ name: "Direction-aware", values: { name: "ChevronRight", size: "L", flipRtl: true } },
 		{ name: "Small", values: { name: "Checkmark", size: "S" } },
 	],
 	mods: (metadata as { modifiers: string[] }).modifiers,

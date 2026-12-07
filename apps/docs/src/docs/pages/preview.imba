@@ -9,33 +9,33 @@ import { Button } from 'imba-spectrum-next/button'
 tag PreviewCard
 	prop spec
 	playground = null
-	show_code = no
+	showCode = no
 	#off = null
 
-	def init_playground
+	def initPlayground
 		playground = createPlayground(spec)
 		playground.applyPreset(spec.presets[0].name) if spec.presets and spec.presets.length
 
 	def mount
-		init_playground! unless playground
+		initPlayground! unless playground
 		#off = onSnapshot(playground) do imba.commit!
 
 	def unmount
 		#off..call!
 
 	def render
-		init_playground! unless playground
+		initPlayground! unless playground
 		const Preview = previews[spec.id]
 		<self.isn-PreviewCard>
 			<header.isn-PreviewCard-head>
 				<h2.isn-H3> <a route-to="/components/{spec.id}"> spec.name
-				<Button size='S' variant='secondary' treatment=(show_code ? 'fill' : 'outline') icon='Code'
-					@click=(show_code = !show_code)
-				> show_code ? 'Hide code' : 'Code'
+				<Button size='S' variant='secondary' treatment=(showCode ? 'fill' : 'outline') icon='Code'
+					@click=(showCode = !showCode)
+				> showCode ? 'Hide code' : 'Code'
 			<p.isn-Help> spec.description
 			<div.isn-Stage-canvas.isn-Stage-canvas--{playground.stage}.isn-PreviewCard-stage>
 				if Preview
-					<{Preview} values=playground.valueMap style_text=''>
+					<{Preview} values=playground.valueMap styleText=''>
 			if spec.presets and spec.presets.length > 1
 				<div.isn-Chips role='group' aria-label="{spec.name} presets">
 					for p in spec.presets
@@ -45,7 +45,7 @@ tag PreviewCard
 							.is-selected=(playground.preset == p.name)
 							@click=playground.applyPreset(p.name)
 						> p.name
-			if show_code
+			if showCode
 				<CodeBlock title="{spec.name}.imba" code=playground.code>
 
 # Every documented component on one page.

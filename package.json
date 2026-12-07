@@ -27,11 +27,15 @@
 		"check": "bun run lint && bun run typecheck && bun run test",
 		"pr": "zsh scripts/pr.zsh",
 		"registry": "bun run tools/docs-registry.ts",
-		"test:scaffold": "bun run tools/test-scaffold.ts"
+		"test:scaffold": "bun run tools/test-scaffold.ts",
+		"package:pack": "bun run tools/package.ts",
+		"package:publish": "bun run tools/package.ts --publish",
+		"test:package": "bun run tools/test-package.ts"
 	},
 	"devDependencies": {
 		"@biomejs/biome": "^2.3.0",
 		"@types/bun": "1.4.5",
+		"axe-core": "4.14.1",
 		"imba": "2.0.0-alpha.254",
 		"mobx-state-tree": "^7.4.0",
 		"playwright": "1.63.0",

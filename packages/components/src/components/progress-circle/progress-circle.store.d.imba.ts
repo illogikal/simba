@@ -8,16 +8,16 @@ export interface ProgressCircleProps {
 	size: "S" | "M" | "L";
 	value: number | null?;
 	indeterminate: boolean;
-	static_white: boolean;
+	staticWhite: boolean;
 	label: string;
 }
 
 export interface ProgressCircleInstance extends ProgressCircleProps, StoreActions<ProgressCircleProps>, IStateTreeNode {
-	readonly is_indeterminate: boolean;
+	readonly isIndeterminate: boolean;
 	readonly clamped: number;
-	readonly size_class: string;
-	readonly mask1_style: string;
-	readonly mask2_style: string;
+	readonly sizeClass: string;
+	readonly mask1Style: string;
+	readonly mask2Style: string;
 	setValue: (value: number) => boolean;
 }
 

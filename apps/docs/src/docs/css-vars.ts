@@ -120,7 +120,7 @@ export interface VarFilter {
 	search: string;
 	kinds: VarKind[];
 	group: string;
-	only_references: boolean;
+	onlyReferences: boolean;
 }
 
 export interface ResolvedVar extends CssVar {
@@ -133,7 +133,7 @@ export function filterVariables(vars: ResolvedVar[], filter: VarFilter): Resolve
 	return vars.filter((v) => {
 		if (filter.group !== "all" && v.group !== filter.group) return false;
 		if (filter.kinds.length && !filter.kinds.includes(v.kind)) return false;
-		if (filter.only_references && !referenceOf(v.raw)) return false;
+		if (filter.onlyReferences && !referenceOf(v.raw)) return false;
 		if (!words.length) return true;
 		const haystack = `${v.name} ${v.raw} ${v.resolved}`.toLowerCase();
 		return words.every((w) => haystack.includes(w));

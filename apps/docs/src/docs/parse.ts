@@ -2,13 +2,16 @@
  * Reads the snippet back from the Code tab's editor, so editing the code updates the
  * preview and the options form. It understands what `generateCode` writes:
  *
- *   <Button variant='accent' size="L" disabled pending=no [--mod-button-height:40px]> "Save"
+ *   const button = createButtonStore({ variant: 'accent', size: 'L', label: 'Save' })
+ *   <Button store=button [--mod-button-height:40px]>
  *
- * - literal values only: strings, yes/no/true/false, numbers, and bare flags (= yes)
- * - one `[...]` style block of `--custom-property:value` pairs
- * - the text after `>` on the same line becomes the content prop
+ * and, written by hand, attributes and text content on the tag:
  *
- * Attributes that are left out get their default value, so the code is the whole state.
+ *   <Button variant='accent' disabled [--mod-button-height:40px]> "Save"
+ *
+ * - literal values only: strings, yes/no/true/false, numbers, null, and bare flags (= yes)
+ * - one `[...]` style block of `--custom-property:value` pairs on the tag
+ * - what is left out keeps the store's default, so the code is the whole state
  */
 import { coerce, contentProp, type DocSpec, defaults, type PropValue } from "./spec";
 
@@ -66,23 +69,111 @@ export function parseStyle(block: string): Record<string, string> {
 	return mods;
 }
 
+type ValueRead = { raw: unknown; end: number } | { error: string; end: number };
+
+/** A literal value at `j`: a quoted string, yes/no/true/false, a number or null. */
+function readValue(code: string, j: number, stop: RegExp): ValueRead {
+	const v = code[j];
+	if (v === "'" || v === '"') {
+		const quoted = readQuoted(code, j);
+		return quoted ? { raw: quoted.value, end: quoted.end } : { error: "unclosed string", end: code.length };
+	}
+	if (v === "{" || v === "(" || v === "[") {
+		const end = readBalanced(code, j, v, v === "{" ? "}" : v === "(" ? ")" : "]");
+		return { error: "only literal values can be edited here", end: end < 0 ? code.length : end };
+	}
+	stop.lastIndex = j;
+	const m = stop.exec(code);
+	const text = m ? m[0] : "";
+	const end = stop.lastIndex || j + 1;
+	if (/^(yes|no|true|false)$/.test(text)) return { raw: text === "yes" || text === "true", end };
+	if (text === "null") return { raw: null, end };
+	if (/^-?\d+(\.\d+)?$/.test(text)) return { raw: Number(text), end };
+	return { error: "only literal values can be edited here", end };
+}
+
 export function parseCode(spec: DocSpec, code: string): ParseResult {
 	const values = defaults(spec);
 	const mods: Record<string, string> = {};
 	const errors: Issue[] = [];
 	const warnings: Issue[] = [];
 	const result = () => ({ ok: errors.length === 0, values, mods, errors, warnings });
+	const seen = new Set<string>();
 
+	function apply(name: string, raw: unknown, line: number) {
+		const prop = spec.props[name];
+		if (!prop) {
+			warnings.push({ line, message: `Unknown value "${name}" is ignored` });
+			return;
+		}
+		if (seen.has(name)) warnings.push({ line, message: `"${name}" is set twice; the last one wins` });
+		seen.add(name);
+		const coerced = coerce(prop, raw);
+		if (coerced.ok) values[name] = coerced.value;
+		else errors.push({ line, message: `${name}: ${coerced.reason}` });
+	}
+
+	// 1. the store: createButtonStore! or createButtonStore({ key: value, … })
+	// the call, not the name in the import line
+	const factory = new RegExp(`create${spec.tag}Store(?=[(!])`).exec(code);
+	if (factory) {
+		const i = factory.index + factory[0].length;
+		if (code[i] === "(") {
+			const end = readBalanced(code, i, "(", ")");
+			if (end < 0) {
+				errors.push({ line: lineAt(code, i), message: `Unclosed ( after create${spec.tag}Store` });
+				return result();
+			}
+			let k = i + 1;
+			while (/\s/.test(code[k] ?? "")) k++;
+			let close = end - 1;
+			if (code[k] === "{") {
+				const braceEnd = readBalanced(code, k, "{", "}");
+				if (braceEnd < 0 || braceEnd > close) {
+					errors.push({ line: lineAt(code, k), message: "Unclosed { in the store's values" });
+					return result();
+				}
+				k++;
+				close = braceEnd - 1;
+			}
+			while (k < close) {
+				const ch = code[k]!;
+				if (/[\s,]/.test(ch)) {
+					k++;
+					continue;
+				}
+				NAME.lastIndex = k;
+				const nameMatch = NAME.exec(code);
+				const line = lineAt(code, k);
+				if (!nameMatch) {
+					errors.push({ line, message: `Unexpected "${ch}" in the store's values` });
+					return result();
+				}
+				k = NAME.lastIndex;
+				while (code[k] === " " || code[k] === "\t") k++;
+				if (code[k] !== ":") {
+					errors.push({ line, message: `${nameMatch[0]}: expected "name: value"` });
+					return result();
+				}
+				k++;
+				while (code[k] === " " || code[k] === "\t") k++;
+				const read = readValue(code, k, /[^\s,})]+/y);
+				k = read.end;
+				if ("error" in read) errors.push({ line, message: `${nameMatch[0]}: ${read.error}` });
+				else apply(nameMatch[0], read.raw, line);
+			}
+		}
+	}
+
+	// 2. the tag: its style block, and attributes or text content written by hand
 	const tagMatch = new RegExp(`<${spec.tag}(?=[\\s>\\[])`).exec(code);
 	if (!tagMatch) {
 		errors.push({ line: 1, message: `No <${spec.tag}> tag found` });
 		return result();
 	}
 
-	const seen = new Set<string>();
 	let i = tagMatch.index + tagMatch[0].length;
 	let closed = false;
-
 	while (i < code.length) {
 		const ch = code[i]!;
 		if (/\s/.test(ch)) {
@@ -115,51 +206,25 @@ export function parseCode(spec: DocSpec, code: string): ParseResult {
 		const line = lineAt(code, i);
 		i = NAME.lastIndex;
 
-		let raw: unknown = true;
 		let j = i;
 		while (code[j] === " " || code[j] === "\t") j++;
-		if (code[j] === "=") {
-			j++;
-			while (code[j] === " " || code[j] === "\t") j++;
-			const v = code[j];
-			if (v === "'" || v === '"') {
-				const quoted = readQuoted(code, j);
-				if (!quoted) {
-					errors.push({ line, message: `Unclosed string for ${name}` });
-					return result();
-				}
-				raw = quoted.value;
-				i = quoted.end;
-			} else if (v === "{" || v === "(") {
-				const end = readBalanced(code, j, v, v === "{" ? "}" : ")");
-				errors.push({ line, message: `${name}: only literal values can be edited here` });
-				i = end < 0 ? code.length : end;
-				continue;
-			} else {
-				const token = /[^\s>[]+/y;
-				token.lastIndex = j;
-				const m = token.exec(code);
-				const text = m ? m[0] : "";
-				i = token.lastIndex || j;
-				if (/^(yes|no|true|false)$/.test(text)) raw = text === "yes" || text === "true";
-				else if (/^-?\d+(\.\d+)?$/.test(text)) raw = Number(text);
-				else {
-					errors.push({ line, message: `${name}: only literal values can be edited here` });
-					continue;
-				}
-			}
-		}
-
-		const prop = spec.props[name];
-		if (!prop || prop.content) {
-			warnings.push({ line, message: `Unknown attribute "${name}" is ignored` });
+		if (code[j] !== "=") {
+			apply(name, true, line); // a bare flag
 			continue;
 		}
-		if (seen.has(name)) warnings.push({ line, message: `"${name}" is set twice; the last one wins` });
-		seen.add(name);
-		const coerced = coerce(prop, raw);
-		if (coerced.ok) values[name] = coerced.value;
-		else errors.push({ line, message: `${name}: ${coerced.reason}` });
+		j++;
+		while (code[j] === " " || code[j] === "\t") j++;
+		if (name === "store") {
+			// store=button: the variable holding the store read above
+			const variable = /[A-Za-z_$][\w$]*/y;
+			variable.lastIndex = j;
+			i = variable.exec(code) ? variable.lastIndex : j;
+			continue;
+		}
+		const read = readValue(code, j, /[^\s>[]+/y);
+		i = read.end;
+		if ("error" in read) errors.push({ line, message: `${name}: ${read.error}` });
+		else apply(name, read.raw, line);
 	}
 
 	if (!closed) {
@@ -167,13 +232,14 @@ export function parseCode(spec: DocSpec, code: string): ParseResult {
 		return result();
 	}
 
+	// text after > (on the same line) is the content prop, written by hand
 	const content = contentProp(spec);
-	if (content) {
-		const rest = code.slice(i).split("\n")[0]!.trim();
-		if (rest === "") values[content] = "";
+	const rest = code.slice(i).split("\n")[0]!.trim();
+	if (rest) {
+		if (!content) warnings.push({ line: lineAt(code, i), message: `<${spec.tag}> takes no text content` });
 		else if (rest[0] === "'" || rest[0] === '"') {
 			const quoted = readQuoted(rest, 0);
-			if (quoted) values[content] = quoted.value;
+			if (quoted) apply(content, quoted.value, lineAt(code, i));
 			else errors.push({ line: lineAt(code, i), message: "Unclosed string after >" });
 		} else {
 			errors.push({ line: lineAt(code, i), message: "Content after > must be a quoted string" });

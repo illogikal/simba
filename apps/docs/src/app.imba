@@ -26,7 +26,8 @@ tag HomePage
 		<div.isn-Cards>
 			for g in GUIDES
 				<a.isn-Card route-to=g.path>
-					<h3> g.title
+					# h2: the guides come before the "Components" heading
+					<h2> g.title
 		<h2.isn-H2> "Components"
 		<div.isn-Cards>
 			for doc in docs
@@ -51,7 +52,7 @@ tag NavLink
 		> title
 
 # The browser tab's title for a path: the page's own name first.
-def page_title path
+def pageTitle path
 	const name = docForPath(path)..name or GUIDES.find(do $1.path == path)..title
 	name ? "{name} · imba-spectrum-next" : 'imba-spectrum-next'
 
@@ -61,7 +62,7 @@ export tag app-root
 
 	def rendered
 		# screen readers announce the new title after a route change
-		globalThis.document.title = page_title(imba.router.pathname)
+		globalThis.document.title = pageTitle(imba.router.pathname)
 
 	<self.isn-Site>
 		<header.isn-Site-header>

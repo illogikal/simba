@@ -76,7 +76,7 @@ exports[`Button layout matches the snapshot 1`] = `
       },
     ],
   },
-  "icon=Edit&hide_label=true&label=Edit": {
+  "icon=Edit&hideLabel=true&label=Edit": {
     "after": 6,
     "element": "button",
     "height": 32,
@@ -90,7 +90,7 @@ exports[`Button layout matches the snapshot 1`] = `
       },
     ],
   },
-  "icon=Edit&icon_after=true": {
+  "icon=Edit&iconAfter=true": {
     "after": 16,
     "element": "button",
     "height": 32,
@@ -165,6 +165,415 @@ exports[`Button layout matches the snapshot 1`] = `
         "top": 2,
       },
     ],
+  },
+}
+`;
+
+exports[`component layout button presets match the snapshot 1`] = `
+{
+  "Cancel": {
+    "height": 32,
+    "parts": [
+      {
+        "height": 28,
+        "part": "spectrum-Button-label",
+        "top": 2,
+      },
+    ],
+    "top": 0,
+  },
+  "Default": {
+    "height": 32,
+    "parts": [
+      {
+        "height": 28,
+        "part": "spectrum-Button-label",
+        "top": 2,
+      },
+    ],
+    "top": 0,
+  },
+  "Delete": {
+    "height": 32,
+    "parts": [
+      {
+        "height": 20,
+        "part": "spectrum-Icon",
+        "top": 6,
+        "width": 20,
+      },
+      {
+        "height": 28,
+        "part": "spectrum-Button-label",
+        "top": 2,
+      },
+    ],
+    "top": 0,
+  },
+  "Icon only": {
+    "height": 32,
+    "parts": [
+      {
+        "height": 20,
+        "part": "spectrum-Icon",
+        "top": 6,
+        "width": 20,
+      },
+    ],
+    "top": 0,
+    "width": 32,
+  },
+  "Link": {
+    "height": 32,
+    "parts": [
+      {
+        "height": 28,
+        "part": "spectrum-Button-label",
+        "top": 2,
+      },
+    ],
+    "top": 0,
+  },
+  "Over an image": {
+    "height": 32,
+    "parts": [
+      {
+        "height": 28,
+        "part": "spectrum-Button-label",
+        "top": 2,
+      },
+    ],
+    "top": 0,
+  },
+  "Save (primary action)": {
+    "height": 32,
+    "parts": [
+      {
+        "height": 28,
+        "part": "spectrum-Button-label",
+        "top": 2,
+      },
+    ],
+    "top": 0,
+  },
+  "Saving…": {
+    "height": 32,
+    "parts": [
+      {
+        "height": 28,
+        "part": "spectrum-Button-label",
+        "top": 2,
+      },
+      {
+        "height": 16,
+        "part": "spectrum-ProgressCircle",
+        "top": 8,
+        "width": 16,
+      },
+      {
+        "height": 16,
+        "part": "spectrum-ProgressCircle-track",
+        "top": 8,
+        "width": 16,
+      },
+      {
+        "height": 22,
+        "part": "spectrum-ProgressCircle-fills",
+        "top": 5,
+        "width": 22,
+      },
+      {
+        "height": 18,
+        "part": "spectrum-ProgressCircle-fillMask1",
+        "top": 5,
+        "width": 15,
+      },
+      {
+        "height": 13,
+        "part": "spectrum-ProgressCircle-fillSubMask1",
+        "top": 6,
+        "width": 18,
+      },
+      {
+        "height": 21,
+        "part": "spectrum-ProgressCircle-fill",
+        "top": 6,
+        "width": 21,
+      },
+      {
+        "height": 18,
+        "part": "spectrum-ProgressCircle-fillMask2",
+        "top": 9,
+        "width": 15,
+      },
+      {
+        "height": 18,
+        "part": "spectrum-ProgressCircle-fillSubMask2",
+        "top": 5,
+        "width": 15,
+      },
+      {
+        "height": 22,
+        "part": "spectrum-ProgressCircle-fill",
+        "top": 5,
+        "width": 22,
+      },
+    ],
+    "top": 0,
+  },
+}
+`;
+
+exports[`component layout icon presets match the snapshot 1`] = `
+{
+  "Default": {
+    "height": 20,
+    "parts": [],
+    "top": 0,
+    "width": 20,
+  },
+  "Direction-aware": {
+    "height": 22,
+    "parts": [],
+    "top": 0,
+    "width": 22,
+  },
+  "Large, labelled": {
+    "height": 26,
+    "parts": [],
+    "top": 0,
+    "width": 26,
+  },
+  "Small": {
+    "height": 16,
+    "parts": [],
+    "top": 0,
+    "width": 16,
+  },
+}
+`;
+
+exports[`component layout progress-circle presets match the snapshot 1`] = `
+{
+  "Almost done": {
+    "height": 64,
+    "parts": [
+      {
+        "height": 64,
+        "part": "spectrum-ProgressCircle-track",
+        "top": 0,
+        "width": 64,
+      },
+      {
+        "height": 64,
+        "part": "spectrum-ProgressCircle-fills",
+        "top": 0,
+        "width": 64,
+      },
+      {
+        "height": 64,
+        "part": "spectrum-ProgressCircle-fillMask1",
+        "top": 0,
+        "width": 32,
+      },
+      {
+        "height": 64,
+        "part": "spectrum-ProgressCircle-fillSubMask1",
+        "top": 0,
+        "width": 32,
+      },
+      {
+        "height": 64,
+        "part": "spectrum-ProgressCircle-fill",
+        "top": 0,
+        "width": 64,
+      },
+      {
+        "height": 64,
+        "part": "spectrum-ProgressCircle-fillMask2",
+        "top": 0,
+        "width": 32,
+      },
+      {
+        "height": 71,
+        "part": "spectrum-ProgressCircle-fillSubMask2",
+        "top": -13,
+        "width": 64,
+      },
+      {
+        "height": 89,
+        "part": "spectrum-ProgressCircle-fill",
+        "top": -13,
+        "width": 89,
+      },
+    ],
+    "top": 0,
+    "width": 64,
+  },
+  "Default": {
+    "height": 32,
+    "parts": [
+      {
+        "height": 32,
+        "part": "spectrum-ProgressCircle-track",
+        "top": 0,
+        "width": 32,
+      },
+      {
+        "height": 32,
+        "part": "spectrum-ProgressCircle-fills",
+        "top": 0,
+        "width": 32,
+      },
+      {
+        "height": 32,
+        "part": "spectrum-ProgressCircle-fillMask1",
+        "top": 0,
+        "width": 16,
+      },
+      {
+        "height": 32,
+        "part": "spectrum-ProgressCircle-fillSubMask1",
+        "top": 0,
+        "width": 16,
+      },
+      {
+        "height": 32,
+        "part": "spectrum-ProgressCircle-fill",
+        "top": 0,
+        "width": 32,
+      },
+      {
+        "height": 32,
+        "part": "spectrum-ProgressCircle-fillMask2",
+        "top": 0,
+        "width": 16,
+      },
+      {
+        "height": 35,
+        "part": "spectrum-ProgressCircle-fillSubMask2",
+        "top": -6,
+        "width": 32,
+      },
+      {
+        "height": 45,
+        "part": "spectrum-ProgressCircle-fill",
+        "top": -6,
+        "width": 45,
+      },
+    ],
+    "top": 0,
+    "width": 32,
+  },
+  "Loading (indeterminate)": {
+    "height": 32,
+    "parts": [
+      {
+        "height": 32,
+        "part": "spectrum-ProgressCircle-track",
+        "top": 0,
+        "width": 32,
+      },
+      {
+        "height": 44,
+        "part": "spectrum-ProgressCircle-fills",
+        "top": -6,
+        "width": 44,
+      },
+      {
+        "height": 36,
+        "part": "spectrum-ProgressCircle-fillMask1",
+        "top": -6,
+        "width": 30,
+      },
+      {
+        "height": 23,
+        "part": "spectrum-ProgressCircle-fillSubMask1",
+        "top": -3,
+        "width": 35,
+      },
+      {
+        "height": 38,
+        "part": "spectrum-ProgressCircle-fill",
+        "top": -3,
+        "width": 38,
+      },
+      {
+        "height": 36,
+        "part": "spectrum-ProgressCircle-fillMask2",
+        "top": 2,
+        "width": 30,
+      },
+      {
+        "height": 36,
+        "part": "spectrum-ProgressCircle-fillSubMask2",
+        "top": -6,
+        "width": 30,
+      },
+      {
+        "height": 44,
+        "part": "spectrum-ProgressCircle-fill",
+        "top": -6,
+        "width": 44,
+      },
+    ],
+    "top": 0,
+    "width": 32,
+  },
+  "Over an image": {
+    "height": 32,
+    "parts": [
+      {
+        "height": 32,
+        "part": "spectrum-ProgressCircle-track",
+        "top": 0,
+        "width": 32,
+      },
+      {
+        "height": 43,
+        "part": "spectrum-ProgressCircle-fills",
+        "top": -6,
+        "width": 43,
+      },
+      {
+        "height": 36,
+        "part": "spectrum-ProgressCircle-fillMask1",
+        "top": -6,
+        "width": 29,
+      },
+      {
+        "height": 27,
+        "part": "spectrum-ProgressCircle-fillSubMask1",
+        "top": -5,
+        "width": 36,
+      },
+      {
+        "height": 42,
+        "part": "spectrum-ProgressCircle-fill",
+        "top": -5,
+        "width": 42,
+      },
+      {
+        "height": 36,
+        "part": "spectrum-ProgressCircle-fillMask2",
+        "top": 2,
+        "width": 29,
+      },
+      {
+        "height": 36,
+        "part": "spectrum-ProgressCircle-fillSubMask2",
+        "top": -6,
+        "width": 29,
+      },
+      {
+        "height": 43,
+        "part": "spectrum-ProgressCircle-fill",
+        "top": -6,
+        "width": 43,
+      },
+    ],
+    "top": 0,
+    "width": 32,
   },
 }
 `;

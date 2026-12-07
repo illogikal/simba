@@ -11,11 +11,11 @@ export const IconStore = types.model('IconStore', {
 	name: types.optional(types.string, '')
 	size: types.optional(types.enumeration('IconSize', ICON_SIZES), 'M')
 	label: types.optional(types.string, '')
-	flip_rtl: types.optional(types.boolean, no)
+	flipRtl: types.optional(types.boolean, no)
 }).volatile(do
 	{
 		svg: null # type: import("./icon-loader").IconData | null
-		loaded_name: null # type: string | null
+		loadedName: null # type: string | null
 		loading: no
 	}
 ).views(do(store)
@@ -23,8 +23,8 @@ export const IconStore = types.model('IconStore', {
 		get decorative
 			!store.label
 
-		get needs_load
-			store.loaded_name != store.name
+		get needsLoad
+			store.loadedName != store.name
 	}
 ).actions(do(store)
 	{
@@ -33,8 +33,8 @@ export const IconStore = types.model('IconStore', {
 		# (volatile state, so call imba.commit! after it; the Icon tag does).
 		load: do # type: () => Promise<import("./icon-loader").IconData | null>
 			const name = store.name
-			return Promise.resolve(store.svg) if store.loaded_name == name
-			store.loaded_name = name
+			return Promise.resolve(store.svg) if store.loadedName == name
+			store.loadedName = name
 			store.svg = null
 			store.loading = no
 			return Promise.resolve(null) unless name
@@ -42,7 +42,7 @@ export const IconStore = types.model('IconStore', {
 			loadIcon(name).then(do(icon) store.loaded(name, icon))
 		loaded: do(name, icon) # type: (name: string, icon: import("./icon-loader").IconData | null) => import("./icon-loader").IconData | null
 			# a newer name may have been set while this one loaded
-			return null unless store.name == name and store.loaded_name == name
+			return null unless store.name == name and store.loadedName == name
 			store.svg = icon
 			store.loading = no
 			icon

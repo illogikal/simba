@@ -1,5 +1,6 @@
 import metadata from "@spectrum-css/progresscircle/metadata.json";
-import type { DocSpec } from "../../docs/spec";
+import { PROGRESS_CIRCLE_SIZES } from "imba-spectrum-next/progress-circle";
+import { type DocSpec, enumOptions } from "../../docs/spec";
 
 export const progressCircleDocs: DocSpec = {
 	id: "progress-circle",
@@ -17,14 +18,10 @@ export const progressCircleDocs: DocSpec = {
 			type: "enum",
 			default: "M",
 			group: "Appearance",
-			options: [
-				{ value: "S", label: "Small" },
-				{ value: "M", label: "Medium" },
-				{ value: "L", label: "Large" },
-			],
+			options: enumOptions(PROGRESS_CIRCLE_SIZES),
 			description: "Size of the circle.",
 		},
-		static_white: {
+		staticWhite: {
 			type: "boolean",
 			default: false,
 			group: "Appearance",
@@ -38,7 +35,8 @@ export const progressCircleDocs: DocSpec = {
 		},
 		value: {
 			type: "number",
-			default: 60,
+			default: null,
+			example: 60,
 			group: "Progress",
 			description: "Progress from 0 to 100. Leave it out (or set `indeterminate`) when the duration is unknown.",
 		},
@@ -53,8 +51,8 @@ export const progressCircleDocs: DocSpec = {
 		{ name: "Default", values: {} },
 		{ name: "Loading (indeterminate)", values: { indeterminate: true } },
 		{ name: "Almost done", values: { value: 90, size: "L" } },
-		{ name: "Over an image", values: { static_white: true, indeterminate: true } },
+		{ name: "Over an image", values: { staticWhite: true, indeterminate: true } },
 	],
 	mods: (metadata as { modifiers: string[] }).modifiers,
-	stage: (values) => (values.static_white ? "dark" : "default"),
+	stage: (values) => (values.staticWhite ? "dark" : "default"),
 };

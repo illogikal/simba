@@ -8,15 +8,15 @@ export interface IconProps {
 	name: string;
 	size: "XXS" | "XS" | "S" | "M" | "L" | "XL" | "XXL";
 	label: string;
-	flip_rtl: boolean;
+	flipRtl: boolean;
 }
 
 export interface IconInstance extends IconProps, StoreActions<IconProps>, IStateTreeNode {
 	readonly svg: import("./icon-loader").IconData | null;
-	readonly loaded_name: string | null;
+	readonly loadedName: string | null;
 	readonly loading: boolean;
 	readonly decorative: boolean;
-	readonly needs_load: boolean;
+	readonly needsLoad: boolean;
 	load: () => Promise<import("./icon-loader").IconData | null>;
 	loaded: (name: string, icon: import("./icon-loader").IconData | null) => import("./icon-loader").IconData | null;
 }

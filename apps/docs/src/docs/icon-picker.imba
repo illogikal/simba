@@ -7,7 +7,7 @@ let pickers = 0
 # A text field for a Spectrum workflow icon name, with a dropdown of matching icons, each
 # shown next to its name. Names that start with what you typed come first.
 #
-#   <IconPicker input_id='prop-button-icon' value=name placeholder='e.g. Edit' @pick=(set e.detail)>
+#   <IconPicker inputId='prop-button-icon' value=name placeholder='e.g. Edit' @pick=(set e.detail)>
 #
 # `pick` fires with an icon name when one is chosen (a click, Enter on the highlighted one,
 # or typing a whole name, in any case), and with '' when the field is emptied. Keys: ↓/↑ move through the list, Enter picks, Escape
@@ -16,13 +16,13 @@ let pickers = 0
 export tag IconPicker
 	prop value = ''
 	prop placeholder = ''
-	prop input_id = ''
+	prop inputId = ''
 	names = []
 	open = no
 	active = -1
 	# what the user typed since the last pick; null shows `value`
 	typed = null
-	#list_id = "isn-IconPicker-{++pickers}"
+	#listId = "isn-IconPicker-{++pickers}"
 
 	def mount
 		names = await loadIconNames!
@@ -94,7 +94,7 @@ export tag IconPicker
 		const input = $input
 		return unless input
 		if open and active >= 0
-			input.setAttribute('aria-activedescendant', "{#list_id}-{active}")
+			input.setAttribute('aria-activedescendant', "{#listId}-{active}")
 			$list..querySelector('.is-active')..scrollIntoView(block: 'nearest')
 		else
 			input.removeAttribute('aria-activedescendant')
@@ -104,7 +104,7 @@ export tag IconPicker
 			<span.isn-IconPicker-current aria-hidden='true'>
 				<Icon name=value size='S'>
 		<input$input.isn-Input
-			id=input_id
+			id=inputId
 			type='text'
 			role='combobox'
 			autocomplete='off'
@@ -113,19 +113,19 @@ export tag IconPicker
 			placeholder=placeholder
 			ariaAutoComplete='list'
 			ariaExpanded=(open ? 'true' : 'false')
-			aria-controls=#list_id
+			aria-controls=#listId
 			@input=typing
 			@keydown=keydown
 			@pointerdown=(open = yes)
 			@blur=blur
 		>
 		# tabindex -1: the list scrolls, but focus stays in the field (aria-activedescendant)
-		<ul$list.isn-IconPicker-list id=#list_id role='listbox' ariaLabel='Icons' tabindex='-1' hidden=!open>
+		<ul$list.isn-IconPicker-list id=#listId role='listbox' ariaLabel='Icons' tabindex='-1' hidden=!open>
 			if open
 				for name, i in matches
 					# pointerdown, not click: picking must happen before the field's blur closes the list
 					<li.isn-IconPicker-option
-						id="{#list_id}-{i}"
+						id="{#listId}-{i}"
 						role='option'
 						ariaSelected=(i == active ? 'true' : 'false')
 						.is-active=(i == active)
