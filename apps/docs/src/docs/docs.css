@@ -161,6 +161,72 @@
 	outline-offset: 2px;
 }
 
+/* ---------- icon picker (icon-picker.imba) ---------- */
+.isn-IconPicker {
+	position: relative;
+	display: flex;
+}
+
+.isn-IconPicker .isn-Input {
+	inline-size: 100%;
+}
+
+.isn-IconPicker.is-known .isn-Input {
+	padding-inline-start: 30px;
+}
+
+.isn-IconPicker-current {
+	position: absolute;
+	inset-block: 0;
+	inset-inline-start: 8px;
+	display: flex;
+	align-items: center;
+	color: var(--spectrum-gray-800);
+	pointer-events: none;
+}
+
+.isn-IconPicker-list {
+	position: absolute;
+	z-index: 20;
+	inset-inline: 0;
+	inset-block-start: calc(100% + 4px);
+	max-block-size: 280px;
+	overflow-y: auto;
+	margin: 0;
+	padding: 4px;
+	list-style: none;
+	background: var(--spectrum-gray-50);
+	border: 1px solid var(--spectrum-gray-400);
+	border-radius: var(--spectrum-corner-radius-100);
+	box-shadow: 0 4px 16px rgb(0 0 0 / 0.16);
+}
+
+.isn-IconPicker-list[hidden] {
+	display: none;
+}
+
+.isn-IconPicker-option {
+	display: flex;
+	align-items: center;
+	gap: 8px;
+	padding: 4px 8px;
+	border-radius: var(--spectrum-corner-radius-75);
+	font-size: var(--spectrum-font-size-100);
+	color: var(--spectrum-gray-900);
+	cursor: pointer;
+}
+
+.isn-IconPicker-option:hover,
+.isn-IconPicker-option.is-active {
+	background: var(--spectrum-gray-200);
+}
+
+.isn-IconPicker-empty {
+	padding: 4px 8px;
+	font-size: var(--spectrum-font-size-75);
+	color: var(--spectrum-gray-700);
+}
+
 .isn-Check {
 	display: inline-flex;
 	align-items: center;

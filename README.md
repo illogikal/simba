@@ -97,7 +97,7 @@ apps/docs/                      the docs site
       doc-page.imba             the page: stage, presets, tabs
       pages/                    get-started · preview · variables (+ .store) · color-studio (+ .store)
       css-vars.ts · color-tools.ts  logic of the variables page and the color studio
-      props-form.imba · api-table.imba · mods-panel.imba · theme-switcher.imba · vision.imba · docs.css
+      props-form.imba · icon-picker.imba (icon field with suggestions) · api-table.imba · mods-panel.imba · theme-switcher.imba · vision.imba · docs.css
     editor/                     code-editor.imba (Monaco tag) · monaco.ts (built separately) · imba-language (Monarch grammar from `imba/program`) · imba-dark-theme
   test/                         docs logic, pages, server
 ```
