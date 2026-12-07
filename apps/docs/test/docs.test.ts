@@ -122,8 +122,8 @@ describe("parseCode", () => {
 describe("playground store", () => {
 	test("set validates and clears the preset", () => {
 		const pg = createPlayground(spec);
-		expect(pg.applyPreset("Delete")).toBe(true);
-		expect(pg.preset).toBe("Delete");
+		expect(pg.applyPreset("delete")).toBe(true);
+		expect(pg.preset).toBe("delete");
 		expect(pg.set("size", "XXL")).toBe(false);
 		expect(pg.value("size")).toBe("M");
 		expect(pg.set("size", "L")).toBe(true);

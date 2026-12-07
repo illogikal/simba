@@ -1,4 +1,6 @@
 import { CodeBlock } from '../code-block'
+import { Rich } from '../rich'
+import { t } from '../../i18n/index'
 
 # The package is on GitHub Packages as @illogikal/imba-spectrum-next; it is installed under
 # its plain name (an npm alias), so imports stay 'imba-spectrum-next/…'.
@@ -11,14 +13,15 @@ const MANAGERS = [
 	{ id: 'yarn', label: 'yarn', install: "yarn add {PACKAGE}", config_file: '.yarnrc.yml', config: 'npmScopes:\n  illogikal:\n    npmRegistryServer: "https://npm.pkg.github.com"\n    npmAuthToken: "$\{GITHUB_TOKEN\}"' }
 ]
 
+# titles: t("getStarted.sections.<id>")
 const SECTIONS = [
-	{ id: 'install', title: '1. Install' }
-	{ id: 'compile', title: '2. Compile Imba from node_modules' }
-	{ id: 'theme', title: '3. Apply the theme' }
-	{ id: 'icons', title: '4. Serve the icons' }
-	{ id: 'button', title: '5. Add a button' }
-	{ id: 'store', title: '6. Drive it from a store' }
-	{ id: 'restyle', title: '7. Restyle' }
+	{ id: 'install' }
+	{ id: 'compile' }
+	{ id: 'theme' }
+	{ id: 'icons' }
+	{ id: 'button' }
+	{ id: 'store' }
+	{ id: 'restyle' }
 ]
 
 # How to use imba-spectrum-next in an Imba app, from install to the first button.
@@ -29,29 +32,18 @@ export tag GetStartedPage
 		MANAGERS.find(do $1.id == manager) or MANAGERS[0]
 
 	<self.isn-Guide>
-		<h1.isn-H1> "Get started"
+		<h1.isn-H1> t("guides.getStarted")
 		<p.isn-DocPage-description>
-			"Imba components styled by Adobe Spectrum. Each component is three Imba files: the tag, "
-			"Spectrum's CSS copied into Imba (.styles.imba) and a mobx-state-tree store with all of its data (.store.imba). "
-			"These steps take about 10 minutes in an existing Imba + Bun project."
+			t("getStarted.description")
 
-		<nav.isn-Guide-toc aria-label='On this page'>
+		<nav.isn-Guide-toc aria-label=t('getStarted.toc')>
 			for s in SECTIONS
-				<a href="#{s.id}"> s.title
+				<a href="#{s.id}"> t("getStarted.sections.{s.id}")
 
 		<section id='install'>
-			<h2.isn-H2> "1. Install"
-			<p>
-				"The package is on GitHub Packages as "
-				<code> "@illogikal/imba-spectrum-next"
-				". Point the "
-				<code> "@illogikal"
-				" scope at GitHub's registry, with a GitHub token that can read packages ("
-				<code> "read:packages"
-				") in "
-				<code> "GITHUB_TOKEN"
-				":"
-			<div.isn-Tabs.isn-Tabs--compact role='tablist' aria-label='Package manager'>
+			<h2.isn-H2> t("getStarted.sections.install")
+			<p> <Rich text=t("getStarted.install.registry")>
+			<div.isn-Tabs.isn-Tabs--compact role='tablist' aria-label=t('getStarted.install.manager')>
 				for m in MANAGERS
 					<button.isn-Tab
 						type='button'
@@ -61,20 +53,12 @@ export tag GetStartedPage
 						@click=(manager = m.id)
 					> m.label
 			<CodeBlock title=current.config_file code=current.config>
-			<p>
-				"Then install it under its plain name, so every import is "
-				<code> "imba-spectrum-next/…"
-				":"
-			<CodeBlock title='Terminal' code=current.install>
+			<p> <Rich text=t("getStarted.install.alias")>
+			<CodeBlock title=t('getStarted.terminal') language='shell' code=current.install>
 
 		<section id='compile'>
-			<h2.isn-H2> "2. Compile Imba from node_modules"
-			<p>
-				"The package ships Imba source, not compiled JavaScript, so your build compiles the .imba files inside "
-				<code> "node_modules/imba-spectrum-next"
-				" too. The package brings the Bun plugin that does it ("
-				<code> "imba-spectrum-next/bun-plugin"
-				"); use it for the browser build:"
+			<h2.isn-H2> t("getStarted.sections.compile")
+			<p> <Rich text=t("getStarted.compile.browser")>
 			<CodeBlock title='tools/build-client.ts' code="""
 import \{ imbaPlugin, collectedCss \} from 'imba-spectrum-next/bun-plugin'
 
@@ -90,20 +74,12 @@ await Bun.write('public/assets/app.css', [...collectedCss.values()].join('\\n'))
 """
 			>
 
-			<p>
-				"Code that Bun runs directly (a server, tests) needs the plugin too, from a preload file listed in "
-				<code> "bunfig.toml"
-				" ("
-				<code> "preload = ['./preload.ts']"
-				"):"
+			<p> <Rich text=t("getStarted.compile.preload")>
 			<CodeBlock title='preload.ts' code="import \{ plugin \} from 'bun'\nimport \{ imbaPlugin \} from 'imba-spectrum-next/bun-plugin'\n\nplugin(imbaPlugin('node'))">
 
 		<section id='theme'>
-			<h2.isn-H2> "3. Apply the theme"
-			<p>
-				"Importing the package brings the Spectrum tokens. "
-				<code> "theme.apply!"
-				" puts the color, scale and direction classes on <html> and keeps them in sync with the theme store (saved in localStorage)."
+			<h2.isn-H2> t("getStarted.sections.theme")
+			<p> <Rich text=t("getStarted.theme.apply")>
 			<CodeBlock title='src/main.imba' code="""
 import \{ theme \} from 'imba-spectrum-next/theme'
 
@@ -115,17 +91,12 @@ theme.set('dir', 'ltr')        # 'ltr' | 'rtl'
 imba.mount <app>
 """
 			>
-			<p> "Without theme.apply!, put the classes on <html> yourself:"
+			<p> <Rich text=t("getStarted.theme.manual")>
 			<CodeBlock title='public/index.html' code='<html lang="en" dir="ltr" class="spectrum spectrum--light spectrum--medium">'>
 
 		<section id='icons'>
-			<h2.isn-H2> "4. Serve the icons"
-			<p>
-				"Icons are Spectrum workflow icons, loaded by name from "
-				<code> "/icons/<Name>.svg"
-				". Serve them from the package (the docs server does the same), or point the components elsewhere with "
-				<code> "setIconBaseUrl(url)"
-				"."
+			<h2.isn-H2> t("getStarted.sections.icons")
+			<p> <Rich text=t("getStarted.icons.serve")>
 			<CodeBlock title='server.ts' code="""
 const iconDir = 'node_modules/@adobe/spectrum-css-workflow-icons/dist/assets/svg'
 
@@ -138,9 +109,8 @@ if (icon) return new Response(Bun.file(`$\{iconDir\}/S2_Icon_$\{icon[1]\}_20_N.s
 			>
 
 		<section id='button'>
-			<h2.isn-H2> "5. Add a button"
-			<p>
-				"Attributes work like any Imba tag. Every component page has an editor: change the options there and copy the code."
+			<h2.isn-H2> t("getStarted.sections.button")
+			<p> t("getStarted.button.attributes")
 			<CodeBlock title='src/app.imba' code="""
 import \{ Button \} from 'imba-spectrum-next/button'
 
@@ -151,16 +121,11 @@ tag app
 		<Button variant='negative' icon='Delete'> "Delete"
 """
 			>
-			<p>
-				<a route-to='/components/button'> "Open the Button page"
-				" · "
-				<a route-to='/preview'> "Preview every component"
+			<p> <Rich text=t("getStarted.button.next")>
 
 		<section id='store'>
-			<h2.isn-H2> "6. Drive it from a store"
-			<p>
-				"All of a component's data lives in a mobx-state-tree store. Pass your own and change it from anywhere: "
-				"the button re-renders. Invalid values are ignored, so the store always holds something Spectrum can draw."
+			<h2.isn-H2> t("getStarted.sections.store")
+			<p> t("getStarted.store.intro")
 			<CodeBlock title='src/app.imba' code="""
 import \{ Button, createButtonStore \} from 'imba-spectrum-next/button'
 
@@ -177,12 +142,8 @@ tag app
 			>
 
 		<section id='restyle'>
-			<h2.isn-H2> "7. Restyle"
-			<p>
-				"Set Spectrum's --mod-* custom properties on a component or any ancestor. Each component page lists them, "
-				"with their current values, under Mods. For app-wide changes, override the tokens; the "
-				<a route-to='/variables'> "CSS variables"
-				" page lists all of them."
+			<h2.isn-H2> t("getStarted.sections.restyle")
+			<p> <Rich text=t("getStarted.restyle.mods")>
 			<CodeBlock title='src/app.imba' code="""
 # one button
 <Button [--mod-button-border-radius:4px]> "Square-ish"

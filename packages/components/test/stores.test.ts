@@ -20,6 +20,7 @@ describe("ButtonStore", () => {
 			hideLabel: false,
 			disabled: false,
 			pending: false,
+			pendingLabel: "pending",
 			noWrap: false,
 			href: "",
 			target: "",
@@ -197,6 +198,7 @@ describe("Button accessible name", () => {
 		expect(name({ label: "Save", pending: true })).toBe("Save pending");
 		expect(name({ label: "Edit", icon: "Edit", hideLabel: true })).toBe("Edit");
 		expect(name({ icon: "Edit", hideLabel: true, pending: true })).toBe("Edit pending");
+		expect(name({ label: "Guardar", pending: true, pendingLabel: "pendiente" })).toBe("Guardar pendiente");
 		expect(name({ pending: true })).toBeNull(); // text in the tag's content: the content names it
 	});
 });

@@ -1,4 +1,5 @@
 import { IconPicker } from './icon-picker'
+import { t } from '../i18n/index'
 
 # One control for one prop: checkbox, select or text field, by the prop's type.
 tag PropControl
@@ -44,7 +45,7 @@ tag PropControl
 						@input=playground.set(key, e.target.value)
 					>
 
-# The Options tab: one control per prop of the doc spec, grouped by `group`.
+# The Options tab: one control per prop of the doc spec, grouped by `group` (a key of docs.groups).
 # Writes go through the playground store, so the preview, code and URL follow.
 export tag PropsForm
 	prop playground
@@ -53,13 +54,13 @@ export tag PropsForm
 		const out = {}
 		for own key, p of playground.spec.props
 			continue if p.hidden
-			const name = p.group or 'Props'
+			const name = p.group or 'props'
 			(out[name] ||= []).push([key, p])
 		Object.entries(out)
 
 	<self.isn-PropsForm>
 		for [name, entries] in groups
 			<fieldset.isn-PropsForm-group>
-				<legend.isn-PropsForm-legend> name
+				<legend.isn-PropsForm-legend> t("docs.groups.{name}")
 				for [key, p] in entries
 					<PropControl playground=playground name=key specProp=p>

@@ -1,3 +1,5 @@
+import { t } from '../i18n/index'
+
 # The "Mods" tab: every --mod-* custom property the component's Spectrum CSS reads,
 # with the value it currently resolves to in the preview and a field to override it.
 # Overrides go into the playground, so they also show up in the code and the URL.
@@ -36,19 +38,18 @@ export tag ModsPanel
 
 	<self.isn-ModsPanel>
 		<p.isn-Help>
-			"Spectrum reads these custom properties before its own tokens. Set them on the tag "
-			"(as below) or on any ancestor to restyle without overriding Spectrum's selectors."
+			t("mods.help")
 		<input.isn-Input.isn-ModsPanel-filter
 			type='search'
-			placeholder='Filter, e.g. radius'
+			placeholder=t('mods.filter')
 			value=filter
 			@input=(filter = e.target.value)
 		>
 		<table.isn-Table>
 			<thead> <tr>
-				<th> "Custom property"
-				<th> "Current value"
-				<th> "Override"
+				<th> t("mods.property")
+				<th> t("mods.current")
+				<th> t("mods.override")
 			<tbody>
 				for name in names
 					<tr .is-set=playground.mods.has(name)>
@@ -57,9 +58,9 @@ export tag ModsPanel
 						<td>
 							<input.isn-Input
 								value=(playground.mods.get(name) or '')
-								placeholder=(resolved[name] or 'value')
-								aria-label="Override {name}"
+								placeholder=(resolved[name] or t('mods.value'))
+								aria-label=t("mods.overrideName", name: name)
 								@change=playground.setMod(name, e.target.value)
 							>
 				if names.length == 0
-					<tr> <td colSpan=3> "No custom properties match."
+					<tr> <td colSpan=3> t("mods.none")

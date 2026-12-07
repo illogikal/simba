@@ -102,8 +102,8 @@ export function playgroundModel(spec: DocSpec) {
 				self.errors = [];
 				self.warnings = [];
 			},
-			applyPreset(name: string): boolean {
-				const preset = spec.presets?.find((p) => p.name === name);
+			applyPreset(id: string): boolean {
+				const preset = spec.presets?.find((p) => p.id === id);
 				if (!preset) return false;
 				applySnapshot(self.values, {});
 				for (const [key, value] of Object.entries(preset.values)) {
@@ -111,7 +111,7 @@ export function playgroundModel(spec: DocSpec) {
 					const result = prop && coerce(prop, value);
 					if (result?.ok) (self.values as any)[key] = result.value;
 				}
-				self.preset = name;
+				self.preset = id;
 				return true;
 			},
 			/** Applies code from the editor. Invalid code leaves the state as it was and reports why. */

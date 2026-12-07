@@ -23,6 +23,7 @@ export interface ButtonProps {
 	hideLabel: boolean;
 	disabled: boolean;
 	pending: boolean;
+	pendingLabel: string;
 	noWrap: boolean;
 	href: string;
 	target: string;

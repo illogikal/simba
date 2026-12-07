@@ -22,7 +22,7 @@ tag ButtonContent
 		if store.showIconAfter
 			<Icon name=store.icon size=store.size>
 		if store.pending
-			<ProgressCircle size='S' indeterminate staticWhite=(store.staticColor == 'white') label='pending'>
+			<ProgressCircle size='S' indeterminate staticWhite=(store.staticColor == 'white') label=store.pendingLabel>
 
 # Spectrum Button. All of its data lives in a ButtonStore (button.store.imba).
 #

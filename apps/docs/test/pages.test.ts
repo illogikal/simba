@@ -179,11 +179,29 @@ describe("preview page", () => {
 		for (const spec of docs) {
 			const playground = createPlayground(spec);
 			for (const preset of spec.presets ?? []) {
-				expect(playground.applyPreset(preset.name)).toBe(true);
+				expect(playground.applyPreset(preset.id)).toBe(true);
 				// every preset value is valid for its prop
 				for (const [key, value] of Object.entries(preset.values)) expect(playground.value(key)).toBe(value);
 				expect(playground.code).toContain(`<${spec.tag}`);
 			}
+		}
+	});
+});
+
+describe("color studio without storage", () => {
+	test("starts with an empty palette where reading localStorage throws (sandboxed frames)", () => {
+		const original = Object.getOwnPropertyDescriptor(globalThis, "localStorage");
+		Object.defineProperty(globalThis, "localStorage", {
+			configurable: true,
+			get() {
+				throw new DOMException("denied", "SecurityError");
+			},
+		});
+		try {
+			expect(createColorStudio().palette.length).toBe(0);
+		} finally {
+			if (original) Object.defineProperty(globalThis, "localStorage", original);
+			else delete (globalThis as { localStorage?: unknown }).localStorage;
 		}
 	});
 });

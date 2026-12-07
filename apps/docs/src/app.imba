@@ -2,6 +2,7 @@ import { docs, docForPath } from './docs/registry'
 import { DocPage } from './docs/doc-page'
 import { ThemeSwitcher } from './docs/theme-switcher'
 import { CodeBlock } from './docs/code-block'
+import { t } from './i18n/index'
 import { GetStartedPage } from './docs/pages/get-started'
 import { PreviewPage } from './docs/pages/preview'
 import { VariablesPage } from './docs/pages/variables'
@@ -9,26 +10,24 @@ import { ColorStudioPage } from './docs/pages/color-studio'
 
 # Pages that aren't a component, in sidebar order.
 const GUIDES = [
-	{ path: '/get-started', title: 'Get started' }
-	{ path: '/preview', title: 'Preview components' }
-	{ path: '/variables', title: 'CSS variables' }
-	{ path: '/colors', title: 'Color studio' }
+	{ path: '/get-started', key: 'guides.getStarted' }
+	{ path: '/preview', key: 'guides.preview' }
+	{ path: '/variables', key: 'guides.variables' }
+	{ path: '/colors', key: 'guides.colors' }
 ]
 
 tag HomePage
 	<self>
 		<h1.isn-H1> "imba-spectrum-next"
 		<p.isn-DocPage-description>
-			"Imba components styled by Adobe Spectrum. Each component is three Imba files: the tag, "
-			"Spectrum's CSS copied into Imba (.styles.imba) and a mobx-state-tree store with all of its data (.store.imba). "
-			"Its page here has a live preview, options, a two-way code editor, the API and Spectrum's --mod-* overrides."
-		<CodeBlock title='Use a component' language='imba' code="import \{ theme \} from 'imba-spectrum-next/theme'\nimport \{ Button \} from 'imba-spectrum-next/button'\n\ntheme.apply!\n\n<Button variant='accent' @click=save> \"Save\"">
+			t("app.home.description")
+		<CodeBlock title=t('app.home.useComponent') language='imba' code="import \{ theme \} from 'imba-spectrum-next/theme'\nimport \{ Button \} from 'imba-spectrum-next/button'\n\ntheme.apply!\n\n<Button variant='accent' @click=save> \"Save\"">
 		<div.isn-Cards>
 			for g in GUIDES
 				<a.isn-Card route-to=g.path>
 					# h2: the guides come before the "Components" heading
-					<h2> g.title
-		<h2.isn-H2> "Components"
+					<h2> t(g.key)
+		<h2.isn-H2> t("app.components")
 		<div.isn-Cards>
 			for doc in docs
 				<a.isn-Card route-to="/components/{doc.id}">
@@ -37,9 +36,9 @@ tag HomePage
 
 tag NotFound
 	<self>
-		<h1.isn-H1> "Not found"
-		<p.isn-DocPage-description> "There is no page at {imba.router.pathname}."
-		<a route-to='/'> "Back to the overview"
+		<h1.isn-H1> t("app.notFound.title")
+		<p.isn-DocPage-description> t("app.notFound.body", path: imba.router.pathname)
+		<a route-to='/'> t("app.notFound.back")
 
 tag NavLink
 	prop path
@@ -53,8 +52,9 @@ tag NavLink
 
 # The browser tab's title for a path: the page's own name first.
 def pageTitle path
-	const name = docForPath(path)..name or GUIDES.find(do $1.path == path)..title
-	name ? "{name} · imba-spectrum-next" : 'imba-spectrum-next'
+	const guide = GUIDES.find(do $1.path == path)
+	const title = docForPath(path)..name or (guide ? t(guide.key) : null)
+	title ? t("app.pageTitle", name: title) : 'imba-spectrum-next'
 
 export tag app-root
 	def mount
@@ -70,11 +70,11 @@ export tag app-root
 				"imba-spectrum"
 				<small> "next"
 			<ThemeSwitcher>
-		<nav.isn-Site-nav aria-label='Site'>
-			<p.isn-Site-navHeading> "Guides"
+		<nav.isn-Site-nav aria-label=t('app.siteNav')>
+			<p.isn-Site-navHeading> t("app.guides")
 			for g in GUIDES
-				<NavLink path=g.path title=g.title>
-			<p.isn-Site-navHeading> "Components"
+				<NavLink path=g.path title=t(g.key)>
+			<p.isn-Site-navHeading> t("app.components")
 			for doc in docs
 				<NavLink path="/components/{doc.id}" title=doc.name>
 		<main.isn-Site-main>

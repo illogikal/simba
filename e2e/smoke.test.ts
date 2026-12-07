@@ -207,6 +207,19 @@ describe("docs site", () => {
 		await page.close();
 	});
 
+	test("pressing in the icon list (its padding, its scrollbar) keeps it open", async () => {
+		const { page } = await open("/components/button");
+		const field = page.getByRole("combobox", { name: "icon" });
+		await field.click();
+		const list = page.locator(".isn-IconPicker-list");
+		await list.getByRole("option").first().waitFor();
+		const box = (await list.boundingBox())!;
+		await page.mouse.click(box.x + box.width / 2, box.y + 2); // the list's own padding, not an option
+		await page.waitForTimeout(300);
+		expect(await field.getAttribute("aria-expanded")).toBe("true");
+		await page.close();
+	});
+
 	test("external and mailto: Buttons keep their href", async () => {
 		for (const href of ["https://example.com/", "mailto:a@b.test"]) {
 			const { page } = await open(`/components/button?href=${encodeURIComponent(href)}`);
@@ -289,39 +302,41 @@ function presetQuery(values: Record<string, unknown>): string {
 }
 
 describe("accessibility (axe-core)", () => {
+	// one test per page and theme, run side by side (each has its own browser page): each stays
+	// short, and the total grows slowly, however many components there are
 	for (const scheme of ["light", "dark"] as const) {
-		test(`every page, every tab of every component page, ${scheme}`, async () => {
-			const page = await browser.newPage({ colorScheme: scheme });
-			const found: string[] = [];
-			for (const path of ["/", ...pages]) {
+		for (const path of ["/", ...pages]) {
+			test.concurrent(`${path}, every tab, ${scheme}`, async () => {
+				const page = await browser.newPage({ colorScheme: scheme });
+				const found: string[] = [];
 				await page.goto(base + path);
 				await page.waitForLoadState("networkidle");
-				for (const v of await axeViolations(page)) found.push(`${path} ${v}`);
+				for (const v of await axeViolations(page)) found.push(v);
 				for (const tab of await page.getByRole("tab").all()) {
 					if ((await tab.getAttribute("aria-selected")) === "true") continue;
 					await tab.click();
 					await page.waitForTimeout(400);
-					for (const v of await axeViolations(page)) found.push(`${path} [${await tab.innerText()}] ${v}`);
+					for (const v of await axeViolations(page)) found.push(`[${await tab.innerText()}] ${v}`);
 				}
-			}
-			expect(found).toEqual([]);
-			await page.close();
-		}, 60000);
+				expect(found).toEqual([]);
+				await page.close();
+			});
+		}
 	}
 
-	test("every preset of every component", async () => {
-		const page = await browser.newPage();
-		const found: string[] = [];
-		for (const spec of docs) {
+	for (const spec of docs) {
+		test.concurrent(`every preset of ${spec.id}`, async () => {
+			const page = await browser.newPage();
+			const found: string[] = [];
 			for (const preset of spec.presets ?? []) {
 				await page.goto(`${base}/components/${spec.id}?${presetQuery(preset.values)}`);
 				await page.waitForLoadState("networkidle");
-				for (const v of await axeViolations(page, ".isn-Stage-canvas")) found.push(`${spec.id} "${preset.name}" ${v}`);
+				for (const v of await axeViolations(page, ".isn-Stage-canvas")) found.push(`"${preset.name}" ${v}`);
 			}
-		}
-		expect(found).toEqual([]);
-		await page.close();
-	}, 60000);
+			expect(found).toEqual([]);
+			await page.close();
+		});
+	}
 
 	test("a pending button keeps its name", async () => {
 		const page = await browser.newPage();

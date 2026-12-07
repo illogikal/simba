@@ -135,14 +135,13 @@ connectStore(${Tag}, ${Tag}Store)
 writeFileSync(
 	join(docsDir, `${name}.docs.ts`),
 	`${hasMetadata ? `import metadata from "${pkg}/metadata.json";\n` : ""}import { ${CONST}_SIZES } from "imba-spectrum-next/${name}";
-import { type DocSpec, enumOptions } from "../../docs/spec";
+import { defineDocs, enumOptions } from "../../docs/spec";
 
-export const ${camel}Docs: DocSpec = {
+// Words (name, descriptions, preset names) are in apps/docs/src/i18n/locales/en.ts under components["${name}"].
+export const ${camel}Docs = defineDocs({
 	id: "${name}",
-	name: "${Title}",
 	tag: "${Tag}",
 	importFrom: "imba-spectrum-next/${name}",
-	description: "What the ${title} is for, in one or two sentences.",
 	spectrum: {
 		package: "${pkg}",
 		docs: "https://opensource.adobe.com/spectrum-css/?path=/docs/components-${name}--docs",
@@ -151,22 +150,41 @@ export const ${camel}Docs: DocSpec = {
 		size: {
 			type: "enum",
 			default: "M",
-			group: "Appearance",
+			group: "appearance",
 			options: enumOptions(${CONST}_SIZES),
-			description: "Size of the ${title}.",
 		},
 		label: {
 			type: "string",
 			default: "",
 			example: "${Title}",
-			group: "Content",
-			description: "Text of the ${title}.",
+			group: "content",
 		},
 	},
-	presets: [{ name: "Default", values: {} }],
+	presets: [{ id: "default", values: {} }],
 	mods: ${hasMetadata ? "(metadata as { modifiers: string[] }).modifiers" : "[]"},
-};
+});
 `,
+);
+// its words, in the English locale (other languages fall back to English until translated)
+const localePath = join(docs, "src/i18n/locales/en.ts");
+const locale = readFileSync(localePath, "utf8");
+const anchor = "\tcomponents: {\n";
+if (!locale.includes(anchor)) throw new Error(`${localePath}: no \`components: {\` block to add ${name} to`);
+writeFileSync(
+	localePath,
+	locale.replace(
+		anchor,
+		`${anchor}\t\t"${name}": {
+			name: "${Title}",
+			description: "What the ${title} is for, in one or two sentences.",
+			props: {
+				size: { description: "Size of the ${title}." },
+				label: { description: "Text of the ${title}." },
+			},
+			presets: { default: "Default" },
+		},
+`,
+	),
 );
 writeFileSync(
 	join(docsDir, `${name}.preview.imba`),
@@ -196,5 +214,6 @@ console.log(`
 ${Tag} added:
   packages/components/src/components/${name}/   ${name}.imba, ${name}.store.imba, ${name}.styles.imba
   apps/docs/src/components/${name}/             ${name}.docs.ts, ${name}.preview.imba
+  apps/docs/src/i18n/locales/en.ts              its name, descriptions and preset names
 Next: render the tag from \`store\` (Spectrum's markup: ${pkg}'s docs), add its fields to the store
-and their docs to ${name}.docs.ts, then \`bun run types && bun run check\`. Page: /components/${name}`);
+and their docs to ${name}.docs.ts (words in en.ts), then \`bun run types && bun run check\`. Page: /components/${name}`);

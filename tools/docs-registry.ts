@@ -12,7 +12,7 @@
  *   bun run registry           write them
  *   bun run registry --check   fail when they are out of date (part of `bun run lint`)
  *
- * A component folder needs `export const <name>Docs: DocSpec` in its docs file and
+ * A component folder needs `export const <name>Docs = defineDocs({…})` in its docs file and
  * `export tag <Name>Preview` in its preview file; `bun run new` writes both.
  */
 import { readdirSync, readFileSync, writeFileSync } from "node:fs";
@@ -27,9 +27,10 @@ const entries = readdirSync(dir, { withFileTypes: true })
 	.sort()
 	.map((name) => {
 		const read = (file: string) => readFileSync(join(dir, name, file), "utf8");
-		const spec = /^export const (\w+): DocSpec\b/m.exec(read(`${name}.docs.ts`))?.[1];
+		const spec = /^export const (\w+) = defineDocs\(/m.exec(read(`${name}.docs.ts`))?.[1];
 		const preview = /^export tag (\w+)/m.exec(read(`${name}.preview.imba`))?.[1];
-		if (!spec || !preview) throw new Error(`${name}: needs \`export const …: DocSpec\` and \`export tag …Preview\``);
+		if (!spec || !preview)
+			throw new Error(`${name}: needs \`export const … = defineDocs(…)\` and \`export tag …Preview\``);
 		return { name, spec, preview };
 	});
 

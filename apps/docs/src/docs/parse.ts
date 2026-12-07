@@ -13,6 +13,7 @@
  * - one `[...]` style block of `--custom-property:value` pairs on the tag
  * - what is left out keeps the store's default, so the code is the whole state
  */
+import { t } from "../i18n/index";
 import { coerce, contentProp, type DocSpec, defaults, type PropValue } from "./spec";
 
 export interface Issue {
@@ -76,11 +77,11 @@ function readValue(code: string, j: number, stop: RegExp): ValueRead {
 	const v = code[j];
 	if (v === "'" || v === '"') {
 		const quoted = readQuoted(code, j);
-		return quoted ? { raw: quoted.value, end: quoted.end } : { error: "unclosed string", end: code.length };
+		return quoted ? { raw: quoted.value, end: quoted.end } : { error: t("parse.unclosedString"), end: code.length };
 	}
 	if (v === "{" || v === "(" || v === "[") {
 		const end = readBalanced(code, j, v, v === "{" ? "}" : v === "(" ? ")" : "]");
-		return { error: "only literal values can be edited here", end: end < 0 ? code.length : end };
+		return { error: t("parse.literalOnly"), end: end < 0 ? code.length : end };
 	}
 	stop.lastIndex = j;
 	const m = stop.exec(code);
@@ -89,7 +90,7 @@ function readValue(code: string, j: number, stop: RegExp): ValueRead {
 	if (/^(yes|no|true|false)$/.test(text)) return { raw: text === "yes" || text === "true", end };
 	if (text === "null") return { raw: null, end };
 	if (/^-?\d+(\.\d+)?$/.test(text)) return { raw: Number(text), end };
-	return { error: "only literal values can be edited here", end };
+	return { error: t("parse.literalOnly"), end };
 }
 
 export function parseCode(spec: DocSpec, code: string): ParseResult {
@@ -103,10 +104,10 @@ export function parseCode(spec: DocSpec, code: string): ParseResult {
 	function apply(name: string, raw: unknown, line: number) {
 		const prop = spec.props[name];
 		if (!prop) {
-			warnings.push({ line, message: `Unknown value "${name}" is ignored` });
+			warnings.push({ line, message: t("parse.unknown", { name }) });
 			return;
 		}
-		if (seen.has(name)) warnings.push({ line, message: `"${name}" is set twice; the last one wins` });
+		if (seen.has(name)) warnings.push({ line, message: t("parse.twice", { name }) });
 		seen.add(name);
 		const coerced = coerce(prop, raw);
 		if (coerced.ok) values[name] = coerced.value;
@@ -121,7 +122,7 @@ export function parseCode(spec: DocSpec, code: string): ParseResult {
 		if (code[i] === "(") {
 			const end = readBalanced(code, i, "(", ")");
 			if (end < 0) {
-				errors.push({ line: lineAt(code, i), message: `Unclosed ( after create${spec.tag}Store` });
+				errors.push({ line: lineAt(code, i), message: t("parse.unclosedCall", { tag: spec.tag }) });
 				return result();
 			}
 			let k = i + 1;
@@ -130,7 +131,7 @@ export function parseCode(spec: DocSpec, code: string): ParseResult {
 			if (code[k] === "{") {
 				const braceEnd = readBalanced(code, k, "{", "}");
 				if (braceEnd < 0 || braceEnd > close) {
-					errors.push({ line: lineAt(code, k), message: "Unclosed { in the store's values" });
+					errors.push({ line: lineAt(code, k), message: t("parse.unclosedValues") });
 					return result();
 				}
 				k++;
@@ -146,13 +147,13 @@ export function parseCode(spec: DocSpec, code: string): ParseResult {
 				const nameMatch = NAME.exec(code);
 				const line = lineAt(code, k);
 				if (!nameMatch) {
-					errors.push({ line, message: `Unexpected "${ch}" in the store's values` });
+					errors.push({ line, message: t("parse.unexpectedInValues", { char: ch }) });
 					return result();
 				}
 				k = NAME.lastIndex;
 				while (code[k] === " " || code[k] === "\t") k++;
 				if (code[k] !== ":") {
-					errors.push({ line, message: `${nameMatch[0]}: expected "name: value"` });
+					errors.push({ line, message: t("parse.expectedPair", { name: nameMatch[0] }) });
 					return result();
 				}
 				k++;
@@ -168,7 +169,7 @@ export function parseCode(spec: DocSpec, code: string): ParseResult {
 	// 2. the tag: its style block, and attributes or text content written by hand
 	const tagMatch = new RegExp(`<${spec.tag}(?=[\\s>\\[])`).exec(code);
 	if (!tagMatch) {
-		errors.push({ line: 1, message: `No <${spec.tag}> tag found` });
+		errors.push({ line: 1, message: t("parse.noTag", { tag: spec.tag }) });
 		return result();
 	}
 
@@ -188,7 +189,7 @@ export function parseCode(spec: DocSpec, code: string): ParseResult {
 		if (ch === "[") {
 			const end = readBalanced(code, i, "[", "]");
 			if (end < 0) {
-				errors.push({ line: lineAt(code, i), message: "Unclosed [ style block" });
+				errors.push({ line: lineAt(code, i), message: t("parse.unclosedStyle") });
 				return result();
 			}
 			Object.assign(mods, parseStyle(code.slice(i + 1, end - 1)));
@@ -199,7 +200,7 @@ export function parseCode(spec: DocSpec, code: string): ParseResult {
 		NAME.lastIndex = i;
 		const nameMatch = NAME.exec(code);
 		if (!nameMatch) {
-			errors.push({ line: lineAt(code, i), message: `Unexpected "${ch}"` });
+			errors.push({ line: lineAt(code, i), message: t("parse.unexpected", { char: ch }) });
 			return result();
 		}
 		const name = nameMatch[0];
@@ -228,7 +229,7 @@ export function parseCode(spec: DocSpec, code: string): ParseResult {
 	}
 
 	if (!closed) {
-		errors.push({ line: lineAt(code, i), message: `<${spec.tag}> is missing its closing >` });
+		errors.push({ line: lineAt(code, i), message: t("parse.unclosedTag", { tag: spec.tag }) });
 		return result();
 	}
 
@@ -236,13 +237,13 @@ export function parseCode(spec: DocSpec, code: string): ParseResult {
 	const content = contentProp(spec);
 	const rest = code.slice(i).split("\n")[0]!.trim();
 	if (rest) {
-		if (!content) warnings.push({ line: lineAt(code, i), message: `<${spec.tag}> takes no text content` });
+		if (!content) warnings.push({ line: lineAt(code, i), message: t("parse.noContent", { tag: spec.tag }) });
 		else if (rest[0] === "'" || rest[0] === '"') {
 			const quoted = readQuoted(rest, 0);
 			if (quoted) apply(content, quoted.value, lineAt(code, i));
-			else errors.push({ line: lineAt(code, i), message: "Unclosed string after >" });
+			else errors.push({ line: lineAt(code, i), message: t("parse.unclosedContent") });
 		} else {
-			errors.push({ line: lineAt(code, i), message: "Content after > must be a quoted string" });
+			errors.push({ line: lineAt(code, i), message: t("parse.contentString") });
 		}
 	}
 

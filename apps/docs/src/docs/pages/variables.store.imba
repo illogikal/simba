@@ -39,12 +39,12 @@ export const VariablesStore = types.model('VariablesStore', {
 		get hasMore
 			store.filtered.length > store.limit
 
-		# visible variables grouped as [[group, label, vars]] in GROUPS order
+		# visible variables grouped as [[group, vars]] in GROUPS order
 		get sections
 			const out = []
 			for g in GROUPS
 				const items = store.visible.filter(do $1.group == g.value)
-				out.push([g.value, g.label, items]) if items.length
+				out.push([g.value, items]) if items.length
 			out
 
 		kindSelected: do(kind) store.kinds.includes(kind)

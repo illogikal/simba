@@ -3,6 +3,7 @@ import { VariablesStore } from './variables.store'
 import { collectVariables, kindOf, KINDS, GROUPS, referenceOf } from '../css-vars'
 import { theme } from 'imba-spectrum-next/theme'
 import { Button } from 'imba-spectrum-next/button'
+import { t } from '../../i18n/index'
 
 # Every --spectrum-* variable the page loaded (from the tokens in tokens.styles.imba),
 # with its value in the current theme, a preview, and the var() chain it resolves through.
@@ -71,50 +72,48 @@ export tag VariablesPage
 
 	<self.isn-Vars>
 		<div$probes.isn-Vars-probes aria-hidden='true'>
-		<h1.isn-H1> "CSS variables"
+		<h1.isn-H1> t("guides.variables")
 		<p.isn-DocPage-description>
-			"Every Spectrum token on this page, with its value in the current theme. "
-			"Click a name to copy var(--name). Override them in global css to restyle the whole app; "
-			"the component pages list each component's own --mod-* properties."
+			t("variables.description")
 
 		<div.isn-Vars-filters>
 			<input.isn-Input.isn-Vars-search
 				type='search'
-				placeholder='Search names and values, e.g. "gray 800" or "button"'
-				aria-label='Search variables'
+				placeholder=t('variables.search')
+				aria-label=t('variables.searchLabel')
 				value=store.search
 				@input=store.setSearch(e.target.value)
 			>
 			<label.isn-Field.isn-Field--inline>
-				<span.isn-Field-label> "Defined in"
+				<span.isn-Field-label> t("variables.definedIn")
 				<select.isn-Select @change=store.set('group', e.target.value)>
-					<option value='all' selected=(store.group == 'all')> "All"
+					<option value='all' selected=(store.group == 'all')> t("variables.all")
 					for g in GROUPS
-						<option value=g.value selected=(store.group == g.value)> g.label
-			<div.isn-Chips role='group' aria-label='Kinds'>
+						<option value=g.value selected=(store.group == g.value)> t("variables.groups.{g.value}")
+			<div.isn-Chips role='group' aria-label=t('variables.kindsLabel')>
 				for k in KINDS
 					<button.isn-Chip
 						type='button'
 						aria-pressed=(store.kindSelected(k.value) ? 'true' : 'false')
 						.is-selected=store.kindSelected(k.value)
 						@click=store.toggleKind(k.value)
-					> k.label
+					> t("variables.kinds.{k.value}")
 			<label.isn-Check>
 				<input type='checkbox' checked=store.onlyReferences @change=store.set('onlyReferences', e.target.checked)>
-				<span> "Only references"
+				<span> t("variables.onlyReferences")
 			<label.isn-Check>
 				<input type='checkbox' checked=store.showChain @change=store.set('showChain', e.target.checked)>
-				<span> "Show var() chain"
+				<span> t("variables.showChain")
 
 		<p.isn-Help aria-live='polite'>
-			"{store.filtered.length} of {store.total} variables"
+			t("variables.count", count: store.filtered.length, total: store.total)
 			if store.search or store.kinds.length or store.group != 'all' or store.onlyReferences
 				" · "
-				<a href='#' @click.prevent=store.clearFilters!> "Clear filters"
+				<a href='#' @click.prevent=store.clearFilters!> t("variables.clear")
 
-		for [group, label, items] in store.sections
+		for [group, items] in store.sections
 			<section.isn-Vars-section>
-				<h2.isn-H2> "{label} ({items.length})"
+				<h2.isn-H2> t("variables.section", name: t("variables.groups.{group}"), count: items.length)
 				<div.isn-Vars-list>
 					for v in items
 						<div.isn-Var key="{v.group}{v.name}">
@@ -129,8 +128,8 @@ export tag VariablesPage
 									<span.isn-Var-font style=(v.name.includes('family') ? "font-family: {v.resolved}" : "font-weight: {v.resolved}")> "Aa"
 								elif v.kind == 'duration'
 									<span.isn-Var-kind> "⏱"
-							<button.isn-Var-name type='button' title='Copy var(…)' @click=copy(v.name)>
-								copied == v.name ? 'Copied var()' : v.name
+							<button.isn-Var-name type='button' title=t('variables.copyTitle') @click=copy(v.name)>
+								copied == v.name ? t('variables.copied') : v.name
 							<div.isn-Var-value>
 								<code> v.resolved
 								if referenceOf(v.raw)
@@ -140,6 +139,6 @@ export tag VariablesPage
 										<span.isn-Var-chain> v.raw
 		if store.hasMore
 			<Button variant='secondary' treatment='outline' @click=store.showMore!>
-				"Show more ({store.filtered.length - store.limit} left)"
+				t("variables.more", count: store.filtered.length - store.limit)
 		if store.total and !store.filtered.length
-			<p> "No variable matches these filters."
+			<p> t("variables.none")

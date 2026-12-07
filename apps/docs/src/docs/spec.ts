@@ -2,19 +2,25 @@
  * A component's documentation is one plain object (a "doc spec"). The docs page,
  * the options form, the code generator, the code parser and the playground store
  * are all driven by it, so adding a component means writing its spec — no page code.
+ *
+ * The spec holds structure only. Its words (name, description, prop descriptions and
+ * placeholders, preset names, slot and event text) live in the locale files under
+ * `components.<id>`; `defineDocs` reads them through getters, so they follow the language.
  */
+import { i18n, t } from "../i18n/index";
 
 export type PropType = "boolean" | "enum" | "string" | "number" | "icon";
 export type PropValue = boolean | string | number | null;
 
 export interface EnumOption {
 	value: string;
-	label: string;
+	/** Localized (`docs.values.<value>`), or the value itself for `enumOptions(…, "raw")` */
+	readonly label: string;
 }
 
-export interface PropSpec {
+/** A prop as written in a `.docs.ts` file. */
+export interface PropSource {
 	type: PropType;
-	description: string;
 	/**
 	 * The store's own default: what the component does when the value is left out. Values
 	 * equal to it are omitted from generated code. `null` for a nullable number (e.g. a
@@ -27,46 +33,95 @@ export interface PropSpec {
 	options?: EnumOption[];
 	/** Can also be written as the tag's text content (`<Button> "Save"`); the code parser reads it. */
 	content?: boolean;
-	/** Form group heading in the Options tab. */
+	/** Form group in the Options tab: a key of `docs.groups` in the locale files. */
 	group?: string;
 	/** Hidden from the options form (still documented and parsed). */
 	hidden?: boolean;
-	placeholder?: string;
+}
+
+/** A prop with its words: `components.<id>.props.<key>.description` and optional `.placeholder` */
+export interface PropSpec extends PropSource {
+	readonly description: string;
+	readonly placeholder: string;
 }
 
 export interface SlotSpec {
 	name: string;
-	description: string;
+	readonly description: string;
 }
 
-export interface EventSpec {
-	name: string;
-	description: string;
-}
+export type EventSpec = SlotSpec;
 
-export interface Preset {
-	name: string;
+export interface PresetSource {
+	/** Stable id (playground, tests); its name is `components.<id>.presets.<preset id>` */
+	id: string;
+	/** Code values: sample labels here are code, so they aren't translated. */
 	values: Record<string, PropValue>;
 }
 
-export interface DocSpec {
-	/** URL id: /components/<id> */
+export interface Preset extends PresetSource {
+	readonly name: string;
+}
+
+/** A component's spec as written in its `.docs.ts` file: structure only. */
+export interface DocSource {
+	/** URL id: /components/<id>; also its locale key `components.<id>` */
 	id: string;
-	name: string;
 	/** Imba tag name, e.g. "Button" */
 	tag: string;
 	/** Module the tag is imported from in generated code */
 	importFrom: string;
-	description: string;
-	props: Record<string, PropSpec>;
-	slots?: SlotSpec[];
-	events?: EventSpec[];
-	presets?: Preset[];
+	props: Record<string, PropSource>;
+	/** Slot names; text in `components.<id>.slots.<name>` */
+	slots?: string[];
+	/** Event names; text in `components.<id>.events.<name>` */
+	events?: string[];
+	presets?: PresetSource[];
 	/** `--mod-*` custom properties the Spectrum CSS of this component reads */
 	mods?: string[];
 	spectrum?: { package: string; docs: string };
 	/** Background for the preview, from the current values (static white buttons need a dark stage). */
 	stage?: (values: Record<string, PropValue>) => "default" | "dark" | "light";
+}
+
+/** The spec the docs use: the source plus its words in the current language. */
+export interface DocSpec extends Omit<DocSource, "props" | "slots" | "events" | "presets"> {
+	readonly name: string;
+	readonly description: string;
+	props: Record<string, PropSpec>;
+	slots?: SlotSpec[];
+	events?: EventSpec[];
+	presets?: Preset[];
+}
+
+/** Adds a spec's words from the locale files, read on each access so they follow the language. */
+export function defineDocs(source: DocSource): DocSpec {
+	const base = `components.${source.id}`;
+	const text = (path: string) => ({ get: () => t(`${base}.${path}`), enumerable: true });
+	const optional = (path: string) => ({
+		get: () => i18n.t(`${base}.${path}`, { defaultValue: "" }) as string,
+		enumerable: true,
+	});
+	const props: Record<string, PropSpec> = {};
+	for (const [key, prop] of Object.entries(source.props))
+		props[key] = Object.defineProperties(
+			{ ...prop },
+			{ description: text(`props.${key}.description`), placeholder: optional(`props.${key}.placeholder`) },
+		) as PropSpec;
+	const named = (kind: "slots" | "events") => (name: string) =>
+		Object.defineProperty({ name }, "description", text(`${kind}.${name}`)) as SlotSpec;
+	return Object.defineProperties(
+		{
+			...source,
+			props,
+			slots: source.slots?.map(named("slots")),
+			events: source.events?.map(named("events")),
+			presets: source.presets?.map(
+				(preset) => Object.defineProperty({ ...preset }, "name", text(`presets.${preset.id}`)) as Preset,
+			),
+		},
+		{ name: text("name"), description: text("description") },
+	) as DocSpec;
 }
 
 /** The store's defaults: what code that leaves every value out gives. */
@@ -85,26 +140,17 @@ export function contentProp(spec: DocSpec): string | null {
 	return Object.keys(spec.props).find((key) => spec.props[key]!.content) ?? null;
 }
 
-const SIZE_LABELS: Record<string, string> = {
-	XXS: "Extra extra small",
-	XS: "Extra small",
-	S: "Small",
-	M: "Medium",
-	L: "Large",
-	XL: "Extra large",
-	XXL: "Extra extra large",
-};
-
 /**
  * Enum options from a store's own list of values (`BUTTON_VARIANTS`), so the docs can't offer
- * a value the store doesn't have. Labels: sizes spelled out, other values capitalized, or
- * `"raw"` to show the values as they are (e.g. HTML button types).
+ * a value the store doesn't have. Labels come from `docs.values.<value>` in the locale files
+ * (test/i18n.test.ts checks each exists); `"raw"` shows the values as they are (HTML button types).
  */
 export function enumOptions(values: readonly string[], labels: "raw" | "auto" = "auto"): EnumOption[] {
-	return values.map((value) => ({
-		value,
-		label: labels === "raw" ? value : (SIZE_LABELS[value] ?? value[0]!.toUpperCase() + value.slice(1)),
-	}));
+	return values.map((value) =>
+		labels === "raw"
+			? { value, label: value }
+			: Object.defineProperty({ value }, "label", { get: () => t(`docs.values.${value}`), enumerable: true }),
+	) as EnumOption[];
 }
 
 export function enumValues(prop: PropSpec): string[] {
@@ -116,7 +162,7 @@ export function typeLabel(prop: PropSpec): string {
 		return enumValues(prop)
 			.map((v) => `'${v}'`)
 			.join(" | ");
-	if (prop.type === "icon") return "string (workflow icon name)";
+	if (prop.type === "icon") return `string (${t("api.iconType")})`;
 	return prop.type;
 }
 
@@ -130,24 +176,24 @@ export function coerce(prop: PropSpec, raw: unknown): { ok: true; value: PropVal
 			if (typeof raw === "boolean") return { ok: true, value: raw };
 			if (raw === "yes" || raw === "true" || raw === "on" || raw === "1") return { ok: true, value: true };
 			if (raw === "no" || raw === "false" || raw === "off" || raw === "0") return { ok: true, value: false };
-			return { ok: false, reason: "expected yes or no" };
+			return { ok: false, reason: t("docs.coerce.boolean") };
 		}
 		case "number": {
 			// a nullable number (default null) is cleared by an empty field or `null`
 			if (prop.default === null && (raw === null || raw === "" || raw === "null")) return { ok: true, value: null };
 			const n = typeof raw === "number" ? raw : raw === "" || raw === null ? Number.NaN : Number(raw);
-			return Number.isFinite(n) ? { ok: true, value: n } : { ok: false, reason: "expected a number" };
+			return Number.isFinite(n) ? { ok: true, value: n } : { ok: false, reason: t("docs.coerce.number") };
 		}
 		case "enum": {
 			const value = String(raw);
 			const values = enumValues(prop);
 			return values.includes(value)
 				? { ok: true, value }
-				: { ok: false, reason: `expected one of ${values.map((v) => `'${v}'`).join(", ")}` };
+				: { ok: false, reason: t("docs.coerce.enum", { values: values.map((v) => `'${v}'`).join(", ") }) };
 		}
 		default:
 			return typeof raw === "string" || typeof raw === "number"
 				? { ok: true, value: String(raw) }
-				: { ok: false, reason: "expected text" };
+				: { ok: false, reason: t("docs.coerce.text") };
 	}
 }

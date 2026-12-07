@@ -1,11 +1,14 @@
 import './code-editor.css'
 import { theme } from 'imba-spectrum-next/theme'
+import { t } from '../i18n/index'
 
 let monacoPromise = null
 
 # Loads the separately built Monaco bundle (see src/editor/monaco.ts) once, from the folder
 # of the current build (server.ts puts the build's manifest in the page as __ASSETS__).
-export def loadMonaco base = (globalThis.__ASSETS__..monaco or '/assets/monaco/')
+export def loadMonaco base = globalThis.__ASSETS__..monaco
+	# no manifest entry: Monaco hasn't been built (the error shows in place of the editor)
+	return Promise.reject(new Error(t('editor.notBuilt'))) unless base
 	monacoPromise ||= new Promise do(resolve, reject)
 		unless globalThis.document.querySelector('link[data-monaco]')
 			const link = globalThis.document.createElement('link')
@@ -119,6 +122,6 @@ export tag CodeEditor
 	<self.isn-CodeEditor>
 		<div$host.isn-CodeEditor-host>
 		if failed
-			<p.isn-CodeEditor-message> "The editor could not load: {failed}"
+			<p.isn-CodeEditor-message> t("editor.failed", error: failed)
 		elif !editor
-			<p.isn-CodeEditor-message> "Loading editor…"
+			<p.isn-CodeEditor-message> t("editor.loading")

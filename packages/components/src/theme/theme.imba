@@ -16,5 +16,11 @@ global css .spectrum
 global css .spectrum--dark
 	color-scheme: dark
 
+# Toggle on <html> (or any .spectrum ancestor) for a CJK language, e.g. by setting
+# document.documentElement.lang and classList per the active locale, so Chinese/Japanese
+# text renders with Spectrum's CJK typeface instead of the Latin sans stack.
+global css .spectrum.lang-cjk
+	font-family: var(--spectrum-cjk-font-family-stack)
+
 global css .spectrum body
 	margin: 0

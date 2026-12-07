@@ -20,7 +20,7 @@
 		"new": "bun run tools/new-component.ts",
 		"types": "bun run tools/store-types.ts",
 		"test": "bun test packages apps",
-		"e2e": "bun test e2e --timeout 30000",
+		"e2e": "bun test e2e --timeout 30000 --max-concurrency=6",
 		"lint": "biome check . && bun run tools/check-imba-globals.ts && bun run styles --check && bun run types --check && bun run registry --check",
 		"format": "biome format --write .",
 		"typecheck": "tsc --noEmit",

@@ -90,9 +90,11 @@ apps/docs/                      the docs site
   src/
     main.imba · app.imba        entry and shell (sidebar, routes)
     components/                 docs.generated.ts · previews.generated.imba (`bun run registry`)
-    components/<name>/          <name>.docs.ts (props, presets, slots, events, mods) · <name>.preview.imba (renders the tag from playground values)
+    components/<name>/          <name>.docs.ts (props, presets, slots, events, mods: structure only) · <name>.preview.imba (renders the tag from playground values)
+    i18n/                       index.ts (i18n-js setup, `t`, LOCALES) · locales/en.ts (every word the site shows)
     docs/
-      spec.ts                   the DocSpec format and value coercion
+      spec.ts                   the DocSpec format, `defineDocs` (adds the spec's words from the locale) and value coercion
+      rich.imba                 renders locale text with `code` and [links](/path)
       codegen.ts · parse.ts     values → Imba code, and Imba code → values
       playground.ts             mobx-state-tree store built from a spec (form, code, presets, URL)
       registry.ts               every documented component (list generated from src/components)
@@ -242,18 +244,23 @@ bun run new action-button --spectrum actionbutton
 `tools/new-component.ts` installs the Spectrum package, adds it to `SOURCES`, generates `<name>.styles.imba` with a local section, writes the tag, the store, the docs spec and the preview, exports the tag from index.imba, and regenerates the docs registry and the types. The new component already has a docs page at `/components/<name>` and is covered by the style tests. `bun run test:scaffold` (also in CI) checks that this keeps working. Then:
 
 1. Render Spectrum's markup in `<name>.imba` from `store`, and add the component's fields and views to `<name>.store.imba`.
-2. Describe the fields in `apps/docs/src/components/<name>/<name>.docs.ts` and add presets. `apps/docs/test/specs-match-stores.test.ts` fails until every store field is documented with the same kind, enum options and default.
+2. Describe the fields in `apps/docs/src/components/<name>/<name>.docs.ts` and add presets, and their words under `components["<name>"]` in `apps/docs/src/i18n/locales/en.ts`. `apps/docs/test/specs-match-stores.test.ts` fails until every store field is documented with the same kind, enum options and default; `test/i18n.test.ts` fails until each has its description (and each new enum value its label in `docs.values`).
 3. Add store tests to `packages/components/test/stores.test.ts`, then `bun run types && bun run check`.
+
+## Docs site languages
+
+The docs site's text goes through [i18n-js](https://github.com/fnando/i18n): no page text is written in the code (`test/i18n.test.ts` checks), only `t("area.key")`. English (`locales/en.ts`) is the only language so far and the fallback for anything untranslated. Code samples stay as written.
+
+To add a language:
+
+1. Copy `apps/docs/src/i18n/locales/en.ts` to `locales/<code>.ts`, type it `const de: Messages = {…}` and translate the values. Keep the keys, the `%{…}` placeholders, `one`/`other` plural forms, and the `code` and [link](/path) markup.
+2. Add it to `LOCALES` in `i18n/index.ts`: `de: { name: "Deutsch", messages: de }`.
+
+A language picker appears in the header once there are two. The choice is saved in localStorage; the first visit follows the browser's languages. The library itself has no dependency on this: its only built-in word, the Button's `pending`, is a store field (`pendingLabel`) apps set in their own language.
 
 ## Installing and publishing the library
 
-The library is published to GitHub Packages as `@illogikal/imba-spectrum-next` (the registry only takes packages scoped to the repo's owner). Apps install it under its plain name, so imports stay `imba-spectrum-next/…`; the docs site's Get started page has the registry setup for bun, npm, pnpm and yarn:
-
-```bash
-bun add imba-spectrum-next@npm:@illogikal/imba-spectrum-next
-```
-
-It ships Imba source plus the Bun plugin that compiles it (`imba-spectrum-next/bun-plugin`). To release: bump `version` in `packages/components/package.json`, merge, then push a tag `v<version>`; `.github/workflows/publish.yml` checks the tag matches, runs `bun run check` and publishes. `bun run test:package` (also in CI) installs the packed tarball into a fresh app outside the repo, builds it with the shipped plugin and checks a Button renders styled in Chromium.
+The library is published to GitHub Packages as `@illogikal/imba-spectrum-next` and installed under its plain name (`bun add imba-spectrum-next@npm:@illogikal/imba-spectrum-next`), so imports stay `imba-spectrum-next/…`. The registry setup for bun, npm, pnpm and yarn, and the build plugin it ships (`imba-spectrum-next/bun-plugin`), are on the docs site's **Get started** page (`apps/docs/src/docs/pages/get-started.imba`). To release: bump `version` in `packages/components/package.json`, merge, then push a tag `v<version>`; `.github/workflows/publish.yml` checks the tag matches, runs `bun run check` and publishes. `bun run test:package` (also in CI) installs the packed tarball into a fresh app outside the repo, builds it with the shipped plugin and checks a Button renders styled in Chromium.
 
 ## Dependency updates
 
