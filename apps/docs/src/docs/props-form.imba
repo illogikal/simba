@@ -1,4 +1,4 @@
-import { loadIconNames } from 'imba-spectrum-next/icon'
+import { IconPicker } from './icon-picker'
 
 # One control for one prop: checkbox, select or text field, by the prop's type.
 tag PropControl
@@ -17,6 +17,12 @@ tag PropControl
 					<input id=id type='checkbox' checked=value @change=playground.set(key, e.target.checked)>
 					<span> key
 					<span.isn-Changed> (playground.isDefault(key) ? '' : '•')
+			elif p.type == 'icon'
+				<label.isn-Field for=id title=p.description>
+					<span.isn-Field-label>
+						key
+						<span.isn-Changed> (playground.isDefault(key) ? '' : ' •')
+					<IconPicker input_id=id value=value placeholder=(p.placeholder or '') @pick=playground.set(key, e.detail)>
 			elif p.type == 'enum'
 				<label.isn-Field for=id title=p.description>
 					<span.isn-Field-label>
@@ -35,7 +41,6 @@ tag PropControl
 						type=(p.type == 'number' ? 'number' : 'text')
 						value=value
 						placeholder=(p.placeholder or '')
-						.is-icon-input=(p.type == 'icon')
 						@input=playground.set(key, e.target.value)
 					>
 
@@ -43,11 +48,6 @@ tag PropControl
 # Writes go through the playground store, so the preview, code and URL follow.
 export tag PropsForm
 	prop playground
-	icon_names = []
-
-	def mount
-		icon_names = await loadIconNames!
-		imba.commit!
 
 	get groups
 		const out = {}
@@ -57,15 +57,7 @@ export tag PropsForm
 			(out[name] ||= []).push([key, p])
 		Object.entries(out)
 
-	# `list` is read-only as a DOM property, so it is set as an attribute here.
-	def rendered
-		for input in self.querySelectorAll('input.is-icon-input')
-			input.setAttribute('list', 'isn-icon-names') unless input.getAttribute('list')
-
 	<self.isn-PropsForm>
-		<datalist#isn-icon-names>
-			for name in icon_names
-				<option value=name>
 		for [name, entries] in groups
 			<fieldset.isn-PropsForm-group>
 				<legend.isn-PropsForm-legend> name

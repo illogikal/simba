@@ -159,6 +159,38 @@ describe("docs site", () => {
 		expect((await fetch(`${base}/assets/app.js`)).status).toBe(404); // no unhashed copy left behind
 	});
 
+	test("the icon field suggests icons as you type and picks one with the keyboard", async () => {
+		const { page, errors } = await open("/components/button");
+		const field = page.getByRole("combobox", { name: "icon" });
+		await field.click();
+		await field.fill("ad");
+		const options = page.locator(".isn-IconPicker").getByRole("option");
+		await options.first().waitFor();
+		expect(await options.first().innerText()).toContain("Add"); // names starting with "ad" come first
+		expect(await field.getAttribute("aria-expanded")).toBe("true");
+		await field.press("ArrowDown");
+		await field.press("ArrowDown");
+		// Imba re-renders on the next frame
+		await page.waitForFunction(() =>
+			document.querySelector("[role=combobox]")?.getAttribute("aria-activedescendant")?.endsWith("-1"),
+		);
+		const second = (await options.nth(1).innerText()).trim();
+		await field.press("Enter");
+		await page.waitForFunction(
+			(name) => (document.querySelector("[role=combobox]") as HTMLInputElement | null)?.value === name,
+			second,
+		);
+		await page.waitForFunction(
+			() => document.querySelector("[role=combobox]")?.getAttribute("aria-expanded") === "false",
+		);
+		// the preview's Button shows the picked icon
+		const icon = page.locator(".isn-Stage-canvas .spectrum-Button .isn-Icon svg");
+		await icon.waitFor({ timeout: 3000 });
+		expect(page.url()).toContain(`icon=${second}`);
+		expect(errors).toEqual([]);
+		await page.close();
+	});
+
 	test("external and mailto: Buttons keep their href", async () => {
 		for (const href of ["https://example.com/", "mailto:a@b.test"]) {
 			const { page } = await open(`/components/button?href=${encodeURIComponent(href)}`);
