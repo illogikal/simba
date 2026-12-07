@@ -8,20 +8,22 @@ import { ApiTable } from './api-table'
 import { VisionFilters, VISION_MODES } from './vision'
 import { CodeEditor } from '../editor/code-editor'
 import { Button } from 'imba-spectrum-next/button'
+import { t } from '../i18n/index'
 
+# labels: t("docPage.tabs.<id>"), t("docPage.backgrounds.<value>")
 const TABS = [
-	{ id: 'options', label: 'Options' }
-	{ id: 'code', label: 'Code' }
-	{ id: 'api', label: 'API' }
-	{ id: 'mods', label: 'Mods' }
+	{ id: 'options' }
+	{ id: 'code' }
+	{ id: 'api' }
+	{ id: 'mods' }
 ]
 
 const BACKGROUNDS = [
-	{ value: 'auto', label: 'Auto' }
-	{ value: 'default', label: 'Page' }
-	{ value: 'light', label: 'Light' }
-	{ value: 'dark', label: 'Dark' }
-	{ value: 'checker', label: 'Checkerboard' }
+	{ value: 'auto' }
+	{ value: 'default' }
+	{ value: 'light' }
+	{ value: 'dark' }
+	{ value: 'checker' }
 ]
 
 # Documentation page for one component, driven entirely by its doc spec:
@@ -110,51 +112,51 @@ export tag DocPage
 				<h1.isn-H1> spec.name
 				<p.isn-DocPage-description> spec.description
 
-			<section.isn-Stage aria-label="{spec.name} preview">
+			<section.isn-Stage aria-label=t("docPage.previewRegion", name: spec.name)>
 				<div.isn-Stage-toolbar>
 					<label.isn-Field.isn-Field--inline>
-						<span.isn-Field-label> "Preset"
+						<span.isn-Field-label> t("docPage.preset")
 						<select.isn-Select
 							value=(playground.preset or '')
 							@change=(playground.applyPreset(e.target.value) if e.target.value)
 						>
-							<option value='' selected=!playground.preset> "Custom"
+							<option value='' selected=!playground.preset> t("docPage.custom")
 							for p in (spec.presets or [])
-								<option value=p.name selected=(playground.preset == p.name)> p.name
+								<option value=p.id selected=(playground.preset == p.id)> p.name
 					<label.isn-Field.isn-Field--inline>
-						<span.isn-Field-label> "Background"
+						<span.isn-Field-label> t("docPage.background")
 						<select.isn-Select value=background @change=(background = e.target.value)>
 							for b in BACKGROUNDS
-								<option value=b.value selected=(background == b.value)> b.label
+								<option value=b.value selected=(background == b.value)> t("docPage.backgrounds.{b.value}")
 					<label.isn-Field.isn-Field--inline>
-						<span.isn-Field-label> "Vision"
+						<span.isn-Field-label> t("docPage.vision")
 						<select.isn-Select value=vision @change=(vision = e.target.value)>
 							for m in VISION_MODES
-								<option value=m.value selected=(vision == m.value)> m.label
+								<option value=m.value selected=(vision == m.value)> t("vision.{m.value}")
 					<span.isn-Stage-spacer>
 					<Button size='S' variant='secondary' treatment='outline' icon='Link' @click=copy(globalThis.location.href, 'link')>
-						copied == 'link' ? 'Link copied' : 'Copy link'
-					<Button size='S' variant='secondary' treatment='outline' @click=playground.reset!> 'Reset'
+						copied == 'link' ? t('docPage.linkCopied') : t('docPage.copyLink')
+					<Button size='S' variant='secondary' treatment='outline' @click=playground.reset!> t('docPage.reset')
 				<div$stage.isn-Stage-canvas.isn-Stage-canvas--{stageBackground}
 					style=(vision == 'none' ? '' : "filter: url(#isn-vision-{vision})")
 				>
 					if Preview
 						<{Preview} values=playground.valueMap styleText=styleText>
 					else
-						<p.isn-Help> "No preview for {spec.id}."
+						<p.isn-Help> t("docPage.noPreview", id: spec.id)
 
-			<div.isn-Tabs role='tablist' aria-label='Documentation sections' @keydown=tabKeydown>
-				for t in TABS
+			<div.isn-Tabs role='tablist' aria-label=t('docPage.sections') @keydown=tabKeydown>
+				for item in TABS
 					<button.isn-Tab
-						id="tab-{t.id}"
+						id="tab-{item.id}"
 						role='tab'
 						type='button'
-						aria-selected=(tab == t.id ? 'true' : 'false')
-						aria-controls="panel-{t.id}"
-						tabIndex=(tab == t.id ? 0 : -1)
-						.is-selected=(tab == t.id)
-						@click=selectTab(t.id)
-					> t.label
+						aria-selected=(tab == item.id ? 'true' : 'false')
+						aria-controls="panel-{item.id}"
+						tabIndex=(tab == item.id ? 0 : -1)
+						.is-selected=(tab == item.id)
+						@click=selectTab(item.id)
+					> t("docPage.tabs.{item.id}")
 
 			<section.isn-Panel id="panel-{tab}" role='tabpanel' aria-labelledby="tab-{tab}">
 				if tab == 'options'
@@ -164,18 +166,18 @@ export tag DocPage
 						<div.isn-CodePanel-bar>
 							<span.isn-CodePanel-status .is-error=(playground.errors.length > 0)>
 								if playground.errors.length
-									"{playground.errors.length} problem{playground.errors.length == 1 ? '' : 's'} — the preview keeps the last valid code"
+									t("docPage.code.problems", count: playground.errors.length)
 								elif playground.warnings.length
 									playground.warnings[0].message
 								else
-									"Edit the code: the preview and options follow"
+									t("docPage.code.hint")
 							<Button size='S' variant='secondary' treatment='outline' icon='Copy' @click=copy(playground.code, 'code')>
-								copied == 'code' ? 'Copied' : 'Copy code'
+								copied == 'code' ? t('docPage.code.copied') : t('docPage.code.copy')
 						<CodeEditor.isn-CodePanel-editor value=playground.code issues=issues @change=applyCode(e.detail)>
 						if playground.errors.length
 							<ul.isn-Issues>
 								for issue in playground.errors
-									<li> "Line {issue.line}: {issue.message}"
+									<li> t("docPage.code.issue", line: issue.line, message: issue.message)
 				elif tab == 'api'
 					<ApiTable spec=spec>
 				elif tab == 'mods'

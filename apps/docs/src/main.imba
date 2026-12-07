@@ -1,8 +1,12 @@
 # Browser entry of the docs site (bundled by tools/build.ts into public/assets/app-<hash>.js).
 import { theme } from 'imba-spectrum-next/theme'
 import './app'
+import { i18n } from './i18n/index'
 
 theme.apply!
+globalThis.document.documentElement.lang = i18n.locale
+# a language change re-renders the whole site with the new texts
+i18n.onChange do imba.commit!
 imba.mount <app-root>
 
 # Development: reload when tools/dev.ts rebuilds (server.ts sends the build id over SSE).

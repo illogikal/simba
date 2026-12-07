@@ -1,14 +1,15 @@
 # Color-vision simulation for the preview (carried over from imba-spectrum's VisionProblemColors).
 # The stage applies `filter: url(#isn-vision-<mode>)`.
+# labels: t("vision.<value>")
 export const VISION_MODES = [
-	{ value: 'none', label: 'Normal' }
-	{ value: 'protanopia', label: 'Protanopia' }
-	{ value: 'protanomaly', label: 'Protanomaly' }
-	{ value: 'deuteranopia', label: 'Deuteranopia' }
-	{ value: 'deuteranomaly', label: 'Deuteranomaly' }
-	{ value: 'tritanopia', label: 'Tritanopia' }
-	{ value: 'tritanomaly', label: 'Tritanomaly' }
-	{ value: 'achromatopsia', label: 'Achromatopsia' }
+	{ value: 'none' }
+	{ value: 'protanopia' }
+	{ value: 'protanomaly' }
+	{ value: 'deuteranopia' }
+	{ value: 'deuteranomaly' }
+	{ value: 'tritanopia' }
+	{ value: 'tritanomaly' }
+	{ value: 'achromatopsia' }
 ]
 
 const MATRICES = {

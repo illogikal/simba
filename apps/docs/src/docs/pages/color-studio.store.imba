@@ -108,8 +108,15 @@ export const ColorStudioStore = types.model('ColorStudioStore', {
 	}
 )
 
-# Creates the store with the palette saved in localStorage, and saves it on change.
-export def createColorStudio storage = globalThis.localStorage
+# The page's localStorage, or null where reading it throws (sandboxed frames, blocked storage).
+def pageStorage
+	try
+		globalThis.localStorage or null
+	catch
+		null
+
+# Creates the store with the palette saved in localStorage (when there is one).
+export def createColorStudio storage = pageStorage!
 	let palette = []
 	try
 		palette = JSON.parse(storage..getItem(PALETTE_STORAGE_KEY) or '[]').filter(do toHex8(String($1)))

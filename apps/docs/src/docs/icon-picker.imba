@@ -1,4 +1,5 @@
 import { Icon, loadIconNames } from 'imba-spectrum-next/icon'
+import { t } from '../i18n/index'
 
 # Most icons shown at once: the list is filtered as you type, so this is plenty.
 const MAX_RESULTS = 80
@@ -120,7 +121,9 @@ export tag IconPicker
 			@blur=blur
 		>
 		# tabindex -1: the list scrolls, but focus stays in the field (aria-activedescendant)
-		<ul$list.isn-IconPicker-list id=#listId role='listbox' ariaLabel='Icons' tabindex='-1' hidden=!open>
+		# mousedown.prevent: pressing in the list (its scrollbar too) must not move focus out of
+		# the field, which would close the list
+		<ul$list.isn-IconPicker-list id=#listId role='listbox' ariaLabel='Icons' tabindex='-1' hidden=!open @mousedown.prevent>
 			if open
 				for name, i in matches
 					# pointerdown, not click: picking must happen before the field's blur closes the list
@@ -134,4 +137,4 @@ export tag IconPicker
 						<Icon name=name size='S'>
 						<span> name
 				unless matches.length
-					<li.isn-IconPicker-empty role='presentation'> names.length ? 'No icon matches' : 'Loading icons…'
+					<li.isn-IconPicker-empty role='presentation'> names.length ? t('iconPicker.none') : t('iconPicker.loading')

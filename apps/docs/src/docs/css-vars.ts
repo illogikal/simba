@@ -13,21 +13,23 @@ export interface CssVar {
 	raw: string;
 }
 
-export const GROUPS: { value: string; label: string }[] = [
-	{ value: "global", label: "Global" },
-	{ value: "light", label: "Light" },
-	{ value: "dark", label: "Dark" },
-	{ value: "medium", label: "Medium scale" },
-	{ value: "large", label: "Large scale" },
+/** Where a variable is defined; labels: t("variables.groups.<value>") */
+export const GROUPS: { value: string }[] = [
+	{ value: "global" },
+	{ value: "light" },
+	{ value: "dark" },
+	{ value: "medium" },
+	{ value: "large" },
 ];
 
-export const KINDS: { value: VarKind; label: string }[] = [
-	{ value: "color", label: "Colors" },
-	{ value: "size", label: "Sizes" },
-	{ value: "duration", label: "Durations" },
-	{ value: "opacity", label: "Opacities" },
-	{ value: "font", label: "Fonts" },
-	{ value: "other", label: "Other" },
+/** Labels: t("variables.kinds.<value>") */
+export const KINDS: { value: VarKind }[] = [
+	{ value: "color" },
+	{ value: "size" },
+	{ value: "duration" },
+	{ value: "opacity" },
+	{ value: "font" },
+	{ value: "other" },
 ];
 
 /** ".spectrum--dark:not(._0)" → "dark"; ".spectrum" → "global"; anything else → null */

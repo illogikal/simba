@@ -46,6 +46,8 @@ export const ButtonStore = types.model('ButtonStore', {
 	hideLabel: types.optional(types.boolean, no)
 	disabled: types.optional(types.boolean, no)
 	pending: types.optional(types.boolean, no)
+	# spoken after the label while pending ("Save pending"); set it to translate the word
+	pendingLabel: types.optional(types.string, 'pending')
 	noWrap: types.optional(types.boolean, no)
 	href: types.optional(types.string, '')
 	target: types.optional(types.string, '')
@@ -91,7 +93,7 @@ export const ButtonStore = types.model('ButtonStore', {
 		get accessibleLabel # type: string | null
 			const name = store.hideLabel ? (store.label or store.icon or null) : (store.label or null)
 			if store.pending
-				name ? "{name} pending" : null
+				name ? "{name} {store.pendingLabel}" : null
 			else
 				store.hideLabel ? name : null
 
