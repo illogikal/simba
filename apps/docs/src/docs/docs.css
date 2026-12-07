@@ -564,6 +564,39 @@
 	white-space: pre;
 }
 
+/* ---------- code highlighting (highlight.ts) ----------
+ * Spectrum's colors switch with the theme (dark text on light, light on dark), and every hue
+ * at one level has the same contrast: the 1100 level gives ≥ 5.9:1 on the code background
+ * (gray-100) in light and dark, above the 4.5:1 small text needs (900 was only 4:1). */
+.isn-Code-comment {
+	color: var(--spectrum-gray-700);
+	font-style: italic;
+}
+.isn-Code-string {
+	color: var(--spectrum-green-1100);
+}
+.isn-Code-keyword {
+	color: var(--spectrum-magenta-1100);
+}
+.isn-Code-number {
+	color: var(--spectrum-orange-1100);
+}
+.isn-Code-tag {
+	color: var(--spectrum-blue-1100);
+}
+.isn-Code-attribute {
+	color: var(--spectrum-purple-1100);
+}
+.isn-Code-property {
+	color: var(--spectrum-cyan-1100);
+}
+.isn-Code-function {
+	color: var(--spectrum-indigo-1100);
+}
+.isn-Code-type {
+	color: var(--spectrum-seafoam-1100);
+}
+
 /* ---------- chips & segmented ---------- */
 .isn-Chips {
 	display: flex;

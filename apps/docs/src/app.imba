@@ -22,7 +22,7 @@ tag HomePage
 			"Imba components styled by Adobe Spectrum. Each component is three Imba files: the tag, "
 			"Spectrum's CSS copied into Imba (.styles.imba) and a mobx-state-tree store with all of its data (.store.imba). "
 			"Its page here has a live preview, options, a two-way code editor, the API and Spectrum's --mod-* overrides."
-		<CodeBlock title='Use a component' code="import \{ theme \} from 'imba-spectrum-next/theme'\nimport \{ Button \} from 'imba-spectrum-next/button'\n\ntheme.apply!\n\n<Button variant='accent' @click=save> \"Save\"">
+		<CodeBlock title='Use a component' language='imba' code="import \{ theme \} from 'imba-spectrum-next/theme'\nimport \{ Button \} from 'imba-spectrum-next/button'\n\ntheme.apply!\n\n<Button variant='accent' @click=save> \"Save\"">
 		<div.isn-Cards>
 			for g in GUIDES
 				<a.isn-Card route-to=g.path>
