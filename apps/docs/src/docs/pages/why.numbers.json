@@ -1,0 +1,173 @@
+{
+	"measured": "2026-12-08",
+	"versions": {
+		"react": "19.3.1",
+		"react-dom": "19.3.1",
+		"@adobe/react-spectrum": "3.47.8",
+		"@spectrum-icons/workflow": "4"
+	},
+	"setups": {
+		"imba": {
+			"files": [
+				{
+					"path": "app/client.imba",
+					"code": "tag app-counter\n\tcount = 0\n\t<self> <button @click=(count++)> \"Clicked {count} times\"\n\nimba.mount <app-counter>\n"
+				},
+				{
+					"path": "app/index.html",
+					"code": "<!doctype html>\n<html lang=\"en\">\n\t<head><title>Counter</title></head>\n\t<body><script type=\"module\" src=\"./client.imba\"></script></body>\n</html>\n"
+				},
+				{
+					"path": "package.json",
+					"code": "{\n\t\"scripts\": {\n\t\t\"dev\": \"imba -w server.imba\",\n\t\t\"build\": \"imba build server.imba\",\n\t\t\"start\": \"node dist/server.js\"\n\t},\n\t\"dependencies\": { \"express\": \"^5.3.0\", \"imba\": \"2.0.0-alpha.254\" }\n}\n"
+				},
+				{
+					"path": "server.imba",
+					"code": "import express from 'express'\nimport index from './app/index.html'\n\nconst app = express!\napp.get('/') do(req, res) res.send(index.body)\nimba.serve app.listen(process.env.PORT or 3000)\n"
+				}
+			],
+			"lines": 22,
+			"js": 12524
+		},
+		"react": {
+			"files": [
+				{
+					"path": "index.html",
+					"code": "<!doctype html>\n<html lang=\"en\">\n\t<head><title>Counter</title></head>\n\t<body>\n\t\t<div id=\"root\"></div>\n\t\t<script type=\"module\" src=\"/src/main.jsx\"></script>\n\t</body>\n</html>\n"
+				},
+				{
+					"path": "package.json",
+					"code": "{\n\t\"type\": \"module\",\n\t\"scripts\": { \"dev\": \"vite\", \"build\": \"vite build\", \"start\": \"node server.js\" },\n\t\"dependencies\": { \"express\": \"^5.3.0\", \"react\": \"^19.3.1\", \"react-dom\": \"^19.3.1\" },\n\t\"devDependencies\": { \"@vitejs/plugin-react\": \"^6.3.1\", \"vite\": \"^8.4.2\" }\n}\n"
+				},
+				{
+					"path": "server.js",
+					"code": "import express from \"express\";\n\nconst app = express();\napp.use(express.static(\"dist\"));\napp.listen(process.env.PORT || 3000);\n"
+				},
+				{
+					"path": "src/App.jsx",
+					"code": "import { useState } from \"react\";\n\nexport default function App() {\n\tconst [count, setCount] = useState(0);\n\treturn <button type=\"button\" onClick={() => setCount(count + 1)}>Clicked {count} times</button>;\n}\n"
+				},
+				{
+					"path": "src/main.jsx",
+					"code": "import { createRoot } from \"react-dom/client\";\nimport App from \"./App.jsx\";\n\ncreateRoot(document.getElementById(\"root\")).render(<App />);\n"
+				},
+				{
+					"path": "vite.config.js",
+					"code": "import react from \"@vitejs/plugin-react\";\nimport { defineConfig } from \"vite\";\n\nexport default defineConfig({ plugins: [react()] });\n"
+				}
+			],
+			"lines": 29,
+			"js": 67922
+		},
+		"vue": {
+			"files": [
+				{
+					"path": "index.html",
+					"code": "<!doctype html>\n<html lang=\"en\">\n\t<head><title>Counter</title></head>\n\t<body>\n\t\t<div id=\"app\"></div>\n\t\t<script type=\"module\" src=\"/src/main.js\"></script>\n\t</body>\n</html>\n"
+				},
+				{
+					"path": "package.json",
+					"code": "{\n\t\"type\": \"module\",\n\t\"scripts\": { \"dev\": \"vite\", \"build\": \"vite build\", \"start\": \"node server.js\" },\n\t\"dependencies\": { \"express\": \"^5.3.0\", \"vue\": \"^3.5.47\" },\n\t\"devDependencies\": { \"@vitejs/plugin-vue\": \"^6.1.1\", \"vite\": \"^8.4.2\" }\n}\n"
+				},
+				{
+					"path": "server.js",
+					"code": "import express from \"express\";\n\nconst app = express();\napp.use(express.static(\"dist\"));\napp.listen(process.env.PORT || 3000);\n"
+				},
+				{
+					"path": "src/App.vue",
+					"code": "<script setup>\nimport { ref } from \"vue\";\nconst count = ref(0);\n</script>\n\n<template>\n\t<button type=\"button\" @click=\"count++\">Clicked {{ count }} times</button>\n</template>\n"
+				},
+				{
+					"path": "src/main.js",
+					"code": "import { createApp } from \"vue\";\nimport App from \"./App.vue\";\n\ncreateApp(App).mount(\"#app\");\n"
+				},
+				{
+					"path": "vite.config.js",
+					"code": "import vue from \"@vitejs/plugin-vue\";\nimport { defineConfig } from \"vite\";\n\nexport default defineConfig({ plugins: [vue()] });\n"
+				}
+			],
+			"lines": 31,
+			"js": 24908
+		},
+		"svelte": {
+			"files": [
+				{
+					"path": "index.html",
+					"code": "<!doctype html>\n<html lang=\"en\">\n\t<head><title>Counter</title></head>\n\t<body>\n\t\t<div id=\"app\"></div>\n\t\t<script type=\"module\" src=\"/src/main.js\"></script>\n\t</body>\n</html>\n"
+				},
+				{
+					"path": "package.json",
+					"code": "{\n\t\"type\": \"module\",\n\t\"scripts\": { \"dev\": \"vite\", \"build\": \"vite build\", \"start\": \"node server.js\" },\n\t\"dependencies\": { \"express\": \"^5.3.0\" },\n\t\"devDependencies\": { \"@sveltejs/vite-plugin-svelte\": \"^7.3.3\", \"svelte\": \"^5.60.2\", \"vite\": \"^8.4.2\" }\n}\n"
+				},
+				{
+					"path": "server.js",
+					"code": "import express from \"express\";\n\nconst app = express();\napp.use(express.static(\"dist\"));\napp.listen(process.env.PORT || 3000);\n"
+				},
+				{
+					"path": "src/App.svelte",
+					"code": "<script>\n\tlet count = $state(0);\n</script>\n\n<button type=\"button\" onclick={() => count++}>Clicked {count} times</button>\n"
+				},
+				{
+					"path": "src/main.js",
+					"code": "import { mount } from \"svelte\";\nimport App from \"./App.svelte\";\n\nmount(App, { target: document.getElementById(\"app\") });\n"
+				},
+				{
+					"path": "vite.config.js",
+					"code": "import { svelte } from \"@sveltejs/vite-plugin-svelte\";\nimport { defineConfig } from \"vite\";\n\nexport default defineConfig({ plugins: [svelte()] });\n"
+				}
+			],
+			"lines": 28,
+			"js": 11761
+		},
+		"solid": {
+			"files": [
+				{
+					"path": "index.html",
+					"code": "<!doctype html>\n<html lang=\"en\">\n\t<head><title>Counter</title></head>\n\t<body>\n\t\t<div id=\"app\"></div>\n\t\t<script type=\"module\" src=\"/src/main.jsx\"></script>\n\t</body>\n</html>\n"
+				},
+				{
+					"path": "package.json",
+					"code": "{\n\t\"type\": \"module\",\n\t\"scripts\": { \"dev\": \"vite\", \"build\": \"vite build\", \"start\": \"node server.js\" },\n\t\"dependencies\": { \"express\": \"^5.3.0\", \"solid-js\": \"^1.9.20\" },\n\t\"devDependencies\": { \"vite\": \"^8.4.2\", \"vite-plugin-solid\": \"^2.11.17\" }\n}\n"
+				},
+				{
+					"path": "server.js",
+					"code": "import express from \"express\";\n\nconst app = express();\napp.use(express.static(\"dist\"));\napp.listen(process.env.PORT || 3000);\n"
+				},
+				{
+					"path": "src/App.jsx",
+					"code": "import { createSignal } from \"solid-js\";\n\nexport default function App() {\n\tconst [count, setCount] = createSignal(0);\n\treturn <button type=\"button\" onClick={() => setCount(count() + 1)}>Clicked {count()} times</button>;\n}\n"
+				},
+				{
+					"path": "src/main.jsx",
+					"code": "import { render } from \"solid-js/web\";\nimport App from \"./App.jsx\";\n\nrender(() => <App />, document.getElementById(\"app\"));\n"
+				},
+				{
+					"path": "vite.config.js",
+					"code": "import { defineConfig } from \"vite\";\nimport solid from \"vite-plugin-solid\";\n\nexport default defineConfig({ plugins: [solid()] });\n"
+				}
+			],
+			"lines": 29,
+			"js": 4526
+		}
+	},
+	"sendButton": {
+		"simba": {
+			"js": 91733,
+			"css": 33431,
+			"lines": 6
+		},
+		"reactSpectrum": {
+			"js": 93812,
+			"css": 92300,
+			"lines": 54
+		}
+	},
+	"docs": {
+		"js": 266201,
+		"css": 38801
+	},
+	"code": {
+		"simba": "import { theme } from 'simba/theme'\nimport { Button } from 'simba/button'\n\ntheme.apply!\nconst send = do new Promise(do(done) setTimeout(done, 1000))\nimba.mount <Button action=send timeout=5000\n\tsuccessLabel='Sent' errorLabel='Failed'> \"Send\"\n",
+		"react": "import { useEffect, useRef, useState } from \"react\";\nimport { Button, Provider, defaultTheme } from \"@adobe/react-spectrum\";\nimport Checkmark from \"@spectrum-icons/workflow/Checkmark\";\nimport Alert from \"@spectrum-icons/workflow/Alert\";\nimport { createRoot } from \"react-dom/client\";\n\nconst LABELS = { success: \"Sent\", error: \"Failed\" };\nconst DURATIONS = { success: 2000, error: 4000 };\n\nfunction SendButton({ action, timeout = 5000, children }) {\n\tconst [status, setStatus] = useState(\"idle\");\n\tconst controller = useRef(null);\n\tconst mounted = useRef(true);\n\n\tuseEffect(() => () => {\n\t\tmounted.current = false;\n\t\tcontroller.current?.abort();\n\t}, []);\n\n\tuseEffect(() => {\n\t\tif (status !== \"success\" && status !== \"error\") return;\n\t\tconst timer = setTimeout(() => setStatus(\"idle\"), DURATIONS[status]);\n\t\treturn () => clearTimeout(timer);\n\t}, [status]);\n\n\tasync function handlePress() {\n\t\tcontroller.current = new AbortController();\n\t\tconst { signal } = controller.current;\n\t\tconst timer = setTimeout(() => controller.current.abort(), timeout);\n\t\tsetStatus(\"pending\");\n\t\ttry {\n\t\t\tawait action(signal);\n\t\t\tif (mounted.current) setStatus(\"success\");\n\t\t} catch {\n\t\t\tif (mounted.current) setStatus(\"error\");\n\t\t} finally {\n\t\t\tclearTimeout(timer);\n\t\t}\n\t}\n\n\tconst done = status === \"success\" || status === \"error\";\n\treturn (\n\t\t<>\n\t\t\t<Button variant=\"accent\" isPending={status === \"pending\"} onPress={handlePress}>\n\t\t\t\t{status === \"success\" && <Checkmark />}\n\t\t\t\t{status === \"error\" && <Alert />}\n\t\t\t\t{done ? LABELS[status] : children}\n\t\t\t</Button>\n\t\t\t<span role=\"status\" aria-live=\"polite\" style={{ position: \"absolute\", width: 1, height: 1, overflow: \"hidden\", clipPath: \"inset(50%)\" }}>\n\t\t\t\t{done ? LABELS[status] : \"\"}\n\t\t\t</span>\n\t\t</>\n\t);\n}\n\nconst send = () => new Promise((done) => setTimeout(done, 1000));\ncreateRoot(document.getElementById(\"app\")).render(\n\t<Provider theme={defaultTheme}>\n\t\t<SendButton action={send}>Send</SendButton>\n\t</Provider>,\n);\n"
+	}
+}

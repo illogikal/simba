@@ -58,7 +58,15 @@ async function open(path: string): Promise<{ page: Page; errors: string[] }> {
 	return { page, errors };
 }
 
-const pages = ["/get-started", "/preview", "/variables", "/colors", ...docs.map((d) => `/components/${d.id}`)];
+const pages = [
+	"/get-started",
+	"/preview",
+	"/variables",
+	"/colors",
+	"/form-submit",
+	"/why",
+	...docs.map((d) => `/components/${d.id}`),
+];
 
 describe("docs site", () => {
 	for (const path of pages) {
@@ -260,7 +268,10 @@ describe("Button layout", () => {
 			layout[query || "default"] = await page.evaluate(() => {
 				const button = document.querySelector(".isn-Stage-canvas .spectrum-Button")!;
 				const b = button.getBoundingClientRect();
-				const parts = [...button.querySelectorAll(".spectrum-Icon, .spectrum-Button-label, .spectrum-ProgressCircle")];
+				// parts that take space (a pending button hides its icon with display: none)
+				const parts = [
+					...button.querySelectorAll(".spectrum-Icon, .spectrum-Button-label, .spectrum-ProgressCircle"),
+				].filter((el) => el.getClientRects().length > 0);
 				// each part: the gap before it (from the button's start edge or the previous part), its
 				// top offset, and its size unless it is text; then the padding after the last part
 				let previous = b.left;
@@ -390,4 +401,122 @@ describe("component layout", () => {
 			expect(layout).toMatchSnapshot();
 		});
 	}
+});
+
+/**
+ * Every Button variant × treatment × state, in light, dark and Express: the colors the
+ * browser computes (background, border, text). A Spectrum update or a change to the local
+ * variant rules that moves a color shows up as a diff, without comparing screenshots.
+ * Update with `bun run e2e --update-snapshots` after checking the change is intended.
+ */
+describe("Button colors", () => {
+	test("match the snapshot in light, dark and Express", async () => {
+		const { page, errors } = await open("/components/button");
+		const colors = await page.evaluate(
+			async (variants) => {
+				const html = document.documentElement;
+				const host = document.createElement("div");
+				document.body.appendChild(host);
+				const out: Record<string, string> = {};
+				const themes: [string, string[]][] = [
+					["light", ["spectrum--light"]],
+					["dark", ["spectrum--dark"]],
+					["express", ["spectrum--light", "spectrum--express"]],
+				];
+				for (const [theme, classes] of themes) {
+					html.classList.remove("spectrum--light", "spectrum--dark", "spectrum--express");
+					html.classList.add(...classes);
+					for (const variant of variants)
+						for (const treatment of ["fill", "outline"])
+							for (const state of ["default", "pending", "disabled"]) {
+								host.innerHTML = `<span class="isn-Button"><button class="spectrum-Button spectrum-Button--${variant} spectrum-Button--${treatment} spectrum-Button--sizeM${state === "pending" ? " is-pending" : ""}"${state === "disabled" ? " disabled" : ""}><span class="spectrum-Button-label">x</span></button></span>`;
+								const s = getComputedStyle(host.querySelector("button")!);
+								out[`${theme} ${variant} ${treatment} ${state}`] =
+									`${s.backgroundColor} | ${s.borderTopColor} | ${s.color}${state === "pending" ? ` | ${s.opacity}` : ""}`;
+							}
+				}
+				host.remove();
+				return out;
+			},
+			["accent", "primary", "secondary", "success", "danger", "warning", "info", "light", "dark"],
+		);
+		expect(errors).toEqual([]);
+		expect(colors).toMatchSnapshot();
+		await page.close();
+	});
+});
+
+describe("Button behaviour in the page", () => {
+	test("aria attributes reach the real button, not the wrapper", async () => {
+		const { page, errors } = await open("/preview");
+		const toggle = page.locator(".isn-PreviewCard .isn-Button").first();
+		const real = toggle.locator("button.spectrum-Button");
+		expect(await real.getAttribute("aria-expanded")).toBe("false");
+		expect(await real.getAttribute("aria-controls")).toMatch(/^preview-code-/);
+		expect(await toggle.getAttribute("aria-expanded")).toBeNull();
+		await real.click();
+		await page.waitForTimeout(100);
+		expect(await real.getAttribute("aria-expanded")).toBe("true");
+		expect(errors).toEqual([]);
+		await page.close();
+	});
+
+	test("focus() on the tag focuses the real button; the live region announces the outcome", async () => {
+		const { page, errors } = await open("/form-submit");
+		await page.fill("#fs-name", "Ada");
+		await page.fill("#fs-email", "ada@example.com");
+		await page.click(".isn-FormDemo-actions .spectrum-Button");
+		await page.waitForTimeout(1900);
+		const status = page.locator(".isn-FormDemo-actions .isn-Button-status").first();
+		expect(await status.innerText()).toBe("Sent");
+		// the live region is not part of the button's name
+		expect(await page.locator(".isn-FormDemo-actions button.spectrum-Button").first().innerText()).toBe("Sent");
+		const focused = await page.evaluate(() => {
+			const tag = document.querySelector(".isn-FormDemo-actions .isn-Button") as HTMLElement;
+			tag.focus();
+			return document.activeElement?.classList.contains("spectrum-Button");
+		});
+		expect(focused).toBe(true);
+		expect(errors).toEqual([]);
+		await page.close();
+	});
+
+	test("/why: the demo button goes pending → Sent, or Failed when the server fails", async () => {
+		const { page, errors } = await open("/why");
+		const button = page.locator(".isn-Why-stage button.spectrum-Button");
+		await button.click();
+		await page.waitForTimeout(300);
+		expect(await button.getAttribute("class")).toContain("is-pending");
+		await page.waitForTimeout(1300);
+		expect(await button.innerText()).toBe("Sent");
+		await page.waitForTimeout(2200);
+		await page.selectOption(".isn-Why-demoControls select >> nth=0", "error");
+		await button.click();
+		await page.waitForTimeout(1600);
+		expect(await button.innerText()).toBe("Failed");
+		// the Button logs a failed action for developers; that one is expected
+		expect(errors.filter((e) => !e.includes("pretend failure"))).toEqual([]);
+		await page.close();
+	});
+
+	test("/why: the home page's call to action leads there", async () => {
+		const { page, errors } = await open("/");
+		await page.click(".isn-Why-ctas a.spectrum-Button >> nth=0");
+		await page.waitForURL(`${base}/why`);
+		await page.locator(".isn-Why-title").waitFor();
+		expect(errors).toEqual([]);
+		await page.close();
+	});
+
+	test("fullWidth fills the container", async () => {
+		const { page } = await open("/components/button?fullWidth=true");
+		const [button, canvas] = await page.evaluate(() => {
+			const b = document.querySelector(".isn-Stage-canvas .spectrum-Button")!.getBoundingClientRect().width;
+			const c = document.querySelector(".isn-Stage-canvas .isn-Button")!.parentElement!.getBoundingClientRect().width;
+			return [b, c];
+		});
+		expect(button).toBeGreaterThan(300); // the preview's form-sized container
+		expect(button).toBeGreaterThan(canvas * 0.95);
+		await page.close();
+	});
 });

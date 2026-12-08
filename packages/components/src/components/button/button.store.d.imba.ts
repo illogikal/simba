@@ -4,19 +4,16 @@ import type { StoreActions, StoreModel } from "../../lib/store-tag";
 
 export declare const BUTTON_SIZES: readonly ["S", "M", "L", "XL"];
 
-export declare const BUTTON_STATIC_COLORS: readonly ["none", "white", "black"];
-
 export declare const BUTTON_TREATMENTS: readonly ["fill", "outline"];
 
 export declare const BUTTON_TYPES: readonly ["button", "submit", "reset"];
 
-export declare const BUTTON_VARIANTS: readonly ["accent", "primary", "secondary", "negative"];
+export declare const BUTTON_VARIANTS: readonly ["accent", "primary", "secondary", "success", "danger", "warning", "info", "light", "dark"];
 
 export interface ButtonProps {
-	variant: "accent" | "primary" | "secondary" | "negative";
+	variant: "accent" | "primary" | "secondary" | "success" | "danger" | "warning" | "info" | "light" | "dark";
 	treatment: "fill" | "outline";
 	size: "S" | "M" | "L" | "XL";
-	staticColor: "none" | "white" | "black";
 	label: string;
 	icon: string;
 	iconAfter: boolean;
@@ -24,25 +21,65 @@ export interface ButtonProps {
 	disabled: boolean;
 	pending: boolean;
 	pendingLabel: string;
+	succeeded: boolean;
+	successLabel: string;
+	successDuration: number;
+	failed: boolean;
+	errorLabel: string;
+	errorDuration: number;
+	warned: boolean;
+	warningLabel: string;
+	timeout: number;
+	retries: number;
+	retryDelay: number;
+	slowAfter: number;
+	slowLabel: string;
+	slow: boolean;
+	waitSeconds: number;
+	waitLabel: string;
 	noWrap: boolean;
+	fullWidth: boolean;
 	href: string;
 	target: string;
 	type: "button" | "submit" | "reset";
 }
 
 export interface ButtonInstance extends ButtonProps, StoreActions<ButtonProps>, IStateTreeNode {
-	readonly staticClass: string | null;
+	readonly successTimer: unknown;
+	readonly errorTimer: unknown;
+	readonly warningTimer: unknown;
+	readonly slowTimer: unknown;
+	readonly waitTimer: unknown;
+	readonly controller: unknown;
+	readonly waitFrom: number;
 	readonly inert: boolean;
+	readonly waiting: boolean;
 	readonly isLink: boolean;
 	readonly routePath: string | null;
 	readonly isRoute: boolean;
 	readonly linkTarget: string | null;
 	readonly linkRel: string | null;
 	readonly accessibleLabel: string | null;
+	readonly announcement: string;
+	readonly outcome: 'success' | 'warning' | 'error' | null;
+	readonly shownVariant: string;
+	readonly shownIcon: string;
+	readonly shownLabel: string;
 	readonly showIconBefore: boolean;
 	readonly showIconAfter: boolean;
 	setPending: (value: boolean) => void;
 	setDisabled: (value: boolean) => void;
+	setSucceeded: (value: boolean) => void;
+	setFailed: (value: boolean) => void;
+	setWarned: (value: boolean) => void;
+	clearOutcome: () => void;
+	setSlow: (value: boolean) => void;
+	wait: (seconds: number) => void;
+	tick: () => void;
+	setController: (value: AbortController | null) => void;
+	cancel: () => void;
+	beforeDestroy: (...args: any[]) => any;
+	run: (task: (signal: AbortSignal, info: { attempt: number, key: string }) => unknown, options?: { key?: string }) => Promise<unknown>;
 }
 
 export declare const ButtonStore: StoreModel<ButtonProps, ButtonInstance>;
@@ -50,3 +87,9 @@ export declare const ButtonStore: StoreModel<ButtonProps, ButtonInstance>;
 export declare function createButtonStore(values?: { [K in keyof ButtonProps]?: unknown } & Record<string, unknown>): ButtonInstance;
 
 export declare const internalPath: (href: unknown, base?: string) => string | null;
+
+export declare const isQuietError: (error: any) => boolean;
+
+export declare const isRetryable: (error: any) => boolean;
+
+export declare const namedError: (name: string, message: string) => Error;

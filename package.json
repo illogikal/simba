@@ -30,7 +30,8 @@
 		"test:scaffold": "bun run tools/test-scaffold.ts",
 		"package:pack": "bun run tools/package.ts",
 		"package:publish": "bun run tools/package.ts --publish",
-		"test:package": "bun run tools/test-package.ts"
+		"test:package": "bun run tools/test-package.ts",
+		"why:numbers": "bun run tools/why-numbers.ts"
 	},
 	"devDependencies": {
 		"@biomejs/biome": "^2.3.0",

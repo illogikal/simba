@@ -9,6 +9,8 @@ export default {
 		preview: "Preview components",
 		variables: "CSS variables",
 		colors: "Color studio",
+		formSubmit: "Form submit",
+		why: "Why simba",
 	},
 	app: {
 		brandName: "Simba",
@@ -20,6 +22,7 @@ export default {
 			description:
 				"Imba components styled by Adobe Spectrum. Each component is three Imba files: the tag, Spectrum's CSS copied into Imba (.styles.imba) and a mobx-state-tree store with all of its data (.store.imba). Its page here has a live preview, options, a two-way code editor, the API and Spectrum's --mod-* overrides.",
 			useComponent: "Use a component",
+			why: "Why simba?",
 		},
 		notFound: {
 			title: "Not found",
@@ -123,6 +126,8 @@ export default {
 			progress: "Progress",
 		},
 		values: {
+			default: "Default",
+			current: "Current text color",
 			XXS: "Extra extra small",
 			XS: "Extra small",
 			S: "Small",
@@ -133,12 +138,14 @@ export default {
 			accent: "Accent",
 			primary: "Primary",
 			secondary: "Secondary",
-			negative: "Negative",
+			success: "Success",
+			danger: "Danger",
+			warning: "Warning",
+			info: "Info",
+			light: "Light",
+			dark: "Dark",
 			fill: "Fill",
 			outline: "Outline",
-			none: "None",
-			white: "White",
-			black: "Black",
 		},
 	},
 	components: {
@@ -170,19 +177,18 @@ export default {
 				size: {
 					description: "Size of the button.",
 				},
-				staticColor: {
-					description:
-						"Fixed white or black colors for buttons over images or colored backgrounds, in any theme. Use with the primary or secondary variant (accent supports fill only).",
-				},
 				noWrap: {
 					description: "Keep the label on one line and truncate it with an ellipsis.",
+				},
+				fullWidth: {
+					description: "Fills the width of its container, for forms, dialogs and narrow screens.",
 				},
 				disabled: {
 					description: "Not interactive. Clicks never reach your handlers.",
 				},
 				pending: {
 					description:
-						"Shows a progress circle in place of the content. The button stays focusable but swallows clicks.",
+						"Shows a progress circle next to the label, in the button's own colors, slightly faded. The button stays focusable but swallows clicks.",
 				},
 				href: {
 					description: "Renders an `<a>` styled as a button.",
@@ -193,10 +199,65 @@ export default {
 					placeholder: "_blank",
 				},
 				type: {
-					description: "Native button type, for buttons inside forms.",
+					description:
+						"Native button type, for buttons inside forms. Don't combine `submit` with `action=`: one click would submit the form and run the action, so the work runs twice (the Button warns in development).",
 				},
 				pendingLabel: {
 					description: "Word read after the label while pending (“Save pending”). Set it to translate it.",
+				},
+				succeeded: {
+					description:
+						"Shows success: the success variant, a checkmark and `successLabel`. Set by `action=` after the action finishes, or set it yourself.",
+				},
+				successLabel: {
+					description: "Label shown on success (“Saved”). Empty keeps the label.",
+				},
+				successDuration: {
+					description: "How long success shows, in milliseconds. 0 keeps it until the next click.",
+				},
+				failed: {
+					description:
+						"Shows the error: the danger variant, an alert icon and `errorLabel`. Set by `action=` when the action fails or times out, or set it yourself.",
+				},
+				errorLabel: {
+					description: "Label shown on an error (“Failed”). Empty keeps the label.",
+				},
+				errorDuration: {
+					description: "How long the error shows, in milliseconds. 0 keeps it until the next click.",
+				},
+				timeout: {
+					description:
+						"Milliseconds `action=` waits before it gives up with a TimeoutError. 0 waits as long as it takes.",
+				},
+				warned: {
+					description:
+						"Shows the warning: the warning variant, an alert icon and `warningLabel`. Set by `action=` when the action resolves with `{ warning }`, or set it yourself.",
+				},
+				warningLabel: {
+					description: "Label shown for a warning (“Partly sent”). Empty keeps the label.",
+				},
+				retries: {
+					description: "How many more times `action=` tries after a retryable error (network or 5xx).",
+				},
+				retryDelay: {
+					description: "Milliseconds before the first retry; each later retry waits twice as long.",
+				},
+				slowAfter: {
+					description: "Milliseconds pending before the button says `slowLabel`. 0 never does.",
+				},
+				slowLabel: {
+					description: "Label while it's slow (“Still sending…”). Empty keeps the label.",
+				},
+				slow: {
+					description: "Pending for longer than `slowAfter`: shows `slowLabel`. Set by the button itself.",
+				},
+				waitSeconds: {
+					description:
+						"Seconds the button stays locked after a rate limit (an error with `retryAfter`), counting down.",
+				},
+				waitLabel: {
+					description:
+						"Label while locked; `{seconds}` is the countdown (“Try again in {seconds} s”). Empty keeps the label.",
 				},
 			},
 			slots: {
@@ -211,7 +272,9 @@ export default {
 				cancel: "Cancel",
 				delete: "Delete",
 				iconOnly: "Icon only",
+				publish: "Publish (success)",
 				saving: "Saving…",
+				saveWithFeedback: "Save with feedback (click it)",
 				overAnImage: "Over an image",
 				link: "Link",
 			},
@@ -252,8 +315,9 @@ export default {
 				size: {
 					description: "Size of the circle.",
 				},
-				staticWhite: {
-					description: "White, for use over images or colored backgrounds.",
+				color: {
+					description:
+						"Color: Spectrum's blue on grey, or `current` for the surrounding text color (over an image, on a colored background, inside a button).",
 				},
 				indeterminate: {
 					description: "Spins without showing a value. Also the case whenever `value` is not set.",
@@ -451,5 +515,331 @@ export default {
 		noContent: "<%{tag}> takes no text content",
 		unclosedContent: "Unclosed string after >",
 		contentString: "Content after > must be a quoted string",
+	},
+	formSubmit: {
+		description:
+			"A form whose submit button shows every state a real one meets: pending while it sends, then sent, partly sent or failed, and what to do about field errors, retries, timeouts, repeats, going offline, rate limits, expired sessions, cancelling and leaving the page. It all runs on the Button's `run`.",
+		sections: {
+			demo: "Try it",
+			how: "How it works",
+			validation: "Field errors",
+			errors: "Errors and retries",
+			timeout: "Slow servers, timeouts and cancel",
+			duplicates: "Sending twice",
+			offline: "Offline",
+			limits: "Rate limits and expired sessions",
+			partial: "Partly sent",
+			leaving: "Leaving the page",
+			code: "The code",
+		},
+		demo: {
+			intro:
+				"Pick what the pretend server does, fill in the form and press Send (or Enter). The log underneath shows every request the server got.",
+			server: "The server",
+			pretendOffline: "Pretend you're offline",
+			modes: {
+				ok: "Answers",
+				partial: "Partly works",
+				rejects: "Rejects the email",
+				flaky: "Fails once, then answers",
+				fails: "Keeps failing",
+				slow: "Is too slow",
+				limited: "Says: too many requests",
+				expired: "Says: session expired",
+			},
+			name: "Name",
+			email: "Email",
+			send: "Send",
+			sent: "Sent",
+			partlySent: "Partly sent",
+			failed: "Failed",
+			pending: "sending",
+			stillSending: "Still sending…",
+			wait: "Try again in {seconds} s",
+			cancel: "Cancel",
+			errors: {
+				nameRequired: "Enter your name.",
+				emailRequired: "Enter your email address.",
+				emailInvalid: "Enter an email address like name@example.com.",
+				emailTaken: "This email address is already on the list.",
+			},
+			thanks: "Thanks, %{name}! Your message was sent.",
+			partialWhy: "the confirmation email couldn't be sent",
+			partial: "Thanks, %{name}! Your message was sent, but %{why}.",
+			cancelled: "Sending cancelled. Press Send to try again.",
+			offline: "You're offline. Your message will send by itself when you're back online.",
+			timedOut:
+				"The server took longer than %{seconds} seconds. Press Send again: if the first try did arrive, it won't be stored twice.",
+			limited: "Too many attempts. The button counts down until you can send again.",
+			expired: "Your session expired. Your message is still here.",
+			logIn: "Log in again",
+			loggedIn: "You're logged in again. Press Send.",
+			failedAll:
+				"Couldn't send after %{tries} tries: the server had an error. Nothing you typed was lost; try again later.",
+			logTitle: "What the server received",
+			logEmpty: "Nothing yet.",
+			log: {
+				stored: "%{name}: stored (attempt %{attempt})",
+				repeat: "%{name}: a repeat of a stored message, ignored (attempt %{attempt})",
+				rejected: "%{name}: rejected, the email is taken (422)",
+				error: "%{name}: server error, nothing stored (503, attempt %{attempt})",
+				limited: "%{name}: too many requests (429)",
+				expired: "%{name}: not logged in (401)",
+			},
+		},
+		how: {
+			store:
+				"One button store for the submit button: `type: 'submit'` so Enter in a field submits, and labels for each state (`successLabel`, `errorLabel` …).",
+			submit:
+				"The form's `@submit.prevent` handler checks the fields, then calls `send.run(task)`; `task` does the sending and returns a promise.",
+			pending:
+				"While `task` runs the button is pending: spinner, label still visible, clicks and Enter ignored. Lock the fields with `<fieldset disabled=send.pending>`; keep the button outside it so it keeps focus.",
+			success:
+				"When `task` resolves the button shows success (green, checkmark, `successLabel`) for `successDuration` ms, 2000 by default, then goes back to normal.",
+		},
+		validation: {
+			body: "Check the fields before sending, with `novalidate` on the form so your messages replace the browser's: put each message under its field, mark the field with `aria-invalid` and `aria-describedby`, move focus to the first bad one, and don't call `run`. The server can still reject a field (\"Rejects the email\"): throw an error with `fields` (or named `ValidationError`) and `run` puts the button back to normal instead of showing \"Failed\", so the message goes on the field where it belongs. Clear a field's message as soon as it's edited.",
+		},
+		errors: {
+			body: 'If `task` throws or its promise rejects, the button shows the error for `errorDuration` ms: red, an alert icon and `errorLabel`, and `run` passes the error on so you can say what went wrong (keep what was typed). With `retries` it first tries again, after `retryDelay` ms and then twice as long each time, but only for errors worth repeating: network failures and 5xx answers, or any error with `retryable: true`. A rejected request (4xx) fails at once, because it would fail the same way again. "Fails once, then answers" shows a retry that works; "Keeps failing" one that runs out.',
+		},
+		timeout: {
+			body: '`timeout` (ms) gives each attempt a deadline: past it, `run` stops waiting and the button shows the error (an Error named `TimeoutError`). Before that, `slowAfter` and `slowLabel` say "Still sending…", so nobody reloads the page. `send.cancel()` stops the run by hand, for a Cancel button: the button goes back to normal and `run` rejects with an `AbortError`. Both abort the `signal` that `task` gets; pass it to `fetch` so the request stops too.',
+		},
+		duplicates: {
+			body: 'A request that timed out may still have arrived: in the demo, "Is too slow" stores the message after 10 seconds even though the button gave up after 6. If the user then presses Send again, the server would store it twice. Give every message an idempotency key and send it with each request (`Idempotency-Key` header); `run` passes one to `task` (the same for each retry) or takes yours as `run(task, key: key)`. Keep the key until the message is stored and make a new one when the message changes; the server ignores a key it has already stored. Watch the log: the second Send shows a repeat, not a second message.',
+		},
+		offline: {
+			body: "When the browser knows it's offline (`navigator.onLine` is false), `run` fails at once with an `OfflineError` instead of waiting for a timeout, and the button goes back to normal: nothing broke. Say so, keep the message, and send it by itself when the `online` event fires. The demo's \"Pretend you're offline\" does the same: untick it and the waiting message goes.",
+		},
+		limits: {
+			body: 'A 429 answer (too many requests) usually says how long to wait (`Retry-After`). Throw an error with `retryAfter` (seconds) and the button locks itself and counts down in `waitLabel` ("Try again in {seconds} s"). A 401 (session expired) isn\'t a failure of the message: give the error `quiet: true` so the button doesn\'t turn red, keep what was typed, let the user log in again (here: "Log in again"), then send.',
+		},
+		partial: {
+			body: "Sometimes the main thing worked and something else didn't: the message was stored, the confirmation email wasn't. Resolve `task` with `{ warning: … }` and the button shows the warning (yellow, alert icon, `warningLabel`); `run` resolves with your result, so say what didn't work.",
+		},
+		leaving: {
+			body: 'If the page closes with text typed or a send in progress, ask first: a `beforeunload` listener that calls `preventDefault()` makes the browser show its "Leave site?" question. If the form itself goes away (another page in the app), call `send.cancel()` in `unmount` so the request stops; a Button with `action=` does that itself.',
+		},
+		code: {
+			action:
+				"For a button that isn't in a form, `action=` does the same in one line: `<Button action=(do(signal) await save(signal)) successLabel='Saved'> \"Save\"`. Don't put `action=` on a `type='submit'` button: the click would also submit the form, so the work would run twice. In a form, use `type: 'submit'` and call `run` from `@submit`, as above; the Button warns in development when both are set.",
+		},
+	},
+	why: {
+		kb: "%{size} kB",
+		toc: "On this page",
+		hero: {
+			eyebrow: "Why simba + Imba",
+			title: "Spectrum-quality apps with a fraction of the code.",
+			sub: "simba gives you Adobe Spectrum's design and accessibility as Imba components, each with its own store. You write less than in React, ship less than React + React Spectrum, and the hard parts of a button (pending, timeouts, retries, screen-reader announcements) come done.",
+			start: "Get started",
+			components: "See the components",
+			note: "Every number on this page was measured on %{date} with `bun run why:numbers`; the sources are at the end.",
+		},
+		sections: {
+			reasons: "Three reasons to join the pride",
+			compare: "Side by side",
+			demo: "Try it",
+			included: "In the box",
+			table: "Compared",
+			tradeoffs: "Honest trade-offs",
+			start: "Get started",
+			sources: "Sources",
+			setup: "From zero to a running app",
+		},
+		reasons: {
+			less: {
+				title: "Less code",
+				body: "Imba compiles to plain JavaScript, with markup, logic and styles in one indented syntax: no JSX, no hooks, no dependency arrays. That flexibility makes new logic and components quick to scaffold: a tag with its state, events and styles is a few lines in one file, so there are fewer lines for the next person to read and understand. Each simba component keeps its data in a typed store you can change from anywhere, and the component follows.",
+				proof:
+					"A complete counter app with its Express server: %{imbaFiles} files and %{imbaLines} lines in Imba, %{reactFiles} files and %{reactLines} lines in React. A send button that goes pending → done: %{simba} lines with simba, %{rs} with React + React Spectrum.",
+			},
+			spectrum: {
+				title: "Spectrum, built in",
+				body: "Components use Adobe Spectrum's own CSS and design tokens, converted to Imba, so they look and behave like Spectrum in light, dark and high contrast. Focus rings, live regions and reduced motion come with them, and axe checks every docs page.",
+				proof:
+					"This page is built from simba's Button and Spectrum tokens. Switch the theme in the header or in the demo below and everything follows.",
+			},
+			light: {
+				title: "Light where it counts",
+				body: "Imba has no virtual DOM: it compiles tag trees into a memoized DOM and touches only what changed. Its own bundler keeps only the runtime you use: in the counter app that's about as much as Svelte, half of Vue and a fifth of React; only Solid ships less. simba brings Spectrum's CSS per component, not the whole library.",
+				proof:
+					"The counter app ships %{imbaSize} of JS with Imba and %{reactSize} with React (gzip). The send button app downloads %{simbaSize} (JS + CSS) with simba and %{rsSize} with React + React Spectrum: %{saved}% less.",
+			},
+		},
+		compare: {
+			intro:
+				"The same feature both ways: a Spectrum button that shows a spinner while it sends, then “Sent” with a checkmark or “Failed” with an alert, gives up after %{seconds} seconds and tells screen readers the outcome. Both files compile and run; they are the ones measured on this page.",
+			simba: "Imba + simba",
+			react: "React + React Spectrum",
+			lines: "%{count} lines",
+			note: "To be fair: the React file is a component you write once and then reuse. simba's Button has it built in, plus retries, a “Still sending…” label, rate limits, offline handling and cancel, each of which would be more React code.",
+		},
+		demo: {
+			intro:
+				"The real Button, not a picture of one. Choose what the pretend server does, press the button, and try it in dark mode.",
+			outcome: "The server",
+			outcomes: {
+				success: "Answers",
+				error: "Fails",
+				timeout: "Never answers (gives up after %{seconds} s)",
+			},
+			variant: "Variant",
+			treatment: "Treatment",
+			theme: "Theme",
+			send: "Send",
+			sending: "Sending…",
+			sent: "Sent",
+			failed: "Failed",
+			code: "This button in code",
+		},
+		included: {
+			stores: {
+				title: "A store per component",
+				body: "Each component's data lives in a mobx-state-tree store. Set it from attributes, from code or from another component, and the component follows.",
+			},
+			states: {
+				title: "Pending, success, error",
+				body: "`action=` runs your function with the button pending, then shows the outcome. Retries, timeouts, “Still sending…”, rate limits and cancel are options, not code you write.",
+			},
+			a11y: {
+				title: "Accessibility",
+				body: "Outcomes are announced through live regions, high contrast and reduced motion are handled, and axe checks every docs page and tab.",
+			},
+			i18n: {
+				title: "Docs in 5 languages",
+				body: "These docs are in English, German, Spanish, Japanese and Chinese, with type settings for Chinese, Japanese and Korean. Pick one in the header.",
+			},
+			playground: {
+				title: "The playground",
+				body: "Every component page has a live preview, its options, a two-way code editor and Spectrum's `--mod-*` overrides.",
+			},
+			types: {
+				title: "Typed stores",
+				body: "`bun run types` writes TypeScript types for every store, so editors complete the options and catch typos.",
+			},
+			tests: {
+				title: "Tests",
+				body: "Unit tests, end-to-end tests in Chromium, axe, and color snapshots in light, dark and Express catch regressions before they ship.",
+			},
+		},
+		table: {
+			caption:
+				"The first three rows are our measurements of the same counter app with an Express server, each built with the framework's own toolchain (`tools/why/setup`); the rest comes from each project's documentation, linked under Sources.",
+			what: "What",
+			frameworks: {
+				imba: "Imba + simba",
+				react: "React",
+				vue: "Vue",
+				svelte: "Svelte",
+				solid: "Solid",
+			},
+			rows: {
+				files: "Counter app, files",
+				lines: "Counter app, lines",
+				size: "Counter app, JS (gzip)",
+				rendering: "How the page updates",
+				styling: "Styling",
+				state: "State",
+				learning: "Learning curve",
+				ecosystem: "Ecosystem",
+			},
+			cells: {
+				imba: {
+					rendering: "Memoized DOM, compiled; no virtual DOM",
+					styling: "`css` in tags, scoped to the file or tag, with shorthands",
+					state: "Plain fields; a typed store per simba component",
+					learning: "New syntax, JavaScript's semantics",
+					ecosystem: "Small; plain JavaScript packages work",
+				},
+				react: {
+					rendering: "Re-renders components, then commits the changes to the DOM",
+					styling: "Your choice: CSS modules, CSS-in-JS, Tailwind …",
+					state: "Hooks; Redux, Zustand … for more",
+					learning: "JSX is quick; hooks, effects and memoizing take longer",
+					ecosystem: "The largest",
+				},
+				vue: {
+					rendering: "Virtual DOM, optimized by its template compiler",
+					styling: "Scoped `<style>` in single-file components",
+					state: "Reactive refs; Pinia",
+					learning: "Gentle; templates are HTML",
+					ecosystem: "Large",
+				},
+				svelte: {
+					rendering: "Compiled to direct DOM updates",
+					styling: "Scoped `<style>` in components",
+					state: "Runes (`$state`) and stores",
+					learning: "Gentle; close to HTML",
+					ecosystem: "Medium and growing",
+				},
+				solid: {
+					rendering: "Fine-grained signals; no virtual DOM",
+					styling: "Your choice",
+					state: "Signals and stores",
+					learning: "JSX like React, but components run once",
+					ecosystem: "Small",
+				},
+			},
+		},
+		tradeoffs: {
+			intro: "simba is young and Imba isn't React. Here is what that costs you, and what to do about it.",
+			ecosystem: {
+				title: "A smaller ecosystem and community",
+				body: "Fewer tutorials, fewer answers online, fewer people who have hit your bug before.",
+				fix: "What to do: Imba compiles to JavaScript and imports any npm package that doesn't need React (dates, charts, validation). Keep `COMPONENT_NOTES.md` and these docs close, and ask Imba's community on Discord.",
+			},
+			alpha: {
+				title: "Imba 2 is still an alpha",
+				body: "Imba 2 has shipped as 2.0.0-alpha releases since 2019; this repo uses %{version}. A release can change things.",
+				fix: "What to do: pin the exact version, as this repo does, and upgrade on purpose. The unit, end-to-end, axe and color snapshot tests show what changed.",
+			},
+			hiring: {
+				title: "Hiring",
+				body: "Few developers have Imba on their CV.",
+				fix: "What to do: hire JavaScript developers. Imba keeps JavaScript's semantics, so what's new is the syntax and the tags. Pair on the first component; the recipe in `COMPONENT_NOTES.md` keeps every new one consistent.",
+			},
+			libraries: {
+				title: "Fewer ready-made components",
+				body: "simba has %{count} components today (Button, Icon, ProgressCircle). React has whole libraries of data grids, date pickers and rich-text editors.",
+				fix: "What to do: wrap a plain JavaScript library or a web component in a tag, or add a component with `bun run new <name>`, which writes the tag, store, styles, docs and preview.",
+			},
+			react: {
+				title: "When React is still the better choice",
+				body: "Pick React if you share code with React Native, already have a large React codebase, need a React-only library at the core of your app, or want a framework such as Next.js for server rendering. simba fits new web apps where a small team values less code and Spectrum's design.",
+			},
+		},
+		start: {
+			intro:
+				"simba is on GitHub Packages. Point the @illogikal scope at it (the guide shows how), install it under its plain name and render your first button:",
+			more: "The [Get started](/get-started) guide covers the registry token, the Bun plugin, the theme and icons.",
+		},
+		sources: {
+			measured:
+				"Our numbers: `bun run why:numbers` installs and builds every setup in `tools/why/setup` with its framework's own toolchain, and bundles the send buttons with Bun (minified, production build); sizes are gzip level 9; last run on %{date}. The send button with simba is bundled with Bun, which still includes Imba's whole runtime; Imba's own build would be smaller. simba's icons load as small SVG files when shown and aren't counted. The sample files are written compactly and not run through a formatter; Prettier would make the React ones longer.",
+			docs: "These docs themselves, five languages and all, are %{js} of JS and %{css} of CSS (gzip); the code editor loads only on the pages that use it.",
+			links: {
+				imbaRendering: "Imba: rendering and the memoized DOM",
+				imbaCss: "Imba: styling",
+				imbaVersions: "Imba's releases on npm",
+				react: "React: render and commit",
+				vue: "Vue: rendering mechanism",
+				svelte: "Svelte: overview",
+				solid: "Solid: intro to reactivity",
+				spectrum: "Adobe Spectrum design system",
+				npmtrends: "npm downloads compared, live (npm trends)",
+				imbaFullStack: "Imba: full-stack apps with Express",
+				vite: "Vite: getting started",
+				express: "Express",
+			},
+		},
+		setup: {
+			intro:
+				"The whole app, server included: a click counter served by Express, set up the way each framework recommends. Imba builds the server and the client with one tool; the others use Vite with the framework's plugin. These are all the files you write, and all of them build and run.",
+			compareWith: "Compare with",
+			summary: "%{files} files · %{lines} lines · %{size} of JS",
+			dev: "In development, `imba -w server.imba` runs Express and rebuilds the client in one process. With Vite you run its dev server next to Express, or add Vite's middleware mode to the server, which is more code.",
+		},
 	},
 };

@@ -32,7 +32,8 @@ export tag CodeBlock
 			<span.isn-CodeBlock-title> title
 			<Button size='S' variant='secondary' treatment='outline' icon='Copy' @click=copy>
 				copied ? t('codeBlock.copied') : t('codeBlock.copy')
-		# the tokens join back into exactly `code`, so what is copied is what is shown
-		<pre.isn-Pre> <code.isn-Code>
+		# the tokens join back into exactly `code`, so what is copied is what is shown;
+		# focusable, so long lines can be scrolled from the keyboard
+		<pre.isn-Pre tabindex='0'> <code.isn-Code>
 			for token in highlight(code, language or languageFor(title))
 				<span className=(token.kind ? "isn-Code-{token.kind}" : '')> token.text

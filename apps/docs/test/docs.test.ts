@@ -37,8 +37,8 @@ describe("generateCode", () => {
 	});
 
 	test("only changed values are written, inline up to three", () => {
-		const code = generateCode(spec, { ...defaults(spec), variant: "negative", pending: true, label: "Delete" });
-		expect(code).toContain("createButtonStore({ label: 'Delete', variant: 'negative', pending: yes })");
+		const code = generateCode(spec, { ...defaults(spec), variant: "danger", pending: true, label: "Delete" });
+		expect(code).toContain("createButtonStore({ label: 'Delete', variant: 'danger', pending: yes })");
 	});
 
 	test("more than three values go one per line, mods as a style block on the tag", () => {
@@ -86,9 +86,9 @@ describe("parseCode", () => {
 	});
 
 	test("accepts double quotes, yes/no, true/false", () => {
-		const result = parseCode(spec, `<Button variant="negative" disabled=true pending=no> 'x'`);
+		const result = parseCode(spec, `<Button variant="danger" disabled=true pending=no> 'x'`);
 		expect(result.ok).toBe(true);
-		expect(result.values).toMatchObject({ variant: "negative", disabled: true, pending: false, label: "x" });
+		expect(result.values).toMatchObject({ variant: "danger", disabled: true, pending: false, label: "x" });
 	});
 
 	test("reports invalid values with their line, and unknown attributes as warnings", () => {
@@ -144,10 +144,10 @@ describe("playground store", () => {
 
 	test("query round-trips through loadQuery", () => {
 		const pg = createPlayground(spec);
-		pg.set("variant", "negative");
+		pg.set("variant", "danger");
 		pg.set("pending", true);
 		pg.setMod("--mod-button-height", "40px");
-		expect(pg.query).toBe("variant=negative&pending=true&--mod-button-height=40px");
+		expect(pg.query).toBe("variant=danger&pending=true&--mod-button-height=40px");
 
 		const copy = createPlayground(spec, `?${pg.query}&size=bogus&nope=1`);
 		expect(copy.valueMap).toEqual(pg.valueMap);
@@ -162,11 +162,13 @@ describe("playground store", () => {
 		expect(pg.code).toContain("createButtonStore({ label: 'Button' })");
 	});
 
-	test("stage turns dark for static white", () => {
+	test("stage turns dark for the light variant and light for the dark one", () => {
 		const pg = createPlayground(spec);
 		expect(pg.stage).toBe("default");
-		pg.set("staticColor", "white");
+		pg.set("variant", "light");
 		expect(pg.stage).toBe("dark");
+		pg.set("variant", "dark");
+		expect(pg.stage).toBe("light");
 	});
 });
 

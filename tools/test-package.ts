@@ -40,7 +40,7 @@ writeFileSync(
 import { Button, createButtonStore } from 'simba/button'
 
 theme.apply!
-const save = createButtonStore({ variant: 'negative', label: 'Delete' })
+const save = createButtonStore({ variant: 'danger', label: 'Delete' })
 imba.mount <Button store=save>
 `,
 );
@@ -83,7 +83,7 @@ try {
 		themed: document.documentElement.classList.contains("spectrum"),
 	}));
 	const ok =
-		state.classes.includes("spectrum-Button--negative") &&
+		state.classes.includes("spectrum-Button--danger") &&
 		state.text === "Delete" &&
 		state.themed &&
 		state.background !== "rgba(0, 0, 0, 0)" &&

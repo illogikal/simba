@@ -53,7 +53,7 @@ bun run pr         # commit uncommitted changes and open a pull request (scripts
 | One page class per component (`buttonPage.imba`) with a hand-written options form and code template | One **doc spec** per component (`button.docs.ts`). The page, form, code, parser and URL state are all generated from it. |
 | Code tab shows code | Code tab is **two-way**: edit the code and the preview and options follow; invalid code is underlined in the editor and the last valid state is kept. |
 | Mod vars read from Markdown files | Mods come from the package's own `metadata.json`, show their live value and can be overridden (they appear in the code and the URL). |
-| State lost on reload | The page URL holds every non-default value (`/components/button?variant=negative&size=L`), so a link reproduces the exact button. |
+| State lost on reload | The page URL holds every non-default value (`/components/button?variant=danger&size=L`), so a link reproduces the exact button. |
 | `imba` CLI bundler | Bun bundler with the same Imba plugin as framework-folder. |
 
 Kept from imba-spectrum: the Imba Monaco grammar and dark theme, the color-vision simulation filters, the theme switcher (now a mobx-state-tree store, saved in localStorage, with "System"), and the snake_case prop names.
@@ -117,7 +117,7 @@ theme.apply!     # or put `spectrum spectrum--light spectrum--medium` on <html> 
 # attributes: the tag keeps its own store
 
 <Button @click=save> "Save"
-<Button variant='negative' treatment='outline' icon='Delete'> "Delete"
+<Button variant='danger' treatment='outline' icon='Delete'> "Delete"
 <Button icon='Edit' hideLabel label='Edit'>
 <Button pending> "Saving"
 <Button href='/docs' variant='secondary'> "Docs"
@@ -127,13 +127,22 @@ theme.apply!     # or put `spectrum spectrum--light spectrum--medium` on <html> 
 const save = createButtonStore(label: 'Save', variant: 'accent')
 <Button store=save @click=(save.setPending(yes))>
 save.update(label: 'Saved', pending: no)      # the button re-renders
+
+# attributes for the real <button> inside go through (name, value, form, title, aria-expanded,
+# aria-controls, aria-haspopup, aria-pressed, aria-describedby, aria-current)
+<Button aria-expanded=open aria-controls='menu-1'> "Menu"
+<Button fullWidth type='submit'> "Create account"
 ```
+
+`button.focus()` / `blur()` / `click()` reach the real button. A Button announces its outcome ("Sent", "Failed"), "Still sending…" and a rate limit's countdown to screen readers through a hidden live region next to the real button (a focused button's text change isn't announced by itself). Don't combine `type='submit'` with `action=`: one click would submit the form and run the action; in development the Button warns about it.
 
 `import … from 'simba'` gives the theme, every store and the helpers, but no tags: a tag brings its CSS, so tags come one per component from `simba/<name>`, and an app's stylesheet only holds the components it imports. For a prototype, `import { Button, Icon, theme } from 'simba/all'` gives everything at once, with every component's CSS (Imba's CSS isn't tree-shaken, so unused components still count). Each component module re-exports everything from its store (`ButtonStore`, `createButtonStore`, `BUTTON_VARIANTS`, `internalPath` …), so import from the component, not from the `.store` file.
 
 A Button with an `href` into the app (`/path`, `?query`, or a same-origin URL) that opens in the same tab renders `<a route-to=…>`, so the Imba router navigates without reloading. Other links (other sites, `mailto:`, `target='_blank'`) keep a plain `href`.
 
-Icons are Spectrum workflow icons by name, fetched from `/icons/<Name>.svg` (served by `server.ts` from `@adobe/spectrum-css-workflow-icons`). Point them elsewhere with `setIconBaseUrl(url)`.
+Icons are Spectrum workflow icons by name, fetched from `/icons/<Name>.svg` (served by `server.ts` from `@adobe/spectrum-css-workflow-icons`). Point them elsewhere with `setIconBaseUrl(url)`; `preloadIcons(['Save', 'Edit'])` fetches icons ahead so they don't pop in. Every SVG is cleaned against an allowlist before it reaches the page (drawing elements and geometry only: no scripts, event handlers, outside links or foreign content), so an icon server can't inject markup.
+
+A ProgressCircle with `color='current'` is drawn in the surrounding text color (white on a photo, inside a button). With the system's "reduce motion" setting an indeterminate circle turns slowly instead of spinning.
 
 ## Component styles (`.styles.imba`)
 
@@ -174,7 +183,7 @@ Start every local selector with the tag's class (`.isn-Button`): that keeps the 
 
 Restyle through Spectrum's `--mod-*` custom properties (the docs page lists them) rather than by overriding `.spectrum-*` selectors.
 
-One exception, in the Button's local section: `@spectrum-css/button` 14.x declares its static white/black colors *before* the base variant rules, so a static-white primary or outline button turned dark. The local section re-applies Spectrum's own static values under `.isn-Button`. Remove that block when Spectrum fixes the order.
+The Button's local section also adds variants Spectrum doesn't have (`success`, `danger` and `info` on Spectrum's positive, negative and informative tokens, `warning` on its yellow scale; `light` and `dark` on its fixed static white and black colors, in place of the `staticColor` option; Spectrum's own `negative` is replaced by `danger`). A pending button keeps its own colors, slightly faded, with the spinner next to the label, instead of Spectrum's disabled grey and hidden label. With `action=` the Button runs a function on click and goes pending → success (`successLabel`, `successDuration`), or → error when it throws or runs past `timeout` (`errorLabel`, `errorDuration`; the function gets an `AbortSignal` for the timeout). `run` also retries network and 5xx errors (`retries`), shows a warning for a partial result (`{ warning }`), says "Still sending…" (`slowAfter`, `slowLabel`), counts down after a rate limit (`retryAfter` on the error, `waitLabel`), can be cancelled (`cancel()`), fails at once when offline, and passes an idempotency key for every attempt. The docs' Form submit guide shows every case in a form against a pretend server.
 
 ## Component stores (`.store.imba`)
 
@@ -200,11 +209,11 @@ export const ButtonStore = types.model('ButtonStore', {
 ```
 
 - `<Button store=s>` uses your store; without one the tag creates its own. Either way every attribute (`variant=`, `label=` …) reads and writes the store. Put `store=` first when mixing them.
-- The tag re-renders when its store changes, wherever the change comes from.
-- `set` / `update` ignore values the model doesn't accept (an unknown variant, a string for a boolean) and `null` restores the default, so the store always holds something Spectrum can draw.
-- Derived values the template needs (`staticClass`, `inert`, `isLink`, `accessibleLabel` …) are views on the store, so they are computed once and can be tested without a DOM (`packages/components/test/stores.test.ts`).
-- Naming: everything is camelCase (`hideLabel`, `staticColor`, `isRoute`, `setPending`), in stores, tags, the docs specs and the URLs.
-- `connectStore(Tag, Model)` in `packages/components/src/lib/store-tag.ts` wires a tag to its model: the `store` property, one property per field, and re-rendering whenever the store changes while the tag is mounted. A component's tag file needs nothing else (its own `mount`/`unmount` still run).
+- The tag re-renders when anything its render reads changes, wherever the change comes from: store fields, views, and volatile state (a loaded icon), like mobx-react's `observer`.
+- `set` / `update` ignore values the model doesn't accept (an unknown variant, a string for a boolean) and `null` restores the default, so the store always holds something Spectrum can draw. In development they say so in the console (`ButtonStore.variant can't be "negative" (one of "accent", …)`, `ButtonStore has no "sucessLabel"`); production builds, where the bundler replaces `process.env.NODE_ENV`, stay quiet. `storeWarnings.enabled` switches it.
+- Derived values the template needs (`inert`, `isLink`, `accessibleLabel`, `announcement` …) are views on the store, so they are computed once and can be tested without a DOM (`packages/components/test/stores.test.ts`).
+- Naming: everything is camelCase (`hideLabel`, `pendingLabel`, `isRoute`, `setPending`), in stores, tags, the docs specs and the URLs.
+- `connectStore(Tag, Model)` in `packages/components/src/lib/store-tag.ts` wires a tag to its model: the `store` property, one property per field, and re-rendering whenever what the render reads changes (its render runs under a mobx `Reaction`). A component's tag file needs nothing else (its own `mount`/`unmount` still run).
 - `export const createButtonStore = storeFactory(ButtonStore)` gives every component the same loose constructor.
 
 ## TypeScript types (`.d.imba.ts`)
@@ -232,9 +241,13 @@ theme.state                   # snapshot { color, scale, dir, express } — save
 const off = theme.subscribe do(state) imba.commit!
 ```
 
+`applyLanguage('ja')` sets `lang` on <html> and the `lang-cjk` class that switches Spectrum to its CJK typeface (Chinese, Japanese, Korean; `isCjkLanguage(code)` tells which). Call it when the app's language changes.
+
 `createTheme(initial, storage)` makes another instance (pass `storage: null` for one that isn't saved). Invalid values are ignored, so a stale localStorage entry can't break start-up.
 
 ## Adding the next component
+
+Read [COMPONENT_NOTES.md](COMPONENT_NOTES.md) first: the recipe, the conventions, the checklists and the pitfalls we've hit so far.
 
 ```bash
 bun run new checkbox                          # package defaults to @spectrum-css/<name without dashes>

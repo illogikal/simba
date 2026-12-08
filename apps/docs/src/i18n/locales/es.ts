@@ -11,6 +11,8 @@ const es: Messages = {
 		preview: "Vista previa de componentes",
 		variables: "Variables CSS",
 		colors: "Estudio de color",
+		formSubmit: "Envío de formulario",
+		why: "Por qué simba",
 	},
 	app: {
 		brandName: "Simba",
@@ -22,6 +24,7 @@ const es: Messages = {
 			description:
 				"Componentes de Imba con el estilo de Adobe Spectrum. Cada componente consta de tres archivos Imba: la etiqueta, el CSS de Spectrum copiado a Imba (.styles.imba) y un store de mobx-state-tree con todos sus datos (.store.imba). Su página aquí tiene una vista previa en vivo, opciones, un editor de código bidireccional, la API y las anulaciones --mod-* de Spectrum.",
 			useComponent: "Usar un componente",
+			why: "¿Por qué simba?",
 		},
 		notFound: {
 			title: "No encontrado",
@@ -125,6 +128,8 @@ const es: Messages = {
 			progress: "Progreso",
 		},
 		values: {
+			default: "Predeterminado",
+			current: "Color del texto actual",
 			XXS: "Extra extra pequeño",
 			XS: "Extra pequeño",
 			S: "Pequeño",
@@ -135,12 +140,14 @@ const es: Messages = {
 			accent: "Acento",
 			primary: "Primario",
 			secondary: "Secundario",
-			negative: "Negativo",
+			success: "Éxito",
+			danger: "Peligro",
+			warning: "Advertencia",
+			info: "Información",
+			light: "Claro",
+			dark: "Oscuro",
 			fill: "Relleno",
 			outline: "Contorno",
-			none: "Ninguno",
-			white: "Blanco",
-			black: "Negro",
 		},
 	},
 	components: {
@@ -173,19 +180,18 @@ const es: Messages = {
 				size: {
 					description: "Tamaño del botón.",
 				},
-				staticColor: {
-					description:
-						"Colores blancos o negros fijos para botones sobre imágenes o fondos de color, en cualquier tema. Úselo con la variante primaria o secundaria (acento solo admite relleno).",
-				},
 				noWrap: {
 					description: "Mantener la etiqueta en una línea y truncarla con puntos suspensivos.",
+				},
+				fullWidth: {
+					description: "Ocupa todo el ancho de su contenedor, para formularios, diálogos y pantallas estrechas.",
 				},
 				disabled: {
 					description: "No interactivo. Los clics nunca llegan a sus controladores.",
 				},
 				pending: {
 					description:
-						"Muestra un círculo de progreso en lugar del contenido. El botón sigue siendo enfocable pero ignora los clics.",
+						"Muestra un círculo de progreso junto a la etiqueta, con los colores del botón, algo atenuados. El botón sigue siendo enfocable pero ignora los clics.",
 				},
 				href: {
 					description: "Renderiza un `<a>` con estilo de botón.",
@@ -196,11 +202,66 @@ const es: Messages = {
 					placeholder: "_blank",
 				},
 				type: {
-					description: "Tipo de botón nativo, para botones dentro de formularios.",
+					description:
+						"Tipo de botón nativo, para botones dentro de formularios. No combine `submit` con `action=`: un clic enviaría el formulario y ejecutaría la acción, así que el trabajo se haría dos veces (el botón avisa durante el desarrollo).",
 				},
 				pendingLabel: {
 					description:
 						"Palabra que se lee después de la etiqueta mientras está pendiente («Save pending»). Ajústela para traducirla.",
+				},
+				succeeded: {
+					description:
+						"Muestra el éxito: la variante de éxito, una marca de verificación y `successLabel`. Lo activa `action=` al terminar la acción, o puede activarlo usted.",
+				},
+				successLabel: {
+					description: "Etiqueta que se muestra al tener éxito («Guardado»). Vacía mantiene la etiqueta.",
+				},
+				successDuration: {
+					description: "Cuánto tiempo se muestra el éxito, en milisegundos. 0 lo mantiene hasta el siguiente clic.",
+				},
+				failed: {
+					description:
+						"Muestra el error: la variante de peligro, un icono de alerta y `errorLabel`. Lo activa `action=` cuando la acción falla o se agota el tiempo, o puede activarlo usted.",
+				},
+				errorLabel: {
+					description: "Etiqueta que se muestra en caso de error («Error»). Vacía mantiene la etiqueta.",
+				},
+				errorDuration: {
+					description: "Cuánto tiempo se muestra el error, en milisegundos. 0 lo mantiene hasta el siguiente clic.",
+				},
+				timeout: {
+					description:
+						"Milisegundos que `action=` espera antes de rendirse con un TimeoutError. 0 espera lo que haga falta.",
+				},
+				warned: {
+					description:
+						"Muestra la advertencia: la variante de advertencia, un icono de alerta y `warningLabel`. Lo activa `action=` cuando la acción se resuelve con `{ warning }`, o puede activarlo usted.",
+				},
+				warningLabel: {
+					description: "Etiqueta para una advertencia («Enviado en parte»). Vacía mantiene la etiqueta.",
+				},
+				retries: {
+					description: "Cuántas veces más lo intenta `action=` tras un error que se puede repetir (red o 5xx).",
+				},
+				retryDelay: {
+					description: "Milisegundos antes del primer reintento; cada reintento siguiente espera el doble.",
+				},
+				slowAfter: {
+					description: "Milisegundos pendiente antes de que el botón muestre `slowLabel`. 0: nunca.",
+				},
+				slowLabel: {
+					description: "Etiqueta cuando tarda («Sigue enviando…»). Vacía mantiene la etiqueta.",
+				},
+				slow: {
+					description: "Pendiente más de `slowAfter`: muestra `slowLabel`. Lo activa el propio botón.",
+				},
+				waitSeconds: {
+					description:
+						"Segundos que el botón queda bloqueado tras un límite de peticiones (un error con `retryAfter`), en cuenta atrás.",
+				},
+				waitLabel: {
+					description:
+						"Etiqueta mientras está bloqueado; `{seconds}` es la cuenta atrás («Reintente en {seconds} s»). Vacía mantiene la etiqueta.",
 				},
 			},
 			slots: {
@@ -215,7 +276,9 @@ const es: Messages = {
 				cancel: "Cancelar",
 				delete: "Eliminar",
 				iconOnly: "Solo icono",
+				publish: "Publicar (éxito)",
 				saving: "Guardando…",
+				saveWithFeedback: "Guardar con confirmación (haga clic)",
 				overAnImage: "Sobre una imagen",
 				link: "Enlace",
 			},
@@ -257,8 +320,9 @@ const es: Messages = {
 				size: {
 					description: "Tamaño del círculo.",
 				},
-				staticWhite: {
-					description: "Blanco, para usar sobre imágenes o fondos de color.",
+				color: {
+					description:
+						"Color: el azul de Spectrum sobre gris, o `current` para el color del texto que lo rodea (sobre una imagen, un fondo de color o dentro de un botón).",
 				},
 				indeterminate: {
 					description: "Gira sin mostrar un valor. También es el caso siempre que `value` no esté establecido.",
@@ -457,6 +521,332 @@ const es: Messages = {
 		noContent: "<%{tag}> no acepta contenido de texto",
 		unclosedContent: "Cadena sin cerrar después de >",
 		contentString: "El contenido después de > debe ser una cadena entre comillas",
+	},
+	formSubmit: {
+		description:
+			"Un formulario cuyo botón de envío muestra todos los estados que vive uno real: pendiente mientras envía, luego enviado, enviado en parte o con error, y qué hacer con errores de campo, reintentos, tiempos de espera, envíos repetidos, falta de conexión, límites de peticiones, sesiones caducadas, cancelaciones y salidas de la página. Todo funciona con `run` del botón.",
+		sections: {
+			demo: "Pruébelo",
+			how: "Cómo funciona",
+			validation: "Errores de campo",
+			errors: "Errores y reintentos",
+			timeout: "Servidores lentos, tiempo de espera y cancelar",
+			duplicates: "Enviar dos veces",
+			offline: "Sin conexión",
+			limits: "Límites de peticiones y sesiones caducadas",
+			partial: "Enviado en parte",
+			leaving: "Salir de la página",
+			code: "El código",
+		},
+		demo: {
+			intro:
+				"Elija qué hace el servidor simulado, rellene el formulario y pulse Enviar (o Intro). El registro de abajo muestra cada petición que recibió el servidor.",
+			server: "El servidor",
+			pretendOffline: "Simular que no hay conexión",
+			modes: {
+				ok: "Responde",
+				partial: "Funciona en parte",
+				rejects: "Rechaza el correo",
+				flaky: "Falla una vez y luego responde",
+				fails: "Falla siempre",
+				slow: "Es demasiado lento",
+				limited: "Dice: demasiadas peticiones",
+				expired: "Dice: sesión caducada",
+			},
+			name: "Nombre",
+			email: "Correo electrónico",
+			send: "Enviar",
+			sent: "Enviado",
+			partlySent: "Enviado en parte",
+			failed: "Error",
+			pending: "enviando",
+			stillSending: "Sigue enviando…",
+			wait: "Reintente en {seconds} s",
+			cancel: "Cancelar",
+			errors: {
+				nameRequired: "Escriba su nombre.",
+				emailRequired: "Escriba su correo electrónico.",
+				emailInvalid: "Escriba un correo como nombre@example.com.",
+				emailTaken: "Este correo ya está en la lista.",
+			},
+			thanks: "¡Gracias, %{name}! Su mensaje se ha enviado.",
+			partialWhy: "no se pudo enviar el correo de confirmación",
+			partial: "¡Gracias, %{name}! Su mensaje se ha enviado, pero %{why}.",
+			cancelled: "Envío cancelado. Pulse Enviar para intentarlo de nuevo.",
+			offline: "No hay conexión. Su mensaje se enviará solo cuando vuelva a estar en línea.",
+			timedOut:
+				"El servidor tardó más de %{seconds} segundos. Pulse Enviar de nuevo: si el primer intento llegó, no se guardará dos veces.",
+			limited: "Demasiados intentos. El botón hace una cuenta atrás hasta que pueda volver a enviar.",
+			expired: "Su sesión ha caducado. Su mensaje sigue aquí.",
+			logIn: "Iniciar sesión de nuevo",
+			loggedIn: "Ha vuelto a iniciar sesión. Pulse Enviar.",
+			failedAll:
+				"No se pudo enviar tras %{tries} intentos: el servidor tuvo un error. No se ha perdido nada de lo escrito; inténtelo más tarde.",
+			logTitle: "Lo que recibió el servidor",
+			logEmpty: "Nada todavía.",
+			log: {
+				stored: "%{name}: guardado (intento %{attempt})",
+				repeat: "%{name}: repetición de un mensaje guardado, ignorada (intento %{attempt})",
+				rejected: "%{name}: rechazado, el correo ya existe (422)",
+				error: "%{name}: error del servidor, no se guardó nada (503, intento %{attempt})",
+				limited: "%{name}: demasiadas peticiones (429)",
+				expired: "%{name}: sin sesión iniciada (401)",
+			},
+		},
+		how: {
+			store:
+				"Un store de botón para el botón de envío: `type: 'submit'` para que Intro en un campo envíe, y etiquetas para cada estado (`successLabel`, `errorLabel` …).",
+			submit:
+				"El manejador `@submit.prevent` del formulario comprueba los campos y luego llama a `send.run(task)`; `task` hace el envío y devuelve una promesa.",
+			pending:
+				"Mientras `task` se ejecuta, el botón está pendiente: indicador de progreso, etiqueta visible, clics e Intro ignorados. Bloquee los campos con `<fieldset disabled=send.pending>`; deje el botón fuera para que conserve el foco.",
+			success:
+				"Cuando `task` se resuelve, el botón muestra el éxito (verde, marca de verificación, `successLabel`) durante `successDuration` ms, 2000 por defecto, y vuelve a la normalidad.",
+		},
+		validation: {
+			body: "Compruebe los campos antes de enviar, con `novalidate` en el formulario para que sus mensajes sustituyan a los del navegador: ponga cada mensaje bajo su campo, marque el campo con `aria-invalid` y `aria-describedby`, lleve el foco al primero incorrecto y no llame a `run`. El servidor aún puede rechazar un campo («Rechaza el correo»): lance un error con `fields` (o llamado `ValidationError`) y `run` devuelve el botón a la normalidad en vez de mostrar «Error», para que el mensaje vaya al campo correspondiente. Borre el mensaje de un campo en cuanto se edite.",
+		},
+		errors: {
+			body: "Si `task` lanza un error o su promesa se rechaza, el botón muestra el error durante `errorDuration` ms: rojo, un icono de alerta y `errorLabel`, y `run` pasa el error para que pueda decir qué falló (conserve lo escrito). Con `retries` primero lo vuelve a intentar, tras `retryDelay` ms y luego el doble cada vez, pero solo con errores que vale la pena repetir: fallos de red y respuestas 5xx, o cualquier error con `retryable: true`. Una petición rechazada (4xx) falla enseguida, porque volvería a fallar igual. «Falla una vez y luego responde» muestra un reintento que funciona; «Falla siempre», uno que se agota.",
+		},
+		timeout: {
+			body: "`timeout` (ms) da a cada intento un plazo: pasado ese plazo, `run` deja de esperar y el botón muestra el error (un Error llamado `TimeoutError`). Antes, `slowAfter` y `slowLabel` dicen «Sigue enviando…», para que nadie recargue la página. `send.cancel()` detiene el envío a mano, para un botón Cancelar: el botón vuelve a la normalidad y `run` se rechaza con un `AbortError`. Ambos cancelan la `signal` que recibe `task`; pásela a `fetch` para que la petición también se detenga.",
+		},
+		duplicates: {
+			body: "Una petición que agotó el tiempo puede haber llegado igualmente: en la demo, «Es demasiado lento» guarda el mensaje a los 10 segundos aunque el botón se rindió a los 6. Si después se pulsa Enviar otra vez, el servidor lo guardaría dos veces. Dé a cada mensaje una clave de idempotencia y envíela con cada petición (cabecera `Idempotency-Key`); `run` le pasa una a `task` (la misma en cada reintento) o toma la suya con `run(task, key: key)`. Conserve la clave hasta que el mensaje esté guardado y cree una nueva cuando el mensaje cambie; el servidor ignora una clave que ya guardó. Mire el registro: el segundo envío aparece como repetición, no como un segundo mensaje.",
+		},
+		offline: {
+			body: "Cuando el navegador sabe que no hay conexión (`navigator.onLine` es false), `run` falla enseguida con un `OfflineError` en lugar de esperar a que se agote el tiempo, y el botón vuelve a la normalidad: nada se ha roto. Dígalo, conserve el mensaje y envíelo solo cuando llegue el evento `online`. «Simular que no hay conexión» en la demo hace lo mismo: desmárquelo y el mensaje en espera se envía.",
+		},
+		limits: {
+			body: "Una respuesta 429 (demasiadas peticiones) suele indicar cuánto esperar (`Retry-After`). Lance un error con `retryAfter` (segundos) y el botón se bloquea y hace una cuenta atrás en `waitLabel` («Reintente en {seconds} s»). Un 401 (sesión caducada) no es un fallo del mensaje: dé al error `quiet: true` para que el botón no se ponga rojo, conserve lo escrito, deje que el usuario vuelva a iniciar sesión (aquí: «Iniciar sesión de nuevo») y envíe después.",
+		},
+		partial: {
+			body: "A veces lo principal funcionó y otra cosa no: el mensaje se guardó, el correo de confirmación no. Resuelva `task` con `{ warning: … }` y el botón muestra la advertencia (amarillo, icono de alerta, `warningLabel`); `run` se resuelve con su resultado, así que diga qué no funcionó.",
+		},
+		leaving: {
+			body: "Si la página se cierra con texto escrito o un envío en curso, pregunte antes: un listener de `beforeunload` que llame a `preventDefault()` hace que el navegador muestre su pregunta «¿Salir del sitio?». Si el propio formulario desaparece (otra página de la app), llame a `send.cancel()` en `unmount` para detener la petición; un botón con `action=` lo hace solo.",
+		},
+		code: {
+			action:
+				"Para un botón que no está en un formulario, `action=` hace lo mismo en una línea: `<Button action=(do(signal) await save(signal)) successLabel='Saved'> \"Save\"`. No ponga `action=` en un botón con `type='submit'`: el clic también enviaría el formulario, así que el trabajo se haría dos veces. En un formulario, use `type: 'submit'` y llame a `run` desde `@submit`, como arriba; el botón avisa durante el desarrollo si están los dos.",
+		},
+	},
+	why: {
+		kb: "%{size} kB",
+		toc: "En esta página",
+		hero: {
+			eyebrow: "Por qué simba + Imba",
+			title: "Apps con la calidad de Spectrum y una fracción del código.",
+			sub: "simba te da el diseño y la accesibilidad de Adobe Spectrum como componentes de Imba, cada uno con su propio store. Escribes menos que en React, envías menos que React + React Spectrum, y las partes difíciles de un botón (espera, tiempos límite, reintentos, avisos para lectores de pantalla) ya vienen hechas.",
+			start: "Empezar",
+			components: "Ver los componentes",
+			note: "Cada número de esta página se midió el %{date} con `bun run why:numbers`; las fuentes están al final.",
+		},
+		sections: {
+			reasons: "Tres razones para unirte a la manada",
+			compare: "Lado a lado",
+			demo: "Pruébalo",
+			included: "Incluido",
+			table: "Comparado",
+			tradeoffs: "Desventajas, con honestidad",
+			start: "Empezar",
+			sources: "Fuentes",
+			setup: "De cero a una app funcionando",
+		},
+		reasons: {
+			less: {
+				title: "Menos código",
+				body: "Imba se compila a JavaScript normal, con marcado, lógica y estilos en una sola sintaxis con sangría: sin JSX, sin hooks, sin arrays de dependencias. Esa flexibilidad hace que crear lógica y componentes nuevos sea rápido: una etiqueta con su estado, sus eventos y sus estilos son unas pocas líneas en un archivo, así que hay menos líneas que la siguiente persona tiene que leer y entender. Cada componente de simba guarda sus datos en un store tipado que puedes cambiar desde cualquier parte, y el componente lo sigue.",
+				proof:
+					"Una app de contador completa con su servidor Express: %{imbaFiles} archivos y %{imbaLines} líneas en Imba, %{reactFiles} archivos y %{reactLines} líneas en React. Un botón de enviar que pasa de espera a hecho: %{simba} líneas con simba, %{rs} con React + React Spectrum.",
+			},
+			spectrum: {
+				title: "Spectrum, incorporado",
+				body: "Los componentes usan el propio CSS y los tokens de diseño de Adobe Spectrum, convertidos a Imba, así que se ven y se comportan como Spectrum en claro, oscuro y alto contraste. Los anillos de foco, las regiones en vivo y el movimiento reducido vienen incluidos, y axe revisa cada página de la documentación.",
+				proof:
+					"Esta página está hecha con el Button de simba y tokens de Spectrum. Cambia el tema en la cabecera o en la demo de abajo y todo lo sigue.",
+			},
+			light: {
+				title: "Ligero donde importa",
+				body: "Imba no tiene DOM virtual: compila los árboles de etiquetas a un DOM memoizado y solo toca lo que cambió. Su propio empaquetador conserva solo el runtime que usas: en la app de contador es más o menos lo mismo que Svelte, la mitad que Vue y una quinta parte que React; solo Solid envía menos. simba trae el CSS de Spectrum por componente, no la biblioteca entera.",
+				proof:
+					"La app de contador envía %{imbaSize} de JS con Imba y %{reactSize} con React (gzip). La app del botón de enviar descarga %{simbaSize} (JS + CSS) con simba y %{rsSize} con React + React Spectrum: un %{saved} % menos.",
+			},
+		},
+		compare: {
+			intro:
+				"La misma función de las dos maneras: un botón de Spectrum que muestra un indicador mientras envía, luego «Enviado» con una marca o «Error» con una alerta, se rinde a los %{seconds} segundos y anuncia el resultado a los lectores de pantalla. Ambos archivos compilan y funcionan; son los que se midieron en esta página.",
+			simba: "Imba + simba",
+			react: "React + React Spectrum",
+			lines: "%{count} líneas",
+			note: "Para ser justos: el archivo de React es un componente que escribes una vez y luego reutilizas. El Button de simba ya lo trae, además de reintentos, un «Aún enviando…», límites de frecuencia, modo sin conexión y cancelar, y cada uno sería más código de React.",
+		},
+		demo: {
+			intro:
+				"El Button real, no una imagen. Elige qué hace el servidor de mentira, pulsa el botón y pruébalo en modo oscuro.",
+			outcome: "El servidor",
+			outcomes: {
+				success: "Responde",
+				error: "Falla",
+				timeout: "Nunca responde (se rinde a los %{seconds} s)",
+			},
+			variant: "Variante",
+			treatment: "Tratamiento",
+			theme: "Tema",
+			send: "Enviar",
+			sending: "Enviando…",
+			sent: "Enviado",
+			failed: "Error",
+			code: "Este botón en código",
+		},
+		included: {
+			stores: {
+				title: "Un store por componente",
+				body: "Los datos de cada componente viven en un store de mobx-state-tree. Cámbialos con atributos, desde código o desde otro componente, y el componente lo sigue.",
+			},
+			states: {
+				title: "Espera, éxito, error",
+				body: "`action=` ejecuta tu función con el botón en espera y luego muestra el resultado. Reintentos, tiempos límite, «Aún enviando…», límites de frecuencia y cancelar son opciones, no código que escribes.",
+			},
+			a11y: {
+				title: "Accesibilidad",
+				body: "Los resultados se anuncian mediante regiones en vivo, el alto contraste y el movimiento reducido están resueltos, y axe revisa cada página y pestaña de la documentación.",
+			},
+			i18n: {
+				title: "Documentación en 5 idiomas",
+				body: "Esta documentación está en inglés, alemán, español, japonés y chino, con ajustes tipográficos para chino, japonés y coreano. Elige uno en la cabecera.",
+			},
+			playground: {
+				title: "El playground",
+				body: "Cada página de componente tiene una vista previa en vivo, sus opciones, un editor de código en ambos sentidos y los overrides `--mod-*` de Spectrum.",
+			},
+			types: {
+				title: "Stores tipados",
+				body: "`bun run types` escribe tipos de TypeScript para cada store, así los editores completan las opciones y detectan erratas.",
+			},
+			tests: {
+				title: "Tests",
+				body: "Tests unitarios, tests de extremo a extremo en Chromium, axe e instantáneas de color en claro, oscuro y Express detectan regresiones antes de publicarlas.",
+			},
+		},
+		table: {
+			caption:
+				"Las tres primeras filas son nuestras mediciones de la misma app de contador con un servidor Express, construida con la herramienta de cada framework (`tools/why/setup`); el resto viene de la documentación de cada proyecto, enlazada en Fuentes.",
+			what: "Qué",
+			frameworks: {
+				imba: "Imba + simba",
+				react: "React",
+				vue: "Vue",
+				svelte: "Svelte",
+				solid: "Solid",
+			},
+			rows: {
+				files: "App de contador, archivos",
+				lines: "App de contador, líneas",
+				size: "App de contador, JS (gzip)",
+				rendering: "Cómo se actualiza la página",
+				styling: "Estilos",
+				state: "Estado",
+				learning: "Curva de aprendizaje",
+				ecosystem: "Ecosistema",
+			},
+			cells: {
+				imba: {
+					rendering: "DOM memoizado, compilado; sin DOM virtual",
+					styling: "`css` en las etiquetas, limitado al archivo o la etiqueta, con abreviaturas",
+					state: "Campos normales; un store tipado por componente de simba",
+					learning: "Sintaxis nueva, la semántica de JavaScript",
+					ecosystem: "Pequeño; los paquetes de JavaScript normales funcionan",
+				},
+				react: {
+					rendering: "Vuelve a renderizar los componentes y luego aplica los cambios al DOM",
+					styling: "A tu elección: CSS modules, CSS-in-JS, Tailwind…",
+					state: "Hooks; Redux, Zustand… para más",
+					learning: "JSX es rápido; hooks, efectos y memoización llevan más",
+					ecosystem: "El más grande",
+				},
+				vue: {
+					rendering: "DOM virtual, optimizado por su compilador de plantillas",
+					styling: "`<style>` con ámbito en componentes de un solo archivo",
+					state: "Refs reactivas; Pinia",
+					learning: "Suave; las plantillas son HTML",
+					ecosystem: "Grande",
+				},
+				svelte: {
+					rendering: "Compilado a actualizaciones directas del DOM",
+					styling: "`<style>` con ámbito en los componentes",
+					state: "Runas (`$state`) y stores",
+					learning: "Suave; cercano a HTML",
+					ecosystem: "Mediano y creciendo",
+				},
+				solid: {
+					rendering: "Señales de grano fino; sin DOM virtual",
+					styling: "A tu elección",
+					state: "Señales y stores",
+					learning: "JSX como React, pero los componentes se ejecutan una vez",
+					ecosystem: "Pequeño",
+				},
+			},
+		},
+		tradeoffs: {
+			intro: "simba es joven e Imba no es React. Esto es lo que te cuesta y lo que puedes hacer al respecto.",
+			ecosystem: {
+				title: "Un ecosistema y una comunidad más pequeños",
+				body: "Menos tutoriales, menos respuestas en internet, menos gente que ya se topó con tu error.",
+				fix: "Qué hacer: Imba se compila a JavaScript e importa cualquier paquete de npm que no necesite React (fechas, gráficos, validación). Ten a mano `COMPONENT_NOTES.md` y esta documentación, y pregunta a la comunidad de Imba en Discord.",
+			},
+			alpha: {
+				title: "Imba 2 sigue en alfa",
+				body: "Imba 2 se publica como versiones 2.0.0-alpha desde 2019; este repo usa %{version}. Una versión puede cambiar cosas.",
+				fix: "Qué hacer: fija la versión exacta, como hace este repo, y actualiza a propósito. Los tests unitarios, de extremo a extremo, de axe y de instantáneas de color muestran qué cambió.",
+			},
+			hiring: {
+				title: "Contratación",
+				body: "Pocos desarrolladores tienen Imba en su currículum.",
+				fix: "Qué hacer: contrata a desarrolladores de JavaScript. Imba mantiene la semántica de JavaScript; lo nuevo es la sintaxis y las etiquetas. Haced juntos el primer componente; la receta de `COMPONENT_NOTES.md` mantiene coherente cada uno nuevo.",
+			},
+			libraries: {
+				title: "Menos componentes listos para usar",
+				body: "simba tiene hoy %{count} componentes (Button, Icon, ProgressCircle). React tiene bibliotecas enteras de tablas de datos, selectores de fecha y editores de texto enriquecido.",
+				fix: "Qué hacer: envuelve una biblioteca de JavaScript normal o un web component en una etiqueta, o añade un componente con `bun run new <name>`, que escribe la etiqueta, el store, los estilos, la documentación y la vista previa.",
+			},
+			react: {
+				title: "Cuándo React sigue siendo mejor opción",
+				body: "Elige React si compartes código con React Native, ya tienes una base de código grande en React, necesitas una biblioteca solo para React en el núcleo de tu app o quieres un framework como Next.js para renderizar en el servidor. simba encaja en apps web nuevas donde un equipo pequeño valora menos código y el diseño de Spectrum.",
+			},
+		},
+		start: {
+			intro:
+				"simba está en GitHub Packages. Apunta el scope @illogikal hacia allí (la guía explica cómo), instálalo con su nombre simple y renderiza tu primer botón:",
+			more: "La guía [Empezar](/get-started) explica el token del registro, el plugin de Bun, el tema y los iconos.",
+		},
+		sources: {
+			measured:
+				"Nuestros números: `bun run why:numbers` instala y construye cada configuración de `tools/why/setup` con la herramienta de su framework, y empaqueta los botones de enviar con Bun (minificados, build de producción); tamaños con gzip nivel 9; última vez el %{date}. El botón de enviar con simba se empaqueta con Bun, que aún incluye todo el runtime de Imba; el build propio de Imba sería más pequeño. Los iconos de simba se cargan como pequeños SVG cuando se muestran y no se cuentan. Los archivos de ejemplo están escritos de forma compacta y sin pasar por un formateador; Prettier alargaría los de React.",
+			docs: "Esta documentación, con sus cinco idiomas, ocupa %{js} de JS y %{css} de CSS (gzip); el editor de código solo se carga en las páginas que lo usan.",
+			links: {
+				imbaRendering: "Imba: renderizado y el DOM memoizado",
+				imbaCss: "Imba: estilos",
+				imbaVersions: "Las versiones de Imba en npm",
+				react: "React: renderizar y confirmar",
+				vue: "Vue: mecanismo de renderizado",
+				svelte: "Svelte: visión general",
+				solid: "Solid: introducción a la reactividad",
+				spectrum: "Sistema de diseño Adobe Spectrum",
+				npmtrends: "Descargas de npm comparadas, en vivo (npm trends)",
+				imbaFullStack: "Imba: apps full-stack con Express",
+				vite: "Vite: primeros pasos",
+				express: "Express",
+			},
+		},
+		setup: {
+			intro:
+				"La app entera, servidor incluido: un contador de clics servido por Express, configurado como recomienda cada framework. Imba construye el servidor y el cliente con una sola herramienta; los demás usan Vite con el plugin del framework. Estos son todos los archivos que escribes, y todos compilan y funcionan.",
+			compareWith: "Comparar con",
+			summary: "%{files} archivos · %{lines} líneas · %{size} de JS",
+			dev: "En desarrollo, `imba -w server.imba` ejecuta Express y reconstruye el cliente en un solo proceso. Con Vite ejecutas su servidor de desarrollo junto a Express, o añades el modo middleware de Vite al servidor, que es más código.",
+		},
 	},
 };
 

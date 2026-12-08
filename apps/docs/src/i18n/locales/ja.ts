@@ -11,6 +11,8 @@ const ja: Messages = {
 		preview: "コンポーネントのプレビュー",
 		variables: "CSS変数",
 		colors: "カラースタジオ",
+		formSubmit: "フォーム送信",
+		why: "simba を選ぶ理由",
 	},
 	app: {
 		brandName: "Simba",
@@ -22,6 +24,7 @@ const ja: Messages = {
 			description:
 				"Adobe Spectrumのスタイルを適用したImbaコンポーネント。各コンポーネントは3つのImbaファイルで構成されます。タグ、ImbaにコピーされたSpectrumのCSS(.styles.imba)、そしてすべてのデータを持つmobx-state-treeストア(.store.imba)です。このページにはライブプレビュー、オプション、双方向のコードエディタ、API、Spectrumの--mod-*オーバーライドがあります。",
 			useComponent: "コンポーネントを使う",
+			why: "なぜ simba？",
 		},
 		notFound: {
 			title: "見つかりません",
@@ -125,6 +128,8 @@ const ja: Messages = {
 			progress: "進行状況",
 		},
 		values: {
+			default: "既定",
+			current: "現在の文字色",
 			XXS: "極小",
 			XS: "超小",
 			S: "小",
@@ -135,12 +140,14 @@ const ja: Messages = {
 			accent: "アクセント",
 			primary: "プライマリ",
 			secondary: "セカンダリ",
-			negative: "ネガティブ",
+			success: "成功",
+			danger: "危険",
+			warning: "警告",
+			info: "情報",
+			light: "ライト",
+			dark: "ダーク",
 			fill: "塗りつぶし",
 			outline: "アウトライン",
-			none: "なし",
-			white: "白",
-			black: "黒",
 		},
 	},
 	components: {
@@ -172,19 +179,18 @@ const ja: Messages = {
 				size: {
 					description: "ボタンのサイズ。",
 				},
-				staticColor: {
-					description:
-						"画像やカラー背景の上で使う、どのテーマでも固定の白または黒の色。プライマリまたはセカンダリのバリアントと併用します(アクセントは塗りつぶしのみ対応)。",
-				},
 				noWrap: {
 					description: "ラベルを1行に収め、省略記号で切り詰めます。",
+				},
+				fullWidth: {
+					description: "コンテナーの幅いっぱいに広がります。フォーム、ダイアログ、狭い画面向けです。",
 				},
 				disabled: {
 					description: "操作不可。クリックがハンドラーに届くことはありません。",
 				},
 				pending: {
 					description:
-						"コンテンツの代わりに進行状況の円を表示します。ボタンはフォーカス可能なままですが、クリックは無視されます。",
+						"ラベルの横に進行状況の円を表示します。色はボタン自身の色のまま少し薄くなります。ボタンはフォーカス可能なままですが、クリックは無視されます。",
 				},
 				href: {
 					description: "ボタンのスタイルを持つ `<a>` をレンダリングします。",
@@ -195,10 +201,64 @@ const ja: Messages = {
 					placeholder: "_blank",
 				},
 				type: {
-					description: "フォーム内のボタン用の、ネイティブのボタンタイプ。",
+					description:
+						"ネイティブのボタンタイプ。フォーム内のボタン用です。`submit` と `action=` を一緒に使わないでください。1 回のクリックでフォーム送信とアクションの両方が行われ、処理が 2 回実行されます(開発中はボタンが警告します)。",
 				},
 				pendingLabel: {
 					description: "保留中にラベルの後に読み上げられる語(「Save pending」)。翻訳する場合は設定してください。",
+				},
+				succeeded: {
+					description:
+						"成功を表示します:成功バリアント、チェックマーク、`successLabel`。`action=` の処理が終わると設定されます。自分で設定することもできます。",
+				},
+				successLabel: {
+					description: "成功時に表示するラベル(「保存しました」)。空の場合はラベルのままです。",
+				},
+				successDuration: {
+					description: "成功を表示する時間(ミリ秒)。0 の場合は次のクリックまで表示します。",
+				},
+				failed: {
+					description:
+						"エラーを表示します:danger バリアント、警告アイコン、`errorLabel`。`action=` が失敗またはタイムアウトすると設定されます。自分で設定することもできます。",
+				},
+				errorLabel: {
+					description: "エラー時に表示するラベル(「失敗しました」)。空の場合はラベルのままです。",
+				},
+				errorDuration: {
+					description: "エラーを表示する時間(ミリ秒)。0 の場合は次のクリックまで表示します。",
+				},
+				timeout: {
+					description: "`action=` が TimeoutError であきらめるまで待つミリ秒数。0 の場合は終わるまで待ちます。",
+				},
+				warned: {
+					description:
+						"警告を表示します:warning バリアント、警告アイコン、`warningLabel`。アクションが `{ warning }` で完了すると `action=` が設定します。自分で設定することもできます。",
+				},
+				warningLabel: {
+					description: "警告時に表示するラベル(「一部のみ送信」)。空の場合はラベルのままです。",
+				},
+				retries: {
+					description: "再試行できるエラー(ネットワークまたは 5xx)の後に、`action=` が追加で試す回数。",
+				},
+				retryDelay: {
+					description: "最初の再試行までのミリ秒数。以後の再試行は毎回 2 倍待ちます。",
+				},
+				slowAfter: {
+					description: "保留がこのミリ秒数を超えると `slowLabel` を表示します。0 の場合は表示しません。",
+				},
+				slowLabel: {
+					description: "時間がかかっているときのラベル(「まだ送信中…」)。空の場合はラベルのままです。",
+				},
+				slow: {
+					description: "`slowAfter` より長く保留中:`slowLabel` を表示します。ボタン自身が設定します。",
+				},
+				waitSeconds: {
+					description:
+						"リクエスト制限(`retryAfter` を持つエラー)の後、ボタンがロックされる秒数。カウントダウンします。",
+				},
+				waitLabel: {
+					description:
+						"ロック中のラベル。`{seconds}` がカウントダウンです(「{seconds} 秒後に再試行」)。空の場合はラベルのままです。",
 				},
 			},
 			slots: {
@@ -213,7 +273,9 @@ const ja: Messages = {
 				cancel: "キャンセル",
 				delete: "削除",
 				iconOnly: "アイコンのみ",
+				publish: "公開(成功)",
 				saving: "保存中…",
+				saveWithFeedback: "フィードバック付き保存(クリック)",
 				overAnImage: "画像の上",
 				link: "リンク",
 			},
@@ -254,8 +316,9 @@ const ja: Messages = {
 				size: {
 					description: "円のサイズ。",
 				},
-				staticWhite: {
-					description: "画像やカラー背景の上で使う白。",
+				color: {
+					description:
+						"色:Spectrum の灰色の上の青、または周囲の文字色を使う `current`(画像の上、色付きの背景、ボタンの中)。",
 				},
 				indeterminate: {
 					description: "値を表示せずに回転します。`value` が設定されていない場合も同様です。",
@@ -454,6 +517,332 @@ const ja: Messages = {
 		noContent: "<%{tag}> はテキストコンテンツを受け付けません",
 		unclosedContent: "> の後の文字列が閉じられていません",
 		contentString: "> の後のコンテンツは引用符で囲まれた文字列である必要があります",
+	},
+	formSubmit: {
+		description:
+			"実際のフォームで起こるすべての状態を送信ボタンで示すフォームです。送信中は保留、その後は送信完了・一部のみ送信・失敗を表示します。さらに、フィールドのエラー、再試行、タイムアウト、二重送信、オフライン、リクエスト制限、セッション切れ、キャンセル、ページ離脱への対処も扱います。すべてボタンの `run` で動きます。",
+		sections: {
+			demo: "試してみる",
+			how: "仕組み",
+			validation: "フィールドのエラー",
+			errors: "エラーと再試行",
+			timeout: "遅いサーバー、タイムアウト、キャンセル",
+			duplicates: "二重送信",
+			offline: "オフライン",
+			limits: "リクエスト制限とセッション切れ",
+			partial: "一部のみ送信",
+			leaving: "ページを離れるとき",
+			code: "コード",
+		},
+		demo: {
+			intro:
+				"疑似サーバーの動作を選び、フォームに入力して「送信」(または Enter)を押してください。下のログに、サーバーが受け取ったリクエストがすべて表示されます。",
+			server: "サーバー",
+			pretendOffline: "オフラインのふりをする",
+			modes: {
+				ok: "応答する",
+				partial: "一部だけ成功する",
+				rejects: "メールアドレスを拒否する",
+				flaky: "1 回失敗してから応答する",
+				fails: "失敗し続ける",
+				slow: "遅すぎる",
+				limited: "リクエストが多すぎると返す",
+				expired: "セッション切れと返す",
+			},
+			name: "名前",
+			email: "メールアドレス",
+			send: "送信",
+			sent: "送信しました",
+			partlySent: "一部のみ送信",
+			failed: "失敗しました",
+			pending: "送信中",
+			stillSending: "まだ送信中…",
+			wait: "{seconds} 秒後に再試行",
+			cancel: "キャンセル",
+			errors: {
+				nameRequired: "名前を入力してください。",
+				emailRequired: "メールアドレスを入力してください。",
+				emailInvalid: "name@example.com のような形式でメールアドレスを入力してください。",
+				emailTaken: "このメールアドレスはすでに登録されています。",
+			},
+			thanks: "%{name} さん、ありがとうございます。メッセージを送信しました。",
+			partialWhy: "確認メールを送れませんでした",
+			partial: "%{name} さん、ありがとうございます。メッセージは送信しましたが、%{why}。",
+			cancelled: "送信をキャンセルしました。もう一度送るには「送信」を押してください。",
+			offline: "オフラインです。オンラインに戻ると、メッセージは自動的に送信されます。",
+			timedOut:
+				"サーバーの応答に %{seconds} 秒以上かかりました。もう一度「送信」を押してください。最初の送信が届いていても、二重には保存されません。",
+			limited: "試行回数が多すぎます。もう一度送信できるまで、ボタンがカウントダウンします。",
+			expired: "セッションが切れました。メッセージは残っています。",
+			logIn: "もう一度ログイン",
+			loggedIn: "再ログインしました。「送信」を押してください。",
+			failedAll:
+				"%{tries} 回試しましたが送信できませんでした。サーバーでエラーが起きています。入力内容は残っています。後でもう一度お試しください。",
+			logTitle: "サーバーが受け取ったもの",
+			logEmpty: "まだありません。",
+			log: {
+				stored: "%{name}:保存しました(%{attempt} 回目)",
+				repeat: "%{name}:保存済みメッセージの再送のため無視しました(%{attempt} 回目)",
+				rejected: "%{name}:拒否しました。メールアドレスが使用済みです(422)",
+				error: "%{name}:サーバーエラー。何も保存していません(503、%{attempt} 回目)",
+				limited: "%{name}:リクエストが多すぎます(429)",
+				expired: "%{name}:ログインしていません(401)",
+			},
+		},
+		how: {
+			store:
+				"送信ボタン用のボタンストアを 1 つ用意します。`type: 'submit'` でフィールド内の Enter で送信され、状態ごとのラベル(`successLabel`、`errorLabel` など)を指定します。",
+			submit:
+				"フォームの `@submit.prevent` ハンドラーがフィールドをチェックしてから `send.run(task)` を呼びます。`task` が送信を行い、Promise を返します。",
+			pending:
+				"`task` の実行中、ボタンは保留状態です(スピナー表示、ラベルは表示されたまま、クリックと Enter は無視)。`<fieldset disabled=send.pending>` でフィールドをロックし、フォーカスを保つためボタンはその外に置きます。",
+			success:
+				"`task` が完了すると、ボタンは `successDuration` ミリ秒(既定は 2000)のあいだ成功(緑、チェックマーク、`successLabel`)を表示し、元に戻ります。",
+		},
+		validation: {
+			body: "送信前にフィールドをチェックします。フォームに `novalidate` を付けると、ブラウザーのメッセージの代わりに自分のメッセージを出せます。各メッセージはそのフィールドの下に置き、フィールドに `aria-invalid` と `aria-describedby` を付け、最初の誤りのあるフィールドにフォーカスを移し、`run` は呼びません。それでもサーバーがフィールドを拒否することがあります(「メールアドレスを拒否する」)。`fields` を持つエラー(または `ValidationError` という名前のエラー)を投げると、`run` は「失敗しました」を表示せずにボタンを元に戻すので、メッセージは該当するフィールドに出せます。フィールドが編集されたら、そのメッセージはすぐに消します。",
+		},
+		errors: {
+			body: "`task` がエラーを投げるか Promise が拒否されると、ボタンは `errorDuration` ミリ秒のあいだエラー(赤、警告アイコン、`errorLabel`)を表示し、`run` はエラーをそのまま渡します。何が起きたかを伝え、入力内容は残してください。`retries` を設定すると、先に再試行します。待ち時間は `retryDelay` ミリ秒で、以後は毎回 2 倍になります。ただし再試行する価値のあるエラーだけです。ネットワークの失敗と 5xx の応答、または `retryable: true` を持つエラーが対象です。拒否されたリクエスト(4xx)は、また同じように失敗するのですぐに失敗とします。「1 回失敗してから応答する」は再試行がうまくいく例、「失敗し続ける」は再試行を使い切る例です。",
+		},
+		timeout: {
+			body: "`timeout`(ミリ秒)は各試行の期限です。期限を過ぎると `run` は待つのをやめ、ボタンはエラー(`TimeoutError` という名前の Error)を表示します。その前に `slowAfter` と `slowLabel` で「まだ送信中…」と表示し、ページの再読み込みを防ぎます。`send.cancel()` は手動で中止します(キャンセルボタン用)。ボタンは元に戻り、`run` は `AbortError` で拒否されます。どちらも `task` に渡される `signal` を中止します。`fetch` に渡せばリクエストも止まります。",
+		},
+		duplicates: {
+			body: "タイムアウトしたリクエストも、実際には届いていることがあります。デモの「遅すぎる」では、ボタンは 6 秒であきらめても、サーバーは 10 秒後にメッセージを保存します。そこでもう一度「送信」を押すと、サーバーは二重に保存してしまいます。メッセージごとに冪等キーを作り、リクエストごとに送ってください(`Idempotency-Key` ヘッダー)。`run` は `task` にキーを渡します(再試行でも同じキー)。`run(task, key: key)` で自分のキーを渡すこともできます。メッセージが保存されるまでキーを保ち、メッセージが変わったら新しいキーを作ります。サーバーは保存済みのキーを無視します。ログを見ると、2 回目の送信は 2 通目ではなく再送として表示されます。",
+		},
+		offline: {
+			body: "ブラウザーがオフラインだとわかっている場合(`navigator.onLine` が false)、`run` はタイムアウトを待たずにすぐ `OfflineError` で失敗し、ボタンは元に戻ります(何も壊れていないため)。そのことを伝え、メッセージを残し、`online` イベントが来たら自動で送信します。デモの「オフラインのふりをする」も同じ動きです。チェックを外すと、待っていたメッセージが送信されます。",
+		},
+		limits: {
+			body: "429(リクエストが多すぎる)の応答には、たいてい待つべき時間が含まれます(`Retry-After`)。`retryAfter`(秒)を持つエラーを投げると、ボタンはロックされ、`waitLabel` でカウントダウンします(「{seconds} 秒後に再試行」)。401(セッション切れ)はメッセージの失敗ではありません。ボタンが赤くならないようエラーに `quiet: true` を付け、入力内容を残し、ユーザーにもう一度ログインしてもらってから(ここでは「もう一度ログイン」)送信します。",
+		},
+		partial: {
+			body: "肝心な処理は成功したのに、別の処理が失敗することがあります。メッセージは保存できたのに、確認メールが送れなかった場合などです。`task` を `{ warning: … }` で完了させると、ボタンは警告(黄色、警告アイコン、`warningLabel`)を表示します。`run` はその結果を返すので、何がうまくいかなかったかを伝えてください。",
+		},
+		leaving: {
+			body: "入力途中や送信中にページが閉じられそうなときは、先に確認します。`preventDefault()` を呼ぶ `beforeunload` リスナーを登録すると、ブラウザーが「サイトを離れますか?」と尋ねます。フォーム自体がなくなる場合(アプリ内の別ページへの移動)は、`unmount` で `send.cancel()` を呼んでリクエストを止めます。`action=` を使ったボタンは自動でそうします。",
+		},
+		code: {
+			action:
+				"フォームの外のボタンでは、`action=` で同じことが 1 行でできます:`<Button action=(do(signal) await save(signal)) successLabel='Saved'> \"Save\"`。 `type='submit'` のボタンに `action=` を付けないでください。クリックでフォームも送信され、処理が 2 回実行されます。フォームでは上の例のように `type: 'submit'` を使い、`@submit` から `run` を呼びます。両方が設定されていると、開発中はボタンが警告します。",
+		},
+	},
+	why: {
+		kb: "%{size} kB",
+		toc: "このページの内容",
+		hero: {
+			eyebrow: "simba + Imba を選ぶ理由",
+			title: "Spectrum 品質のアプリを、わずかなコードで。",
+			sub: "simba は Adobe Spectrum のデザインとアクセシビリティを、それぞれストアを持つ Imba コンポーネントとして提供します。React より書くコードが少なく、React + React Spectrum より配信するサイズが小さく、ボタンの難しい部分（待機、タイムアウト、再試行、スクリーンリーダーへの通知）は最初から揃っています。",
+			start: "はじめる",
+			components: "コンポーネントを見る",
+			note: "このページの数値はすべて %{date} に `bun run why:numbers` で計測しました。出典は最後にあります。",
+		},
+		sections: {
+			reasons: "群れに加わる 3 つの理由",
+			compare: "並べて比較",
+			demo: "試してみる",
+			included: "標準で入っているもの",
+			table: "比較表",
+			tradeoffs: "正直なトレードオフ",
+			start: "はじめる",
+			sources: "出典",
+			setup: "ゼロから動くアプリまで",
+		},
+		reasons: {
+			less: {
+				title: "コードが少ない",
+				body: "Imba は素の JavaScript にコンパイルされ、マークアップ・ロジック・スタイルを 1 つのインデント構文で書きます。JSX もフックも依存配列もありません。この柔軟さのおかげで、新しいロジックやコンポーネントをすぐに作れます。状態・イベント・スタイルを持つタグが 1 ファイルの数行で書けるので、次に読む人が理解すべき行も少なくなります。simba の各コンポーネントは型付きストアにデータを持ち、どこから変更してもコンポーネントが追従します。",
+				proof:
+					"Express サーバー込みのカウンターアプリ一式は、Imba で %{imbaFiles} ファイル %{imbaLines} 行、React で %{reactFiles} ファイル %{reactLines} 行。待機から完了に変わる送信ボタンは simba で %{simba} 行、React + React Spectrum で %{rs} 行です。",
+			},
+			spectrum: {
+				title: "Spectrum を内蔵",
+				body: "コンポーネントは Adobe Spectrum 自身の CSS とデザイントークンを Imba に変換して使うため、ライト・ダーク・ハイコントラストで Spectrum と同じ見た目と動きになります。フォーカスリング、ライブリージョン、動きの軽減も備え、axe がドキュメントの全ページを検査します。",
+				proof:
+					"このページは simba の Button と Spectrum のトークンでできています。ヘッダーか下のデモでテーマを切り替えると、すべてが追従します。",
+			},
+			light: {
+				title: "大事なところで軽い",
+				body: "Imba には仮想 DOM がありません。タグのツリーをメモ化された DOM にコンパイルし、変わった部分だけを更新します。Imba 自身のバンドラーは使うランタイムだけを残すので、カウンターアプリでは Svelte とほぼ同じ、Vue の半分、React の 5 分の 1 で、より小さいのは Solid だけです。simba は Spectrum の CSS をライブラリ全体ではなくコンポーネント単位で持ち込みます。",
+				proof:
+					"カウンターアプリの JS は Imba で %{imbaSize}、React で %{reactSize}（gzip）。送信ボタンのアプリのダウンロード量（JS + CSS）は simba で %{simbaSize}、React + React Spectrum で %{rsSize}。%{saved}% 少なくなります。",
+			},
+		},
+		compare: {
+			intro:
+				"同じ機能を両方の方法で：送信中はスピナーを表示し、その後チェックマーク付きの「送信しました」か警告付きの「失敗しました」を出し、%{seconds} 秒でタイムアウトし、結果をスクリーンリーダーに伝える Spectrum ボタンです。どちらのファイルもコンパイルして動き、このページで計測したものです。",
+			simba: "Imba + simba",
+			react: "React + React Spectrum",
+			lines: "%{count} 行",
+			note: "公平のために：React のファイルは一度書けば再利用できるコンポーネントです。simba の Button はそれを内蔵し、さらに再試行、「まだ送信中…」の表示、レート制限、オフライン対応、キャンセルも備えています。どれも React ではさらにコードが必要です。",
+		},
+		demo: {
+			intro:
+				"画像ではなく本物の Button です。仮のサーバーの動きを選び、ボタンを押して、ダークモードでも試してください。",
+			outcome: "サーバー",
+			outcomes: {
+				success: "応答する",
+				error: "失敗する",
+				timeout: "応答しない（%{seconds} 秒で中止）",
+			},
+			variant: "バリアント",
+			treatment: "スタイル",
+			theme: "テーマ",
+			send: "送信",
+			sending: "送信中…",
+			sent: "送信しました",
+			failed: "失敗しました",
+			code: "このボタンのコード",
+		},
+		included: {
+			stores: {
+				title: "コンポーネントごとのストア",
+				body: "各コンポーネントのデータは mobx-state-tree のストアにあります。属性・コード・別のコンポーネントのどこから設定しても、コンポーネントが追従します。",
+			},
+			states: {
+				title: "待機・成功・エラー",
+				body: "`action=` はボタンを待機状態にして関数を実行し、結果を表示します。再試行、タイムアウト、「まだ送信中…」、レート制限、キャンセルは書くコードではなくオプションです。",
+			},
+			a11y: {
+				title: "アクセシビリティ",
+				body: "結果はライブリージョンで通知され、ハイコントラストと動きの軽減に対応し、axe がドキュメントの全ページと全タブを検査します。",
+			},
+			i18n: {
+				title: "5 言語のドキュメント",
+				body: "このドキュメントは英語・ドイツ語・スペイン語・日本語・中国語で読め、中国語・日本語・韓国語向けの文字設定もあります。ヘッダーで選べます。",
+			},
+			playground: {
+				title: "プレイグラウンド",
+				body: "各コンポーネントのページには、ライブプレビュー、オプション、双方向のコードエディター、Spectrum の `--mod-*` オーバーライドがあります。",
+			},
+			types: {
+				title: "型付きストア",
+				body: "`bun run types` がすべてのストアの TypeScript 型を書き出すので、エディターがオプションを補完し、打ち間違いを見つけます。",
+			},
+			tests: {
+				title: "テスト",
+				body: "ユニットテスト、Chromium での E2E テスト、axe、ライト・ダーク・Express のカラースナップショットが、リリース前にリグレッションを見つけます。",
+			},
+		},
+		table: {
+			caption:
+				"最初の 3 行は、Express サーバー付きの同じカウンターアプリを各フレームワーク自身のツールでビルドし（`tools/why/setup`）、私たちが計測したものです。その他は各プロジェクトのドキュメントによります（出典にリンクあり）。",
+			what: "項目",
+			frameworks: {
+				imba: "Imba + simba",
+				react: "React",
+				vue: "Vue",
+				svelte: "Svelte",
+				solid: "Solid",
+			},
+			rows: {
+				files: "カウンターアプリ、ファイル数",
+				lines: "カウンターアプリ、行数",
+				size: "カウンターアプリ、JS（gzip）",
+				rendering: "ページの更新方法",
+				styling: "スタイル",
+				state: "状態",
+				learning: "学習コスト",
+				ecosystem: "エコシステム",
+			},
+			cells: {
+				imba: {
+					rendering: "メモ化された DOM、コンパイル済み。仮想 DOM なし",
+					styling: "タグ内の `css`。ファイルやタグにスコープされ、省略記法あり",
+					state: "普通のフィールド。simba コンポーネントごとに型付きストア",
+					learning: "新しい構文、JavaScript と同じセマンティクス",
+					ecosystem: "小さい。普通の JavaScript パッケージが使える",
+				},
+				react: {
+					rendering: "コンポーネントを再レンダリングし、変更を DOM にコミット",
+					styling: "自由に選択：CSS Modules、CSS-in-JS、Tailwind など",
+					state: "フック。さらに Redux、Zustand など",
+					learning: "JSX はすぐ覚えられるが、フック・エフェクト・メモ化は時間がかかる",
+					ecosystem: "最大",
+				},
+				vue: {
+					rendering: "仮想 DOM。テンプレートコンパイラーが最適化",
+					styling: "単一ファイルコンポーネント内のスコープ付き `<style>`",
+					state: "リアクティブな ref。Pinia",
+					learning: "緩やか。テンプレートは HTML",
+					ecosystem: "大きい",
+				},
+				svelte: {
+					rendering: "DOM を直接更新するコードにコンパイル",
+					styling: "コンポーネント内のスコープ付き `<style>`",
+					state: "ルーン（`$state`）とストア",
+					learning: "緩やか。HTML に近い",
+					ecosystem: "中規模で成長中",
+				},
+				solid: {
+					rendering: "細粒度のシグナル。仮想 DOM なし",
+					styling: "自由に選択",
+					state: "シグナルとストア",
+					learning: "React と同じ JSX だが、コンポーネントは一度だけ実行",
+					ecosystem: "小さい",
+				},
+			},
+		},
+		tradeoffs: {
+			intro: "simba は新しく、Imba は React ではありません。その代償と、その対処法です。",
+			ecosystem: {
+				title: "エコシステムとコミュニティが小さい",
+				body: "チュートリアルもネット上の回答も、同じバグに当たった人も少なめです。",
+				fix: "対処法：Imba は JavaScript にコンパイルされ、React を必要としない npm パッケージ（日付、グラフ、バリデーション）なら何でも読み込めます。`COMPONENT_NOTES.md` とこのドキュメントを手元に置き、Imba の Discord コミュニティで質問しましょう。",
+			},
+			alpha: {
+				title: "Imba 2 はまだアルファ版",
+				body: "Imba 2 は 2019 年から 2.0.0-alpha として公開されています。このリポジトリは %{version} を使っています。リリースで変更が入ることがあります。",
+				fix: "対処法：このリポジトリのようにバージョンを固定し、意図してアップグレードします。ユニット・E2E・axe・カラースナップショットのテストが、何が変わったかを示します。",
+			},
+			hiring: {
+				title: "採用",
+				body: "履歴書に Imba と書ける開発者は多くありません。",
+				fix: "対処法：JavaScript の開発者を採用しましょう。Imba は JavaScript のセマンティクスを保っているので、新しいのは構文とタグだけです。最初のコンポーネントはペアで作り、`COMPONENT_NOTES.md` の手順で新しいコンポーネントをそろえます。",
+			},
+			libraries: {
+				title: "既製のコンポーネントが少ない",
+				body: "simba のコンポーネントは現在 %{count} 個です（Button、Icon、ProgressCircle）。React にはデータグリッド、日付ピッカー、リッチテキストエディターのライブラリが丸ごとあります。",
+				fix: "対処法：普通の JavaScript ライブラリや Web Component をタグで包むか、`bun run new <name>` でコンポーネントを追加します。タグ、ストア、スタイル、ドキュメント、プレビューが生成されます。",
+			},
+			react: {
+				title: "それでも React が向いている場合",
+				body: "React Native とコードを共有する、大きな React のコードベースがすでにある、アプリの中心に React 専用のライブラリが必要、サーバーレンダリングに Next.js のようなフレームワークを使いたい。そんなときは React を選びましょう。simba が向いているのは、小さなチームが少ないコードと Spectrum のデザインを重視する新しい Web アプリです。",
+			},
+		},
+		start: {
+			intro:
+				"simba は GitHub Packages にあります。@illogikal スコープをそこに向け（方法はガイドにあります）、シンプルな名前でインストールして、最初のボタンを表示しましょう：",
+			more: "[はじめる](/get-started) ガイドでは、レジストリのトークン、Bun プラグイン、テーマ、アイコンを説明しています。",
+		},
+		sources: {
+			measured:
+				"私たちの数値：`bun run why:numbers` が `tools/why/setup` の各構成をそのフレームワーク自身のツールでインストール・ビルドし、送信ボタンは Bun でバンドルします（最小化、本番ビルド）。サイズは gzip レベル 9、最終実行は %{date} です。simba の送信ボタンは Bun でバンドルしており、Imba のランタイム全体が含まれます。Imba 自身のビルドならもっと小さくなります。simba のアイコンは表示時に小さな SVG ファイルとして読み込まれ、数値には含みません。サンプルファイルは簡潔に書き、フォーマッターは通していません。Prettier を通すと React のファイルはもっと長くなります。",
+			docs: "このドキュメント自体は 5 言語すべてを含めて JS が %{js}、CSS が %{css}（gzip）です。コードエディターは使うページでだけ読み込まれます。",
+			links: {
+				imbaRendering: "Imba：レンダリングとメモ化された DOM",
+				imbaCss: "Imba：スタイル",
+				imbaVersions: "npm 上の Imba のリリース",
+				react: "React：レンダーとコミット",
+				vue: "Vue：レンダリングの仕組み",
+				svelte: "Svelte：概要",
+				solid: "Solid：リアクティビティ入門",
+				spectrum: "Adobe Spectrum デザインシステム",
+				npmtrends: "npm のダウンロード数の比較（npm trends、最新）",
+				imbaFullStack: "Imba：Express を使ったフルスタックアプリ",
+				vite: "Vite：はじめに",
+				express: "Express",
+			},
+		},
+		setup: {
+			intro:
+				"サーバーを含むアプリ全体です。Express が配信するクリックカウンターを、各フレームワークが推奨する方法で構成しました。Imba はサーバーとクライアントを 1 つのツールでビルドし、ほかは各フレームワークのプラグインを入れた Vite を使います。書くファイルはこれですべてで、どれもビルドして動きます。",
+			compareWith: "比較する相手",
+			summary: "%{files} ファイル · %{lines} 行 · JS %{size}",
+			dev: "開発中は `imba -w server.imba` が 1 つのプロセスで Express を動かし、クライアントを再ビルドします。Vite では Express の横で Vite の開発サーバーを動かすか、サーバーに Vite のミドルウェアモードを組み込みます。その分コードが増えます。",
+		},
 	},
 };
 

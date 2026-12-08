@@ -1,0 +1,8 @@
+{
+	"scripts": {
+		"dev": "imba -w server.imba",
+		"build": "imba build server.imba",
+		"start": "node dist/server.js"
+	},
+	"dependencies": { "express": "^5.3.0", "imba": "2.0.0-alpha.254" }
+}

@@ -3,4 +3,4 @@ export * from "./components/button/button.imba";
 export * from "./components/icon/icon.imba";
 export * from "./components/progress-circle/progress-circle.imba";
 export * from "./theme/theme.imba";
-export { connectStore, storeActions, storeFactory, watchStore, unwatchStore } from "./lib/store-tag";
+export { connectStore, storeActions, storeFactory, storeWarnings, watchStore, unwatchStore } from "./lib/store-tag";

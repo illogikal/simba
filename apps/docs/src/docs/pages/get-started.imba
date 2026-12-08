@@ -118,7 +118,7 @@ tag app
 	<self>
 		<Button @click=save> "Save"
 		<Button variant='secondary' treatment='outline'> "Cancel"
-		<Button variant='negative' icon='Delete'> "Delete"
+		<Button variant='danger' icon='Delete'> "Delete"
 """
 			>
 			<p> <Rich text=t("getStarted.button.next")>

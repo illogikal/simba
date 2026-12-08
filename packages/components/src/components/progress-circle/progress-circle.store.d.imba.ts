@@ -2,13 +2,15 @@
 import type { IStateTreeNode } from "mobx-state-tree";
 import type { StoreActions, StoreModel } from "../../lib/store-tag";
 
+export declare const PROGRESS_CIRCLE_COLORS: readonly ["default", "current"];
+
 export declare const PROGRESS_CIRCLE_SIZES: readonly ["S", "M", "L"];
 
 export interface ProgressCircleProps {
 	size: "S" | "M" | "L";
 	value: number | null?;
 	indeterminate: boolean;
-	staticWhite: boolean;
+	color: "default" | "current";
 	label: string;
 }
 

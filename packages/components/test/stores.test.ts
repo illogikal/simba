@@ -3,7 +3,10 @@ import { getSnapshot, isStateTreeNode } from "mobx-state-tree";
 import { ButtonStore, createButtonStore, internalPath } from "../src/components/button/button.imba";
 import { createIconStore, setIconBaseUrl } from "../src/components/icon/icon.imba";
 import { createProgressCircleStore } from "../src/components/progress-circle/progress-circle.imba";
-import { connectStore, unwatchStore, watchStore } from "../src/lib/store-tag";
+import { connectStore, storeWarnings, unwatchStore, watchStore } from "../src/lib/store-tag";
+
+// these tests pass invalid values on purpose; the warning itself is tested below
+storeWarnings.enabled = false;
 
 describe("ButtonStore", () => {
 	test("is a mobx-state-tree model with Spectrum's defaults", () => {
@@ -13,7 +16,6 @@ describe("ButtonStore", () => {
 			variant: "accent",
 			treatment: "fill",
 			size: "M",
-			staticColor: "none",
 			label: "",
 			icon: "",
 			iconAfter: false,
@@ -21,16 +23,242 @@ describe("ButtonStore", () => {
 			disabled: false,
 			pending: false,
 			pendingLabel: "pending",
+			succeeded: false,
+			successLabel: "",
+			successDuration: 2000,
+			failed: false,
+			errorLabel: "",
+			errorDuration: 3000,
+			warned: false,
+			warningLabel: "",
+			timeout: 0,
+			retries: 0,
+			retryDelay: 1000,
+			slowAfter: 0,
+			slowLabel: "",
+			slow: false,
+			waitSeconds: 0,
+			waitLabel: "",
 			noWrap: false,
+			fullWidth: false,
 			href: "",
 			target: "",
 			type: "button",
 		});
 	});
 
+	test("run: pending while the action runs, then success, then back to normal", async () => {
+		const store = createButtonStore({ label: "Save", successLabel: "Saved", successDuration: 30 });
+		let finish = () => {};
+		const done = store.run(() => new Promise<void>((resolve) => (finish = resolve)));
+		expect(store.pending).toBe(true);
+		expect(store.shownVariant).toBe("accent");
+		store.run(() => {}); // ignored while pending
+		finish();
+		await done;
+		expect(store.pending).toBe(false);
+		expect(store.succeeded).toBe(true);
+		expect(store.shownVariant).toBe("success");
+		expect(store.shownIcon).toBe("Checkmark");
+		expect(store.shownLabel).toBe("Saved");
+		await new Promise((r) => setTimeout(r, 60));
+		expect(store.succeeded).toBe(false);
+		expect(store.shownVariant).toBe("accent");
+	});
+
+	test("run: a failing action shows the error, passes it on, then clears", async () => {
+		const store = createButtonStore({ label: "Save", errorLabel: "Failed", errorDuration: 30 });
+		await expect(
+			store.run(() => {
+				throw new Error("offline");
+			}),
+		).rejects.toThrow("offline");
+		expect(store.pending).toBe(false);
+		expect(store.succeeded).toBe(false);
+		expect(store.failed).toBe(true);
+		expect(store.shownVariant).toBe("danger");
+		expect(store.shownIcon).toBe("AlertDiamond");
+		expect(store.shownLabel).toBe("Failed");
+		await new Promise((r) => setTimeout(r, 60));
+		expect(store.failed).toBe(false);
+		expect(store.outcome).toBe(null);
+	});
+
+	test("run: a task past the timeout fails with a TimeoutError and its signal aborts", async () => {
+		const store = createButtonStore({ label: "Save", timeout: 20 });
+		let signal: AbortSignal | undefined;
+		const never = (s: AbortSignal) => {
+			signal = s;
+			return new Promise((_, reject) => s.addEventListener("abort", () => reject(s.reason)));
+		};
+		const error = (await store.run(never).catch((e) => e)) as Error;
+		expect(error.name).toBe("TimeoutError");
+		expect(signal?.aborted).toBe(true);
+		expect(store.failed).toBe(true);
+		expect(store.pending).toBe(false);
+		// a new run clears the old outcome
+		const done = store.run(() => {});
+		expect(store.failed).toBe(false);
+		await done;
+		expect(store.succeeded).toBe(true);
+	});
+
+	test("run: retries retryable errors with a growing delay, with the same key", async () => {
+		const store = createButtonStore({ retries: 2, retryDelay: 5 });
+		const seen: { attempt: number; key: string }[] = [];
+		const result = await store.run((_signal: AbortSignal, info: { attempt: number; key: string }) => {
+			seen.push(info);
+			if (info.attempt < 3) throw Object.assign(new Error("502"), { status: 502 });
+			return "ok";
+		});
+		expect(result).toBe("ok");
+		expect(seen.map((s) => s.attempt)).toEqual([1, 2, 3]);
+		expect(new Set(seen.map((s) => s.key)).size).toBe(1);
+		expect(store.succeeded).toBe(true);
+	});
+
+	test("run: client errors and timeouts are not retried; retries run out into the error", async () => {
+		const store = createButtonStore({ retries: 3, retryDelay: 1 });
+		let calls = 0;
+		await store
+			.run(() => {
+				calls++;
+				throw Object.assign(new Error("400"), { status: 400 });
+			})
+			.catch(() => {});
+		expect(calls).toBe(1);
+		calls = 0;
+		await store
+			.run(() => {
+				calls++;
+				throw new TypeError("network");
+			})
+			.catch(() => {});
+		expect(calls).toBe(4);
+		expect(store.failed).toBe(true);
+	});
+
+	test("run: a { warning } result shows the warning outcome", async () => {
+		const store = createButtonStore({ warningLabel: "Saved, mostly" });
+		const result = await store.run(() => ({ warning: "no email" }));
+		expect(result).toEqual({ warning: "no email" });
+		expect(store.outcome).toBe("warning");
+		expect(store.shownVariant).toBe("warning");
+		expect(store.shownIcon).toBe("AlertTriangle");
+		expect(store.shownLabel).toBe("Saved, mostly");
+	});
+
+	test("run: cancel aborts the signal, rejects with AbortError and shows no error", async () => {
+		const store = createButtonStore({});
+		let signal: AbortSignal | undefined;
+		const done = store.run((s: AbortSignal) => {
+			signal = s;
+			return new Promise(() => {});
+		});
+		store.cancel();
+		const error = (await done.catch((e: Error) => e)) as Error;
+		expect(error.name).toBe("AbortError");
+		expect(signal?.aborted).toBe(true);
+		expect(store.pending).toBe(false);
+		expect(store.outcome).toBe(null);
+	});
+
+	test("run: a ValidationError or a fields answer puts the button back without an error", async () => {
+		const store = createButtonStore({});
+		await store
+			.run(() => Promise.reject(Object.assign(new Error("bad"), { fields: { email: "taken" } })))
+			.catch(() => {});
+		expect(store.failed).toBe(false);
+		expect(store.pending).toBe(false);
+	});
+
+	test("run: retryAfter locks the button and counts down in waitLabel", async () => {
+		const store = createButtonStore({ label: "Send", waitLabel: "Try again in {seconds} s" });
+		await store
+			.run(() => Promise.reject(Object.assign(new Error("429"), { status: 429, retryAfter: 3 })))
+			.catch(() => {});
+		expect(store.failed).toBe(false);
+		expect(store.waitSeconds).toBe(3);
+		expect(store.inert).toBe(true);
+		expect(store.shownLabel).toBe("Try again in 3 s");
+		store.tick();
+		store.tick();
+		store.tick();
+		expect(store.waiting).toBe(false);
+		expect(store.shownLabel).toBe("");
+		store.wait(0);
+	});
+
+	test("run: slowLabel shows after slowAfter ms while pending", async () => {
+		const store = createButtonStore({ label: "Send", slowAfter: 10, slowLabel: "Still sending…" });
+		let finish = () => {};
+		const done = store.run(() => new Promise<void>((r) => (finish = r)));
+		expect(store.shownLabel).toBe("");
+		await new Promise((r) => setTimeout(r, 30));
+		expect(store.slow).toBe(true);
+		expect(store.shownLabel).toBe("Still sending…");
+		finish();
+		await done;
+		expect(store.slow).toBe(false);
+	});
+
+	test("run: quiet: true on an error keeps the button from showing it", async () => {
+		const store = createButtonStore({});
+		await store
+			.run(() => Promise.reject(Object.assign(new Error("401"), { status: 401, quiet: true })))
+			.catch(() => {});
+		expect(store.failed).toBe(false);
+	});
+
+	test("run: offline fails at once with an OfflineError", async () => {
+		const store = createButtonStore({});
+		const nav = globalThis.navigator;
+		Object.defineProperty(globalThis, "navigator", { value: { onLine: false }, configurable: true });
+		let called = false;
+		const error = (await store
+			.run(() => {
+				called = true;
+			})
+			.catch((e: Error) => e)) as Error;
+		Object.defineProperty(globalThis, "navigator", { value: nav, configurable: true });
+		expect(error.name).toBe("OfflineError");
+		expect(called).toBe(false);
+		expect(store.failed).toBe(false); // quiet: send it when the connection is back
+	});
+
+	test("accessible name follows the label on screen; the live region announces changes", async () => {
+		const store = createButtonStore({
+			label: "Send",
+			slowAfter: 5,
+			slowLabel: "Still sending…",
+			successLabel: "Sent",
+			waitLabel: "Try again in {seconds} s",
+		});
+		let finish = () => {};
+		const done = store.run(() => new Promise<void>((r) => (finish = r)));
+		expect(store.accessibleLabel).toBe("Send pending");
+		expect(store.announcement).toBe("");
+		await new Promise((r) => setTimeout(r, 20));
+		expect(store.accessibleLabel).toBe("Still sending…");
+		expect(store.announcement).toBe("Still sending…");
+		finish();
+		await done;
+		expect(store.accessibleLabel).toBe(null); // the visible "Sent" names it
+		expect(store.announcement).toBe("Sent");
+		store.clearOutcome();
+		store.wait(10);
+		store.tick();
+		expect(store.shownLabel).toBe("Try again in 9 s");
+		expect(store.announcement).toBe("Try again in 10 s"); // the first count, not every tick
+		store.wait(0);
+		const icon = createButtonStore({ label: "Save", icon: "Save", hideLabel: true, successLabel: "Saved" });
+		await icon.run(() => {});
+		expect(icon.accessibleLabel).toBe("Saved");
+	});
+
 	test("set accepts valid values, ignores invalid ones, and null restores the default", () => {
-		const store = createButtonStore({ variant: "negative", size: "XXL", nope: 1 });
-		expect(store.variant).toBe("negative");
+		const store = createButtonStore({ variant: "danger", size: "XXL", staticColor: "white", nope: 1 });
+		expect(store.variant).toBe("danger");
 		expect(store.size).toBe("M");
 		expect(store.set("treatment", "outline")).toBe(true);
 		expect(store.set("treatment", "dotted")).toBe(false);
@@ -43,8 +271,8 @@ describe("ButtonStore", () => {
 	});
 
 	test("views derive what the tag renders", () => {
-		const store = createButtonStore({ staticColor: "white", label: "Edit", icon: "Edit", hideLabel: true });
-		expect(store.staticClass).toBe("spectrum-Button--staticWhite");
+		const store = createButtonStore({ variant: "light", label: "Edit", icon: "Edit", hideLabel: true });
+		expect(store.variant).toBe("light");
 		expect(store.accessibleLabel).toBe("Edit");
 		expect(store.showIconBefore).toBe(true);
 		expect(store.inert).toBe(false);
@@ -118,15 +346,36 @@ describe("ProgressCircleStore", () => {
 	});
 });
 
+describe("storeWarnings", () => {
+	test("in development an invalid value or unknown key is reported, not dropped silently", () => {
+		const messages: string[] = [];
+		const warn = console.warn;
+		console.warn = (m: string) => messages.push(m);
+		storeWarnings.enabled = true;
+		try {
+			const store = createButtonStore({ variant: "negative", sucessLabel: "Saved" });
+			expect(store.variant).toBe("accent");
+			store.set("size", "XXL");
+		} finally {
+			storeWarnings.enabled = false;
+			console.warn = warn;
+		}
+		expect(messages[0]).toContain('ButtonStore.variant can\'t be "negative" (one of "accent", "primary"');
+		expect(messages[0]).toContain('it stays "accent"');
+		expect(messages[1]).toContain('ButtonStore has no "sucessLabel"');
+		expect(messages[2]).toContain('ButtonStore.size can\'t be "XXL"');
+	});
+});
+
 describe("connectStore", () => {
 	class FakeTag {}
 	connectStore(FakeTag, ButtonStore);
 
 	test("attributes read and write the tag's own store", () => {
 		const el = new FakeTag() as any;
-		el.variant = "negative";
+		el.variant = "danger";
 		el.size = "nope";
-		expect(el.store.variant).toBe("negative");
+		expect(el.store.variant).toBe("danger");
 		expect(el.size).toBe("M");
 	});
 
@@ -150,6 +399,35 @@ describe("connectStore", () => {
 		unwatchStore(el);
 		other.set("label", "after unwatch");
 		expect(renders).toBe(2);
+	});
+});
+
+describe("connectStore render tracking", () => {
+	test("anything the render reads re-renders the tag when it changes, volatile state included", () => {
+		const commits: number[] = [];
+		const g = globalThis as { imba?: unknown };
+		const before = g.imba;
+		g.imba = { commit: () => commits.push(1) };
+		try {
+			class Tracked {
+				render(this: any) {
+					return `${this.store.label}|${this.store.successTimer ? "t" : ""}`;
+				}
+			}
+			connectStore(Tracked, ButtonStore);
+			const el = new Tracked() as any;
+			expect(el.render()).toBe("|");
+			el.store.set("label", "Save");
+			expect(commits.length).toBe(1);
+			el.render();
+			el.store.set("successDuration", 5); // not read by the render: no commit
+			expect(commits.length).toBe(1);
+			el.store.setSucceeded(true); // sets the volatile timer the render reads
+			expect(commits.length).toBe(2);
+			el.unmount?.();
+		} finally {
+			g.imba = before;
+		}
 	});
 });
 

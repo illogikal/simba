@@ -248,7 +248,7 @@ export tag ColorStudioPage
 						copied == 'palette' ? t('colorStudio.copied') : t('colorStudio.copyList')
 					<Button size='S' variant='secondary' treatment='outline' icon='Code' @click=copy(studio.paletteCss, 'css')>
 						copied == 'css' ? t('colorStudio.copied') : t('colorStudio.copyCss')
-					<Button size='S' variant='negative' treatment='outline' icon='Delete' @click=studio.clearPalette!> t("colorStudio.clear")
+					<Button size='S' variant='danger' treatment='outline' icon='Delete' @click=studio.clearPalette!> t("colorStudio.clear")
 			if studio.palette.length
 				<ul.isn-Studio-paletteList>
 					for color in studio.palette

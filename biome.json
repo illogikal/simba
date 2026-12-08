@@ -2,7 +2,15 @@
 	"$schema": "https://biomejs.dev/schemas/2.6.10/schema.json",
 	"files": {
 		"ignoreUnknown": true,
-		"includes": ["**", "!apps/*/public/assets", "!node_modules", "!**/*.md", "!**/*.d.imba.ts", "!**/*.generated.*"]
+		"includes": [
+			"**",
+			"!apps/*/public/assets",
+			"!node_modules",
+			"!**/*.md",
+			"!**/*.d.imba.ts",
+			"!**/*.generated.*",
+			"!tools/why"
+		]
 	},
 	"formatter": {
 		"enabled": true,

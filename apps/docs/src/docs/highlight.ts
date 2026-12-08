@@ -141,8 +141,8 @@ export function languageFor(title = ""): Language {
 	const name = title.trim().toLowerCase();
 	if (name === "terminal" || name.endsWith(".sh")) return "shell";
 	if (name.endsWith(".imba")) return "imba";
-	if (/\.(ts|tsx|js|mjs|cjs|json)$/.test(name)) return "ts";
-	if (name.endsWith(".html")) return "html";
+	if (/\.(ts|tsx|js|jsx|mjs|cjs|json)$/.test(name)) return "ts";
+	if (/\.(html|vue|svelte)$/.test(name)) return "html";
 	if (name.endsWith(".toml")) return "toml";
 	if (/\.ya?ml$/.test(name) || name === ".yarnrc.yml") return "yaml";
 	if (name === ".npmrc" || name.endsWith(".ini")) return "ini";

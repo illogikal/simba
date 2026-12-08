@@ -18,6 +18,6 @@ export * from './components/button/button.store'
 export * from './components/icon/icon.store'
 export * from './components/progress-circle/progress-circle.store'
 # ---- end of components
-export { loadIcon, loadIconNames, setIconBaseUrl, isIconName } from './components/icon/icon-loader'
+export { loadIcon, loadIconNames, setIconBaseUrl, isIconName, preloadIcons } from './components/icon/icon-loader'
 export * from './theme/theme'
-export { connectStore, storeActions, storeFactory, watchStore, unwatchStore } from './lib/store-tag'
+export { connectStore, storeActions, storeFactory, storeWarnings, watchStore, unwatchStore } from './lib/store-tag'
