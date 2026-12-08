@@ -20,6 +20,7 @@ import {
 	type IAnyStateTreeNode,
 	onSnapshot,
 } from "mobx-state-tree";
+import { reflectAria } from "./server-dom";
 
 /**
  * Console warnings for values a store ignores (`variant='negative'` after it was removed,
@@ -145,6 +146,8 @@ function commit() {
  * differently; by default it is `Model.create()`.
  */
 export function connectStore(Tag: { prototype: any; name?: string }, model: IAnyModelType) {
+	// a server render needs role/aria* properties to become attributes (see server-dom.ts)
+	reflectAria();
 	const proto = Tag.prototype;
 	const ownMount = proto.mount;
 	const ownUnmount = proto.unmount;

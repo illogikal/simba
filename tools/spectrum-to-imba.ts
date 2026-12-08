@@ -23,7 +23,7 @@
  * Imba adds `:not(._0)` to every global rule, which raises all of them by the same amount,
  * so Spectrum's own cascade between its rules is unchanged.
  */
-import { readFileSync, writeFileSync } from "node:fs";
+import { readdirSync, readFileSync, writeFileSync } from "node:fs";
 import { createRequire } from "node:module";
 import { dirname, join, relative, resolve } from "node:path";
 
@@ -39,6 +39,8 @@ export interface StyleSource {
 	/** CSS files inside the package, in cascade order */
 	files: string[];
 	package: string;
+	/** the design tokens: leave out the tokens of Spectrum components simba doesn't have */
+	tokens?: boolean;
 }
 
 export const SOURCES: StyleSource[] = [
@@ -47,6 +49,7 @@ export const SOURCES: StyleSource[] = [
 		title: "Spectrum design tokens (global, light, dark, medium, large)",
 		package: "@spectrum-css/tokens",
 		files: ["dist/css/index.css"],
+		tokens: true,
 	},
 	{
 		out: "src/components/button/button.styles.imba",
@@ -317,20 +320,153 @@ export function splitLocal(file: string): { generated: string; local: string } {
 	return { generated: file.slice(0, at + 1).replace(/\n+$/, "\n"), local: file.slice(at + 1) };
 }
 
+// ---------------------------------------------------------------- tokens
+
+/**
+ * Name prefixes of the tokens that belong to one Spectrum component (--spectrum-table-…,
+ * --spectrum-slider-…). They're about a quarter of all tokens. Those of components simba
+ * doesn't have are left out of tokens.styles.imba; the rest (colors, type, spacing, sizes,
+ * …) are always kept, so an app's own CSS can use them. When a component's styles start
+ * using its tokens, `bun run styles` brings them back.
+ */
+export const COMPONENT_TOKEN_PREFIXES = [
+	"accordion",
+	"action-bar",
+	"action-button",
+	"action-group",
+	"alert-banner",
+	"alert-dialog",
+	"assestcard",
+	"assetcard",
+	"assetlist",
+	"avatar",
+	"badge",
+	"breadcrumbs",
+	"button",
+	"calendar",
+	"card",
+	"checkbox",
+	"coach-indicator",
+	"coach-mark",
+	"coachmark",
+	"colorloupe",
+	"colorwheel",
+	"combo-box",
+	"contextual-help",
+	"datepicker",
+	"dial",
+	"dialog",
+	"divider",
+	"drop-zone",
+	"dropindicator",
+	"floating-action-button",
+	"help-text",
+	"illustrated-message",
+	"logic-button",
+	"menu-item",
+	"meter",
+	"pagination",
+	"picker",
+	"popover",
+	"progress-bar",
+	"progress-circle",
+	"radio-button",
+	"rating",
+	"search-field",
+	"side-navigation",
+	"slider",
+	"status-light",
+	"steplist",
+	"swatch",
+	"switch",
+	"tab-item",
+	"table",
+	"tag",
+	"thumbnail",
+	"toast",
+	"tooltip",
+	"tray",
+	"treeview",
+	"well",
+];
+
+const TOKEN_REF = /--spectrum-([a-z0-9-]+)/g;
+
+function isComponentToken(name: string): boolean {
+	return COMPONENT_TOKEN_PREFIXES.some((prefix) => name === prefix || name.startsWith(`${prefix}-`));
+}
+
+function filesUnder(dir: string): string[] {
+	return readdirSync(dir, { recursive: true, encoding: "utf8" }).map((file) => join(dir, file));
+}
+
+/** Every --spectrum-* name the library uses outside the tokens file: Spectrum's styles and its own. */
+function tokensInUse(tokensOut: string): Set<string> {
+	const used = new Set<string>();
+	const add = (text: string) => {
+		for (const [, name] of text.matchAll(TOKEN_REF)) used.add(name!);
+	};
+	for (const source of SOURCES) if (!source.tokens) add(generate(source));
+	for (const file of filesUnder(join(root, "src"))) {
+		if (file === join(root, tokensOut) || !/\.(imba|ts|css)$/.test(file)) continue;
+		const text = readFileSync(file, "utf8");
+		// a style file's Spectrum part comes from generate() above, so it's counted as regenerated
+		add(file.endsWith(".styles.imba") ? splitLocal(text).local : text);
+	}
+	return used;
+}
+
+/** Leaves out the declarations of component tokens nothing uses, directly or through another token. */
+function trimTokens(imba: string, tokensOut: string): string {
+	const DECL = /^\t--spectrum-([a-z0-9-]+): (.*)$/;
+	const refs = new Map<string, Set<string>>();
+	for (const line of imba.split("\n")) {
+		const [, token, value] = DECL.exec(line) ?? [];
+		if (!token || value === undefined) continue;
+		const set = refs.get(token) ?? new Set<string>();
+		for (const [, name] of value.matchAll(TOKEN_REF)) set.add(name!);
+		refs.set(token, set);
+	}
+	// what the library uses, and every token the kept ones point to
+	const keep = new Set<string>(tokensInUse(tokensOut));
+	for (const name of refs.keys()) if (!isComponentToken(name)) keep.add(name);
+	const queue = [...keep];
+	while (queue.length) {
+		for (const next of refs.get(queue.pop()!) ?? []) {
+			if (!keep.has(next)) {
+				keep.add(next);
+				queue.push(next);
+			}
+		}
+	}
+	return imba
+		.split("\n")
+		.filter((line) => {
+			const token = DECL.exec(line)?.[1];
+			return !token || keep.has(token);
+		})
+		.join("\n");
+}
+
 /** The generated Spectrum part of a .styles.imba file. */
 export function generate(source: StyleSource): string {
 	const dir = packageDir(source.package);
 	const version = JSON.parse(readFileSync(join(dir, "package.json"), "utf8")).version;
 	const parts = source.files.map((file) => {
 		const css = readFileSync(join(dir, file), "utf8");
-		return `# ---- ${source.package}/${file}\n\n${cssToImba(css)}`;
+		const imba = source.tokens ? trimTokens(cssToImba(css), source.out) : cssToImba(css);
+		return `# ---- ${source.package}/${file}\n\n${imba}`;
 	});
 	return `# ${source.title}
 #
 # Copied from ${source.package}@${version} (${source.files.join(", ")}) and converted
 # to Imba css by tools/spectrum-to-imba.ts. Regenerate with \`bun run styles\` after
 # updating the package instead of editing this part. A component's own rules go in the
-# "${LOCAL_MARKER}" section at the end, if the file has one: regenerating keeps it.
+# "${LOCAL_MARKER}" section at the end, if the file has one: regenerating keeps it.${
+		source.tokens
+			? "\n#\n# Tokens of Spectrum components simba doesn't have yet are left out (COMPONENT_TOKEN_PREFIXES\n# in tools/spectrum-to-imba.ts); `bun run styles` adds them once a component uses them."
+			: ""
+	}
 #
 # Copyright Adobe. Licensed under the Apache License, Version 2.0
 # <http://www.apache.org/licenses/LICENSE-2.0>. Distributed on an "AS IS" BASIS,

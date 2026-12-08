@@ -15,6 +15,7 @@
  * test/i18n.test.ts checks every locale has exactly English's keys and placeholders.
  */
 import { I18n, type TranslateOptions } from "i18n-js";
+import { setStrings } from "simba";
 import { applyLanguage } from "simba/theme";
 import de from "./locales/de";
 import en from "./locales/en";
@@ -49,6 +50,7 @@ i18n.defaultLocale = DEFAULT_LOCALE;
 i18n.enableFallback = true;
 i18n.locale = initialLocale();
 applyLanguage(i18n.locale);
+setLibraryStrings();
 
 /** The text for `key` in the current language. */
 export function t(key: string, options?: TranslateOptions): string {
@@ -63,7 +65,13 @@ export function setLocale(code: string): boolean {
 		globalThis.localStorage?.setItem(STORAGE_KEY, code);
 	} catch {} // storage blocked: the choice lasts for this visit only
 	applyLanguage(code);
+	setLibraryStrings();
 	return true;
+}
+
+/** The words simba's components use by default (a ProgressCircle's label, "Save pending"), in this language. */
+function setLibraryStrings(): void {
+	setStrings({ loading: i18n.t("library.loading"), pending: i18n.t("library.pending") });
 }
 
 /** The saved choice, else the browser's first language we have (exact, then by base: de-AT → de), else English. */

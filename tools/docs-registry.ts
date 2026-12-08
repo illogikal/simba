@@ -1,8 +1,10 @@
 /**
  * Writes the lists of components from their folders:
  *
- *   apps/docs/src/components/docs.generated.ts         every `<name>.docs.ts` spec, in folder order
- *   apps/docs/src/components/previews.generated.imba   every `<name>.preview.imba` tag, by spec id
+ *   apps/docs/src/components/docs.generated.ts         the component ids, in folder order, and a loader
+ *                                                      for each `<name>.docs.ts` spec
+ *   apps/docs/src/components/previews.generated.imba   a loader for each `<name>.preview.imba` tag
+ *                                                      (pages load their component's code when opened)
  *   packages/components/src/index.imba                 the `export *` line of every component's store
  *                                                      (the block between its "---- components"
  *                                                      comments); tags are imported per component
@@ -39,15 +41,19 @@ const header = (comment: string) =>
 
 const files: Record<string, string> = {
 	"docs.generated.ts": `${header("//")}import type { DocSpec } from "../docs/spec";
-${entries.map((e) => `import { ${e.spec} } from "./${e.name}/${e.name}.docs";`).join("\n")}
 
-export const docs: DocSpec[] = [${entries.map((e) => e.spec).join(", ")}];
+/** Every documented component, in folder order. */
+export const docIds: string[] = [${entries.map((e) => `"${e.name}"`).join(", ")}];
+
+/** Each component's spec, loaded with its page (src/docs/registry.ts caches them). */
+export const docLoaders: Record<string, () => Promise<DocSpec>> = {
+${entries.map((e) => `\t${/^[a-z]\w*$/.test(e.name) ? e.name : `"${e.name}"`}: () => import("./${e.name}/${e.name}.docs").then((m) => m.${e.spec}),`).join("\n")}
+};
 `,
-	"previews.generated.imba": `${header("#")}# Each preview tag takes \`values\` (the playground's prop values) and \`styleText\` (the --mod-* overrides).
-${entries.map((e) => `import { ${e.preview} } from './${e.name}/${e.name}.preview'`).join("\n")}
-
-export const previews = {
-${entries.map((e) => `\t'${e.name}': ${e.preview}`).join("\n")}
+	"previews.generated.imba": `${header("#")}# Each preview tag, loaded with its page. It takes \`values\` (the playground's prop values) and
+# \`styleText\` (the --mod-* overrides).
+export const previewLoaders = {
+${entries.map((e) => `\t'${e.name}': do import('./${e.name}/${e.name}.preview').then(do $1.${e.preview})`).join("\n")}
 }
 `,
 };

@@ -7,7 +7,9 @@
  * starting sample (`"Button"`, a value of 60) goes in the prop's `example` instead.
  */
 import { describe, expect, test } from "bun:test";
-import { docs } from "../src/docs/registry";
+import { loadAllDocs } from "../src/docs/registry";
+
+const docs = await loadAllDocs();
 
 /** `("accent" | "primary")?` → { kind: "enum", values: ["accent", "primary"] }; `(number | null?)` → number */
 function fieldKind(type: { describe(): string }): { kind: string; values?: string[] } {

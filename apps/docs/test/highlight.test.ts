@@ -1,8 +1,10 @@
 import { describe, expect, test } from "bun:test";
 import { generateCode } from "../src/docs/codegen";
 import { highlight, type Language, languageFor, type Token } from "../src/docs/highlight";
-import { docs } from "../src/docs/registry";
+import { loadAllDocs } from "../src/docs/registry";
 import { defaults } from "../src/docs/spec";
+
+const docs = await loadAllDocs();
 
 const LANGUAGES: Language[] = ["imba", "ts", "html", "toml", "yaml", "ini", "shell", "text"];
 const kinds = (tokens: Token[]) => tokens.filter((t) => t.kind).map((t) => `${t.kind}:${t.text}`);

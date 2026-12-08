@@ -7,10 +7,17 @@
 	"engines": {
 		"bun": ">=1.4.5"
 	},
-	"workspaces": [
-		"packages/*",
-		"apps/*"
-	],
+	"workspaces": {
+		"packages": [
+			"packages/*",
+			"apps/*"
+		],
+		"catalog": {
+			"imba": "2.0.0-alpha.254",
+			"mobx": "^7.1.8",
+			"mobx-state-tree": "^9.0.4"
+		}
+	},
 	"scripts": {
 		"prepare": "git config core.hooksPath .githooks 2>/dev/null || true",
 		"dev": "bun run --cwd apps/docs dev",
@@ -37,8 +44,8 @@
 		"@biomejs/biome": "^2.3.0",
 		"@types/bun": "1.4.5",
 		"axe-core": "4.14.1",
-		"imba": "2.0.0-alpha.254",
-		"mobx-state-tree": "^7.4.0",
+		"imba": "catalog:",
+		"mobx-state-tree": "catalog:",
 		"playwright": "1.63.0",
 		"typescript": "^5.9.0"
 	}

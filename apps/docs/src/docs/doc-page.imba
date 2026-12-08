@@ -1,7 +1,6 @@
 import './docs.css'
 import { onSnapshot } from 'mobx-state-tree'
 import { createPlayground } from './playground'
-import { previews } from '../components/previews.generated'
 import { PropsForm } from './props-form'
 import { ModsPanel } from './mods-panel'
 import { ApiTable } from './api-table'
@@ -30,6 +29,8 @@ const BACKGROUNDS = [
 # live preview, presets, options form, two-way code editor, API tables and --mod-* overrides.
 export tag DocPage
 	prop spec
+	# its preview tag (see component-loader.imba)
+	prop preview
 
 	playground = null
 	tab = 'options'
@@ -105,7 +106,7 @@ export tag DocPage
 
 	def render
 		setupPlayground!
-		const Preview = previews[spec.id]
+		const Preview = preview
 		<self.isn-DocPage>
 			<VisionFilters>
 			<header.isn-DocPage-header>

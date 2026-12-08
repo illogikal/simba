@@ -21,6 +21,3 @@ global css .spectrum--dark
 # text renders with Spectrum's CJK typeface instead of the Latin sans stack.
 global css .spectrum.lang-cjk
 	font-family: var(--spectrum-cjk-font-family-stack)
-
-global css .spectrum body
-	margin: 0

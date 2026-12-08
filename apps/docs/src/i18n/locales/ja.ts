@@ -398,6 +398,8 @@ const ja: Messages = {
 			apply:
 				"パッケージをインポートすると、Spectrumのトークンが読み込まれます。`theme.apply!` は色、スケール、方向のクラスを<html>に設定し、(localStorageに保存される)テーマストアと同期させます。",
 			manual: "`theme.apply!` を使わない場合は、自分でクラスを<html>に設定してください:",
+			strings:
+				"コンポーネントには独自の言葉がいくつかあります。ProgressCircle のラベルと、待機中の Button が名前に付け加える言葉（「保存 処理中」）です。英語なので、ストアを作る前にアプリの言語で一度設定します：",
 		},
 		icons: {
 			serve:
@@ -628,6 +630,7 @@ const ja: Messages = {
 				"フォームの外のボタンでは、`action=` で同じことが 1 行でできます:`<Button action=(do(signal) await save(signal)) successLabel='Saved'> \"Save\"`。 `type='submit'` のボタンに `action=` を付けないでください。クリックでフォームも送信され、処理が 2 回実行されます。フォームでは上の例のように `type: 'submit'` を使い、`@submit` から `run` を呼びます。両方が設定されていると、開発中はボタンが警告します。",
 		},
 	},
+	library: { loading: "読み込み中…", pending: "処理中" },
 	why: {
 		kb: "%{size} kB",
 		toc: "このページの内容",

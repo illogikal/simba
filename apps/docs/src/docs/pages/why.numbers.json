@@ -152,8 +152,8 @@
 	},
 	"sendButton": {
 		"simba": {
-			"js": 91733,
-			"css": 33431,
+			"js": 85304,
+			"css": 26037,
 			"lines": 6
 		},
 		"reactSpectrum": {
@@ -163,8 +163,8 @@
 		}
 	},
 	"docs": {
-		"js": 266201,
-		"css": 38801
+		"js": 213228,
+		"css": 31352
 	},
 	"code": {
 		"simba": "import { theme } from 'simba/theme'\nimport { Button } from 'simba/button'\n\ntheme.apply!\nconst send = do new Promise(do(done) setTimeout(done, 1000))\nimba.mount <Button action=send timeout=5000\n\tsuccessLabel='Sent' errorLabel='Failed'> \"Send\"\n",

@@ -4,6 +4,7 @@ import { ButtonStore, createButtonStore, internalPath } from "../src/components/
 import { createIconStore, setIconBaseUrl } from "../src/components/icon/icon.imba";
 import { createProgressCircleStore } from "../src/components/progress-circle/progress-circle.imba";
 import { connectStore, storeWarnings, unwatchStore, watchStore } from "../src/lib/store-tag";
+import { setStrings, strings } from "../src/lib/strings";
 
 // these tests pass invalid values on purpose; the warning itself is tested below
 storeWarnings.enabled = false;
@@ -478,5 +479,20 @@ describe("Button accessible name", () => {
 		expect(name({ icon: "Edit", hideLabel: true, pending: true })).toBe("Edit pending");
 		expect(name({ label: "Guardar", pending: true, pendingLabel: "pendiente" })).toBe("Guardar pendiente");
 		expect(name({ pending: true })).toBeNull(); // text in the tag's content: the content names it
+	});
+});
+
+describe("setStrings", () => {
+	const english = { ...strings };
+	afterEach(() => setStrings(english));
+
+	test("gives stores created afterwards the app's words, and leaves earlier ones alone", () => {
+		const before = createButtonStore({ label: "Save" });
+		setStrings({ loading: "Wird geladen …", pending: "läuft" });
+		expect(createButtonStore({ label: "Save", pending: true }).accessibleLabel).toBe("Save läuft");
+		expect(createProgressCircleStore().label).toBe("Wird geladen …");
+		expect(before.pendingLabel).toBe("pending");
+		// a word given to the store still wins
+		expect(createProgressCircleStore({ label: "Uploading" }).label).toBe("Uploading");
 	});
 });

@@ -1,9 +1,11 @@
 import { describe, expect, test } from "bun:test";
 import { readdirSync, readFileSync } from "node:fs";
 import { join, relative } from "node:path";
-import { docs } from "../src/docs/registry";
+import { loadAllDocs } from "../src/docs/registry";
 import { i18n, LOCALES, t } from "../src/i18n/index";
 import en from "../src/i18n/locales/en";
+
+const docs = await loadAllDocs();
 
 type Tree = { [key: string]: string | Tree };
 const src = join(import.meta.dir, "../src");

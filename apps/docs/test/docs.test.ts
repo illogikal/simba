@@ -4,8 +4,10 @@ import { buttonDocs } from "../src/components/button/button.docs";
 import { generateCode } from "../src/docs/codegen";
 import { parseCode, parseStyle } from "../src/docs/parse";
 import { createPlayground } from "../src/docs/playground";
-import { docForPath, docs } from "../src/docs/registry";
+import { docIdForPath, loadAllDocs, loadDoc } from "../src/docs/registry";
 import { coerce, defaults } from "../src/docs/spec";
+
+const docs = await loadAllDocs();
 
 const spec = buttonDocs;
 
@@ -173,10 +175,12 @@ describe("playground store", () => {
 });
 
 describe("registry", () => {
-	test("finds docs by path", () => {
-		expect(docForPath("/components/button")?.tag).toBe("Button");
-		expect(docForPath("/components/nope")).toBeUndefined();
-		expect(docForPath("/")).toBeUndefined();
+	test("finds a component by path, and loads its spec", async () => {
+		expect(docIdForPath("/components/button")).toBe("button");
+		expect((await loadDoc("button"))?.tag).toBe("Button");
+		expect(docIdForPath("/components/nope")).toBeUndefined();
+		expect(await loadDoc("nope")).toBeUndefined();
+		expect(docIdForPath("/")).toBeUndefined();
 	});
 
 	test("button mods come from @spectrum-css/button metadata", () => {

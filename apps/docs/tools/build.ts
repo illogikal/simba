@@ -5,7 +5,7 @@
  *   app-<hash>.js, app-<hash>.css   src/main.imba. The CSS holds what Imba files import (each
  *                                   component's @spectrum-css package, the tokens), followed
  *                                   by the components' Imba `css` blocks.
- *   chunks/<name>-<hash>.js          lazily loaded code (the Color studio's node-vibrant)
+ *   chunks/<name>-<hash>.js          code loaded when it is needed: each guide page, each component page
  *   monaco-<hash>/                   the editor (src/editor/monaco.ts) and its worker, loaded on demand
  *   manifest.json                    the current names; server.ts puts them into the page
  *

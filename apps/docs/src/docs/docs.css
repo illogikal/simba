@@ -1,3 +1,8 @@
+/* the page's own margin; the theme leaves <body> alone */
+body {
+	margin: 0;
+}
+
 /*
  * Docs site layout and form controls, built on Spectrum tokens so they follow the
  * theme (light/dark, medium/large, Express). Components themselves don't use this file.
