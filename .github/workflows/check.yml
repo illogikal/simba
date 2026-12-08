@@ -21,7 +21,7 @@ jobs:
       # installed every time: they aren't in the cache)
       - id: playwright
         run: echo "version=$(bun -p 'require("./package.json").devDependencies.playwright')" >> "$GITHUB_OUTPUT"
-      - uses: actions/cache@v4
+      - uses: actions/cache@v6
         id: browsers
         with:
           path: ~/.cache/ms-playwright
@@ -46,7 +46,7 @@ jobs:
       # Chromium for the new component's browser tests (same as the check job)
       - id: playwright
         run: echo "version=$(bun -p 'require("./package.json").devDependencies.playwright')" >> "$GITHUB_OUTPUT"
-      - uses: actions/cache@v4
+      - uses: actions/cache@v6
         id: browsers
         with:
           path: ~/.cache/ms-playwright
