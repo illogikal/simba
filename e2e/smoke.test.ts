@@ -10,8 +10,10 @@ import { afterAll, beforeAll, describe, expect, test } from "bun:test";
 import { existsSync, readFileSync } from "node:fs";
 import { resolve } from "node:path";
 import { type Browser, chromium, type Page } from "playwright";
-import { docs } from "../apps/docs/src/docs/registry";
+import { loadAllDocs } from "../apps/docs/src/docs/registry";
 import type { DocSpec } from "../apps/docs/src/docs/spec";
+
+const docs = await loadAllDocs();
 
 const PORT = 4499;
 const base = `http://localhost:${PORT}`;
@@ -326,7 +328,11 @@ describe("accessibility (axe-core)", () => {
 				for (const tab of await page.getByRole("tab").all()) {
 					if ((await tab.getAttribute("aria-selected")) === "true") continue;
 					await tab.click();
-					await page.waitForTimeout(400);
+					// the tab's panel is there once the tab is selected; its code (the editor) once the network is quiet
+					await page.waitForFunction((el) => el?.getAttribute("aria-selected") === "true", await tab.elementHandle());
+					const panel = await tab.getAttribute("aria-controls");
+					if (panel) await page.locator(`#${panel}`).waitFor();
+					await page.waitForLoadState("networkidle");
 					for (const v of await axeViolations(page)) found.push(`[${await tab.innerText()}] ${v}`);
 				}
 				expect(found).toEqual([]);
@@ -399,6 +405,51 @@ describe("component layout", () => {
 			}
 			await page.close();
 			expect(layout).toMatchSnapshot();
+		});
+	}
+});
+
+/**
+ * Every component's presets in light, dark and Express: the colors the browser computes for
+ * the component and each of its Spectrum parts. A new component is covered as soon as it
+ * has presets; the Button's variants that no preset shows are in "Button colors" below.
+ * Update with `bun run e2e --update-snapshots` after checking the change is intended.
+ */
+describe("component colors", () => {
+	for (const spec of docs as DocSpec[]) {
+		test(`${spec.id} presets match the snapshot in light, dark and Express`, async () => {
+			const page = await browser.newPage();
+			const colors: Record<string, unknown> = {};
+			for (const preset of spec.presets ?? []) {
+				await page.goto(`${base}/components/${spec.id}?${presetQuery(preset.values)}`);
+				await page.waitForLoadState("networkidle");
+				await page.addStyleTag({
+					content: "*, *::before, *::after { animation: none !important; transition: none !important; }",
+				});
+				colors[preset.name] = await page.evaluate((tag) => {
+					const html = document.documentElement;
+					const root = document.querySelector(`.isn-Stage-canvas .spectrum-${tag}`)!;
+					const parts = [root, ...root.querySelectorAll("[class*='spectrum-']")];
+					const out: Record<string, string[]> = {};
+					const themes: [string, string[]][] = [
+						["light", ["spectrum--light"]],
+						["dark", ["spectrum--dark"]],
+						["express", ["spectrum--light", "spectrum--express"]],
+					];
+					for (const [theme, classes] of themes) {
+						html.classList.remove("spectrum--light", "spectrum--dark", "spectrum--express");
+						html.classList.add(...classes);
+						out[theme] = parts.map((el) => {
+							const s = getComputedStyle(el);
+							const part = [...el.classList].find((c) => c.startsWith("spectrum-") && !c.includes("--"));
+							return `${part}: ${s.backgroundColor} | ${s.borderTopColor} | ${s.color} | ${s.fill}`;
+						});
+					}
+					return out;
+				}, spec.tag);
+			}
+			await page.close();
+			expect(colors).toMatchSnapshot();
 		});
 	}
 });

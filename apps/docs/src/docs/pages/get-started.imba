@@ -7,10 +7,10 @@ import { t } from '../../i18n/index'
 const PACKAGE = 'simba@npm:@illogikal/simba'
 const NPMRC = '@illogikal:registry=https://npm.pkg.github.com\n//npm.pkg.github.com/:_authToken=$\{GITHUB_TOKEN\}'
 const MANAGERS = [
-	{ id: 'bun', label: 'bun', install: "bun add {PACKAGE}", config_file: 'bunfig.toml', config: '[install.scopes]\n"@illogikal" = \{ url = "https://npm.pkg.github.com/", token = "$GITHUB_TOKEN" \}' }
-	{ id: 'npm', label: 'npm', install: "npm install {PACKAGE}", config_file: '.npmrc', config: NPMRC }
-	{ id: 'pnpm', label: 'pnpm', install: "pnpm add {PACKAGE}", config_file: '.npmrc', config: NPMRC }
-	{ id: 'yarn', label: 'yarn', install: "yarn add {PACKAGE}", config_file: '.yarnrc.yml', config: 'npmScopes:\n  illogikal:\n    npmRegistryServer: "https://npm.pkg.github.com"\n    npmAuthToken: "$\{GITHUB_TOKEN\}"' }
+	{ id: 'bun', label: 'bun', install: "bun add {PACKAGE}", configFile: 'bunfig.toml', config: '[install.scopes]\n"@illogikal" = \{ url = "https://npm.pkg.github.com/", token = "$GITHUB_TOKEN" \}' }
+	{ id: 'npm', label: 'npm', install: "npm install {PACKAGE}", configFile: '.npmrc', config: NPMRC }
+	{ id: 'pnpm', label: 'pnpm', install: "pnpm add {PACKAGE}", configFile: '.npmrc', config: NPMRC }
+	{ id: 'yarn', label: 'yarn', install: "yarn add {PACKAGE}", configFile: '.yarnrc.yml', config: 'npmScopes:\n  illogikal:\n    npmRegistryServer: "https://npm.pkg.github.com"\n    npmAuthToken: "$\{GITHUB_TOKEN\}"' }
 ]
 
 # titles: t("getStarted.sections.<id>")
@@ -52,7 +52,7 @@ export tag GetStartedPage
 						.is-selected=(manager == m.id)
 						@click=(manager = m.id)
 					> m.label
-			<CodeBlock title=current.config_file code=current.config>
+			<CodeBlock title=current.configFile code=current.config>
 			<p> <Rich text=t("getStarted.install.alias")>
 			<CodeBlock title=t('getStarted.terminal') language='shell' code=current.install>
 
@@ -93,6 +93,13 @@ imba.mount <app>
 			>
 			<p> <Rich text=t("getStarted.theme.manual")>
 			<CodeBlock title='public/index.html' code='<html lang="en" dir="ltr" class="spectrum spectrum--light spectrum--medium">'>
+			<p> <Rich text=t("getStarted.theme.strings")>
+			<CodeBlock title='src/main.imba' code="""
+import \{ setStrings \} from 'simba'
+
+setStrings(loading: 'Wird geladen …', pending: 'läuft')
+"""
+			>
 
 		<section id='icons'>
 			<h2.isn-H2> t("getStarted.sections.icons")

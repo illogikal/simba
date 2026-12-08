@@ -1,4 +1,4 @@
-# Publishes the component library to GitHub Packages as @illogikal/imba-spectrum-next when a
+# Publishes the component library to GitHub Packages as @illogikal/simba when a
 # version tag is pushed: bump "version" in packages/components/package.json, merge, then
 #   git tag v0.1.0 && git push origin v0.1.0
 name: publish

@@ -10,9 +10,8 @@ explains the architecture, this file says how to work in it.
    e.g. `bun run new text-field --spectrum textfield`). It installs `@spectrum-css/<package>`,
    generates `<name>.styles.imba`, writes the tag, store, docs spec and preview, and
    regenerates the registry and the types.
-   - **Known gap (TODO.md):** it only adds the component's words to `locales/en.ts`. Add the
-     same keys to `de.ts`, `es.ts`, `ja.ts` and `zh.ts` straight away, or the typecheck
-     fails (`bun run test:scaffold` fails for this reason).
+   It also adds the component's words, in English, to every locale file: translate them in
+   `de.ts`, `es.ts`, `ja.ts` and `zh.ts`.
 2. Look at Spectrum's markup for the component (its `@spectrum-css/<package>` README or the
    Storybook link in the docs spec) and render that markup from `store` in the tag.
 3. Put every piece of data in the store (`<name>.store.imba`), with its default. Derived
@@ -194,6 +193,15 @@ hand to `index.imba`, `all.imba` and the component's own `.imba`.
   still run when connectStore wraps them.
 - Imba's CSS isn't tree-shaken: importing a component module adds its CSS. The library entry
   (`simba`) exports no tags for that reason; tags come from `simba/<name>`.
+- A method that returns markup and is called inside another tag's render (`def body … <>…`) fails at runtime with "registerFunctionalSlot is not a function" in this Imba version. Use a sub-tag instead (see `PropControl` in `props-form.imba`).
+- `<select value=…>` is set before its options exist; also mark the option with `selected=`.
+- `list=` on `<input>` is a read-only DOM property; set it as an attribute after render.
+- In mobx-state-tree callbacks, name the parameter `store`, not `self` (`views(do(store) …)`): `self` is reserved in Imba.
+- Inside `css`, Imba rewrites some names: `transition` and `inset` are shorthands of its own, and colour keywords such as `transparent` can be turned into theme colours. `tools/spectrum-to-imba.ts` already handles this; watch for it in hand-written local styles.
+- Imba's compiler crashes on the `:lang(ja)` selector; write `@lang(ja)`. The style converter does this for Spectrum's CSS (first needed by `@spectrum-css/checkbox`).
+- Imba raises specificity: global css gets `:not(._0)`, scoped css gets `:not(#_)`. Spectrum fixes in a Local styles section may need a matching selector to win.
+- The router catches clicks on any `<a href>` without `://` and without a `target`, including `mailto:` and `tel:`. Give such links the `external` class (the Button does). In-app links should use `route-to`; the Button picks it automatically for internal hrefs (`internalPath` in `button.store.imba`).
+- `a?.b` is not optional chaining in Imba; use `a..b` / `a and a.b`. `bun run lint` fails if a global such as `fetch` compiles to `this.fetch`.
 
 ## Bun / build gotchas
 

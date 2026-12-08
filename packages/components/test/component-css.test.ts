@@ -10,6 +10,7 @@ import { join, resolve } from "node:path";
 import { compile } from "imba/compiler";
 import { collectedCss, imbaPlugin } from "../../../tools/imba-plugin";
 import {
+	COMPONENT_TOKEN_PREFIXES,
 	convertDecl,
 	convertSelector,
 	cssToImba,
@@ -173,6 +174,25 @@ describe("components bring their Spectrum styles and their own Imba css", () => 
 			expect(readFileSync(join(root, file), "utf8")).not.toMatch(/import ['"]@spectrum-css\//);
 		}
 	});
+});
+
+test("every token the library uses is defined: trimming component tokens left none out", () => {
+	const tokens = readFileSync(join(root, "src/theme/tokens.styles.imba"), "utf8");
+	const defined = new Set<string>();
+	const used = new Set<string>();
+	for (const file of readdirSync(join(root, "src"), { recursive: true, encoding: "utf8" })) {
+		if (!/\.(imba|ts)$/.test(file)) continue;
+		const text = readFileSync(join(root, "src", file), "utf8");
+		for (const [, name] of text.matchAll(/^\s*--spectrum-([a-z0-9-]+):/gm)) defined.add(name!);
+		if (file.endsWith("tokens.styles.imba")) continue;
+		for (const [, name] of text.matchAll(/var\(--spectrum-([a-z0-9-]+)/g)) used.add(name!);
+	}
+	// tokens.styles.imba's own references too: a kept token may point to another one
+	for (const [, name] of tokens.matchAll(/var\(--spectrum-([a-z0-9-]+)/g)) used.add(name!);
+	const missing = [...used].filter(
+		(name) => !defined.has(name) && COMPONENT_TOKEN_PREFIXES.some((p) => name.startsWith(p)),
+	);
+	expect(missing).toEqual([]);
 });
 
 test("the theme brings the Spectrum tokens", () => {

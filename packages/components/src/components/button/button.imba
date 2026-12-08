@@ -2,6 +2,7 @@
 # and the tag's own rules in the file's "Local styles" section.
 import './button.styles'
 import { ButtonStore, isQuietError } from './button.store'
+import { findByClass } from '../../lib/server-dom'
 import { connectStore, storeWarnings } from '../../lib/store-tag'
 import { Icon } from '../icon/icon'
 import { ProgressCircle } from '../progress-circle/progress-circle'
@@ -17,7 +18,7 @@ tag ButtonContent
 	<self.isn-Button-content>
 		if store.pending
 			# in place of the icon, before the label (button.styles.imba keeps the label visible)
-			<ProgressCircle size='S' indeterminate label=store.pendingLabel>
+			<ProgressCircle size='S' indeterminate=yes label=store.pendingLabel>
 		if store.showIconBefore
 			<Icon name=store.shownIcon size=store.size>
 		unless store.hideLabel
@@ -61,6 +62,7 @@ tag ButtonContent
 # type='submit' with action=: one click both submits the form and runs the action, so the
 # work runs twice. Use one: type='submit' with the form's @submit calling store.run, or
 # action= on a type='button' (the default). In development the Button warns about it.
+
 # attributes the Button passes to the real button: property name → attribute
 const PASS = {
 	name: 'name'
@@ -132,9 +134,9 @@ export tag Button
 		#passValues[key] = (value == 'null' or value == 'undefined') ? null : value
 		passThrough!
 
-	# the real <button> or <a>
+	# the real <button> or <a> (on a server, Imba's DOM has no querySelector: walk the tree)
 	get control
-		self.querySelector('.spectrum-Button')
+		self.querySelector ? self.querySelector('.spectrum-Button') : findByClass(self, 'spectrum-Button')
 
 	def focus options
 		control..focus(options)
@@ -171,7 +173,7 @@ export tag Button
 		for own key, attr of PASS
 			const value = passed(key)
 			if value == null
-				el.removeAttribute(attr) if el.hasAttribute(attr)
+				el.removeAttribute(attr) if el.getAttribute(attr) != null
 			elif el.getAttribute(attr) != String(value)
 				el.setAttribute(attr, String(value))
 

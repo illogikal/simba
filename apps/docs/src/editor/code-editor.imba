@@ -78,8 +78,10 @@ export tag CodeEditor
 		editor.onDidChangeModelContent do
 			return if #applying
 			globalThis.clearTimeout(#timer)
-			#timer = globalThis.setTimeout((do emit('change', editor.getValue!)), debounce)
-		editor.onDidBlurEditorText do syncValue!
+			#timer = globalThis.setTimeout((do flush!), debounce)
+		# leaving the editor sends a pending edit at once; the new `value` comes back on render
+		editor.onDidBlurEditorText do
+			#timer ? flush! : syncValue!
 		#unsubscribe = theme.subscribe do monaco.editor.setTheme(monacoTheme)
 		syncIssues!
 		imba.commit!
@@ -91,8 +93,16 @@ export tag CodeEditor
 		editor..dispose!
 		editor = null
 
+	# sends the debounced edit now
+	def flush
+		globalThis.clearTimeout(#timer)
+		#timer = null
+		emit('change', editor.getValue!) if editor
+
 	def syncValue
 		return unless editor
+		# an edit is still on its way to `value`: keep the editor's text
+		return if #timer
 		return if editor.hasTextFocus!
 		return if editor.getValue! == value
 		#applying = yes

@@ -42,6 +42,14 @@ export function pack(): string {
 	try {
 		for (const entry of ["src", "bun-plugin.ts"]) cpSync(join(lib, entry), join(stage, entry), { recursive: true });
 		const { private: _, devDependencies: __, ...rest } = pkg;
+		// `catalog:` versions live in the root package.json; the package is packed outside the
+		// workspace, so write the versions themselves
+		const catalog = JSON.parse(readFileSync(join(lib, "../../package.json"), "utf8")).workspaces.catalog;
+		for (const [name, version] of Object.entries(rest.dependencies ?? {})) {
+			if (version !== "catalog:") continue;
+			if (!catalog?.[name]) throw new Error(`${name} is "catalog:" but has no version in the root catalog`);
+			rest.dependencies[name] = catalog[name];
+		}
 		writeFileSync(
 			join(stage, "package.json"),
 			`${JSON.stringify(

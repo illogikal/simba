@@ -1,5 +1,6 @@
 import { types } from 'mobx-state-tree'
 import { storeActions, storeFactory } from '../../lib/store-tag'
+import { strings } from '../../lib/strings'
 import { preloadIcons } from '../icon/icon-loader'
 
 export const BUTTON_VARIANTS = ['accent', 'primary', 'secondary', 'success', 'danger', 'warning', 'info', 'light', 'dark']
@@ -105,7 +106,7 @@ export const ButtonStore = types.model('ButtonStore', {
 	disabled: types.optional(types.boolean, no)
 	pending: types.optional(types.boolean, no)
 	# spoken after the label while pending ("Save pending"); set it to translate the word
-	pendingLabel: types.optional(types.string, 'pending')
+	pendingLabel: types.optional(types.string, do strings.pending)
 	# After an `action` finishes (see `run`) the button shows success for `successDuration`
 	# milliseconds (0: until the next click): the success variant, a checkmark and
 	# `successLabel` ("Saved"; empty keeps the label).

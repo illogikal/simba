@@ -10,7 +10,7 @@
  *
  * Then: render the tag from `store`, add the fields and their docs, and run `bun run check`.
  */
-import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
+import { existsSync, mkdirSync, readdirSync, readFileSync, writeFileSync } from "node:fs";
 import { join, resolve } from "node:path";
 
 const root = resolve(import.meta.dir, "..");
@@ -137,7 +137,6 @@ writeFileSync(
 	`${hasMetadata ? `import metadata from "${pkg}/metadata.json";\n` : ""}import { ${CONST}_SIZES } from "simba/${name}";
 import { defineDocs, enumOptions } from "../../docs/spec";
 
-// Words (name, descriptions, preset names) are in apps/docs/src/i18n/locales/en.ts under components["${name}"].
 export const ${camel}Docs = defineDocs({
 	id: "${name}",
 	tag: "${Tag}",
@@ -165,16 +164,10 @@ export const ${camel}Docs = defineDocs({
 });
 `,
 );
-// its words, in the English locale (other languages fall back to English until translated)
-const localePath = join(docs, "src/i18n/locales/en.ts");
-const locale = readFileSync(localePath, "utf8");
-const anchor = "\tcomponents: {\n";
-if (!locale.includes(anchor)) throw new Error(`${localePath}: no \`components: {\` block to add ${name} to`);
-writeFileSync(
-	localePath,
-	locale.replace(
-		anchor,
-		`${anchor}\t\t"${name}": {
+// its words, in English in every locale (the typecheck and the i18n test need the same keys
+// everywhere); translate them in the other languages' files
+const localeDir = join(docs, "src/i18n/locales");
+const words = `\t\t"${name}": {
 			name: "${Title}",
 			description: "What the ${title} is for, in one or two sentences.",
 			props: {
@@ -183,9 +176,14 @@ writeFileSync(
 			},
 			presets: { default: "Default" },
 		},
-`,
-	),
-);
+`;
+const anchor = "\tcomponents: {\n";
+for (const file of readdirSync(localeDir).filter((f) => f.endsWith(".ts"))) {
+	edit(join(localeDir, file), (locale) => {
+		if (!locale.includes(anchor)) throw new Error(`${file}: no \`components: {\` block to add ${name} to`);
+		return locale.replace(anchor, `${anchor}${words}`);
+	});
+}
 writeFileSync(
 	join(docsDir, `${name}.preview.imba`),
 	`import { ${Tag}, ${Tag}Store } from 'simba/${name}'
@@ -214,6 +212,6 @@ console.log(`
 ${Tag} added:
   packages/components/src/components/${name}/   ${name}.imba, ${name}.store.imba, ${name}.styles.imba
   apps/docs/src/components/${name}/             ${name}.docs.ts, ${name}.preview.imba
-  apps/docs/src/i18n/locales/en.ts              its name, descriptions and preset names
+  apps/docs/src/i18n/locales/*.ts               its name, descriptions and preset names (English in every language: translate them)
 Next: render the tag from \`store\` (Spectrum's markup: ${pkg}'s docs), add its fields to the store
-and their docs to ${name}.docs.ts (words in en.ts), then \`bun run types && bun run check\`. Page: /components/${name}`);
+and their docs to ${name}.docs.ts (words in every locale), then \`bun run types && bun run check\`. Page: /components/${name}`);

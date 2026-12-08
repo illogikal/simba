@@ -392,6 +392,8 @@ const zh: Messages = {
 			apply:
 				"导入该包即可获得 Spectrum token。`theme.apply!` 会在 <html> 上设置颜色、缩放和方向的类名,并使其与(保存在 localStorage 中的)主题 store 保持同步。",
 			manual: "如果不使用 `theme.apply!`,您可以自行在 <html> 上设置这些类名:",
+			strings:
+				"组件自带几个词：ProgressCircle 的标签，以及等待中的 Button 加在名称后的词（“保存 处理中”）。它们是英文的；在创建 store 之前，按应用的语言设置一次：",
 		},
 		icons: {
 			serve:
@@ -615,6 +617,7 @@ const zh: Messages = {
 				"对于不在表单中的按钮,`action=` 一行就能做到同样的事:`<Button action=(do(signal) await save(signal)) successLabel='Saved'> \"Save\"`。 不要在 `type='submit'` 的按钮上使用 `action=`:点击还会提交表单,工作会执行两次。在表单中,像上面那样使用 `type: 'submit'` 并在 `@submit` 中调用 `run`;两者同时设置时,开发时按钮会发出警告。",
 		},
 	},
+	library: { loading: "加载中…", pending: "处理中" },
 	why: {
 		kb: "%{size} kB",
 		toc: "本页内容",

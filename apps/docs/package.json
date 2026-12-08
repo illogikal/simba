@@ -12,8 +12,8 @@
 	"dependencies": {
 		"@adobe/spectrum-css-workflow-icons": "^5.0.0",
 		"i18n-js": "4.5.4",
-		"imba": "2.0.0-alpha.254",
-		"mobx-state-tree": "^7.4.0",
+		"imba": "catalog:",
+		"mobx-state-tree": "catalog:",
 		"monaco-editor": "^0.53.0",
 		"node-vibrant": "^4",
 		"simba": "workspace:*",

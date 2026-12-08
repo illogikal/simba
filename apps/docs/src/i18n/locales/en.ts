@@ -397,6 +397,8 @@ export default {
 			apply:
 				"Importing the package brings the Spectrum tokens. `theme.apply!` puts the color, scale and direction classes on <html> and keeps them in sync with the theme store (saved in localStorage).",
 			manual: "Without `theme.apply!`, put the classes on <html> yourself:",
+			strings:
+				"Components have a few words of their own: a ProgressCircle's label and the word a pending Button adds to its name (“Save pending”). They're English; set them once for your app's language, before you create stores:",
 		},
 		icons: {
 			serve:
@@ -626,6 +628,7 @@ export default {
 				"For a button that isn't in a form, `action=` does the same in one line: `<Button action=(do(signal) await save(signal)) successLabel='Saved'> \"Save\"`. Don't put `action=` on a `type='submit'` button: the click would also submit the form, so the work would run twice. In a form, use `type: 'submit'` and call `run` from `@submit`, as above; the Button warns in development when both are set.",
 		},
 	},
+	library: { loading: "Loading…", pending: "pending" },
 	why: {
 		kb: "%{size} kB",
 		toc: "On this page",

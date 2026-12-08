@@ -8,8 +8,8 @@
         "@biomejs/biome": "^2.3.0",
         "@types/bun": "1.4.5",
         "axe-core": "4.14.1",
-        "imba": "2.0.0-alpha.254",
-        "mobx-state-tree": "^7.4.0",
+        "imba": "catalog:",
+        "mobx-state-tree": "catalog:",
         "playwright": "1.63.0",
         "typescript": "^5.9.0",
       },
@@ -20,8 +20,8 @@
       "dependencies": {
         "@adobe/spectrum-css-workflow-icons": "^5.0.0",
         "i18n-js": "4.5.4",
-        "imba": "2.0.0-alpha.254",
-        "mobx-state-tree": "^7.4.0",
+        "imba": "catalog:",
+        "mobx-state-tree": "catalog:",
         "monaco-editor": "^0.53.0",
         "node-vibrant": "^4",
         "simba": "workspace:*",
@@ -39,9 +39,9 @@
       "version": "0.1.0",
       "dependencies": {
         "@adobe/spectrum-css-workflow-icons": "^5.0.0",
-        "imba": "2.0.0-alpha.254",
-        "mobx": "^6.16.1",
-        "mobx-state-tree": "^7.4.0",
+        "imba": "catalog:",
+        "mobx": "catalog:",
+        "mobx-state-tree": "catalog:",
       },
       "devDependencies": {
         "@spectrum-css/button": "^14.2.0",
@@ -50,6 +50,11 @@
         "@spectrum-css/tokens": "^16.0.2",
       },
     },
+  },
+  "catalog": {
+    "imba": "2.0.0-alpha.254",
+    "mobx": "^7.1.8",
+    "mobx-state-tree": "^9.0.4",
   },
   "packages": {
     "@adobe/spectrum-css-workflow-icons": ["@adobe/spectrum-css-workflow-icons@5.0.0", "", {}, "sha512-C6N97hnwG/ZqAPsMsrxakU8F/PH4w5EUdadQermIbmCHll1ZJYdG8BL1UGu5jMTunsZkZrDgLIf1XnAnxJQhgA=="],
@@ -240,9 +245,9 @@
 
     "make-plural": ["make-plural@7.5.0", "", {}, "sha512-0booA+aVYyVFoR67JBHdfVk0U08HmrBH2FrtmBqBa+NldlqXv/G2Z9VQuQq6Wgp2jDWdybEWGfBkk1cq5264WA=="],
 
-    "mobx": ["mobx@6.16.1", "", {}, "sha512-syNcDdX3KT+Jq3je6eGjBhuc24Z68td2VG0zNFqRswaE433D9SNH5VRy/xrGbJsUixfppLLccXhAW9JSf6n+SQ=="],
+    "mobx": ["mobx@7.1.8", "", {}, "sha512-jKBLu8+6ok7eNuN4mmUT29VsSUnAsK+vNPzXF8uJ1qmlaiUGTgHo2CFGfRoNUsDhq5ctKVZhV0R3S7elrEDZww=="],
 
-    "mobx-state-tree": ["mobx-state-tree@7.4.0", "", { "dependencies": { "ts-essentials": "^9.4.1" }, "peerDependencies": { "mobx": "^6.3.0" } }, "sha512-NfOgl47Eov6tgfmIWZCJiflBn+kuQScOd4uSZjygNgZuKT/heXggmA27KfxNxp6PZrxkROliA1yAApnsPww4JA=="],
+    "mobx-state-tree": ["mobx-state-tree@9.0.4", "", { "dependencies": { "ts-essentials": "^9.4.1" }, "peerDependencies": { "mobx": "^7.0.0" } }, "sha512-G7si419Kv6vxLJ2O3W3RzNsR3oInIXnvjMjfTNjqekEcLlV56D+v1dYxxK7pUxczlxBHdFBe4+9Mp8lOsQcvwg=="],
 
     "monaco-editor": ["monaco-editor@0.53.0", "", { "dependencies": { "@types/trusted-types": "^1.0.6" } }, "sha512-0WNThgC6CMWNXXBxTbaYYcunj08iB5rnx4/G56UOPeL9UVIUGGHA1GR0EWIh9Ebabj7NpCRawQ5b0hfN1jQmYQ=="],
 

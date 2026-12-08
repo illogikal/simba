@@ -1,6 +1,6 @@
 import { onSnapshot } from 'mobx-state-tree'
-import { docs } from '../registry'
-import { previews } from '../../components/previews.generated'
+import { docIds } from '../registry'
+import { loadComponent, loadedComponent } from '../component-loader'
 import { createPlayground } from '../playground'
 import { CodeBlock } from '../code-block'
 import { Button } from 'simba/button'
@@ -9,6 +9,7 @@ import { t } from '../../i18n/index'
 # One component: its preview, its presets as one-click chips, and its code.
 tag PreviewCard
 	prop spec
+	prop preview
 	playground = null
 	showCode = no
 	#off = null
@@ -26,7 +27,7 @@ tag PreviewCard
 
 	def render
 		initPlayground! unless playground
-		const Preview = previews[spec.id]
+		const Preview = preview
 		<self.isn-PreviewCard>
 			<header.isn-PreviewCard-head>
 				<h2.isn-H3> <a route-to="/components/{spec.id}"> spec.name
@@ -53,12 +54,18 @@ tag PreviewCard
 				if showCode
 					<CodeBlock title="{spec.name}.imba" code=playground.code>
 
-# Every documented component on one page.
+# Every documented component on one page (their code loads when the page opens).
 export tag PreviewPage
-	<self.isn-PreviewPage>
-		<h1.isn-H1> t("guides.preview")
-		<p.isn-DocPage-description>
-			t("preview.description")
-		<div.isn-PreviewGrid>
-			for spec in docs
-				<PreviewCard key=spec.id spec=spec>
+	#loading = null
+
+	def render
+		#loading ||= Promise.all(docIds.map(loadComponent)).then(do imba.commit!)
+		<self.isn-PreviewPage>
+			<h1.isn-H1> t("guides.preview")
+			<p.isn-DocPage-description>
+				t("preview.description")
+			<div.isn-PreviewGrid>
+				for id in docIds
+					const loaded = loadedComponent(id)
+					if loaded
+						<PreviewCard key=id spec=loaded.spec preview=loaded.preview>

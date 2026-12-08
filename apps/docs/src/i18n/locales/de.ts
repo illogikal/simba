@@ -403,6 +403,8 @@ const de: Messages = {
 			apply:
 				"Das Importieren des Pakets bringt die Spectrum-Tokens mit. `theme.apply!` setzt die Farb-, Skalierungs- und Richtungsklassen auf <html> und hält sie mit dem Theme-Store synchron (gespeichert in localStorage).",
 			manual: "Ohne `theme.apply!` setzen Sie die Klassen selbst auf <html>:",
+			strings:
+				"Komponenten haben ein paar eigene Wörter: die Beschriftung eines ProgressCircle und das Wort, das ein wartender Button seinem Namen anhängt („Speichern läuft“). Sie sind englisch; setze sie einmal für die Sprache deiner App, bevor du Stores erzeugst:",
 		},
 		icons: {
 			serve:
@@ -633,6 +635,7 @@ const de: Messages = {
 				"Für einen Button außerhalb eines Formulars macht `action=` dasselbe in einer Zeile: `<Button action=(do(signal) await save(signal)) successLabel='Saved'> \"Save\"`. Setze `action=` nicht auf einen Button mit `type='submit'`: Der Klick würde zusätzlich das Formular absenden, die Arbeit liefe also doppelt. Im Formular nimm `type: 'submit'` und ruf `run` in `@submit` auf, wie oben; der Button warnt in der Entwicklung, wenn beides gesetzt ist.",
 		},
 	},
+	library: { loading: "Wird geladen …", pending: "läuft" },
 	why: {
 		kb: "%{size} kB",
 		toc: "Auf dieser Seite",

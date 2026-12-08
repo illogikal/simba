@@ -8,13 +8,15 @@ conventions, which test catches what, and the pitfalls hit so far.
 
 ## Commands
 
-- `bun run new <name> [--spectrum <package>]`: scaffold a component (then add its words to
-  all 5 locales; the scaffold only writes English).
+- `bun run new <name> [--spectrum <package>]`: scaffold a component (its words go into all 5
+  locales in English: translate them).
 - `bun run types` / `bun run styles` / `bun run registry`: regenerate the types, the Spectrum
   styles and the component lists (each has `--check`, run by `lint`).
 - `bun run check`: lint + typecheck + unit tests.
 - `bun run build && bun run e2e`: browser tests against the built site. Always rebuild first.
 - `bun run test:package`: packs the library and builds a fresh app with it.
+- `bun run test:scaffold`: scaffolds a component in a copy of the repo and runs check, build
+  and its browser tests.
 - `bunx biome format --write apps packages e2e`: fixes formatting failures.
 
 ## Rules

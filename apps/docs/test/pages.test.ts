@@ -16,7 +16,9 @@ import { createColorStudio, PALETTE_STORAGE_KEY } from "../src/docs/pages/color-
 // @ts-expect-error Imba module
 import { PAGE_SIZE, VariablesStore } from "../src/docs/pages/variables.store.imba";
 import { createPlayground } from "../src/docs/playground";
-import { docs } from "../src/docs/registry";
+import { loadAllDocs } from "../src/docs/registry";
+
+const docs = await loadAllDocs();
 
 describe("css variables", () => {
 	const style = (decls: Record<string, string>) => {

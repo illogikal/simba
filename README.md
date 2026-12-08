@@ -247,29 +247,23 @@ const off = theme.subscribe do(state) imba.commit!
 
 ## Adding the next component
 
-Read [COMPONENT_NOTES.md](COMPONENT_NOTES.md) first: the recipe, the conventions, the checklists and the pitfalls we've hit so far.
-
 ```bash
 bun run new checkbox                          # package defaults to @spectrum-css/<name without dashes>
 bun run new action-button --spectrum actionbutton
 ```
 
-`tools/new-component.ts` installs the Spectrum package, adds it to `SOURCES`, generates `<name>.styles.imba` with a local section, writes the tag, the store, the docs spec and the preview, exports the tag from index.imba, and regenerates the docs registry and the types. The new component already has a docs page at `/components/<name>` and is covered by the style tests. `bun run test:scaffold` (also in CI) checks that this keeps working. Then:
-
-1. Render Spectrum's markup in `<name>.imba` from `store`, and add the component's fields and views to `<name>.store.imba`.
-2. Describe the fields in `apps/docs/src/components/<name>/<name>.docs.ts` and add presets, and their words under `components["<name>"]` in `apps/docs/src/i18n/locales/en.ts`. `apps/docs/test/specs-match-stores.test.ts` fails until every store field is documented with the same kind, enum options and default; `test/i18n.test.ts` fails until each has its description (and each new enum value its label in `docs.values`).
-3. Add store tests to `packages/components/test/stores.test.ts`, then `bun run types && bun run check`.
+`bun run new` writes everything a component needs (styles, tag, store, docs spec, preview, words in every locale) and gives it a docs page at `/components/<name>`; `bun run test:scaffold` (also in CI) checks that this keeps working. What to do next, the conventions and the Imba gotchas we've hit are in [COMPONENT_NOTES.md](COMPONENT_NOTES.md).
 
 ## Docs site languages
 
-The docs site's text goes through [i18n-js](https://github.com/fnando/i18n): no page text is written in the code (`test/i18n.test.ts` checks), only `t("area.key")`. English (`locales/en.ts`) is the only language so far and the fallback for anything untranslated. Code samples stay as written.
+The docs site's text goes through [i18n-js](https://github.com/fnando/i18n): no page text is written in the code (`test/i18n.test.ts` checks), only `t("area.key")`. It comes in English, German, Spanish, Japanese and Chinese (`locales/<code>.ts`); English is the fallback for anything untranslated. Code samples stay as written.
 
 To add a language:
 
 1. Copy `apps/docs/src/i18n/locales/en.ts` to `locales/<code>.ts`, type it `const de: Messages = {…}` and translate the values. Keep the keys, the `%{…}` placeholders, `one`/`other` plural forms, and the `code` and [link](/path) markup.
 2. Add it to `LOCALES` in `i18n/index.ts`: `de: { name: "Deutsch", messages: de }`.
 
-A language picker appears in the header once there are two. The choice is saved in localStorage; the first visit follows the browser's languages. The library itself has no dependency on this: its only built-in word, the Button's `pending`, is a store field (`pendingLabel`) apps set in their own language.
+A language picker appears in the header once there are two. The choice is saved in localStorage; the first visit follows the browser's languages. The library itself has no dependency on this: its few words of its own (a ProgressCircle's label, the Button's `pending`) are English defaults an app replaces with `setStrings` (see Get started); the docs site does that for its language.
 
 ## Installing and publishing the library
 
@@ -279,21 +273,10 @@ The library is published to GitHub Packages as `@illogikal/simba` and installed 
 
 Dependabot (`.github/dependabot.yml`) opens weekly PRs: the Spectrum packages together, the dev tools together, Imba and Playwright on their own. CI runs on each.
 
-- **A Spectrum package changed:** `styles --check` fails. Check out the PR branch, run `bun run styles` (and `bun run e2e`: the Button layout snapshot shows if anything moved), and commit the regenerated `.styles.imba` files.
+Versions shared by several workspaces (Imba, mobx, mobx-state-tree) are written once, in the root `package.json` under `workspaces.catalog`; the workspaces say `"catalog:"`. Bump them there (`bun install` updates the lockfile). If a Dependabot PR changes one of them in a single `package.json`, close it and bump the catalog instead. `bun run package:pack` writes the real versions into the published package.
+
+- **A Spectrum package changed:** `styles --check` fails. Check out the PR branch, run `bun run styles` (and `bun run e2e`: the component layout and Button color snapshots show if anything moved), and commit the regenerated `.styles.imba` files.
 - **Imba changed:** it's a pinned alpha, so check the docs site in the browser too (`bun run dev`). The compiler's output can change between alphas.
 - **Playwright changed:** CI downloads the matching Chromium; locally run `bunx playwright install chromium`.
 
 A pre-commit hook (`.githooks/pre-commit`, turned on by `bun install`) runs Biome on the staged files and checks the generated component lists, so formatting slips fail before CI does. Skip it once with `git commit --no-verify`.
-
-## Imba notes
-
-- A method that returns markup and is called inside another tag's render (`def body … <>…`) fails at runtime with "registerFunctionalSlot is not a function" in this Imba version. Use a sub-tag instead (see `PropControl` in `props-form.imba`).
-- `<select value=…>` is set before its options exist; also mark the option with `selected=`.
-- `list=` on `<input>` is a read-only DOM property; set it as an attribute after render.
-- `aria-label=null` (any attribute without a DOM property) is written as the text "null". Use the DOM property instead: `ariaLabel=null` removes the attribute. Same for `href`/`target` on links: render a separate branch without them.
-- In mobx-state-tree callbacks, name the parameter `store`, not `self` (`views(do(store) …)`): `self` is reserved in Imba.
-- Inside `css`, Imba rewrites some names: `transition` and `inset` are shorthands of its own, and colour keywords such as `transparent` can be turned into theme colours. `tools/spectrum-to-imba.ts` already handles this; watch for it in hand-written local styles.
-- Imba's compiler crashes on the `:lang(ja)` selector; write `@lang(ja)`. The style converter does this for Spectrum's CSS (first needed by `@spectrum-css/checkbox`).
-- Imba raises specificity: global css gets `:not(._0)`, scoped css gets `:not(#_)`. Spectrum fixes in a Local styles section may need a matching selector to win.
-- The router catches clicks on any `<a href>` without `://` and without a `target`, including `mailto:` and `tel:`. Give such links the `external` class (the Button does). In-app links should use `route-to`; the Button picks it automatically for internal hrefs (`internalPath` in `button.store.imba`).
-- `a?.b` is not optional chaining in Imba; use `a..b` / `a and a.b`. `bun run lint` fails if a global such as `fetch` compiles to `this.fetch`.

@@ -1,26 +1,24 @@
-import { docs, docForPath } from './docs/registry'
+import { docIds, docIdForPath } from './docs/registry'
 import { DocPage } from './docs/doc-page'
+import { loadComponent, loadedComponent } from './docs/component-loader'
 import { ThemeSwitcher } from './docs/theme-switcher'
 import { CodeBlock } from './docs/code-block'
 import { t } from './i18n/index'
 import lion from './assets/lion.png'
-import { GetStartedPage } from './docs/pages/get-started'
-import { PreviewPage } from './docs/pages/preview'
-import { VariablesPage } from './docs/pages/variables'
-import { ColorStudioPage } from './docs/pages/color-studio'
-import { FormSubmitPage } from './docs/pages/form-submit'
-import { WhyPage } from './docs/pages/why'
 import { Button } from 'simba/button'
 
-# Pages that aren't a component, in sidebar order.
+# Pages that aren't a component, in sidebar order. Each page's code loads when it opens.
 const GUIDES = [
-	{ path: '/why', key: 'guides.why' }
-	{ path: '/get-started', key: 'guides.getStarted' }
-	{ path: '/preview', key: 'guides.preview' }
-	{ path: '/variables', key: 'guides.variables' }
-	{ path: '/colors', key: 'guides.colors' }
-	{ path: '/form-submit', key: 'guides.formSubmit' }
+	{ path: '/why', key: 'guides.why', load: do import('./docs/pages/why').then(do $1.WhyPage) }
+	{ path: '/get-started', key: 'guides.getStarted', load: do import('./docs/pages/get-started').then(do $1.GetStartedPage) }
+	{ path: '/preview', key: 'guides.preview', load: do import('./docs/pages/preview').then(do $1.PreviewPage) }
+	{ path: '/variables', key: 'guides.variables', load: do import('./docs/pages/variables').then(do $1.VariablesPage) }
+	{ path: '/colors', key: 'guides.colors', load: do import('./docs/pages/color-studio').then(do $1.ColorStudioPage) }
+	{ path: '/form-submit', key: 'guides.formSubmit', load: do import('./docs/pages/form-submit').then(do $1.FormSubmitPage) }
 ]
+
+# loaded guide page tags, by path
+const guidePages = {}
 
 tag HomePage
 	<self>
@@ -38,10 +36,10 @@ tag HomePage
 					<h2> t(g.key)
 		<h2.isn-H2> t("app.components")
 		<div.isn-Cards>
-			for doc in docs
-				<a.isn-Card route-to="/components/{doc.id}">
-					<h3> doc.name
-					<p> doc.description
+			for id in docIds
+				<a.isn-Card route-to="/components/{id}">
+					<h3> t("components.{id}.name")
+					<p> t("components.{id}.description")
 
 tag NotFound
 	<self>
@@ -62,10 +60,17 @@ tag NavLink
 # The browser tab's title for a path: the page's own name first.
 def pageTitle path
 	const guide = GUIDES.find(do $1.path == path)
-	const title = docForPath(path)..name or (guide ? t(guide.key) : null)
+	const id = docIdForPath(path)
+	const title = id ? t("components.{id}.name") : (guide ? t(guide.key) : null)
 	title ? t("app.pageTitle", name: title) : 'simba'
 
 export tag app-root
+	#loading = {}
+
+	# starts loading a page's code once; the page renders when it's there
+	def load key, start
+		#loading[key] ||= start!.then(do imba.commit!)
+
 	def mount
 		imba.router.on('change') do imba.commit!
 
@@ -84,25 +89,24 @@ export tag app-root
 			for g in GUIDES
 				<NavLink path=g.path title=t(g.key)>
 			<p.isn-Site-navHeading> t("app.components")
-			for doc in docs
-				<NavLink path="/components/{doc.id}" title=doc.name>
+			for id in docIds
+				<NavLink path="/components/{id}" title=t("components.{id}.name")>
 		<main.isn-Site-main>
 			const path = imba.router.pathname
-			const spec = docForPath(path)
-			if spec
-				<DocPage key=spec.id spec=spec>
-			elif path == '/get-started'
-				<GetStartedPage>
-			elif path == '/preview'
-				<PreviewPage>
-			elif path == '/variables'
-				<VariablesPage>
-			elif path == '/colors'
-				<ColorStudioPage>
-			elif path == '/form-submit'
-				<FormSubmitPage>
-			elif path == '/why'
-				<WhyPage>
+			const id = docIdForPath(path)
+			const guide = GUIDES.find(do $1.path == path)
+			if id
+				const loaded = loadedComponent(id)
+				if loaded
+					<DocPage key=id spec=loaded.spec preview=loaded.preview>
+				else
+					load(id, do loadComponent(id))
+			elif guide
+				const Page = guidePages[path]
+				if Page
+					<{Page} key=path>
+				else
+					load(path, do guide.load!.then(do(page) guidePages[path] = page))
 			elif path == '/' or path == ''
 				<HomePage>
 			else
