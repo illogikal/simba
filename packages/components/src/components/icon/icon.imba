@@ -5,7 +5,7 @@ import { IconStore } from './icon.store'
 import { connectStore } from '../../lib/store-tag'
 
 export * from './icon.store'
-export { loadIcon, loadIconNames, setIconBaseUrl, isIconName } from './icon-loader'
+export { loadIcon, loadIconNames, setIconBaseUrl, isIconName, preloadIcons } from './icon-loader'
 
 # A Spectrum workflow icon by name, drawn with currentColor. Its data lives in an
 # IconStore (icon.store.imba): <Icon name='Edit' size='M'> or <Icon store=myIcon>.

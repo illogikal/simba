@@ -2,6 +2,9 @@ import { types } from 'mobx-state-tree'
 import { storeActions, storeFactory } from '../../lib/store-tag'
 
 export const PROGRESS_CIRCLE_SIZES = ['S', 'M', 'L']
+# default: Spectrum's blue on grey; current: the surrounding text color (on images, colored
+# backgrounds, inside buttons), like an icon
+export const PROGRESS_CIRCLE_COLORS = ['default', 'current']
 const SIZE_CLASSES = { S: 'small', M: 'medium', L: 'large' }
 
 # Everything a ProgressCircle shows. Indeterminate unless `value` (0–100) is set.
@@ -9,7 +12,7 @@ export const ProgressCircleStore = types.model('ProgressCircleStore', {
 	size: types.optional(types.enumeration('ProgressCircleSize', PROGRESS_CIRCLE_SIZES), 'M')
 	value: types.maybeNull(types.number)
 	indeterminate: types.optional(types.boolean, no)
-	staticWhite: types.optional(types.boolean, no)
+	color: types.optional(types.enumeration('ProgressCircleColor', PROGRESS_CIRCLE_COLORS), 'default')
 	label: types.optional(types.string, 'Loading…')
 }).views(do(store)
 	{

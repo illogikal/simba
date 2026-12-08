@@ -30,7 +30,10 @@ tag PreviewCard
 		<self.isn-PreviewCard>
 			<header.isn-PreviewCard-head>
 				<h2.isn-H3> <a route-to="/components/{spec.id}"> spec.name
+				# a show/hide toggle: aria-expanded/-controls go to the real button
 				<Button size='S' variant='secondary' treatment=(showCode ? 'fill' : 'outline') icon='Code'
+					aria-expanded=(showCode ? 'true' : 'false')
+					aria-controls="preview-code-{spec.id}"
 					@click=(showCode = !showCode)
 				> showCode ? t('preview.hideCode') : t('preview.code')
 			<p.isn-Help> spec.description
@@ -46,8 +49,9 @@ tag PreviewCard
 							.is-selected=(playground.preset == p.id)
 							@click=playground.applyPreset(p.id)
 						> p.name
-			if showCode
-				<CodeBlock title="{spec.name}.imba" code=playground.code>
+			<div id="preview-code-{spec.id}">
+				if showCode
+					<CodeBlock title="{spec.name}.imba" code=playground.code>
 
 # Every documented component on one page.
 export tag PreviewPage

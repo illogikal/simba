@@ -1,7 +1,7 @@
 import { describe, expect, test } from "bun:test";
 import { isStateTreeNode } from "mobx-state-tree";
 import { isIconName, loadIcon, parseSvg, setIconBaseUrl } from "../src/components/icon/icon-loader";
-import { createTheme, STORAGE_KEY, ThemeModel } from "../src/theme/theme.imba";
+import { applyLanguage, createTheme, isCjkLanguage, STORAGE_KEY, ThemeModel } from "../src/theme/theme.imba";
 
 function fakeRoot() {
 	const classes = new Set(["app", "spectrum--dark", "spectrum--large"]);
@@ -122,6 +122,40 @@ describe("icons", () => {
 		);
 		expect(icon).toEqual({ viewBox: "0 0 20 20", body: '<path d="M1 1"/>' });
 		expect(parseSvg("not svg")).toBeNull();
+	});
+
+	test("parseSvg keeps only drawing elements and safe attributes, whatever the quoting", () => {
+		const icon = parseSvg(
+			`<svg viewBox='0 0 20 20'><g onclick='x()' onmouseover=x><path d='M1 1' fill='none' stroke="#000"/></g>` +
+				`<foreignObject><div onclick="x()">hi</div></foreignObject><a href="javascript:x()"><rect width="2" height="2"/></a>` +
+				`<use href="https://evil.test/i.svg#x"/><circle r="1" clip-path="url(https://evil.test/#c)"/><circle r="2" clip-path="url(#c)"/>` +
+				`<style>*{}</style><!-- <script>x()</script> --></svg>`,
+		);
+		expect(icon?.viewBox).toBe("0 0 20 20");
+		expect(icon?.body).toBe(
+			'<g><path d="M1 1" fill="none"/></g><rect width="2" height="2"/><circle r="1"/><circle r="2" clip-path="url(#c)"/>',
+		);
+	});
+});
+
+describe("language", () => {
+	test("isCjkLanguage goes by the primary subtag", () => {
+		for (const c of ["ja", "zh", "zh-Hant", "ko-KR", "ZH_cn"]) expect(isCjkLanguage(c)).toBe(true);
+		for (const c of ["en", "de", "es-419", "", "jav"]) expect(isCjkLanguage(c)).toBe(false);
+	});
+	test("applyLanguage sets lang and the CJK font class", () => {
+		const classes = new Set<string>();
+		const attrs: Record<string, string> = {};
+		const root = {
+			setAttribute: (k: string, v: string) => (attrs[k] = v),
+			classList: { toggle: (c: string, on: boolean) => (on ? classes.add(c) : classes.delete(c)) },
+		} as unknown as Element;
+		applyLanguage("ja", root);
+		expect(attrs.lang).toBe("ja");
+		expect(classes.has("lang-cjk")).toBe(true);
+		applyLanguage("de", root);
+		expect(attrs.lang).toBe("de");
+		expect(classes.has("lang-cjk")).toBe(false);
 	});
 });
 

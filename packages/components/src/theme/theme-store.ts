@@ -166,3 +166,22 @@ export function createTheme(
 
 /** The page's theme. */
 export const theme = createTheme();
+
+/** Languages written in Chinese, Japanese or Korean script (primary subtags). */
+export const CJK_LANGUAGES = ["zh", "ja", "ko"];
+
+/** Whether a language tag ("ja", "zh-Hant", "ko-KR") is written in CJK script. */
+export function isCjkLanguage(code: string): boolean {
+	return CJK_LANGUAGES.includes(String(code).toLowerCase().split(/[-_]/)[0] ?? "");
+}
+
+/**
+ * Tells the page which language it is in: sets `lang` on `root` (default <html>, so screen
+ * readers pronounce it right) and the `lang-cjk` class that switches Spectrum to its CJK
+ * typeface (theme.imba). Call it whenever the app's language changes.
+ */
+export function applyLanguage(code: string, root: Element | undefined = globalThis.document?.documentElement): void {
+	if (!root) return;
+	root.setAttribute("lang", code);
+	root.classList.toggle("lang-cjk", isCjkLanguage(code));
+}

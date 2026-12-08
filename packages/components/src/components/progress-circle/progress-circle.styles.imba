@@ -380,3 +380,18 @@ global css .spectrum.spectrum--express
 # keep its size inside flex containers (e.g. a pending Button)
 global css .isn-ProgressCircle
 	flex-shrink: 0
+
+# color='current': the fill in the text color, the track a faint version of it
+global css .isn-ProgressCircle.isn-ProgressCircle--current
+	--mod-progress-circle-fill-border-color: currentColor
+	--mod-progress-circle-track-border-color: color-mix(in srgb, currentColor 30%, transparent)
+
+# With "reduce motion" the indeterminate circle turns slowly instead of spinning: still
+# visibly busy, without the quick motion.
+global css @media(prefers-reduced-motion: reduce)
+	.isn-ProgressCircle.spectrum-ProgressCircle--indeterminate .spectrum-ProgressCircle-fills
+		animation-duration: 4s
+	.isn-ProgressCircle.spectrum-ProgressCircle--indeterminate .spectrum-ProgressCircle-fillSubMask1
+		animation-duration: 4s
+	.isn-ProgressCircle.spectrum-ProgressCircle--indeterminate .spectrum-ProgressCircle-fillSubMask2
+		animation-duration: 4s

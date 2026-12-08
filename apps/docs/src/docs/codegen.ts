@@ -4,7 +4,7 @@
  *
  *   import { Button, createButtonStore } from 'simba/button'
  *
- *   const button = createButtonStore({ variant: 'negative', size: 'L', label: 'Delete' })
+ *   const button = createButtonStore({ variant: 'danger', size: 'L', label: 'Delete' })
  *
  *   <Button store=button [--mod-button-border-radius:4px]>
  *

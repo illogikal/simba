@@ -12,4 +12,4 @@ export * from './components/icon/icon'
 export * from './components/progress-circle/progress-circle'
 # ---- end of components
 export * from './theme/theme'
-export { connectStore, storeActions, storeFactory, watchStore, unwatchStore } from './lib/store-tag'
+export { connectStore, storeActions, storeFactory, storeWarnings, watchStore, unwatchStore } from './lib/store-tag'

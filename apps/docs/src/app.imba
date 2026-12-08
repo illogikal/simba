@@ -8,13 +8,18 @@ import { GetStartedPage } from './docs/pages/get-started'
 import { PreviewPage } from './docs/pages/preview'
 import { VariablesPage } from './docs/pages/variables'
 import { ColorStudioPage } from './docs/pages/color-studio'
+import { FormSubmitPage } from './docs/pages/form-submit'
+import { WhyPage } from './docs/pages/why'
+import { Button } from 'simba/button'
 
 # Pages that aren't a component, in sidebar order.
 const GUIDES = [
+	{ path: '/why', key: 'guides.why' }
 	{ path: '/get-started', key: 'guides.getStarted' }
 	{ path: '/preview', key: 'guides.preview' }
 	{ path: '/variables', key: 'guides.variables' }
 	{ path: '/colors', key: 'guides.colors' }
+	{ path: '/form-submit', key: 'guides.formSubmit' }
 ]
 
 tag HomePage
@@ -22,6 +27,9 @@ tag HomePage
 		<h1.isn-H1> "simba"
 		<p.isn-DocPage-description>
 			t("app.home.description")
+		<div.isn-Why-ctas>
+			<Button variant='accent' size='L' href='/why'> t("app.home.why")
+			<Button variant='secondary' treatment='outline' size='L' href='/get-started'> t("guides.getStarted")
 		<CodeBlock title=t('app.home.useComponent') language='imba' code="import \{ theme \} from 'simba/theme'\nimport \{ Button \} from 'simba/button'\n\ntheme.apply!\n\n<Button variant='accent' @click=save> \"Save\"">
 		<div.isn-Cards>
 			for g in GUIDES
@@ -91,6 +99,10 @@ export tag app-root
 				<VariablesPage>
 			elif path == '/colors'
 				<ColorStudioPage>
+			elif path == '/form-submit'
+				<FormSubmitPage>
+			elif path == '/why'
+				<WhyPage>
 			elif path == '/' or path == ''
 				<HomePage>
 			else

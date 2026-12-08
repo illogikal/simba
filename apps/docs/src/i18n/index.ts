@@ -15,6 +15,7 @@
  * test/i18n.test.ts checks every locale has exactly English's keys and placeholders.
  */
 import { I18n, type TranslateOptions } from "i18n-js";
+import { applyLanguage } from "simba/theme";
 import de from "./locales/de";
 import en from "./locales/en";
 import es from "./locales/es";
@@ -29,8 +30,6 @@ export interface Locale {
 	/** the language's own name, shown in the picker: "English", "Deutsch" */
 	name: string;
 	messages: Messages;
-	/** true for a language written in Chinese/Japanese/Korean script, so the CJK font stack applies */
-	cjk?: boolean;
 }
 
 /** Every language the site has. English is complete and the fallback for any missing key. */
@@ -38,8 +37,8 @@ export const LOCALES: Record<string, Locale> = {
 	en: { name: "English", messages: en },
 	de: { name: "Deutsch", messages: de },
 	es: { name: "Español", messages: es },
-	ja: { name: "日本語", messages: ja, cjk: true },
-	zh: { name: "中文", messages: zh, cjk: true },
+	ja: { name: "日本語", messages: ja },
+	zh: { name: "中文", messages: zh },
 };
 
 export const DEFAULT_LOCALE = "en";
@@ -49,7 +48,7 @@ export const i18n = new I18n(Object.fromEntries(Object.entries(LOCALES).map(([co
 i18n.defaultLocale = DEFAULT_LOCALE;
 i18n.enableFallback = true;
 i18n.locale = initialLocale();
-applyLocaleToDOM(i18n.locale);
+applyLanguage(i18n.locale);
 
 /** The text for `key` in the current language. */
 export function t(key: string, options?: TranslateOptions): string {
@@ -63,17 +62,8 @@ export function setLocale(code: string): boolean {
 	try {
 		globalThis.localStorage?.setItem(STORAGE_KEY, code);
 	} catch {} // storage blocked: the choice lasts for this visit only
-	applyLocaleToDOM(code);
+	applyLanguage(code);
 	return true;
-}
-
-/** `lang` attribute plus the CJK font-stack switch (simba/theme's `.lang-cjk` class), so
- * Japanese and Chinese render with Spectrum's CJK typeface instead of the Latin sans stack. */
-function applyLocaleToDOM(code: string): void {
-	if (!globalThis.document) return;
-	const root = globalThis.document.documentElement;
-	root.lang = code;
-	root.classList.toggle("lang-cjk", !!LOCALES[code]?.cjk);
 }
 
 /** The saved choice, else the browser's first language we have (exact, then by base: de-AT → de), else English. */

@@ -112,11 +112,15 @@ const components = [
 		file: "src/components/button/button.imba",
 		styles: "src/components/button/button.styles.imba",
 		spectrum: [".spectrum-Button--accent", ".spectrum-Button--staticWhite", ".spectrum.spectrum--express"],
-		// the tag's layout and the static-color fix that must beat Spectrum's base rules
 		local: [],
-		// the Button keeps all its styles in button.styles.imba: its layout and the static-color
-		// fix (under .isn-Button, so it outranks Spectrum's base rules) are in the local section
-		stylesLocal: ["display: inline-flex", ".isn-Button .spectrum-Button.spectrum-Button--staticWhite:not(._0)"],
+		// the Button keeps all its styles in button.styles.imba: its layout, the extra variants and
+		// the pending look (under .isn-Button, so they outrank Spectrum's base rules) are in the local section
+		stylesLocal: [
+			"display: inline-flex",
+			".isn-Button .spectrum-Button.spectrum-Button--success:not(._0)",
+			".isn-Button .spectrum-Button.spectrum-Button--dark.spectrum-Button--outline:not(._0)",
+			"opacity: 0.7",
+		],
 	},
 	{
 		file: "src/components/icon/icon.imba",

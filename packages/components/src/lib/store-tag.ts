@@ -5,10 +5,13 @@
  * - `storeFactory(Model)`: `createButtonStore(values)`, a store from loose values.
  * - `connectStore(Tag, Model)`: gives the tag a `store` property (your instance, or one it
  *   creates) and one property per field of the model that reads and writes that store, so
- *   `<Button variant='negative'>` and `<Button store=s>` both work. It also re-renders the
+ *   `<Button variant='danger'>` and `<Button store=s>` both work. It also re-renders the
  *   tag whenever its store changes, from anywhere, while it is mounted.
  * - `watchStore(el)` / `unwatchStore(el)`: that re-rendering, for tags that wire it themselves.
+ * - `storeWarnings`: in development a value a store can't take (a typo, a removed option)
+ *   is reported in the console instead of being dropped silently.
  */
+import { Reaction } from "mobx";
 import {
 	applySnapshot,
 	getSnapshot,
@@ -17,6 +20,34 @@ import {
 	type IAnyStateTreeNode,
 	onSnapshot,
 } from "mobx-state-tree";
+
+/**
+ * Console warnings for values a store ignores (`variant='negative'` after it was removed,
+ * `sucessLabel` misspelt). On by default except in production builds, where the bundler
+ * replaces `process.env.NODE_ENV`; set `storeWarnings.enabled` to change that.
+ */
+export const storeWarnings = { enabled: !isProduction() };
+
+function isProduction(): boolean {
+	try {
+		// the bundler's define turns this into a literal; without one it throws in browsers
+		return process.env.NODE_ENV === "production";
+	} catch {
+		return false;
+	}
+}
+
+function warn(message: string) {
+	if (storeWarnings.enabled) console.warn(`[simba] ${message}`);
+}
+
+/** The values an enumeration field accepts, for the warning (best effort). */
+function allowedValues(type: unknown): unknown[] | null {
+	let t = type as { _subtype?: unknown; _types?: { value?: unknown }[] } | undefined;
+	while (t && t._subtype) t = t._subtype as typeof t;
+	const values = t?._types?.map((x) => x.value).filter((v) => v !== undefined);
+	return values?.length ? values : null;
+}
 
 const defaultsCache = new WeakMap<object, Record<string, unknown>>();
 
@@ -60,13 +91,24 @@ export function storeActions(store: IAnyStateTreeNode) {
 			const type = fieldType(model(), key);
 			if (!type) return false;
 			const next = value == null ? storeDefaults(model())[key] : value;
-			if (!type.is(next)) return false;
+			if (!type.is(next)) {
+				const allowed = allowedValues(type);
+				warn(
+					`${model().name}.${key} can't be ${JSON.stringify(value)}` +
+						(allowed ? ` (one of ${allowed.map((v) => JSON.stringify(v)).join(", ")})` : "") +
+						`; it stays ${JSON.stringify(self[key])}.`,
+				);
+				return false;
+			}
 			if (self[key] !== next) self[key] = next;
 			return true;
 		},
-		/** Sets several fields; unknown keys and invalid values are skipped. */
+		/** Sets several fields; unknown keys and invalid values are skipped (and warned about in development). */
 		update(values: Record<string, unknown> = {}) {
-			for (const [key, value] of Object.entries(values)) self.set(key, value);
+			for (const [key, value] of Object.entries(values)) {
+				if (!fieldType(model(), key)) warn(`${model().name} has no "${key}"; it was ignored.`);
+				else self.set(key, value);
+			}
 		},
 		/** Every field back to its default. */
 		reset() {
@@ -90,6 +132,11 @@ export function storeFactory<S>(model: { create(): S }): (values?: Record<string
 const STORE = Symbol("store");
 const OFF = Symbol("store-watch");
 const ON_CHANGE = Symbol("store-on-change");
+const TRACKER = Symbol("store-render-tracker");
+
+function commit() {
+	(globalThis as { imba?: { commit(): void } }).imba?.commit();
+}
 
 /**
  * Adds `store` and one accessor per model field to a tag class, and re-renders the tag
@@ -97,18 +144,42 @@ const ON_CHANGE = Symbol("store-on-change");
  * `unmount` still run. A tag can define `createStore()` to build its default store
  * differently; by default it is `Model.create()`.
  */
-export function connectStore(Tag: { prototype: any }, model: IAnyModelType) {
+export function connectStore(Tag: { prototype: any; name?: string }, model: IAnyModelType) {
 	const proto = Tag.prototype;
 	const ownMount = proto.mount;
 	const ownUnmount = proto.unmount;
+	const ownRender = proto.render;
 	proto.mount = function (this: any, ...args: unknown[]) {
-		watchStore(this, () => (globalThis as { imba?: { commit(): void } }).imba?.commit());
+		watchStore(this, commit);
 		return ownMount?.apply(this, args);
 	};
 	proto.unmount = function (this: any, ...args: unknown[]) {
 		unwatchStore(this);
+		this[TRACKER]?.dispose();
+		this[TRACKER] = null;
 		return ownUnmount?.apply(this, args);
 	};
+	// Render under a mobx Reaction, like mobx-react's observer: whatever the render reads
+	// (store fields, views, volatile state such as a loaded icon) re-renders the tag when it
+	// changes. The snapshot watch above still covers changes made before the first render.
+	if (ownRender) {
+		proto.render = function (this: any, ...args: unknown[]) {
+			if (!this[TRACKER] || this[TRACKER].isDisposed) {
+				this[TRACKER] = new Reaction(`${Tag.name || "tag"}.render`, () => commit());
+			}
+			let result: unknown;
+			let failure: { error: unknown } | null = null;
+			this[TRACKER].track(() => {
+				try {
+					result = ownRender.apply(this, args);
+				} catch (error) {
+					failure = { error }; // rethrown below: mobx would only log it
+				}
+			});
+			if (failure) throw (failure as { error: unknown }).error;
+			return result;
+		};
+	}
 	Object.defineProperty(proto, "store", {
 		configurable: true,
 		get() {

@@ -8,11 +8,12 @@ export * from './progress-circle.store'
 
 # Spectrum progress circle. Its data lives in a ProgressCircleStore (progress-circle.store.imba):
 # <ProgressCircle size='S' indeterminate> or <ProgressCircle store=uploadProgress>.
+# color='current' draws it in the surrounding text color (white on a photo, inside a button).
 export tag ProgressCircle
 	<self.isn-ProgressCircle.spectrum-ProgressCircle
 		.spectrum-ProgressCircle--{store.sizeClass}
 		.spectrum-ProgressCircle--indeterminate=store.isIndeterminate
-		.spectrum-ProgressCircle--staticWhite=store.staticWhite
+		.isn-ProgressCircle--current=(store.color == 'current')
 		role='progressbar'
 		ariaLabel=(store.label or null)
 		ariaValueMin=(store.isIndeterminate ? null : '0')

@@ -1,0 +1,264 @@
+import { Button, createButtonStore, BUTTON_VARIANTS, BUTTON_TREATMENTS } from 'simba/button'
+import { theme } from 'simba/theme'
+import { CodeBlock } from '../code-block'
+import { Rich } from '../rich'
+import { t } from '../../i18n/index'
+import NUMBERS from './why.numbers.json'
+
+# The "Why simba" page: why build with simba and Imba instead of React, Vue, Svelte or Solid.
+# Every number comes from `bun run why:numbers --write` (why.numbers.json), and so does the
+# side-by-side code: the measured files in tools/why (test/why.test.ts checks they match).
+
+# titles: t("why.sections.<id>")
+const SECTIONS = ['reasons', 'compare', 'setup', 'demo', 'included', 'table', 'tradeoffs', 'start', 'sources']
+const REASONS = ['less', 'spectrum', 'light']
+const INCLUDED = ['stores', 'states', 'a11y', 'i18n', 'playground', 'types', 'tests']
+const FRAMEWORKS = ['imba', 'react', 'vue', 'svelte', 'solid']
+const TABLE_ROWS = ['files', 'lines', 'size', 'rendering', 'styling', 'state', 'learning', 'ecosystem']
+const TRADEOFFS = ['ecosystem', 'alpha', 'hiring', 'libraries', 'react']
+const OUTCOMES = ['success', 'error', 'timeout']
+# the setups the Imba one is compared with
+const OTHERS = ['react', 'vue', 'svelte', 'solid']
+const SOURCES = [
+	{ key: 'imbaRendering', url: 'https://imba.io/guides/rendering' }
+	{ key: 'imbaCss', url: 'https://imba.io/docs/css' }
+	{ key: 'imbaVersions', url: 'https://www.npmjs.com/package/imba?activeTab=versions' }
+	{ key: 'imbaFullStack', url: 'https://imba.io/guides/deployment/full_stack' }
+	{ key: 'vite', url: 'https://vite.dev/guide/' }
+	{ key: 'express', url: 'https://expressjs.com' }
+	{ key: 'react', url: 'https://react.dev/learn/render-and-commit' }
+	{ key: 'vue', url: 'https://vuejs.org/guide/extras/rendering-mechanism.html' }
+	{ key: 'svelte', url: 'https://svelte.dev/docs/svelte/overview' }
+	{ key: 'solid', url: 'https://docs.solidjs.com/concepts/intro-to-reactivity' }
+	{ key: 'spectrum', url: 'https://spectrum.adobe.com' }
+	{ key: 'npmtrends', url: 'https://npmtrends.com/imba-vs-react-vs-solid-js-vs-svelte-vs-vue' }
+]
+const IMBA_VERSION = '2.0.0-alpha.254'
+const COMPONENT_COUNT = 3
+const TIMEOUT = 5000
+
+const INSTALL = "bun add simba@npm:@illogikal/simba"
+const FIRST_BUTTON = """
+import \{ theme \} from 'simba/theme'
+import \{ Button \} from 'simba/button'
+
+theme.apply!
+imba.mount <Button action=save successLabel='Saved'> "Save"
+"""
+
+# kilobytes with one decimal, in the page language's number format
+def kb bytes
+	t("why.kb", size: (bytes / 1000).toLocaleString(globalThis.document..documentElement..lang or 'en', maximumFractionDigits: 1, minimumFractionDigits: 1))
+
+def wait ms, signal
+	new Promise do(resolve, reject)
+		const timer = setTimeout(resolve, ms)
+		signal..addEventListener('abort', do
+			clearTimeout(timer)
+			reject(signal.reason)
+		)
+
+export tag WhyPage
+	outcome = 'success'
+	other = 'react'
+	demo = createButtonStore(variant: 'accent', timeout: TIMEOUT)
+
+	get simbaTotal
+		NUMBERS.sendButton.simba.js + NUMBERS.sendButton.simba.css
+
+	get reactTotal
+		NUMBERS.sendButton.reactSpectrum.js + NUMBERS.sendButton.reactSpectrum.css
+
+	# the numbers the three reasons quote
+	get proofNumbers
+		{
+			imbaFiles: NUMBERS.setups.imba.files.length
+			imbaLines: NUMBERS.setups.imba.lines
+			reactFiles: NUMBERS.setups.react.files.length
+			reactLines: NUMBERS.setups.react.lines
+			imbaSize: kb(NUMBERS.setups.imba.js)
+			reactSize: kb(NUMBERS.setups.react.js)
+			simba: lines.simba
+			rs: lines.react
+			simbaSize: kb(simbaTotal)
+			rsSize: kb(reactTotal)
+			saved: Math.round((1 - simbaTotal / reactTotal) * 100)
+		}
+
+	get lines
+		{ simba: NUMBERS.sendButton.simba.lines, react: NUMBERS.sendButton.reactSpectrum.lines }
+
+	# the pretend server behind the demo button
+	def send signal
+		if outcome == 'timeout'
+			await wait(TIMEOUT * 2, signal)
+		await wait(1200, signal)
+		throw new Error('pretend failure') if outcome == 'error'
+
+	# the demo button's own code, as you'd write it
+	get demoCode
+		const attrs = []
+		attrs.push("variant='{demo.variant}'") if demo.variant != 'accent'
+		attrs.push("treatment='{demo.treatment}'") if demo.treatment != 'fill'
+		attrs.push("action=send successLabel='Sent' errorLabel='Failed' timeout={TIMEOUT}")
+		"<Button {attrs.join(' ')}> \"Send\""
+
+	def unmount
+		demo.cancel!
+
+	def render
+		# the demo button's words follow the page language
+		demo.update(
+			label: t("why.demo.send")
+			pendingLabel: t("why.demo.sending")
+			successLabel: t("why.demo.sent")
+			errorLabel: t("why.demo.failed")
+		)
+		<self.isn-Guide.isn-Why>
+			<header.isn-Why-hero>
+				<p.isn-Why-eyebrow> t("why.hero.eyebrow")
+				<h1.isn-Why-title> t("why.hero.title")
+				<p.isn-Why-sub> t("why.hero.sub")
+				<div.isn-Why-ctas>
+					<Button variant='accent' size='L' href='/get-started'> t("why.hero.start")
+					<Button variant='secondary' treatment='outline' size='L' href='/preview'> t("why.hero.components")
+				<p.isn-Why-note> <Rich text=t("why.hero.note", date: NUMBERS.measured)>
+
+			<nav.isn-Guide-toc aria-label=t('why.toc')>
+				for id in SECTIONS
+					<a href="#{id}"> t("why.sections.{id}")
+
+			<section id='reasons'>
+				<h2.isn-H2> t("why.sections.reasons")
+				<div.isn-Why-reasons>
+					for id in REASONS
+						<article.isn-Why-reason>
+							<h3.isn-Why-reasonTitle> t("why.reasons.{id}.title")
+							<p> <Rich text=t("why.reasons.{id}.body")>
+							<p.isn-Why-proof> t("why.reasons.{id}.proof", proofNumbers)
+
+			<section id='compare'>
+				<h2.isn-H2> t("why.sections.compare")
+				<p> t("why.compare.intro", seconds: TIMEOUT / 1000)
+				<div.isn-Why-sideBySide>
+					<figure.isn-Why-code>
+						<figcaption.isn-Why-codeCaption>
+							<span> t("why.compare.simba")
+							<strong.isn-Why-count> t("why.compare.lines", count: lines.simba)
+						<CodeBlock title='send-button.imba' code=NUMBERS.code.simba>
+					<figure.isn-Why-code>
+						<figcaption.isn-Why-codeCaption>
+							<span> t("why.compare.react")
+							<strong.isn-Why-count> t("why.compare.lines", count: lines.react)
+						<CodeBlock title='send-button.jsx' code=NUMBERS.code.react>
+				<p> t("why.compare.note")
+
+			<section id='setup'>
+				<h2.isn-H2> t("why.sections.setup")
+				<p> t("why.setup.intro")
+				<div.isn-Field role='group' aria-labelledby='why-compare-with'>
+					<span#why-compare-with.isn-Field-label> t("why.setup.compareWith")
+					<div.isn-Why-themeButtons>
+						for f in OTHERS
+							<Button size='S' variant=(other == f ? 'accent' : 'secondary') treatment=(other == f ? 'fill' : 'outline') aria-pressed=(other == f ? 'true' : 'false') @click=(other = f)> t("why.table.frameworks.{f}")
+				<div.isn-Why-sideBySide>
+					for f in ['imba', other]
+						<figure.isn-Why-code>
+							<figcaption.isn-Why-codeCaption>
+								<span> t("why.table.frameworks.{f}")
+								<strong.isn-Why-count> t("why.setup.summary", files: NUMBERS.setups[f].files.length, lines: NUMBERS.setups[f].lines, size: kb(NUMBERS.setups[f].js))
+							<div.isn-Why-files>
+								for file in NUMBERS.setups[f].files
+									<CodeBlock title=file.path code=file.code>
+				<p> <Rich text=t("why.setup.dev")>
+
+			<section id='demo'>
+				<h2.isn-H2> t("why.sections.demo")
+				<p> t("why.demo.intro")
+				<div.isn-Why-demo>
+					<div.isn-Why-demoControls>
+						<label.isn-Field>
+							<span.isn-Field-label> t("why.demo.outcome")
+							<select.isn-Select value=outcome @change=(outcome = e.target.value) disabled=demo.pending>
+								for id in OUTCOMES
+									<option value=id selected=(outcome == id)> t("why.demo.outcomes.{id}", seconds: TIMEOUT / 1000)
+						<label.isn-Field>
+							<span.isn-Field-label> t("why.demo.variant")
+							<select.isn-Select value=demo.variant @change=demo.set('variant', e.target.value)>
+								for v in BUTTON_VARIANTS
+									<option value=v selected=(demo.variant == v)> v
+						<label.isn-Field>
+							<span.isn-Field-label> t("why.demo.treatment")
+							<select.isn-Select value=demo.treatment @change=demo.set('treatment', e.target.value)>
+								for v in BUTTON_TREATMENTS
+									<option value=v selected=(demo.treatment == v)> v
+						<div.isn-Field role='group' aria-labelledby='why-theme'>
+							<span#why-theme.isn-Field-label> t("why.demo.theme")
+							<div.isn-Why-themeButtons>
+								for color in ['light', 'dark']
+									<Button size='S' variant=(theme.state.color == color ? 'accent' : 'secondary') treatment=(theme.state.color == color ? 'fill' : 'outline') aria-pressed=(theme.state.color == color ? 'true' : 'false') @click=theme.set('color', color)> t("theme.color.{color}")
+					<div.isn-Why-stage>
+						<Button store=demo action=send.bind(self)>
+					<CodeBlock title=t('why.demo.code') language='imba' code=demoCode>
+
+			<section id='included'>
+				<h2.isn-H2> t("why.sections.included")
+				<ul.isn-Why-included>
+					for id in INCLUDED
+						<li.isn-Why-item>
+							<h3.isn-Why-itemTitle> t("why.included.{id}.title")
+							<p> <Rich text=t("why.included.{id}.body")>
+
+			<section id='table'>
+				<h2.isn-H2> t("why.sections.table")
+				<div.isn-Why-tableWrap tabindex='0' role='region' aria-labelledby='why-table-caption'>
+					<table.isn-Table.isn-Why-table>
+						<caption#why-table-caption.isn-Why-caption> <Rich text=t("why.table.caption")>
+						<thead>
+							<tr>
+								<th scope='col'> t("why.table.what")
+								for f in FRAMEWORKS
+									<th scope='col' .is-us=(f == 'imba')> t("why.table.frameworks.{f}")
+						<tbody>
+							for row in TABLE_ROWS
+								<tr>
+									<th scope='row'> t("why.table.rows.{row}")
+									for f in FRAMEWORKS
+										<td .is-us=(f == 'imba')>
+											if row == 'size'
+												kb(NUMBERS.setups[f].js)
+											elif row == 'lines'
+												String(NUMBERS.setups[f].lines)
+											elif row == 'files'
+												String(NUMBERS.setups[f].files.length)
+											else
+												<Rich text=t("why.table.cells.{f}.{row}")>
+
+			<section id='tradeoffs'>
+				<h2.isn-H2> t("why.sections.tradeoffs")
+				<p> t("why.tradeoffs.intro")
+				<dl.isn-Why-tradeoffs>
+					for id in TRADEOFFS
+						<div.isn-Why-tradeoff>
+							<dt.isn-Why-itemTitle> t("why.tradeoffs.{id}.title")
+							<dd>
+								<p> <Rich text=t("why.tradeoffs.{id}.body", version: IMBA_VERSION, count: COMPONENT_COUNT)>
+								if id != 'react'
+									<p.isn-Why-fix> <Rich text=t("why.tradeoffs.{id}.fix")>
+
+			<section id='start'>
+				<h2.isn-H2> t("why.sections.start")
+				<p> t("why.start.intro")
+				<CodeBlock title=t('getStarted.terminal') language='shell' code=INSTALL>
+				<CodeBlock title='main.imba' code=FIRST_BUTTON>
+				<p> <Rich text=t("why.start.more")>
+				<div.isn-Why-ctas>
+					<Button variant='accent' size='L' href='/get-started'> t("why.hero.start")
+
+			<section id='sources'>
+				<h2.isn-H2> t("why.sections.sources")
+				<p> <Rich text=t("why.sources.measured", date: NUMBERS.measured)>
+				<p> t("why.sources.docs", js: kb(NUMBERS.docs.js), css: kb(NUMBERS.docs.css))
+				<ul.isn-Why-sources>
+					for s in SOURCES
+						<li> <a href=s.url target='_blank' rel='noopener'> t("why.sources.links.{s.key}")

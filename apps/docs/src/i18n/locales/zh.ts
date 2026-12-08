@@ -11,6 +11,8 @@ const zh: Messages = {
 		preview: "组件预览",
 		variables: "CSS 变量",
 		colors: "色彩工作室",
+		formSubmit: "表单提交",
+		why: "为什么选 simba",
 	},
 	app: {
 		brandName: "Simba",
@@ -22,6 +24,7 @@ const zh: Messages = {
 			description:
 				"采用 Adobe Spectrum 风格的 Imba 组件。每个组件由三个 Imba 文件组成:标签、复制到 Imba 中的 Spectrum CSS(.styles.imba),以及包含其全部数据的 mobx-state-tree store(.store.imba)。这里的页面提供实时预览、选项、双向代码编辑器、API 以及 Spectrum 的 --mod-* 覆盖项。",
 			useComponent: "使用一个组件",
+			why: "为什么选 simba？",
 		},
 		notFound: {
 			title: "未找到",
@@ -125,6 +128,8 @@ const zh: Messages = {
 			progress: "进度",
 		},
 		values: {
+			default: "默认",
+			current: "当前文字颜色",
 			XXS: "超超小",
 			XS: "超小",
 			S: "小",
@@ -135,12 +140,14 @@ const zh: Messages = {
 			accent: "强调色",
 			primary: "主要",
 			secondary: "次要",
-			negative: "否定",
+			success: "成功",
+			danger: "危险",
+			warning: "警告",
+			info: "信息",
+			light: "浅色",
+			dark: "深色",
 			fill: "填充",
 			outline: "描边",
-			none: "无",
-			white: "白色",
-			black: "黑色",
 		},
 	},
 	components: {
@@ -172,18 +179,17 @@ const zh: Messages = {
 				size: {
 					description: "按钮的大小。",
 				},
-				staticColor: {
-					description:
-						"在任意主题下,用于图片或彩色背景之上按钮的固定白色或黑色。与主要或次要样式配合使用(强调色仅支持填充)。",
-				},
 				noWrap: {
 					description: "使标签保持单行,并用省略号截断。",
+				},
+				fullWidth: {
+					description: "填满容器的宽度,适用于表单、对话框和窄屏。",
 				},
 				disabled: {
 					description: "不可交互。点击永远不会触发您的处理函数。",
 				},
 				pending: {
-					description: "在内容位置显示进度圆环。按钮仍可获得焦点,但会忽略点击。",
+					description: "在标签旁显示进度圆环,保持按钮自身的颜色并略微淡化。按钮仍可获得焦点,但会忽略点击。",
 				},
 				href: {
 					description: "渲染一个带按钮样式的 `<a>`。",
@@ -194,10 +200,61 @@ const zh: Messages = {
 					placeholder: "_blank",
 				},
 				type: {
-					description: "原生按钮类型,用于表单内的按钮。",
+					description:
+						"原生按钮类型,用于表单内的按钮。不要把 `submit` 和 `action=` 一起用:一次点击会既提交表单又运行操作,工作会执行两次(开发时按钮会发出警告)。",
 				},
 				pendingLabel: {
 					description: "等待状态下标签之后朗读的词(“Save pending”)。设置它以进行翻译。",
+				},
+				succeeded: {
+					description: "显示成功状态:成功样式、对勾和 `successLabel`。由 `action=` 在操作完成后设置,也可以自行设置。",
+				},
+				successLabel: {
+					description: "成功时显示的标签(“已保存”)。留空则保留原标签。",
+				},
+				successDuration: {
+					description: "成功状态显示的时长(毫秒)。0 表示保持到下一次点击。",
+				},
+				failed: {
+					description:
+						"显示错误:danger 样式、警告图标和 `errorLabel`。由 `action=` 在操作失败或超时时设置,也可以自行设置。",
+				},
+				errorLabel: {
+					description: "出错时显示的标签(“失败”)。留空则保留原标签。",
+				},
+				errorDuration: {
+					description: "错误显示的时长(毫秒)。0 表示保持到下一次点击。",
+				},
+				timeout: {
+					description: "`action=` 在以 TimeoutError 放弃之前等待的毫秒数。0 表示一直等到完成。",
+				},
+				warned: {
+					description:
+						"显示警告:warning 样式、警告图标和 `warningLabel`。当操作以 `{ warning }` 完成时由 `action=` 设置,也可以自行设置。",
+				},
+				warningLabel: {
+					description: "警告时显示的标签(“部分发送”)。留空则保留原标签。",
+				},
+				retries: {
+					description: "遇到可重试的错误(网络或 5xx)后,`action=` 再尝试的次数。",
+				},
+				retryDelay: {
+					description: "第一次重试前等待的毫秒数;之后每次重试等待时间翻倍。",
+				},
+				slowAfter: {
+					description: "等待超过这么多毫秒后,按钮显示 `slowLabel`。0 表示从不显示。",
+				},
+				slowLabel: {
+					description: "耗时较长时的标签(“仍在发送…”)。留空则保留原标签。",
+				},
+				slow: {
+					description: "等待时间超过 `slowAfter`:显示 `slowLabel`。由按钮自己设置。",
+				},
+				waitSeconds: {
+					description: "遇到频率限制(带 `retryAfter` 的错误)后按钮锁定的秒数,会倒计时。",
+				},
+				waitLabel: {
+					description: "锁定期间的标签;`{seconds}` 是倒计时(“{seconds} 秒后重试”)。留空则保留原标签。",
 				},
 			},
 			slots: {
@@ -212,7 +269,9 @@ const zh: Messages = {
 				cancel: "取消",
 				delete: "删除",
 				iconOnly: "仅图标",
+				publish: "发布(成功)",
 				saving: "保存中…",
+				saveWithFeedback: "带反馈的保存(点击试试)",
 				overAnImage: "图片之上",
 				link: "链接",
 			},
@@ -252,8 +311,8 @@ const zh: Messages = {
 				size: {
 					description: "圆环的大小。",
 				},
-				staticWhite: {
-					description: "白色,用于在图片或彩色背景之上使用。",
+				color: {
+					description: "颜色:Spectrum 的灰底蓝色,或 `current` 使用周围的文字颜色(图片上、彩色背景上、按钮内)。",
 				},
 				indeterminate: {
 					description: "旋转而不显示具体数值。只要未设置 `value`,也会是这种状态。",
@@ -450,6 +509,325 @@ const zh: Messages = {
 		noContent: "<%{tag}> 不接受文本内容",
 		unclosedContent: "> 之后的字符串未闭合",
 		contentString: "> 之后的内容必须是带引号的字符串",
+	},
+	formSubmit: {
+		description:
+			"一个表单,它的提交按钮会经历真实表单遇到的所有状态:发送时等待,然后是已发送、部分发送或失败;并说明如何处理字段错误、重试、超时、重复发送、离线、请求频率限制、会话过期、取消和离开页面。这一切都基于按钮的 `run`。",
+		sections: {
+			demo: "试一试",
+			how: "工作原理",
+			validation: "字段错误",
+			errors: "错误与重试",
+			timeout: "服务器慢、超时和取消",
+			duplicates: "重复发送",
+			offline: "离线",
+			limits: "频率限制与会话过期",
+			partial: "部分发送",
+			leaving: "离开页面",
+			code: "代码",
+		},
+		demo: {
+			intro: "选择模拟服务器的行为,填写表单并按“发送”(或回车)。下方的日志会列出服务器收到的每个请求。",
+			server: "服务器",
+			pretendOffline: "模拟离线",
+			modes: {
+				ok: "正常响应",
+				partial: "只成功一部分",
+				rejects: "拒绝该邮箱",
+				flaky: "失败一次后响应",
+				fails: "一直失败",
+				slow: "太慢",
+				limited: "返回:请求过多",
+				expired: "返回:会话已过期",
+			},
+			name: "姓名",
+			email: "电子邮件",
+			send: "发送",
+			sent: "已发送",
+			partlySent: "部分发送",
+			failed: "失败",
+			pending: "正在发送",
+			stillSending: "仍在发送…",
+			wait: "{seconds} 秒后重试",
+			cancel: "取消",
+			errors: {
+				nameRequired: "请输入你的姓名。",
+				emailRequired: "请输入你的电子邮件地址。",
+				emailInvalid: "请输入类似 name@example.com 的电子邮件地址。",
+				emailTaken: "这个电子邮件地址已经在列表中。",
+			},
+			thanks: "谢谢,%{name}!你的消息已发送。",
+			partialWhy: "确认邮件没能发出",
+			partial: "谢谢,%{name}!你的消息已发送,但%{why}。",
+			cancelled: "已取消发送。按“发送”再试一次。",
+			offline: "你已离线。恢复联网后,消息会自动发送。",
+			timedOut: "服务器响应超过了 %{seconds} 秒。请再按一次“发送”:即使第一次其实已经送达,也不会被保存两次。",
+			limited: "尝试次数过多。按钮会倒计时,直到可以再次发送。",
+			expired: "你的会话已过期。你的消息还在。",
+			logIn: "重新登录",
+			loggedIn: "你已重新登录。请按“发送”。",
+			failedAll: "尝试了 %{tries} 次仍未发送成功:服务器出错了。你输入的内容都还在,请稍后再试。",
+			logTitle: "服务器收到的内容",
+			logEmpty: "还没有。",
+			log: {
+				stored: "%{name}:已保存(第 %{attempt} 次尝试)",
+				repeat: "%{name}:已保存消息的重复,已忽略(第 %{attempt} 次尝试)",
+				rejected: "%{name}:被拒绝,邮箱已被使用(422)",
+				error: "%{name}:服务器错误,未保存任何内容(503,第 %{attempt} 次尝试)",
+				limited: "%{name}:请求过多(429)",
+				expired: "%{name}:未登录(401)",
+			},
+		},
+		how: {
+			store:
+				"为提交按钮准备一个按钮 store:`type: 'submit'` 让字段中按回车即可提交,并为每种状态设置标签(`successLabel`、`errorLabel` 等)。",
+			submit: "表单的 `@submit.prevent` 处理函数先检查字段,再调用 `send.run(task)`;`task` 负责发送并返回一个 Promise。",
+			pending:
+				"`task` 运行期间按钮处于等待状态:显示加载圈,标签仍可见,点击和回车会被忽略。用 `<fieldset disabled=send.pending>` 锁定字段;按钮放在它外面以保持焦点。",
+			success: "`task` 完成后,按钮显示成功(绿色、对勾、`successLabel`)`successDuration` 毫秒(默认 2000),然后恢复正常。",
+		},
+		validation: {
+			body: "发送前先检查字段。在表单上加 `novalidate`,用你自己的提示代替浏览器的提示:把每条提示放在对应字段下方,用 `aria-invalid` 和 `aria-describedby` 标记该字段,把焦点移到第一个有问题的字段,并且不要调用 `run`。服务器仍可能拒绝某个字段(“拒绝该邮箱”):抛出带 `fields` 的错误(或名为 `ValidationError` 的错误),`run` 会让按钮恢复正常而不是显示“失败”,提示就能显示在对应的字段上。字段一被编辑,就清除它的提示。",
+		},
+		errors: {
+			body: "如果 `task` 抛出错误或其 Promise 被拒绝,按钮会显示错误 `errorDuration` 毫秒(红色、警告图标和 `errorLabel`),`run` 会把错误继续抛出,方便你说明出了什么问题(并保留已输入的内容)。设置了 `retries` 时,它会先重试:等待 `retryDelay` 毫秒,之后每次翻倍。但只重试值得再试的错误:网络故障和 5xx 响应,或带 `retryable: true` 的错误。被拒绝的请求(4xx)会立即失败,因为再试也会同样失败。“失败一次后响应”演示了成功的重试;“一直失败”演示了重试次数用完的情况。",
+		},
+		timeout: {
+			body: "`timeout`(毫秒)为每次尝试设置期限:超过期限后 `run` 不再等待,按钮显示错误(一个名为 `TimeoutError` 的 Error)。在此之前,`slowAfter` 和 `slowLabel` 会显示“仍在发送…”,免得有人刷新页面。`send.cancel()` 可以手动停止,用于“取消”按钮:按钮恢复正常,`run` 以 `AbortError` 拒绝。两者都会中止 `task` 收到的 `signal`;把它传给 `fetch`,请求也会一起停止。",
+		},
+		duplicates: {
+			body: "超时的请求可能其实已经送达:在演示中,“太慢”会在 10 秒后保存消息,尽管按钮 6 秒时就放弃了。如果用户随后再按一次“发送”,服务器就会保存两次。给每条消息一个幂等键,并随每个请求发送(`Idempotency-Key` 请求头);`run` 会把一个键传给 `task`(每次重试都相同),也可以用 `run(task, key: key)` 传入你自己的键。在消息保存成功之前一直保留这个键,消息改变时再生成新键;服务器会忽略已经保存过的键。看看日志:第二次发送显示为重复,而不是第二条消息。",
+		},
+		offline: {
+			body: "当浏览器知道自己离线时(`navigator.onLine` 为 false),`run` 会立即以 `OfflineError` 失败,而不是等到超时,按钮也会恢复正常:并没有出错。告诉用户这一点,保留消息,并在 `online` 事件触发时自动发送。演示中的“模拟离线”也是这样:取消勾选,等待中的消息就会发出。",
+		},
+		limits: {
+			body: "429 响应(请求过多)通常会说明需要等待多久(`Retry-After`)。抛出带 `retryAfter`(秒)的错误,按钮就会锁定,并在 `waitLabel` 中倒计时(“{seconds} 秒后重试”)。401(会话过期)不是消息本身的失败:给错误加上 `quiet: true`,按钮就不会变红;保留已输入的内容,让用户重新登录(这里是“重新登录”),然后再发送。",
+		},
+		partial: {
+			body: "有时主要操作成功了,别的操作却没有:消息保存了,确认邮件没发出去。让 `task` 以 `{ warning: … }` 完成,按钮就会显示警告(黄色、警告图标、`warningLabel`);`run` 会返回你的结果,所以请说明哪一步没成功。",
+		},
+		leaving: {
+			body: "如果页面在有输入内容或正在发送时被关闭,请先询问:一个调用 `preventDefault()` 的 `beforeunload` 监听器会让浏览器显示“离开此网站?”的提示。如果表单本身消失了(切换到应用中的其他页面),在 `unmount` 中调用 `send.cancel()` 来停止请求;使用 `action=` 的按钮会自动这样做。",
+		},
+		code: {
+			action:
+				"对于不在表单中的按钮,`action=` 一行就能做到同样的事:`<Button action=(do(signal) await save(signal)) successLabel='Saved'> \"Save\"`。 不要在 `type='submit'` 的按钮上使用 `action=`:点击还会提交表单,工作会执行两次。在表单中,像上面那样使用 `type: 'submit'` 并在 `@submit` 中调用 `run`;两者同时设置时,开发时按钮会发出警告。",
+		},
+	},
+	why: {
+		kb: "%{size} kB",
+		toc: "本页内容",
+		hero: {
+			eyebrow: "为什么选 simba + Imba",
+			title: "Spectrum 品质的应用，只需一小部分代码。",
+			sub: "simba 把 Adobe Spectrum 的设计和无障碍能力做成 Imba 组件，每个组件都有自己的 store。你写的代码比 React 少，发布的体积比 React + React Spectrum 小，按钮的难点（等待、超时、重试、屏幕阅读器播报）也都已经做好。",
+			start: "开始使用",
+			components: "查看组件",
+			note: "本页的每个数字都是 %{date} 用 `bun run why:numbers` 测得的；出处列在最后。",
+		},
+		sections: {
+			reasons: "加入狮群的三个理由",
+			compare: "并排对比",
+			demo: "试一试",
+			included: "开箱即有",
+			table: "对比",
+			tradeoffs: "坦诚的取舍",
+			start: "开始使用",
+			sources: "出处",
+			setup: "从零到能运行的应用",
+		},
+		reasons: {
+			less: {
+				title: "代码更少",
+				body: "Imba 编译成普通的 JavaScript，标记、逻辑和样式写在同一种缩进语法里：没有 JSX，没有 hooks，没有依赖数组。这种灵活性让新逻辑和新组件搭起来很快：一个带状态、事件和样式的标签只是一个文件里的几行，下一个人要读懂的行数也更少。每个 simba 组件把数据放在一个带类型的 store 里，你可以在任何地方修改它，组件随之更新。",
+				proof:
+					"一个带 Express 服务器的完整计数器应用：Imba 是 %{imbaFiles} 个文件、%{imbaLines} 行，React 是 %{reactFiles} 个文件、%{reactLines} 行。一个从等待变为完成的发送按钮：simba 是 %{simba} 行，React + React Spectrum 是 %{rs} 行。",
+			},
+			spectrum: {
+				title: "内置 Spectrum",
+				body: "组件使用 Adobe Spectrum 自己的 CSS 和设计 token，并转换成 Imba，所以在浅色、深色和高对比度下的外观和行为都与 Spectrum 一致。焦点环、实时区域和减少动态效果都已包含，axe 会检查文档的每一页。",
+				proof: "本页由 simba 的 Button 和 Spectrum token 构成。在页头或下方演示里切换主题，所有内容都会跟着变。",
+			},
+			light: {
+				title: "该轻的地方很轻",
+				body: "Imba 没有虚拟 DOM：它把标签树编译成记忆化的 DOM，只更新变化的部分。它自己的打包工具只保留你用到的运行时：在计数器应用里，体积和 Svelte 差不多，是 Vue 的一半、React 的五分之一；只有 Solid 更小。simba 按组件引入 Spectrum 的 CSS，而不是整个库。",
+				proof:
+					"计数器应用的 JS 用 Imba 是 %{imbaSize}，用 React 是 %{reactSize}（gzip）。发送按钮应用的下载量（JS + CSS）用 simba 是 %{simbaSize}，用 React + React Spectrum 是 %{rsSize}：少 %{saved}%。",
+			},
+		},
+		compare: {
+			intro:
+				"同一个功能的两种写法：一个 Spectrum 按钮，发送时显示加载指示，然后显示带对勾的“已发送”或带警告的“失败”，%{seconds} 秒后放弃，并把结果告诉屏幕阅读器。两个文件都能编译运行，正是本页测量的那两个。",
+			simba: "Imba + simba",
+			react: "React + React Spectrum",
+			lines: "%{count} 行",
+			note: "公平地说：React 文件是一个写一次就能复用的组件。simba 的 Button 已经内置了它，还有重试、“仍在发送…”提示、频率限制、离线处理和取消，每一项在 React 里都要再写代码。",
+		},
+		demo: {
+			intro: "这是真正的 Button，不是图片。选择模拟服务器的行为，按下按钮，再在深色模式下试试。",
+			outcome: "服务器",
+			outcomes: {
+				success: "正常响应",
+				error: "失败",
+				timeout: "从不响应（%{seconds} 秒后放弃）",
+			},
+			variant: "变体",
+			treatment: "样式",
+			theme: "主题",
+			send: "发送",
+			sending: "发送中…",
+			sent: "已发送",
+			failed: "失败",
+			code: "这个按钮的代码",
+		},
+		included: {
+			stores: {
+				title: "每个组件一个 store",
+				body: "每个组件的数据都在一个 mobx-state-tree store 里。通过属性、代码或其他组件设置它，组件随之更新。",
+			},
+			states: {
+				title: "等待、成功、错误",
+				body: "`action=` 在按钮等待时运行你的函数，然后显示结果。重试、超时、“仍在发送…”、频率限制和取消都是选项，不需要你写代码。",
+			},
+			a11y: {
+				title: "无障碍",
+				body: "结果通过实时区域播报，高对比度和减少动态效果都已处理，axe 会检查文档的每一页和每个标签页。",
+			},
+			i18n: {
+				title: "5 种语言的文档",
+				body: "本文档有英语、德语、西班牙语、日语和中文版本，并为中文、日语和韩语提供排版设置。在页头选择。",
+			},
+			playground: {
+				title: "演练场",
+				body: "每个组件页面都有实时预览、选项、双向代码编辑器和 Spectrum 的 `--mod-*` 覆盖项。",
+			},
+			types: {
+				title: "带类型的 store",
+				body: "`bun run types` 为每个 store 生成 TypeScript 类型，编辑器可以补全选项并发现拼写错误。",
+			},
+			tests: {
+				title: "测试",
+				body: "单元测试、Chromium 端到端测试、axe 以及浅色、深色和 Express 下的颜色快照，会在发布前发现回归。",
+			},
+		},
+		table: {
+			caption:
+				"前三行是我们对同一个带 Express 服务器的计数器应用的测量，各用框架自己的工具构建（`tools/why/setup`）；其余内容来自各项目的文档，链接见出处。",
+			what: "项目",
+			frameworks: {
+				imba: "Imba + simba",
+				react: "React",
+				vue: "Vue",
+				svelte: "Svelte",
+				solid: "Solid",
+			},
+			rows: {
+				files: "计数器应用，文件数",
+				lines: "计数器应用，行数",
+				size: "计数器应用，JS（gzip）",
+				rendering: "页面如何更新",
+				styling: "样式",
+				state: "状态",
+				learning: "学习曲线",
+				ecosystem: "生态",
+			},
+			cells: {
+				imba: {
+					rendering: "记忆化 DOM，编译生成；没有虚拟 DOM",
+					styling: "标签里的 `css`，作用域限定在文件或标签，支持简写",
+					state: "普通字段；每个 simba 组件一个带类型的 store",
+					learning: "新语法，JavaScript 的语义",
+					ecosystem: "小；普通 JavaScript 包都能用",
+				},
+				react: {
+					rendering: "重新渲染组件，再把变化提交到 DOM",
+					styling: "自选：CSS Modules、CSS-in-JS、Tailwind 等",
+					state: "Hooks；更多需求用 Redux、Zustand 等",
+					learning: "JSX 上手快；hooks、effects 和记忆化要花更久",
+					ecosystem: "最大",
+				},
+				vue: {
+					rendering: "虚拟 DOM，由模板编译器优化",
+					styling: "单文件组件里带作用域的 `<style>`",
+					state: "响应式 ref；Pinia",
+					learning: "平缓；模板就是 HTML",
+					ecosystem: "大",
+				},
+				svelte: {
+					rendering: "编译成直接更新 DOM 的代码",
+					styling: "组件里带作用域的 `<style>`",
+					state: "Runes（`$state`）和 store",
+					learning: "平缓；接近 HTML",
+					ecosystem: "中等，正在增长",
+				},
+				solid: {
+					rendering: "细粒度信号；没有虚拟 DOM",
+					styling: "自选",
+					state: "信号和 store",
+					learning: "和 React 一样的 JSX，但组件只运行一次",
+					ecosystem: "小",
+				},
+			},
+		},
+		tradeoffs: {
+			intro: "simba 还年轻，Imba 也不是 React。下面是代价，以及应对办法。",
+			ecosystem: {
+				title: "生态和社区更小",
+				body: "教程更少，网上的答案更少，遇到过同样问题的人也更少。",
+				fix: "应对办法：Imba 编译成 JavaScript，可以引入任何不依赖 React 的 npm 包（日期、图表、校验）。把 `COMPONENT_NOTES.md` 和本文档放在手边，并在 Imba 的 Discord 社区提问。",
+			},
+			alpha: {
+				title: "Imba 2 仍是 alpha 版",
+				body: "Imba 2 自 2019 年起以 2.0.0-alpha 版本发布；本仓库使用 %{version}。任何一次发布都可能带来变化。",
+				fix: "应对办法：像本仓库一样锁定确切版本，有计划地升级。单元、端到端、axe 和颜色快照测试会显示哪些地方变了。",
+			},
+			hiring: {
+				title: "招聘",
+				body: "简历上写着 Imba 的开发者不多。",
+				fix: "应对办法：招聘 JavaScript 开发者。Imba 保留了 JavaScript 的语义，新的只是语法和标签。第一个组件结对完成；`COMPONENT_NOTES.md` 里的步骤让每个新组件保持一致。",
+			},
+			libraries: {
+				title: "现成组件更少",
+				body: "simba 目前有 %{count} 个组件（Button、Icon、ProgressCircle）。React 有成套的数据表格、日期选择器和富文本编辑器库。",
+				fix: "应对办法：把普通 JavaScript 库或 Web Component 包进一个标签，或者用 `bun run new <name>` 添加组件，它会生成标签、store、样式、文档和预览。",
+			},
+			react: {
+				title: "什么时候 React 仍是更好的选择",
+				body: "如果你要和 React Native 共享代码、已经有大型 React 代码库、应用核心依赖只支持 React 的库，或者想用 Next.js 这样的框架做服务端渲染，就选 React。simba 适合小团队看重更少代码和 Spectrum 设计的新 Web 应用。",
+			},
+		},
+		start: {
+			intro:
+				"simba 发布在 GitHub Packages。把 @illogikal 作用域指向它（指南里有方法），用简单的包名安装，然后渲染你的第一个按钮：",
+			more: "[开始使用](/get-started) 指南介绍了注册表令牌、Bun 插件、主题和图标。",
+		},
+		sources: {
+			measured:
+				"我们的数字：`bun run why:numbers` 用各框架自己的工具安装并构建 `tools/why/setup` 里的每一套，并用 Bun 打包发送按钮（压缩，生产构建）；体积为 gzip 9 级；最近一次运行在 %{date}。simba 的发送按钮用 Bun 打包，目前仍包含 Imba 的完整运行时；用 Imba 自己的构建会更小。simba 的图标在显示时以小 SVG 文件加载，不计入。示例文件写得很紧凑，没有经过格式化工具；用 Prettier 格式化后 React 的文件会更长。",
+			docs: "本文档本身（含全部五种语言）为 %{js} 的 JS 和 %{css} 的 CSS（gzip）；代码编辑器只在用到它的页面加载。",
+			links: {
+				imbaRendering: "Imba：渲染与记忆化 DOM",
+				imbaCss: "Imba：样式",
+				imbaVersions: "npm 上的 Imba 版本",
+				react: "React：渲染和提交",
+				vue: "Vue：渲染机制",
+				svelte: "Svelte：概览",
+				solid: "Solid：响应式入门",
+				spectrum: "Adobe Spectrum 设计系统",
+				npmtrends: "npm 下载量对比，实时（npm trends）",
+				imbaFullStack: "Imba：用 Express 构建全栈应用",
+				vite: "Vite：快速开始",
+				express: "Express",
+			},
+		},
+		setup: {
+			intro:
+				"整个应用，包括服务器：一个由 Express 提供的点击计数器，按各框架推荐的方式搭建。Imba 用一个工具构建服务器和客户端；其他框架用 Vite 加框架自己的插件。这就是你要写的全部文件，每一套都能构建并运行。",
+			compareWith: "对比对象",
+			summary: "%{files} 个文件 · %{lines} 行 · %{size} JS",
+			dev: "开发时，`imba -w server.imba` 在一个进程里运行 Express 并重新构建客户端。用 Vite 时，要在 Express 旁边运行它的开发服务器，或者在服务器里接入 Vite 的中间件模式，代码会更多。",
+		},
 	},
 };
 

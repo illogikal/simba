@@ -80,7 +80,7 @@ export interface DocSource {
 	/** `--mod-*` custom properties the Spectrum CSS of this component reads */
 	mods?: string[];
 	spectrum?: { package: string; docs: string };
-	/** Background for the preview, from the current values (static white buttons need a dark stage). */
+	/** Background for the preview, from the current values (a light button needs a dark stage). */
 	stage?: (values: Record<string, PropValue>) => "default" | "dark" | "light";
 }
 
