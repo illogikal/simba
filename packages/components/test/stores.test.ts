@@ -496,3 +496,68 @@ describe("setStrings", () => {
 		expect(createProgressCircleStore({ label: "Uploading" }).label).toBe("Uploading");
 	});
 });
+
+describe("IconStore after a failed fetch", () => {
+	const realFetch = globalThis.fetch;
+	afterEach(() => {
+		globalThis.fetch = realFetch;
+	});
+
+	test("doesn't keep asking while rendering, but a name change or load() tries again", async () => {
+		let calls = 0;
+		const svg = '<svg viewBox="0 0 10 10"><path d="M0 0h10v10H0z"/></svg>';
+		globalThis.fetch = ((): Promise<Response> => {
+			calls += 1;
+			return calls === 1
+				? Promise.reject(new Error("offline"))
+				: Promise.resolve({ ok: true, text: () => Promise.resolve(svg) } as Response);
+		}) as unknown as typeof fetch;
+
+		const store = createIconStore({ name: "Edit" });
+		await store.load();
+		expect(store.svg).toBeNull();
+		// a render must not start the fetch over and over
+		expect(store.needsLoad).toBe(false);
+
+		// asking for the same icon again fetches it again, instead of staying blank for good
+		await store.load();
+		expect(calls).toBe(2);
+		expect(store.svg?.viewBox).toBe("0 0 10 10");
+	});
+});
+
+describe("watchStore / unwatchStore (for tags that aren't built on connectStore)", () => {
+	test("calls back on every change until it is stopped, and stops cleanly", () => {
+		const el = { store: createButtonStore({ label: "Save" }) } as { store: ReturnType<typeof createButtonStore> };
+		let changes = 0;
+		watchStore(el, () => {
+			changes += 1;
+		});
+		el.store.set("label", "Send");
+		el.store.set("variant", "secondary");
+		expect(changes).toBe(2);
+
+		unwatchStore(el);
+		el.store.set("label", "Save");
+		expect(changes).toBe(2);
+
+		// stopping twice, or without ever having watched, is not an error
+		expect(() => unwatchStore(el)).not.toThrow();
+		expect(() => unwatchStore({})).not.toThrow();
+	});
+
+	test("watching again replaces the previous callback instead of adding one", () => {
+		const el = { store: createButtonStore({ label: "Save" }) } as { store: ReturnType<typeof createButtonStore> };
+		let first = 0;
+		let second = 0;
+		watchStore(el, () => {
+			first += 1;
+		});
+		watchStore(el, () => {
+			second += 1;
+		});
+		el.store.set("label", "Send");
+		expect([first, second]).toEqual([0, 1]);
+		unwatchStore(el);
+	});
+});

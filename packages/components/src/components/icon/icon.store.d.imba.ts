@@ -14,6 +14,7 @@ export interface IconProps {
 export interface IconInstance extends IconProps, StoreActions<IconProps>, IStateTreeNode {
 	readonly svg: import("./icon-loader").IconData | null;
 	readonly loadedName: string | null;
+	readonly failedName: string | null;
 	readonly loading: boolean;
 	readonly decorative: boolean;
 	readonly needsLoad: boolean;

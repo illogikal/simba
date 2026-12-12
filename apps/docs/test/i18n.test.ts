@@ -2,8 +2,15 @@ import { describe, expect, test } from "bun:test";
 import { readdirSync, readFileSync } from "node:fs";
 import { join, relative } from "node:path";
 import { loadAllDocs } from "../src/docs/registry";
-import { i18n, LOCALES, t } from "../src/i18n/index";
+import { i18n, LOCALES, loadLocale, t } from "../src/i18n/index";
+import de from "../src/i18n/locales/de";
 import en from "../src/i18n/locales/en";
+import es from "../src/i18n/locales/es";
+import ja from "../src/i18n/locales/ja";
+import zh from "../src/i18n/locales/zh";
+
+/** Every locale file, loaded here rather than through LOCALES: the site fetches them on demand. */
+const MESSAGES: Record<string, unknown> = { en, de, es, ja, zh };
 
 const docs = await loadAllDocs();
 
@@ -40,8 +47,10 @@ describe("locales", () => {
 	test("English is the default and every language has exactly its keys and placeholders", () => {
 		expect(i18n.defaultLocale).toBe("en");
 		expect(LOCALES.en).toBeDefined();
-		for (const [code, locale] of Object.entries(LOCALES)) {
-			const messages = flatten(locale.messages as Tree);
+		// the picker and the locale files must be the same set
+		expect(Object.keys(LOCALES).sort()).toEqual(Object.keys(MESSAGES).sort());
+		for (const [code, messagesForCode] of Object.entries(MESSAGES)) {
+			const messages = flatten(messagesForCode as Tree);
 			expect({ code, keys: [...messages.keys()].sort() }).toEqual({ code, keys: [...english.keys()].sort() });
 			for (const [key, text] of english)
 				expect({ code, key, placeholders: placeholders(messages.get(key)!) }).toEqual({
@@ -50,6 +59,14 @@ describe("locales", () => {
 					placeholders: placeholders(text),
 				});
 		}
+	});
+
+	test("loadLocale fetches a language once, and says no to one we don't have", async () => {
+		expect(await loadLocale("en")).toBe(true); // in the bundle already
+		expect(await loadLocale("de")).toBe(true);
+		expect(i18n.translations.de).toBeDefined();
+		expect(await loadLocale("de")).toBe(true); // a second call is a no-op
+		expect(await loadLocale("kl")).toBe(false);
 	});
 
 	test("plural texts have one and other", () => {

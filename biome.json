@@ -34,5 +34,27 @@
 		"formatter": {
 			"quoteStyle": "double"
 		}
-	}
+	},
+	"overrides": [
+		{
+			"includes": ["e2e/**"],
+			"linter": {
+				"rules": {
+					"performance": {
+						"useDomNodeTextContent": "off"
+					}
+				}
+			}
+		},
+		{
+			"includes": ["apps/docs/test/highlight.test.ts"],
+			"linter": {
+				"rules": {
+					"suspicious": {
+						"noTemplateCurlyInString": "off"
+					}
+				}
+			}
+		}
+	]
 }

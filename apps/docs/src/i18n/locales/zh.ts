@@ -17,6 +17,8 @@ const zh: Messages = {
 	app: {
 		brandName: "Simba",
 		pageTitle: "%{name} · simba",
+		pageFailed: "页面的这部分没有加载成功。",
+		retry: "重试",
 		components: "组件",
 		guides: "指南",
 		siteNav: "站点",

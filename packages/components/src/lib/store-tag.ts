@@ -45,7 +45,7 @@ function warn(message: string) {
 /** The values an enumeration field accepts, for the warning (best effort). */
 function allowedValues(type: unknown): unknown[] | null {
 	let t = type as { _subtype?: unknown; _types?: { value?: unknown }[] } | undefined;
-	while (t && t._subtype) t = t._subtype as typeof t;
+	while (t?._subtype) t = t._subtype as typeof t;
 	const values = t?._types?.map((x) => x.value).filter((v) => v !== undefined);
 	return values?.length ? values : null;
 }

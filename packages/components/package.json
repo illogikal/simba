@@ -18,15 +18,15 @@
 		"!src/**/*.test.ts"
 	],
 	"dependencies": {
-		"@adobe/spectrum-css-workflow-icons": "^5.0.0",
+		"@adobe/spectrum-css-workflow-icons": "catalog:",
 		"imba": "catalog:",
 		"mobx": "catalog:",
 		"mobx-state-tree": "catalog:"
 	},
 	"devDependencies": {
-		"@spectrum-css/button": "^14.2.0",
-		"@spectrum-css/icon": "^9.2.0",
-		"@spectrum-css/progresscircle": "^5.2.0",
-		"@spectrum-css/tokens": "^16.0.2"
+		"@spectrum-css/button": "catalog:",
+		"@spectrum-css/icon": "catalog:",
+		"@spectrum-css/progresscircle": "catalog:",
+		"@spectrum-css/tokens": "catalog:"
 	}
 }

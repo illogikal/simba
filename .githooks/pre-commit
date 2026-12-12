@@ -10,7 +10,13 @@ staged=$(git diff --cached --name-only --diff-filter=ACMR)
 # formatting and lint of the staged files Biome handles (it skips the rest)
 echo "$staged" | tr '\n' '\0' | xargs -0 bunx biome check --no-errors-on-unmatched --files-ignore-unknown=true
 
-# generated files: the lists of components must match the folders
+# generated files must match what the generators would write now
 if echo "$staged" | grep -q "src/components/"; then
 	bun run --silent registry --check
+fi
+if echo "$staged" | grep -qE "\.store\.imba$|\.store\.d\.imba\.ts$"; then
+	bun run --silent types --check
+fi
+if echo "$staged" | grep -qE "\.styles\.imba$|tools/spectrum-to-imba\.ts$"; then
+	bun run --silent styles --check
 fi

@@ -7,21 +7,22 @@
  *   t("parse.unknown", { name: "colour" }) → 'Unknown value "colour" is ignored'
  *   plural texts are { one, other } and pick by `count`
  *
+ * English is in the app's own bundle, because it is the fallback for every missing key. The
+ * other languages are a chunk each, fetched when the visitor's language needs them (main.imba
+ * awaits that before mounting, so there is no flash of English), so a visitor downloads one
+ * language, not five.
+ *
  * To add a language:
  *   1. copy locales/en.ts to locales/<code>.ts and translate the strings, keeping the keys and
  *      the %{…} placeholders; type it `Messages` so TypeScript flags a missing or extra key
- *   2. add it to LOCALES below: `de: { name: "Deutsch", messages: de }`
+ *   2. add it to LOCALES below: `de: { name: "Deutsch", load: () => import("./locales/de") }`
  * The language picker in the header appears as soon as there is more than one language, and
  * test/i18n.test.ts checks every locale has exactly English's keys and placeholders.
  */
 import { I18n, type TranslateOptions } from "i18n-js";
 import { setStrings } from "simba";
 import { applyLanguage } from "simba/theme";
-import de from "./locales/de";
 import en from "./locales/en";
-import es from "./locales/es";
-import ja from "./locales/ja";
-import zh from "./locales/zh";
 
 /** A locale file: the same keys as English, every value a string. */
 export type Messages = { [K in keyof typeof en]: (typeof en)[K] extends string ? string : DeepStrings<(typeof en)[K]> };
@@ -30,36 +31,50 @@ type DeepStrings<T> = { [K in keyof T]: T[K] extends string ? string : DeepStrin
 export interface Locale {
 	/** the language's own name, shown in the picker: "English", "Deutsch" */
 	name: string;
-	messages: Messages;
+	/** English is in the bundle; the rest are fetched on demand */
+	load?: () => Promise<{ default: Messages }>;
 }
 
 /** Every language the site has. English is complete and the fallback for any missing key. */
 export const LOCALES: Record<string, Locale> = {
-	en: { name: "English", messages: en },
-	de: { name: "Deutsch", messages: de },
-	es: { name: "Español", messages: es },
-	ja: { name: "日本語", messages: ja },
-	zh: { name: "中文", messages: zh },
+	en: { name: "English" },
+	de: { name: "Deutsch", load: () => import("./locales/de") },
+	es: { name: "Español", load: () => import("./locales/es") },
+	ja: { name: "日本語", load: () => import("./locales/ja") },
+	zh: { name: "中文", load: () => import("./locales/zh") },
 };
 
 export const DEFAULT_LOCALE = "en";
 const STORAGE_KEY = "isn-docs-locale";
 
-export const i18n = new I18n(Object.fromEntries(Object.entries(LOCALES).map(([code, l]) => [code, l.messages])));
+export const i18n = new I18n({ en });
 i18n.defaultLocale = DEFAULT_LOCALE;
 i18n.enableFallback = true;
-i18n.locale = initialLocale();
-applyLanguage(i18n.locale);
-setLibraryStrings();
 
 /** The text for `key` in the current language. */
 export function t(key: string, options?: TranslateOptions): string {
 	return i18n.t(key, options);
 }
 
+/**
+ * Fetches a language's words if they aren't there yet. Resolves false for a language we don't
+ * have, or one whose chunk can't be fetched — the caller stays on the language it has.
+ */
+export async function loadLocale(code: string): Promise<boolean> {
+	const locale = LOCALES[code];
+	if (!locale) return false;
+	if (code === DEFAULT_LOCALE || i18n.translations[code]) return true;
+	try {
+		i18n.store({ [code]: (await locale.load?.())?.default });
+		return true;
+	} catch {
+		return false;
+	}
+}
+
 /** Switches the language (remembered for the next visit). Unknown codes are ignored. */
-export function setLocale(code: string): boolean {
-	if (!LOCALES[code]) return false;
+export async function setLocale(code: string): Promise<boolean> {
+	if (!(await loadLocale(code))) return false;
 	i18n.locale = code;
 	try {
 		globalThis.localStorage?.setItem(STORAGE_KEY, code);
@@ -75,7 +90,7 @@ function setLibraryStrings(): void {
 }
 
 /** The saved choice, else the browser's first language we have (exact, then by base: de-AT → de), else English. */
-function initialLocale(): string {
+export function initialLocale(): string {
 	let saved: string | null = null;
 	try {
 		saved = globalThis.localStorage?.getItem(STORAGE_KEY) ?? null;
@@ -87,4 +102,13 @@ function initialLocale(): string {
 		if (LOCALES[base]) return base;
 	}
 	return DEFAULT_LOCALE;
+}
+
+/** The language this visitor should see, ready to use. main.imba awaits this before mounting. */
+export async function startLocale(): Promise<void> {
+	const code = initialLocale();
+	if (code !== DEFAULT_LOCALE && !(await loadLocale(code))) return; // keep English
+	i18n.locale = code;
+	applyLanguage(code);
+	setLibraryStrings();
 }

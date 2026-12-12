@@ -3,17 +3,15 @@
  * tools/build.ts. The docs app loads it on demand the first time an editor is shown,
  * so the 3 MB editor never slows down the first page load.
  *
- * Only the core editor is included (no TypeScript/HTML/CSS language services): the
- * docs edit Imba, whose grammar is registered here.
+ * Only the core editor is included (editor.api.js, not editor.main.js, which registers every
+ * built-in language): the docs edit Imba, whose grammar is registered here.
+ *
+ * monaco-editor 0.58 declares the global MonacoEnvironment itself and maps its exports as
+ * "monaco-editor/<path under esm/vs>", so neither is spelled out here.
  */
-import * as monaco from "monaco-editor/esm/vs/editor/edcore.main.js";
+import * as monaco from "monaco-editor/editor/editor.api.js";
 import { theme as imbaDark } from "./imba-dark-theme.imba";
 import { configuration, grammar } from "./imba-language.imba";
-
-declare global {
-	// eslint-disable-next-line no-var
-	var MonacoEnvironment: { getWorker: (id: string, label: string) => Worker } | undefined;
-}
 
 const here = new URL(".", import.meta.url);
 

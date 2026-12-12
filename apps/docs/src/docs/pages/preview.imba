@@ -54,12 +54,15 @@ tag PreviewCard
 				if showCode
 					<CodeBlock title="{spec.name}.imba" code=playground.code>
 
-# Every documented component on one page (their code loads when the page opens).
+# Every documented component on one page. Each one's code is fetched when the page opens and
+# its card appears as soon as that component is there, so one slow or missing chunk doesn't
+# keep the others off the page.
 export tag PreviewPage
 	#loading = null
 
 	def render
-		#loading ||= Promise.all(docIds.map(loadComponent)).then(do imba.commit!)
+		#loading ||= docIds.map do(id)
+			loadComponent(id).then((do imba.commit!), do imba.commit!)
 		<self.isn-PreviewPage>
 			<h1.isn-H1> t("guides.preview")
 			<p.isn-DocPage-description>

@@ -17,6 +17,8 @@ const ja: Messages = {
 	app: {
 		brandName: "Simba",
 		pageTitle: "%{name} · simba",
+		pageFailed: "このページの一部を読み込めませんでした。",
+		retry: "再試行",
 		components: "コンポーネント",
 		guides: "ガイド",
 		siteNav: "サイト",
