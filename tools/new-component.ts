@@ -1,7 +1,8 @@
 /**
  * Adds a component: `bun run new <name> [--spectrum <package>]`, e.g. `bun run new checkbox`.
  *
- * - installs `@spectrum-css/<package>` (default: the name without dashes) in both workspaces
+ * - installs `@spectrum-css/<package>` (default: the name without dashes) in both workspaces,
+ *   with its version in the root catalog
  * - adds it to SOURCES in tools/spectrum-to-imba.ts and generates
  *   `<name>.styles.imba`, with a Local styles section for the tag's own rules
  * - writes the tag, its store, its docs spec and its preview, and regenerates the lists of
@@ -52,11 +53,24 @@ function edit(file: string, change: (text: string) => string) {
 	writeFileSync(file, next);
 }
 
-// 1. Spectrum's CSS package, in the library (styles) and the docs (metadata for the mods panel)
+// 1. Spectrum's CSS package, in the library (styles) and the docs (metadata for the mods panel).
+// Its version is written once, in the root package.json's workspaces.catalog, and both
+// workspaces point at it with "catalog:" — one place to bump, one Dependabot PR.
 const pkgDir = join(lib, "node_modules", pkg);
 if (!existsSync(pkgDir)) {
 	run(["bun", "add", "-d", pkg], lib);
-	run(["bun", "add", "-d", pkg], docs);
+	const installed = JSON.parse(readFileSync(join(pkgDir, "package.json"), "utf8")).version;
+	edit(join(root, "package.json"), (text) =>
+		text.replace(/(\n\t\t"catalog": \{\n)/, `$1\t\t\t"${pkg}": "^${installed}",\n`),
+	);
+	for (const workspace of [lib, docs]) {
+		edit(join(workspace, "package.json"), (text) =>
+			text.includes(`"${pkg}"`)
+				? text.replace(new RegExp(`("${pkg.replace("/", "\\/")}": )"[^"]+"`), '$1"catalog:"')
+				: text.replace(/("devDependencies": \{\n)/, `$1\t\t"${pkg}": "catalog:",\n`),
+		);
+	}
+	run(["bun", "install"], root);
 }
 const themes = existsSync(join(pkgDir, "dist/themes/express.css")) ? ', "dist/themes/express.css"' : "";
 const hasMetadata = existsSync(join(pkgDir, "metadata.json"));

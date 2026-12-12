@@ -158,9 +158,16 @@ hand to `index.imba`, `all.imba` and the component's own `.imba`.
 | `apps/docs/test/specs-match-stores.test.ts` | Docs props = store fields, same types and defaults. |
 | `apps/docs/test/i18n.test.ts` | Locale parity, placeholders, no hard-coded text, every component word present. |
 | `apps/docs/test/pages.test.ts` | Every preset applies cleanly. |
-| `e2e/smoke.test.ts` | Every page loads without console errors; axe in light and dark on every tab; Button layout and color snapshots; behaviour (pass-through, focus, live region). Add new guide pages to the `pages` list. |
+| `e2e/smoke.test.ts` | Every page loads without console errors; axe in light and dark on every tab; layout and color snapshots for every component's presets; behaviour (pass-through, focus, live region). Add new guide pages to the `pages` list. |
+| `packages/components/test/entry-points.test.ts` | Every component is reachable from `simba/<name>` and `simba/all`, and `exports` points at files that exist. |
+| `packages/components/test/server-render.test.ts` | Every component renders to HTML with no DOM, with its roles and ARIA attributes. |
 
 - Unit tests that pass invalid values on purpose set `storeWarnings.enabled = false`.
+- `bun run lint` is expected to print nothing. Two rules are off where they misfire, in
+  `biome.json`'s `overrides`: `performance/useDomNodeTextContent` under `e2e/` (Playwright's
+  `locator.innerText()` is not the DOM property the rule is about) and
+  `suspicious/noTemplateCurlyInString` in `highlight.test.ts` (its Imba samples contain
+  `{…}` inside ordinary strings). Both still apply everywhere else — don't widen them.
 - In TS tests, don't declare `store: any` as a class field on a fake tag: it shadows
   connectStore's accessor and the store is `undefined`.
 - Color checks: compare computed colors (`getComputedStyle`) as a text snapshot, not
@@ -202,6 +209,22 @@ hand to `index.imba`, `all.imba` and the component's own `.imba`.
 - Imba raises specificity: global css gets `:not(._0)`, scoped css gets `:not(#_)`. Spectrum fixes in a Local styles section may need a matching selector to win.
 - The router catches clicks on any `<a href>` without `://` and without a `target`, including `mailto:` and `tel:`. Give such links the `external` class (the Button does). In-app links should use `route-to`; the Button picks it automatically for internal hrefs (`internalPath` in `button.store.imba`).
 - `a?.b` is not optional chaining in Imba; use `a..b` / `a and a.b`. `bun run lint` fails if a global such as `fetch` compiles to `this.fetch`.
+
+## The package's public API
+
+Apps import from these; `test/entry-points.test.ts` checks they stay reachable, so don't rename
+or drop one without a thought for the people using it.
+
+- `simba/<name>` — one component: its tag, its store and `create<Name>Store`.
+- `simba` — the same helpers plus `theme`, `setStrings`, `connectStore`, `storeActions`,
+  `storeFactory`, `storeWarnings`, `watchStore`, `unwatchStore`.
+- `simba/all` — every component at once (generated; every component's CSS comes with it).
+- `simba/theme`, `simba/store-tag`, `simba/bun-plugin`.
+- `watchStore(el, onChange)` / `unwatchStore(el)` are for a tag that is **not** built with
+  `connectStore`: call them from `mount` and `unmount` to re-render on store changes.
+  `connectStore` does this itself, so a component made by `bun run new` never needs them.
+- `setStrings({ loading, pending })` replaces the components' own English words. Call it once,
+  before creating stores; stores already made keep the words they have.
 
 ## Bun / build gotchas
 

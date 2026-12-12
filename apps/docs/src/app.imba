@@ -66,10 +66,27 @@ def pageTitle path
 
 export tag app-root
 	#loading = {}
+	#failed = {}
 
-	# starts loading a page's code once; the page renders when it's there
+	# Starts loading a page's code once and renders nothing meanwhile (chunks are small and
+	# local, so this is a blink). If the chunk can't be fetched — a flaky connection, or a
+	# deploy that replaced it — the page says so and offers to try again.
 	def load key, start
-		#loading[key] ||= start!.then(do imba.commit!)
+		unless #loading[key]
+			#loading[key] = start!.then((do imba.commit!), do(error)
+				#failed[key] = error
+				imba.commit!
+			)
+		if #failed[key]
+			<div.isn-PageError role='alert'>
+				<p> t("app.pageFailed")
+				<Button variant='secondary' treatment='outline' @click=retry(key)> t("app.retry")
+
+	# a fresh attempt at a chunk that failed
+	def retry key
+		delete #failed[key]
+		delete #loading[key]
+		imba.commit!
 
 	def mount
 		imba.router.on('change') do imba.commit!

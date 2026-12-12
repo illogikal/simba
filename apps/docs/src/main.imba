@@ -1,9 +1,11 @@
 # Browser entry of the docs site (bundled by tools/build.ts into public/assets/app-<hash>.js).
 import { theme } from 'simba/theme'
 import './app'
-import { i18n } from './i18n/index'
+import { i18n, startLocale } from './i18n/index'
 
 theme.apply!
+# the visitor's language is fetched before the first render, so no English flashes first
+await startLocale()
 globalThis.document.documentElement.lang = i18n.locale
 # a language change re-renders the whole site with the new texts
 i18n.onChange do imba.commit!

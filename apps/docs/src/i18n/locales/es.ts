@@ -17,6 +17,8 @@ const es: Messages = {
 	app: {
 		brandName: "Simba",
 		pageTitle: "%{name} · simba",
+		pageFailed: "Esta parte del sitio no se cargó.",
+		retry: "Reintentar",
 		components: "Componentes",
 		guides: "Guías",
 		siteNav: "Sitio",

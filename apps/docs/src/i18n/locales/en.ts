@@ -15,6 +15,8 @@ export default {
 	app: {
 		brandName: "Simba",
 		pageTitle: "%{name} · simba",
+		pageFailed: "This part of the site didn't load.",
+		retry: "Try again",
 		components: "Components",
 		guides: "Guides",
 		siteNav: "Site",

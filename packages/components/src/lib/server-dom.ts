@@ -54,7 +54,7 @@ const ARIA_PROPERTIES = [
 ];
 
 /** ariaValueNow → aria-valuenow, role → role */
-export function ariaAttribute(property: string): string {
+function ariaAttribute(property: string): string {
 	return property === "role" ? "role" : `aria-${property.slice(4).toLowerCase()}`;
 }
 

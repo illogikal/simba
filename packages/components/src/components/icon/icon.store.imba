@@ -16,6 +16,10 @@ export const IconStore = types.model('IconStore', {
 	{
 		svg: null # type: import("./icon-loader").IconData | null
 		loadedName: null # type: string | null
+		# the name whose fetch failed: it isn't tried again until the name changes, so a
+		# render can't loop on a missing icon (icon-loader drops its own cache entry, so the
+		# next attempt is a fresh request)
+		failedName: null # type: string | null
 		loading: no
 	}
 ).views(do(store)
@@ -24,7 +28,7 @@ export const IconStore = types.model('IconStore', {
 			!store.label
 
 		get needsLoad
-			store.loadedName != store.name
+			store.loadedName != store.name and store.failedName != store.name
 	}
 ).actions(do(store)
 	{
@@ -35,6 +39,7 @@ export const IconStore = types.model('IconStore', {
 			const name = store.name
 			return Promise.resolve(store.svg) if store.loadedName == name
 			store.loadedName = name
+			store.failedName = null
 			store.svg = null
 			store.loading = no
 			return Promise.resolve(null) unless name
@@ -45,6 +50,10 @@ export const IconStore = types.model('IconStore', {
 			return null unless store.name == name and store.loadedName == name
 			store.svg = icon
 			store.loading = no
+			# nothing came back: let a later name change ask again
+			unless icon
+				store.loadedName = null
+				store.failedName = name
 			icon
 	}
 )

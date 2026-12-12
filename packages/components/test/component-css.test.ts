@@ -176,16 +176,24 @@ describe("components bring their Spectrum styles and their own Imba css", () => 
 	});
 });
 
-test("every token the library uses is defined: trimming component tokens left none out", () => {
+// Each component's own .styles.imba defines the component tokens it uses, which is why
+// tokens.styles.imba can leave out the ones for components simba doesn't have. This guards
+// the rest: a reference with no fallback of its own, in the library or in the docs app, whose
+// token nothing defines.
+test("nothing refers to a Spectrum token that no file defines", () => {
 	const tokens = readFileSync(join(root, "src/theme/tokens.styles.imba"), "utf8");
 	const defined = new Set<string>();
 	const used = new Set<string>();
-	for (const file of readdirSync(join(root, "src"), { recursive: true, encoding: "utf8" })) {
-		if (!/\.(imba|ts)$/.test(file)) continue;
-		const text = readFileSync(join(root, "src", file), "utf8");
-		for (const [, name] of text.matchAll(/^\s*--spectrum-([a-z0-9-]+):/gm)) defined.add(name!);
-		if (file.endsWith("tokens.styles.imba")) continue;
-		for (const [, name] of text.matchAll(/var\(--spectrum-([a-z0-9-]+)/g)) used.add(name!);
+	// the library, and the docs app: it is the biggest consumer of the tokens the library ships
+	for (const dir of [join(root, "src"), join(root, "../../apps/docs/src")]) {
+		for (const file of readdirSync(dir, { recursive: true, encoding: "utf8" })) {
+			if (!/\.(imba|ts|css)$/.test(file)) continue;
+			const text = readFileSync(join(dir, file), "utf8");
+			for (const [, name] of text.matchAll(/^\s*--spectrum-([a-z0-9-]+):/gm)) defined.add(name!);
+			if (file.endsWith("tokens.styles.imba")) continue;
+			// a second argument is a fallback the file provides itself, so the token may be absent
+			for (const [, name] of text.matchAll(/var\(--spectrum-([a-z0-9-]+)\s*\)/g)) used.add(name!);
+		}
 	}
 	// tokens.styles.imba's own references too: a kept token may point to another one
 	for (const [, name] of tokens.matchAll(/var\(--spectrum-([a-z0-9-]+)/g)) used.add(name!);
