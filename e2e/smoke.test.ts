@@ -63,6 +63,7 @@ async function open(path: string): Promise<{ page: Page; errors: string[] }> {
 const pages = [
 	"/get-started",
 	"/preview",
+	"/preview?view=presets",
 	"/variables",
 	"/colors",
 	"/form-submit",
@@ -79,6 +80,56 @@ describe("docs site", () => {
 			await page.close();
 		});
 	}
+
+	test("every preset of every component is on the page at once, each with its label", async () => {
+		const { page, errors } = await open("/preview?view=presets");
+		const cells = page.locator(".isn-PresetCell");
+		const labels = await page.locator(".isn-PresetCell-label").allTextContents();
+		expect(await cells.count()).toBeGreaterThanOrEqual(docs.length);
+		expect(labels.filter((l) => l.trim().length > 0).length).toBe(await cells.count());
+		// nothing is left empty: every stage drew its component
+		expect(await page.locator(".isn-PresetCell-stage:empty").count()).toBe(0);
+		expect(errors).toEqual([]);
+		await page.close();
+	});
+
+	test("a theme made in the color studio applies across the site and exports as one file", async () => {
+		const { page, errors } = await open("/colors");
+		const accent = () =>
+			page.evaluate(() =>
+				getComputedStyle(document.documentElement).getPropertyValue("--spectrum-accent-color-900").trim(),
+			);
+		const before = await accent();
+
+		await page.locator(".isn-Theme-form input").first().click();
+		// typed, not filled: Imba's handler runs on real input events
+		await page.keyboard.type("--spectrum-accent-color-900");
+		await page.locator(".isn-Theme-form input").nth(1).click();
+		await page.keyboard.press("ControlOrMeta+a");
+		await page.keyboard.type("#c026d3");
+		await page.getByRole("button", { name: "Add to theme" }).click();
+		await page.waitForFunction(
+			() =>
+				getComputedStyle(document.documentElement).getPropertyValue("--spectrum-accent-color-900").trim() === "#c026d3",
+		);
+
+		// the file holds it, and so does another page of the site
+		expect(await page.locator("pre").last().textContent()).toContain("--spectrum-accent-color-900: #c026d3");
+		await page.goto(`${base}/preview`);
+		await page.waitForLoadState("networkidle");
+		expect(await accent()).toBe("#c026d3");
+
+		await page.goto(`${base}/colors`);
+		await page.waitForLoadState("networkidle");
+		await page.getByRole("button", { name: "Clear theme" }).click();
+		await page.waitForFunction(
+			(was) =>
+				getComputedStyle(document.documentElement).getPropertyValue("--spectrum-accent-color-900").trim() === was,
+			before,
+		);
+		expect(errors).toEqual([]);
+		await page.close();
+	});
 
 	test("a Button with an internal href navigates without reloading", async () => {
 		const { page, errors } = await open("/components/button?href=/get-started");

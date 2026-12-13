@@ -209,6 +209,19 @@ hand to `index.imba`, `all.imba` and the component's own `.imba`.
 - Imba raises specificity: global css gets `:not(._0)`, scoped css gets `:not(#_)`. Spectrum fixes in a Local styles section may need a matching selector to win.
 - The router catches clicks on any `<a href>` without `://` and without a `target`, including `mailto:` and `tel:`. Give such links the `external` class (the Button does). In-app links should use `route-to`; the Button picks it automatically for internal hrefs (`internalPath` in `button.store.imba`).
 - `a?.b` is not optional chaining in Imba; use `a..b` / `a and a.b`. `bun run lint` fails if a global such as `fetch` compiles to `this.fetch`.
+- `.map(do({ a: 1 }))` makes the compiler give up ("Maximum call stack size exceeded"): Imba reads
+  those braces as the function's body, not as an object. Build the array with a `for` loop.
+- `compile()` returns errors in `result.errors`; it does not throw. A check that only catches
+  exceptions passes a file that cannot compile — `tools/check-imba-globals.ts` reads the field.
+- A bare assignment in an inline handler (`@input=(draft = e.target.value)`) declares a local in
+  that scope and leaves the field untouched. Write `self.draft = …`.
+- A module import shadows a tag field of the same name *inside methods*, with no warning: a field
+  `theme = themeOverrides` in a file that also does `import { theme } from 'simba/theme'` sends
+  every `theme.set(…)` in a method to the imported store. Don't reuse an imported name as a field.
+- mobx-state-tree refuses a view named after an `Object.prototype` member (`valueOf`, `toString`).
+- A real `<button>` inside another button is invalid and axe fails it; make the two siblings.
+- Playwright's `fill()` does not run Imba's input handlers. Click and `keyboard.type()` instead —
+  `fill()` on an Imba-bound field looks like it worked while the tag's field never changed.
 
 ## The package's public API
 

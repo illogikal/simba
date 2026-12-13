@@ -3,6 +3,9 @@ import tinycolor from 'tinycolor2'
 import { createColorStudio, PALETTE_STORAGE_KEY } from './color-studio.store'
 import { FORMATS, nearestColors, readableOn } from '../color-tools'
 import { collectVariables, isScaleColorToken } from '../css-vars'
+import { themeOverrides } from '../theme-overrides.store'
+import { exportCss, exportImba, OVERRIDE_SCOPES } from '../theme-overrides'
+import { CodeBlock } from '../code-block'
 import { theme } from 'simba/theme'
 import { Button } from 'simba/button'
 import { Icon } from 'simba/icon'
@@ -31,6 +34,122 @@ tag SwatchRow
 				.is-saved=studio.inPalette(color)
 				@click=studio.add(color)
 			> <span style="background: {color}">
+
+# The theme panel: give Spectrum variables new values, see them on the page as you go, and
+# take the set away as one file.
+tag ThemePanel
+	prop studio
+	prop names = []
+	prop onCopy
+	prop copied = null
+	# The overrides are read straight from the singleton, with no `theme` field of our own:
+	# this module imports `theme` from simba/theme, and inside a method that import shadows a
+	# field of the same name — the calls went to the wrong store, silently.
+	draftName = ''
+	draftValue = ''
+	draftScope = 'all'
+	format = 'imba'
+	#off = null
+
+	def mount
+		#off = onSnapshot(themeOverrides) do imba.commit!
+		draftValue = studio.formatted
+		# `list` is read-only on an input element, so Imba can't set it as a property
+		$variable.setAttribute('list', 'isn-theme-vars')
+
+	def unmount
+		#off..call!
+
+	get fileStem
+		(themeOverrides.name or 'theme').toLowerCase!.replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') or 'theme'
+
+	get fileName
+		format == 'imba' ? "{fileStem}.styles.imba" : "{fileStem}.css"
+
+	get fileText
+		format == 'imba' ? exportImba(themeOverrides.list, new Date, fileStem) : exportCss(themeOverrides.list)
+
+	def add
+		themeOverrides.set(draftName.trim!, draftValue, draftScope)
+		draftName = ''
+
+	# The handlers above write `self.draft…`: a bare `draft… = e.target.value` inside a handler
+	# declares a local in that scope instead of touching the field, and the field never changes.
+
+	# Saves the file the same way a person would: a link they click, revoked straight after.
+	def download
+		const blob = new Blob([fileText], type: 'text/plain')
+		const url = globalThis.URL.createObjectURL(blob)
+		const link = globalThis.document.createElement('a')
+		link.href = url
+		link.download = fileName
+		link.click!
+		globalThis.URL.revokeObjectURL(url)
+
+	def render
+		<self.isn-Panel-card.isn-Theme aria-label=t('themeStudio.title')>
+			<h2.isn-H2> t("themeStudio.title")
+			<p.isn-Help> t("themeStudio.help")
+
+			<div.isn-Theme-form>
+				<label.isn-Field>
+					<span.isn-Field-label> t("themeStudio.variable")
+					<input$variable.isn-Input
+						placeholder='--spectrum-accent-color-900'
+						value=draftName
+						@input=(self.draftName = e.target.value)
+						@keydown.enter=add!
+					>
+				<datalist id='isn-theme-vars'>
+					for name in names
+						<option value=name>
+				<label.isn-Field>
+					<span.isn-Field-label> t("themeStudio.value")
+					<input.isn-Input value=draftValue @input=(self.draftValue = e.target.value) @keydown.enter=add!>
+				<label.isn-Field>
+					<span.isn-Field-label> t("themeStudio.scope")
+					<select.isn-Select value=draftScope @change=(self.draftScope = e.target.value)>
+						for scope in OVERRIDE_SCOPES
+							<option value=scope> t("themeStudio.scopes.{scope}")
+				<div.isn-Theme-formActions>
+					<Button size='S' variant='secondary' treatment='outline' @click=(self.draftValue = studio.formatted)> t("themeStudio.useCurrent")
+					<Button size='S' icon='Add' disabled=(not draftName.trim!) @click=add!> t("themeStudio.add")
+
+			if themeOverrides.count
+				<ul.isn-Theme-list>
+					for item, index in themeOverrides.list
+						<li.isn-Theme-item key="{item.scope}-{item.name}">
+							<span.isn-Swatch.isn-Swatch--static> <span style="background: {item.value}">
+							<code.isn-Theme-name> item.name
+							<span.isn-Theme-value> item.value
+							<span.isn-Theme-scope> t("themeStudio.scopes.{item.scope}")
+							<button.isn-IconButton
+								type='button'
+								aria-label=t("themeStudio.remove", name: item.name)
+								@click=themeOverrides.removeAt(index)
+							> <Icon name='Close' size='S'>
+			else
+				<p.isn-Help> t("themeStudio.empty")
+
+			<div.isn-Theme-export>
+				<label.isn-Field>
+					<span.isn-Field-label> t("themeStudio.name")
+					<input.isn-Input value=themeOverrides.name @change=themeOverrides.rename(e.target.value)>
+				<div.isn-Segmented role='group' aria-label=t('themeStudio.format')>
+					for f in ['imba', 'css']
+						<button.isn-Segmented-item
+							type='button'
+							aria-pressed=(format == f ? 'true' : 'false')
+							.is-selected=(format == f)
+							@click=(self.format = f)
+						> f == 'imba' ? t('themeStudio.formatImba') : t('themeStudio.formatCss')
+				<div.isn-Theme-exportActions>
+					<Button size='S' icon='Download' disabled=(not themeOverrides.count) @click=download!> t("themeStudio.download")
+					<Button size='S' variant='secondary' treatment='outline' icon='Copy' disabled=(not themeOverrides.count) @click=onCopy(fileText, 'theme')>
+						copied == 'theme' ? t('colorStudio.copied') : t('colorStudio.copy')
+					<Button size='S' variant='danger' treatment='outline' icon='Delete' disabled=(not themeOverrides.count) @click=themeOverrides.clear!> t("themeStudio.clear")
+			if themeOverrides.count
+				<CodeBlock title=fileName code=fileText language=(format == 'imba' ? 'imba' : 'css')>
 
 # The saturation/brightness square: drag, click or use the arrow keys.
 tag StudioColorArea
@@ -91,6 +210,7 @@ export tag ColorStudioPage
 	draggingFile = no
 	#off = []
 	#timer = null
+	#names = null
 
 	def mount
 		readTokens!
@@ -123,6 +243,11 @@ export tag ColorStudioPage
 
 	get nearest
 		nearestColors(studio.color, tokens, 4)
+
+	# every variable the page declares, for the theme panel's suggestions
+	get tokenNames
+		#names ||= collectVariables(globalThis.document.styleSheets).map(do $1.name).sort!
+		#names
 
 	def copy text, what
 		try
@@ -219,10 +344,17 @@ export tag ColorStudioPage
 				<p.isn-Help> t("colorStudio.nearestHelp")
 				<ul.isn-Studio-tokens>
 					for token in nearest
-						<li>
+						# the two buttons are siblings: one inside the other would be invalid markup
+						<li.isn-Studio-tokenRow>
 							<button.isn-Studio-token type='button' @click=copy("var({token.name})", token.name)>
 								<span.isn-Swatch.isn-Swatch--static> <span style="background: {token.color}">
 								<span.isn-Studio-tokenName> copied == token.name ? t('colorStudio.copiedVar') : token.name
+							<button.isn-Studio-tokenSet
+								type='button'
+								aria-label=t("themeStudio.setToken", name: token.name)
+								title=t("themeStudio.setToken", name: token.name)
+								@click=themeOverrides.set(token.name, studio.formatted)
+							> <Icon name='ColorFill' size='S'>
 				<h2.isn-H2> t("colorStudio.fromImage")
 				<label.isn-Drop
 					.is-dragging=draggingFile
@@ -239,6 +371,8 @@ export tag ColorStudioPage
 				if studio.imageUrl
 					<SwatchRow colors=studio.imageColors studio=studio>
 					<Button size='S' variant='secondary' treatment='outline' icon='Close' @click=studio.clearImage!> t("colorStudio.removeImage")
+
+		<ThemePanel studio=studio names=tokenNames onCopy=copy copied=copied>
 
 		<section.isn-Panel-card.isn-Studio-palette aria-label=t('colorStudio.paletteTitle')>
 			<div.isn-Studio-paletteHead>

@@ -1,5 +1,8 @@
 # Browser entry of the docs site (bundled by tools/build.ts into public/assets/app-<hash>.js).
 import { theme } from 'simba/theme'
+# the saved theme overrides are applied as this module loads, so they are on every page and
+# not only on the color studio where they are made
+import './docs/theme-overrides.store'
 import './app'
 import { i18n, startLocale } from './i18n/index'
 

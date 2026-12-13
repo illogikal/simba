@@ -6,6 +6,41 @@ import { CodeBlock } from '../code-block'
 import { Button } from 'simba/button'
 import { t } from '../../i18n/index'
 
+# One component, every preset at once: a labelled stage each, so a whole component's range is
+# on screen together. No interaction, by design — this view is for comparing, and the card
+# above it is for trying things.
+tag PresetGrid
+	prop spec
+	prop preview
+	#presets = null
+
+	# Each preset's full values, taken from one throwaway playground: a preset usually names a
+	# couple of properties and the rest come from the defaults, so the values have to be merged
+	# the same way the interactive card merges them.
+	get presets
+		return #presets if #presets
+		const playground = createPlayground(spec)
+		const list = (spec.presets or []).map do(preset)
+			playground.applyPreset(preset.id)
+			{ id: preset.id, name: preset.name, values: Object.assign({}, playground.valueMap), stage: playground.stage }
+		# a component with no presets still gets one cell, showing its defaults
+		unless list.length
+			list.push({ id: 'default', name: t('preview.default'), values: Object.assign({}, playground.valueMap), stage: playground.stage })
+		#presets = list
+
+	def render
+		const Preview = preview
+		<self.isn-PresetGrid>
+			<h2.isn-H3> <a route-to="/components/{spec.id}"> spec.name
+			<p.isn-Help> spec.description
+			<div.isn-PresetGrid-items>
+				for preset in presets
+					<figure.isn-PresetCell key=preset.id>
+						<div.isn-Stage-canvas.isn-Stage-canvas--{preset.stage}.isn-PresetCell-stage>
+							if Preview
+								<{Preview} values=preset.values styleText=''>
+						<figcaption.isn-PresetCell-label> preset.name
+
 # One component: its preview, its presets as one-click chips, and its code.
 tag PreviewCard
 	prop spec
@@ -54,11 +89,30 @@ tag PreviewCard
 				if showCode
 					<CodeBlock title="{spec.name}.imba" code=playground.code>
 
-# Every documented component on one page. Each one's code is fetched when the page opens and
-# its card appears as soon as that component is there, so one slow or missing chunk doesn't
-# keep the others off the page.
+const VIEWS = ['cards', 'presets']
+
+# Every documented component on one page, in one of two views: a card each to play with, or
+# every preset of every component at once. The view is in the URL, so a link can open either.
+# Each component's code is fetched when the page opens and appears as soon as it is there, so
+# one slow or missing chunk doesn't keep the others off the page.
 export tag PreviewPage
 	#loading = null
+	view = 'cards'
+
+	def mount
+		const asked = new URLSearchParams(globalThis.location.search).get('view')
+		view = asked if VIEWS.indexOf(asked) >= 0
+
+	# the labels are looked up by name, not built from it, so every t() key stays greppable
+	def viewLabel name
+		name == 'presets' ? t("preview.viewPresets") : t("preview.viewCards")
+
+	def show next
+		return if view == next
+		view = next
+		const url = new URL(globalThis.location.href)
+		if next == VIEWS[0] then url.searchParams.delete('view') else url.searchParams.set('view', next)
+		globalThis.history.replaceState(null, '', url.pathname + url.search)
 
 	def render
 		#loading ||= docIds.map do(id)
@@ -67,8 +121,25 @@ export tag PreviewPage
 			<h1.isn-H1> t("guides.preview")
 			<p.isn-DocPage-description>
 				t("preview.description")
-			<div.isn-PreviewGrid>
-				for id in docIds
-					const loaded = loadedComponent(id)
-					if loaded
-						<PreviewCard key=id spec=loaded.spec preview=loaded.preview>
+			<div.isn-Chips.isn-PreviewPage-views role='group' aria-label=t("preview.view")>
+				for name in VIEWS
+					<button.isn-Chip
+						type='button'
+						aria-pressed=(view == name ? 'true' : 'false')
+						.is-selected=(view == name)
+						@click=show(name)
+					> viewLabel(name)
+			# the two views are separate branches, not one keyed loop: sharing the loop let Imba
+			# reuse a card's cached tag where a grid belonged
+			if view == 'presets'
+				<div.isn-PreviewGrid.isn-PreviewGrid--presets>
+					for id in docIds
+						const loaded = loadedComponent(id)
+						if loaded
+							<PresetGrid key="presets-{id}" spec=loaded.spec preview=loaded.preview>
+			else
+				<div.isn-PreviewGrid>
+					for id in docIds
+						const loaded = loadedComponent(id)
+						if loaded
+							<PreviewCard key="card-{id}" spec=loaded.spec preview=loaded.preview>

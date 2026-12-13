@@ -245,6 +245,32 @@ const off = theme.subscribe do(state) imba.commit!
 
 `createTheme(initial, storage)` makes another instance (pass `storage: null` for one that isn't saved). Invalid values are ignored, so a stale localStorage entry can't break start-up.
 
+## Your own theme (overriding the variables)
+
+Every colour, size and radius a component draws with is a `--spectrum-*` custom property, so a
+theme is a file that gives some of them new values. The docs' **Color studio** (`/colors`) builds
+one: pick a colour, set a variable to it, watch the whole site change, then download the file.
+
+```imba
+# my-theme.styles.imba — made in the color studio
+global css .spectrum.spectrum
+	--spectrum-accent-color-900: #c026d3
+
+global css .spectrum--dark.spectrum--dark
+	--spectrum-gray-50: #111111
+```
+
+```imba
+import 'simba/theme'
+import './my-theme.styles'   # after simba's own styles
+```
+
+The class is written twice on purpose. Imba compiles every `global css` selector with `:not(._0)`
+on the end, which puts simba's own tokens at specificity 0-2-0; a plain `.spectrum { … }` loses to
+them however late it is loaded. Repeating the class matches that weight, and the import order then
+decides — which is why the theme goes last. The studio also exports plain `.css` with the same
+doubled selectors, for an app that doesn't build Imba.
+
 ## Adding the next component
 
 ```bash
