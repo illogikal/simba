@@ -91,5 +91,6 @@ export const VariablesStore = types.model('VariablesStore', {
 			store.set('group', params.get('group') or 'all')
 			store.onlyReferences = params.get('onlyReferences') == 'true'
 			store.showChain = params.get('showChain') == 'true'
+			imba.commit!
 	}
 )
