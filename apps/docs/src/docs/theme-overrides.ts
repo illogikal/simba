@@ -90,6 +90,7 @@ const HEADER = "simba theme — made in the docs' color studio";
 export function exportCss(overrides: Override[], date = new Date()): string {
 	return [
 		`/* ${HEADER}, ${date.toISOString().slice(0, 10)}.`,
+		"   Outputting the css class twice, to outweigh Imba's `:not(._0)` framework styling.",
 		"   Load it after simba's own CSS; these rules win because they come later. */",
 		"",
 		toCss(overrides),
@@ -108,6 +109,7 @@ export function exportImba(overrides: Override[], date = new Date(), stem = "sim
 	return [
 		`# ${HEADER}, ${date.toISOString().slice(0, 10)}.`,
 		"#",
+		"# Outputting the css class twice, to outweigh Imba's `:not(._0)` framework styling.",
 		"# Import it after simba's theme. These rules come later, so they win:",
 		"#",
 		"#   import 'simba/theme'",
