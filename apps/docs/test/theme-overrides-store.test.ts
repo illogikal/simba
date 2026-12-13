@@ -46,14 +46,62 @@ describe("the theme store", () => {
 		expect(storage.items[OVERRIDES_STORAGE_KEY]).toContain("#3b63fb");
 
 		const saved = JSON.parse(storage.items[OVERRIDES_STORAGE_KEY]!);
-		saved.items.push({ name: "oops", value: "red", scope: "all" }, { name: "--x", value: "red", scope: "sideways" });
+		saved.themes[0].items.push(
+			{ name: "oops", value: "red", scope: "all" },
+			{ name: "--x", value: "red", scope: "sideways" },
+		);
 		const reloaded = createThemeOverrides(memoryStorage({ [OVERRIDES_STORAGE_KEY]: JSON.stringify(saved) }));
 		expect(reloaded.name).toBe("Ocean");
 		expect(reloaded.count).toBe(1);
 		expect(reloaded.lookup("--spectrum-accent-color-900", "all")).toBe("#3b63fb");
 	});
 
-	test("a theme file loads back in, so an exported theme can be taken up again", () => {
+	test("the single theme the first version saved is read as the first of many", () => {
+		const old = { name: "Ocean", items: [{ name: "--spectrum-gray-50", value: "#111", scope: "dark" }] };
+		const store = createThemeOverrides(memoryStorage({ [OVERRIDES_STORAGE_KEY]: JSON.stringify(old) }));
+		expect(store.themes.length).toBe(1);
+		expect(store.name).toBe("Ocean");
+		expect(store.lookup("--spectrum-gray-50", "dark")).toBe("#111");
+	});
+
+	test("several themes: adding, switching, and never ending up with none", () => {
+		const store = createThemeOverrides(null);
+		store.rename("First");
+		store.set("--spectrum-gray-50", "#111", "dark");
+		const second = store.add("Second");
+		expect(store.name).toBe("Second");
+		expect(store.count).toBe(0); // a new theme starts empty
+		expect(store.themes.length).toBe(2);
+
+		store.select(store.themes[0]!.id);
+		expect(store.name).toBe("First");
+		expect(store.count).toBe(1);
+		expect(store.scopesFor("--spectrum-gray-50")).toEqual(["dark"]);
+
+		store.removeTheme(second);
+		expect(store.themes.length).toBe(1);
+		store.removeTheme(store.themes[0]!.id);
+		expect(store.themes.length).toBe(1); // the last one removed leaves a fresh empty theme
+		expect(store.count).toBe(0);
+	});
+
+	test("importing a file makes a new theme and leaves the old one alone", () => {
+		const store = createThemeOverrides(null);
+		store.rename("First");
+		store.set("--spectrum-gray-50", "#999");
+
+		const file = exportImba([{ name: "--spectrum-accent-color-900", value: "#3b63fb", scope: "all" }]);
+		expect(store.import(file, "From a file")).toBe(1);
+		expect(store.name).toBe("From a file");
+		expect(store.count).toBe(1);
+		expect(store.import("nothing to see here")).toBe(0); // no overrides: no new theme
+		expect(store.themes.length).toBe(2);
+
+		store.select(store.themes[0]!.id);
+		expect(store.lookup("--spectrum-gray-50", "all")).toBe("#999");
+	});
+
+	test("a theme file can replace the active theme's overrides", () => {
 		const store = createThemeOverrides(null);
 		store.set("--spectrum-gray-50", "#111", "dark");
 		store.set("--spectrum-accent-color-900", "#3b63fb");

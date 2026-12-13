@@ -1001,6 +1001,217 @@ body {
 	}
 }
 
+/* ---------- theme page ---------- */
+.isn-ThemePage > .isn-Panel-card {
+	margin-block-end: 24px;
+}
+
+.isn-ThemeManager-row {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: end;
+	gap: 16px;
+	margin-block-end: 16px;
+}
+
+.isn-ThemeManager-actions {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 8px;
+}
+
+.isn-ThemeDrop {
+	min-block-size: 96px;
+}
+
+/* the two colour schemes, side by side */
+.isn-ThemeSamples {
+	display: grid;
+	grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+	gap: 16px;
+	margin-block-start: 16px;
+}
+
+.isn-ThemeSample {
+	display: flex;
+	flex-direction: column;
+	gap: 16px;
+	padding: 16px;
+	border: 1px solid var(--spectrum-gray-300);
+	border-radius: var(--spectrum-corner-radius-200, 8px);
+	background: var(--spectrum-gray-100);
+	color: var(--spectrum-gray-800);
+}
+
+.isn-ThemeSample-head .isn-H4 {
+	margin: 0;
+	color: var(--spectrum-gray-700);
+}
+
+.isn-ThemeSample-toolbar,
+.isn-ThemeSample-row,
+.isn-ThemeSample-actions {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 8px;
+}
+
+.isn-ThemeSample-card {
+	display: flex;
+	flex-direction: column;
+	gap: 10px;
+	padding: 16px;
+	border: 1px solid var(--spectrum-gray-300);
+	border-radius: var(--spectrum-corner-radius-200, 8px);
+	background: var(--spectrum-gray-50);
+}
+
+.isn-ThemeSample-title {
+	margin: 0;
+	font-size: var(--spectrum-font-size-200);
+	color: var(--spectrum-gray-900);
+}
+
+.isn-ThemeSample-text {
+	margin: 0;
+	font-size: var(--spectrum-font-size-100);
+	line-height: 1.5;
+	color: var(--spectrum-gray-700);
+}
+
+/* the variable list */
+.isn-VarList {
+	display: flex;
+	flex-direction: column;
+	gap: 2px;
+	margin: 12px 0 16px;
+	padding: 0;
+	list-style: none;
+}
+
+.isn-VarRow {
+	border-radius: var(--spectrum-corner-radius-100);
+}
+
+.isn-VarRow.is-overridden {
+	background: var(--spectrum-gray-100);
+}
+
+.isn-VarRow-head {
+	display: flex;
+	align-items: center;
+	gap: 10px;
+	inline-size: 100%;
+	padding: 6px 8px;
+	border: 0;
+	border-radius: var(--spectrum-corner-radius-100);
+	background: none;
+	color: inherit;
+	font: inherit;
+	text-align: start;
+	cursor: pointer;
+}
+
+.isn-VarRow-head:hover {
+	background: var(--spectrum-gray-200);
+}
+
+.isn-VarRow-name {
+	flex: 1;
+	overflow: hidden;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+	font-size: var(--spectrum-font-size-75);
+}
+
+.isn-VarRow-group,
+.isn-VarRow-value {
+	font-size: var(--spectrum-font-size-50);
+	color: var(--spectrum-gray-700);
+	white-space: nowrap;
+}
+
+/* a long value (a font stack, a shadow) is cut rather than pushing the page sideways */
+.isn-VarRow-value {
+	overflow: hidden;
+	text-overflow: ellipsis;
+	max-inline-size: 40%;
+}
+
+@media (max-width: 700px) {
+	.isn-VarRow-group,
+	.isn-VarRow-value {
+		display: none;
+	}
+
+	.isn-VarRow-detail {
+		padding-inline-start: 8px;
+	}
+}
+
+.isn-VarRow-badge {
+	padding: 2px 8px;
+	border-radius: 999px;
+	background: var(--spectrum-accent-background-color-default, var(--spectrum-accent-color-900));
+	color: var(--spectrum-white, #fff);
+	font-size: var(--spectrum-font-size-50);
+}
+
+.isn-VarRow-detail {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 24px;
+	padding: 4px 8px 14px 38px;
+}
+
+.isn-VarRow-facts {
+	flex: 1 1 260px;
+	display: grid;
+	grid-template-columns: auto 1fr;
+	gap: 4px 12px;
+	margin: 0;
+	font-size: var(--spectrum-font-size-75);
+}
+
+.isn-VarRow-facts dt {
+	color: var(--spectrum-gray-700);
+}
+
+.isn-VarRow-facts dd {
+	margin: 0;
+}
+
+.isn-VarRow-chain code {
+	color: var(--spectrum-gray-700);
+}
+
+.isn-VarRow-set {
+	flex: 1 1 320px;
+	display: flex;
+	flex-wrap: wrap;
+	align-items: end;
+	gap: 8px;
+}
+
+.isn-VarRow-set .isn-Field {
+	flex: 1 1 120px;
+}
+
+.isn-Contrast {
+	display: inline-block;
+	margin-inline-end: 10px;
+	font-variant-numeric: tabular-nums;
+}
+
+.isn-Contrast--fail {
+	color: var(--spectrum-negative-color-900, #d7373f);
+}
+
+.isn-Contrast--AA-large {
+	color: var(--spectrum-notice-color-900, #c4700c);
+}
+
 /* ---------- css variables page ---------- */
 .isn-Vars-probes {
 	display: none;

@@ -40,7 +40,7 @@ export function groupOf(selector: string): string | null {
 	return match ? match[1]! : null;
 }
 
-interface RuleLike {
+export interface RuleLike {
 	selectorText?: string;
 	style?: { length: number; [index: number]: string; getPropertyValue(name: string): string };
 	cssRules?: ArrayLike<RuleLike>;

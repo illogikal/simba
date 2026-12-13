@@ -66,6 +66,7 @@ const pages = [
 	"/preview?view=presets",
 	"/variables",
 	"/colors",
+	"/theme",
 	"/form-submit",
 	"/why",
 	...docs.map((d) => `/components/${d.id}`),
@@ -127,6 +128,43 @@ describe("docs site", () => {
 				getComputedStyle(document.documentElement).getPropertyValue("--spectrum-accent-color-900").trim() === was,
 			before,
 		);
+		expect(errors).toEqual([]);
+		await page.close();
+	});
+
+	test("the theme page: a scoped override reaches one scheme, and the variable list explains it", async () => {
+		const { page, errors } = await open("/theme");
+		await page.waitForSelector(".isn-VarRow");
+		const button = (scheme: string) =>
+			page.locator(`.isn-ThemeSample.spectrum--${scheme} .spectrum-Button--accent`).first();
+		const colour = (scheme: string) => button(scheme).evaluate((el) => getComputedStyle(el).backgroundColor);
+		const [lightBefore, darkBefore] = [await colour("light"), await colour("dark")];
+
+		// set the accent for light only, through the variable list
+		await page.getByLabel("Search variables").fill("accent-background-color-default");
+		await page.waitForTimeout(200);
+		await page.locator(".isn-VarRow-head").first().click();
+		const lightOnly = page.locator(".isn-VarRow-detail .isn-Field", { hasText: "Light only" }).locator("input");
+		await lightOnly.fill("rgb(192, 38, 211)");
+		await lightOnly.press("Enter");
+		await page.waitForTimeout(400);
+
+		expect(await colour("light")).toBe("rgb(192, 38, 211)");
+		expect(await colour("dark")).toBe(darkBefore);
+		expect(await page.locator(".isn-VarRow.is-overridden").count()).toBeGreaterThan(0);
+
+		// the detail says what the variable is built from and which components it reaches
+		const detail = await page.locator(".isn-VarRow-detail").first().innerText();
+		expect(detail).toContain("button");
+
+		// a second theme leaves the first alone, and switching back brings it back
+		await page.getByRole("button", { name: "New theme" }).click();
+		await page.waitForTimeout(300);
+		expect(await colour("light")).toBe(lightBefore);
+		await page.locator(".isn-ThemeManager select").selectOption({ index: 0 });
+		await page.waitForTimeout(300);
+		expect(await colour("light")).toBe("rgb(192, 38, 211)");
+
 		expect(errors).toEqual([]);
 		await page.close();
 	});

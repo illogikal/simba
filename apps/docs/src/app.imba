@@ -14,6 +14,7 @@ const GUIDES = [
 	{ path: '/preview', key: 'guides.preview', load: do import('./docs/pages/preview').then(do $1.PreviewPage) }
 	{ path: '/variables', key: 'guides.variables', load: do import('./docs/pages/variables').then(do $1.VariablesPage) }
 	{ path: '/colors', key: 'guides.colors', load: do import('./docs/pages/color-studio').then(do $1.ColorStudioPage) }
+	{ path: '/theme', key: 'guides.theme', load: do import('./docs/pages/theme').then(do $1.ThemePage) }
 	{ path: '/form-submit', key: 'guides.formSubmit', load: do import('./docs/pages/form-submit').then(do $1.FormSubmitPage) }
 ]
 
