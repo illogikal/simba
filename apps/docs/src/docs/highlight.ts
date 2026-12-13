@@ -1,6 +1,6 @@
 /**
  * A small syntax highlighter for the docs' code samples (CodeBlock): Imba, TypeScript /
- * JavaScript, HTML, TOML, YAML, .npmrc and shell. No dependencies, and lossless: the
+ * JavaScript, HTML, CSS, TOML, YAML, .npmrc and shell. No dependencies, and lossless: the
  * tokens' text joined back together is exactly the input, so copying stays exact.
  *
  *   highlight("const x = 1", "ts") → [{ text: "const", kind: "keyword" }, { text: " " }, …]
@@ -28,7 +28,7 @@ export interface Token {
 	kind?: TokenKind;
 }
 
-export type Language = "imba" | "ts" | "html" | "toml" | "yaml" | "ini" | "shell" | "text";
+export type Language = "imba" | "ts" | "html" | "css" | "toml" | "yaml" | "ini" | "shell" | "text";
 
 type Rule = [RegExp, TokenKind | ((match: RegExpExecArray, state: State) => TokenKind | undefined)];
 
@@ -105,6 +105,21 @@ const RULES: Record<Exclude<Language, "text">, Rule[]> = {
 		[/[A-Za-z_:][\w:.-]*(?=\s*=|\s|\/?>)/y, (_, s) => (s.inTag ? "attribute" : undefined)],
 		...STRINGS.slice(1),
 	],
+	css: [
+		[/\/\*[\s\S]*?(?:\*\/|$)/y, "comment"],
+		...STRINGS.slice(1),
+		// a custom property is the thing to see in a theme file, so it gets its own colour
+		[/--[\w-]+(?=\s*:)/y, "property"],
+		[/[a-z-]+(?=\s*:)/y, "property"],
+		[/@[a-z-]+/y, "keyword"],
+		[/var(?=\s*\()/y, "function"],
+		// a custom property used as a value: var(--x)
+		[/--[\w-]+/y, "property"],
+		[/#[0-9a-fA-F]{3,8}\b/y, "number"],
+		// a selector: what stands before a { on its own line
+		[/[.#:][\w-]+/y, "type"],
+		NUMBER,
+	],
 	toml: [
 		[/#[^\n]*/y, "comment"],
 		[/^\s*\[[^\]\n]*\]/my, "type"],
@@ -143,16 +158,23 @@ export function languageFor(title = ""): Language {
 	if (name.endsWith(".imba")) return "imba";
 	if (/\.(ts|tsx|js|jsx|mjs|cjs|json)$/.test(name)) return "ts";
 	if (/\.(html|vue|svelte)$/.test(name)) return "html";
+	if (name.endsWith(".css")) return "css";
 	if (name.endsWith(".toml")) return "toml";
 	if (/\.ya?ml$/.test(name) || name === ".yarnrc.yml") return "yaml";
 	if (name === ".npmrc" || name.endsWith(".ini")) return "ini";
 	return "text";
 }
 
-/** The code split into tokens; joined back together they are exactly `code`. */
-export function highlight(code: string, language: Language): Token[] {
-	if (language === "text") return [{ text: code }];
-	const rules = RULES[language];
+/**
+ * The code split into tokens; joined back together they are exactly `code`.
+ *
+ * A language with no rules here — "text", or anything a caller passes that this file doesn't
+ * know — comes back as one plain token. Highlighting is a nicety; a snippet in an unknown
+ * language should still be shown, not throw.
+ */
+export function highlight(code: string, language: Language | string): Token[] {
+	const rules = RULES[language as Exclude<Language, "text">];
+	if (!rules) return [{ text: code }];
 	const state: State = { inTag: false };
 	const tokens: Token[] = [];
 	let plain = "";

@@ -6,7 +6,7 @@ import { defaults } from "../src/docs/spec";
 
 const docs = await loadAllDocs();
 
-const LANGUAGES: Language[] = ["imba", "ts", "html", "toml", "yaml", "ini", "shell", "text"];
+const LANGUAGES: Language[] = ["imba", "ts", "html", "css", "toml", "yaml", "ini", "shell", "text"];
 const kinds = (tokens: Token[]) => tokens.filter((t) => t.kind).map((t) => `${t.kind}:${t.text}`);
 
 describe("highlight", () => {
@@ -62,7 +62,31 @@ describe("highlight", () => {
 		expect(languageFor("bunfig.toml")).toBe("toml");
 		expect(languageFor(".yarnrc.yml")).toBe("yaml");
 		expect(languageFor(".npmrc")).toBe("ini");
+		expect(languageFor("my-theme.css")).toBe("css");
 		expect(languageFor("Use a component")).toBe("text");
+	});
+
+	test("an unknown language is shown plain instead of throwing", () => {
+		const code = "body { color: red }";
+		// a title with no language, and a language this file doesn't know
+		expect(highlight(code, "text")).toEqual([{ text: code }]);
+		expect(highlight(code, "rust" as Language)).toEqual([{ text: code }]);
+		expect(highlight("", "css")).toEqual([]);
+	});
+
+	test("CSS: custom properties, values, selectors and comments", () => {
+		const code =
+			".spectrum--dark.spectrum--dark {\n\t/* note */\n\t--spectrum-gray-50: #111111;\n\tcolor: var(--x);\n}";
+		expect(kinds(highlight(code, "css"))).toEqual([
+			"type:.spectrum--dark",
+			"type:.spectrum--dark",
+			"comment:/* note */",
+			"property:--spectrum-gray-50",
+			"number:#111111",
+			"property:color",
+			"function:var",
+			"property:--x",
+		]);
 	});
 
 	test("Imba: keywords, strings, comments, tags and their attributes", () => {

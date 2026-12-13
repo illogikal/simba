@@ -149,7 +149,8 @@ tag ThemePanel
 						copied == 'theme' ? t('colorStudio.copied') : t('colorStudio.copy')
 					<Button size='S' variant='danger' treatment='outline' icon='Delete' disabled=(not themeOverrides.count) @click=themeOverrides.clear!> t("themeStudio.clear")
 			if themeOverrides.count
-				<CodeBlock title=fileName code=fileText language=(format == 'imba' ? 'imba' : 'css')>
+				# no `language`: the file name says which it is
+				<CodeBlock title=fileName code=fileText>
 
 # The saturation/brightness square: drag, click or use the arrow keys.
 tag StudioColorArea
