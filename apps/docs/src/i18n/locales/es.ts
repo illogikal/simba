@@ -500,7 +500,13 @@ const es: Messages = {
 			mods: "Establezca las propiedades personalizadas --mod-* de Spectrum en un componente o en cualquier antecesor. Cada página de componente las lista, con sus valores actuales, en Mods. Para cambios en toda la aplicación, anule los tokens; la página de [variables CSS](/variables) las lista todas.",
 		},
 	},
+	usedBy: {
+		label: "Lo usan",
+		help: "Un componente aparece si lee la variable, o lee otra que se resuelve en ella: es lo que usa el componente mientras no haya una variable más específica.",
+	},
+
 	variables: {
+		details: "Detalles de %{name}",
 		description:
 			"Cada token de Spectrum en esta página, con su valor en el tema actual. Haga clic en un nombre para copiar var(--name). Anúlelos en CSS global para re-estilizar toda la aplicación; las páginas de componentes listan las propiedades --mod-* propias de cada componente.",
 		search: "Buscar nombres y valores, p. ej. «gray 800» o «button»",

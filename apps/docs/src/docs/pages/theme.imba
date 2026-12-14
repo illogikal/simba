@@ -4,8 +4,9 @@ import { themeOverrides } from '../theme-overrides.store'
 import { ThemePanel } from '../theme-panel'
 import { OVERRIDE_SCOPES } from '../theme-overrides'
 import { collectVariables, filterVariables, GROUPS, kindOf, KINDS, referenceChain, referenceOf } from '../css-vars'
-import { componentsAffected, contrastLevel, contrastRatio, dependentsIndex, usageIndex } from '../theme-insight'
-import { docIds } from '../registry'
+import { contrastLevel, contrastRatio } from '../theme-insight'
+import { componentsUsing } from '../component-usage'
+import { VariableRow } from '../variable-row'
 import { Button } from 'simba/button'
 import { Icon } from 'simba/icon'
 import { ProgressCircle } from 'simba/progress-circle'
@@ -56,8 +57,6 @@ export tag ThemePage
 	vars = []
 	rawByName = new Map
 	groupMaps = new Map
-	usage = new Map
-	dependents = new Map
 	search = ''
 	group = 'all'
 	kinds = []
@@ -93,8 +92,6 @@ export tag ThemePage
 			byGroup.get(item.group).set(item.name, item.raw)
 		rawByName = global
 		groupMaps = byGroup
-		dependents = dependentsIndex(global)
-		usage = usageIndex(sheets, docIds)
 		const out = []
 		for item in collected
 			const resolved = resolveIn(item.name, item.group)
@@ -217,6 +214,7 @@ export tag ThemePage
 			<section.isn-Panel-card aria-label=t('themePage.variables')>
 				<h2.isn-H2> t("themePage.variables")
 				<p.isn-Help> t("themePage.variablesHelp")
+				<p.isn-Help> t("usedBy.help")
 				<div.isn-Vars-filters>
 					<label.isn-Field>
 						<span.isn-Field-label> t("variables.searchLabel")
@@ -243,22 +241,22 @@ export tag ThemePage
 					for item, index in filtered when index < shown
 						const scopes = themeOverrides.scopesFor(item.name)
 						const chain = referenceChain(item.name, mapFor(item.group))
-						const affected = componentsAffected(item.name, usage, dependents)
-						<li.isn-VarRow key="{item.group}-{item.name}" .is-overridden=(scopes.length > 0)>
-							<button.isn-VarRow-head
-								type='button'
-								aria-expanded=(expanded == "{item.group}-{item.name}" ? 'true' : 'false')
-								@click=(self.expanded = expanded == "{item.group}-{item.name}" ? null : "{item.group}-{item.name}")
+						const affected = componentsUsing(item.name)
+						const id = "{item.group}-{item.name}"
+						<li.isn-VarRow key=id .is-overridden=(scopes.length > 0)>
+							<VariableRow
+								name=item.name
+								kind=item.kind
+								value=item.resolved
+								label=t("variables.groups.{item.group}")
+								chain=chain
+								badge=(scopes.length ? t('themePage.overridden') : null)
+								expanded=(expanded == id)
+								detailId="detail-{id}"
+								onToggle=(do self.expanded = expanded == id ? null : id)
 							>
-								if item.kind == 'color'
-									<span.isn-Swatch.isn-Swatch--static> <span style="background: {item.resolved}">
-								<code.isn-VarRow-name> item.name
-								<span.isn-VarRow-group> t("variables.groups.{item.group}")
-								<span.isn-VarRow-value> item.resolved
-								if scopes.length
-									<span.isn-VarRow-badge> t("themePage.overridden")
-							if expanded == "{item.group}-{item.name}"
-								<div.isn-VarRow-detail>
+							if expanded == id
+								<div.isn-VarRow-detail id="detail-{id}">
 									<dl.isn-VarRow-facts>
 										<dt> t("themePage.default")
 										<dd>
