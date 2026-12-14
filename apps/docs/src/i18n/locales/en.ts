@@ -129,6 +129,40 @@ export default {
 			progress: "Progress",
 		},
 		values: {
+			informative: "Informative",
+			neutral: "Neutral",
+			positive: "Positive",
+			notice: "Notice",
+			negative: "Negative",
+			gray: "Gray",
+			red: "Red",
+			orange: "Orange",
+			yellow: "Yellow",
+			chartreuse: "Chartreuse",
+			celery: "Celery",
+			green: "Green",
+			seafoam: "Seafoam",
+			cyan: "Cyan",
+			indigo: "Indigo",
+			purple: "Purple",
+			fuchsia: "Fuchsia",
+			magenta: "Magenta",
+			blue: "Blue",
+			none: "Not pinned",
+			"block-start": "Top",
+			"block-end": "Bottom",
+			"inline-start": "Start",
+			"inline-end": "End",
+			online: "Online",
+			idle: "Idle",
+			busy: "Busy",
+			offline: "Offline",
+			XXXS: "Extra extra extra small",
+			XXXL: "Extra extra extra large",
+			standard: "Standard",
+			quiet: "Quiet",
+			white: "Static white",
+			black: "Static black",
 			default: "Default",
 			current: "Current text color",
 			XXS: "Extra extra small",
@@ -152,6 +186,207 @@ export default {
 		},
 	},
 	components: {
+		"action-button": {
+			name: "Action button",
+			description:
+				"Action buttons are the small buttons of toolbars and action groups. Unlike a button, one has a state of its own — selected or not — which suits “bold”, “list view”, “show grid”.",
+			props: {
+				label: {
+					description: "Text of the button. With `hideLabel`, it stays as the accessible name.",
+				},
+				icon: {
+					description: "Name of a Spectrum workflow icon shown before the label.",
+					placeholder: "e.g. Edit",
+				},
+				hideLabel: {
+					description: "Icon-only button. Keep a `label` so screen readers can name it.",
+				},
+				size: {
+					description: "Size of the button.",
+				},
+				treatment: {
+					description: "Filled, or quiet — no background until it is hovered.",
+				},
+				emphasized: {
+					description: "Colours the selected state with the accent colour instead of grey.",
+				},
+				static: {
+					description:
+						"Fixes the colours to white or black, for a button over a photo or a coloured banner where the theme's own colours would disappear.",
+				},
+				variant: {
+					description:
+						"Colour and meaning, the same set the Button has. `neutral` is Spectrum's own action button, which is what one looks like in a toolbar.",
+				},
+				look: {
+					description: "Filled or outlined, as on the Button. Separate from `treatment`, which makes the button quiet.",
+				},
+				pending: {
+					description:
+						"Shows a progress circle next to the label, in the button's own colors, slightly faded. The button stays focusable but swallows clicks.",
+				},
+				pendingLabel: {
+					description: "Word read after the label while pending (“Save pending”). Set it to translate it.",
+				},
+				succeeded: {
+					description:
+						"Shows success: the success variant, a checkmark and `successLabel`. Set by `action=` after the action finishes, or set it yourself.",
+				},
+				successLabel: {
+					description: "Label shown on success (“Saved”). Empty keeps the label.",
+				},
+				successDuration: {
+					description: "How long success shows, in milliseconds. 0 keeps it until the next click.",
+				},
+				failed: {
+					description:
+						"Shows the error: the danger variant, an alert icon and `errorLabel`. Set by `action=` when the action fails or times out, or set it yourself.",
+				},
+				errorLabel: {
+					description: "Label shown on an error (“Failed”). Empty keeps the label.",
+				},
+				errorDuration: {
+					description: "How long the error shows, in milliseconds. 0 keeps it until the next click.",
+				},
+				timeout: {
+					description:
+						"Milliseconds `action=` waits before it gives up with a TimeoutError. 0 waits as long as it takes.",
+				},
+				warned: {
+					description:
+						"Shows the warning: the warning variant, an alert icon and `warningLabel`. Set by `action=` when the action resolves with `{ warning }`, or set it yourself.",
+				},
+				warningLabel: {
+					description: "Label shown for a warning (“Partly sent”). Empty keeps the label.",
+				},
+				retries: {
+					description: "How many more times `action=` tries after a retryable error (network or 5xx).",
+				},
+				retryDelay: {
+					description: "Milliseconds before the first retry; each later retry waits twice as long.",
+				},
+				slowAfter: {
+					description: "Milliseconds pending before the button says `slowLabel`. 0 never does.",
+				},
+				slowLabel: {
+					description: "Label while it's slow (“Still sending…”). Empty keeps the label.",
+				},
+				slow: {
+					description: "Pending for longer than `slowAfter`: shows `slowLabel`. Set by the button itself.",
+				},
+				waitSeconds: {
+					description:
+						"Seconds the button stays locked after a rate limit (an error with `retryAfter`), counting down.",
+				},
+				waitLabel: {
+					description:
+						"Label while locked; `{seconds}` is the countdown (“Try again in {seconds} s”). Empty keeps the label.",
+				},
+				selected: {
+					description: "Whether the button is pressed. Reported as `aria-pressed`.",
+				},
+				disabled: {
+					description: "Stops the button working and dims it.",
+				},
+				hold: {
+					description:
+						"Shows the corner mark that says there is more behind a press and hold, for a button that opens a menu.",
+				},
+				toggles: {
+					description:
+						"Whether the button is a toggle. Off for a button that triggers something instead of staying pressed, which also drops `aria-pressed`.",
+				},
+			},
+			presets: {
+				default: "Default",
+				iconOnly: "Icon only",
+				selected: "Selected",
+				emphasized: "Emphasized",
+				quiet: "Quiet",
+				hold: "Hold",
+				disabled: "Disabled",
+				variants: "Danger",
+				outline: "Outlined success",
+				saving: "Saving",
+				failing: "Saving, with an error",
+			},
+		},
+		avatar: {
+			name: "Avatar",
+			description:
+				"An avatar shows who someone is: their picture, or their initials when there is no picture. A status dot can say whether they are around — and the status is spoken as well as shown.",
+			props: {
+				name: {
+					description:
+						"The person. Used for the initials when there is no picture, and as the accessible name of the avatar.",
+				},
+				src: {
+					description:
+						"The picture. With none, the initials of `name` are drawn in a colour taken from the name, so one person keeps the same colour everywhere.",
+					placeholder: "e.g. /people/ada.jpg",
+				},
+				size: {
+					description: "Size of the avatar.",
+				},
+				status: {
+					description:
+						"A presence dot. It is added to the accessible name too, since a coloured dot alone says nothing to someone who cannot see it.",
+				},
+				href: {
+					description: "Makes the avatar a link to this address.",
+					placeholder: "e.g. /people/ada",
+				},
+				disabled: {
+					description: "Dims the avatar and drops the link.",
+				},
+			},
+			presets: {
+				initials: "Initials",
+				picture: "Picture",
+				online: "Online",
+				busy: "Busy",
+				link: "As a link",
+				pictureLink: "Picture, as a link",
+				small: "Small",
+				disabled: "Disabled",
+			},
+		},
+		badge: {
+			name: "Badge",
+			description:
+				"Badges label a state or a category in a compact way — a status beside a title, a count on a card. The six semantic variants carry meaning; the colours do not, so never let colour alone say what happened.",
+			props: {
+				label: {
+					description:
+						'Text of the badge. Written as the tag\'s content (`<Badge> "Draft"`) or as `label=`. With an icon and no label, it becomes the accessible name.',
+				},
+				variant: {
+					description:
+						"Meaning or colour. `accent`, `informative`, `neutral`, `positive`, `notice` and `negative` are read as meaning; the rest are colours for telling categories apart.",
+				},
+				size: {
+					description: "Size of the badge.",
+				},
+				icon: {
+					description:
+						"Name of a Spectrum workflow icon shown before the label. With no label, the badge is icon-only.",
+					placeholder: "e.g. Checkmark",
+				},
+				hideLabel: { description: "Icon-only badge. Keep a `label` so screen readers can name it." },
+				fixed: {
+					description: "Pins the badge to an edge of whatever contains it, for a badge over a card or an image.",
+				},
+			},
+			presets: {
+				default: "Default",
+				shipped: "Shipped",
+				failed: "Failed",
+				notice: "Needs review",
+				category: "Category",
+				large: "Large accent",
+				iconOnly: "Icon only",
+			},
+		},
 		button: {
 			name: "Button",
 			description:

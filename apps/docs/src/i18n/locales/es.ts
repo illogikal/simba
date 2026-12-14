@@ -131,6 +131,40 @@ const es: Messages = {
 			progress: "Progreso",
 		},
 		values: {
+			informative: "Informativo",
+			neutral: "Neutro",
+			positive: "Positivo",
+			notice: "Aviso",
+			negative: "Negativo",
+			gray: "Gris",
+			red: "Rojo",
+			orange: "Naranja",
+			yellow: "Amarillo",
+			chartreuse: "Chartreuse",
+			celery: "Apio",
+			green: "Verde",
+			seafoam: "Verde mar",
+			cyan: "Cian",
+			indigo: "Índigo",
+			purple: "Morado",
+			fuchsia: "Fucsia",
+			magenta: "Magenta",
+			blue: "Azul",
+			none: "Sin fijar",
+			"block-start": "Arriba",
+			"block-end": "Abajo",
+			"inline-start": "Inicio",
+			"inline-end": "Fin",
+			online: "En línea",
+			idle: "Ausente",
+			busy: "Ocupado",
+			offline: "Desconectado",
+			XXXS: "Extra extra extra pequeño",
+			XXXL: "Extra extra extra grande",
+			standard: "Estándar",
+			quiet: "Discreto",
+			white: "Blanco estático",
+			black: "Negro estático",
 			default: "Predeterminado",
 			current: "Color del texto actual",
 			XXS: "Extra extra pequeño",
@@ -154,6 +188,210 @@ const es: Messages = {
 		},
 	},
 	components: {
+		"action-button": {
+			name: "Botón de acción",
+			description:
+				"Los botones de acción son los botones pequeños de las barras de herramientas y los grupos de acciones. A diferencia de un botón, tienen un estado propio —seleccionado o no—, ideal para «negrita», «vista de lista» o «mostrar cuadrícula».",
+			props: {
+				label: {
+					description: "Texto del botón. Con `hideLabel` se mantiene como nombre accesible.",
+				},
+				icon: {
+					description: "Nombre de un icono de flujo de trabajo de Spectrum mostrado antes del texto.",
+					placeholder: "p. ej. Edit",
+				},
+				hideLabel: {
+					description: "Solo icono. Mantén un `label` para que los lectores de pantalla puedan nombrarlo.",
+				},
+				size: {
+					description: "Tamaño del botón.",
+				},
+				treatment: {
+					description: "Relleno o discreto: sin fondo hasta que se pasa el cursor.",
+				},
+				emphasized: {
+					description: "Colorea el estado seleccionado con el color de acento en lugar de gris.",
+				},
+				static: {
+					description:
+						"Fija los colores en blanco o negro, para un botón sobre una foto o un banner de color donde los colores del tema se perderían.",
+				},
+				variant: {
+					description:
+						"Color y significado, el mismo conjunto que tiene el botón. `neutral` es el botón de acción propio de Spectrum, que es su aspecto en una barra de herramientas.",
+				},
+				look: {
+					description: "Relleno o contorno, como en el botón. Es independiente de `treatment`, que lo vuelve discreto.",
+				},
+				pending: {
+					description:
+						"Muestra un círculo de progreso junto a la etiqueta, con los colores del botón, algo atenuados. El botón sigue siendo enfocable pero ignora los clics.",
+				},
+				pendingLabel: {
+					description:
+						"Palabra que se lee después de la etiqueta mientras está pendiente («Save pending»). Ajústela para traducirla.",
+				},
+				succeeded: {
+					description:
+						"Muestra el éxito: la variante de éxito, una marca de verificación y `successLabel`. Lo activa `action=` al terminar la acción, o puede activarlo usted.",
+				},
+				successLabel: {
+					description: "Etiqueta que se muestra al tener éxito («Guardado»). Vacía mantiene la etiqueta.",
+				},
+				successDuration: {
+					description: "Cuánto tiempo se muestra el éxito, en milisegundos. 0 lo mantiene hasta el siguiente clic.",
+				},
+				failed: {
+					description:
+						"Muestra el error: la variante de peligro, un icono de alerta y `errorLabel`. Lo activa `action=` cuando la acción falla o se agota el tiempo, o puede activarlo usted.",
+				},
+				errorLabel: {
+					description: "Etiqueta que se muestra en caso de error («Error»). Vacía mantiene la etiqueta.",
+				},
+				errorDuration: {
+					description: "Cuánto tiempo se muestra el error, en milisegundos. 0 lo mantiene hasta el siguiente clic.",
+				},
+				timeout: {
+					description:
+						"Milisegundos que `action=` espera antes de rendirse con un TimeoutError. 0 espera lo que haga falta.",
+				},
+				warned: {
+					description:
+						"Muestra la advertencia: la variante de advertencia, un icono de alerta y `warningLabel`. Lo activa `action=` cuando la acción se resuelve con `{ warning }`, o puede activarlo usted.",
+				},
+				warningLabel: {
+					description: "Etiqueta para una advertencia («Enviado en parte»). Vacía mantiene la etiqueta.",
+				},
+				retries: {
+					description: "Cuántas veces más lo intenta `action=` tras un error que se puede repetir (red o 5xx).",
+				},
+				retryDelay: {
+					description: "Milisegundos antes del primer reintento; cada reintento siguiente espera el doble.",
+				},
+				slowAfter: {
+					description: "Milisegundos pendiente antes de que el botón muestre `slowLabel`. 0: nunca.",
+				},
+				slowLabel: {
+					description: "Etiqueta cuando tarda («Sigue enviando…»). Vacía mantiene la etiqueta.",
+				},
+				slow: {
+					description: "Pendiente más de `slowAfter`: muestra `slowLabel`. Lo activa el propio botón.",
+				},
+				waitSeconds: {
+					description:
+						"Segundos que el botón queda bloqueado tras un límite de peticiones (un error con `retryAfter`), en cuenta atrás.",
+				},
+				waitLabel: {
+					description:
+						"Etiqueta mientras está bloqueado; `{seconds}` es la cuenta atrás («Reintente en {seconds} s»). Vacía mantiene la etiqueta.",
+				},
+				selected: {
+					description: "Si el botón está pulsado. Se comunica como `aria-pressed`.",
+				},
+				disabled: {
+					description: "Deshabilita el botón y lo atenúa.",
+				},
+				hold: {
+					description:
+						"Muestra la marca de esquina que indica que hay más al mantener pulsado, para un botón que abre un menú.",
+				},
+				toggles: {
+					description:
+						"Si el botón es un conmutador. Desactívalo para un botón que lanza algo en vez de quedarse pulsado; también quita `aria-pressed`.",
+				},
+			},
+			presets: {
+				default: "Predeterminado",
+				iconOnly: "Solo icono",
+				selected: "Seleccionado",
+				emphasized: "Enfatizado",
+				quiet: "Discreto",
+				hold: "Mantener",
+				disabled: "Deshabilitado",
+				variants: "Peligro",
+				outline: "Éxito con contorno",
+				saving: "Guardando",
+				failing: "Guardado con error",
+			},
+		},
+		avatar: {
+			name: "Avatar",
+			description:
+				"Un avatar muestra quién es alguien: su foto, o sus iniciales cuando no hay foto. Un punto de estado puede indicar si está disponible, y ese estado también se lee en voz alta.",
+			props: {
+				name: {
+					description: "La persona. Se usa para las iniciales cuando no hay foto y como nombre accesible del avatar.",
+				},
+				src: {
+					description:
+						"La foto. Sin ella se dibujan las iniciales de `name`, en un color derivado del nombre, de modo que cada persona conserva su color.",
+					placeholder: "p. ej. /people/ada.jpg",
+				},
+				size: {
+					description: "Tamaño del avatar.",
+				},
+				status: {
+					description:
+						"Un punto de presencia. También se añade al nombre accesible, porque un punto de color por sí solo no dice nada a quien no lo ve.",
+				},
+				href: {
+					description: "Convierte el avatar en un enlace a esta dirección.",
+					placeholder: "p. ej. /people/ada",
+				},
+				disabled: {
+					description: "Atenúa el avatar y quita el enlace.",
+				},
+			},
+			presets: {
+				initials: "Iniciales",
+				picture: "Foto",
+				online: "En línea",
+				busy: "Ocupado",
+				link: "Como enlace",
+				pictureLink: "Foto con enlace",
+				small: "Pequeño",
+				disabled: "Deshabilitado",
+			},
+		},
+		badge: {
+			name: "Insignia",
+			description:
+				"Las insignias etiquetan un estado o una categoría de forma compacta: un estado junto a un título, un recuento en una tarjeta. Las seis variantes semánticas tienen significado; los colores no, así que el color nunca debe ser lo único que lo diga.",
+			props: {
+				label: {
+					description:
+						'Texto de la insignia. Como contenido de la etiqueta (`<Badge> "Borrador"`) o como `label=`. Con icono y sin texto, pasa a ser el nombre accesible.',
+				},
+				variant: {
+					description:
+						"Significado o color. `accent`, `informative`, `neutral`, `positive`, `notice` y `negative` se leen como significado; el resto son colores para distinguir categorías.",
+				},
+				size: {
+					description: "Tamaño de la insignia.",
+				},
+				icon: {
+					description:
+						"Nombre de un icono de flujo de trabajo de Spectrum mostrado antes del texto. Sin texto, la insignia es solo icono.",
+					placeholder: "p. ej. Checkmark",
+				},
+				hideLabel: {
+					description: "Insignia de solo icono. Mantén un `label` para que los lectores de pantalla puedan nombrarla.",
+				},
+				fixed: {
+					description:
+						"Fija la insignia a un borde del elemento que la contiene, para una insignia sobre una tarjeta o una imagen.",
+				},
+			},
+			presets: {
+				default: "Predeterminado",
+				shipped: "Enviado",
+				failed: "Fallido",
+				notice: "Requiere revisión",
+				category: "Categoría",
+				large: "Grande, acento",
+				iconOnly: "Solo icono",
+			},
+		},
 		button: {
 			name: "Botón",
 			description:

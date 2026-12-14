@@ -59,6 +59,25 @@ function viewType(value: unknown): string {
 }
 
 /** The type stated in a `# type: <type>` comment on the line that defines `name`. */
+/**
+ * A store can be composed from a model in another file (`types.compose('ButtonStore',
+ * ActionRunner, …)`). The composed instance has that model's views and actions, but their
+ * `# type:` comments live in the other file — so the sources of the modules this one imports
+ * are searched too, or every shared action would be typed `(...args: any[]) => any`.
+ */
+function sourceWithImports(file: string, source: string): string {
+	const parts = [source];
+	for (const m of source.matchAll(/^import\s+(?:[^'"]*from\s+)?['"](\.[^'"]+)['"]/gm)) {
+		try {
+			const { file: target } = resolveTarget(file, m[1]!);
+			if (target.endsWith(".imba")) parts.push(readFileSync(target, "utf8"));
+		} catch {
+			// a specifier that doesn't resolve to a file here is not ours to type
+		}
+	}
+	return parts.join("\n");
+}
+
 function annotation(source: string, name: string): string | null {
 	const line = new RegExp(`^\\s*(?:get\\s+|export\\s+def\\s+)?${name}\\b[^\\n]*#\\s*type:\\s*(.+)$`, "m");
 	return source.match(line)?.[1]?.trim() ?? null;
@@ -92,9 +111,10 @@ function modelDeclarations(name: string, model: any, source: string): string[] {
 }
 
 async function declarations(file: string): Promise<string> {
-	const source = readFileSync(file, "utf8");
+	const own = readFileSync(file, "utf8");
+	const source = sourceWithImports(file, own);
 	const reexports: Reexport[] = [];
-	for (const m of source.matchAll(REEXPORT)) {
+	for (const m of own.matchAll(REEXPORT)) {
 		const { ts } = resolveTarget(file, m[3]!);
 		const names =
 			m[1] === "*"

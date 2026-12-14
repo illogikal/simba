@@ -69,6 +69,24 @@ export const SOURCES: StyleSource[] = [
 		package: "@spectrum-css/progresscircle",
 		files: ["dist/index.css", "dist/themes/express.css"],
 	},
+	{
+		out: "src/components/badge/badge.styles.imba",
+		title: "Spectrum badge",
+		package: "@spectrum-css/badge",
+		files: ["dist/index.css"],
+	},
+	{
+		out: "src/components/avatar/avatar.styles.imba",
+		title: "Spectrum avatar",
+		package: "@spectrum-css/avatar",
+		files: ["dist/index.css"],
+	},
+	{
+		out: "src/components/action-button/action-button.styles.imba",
+		title: "Spectrum action button",
+		package: "@spectrum-css/actionbutton",
+		files: ["dist/index.css", "dist/themes/express.css"],
+	},
 ];
 
 // ---------------------------------------------------------------- CSS parsing
@@ -179,6 +197,31 @@ const PSEUDO_TO_MODIFIER = [
 	"placeholder",
 	"first-child",
 	"last-child",
+	// Imba's parser gives up on any pseudo-class it doesn't know, with an internal error that
+	// names no selector. These all compile back to the real pseudo-class (checked by a test);
+	// anything not listed is left alone, so a new one fails loudly instead of quietly becoming
+	// a class selector — which is what `@any-link` does, and why the list isn't open-ended.
+	"only-child",
+	"only-of-type",
+	"first-of-type",
+	"last-of-type",
+	"nth-child",
+	"nth-of-type",
+	"nth-last-child",
+	"nth-last-of-type",
+	"read-only",
+	"read-write",
+	"indeterminate",
+	"required",
+	"optional",
+	"valid",
+	"invalid",
+	"in-range",
+	"out-of-range",
+	"target",
+	"visited",
+	"link",
+	"fullscreen",
 ];
 
 const PSEUDO_PATTERN = new RegExp(`::?(${PSEUDO_TO_MODIFIER.join("|")})(?![\\w-])`, "g");
@@ -189,8 +232,10 @@ export function convertSelector(selector: string): string {
 			part
 				.replace(/\s+/g, " ")
 				.replace(/:not\(/g, "@not(")
-				// Imba fails on `:lang(ja)`; its own form is `@lang(ja)`
+				// Imba fails on `:lang(ja)` and `:dir(rtl)`; its own form is `@lang(ja)` /
+				// `@dir(rtl)`, and both compile back to the plain CSS pseudo-class
 				.replace(/:lang\(/g, "@lang(")
+				.replace(/:dir\(/g, "@dir(")
 				.replace(PSEUDO_PATTERN, "@$1"),
 		)
 		.join(", ");
@@ -249,10 +294,21 @@ export function protectKeywords(value: string): string {
 	);
 }
 
+/**
+ * `var(--x,)` — an empty fallback, which Spectrum uses for "this, or nothing" — becomes
+ * `var(--x, initial)`. Imba's parser rejects the empty form, and a property's initial value
+ * is what "nothing" means here: `transform: var(--spectrum-logical-rotation,)` is no rotation.
+ * Dropping the comma instead would change what happens on an inherited property, where an
+ * invalid var() falls back to the inherited value rather than to the initial one.
+ */
+export function fillEmptyFallbacks(value: string): string {
+	return value.replace(/var\(\s*(--[\w-]+)\s*,\s*\)/g, "var($1, initial)");
+}
+
 export function convertDecl([property, rawValue]: Decl): Decl[] {
 	if (/!important/i.test(rawValue))
 		throw new Error(`!important is not supported by Imba css: ${property}: ${rawValue}`);
-	const value = /["']/.test(rawValue) ? rawValue : protectKeywords(rawValue);
+	const value = fillEmptyFallbacks(/["']/.test(rawValue) ? rawValue : protectKeywords(rawValue));
 	if (property.startsWith("--")) return [[property, value]];
 	if (property === "transition") return expandTransition(value);
 	if (property === "inset") {
@@ -318,6 +374,106 @@ export function splitLocal(file: string): { generated: string; local: string } {
 	const at = file.indexOf(`\n${LOCAL_MARKER}`);
 	if (at < 0) return { generated: file, local: "" };
 	return { generated: file.slice(0, at + 1).replace(/\n+$/, "\n"), local: file.slice(at + 1) };
+}
+
+// ---------------------------------------------------------------- mod hooks
+
+/**
+ * Line that starts the generated list of `--mod-*` hooks at the end of a styles file.
+ * `bun run styles` rewrites the block below it; `--check` reports it when it has drifted.
+ */
+export const MOD_MARKER = "# ==== Mod hooks";
+
+/** The file without its mod-hook block (and without the blank lines before it). */
+export function stripMods(file: string): string {
+	const at = file.indexOf(`\n${MOD_MARKER}`);
+	return at < 0 ? file : `${file.slice(0, at).replace(/\n+$/, "")}\n`;
+}
+
+/** Every `--mod-*` custom property a file reads, in name order. */
+export function modHooks(file: string): string[] {
+	const names = new Set<string>();
+	for (const [, name] of stripMods(file).matchAll(/var\(\s*(--mod-[a-zA-Z0-9-]+)/g)) names.add(name!);
+	return [...names].sort();
+}
+
+const squash = (name: string) => name.replace(/-/g, "");
+
+/**
+ * Every component name a hook could belong to: Spectrum's own (COMPONENT_TOKEN_PREFIXES) plus
+ * the directories under src/components, since a component simba has written itself — icon —
+ * is not in Spectrum's list.
+ */
+function componentNames(): string[] {
+	let dirs: string[] = [];
+	try {
+		dirs = readdirSync(join(root, "src/components"), { withFileTypes: true })
+			.filter((entry) => entry.isDirectory())
+			.map((entry) => entry.name);
+	} catch {}
+	return [...new Set([...COMPONENT_TOKEN_PREFIXES, ...dirs])];
+}
+
+/**
+ * Sorts a file's hooks into the component's own, another component's, and the global ones
+ * that stand for a global token (`--mod-animation-duration-100`). Spectrum is not consistent
+ * about the hyphens in a component's own hooks (`--mod-actionbutton-…` beside
+ * `--mod-progress-circle-…`), so the match ignores them.
+ */
+export function groupHooks(names: string[], component: string): Record<"own" | "other" | "global", string[]> {
+	const others = componentNames().filter((prefix) => squash(prefix) !== squash(component));
+	const out: Record<"own" | "other" | "global", string[]> = { own: [], other: [], global: [] };
+	for (const name of names) {
+		const rest = squash(name.slice("--mod-".length));
+		if (component && rest.startsWith(squash(component))) out.own.push(name);
+		else if (others.some((prefix) => rest.startsWith(squash(prefix)))) out.other.push(name);
+		else out.global.push(name);
+	}
+	return out;
+}
+
+const WHY = [
+	"# Spectrum's --mod-* custom properties are override hooks: nothing declares them, so every",
+	"# read here falls through to the --spectrum-* token behind it until an app — or the docs Mods",
+	"# panel, which sets them on the wrapper — gives one a value on the element or an ancestor.",
+	"# Declaring them here with a value of their own would shadow those overrides, so this is a",
+	"# list of what the file reads, not a declaration of it.",
+];
+
+/** The `# ==== Mod hooks` block for one component's styles file, or "" when it reads none. */
+export function modBlock(file: string, component: string): string {
+	const groups = groupHooks(modHooks(file), component);
+	const lines = [`${MOD_MARKER} read by this file (generated by \`bun run styles\`) ====`, "#", ...WHY];
+	const section = (title: string, names: string[]) => {
+		if (!names.length) return;
+		lines.push("#", `# ${title}`, ...names.map((name) => `#   ${name}`));
+	};
+	if (!groups.own.length && !groups.other.length && !groups.global.length) return "";
+	section("Its own:", groups.own);
+	section("Another component's, read through this one:", groups.other);
+	section("Global, for a token of the same name (see theme/tokens.styles.imba):", groups.global);
+	return `${lines.join("\n")}\n`;
+}
+
+/** The block for tokens.styles.imba: the global hooks every styles file in the library reads. */
+export function globalModBlock(files: { path: string; text: string }[]): string {
+	const names = new Set<string>();
+	for (const { path, text } of files) {
+		const component = /src\/components\/([^/]+)\//.exec(path)?.[1] ?? "";
+		for (const name of groupHooks(modHooks(text), component).global) names.add(name);
+	}
+	if (!names.size) return "";
+	return `${[
+		`${MOD_MARKER} the components read (generated by \`bun run styles\`) ====`,
+		"#",
+		"# Each one stands for a token of the same name in this file: a component reads",
+		"# var(--mod-animation-duration-100, var(--spectrum-animation-duration-100)), so setting the",
+		"# --mod- form anywhere above the component retimes everything that reads it. Nothing",
+		"# declares them — see a component's own block for why — so this is the list of the global",
+		"# hooks the library honours.",
+		"#",
+		...[...names].sort().map((name) => `#   ${name}`),
+	].join("\n")}\n`;
 }
 
 // ---------------------------------------------------------------- tokens
@@ -484,7 +640,8 @@ if (import.meta.main) {
 		try {
 			current = readFileSync(path, "utf8");
 		} catch {}
-		const { generated, local } = splitLocal(current);
+		// the mod-hook block at the end is rewritten by the pass below, not kept as local styles
+		const { generated, local } = splitLocal(stripMods(current));
 		const spectrum = generate(source);
 		if (generated === spectrum) continue;
 		const next = local ? `${spectrum}\n${local}` : spectrum;
@@ -494,6 +651,29 @@ if (import.meta.main) {
 		} else {
 			writeFileSync(path, next);
 			console.log(`wrote ${relative(root, path)} (${Math.round(next.length / 1024)} KB)`);
+		}
+	}
+	// the hooks a file reads can come from its local section as much as from Spectrum's CSS, so
+	// the list at its end is written after the part above it is up to date
+	const styleFiles = filesUnder(join(root, "src"))
+		.filter((file) => file.endsWith(".styles.imba"))
+		.map((path) => ({ path, text: readFileSync(path, "utf8") }));
+	const tokensPath = join(root, SOURCES.find((source) => source.tokens)?.out ?? "");
+	for (const file of styleFiles) {
+		const component = /src\/components\/([^/]+)\//.exec(file.path)?.[1] ?? "";
+		const block =
+			file.path === tokensPath
+				? globalModBlock(styleFiles.filter((other) => other.path !== tokensPath))
+				: modBlock(file.text, component);
+		const body = stripMods(file.text);
+		const next = block ? `${body}\n${block}` : body;
+		if (next === file.text) continue;
+		if (check) {
+			stale++;
+			console.error(`${relative(root, file.path)} mod hooks are out of date — run \`bun run styles\``);
+		} else {
+			writeFileSync(file.path, next);
+			console.log(`wrote mod hooks in ${relative(root, file.path)}`);
 		}
 	}
 	if (stale) process.exit(1);

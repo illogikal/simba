@@ -41,6 +41,22 @@ Generated lists you don't edit by hand: the docs registry, the component exports
 Exports that aren't components (helpers like `preloadIcons`, `storeWarnings`) are added by
 hand to `index.imba`, `all.imba` and the component's own `.imba`.
 
+## Buttons press
+
+Every component with a real `<button>` (or a link dressed as one) imports `lib/press.styles`
+and puts `isn-Pressable` on **each** such element it can render — Button has four, counting
+its three link forms. The class scales the element to 0.96 while `:active`, which is what both
+a mouse press and a touch press set, so there is no JavaScript and no event to miss.
+
+A test in `component-css.test.ts` fails if a new button-ish component forgets either half, or
+marks only some of its elements. Two things that are easy to get wrong:
+
+- the reduced-motion override has to repeat the `@not()`s of the rule it cancels. Each one
+  adds specificity, so a shorter selector loses and the button still moves for someone who
+  asked it not to.
+- a disabled button is excluded in CSS (`@not(@disabled)`), not by leaving the class off, so
+  the same element can be disabled and enabled without the class changing.
+
 ## Store conventions
 
 - Every value the tag shows lives in the store, with a default. `types.optional(…, default)`

@@ -320,6 +320,313 @@ describe("docs site", () => {
 		await page.close();
 	});
 
+	test("every badge variant's label can be read on its background", async () => {
+		// Spectrum pairs white text with its light backgrounds in some variants and black in
+		// others; getting that pairing wrong is invisible until someone can't read it. The
+		// badges are drawn straight from the CSS, so this tests the component's own styles.
+		const { page, errors } = await open("/components/badge");
+		const variants = [
+			"accent",
+			"informative",
+			"neutral",
+			"positive",
+			"notice",
+			"negative",
+			"gray",
+			"red",
+			"orange",
+			"yellow",
+			"chartreuse",
+			"celery",
+			"green",
+			"seafoam",
+			"cyan",
+			"blue",
+			"indigo",
+			"purple",
+			"fuchsia",
+			"magenta",
+		];
+		for (const scheme of ["light", "dark"]) {
+			const failures = await page.evaluate(
+				({ variants, scheme }) => {
+					const host = document.createElement("div");
+					host.className = `spectrum spectrum--${scheme} spectrum--medium`;
+					host.innerHTML = variants
+						.map(
+							(v) =>
+								`<span class="spectrum-Badge spectrum-Badge--sizeM spectrum-Badge--${v}" data-v="${v}"><span class="spectrum-Badge-label">Label</span></span>`,
+						)
+						.join("");
+					document.body.append(host);
+					const rgb = (value: string) =>
+						value
+							.match(/\d+(\.\d+)?/g)
+							?.slice(0, 3)
+							.map(Number) ?? null;
+					const luminance = ([r, g, b]: number[]) => {
+						const channel = (v: number) => (v / 255 <= 0.03928 ? v / 255 / 12.92 : ((v / 255 + 0.055) / 1.055) ** 2.4);
+						return 0.2126 * channel(r!) + 0.7152 * channel(g!) + 0.0722 * channel(b!);
+					};
+					const bad: string[] = [];
+					for (const badge of Array.from(host.children) as HTMLElement[]) {
+						const label = badge.firstElementChild as HTMLElement;
+						const back = rgb(getComputedStyle(badge).backgroundColor);
+						const front = rgb(getComputedStyle(label).color);
+						if (!back || !front) continue;
+						const [hi, lo] = [luminance(back), luminance(front)].sort((a, b) => b - a);
+						const ratio = (hi! + 0.05) / (lo! + 0.05);
+						if (ratio < 4.5) bad.push(`${badge.dataset.v} ${ratio.toFixed(1)}:1`);
+					}
+					host.remove();
+					return bad;
+				},
+				{ variants, scheme },
+			);
+			expect(`${scheme}: ${failures.join(", ")}`).toBe(`${scheme}: `);
+		}
+		expect(errors).toEqual([]);
+		await page.close();
+	});
+
+	test("initials can be read on the colour drawn behind them", async () => {
+		// the colour is picked from the person's name, so every one of them has to work
+		const { page, errors } = await open("/components/avatar");
+		await page.waitForSelector(".spectrum-Avatar");
+		const colours = ["red", "orange", "yellow", "green", "seafoam", "cyan", "blue", "indigo", "purple", "magenta"];
+		for (const scheme of ["light", "dark"]) {
+			const failures = await page.evaluate(
+				({ colours, scheme }) => {
+					const host = document.createElement("div");
+					host.className = `spectrum spectrum--${scheme} spectrum--medium`;
+					// the same two variables avatar.imba sets on the element
+					host.innerHTML = colours
+						.map(
+							(c) =>
+								`<span class="isn-Avatar spectrum-Avatar spectrum-Avatar--size300"><span class="spectrum-Avatar-image isn-Avatar-initials" data-c="${c}" style="--isn-avatar-initials-light: var(--spectrum-${c}-900); --isn-avatar-initials-dark: var(--spectrum-${c}-800)">AL</span></span>`,
+						)
+						.join("");
+					document.body.append(host);
+					const rgb = (value: string) =>
+						value
+							.match(/\d+(\.\d+)?/g)
+							?.slice(0, 3)
+							.map(Number) ?? null;
+					const luminance = ([r, g, b]: number[]) => {
+						const channel = (v: number) => (v / 255 <= 0.03928 ? v / 255 / 12.92 : ((v / 255 + 0.055) / 1.055) ** 2.4);
+						return 0.2126 * channel(r!) + 0.7152 * channel(g!) + 0.0722 * channel(b!);
+					};
+					const bad: string[] = [];
+					for (const el of Array.from(host.querySelectorAll("[data-c]")) as HTMLElement[]) {
+						const style = getComputedStyle(el);
+						const back = rgb(style.backgroundColor);
+						const front = rgb(style.color);
+						if (!back || !front) continue;
+						const [hi, lo] = [luminance(back), luminance(front)].sort((a, b) => b - a);
+						const ratio = (hi! + 0.05) / (lo! + 0.05);
+						if (ratio < 4.5) bad.push(`${el.dataset.c} ${ratio.toFixed(1)}:1`);
+					}
+					host.remove();
+					return bad;
+				},
+				{ colours, scheme },
+			);
+			expect(`${scheme}: ${failures.join(", ")}`).toBe(`${scheme}: `);
+		}
+		expect(errors).toEqual([]);
+		await page.close();
+	});
+
+	test("a button shrinks while it is held, and springs back", async () => {
+		const { page, errors } = await open("/components/button");
+		// the stage, not the page's own toolbar buttons
+		const button = page.locator(".isn-Stage-canvas .spectrum-Button").first();
+		const scale = () =>
+			button.evaluate((el) => {
+				const t = getComputedStyle(el).transform;
+				return t === "none" ? 1 : Number(new DOMMatrixReadOnly(t).a.toFixed(3));
+			});
+		expect(await scale()).toBe(1);
+
+		const box = (await button.boundingBox())!;
+		await page.mouse.move(box.x + box.width / 2, box.y + box.height / 2);
+		await page.mouse.down();
+		await page.waitForTimeout(150); // the press transition is 80ms
+		const held = await scale();
+		await page.mouse.up();
+		await page.waitForTimeout(250); // and 160ms back
+		expect(held).toBeLessThan(1);
+		expect(held).toBeGreaterThan(0.9); // small: a button, not a trampoline
+		expect(await scale()).toBe(1);
+
+		// the same on an action button, which is a different component
+		await page.goto(`${base}/components/action-button`);
+		await page.waitForLoadState("networkidle");
+		const action = page.locator(".isn-Stage-canvas .spectrum-ActionButton").first();
+		const actionBox = (await action.boundingBox())!;
+		await page.mouse.move(actionBox.x + actionBox.width / 2, actionBox.y + actionBox.height / 2);
+		await page.mouse.down();
+		await page.waitForTimeout(150);
+		const actionHeld = await action.evaluate((el) =>
+			Number(new DOMMatrixReadOnly(getComputedStyle(el).transform).a.toFixed(3)),
+		);
+		await page.mouse.up();
+		expect(actionHeld).toBeLessThan(1);
+		expect(errors).toEqual([]);
+		await page.close();
+	});
+
+	test("a button that cannot be pressed does not move, and neither does one for someone who asked for less motion", async () => {
+		const { page, errors } = await open("/components/button?disabled=true");
+		const disabled = page.locator(".isn-Stage-canvas .spectrum-Button").first();
+		const box = (await disabled.boundingBox())!;
+		await page.mouse.move(box.x + box.width / 2, box.y + box.height / 2);
+		await page.mouse.down();
+		await page.waitForTimeout(150);
+		expect(await disabled.evaluate((el) => getComputedStyle(el).transform)).toBe("none");
+		await page.mouse.up();
+		await page.close();
+
+		const reduced = await browser.newPage({ reducedMotion: "reduce" });
+		await reduced.goto(`${base}/components/button`);
+		await reduced.waitForLoadState("networkidle");
+		const button = reduced.locator(".isn-Stage-canvas .spectrum-Button").first();
+		const b2 = (await button.boundingBox())!;
+		await reduced.mouse.move(b2.x + b2.width / 2, b2.y + b2.height / 2);
+		await reduced.mouse.down();
+		await reduced.waitForTimeout(150);
+		expect(await button.evaluate((el) => getComputedStyle(el).transform)).toBe("none");
+		await reduced.mouse.up();
+		expect(errors).toEqual([]);
+		await reduced.close();
+	});
+
+	test("a --mod-* hook set on an ancestor still reaches the component", () => {
+		// nothing declares the hooks, so each read falls through to its token until something
+		// above the component sets one. Declaring them in the styles files would shadow exactly
+		// this, which is why those files list the hooks instead of declaring them.
+		return open("/components/avatar").then(async ({ page, errors }) => {
+			await page.locator(".isn-Field", { hasText: "Preset" }).locator("select").selectOption({ label: "Online" });
+			await page.waitForSelector(".isn-Stage-canvas .isn-Avatar-status");
+			const duration = () =>
+				page
+					.locator(".isn-Stage-canvas .isn-Avatar-status")
+					.evaluate((el) => getComputedStyle(el).transitionDuration.split(",")[0]!.trim());
+			expect(await duration()).toBe("0.13s"); // --spectrum-animation-duration-100
+
+			await page.locator(".isn-Stage-canvas").evaluate((el) => {
+				(el as HTMLElement).style.setProperty("--mod-avatar-animation-duration", "400ms");
+			});
+			expect(await duration()).toBe("0.4s");
+
+			await page.locator(".isn-Stage-canvas").evaluate((el) => {
+				(el as HTMLElement).style.removeProperty("--mod-avatar-animation-duration");
+				(el as HTMLElement).style.setProperty("--mod-animation-duration-100", "500ms");
+			});
+			// the global hook behind it answers too, for everything that reads that token
+			expect(await duration()).toBe("0.5s");
+			expect(errors).toEqual([]);
+			await page.close();
+		});
+	});
+
+	test("every filled action button variant keeps its label readable", async () => {
+		// Spectrum resolves an action button's content colour from the mod variables but its
+		// background from the -default ones, so a variant that sets only the latter ends up
+		// with grey text on a saturated fill
+		const { page, errors } = await open("/components/action-button");
+		await page.waitForSelector(".spectrum-ActionButton");
+		const variants = ["accent", "primary", "secondary", "success", "danger", "warning", "info", "light", "dark"];
+		for (const scheme of ["light", "dark"]) {
+			const failures = await page.evaluate(
+				({ variants, scheme }) => {
+					const host = document.createElement("div");
+					host.className = `spectrum spectrum--${scheme} spectrum--medium isn-ActionButton`;
+					host.innerHTML = variants
+						.map(
+							(v) =>
+								`<button class="spectrum-ActionButton spectrum-ActionButton--sizeM isn-ActionButton--${v}" data-v="${v}"><span class="spectrum-ActionButton-label">Label</span></button>`,
+						)
+						.join("");
+					document.body.append(host);
+					const rgb = (value: string) =>
+						value
+							.match(/\d+(\.\d+)?/g)
+							?.slice(0, 3)
+							.map(Number) ?? null;
+					const luminance = ([r, g, b]: number[]) => {
+						const channel = (v: number) => (v / 255 <= 0.03928 ? v / 255 / 12.92 : ((v / 255 + 0.055) / 1.055) ** 2.4);
+						return 0.2126 * channel(r!) + 0.7152 * channel(g!) + 0.0722 * channel(b!);
+					};
+					const bad: string[] = [];
+					for (const button of Array.from(host.children) as HTMLElement[]) {
+						const label = button.firstElementChild as HTMLElement;
+						const back = rgb(getComputedStyle(button).backgroundColor);
+						const front = rgb(getComputedStyle(label).color);
+						if (!back || !front) continue;
+						const [hi, lo] = [luminance(back), luminance(front)].sort((a, b) => b - a);
+						const ratio = (hi! + 0.05) / (lo! + 0.05);
+						if (ratio < 4.5) bad.push(`${button.dataset.v} ${ratio.toFixed(1)}:1`);
+					}
+					host.remove();
+					return bad;
+				},
+				{ variants, scheme },
+			);
+			expect(`${scheme}: ${failures.join(", ")}`).toBe(`${scheme}: `);
+		}
+		expect(errors).toEqual([]);
+		await page.close();
+	});
+
+	test("a failed button shakes once, and only while the news is on it", async () => {
+		// the shake is a second channel for what the colour, the icon and the live region
+		// already say, so it has to run when they change and stop when they do
+		const { page, errors } = await open("/components/action-button");
+		await page
+			.locator(".isn-Field", { hasText: "Preset" })
+			.locator("select")
+			.selectOption({ label: "Saving, with an error" });
+		await page.waitForTimeout(300);
+		const button = page.locator(".isn-Stage-canvas .spectrum-ActionButton");
+		const animation = () => button.evaluate((el) => getComputedStyle(el).animationName);
+		expect(await animation()).toBe("none");
+
+		await button.click();
+		await page.waitForTimeout(1900); // the demo save fails after 1.5s
+		expect(await animation()).toBe("isn-shake");
+		expect(await button.innerText()).toContain("Failed");
+		// it is a one-off, not a loop
+		expect(await button.evaluate((el) => getComputedStyle(el).animationIterationCount)).toBe("1");
+
+		// when the error clears, the button is still again
+		await page.waitForTimeout(3200); // errorDuration is 3000
+		expect(await animation()).toBe("none");
+		expect(errors).toEqual([]);
+		await page.close();
+	});
+
+	test("an action button runs the same click → pending → saved flow as a button", async () => {
+		const { page, errors } = await open("/components/action-button");
+		await page.locator(".isn-Field", { hasText: "Preset" }).locator("select").selectOption({ label: "Saving" });
+		await page.waitForTimeout(300);
+		const button = page.locator(".isn-Stage-canvas .spectrum-ActionButton");
+		expect(await page.locator(".isn-Stage-canvas .spectrum-ProgressCircle").count()).toBe(0);
+
+		await button.click();
+		await page.waitForTimeout(300);
+		expect(await page.locator(".isn-Stage-canvas .spectrum-ProgressCircle").count()).toBe(1);
+		expect(await button.getAttribute("aria-busy")).toBe("true");
+
+		await page.waitForTimeout(1500);
+		expect(await button.innerText()).toContain("Saved");
+		expect(await button.getAttribute("class")).toContain("isn-ActionButton--success");
+		// the outcome is spoken, since a reader hears nothing when text changes under it
+		expect(await page.locator(".isn-ActionButton-status").innerText()).toContain("Saved");
+		expect(errors).toEqual([]);
+		await page.close();
+	});
+
 	test("a Button with an internal href navigates without reloading", async () => {
 		const { page, errors } = await open("/components/button?href=/get-started");
 		await page.evaluate(() => {
