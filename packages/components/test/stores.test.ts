@@ -1,5 +1,8 @@
 import { afterEach, describe, expect, test } from "bun:test";
 import { getSnapshot, isStateTreeNode } from "mobx-state-tree";
+import { createActionButtonStore } from "../src/components/action-button/action-button.imba";
+import { createAvatarStore } from "../src/components/avatar/avatar.imba";
+import { BADGE_COLOR_VARIANTS, BADGE_SEMANTIC_VARIANTS, createBadgeStore } from "../src/components/badge/badge.imba";
 import { ButtonStore, createButtonStore, internalPath } from "../src/components/button/button.imba";
 import { createIconStore, setIconBaseUrl } from "../src/components/icon/icon.imba";
 import { createProgressCircleStore } from "../src/components/progress-circle/progress-circle.imba";
@@ -344,6 +347,184 @@ describe("ProgressCircleStore", () => {
 		expect(store.mask2Style).toBe("transform: rotate(90deg)");
 		store.setValue(150);
 		expect(store.clamped).toBe(100);
+	});
+});
+
+describe("BadgeStore", () => {
+	test("classes for size, variant and pinning", () => {
+		const store = createBadgeStore({ label: "Shipped", variant: "positive", size: "L" });
+		expect(store.sizeClass).toBe("spectrum-Badge--sizeL");
+		expect(store.variantClass).toBe("spectrum-Badge--positive");
+		expect(store.fixedClass).toBe(""); // not pinned by default
+
+		store.set("fixed", "block-end");
+		expect(store.fixedClass).toBe("spectrum-Badge--fixed-block-end");
+	});
+
+	test("an icon with no label is icon-only, and the label element is dropped", () => {
+		const store = createBadgeStore({ icon: "Alert", label: "Needs attention" });
+		expect(store.iconOnly).toBe(false); // it has a label to show
+		expect(store.showLabel).toBe(true);
+
+		store.set("label", "");
+		expect(store.iconOnly).toBe(true);
+		expect(store.showLabel).toBe(false);
+	});
+
+	test("semantic variants are told apart from the colours", () => {
+		for (const variant of BADGE_SEMANTIC_VARIANTS) {
+			expect(createBadgeStore({ variant }).semantic).toBe(true);
+		}
+		for (const variant of BADGE_COLOR_VARIANTS) {
+			expect(createBadgeStore({ variant }).semantic).toBe(false);
+		}
+	});
+
+	test("an unknown variant or size is ignored, leaving the default", () => {
+		const store = createBadgeStore({ variant: "chartreuse" });
+		store.set("variant", "puce");
+		store.set("size", "XXL");
+		expect(store.variant).toBe("chartreuse");
+		expect(store.size).toBe("M");
+	});
+});
+
+describe("AvatarStore", () => {
+	test("initials: one letter from the first word and one from the last", () => {
+		expect(createAvatarStore({ name: "Ada Lovelace" }).initials).toBe("AL");
+		expect(createAvatarStore({ name: "Prince" }).initials).toBe("P");
+		expect(createAvatarStore({ name: "  mary  jackson  " }).initials).toBe("MJ");
+		expect(createAvatarStore({ name: "Ada Byron King Lovelace" }).initials).toBe("AL");
+		expect(createAvatarStore({ name: "" }).initials).toBe("");
+	});
+
+	test("the initials colour comes from the name, so one person keeps theirs", () => {
+		const first = createAvatarStore({ name: "Ada Lovelace" }).initialsColor;
+		expect(createAvatarStore({ name: "Ada Lovelace" }).initialsColor).toBe(first);
+		expect(createAvatarStore({ name: "Grace Hopper" }).initialsColor).not.toBe(first);
+	});
+
+	test("a picture replaces the initials, and a status is spoken as well as shown", () => {
+		const store = createAvatarStore({ name: "Ada Lovelace" });
+		expect(store.hasImage).toBe(false);
+		expect(store.accessibleLabel).toBe("Ada Lovelace");
+		expect(store.showStatus).toBe(false);
+
+		store.set("src", "/ada.jpg");
+		store.set("status", "online");
+		expect(store.hasImage).toBe(true);
+		expect(store.showStatus).toBe(true);
+		expect(store.statusClass).toBe("isn-Avatar--online");
+		expect(store.accessibleLabel).toBe("Ada Lovelace (online)");
+	});
+
+	test("a disabled avatar is not a link, whatever href says", () => {
+		const store = createAvatarStore({ name: "Ada", href: "/people/ada" });
+		expect(store.isLink).toBe(true);
+		store.set("disabled", true);
+		expect(store.isLink).toBe(false);
+	});
+
+	test("T-shirt sizes map onto Spectrum's numbered ones", () => {
+		expect(createAvatarStore({ size: "XXXS" }).sizeClass).toBe("spectrum-Avatar--size50");
+		expect(createAvatarStore({}).sizeClass).toBe("spectrum-Avatar--size300");
+		expect(createAvatarStore({ size: "XXXL" }).sizeClass).toBe("spectrum-Avatar--size700");
+	});
+});
+
+describe("ActionButtonStore", () => {
+	test("selected is reported as aria-pressed, unless it isn't a toggle", () => {
+		const store = createActionButtonStore({ label: "Bold", icon: "TextBold" });
+		expect(store.pressed).toBe("false");
+		store.toggle();
+		expect(store.selected).toBe(true);
+		expect(store.pressed).toBe("true");
+
+		store.set("toggles", false);
+		expect(store.pressed).toBeNull(); // a trigger is not a toggle: no pressed state to report
+	});
+
+	test("icon-only buttons name themselves from the label", () => {
+		const store = createActionButtonStore({ icon: "Edit", label: "Edit", hideLabel: true });
+		expect(store.iconOnly).toBe(true);
+		expect(store.showLabel).toBe(false);
+		expect(store.accessibleLabel).toBe("Edit");
+
+		store.set("hideLabel", false);
+		expect(store.accessibleLabel).toBeNull(); // the visible text names it now
+	});
+
+	test("the click → pending → outcome flow, the same machinery the Button runs", async () => {
+		const store = createActionButtonStore({ label: "Save", icon: "SaveFloppy", successLabel: "Saved" });
+		expect(store.pending).toBe(false);
+		expect(store.shownVariant).toBe("neutral");
+
+		const done = store.run(async () => "ok");
+		expect(store.pending).toBe(true);
+		expect(await done).toBe("ok");
+		expect(store.pending).toBe(false);
+		expect(store.succeeded).toBe(true);
+		expect(store.outcome).toBe("success");
+		expect(store.shownVariant).toBe("success"); // the outcome replaces the variant
+		expect(store.shownIcon).toBe("Checkmark");
+		expect(store.buttonLabel).toBe("Saved");
+
+		store.clearOutcome();
+		expect(store.shownVariant).toBe("neutral");
+		expect(store.shownIcon).toBe("SaveFloppy");
+		expect(store.buttonLabel).toBe("Save");
+	});
+
+	test("a failure shows the error, and a warning its own variant", async () => {
+		const store = createActionButtonStore({ label: "Save", errorLabel: "Failed", warningLabel: "Partly saved" });
+		await store
+			.run(async () => {
+				throw new Error("nope");
+			})
+			.catch(() => null);
+		expect(store.outcome).toBe("error");
+		expect(store.shownVariant).toBe("danger");
+		expect(store.buttonLabel).toBe("Failed");
+
+		store.clearOutcome();
+		await store.run(async () => ({ warning: "some rows were skipped" }));
+		expect(store.outcome).toBe("warning");
+		expect(store.shownVariant).toBe("warning");
+		expect(store.buttonLabel).toBe("Partly saved");
+	});
+
+	test("an icon-only button keeps a name through the whole flow", async () => {
+		const store = createActionButtonStore({
+			icon: "SaveFloppy",
+			label: "Save",
+			hideLabel: true,
+			successLabel: "Saved",
+		});
+		expect(store.accessibleLabel).toBe("Save");
+
+		const done = store.run(async () => "ok");
+		expect(store.accessibleLabel).toBe("Save pending"); // it says it is busy
+		await done;
+		expect(store.accessibleLabel).toBe("Saved"); // and then how it ended
+	});
+
+	test("variant and look become the classes the local styles key on", () => {
+		const store = createActionButtonStore({ variant: "danger", look: "outline" });
+		expect(store.variantClass).toBe("isn-ActionButton--danger");
+		expect(store.lookClass).toBe("isn-ActionButton--outline");
+
+		store.set("variant", "neutral"); // Spectrum's own look sets nothing
+		store.set("look", "fill");
+		expect(store.variantClass).toBe("");
+		expect(store.lookClass).toBe("");
+	});
+
+	test("treatment and static colours become the classes Spectrum expects", () => {
+		const store = createActionButtonStore({ treatment: "quiet", static: "white" });
+		expect(store.quiet).toBe(true);
+		expect(store.staticClass).toBe("spectrum-ActionButton--staticWhite");
+		store.set("static", "none");
+		expect(store.staticClass).toBe("");
 	});
 });
 

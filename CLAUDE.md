@@ -6,6 +6,10 @@ docs site (apps/docs) in 5 languages. The architecture is in README.md.
 **Before building or changing a component, read COMPONENT_NOTES.md**: the recipe, the
 conventions, which test catches what, and the pitfalls hit so far.
 
+**Before changing the docs site itself, read doc-site-notes.md**: the playground store every
+page runs on, the code window's round trip, routing and chunks, Monaco, the variables pages,
+theme overrides, and the pitfalls hit there.
+
 ## Commands
 
 - `bun run new <name> [--spectrum <package>]`: scaffold a component (its words go into all 5

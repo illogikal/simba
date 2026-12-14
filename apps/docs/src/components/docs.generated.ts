@@ -2,10 +2,13 @@
 import type { DocSpec } from "../docs/spec";
 
 /** Every documented component, in folder order. */
-export const docIds: string[] = ["button", "icon", "progress-circle"];
+export const docIds: string[] = ["action-button", "avatar", "badge", "button", "icon", "progress-circle"];
 
 /** Each component's spec, loaded with its page (src/docs/registry.ts caches them). */
 export const docLoaders: Record<string, () => Promise<DocSpec>> = {
+	"action-button": () => import("./action-button/action-button.docs").then((m) => m.actionButtonDocs),
+	avatar: () => import("./avatar/avatar.docs").then((m) => m.avatarDocs),
+	badge: () => import("./badge/badge.docs").then((m) => m.badgeDocs),
 	button: () => import("./button/button.docs").then((m) => m.buttonDocs),
 	icon: () => import("./icon/icon.docs").then((m) => m.iconDocs),
 	"progress-circle": () => import("./progress-circle/progress-circle.docs").then((m) => m.progressCircleDocs),

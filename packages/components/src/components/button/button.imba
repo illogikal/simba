@@ -1,6 +1,7 @@
 # All of the Button's styles: Spectrum's button CSS, copied into Imba by `bun run styles`,
 # and the tag's own rules in the file's "Local styles" section.
 import './button.styles'
+import '../../lib/press.styles'
 import { ButtonStore, isQuietError } from './button.store'
 import { findByClass } from '../../lib/server-dom'
 import { connectStore, storeWarnings } from '../../lib/store-tag'
@@ -209,7 +210,7 @@ export tag Button
 	<self.isn-Button .isn-Button--fullWidth=store.fullWidth @click.capture=guard @click=runAction>
 		if store.isRoute
 			# a link into this app: the router navigates without reloading the page
-			<a.spectrum-Button
+			<a.spectrum-Button.isn-Pressable
 				.spectrum-Button--{store.shownVariant}
 				.spectrum-Button--{store.treatment}
 				.spectrum-Button--size{store.size}
@@ -224,7 +225,7 @@ export tag Button
 				<ButtonContent store=store> <slot> store.label
 		elif store.isLink
 			# any other link; `.external` stops the router from catching mailto:, tel: and similar
-			<a.spectrum-Button.external
+			<a.spectrum-Button.external.isn-Pressable
 				.spectrum-Button--{store.shownVariant}
 				.spectrum-Button--{store.treatment}
 				.spectrum-Button--size{store.size}
@@ -241,7 +242,7 @@ export tag Button
 				<ButtonContent store=store> <slot> store.label
 		elif store.href
 			# a disabled link: no href, so it can't be followed or focused
-			<a.spectrum-Button.is-disabled
+			<a.spectrum-Button.is-disabled.isn-Pressable
 				.spectrum-Button--{store.shownVariant}
 				.spectrum-Button--{store.treatment}
 				.spectrum-Button--size{store.size}
@@ -253,7 +254,8 @@ export tag Button
 			>
 				<ButtonContent store=store> <slot> store.label
 		else
-			<button.spectrum-Button
+			<button.spectrum-Button.isn-Pressable
+				.isn-Alarmed=(store.outcome == 'error' or store.outcome == 'warning')
 				.spectrum-Button--{store.shownVariant}
 				.spectrum-Button--{store.treatment}
 				.spectrum-Button--size{store.size}

@@ -131,6 +131,40 @@ const ja: Messages = {
 			progress: "進行状況",
 		},
 		values: {
+			informative: "情報",
+			neutral: "ニュートラル",
+			positive: "良好",
+			notice: "注意",
+			negative: "問題",
+			gray: "グレー",
+			red: "レッド",
+			orange: "オレンジ",
+			yellow: "イエロー",
+			chartreuse: "シャルトリューズ",
+			celery: "セロリ",
+			green: "グリーン",
+			seafoam: "シーフォーム",
+			cyan: "シアン",
+			indigo: "インディゴ",
+			purple: "パープル",
+			fuchsia: "フクシア",
+			magenta: "マゼンタ",
+			blue: "ブルー",
+			none: "固定しない",
+			"block-start": "上",
+			"block-end": "下",
+			"inline-start": "先頭",
+			"inline-end": "末尾",
+			online: "オンライン",
+			idle: "離席中",
+			busy: "取り込み中",
+			offline: "オフライン",
+			XXXS: "極小",
+			XXXL: "極大",
+			standard: "標準",
+			quiet: "クワイエット",
+			white: "固定の白",
+			black: "固定の黒",
 			default: "既定",
 			current: "現在の文字色",
 			XXS: "極小",
@@ -154,6 +188,202 @@ const ja: Messages = {
 		},
 	},
 	components: {
+		"action-button": {
+			name: "アクションボタン",
+			description:
+				"アクションボタンはツールバーやアクショングループに並ぶ小さなボタンです。ボタンと違って選択状態を持つため、「太字」「リスト表示」「グリッド表示」などに向いています。",
+			props: {
+				label: {
+					description: "ボタンのテキスト。`hideLabel` のときはアクセシブルな名前として残ります。",
+				},
+				icon: {
+					description: "テキストの前に表示する Spectrum ワークフローアイコンの名前。",
+					placeholder: "例: Edit",
+				},
+				hideLabel: {
+					description: "アイコンのみ。スクリーンリーダーが読み上げられるよう `label` は残します。",
+				},
+				size: {
+					description: "ボタンの大きさ。",
+				},
+				treatment: {
+					description: "塗りつぶし、またはクワイエット（ホバーするまで背景なし）。",
+				},
+				emphasized: {
+					description: "選択状態をグレーではなくアクセントカラーで表します。",
+				},
+				static: {
+					description: "色を白または黒に固定します。写真や色付きバナーの上など、テーマの色が埋もれる場所向けです。",
+				},
+				variant: {
+					description:
+						"色と意味。ボタンと同じ一式です。`neutral` は Spectrum 本来のアクションボタンで、ツールバーでの見え方です。",
+				},
+				look: {
+					description: "塗りつぶしまたはアウトライン。ボタンと同じです。クワイエットにする `treatment` とは別です。",
+				},
+				pending: {
+					description:
+						"ラベルの横に進行状況の円を表示します。色はボタン自身の色のまま少し薄くなります。ボタンはフォーカス可能なままですが、クリックは無視されます。",
+				},
+				pendingLabel: {
+					description: "保留中にラベルの後に読み上げられる語(「Save pending」)。翻訳する場合は設定してください。",
+				},
+				succeeded: {
+					description:
+						"成功を表示します:成功バリアント、チェックマーク、`successLabel`。`action=` の処理が終わると設定されます。自分で設定することもできます。",
+				},
+				successLabel: {
+					description: "成功時に表示するラベル(「保存しました」)。空の場合はラベルのままです。",
+				},
+				successDuration: {
+					description: "成功を表示する時間(ミリ秒)。0 の場合は次のクリックまで表示します。",
+				},
+				failed: {
+					description:
+						"エラーを表示します:danger バリアント、警告アイコン、`errorLabel`。`action=` が失敗またはタイムアウトすると設定されます。自分で設定することもできます。",
+				},
+				errorLabel: {
+					description: "エラー時に表示するラベル(「失敗しました」)。空の場合はラベルのままです。",
+				},
+				errorDuration: {
+					description: "エラーを表示する時間(ミリ秒)。0 の場合は次のクリックまで表示します。",
+				},
+				timeout: {
+					description: "`action=` が TimeoutError であきらめるまで待つミリ秒数。0 の場合は終わるまで待ちます。",
+				},
+				warned: {
+					description:
+						"警告を表示します:warning バリアント、警告アイコン、`warningLabel`。アクションが `{ warning }` で完了すると `action=` が設定します。自分で設定することもできます。",
+				},
+				warningLabel: {
+					description: "警告時に表示するラベル(「一部のみ送信」)。空の場合はラベルのままです。",
+				},
+				retries: {
+					description: "再試行できるエラー(ネットワークまたは 5xx)の後に、`action=` が追加で試す回数。",
+				},
+				retryDelay: {
+					description: "最初の再試行までのミリ秒数。以後の再試行は毎回 2 倍待ちます。",
+				},
+				slowAfter: {
+					description: "保留がこのミリ秒数を超えると `slowLabel` を表示します。0 の場合は表示しません。",
+				},
+				slowLabel: {
+					description: "時間がかかっているときのラベル(「まだ送信中…」)。空の場合はラベルのままです。",
+				},
+				slow: {
+					description: "`slowAfter` より長く保留中:`slowLabel` を表示します。ボタン自身が設定します。",
+				},
+				waitSeconds: {
+					description:
+						"リクエスト制限(`retryAfter` を持つエラー)の後、ボタンがロックされる秒数。カウントダウンします。",
+				},
+				waitLabel: {
+					description:
+						"ロック中のラベル。`{seconds}` がカウントダウンです(「{seconds} 秒後に再試行」)。空の場合はラベルのままです。",
+				},
+				selected: {
+					description: "押された状態かどうか。`aria-pressed` として伝えられます。",
+				},
+				disabled: {
+					description: "ボタンを無効にし、淡く表示します。",
+				},
+				hold: {
+					description: "長押しで続きがあることを示す角のしるしを表示します。メニューを開くボタン向けです。",
+				},
+				toggles: {
+					description:
+						"ボタンがトグルかどうか。押されたままにならず何かを実行するだけのボタンではオフにします。`aria-pressed` も外れます。",
+				},
+			},
+			presets: {
+				default: "デフォルト",
+				iconOnly: "アイコンのみ",
+				selected: "選択中",
+				emphasized: "強調",
+				quiet: "クワイエット",
+				hold: "長押し",
+				disabled: "無効",
+				variants: "危険",
+				outline: "アウトラインの成功",
+				saving: "保存中",
+				failing: "保存エラー",
+			},
+		},
+		avatar: {
+			name: "アバター",
+			description:
+				"アバターはその人を示します。写真、または写真がなければイニシャル。在席を示すドットも付けられ、その状態は読み上げにも含まれます。",
+			props: {
+				name: {
+					description: "その人。写真がないときのイニシャルと、アバターのアクセシブルな名前に使われます。",
+				},
+				src: {
+					description:
+						"写真。ないときは `name` のイニシャルを、名前から決まる色で描きます。同じ人はどこでも同じ色になります。",
+					placeholder: "例: /people/ada.jpg",
+				},
+				size: {
+					description: "アバターの大きさ。",
+				},
+				status: {
+					description: "在席ドット。色のドットだけでは見えない人に伝わらないため、アクセシブルな名前にも含めます。",
+				},
+				href: {
+					description: "アバターをこのアドレスへのリンクにします。",
+					placeholder: "例: /people/ada",
+				},
+				disabled: {
+					description: "アバターを淡くし、リンクを外します。",
+				},
+			},
+			presets: {
+				initials: "イニシャル",
+				picture: "写真",
+				online: "オンライン",
+				busy: "取り込み中",
+				link: "リンクとして",
+				pictureLink: "写真のリンク",
+				small: "小",
+				disabled: "無効",
+			},
+		},
+		badge: {
+			name: "バッジ",
+			description:
+				"バッジは状態やカテゴリーを小さく示します。見出しの横の状態、カードの上の件数など。6 つのセマンティックなバリアントは意味を持ち、色そのものは意味を持ちません。色だけで内容を伝えないでください。",
+			props: {
+				label: {
+					description:
+						'バッジのテキスト。タグの内容（`<Badge> "下書き"`）または `label=` で指定します。アイコンのみでテキストがない場合は、これがアクセシブルな名前になります。',
+				},
+				variant: {
+					description:
+						"意味または色。`accent`、`informative`、`neutral`、`positive`、`notice`、`negative` は意味として読まれ、それ以外はカテゴリーを区別するための色です。",
+				},
+				size: {
+					description: "バッジの大きさ。",
+				},
+				icon: {
+					description:
+						"テキストの前に表示する Spectrum ワークフローアイコンの名前。テキストがなければアイコンのみのバッジになります。",
+					placeholder: "例: Checkmark",
+				},
+				hideLabel: { description: "アイコンのみのバッジ。スクリーンリーダーが読み上げられるよう `label` は残します。" },
+				fixed: {
+					description: "カードや画像の上に置くバッジのために、親要素の端に固定します。",
+				},
+			},
+			presets: {
+				default: "デフォルト",
+				shipped: "発送済み",
+				failed: "失敗",
+				notice: "要確認",
+				category: "カテゴリー",
+				large: "大・アクセント",
+				iconOnly: "アイコンのみ",
+			},
+		},
 		button: {
 			name: "ボタン",
 			description:

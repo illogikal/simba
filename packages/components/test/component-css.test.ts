@@ -15,10 +15,16 @@ import {
 	convertSelector,
 	cssToImba,
 	expandTransition,
+	fillEmptyFallbacks,
 	generate,
+	globalModBlock,
+	groupHooks,
 	LOCAL_MARKER,
+	modBlock,
+	modHooks,
 	SOURCES,
 	splitLocal,
+	stripMods,
 } from "../../../tools/spectrum-to-imba";
 
 const root = resolve(import.meta.dir, "..");
@@ -30,6 +36,34 @@ describe("spectrum → imba conversion", () => {
 		);
 		expect(convertSelector(".a:hover:not(.b) > .c::before")).toBe(".a@hover@not(.b) > .c@before");
 		expect(convertSelector(".a::-moz-focus-inner")).toBe(".a::-moz-focus-inner");
+		// Imba's parser gives up on :dir() and :lang(); @dir()/@lang() compile back to them
+		expect(convertSelector('.a:dir(rtl), [dir="rtl"] .a')).toBe('.a@dir(rtl), [dir="rtl"] .a');
+		expect(convertSelector(".a:lang(ja)")).toBe(".a@lang(ja)");
+	});
+
+	test("every pseudo-class we rewrite compiles back to that pseudo-class", () => {
+		// the point of the @-form is to get Imba past its parser without changing the CSS.
+		// If a future Imba writes one of these as a class instead, this fails rather than
+		// silently shipping a selector that matches nothing.
+		for (const pseudo of ["only-child", "first-of-type", "read-only", "nth-child(2)", "target", "empty"]) {
+			const selector = convertSelector(`.a:${pseudo}`);
+			expect(selector).toBe(`.a@${pseudo}`);
+			const result = compile(`global css ${selector}\n\tcolor: red\n`, {
+				sourcePath: "x.imba",
+				platform: "browser",
+			}) as { js: string; errors?: unknown[] };
+			expect(result.errors ?? []).toEqual([]);
+			expect(result.js).toContain(`:${pseudo.replace(/\(.*/, "")}`);
+			expect(result.js).not.toContain(`.@${pseudo}`);
+		}
+	});
+
+	test("an empty var() fallback becomes the property's initial value", () => {
+		// Spectrum writes "this, or nothing"; Imba's parser rejects the empty form
+		expect(fillEmptyFallbacks("var(--spectrum-logical-rotation,)")).toBe("var(--spectrum-logical-rotation, initial)");
+		expect(fillEmptyFallbacks("var(--a, )")).toBe("var(--a, initial)");
+		expect(fillEmptyFallbacks("var(--a, 2px)")).toBe("var(--a, 2px)");
+		expect(fillEmptyFallbacks("translate(var(--a,)) var(--b,)")).toBe("translate(var(--a, initial)) var(--b, initial)");
 	});
 
 	test("transition is written as longhands", () => {
@@ -99,13 +133,75 @@ describe("generated .styles.imba files", () => {
 	for (const source of SOURCES) {
 		test(`${source.out} is up to date with ${source.package} and compiles`, () => {
 			const file = readFileSync(join(root, source.out), "utf8");
-			// the generated Spectrum part matches the package; a local section may follow
-			expect(splitLocal(file).generated).toBe(generate(source));
+			// the generated Spectrum part matches the package; a local section and the mod-hook
+			// list may follow
+			expect(splitLocal(stripMods(file)).generated).toBe(generate(source));
 			const result = compile(file, { sourcePath: source.out, platform: "browser" }) as any;
 			expect(result.errors ?? []).toEqual([]);
 			expect(result.css.length).toBeGreaterThan(1000);
 		});
 	}
+});
+
+const styleFiles = () =>
+	readdirSync(join(root, "src"), { recursive: true, encoding: "utf8" })
+		.filter((name) => name.endsWith(".styles.imba"))
+		.map((name) => ({
+			path: join(root, "src", name),
+			text: readFileSync(join(root, "src", name), "utf8"),
+			component: /^components\/([^/]+)\//.exec(name)?.[1] ?? "",
+		}));
+
+const tokensFile = SOURCES.find((source) => source.tokens)?.out ?? "";
+
+describe("the --mod-* hooks a styles file reads", () => {
+	test("are listed at the end of the file, and the list is complete", () => {
+		for (const file of styleFiles()) {
+			if (file.path.endsWith(tokensFile) || !modHooks(file.text).length) continue;
+			const listed = new Set([...file.text.matchAll(/^# {3}(--mod-[a-zA-Z0-9-]+)$/gm)].map((match) => match[1]!));
+			// every hook the file reads is named, and nothing is named that it doesn't read
+			expect([...listed].sort()).toEqual(modHooks(file.text));
+			// and the block itself is what the generator would write now
+			expect(file.text.endsWith(modBlock(file.text, file.component))).toBe(true);
+		}
+	});
+
+	test("are named, never declared with a value of their own", () => {
+		// a declaration would shadow an override set on an ancestor, which is where the docs Mods
+		// panel and an app both set one, so the list stays a list
+		for (const file of styleFiles()) {
+			const block = file.text.slice(stripMods(file.text).length);
+			expect(block).not.toMatch(/^#?\s*--mod-[a-zA-Z0-9-]+:/m);
+		}
+	});
+
+	test("include every global hook in the tokens file's own list", () => {
+		// a component reading an unlisted global hook is how --mod-avatar-animation-duration got
+		// in: nothing said the library honoured it
+		const files = styleFiles().filter((file) => !file.path.endsWith(tokensFile));
+		const tokens = readFileSync(join(root, tokensFile), "utf8");
+		expect(tokens.endsWith(globalModBlock(files))).toBe(true);
+		for (const file of files) {
+			for (const name of groupHooks(modHooks(file.text), file.component).global) {
+				expect(tokens).toContain(`#   ${name}`);
+			}
+		}
+	});
+
+	test("a component's own hooks are told apart from another component's, hyphens aside", () => {
+		const groups = groupHooks(
+			[
+				"--mod-actionbutton-content-color-default",
+				"--mod-progress-circle-size",
+				"--mod-button-animation-duration",
+				"--mod-animation-duration-100",
+			],
+			"action-button",
+		);
+		expect(groups.own).toEqual(["--mod-actionbutton-content-color-default"]);
+		expect(groups.other).toEqual(["--mod-progress-circle-size", "--mod-button-animation-duration"]);
+		expect(groups.global).toEqual(["--mod-animation-duration-100"]);
+	});
 });
 
 const components = [
@@ -227,6 +323,31 @@ describe("an app gets the CSS of the components it imports, and no other", () =>
 		}
 	}
 
+	test("every component with a real button or link presses when it is held", () => {
+		// the animation lives in one file (lib/press.styles.imba) and is switched on by the
+		// isn-Pressable class. A new button-ish component that renders <button> or <a> and
+		// forgets either of them would look dead under the finger, which is hard to notice
+		// in review and impossible to notice in a screenshot.
+		const dirs = readdirSync(join(root, "src/components"));
+		const missing: string[] = [];
+		for (const name of dirs) {
+			const file = join(root, `src/components/${name}/${name}.imba`);
+			const source = readFileSync(file, "utf8");
+			// a real <button>, or a link that is dressed as one (Button renders <a.spectrum-Button>
+			// for an href). An ordinary link inside a component — an avatar's — is not a button
+			// and is left alone.
+			const isButton = /<button[.\s$]/.test(source) || /<a\.spectrum-\w*Button/.test(source);
+			if (!isButton) continue;
+			const presses = source.includes("isn-Pressable") && source.includes("lib/press.styles");
+			if (!presses) missing.push(name);
+			// every element that can be pressed, not just the first
+			const elements = (source.match(/<button[.$][\w$-]*|<a\.spectrum-\w*Button/g) ?? []).length;
+			const marked = (source.match(/isn-Pressable/g) ?? []).length;
+			if (presses && marked < elements) missing.push(`${name} (${marked} of ${elements} marked)`);
+		}
+		expect(missing).toEqual([]);
+	});
+
 	test("the main entry: tokens only, no component CSS", async () => {
 		const styles = await stylesFor(
 			"import { theme, ButtonStore, createIconStore } from '../index'\nconsole.log theme, ButtonStore, createIconStore\n",
@@ -241,7 +362,8 @@ describe("an app gets the CSS of the components it imports, and no other", () =>
 		const components = readdirSync(join(root, "src/components")).map(
 			(name) => `src/components/${name}/${name}.styles.imba`,
 		);
-		expect(styles).toEqual([...components, "src/theme/tokens.styles.imba"].sort());
+		// press.styles.imba comes with the buttons: it holds the press animation they share
+		expect(styles).toEqual([...components, "src/lib/press.styles.imba", "src/theme/tokens.styles.imba"].sort());
 	});
 
 	test("one component: its CSS and its dependencies' (a Button shows an Icon and a ProgressCircle)", async () => {
@@ -252,6 +374,7 @@ describe("an app gets the CSS of the components it imports, and no other", () =>
 			"src/components/button/button.styles.imba",
 			"src/components/icon/icon.styles.imba",
 			"src/components/progress-circle/progress-circle.styles.imba",
+			"src/lib/press.styles.imba",
 		]);
 	});
 });

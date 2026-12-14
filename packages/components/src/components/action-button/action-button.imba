@@ -1,0 +1,104 @@
+# All of the ActionButton's styles: Spectrum's actionbutton CSS, copied into Imba by
+# `bun run styles`, and the tag's own rules in the file's "Local styles" section.
+import './action-button.styles'
+import '../../lib/press.styles'
+import { ActionButtonStore, isQuietError } from './action-button.store'
+import { connectStore } from '../../lib/store-tag'
+import { Icon } from '../icon/icon'
+import { ProgressCircle } from '../progress-circle/progress-circle'
+
+export * from './action-button.store'
+
+# Spectrum ActionButton: the small button of toolbars and action groups. Unlike Button, it
+# has a state of its own — selected or not — so it suits "bold", "list view", "show grid".
+# All of its data lives in an ActionButtonStore (action-button.store.imba).
+#
+#   <ActionButton icon='Edit' label='Edit' hideLabel>
+#   <ActionButton icon='Star' selected=yes> "Favourite"
+#   <ActionButton variant='danger' look='outline' icon='Delete'> "Delete"
+#   <ActionButton treatment='quiet' icon='Delete' label='Delete' hideLabel>
+#   <ActionButton hold icon='Add' label='Add' hideLabel>      # press and hold opens more
+#   <ActionButton toggles=no icon='Refresh' label='Refresh' hideLabel>   # not a toggle
+#
+#   # click → pending → outcome, the same as Button's: `action` runs with the button
+#   # pending, then it shows "Saved" with a checkmark, or the error if it throws.
+#   <ActionButton action=(do(signal) await api.save(doc, signal)) successLabel='Saved' icon='Save'> "Save"
+#
+# `selected` is reported as `aria-pressed`, because an action button is normally a toggle.
+# For a button that triggers something instead of staying pressed, set `toggles=no`.
+export tag ActionButton
+	prop action = null
+
+	#running = no
+
+	# the real <button> gets the clicks, so a disabled one swallows them like a native button
+	def focus
+		$button.focus!
+
+	def blur
+		$button.blur!
+
+	# a click on an inert button (pending, disabled, counting down) never reaches @click
+	def guard e
+		if store.inert
+			e.preventDefault!
+			e.stopImmediatePropagation!
+
+	# runs `action` (store.run); a cancel or a "fix the form" error ends quietly, others
+	# still reach the console after the button has shown them
+	def runAction
+		return unless action and !store.inert
+		#running = yes
+		try
+			await store.run(action)
+		catch error
+			throw error unless isQuietError(error)
+		finally
+			#running = no
+
+	# leaving the page mid-action stops it (its signal aborts)
+	def unmount
+		store.cancel! if #running
+
+	<self.isn-ActionButton @click.capture=guard @click=runAction>
+		<button$button.spectrum-ActionButton.isn-Pressable.{store.sizeClass}.{store.staticClass}
+			.{store.variantClass}
+			.{store.lookClass}
+			type='button'
+			.spectrum-ActionButton--quiet=store.quiet
+			.spectrum-ActionButton--emphasized=store.emphasized
+			.is-selected=store.selected
+			.is-disabled=(store.disabled or store.waiting)
+			.is-pending=store.pending
+			.isn-Alarmed=(store.outcome == 'error' or store.outcome == 'warning')
+			disabled=store.disabled
+			ariaDisabled=(store.pending or store.waiting ? 'true' : null)
+			ariaBusy=(store.pending ? 'true' : null)
+			ariaPressed=store.pressed
+			ariaLabel=store.accessibleLabel
+		>
+			if store.hold
+				# Spectrum's corner mark. Its CSS only places it, so the size is here, and the
+				# fill follows the button's own colour instead of defaulting to black.
+				<svg.spectrum-ActionButton-hold
+					viewBox='0 0 5 5'
+					width='5'
+					height='5'
+					fill='currentColor'
+					aria-hidden='true'
+					focusable='false'
+				>
+					<path d='M5 0v5H0z'>
+			if store.pending
+				# in place of the icon, as on Button
+				<ProgressCircle size='S' indeterminate=yes label=store.pendingLabel>
+			elif store.shownIcon
+				<Icon.spectrum-ActionButton-icon name=store.shownIcon size=store.size>
+			if store.showLabel
+				<span.spectrum-ActionButton-label>
+					if store.buttonLabel then store.buttonLabel else <slot>
+		# what a focused button's change of state sounds like: a reader is not told about text
+		# that changes under it, so the outcome is announced here instead
+		<span.isn-ActionButton-status role='status'> store.announcement
+
+connectStore(ActionButton, ActionButtonStore)

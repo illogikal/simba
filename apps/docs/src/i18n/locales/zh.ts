@@ -131,6 +131,40 @@ const zh: Messages = {
 			progress: "进度",
 		},
 		values: {
+			informative: "信息",
+			neutral: "中性",
+			positive: "正向",
+			notice: "提醒",
+			negative: "负向",
+			gray: "灰色",
+			red: "红色",
+			orange: "橙色",
+			yellow: "黄色",
+			chartreuse: "黄绿色",
+			celery: "芹菜绿",
+			green: "绿色",
+			seafoam: "海沫绿",
+			cyan: "青色",
+			indigo: "靛蓝",
+			purple: "紫色",
+			fuchsia: "品红",
+			magenta: "洋红",
+			blue: "蓝色",
+			none: "不固定",
+			"block-start": "顶部",
+			"block-end": "底部",
+			"inline-start": "起始",
+			"inline-end": "末端",
+			online: "在线",
+			idle: "离开",
+			busy: "忙碌",
+			offline: "离线",
+			XXXS: "超超小",
+			XXXL: "超超大",
+			standard: "标准",
+			quiet: "安静",
+			white: "固定白色",
+			black: "固定黑色",
 			default: "默认",
 			current: "当前文字颜色",
 			XXS: "超超小",
@@ -154,6 +188,191 @@ const zh: Messages = {
 		},
 	},
 	components: {
+		"action-button": {
+			name: "操作按钮",
+			description:
+				"操作按钮是工具栏和操作组里的小按钮。与普通按钮不同，它自身带有选中状态，适合“加粗”“列表视图”“显示网格”这类用途。",
+			props: {
+				label: {
+					description: "按钮文字。使用 `hideLabel` 时，它会作为无障碍名称保留。",
+				},
+				icon: {
+					description: "文字前显示的 Spectrum 工作流图标名称。",
+					placeholder: "例如 Edit",
+				},
+				hideLabel: {
+					description: "仅图标。保留 `label`，以便屏幕阅读器能读出它。",
+				},
+				size: {
+					description: "按钮尺寸。",
+				},
+				treatment: {
+					description: "填充，或安静样式——悬停前没有背景。",
+				},
+				emphasized: {
+					description: "用强调色而不是灰色表示选中状态。",
+				},
+				static: {
+					description: "将颜色固定为黑或白，用于照片或彩色横幅之上，否则主题色会被淹没。",
+				},
+				variant: {
+					description: "颜色与含义，与按钮相同的一套。`neutral` 是 Spectrum 原本的操作按钮外观，也就是工具栏中的样子。",
+				},
+				look: { description: "填充或描边，与按钮一致。与使其变安静的 `treatment` 互相独立。" },
+				pending: {
+					description: "在标签旁显示进度圆环,保持按钮自身的颜色并略微淡化。按钮仍可获得焦点,但会忽略点击。",
+				},
+				pendingLabel: {
+					description: "等待状态下标签之后朗读的词(“Save pending”)。设置它以进行翻译。",
+				},
+				succeeded: {
+					description: "显示成功状态:成功样式、对勾和 `successLabel`。由 `action=` 在操作完成后设置,也可以自行设置。",
+				},
+				successLabel: {
+					description: "成功时显示的标签(“已保存”)。留空则保留原标签。",
+				},
+				successDuration: {
+					description: "成功状态显示的时长(毫秒)。0 表示保持到下一次点击。",
+				},
+				failed: {
+					description:
+						"显示错误:danger 样式、警告图标和 `errorLabel`。由 `action=` 在操作失败或超时时设置,也可以自行设置。",
+				},
+				errorLabel: {
+					description: "出错时显示的标签(“失败”)。留空则保留原标签。",
+				},
+				errorDuration: {
+					description: "错误显示的时长(毫秒)。0 表示保持到下一次点击。",
+				},
+				timeout: {
+					description: "`action=` 在以 TimeoutError 放弃之前等待的毫秒数。0 表示一直等到完成。",
+				},
+				warned: {
+					description:
+						"显示警告:warning 样式、警告图标和 `warningLabel`。当操作以 `{ warning }` 完成时由 `action=` 设置,也可以自行设置。",
+				},
+				warningLabel: {
+					description: "警告时显示的标签(“部分发送”)。留空则保留原标签。",
+				},
+				retries: {
+					description: "遇到可重试的错误(网络或 5xx)后,`action=` 再尝试的次数。",
+				},
+				retryDelay: {
+					description: "第一次重试前等待的毫秒数;之后每次重试等待时间翻倍。",
+				},
+				slowAfter: {
+					description: "等待超过这么多毫秒后,按钮显示 `slowLabel`。0 表示从不显示。",
+				},
+				slowLabel: {
+					description: "耗时较长时的标签(“仍在发送…”)。留空则保留原标签。",
+				},
+				slow: {
+					description: "等待时间超过 `slowAfter`:显示 `slowLabel`。由按钮自己设置。",
+				},
+				waitSeconds: {
+					description: "遇到频率限制(带 `retryAfter` 的错误)后按钮锁定的秒数,会倒计时。",
+				},
+				waitLabel: {
+					description: "锁定期间的标签;`{seconds}` 是倒计时(“{seconds} 秒后重试”)。留空则保留原标签。",
+				},
+				selected: {
+					description: "按钮是否处于按下状态。会以 `aria-pressed` 传达。",
+				},
+				disabled: {
+					description: "禁用按钮并使其变暗。",
+				},
+				hold: {
+					description: "显示角标，表示长按还有更多内容，适用于打开菜单的按钮。",
+				},
+				toggles: {
+					description: "按钮是否为切换按钮。若按钮只是触发操作而不保持按下，请关闭它，同时也会移除 `aria-pressed`。",
+				},
+			},
+			presets: {
+				default: "默认",
+				iconOnly: "仅图标",
+				selected: "已选中",
+				emphasized: "强调",
+				quiet: "安静",
+				hold: "长按",
+				disabled: "已禁用",
+				variants: "危险",
+				outline: "描边成功",
+				saving: "保存中",
+				failing: "保存出错",
+			},
+		},
+		avatar: {
+			name: "头像",
+			description: "头像表明某个人：他的照片，或没有照片时的姓名首字母。状态点可以表示是否在线，并且该状态也会被读出。",
+			props: {
+				name: {
+					description: "这个人。没有照片时用作首字母，同时作为头像的无障碍名称。",
+				},
+				src: {
+					description: "照片。没有时会用 `name` 的首字母，颜色由名字决定，因此同一个人在各处颜色一致。",
+					placeholder: "例如 /people/ada.jpg",
+				},
+				size: {
+					description: "头像尺寸。",
+				},
+				status: {
+					description: "在线状态点。它也会加入无障碍名称，因为仅凭彩色圆点对看不见的人毫无意义。",
+				},
+				href: {
+					description: "让头像成为指向该地址的链接。",
+					placeholder: "例如 /people/ada",
+				},
+				disabled: {
+					description: "让头像变暗并移除链接。",
+				},
+			},
+			presets: {
+				initials: "首字母",
+				picture: "照片",
+				online: "在线",
+				busy: "忙碌",
+				link: "作为链接",
+				pictureLink: "图片链接",
+				small: "小号",
+				disabled: "已禁用",
+			},
+		},
+		badge: {
+			name: "徽章",
+			description:
+				"徽章用很小的篇幅标出状态或类别：标题旁的状态、卡片上的计数。六种语义变体带有含义，颜色本身没有，因此不要只靠颜色传达信息。",
+			props: {
+				label: {
+					description:
+						'徽章文字。写作标签内容（`<Badge> "草稿"`）或 `label=`。只有图标而没有文字时，它会成为无障碍名称。',
+				},
+				variant: {
+					description:
+						"含义或颜色。`accent`、`informative`、`neutral`、`positive`、`notice`、`negative` 会被当作含义，其余是用于区分类别的颜色。",
+				},
+				size: {
+					description: "徽章尺寸。",
+				},
+				icon: {
+					description: "文字前显示的 Spectrum 工作流图标名称。没有文字时，徽章只显示图标。",
+					placeholder: "例如 Checkmark",
+				},
+				hideLabel: { description: "仅图标徽章。保留 `label`，以便屏幕阅读器能读出它。" },
+				fixed: {
+					description: "将徽章固定到容器的某条边，用于卡片或图片上的徽章。",
+				},
+			},
+			presets: {
+				default: "默认",
+				shipped: "已发出",
+				failed: "失败",
+				notice: "需复核",
+				category: "类别",
+				large: "大号强调",
+				iconOnly: "仅图标",
+			},
+		},
 		button: {
 			name: "按钮",
 			description:

@@ -24,6 +24,9 @@
 		"mobx-state-tree": "catalog:"
 	},
 	"devDependencies": {
+		"@spectrum-css/actionbutton": "catalog:",
+		"@spectrum-css/avatar": "catalog:",
+		"@spectrum-css/badge": "catalog:",
 		"@spectrum-css/button": "catalog:",
 		"@spectrum-css/icon": "catalog:",
 		"@spectrum-css/progresscircle": "catalog:",

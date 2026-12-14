@@ -2,6 +2,9 @@
 # Each preview tag, loaded with its page. It takes `values` (the playground's prop values) and
 # `styleText` (the --mod-* overrides).
 export const previewLoaders = {
+	'action-button': do import('./action-button/action-button.preview').then(do $1.ActionButtonPreview)
+	'avatar': do import('./avatar/avatar.preview').then(do $1.AvatarPreview)
+	'badge': do import('./badge/badge.preview').then(do $1.BadgePreview)
 	'button': do import('./button/button.preview').then(do $1.ButtonPreview)
 	'icon': do import('./icon/icon.preview').then(do $1.IconPreview)
 	'progress-circle': do import('./progress-circle/progress-circle.preview').then(do $1.ProgressCirclePreview)
