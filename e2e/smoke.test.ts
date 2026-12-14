@@ -143,7 +143,7 @@ describe("docs site", () => {
 		// set the accent for light only, through the variable list
 		await page.getByLabel("Search variables").fill("accent-background-color-default");
 		await page.waitForTimeout(200);
-		await page.locator(".isn-VarRow-head").first().click();
+		await page.locator(".isn-VarRow-toggle").first().click();
 		const lightOnly = page.locator(".isn-VarRow-detail .isn-Field", { hasText: "Light only" }).locator("input");
 		await lightOnly.fill("rgb(192, 38, 211)");
 		await lightOnly.press("Enter");
@@ -165,6 +165,157 @@ describe("docs site", () => {
 		await page.waitForTimeout(300);
 		expect(await colour("light")).toBe("rgb(192, 38, 211)");
 
+		expect(errors).toEqual([]);
+		await page.close();
+	});
+
+	test("every page that lists variables says which components a variable reaches", async () => {
+		// the button claims this one through an alias: no button rule names it
+		const variable = "--spectrum-accent-background-color-default";
+		for (const path of ["/variables", "/theme"]) {
+			const { page, errors } = await open(path);
+			await page.getByLabel("Search variables").fill(variable);
+			await page.waitForTimeout(400);
+			const labels = await page.locator(".isn-UsedBy:not([hidden])").allInnerTexts();
+			expect(labels.length).toBeGreaterThan(0);
+			expect(labels.every((text) => text.includes("button"))).toBe(true);
+			expect(errors).toEqual([]);
+			await page.close();
+		}
+
+		const { page, errors } = await open("/colors");
+		await page.waitForSelector(".isn-Studio-token");
+		// a nearby token carries the same labels
+		expect((await page.locator(".isn-UsedBy:not([hidden])").count()) > 0).toBe(true);
+		expect(errors).toEqual([]);
+		await page.close();
+	});
+
+	test("variables are listed the same way wherever they appear", async () => {
+		const variable = "--spectrum-accent-color-900";
+		const { page, errors } = await open("/theme");
+		await page.waitForSelector(".isn-VarRow");
+
+		// an override in the panel and a variable in the list are the same kind of row
+		await page.locator(".isn-Theme-form input").first().click();
+		await page.keyboard.type(variable);
+		await page.getByRole("button", { name: "Add to theme" }).click();
+		await page.waitForTimeout(300);
+		const panelRow = page.locator(".isn-Theme .isn-VarRow").first();
+		expect(await panelRow.locator(".isn-VarRow-preview").count()).toBe(1);
+		expect(await panelRow.locator(".isn-VarRow-name").innerText()).toBe(variable);
+		expect(await panelRow.locator(".isn-UsedBy:not([hidden])").count()).toBe(1);
+
+		await page.getByLabel("Search variables").fill(variable);
+		await page.waitForTimeout(300);
+		// the search also matches rows that only inherit from it, so pick the row that *is* it
+		const rowNamed = async (where: typeof page, needsToggle: boolean) => {
+			for (const row of await where.locator(".isn-VarRow").all()) {
+				if ((await row.locator(".isn-VarRow-name").innerText()).trim() !== variable) continue;
+				if (needsToggle && !(await row.locator(".isn-VarRow-toggle").count())) continue;
+				return row;
+			}
+			throw new Error(`no row for ${variable}`);
+		};
+		const listRow = await rowNamed(page, true);
+		for (const part of [".isn-VarRow-preview", ".isn-VarRow-name", ".isn-VarRow-value", ".isn-VarRow-chain"]) {
+			expect(await listRow.locator(part).count()).toBe(1);
+		}
+		expect(await listRow.locator(".isn-VarRow-badge").count()).toBe(1); // it is overridden
+		await page.close();
+
+		// and so is a row on the variables page, inheritance included
+		const variables = await open("/variables");
+		await variables.page.getByLabel("Search variables").fill(variable);
+		await variables.page.waitForTimeout(400);
+		const row = await rowNamed(variables.page, false);
+		expect(await row.locator(".isn-VarRow-name").innerText()).toBe(variable);
+		expect(await row.locator(".isn-VarRow-chain").innerText()).toContain("--spectrum-blue");
+		expect(await row.locator(".isn-UsedBy:not([hidden])").count()).toBe(1);
+		// no "Changed" badge here: each page opens in its own context, so the theme set above
+		// belongs to that one
+		expect(errors.concat(variables.errors)).toEqual([]);
+		await variables.page.close();
+	});
+
+	test("a swatch paints the colour it stands for", async () => {
+		// a swatch is an empty box with its colour on an inner span, so it is only right when
+		// that span both fills the box and carries the colour. A deleted CSS rule once left
+		// every swatch on the site blank, with nothing failing anywhere.
+		const painted = async (page: Page, selector: string) =>
+			page
+				.locator(selector)
+				.first()
+				.evaluate((el) => {
+					const box = el.getBoundingClientRect();
+					return {
+						width: Math.round(box.width),
+						height: Math.round(box.height),
+						colour: getComputedStyle(el).backgroundColor,
+					};
+				});
+
+		const { page, errors } = await open("/colors");
+		await page.waitForSelector(".isn-Swatch");
+		const picker = await painted(page, ".isn-Swatch > span");
+		expect(picker.width).toBeGreaterThan(8);
+		expect(picker.height).toBeGreaterThan(8);
+		expect(picker.colour).toBe("rgb(59, 99, 251)"); // the studio's starting colour
+
+		// and the swatch beside a nearby token carries that token's colour, not nothing
+		const token = await painted(page, ".isn-Studio-token .isn-Swatch > span");
+		expect(token.width).toBeGreaterThan(8);
+		expect(token.colour).not.toBe("rgba(0, 0, 0, 0)");
+		await page.close();
+
+		// the same holds for the row swatches on the variables page
+		const vars = await open("/variables");
+		await vars.page.getByLabel("Search variables").fill("--spectrum-blue-900");
+		await vars.page.waitForTimeout(400);
+		const row = await painted(vars.page, ".isn-VarRow-swatch > span");
+		expect(row.width).toBeGreaterThan(8);
+		expect(row.height).toBeGreaterThan(8);
+		expect(row.colour).not.toBe("rgba(0, 0, 0, 0)");
+		expect(errors.concat(vars.errors)).toEqual([]);
+		await vars.page.close();
+	});
+
+	test("the palette keeps the colours put in it, and hands them back", async () => {
+		const { page, errors } = await open("/colors");
+		await page.waitForSelector(".isn-Swatch");
+		const swatches = () => page.locator(".isn-Studio-paletteList .isn-Swatch").count();
+		expect(await swatches()).toBe(0);
+
+		await page.getByRole("button", { name: "Add to palette" }).click();
+		await page.waitForTimeout(300);
+		expect(await swatches()).toBe(1);
+		expect(await page.evaluate(() => localStorage.getItem("simba:palette"))).toContain("#3b63fb");
+
+		// it survives a reload, which is the point of saving it
+		await page.reload();
+		await page.waitForLoadState("networkidle");
+		await page.waitForSelector(".isn-Studio-paletteList");
+		expect(await swatches()).toBe(1);
+		// and it is a visible colour, not an empty box
+		const saved = await page
+			.locator(".isn-Studio-paletteList .isn-Swatch > span")
+			.first()
+			.evaluate((el) => {
+				const box = el.getBoundingClientRect();
+				return { size: Math.round(box.width), colour: getComputedStyle(el).backgroundColor };
+			});
+		expect(saved.size).toBeGreaterThan(8);
+		expect(saved.colour).toBe("rgb(59, 99, 251)");
+
+		// clicking a saved colour takes the picker back to it
+		await page.locator(".isn-Studio-paletteList .isn-Swatch").first().click();
+		await page.waitForTimeout(200);
+		expect(await page.locator(".isn-Studio-text").inputValue()).toContain("3b63fb");
+
+		// and removing it empties the list again
+		await page.locator(".isn-Studio-paletteItem .isn-IconButton").first().click();
+		await page.waitForTimeout(300);
+		expect(await swatches()).toBe(0);
 		expect(errors).toEqual([]);
 		await page.close();
 	});

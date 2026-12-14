@@ -2,6 +2,8 @@ import { onSnapshot } from 'mobx-state-tree'
 import { VariablesStore } from './variables.store'
 import { collectVariables, kindOf, KINDS, GROUPS, referenceOf } from '../css-vars'
 import { theme } from 'simba/theme'
+import { VariableRow } from '../variable-row'
+import { themeOverrides } from '../theme-overrides.store'
 import { Button } from 'simba/button'
 import { t } from '../../i18n/index'
 
@@ -75,6 +77,7 @@ export tag VariablesPage
 		<h1.isn-H1> t("guides.variables")
 		<p.isn-DocPage-description>
 			t("variables.description")
+		<p.isn-Help> t("usedBy.help")
 
 		<div.isn-Vars-filters>
 			<input.isn-Input.isn-Vars-search
@@ -114,29 +117,21 @@ export tag VariablesPage
 		for [group, items] in store.sections
 			<section.isn-Vars-section>
 				<h2.isn-H2> t("variables.section", name: t("variables.groups.{group}"), count: items.length)
-				<div.isn-Vars-list>
+				<ul.isn-VarList>
 					for v in items
-						<div.isn-Var key="{v.group}{v.name}">
-							<div.isn-Var-preview.isn-Var-preview--{v.kind}>
-								if v.kind == 'color'
-									<span.isn-Var-swatch> <span style="background: {v.resolved}">
-								elif v.kind == 'size'
-									<span.isn-Var-bar style="inline-size: min({v.resolved}, 100%)">
-								elif v.kind == 'opacity'
-									<span.isn-Var-swatch> <span style="background: var(--spectrum-gray-900); opacity: {v.resolved}">
-								elif v.kind == 'font'
-									<span.isn-Var-font style=(v.name.includes('family') ? "font-family: {v.resolved}" : "font-weight: {v.resolved}")> "Aa"
-								elif v.kind == 'duration'
-									<span.isn-Var-kind> "⏱"
-							<button.isn-Var-name type='button' title=t('variables.copyTitle') @click=copy(v.name)>
-								copied == v.name ? t('variables.copied') : v.name
-							<div.isn-Var-value>
-								<code> v.resolved
-								if referenceOf(v.raw)
-									if store.showChain
-										<span.isn-Var-chain> store.chain(v.name).slice(1).join(' → ')
-									else
-										<span.isn-Var-chain> v.raw
+						const referenced = referenceOf(v.raw)
+						const scopes = themeOverrides.scopesFor(v.name)
+						<li.isn-VarRow key="{v.group}{v.name}" .is-overridden=(scopes.length > 0)>
+							<VariableRow
+								name=v.name
+								kind=v.kind
+								value=v.resolved
+								label=t("variables.groups.{v.group}")
+								chain=(referenced ? (store.showChain ? store.chain(v.name) : [v.name, referenced]) : [])
+								badge=(scopes.length ? t('themePage.overridden') : null)
+								copied=(copied == v.name)
+								onCopy=copy
+							>
 		if store.hasMore
 			<Button variant='secondary' treatment='outline' @click=store.showMore!>
 				t("variables.more", count: store.filtered.length - store.limit)

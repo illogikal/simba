@@ -5,6 +5,7 @@ import { FORMATS, nearestColors, readableOn } from '../color-tools'
 import { collectVariables, isScaleColorToken } from '../css-vars'
 import { themeOverrides } from '../theme-overrides.store'
 import { ThemePanel } from '../theme-panel'
+import { UsedBy } from '../used-by'
 import { theme } from 'simba/theme'
 import { Button } from 'simba/button'
 import { Icon } from 'simba/icon'
@@ -231,7 +232,9 @@ export tag ColorStudioPage
 						<li.isn-Studio-tokenRow>
 							<button.isn-Studio-token type='button' @click=copy("var({token.name})", token.name)>
 								<span.isn-Swatch.isn-Swatch--static> <span style="background: {token.color}">
-								<span.isn-Studio-tokenName> copied == token.name ? t('colorStudio.copiedVar') : token.name
+								<span.isn-Studio-tokenName>
+									copied == token.name ? t('colorStudio.copiedVar') : token.name
+									<UsedBy name=token.name compact>
 							<button.isn-Studio-tokenSet
 								type='button'
 								aria-label=t("themeStudio.setToken", name: token.name)
@@ -255,7 +258,6 @@ export tag ColorStudioPage
 					<SwatchRow colors=studio.imageColors studio=studio>
 					<Button size='S' variant='secondary' treatment='outline' icon='Close' @click=studio.clearImage!> t("colorStudio.removeImage")
 
-		<ThemePanel studio=studio names=tokenNames>
 
 		<section.isn-Panel-card.isn-Studio-palette aria-label=t('colorStudio.paletteTitle')>
 			<div.isn-Studio-paletteHead>
@@ -277,3 +279,5 @@ export tag ColorStudioPage
 								<Icon name='Close' size='S'>
 			else
 				<p.isn-Help> t("colorStudio.empty")
+
+		<ThemePanel studio=studio names=tokenNames>

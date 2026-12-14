@@ -495,7 +495,13 @@ export default {
 			mods: "Set Spectrum's --mod-* custom properties on a component or any ancestor. Each component page lists them, with their current values, under Mods. For app-wide changes, override the tokens; the [CSS variables](/variables) page lists all of them.",
 		},
 	},
+	usedBy: {
+		label: "Used by",
+		help: "A component is listed when it reads the variable, or reads one that resolves to it — so it is what the component uses unless a more specific variable is set.",
+	},
+
 	variables: {
+		details: "Details for %{name}",
 		description:
 			"Every Spectrum token on this page, with its value in the current theme. Click a name to copy var(--name). Override them in global css to restyle the whole app; the component pages list each component's own --mod-* properties.",
 		search: "Search names and values, e.g. “gray 800” or “button”",

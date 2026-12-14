@@ -487,7 +487,13 @@ const zh: Messages = {
 			mods: "在组件或任意祖先元素上设置 Spectrum 的 --mod-* 自定义属性。每个组件页面都会在 Mods 下列出这些属性及其当前值。如需在整个应用范围内更改,请覆盖这些 token;[CSS 变量](/variables)页面列出了全部变量。",
 		},
 	},
+	usedBy: {
+		label: "使用者",
+		help: "读取该变量、或读取最终解析到它的变量的组件会列在这里：也就是说，只要没有设置更具体的变量，组件用的就是它。",
+	},
+
 	variables: {
+		details: "%{name} 的详情",
 		description:
 			"本页列出了当前主题下每个 Spectrum token 及其值。点击名称即可复制 var(--name)。在全局 CSS 中覆盖它们可重新设置整个应用的样式;组件页面列出了每个组件各自的 --mod-* 属性。",
 		search: "搜索名称和值,例如“gray 800”或“button”",

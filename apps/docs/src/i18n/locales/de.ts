@@ -502,7 +502,13 @@ const de: Messages = {
 			mods: "Setzen Sie Spectrums --mod-*-benutzerdefinierte-Eigenschaften auf einer Komponente oder einem beliebigen Vorfahren. Jede Komponentenseite listet sie mit ihren aktuellen Werten unter Mods auf. Für app-weite Änderungen überschreiben Sie die Tokens; die [CSS-Variablen](/variables)-Seite listet sie alle auf.",
 		},
 	},
+	usedBy: {
+		label: "Verwendet von",
+		help: "Eine Komponente steht hier, wenn sie die Variable liest – oder eine, die auf sie hinausläuft. Es ist also das, was die Komponente nutzt, solange nichts Spezifischeres gesetzt ist.",
+	},
+
 	variables: {
+		details: "Details zu %{name}",
 		description:
 			"Jedes Spectrum-Token auf dieser Seite, mit seinem Wert im aktuellen Theme. Klicken Sie auf einen Namen, um var(--name) zu kopieren. Überschreiben Sie sie in globalem CSS, um die ganze App neu zu stylen; die Komponentenseiten listen die eigenen --mod-*-Eigenschaften jeder Komponente auf.",
 		search: "Namen und Werte durchsuchen, z. B. „gray 800“ oder „button“",

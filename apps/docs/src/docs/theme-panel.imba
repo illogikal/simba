@@ -2,6 +2,8 @@ import { onSnapshot } from 'mobx-state-tree'
 import { themeOverrides } from './theme-overrides.store'
 import { exportCss, exportImba, OVERRIDE_SCOPES } from './theme-overrides'
 import { CodeBlock } from './code-block'
+import { VariableRow } from './variable-row'
+import { kindOf, referenceOf } from './css-vars'
 import { Button } from 'simba/button'
 import { Icon } from 'simba/icon'
 import { t } from '../i18n/index'
@@ -31,6 +33,10 @@ export tag ThemePanel
 	def unmount
 		#off..call!
 		globalThis.clearTimeout(#timer)
+
+	# the scope names are looked up by name, not built from it, so every t() key stays greppable
+	def scopeLabel scope
+		if scope == 'light' then t('themeStudio.scopes.light') elif scope == 'dark' then t('themeStudio.scopes.dark') else t('themeStudio.scopes.all')
 
 	def copy
 		try
@@ -103,18 +109,18 @@ export tag ThemePanel
 					<Button size='S' icon='Add' disabled=(not draftName.trim!) @click=add!> t("themeStudio.add")
 
 			if themeOverrides.count
-				<ul.isn-Theme-list>
+				<ul.isn-VarList>
 					for item, index in themeOverrides.list
-						<li.isn-Theme-item key="{item.scope}-{item.name}">
-							<span.isn-Swatch.isn-Swatch--static> <span style="background: {item.value}">
-							<code.isn-Theme-name> item.name
-							<span.isn-Theme-value> item.value
-							<span.isn-Theme-scope> t("themeStudio.scopes.{item.scope}")
-							<button.isn-IconButton
-								type='button'
-								aria-label=t("themeStudio.remove", name: item.name)
-								@click=themeOverrides.removeAt(index)
-							> <Icon name='Close' size='S'>
+						const referenced = referenceOf(item.value)
+						<li.isn-VarRow.is-overridden key="{item.scope}-{item.name}">
+							<VariableRow
+								name=item.name
+								kind=kindOf(item.name, item.value)
+								value=item.value
+								label=scopeLabel(item.scope)
+								chain=(referenced ? [item.name, referenced] : [])
+								onRemove=(do themeOverrides.removeAt(index))
+							>
 			else
 				<p.isn-Help> t("themeStudio.empty")
 
