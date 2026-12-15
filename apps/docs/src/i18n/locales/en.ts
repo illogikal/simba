@@ -118,6 +118,7 @@ export default {
 			text: "expected text",
 		},
 		groups: {
+			behaviour: "Behaviour",
 			props: "Props",
 			content: "Content",
 			appearance: "Appearance",
@@ -129,6 +130,13 @@ export default {
 			progress: "Progress",
 		},
 		values: {
+			chevron: "Chevron",
+			slash: "Slash",
+			dot: "Dot",
+			toolbar: "Toolbar",
+			group: "Group",
+			left: "Left of the field",
+			right: "Right of the field",
 			informative: "Informative",
 			neutral: "Neutral",
 			positive: "Positive",
@@ -186,6 +194,136 @@ export default {
 		},
 	},
 	components: {
+		"action-bar": {
+			name: "Action bar",
+			description:
+				"The bar that slides in when things are selected, saying how many and offering what can be done with them. The actions are its children, usually an action group.",
+			props: {
+				open: { description: "Slides the bar in. Closed, it has no height and nothing in it can be reached." },
+				selection: { description: "What is selected, in words: “2 selected”. The app counts, the bar shows." },
+				label: {
+					description:
+						"The accessible name of the bar. Without one it falls back to the selection text, which changes as the count does.",
+				},
+				closeLabel: { description: "The accessible name of the close button." },
+				emphasized: { description: "A darker bar, for when it sits over content rather than under it." },
+				sticky: { description: "Sticks to the bottom of its container as the page scrolls." },
+				fixed: { description: "Fixes the bar to the viewport instead of the container." },
+				flexible: { description: "Fills the width it is given instead of keeping the bar's own maximum width." },
+			},
+			presets: { default: "Default", emphasized: "Emphasized", flexible: "Flexible", closed: "Closed" },
+			demo: { edit: "Edit", copy: "Duplicate", delete: "Delete" },
+			slots: { default: "What can be done with the selection, usually an `<ActionGroup>`." },
+			events: { close: "The close button was pressed. Clear the selection — the bar does not." },
+		},
+		breadcrumbs: {
+			name: "Breadcrumbs",
+			description:
+				"The trail of where a page sits: each step above it, then the page itself. It is a navigation landmark holding a list of crumbs, and the crumbs are its children.",
+			props: {
+				label: {
+					description:
+						"The name of the navigation landmark. A page with more than one navigation gives a screen reader nothing to tell them apart otherwise.",
+				},
+				compact: {
+					description: "Smaller type and tighter spacing, for a trail inside a panel rather than above a page.",
+				},
+				multiline: { description: "Lets the trail wrap, with the current page on a line of its own." },
+				size: { description: "Size of the trail's text. Simba's own: Spectrum's breadcrumbs come in one size." },
+				separator: { description: "What stands between two crumbs. Simba's own; Spectrum draws a chevron." },
+			},
+			presets: {
+				default: "Default",
+				compact: "Compact",
+				multiline: "Multiline",
+				large: "Large",
+				slash: "Slash separators",
+			},
+			demo: { home: "Home", reports: "Reports", year: "2026", quarter: "Q3" },
+			slots: { default: "The crumbs, as `<BreadcrumbItem>` children. Mark the last one `current`." },
+		},
+		"action-group": {
+			name: "Action group",
+			description:
+				"A row — or a column — of action buttons that belong together: a toolbar. The buttons are its children, and each keeps its own state; the group arranges them, names the set, and lets the arrow keys move between them.",
+			props: {
+				label: {
+					description: "The group's accessible name. A toolbar of icon buttons says nothing about itself without one.",
+				},
+				size: { description: "Size of the group's spacing. Give the buttons the same size." },
+				role: {
+					description:
+						"A toolbar is a set of controls acting on something, and answers to the arrow keys; a group is a plain container.",
+				},
+				vertical: { description: "Stacks the buttons in a column instead of a row." },
+				compact: { description: "Joins the buttons into one shared outline, with no gaps between them." },
+				quiet: { description: "Drops the buttons' background until they are hovered." },
+				justified: { description: "Stretches the buttons to fill the row." },
+				showLabels: {
+					description:
+						"Shows the buttons' text as well as their icons. A control for this demo, not a prop of the group — each button decides for itself with `hideLabel`.",
+				},
+			},
+			presets: {
+				default: "Default",
+				compact: "Compact",
+				quiet: "Quiet",
+				vertical: "Vertical",
+				justified: "Justified",
+				withText: "With text",
+				withTextCompact: "With text, compact",
+			},
+			demo: { bold: "Bold", italic: "Italic", underline: "Underline" },
+			slots: { default: "The buttons of the group, each with `item` set." },
+		},
+		"field-label": {
+			name: "Field label",
+			description:
+				"The small text that names a field, with the asterisk that marks it required. It renders a <label> when it is given a field to label and a <span> when it is standing text, such as the count in an action bar.",
+			props: {
+				label: { description: "The text. Children replace it, for a label that needs more than a string." },
+				forId: {
+					description:
+						"The id of the form control this labels. With one it is a `<label for>`; without one it is a `<span>`.",
+				},
+				size: { description: "Size of the text, matched to the field it names." },
+				side: { description: "Puts the label beside its field instead of above it, aligned left or right." },
+				required: {
+					description: "Shows the asterisk. Mark the field itself required too — this is only the sign of it.",
+				},
+				disabled: { description: "Dims the label, for a field that is out of use." },
+			},
+			presets: {
+				default: "Default",
+				required: "Required",
+				beside: "Beside the field",
+				standing: "Standing text",
+				disabled: "Disabled",
+			},
+			slots: { default: "The label's content, in place of the text." },
+		},
+		"close-button": {
+			name: "Close button",
+			description:
+				"The cross that dismisses something: a dialog, a toast, an action bar. It carries no text, so its label is read out instead.",
+			props: {
+				size: { description: "Size of the button, matched to what it sits in." },
+				static: {
+					description:
+						"Fixes the colours for a coloured or photographic background, where the theme's own would be unreadable.",
+				},
+				disabled: { description: "Takes the button out of use, for both pointer and keyboard." },
+				label: { description: "The accessible name. The button shows no text, so this is all a screen reader has." },
+			},
+			presets: {
+				default: "Default",
+				small: "Small",
+				staticWhite: "On a dark background",
+				staticBlack: "On a light background",
+				disabled: "Disabled",
+			},
+			events: { click: "The button was pressed." },
+		},
 		"action-button": {
 			name: "Action button",
 			description:
@@ -291,6 +429,10 @@ export default {
 				hold: {
 					description:
 						"Shows the corner mark that says there is more behind a press and hold, for a button that opens a menu.",
+				},
+				item: {
+					description:
+						"Marks the button as one item of an `<ActionGroup>`, which is what lets the group shape and space it.",
 				},
 				toggles: {
 					description:

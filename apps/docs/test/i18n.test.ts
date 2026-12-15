@@ -110,8 +110,12 @@ describe("the source uses only keys that exist", () => {
 			for (const event of spec.events ?? []) need.push(`${base}.events.${event.name}`);
 			for (const key of need) if (!has(key)) problems.push(`missing ${key}`);
 			const placeholders = new Set(Object.keys(spec.props).map((k) => `${base}.props.${k}.placeholder`));
+			// `<id>.demo.*` is the preview's own content: a component that holds other components
+			// — an action group, an action bar — has nothing to show without some, and those words
+			// are read on the page, so they are translated like any other text
+			const extra = (key: string) => placeholders.has(key) || key.startsWith(`${base}.demo.`);
 			for (const key of english.keys())
-				if (key.startsWith(`${base}.`) && !need.includes(key) && !placeholders.has(key)) problems.push(`stale ${key}`);
+				if (key.startsWith(`${base}.`) && !need.includes(key) && !extra(key)) problems.push(`stale ${key}`);
 		}
 		const ids = new Set(docs.map((d) => d.id));
 		for (const key of english.keys()) {

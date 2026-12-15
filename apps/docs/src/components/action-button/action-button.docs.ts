@@ -43,6 +43,11 @@ export const actionButtonDocs = defineDocs({
 			default: false,
 			group: "state",
 		},
+		item: {
+			type: "boolean",
+			default: false,
+			group: "appearance",
+		},
 		pending: {
 			type: "boolean",
 			default: false,

@@ -1,11 +1,11 @@
 import { describe, expect, test } from "bun:test";
 import { compile } from "imba/compiler";
 import { buttonDocs } from "../src/components/button/button.docs";
-import { generateCode } from "../src/docs/codegen";
+import { generateCode, sampleChildren } from "../src/docs/codegen";
 import { parseCode, parseStyle } from "../src/docs/parse";
 import { createPlayground } from "../src/docs/playground";
 import { docIdForPath, loadAllDocs, loadDoc } from "../src/docs/registry";
-import { coerce, defaults } from "../src/docs/spec";
+import { coerce, contentProp, defaults } from "../src/docs/spec";
 
 const docs = await loadAllDocs();
 
@@ -190,6 +190,36 @@ describe("registry", () => {
 });
 
 describe("code generation edge cases", () => {
+	test("a component that holds children shows them in the sample", () => {
+		// a sample with an empty tag teaches the wrong shape: an action group, an action bar and
+		// a breadcrumb trail are all nothing without their children, so each has to say what goes
+		// in it (spec.sample.children). A component whose slot only replaces its own text — a
+		// button's label — is complete without them, which is what the content prop marks.
+		const missing = docs
+			.filter((doc) => (doc.slots ?? []).some((slot) => slot.name === "default") && !contentProp(doc))
+			.filter((doc) => !sampleChildren(doc, defaults(doc)).length)
+			.map((doc) => doc.id);
+		expect(missing).toEqual([]);
+	});
+
+	test("the sample's children are inside the tag, and its imports are not repeated", () => {
+		for (const doc of docs) {
+			const children = sampleChildren(doc, defaults(doc));
+			if (!children.length) continue;
+			const code = generateCode(doc, defaults(doc), {});
+			const lines = code.split("\n");
+			const tagLine = lines.findIndex((line) => line.startsWith(`<${doc.tag} `));
+			expect(tagLine, `${doc.id}: the tag is in the sample`).toBeGreaterThan(-1);
+			// every child line follows the tag, indented under it
+			for (const [index, child] of children.entries()) {
+				expect(lines[tagLine + 1 + index], `${doc.id}: child ${index}`).toBe(`\t${child}`);
+			}
+			const imports = lines.filter((line) => line.startsWith("import "));
+			const modules = imports.map((line) => /from '([^']+)'/.exec(line)?.[1]);
+			expect(new Set(modules).size, `${doc.id}: one import line per module`).toBe(modules.length);
+		}
+	});
+
 	test("generated code compiles with Imba, and text stays text", () => {
 		const label = 'it\'s {x} \\ "q"';
 		for (const doc of docs) {
@@ -209,7 +239,8 @@ describe("generated code parses back to the same values", () => {
 	const STRINGS = ["", "x", "Save it", "a'b", 'q"t', "{y}", "back\\slash", "Edit"];
 	for (const spec of docs) {
 		test(spec.id, () => {
-			const keys = Object.keys(spec.props);
+			// a control for the demo never reaches the code, so there is nothing to read back
+			const keys = Object.keys(spec.props).filter((key) => !spec.props[key]!.preview);
 			for (let round = 0; round < 24; round++) {
 				const values: Record<string, string | number | boolean> = {};
 				keys.forEach((key, i) => {

@@ -45,8 +45,11 @@ describe("docs specs match the stores", () => {
 			const fields = Model.properties as Record<string, { describe(): string }>;
 			const initial = Model.create();
 
-			expect(Object.keys(spec.props).sort(), "documented props = store fields").toEqual(Object.keys(fields).sort());
-			for (const [key, prop] of Object.entries(spec.props)) {
+			// a prop marked `preview` is a control for the demo, not for the component, so the
+			// store has no field behind it
+			const own = Object.entries(spec.props).filter(([, prop]) => !prop.preview);
+			expect(own.map(([key]) => key).sort(), "documented props = store fields").toEqual(Object.keys(fields).sort());
+			for (const [key, prop] of own) {
 				const field = fieldKind(fields[key]!);
 				const where = `${spec.id}.${key}`;
 				expect(field.kind, `${where}: kind`).toBe(SPEC_KIND[prop.type]!);

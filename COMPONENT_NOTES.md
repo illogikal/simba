@@ -145,9 +145,67 @@ marks only some of its elements. Two things that are easy to get wrong:
 - `stage: (values) => 'dark' | 'light' | 'default'` picks the preview background. The dark
   stage has white text, so `currentColor` things show.
 - The preview copies the playground's values into a store each render. If the component
-  runs something that changes its own store (pending → success), only copy when the values
-  actually changed (Button's preview compares `JSON.stringify(values)`), or the render
-  resets the running state.
+  runs something that changes its own store (pending → success, or an action bar that closes
+  itself), only copy when the values actually changed (Button's preview compares
+  `JSON.stringify(values)`), or the render puts the playground's value straight back.
+
+### A component that holds children shows them in the code window
+
+**Any component whose children are its content gives the sample those children**, in
+`sample: { imports, children }` on its spec. A group, a bar, a trail, a list, a menu — each is
+nothing without them, and a sample showing an empty tag teaches the wrong shape:
+
+```ts
+sample: {
+  imports: ["import { ActionButton } from 'simba/action-button'"],
+  children: [
+    "<ActionButton item icon='TextBold' label='Bold' hideLabel>",
+    "<ActionButton item icon='TextItalic' label='Italic' hideLabel>",
+  ],
+},
+```
+
+- `children` are lines; the generator indents them one step under the tag, and a line may
+  carry its own leading `\t` to nest further (the action bar's buttons inside its group). It
+  can also be a function of the current values, so the sample follows the demo — an action
+  group drops `hideLabel` from its buttons when the labels are shown.
+- An `imports` line from the component's own module is merged into the first import rather
+  than repeated — `<BreadcrumbItem>` comes from `simba/breadcrumbs`.
+- They are a sample, not state: nothing in the playground stands behind them, so editing
+  them in the code window changes nothing and the next regeneration writes them back. Keep
+  them to what an app would really write.
+- A component whose slot only replaces its own text — a button's label — needs none, and
+  marks that prop `content: true` instead. A test in `apps/docs/test/docs.test.ts` holds the
+  line: a default slot with no content prop and no `sample.children` fails.
+
+### A component that changes its own state tells the playground
+
+A preview gets a third prop beside `values` and `styleText`: `change(key, value)`. When the
+component changes something the playground also holds — an action bar closing itself — call it,
+and the options form, the URL and the code window all follow:
+
+```imba
+	prop change = null
+
+	def closed
+		change('open', no) if change
+```
+
+Without it the controls and the stage disagree: the form says open while the bar is shut, and
+the control can't reopen it, because its value never changed. Transient state a control doesn't
+hold — a button's pending → success — stays inside the component and needs none of this.
+
+### A control for the demo, not for the component
+
+A container's demo sometimes needs a switch the component itself doesn't have: whether its
+buttons show their text, how many items to draw. Mark that prop `preview: true`.
+
+- It is not a store field. `specs-match-stores` skips it, the generated code leaves it out,
+  and the round-trip test ignores it (nothing in the code to read back).
+- The preview takes it out of the values before handing them over — `store.update` warns
+  about a key the store doesn't have: `const { showLabels, ...rest } = values`.
+- Use it for the demo, not as a way around a missing store field. If the component should
+  really have the prop, give it the prop.
 
 ## Docs text and the 5 languages
 

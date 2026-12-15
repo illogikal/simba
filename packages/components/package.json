@@ -19,6 +19,11 @@
 	],
 	"dependencies": {
 		"@adobe/spectrum-css-workflow-icons": "catalog:",
+		"@spectrum-css/actionbar": "^10.2.0",
+		"@spectrum-css/actiongroup": "^6.2.0",
+		"@spectrum-css/breadcrumb": "^11.2.0",
+		"@spectrum-css/closebutton": "^6.2.0",
+		"@spectrum-css/fieldlabel": "^10.2.0",
 		"imba": "catalog:",
 		"mobx": "catalog:",
 		"mobx-state-tree": "catalog:"

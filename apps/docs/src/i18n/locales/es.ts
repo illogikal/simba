@@ -120,6 +120,7 @@ const es: Messages = {
 			text: "se esperaba texto",
 		},
 		groups: {
+			behaviour: "Comportamiento",
 			props: "Props",
 			content: "Contenido",
 			appearance: "Apariencia",
@@ -131,6 +132,13 @@ const es: Messages = {
 			progress: "Progreso",
 		},
 		values: {
+			chevron: "Galón",
+			slash: "Barra",
+			dot: "Punto",
+			toolbar: "Barra de herramientas",
+			group: "Grupo",
+			left: "A la izquierda del campo",
+			right: "A la derecha del campo",
 			informative: "Informativo",
 			neutral: "Neutro",
 			positive: "Positivo",
@@ -188,6 +196,143 @@ const es: Messages = {
 		},
 	},
 	components: {
+		"action-bar": {
+			name: "Barra de acciones",
+			description:
+				"La barra que aparece cuando hay algo seleccionado: dice cuántos elementos son y ofrece qué hacer con ellos. Las acciones son sus hijos, normalmente un grupo de acciones.",
+			props: {
+				open: { description: "Despliega la barra. Cerrada no tiene altura y nada en ella es alcanzable." },
+				selection: {
+					description: "Lo que está seleccionado, en palabras: «2 seleccionados». La app cuenta, la barra muestra.",
+				},
+				label: {
+					description:
+						"El nombre accesible de la barra. Sin él se usa el texto de la selección, que cambia con el recuento.",
+				},
+				closeLabel: { description: "El nombre accesible del botón de cerrar." },
+				emphasized: { description: "Una barra más oscura, para cuando se sitúa sobre el contenido." },
+				sticky: { description: "Se queda pegada al fondo de su contenedor al desplazar la página." },
+				fixed: { description: "Fija la barra a la ventana en lugar de al contenedor." },
+				flexible: { description: "Ocupa todo el ancho disponible en vez de mantener su ancho máximo." },
+			},
+			presets: { default: "Predeterminado", emphasized: "Enfatizado", flexible: "Flexible", closed: "Cerrada" },
+			demo: { edit: "Editar", copy: "Duplicar", delete: "Eliminar" },
+			slots: { default: "Qué hacer con la selección, normalmente un `<ActionGroup>`." },
+			events: { close: "Se pulsó el botón de cerrar. Limpia la selección: la barra no lo hace." },
+		},
+		breadcrumbs: {
+			name: "Migas de pan",
+			description:
+				"El rastro de dónde está una página: cada paso por encima y después la página misma. Es una región de navegación con una lista de migas, y las migas son sus hijos.",
+			props: {
+				label: {
+					description:
+						"El nombre de la región de navegación. En una página con más de una navegación, un lector de pantalla no puede distinguirlas sin él.",
+				},
+				compact: { description: "Texto más pequeño y espaciado más ajustado, para un rastro dentro de un panel." },
+				multiline: { description: "Permite que el rastro se parta, con la página actual en su propia línea." },
+				size: {
+					description: "Tamaño del texto del rastro. Propio de simba: las migas de Spectrum tienen un solo tamaño.",
+				},
+				separator: { description: "Lo que va entre dos migas. Propio de simba; Spectrum dibuja un galón." },
+			},
+			presets: {
+				default: "Predeterminado",
+				compact: "Compacto",
+				multiline: "Varias líneas",
+				large: "Grande",
+				slash: "Barras",
+			},
+			demo: { home: "Inicio", reports: "Informes", year: "2026", quarter: "T3" },
+			slots: { default: "Las migas, como hijos `<BreadcrumbItem>`. Marca la última con `current`." },
+		},
+		"action-group": {
+			name: "Grupo de acciones",
+			description:
+				"Una fila —o una columna— de botones de acción que van juntos: una barra de herramientas. Los botones son sus hijos y cada uno conserva su estado; el grupo los ordena, nombra el conjunto y permite moverse entre ellos con las flechas.",
+			props: {
+				label: {
+					description:
+						"El nombre accesible del grupo. Una barra de botones con iconos no dice nada de sí misma sin él.",
+				},
+				size: { description: "Tamaño de los espacios del grupo. Da a los botones el mismo tamaño." },
+				role: {
+					description:
+						"Una barra de herramientas es un conjunto de controles y responde a las flechas; un grupo es un contenedor sin más.",
+				},
+				vertical: { description: "Apila los botones en columna en lugar de en fila." },
+				compact: { description: "Une los botones en un solo contorno, sin huecos entre ellos." },
+				quiet: { description: "Quita el fondo de los botones hasta que se pasa por encima." },
+				justified: { description: "Estira los botones hasta llenar la fila." },
+				showLabels: {
+					description:
+						"Muestra el texto de los botones además de sus iconos. Un control de esta demostración, no una propiedad del grupo: cada botón lo decide con `hideLabel`.",
+				},
+			},
+			presets: {
+				default: "Predeterminado",
+				compact: "Compacto",
+				quiet: "Discreto",
+				vertical: "Vertical",
+				justified: "Justificado",
+				withText: "Con texto",
+				withTextCompact: "Con texto, compacto",
+			},
+			demo: { bold: "Negrita", italic: "Cursiva", underline: "Subrayado" },
+			slots: { default: "Los botones del grupo, cada uno con `item`." },
+		},
+		"field-label": {
+			name: "Etiqueta de campo",
+			description:
+				"El texto pequeño que nombra un campo, con el asterisco que lo marca como obligatorio. Representa un <label> cuando se le da un campo que etiquetar y un <span> cuando es texto suelto, como el recuento de una barra de acciones.",
+			props: {
+				label: { description: "El texto. Los hijos lo sustituyen, para una etiqueta que necesite más que una cadena." },
+				forId: {
+					description:
+						"El id del control de formulario que etiqueta. Con uno es un `<label for>`; sin él, un `<span>`.",
+				},
+				size: { description: "Tamaño del texto, acorde con el campo que nombra." },
+				side: {
+					description: "Coloca la etiqueta junto al campo en lugar de encima, alineada a la izquierda o a la derecha.",
+				},
+				required: {
+					description: "Muestra el asterisco. Marca también el campo como obligatorio: esto solo es la señal.",
+				},
+				disabled: { description: "Atenúa la etiqueta, para un campo fuera de uso." },
+			},
+			presets: {
+				default: "Predeterminado",
+				required: "Obligatorio",
+				beside: "Junto al campo",
+				standing: "Texto suelto",
+				disabled: "Deshabilitado",
+			},
+			slots: { default: "El contenido de la etiqueta, en lugar del texto." },
+		},
+		"close-button": {
+			name: "Botón de cerrar",
+			description:
+				"La cruz que descarta algo: un diálogo, un aviso, una barra de acciones. No lleva texto, así que se lee su etiqueta en su lugar.",
+			props: {
+				size: { description: "Tamaño del botón, acorde con aquello en lo que se encuentra." },
+				static: {
+					description: "Fija los colores para un fondo de color o una fotografía, donde los del tema no se leerían.",
+				},
+				disabled: { description: "Deja el botón fuera de uso, para el puntero y el teclado." },
+				label: {
+					description:
+						"El nombre accesible. El botón no muestra texto, así que esto es todo lo que tiene un lector de pantalla.",
+				},
+			},
+			presets: {
+				default: "Predeterminado",
+				small: "Pequeño",
+				staticWhite: "Sobre fondo oscuro",
+				staticBlack: "Sobre fondo claro",
+				disabled: "Deshabilitado",
+			},
+			events: { click: "Se pulsó el botón." },
+		},
 		"action-button": {
 			name: "Botón de acción",
 			description:
@@ -294,6 +439,10 @@ const es: Messages = {
 				hold: {
 					description:
 						"Muestra la marca de esquina que indica que hay más al mantener pulsado, para un botón que abre un menú.",
+				},
+				item: {
+					description:
+						"Marca el botón como un elemento de un `<ActionGroup>`, que es lo que permite al grupo darle forma y espaciarlo.",
 				},
 				toggles: {
 					description:

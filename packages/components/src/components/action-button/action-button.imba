@@ -60,7 +60,7 @@ export tag ActionButton
 	def unmount
 		store.cancel! if #running
 
-	<self.isn-ActionButton @click.capture=guard @click=runAction>
+	<self.isn-ActionButton.{store.itemClass} @click.capture=guard @click=runAction>
 		<button$button.spectrum-ActionButton.isn-Pressable.{store.sizeClass}.{store.staticClass}
 			.{store.variantClass}
 			.{store.lookClass}

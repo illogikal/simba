@@ -1,9 +1,14 @@
 import { afterEach, describe, expect, test } from "bun:test";
 import { getSnapshot, isStateTreeNode } from "mobx-state-tree";
+import { createActionBarStore } from "../src/components/action-bar/action-bar.imba";
 import { createActionButtonStore } from "../src/components/action-button/action-button.imba";
+import { createActionGroupStore } from "../src/components/action-group/action-group.imba";
 import { createAvatarStore } from "../src/components/avatar/avatar.imba";
 import { BADGE_COLOR_VARIANTS, BADGE_SEMANTIC_VARIANTS, createBadgeStore } from "../src/components/badge/badge.imba";
+import { createBreadcrumbsStore } from "../src/components/breadcrumbs/breadcrumbs.imba";
 import { ButtonStore, createButtonStore, internalPath } from "../src/components/button/button.imba";
+import { CLOSE_BUTTON_SIZES, createCloseButtonStore } from "../src/components/close-button/close-button.imba";
+import { createFieldLabelStore } from "../src/components/field-label/field-label.imba";
 import { createIconStore, setIconBaseUrl } from "../src/components/icon/icon.imba";
 import { createProgressCircleStore } from "../src/components/progress-circle/progress-circle.imba";
 import { connectStore, storeWarnings, unwatchStore, watchStore } from "../src/lib/store-tag";
@@ -740,5 +745,185 @@ describe("watchStore / unwatchStore (for tags that aren't built on connectStore)
 		el.store.set("label", "Send");
 		expect([first, second]).toEqual([0, 1]);
 		unwatchStore(el);
+	});
+});
+
+describe("CloseButtonStore", () => {
+	test("defaults", () => {
+		expect(getSnapshot(createCloseButtonStore({}))).toEqual({
+			size: "M",
+			static: "none",
+			disabled: false,
+			label: "Close",
+		});
+	});
+
+	test("the static variants are the only ones that add a class", () => {
+		const store = createCloseButtonStore({});
+		expect(store.staticClass).toBe("");
+		store.set("static", "white");
+		expect(store.staticClass).toBe("spectrum-CloseButton--staticWhite");
+		store.set("static", "black");
+		expect(store.staticClass).toBe("spectrum-CloseButton--staticBlack");
+	});
+
+	test("the cross grows with the button, since Spectrum's CSS never sizes it", () => {
+		const store = createCloseButtonStore({});
+		const sizes = CLOSE_BUTTON_SIZES.map((size: string) => {
+			store.set("size", size);
+			return store.crossSize;
+		});
+		// every size is distinct and they only grow
+		expect(sizes).toEqual([...sizes].sort((a, b) => a - b));
+		expect(new Set(sizes).size).toBe(sizes.length);
+		expect(sizes.every((size) => size > 0)).toBe(true);
+	});
+
+	test("the label is the whole accessible name, so it is never empty by default", () => {
+		// the button draws a cross and no text: an empty name would leave a screen reader with
+		// "button" and nothing else
+		expect(createCloseButtonStore({}).label).toBe("Close");
+		expect(createCloseButtonStore({ label: "Dismiss" }).label).toBe("Dismiss");
+	});
+});
+
+describe("FieldLabelStore", () => {
+	test("defaults", () => {
+		expect(getSnapshot(createFieldLabelStore({}))).toEqual({
+			size: "M",
+			side: "none",
+			required: false,
+			disabled: false,
+			label: "",
+			forId: "",
+		});
+	});
+
+	test("it labels a control only when it is given one", () => {
+		// the tag renders a <label for> in the first case and a <span> in the second: a <label>
+		// that labels nothing is a promise it can't keep
+		expect(createFieldLabelStore({ label: "Email" }).labelsAControl).toBe(false);
+		expect(createFieldLabelStore({ label: "Email", forId: "email" }).labelsAControl).toBe(true);
+	});
+
+	test("the side classes, and nothing for a label above its field", () => {
+		const store = createFieldLabelStore({});
+		expect(store.sideClass).toBe("");
+		store.set("side", "left");
+		expect(store.sideClass).toBe("spectrum-FieldLabel--left");
+		store.set("side", "right");
+		expect(store.sideClass).toBe("spectrum-FieldLabel--right");
+	});
+});
+
+describe("ActionGroupStore", () => {
+	test("defaults", () => {
+		expect(getSnapshot(createActionGroupStore({}))).toEqual({
+			size: "M",
+			role: "toolbar",
+			vertical: false,
+			compact: false,
+			quiet: false,
+			justified: false,
+			label: "",
+		});
+	});
+
+	test("a toolbar answers to the arrow keys, a plain group does not", () => {
+		const store = createActionGroupStore({});
+		expect(store.takesArrowKeys).toBe(true);
+		store.set("role", "group");
+		expect(store.takesArrowKeys).toBe(false);
+	});
+
+	test("the orientation follows the direction it stacks in", () => {
+		const store = createActionGroupStore({});
+		expect(store.orientation).toBe("horizontal");
+		store.set("vertical", true);
+		expect(store.orientation).toBe("vertical");
+	});
+});
+
+describe("an action button as an item of a group", () => {
+	test("the item class is the group's, not the button's own", () => {
+		// it lands on the button's wrapper, which is what the group sees as its child: Spectrum's
+		// compact rules are written with :first-child, :last-child and +
+		const store = createActionButtonStore({ label: "Bold" });
+		expect(store.itemClass).toBe("");
+		store.set("item", true);
+		expect(store.itemClass).toBe("spectrum-ActionGroup-item");
+	});
+});
+
+describe("BreadcrumbsStore", () => {
+	test("defaults", () => {
+		expect(getSnapshot(createBreadcrumbsStore({}))).toEqual({
+			label: "Breadcrumbs",
+			compact: false,
+			multiline: false,
+			size: "M",
+			separator: "chevron",
+		});
+	});
+
+	test("the size and separator classes are simba's own, since Spectrum has neither", () => {
+		const store = createBreadcrumbsStore({});
+		expect(store.sizeClass).toBe("isn-Breadcrumbs--sizeM");
+		expect(store.separatorClass).toBe("isn-Breadcrumbs--separatorChevron");
+		store.set("size", "XL");
+		store.set("separator", "slash");
+		expect(store.sizeClass).toBe("isn-Breadcrumbs--sizeXL");
+		expect(store.separatorClass).toBe("isn-Breadcrumbs--separatorSlash");
+	});
+
+	test("the looks combine, and neither is on by default", () => {
+		const store = createBreadcrumbsStore({});
+		expect(store.trailClass).toBe("");
+		store.set("compact", true);
+		expect(store.trailClass).toBe("spectrum-Breadcrumbs--compact");
+		store.set("multiline", true);
+		expect(store.trailClass).toBe("spectrum-Breadcrumbs--compact spectrum-Breadcrumbs--multiline");
+	});
+});
+
+describe("ActionBarStore", () => {
+	test("defaults", () => {
+		expect(getSnapshot(createActionBarStore({}))).toEqual({
+			open: false,
+			selection: "",
+			label: "",
+			closeLabel: "Close",
+			emphasized: false,
+			sticky: false,
+			fixed: false,
+			flexible: false,
+		});
+	});
+
+	test("show sets what is selected and slides in; hide closes without forgetting it", () => {
+		const store = createActionBarStore({});
+		expect(store.hidden).toBe(true);
+		store.show("2 selected");
+		expect(store.open).toBe(true);
+		expect(store.selection).toBe("2 selected");
+		expect(store.hidden).toBe(false);
+
+		store.hide();
+		expect(store.open).toBe(false);
+		// the text stays, so reopening doesn't flash an empty bar before the app sets it again
+		expect(store.selection).toBe("2 selected");
+	});
+
+	test("the bar's name falls back to the selection, and is null when there is neither", () => {
+		expect(createActionBarStore({}).accessibleLabel).toBe(null);
+		expect(createActionBarStore({ selection: "2 selected" }).accessibleLabel).toBe("2 selected");
+		expect(createActionBarStore({ selection: "2 selected", label: "Bulk actions" }).accessibleLabel).toBe(
+			"Bulk actions",
+		);
+	});
+
+	test("the looks combine", () => {
+		const store = createActionBarStore({ emphasized: true, fixed: true });
+		expect(store.barClass).toBe("spectrum-ActionBar--emphasized spectrum-ActionBar--fixed");
 	});
 });

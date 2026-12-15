@@ -2,14 +2,19 @@
 import type { DocSpec } from "../docs/spec";
 
 /** Every documented component, in folder order. */
-export const docIds: string[] = ["action-button", "avatar", "badge", "button", "icon", "progress-circle"];
+export const docIds: string[] = ["action-bar", "action-button", "action-group", "avatar", "badge", "breadcrumbs", "button", "close-button", "field-label", "icon", "progress-circle"];
 
 /** Each component's spec, loaded with its page (src/docs/registry.ts caches them). */
 export const docLoaders: Record<string, () => Promise<DocSpec>> = {
+	"action-bar": () => import("./action-bar/action-bar.docs").then((m) => m.actionBarDocs),
 	"action-button": () => import("./action-button/action-button.docs").then((m) => m.actionButtonDocs),
+	"action-group": () => import("./action-group/action-group.docs").then((m) => m.actionGroupDocs),
 	avatar: () => import("./avatar/avatar.docs").then((m) => m.avatarDocs),
 	badge: () => import("./badge/badge.docs").then((m) => m.badgeDocs),
+	breadcrumbs: () => import("./breadcrumbs/breadcrumbs.docs").then((m) => m.breadcrumbsDocs),
 	button: () => import("./button/button.docs").then((m) => m.buttonDocs),
+	"close-button": () => import("./close-button/close-button.docs").then((m) => m.closeButtonDocs),
+	"field-label": () => import("./field-label/field-label.docs").then((m) => m.fieldLabelDocs),
 	icon: () => import("./icon/icon.docs").then((m) => m.iconDocs),
 	"progress-circle": () => import("./progress-circle/progress-circle.docs").then((m) => m.progressCircleDocs),
 };
