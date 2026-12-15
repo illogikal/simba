@@ -925,6 +925,12 @@ global css .spectrum
 	--spectrum-button-minimum-width-multiplier: 2.25
 	--spectrum-in-line-alert-minimum-width: 240px
 	--spectrum-text-field-minimum-width-multiplier: 1.5
+	--spectrum-breadcrumbs-height: var(--spectrum-component-height-300)
+	--spectrum-breadcrumbs-height-compact: var(--spectrum-component-height-200)
+	--spectrum-breadcrumbs-end-edge-to-text: 0px
+	--spectrum-breadcrumbs-truncated-menu-to-separator-icon: 0px
+	--spectrum-breadcrumbs-start-edge-to-truncated-menu: 0px
+	--spectrum-breadcrumbs-truncated-menu-to-bottom-text: 0px
 	--spectrum-color-area-border-width: var(--spectrum-border-width-100)
 	--spectrum-color-area-border-rounding: var(--spectrum-corner-radius-medium-size-small)
 	--spectrum-color-wheel-color-area-margin: 12px
@@ -1448,9 +1454,26 @@ global css .spectrum--large
 	--spectrum-progress-circle-thickness-small: 3px
 	--spectrum-progress-circle-thickness-medium: 4px
 	--spectrum-progress-circle-thickness-large: 5px
+	--spectrum-action-bar-height: 56px
+	--spectrum-action-bar-top-to-item-counter: 16px
 	--spectrum-text-area-minimum-width: 140px
 	--spectrum-text-area-minimum-height: 70px
 	--spectrum-opacity-checkerboard-square-size: 10px
+	--spectrum-breadcrumbs-height-multiline: 84px
+	--spectrum-breadcrumbs-top-to-text: 17px
+	--spectrum-breadcrumbs-top-to-text-compact: 16px
+	--spectrum-breadcrumbs-top-to-text-multiline: 15px
+	--spectrum-breadcrumbs-bottom-to-text: 19px
+	--spectrum-breadcrumbs-bottom-to-text-compact: 19px
+	--spectrum-breadcrumbs-bottom-to-text-multiline: 10px
+	--spectrum-breadcrumbs-start-edge-to-text: 9px
+	--spectrum-breadcrumbs-top-text-to-bottom-text: 11px
+	--spectrum-breadcrumbs-top-to-separator-icon: 25px
+	--spectrum-breadcrumbs-top-to-separator-icon-compact: 23px
+	--spectrum-breadcrumbs-top-to-separator-icon-multiline: 20px
+	--spectrum-breadcrumbs-separator-icon-to-bottom-text-multiline: 15px
+	--spectrum-breadcrumbs-top-to-truncated-menu: 10px
+	--spectrum-breadcrumbs-top-to-truncated-menu-compact: 5px
 	--spectrum-avatar-size-50: 20px
 	--spectrum-avatar-size-75: 22px
 	--spectrum-avatar-size-100: 26px
@@ -2489,9 +2512,26 @@ global css .spectrum--medium
 	--spectrum-progress-circle-thickness-small: 2px
 	--spectrum-progress-circle-thickness-medium: 3px
 	--spectrum-progress-circle-thickness-large: 4px
+	--spectrum-action-bar-height: 48px
+	--spectrum-action-bar-top-to-item-counter: 14px
 	--spectrum-text-area-minimum-width: 112px
 	--spectrum-text-area-minimum-height: 56px
 	--spectrum-opacity-checkerboard-square-size: 8px
+	--spectrum-breadcrumbs-height-multiline: 72px
+	--spectrum-breadcrumbs-top-to-text: 13px
+	--spectrum-breadcrumbs-top-to-text-compact: 11px
+	--spectrum-breadcrumbs-top-to-text-multiline: 12px
+	--spectrum-breadcrumbs-bottom-to-text: 15px
+	--spectrum-breadcrumbs-bottom-to-text-compact: 12px
+	--spectrum-breadcrumbs-bottom-to-text-multiline: 9px
+	--spectrum-breadcrumbs-start-edge-to-text: 8px
+	--spectrum-breadcrumbs-top-text-to-bottom-text: 9px
+	--spectrum-breadcrumbs-top-to-separator-icon: 19px
+	--spectrum-breadcrumbs-top-to-separator-icon-compact: 15px
+	--spectrum-breadcrumbs-top-to-separator-icon-multiline: 15px
+	--spectrum-breadcrumbs-separator-icon-to-bottom-text-multiline: 11px
+	--spectrum-breadcrumbs-top-to-truncated-menu: 8px
+	--spectrum-breadcrumbs-top-to-truncated-menu-compact: 4px
 	--spectrum-avatar-size-50: 16px
 	--spectrum-avatar-size-75: 18px
 	--spectrum-avatar-size-100: 20px
@@ -2674,6 +2714,7 @@ global css .spectrum--medium
 #
 #   --mod-animation-duration-100
 #   --mod-bold-font-weight
+#   --mod-disabled-content-color
 #   --mod-focus-indicator-gap
 #   --mod-line-height-100
 #   --mod-sans-font-family-stack

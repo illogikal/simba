@@ -1856,3 +1856,17 @@ button.isn-VarRow-name:hover {
 	border-radius: var(--spectrum-corner-radius-200, 8px);
 	color: var(--spectrum-gray-800);
 }
+
+/* A justified action group stretches its buttons to fill the row, which it can only show when
+   it has a row to fill: the stage centres what it holds, so the demo asks for a width. */
+.isn-ActionGroupDemo {
+	display: block;
+	inline-size: min(100%, 22rem);
+}
+
+/* An action bar spans whatever holds it, so the demo gives it the stage's whole width: the
+   inset you see is the bar's own outer spacing, not the demo's. */
+.isn-ActionBarDemo {
+	display: block;
+	inline-size: 100%;
+}

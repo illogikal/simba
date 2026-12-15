@@ -120,6 +120,7 @@ const zh: Messages = {
 			text: "需要文本",
 		},
 		groups: {
+			behaviour: "行为",
 			props: "Props",
 			content: "内容",
 			appearance: "外观",
@@ -131,6 +132,13 @@ const zh: Messages = {
 			progress: "进度",
 		},
 		values: {
+			chevron: "尖角符号",
+			slash: "斜杠",
+			dot: "圆点",
+			toolbar: "工具栏",
+			group: "组",
+			left: "字段左侧",
+			right: "字段右侧",
 			informative: "信息",
 			neutral: "中性",
 			positive: "正向",
@@ -188,6 +196,110 @@ const zh: Messages = {
 		},
 	},
 	components: {
+		"action-bar": {
+			name: "操作栏",
+			description:
+				"选中内容后滑入的横栏：说明选中了多少，并给出可以对它们做的事。这些操作是它的子元素，通常是一个操作组。",
+			props: {
+				open: { description: "让横栏滑入。关闭时它没有高度，里面的东西也无法触及。" },
+				selection: { description: "选中了什么，用文字表示：“已选择 2 项”。计数由应用负责，显示由横栏负责。" },
+				label: { description: "横栏的无障碍名称。没有它就退回使用选择文字，而那会随数量变化。" },
+				closeLabel: { description: "关闭按钮的无障碍名称。" },
+				emphasized: { description: "更深色的横栏，适合浮在内容之上时。" },
+				sticky: { description: "页面滚动时贴在容器底部。" },
+				fixed: { description: "相对视口固定，而非相对容器。" },
+				flexible: { description: "填满可用宽度，而不保持横栏自身的最大宽度。" },
+			},
+			presets: { default: "默认", emphasized: "强调", flexible: "弹性宽度", closed: "已关闭" },
+			demo: { edit: "编辑", copy: "复制", delete: "删除" },
+			slots: { default: "可以对选中内容做的事，通常是 `<ActionGroup>`。" },
+			events: { close: "关闭按钮被按下。请清除选择——横栏不会代劳。" },
+		},
+		breadcrumbs: {
+			name: "面包屑",
+			description:
+				"页面所处位置的路径：上层的每一步，最后是页面本身。它是一个导航地标，内含一串面包屑，而面包屑就是它的子元素。",
+			props: {
+				label: { description: "导航地标的名称。页面上若有多处导航，没有它屏幕阅读器便无从分辨。" },
+				compact: { description: "更小的字号与更紧的间距，适合放在面板里而非页面上方的路径。" },
+				multiline: { description: "允许路径换行，并把当前页面单独放在一行。" },
+				size: { description: "路径文字的尺寸。simba 自有的扩展：Spectrum 的面包屑只有一种尺寸。" },
+				separator: { description: "两个面包屑之间放什么。simba 自有的扩展；Spectrum 画的是尖角符号。" },
+			},
+			presets: { default: "默认", compact: "紧凑", multiline: "多行", large: "大", slash: "斜杠分隔" },
+			demo: { home: "首页", reports: "报表", year: "2026", quarter: "第三季度" },
+			slots: { default: "面包屑，作为 `<BreadcrumbItem>` 子元素。最后一个标记 `current`。" },
+		},
+		"action-group": {
+			name: "操作组",
+			description:
+				"一行——或一列——归属在一起的操作按钮，也就是工具栏。按钮是它的子元素，各自保有自己的状态；组负责排列、为整体命名，并让方向键在按钮之间移动。",
+			props: {
+				label: { description: "组的无障碍名称。只有图标的工具栏若没有它，就无法说明自己是什么。" },
+				size: { description: "组内间距的尺寸。请给按钮相同的尺寸。" },
+				role: { description: "工具栏是一组作用于某物的控件，并响应方向键；组只是一个容器。" },
+				vertical: { description: "把按钮排成一列而非一行。" },
+				compact: { description: "把按钮连成一个共用轮廓，之间没有空隙。" },
+				quiet: { description: "在指针悬停之前去掉按钮的背景。" },
+				justified: { description: "拉伸按钮以填满整行。" },
+				showLabels: {
+					description:
+						"在图标之外同时显示按钮文字。这是本演示的开关，并非组的属性——实际由每个按钮用 `hideLabel` 自行决定。",
+				},
+			},
+			presets: {
+				default: "默认",
+				compact: "紧凑",
+				quiet: "低调",
+				vertical: "纵向",
+				justified: "两端对齐",
+				withText: "带文字",
+				withTextCompact: "带文字，紧凑",
+			},
+			demo: { bold: "加粗", italic: "斜体", underline: "下划线" },
+			slots: { default: "组中的按钮，每个都带 `item`。" },
+		},
+		"field-label": {
+			name: "字段标签",
+			description:
+				"为字段命名的小号文字，以及表示必填的星号。给它一个要标注的字段时渲染为 <label>，作为独立文字时渲染为 <span>，例如操作栏里的计数。",
+			props: {
+				label: { description: "文字。需要的不止是一段字符串时，可由子元素取代。" },
+				forId: { description: "所标注表单控件的 id。有它就是 `<label for>`，没有就是 `<span>`。" },
+				size: { description: "文字的尺寸，与所命名的字段相称。" },
+				side: { description: "把标签放在字段旁边而非上方，向左或向右对齐。" },
+				required: { description: "显示星号。也要把字段本身标为必填——这里只是标记。" },
+				disabled: { description: "淡化标签，用于已停用的字段。" },
+			},
+			presets: {
+				default: "默认",
+				required: "必填",
+				beside: "字段旁边",
+				standing: "独立文字",
+				disabled: "已停用",
+			},
+			slots: { default: "标签的内容，用以代替文字。" },
+		},
+		"close-button": {
+			name: "关闭按钮",
+			description: "用来关闭对话框、消息提示或操作栏的叉号。它不带文字，因此由标签代为朗读。",
+			props: {
+				size: { description: "按钮的尺寸，与它所在的位置相称。" },
+				static: {
+					description: "为彩色背景或照片固定颜色，在那些背景上主题自身的颜色无法辨认。",
+				},
+				disabled: { description: "使按钮停用，指针和键盘都无法操作。" },
+				label: { description: "无障碍名称。按钮不显示文字，屏幕阅读器只能依靠它。" },
+			},
+			presets: {
+				default: "默认",
+				small: "小",
+				staticWhite: "深色背景上",
+				staticBlack: "浅色背景上",
+				disabled: "已停用",
+			},
+			events: { click: "按钮被按下。" },
+		},
 		"action-button": {
 			name: "操作按钮",
 			description:
@@ -284,6 +396,7 @@ const zh: Messages = {
 				hold: {
 					description: "显示角标，表示长按还有更多内容，适用于打开菜单的按钮。",
 				},
+				item: { description: "把该按钮标记为 `<ActionGroup>` 的一项，组才能据此调整它的形状与间距。" },
 				toggles: {
 					description: "按钮是否为切换按钮。若按钮只是触发操作而不保持按下，请关闭它，同时也会移除 `aria-pressed`。",
 				},

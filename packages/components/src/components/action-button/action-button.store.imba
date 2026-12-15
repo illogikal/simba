@@ -53,6 +53,11 @@ export const ActionButtonStore = types.compose('ActionButtonStore', ActionRunner
 	selected: types.optional(types.boolean, no)
 	# shows the corner mark that says "hold me for more", for a button that opens a menu
 	hold: types.optional(types.boolean, no)
+	# marks this button as one item of an <ActionGroup>. The class lands on the button's own
+	# wrapper rather than on the button, because that wrapper is what the group sees as its
+	# child: Spectrum's compact rules are written with :first-child, :last-child and +, and
+	# those only match real siblings.
+	item: types.optional(types.boolean, no)
 	static: types.optional(types.enumeration('ActionButtonStatic', ACTION_BUTTON_STATIC), 'none')
 	# what the selected state means to assistive tech: a toggle ('pressed'), one of several
 	# ('checked'), or a menu trigger ('expanded')
@@ -79,6 +84,9 @@ export const ActionButtonStore = types.compose('ActionButtonStore', ActionRunner
 
 		get variantClass
 			store.shownVariant == 'neutral' ? '' : "isn-ActionButton--{store.shownVariant}"
+
+		get itemClass
+			store.item ? 'spectrum-ActionGroup-item' : ''
 
 		get lookClass
 			store.look == 'outline' ? 'isn-ActionButton--outline' : ''

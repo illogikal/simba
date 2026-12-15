@@ -8,7 +8,9 @@
  *
  *   <Button store=button [--mod-button-border-radius:4px]>
  *
- * Values equal to their default are left out. More than three are written one per line.
+ * Values equal to their default are left out. More than three are written one per line. A
+ * component that holds other components gets them from `spec.sample` (see spec.ts), so the
+ * sample shows the shape an app would write rather than an empty tag.
  */
 import type { DocSpec, PropValue } from "./spec";
 
@@ -29,6 +31,8 @@ export function formatValue(value: PropValue): string {
 export function storeEntries(spec: DocSpec, values: Record<string, PropValue>): string[] {
 	const out: string[] = [];
 	for (const [key, prop] of Object.entries(spec.props)) {
+		// a control for the demo is not a store field, so it never belongs in the sample
+		if (prop.preview) continue;
 		const value = values[key] ?? prop.default;
 		// an empty string that differs from a non-empty default is written too (`name: ''`),
 		// or reading the code back would bring the default back
@@ -49,6 +53,34 @@ export function styleBlock(mods: Record<string, string>): string | null {
 	return `[${entries.map(([k, v]) => `${k}:${v.trim()}`).join(" ")}]`;
 }
 
+/** The sample's children for these values, whether the spec lists them or works them out. */
+export function sampleChildren(spec: DocSpec, values: Record<string, PropValue>): string[] {
+	const children = spec.sample?.children;
+	return (typeof children === "function" ? children(values) : children) ?? [];
+}
+
+/**
+ * The sample's import lines: the tag and its factory first, then whatever the children need.
+ * An extra import from the component's own module is merged into the first line rather than
+ * repeated — `<BreadcrumbItem>` comes from the same module as `<Breadcrumbs>`.
+ */
+export function sampleImports(spec: DocSpec, names: string[]): string[] {
+	const own = [...names];
+	const extra: string[] = [];
+	for (const line of spec.sample?.imports ?? []) {
+		const match = /^import\s*\{([^}]*)\}\s*from\s*['"]([^'"]+)['"]\s*$/.exec(line.trim());
+		if (match && match[2] === spec.importFrom) {
+			for (const name of match[1]!
+				.split(",")
+				.map((n) => n.trim())
+				.filter(Boolean)) {
+				if (!own.includes(name)) own.push(name);
+			}
+		} else extra.push(line);
+	}
+	return [`import { ${own.join(", ")} } from '${spec.importFrom}'`, ...extra];
+}
+
 export function generateCode(
 	spec: DocSpec,
 	values: Record<string, PropValue>,
@@ -64,5 +96,9 @@ export function generateCode(
 			: `${factory}({ ${entries.join(", ")} })`;
 	const style = styleBlock(mods);
 	const tag = `<${spec.tag} store=${variable}${style ? ` ${style}` : ""}>`;
-	return `import { ${spec.tag}, ${factory} } from '${spec.importFrom}'\n\nconst ${variable} = ${create}\n\n${tag}\n`;
+	const children = sampleChildren(spec, values)
+		.map((line) => `\t${line}`)
+		.join("\n");
+	const imports = sampleImports(spec, [spec.tag, factory]);
+	return `${imports.join("\n")}\n\nconst ${variable} = ${create}\n\n${tag}\n${children ? `${children}\n` : ""}`;
 }

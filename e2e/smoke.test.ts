@@ -501,6 +501,162 @@ describe("docs site", () => {
 		await reduced.close();
 	});
 
+	test("the arrow keys walk an action group's buttons, and wrap around", () => {
+		// a toolbar is one set of controls, so the arrows move inside it; Tab still reaches every
+		// button, which is why the group never takes a button out of the tab order
+		return open("/components/action-group").then(async ({ page, errors }) => {
+			await page.waitForSelector(".isn-Stage-canvas .spectrum-ActionGroup");
+			const group = page.locator(".isn-Stage-canvas .spectrum-ActionGroup");
+			const focused = () => page.evaluate(() => document.activeElement?.getAttribute("aria-label") ?? "");
+			expect(await group.getAttribute("role")).toBe("toolbar");
+			expect(await group.getAttribute("aria-orientation")).toBe("horizontal");
+
+			await group.locator(".spectrum-ActionButton").first().focus();
+			const first = await focused();
+			await page.keyboard.press("ArrowRight");
+			const second = await focused();
+			expect(second).not.toBe(first);
+
+			await page.keyboard.press("End");
+			const last = await focused();
+			await page.keyboard.press("ArrowRight"); // past the end: back to the start
+			expect(await focused()).toBe(first);
+			await page.keyboard.press("ArrowLeft");
+			expect(await focused()).toBe(last);
+			await page.keyboard.press("Home");
+			expect(await focused()).toBe(first);
+			expect(errors).toEqual([]);
+			await page.close();
+		});
+	});
+
+	test("a compact action group rounds the ends of the row and nothing between", () => {
+		// the buttons are each wrapped in their own element, so Spectrum's :first-child and +
+		// rules land on the wrapper and the button takes its shape from it
+		return open("/components/action-group").then(async ({ page, errors }) => {
+			await page.locator(".isn-Field", { hasText: "Preset" }).locator("select").selectOption({ label: "Compact" });
+			await page.waitForTimeout(250);
+			const radii = await page.locator(".isn-Stage-canvas .spectrum-ActionGroup").evaluate((el) =>
+				[...el.querySelectorAll(".spectrum-ActionButton")].map((button) => {
+					const style = getComputedStyle(button);
+					return `${style.borderStartStartRadius}/${style.borderStartEndRadius}`;
+				}),
+			);
+			expect(radii.length).toBe(3);
+			expect(radii[0]!.endsWith("/0px")).toBe(true); // rounded at the start only
+			expect(radii[1]).toBe("0px/0px"); // square in the middle
+			expect(radii[2]!.startsWith("0px/")).toBe(true); // rounded at the end only
+			expect(radii[2]).not.toBe("0px/0px");
+			expect(errors).toEqual([]);
+			await page.close();
+		});
+	});
+
+	test("a breadcrumb trail is a named list, and the last crumb is the page you are on", () => {
+		// the crumbs are children, so each one is its own custom element rather than an <li>:
+		// the list roles carry the semantics a <ul> would have given, and Spectrum hides the
+		// final separator with :last-of-type, which only sees real siblings
+		return open("/components/breadcrumbs").then(async ({ page, errors }) => {
+			await page.waitForSelector(".isn-Stage-canvas .spectrum-Breadcrumbs");
+			const trail = await page.locator(".isn-Stage-canvas .spectrum-Breadcrumbs").evaluate((el) => {
+				const items = [...el.children] as HTMLElement[];
+				return {
+					role: el.getAttribute("role"),
+					named: el.closest("nav")?.hasAttribute("aria-label") ?? false,
+					roles: items.map((item) => item.getAttribute("role")),
+					separators: items.map(
+						(item) => getComputedStyle(item.querySelector(".spectrum-Breadcrumbs-itemSeparator")!).display,
+					),
+					links: items.map((item) => item.querySelector("a") !== null),
+					current: items.at(-1)?.querySelector("[aria-current=page]") !== null,
+				};
+			});
+			expect(trail.role).toBe("list");
+			expect(trail.named).toBe(true);
+			expect(new Set(trail.roles)).toEqual(new Set(["listitem"]));
+			expect(trail.separators.at(-1)).toBe("none"); // nothing after the last crumb
+			expect(trail.separators.slice(0, -1).every((display) => display !== "none")).toBe(true);
+			expect(trail.links.at(-1)).toBe(false); // the page you are on is not a link to itself
+			expect(trail.current).toBe(true);
+			expect(errors).toEqual([]);
+			await page.close();
+		});
+	});
+
+	test("a closed action bar is out of everyone's way, and the close button closes it", () => {
+		return open("/components/action-bar").then(async ({ page, errors }) => {
+			await page.waitForSelector(".isn-Stage-canvas .spectrum-ActionBar");
+			const bar = page.locator(".isn-Stage-canvas .spectrum-ActionBar");
+			const popover = page.locator(".isn-Stage-canvas .spectrum-ActionBar-popover");
+			expect(await popover.getAttribute("role")).toBe("group");
+			expect(await popover.getAttribute("aria-label")).toBeTruthy();
+
+			// the parts share the popover's row, with the actions pushed to the far end
+			const places = await popover.evaluate((el) => {
+				const at = (selector: string) => (el.querySelector(selector) as HTMLElement).getBoundingClientRect();
+				return {
+					close: at(".spectrum-CloseButton").x,
+					count: at(".spectrum-FieldLabel").x,
+					group: at(".spectrum-ActionGroup").x,
+				};
+			});
+			expect(places.close).toBeLessThan(places.count);
+			expect(places.count).toBeLessThan(places.group);
+
+			await page.locator(".isn-Stage-canvas .spectrum-CloseButton").click();
+			await page.waitForTimeout(400);
+			expect((await bar.boundingBox())?.height).toBe(0);
+			expect(await bar.evaluate((el) => el.hasAttribute("inert"))).toBe(true);
+
+			// the bar closed itself, so the control that opens it has to follow — otherwise the
+			// options form says open while the stage shows nothing, and the URL is wrong too
+			await page.getByRole("tab", { name: /option/i }).click();
+			await page.waitForTimeout(200);
+			expect(await page.locator("#prop-action-bar-open").isChecked()).toBe(false);
+			expect(new URL(page.url()).searchParams.get("open")).toBe("false");
+
+			// and the control opens it again
+			await page.locator("#prop-action-bar-open").check();
+			await page.waitForTimeout(400);
+			expect((await bar.boundingBox())?.height).toBeGreaterThan(0);
+			expect(errors).toEqual([]);
+			await page.close();
+		});
+	});
+
+	test("an action button is the same button inside a group as outside one", () => {
+		// the group lays the buttons out; it must not size them. A rule that handed the button
+		// the wrapper's height squashed a medium button from 32px to 24px, which left its 20px
+		// icon looking far too big for it.
+		return open("/components/action-button").then(async ({ page, errors }) => {
+			await page.waitForSelector(".isn-Stage-canvas .spectrum-ActionButton");
+			const alone = (await page.locator(".isn-Stage-canvas .spectrum-ActionButton").boundingBox())!.height;
+
+			await page.goto(`${base}/components/action-group`);
+			await page.waitForSelector(".isn-Stage-canvas .spectrum-ActionGroup .spectrum-ActionButton");
+			const inGroup = await page
+				.locator(".isn-Stage-canvas .spectrum-ActionGroup")
+				.evaluate((el) =>
+					[...el.querySelectorAll(".spectrum-ActionButton")].map((n) => n.getBoundingClientRect().height),
+				);
+			expect(inGroup.length).toBe(3);
+			for (const height of inGroup) expect(height).toBe(alone);
+
+			// and in a bar, which holds a group of its own
+			await page.goto(`${base}/components/action-bar`);
+			await page.waitForSelector(".isn-Stage-canvas .spectrum-ActionBar .spectrum-ActionButton");
+			const inBar = (
+				await page.locator(".isn-Stage-canvas .spectrum-ActionBar .spectrum-ActionButton").first().boundingBox()
+			)?.height;
+			expect(inBar).toBe(alone);
+			// the close button is one of the row, not a smaller thing beside it
+			const close = (await page.locator(".isn-Stage-canvas .spectrum-CloseButton").boundingBox())!.height;
+			expect(close).toBe(alone);
+			expect(errors).toEqual([]);
+			await page.close();
+		});
+	});
+
 	test("a --mod-* hook set on an ancestor still reaches the component", () => {
 		// nothing declares the hooks, so each read falls through to its token until something
 		// above the component sets one. Declaring them in the styles files would shadow exactly
@@ -848,13 +1004,29 @@ describe("Button layout", () => {
 const AXE = readFileSync(require.resolve("axe-core/axe.min.js"), "utf8");
 
 /** axe-core's accessibility violations on the page (or inside `selector`), as "rule: element". */
-async function axeViolations(page: Page, selector?: string): Promise<string[]> {
+async function axeViolations(page: Page, selector?: string, skip: string[] = []): Promise<string[]> {
 	if (!(await page.evaluate(() => "axe" in window))) await page.addScriptTag({ content: AXE });
-	return page.evaluate(async (within) => {
-		const result = await (window as any).axe.run(within ?? document);
-		return result.violations.map((v: any) => `${v.id}: ${v.nodes[0].target.join(" ")} (${v.nodes.length}x)`);
-	}, selector);
+	return page.evaluate(
+		async ({ within, skip }) => {
+			const result = await (window as any).axe.run(within ?? document, {
+				rules: Object.fromEntries(skip.map((rule) => [rule, { enabled: false }])),
+			});
+			return result.violations.map((v: any) => `${v.id}: ${v.nodes[0].target.join(" ")} (${v.nodes.length}x)`);
+		},
+		{ within: selector, skip },
+	);
 }
+
+/**
+ * Rules a page can't satisfy because of what the page is, rather than what a component does.
+ * Keep this list at one entry per reason, with the reason written down.
+ */
+const AXE_SKIPS: Record<string, string[]> = {
+	// every preset of every component at once, so a component that is a landmark of its own —
+	// breadcrumbs are a <nav> — appears several times under the one name it was given. The page
+	// is a catalogue; nothing on it is navigated by landmark.
+	"/preview?view=presets": ["landmark-unique"],
+};
 
 /** The URL query that shows a preset on its component page. */
 function presetQuery(values: Record<string, unknown>): string {
@@ -871,7 +1043,8 @@ describe("accessibility (axe-core)", () => {
 				const found: string[] = [];
 				await page.goto(base + path);
 				await page.waitForLoadState("networkidle");
-				for (const v of await axeViolations(page)) found.push(v);
+				const skip = AXE_SKIPS[path] ?? [];
+				for (const v of await axeViolations(page, undefined, skip)) found.push(v);
 				for (const tab of await page.getByRole("tab").all()) {
 					if ((await tab.getAttribute("aria-selected")) === "true") continue;
 					await tab.click();
@@ -880,7 +1053,7 @@ describe("accessibility (axe-core)", () => {
 					const panel = await tab.getAttribute("aria-controls");
 					if (panel) await page.locator(`#${panel}`).waitFor();
 					await page.waitForLoadState("networkidle");
-					for (const v of await axeViolations(page)) found.push(`[${await tab.innerText()}] ${v}`);
+					for (const v of await axeViolations(page, undefined, skip)) found.push(`[${await tab.innerText()}] ${v}`);
 				}
 				expect(found).toEqual([]);
 				await page.close();

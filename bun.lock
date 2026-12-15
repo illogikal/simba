@@ -42,6 +42,11 @@
       "version": "0.1.0",
       "dependencies": {
         "@adobe/spectrum-css-workflow-icons": "catalog:",
+        "@spectrum-css/actionbar": "^10.2.0",
+        "@spectrum-css/actiongroup": "^6.2.0",
+        "@spectrum-css/breadcrumb": "^11.2.0",
+        "@spectrum-css/closebutton": "^6.2.0",
+        "@spectrum-css/fieldlabel": "^10.2.0",
         "imba": "catalog:",
         "mobx": "catalog:",
         "mobx-state-tree": "catalog:",
@@ -165,13 +170,23 @@
 
     "@jimp/utils": ["@jimp/utils@0.22.12", "", { "dependencies": { "regenerator-runtime": "^0.13.3" } }, "sha512-yJ5cWUknGnilBq97ZXOyOS0HhsHOyAyjHwYfHxGbSyMTohgQI6sVyE8KPgDwH8HHW/nMKXk8TrSwAE71zt716Q=="],
 
+    "@spectrum-css/actionbar": ["@spectrum-css/actionbar@10.2.0", "", { "peerDependencies": { "@spectrum-css/actiongroup": ">=6.0.0 <7.0.0", "@spectrum-css/closebutton": ">=6.0.0 <7.0.0", "@spectrum-css/fieldlabel": ">=10.0.0 <11.0.0", "@spectrum-css/popover": ">=8.0.0 <9.0.0", "@spectrum-css/tokens": ">=16.0.0 <17.0.0" }, "optionalPeers": ["@spectrum-css/actiongroup", "@spectrum-css/closebutton", "@spectrum-css/fieldlabel", "@spectrum-css/popover", "@spectrum-css/tokens"] }, "sha512-hoS2DGcnddKkULF0/hynxNvlQHk08OyXYkNHT4x3m0/ltAQtEH8J8BWWOSaAr614Gat/lMJaCel8RQtEQ2TeSQ=="],
+
     "@spectrum-css/actionbutton": ["@spectrum-css/actionbutton@7.2.0", "", { "peerDependencies": { "@spectrum-css/icon": ">=9.0.0 <10.0.0", "@spectrum-css/tokens": ">=16.0.0 <17.0.0" }, "optionalPeers": ["@spectrum-css/icon", "@spectrum-css/tokens"] }, "sha512-uz6/TTQS05ZHwvKSKUE21WBLKcsl3JvVPTGEnwrNm88DO6ZFXwNyAK770oKWlCv1HHB/M0q0F0sKhXKA18mJFA=="],
+
+    "@spectrum-css/actiongroup": ["@spectrum-css/actiongroup@6.2.0", "", { "peerDependencies": { "@spectrum-css/actionbutton": ">=7.0.0 <8.0.0", "@spectrum-css/tokens": ">=16.0.0 <17.0.0" }, "optionalPeers": ["@spectrum-css/actionbutton", "@spectrum-css/tokens"] }, "sha512-tAFSOGrfcZ5cMSWnycz0TKt0/FAETNdVd5POgxtHROvdgbrVsp4+1TxjTSXY0hJFvmrIKW5ypQhoW2i6R0pJTg=="],
 
     "@spectrum-css/avatar": ["@spectrum-css/avatar@9.2.0", "", { "peerDependencies": { "@spectrum-css/tokens": ">=16.0.1" }, "optionalPeers": ["@spectrum-css/tokens"] }, "sha512-Iq9src/F3Ojj9kKtbXIWgL4l67JIatmfmbV1u93YjVpLM91EcqbbAhzZby7xBPn+TqEAOP1YoQM9oZBKIJhYgg=="],
 
     "@spectrum-css/badge": ["@spectrum-css/badge@6.2.0", "", { "peerDependencies": { "@spectrum-css/icon": ">=9.0.0 <10.0.0", "@spectrum-css/tokens": ">=16.0.0 <17.0.0" }, "optionalPeers": ["@spectrum-css/icon", "@spectrum-css/tokens"] }, "sha512-XqnX6p/T0YDw63F8kRReGJ0Dd//G6eRLHWidq6KuzxbvLw2/YZSe8r2jyiOXoecK44hYsL8+LDb9J+fuNakRIg=="],
 
+    "@spectrum-css/breadcrumb": ["@spectrum-css/breadcrumb@11.2.0", "", { "peerDependencies": { "@spectrum-css/actionbutton": ">=7.0.0 <8.0.0", "@spectrum-css/icon": ">=9.0.0 <10.0.0", "@spectrum-css/tokens": ">=16.0.0 <17.0.0" }, "optionalPeers": ["@spectrum-css/actionbutton", "@spectrum-css/icon", "@spectrum-css/tokens"] }, "sha512-VFnCZ2J8OwG1jjp8rGJocUzkpopU1iWTKhEP4HtgCFXnRqJmibVsjZHQiEWTTvghQlRYwXBqcpeCamyEaZdVzg=="],
+
     "@spectrum-css/button": ["@spectrum-css/button@14.2.0", "", { "peerDependencies": { "@spectrum-css/icon": ">=9.0.0 <10.0.0", "@spectrum-css/progresscircle": ">=5.0.0 <6.0.0", "@spectrum-css/tokens": ">=16.0.0 <17.0.0" }, "optionalPeers": ["@spectrum-css/icon", "@spectrum-css/progresscircle", "@spectrum-css/tokens"] }, "sha512-akl8q58zlDK/BoxEUaM1duHlA42/4kJqNPRZSaYTYTYkBE+d2PCVfXGFuRXUL0e4jzKMrEw16i1fmjo7DcgFFw=="],
+
+    "@spectrum-css/closebutton": ["@spectrum-css/closebutton@6.2.0", "", { "peerDependencies": { "@spectrum-css/icon": ">=9.0.0 <10.0.0", "@spectrum-css/tokens": ">=16.0.0 <17.0.0" }, "optionalPeers": ["@spectrum-css/icon", "@spectrum-css/tokens"] }, "sha512-WwkK2/jJnpWI1kl6dNJ2APUdRLMZFaylQMXhe9dMyERs5NdaFGIF/u3GMSJ+lDb0ixC2pZDsxLlLJ/e9+lx6PQ=="],
+
+    "@spectrum-css/fieldlabel": ["@spectrum-css/fieldlabel@10.2.0", "", { "peerDependencies": { "@spectrum-css/icon": ">=9.0.0 <10.0.0", "@spectrum-css/tokens": ">=16.0.0 <17.0.0" }, "optionalPeers": ["@spectrum-css/icon", "@spectrum-css/tokens"] }, "sha512-llQOacSfGMAja4W7wBX5JLtL0A+/VuIRFnHAWJToXjSntkDMJYfrurnBRtFRC/ZRMQjw2jsV6dkXBtSTpMgNhA=="],
 
     "@spectrum-css/icon": ["@spectrum-css/icon@9.2.0", "", { "peerDependencies": { "@spectrum-css/tokens": ">=16.0.0 <17.0.0" }, "optionalPeers": ["@spectrum-css/tokens"] }, "sha512-47Pvi8B8wg5zLB7a9A407SAfG6yHh3umMNx8itREC2okns1G7udwCXrQv6e0Cqn3lroBnzALeJLtc3kQ3zzc/Q=="],
 

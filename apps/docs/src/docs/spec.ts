@@ -37,6 +37,15 @@ export interface PropSource {
 	group?: string;
 	/** Hidden from the options form (still documented and parsed). */
 	hidden?: boolean;
+	/**
+	 * A control for the demo, not for the component: it shapes what the preview puts inside the
+	 * tag rather than setting anything on the store. A component that holds other components
+	 * needs one to show what it looks like with text on its buttons, or with more of them.
+	 *
+	 * It is not a store field, so it is left out of the generated code, and the preview takes
+	 * it out of the values before it hands them to the store.
+	 */
+	preview?: boolean;
 }
 
 /** A prop with its words: `components.<id>.props.<key>.description` and optional `.placeholder` */
@@ -82,6 +91,18 @@ export interface DocSource {
 	spectrum?: { package: string; docs: string };
 	/** Background for the preview, from the current values (a light button needs a dark stage). */
 	stage?: (values: Record<string, PropValue>) => "default" | "dark" | "light";
+	/**
+	 * What the generated sample shows inside the tag. A component that holds other components —
+	 * an action group, an action bar, a breadcrumb trail — is empty without them, and a sample
+	 * that shows an empty one teaches the wrong shape. `children` are the lines, already
+	 * indented one step by the generator; `imports` are the extra import lines they need.
+	 *
+	 * They are a sample, not state: the playground has no values behind them, so editing them
+	 * in the code window changes nothing and the next regeneration writes them back. `children`
+	 * may be a function of the current values, for a demo control that changes what the children
+	 * would be — a group whose buttons show their text.
+	 */
+	sample?: { imports?: string[]; children?: string[] | ((values: Record<string, PropValue>) => string[]) };
 }
 
 /** The spec the docs use: the source plus its words in the current language. */

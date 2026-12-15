@@ -62,6 +62,13 @@ export tag DocPage
 	get stageBackground
 		background == 'auto' ? playground.stage : background
 
+	# A component that changes its own state — an action bar closing itself — says so here, and
+	# the playground takes it as if the control had been used: the options form, the URL and the
+	# code window all follow, instead of the preview and the controls disagreeing.
+	def changeValue key, value
+		playground.set(key, value)
+		imba.commit!
+
 	get styleText
 		Object.entries(playground.modMap).map(do([k, v]) "{k}: {v};").join(' ')
 
@@ -142,7 +149,7 @@ export tag DocPage
 					style=(vision == 'none' ? '' : "filter: url(#isn-vision-{vision})")
 				>
 					if Preview
-						<{Preview} values=playground.valueMap styleText=styleText>
+						<{Preview} values=playground.valueMap styleText=styleText change=(do(key, value) changeValue(key, value))>
 					else
 						<p.isn-Help> t("docPage.noPreview", id: spec.id)
 

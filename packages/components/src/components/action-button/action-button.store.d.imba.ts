@@ -43,6 +43,7 @@ export interface ActionButtonProps {
 	emphasized: boolean;
 	selected: boolean;
 	hold: boolean;
+	item: boolean;
 	static: "none" | "white" | "black";
 	toggles: boolean;
 }
@@ -66,6 +67,7 @@ export interface ActionButtonInstance extends ActionButtonProps, StoreActions<Ac
 	readonly shownVariant: string;
 	readonly shownIcon: string;
 	readonly variantClass: string;
+	readonly itemClass: string;
 	readonly lookClass: string;
 	readonly iconOnly: boolean;
 	readonly showLabel: boolean;

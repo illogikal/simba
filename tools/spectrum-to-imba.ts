@@ -87,6 +87,36 @@ export const SOURCES: StyleSource[] = [
 		package: "@spectrum-css/actionbutton",
 		files: ["dist/index.css", "dist/themes/express.css"],
 	},
+	{
+		out: "src/components/close-button/close-button.styles.imba",
+		title: "Spectrum close button",
+		package: "@spectrum-css/closebutton",
+		files: ["dist/index.css", "dist/themes/express.css"],
+	},
+	{
+		out: "src/components/field-label/field-label.styles.imba",
+		title: "Spectrum field label",
+		package: "@spectrum-css/fieldlabel",
+		files: ["dist/index.css"],
+	},
+	{
+		out: "src/components/action-group/action-group.styles.imba",
+		title: "Spectrum action group",
+		package: "@spectrum-css/actiongroup",
+		files: ["dist/index.css", "dist/themes/express.css"],
+	},
+	{
+		out: "src/components/breadcrumbs/breadcrumbs.styles.imba",
+		title: "Spectrum breadcrumbs",
+		package: "@spectrum-css/breadcrumb",
+		files: ["dist/index.css"],
+	},
+	{
+		out: "src/components/action-bar/action-bar.styles.imba",
+		title: "Spectrum action bar",
+		package: "@spectrum-css/actionbar",
+		files: ["dist/index.css", "dist/themes/express.css"],
+	},
 ];
 
 // ---------------------------------------------------------------- CSS parsing
@@ -384,10 +414,27 @@ export function splitLocal(file: string): { generated: string; local: string } {
  */
 export const MOD_MARKER = "# ==== Mod hooks";
 
-/** The file without its mod-hook block (and without the blank lines before it). */
+/**
+ * The file without its mod-hook block. The block is the marker line and the comment lines under
+ * it, and nothing else: cutting to the end of the file instead would delete whatever happens to
+ * follow it, which is how a freshly scaffolded component lost its local section once.
+ */
 export function stripMods(file: string): string {
 	const at = file.indexOf(`\n${MOD_MARKER}`);
-	return at < 0 ? file : `${file.slice(0, at).replace(/\n+$/, "")}\n`;
+	if (at < 0) return file;
+	const lines = file.slice(at + 1).split("\n");
+	let end = 0;
+	// comment lines and blanks, but never another section's marker: the local section starts with
+	// a comment too, and eating its marker would make the whole section look generated
+	while (end < lines.length) {
+		const line = lines[end]!;
+		if (line.startsWith(LOCAL_MARKER)) break;
+		if (!line.startsWith("#") && line.trim() !== "") break;
+		end++;
+	}
+	const rest = lines.slice(end).join("\n");
+	const head = `${file.slice(0, at).replace(/\n+$/, "")}\n`;
+	return rest.trim() ? `${head}\n${rest}` : head;
 }
 
 /** Every `--mod-*` custom property a file reads, in name order. */

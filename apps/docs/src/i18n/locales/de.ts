@@ -120,6 +120,7 @@ const de: Messages = {
 			text: "Text erwartet",
 		},
 		groups: {
+			behaviour: "Verhalten",
 			props: "Props",
 			content: "Inhalt",
 			appearance: "Erscheinungsbild",
@@ -131,6 +132,13 @@ const de: Messages = {
 			progress: "Fortschritt",
 		},
 		values: {
+			chevron: "Winkelzeichen",
+			slash: "Schrägstrich",
+			dot: "Punkt",
+			toolbar: "Symbolleiste",
+			group: "Gruppe",
+			left: "Links vom Feld",
+			right: "Rechts vom Feld",
 			informative: "Informativ",
 			neutral: "Neutral",
 			positive: "Positiv",
@@ -188,6 +196,147 @@ const de: Messages = {
 		},
 	},
 	components: {
+		"action-bar": {
+			name: "Aktionsleiste",
+			description:
+				"Die Leiste, die erscheint, sobald etwas ausgewählt ist: Sie nennt die Anzahl und bietet an, was damit geschehen kann. Die Aktionen sind ihre Kinder, meist eine Aktionsgruppe.",
+			props: {
+				open: { description: "Fährt die Leiste ein. Geschlossen hat sie keine Höhe und nichts darin ist erreichbar." },
+				selection: { description: "Was ausgewählt ist, in Worten: „2 ausgewählt“. Die App zählt, die Leiste zeigt." },
+				label: {
+					description:
+						"Der zugängliche Name der Leiste. Ohne ihn wird der Auswahltext verwendet, der sich mit der Anzahl ändert.",
+				},
+				closeLabel: { description: "Der zugängliche Name der Schließen-Schaltfläche." },
+				emphasized: { description: "Eine dunklere Leiste, wenn sie über dem Inhalt liegt statt darunter." },
+				sticky: { description: "Haftet beim Scrollen am unteren Rand ihres Behälters." },
+				fixed: { description: "Fixiert die Leiste am Ansichtsfenster statt am Behälter." },
+				flexible: { description: "Füllt die verfügbare Breite, statt die eigene Höchstbreite zu halten." },
+			},
+			presets: { default: "Standard", emphasized: "Hervorgehoben", flexible: "Flexibel", closed: "Geschlossen" },
+			demo: { edit: "Bearbeiten", copy: "Duplizieren", delete: "Löschen" },
+			slots: { default: "Was mit der Auswahl geschehen kann, meist eine `<ActionGroup>`." },
+			events: {
+				close: "Die Schließen-Schaltfläche wurde gedrückt. Heben Sie die Auswahl auf — die Leiste tut es nicht.",
+			},
+		},
+		breadcrumbs: {
+			name: "Brotkrumen",
+			description:
+				"Der Pfad, wo eine Seite liegt: jede Stufe darüber und dann die Seite selbst. Er ist ein Navigationsbereich mit einer Liste von Krumen, und die Krumen sind seine Kinder.",
+			props: {
+				label: {
+					description:
+						"Der Name des Navigationsbereichs. Auf einer Seite mit mehreren Navigationen kann ein Screenreader sie sonst nicht auseinanderhalten.",
+				},
+				compact: {
+					description: "Kleinere Schrift und engere Abstände, für einen Pfad in einem Bereich statt über der Seite.",
+				},
+				multiline: { description: "Lässt den Pfad umbrechen, mit der aktuellen Seite in einer eigenen Zeile." },
+				size: { description: "Größe des Textes im Pfad. Simbas eigene Ergänzung: Spectrum kennt nur eine Größe." },
+				separator: {
+					description: "Was zwischen zwei Krumen steht. Simbas eigene Ergänzung; Spectrum zeichnet ein Winkelzeichen.",
+				},
+			},
+			presets: {
+				default: "Standard",
+				compact: "Kompakt",
+				multiline: "Mehrzeilig",
+				large: "Groß",
+				slash: "Schrägstriche",
+			},
+			demo: { home: "Start", reports: "Berichte", year: "2026", quarter: "Q3" },
+			slots: { default: "Die Krumen als `<BreadcrumbItem>`-Kinder. Die letzte mit `current` markieren." },
+		},
+		"action-group": {
+			name: "Aktionsgruppe",
+			description:
+				"Eine Reihe — oder Spalte — von Aktionsschaltflächen, die zusammengehören: eine Symbolleiste. Die Schaltflächen sind ihre Kinder und behalten ihren eigenen Zustand; die Gruppe ordnet sie an, benennt das Ganze und lässt die Pfeiltasten zwischen ihnen wechseln.",
+			props: {
+				label: {
+					description:
+						"Der zugängliche Name der Gruppe. Eine Symbolleiste aus Symbolschaltflächen sagt ohne ihn nichts über sich aus.",
+				},
+				size: { description: "Größe der Abstände in der Gruppe. Geben Sie den Schaltflächen dieselbe Größe." },
+				role: {
+					description:
+						"Eine Symbolleiste ist ein Satz von Bedienelementen und reagiert auf die Pfeiltasten; eine Gruppe ist ein einfacher Behälter.",
+				},
+				vertical: { description: "Stapelt die Schaltflächen als Spalte statt als Reihe." },
+				compact: { description: "Fügt die Schaltflächen zu einer gemeinsamen Kontur ohne Lücken zusammen." },
+				quiet: { description: "Lässt den Hintergrund der Schaltflächen weg, bis der Zeiger darauf liegt." },
+				justified: { description: "Dehnt die Schaltflächen auf die volle Breite." },
+				showLabels: {
+					description:
+						"Zeigt neben den Symbolen auch den Text der Schaltflächen. Ein Regler für diese Vorschau, keine Eigenschaft der Gruppe — jede Schaltfläche entscheidet das mit `hideLabel` selbst.",
+				},
+			},
+			presets: {
+				default: "Standard",
+				compact: "Kompakt",
+				quiet: "Zurückhaltend",
+				vertical: "Vertikal",
+				justified: "Gestreckt",
+				withText: "Mit Text",
+				withTextCompact: "Mit Text, kompakt",
+			},
+			demo: { bold: "Fett", italic: "Kursiv", underline: "Unterstrichen" },
+			slots: { default: "Die Schaltflächen der Gruppe, jede mit gesetztem `item`." },
+		},
+		"field-label": {
+			name: "Feldbeschriftung",
+			description:
+				"Der kleine Text, der ein Feld benennt, mit dem Sternchen für Pflichtfelder. Mit einem Feld zum Beschriften wird ein <label> gerendert, ohne eines ein <span> — etwa für die Anzahl in einer Aktionsleiste.",
+			props: {
+				label: {
+					description: "Der Text. Kinder ersetzen ihn, wenn die Beschriftung mehr als eine Zeichenkette braucht.",
+				},
+				forId: {
+					description:
+						"Die id des Formularelements, das hier beschriftet wird. Mit ihr ein `<label for>`, ohne sie ein `<span>`.",
+				},
+				size: { description: "Größe des Textes, passend zum benannten Feld." },
+				side: { description: "Setzt die Beschriftung neben das Feld statt darüber, links oder rechts ausgerichtet." },
+				required: {
+					description:
+						"Zeigt das Sternchen. Markieren Sie auch das Feld selbst als Pflichtfeld — dies ist nur das Zeichen dafür.",
+				},
+				disabled: { description: "Dimmt die Beschriftung, für ein Feld außer Betrieb." },
+			},
+			presets: {
+				default: "Standard",
+				required: "Pflichtfeld",
+				beside: "Neben dem Feld",
+				standing: "Reiner Text",
+				disabled: "Deaktiviert",
+			},
+			slots: { default: "Der Inhalt der Beschriftung anstelle des Textes." },
+		},
+		"close-button": {
+			name: "Schließen-Schaltfläche",
+			description:
+				"Das Kreuz, das etwas schließt: einen Dialog, eine Meldung, eine Aktionsleiste. Sie trägt keinen Text, daher wird stattdessen ihre Beschriftung vorgelesen.",
+			props: {
+				size: { description: "Größe der Schaltfläche, passend zu ihrer Umgebung." },
+				static: {
+					description:
+						"Legt die Farben für einen farbigen Hintergrund oder ein Foto fest, wo die Farben des Themes unlesbar wären.",
+				},
+				disabled: { description: "Nimmt die Schaltfläche außer Betrieb, für Maus und Tastatur." },
+				label: {
+					description:
+						"Der zugängliche Name. Die Schaltfläche zeigt keinen Text, das hier ist alles, was ein Screenreader hat.",
+				},
+			},
+			presets: {
+				default: "Standard",
+				small: "Klein",
+				staticWhite: "Auf dunklem Hintergrund",
+				staticBlack: "Auf hellem Hintergrund",
+				disabled: "Deaktiviert",
+			},
+			events: { click: "Die Schaltfläche wurde gedrückt." },
+		},
 		"action-button": {
 			name: "Aktionsschaltfläche",
 			description:
@@ -295,6 +444,10 @@ const de: Messages = {
 				hold: {
 					description:
 						"Zeigt die Ecke, die auf mehr beim Gedrückthalten hinweist – für eine Schaltfläche, die ein Menü öffnet.",
+				},
+				item: {
+					description:
+						"Markiert die Schaltfläche als Element einer `<ActionGroup>`; erst dadurch kann die Gruppe sie formen und anordnen.",
 				},
 				toggles: {
 					description:

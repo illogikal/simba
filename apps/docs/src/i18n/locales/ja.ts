@@ -120,6 +120,7 @@ const ja: Messages = {
 			text: "テキストを指定してください",
 		},
 		groups: {
+			behaviour: "ふるまい",
 			props: "Props",
 			content: "コンテンツ",
 			appearance: "外観",
@@ -131,6 +132,13 @@ const ja: Messages = {
 			progress: "進行状況",
 		},
 		values: {
+			chevron: "山形",
+			slash: "スラッシュ",
+			dot: "中黒",
+			toolbar: "ツールバー",
+			group: "グループ",
+			left: "フィールドの左",
+			right: "フィールドの右",
 			informative: "情報",
 			neutral: "ニュートラル",
 			positive: "良好",
@@ -188,6 +196,124 @@ const ja: Messages = {
 		},
 	},
 	components: {
+		"action-bar": {
+			name: "アクションバー",
+			description:
+				"何かを選ぶと現れるバーです。いくつ選ばれているかを示し、それらに対してできることを並べます。中身は子要素で、ふつうはアクショングループです。",
+			props: {
+				open: { description: "バーを出します。閉じているときは高さがなく、中のどれにも触れられません。" },
+				selection: { description: "選ばれているものを言葉で。「2件選択」。数えるのはアプリ、見せるのはバーです。" },
+				label: {
+					description: "バーの読み上げ用の名前。なければ選択の文字列が使われますが、それは件数とともに変わります。",
+				},
+				closeLabel: { description: "閉じるボタンの読み上げ用の名前。" },
+				emphasized: { description: "内容の上に重なるときのための、濃いめのバー。" },
+				sticky: { description: "スクロールしても入れ物の下端に貼り付きます。" },
+				fixed: { description: "入れ物ではなく画面に対して固定します。" },
+				flexible: { description: "バー本来の最大幅を保たず、与えられた幅いっぱいに広がります。" },
+			},
+			presets: { default: "既定", emphasized: "強調", flexible: "可変幅", closed: "閉じた状態" },
+			demo: { edit: "編集", copy: "複製", delete: "削除" },
+			slots: { default: "選択に対してできること。ふつうは `<ActionGroup>`。" },
+			events: { close: "閉じるボタンが押されました。選択の解除はアプリの仕事です。" },
+		},
+		breadcrumbs: {
+			name: "パンくずリスト",
+			description:
+				"そのページがどこにあるかの道筋です。上の階層を順に並べ、最後に今のページが来ます。ナビゲーションのランドマークであり、各項目は子要素です。",
+			props: {
+				label: {
+					description:
+						"ナビゲーションランドマークの名前。ナビゲーションが複数あるページでは、これがないと読み上げで区別できません。",
+				},
+				compact: { description: "ページの上ではなくパネルの中に置く道筋のための、小さめの文字と詰めた間隔。" },
+				multiline: { description: "道筋を折り返せるようにし、今のページを独立した行に置きます。" },
+				size: { description: "道筋の文字の大きさ。simba の独自拡張で、Spectrum のパンくずは一種類です。" },
+				separator: { description: "項目と項目の間に置くもの。simba の独自拡張で、Spectrum は山形を描きます。" },
+			},
+			presets: { default: "既定", compact: "コンパクト", multiline: "複数行", large: "大", slash: "スラッシュ区切り" },
+			demo: { home: "ホーム", reports: "レポート", year: "2026年", quarter: "第3四半期" },
+			slots: { default: "`<BreadcrumbItem>` の子要素。最後のものに `current` を付けます。" },
+		},
+		"action-group": {
+			name: "アクショングループ",
+			description:
+				"ひとまとまりのアクションボタンの行、または列です。ボタンは子要素で、状態はそれぞれが持ちます。グループは並べ方を決め、全体に名前を与え、矢印キーでの移動を受け持ちます。",
+			props: {
+				label: {
+					description: "グループの読み上げ用の名前。アイコンだけのツールバーは、これがないと何も名乗れません。",
+				},
+				size: { description: "グループの間隔の大きさ。ボタンにも同じ大きさを与えてください。" },
+				role: {
+					description: "ツールバーは何かを操作する一組の部品で、矢印キーに応じます。グループは単なる入れ物です。",
+				},
+				vertical: { description: "ボタンを行ではなく列に積みます。" },
+				compact: { description: "ボタンを隙間なくつなげ、ひとつの輪郭にまとめます。" },
+				quiet: { description: "ポインターが乗るまでボタンの背景を省きます。" },
+				justified: { description: "ボタンを伸ばして行いっぱいに広げます。" },
+				showLabels: {
+					description:
+						"アイコンに加えてボタンの文字も見せます。グループのプロパティではなく、この実演のための切り替えです。実際は各ボタンが `hideLabel` で決めます。",
+				},
+			},
+			presets: {
+				default: "既定",
+				compact: "コンパクト",
+				quiet: "控えめ",
+				vertical: "縦",
+				justified: "均等割り",
+				withText: "文字あり",
+				withTextCompact: "文字あり・コンパクト",
+			},
+			demo: { bold: "太字", italic: "斜体", underline: "下線" },
+			slots: { default: "グループのボタン。それぞれに `item` を付けます。" },
+		},
+		"field-label": {
+			name: "フィールドラベル",
+			description:
+				"フィールドの名前を示す小さな文字と、必須を表すアスタリスクです。ラベル付けする相手を渡せば <label> として、アクションバーの件数のような独立した文字列なら <span> として描画されます。",
+			props: {
+				label: { description: "文字列。文字列以上のものが必要なときは子要素が置き換えます。" },
+				forId: {
+					description: "ラベル付けするフォーム部品の id。あれば `<label for>`、なければ `<span>` になります。",
+				},
+				size: { description: "名前を示すフィールドに合わせた文字の大きさ。" },
+				side: { description: "ラベルをフィールドの上ではなく横に、左寄せまたは右寄せで置きます。" },
+				required: { description: "アスタリスクを表示します。フィールド自体にも必須の指定を。これは印にすぎません。" },
+				disabled: { description: "使えないフィールドのために、ラベルを淡く表示します。" },
+			},
+			presets: {
+				default: "既定",
+				required: "必須",
+				beside: "フィールドの横",
+				standing: "独立した文字列",
+				disabled: "無効",
+			},
+			slots: { default: "文字列に代わるラベルの内容。" },
+		},
+		"close-button": {
+			name: "閉じるボタン",
+			description:
+				"ダイアログやトースト、アクションバーなどを閉じる十字のボタンです。文字を持たないため、代わりにラベルが読み上げられます。",
+			props: {
+				size: { description: "置かれる場所に合わせたボタンの大きさ。" },
+				static: {
+					description: "テーマの色では読めない、色地や写真の上のために色を固定します。",
+				},
+				disabled: { description: "ポインターでもキーボードでもボタンを使えなくします。" },
+				label: {
+					description: "読み上げ用の名前。ボタンは文字を表示しないので、スクリーンリーダーにはこれだけが伝わります。",
+				},
+			},
+			presets: {
+				default: "既定",
+				small: "小",
+				staticWhite: "暗い背景の上",
+				staticBlack: "明るい背景の上",
+				disabled: "無効",
+			},
+			events: { click: "ボタンが押されました。" },
+		},
 		"action-button": {
 			name: "アクションボタン",
 			description:
@@ -290,6 +416,10 @@ const ja: Messages = {
 				},
 				hold: {
 					description: "長押しで続きがあることを示す角のしるしを表示します。メニューを開くボタン向けです。",
+				},
+				item: {
+					description:
+						"このボタンを `<ActionGroup>` の項目として印を付けます。グループが形と間隔を与えられるようになります。",
 				},
 				toggles: {
 					description:
