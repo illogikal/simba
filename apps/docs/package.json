@@ -20,6 +20,11 @@
 		"tinycolor2": "^1.6.0"
 	},
 	"devDependencies": {
+		"@spectrum-css/coachindicator": "catalog:",
+		"@spectrum-css/clearbutton": "catalog:",
+		"@spectrum-css/checkbox": "catalog:",
+		"@spectrum-css/card": "catalog:",
+		"@spectrum-css/buttongroup": "catalog:",
 		"@spectrum-css/actionbutton": "catalog:",
 		"@spectrum-css/avatar": "catalog:",
 		"@spectrum-css/badge": "catalog:",

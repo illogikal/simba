@@ -1870,3 +1870,100 @@ button.isn-VarRow-name:hover {
 	display: block;
 	inline-size: 100%;
 }
+
+/* A card on its own would stretch across the stage; a real one sits in a grid. A card on its
+   side is a row, so it gets the width a row needs. */
+.isn-CardDemo,
+.isn-GalleryCardDemo {
+	inline-size: 16rem;
+}
+
+.isn-CardDemo--horizontal {
+	inline-size: 24rem;
+}
+
+/* The container is the thing being shown, so it gets the room a page would give it. */
+.isn-CardContainerDemo {
+	inline-size: 100%;
+	max-inline-size: 40rem;
+}
+
+/* `overBackground` and `staticWhite` are drawn for something coloured underneath. */
+.isn-ClearButtonDemo--backdrop {
+	padding: var(--spectrum-spacing-200);
+	border-radius: var(--spectrum-corner-radius-100);
+	background: linear-gradient(135deg, #3b6ea5, #8b4a7d);
+}
+
+/* The rings are coloured for a surface that does not follow the theme, so the demo brings
+   that surface with it. */
+.isn-CoachIndicatorDemo--dark,
+.isn-CoachIndicatorDemo--light {
+	padding: var(--spectrum-spacing-300);
+	border-radius: var(--spectrum-corner-radius-100);
+}
+
+.isn-CoachIndicatorDemo--dark {
+	background: #1c1c1c;
+}
+
+.isn-CoachIndicatorDemo--light {
+	background: #f0f0f0;
+}
+
+/* Clickout has nothing to draw, so the demo is a panel to press and a line saying where the
+   last press landed. */
+.isn-ClickoutDemo {
+	display: flex;
+	align-items: center;
+	gap: var(--spectrum-spacing-200);
+}
+
+.isn-ClickoutDemo-panel {
+	padding: var(--spectrum-spacing-200) var(--spectrum-spacing-300);
+	border: var(--spectrum-border-width-100) solid var(--spectrum-gray-300);
+	border-radius: var(--spectrum-corner-radius-100);
+	background-color: var(--spectrum-background-layer-2-color);
+}
+
+.isn-ClickoutDemo-last {
+	color: var(--spectrum-neutral-content-color-default);
+	font-size: var(--spectrum-font-size-75);
+}
+
+/* The menu opens over the page, so the demo is only the button and what was last picked. */
+.isn-ActionMenuDemo {
+	display: flex;
+	align-items: center;
+	gap: var(--spectrum-spacing-200);
+}
+
+.isn-ActionMenuDemo-picked {
+	color: var(--spectrum-neutral-content-color-default);
+	font-size: var(--spectrum-font-size-75);
+}
+
+/* An asset fills the box it is given, so the demo is the box. */
+.isn-AssetDemo {
+	display: block;
+	inline-size: 8rem;
+	block-size: 8rem;
+}
+
+/* A card takes the width of the column it is in, so the demo gives it one. */
+.isn-AssetCardDemo {
+	display: block;
+	inline-size: 14rem;
+}
+
+/* A list fills what holds it, so the demo gives it a column of a readable width. */
+.isn-AssetListDemo {
+	display: block;
+	inline-size: min(100%, 22rem);
+}
+
+/* An accordion fills what holds it, so the demo gives it a readable column. */
+.isn-AccordionDemo {
+	display: block;
+	inline-size: min(100%, 26rem);
+}

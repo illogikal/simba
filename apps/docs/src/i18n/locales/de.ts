@@ -132,6 +132,25 @@ const de: Messages = {
 			progress: "Fortschritt",
 		},
 		values: {
+			center: "Mittig",
+			"space-between": "Verteilt",
+			vertical: "Stehend",
+			horizontal: "Liegend",
+			overBackground: "Über Hintergrund",
+			staticWhite: "Statisch weiß",
+			pointerdown: "Beim Drücken",
+			click: "Beim Loslassen",
+			start: "Startkante",
+			end: "Endkante",
+			compact: "Kompakt",
+			regular: "Normal",
+			spacious: "Großzügig",
+			checkbox: "Marke in der Ecke",
+			ordered: "Nummeriert",
+			highlight: "Nur hervorheben",
+			image: "Bild",
+			file: "Datei",
+			folder: "Ordner",
 			chevron: "Winkelzeichen",
 			slash: "Schrägstrich",
 			dot: "Punkt",
@@ -196,6 +215,298 @@ const de: Messages = {
 		},
 	},
 	components: {
+		clickout: {
+			name: "Klick-daneben",
+			description:
+				"Meldet einer Seite, wenn ein Druck außerhalb dessen landete, was der Tag umschließt — das Stück, das jedes schließbare Ding braucht.",
+			props: {
+				enabled: { description: "Nicht mehr beobachten, ohne die Umhüllung aus der Seite zu nehmen." },
+				on: { description: "Auf welchen Druck er antwortet: sobald er beginnt, oder erst beim Loslassen." },
+				includeBlur: {
+					description: "Auch einen Druck in einem anderen Rahmen oder einen Tabwechsel als Druck außerhalb zählen.",
+				},
+			},
+			presets: { default: "Standard", onClick: "Beim Klick", withBlur: "Mit Fokusverlust", off: "Aus" },
+			slots: { default: "Woran die Drücke gemessen werden." },
+			demo: {
+				panel: "Drücke neben mich",
+				inside: "Letzter Druck: innen",
+				outside: "Letzter Druck: außen",
+				waiting: "Noch kein Druck",
+				off: "Beobachtet nicht",
+			},
+		},
+		"card-container": {
+			name: "Kartenraster",
+			description:
+				"Das Raster, in dem ein Satz Karten sitzt. Es setzt so viele nebeneinander, wie der Platz zulässt, und zeichnet keine zu schmal.",
+			props: {
+				gap: { description: "Wie viel Luft zwischen den Karten." },
+				minCardWidth: { description: "Wie schmal eine Karte höchstens wird, bevor das Raster eine Spalte streicht." },
+				scrolls: { description: "Eine Reihe, die seitlich scrollt, statt eines umbrechenden Rasters." },
+				padded: { description: "Platz um den ganzen Satz, so groß wie der Abstand." },
+				label: { description: "Was der Satz ist, wird vor ihm vorgelesen." },
+			},
+			presets: { default: "Standard", wide: "Breite Karten", scrolls: "Scrollende Reihe", padded: "Mit Rand" },
+			slots: { default: "Die Karten." },
+			demo: { report: "Quartalsbericht", photos: "Fotos", notes: "Besprechungsnotizen", budget: "Budget" },
+		},
+		"gallery-card": {
+			name: "Galeriekarte",
+			description: "Eine Karte, die vor allem aus ihrem Bild besteht, für eine Wand davon: Fotos, Vorlagen, Cover.",
+			props: {
+				title: { description: "Der Name der Karte, unter dem Bild." },
+				subtitle: { description: "Eine zweite Zeile unter dem Namen." },
+				description: { description: "Ein, zwei Zeilen darüber, was das Bild zeigt." },
+				coverPhoto: { description: "Das Bild, aus dem die Karte vor allem besteht." },
+				ratio: { description: "Wie hoch das Bild gegenüber seiner Breite steht, als CSS-Verhältnis." },
+				selection: {
+					description:
+						"Wie die Auswahl gezeigt wird: Haken in der Ecke, Nummer für die Reihenfolge, Tönung oder nichts.",
+				},
+				selected: { description: "Die Karte ist ausgewählt." },
+				order: {
+					description:
+						"Welche Position die Karte in der Auswahlreihenfolge hat, bei nummerierter Auswahl. 0 lässt den Ring leer.",
+				},
+			},
+			presets: { default: "Standard", wide: "Breit", ordered: "Nummeriert", checkbox: "Ausgewählt, mit Haken" },
+			slots: {
+				preview: "Das Bild, anstelle eines Titelbilds.",
+				actions: "Schaltflächen neben dem Titel.",
+				default: "Alles Weitere, unter dem Inhalt.",
+			},
+		},
+		"coach-indicator": {
+			name: "Hinweisring",
+			description: "Die pulsierenden Ringe, die auf das zeigen, wovon ein Hinweis spricht.",
+			props: {
+				variant: {
+					description: "Mit dem Thema gefärbt, oder fest hell bzw. dunkel für eine Fläche, die ihm nicht folgt.",
+				},
+				quiet: { description: "Ein einzelner ruhiger Ring statt dreier, die pulsieren." },
+				label: { description: "Worauf die Ringe zeigen. Leer gelassen gelten sie als Dekoration." },
+			},
+			presets: { default: "Standard", quiet: "Leise", danger: "Gefahr", light: "Hell" },
+		},
+		"clear-button": {
+			name: "Löschschaltfläche",
+			description:
+				"Das kleine runde Kreuz, das ein Feld leert, ein Tag entfernt oder ein Bild wieder aus einem Upload nimmt.",
+			props: {
+				label: { description: "Was sie löscht. Die Schaltfläche ist ein Kreuz ohne Worte, ohne das sagt sie nichts." },
+				size: { description: "Größe der Schaltfläche und ihres Kreuzes." },
+				treatment: {
+					description:
+						"Standard für die Seite, über Hintergrund für Farbe oder Bild, statisch weiß für eine dunkle Fläche.",
+				},
+				quiet: { description: "Lässt den runden Hintergrund weg, bis der Zeiger darauf liegt." },
+				disabled: { description: "Die Schaltfläche lässt sich nicht drücken." },
+			},
+			presets: { default: "Standard", quiet: "Leise", overBackground: "Über Hintergrund", disabled: "Deaktiviert" },
+		},
+		checkbox: {
+			name: "Kontrollkästchen",
+			description:
+				"Ein Kästchen, das an, aus oder weder noch ist. Die Worte daneben gehören dazu: ein Klick darauf setzt das Häkchen.",
+			props: {
+				label: { description: "Die Worte neben dem Kästchen." },
+				size: { description: "Größe des Kästchens und seiner Worte." },
+				checked: { description: "Das Kästchen ist angehakt." },
+				indeterminate: {
+					description:
+						"Weder an noch aus: der Strich, den ein übergeordnetes Kästchen trägt, wenn nur einige darunter angehakt sind.",
+				},
+				emphasized: { description: "Das akzentuierte Häkchen, wenn die Wahl Gewicht hat." },
+				invalid: { description: "Was angehakt oder nicht angehakt wurde, geht so nicht." },
+				readOnly: {
+					description:
+						"Sichtbar und vorgelesen, aber nicht zu ändern. Anders als deaktiviert bleibt es in der Tabulatorreihenfolge.",
+				},
+				disabled: { description: "Das Kästchen lässt sich nicht anhaken und wird von der Tastatur übersprungen." },
+				name: { description: "Der Name, unter dem ein Formular es senden würde." },
+				value: { description: "Der Wert, den ein Formular senden würde, wenn es angehakt ist." },
+			},
+			presets: { default: "Standard", checked: "Angehakt", indeterminate: "Halb angehakt", disabled: "Deaktiviert" },
+		},
+		card: {
+			name: "Karte",
+			description:
+				"Eine Sache auf einer Seite — eine Datei, ein Projekt, eine Person — mit Bild, Namen und ein, zwei Zeilen dazu.",
+			props: {
+				title: { description: "Der Name der Karte, die erste Zeile." },
+				subtitle: { description: "Eine zweite Zeile darunter: eine Art, eine Größe, ein Datum." },
+				description: { description: "Ein, zwei Zeilen über die Sache, für die die Karte steht." },
+				coverPhoto: { description: "Das Bild oben quer, oder seitlich, wenn die Karte liegt." },
+				footer: { description: "Das Kleingedruckte unter dem Inhalt. Bei liegender Karte lässt Spectrum es weg." },
+				variant: { description: "Standard zeichnet die Karte als Fläche mit Rand; leise lässt ihn weg." },
+				orientation: { description: "Stehend mit dem Bild über den Worten, oder liegend mit dem Bild daneben." },
+				selectable: {
+					description: "Die Karte lässt sich auswählen: sie reagiert auf Klick und Eingabetaste und sagt, was sie ist.",
+				},
+				selected: { description: "Die Karte ist ausgewählt." },
+				dropTarget: { description: "Etwas wird über die Karte gezogen." },
+			},
+			presets: { default: "Standard", quiet: "Leise", horizontal: "Liegend", selectable: "Ausgewählt" },
+			slots: {
+				preview: "Das Bild, anstelle eines Titelbilds.",
+				actions: "Schaltflächen neben dem Titel.",
+				default: "Alles Weitere, unter dem Inhalt.",
+			},
+		},
+		"button-group": {
+			name: "Schaltflächengruppe",
+			description:
+				"Die Schaltflächen, mit denen ein Dialog, ein Formular oder eine Karte endet — die, die zusammengehören und als Satz gelesen werden.",
+			props: {
+				size: {
+					description:
+						"Größe der Abstände zwischen den Schaltflächen. Ihre eigene Größe bringen die Schaltflächen mit.",
+				},
+				vertical: { description: "Stapelt die Schaltflächen in einer Spalte, jede so breit wie die breiteste." },
+				alignment: { description: "Wo die Schaltflächen sitzen, wenn die Gruppe mehr Platz hat als sie braucht." },
+				label: { description: "Wofür die Schaltflächen da sind, wird vor ihnen vorgelesen." },
+			},
+			presets: { default: "Standard", vertical: "Vertikal", end: "Am Ende ausgerichtet", compact: "Kompakt" },
+			slots: { default: "Die Schaltflächen." },
+			demo: { save: "Speichern", cancel: "Abbrechen" },
+		},
+		"audio-player": {
+			name: "Audio-Player",
+			description:
+				"Spielt einen Ton ab, mit den Bedienelementen dazu: Wiedergabe und Pause, Fortschrittsregler, Uhr, Lautstärke und Tempo.",
+			props: {
+				src: {
+					description:
+						"Der abzuspielende Ton. Alles, was ein Audio-Element laden kann: eine Datei, ein Stream, eine Daten-URI.",
+				},
+				label: { description: "Was gerade läuft, über den Bedienelementen. Entfällt, wenn es nichts zu sagen gibt." },
+				size: { description: "Größe des Players und seiner Schrift." },
+				download: { description: "Bietet den Ton neben den übrigen Bedienelementen zum Download an." },
+				loop: { description: "Beginnt am Ende von vorn." },
+				autoplay: {
+					description: "Startet, sobald der Ton abspielbar ist. Ein Browser erlaubt das nur stummgeschaltet.",
+				},
+				disabled: { description: "Die Bedienelemente sind da, lassen sich aber nicht bedienen." },
+				playing: { description: "Ob der Ton läuft. Die Wiedergabetaste meldet sich hier zurück." },
+				muted: { description: "Ob der Ton stummgeschaltet ist. Die eingestellte Lautstärke bleibt erhalten." },
+				volume: { description: "Wie laut, von 0 bis 1." },
+				rate: { description: "Wie schnell abgespielt wird. 1 ist wie aufgenommen." },
+			},
+			presets: { default: "Standard", labelled: "Mit Beschriftung", large: "Groß", disabled: "Deaktiviert" },
+		},
+		"action-menu": {
+			name: "Aktionsmenü",
+			description:
+				"Eine Schaltfläche, die ein kurzes Menü mit möglichen Aktionen öffnet. Die Zeilen sind ihre Kinder; eine Auswahl meldet, was gewählt wurde, und schließt das Menü.",
+			props: {
+				size: { description: "Größe der Schaltfläche und der Zeilen." },
+				label: {
+					description:
+						"Was die Schaltfläche tut. Sie trägt ein Symbol und keine Worte, sagt also ohne Beschriftung nichts.",
+				},
+				icon: { description: "Das Symbol auf der Schaltfläche. Die drei Punkte trägt ein Aktionsmenü fast überall." },
+				alignment: { description: "An welcher Kante der Schaltfläche das Menü ausgerichtet wird." },
+				quiet: { description: "Lässt den Hintergrund der Schaltfläche weg, bis der Zeiger darauf liegt." },
+				disabled: { description: "Die Schaltfläche lässt sich nicht drücken und das Menü nicht öffnen." },
+				open: { description: "Ob das Menü zu sehen ist. Jedes andere Schließen kommt hier an." },
+			},
+			presets: { default: "Standard", open: "Offen", quiet: "Leise", disabled: "Deaktiviert" },
+			demo: { rename: "Umbenennen", duplicate: "Duplizieren", rulers: "Lineale zeigen", delete: "Löschen" },
+			slots: { default: "Die Zeilen, als `<ActionMenuItem>`-Kinder." },
+		},
+		accordion: {
+			name: "Akkordeon",
+			description:
+				"Ein Stapel von Abschnitten: je eine Überschrift zum Drücken und das, was sie verbirgt. Die Abschnitte sind seine Kinder und merken sich selbst, ob sie offen sind.",
+			props: {
+				size: { description: "Größe der Überschriften und des Platzes, den sie einnehmen." },
+				density: { description: "Wie viel Platz jede Überschrift einnimmt. Regular ist Spectrums eigenes Maß." },
+				single: {
+					description:
+						"Das Öffnen eines Abschnitts schließt die anderen — für Listen, in denen man eins nach dem anderen liest.",
+				},
+				disabled: {
+					description: "Nimmt alle Abschnitte außer Betrieb. Ein Abschnitt kann auch allein deaktiviert werden.",
+				},
+			},
+			presets: {
+				default: "Standard",
+				single: "Eins nach dem anderen",
+				compact: "Kompakt",
+				spacious: "Großzügig",
+				disabled: "Deaktiviert",
+			},
+			demo: {
+				shippingLabel: "Versand",
+				shipping: "Kommt in drei Tagen an, auf Wunsch an der Kasse auch schon am nächsten Tag.",
+				returnsLabel: "Rückgabe",
+				returns: "Dreißig Tage, ohne Nachfragen, solange es im Karton zurückkommt.",
+				warrantyLabel: "Garantie",
+				warranty: "Zwei Jahre ab Versand, auf Teile und Arbeit.",
+			},
+			slots: { default: "Die Abschnitte als `<AccordionItem>`-Kinder." },
+		},
+		"asset-list": {
+			name: "Medienliste",
+			description:
+				"Eine Liste von Objekten — Dateien, Ordner, Töne, Bilder — jeweils mit Namen und Art. Sie ist ein Baum: eine Ordnerzeile enthält die Zeilen darunter. Die Zeilen sind ihre Kinder.",
+			props: {
+				label: {
+					description: "Wovon dies eine Liste ist. Ein Baum ohne Namen gibt dem Screenreader nichts anzusagen.",
+				},
+				selectable: { description: "Setzt ein Häkchen in jede Zeile, für eine Liste zum Auswählen." },
+			},
+			presets: { default: "Standard", selectable: "Auswählbar" },
+			demo: { report: "Bericht.pdf", photos: "Fotos", picture: "boot.jpg", track: "Thema.wav" },
+			slots: {
+				default: "Die Zeilen als `<AssetListItem>`-Kinder. Die Zeilen eines Ordners sind wiederum dessen Kinder.",
+			},
+		},
+		"asset-card": {
+			name: "Medienkarte",
+			description:
+				"Ein Objekt in einer Galerie: sein Bild, sein Name und was sonst dazu zu sagen ist. Eine Karte, die ausgewählt werden kann, ist ein Bedienelement — sie meldet die Auswahl und überlässt die Bedeutung der App.",
+			props: {
+				title: { description: "Der Name des Objekts." },
+				detail: { description: "Der kleine Text neben dem Namen: Dateityp, Größe, Datum." },
+				content: { description: "Ein bis zwei Zeilen unter der Kopfzeile. Kinder ersetzen sie." },
+				kind: { description: "Wofür das Objekt steht, wenn es kein Bild gibt: Datei oder Ordner." },
+				src: { description: "Das Bild." },
+				selection: {
+					description:
+						"Wie die Auswahl gezeigt wird: eine Marke in der Ecke, eine Nummer in der Reihenfolge der Auswahl, oder nur eine Tönung mit etwas kleiner gezeichnetem Bild.",
+				},
+				selected: { description: "Ob diese Karte ausgewählt ist." },
+				order: { description: "Die Position in der Auswahlreihenfolge, für die nummerierte Art. 0 heißt ohne Nummer." },
+				dropTarget: { description: "Etwas wird auf die Karte gezogen." },
+			},
+			presets: {
+				default: "Standard",
+				checkbox: "Ausgewählt, mit Marke",
+				ordered: "Ausgewählt, nummeriert",
+				highlight: "Ausgewählt, hervorgehoben",
+				folder: "Ordner",
+			},
+			slots: { default: "Was über das Objekt gesagt wird, anstelle des Textes." },
+			events: { select: "Die Karte wurde aus- oder abgewählt. Das Detail ist der neue Zustand." },
+		},
+		asset: {
+			name: "Medienobjekt",
+			description:
+				"Wie etwas aussieht, bevor man es öffnet: ein Bild davon oder die Zeichnung einer Datei oder eines Ordners, wenn es kein Bild gibt. Es füllt den Kasten, den es bekommt — der Kasten bestimmt die Größe.",
+			props: {
+				kind: {
+					description: "Wofür das Objekt steht. Ein Bild zeigt sich selbst; Datei und Ordner werden gezeichnet.",
+				},
+				src: { description: "Das Bild, für ein Bildobjekt. Ohne etwas zu zeigen wird die Dateizeichnung verwendet." },
+				label: {
+					description:
+						"Was das Bild zeigt. Datei oder Ordner neben dem eigenen Namen sind Dekoration und bleiben beim Vorlesen außen vor, sofern hier nichts steht.",
+				},
+			},
+			presets: { image: "Bild", file: "Datei", folder: "Ordner", empty: "Bild ohne Inhalt" },
+		},
 		"action-bar": {
 			name: "Aktionsleiste",
 			description:
@@ -993,6 +1304,7 @@ const de: Messages = {
 		expectedPair: '%{name}: "name: Wert" erwartet',
 		noTag: "Kein <%{tag}>-Tag gefunden",
 		unclosedStyle: "Nicht geschlossener [ Style-Block",
+		unclosedHandler: "Nicht geschlossene ( in einem Ereignis-Handler",
 		unexpected: 'Unerwartetes "%{char}"',
 		unclosedTag: "<%{tag}> fehlt die schließende >",
 		noContent: "<%{tag}> akzeptiert keinen Textinhalt",

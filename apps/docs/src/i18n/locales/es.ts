@@ -132,6 +132,25 @@ const es: Messages = {
 			progress: "Progreso",
 		},
 		values: {
+			center: "Centro",
+			"space-between": "Repartidos",
+			vertical: "De pie",
+			horizontal: "Tumbada",
+			overBackground: "Sobre un fondo",
+			staticWhite: "Blanco fijo",
+			pointerdown: "Al empezar la pulsación",
+			click: "Al soltar",
+			start: "Borde inicial",
+			end: "Borde final",
+			compact: "Compacto",
+			regular: "Normal",
+			spacious: "Amplio",
+			checkbox: "Marca en la esquina",
+			ordered: "Numerado",
+			highlight: "Solo resaltar",
+			image: "Imagen",
+			file: "Archivo",
+			folder: "Carpeta",
 			chevron: "Galón",
 			slash: "Barra",
 			dot: "Punto",
@@ -196,6 +215,292 @@ const es: Messages = {
 		},
 	},
 	components: {
+		clickout: {
+			name: "Clic fuera",
+			description:
+				"Avisa a la página cuando una pulsación cae fuera de lo que envuelve: la pieza que necesita todo lo que se cierra solo.",
+			props: {
+				enabled: { description: "Dejar de vigilar sin sacar la envoltura de la página." },
+				on: { description: "A qué pulsación responde: en cuanto empieza, o al soltarla." },
+				includeBlur: { description: "Contar también como pulsación fuera una en otro marco o un cambio de pestaña." },
+			},
+			presets: { default: "Predeterminado", onClick: "Al hacer clic", withBlur: "Con pérdida de foco", off: "Apagado" },
+			slots: { default: "Aquello contra lo que se miden las pulsaciones." },
+			demo: {
+				panel: "Pulsa fuera de mí",
+				inside: "Última pulsación: dentro",
+				outside: "Última pulsación: fuera",
+				waiting: "Aún sin pulsaciones",
+				off: "No está vigilando",
+			},
+		},
+		"card-container": {
+			name: "Contenedor de tarjetas",
+			description:
+				"La cuadrícula donde va un conjunto de tarjetas. Pone tantas en fila como permita el sitio y nunca dibuja una demasiado estrecha.",
+			props: {
+				gap: { description: "Cuánto aire entre las tarjetas." },
+				minCardWidth: {
+					description: "Lo más estrecha que puede quedar una tarjeta antes de que la cuadrícula quite una columna.",
+				},
+				scrolls: { description: "Una fila que se desplaza de lado, en vez de una cuadrícula que salta de línea." },
+				padded: { description: "Sitio alrededor del conjunto, del mismo tamaño que el hueco." },
+				label: { description: "Qué es el conjunto, leído antes que él." },
+			},
+			presets: {
+				default: "Predeterminado",
+				wide: "Tarjetas anchas",
+				scrolls: "Fila desplazable",
+				padded: "Con margen",
+			},
+			slots: { default: "Las tarjetas." },
+			demo: { report: "Informe trimestral", photos: "Fotos", notes: "Notas de la reunión", budget: "Presupuesto" },
+		},
+		"gallery-card": {
+			name: "Tarjeta de galería",
+			description:
+				"Una tarjeta hecha sobre todo de su imagen, para un muro de ellas: fotografías, plantillas, portadas.",
+			props: {
+				title: { description: "El nombre de la tarjeta, bajo la imagen." },
+				subtitle: { description: "Una segunda línea bajo el nombre." },
+				description: { description: "Una línea o dos sobre lo que muestra la imagen." },
+				coverPhoto: { description: "La imagen de la que se compone la tarjeta." },
+				ratio: { description: "Cuánto mide de alto la imagen frente a su ancho, como proporción CSS." },
+				selection: {
+					description: "Cómo se muestra la elección: una marca en la esquina, un número de orden, un tinte o nada.",
+				},
+				selected: { description: "La tarjeta está elegida." },
+				order: {
+					description:
+						"Qué lugar ocupa la tarjeta en el orden de elección, con selección numerada. 0 deja el aro vacío.",
+				},
+			},
+			presets: { default: "Predeterminado", wide: "Ancha", ordered: "Numerada", checkbox: "Elegida, con marca" },
+			slots: {
+				preview: "La imagen, en lugar de una foto de portada.",
+				actions: "Botones junto al título.",
+				default: "Lo demás, bajo el cuerpo.",
+			},
+		},
+		"coach-indicator": {
+			name: "Indicador de guía",
+			description: "Los anillos que laten señalando aquello de lo que habla un aviso guiado.",
+			props: {
+				variant: { description: "Con el color del tema, o fijo claro u oscuro para una superficie que no lo sigue." },
+				quiet: { description: "Un solo anillo quieto en vez de tres que laten." },
+				label: { description: "A qué apuntan los anillos. Si se deja vacío se tratan como decoración." },
+			},
+			presets: { default: "Predeterminado", quiet: "Discreto", danger: "Peligro", light: "Claro" },
+		},
+		"clear-button": {
+			name: "Botón de borrar",
+			description: "La crucecita redonda que vacía un campo, quita una etiqueta o saca una imagen de una subida.",
+			props: {
+				label: { description: "Qué borra. El botón es una cruz sin palabras, así que sin esto no dice nada." },
+				size: { description: "Tamaño del botón y de su cruz." },
+				treatment: {
+					description:
+						"Estándar para la página, sobre fondo para un color o una imagen, blanco fijo para una superficie oscura.",
+				},
+				quiet: { description: "Quita el fondo redondo hasta que el puntero pasa por encima." },
+				disabled: { description: "El botón no se puede pulsar." },
+			},
+			presets: {
+				default: "Predeterminado",
+				quiet: "Discreto",
+				overBackground: "Sobre un fondo",
+				disabled: "Deshabilitado",
+			},
+		},
+		checkbox: {
+			name: "Casilla",
+			description:
+				"Una casilla que está marcada, sin marcar, o en medio. Las palabras de al lado forman parte del control: al pulsarlas se marca.",
+			props: {
+				label: { description: "Las palabras junto a la casilla." },
+				size: { description: "Tamaño de la casilla y de sus palabras." },
+				checked: { description: "La casilla está marcada." },
+				indeterminate: {
+					description:
+						"Ni una cosa ni la otra: la raya que lleva una casilla madre cuando solo algunas de las suyas están marcadas.",
+				},
+				emphasized: { description: "La marca acentuada, cuando la elección pesa." },
+				invalid: { description: "Lo que se marcó, o se dejó sin marcar, no sirve." },
+				readOnly: {
+					description:
+						"Se ve y se lee, pero no se cambia. A diferencia de deshabilitada, sigue en el orden de tabulación.",
+				},
+				disabled: { description: "La casilla no se puede marcar y el teclado la salta." },
+				name: { description: "El nombre con el que la enviaría un formulario." },
+				value: { description: "El valor que enviaría un formulario cuando está marcada." },
+			},
+			presets: { default: "Predeterminado", checked: "Marcada", indeterminate: "A medias", disabled: "Deshabilitada" },
+		},
+		card: {
+			name: "Tarjeta",
+			description:
+				"Algo de una página — un archivo, un proyecto, una persona — con su imagen, su nombre y una línea o dos sobre ello.",
+			props: {
+				title: { description: "El nombre de la tarjeta, su primera línea." },
+				subtitle: { description: "Una segunda línea debajo: un tipo, un tamaño, una fecha." },
+				description: { description: "Una línea o dos sobre lo que representa la tarjeta." },
+				coverPhoto: { description: "La imagen de arriba, o la del lado cuando la tarjeta está tumbada." },
+				footer: { description: "La letra pequeña bajo el cuerpo. Spectrum la omite en una tarjeta tumbada." },
+				variant: { description: "Estándar dibuja la tarjeta como un panel con borde; discreta lo quita." },
+				orientation: { description: "De pie, con la imagen sobre las palabras, o tumbada con la imagen al lado." },
+				selectable: { description: "La tarjeta se puede elegir: responde al clic y a Intro, y dice qué es." },
+				selected: { description: "La tarjeta está elegida." },
+				dropTarget: { description: "Se está arrastrando algo sobre la tarjeta." },
+			},
+			presets: { default: "Predeterminado", quiet: "Discreta", horizontal: "Tumbada", selectable: "Elegida" },
+			slots: {
+				preview: "La imagen, en lugar de una foto de portada.",
+				actions: "Botones junto al título.",
+				default: "Lo demás, bajo el cuerpo.",
+			},
+		},
+		"button-group": {
+			name: "Grupo de botones",
+			description:
+				"Los botones con los que termina un diálogo, un formulario o una tarjeta: los que van juntos y se leen como un conjunto.",
+			props: {
+				size: { description: "Tamaño de los huecos entre los botones. Cada botón lleva su propio tamaño." },
+				vertical: { description: "Apila los botones en una columna, todos tan anchos como el más ancho." },
+				alignment: { description: "Dónde quedan los botones cuando el grupo tiene más sitio del que necesita." },
+				label: { description: "Para qué son los botones, leído antes de ellos." },
+			},
+			presets: { default: "Predeterminado", vertical: "Vertical", end: "Alineado al final", compact: "Compacto" },
+			slots: { default: "Los botones." },
+			demo: { save: "Guardar", cancel: "Cancelar" },
+		},
+		"audio-player": {
+			name: "Reproductor de audio",
+			description:
+				"Reproduce un sonido, con los controles para manejarlo: reproducir y pausar, una barra de avance, un reloj, el volumen y la velocidad.",
+			props: {
+				src: {
+					description:
+						"El sonido que se reproduce. Cualquier cosa que un elemento de audio pueda cargar: un archivo, un flujo, una URI de datos.",
+				},
+				label: { description: "Qué suena, encima de los controles. Se omite cuando no hay nada que decir." },
+				size: { description: "Tamaño del reproductor y de su texto." },
+				download: { description: "Ofrece el sonido como descarga, junto a los demás controles." },
+				loop: { description: "Vuelve a empezar al terminar." },
+				autoplay: {
+					description: "Empieza en cuanto el sonido se puede reproducir. Un navegador solo lo permite en silencio.",
+				},
+				disabled: { description: "Los controles están, pero no se pueden usar." },
+				playing: { description: "Si el sonido está sonando. El botón de reproducción vuelve aquí." },
+				muted: { description: "Si el sonido está silenciado. Se conserva el volumen que tendría." },
+				volume: { description: "Qué volumen, de 0 a 1." },
+				rate: { description: "A qué velocidad se reproduce. 1 es tal como se grabó." },
+			},
+			presets: { default: "Predeterminado", labelled: "Con etiqueta", large: "Grande", disabled: "Deshabilitado" },
+		},
+		"action-menu": {
+			name: "Menú de acciones",
+			description:
+				"Un botón que abre un menú breve de cosas por hacer. Las filas son sus hijos; al elegir una se indica cuál y el menú se cierra.",
+			props: {
+				size: { description: "Tamaño del botón y de las filas." },
+				label: { description: "Qué hace el botón. Lleva un icono y ninguna palabra, así que sin esto no dice nada." },
+				icon: {
+					description: "El icono del botón. Los tres puntos son lo que lleva un menú de acciones casi en todas partes.",
+				},
+				alignment: { description: "Con qué borde del botón se alinea el menú." },
+				quiet: { description: "Quita el fondo del botón hasta que el puntero pasa por encima." },
+				disabled: { description: "El botón no se puede pulsar y el menú no se puede abrir." },
+				open: { description: "Si el menú está a la vista. Cerrarlo de cualquier otra forma vuelve aquí." },
+			},
+			presets: { default: "Predeterminado", open: "Abierto", quiet: "Discreto", disabled: "Deshabilitado" },
+			demo: { rename: "Cambiar nombre", duplicate: "Duplicar", rulers: "Mostrar reglas", delete: "Eliminar" },
+			slots: { default: "Las filas, como hijos `<ActionMenuItem>`." },
+		},
+		accordion: {
+			name: "Acordeón",
+			description:
+				"Una pila de secciones: cada una, un encabezado que se pulsa y lo que esconde. Las secciones son sus hijos y cada una recuerda si está abierta.",
+			props: {
+				size: { description: "Tamaño de los encabezados y del espacio que ocupan." },
+				density: { description: "Cuánto espacio ocupa cada encabezado. Regular es el de Spectrum." },
+				single: { description: "Abrir una sección cierra las demás, para una lista que se lee de una en una." },
+				disabled: {
+					description: "Deja fuera de uso todas las secciones. Una sección también puede deshabilitarse sola.",
+				},
+			},
+			presets: {
+				default: "Predeterminado",
+				single: "De una en una",
+				compact: "Compacto",
+				spacious: "Amplio",
+				disabled: "Deshabilitado",
+			},
+			demo: {
+				shippingLabel: "Envío",
+				shipping: "Llega en tres días, o al día siguiente si lo pides en caja.",
+				returnsLabel: "Devoluciones",
+				returns: "Treinta días, sin preguntas, mientras vuelva en su caja.",
+				warrantyLabel: "Garantía",
+				warranty: "Dos años desde el envío, piezas y mano de obra.",
+			},
+			slots: { default: "Las secciones, como hijos `<AccordionItem>`." },
+		},
+		"asset-list": {
+			name: "Lista de recursos",
+			description:
+				"Una lista de cosas —archivos, carpetas, sonidos, imágenes— cada una con su nombre y lo que es. Es un árbol: una fila de carpeta contiene las filas de debajo. Las filas son sus hijos.",
+			props: {
+				label: {
+					description: "De qué es esta lista. Un árbol sin nombre no le da nada que anunciar a un lector de pantalla.",
+				},
+				selectable: { description: "Pone una casilla en cada fila, para una lista de la que se elige." },
+			},
+			presets: { default: "Predeterminado", selectable: "Seleccionable" },
+			demo: { report: "Informe.pdf", photos: "Fotos", picture: "barco.jpg", track: "Tema.wav" },
+			slots: { default: "Las filas, como hijos `<AssetListItem>`. Las filas de una carpeta son a su vez sus hijos." },
+		},
+		"asset-card": {
+			name: "Tarjeta de recurso",
+			description:
+				"Una cosa dentro de una galería: su imagen, su nombre y lo que merezca decirse de ella. Una tarjeta que puede elegirse es un control: avisa de que se eligió y deja el significado a la app.",
+			props: {
+				title: { description: "El nombre de la cosa." },
+				detail: { description: "El texto pequeño junto al nombre: tipo de archivo, tamaño, fecha." },
+				content: { description: "Una o dos líneas bajo la cabecera. Los hijos la sustituyen." },
+				kind: { description: "Qué representa el recurso cuando no hay imagen: un archivo o una carpeta." },
+				src: { description: "La imagen." },
+				selection: {
+					description:
+						"Cómo se muestra la elección: una marca en la esquina, un número en el orden elegido, o solo un tinte con la imagen algo más pequeña.",
+				},
+				selected: { description: "Si esta tarjeta está elegida." },
+				order: { description: "Su posición en el orden de elección, para el tipo numerado. 0 es sin número." },
+				dropTarget: { description: "Se está arrastrando algo sobre la tarjeta." },
+			},
+			presets: {
+				default: "Predeterminado",
+				checkbox: "Elegida, con marca",
+				ordered: "Elegida, numerada",
+				highlight: "Elegida, resaltada",
+				folder: "Carpeta",
+			},
+			slots: { default: "Lo que se dice de la cosa, en lugar del texto." },
+			events: { select: "La tarjeta se eligió o se dejó de elegir. El detalle es el nuevo estado." },
+		},
+		asset: {
+			name: "Recurso",
+			description:
+				"El aspecto de algo antes de abrirlo: una imagen suya, o el dibujo de un archivo o una carpeta cuando no hay imagen. Ocupa la caja que se le da, así que la caja decide su tamaño.",
+			props: {
+				kind: { description: "Qué representa el recurso. Una imagen se muestra; un archivo y una carpeta se dibujan." },
+				src: { description: "La imagen, para un recurso de imagen. Sin nada que mostrar se usa el dibujo de archivo." },
+				label: {
+					description:
+						"Qué muestra la imagen. Un archivo o una carpeta junto a su propio nombre son decoración y no se leen salvo que aquí se indique.",
+				},
+			},
+			presets: { image: "Imagen", file: "Archivo", folder: "Carpeta", empty: "Imagen sin contenido" },
+		},
 		"action-bar": {
 			name: "Barra de acciones",
 			description:
@@ -989,6 +1294,7 @@ const es: Messages = {
 		expectedPair: '%{name}: se esperaba "name: value"',
 		noTag: "No se encontró ninguna etiqueta <%{tag}>",
 		unclosedStyle: "Bloque de estilo [ sin cerrar",
+		unclosedHandler: "Paréntesis ( sin cerrar en un manejador de eventos",
 		unexpected: '"%{char}" inesperado',
 		unclosedTag: "A <%{tag}> le falta su > de cierre",
 		noContent: "<%{tag}> no acepta contenido de texto",

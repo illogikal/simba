@@ -39,7 +39,11 @@ beforeAll(async () => {
 			break;
 		await Bun.sleep(100);
 	}
-	browser = await chromium.launch();
+	// `--disable-dev-shm-usage`: Chromium puts its shared memory in /dev/shm, which is small in
+	// a container. Once it fills, every new page fails with "Failed to create browser context"
+	// — which looks like a broken test rather than a full disk, and lands on whichever test
+	// happens to be running when the run has opened enough pages.
+	browser = await chromium.launch({ args: ["--disable-dev-shm-usage"] });
 });
 
 afterAll(async () => {
@@ -49,7 +53,15 @@ afterAll(async () => {
 
 /** Opens `path` and collects page errors and console errors until the test ends. */
 async function open(path: string): Promise<{ page: Page; errors: string[] }> {
-	const page = await browser.newPage();
+	// A context of its own per page, closed with that page. `browser.newPage()` makes one too,
+	// but a run of this size then leaves a couple of hundred of them about: somewhere past the
+	// hundred and fiftieth Chromium answers "Failed to create browser context", and whichever
+	// test is running looks broken. It is tied to the page rather than cleaned up in an
+	// afterEach, because the tests run several at a time and an afterEach would be closing
+	// contexts that another test is still using.
+	const context = await browser.newContext();
+	const page = await context.newPage();
+	page.once("close", () => void context.close().catch(() => {}));
 	const errors: string[] = [];
 	page.on("pageerror", (e) => errors.push(e.message));
 	page.on("console", (m) => {
@@ -1107,7 +1119,11 @@ describe("component layout", () => {
 					content: "*, *::before, *::after { animation: none !important; transition: none !important; }",
 				});
 				layout[preset.name] = await page.evaluate((tag) => {
-					const root = document.querySelector(`.isn-Stage-canvas .spectrum-${tag}`)!;
+					// Spectrum's own class where there is one; the tag's where Spectrum ships no CSS
+					// for that component (the audio player) or where its root is ours (the action
+					// menu, whose Spectrum part is the menu inside the popup)
+					const root = (document.querySelector(`.isn-Stage-canvas .spectrum-${tag}`) ??
+						document.querySelector(`.isn-Stage-canvas .isn-${tag}`))!;
 					const r = root.getBoundingClientRect();
 					const box = (el: Element) => {
 						const b = el.getBoundingClientRect();
@@ -1148,7 +1164,11 @@ describe("component colors", () => {
 				});
 				colors[preset.name] = await page.evaluate((tag) => {
 					const html = document.documentElement;
-					const root = document.querySelector(`.isn-Stage-canvas .spectrum-${tag}`)!;
+					// Spectrum's own class where there is one; the tag's where Spectrum ships no CSS
+					// for that component (the audio player) or where its root is ours (the action
+					// menu, whose Spectrum part is the menu inside the popup)
+					const root = (document.querySelector(`.isn-Stage-canvas .spectrum-${tag}`) ??
+						document.querySelector(`.isn-Stage-canvas .isn-${tag}`))!;
 					const parts = [root, ...root.querySelectorAll("[class*='spectrum-']")];
 					const out: Record<string, string[]> = {};
 					const themes: [string, string[]][] = [
@@ -1288,6 +1308,525 @@ describe("Button behaviour in the page", () => {
 		});
 		expect(button).toBeGreaterThan(300); // the preview's form-sized container
 		expect(button).toBeGreaterThan(canvas * 0.95);
+		await page.close();
+	});
+});
+
+/**
+ * What the batch of components built on top of Spectrum's menu, accordion and asset CSS do
+ * once they are in a page: open, turn, play and answer the keyboard. The layout and colour
+ * snapshots above say how they look; these say how they behave.
+ */
+describe("Accordion behaviour in the page", () => {
+	test("a heading opens its section and turns the chevron", async () => {
+		const { page, errors } = await open("/components/accordion");
+		const item = page.locator(".isn-Stage-canvas .isn-AccordionItem").nth(1);
+		expect(await item.evaluate((el) => el.classList.contains("is-open"))).toBe(false);
+		await item.locator("button").click();
+		await page.waitForTimeout(200);
+		expect(await item.evaluate((el) => el.classList.contains("is-open"))).toBe(true);
+		// the turn is on a span of ours: a transform on the svg itself never lands
+		const turned = await item.locator(".isn-AccordionItem-chevron").evaluate((el) => getComputedStyle(el).transform);
+		expect(turned).toBe("matrix(0, 1, -1, 0, 0, 0)");
+		expect(await item.locator("button").getAttribute("aria-expanded")).toBe("true");
+		expect(errors).toEqual([]);
+		await page.close();
+	});
+
+	test("with `single`, opening one section shuts the others", async () => {
+		const { page, errors } = await open("/components/accordion?single=true");
+		const items = page.locator(".isn-Stage-canvas .isn-AccordionItem");
+		await items.nth(0).locator("button").click();
+		await page.waitForTimeout(150);
+		await items.nth(2).locator("button").click();
+		await page.waitForTimeout(200);
+		const open_ = await items.evaluateAll((els) => els.map((el) => el.classList.contains("is-open")));
+		expect(open_.filter(Boolean).length).toBe(1);
+		expect(open_[2]).toBe(true);
+		expect(errors).toEqual([]);
+		await page.close();
+	});
+});
+
+describe("Action menu behaviour in the page", () => {
+	test("the button opens the menu, a row picks and shuts it", async () => {
+		const { page, errors } = await open("/components/action-menu");
+		const popup = page.locator(".isn-Stage-canvas .isn-ActionMenu-popup");
+		const button = page.locator(".isn-Stage-canvas .isn-ActionMenu button").first();
+		expect(await popup.evaluate((el) => el.matches(":popover-open"))).toBe(false);
+		await button.click();
+		await page.waitForTimeout(200);
+		expect(await popup.evaluate((el) => el.matches(":popover-open"))).toBe(true);
+		// the menu hangs below its button, lined up with the start edge
+		const [menu, trigger] = await page.evaluate(() => {
+			const p = document.querySelector(".isn-ActionMenu-popup")!.getBoundingClientRect();
+			const b = document.querySelector(".isn-ActionMenu button")!.getBoundingClientRect();
+			return [
+				{ top: Math.round(p.top), left: Math.round(p.left) },
+				{ bottom: Math.round(b.bottom), left: Math.round(b.left) },
+			];
+		});
+		expect(menu.top).toBeGreaterThan(trigger.bottom);
+		expect(Math.abs(menu.left - trigger.left)).toBeLessThan(2);
+		await page.locator(".isn-ActionMenuItem", { hasText: "Rename" }).click();
+		await page.waitForTimeout(200);
+		expect(await popup.evaluate((el) => el.matches(":popover-open"))).toBe(false);
+		expect(await page.locator(".isn-ActionMenuDemo-picked").innerText()).toBe("Rename");
+		expect(errors).toEqual([]);
+		await page.close();
+	});
+
+	test("the arrow keys walk the rows, Escape shuts the menu and gives the button back", async () => {
+		const { page, errors } = await open("/components/action-menu");
+		await page.locator(".isn-Stage-canvas .isn-ActionMenu button").first().focus();
+		await page.keyboard.press("ArrowDown");
+		await page.waitForTimeout(250);
+		expect(await page.evaluate(() => document.activeElement?.textContent?.trim())).toBe("Rename");
+		await page.keyboard.press("ArrowDown");
+		expect(await page.evaluate(() => document.activeElement?.textContent?.trim())).toBe("Duplicate");
+		// the row that cannot be picked is stepped over, and the walk comes round again
+		await page.keyboard.press("ArrowDown");
+		await page.keyboard.press("ArrowDown");
+		expect(await page.evaluate(() => document.activeElement?.textContent?.trim())).toBe("Rename");
+		await page.keyboard.press("Escape");
+		await page.waitForTimeout(200);
+		expect(await page.evaluate(() => document.activeElement?.tagName)).toBe("BUTTON");
+		expect(await page.locator(".isn-ActionMenu-popup").evaluate((el) => el.matches(":popover-open"))).toBe(false);
+		expect(errors).toEqual([]);
+		await page.close();
+	});
+
+	test("a press outside shuts the menu", async () => {
+		const { page, errors } = await open("/components/action-menu");
+		await page.locator(".isn-Stage-canvas .isn-ActionMenu button").first().click();
+		await page.waitForTimeout(200);
+		const canvas = (await page.locator(".isn-Stage-canvas").boundingBox())!;
+		await page.mouse.click(canvas.x + 20, canvas.y + 20);
+		await page.waitForTimeout(200);
+		expect(await page.locator(".isn-ActionMenu-popup").evaluate((el) => el.matches(":popover-open"))).toBe(false);
+		expect(errors).toEqual([]);
+		await page.close();
+	});
+});
+
+describe("Audio player behaviour in the page", () => {
+	test("the controls wake up once the sound's length is known", async () => {
+		const { page, errors } = await open("/components/audio-player");
+		const player = page.locator(".isn-Stage-canvas .isn-AudioPlayer");
+		await page.waitForFunction(() => !document.querySelector(".isn-AudioPlayer")!.classList.contains("is-disabled"));
+		expect(await player.locator(".isn-AudioPlayer-time").innerText()).toBe("0:00 / 0:03");
+		expect(errors).toEqual([]);
+		await page.close();
+	});
+
+	test("play and pause, mute, and the speed button step through what they offer", async () => {
+		const { page, errors } = await open("/components/audio-player");
+		await page.waitForFunction(() => !document.querySelector(".isn-AudioPlayer")!.classList.contains("is-disabled"));
+		const play = page.locator(".isn-AudioPlayer button").first();
+		expect(await play.getAttribute("aria-label")).toBe("Play");
+		await play.click();
+		await page.waitForTimeout(250);
+		expect(await play.getAttribute("aria-label")).toBe("Pause");
+		await play.click();
+		await page.waitForTimeout(250);
+		expect(await play.getAttribute("aria-label")).toBe("Play");
+
+		const mute = page.locator(".isn-AudioPlayer button").nth(1);
+		expect(await mute.getAttribute("aria-label")).toBe("Mute");
+		await mute.click();
+		await page.waitForTimeout(200);
+		expect(await mute.getAttribute("aria-label")).toBe("Unmute");
+		expect(
+			await page.evaluate(() => (document.querySelector(".isn-AudioPlayer audio") as HTMLAudioElement).muted),
+		).toBe(true);
+
+		const rate = page.locator(".isn-AudioPlayer-rate");
+		expect(await rate.innerText()).toBe("1×");
+		await rate.click();
+		await page.waitForTimeout(150);
+		expect(await rate.innerText()).toBe("1.5×");
+		expect(
+			await page.evaluate(() => (document.querySelector(".isn-AudioPlayer audio") as HTMLAudioElement).playbackRate),
+		).toBe(1.5);
+		expect(errors).toEqual([]);
+		await page.close();
+	});
+
+	test("the scrubber seeks the sound", async () => {
+		const { page, errors } = await open("/components/audio-player");
+		await page.waitForFunction(() => !document.querySelector(".isn-AudioPlayer")!.classList.contains("is-disabled"));
+		await page.evaluate(() => {
+			const range = document.querySelector(".isn-AudioPlayer-scrubber input") as HTMLInputElement;
+			range.value = "50";
+			range.dispatchEvent(new Event("input", { bubbles: true }));
+		});
+		await page.waitForTimeout(250);
+		const at = await page.evaluate(
+			() => (document.querySelector(".isn-AudioPlayer audio") as HTMLAudioElement).currentTime,
+		);
+		expect(at).toBeGreaterThan(1.2);
+		expect(at).toBeLessThan(1.8);
+		expect(await page.locator(".isn-AudioPlayer-time").innerText()).toBe("0:01 / 0:03");
+		expect(errors).toEqual([]);
+		await page.close();
+	});
+});
+
+describe("Asset list behaviour in the page", () => {
+	test("a folder opens and shuts, and says so", async () => {
+		const { page, errors } = await open("/components/asset-list");
+		// only a folder opens; the files beside it carry no aria-expanded at all
+		const row = page.locator(".isn-Stage-canvas [role='treeitem'][aria-expanded]").first();
+		const open_ = await row.getAttribute("aria-expanded");
+		await row.click();
+		await page.waitForTimeout(200);
+		expect(await row.getAttribute("aria-expanded")).not.toBe(open_);
+		expect(errors).toEqual([]);
+		await page.close();
+	});
+
+	test("what a folder holds slides in and out, as an accordion's sections do", async () => {
+		const { page, errors } = await open("/components/asset-list");
+		const children = page.locator(".isn-Stage-canvas .isn-AssetListItem-childrenWrap").first();
+		const rows = async () => await children.evaluate((el) => Number.parseFloat(getComputedStyle(el).gridTemplateRows));
+		const open_ = await rows();
+		expect(open_).toBeGreaterThan(0);
+		await page.locator(".isn-Stage-canvas [role='treeitem'][aria-expanded]").first().click();
+		await page.waitForTimeout(70);
+		const midway = await rows();
+		await page.waitForTimeout(600);
+		expect(midway).toBeLessThan(open_);
+		expect(midway).toBeGreaterThan(0);
+		expect(await rows()).toBe(0);
+		// shut, it is out of the tab order and out of a screen reader
+		expect(await children.evaluate((el) => getComputedStyle(el).visibility)).toBe("hidden");
+		expect(errors).toEqual([]);
+		await page.close();
+
+		const still = await browser.newContext({ reducedMotion: "reduce" });
+		const quiet = await still.newPage();
+		await quiet.goto(`${base}/components/asset-list`);
+		await quiet.waitForLoadState("networkidle");
+		expect(
+			await quiet
+				.locator(".isn-AssetListItem-childrenWrap")
+				.first()
+				.evaluate((el) => getComputedStyle(el).transitionDuration),
+		).toBe("0s, 0s");
+		await still.close();
+	});
+});
+
+/**
+ * The cards, the checkbox and the small parts around them, once they are in a page: what a
+ * press does, what the keyboard does, and what each one reports back.
+ */
+describe("Checkbox behaviour in the page", () => {
+	test("the words beside the box tick it, and the tick is reported", async () => {
+		const { page, errors } = await open("/components/checkbox");
+		const input = page.locator(".isn-Stage-canvas .spectrum-Checkbox-input");
+		expect(await input.isChecked()).toBe(false);
+		// forced: Spectrum lays the input across the whole control, the words included, so
+		// Playwright sees the span as covered. A press there does land on the input, which is
+		// the point — the words are part of the control
+		await page.locator(".isn-Stage-canvas .spectrum-Checkbox-label").click({ force: true });
+		await page.waitForTimeout(200);
+		expect(await input.isChecked()).toBe(true);
+		expect(errors).toEqual([]);
+		await page.close();
+	});
+
+	test("a half-ticked box settles to ticked, not back to empty", async () => {
+		const { page, errors } = await open("/components/checkbox?indeterminate=true");
+		const input = page.locator(".isn-Stage-canvas .spectrum-Checkbox-input");
+		await page.waitForFunction(
+			() => (document.querySelector(".spectrum-Checkbox-input") as HTMLInputElement).indeterminate,
+		);
+		await input.click({ force: true });
+		await page.waitForTimeout(200);
+		expect(await input.isChecked()).toBe(true);
+		expect(await input.evaluate((el: HTMLInputElement) => el.indeterminate)).toBe(false);
+		expect(errors).toEqual([]);
+		await page.close();
+	});
+
+	test("a read-only box can be reached and read, and does not change", async () => {
+		const { page, errors } = await open("/components/checkbox?readOnly=true&checked=true");
+		const input = page.locator(".isn-Stage-canvas .spectrum-Checkbox-input");
+		await page.waitForTimeout(200);
+		expect(await input.getAttribute("aria-readonly")).toBe("true");
+		// not disabled: it is still reachable, which is the whole difference
+		expect(await input.isDisabled()).toBe(false);
+		await input.click({ force: true });
+		await page.waitForTimeout(200);
+		expect(await input.isChecked()).toBe(true);
+		expect(errors).toEqual([]);
+		await page.close();
+	});
+});
+
+describe("Card behaviour in the page", () => {
+	test("a selectable card answers a click and the Enter key, and says it is pressed", async () => {
+		const { page, errors } = await open("/components/card?selectable=true");
+		const card = page.locator(".isn-Stage-canvas .spectrum-Card");
+		expect(await card.getAttribute("role")).toBe("button");
+		expect(await card.getAttribute("aria-pressed")).toBe("false");
+		await card.click();
+		await page.waitForTimeout(200);
+		expect(await card.getAttribute("aria-pressed")).toBe("true");
+		await card.press("Enter");
+		await page.waitForTimeout(200);
+		expect(await card.getAttribute("aria-pressed")).toBe("false");
+		expect(errors).toEqual([]);
+		await page.close();
+	});
+
+	test("a card that cannot be picked is a panel, not a control", async () => {
+		const { page, errors } = await open("/components/card");
+		const card = page.locator(".isn-Stage-canvas .spectrum-Card");
+		expect(await card.getAttribute("role")).toBe(null);
+		expect(await card.getAttribute("tabindex")).toBe(null);
+		expect(errors).toEqual([]);
+		await page.close();
+	});
+});
+
+describe("Card container behaviour in the page", () => {
+	test("the grid fits what the room allows and never draws a card narrower than it was told", async () => {
+		const { page, errors } = await open("/components/card-container?minCardWidth=240");
+		await page.waitForTimeout(300);
+		const widths = await page
+			.locator(".isn-Stage-canvas .isn-Card")
+			.evaluateAll((els) => els.map((el) => Math.round(el.getBoundingClientRect().width)));
+		expect(widths.length).toBe(4);
+		for (const width of widths) expect(width).toBeGreaterThanOrEqual(240);
+		// the cards of a row line up: one row, one width
+		expect(new Set(widths).size).toBeLessThanOrEqual(2);
+		expect(errors).toEqual([]);
+		await page.close();
+	});
+
+	test("a scrolling container keeps its cards on one row", async () => {
+		const { page, errors } = await open("/components/card-container?scrolls=true");
+		await page.waitForTimeout(300);
+		const tops = await page
+			.locator(".isn-Stage-canvas .isn-Card")
+			.evaluateAll((els) => els.map((el) => Math.round(el.getBoundingClientRect().top)));
+		expect(new Set(tops).size).toBe(1);
+		expect(errors).toEqual([]);
+		await page.close();
+	});
+});
+
+describe("Button group behaviour in the page", () => {
+	test("the children are marked as items of the group", async () => {
+		const { page, errors } = await open("/components/button-group");
+		await page.waitForTimeout(300);
+		const marked = await page
+			.locator(".isn-Stage-canvas .spectrum-ButtonGroup > *")
+			.evaluateAll((els) => els.map((el) => el.classList.contains("spectrum-ButtonGroup-item")));
+		expect(marked.length).toBe(2);
+		expect(marked.every(Boolean)).toBe(true);
+		expect(errors).toEqual([]);
+		await page.close();
+	});
+
+	test("vertical stacks them in a column, each as wide as the widest", async () => {
+		const { page, errors } = await open("/components/button-group?vertical=true");
+		await page.waitForTimeout(300);
+		const boxes = await page.locator(".isn-Stage-canvas .spectrum-ButtonGroup > *").evaluateAll((els) =>
+			els.map((el) => {
+				const b = el.getBoundingClientRect();
+				return { top: Math.round(b.top), width: Math.round(b.width) };
+			}),
+		);
+		expect(new Set(boxes.map((b) => b.top)).size).toBe(2);
+		expect(new Set(boxes.map((b) => b.width)).size).toBe(1);
+		expect(errors).toEqual([]);
+		await page.close();
+	});
+});
+
+describe("Clickout behaviour in the page", () => {
+	test("a press inside and a press outside are told apart", async () => {
+		const { page, errors } = await open("/components/clickout");
+		const panel = page.locator(".isn-Stage-canvas .isn-ClickoutDemo-panel");
+		const last = page.locator(".isn-Stage-canvas .isn-ClickoutDemo-last");
+		await panel.click();
+		await page.waitForTimeout(200);
+		expect(await last.innerText()).toContain("inside");
+		const canvas = (await page.locator(".isn-Stage-canvas").boundingBox())!;
+		await page.mouse.click(canvas.x + canvas.width - 20, canvas.y + 20);
+		await page.waitForTimeout(200);
+		expect(await last.innerText()).toContain("outside");
+		expect(errors).toEqual([]);
+		await page.close();
+	});
+
+	test("switched off, it reports nothing at all", async () => {
+		const { page, errors } = await open("/components/clickout?enabled=false");
+		const last = page.locator(".isn-Stage-canvas .isn-ClickoutDemo-last");
+		const before = await last.innerText();
+		await page.locator(".isn-Stage-canvas .isn-ClickoutDemo-panel").click();
+		await page.waitForTimeout(200);
+		expect(await last.innerText()).toBe(before);
+		expect(errors).toEqual([]);
+		await page.close();
+	});
+});
+
+describe("Coach indicator and clear button in the page", () => {
+	test("three rings pulse, and a quiet one is a single still ring", async () => {
+		const { page, errors } = await open("/components/coach-indicator");
+		expect(await page.locator(".isn-Stage-canvas .spectrum-CoachIndicator-ring").count()).toBe(3);
+		await page.close();
+		const quiet = await open("/components/coach-indicator?quiet=true");
+		expect(await quiet.page.locator(".isn-Stage-canvas .spectrum-CoachIndicator-ring").count()).toBe(1);
+		expect(
+			await quiet.page
+				.locator(".isn-Stage-canvas .spectrum-CoachIndicator-ring")
+				.evaluate((el) => getComputedStyle(el).animationName),
+		).toBe("none");
+		expect(errors).toEqual([]);
+		expect(quiet.errors).toEqual([]);
+		await quiet.page.close();
+	});
+
+	test("the clear button carries a name, and a disabled one cannot be pressed", async () => {
+		const { page, errors } = await open("/components/clear-button?label=Clear%20search");
+		const button = page.locator(".isn-Stage-canvas .spectrum-ClearButton");
+		expect(await button.getAttribute("aria-label")).toBe("Clear search");
+		expect(await button.isDisabled()).toBe(false);
+		await page.close();
+		const off = await open("/components/clear-button?disabled=true");
+		expect(await off.page.locator(".isn-Stage-canvas .spectrum-ClearButton").isDisabled()).toBe(true);
+		expect(errors).toEqual([]);
+		expect(off.errors).toEqual([]);
+		await off.page.close();
+	});
+});
+
+/**
+ * What the second pass over this batch changed: a card that holds its words, a cross that
+ * grows with its button, rings in the Button's own colours, a gallery card that is picked the
+ * way an asset card is, and a section that slides rather than appears.
+ */
+describe("Second-pass fixes in the page", () => {
+	test("a card on its side wraps its words instead of pushing past its own edge", async () => {
+		const title = encodeURIComponent("A really rather long title that has to wrap somewhere");
+		const { page, errors } = await open(`/components/card?orientation=horizontal&title=${title}`);
+		await page.waitForTimeout(300);
+		const fits = await page.locator(".isn-Stage-canvas .spectrum-Card").evaluate((card) => {
+			const body = card.querySelector(".spectrum-Card-body")!;
+			return body.getBoundingClientRect().right <= card.getBoundingClientRect().right + 1;
+		});
+		expect(fits).toBe(true);
+		expect(errors).toEqual([]);
+		await page.close();
+	});
+
+	test("the clear button's cross grows with the button", async () => {
+		const sizes: number[] = [];
+		for (const size of ["S", "M", "L", "XL"]) {
+			const { page } = await open(`/components/clear-button?size=${size}`);
+			sizes.push(
+				await page
+					.locator(".isn-Stage-canvas .spectrum-ClearButton-icon")
+					.evaluate((el) => Math.round(el.getBoundingClientRect().width)),
+			);
+			await page.close();
+		}
+		// four sizes, four crosses, each bigger than the last
+		expect(sizes).toEqual([...sizes].sort((a, b) => a - b));
+		expect(new Set(sizes).size).toBe(4);
+	});
+
+	test("a coach indicator takes the Button's colours", async () => {
+		const { page, errors } = await open("/components/coach-indicator?variant=danger");
+		const ring = await page
+			.locator(".isn-Stage-canvas .spectrum-CoachIndicator-ring")
+			.first()
+			.evaluate((el) => getComputedStyle(el).borderTopColor);
+		const button = await open("/components/button?variant=danger");
+		const fill = await button.page
+			.locator(".isn-Stage-canvas .spectrum-Button")
+			.evaluate((el) => getComputedStyle(el).backgroundColor);
+		expect(ring).toBe(fill);
+		expect(errors).toEqual([]);
+		await button.page.close();
+		await page.close();
+	});
+
+	test("a gallery card is picked the way an asset card is", async () => {
+		const { page, errors } = await open("/components/gallery-card?selection=ordered&selected=true&order=2");
+		const card = page.locator(".isn-Stage-canvas .spectrum-Card--gallery");
+		expect(await card.getAttribute("role")).toBe("checkbox");
+		expect(await card.getAttribute("aria-checked")).toBe("true");
+		expect(await page.locator(".isn-GalleryCard-selectionOrder").innerText()).toBe("2");
+		await card.click();
+		await page.waitForTimeout(200);
+		expect(await card.getAttribute("aria-checked")).toBe("false");
+		expect(errors).toEqual([]);
+		await page.close();
+	});
+
+	test("a section slides open, and opens at once for anyone who asked for less motion", async () => {
+		const { page, errors } = await open("/components/accordion");
+		const content = page.locator(".isn-Stage-canvas .isn-AccordionItem").nth(1).locator(".isn-AccordionItem-content");
+		const shut = await content.evaluate((el) => ({
+			rows: getComputedStyle(el).gridTemplateRows,
+			visibility: getComputedStyle(el).visibility,
+		}));
+		expect(shut.rows).toBe("0px");
+		// out of the tab order and out of a screen reader while it is shut
+		expect(shut.visibility).toBe("hidden");
+		await page.locator(".isn-Stage-canvas .isn-AccordionItem").nth(1).locator("button").click();
+		await page.waitForTimeout(60);
+		const midway = await content.evaluate((el) => Number.parseFloat(getComputedStyle(el).gridTemplateRows));
+		await page.waitForTimeout(600);
+		const open_ = await content.evaluate((el) => Number.parseFloat(getComputedStyle(el).gridTemplateRows));
+		expect(midway).toBeGreaterThan(0);
+		expect(midway).toBeLessThan(open_);
+		expect(errors).toEqual([]);
+		await page.close();
+
+		const still = await browser.newContext({ reducedMotion: "reduce" });
+		const quiet = await still.newPage();
+		await quiet.goto(`${base}/components/accordion`);
+		await quiet.waitForLoadState("networkidle");
+		expect(
+			await quiet
+				.locator(".isn-Stage-canvas .isn-AccordionItem-content")
+				.first()
+				.evaluate((el) => getComputedStyle(el).transitionDuration),
+		).toBe("0s, 0s");
+		await still.close();
+	});
+
+	test("the clickout demo says it is not watching when it is switched off", async () => {
+		const { page, errors } = await open("/components/clickout?enabled=false");
+		await page.waitForTimeout(300);
+		const canvas = (await page.locator(".isn-Stage-canvas").boundingBox())!;
+		await page.mouse.click(canvas.x + canvas.width - 20, canvas.y + 20);
+		await page.waitForTimeout(200);
+		expect(await page.locator(".isn-ClickoutDemo-last").innerText()).toBe("Not watching");
+		expect(errors).toEqual([]);
+		await page.close();
+	});
+
+	test("the checkbox's sample shows a function of the page's own being called", async () => {
+		const { page, errors } = await open("/components/checkbox");
+		for (const tab of await page.getByRole("tab").all()) {
+			if ((await tab.innerText()).trim() === "Code") {
+				await tab.click();
+				break;
+			}
+		}
+		await page.waitForTimeout(1500);
+		const code = (await page.locator(".isn-CodeEditor").innerText()).replace(/\s+/g, " ");
+		expect(code).toContain("def remember checked");
+		expect(code).toContain("@change=(do remember($1.detail.checked))");
+		expect(errors).toEqual([]);
 		await page.close();
 	});
 });

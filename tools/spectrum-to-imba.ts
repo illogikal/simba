@@ -117,6 +117,66 @@ export const SOURCES: StyleSource[] = [
 		package: "@spectrum-css/actionbar",
 		files: ["dist/index.css", "dist/themes/express.css"],
 	},
+	{
+		out: "src/components/asset/asset.styles.imba",
+		title: "Spectrum asset",
+		package: "@spectrum-css/asset",
+		files: ["dist/index.css", "dist/themes/express.css"],
+	},
+	{
+		out: "src/components/asset-card/asset-card.styles.imba",
+		title: "Spectrum asset card",
+		package: "@spectrum-css/assetcard",
+		files: ["dist/index.css", "dist/themes/express.css"],
+	},
+	{
+		out: "src/components/asset-list/asset-list.styles.imba",
+		title: "Spectrum asset list",
+		package: "@spectrum-css/assetlist",
+		files: ["dist/index.css", "dist/themes/express.css"],
+	},
+	{
+		out: "src/components/accordion/accordion.styles.imba",
+		title: "Spectrum accordion",
+		package: "@spectrum-css/accordion",
+		files: ["dist/index.css", "dist/themes/express.css"],
+	},
+	{
+		out: "src/components/action-menu/action-menu.styles.imba",
+		title: "Spectrum action menu",
+		package: "@spectrum-css/menu",
+		files: ["dist/index.css", "dist/themes/express.css"],
+	},
+	{
+		out: "src/components/button-group/button-group.styles.imba",
+		title: "Spectrum button group",
+		package: "@spectrum-css/buttongroup",
+		files: ["dist/index.css"],
+	},
+	{
+		out: "src/components/card/card.styles.imba",
+		title: "Spectrum card",
+		package: "@spectrum-css/card",
+		files: ["dist/index.css", "dist/themes/express.css"],
+	},
+	{
+		out: "src/components/checkbox/checkbox.styles.imba",
+		title: "Spectrum checkbox",
+		package: "@spectrum-css/checkbox",
+		files: ["dist/index.css", "dist/themes/express.css"],
+	},
+	{
+		out: "src/components/clear-button/clear-button.styles.imba",
+		title: "Spectrum clear button",
+		package: "@spectrum-css/clearbutton",
+		files: ["dist/index.css", "dist/themes/express.css"],
+	},
+	{
+		out: "src/components/coach-indicator/coach-indicator.styles.imba",
+		title: "Spectrum coach indicator",
+		package: "@spectrum-css/coachindicator",
+		files: ["dist/index.css"],
+	},
 ];
 
 // ---------------------------------------------------------------- CSS parsing
@@ -335,10 +395,51 @@ export function fillEmptyFallbacks(value: string): string {
 	return value.replace(/var\(\s*(--[\w-]+)\s*,\s*\)/g, "var($1, initial)");
 }
 
+/**
+ * `rgb(27 127 245/10%)` becomes `rgb(27 127 245 / 10%)`. Imba's css parser reads the slash in
+ * a colour function as division when nothing separates it, and drops the alpha: a 10% wash
+ * came out as solid blue over an asset card's picture. With spaces around it the alpha
+ * survives, and CSS reads both the same way.
+ */
+export function spaceColorAlpha(value: string): string {
+	return value.replace(
+		/\b(rgba?|hsla?|hwb|lab|lch|oklab|oklch|color)\(([^()]*)\)/gi,
+		(whole, fn: string, args: string) => (args.includes("/") ? `${fn}(${args.replace(/\s*\/\s*/g, " / ")})` : whole),
+	);
+}
+
+/**
+ * `max(0px, (a - b)/2)` becomes `max(0px, (a - b) / 2)`. Imba's css parser gives up on a
+ * division sign that sits against a bracket — a whole menu stylesheet failed to compile with
+ * nothing but an internal error to go on — and CSS reads a spaced slash the same way. Only
+ * slashes inside `calc()`, `min()`, `max()` and `clamp()` are touched, so a font shorthand or
+ * a grid area keeps its own.
+ */
+export function spaceMathSlash(value: string): string {
+	let out = "";
+	const math: boolean[] = [];
+	for (let at = 0; at < value.length; at++) {
+		const char = value[at]!;
+		if (char === "(") {
+			math.push(/(?:calc|min|max|clamp)$/i.test(out) || math[math.length - 1] === true);
+			out += char;
+		} else if (char === ")") {
+			math.pop();
+			out += char;
+		} else if (char === "/" && math[math.length - 1]) {
+			out = `${out.replace(/\s+$/, "")} / `;
+			while (/\s/.test(value[at + 1] ?? "")) at++;
+		} else out += char;
+	}
+	return out;
+}
+
 export function convertDecl([property, rawValue]: Decl): Decl[] {
 	if (/!important/i.test(rawValue))
 		throw new Error(`!important is not supported by Imba css: ${property}: ${rawValue}`);
-	const value = fillEmptyFallbacks(/["']/.test(rawValue) ? rawValue : protectKeywords(rawValue));
+	const value = spaceMathSlash(
+		spaceColorAlpha(fillEmptyFallbacks(/["']/.test(rawValue) ? rawValue : protectKeywords(rawValue))),
+	);
 	if (property.startsWith("--")) return [[property, value]];
 	if (property === "transition") return expandTransition(value);
 	if (property === "inset") {
@@ -359,10 +460,51 @@ export function convertDecl([property, rawValue]: Decl): Decl[] {
 	return [[property, value]];
 }
 
+/**
+ * Spectrum nests `@media (hover: hover)` inside `@media (forced-colors: active)`, and Imba
+ * cannot write a query with `and` in it at all — not in any spelling. The inner rules are
+ * hoisted into the outer query instead, which they can be because each one already carries
+ * `:hover` in its own selector: on a device that cannot hover, nothing matches either way.
+ *
+ * A nested `@supports (property: value)` is hoisted too — Spectrum uses it inside
+ * `@media (forced-colors: active)` to prefer a system colour such as `SelectedItem`. The test
+ * and the declaration say the same thing there: a browser that does not know the value drops
+ * the declaration anyway and keeps whatever the unconditional rule gave it, which is the
+ * fallback the query was guarding. A negated or compound condition is not safe that way, so it
+ * still throws, as does any other nesting: dropping a real condition would change what the CSS
+ * does.
+ */
+const HOISTABLE_NESTED = [
+	// a hover rule already carries `:hover` in its own selector
+	/^\(\s*hover\s*:\s*hover\s*\)$/,
+	// one plain `(property: value)` test, no `not`, `and` or `or`
+	/^\(\s*[-\w]+\s*:\s*[^()]+\)$/,
+];
+
+export function flattenMedia(nodes: Node[]): Node[] {
+	return nodes.map((node) => {
+		if (node.kind === "rule") return node;
+		const children: Node[] = [];
+		for (const child of flattenMedia(node.children)) {
+			if (child.kind === "at" && (child.name === "media" || child.name === "supports")) {
+				const params = child.params.trim();
+				const hoistable =
+					child.name === "supports" ? HOISTABLE_NESTED[1]!.test(params) : HOISTABLE_NESTED[0]!.test(params);
+				if (!hoistable)
+					throw new Error(
+						`Nested @${child.name} ${child.params} inside @${node.name} ${node.params} cannot be written in Imba`,
+					);
+				children.push(...child.children);
+			} else children.push(child);
+		}
+		return { ...node, children };
+	});
+}
+
 function emit(nodes: Node[], indent: number, top: boolean): string[] {
 	const pad = "\t".repeat(indent);
 	const lines: string[] = [];
-	for (const node of nodes) {
+	for (const node of top ? flattenMedia(nodes) : nodes) {
 		if (node.kind === "rule") {
 			const selector = node.selector.match(/^[\d.]+%|^from$|^to$/) ? node.selector : convertSelector(node.selector);
 			lines.push(`${pad}${top ? "global css " : ""}${selector}`);

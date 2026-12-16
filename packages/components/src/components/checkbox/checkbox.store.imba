@@ -1,0 +1,54 @@
+import { types } from 'mobx-state-tree'
+import { storeActions, storeFactory } from '../../lib/store-tag'
+
+export const CHECKBOX_SIZES = ['S', 'M', 'L', 'XL']
+
+# Everything a Checkbox shows. Add a field per attribute; `<Checkbox size='L'>` sets it.
+export const CheckboxStore = types.model('CheckboxStore', {
+	# The words beside the box. A checkbox with no label is a box that says nothing, so give
+	# one here or an `aria-label` on the tag.
+	label: types.optional(types.string, '')
+	size: types.optional(types.enumeration('CheckboxSize', CHECKBOX_SIZES), 'M')
+	checked: types.optional(types.boolean, no)
+	# Neither on nor off: the dash a parent box wears when some of its children are ticked.
+	# It outranks `checked` in what is drawn, and the next click settles it to on.
+	indeterminate: types.optional(types.boolean, no)
+	# The accented tick Spectrum uses where the choice carries weight.
+	emphasized: types.optional(types.boolean, no)
+	invalid: types.optional(types.boolean, no)
+	# Shown, read out, and not to be changed. Unlike `disabled` it stays in the tab order,
+	# because a value worth reading is worth reaching.
+	readOnly: types.optional(types.boolean, no)
+	disabled: types.optional(types.boolean, no)
+	# The name and value a form would send, when the checkbox is in one.
+	name: types.optional(types.string, '')
+	value: types.optional(types.string, 'on')
+}).views(do(store)
+	{
+		get sizeClass
+			"spectrum-Checkbox--size{store.size}"
+
+		get locked
+			store.disabled or store.readOnly
+
+		# `mixed` is what a screen reader says for a box that is neither on nor off.
+		get ariaChecked
+			store.indeterminate ? 'mixed' : (store.checked ? 'true' : 'false')
+	}
+).actions(do(store)
+	{
+		...storeActions(store)
+
+		setChecked: do(checked)
+			store.checked = !!checked
+			store.indeterminate = no
+
+		# What a click does: a half-ticked box settles to ticked, anything else flips.
+		toggle: do
+			store.checked = store.indeterminate ? yes : !store.checked
+			store.indeterminate = no
+	}
+)
+
+# A CheckboxStore from loose values (invalid ones are dropped instead of throwing).
+export const createCheckboxStore = storeFactory(CheckboxStore)

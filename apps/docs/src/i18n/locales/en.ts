@@ -130,6 +130,25 @@ export default {
 			progress: "Progress",
 		},
 		values: {
+			center: "Centre",
+			"space-between": "Spread out",
+			vertical: "Upright",
+			horizontal: "On its side",
+			overBackground: "Over a background",
+			staticWhite: "Static white",
+			pointerdown: "As the press begins",
+			click: "On release",
+			start: "Start edge",
+			end: "End edge",
+			compact: "Compact",
+			regular: "Regular",
+			spacious: "Spacious",
+			checkbox: "Mark in the corner",
+			ordered: "Numbered",
+			highlight: "Highlight only",
+			image: "Image",
+			file: "File",
+			folder: "Folder",
 			chevron: "Chevron",
 			slash: "Slash",
 			dot: "Dot",
@@ -194,6 +213,276 @@ export default {
 		},
 	},
 	components: {
+		clickout: {
+			name: "Clickout",
+			description: "Tells a page when a press landed outside what it wraps — the piece every dismissable thing needs.",
+			props: {
+				enabled: { description: "Stop watching without taking the wrapper out of the page." },
+				on: { description: "Which press it answers: as one begins, or once it is released." },
+				includeBlur: { description: "Also count a press in another frame or a tab change as a press outside." },
+			},
+			presets: { default: "Default", onClick: "On click", withBlur: "With blur", off: "Off" },
+			slots: { default: "Whatever the presses are measured against." },
+			demo: {
+				panel: "Press outside me",
+				inside: "Last press: inside",
+				outside: "Last press: outside",
+				waiting: "No press yet",
+				off: "Not watching",
+			},
+		},
+		"card-container": {
+			name: "Card container",
+			description:
+				"The grid a set of cards sits in. It fits as many across as the room allows and never draws one too narrow.",
+			props: {
+				gap: { description: "How much air between the cards." },
+				minCardWidth: { description: "The narrowest a card may be drawn before the grid drops a column." },
+				scrolls: { description: "One row that scrolls sideways, rather than a grid that wraps." },
+				padded: { description: "Room around the whole set, the same size as the gap." },
+				label: { description: "What the set is, read out before it." },
+			},
+			presets: { default: "Default", wide: "Wide cards", scrolls: "Scrolling row", padded: "Padded" },
+			slots: { default: "The cards." },
+			demo: { report: "Quarterly report", photos: "Photos", notes: "Meeting notes", budget: "Budget" },
+		},
+		"gallery-card": {
+			name: "Gallery card",
+			description: "A card that is mostly its picture, for a wall of them: photographs, templates, covers.",
+			props: {
+				title: { description: "The card's name, under the picture." },
+				subtitle: { description: "A second line under the name." },
+				description: { description: "A line or two about what the picture shows." },
+				coverPhoto: { description: "The picture the card is mostly made of." },
+				ratio: { description: "How tall the picture stands against its width, as a CSS ratio." },
+				selection: {
+					description:
+						"How picking the card is shown: a mark in the corner, a number for the order, a tint, or nothing.",
+				},
+				selected: { description: "The card is picked." },
+				order: {
+					description: "Where this card comes in the picked order, with ordered selection. 0 leaves the ring empty.",
+				},
+			},
+			presets: { default: "Default", wide: "Wide", ordered: "Numbered", checkbox: "Picked, with a mark" },
+			slots: {
+				preview: "The picture, in place of a cover photo.",
+				actions: "Buttons beside the title.",
+				default: "Anything else, under the body.",
+			},
+		},
+		"coach-indicator": {
+			name: "Coach indicator",
+			description: "The pulsing rings that point at the thing a coach mark is talking about.",
+			props: {
+				variant: {
+					description: "Coloured with the theme, or fixed light or dark for a surface that does not follow it.",
+				},
+				quiet: { description: "A single still ring rather than three that pulse." },
+				label: { description: "What the rings are pointing at. Left empty they are treated as decoration." },
+			},
+			presets: { default: "Default", quiet: "Quiet", danger: "Danger", light: "Light" },
+		},
+		"clear-button": {
+			name: "Clear button",
+			description:
+				"The little round cross that empties a field, dismisses a tag, or takes a picture back out of an upload.",
+			props: {
+				label: { description: "What it clears. The button is a cross and no words, so without this it says nothing." },
+				size: { description: "Size of the button and its cross." },
+				treatment: {
+					description:
+						"Standard for the page, over background for a colour or picture, static white for a dark surface.",
+				},
+				quiet: { description: "Drops the round background until the pointer is on it." },
+				disabled: { description: "The button cannot be pressed." },
+			},
+			presets: { default: "Default", quiet: "Quiet", overBackground: "Over a background", disabled: "Disabled" },
+		},
+		checkbox: {
+			name: "Checkbox",
+			description:
+				"A box that is on, off, or neither. The words beside it are part of the control: clicking them ticks the box.",
+			props: {
+				label: { description: "The words beside the box." },
+				size: { description: "Size of the box and its words." },
+				checked: { description: "The box is ticked." },
+				indeterminate: {
+					description: "Neither on nor off: the dash a parent box wears when some of its children are ticked.",
+				},
+				emphasized: { description: "The accented tick, where the choice carries weight." },
+				invalid: { description: "What was ticked, or left unticked, will not do." },
+				readOnly: {
+					description: "Shown and read out, but not to be changed. Unlike disabled it stays in the tab order.",
+				},
+				disabled: { description: "The box cannot be ticked and is skipped by the keyboard." },
+				name: { description: "The name a form would send it under." },
+				value: { description: "The value a form would send when it is ticked." },
+			},
+			presets: { default: "Default", checked: "Ticked", indeterminate: "Half-ticked", disabled: "Disabled" },
+		},
+		card: {
+			name: "Card",
+			description:
+				"A thing on a page — a file, a project, a person — with its picture, its name and a line or two about it.",
+			props: {
+				title: { description: "The card's name, the first line of words it carries." },
+				subtitle: { description: "A second line under the name: a kind, a size, a date." },
+				description: { description: "A line or two about the thing the card stands for." },
+				coverPhoto: { description: "The picture across the top, or down the side when the card lies on its side." },
+				footer: {
+					description: "The small print under the body. Left out on a card lying on its side, as Spectrum draws it.",
+				},
+				variant: { description: "Standard draws the card as a panel with a border; quiet drops it." },
+				orientation: { description: "Upright, with the picture above the words, or on its side with it beside them." },
+				selectable: {
+					description: "The card can be picked: it answers a click and the Enter key, and says what it is.",
+				},
+				selected: { description: "The card is picked." },
+				dropTarget: { description: "Something is being dragged over the card." },
+			},
+			presets: { default: "Default", quiet: "Quiet", horizontal: "On its side", selectable: "Picked" },
+			slots: {
+				preview: "The picture, in place of a cover photo.",
+				actions: "Buttons beside the title.",
+				default: "Anything else, under the body.",
+			},
+		},
+		"button-group": {
+			name: "Button group",
+			description:
+				"The buttons a dialog, a form or a card ends with — the ones that belong together and are read as a set.",
+			props: {
+				size: { description: "Size of the gaps between the buttons. The buttons carry their own sizes." },
+				vertical: { description: "Stacks the buttons in a column, each as wide as the widest." },
+				alignment: { description: "Where the buttons sit when the group has more room than they need." },
+				label: { description: "What the buttons are for, read out before them." },
+			},
+			presets: { default: "Default", vertical: "Vertical", end: "Aligned to the end", compact: "Compact" },
+			slots: { default: "The buttons." },
+			demo: { save: "Save", cancel: "Cancel" },
+		},
+		"audio-player": {
+			name: "Audio player",
+			description:
+				"Plays a sound, with the controls to work it: play and pause, a scrubber, a clock, how loud and how fast.",
+			props: {
+				src: { description: "The sound to play. Anything an audio element can load: a file, a stream, a data URI." },
+				label: { description: "What is playing, shown above the controls. Left out when there is nothing to say." },
+				size: { description: "Size of the player and its type." },
+				download: { description: "Offers the sound as a download, beside the other controls." },
+				loop: { description: "Starts again at the end." },
+				autoplay: { description: "Starts as soon as the sound can play. A browser only allows this while muted." },
+				disabled: { description: "The controls are there but cannot be worked." },
+				playing: { description: "Whether the sound is playing. Working the play button comes back here." },
+				muted: { description: "Whether the sound is silenced. The volume it would play at is kept." },
+				volume: { description: "How loud, from 0 to 1." },
+				rate: { description: "How fast it plays. 1 is as recorded." },
+			},
+			presets: { default: "Default", labelled: "Labelled", large: "Large", disabled: "Disabled" },
+		},
+		"action-menu": {
+			name: "Action menu",
+			description:
+				"A button that opens a short menu of things to do. The rows are its children; picking one says which was picked and shuts the menu.",
+			props: {
+				size: { description: "Size of the button and the rows." },
+				label: { description: "What the button does. It wears an icon and no words, so it says nothing without one." },
+				icon: {
+					description: "The icon on the button. The three dots are what an action menu wears nearly everywhere.",
+				},
+				alignment: { description: "Which edge of the button the menu lines up with." },
+				quiet: { description: "Drops the button's background until it is hovered." },
+				disabled: { description: "The button cannot be pressed and the menu cannot be opened." },
+				open: { description: "Whether the menu is showing. Closing it any other way comes back here." },
+			},
+			presets: { default: "Default", open: "Open", quiet: "Quiet", disabled: "Disabled" },
+			demo: { rename: "Rename", duplicate: "Duplicate", rulers: "Show rulers", delete: "Delete" },
+			slots: { default: "The rows, as `<ActionMenuItem>` children." },
+		},
+		accordion: {
+			name: "Accordion",
+			description:
+				"A stack of sections, each a heading you press and what it hides. The sections are its children, and each keeps its own open state.",
+			props: {
+				size: { description: "Size of the headings and the room they take." },
+				density: { description: "How much room each heading takes. Regular is Spectrum's own." },
+				single: { description: "Opening one section shuts the others, for a list where one thing is read at a time." },
+				disabled: { description: "Takes every section out of use. A section can also be disabled on its own." },
+			},
+			presets: {
+				default: "Default",
+				single: "One at a time",
+				compact: "Compact",
+				spacious: "Spacious",
+				disabled: "Disabled",
+			},
+			demo: {
+				shippingLabel: "Shipping",
+				shipping: "Arrives in three days, or the next day if you ask at the till.",
+				returnsLabel: "Returns",
+				returns: "Thirty days, no questions, as long as it comes back in its box.",
+				warrantyLabel: "Warranty",
+				warranty: "Two years from the day it ships, parts and labour.",
+			},
+			slots: { default: "The sections, as `<AccordionItem>` children." },
+		},
+		"asset-list": {
+			name: "Asset list",
+			description:
+				"A list of things — files, folders, sounds, pictures — each with its name and what it is. It is a tree: a folder row holds the rows under it. The rows are its children.",
+			props: {
+				label: {
+					description: "What this is a list of. A tree with no name gives a screen reader nothing to announce.",
+				},
+				selectable: { description: "Puts a tick on every row, for a list you pick from." },
+			},
+			presets: { default: "Default", selectable: "Selectable" },
+			demo: { report: "Report.pdf", photos: "Photos", picture: "boat.jpg", track: "Theme.wav" },
+			slots: { default: "The rows, as `<AssetListItem>` children. A folder's rows are its children in turn." },
+		},
+		"asset-card": {
+			name: "Asset card",
+			description:
+				"One thing in a gallery: its picture, its name, and whatever is worth saying about it. A card that can be picked is a control — it says it was picked and leaves what that means to the app.",
+			props: {
+				title: { description: "The name of the thing." },
+				detail: { description: "The small text beside the name: a file type, a size, a date." },
+				content: { description: "A line or two under the header. Children replace it." },
+				kind: { description: "What the asset stands for when there is no picture: a file or a folder." },
+				src: { description: "The picture." },
+				selection: {
+					description:
+						"How picking the card is shown: a mark in the corner, a number in the picked order, or only a tint with the picture drawn in a little.",
+				},
+				selected: { description: "Whether this card is picked." },
+				order: { description: "Where this card comes in the picked order, for the numbered kind. 0 is unnumbered." },
+				dropTarget: { description: "Something is being dragged onto the card." },
+			},
+			presets: {
+				default: "Default",
+				checkbox: "Picked, with a mark",
+				ordered: "Picked, numbered",
+				highlight: "Picked, highlighted",
+				folder: "Folder",
+			},
+			slots: { default: "What is said about the thing, in place of the text." },
+			events: { select: "The card was picked or unpicked. The detail is the new state." },
+		},
+		asset: {
+			name: "Asset",
+			description:
+				"What a thing looks like before you open it: a picture of it, or the drawing of a file or a folder when there is no picture. It fills the box it is given, so the box decides how big it is.",
+			props: {
+				kind: { description: "What the asset stands for. An image shows itself; a file and a folder are drawn." },
+				src: { description: "The picture, for an image. With nothing to show it falls back to the file drawing." },
+				label: {
+					description:
+						"What the picture is of. A file or a folder beside its own name is decoration, and is left out of the reading unless this says otherwise.",
+				},
+			},
+			presets: { image: "Image", file: "File", folder: "Folder", empty: "Image with nothing to show" },
+		},
 		"action-bar": {
 			name: "Action bar",
 			description:
@@ -973,6 +1262,7 @@ export default {
 		expectedPair: '%{name}: expected "name: value"',
 		noTag: "No <%{tag}> tag found",
 		unclosedStyle: "Unclosed [ style block",
+		unclosedHandler: "Unclosed ( in an event handler",
 		unexpected: 'Unexpected "%{char}"',
 		unclosedTag: "<%{tag}> is missing its closing >",
 		noContent: "<%{tag}> takes no text content",

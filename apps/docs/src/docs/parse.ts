@@ -197,6 +197,29 @@ export function parseCode(spec: DocSpec, code: string): ParseResult {
 			continue;
 		}
 
+		// an event handler is not a prop: the generated sample hangs one on a component that
+		// hands its value back (`@change=(do remember($1.detail.checked))`), and a page may
+		// write its own. Read past it and keep going.
+		if (ch === "@") {
+			let k = i + 1;
+			while (/[\w.-]/.test(code[k] ?? "")) k++;
+			while (code[k] === " " || code[k] === "\t") k++;
+			if (code[k] === "=") {
+				k++;
+				while (code[k] === " " || code[k] === "\t") k++;
+				if (code[k] === "(") {
+					const end = readBalanced(code, k, "(", ")");
+					if (end < 0) {
+						errors.push({ line: lineAt(code, k), message: t("parse.unclosedHandler") });
+						return result();
+					}
+					k = end;
+				} else while (k < code.length && !/[\s>]/.test(code[k] ?? "")) k++;
+			}
+			i = k;
+			continue;
+		}
+
 		NAME.lastIndex = i;
 		const nameMatch = NAME.exec(code);
 		if (!nameMatch) {

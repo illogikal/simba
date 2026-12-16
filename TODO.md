@@ -22,3 +22,6 @@
 ## Cleanup
 - [ ] IconStore's `loading` (packages/components/src/components/icon/icon.store.imba) is set but never read: remove it or document it.
 - [ ] Drop the @spectrum-css/* dependencies: their CSS is converted into the .styles.imba files by `bun run styles`, so the packages are only needed to regenerate (and for their metadata.json in the docs). Move them to a dev-only install, or vendor the metadata, so an app installing simba doesn't resolve them at all. Their versions are in the root package.json's workspaces.catalog.
+
+rebuild audioplayer with own components when they are implemented
+Dial/Slider/Well/Link

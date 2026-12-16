@@ -1,0 +1,231 @@
+# All of the AudioPlayer's styles. Spectrum ships no CSS for this one, so every rule in
+# audio-player.styles.imba is ours, written from Spectrum's tokens.
+import './audio-player.styles'
+# the speed button is a button of ours, so it presses like every other one
+import '../../lib/press.styles'
+import { AudioPlayerStore, formatTime } from './audio-player.store'
+import { connectStore } from '../../lib/store-tag'
+import { ActionButton } from '../action-button/action-button'
+import { Icon } from '../icon/icon'
+
+export * from './audio-player.store'
+
+# what the speed button steps through, in the order it steps
+const RATES = [1, 1.5, 2, 0.5]
+
+# Spectrum audio player: play, pause, scrub, and set how loud and how fast. Its own data lives
+# in an AudioPlayerStore (audio-player.store.imba).
+#
+#   <AudioPlayer src='/sounds/take-1.mp3'>
+#   <AudioPlayer src=url label='Interview, take 1' size='L' download>
+#   <AudioPlayer store=myStore>
+#
+# Spectrum has no audio player of its own, so this one is built from the parts that are here:
+# action buttons for play, mute, speed and download, and a range input of ours for the
+# scrubber and the volume. The scrubber is a native `<input type='range'>` rather than a
+# Spectrum slider, because there is no Slider component yet — when there is one, the two range
+# inputs are what to replace.
+#
+# The sound itself is a plain `<audio>` element, hidden: it is the thing that plays, and the
+# store follows what it reports rather than guessing. A page can set `playing`, `muted`,
+# `volume`, `rate` or `currentTime` on the store and the element is asked to match.
+#
+# Keyboard: the controls are buttons and range inputs, so everything is reachable and the
+# arrow keys work on the scrubber and the volume as they do anywhere else. Space on the play
+# button plays and pauses; there is no global space shortcut, which would take the key away
+# from whatever else is on the page.
+export tag AudioPlayer
+	# What the element reports rather than what a page sets: where the sound has got to, how
+	# long it turned out to be, and whether it could be loaded at all. These live here and not
+	# in the store, because nothing sets them from outside.
+	currentTime = 0
+	duration = 0
+	failed = no
+
+	get audio
+		$audio
+
+	get ready
+		!failed and store.src != '' and duration > 0
+
+	get usable
+		ready and !store.disabled
+
+	get idle
+		store.disabled or !ready
+
+	# How far along, 0 to 100, for the scrubber and its fill.
+	get progress
+		return 0 unless duration > 0
+		Math.min(100, Math.max(0, currentTime / duration * 100))
+
+	get elapsedLabel
+		formatTime(currentTime)
+
+	get durationLabel
+		ready ? formatTime(duration) : '--:--'
+
+	get timeLabel
+		"{elapsedLabel} / {durationLabel}"
+
+	def playPause
+		return unless usable
+		store.setPlaying(!store.playing)
+
+	def toggleMute
+		return unless usable
+		store.setMuted(!store.muted)
+
+	def stepRate
+		return unless usable
+		store.setRate(RATES[(RATES.indexOf(store.rate) + 1) % RATES.length])
+
+	def scrub e
+		return unless usable
+		const to = Number(e.target.value) / 100 * duration
+		currentTime = to
+		audio.currentTime = to
+
+	def setVolume e
+		store.setVolume(Number(e.target.value) / 100)
+		store.setMuted(no) if store.volume > 0
+
+	# What the element reports is what the store says: a sound that ends, a file that will not
+	# load, or a user pausing from the operating system's own controls all land here.
+	def handlePlay
+		store.setPlaying(yes)
+
+	def handlePause
+		store.setPlaying(no)
+
+	def handleEnded
+		store.setPlaying(no)
+		currentTime = 0
+
+	def handleTime
+		currentTime = audio.currentTime
+		imba.commit!
+
+	def handleLoaded
+		failed = no
+		duration = Number.isFinite(audio.duration) ? audio.duration : 0
+		currentTime = audio.currentTime
+		imba.commit!
+
+	def handleError
+		failed = yes
+		duration = 0
+		store.setPlaying(no)
+		imba.commit!
+
+	# The element is told what the store wants, and only where the two differ: setting
+	# `currentTime` to what it already is would stutter the sound, and calling play() on every
+	# render would fight the user.
+	def rendered
+		return unless audio
+		# the attribute, not the property: the property gives back the absolute URL the browser
+		# worked out, which never equals the path a page wrote, and setting src again reloads
+		# the sound and drops it back to the beginning
+		if audio.getAttribute('src') != store.src and store.src
+			audio.setAttribute('src', store.src)
+			failed = no
+		audio.muted = store.muted
+		audio.volume = store.volume
+		audio.playbackRate = store.rate
+		audio.loop = store.loop
+		if store.playing and audio.paused
+			# a browser can refuse to play — autoplay rules, a file it cannot decode — and says
+			# so by rejecting the promise rather than by throwing
+			const started = audio.play!
+			started and started.catch do store.setPlaying(no)
+		elif !store.playing and !audio.paused
+			audio.pause!
+
+	def render
+		<self.isn-AudioPlayer.{store.sizeClass}
+			.is-disabled=idle
+			role='group'
+			ariaLabel=(store.label or 'Audio player')
+		>
+			# `auto`, not `metadata`: a player whose scrubber can be dragged has to be able to
+			# seek, and a browser will not seek into a stretch it has not fetched
+			<audio$audio.isn-AudioPlayer-audio
+				preload='auto'
+				autoplay=store.autoplay
+				@play=handlePlay
+				@pause=handlePause
+				@ended=handleEnded
+				@timeupdate=handleTime
+				@loadedmetadata=handleLoaded
+				@error=handleError
+			>
+			if store.label
+				<div.isn-AudioPlayer-label> store.label
+			<div.isn-AudioPlayer-controls>
+				<ActionButton
+					icon=store.playIcon
+					label=(store.playing ? 'Pause' : 'Play')
+					hideLabel=yes
+					treatment='quiet'
+					size=store.buttonSize
+					toggles=no
+					disabled=idle
+					@click=playPause
+				>
+				<div.isn-AudioPlayer-scrubber>
+					# `aria-valuetext` so a screen reader says "1:12 of 3:40", not "33"
+					<input.isn-AudioPlayer-range
+						type='range'
+						min=0
+						max=100
+						step=0.1
+						value=progress
+						disabled=idle
+						ariaLabel='Seek'
+						aria-valuetext="{elapsedLabel} of {durationLabel}"
+						style="--isn-audio-progress: {progress}%"
+						@input=scrub
+					>
+				<div.isn-AudioPlayer-time> timeLabel
+				<ActionButton
+					icon=store.volumeIcon
+					label=(store.muted ? 'Unmute' : 'Mute')
+					hideLabel=yes
+					treatment='quiet'
+					size=store.buttonSize
+					toggles=no
+					disabled=idle
+					@click=toggleMute
+				>
+				<input.isn-AudioPlayer-range.isn-AudioPlayer-volume
+					type='range'
+					min=0
+					max=100
+					step=1
+					value=(store.muted ? 0 : Math.round(store.volume * 100))
+					disabled=idle
+					ariaLabel='Volume'
+					aria-valuetext="{Math.round((store.muted ? 0 : store.volume) * 100)}%"
+					style="--isn-audio-progress: {(store.muted ? 0 : store.volume) * 100}%"
+					@input=setVolume
+				>
+				<button.isn-AudioPlayer-rate.isn-Pressable
+					type='button'
+					disabled=idle
+					ariaLabel="Playback speed, {store.rateLabel}"
+					@click=stepRate
+				> store.rateLabel
+				if store.download
+					# a download is a link, not a button: it is the one control here that goes
+					# somewhere, and a person may well want it in a new tab
+					<a.isn-AudioPlayer-download
+						href=store.src
+						download=''
+						ariaLabel='Download'
+						tabIndex=(ready ? 0 : -1)
+					>
+						<Icon name='Download' size='S' decorative=yes>
+			if failed
+				<div.isn-AudioPlayer-failed role='status'> 'This sound could not be loaded.'
+
+connectStore(AudioPlayer, AudioPlayerStore)
