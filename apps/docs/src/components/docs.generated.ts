@@ -2,7 +2,7 @@
 import type { DocSpec } from "../docs/spec";
 
 /** Every documented component, in folder order. */
-export const docIds: string[] = ["accordion", "action-bar", "action-button", "action-group", "action-menu", "asset", "asset-card", "asset-list", "audio-player", "avatar", "badge", "breadcrumbs", "button", "button-group", "card", "card-container", "checkbox", "clear-button", "clickout", "close-button", "coach-indicator", "field-label", "gallery-card", "icon", "progress-circle"];
+export const docIds: string[] = ["accordion", "action-bar", "action-button", "action-group", "action-menu", "asset", "asset-card", "asset-list", "audio-player", "avatar", "badge", "breadcrumbs", "button", "button-group", "card", "card-container", "checkbox", "clear-button", "clickout", "close-button", "coach-indicator", "coach-mark", "color-area", "color-handle", "color-loupe", "color-slider", "color-wheel", "field-label", "gallery-card", "icon", "progress-circle"];
 
 /** Each component's spec, loaded with its page (src/docs/registry.ts caches them). */
 export const docLoaders: Record<string, () => Promise<DocSpec>> = {
@@ -27,6 +27,12 @@ export const docLoaders: Record<string, () => Promise<DocSpec>> = {
 	clickout: () => import("./clickout/clickout.docs").then((m) => m.clickoutDocs),
 	"close-button": () => import("./close-button/close-button.docs").then((m) => m.closeButtonDocs),
 	"coach-indicator": () => import("./coach-indicator/coach-indicator.docs").then((m) => m.coachIndicatorDocs),
+	"coach-mark": () => import("./coach-mark/coach-mark.docs").then((m) => m.coachMarkDocs),
+	"color-area": () => import("./color-area/color-area.docs").then((m) => m.colorAreaDocs),
+	"color-handle": () => import("./color-handle/color-handle.docs").then((m) => m.colorHandleDocs),
+	"color-loupe": () => import("./color-loupe/color-loupe.docs").then((m) => m.colorLoupeDocs),
+	"color-slider": () => import("./color-slider/color-slider.docs").then((m) => m.colorSliderDocs),
+	"color-wheel": () => import("./color-wheel/color-wheel.docs").then((m) => m.colorWheelDocs),
 	"field-label": () => import("./field-label/field-label.docs").then((m) => m.fieldLabelDocs),
 	"gallery-card": () => import("./gallery-card/gallery-card.docs").then((m) => m.galleryCardDocs),
 	icon: () => import("./icon/icon.docs").then((m) => m.iconDocs),

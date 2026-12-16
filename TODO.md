@@ -8,20 +8,125 @@
 
 ## Components
 - [ ] Static data components
-- [ ] Icon field autocomplete
+- [ ] Icon field autocomplete — the docs icon picker is a text field with a list under it; it wants a real **Combo box** (`apps/docs/src/docs/icon-picker.imba`).
+
+## Swap in components as they land
+
+Several components are built out of native elements or hand-rolled parts because the piece they
+want doesn't exist yet. Each line says what stands in today, what should replace it, and the
+file to change. **Add a line here whenever a component ships with a stand-in, and tick one off
+in the same PR that lands the component it was waiting for** — then check the docs page's code
+sample still matches what the component renders.
+
+- [ ] **AudioPlayer** (`audio-player.imba`) — an ActionButton, two native `<input type='range'>`
+  and a plain `<button>` for the speed. Wants **Slider** (the scrubber), **Dial** (volume),
+  **Well** (the frame) and **Link** (the download); the old `imba-spectrum` one used all four,
+  plus WaveSurfer for the waveform. The two range inputs are the first things to go.
+- [ ] **AssetCard**, **GalleryCard**, **AssetList** — the selection tick is a hand-drawn mark
+  (`asset-card.imba`, `gallery-card.imba`) and a bare `<input type='checkbox'>` on a list row
+  (`asset-list.imba`, around the `ticked` handler), because Spectrum's checkbox lives in a
+  package simba doesn't carry. Now that **Checkbox** is built, move all three onto it and drop
+  the `role='checkbox'` the card carries by hand.
+- [ ] **ActionMenu** (`action-menu.imba`) — owns its popup: `ensurePopover`, `showPopover`,
+  the roving focus and the outside-click close, ~90 lines. Wants **Popover** (the surface and
+  its placement) and **Menu** / **MenuItem** (the list, the roles and the keyboard); keep
+  ActionMenu as the button plus the open state.
+- [ ] **CoachMark** (`coach-mark.imba`) — the `.isn-CoachMark-popover` wrapper fades a `dialog`
+  in and out itself. Wants **Popover** / **Overlay** for placement against the thing it points
+  at, and **CoachIndicator** (built) as that anchor.
+- [ ] **Breadcrumbs** (`breadcrumbs.imba`), **Avatar** (`avatar.imba`), **Button**'s link form
+  (`button.imba`) — all render a bare `<a>`. Wants **Link**, so the external-link mark, the
+  focus ring and `rel`/`target` handling live in one place.
+- [ ] **Breadcrumbs** overflow — the collapsed crumbs need **ActionMenu** (built) rather than
+  being dropped; wire it once the above is done.
+- [ ] **ColorPicker**, **SwatchGroup** — the field and the swatches around ColorArea,
+  ColorSlider and ColorWheel. Until they exist, `/colors` (the colour studio page) is the only
+  place the three are shown working together.
+- [ ] **ActionBar**, **ActionGroup** — the overflow and the tooltips on icon-only buttons wait
+  on **Tooltip**; today an icon-only ActionButton carries `aria-label` and nothing visible.
+
+## Form components that bind their data
+Every component here holds a value a page needs back: it takes the value in, and says when it
+changed, so a page can keep its own copy. The pattern is the same for all of them — a prop in,
+an event out, and the docs page shows a handler of the page's own being called:
+
+```imba
+# in the page
+def remember value
+    settings.remember = value
+
+<Checkbox label='Remember me' checked=settings.remember @change=(do remember($1.detail.checked))>
+```
+
+Each one's docs page should carry that example, with a named function the reader can see being
+called, rather than a handler that only logs. Add the component to this list when it lands, and
+add the example to its page at the same time.
+
+- [x] **Checkbox** — `checked` in, `change` out with `{ checked, value }`. Indeterminate settles
+  to checked on the next press, and the event says so.
+- [ ] **Radio / radio group** — one value for the set.
+- [ ] **Switch** — the same shape as the checkbox, with no indeterminate.
+- [ ] **Text field** / **Text area** — `value` in, `input` as it is typed and `change` when it
+  is left.
+- [ ] **Number field** / **Stepper**
+- [ ] **Slider** and **Range slider** — also wanted by the AudioPlayer, above.
+- [ ] **Dial** — also wanted by the AudioPlayer.
+- [ ] **Picker** (select) and **Combo box** — the docs icon picker wants the combo box too.
+- [ ] **Search field** — `value`, `change`, and a `clear` of its own (the ClearButton is built).
+- [ ] **Date picker** / **Calendar**
+- [x] **Color slider** — `input` as the handle moves and `change` when it is let go, each with
+  `{ value, hue, color }`. **Color area** and **Color wheel** the same, with `{ color, x, y }`
+  and `{ hue, color }`. All three take `colorSpace` (hsv or oklch) and `format` (hex, rgb,
+  hsl, oklch), and `setColor(text)` takes a colour back in, in any CSS syntax. ColorSlider also
+  takes `colors` + `position` for a ramp of its own.
+- [ ] **Color picker**, **Swatch group** — the field and the swatches around the three above;
+  also listed under "Swap in components as they land".
+- [ ] **Rating**
+- [ ] **Tags** (removable set)
+- [ ] **File drop zone** — the value is the files.
 
 ## Bugs
-- [ ] Pending buttons show label still
-- [ ] new-component scaffold tool only adds text to en.ts, not the other locale files (bun run test:scaffold fails typecheck because de/es/ja/zh don't get the scaffolded component's keys)
+- [ ] **A pending Button still shows its label.** Spectrum hides the label while a button is
+  pending and shows the spinner alone; our local rules put it back
+  (`button.styles.imba`, `.isn-Button .spectrum-Button.is-pending .spectrum-Button-label`:
+  `visibility: visible`). Decide one way for Button *and* ActionButton, then make the three
+  agree: the rule, the spinner's place in `ButtonContent` (`button.imba`), and the accessible
+  name the store builds while pending (`button.store.imba`, `shownLabel` / `pendingLabel` —
+  "Save pending"). If the label goes, the button must keep its width so a row of them doesn't
+  jump. Check it on `/components/button` and `/components/action-button` in both sizes, and
+  update the pending snapshot in `e2e/smoke.test.ts`.
+- [ ] **`bun run new` only writes English.** `tools/new-component.ts` adds the scaffolded
+  component's keys to `apps/docs/src/i18n/locales/en.ts` and leaves de, es, ja and zh without
+  them, so `bun run test:scaffold` fails typecheck (the locale files are typed against en).
+  Write the same keys to all five, with the English text as the placeholder translation, and
+  mark them so a later pass can find them. `bun run test:scaffold` passing is the check.
 
 ## Performance
-- [ ] Replace i18n-js in the docs site (~30 kB gzip: it pulls in lodash and bignumber.js) with a small t() of our own — placeholders and one/other plurals are all the site uses.
-- [ ] Service worker for the docs site: pre-cache the monaco bundle (3.4 MB, its own folder per build) and the page chunks after the first paint, so opening the Code tab or another page is instant and works offline. The build already writes a hash per asset, so the worker can key its cache on the manifest.
-- [ ] Every simba app ships all of Imba's runtime (42 kB gzip): Bun resolves `imba` to the prebuilt dist/imba.mjs, while Imba's own build of the same counter app is 12.5 kB. Point the Bun plugin (packages/components/bun-plugin.ts) at Imba's browser source; the `imba` export condition alone pulls in Node-only serve.imba. Saves ~30 kB per app.
+- [ ] **Drop i18n-js** from the docs site: ~30 kB gzip, and it pulls in lodash and
+  bignumber.js. The site uses placeholders and one/other plurals and nothing else, so a `t()`
+  of our own in `apps/docs/src/i18n/index.ts` covers it — keep the call sites and the five
+  locale files exactly as they are, so the only diff is that file and `package.json`.
+  `bun run check` plus `apps/docs/test/i18n.test.ts` guard the behaviour.
+- [ ] **Service worker for the docs site.** Pre-cache the monaco bundle (3.4 MB, its own folder
+  per build) and the page chunks after the first paint, so opening the Code tab or another page
+  is instant and works offline. The build already writes a hash per asset
+  (`apps/docs/tools/build.ts`), so the worker can key its cache on that manifest and drop the
+  old one on activate. Don't cache `/images/*` or the locale chunks ahead of time.
+- [ ] **Every simba app ships all of Imba's runtime** — 42 kB gzip, against 12.5 kB for Imba's
+  own build of the same counter app. Bun resolves `imba` to the prebuilt `dist/imba.mjs`;
+  point `packages/components/bun-plugin.ts` at Imba's browser source instead. The `imba` export
+  condition alone pulls in the Node-only `serve.imba`, so the plugin has to pick the browser
+  entry itself. Saves ~30 kB per app; measure with the counter app in `tools/why/`.
 
 ## Cleanup
-- [ ] IconStore's `loading` (packages/components/src/components/icon/icon.store.imba) is set but never read: remove it or document it.
-- [ ] Drop the @spectrum-css/* dependencies: their CSS is converted into the .styles.imba files by `bun run styles`, so the packages are only needed to regenerate (and for their metadata.json in the docs). Move them to a dev-only install, or vendor the metadata, so an app installing simba doesn't resolve them at all. Their versions are in the root package.json's workspaces.catalog.
-
-rebuild audioplayer with own components when they are implemented
-Dial/Slider/Well/Link
+- [ ] **IconStore's `loading` is set but never read**
+  (`packages/components/src/components/icon/icon.store.imba`). Either remove it and its
+  assignments, or let `icon.imba` render the placeholder box while it is true and say so in the
+  component's doc comment. Removing it changes the store's shape, so check
+  `apps/docs/test/specs-match-stores.test.ts` and the icon docs spec.
+- [ ] **Drop the `@spectrum-css/*` dependencies from what an app installs.** Their CSS is
+  already converted into the `.styles.imba` files by `bun run styles`, so they are only needed
+  to regenerate those and for their `metadata.json` in the docs. Move them to dev-only, or
+  vendor the metadata into the repo, so installing simba doesn't resolve ~30 packages. Their
+  versions live in the root `package.json` under `workspaces.catalog`. `bun run styles --check`
+  and the variables page (`/variables`) are what to re-run afterwards.

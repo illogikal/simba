@@ -139,6 +139,28 @@ marks only some of its elements. Two things that are easy to get wrong:
   for enums, `example` to start the playground with a value.
 - `enumOptions(VALUES)` labels values via `docs.values.<value>` (add new values to all 5
   locales); `enumOptions(VALUES, "raw")` shows them as written.
+- A number prop can carry `min`, `max` and `step`, which become the field's own: a hue is
+  `0, 360, 1` and a fraction `0, 1, 0.01`. Without them the field takes any number typed.
+- `default` must equal the store's own default — `apps/docs/test/specs-match-stores.test.ts`
+  compares every one of them against `Store.create()`. Where the playground should *start*
+  somewhere else, that is `example` (a coach mark's title defaults to `""` and starts as
+  "Filters"). `example` changes what the page *does*, so a prop that switches a component's
+  whole mode (the slider's `colors`) must not have one — every e2e test of that page would
+  then start in the other mode. To hint at the shape of a value instead, give the locale entry
+  a `placeholder` key.
+- `preview: true` marks a control for the demo rather than a field of the store: the preview
+  takes it out of the values before handing the rest over (`withArea` on the colour wheel
+  nests a colour area in its hole). It still needs its own description in all 5 locales.
+- **A preview pushes only what the playground changed** (`docs/preview-values.ts`), never the
+  whole set. The axes a colour control writes while it is dragged are fields of the
+  playground's too, so pushing everything sent the handle back to the preset on the next
+  render — turning on `disabled` dragged the handle back with it.
+- An example file a preview needs (the coach mark's picture, the audio player's sound) goes in
+  `apps/docs/public/images` or `public/sounds` with a route in `apps/docs/server.ts`, and the
+  spec points at its real URL. A magic word the preview swaps for a data URI looks fine on the
+  page and puts `image='example'` in the code sample.
+- `<dt>`/`<dd>` need a `<dl>` around them or axe fails every one of them as `dlitem`; a `<div>`
+  between the list and its pairs is fine, a `<div>` in place of the list is not.
 - Presets: `{ id, values }`; names come from `components.<name>.presets.<id>`. The e2e
   layout snapshot records every preset: **adding one changes the snapshot** (update it
   after checking the diff is only the new preset).
@@ -327,6 +349,22 @@ buttons show their text, how many items to draw. Mark that prop `preview: true`.
 - `tabIndex` set to `null` reads back as `0`, so every element written that way lands in the
   tab order. Set and remove the attribute in `rendered` instead.
 - `:empty` in a selector crashes the Imba compiler with an internal error; write `@empty`.
+- A CSS declaration written over several lines crashes the compiler ("Unexpected indentation"):
+  a long `mask:`, `background:` or `background-image:` value stays on one line, however wide
+  that line gets.
+- **A `style` a parent passes to a child tag replaces that tag's own `style=`.**
+  `<ColorHandle style=handleStyle>` wiped the handle's `--spectrum-picked-color`, and the whole
+  control went colourless with nothing in the console. Put a variable the tag sets itself on the
+  element inside it that reads it, never on `<self>`.
+- A positioned box paints over its unpositioned siblings, whatever the order in the markup: an
+  `inset: 0` chequerboard div covered the colour the handle was meant to show, even though the
+  colour came later. Put such a backdrop in the parent's own `background-image` instead.
+- `!important` in an Imba `css` block is a syntax error ("Unexpected 'UNARY'"). Win on
+  specificity instead, or — where an inline style is what you are fighting — stop writing the
+  inline style: the ColorWheel's store returns an empty `wheelStyle` when disabled so the
+  styles can grey the ring.
+- A named slot is `<slot name='footer'>`, not `<slot 'footer'>` (which does not parse), and the
+  page fills it with `<div slot='footer'>`.
 - The native `change` from an `<input>` inside a tag bubbles alongside the tag's own `change`,
   and a page listening once gets two events, one of them without `detail`. `e.stopPropagation`
   in the tag's handler before emitting.
@@ -339,6 +377,50 @@ buttons show their text, how many items to draw. Mark that prop `preview: true`.
   cannot promise that; `role='group'` with a label says the same thing without the promise.
 - A scrolling region has to be focusable or the content past its edge is mouse-only: axe fails
   it as `scrollable-region-focusable`.
+- `2d-slider` is not an ARIA role (React Spectrum's own invention): axe fails it as `aria-roles`,
+  and then fails its `aria-valuetext` as `aria-allowed-attr`. A square that picks two things at
+  once is a `group` holding **two real range inputs**, one per axis — which also brings the
+  arrows, Home and End, PageUp and PageDown and the value reporting for free, so the tag writes
+  no keydown handler at all. Spectrum already styles those inputs: `.spectrum-ColorArea-slider`,
+  `.spectrum-ColorSlider-slider` and `.spectrum-ColorWheel-slider` are `opacity: 0` over the
+  whole control with `pointer-events: none` — use them rather than hiding an input by hand, and
+  never `display: none`, which takes it out of the tab order too.
+- A control with `role='slider'` that *holds* other focusable things fails axe as
+  `nested-interactive` — the colour wheel with a colour area in its middle. The ring carries no
+  role of its own for that reason: the input inside it is the slider.
+- A tag's own class and the Spectrum class it wears land on the **same element**
+  (`<self.isn-ColorHandle.spectrum-ColorHandle>`), so a local rule written "for the wrapper" is a
+  rule for the Spectrum element too: `display: contents` on `.isn-ColorHandle` left the handle
+  0 by 0 and invisible. There is no wrapper to style — style the element.
+- `conic-gradient` starts at **twelve o'clock**; `rotate()` and `Math.atan2` both start at
+  **three**. A wheel whose ring is a conic gradient needs `from 90deg`, or its colours sit a
+  quarter turn from its handle and from where the pointer thinks it is.
+- **Don't place a handle with `rotate()` if anything hangs off it.** Swinging the wheel's
+  handle into place with `rotate(Hdeg) translate(r)` turns everything inside it by the same
+  angle, so the loupe above it travelled round the circle and ended up upside down at the
+  bottom. Place it with a `left`/`top` from `Math.cos`/`Math.sin` instead, keeping the reach in
+  CSS (`calc(var(--spectrum-colorwheel-width) / 2 - …)`) so it still follows the tokens.
+- **Drag with Imba's own `@touch`, not with pointer events.** Hand-rolled capture is a bug
+  farm — it can be refused or lost, and a release the element never hears leaves the control
+  stuck to the pointer. `@touch.fit($box, 0, 100, 0.1)` hands the handler a point from 0 to 100
+  inside `$box` for mouse, finger and pen alike, keeps following the pointer after it leaves,
+  ends wherever it is let go, and even covers the "pressure dropped to 0 without a pointerup"
+  case. `e.ended?` tells a move from a release, which is `input` and `change`.
+- `@touch.pin(0.5, 0.5).fit($box, …)` on the handle itself makes it draggable from where it
+  is, rather than jumping it under the cursor on the first move. Both handlers can be the same
+  one: by then the point is already in the box's own 0-to-100.
+- Imba puts a `_touch_` class on the element a gesture is on for the length of the drag — the
+  control when the press landed on it, the handle when the handle was grabbed — so a handle
+  that should grow while held needs no state:
+  `.spectrum-ColorSlider._touch_ .spectrum-ColorSlider-handle, .spectrum-ColorSlider-handle._touch_`.
+- On a touch event, `e.target` is the element the gesture is **on**; where the press actually
+  landed is `e.originalTarget`. A press that lands on something nested is that thing's press:
+  the square inside a colour wheel pokes its corners past the hole, so a distance test alone
+  had a corner drag moving both.
+- A handle keyed on plain focus stays big after a pointer drag, because the hidden input it
+  focused still holds the focus — it only shrinks when you click elsewhere, which reads as
+  stuck. Key it on `e.target.matches(':focus-visible')` instead, so the ring is the keyboard's
+  and the growth while dragging is `_touch_`'s.
 - Animating something open to a height nobody knows in advance: wrap it in a one-row grid and
   move the row from `0fr` to `1fr`. `display: none` cannot be animated from, so a shut panel
   takes `visibility: hidden` with its transition delayed until the slide ends — it is out of
@@ -362,6 +444,71 @@ buttons show their text, how many items to draw. Mark that prop `preview: true`.
 - Spectrum lays the checkbox's `<input>` over the whole control, the words included, so
   Playwright reports the label as covered. `click({ force: true })` is right there: a press on
   the words does land on the input.
+
+## Colour: culori, and the two spaces
+
+`packages/components/src/lib/color.ts` is the only place that does colour arithmetic, and
+[culori](https://culorijs.org) is what it does it with — through `culori/fn`, the
+tree-shakeable entry, with four spaces registered by `useMode` (sRGB, HSL, HSV, OKLab/OKLCH).
+Types come from `@types/culori`.
+
+Why culori: it parses every CSS Color 4 syntax (`oklch()` included), converts between spaces,
+formats back out, and maps an out-of-gamut colour into sRGB by lowering its chroma — which is
+the one thing an OKLCH picker cannot do without. colorjs.io is about five times the size and
+aimed at colour science rather than a picker's arithmetic; chroma.js and tinycolor2 (what the
+old project used) don't speak OKLCH at all.
+
+The components hold **a hue and two fractions**, never a colour: `hue`, `x` (across: saturation
+or chroma) and `y` (up: value or lightness), plus `alpha`. A colour would have to be taken
+apart again on every render, and the fractions are what the square, the track and the ring are
+drawn from.
+
+- `colorSpace` ('hsv' | 'oklch') decides what those axes mean and how the control is drawn.
+  The prop was called `space` until it appeared next to layout props and read like whitespace.
+- `format` ('hex' | 'rgb' | 'hsl' | 'oklch') decides only how the colour is **written** on the
+  way out. `store.color` is formatted; `store.swatch` is always a plain hex, for the things
+  that paint.
+- OKLCH chroma is held as a fraction of `MAX_CHROMA` (0.37), a touch past sRGB's own maximum,
+  so the right-hand edge of the square is the gamut's edge rather than an arbitrary stop.
+- An OKLCH square cannot be drawn with gradients — the edge where chroma leaves the gamut is a
+  curve — so it is painted into a 96×96 canvas and stretched (`lib/paint-area.ts`), with each
+  out-of-gamut pixel clamped the same way a pick there would be.
+- Changing `colorSpace` on its own keeps the colour and changes only the axes it is described by
+  (the store's `update` converts). Setting an axis in the same breath means that axis, so it
+  wins.
+- A hue track runs its hues at their own strength — full in HSV, and in OKLCH at one lightness
+  — so a hue slider's handle shows **that**, not what its other two axes are holding. In OKLCH
+  a lightness of 1 is white at every hue, which is what the handle showed before.
+- The square's two axes are whatever its `mode` says: `square` picks how much colour and how
+  light at a fixed hue, and the two rainbow modes (`hue-lightness`, `hue-saturation`) run every
+  hue across it, which is a whole picker in one control. `colorAt(across, up, mode, held)` in
+  `lib/paint-area.ts` is the one place that knows what a mode's axes mean — the painter and the
+  store both call it, so the picture and the pick can never disagree.
+- Every `input` and `change` carries `colorDetail`: the colour in all four notations, the hue,
+  the two axis fractions, alpha, and the axes in their own units (HSV percentages, OKLCH chroma
+  and lightness). A page takes what it wants rather than reparsing a string.
+- A colour area nested in a colour wheel is given the ring's hue by the wheel itself, on mount
+  and on every turn. Imba names a tag's custom element itself, so the wheel finds it by class
+  (`.isn-ColorArea`), not by `color-area`.
+- A slider can also carry **a ramp of its own**: two or more colours in `colors` turn it from a
+  channel into a walk along them, with `position` as the place along it. `rangeColor` mixes
+  with culori's `interpolate`, through `oklch` or through `rgb` depending on the slider's
+  `colorSpace` — the same three colours give two visibly different ramps.
+
+### The loupe, the handle and the ring
+
+- The loupe's gap is `--mod-colorloupe-offset` (2px here, so the point touches the handle).
+- Near the top of the page the bubble is turned over (`.is-flipped`) rather than clipped.
+  `lib/loupe-room.ts` measures it: `loupeRoom` reads the bubble's own height plus a margin
+  (fallback 88), `loupeWouldOverflow` compares that with the distance to the viewport top.
+  **Measure from the incoming gesture point, before the store update** — reading the handle's
+  box after it moves puts the flag a render behind the handle.
+- Spectrum's loupe pivots on `transform-origin: bottom center`. A flipped bubble must reset
+  that to `center`, or `rotate(180deg)` drops it a full bubble-height below where it belongs.
+- The wheel's handle is placed with `left`/`top` from `cos`/`sin` and `transform: none` — a
+  `rotate() translate()` would spin the loupe around the ring with it. Its reach is a
+  percentage of the wheel's own box, `calc(50% - var(--spectrum-colorwheel-track-width) / 2)`,
+  so it stays on the track at any `--mod-colorwheel-width`; a fixed length only fits one size.
 
 ## The package's public API
 

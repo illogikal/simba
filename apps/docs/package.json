@@ -20,6 +20,12 @@
 		"tinycolor2": "^1.6.0"
 	},
 	"devDependencies": {
+		"@spectrum-css/colorwheel": "catalog:",
+		"@spectrum-css/colorslider": "catalog:",
+		"@spectrum-css/colorarea": "catalog:",
+		"@spectrum-css/colorloupe": "catalog:",
+		"@spectrum-css/colorhandle": "catalog:",
+		"@spectrum-css/coachmark": "catalog:",
 		"@spectrum-css/coachindicator": "catalog:",
 		"@spectrum-css/clearbutton": "catalog:",
 		"@spectrum-css/checkbox": "catalog:",

@@ -1829,4 +1829,546 @@ describe("Second-pass fixes in the page", () => {
 		expect(errors).toEqual([]);
 		await page.close();
 	});
+	test("dragging the colour area picks a colour, and the loupe comes up while the pointer is down", async () => {
+		const { page, errors } = await open("/components/color-area");
+		const area = page.locator(".isn-Stage-canvas .spectrum-ColorArea");
+		const across = page.locator(".isn-Stage-canvas .spectrum-ColorArea-slider").first();
+		const box = (await area.boundingBox())!;
+		const loupe = page.locator(".isn-Stage-canvas .spectrum-ColorLoupe");
+		expect(await loupe.evaluate((el) => getComputedStyle(el).opacity)).toBe("0");
+		// press in the middle and drag towards the bottom left: less colour, less light
+		await page.mouse.move(box.x + box.width / 2, box.y + box.height / 2);
+		await page.mouse.down();
+		await page.waitForTimeout(150);
+		expect(Number.parseFloat(await loupe.evaluate((el) => getComputedStyle(el).opacity))).toBeGreaterThan(0.5);
+		const half = await across.getAttribute("aria-valuetext");
+		await page.mouse.move(box.x + box.width * 0.1, box.y + box.height * 0.9);
+		await page.waitForTimeout(100);
+		const corner = await across.getAttribute("aria-valuetext");
+		await page.mouse.up();
+		await page.waitForTimeout(250);
+		expect(corner).not.toBe(half);
+		// a colour nobody can picture from two numbers is said in words
+		expect(corner).toContain("dark");
+		expect(await loupe.evaluate((el) => getComputedStyle(el).opacity)).toBe("0");
+		expect(errors).toEqual([]);
+		await page.close();
+	});
+
+	test("the handle and the loupe are painted with the colour under them", async () => {
+		const { page, errors } = await open("/components/color-area?hue=0&x=1&y=1");
+		const inner = page.locator(".isn-Stage-canvas .spectrum-ColorHandle-inner");
+		expect(await inner.evaluate((el) => getComputedStyle(el).backgroundColor)).toBe("rgb(255, 0, 0)");
+		// the handle has a box of its own: Spectrum's size, not a collapsed one
+		const handle = page.locator(".isn-Stage-canvas .spectrum-ColorArea-handle");
+		const box = (await handle.boundingBox())!;
+		expect(box.width).toBeGreaterThan(8);
+		expect(box.height).toBe(box.width);
+		// and the loupe's bubble takes the same colour, through Spectrum's own variable
+		const bubble = page.locator(".isn-Stage-canvas .spectrum-ColorLoupe-inner-border");
+		expect(await bubble.evaluate((el) => getComputedStyle(el).fill)).toBe("rgb(255, 0, 0)");
+		expect(errors).toEqual([]);
+		await page.close();
+	});
+
+	test("the colour area is two real sliders, one per axis, and they answer the arrow keys", async () => {
+		const { page, errors } = await open("/components/color-area?x=0.5&y=0.5");
+		const inputs = page.locator(".isn-Stage-canvas .spectrum-ColorArea-slider");
+		// a square has no role of its own in ARIA, so what the keyboard reaches is a slider each
+		expect(await inputs.count()).toBe(2);
+		expect(await inputs.first().getAttribute("aria-label")).toBe("Saturation");
+		expect(await inputs.nth(1).getAttribute("aria-label")).toBe("Brightness");
+		expect(await page.locator(".isn-Stage-canvas .spectrum-ColorArea").getAttribute("role")).toBe("group");
+		const handle = page.locator(".isn-Stage-canvas .spectrum-ColorArea-handle");
+		const before = await handle.evaluate((el) => (el as HTMLElement).style.left);
+		await inputs.first().focus();
+		await page.keyboard.press("ArrowRight");
+		await page.waitForTimeout(100);
+		const stepped = await handle.evaluate((el) => (el as HTMLElement).style.left);
+		expect(Number.parseFloat(stepped)).toBeCloseTo(Number.parseFloat(before) + 1, 1);
+		// a native range brings the big steps and the ends with it
+		await page.keyboard.press("PageUp");
+		await page.waitForTimeout(100);
+		expect(Number.parseFloat(await handle.evaluate((el) => (el as HTMLElement).style.left))).toBeGreaterThan(
+			Number.parseFloat(stepped) + 5,
+		);
+		await page.keyboard.press("End");
+		await page.waitForTimeout(100);
+		expect(await handle.evaluate((el) => (el as HTMLElement).style.left)).toBe("100%");
+		// the second slider moves the other axis, and up in brightness is up the square
+		await inputs.nth(1).focus();
+		await page.keyboard.press("ArrowDown");
+		await page.waitForTimeout(100);
+		expect(Number.parseFloat(await handle.evaluate((el) => (el as HTMLElement).style.top))).toBeGreaterThan(50);
+		expect(errors).toEqual([]);
+		await page.close();
+	});
+
+	test("an OKLCH square is painted rather than drawn, and names its axes for that space", async () => {
+		const { page, errors } = await open("/components/color-area?colorSpace=oklch&x=0.5&y=0.7");
+		const inputs = page.locator(".isn-Stage-canvas .spectrum-ColorArea-slider");
+		expect(await inputs.first().getAttribute("aria-label")).toBe("Chroma");
+		expect(await inputs.nth(1).getAttribute("aria-label")).toBe("Lightness");
+		const canvas = page.locator(".isn-Stage-canvas .isn-ColorArea-canvas");
+		expect(await canvas.count()).toBe(1);
+		// the gradients are gone: the canvas is the square
+		expect(
+			await page
+				.locator(".isn-Stage-canvas .spectrum-ColorArea-gradient")
+				.evaluate((el) => (el as HTMLElement).style.background),
+		).toBe("");
+		// painted, not blank: the middle of the square has a colour in it
+		const pixel = await canvas.evaluate((el) => {
+			const context = (el as HTMLCanvasElement).getContext("2d")!;
+			return Array.from(context.getImageData(48, 48, 1, 1).data);
+		});
+		expect(pixel[3]).toBe(255);
+		expect(pixel[0]! + pixel[1]! + pixel[2]!).toBeGreaterThan(0);
+		expect(errors).toEqual([]);
+		await page.close();
+	});
+
+	test("a disabled colour area is skipped by the keyboard and ignores a drag", async () => {
+		const { page, errors } = await open("/components/color-area?disabled=true");
+		const area = page.locator(".isn-Stage-canvas .spectrum-ColorArea");
+		const inputs = page.locator(".isn-Stage-canvas .spectrum-ColorArea-slider");
+		// a disabled range is out of the tab order on its own; nothing has to manage tabindex
+		expect(await inputs.first().isDisabled()).toBe(true);
+		const handle = page.locator(".isn-Stage-canvas .spectrum-ColorArea-handle");
+		const before = await handle.evaluate((el) => (el as HTMLElement).style.left);
+		const box = (await area.boundingBox())!;
+		await page.mouse.click(box.x + box.width * 0.2, box.y + box.height * 0.8);
+		await page.waitForTimeout(150);
+		expect(await handle.evaluate((el) => (el as HTMLElement).style.left)).toBe(before);
+		expect(errors).toEqual([]);
+		await page.close();
+	});
+
+	test("the colour slider reports a hue in words, and an upright one runs the other way", async () => {
+		const { page, errors } = await open("/components/color-slider");
+		const track = page.locator(".isn-Stage-canvas .spectrum-ColorSlider");
+		const input = page.locator(".isn-Stage-canvas .spectrum-ColorSlider-slider");
+		expect(await input.getAttribute("aria-label")).toBe("Hue");
+		expect(await input.getAttribute("aria-orientation")).toBe("horizontal");
+		expect(await input.getAttribute("aria-valuetext")).toContain("degrees");
+		const box = (await track.boundingBox())!;
+		await page.mouse.click(box.x + box.width * 0.75, box.y + box.height / 2);
+		await page.waitForTimeout(200);
+		expect(Number.parseFloat(await input.inputValue())).toBeCloseTo(75, -1);
+		expect(await input.getAttribute("aria-valuetext")).toContain("270 degrees");
+		expect(errors).toEqual([]);
+		await page.close();
+
+		const upright = await open("/components/color-slider?vertical=true");
+		const column = upright.page.locator(".isn-Stage-canvas .spectrum-ColorSlider");
+		const uprightInput = upright.page.locator(".isn-Stage-canvas .spectrum-ColorSlider-slider");
+		expect(await uprightInput.getAttribute("aria-orientation")).toBe("vertical");
+		const columnBox = (await column.boundingBox())!;
+		// the top of an upright track is the far end, not the near one
+		await upright.page.mouse.click(columnBox.x + columnBox.width / 2, columnBox.y + columnBox.height * 0.1);
+		await upright.page.waitForTimeout(200);
+		expect(Number.parseFloat(await uprightInput.inputValue())).toBeGreaterThan(80);
+		expect(upright.errors).toEqual([]);
+		await upright.page.close();
+	});
+
+	test("each channel draws its own track, and an alpha one sits over a chequerboard", async () => {
+		const { page, errors } = await open("/components/color-slider?channel=alpha&alpha=0.5&hue=0");
+		const gradient = page.locator(".isn-Stage-canvas .spectrum-ColorSlider-gradient");
+		// clear to solid, in the colour it was given
+		const background = await gradient.evaluate((el) => (el as HTMLElement).style.background);
+		expect(background).toContain("linear-gradient");
+		expect(await page.locator(".isn-Stage-canvas .spectrum-ColorSlider-checkerboard").count()).toBe(1);
+		expect(await page.locator(".isn-Stage-canvas .spectrum-ColorSlider-slider").getAttribute("aria-label")).toBe(
+			"Opacity",
+		);
+		expect(errors).toEqual([]);
+		await page.close();
+
+		// an OKLCH lightness track is named for that space
+		const oklch = await open("/components/color-slider?colorSpace=oklch&channel=y&y=0.7");
+		expect(await oklch.page.locator(".isn-Stage-canvas .spectrum-ColorSlider-slider").getAttribute("aria-label")).toBe(
+			"Lightness",
+		);
+		expect(oklch.errors).toEqual([]);
+		await oklch.page.close();
+	});
+
+	test("the colour wheel places its handle on the ring, and leaves the middle to what is nested there", async () => {
+		const { page, errors } = await open("/components/color-wheel?withArea=true&hue=90");
+		const wheel = page.locator(".isn-Stage-canvas .spectrum-ColorWheel");
+		const input = page.locator(".isn-Stage-canvas .spectrum-ColorWheel-slider");
+		// the ring carries no role of its own: it holds the nested area's sliders
+		expect(await wheel.getAttribute("role")).toBeNull();
+		expect(await input.getAttribute("aria-label")).toBe("Hue");
+		expect(await input.getAttribute("aria-valuetext")).toContain("90 degrees");
+		// 90 degrees is straight down, and the handle is placed rather than rotated into place
+		const handleStyle = await page
+			.locator(".isn-Stage-canvas .spectrum-ColorWheel-handle")
+			.evaluate((el) => (el as HTMLElement).getAttribute("style"));
+		expect(handleStyle).toContain("transform: none");
+		const box = (await wheel.boundingBox())!;
+		const handleBox = (await page.locator(".isn-Stage-canvas .spectrum-ColorWheel-handle").boundingBox())!;
+		expect(handleBox.y).toBeGreaterThan(box.y + box.height * 0.7);
+		const area = page.locator(".isn-Stage-canvas .spectrum-ColorArea");
+		expect(await area.count()).toBe(1);
+		// the square sits in the hole, well inside the ring
+		expect((await area.boundingBox())!.width).toBeLessThan(box.width * 0.8);
+		// a press on the ring moves the hue: three o'clock is zero, where the gradient starts
+		await page.mouse.click(box.x + box.width - 6, box.y + box.height / 2);
+		await page.waitForTimeout(200);
+		expect(Number.parseFloat(await input.inputValue())).toBeLessThan(10);
+		// and the arrows turn it, because a native range is what the keyboard reaches
+		await input.focus();
+		await page.keyboard.press("ArrowUp");
+		await page.waitForTimeout(100);
+		expect(Number.parseFloat(await input.inputValue())).toBe(1);
+		expect(errors).toEqual([]);
+		await page.close();
+	});
+
+	test("a wheel drag keeps the loupe upright and leaves the nested square alone", async () => {
+		const { page, errors } = await open("/components/color-wheel?withArea=true");
+		const input = page.locator(".isn-Stage-canvas .spectrum-ColorWheel-slider");
+		const box = (await page.locator(".isn-Stage-canvas .spectrum-ColorWheel").boundingBox())!;
+		const centreX = box.x + box.width / 2;
+		const centreY = box.y + box.height / 2;
+		const reach = box.width / 2 - 8;
+		await page.mouse.move(centreX + reach, centreY);
+		await page.mouse.down();
+		await page.mouse.move(centreX, centreY + reach);
+		await page.waitForTimeout(200);
+		// the loupe hangs above the handle wherever on the ring the handle is: a handle swung
+		// into place by a rotation would carry the loupe round the circle with it
+		const loupe = await page
+			.locator(".isn-Stage-canvas .spectrum-ColorWheel-handle .spectrum-ColorLoupe")
+			.evaluate((el) => {
+				const handle = (el.closest(".spectrum-ColorWheel-handle") as HTMLElement).getBoundingClientRect();
+				const bubble = el.getBoundingClientRect();
+				return {
+					above: bubble.bottom <= handle.top + 4,
+					offCentre: Math.abs((bubble.left + bubble.right) / 2 - (handle.left + handle.right) / 2),
+				};
+			});
+		expect(loupe.above).toBe(true);
+		expect(loupe.offCentre).toBeLessThan(4);
+		await page.mouse.up();
+		await page.waitForTimeout(200);
+		const held = await input.inputValue();
+		// a press that starts on the nested square is the square's, even at a corner that
+		// pokes past the hole
+		const areaBox = (await page.locator(".isn-Stage-canvas .spectrum-ColorArea").boundingBox())!;
+		await page.mouse.move(areaBox.x + 3, areaBox.y + 3);
+		await page.mouse.down();
+		await page.mouse.move(areaBox.x + areaBox.width * 0.7, areaBox.y + areaBox.height * 0.6);
+		await page.waitForTimeout(200);
+		await page.mouse.up();
+		await page.waitForTimeout(200);
+		expect(await input.inputValue()).toBe(held);
+		expect(
+			Number.parseFloat(
+				await page
+					.locator(".isn-Stage-canvas .spectrum-ColorArea-handle")
+					.evaluate((el) => (el as HTMLElement).style.left),
+			),
+		).toBeGreaterThan(50);
+		expect(errors).toEqual([]);
+		await page.close();
+	});
+
+	test("each colour preview shows the colour it is picking, written the way its format asks", async () => {
+		// a hue handle shows what its own track paints: in OKLCH a lightness of 1 is white at
+		// every hue, so a hue slider there used to show white
+		const { page, errors } = await open("/components/color-slider?colorSpace=oklch&channel=hue&hue=140");
+		const readout = page.locator(".isn-Stage-canvas .isn-ColorReadout-text");
+		expect(await readout.innerText()).toMatch(/^#[0-9a-f]{6}$/);
+		expect(await readout.innerText()).not.toBe("#ffffff");
+		expect(
+			await page
+				.locator(".isn-Stage-canvas .spectrum-ColorHandle-inner")
+				.evaluate((el) => getComputedStyle(el).backgroundColor),
+		).not.toBe("rgb(255, 255, 255)");
+		expect(errors).toEqual([]);
+		await page.close();
+
+		// the format decides how it is written, and the readout says so
+		const written = await open("/components/color-area?format=oklch&hue=0");
+		expect(await written.page.locator(".isn-Stage-canvas .isn-ColorReadout-text").innerText()).toStartWith("oklch(");
+		expect(written.errors).toEqual([]);
+		await written.page.close();
+	});
+
+	test("turning a colour area off leaves its handle where the drag left it", async () => {
+		const { page, errors } = await open("/components/color-area");
+		const handle = page.locator(".isn-Stage-canvas .spectrum-ColorArea-handle");
+		const box = (await page.locator(".isn-Stage-canvas .spectrum-ColorArea").boundingBox())!;
+		await page.mouse.click(box.x + box.width * 0.35, box.y + box.height * 0.65);
+		await page.waitForTimeout(200);
+		const dragged = await handle.evaluate((el) => (el as HTMLElement).style.left);
+		expect(Number.parseFloat(dragged)).toBeGreaterThan(20);
+		// the playground pushes only what it changed, so this one switch moves nothing else
+		await page
+			.getByRole("checkbox", { name: /disabled/i })
+			.first()
+			.click({ force: true });
+		await page.waitForTimeout(250);
+		expect(await handle.evaluate((el) => (el as HTMLElement).style.left)).toBe(dragged);
+		expect(errors).toEqual([]);
+		await page.close();
+	});
+
+	test("the colour studio picks with the library's own controls", async () => {
+		const { page, errors } = await open("/colors");
+		const area = page.locator(".isn-Studio-area .spectrum-ColorArea");
+		const box = (await area.boundingBox())!;
+		await page.mouse.click(box.x + box.width * 0.3, box.y + box.height * 0.3);
+		await page.waitForTimeout(250);
+		const picked = await page.locator(".isn-Studio-text").inputValue();
+		expect(picked).toMatch(/^#[0-9a-f]{6}$/);
+		// the hue track moves the same colour, and the studio's own field follows it
+		const hue = (await page.locator(".isn-Field .spectrum-ColorSlider").first().boundingBox())!;
+		await page.mouse.click(hue.x + hue.width * 0.8, hue.y + hue.height / 2);
+		await page.waitForTimeout(250);
+		expect(await page.locator(".isn-Studio-text").inputValue()).not.toBe(picked);
+		expect(errors).toEqual([]);
+		await page.close();
+	});
+
+	test("a coach mark is a dialog named by its own heading, and says which stop it is", async () => {
+		const { page, errors } = await open("/components/coach-mark");
+		const popover = page.locator(".isn-Stage-canvas .isn-CoachMark-popover");
+		expect(await popover.getAttribute("role")).toBe("dialog");
+		expect(await popover.getAttribute("aria-label")).toBe("Filters");
+		expect(await page.locator(".isn-Stage-canvas .spectrum-CoachMark-step").innerText()).toBe("2 of 5");
+		expect(await page.locator(".isn-Stage-canvas .spectrum-CoachMark-footer button").count()).toBe(2);
+		expect(errors).toEqual([]);
+		await page.close();
+
+		// the picture is a file the docs server keeps, not a word the preview knows
+		const withImage = await open("/components/coach-mark?image=%2Fimages%2Fcoach-mark.svg");
+		const picture = withImage.page.locator(".isn-Stage-canvas .spectrum-CoachMark-image");
+		expect(await picture.getAttribute("src")).toBe("/images/coach-mark.svg");
+		expect(await picture.evaluate((el) => (el as HTMLImageElement).naturalWidth)).toBeGreaterThan(0);
+		expect(withImage.errors).toEqual([]);
+		await withImage.page.close();
+
+		// a step without the total it is out of says nothing at all
+		const alone = await open("/components/coach-mark?step=0&steps=0");
+		expect(await alone.page.locator(".isn-Stage-canvas .spectrum-CoachMark-step").count()).toBe(0);
+		expect(alone.errors).toEqual([]);
+		await alone.page.close();
+	});
+
+	test("a shut coach mark is out of the page, and the checkbox beside it puts it up", async () => {
+		const { page, errors } = await open("/components/coach-mark?open=false");
+		const popover = page.locator(".isn-Stage-canvas .isn-CoachMark-popover");
+		expect(await popover.evaluate((el) => getComputedStyle(el).visibility)).toBe("hidden");
+		// out of the page means out of the tab order too: a tour's buttons are not reachable
+		// before the tour has got to them
+		expect(await popover.getAttribute("aria-hidden")).toBe("true");
+		await page.locator(".isn-Stage-canvas .spectrum-Checkbox input").click({ force: true });
+		await page.waitForTimeout(400);
+		expect(await popover.evaluate((el) => getComputedStyle(el).visibility)).toBe("visible");
+		expect(await popover.getAttribute("aria-hidden")).toBe("false");
+		// and the button beside it takes it down again
+		await page.locator(".isn-CoachMarkDemo-controls button").click();
+		await page.waitForTimeout(400);
+		expect(await popover.evaluate((el) => getComputedStyle(el).visibility)).toBe("hidden");
+		expect(errors).toEqual([]);
+		await page.close();
+	});
+
+	test("a rainbow area picks the hue across it, and says so", async () => {
+		const { page, errors } = await open("/components/color-area?mode=hue-lightness");
+		const inputs = page.locator(".isn-Stage-canvas .spectrum-ColorArea-slider");
+		expect(await inputs.first().getAttribute("aria-label")).toBe("Hue");
+		expect(await inputs.nth(1).getAttribute("aria-label")).toBe("Brightness");
+		// the square is painted, and it really is a rainbow: red at both ends, cyan in the middle
+		const canvas = page.locator(".isn-Stage-canvas .isn-ColorArea-canvas");
+		const colours = await canvas.evaluate((el) => {
+			const context = (el as HTMLCanvasElement).getContext("2d")!;
+			const at = (x: number) => Array.from(context.getImageData(x, 10, 1, 1).data).slice(0, 3);
+			return { left: at(2), middle: at(48), right: at(93) };
+		});
+		expect(colours.left[0]).toBeGreaterThan(200);
+		expect(colours.left[2]).toBeLessThan(60);
+		expect(colours.middle[0]).toBeLessThan(60);
+		expect(colours.middle[2]).toBeGreaterThan(200);
+		// dragging across it moves the hue, which the plain square's across does not
+		const box = (await page.locator(".isn-Stage-canvas .spectrum-ColorArea").boundingBox())!;
+		await page.mouse.click(box.x + box.width * 0.75, box.y + box.height * 0.2);
+		await page.waitForTimeout(200);
+		expect(Number.parseFloat(await inputs.first().inputValue())).toBeCloseTo(75, -1);
+		expect(errors).toEqual([]);
+		await page.close();
+	});
+
+	test("a drag grows the handle, and letting go shrinks it again", async () => {
+		const { page, errors } = await open("/components/color-slider");
+		const handle = page.locator(".isn-Stage-canvas .spectrum-ColorSlider-handle");
+		const width = async () => Math.round((await handle.boundingBox())!.width);
+		const resting = await width();
+		const track = (await page.locator(".isn-Stage-canvas .spectrum-ColorSlider").boundingBox())!;
+		await page.mouse.move(track.x + track.width * 0.4, track.y + track.height / 2);
+		await page.mouse.down();
+		await page.waitForTimeout(250);
+		expect(await width()).toBeGreaterThan(resting);
+		await page.mouse.up();
+		await page.waitForTimeout(400);
+		// the hidden input still holds the focus here, so a handle keyed on focus alone would
+		// stay big until you clicked somewhere else
+		expect(await width()).toBe(resting);
+		// a keyboard focus does draw the ring, which is what it is for
+		await page.keyboard.press("Tab");
+		await page.waitForTimeout(250);
+		expect(await width()).toBeGreaterThan(resting);
+		expect(errors).toEqual([]);
+		await page.close();
+	});
+
+	test("a colour area nested in a wheel takes the ring's hue with no wiring", async () => {
+		const { page, errors } = await open("/components/color-wheel?withArea=true&hue=20");
+		const readout = page.locator(".isn-Stage-canvas .isn-ColorReadout-text");
+		// the square starts on the ring's hue rather than its own default
+		const started = await readout.innerText();
+		expect(started).toMatch(/^#[0-9a-f]{6}$/);
+		const box = (await page.locator(".isn-Stage-canvas .spectrum-ColorWheel").boundingBox())!;
+		// the bottom of the ring is 90 degrees, and the square follows it there
+		await page.mouse.click(box.x + box.width / 2, box.y + box.height - 6);
+		await page.waitForTimeout(250);
+		expect(await page.locator(".isn-Stage-canvas .spectrum-ColorWheel-slider").inputValue()).toBe("90");
+		expect(await readout.innerText()).not.toBe(started);
+		expect(errors).toEqual([]);
+		await page.close();
+	});
+
+	test("the wheel's handle sits on its own ring, at whatever size the wheel is", async () => {
+		for (const size of ["192px", "320px"]) {
+			const { page, errors } = await open(`/components/color-wheel?size=${size}&hue=30`);
+			const geometry = await page.evaluate(() => {
+				const wheel = document.querySelector(".isn-Stage-canvas .spectrum-ColorWheel") as HTMLElement;
+				const handle = document.querySelector(".isn-Stage-canvas .spectrum-ColorWheel-handle") as HTMLElement;
+				const wheelBox = wheel.getBoundingClientRect();
+				const handleBox = handle.getBoundingClientRect();
+				const track = Number.parseFloat(getComputedStyle(wheel).getPropertyValue("--spectrum-colorwheel-track-width"));
+				const distance = Math.hypot(
+					handleBox.left + handleBox.width / 2 - (wheelBox.left + wheelBox.width / 2),
+					handleBox.top + handleBox.height / 2 - (wheelBox.top + wheelBox.height / 2),
+				);
+				return { distance, radius: wheelBox.width / 2, track };
+			});
+			// on the middle of the track, which is inside the wheel by at least half the ring
+			expect(geometry.distance, size).toBeCloseTo(geometry.radius - geometry.track / 2, 0);
+			expect(geometry.distance, size).toBeLessThan(geometry.radius);
+			expect(errors).toEqual([]);
+			await page.close();
+		}
+	});
+
+	test("a slider given colours of its own runs through them, and says what it landed on", async () => {
+		const { page, errors } = await open(
+			"/components/color-slider?colors=%23fee8d2%2C%20%23cfa87a%2C%20%23658bb2&position=0.35",
+		);
+		const input = page.locator(".isn-Stage-canvas .spectrum-ColorSlider-slider");
+		// the channel is gone: this is a track of the page's own colours
+		expect(await input.getAttribute("aria-label")).toBe("Colour");
+		expect(await input.getAttribute("aria-valuetext")).toContain("35%");
+		const readout = page.locator(".isn-Stage-canvas .isn-ColorReadout-text");
+		const landed = await readout.innerText();
+		expect(landed).toMatch(/^#[0-9a-f]{6}$/);
+		// mixed between the stops rather than snapped to one
+		expect(landed).not.toBe("#fee8d2");
+		expect(landed).not.toBe("#cfa87a");
+		// the handle is painted with it, and the track is drawn from the list
+		expect(
+			await page
+				.locator(".isn-Stage-canvas .spectrum-ColorHandle-inner")
+				.evaluate((el) => getComputedStyle(el).backgroundColor),
+		).toBe("rgb(221, 187, 148)");
+		// the browser gives the computed gradient back in rgb(), stop for stop
+		const gradient = await page
+			.locator(".isn-Stage-canvas .spectrum-ColorSlider-gradient")
+			.evaluate((el) => (el as HTMLElement).style.background);
+		expect(gradient).toContain("rgb(254, 232, 210)");
+		expect(gradient).toContain("rgb(101, 139, 178)");
+		// and dragging it moves along the range: the far end is the last colour in the list
+		const track = (await page.locator(".isn-Stage-canvas .spectrum-ColorSlider").boundingBox())!;
+		await page.mouse.click(track.x + track.width - 2, track.y + track.height / 2);
+		await page.waitForTimeout(200);
+		const far = await readout.innerText();
+		expect(far).not.toBe(landed);
+		expect(Number.parseInt(far.slice(1, 3), 16)).toBeCloseTo(0x65, -1);
+		expect(Number.parseInt(far.slice(5, 7), 16)).toBeCloseTo(0xb2, -1);
+		expect(errors).toEqual([]);
+		await page.close();
+	});
+
+	test("the loupe sits close to its handle, and turns over near the top of the window", async () => {
+		const { page, errors } = await open("/components/color-area");
+		const box = (await page.locator(".isn-Stage-canvas .spectrum-ColorArea").boundingBox())!;
+		await page.mouse.move(box.x + box.width / 2, box.y + box.height / 2);
+		await page.mouse.down();
+		await page.waitForTimeout(250);
+		const gap = await page.evaluate(() => {
+			const handle = document.querySelector(".isn-Stage-canvas .spectrum-ColorArea-handle")!.getBoundingClientRect();
+			const loupe = document.querySelector(".isn-Stage-canvas .spectrum-ColorLoupe")!.getBoundingClientRect();
+			return handle.top - loupe.bottom;
+		});
+		// touching it, near enough to read as one thing
+		expect(gap).toBeLessThan(8);
+		expect(
+			await page
+				.locator(".isn-Stage-canvas .spectrum-ColorLoupe")
+				.evaluate((el) => el.classList.contains("is-flipped")),
+		).toBe(false);
+		await page.mouse.up();
+		// scrolled so the square is near the top of the window, where a bubble above the
+		// handle would be drawn off the edge (clear of the page's own sticky header, which
+		// would otherwise take the press)
+		await page.evaluate(() => {
+			const square = document.querySelector(".isn-Stage-canvas .spectrum-ColorArea") as HTMLElement;
+			globalThis.scrollBy(0, square.getBoundingClientRect().top - 70);
+		});
+		await page.waitForTimeout(250);
+		const high = (await page.locator(".isn-Stage-canvas .spectrum-ColorArea").boundingBox())!;
+		await page.mouse.move(high.x + high.width / 2, high.y + 4);
+		await page.mouse.down();
+		await page.mouse.move(high.x + high.width / 2 + 3, high.y + 2);
+		await page.waitForTimeout(250);
+		expect(
+			await page
+				.locator(".isn-Stage-canvas .spectrum-ColorLoupe")
+				.evaluate((el) => el.classList.contains("is-flipped")),
+		).toBe(true);
+		await page.mouse.up();
+		expect(errors).toEqual([]);
+		await page.close();
+	});
+
+	test("a wheel drag is pulled onto the ring, wherever the pointer is", async () => {
+		const { page, errors } = await open("/components/color-wheel");
+		const input = page.locator(".isn-Stage-canvas .spectrum-ColorWheel-slider");
+		const box = (await page.locator(".isn-Stage-canvas .spectrum-ColorWheel").boundingBox())!;
+		const centreX = box.x + box.width / 2;
+		const centreY = box.y + box.height / 2;
+		// start in the hole and drag far outside the wheel: the handle stays on the ring at
+		// the angle the pointer is at, which is how a colour wheel is expected to behave
+		await page.mouse.move(centreX + 10, centreY - 10);
+		await page.mouse.down();
+		await page.mouse.move(centreX + box.width, centreY);
+		await page.waitForTimeout(200);
+		expect(Number.parseFloat(await input.inputValue())).toBeLessThan(5);
+		await page.mouse.move(centreX, centreY + box.height);
+		await page.waitForTimeout(200);
+		expect(Number.parseFloat(await input.inputValue())).toBeCloseTo(90, 0);
+		await page.mouse.up();
+		await page.waitForTimeout(150);
+		// let go means let go
+		const held = await input.inputValue();
+		await page.mouse.move(centreX - box.width, centreY);
+		await page.waitForTimeout(200);
+		expect(await input.inputValue()).toBe(held);
+		expect(errors).toEqual([]);
+		await page.close();
+	});
 });

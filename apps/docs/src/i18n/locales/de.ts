@@ -132,6 +132,20 @@ const de: Messages = {
 			progress: "Fortschritt",
 		},
 		values: {
+			square: "Das übliche Quadrat",
+			"hue-lightness": "Regenbogen: Farbton und Helligkeit",
+			"hue-saturation": "Regenbogen: Farbton und Stärke",
+			hsv: "HSV",
+			oklch: "OKLCH",
+			hex: "Hex",
+			rgb: "rgb()",
+			hsl: "hsl()",
+			x: "Wie viel Farbe",
+			y: "Wie hell",
+			hue: "Farbton",
+			saturation: "Wie viel Farbe",
+			value: "Wie hell",
+			alpha: "Wie deckend",
 			center: "Mittig",
 			"space-between": "Verteilt",
 			vertical: "Stehend",
@@ -215,6 +229,163 @@ const de: Messages = {
 		},
 	},
 	components: {
+		"color-wheel": {
+			name: "Farbrad",
+			description:
+				"Der Ring, der einen Farbton wählt, mit Platz in der Mitte für eine Farbfläche, die den Rest wählt. Zusammen ergeben sie eine ganze Farbauswahl.",
+			props: {
+				hue: { description: "Wo der Griff auf dem Ring sitzt, 0 bis 360." },
+				size: { description: "Wie breit das ganze Rad gezeichnet wird, wie CSS es schreibt." },
+				thickness: { description: "Wie dick der Ring ist. Was in der Mitte bleibt, ist für eine Farbfläche." },
+				disabled: { description: "Der Ring lässt sich nicht ziehen und wird von der Tastatur übersprungen." },
+				withArea: {
+					description:
+						"Setzt eine Farbfläche in das Loch in der Mitte. Eine Einstellung dieser Vorschau, keine der Komponente: Eine App verschachtelt sie selbst.",
+				},
+				colorSpace: { description: "In welchem Raum der Ring gezeichnet wird. Ein OKLCH-Ring hält eine Helligkeit." },
+				format: { description: "Wie die gewählte Farbe geschrieben wird: hex, rgb(), hsl() oder oklch()." },
+			},
+			presets: {
+				default: "Standard",
+				withArea: "Mit Farbfläche",
+				oklch: "OKLCH",
+				thick: "Dickerer Ring",
+				disabled: "Deaktiviert",
+			},
+			slots: { default: "Was im Loch in der Mitte sitzt, meist eine Farbfläche." },
+		},
+		"color-slider": {
+			name: "Farbregler",
+			description:
+				"Ein Teil einer Farbe auf einer Bahn: der Farbton, in dem eine Farbfläche gezeichnet wird, oder wie viel Farbe, wie hell oder wie deckend sie ist.",
+			props: {
+				channel: { description: "Welchen Teil der Farbe die Bahn durchläuft." },
+				hue: { description: "Der Farbton, auf dem die anderen Kanäle stehen. Die Farbtonbahn beachtet ihn nicht." },
+				vertical: { description: "Eine Spalte statt einer Zeile, wie ein Regler neben einer Farbfläche steht." },
+				length: { description: "Wie lang die Bahn gezeichnet wird, wie CSS es schreibt." },
+				disabled: { description: "Die Bahn lässt sich nicht ziehen und wird von der Tastatur übersprungen." },
+				x: { description: "Die erste Achse, auf der die Farbe gehalten wird: Sättigung in HSV, Chroma in OKLCH." },
+				y: { description: "Die zweite Achse: Hellwert in HSV, Helligkeit in OKLCH." },
+				alpha: { description: "Wie deckend die Farbe ist. Die Alpha-Bahn führt diese Achse von klar bis voll." },
+				colorSpace: { description: "In welchem Raum die Bahn arbeitet. OKLCH hält eine Zeile auf einer Helligkeit." },
+				format: { description: "Wie die gewählte Farbe geschrieben wird: hex, rgb(), hsl() oder oklch()." },
+				colors: {
+					placeholder: "#fee8d2, #cfa87a, #658bb2",
+					description:
+						"Eine Bahn aus den eigenen Farben der Seite statt einer Achse der Farbe: CSS-Farben durch Kommas getrennt, der Reihe nach durchlaufen.",
+				},
+				position: {
+					description:
+						"Wo der Griff auf einer eigenen Bahn sitzt, 0 bis 1. Die Kanäle halten ihre Stelle in der Farbe selbst.",
+				},
+			},
+			presets: {
+				default: "Farbton",
+				saturation: "Wie viel Farbe",
+				alpha: "Wie deckend",
+				oklch: "OKLCH-Helligkeit",
+				vertical: "Stehend",
+				disabled: "Deaktiviert",
+				range: "Eine eigene Bahn",
+				rangeOklch: "Eine Bahn, in OKLCH gemischt",
+			},
+		},
+		"color-area": {
+			name: "Farbfläche",
+			description:
+				"Das Quadrat, das wählt, wie viel Farbe da ist und wie hell sie ist; der Farbton kommt von einem Regler oder einem Rad daneben.",
+			props: {
+				hue: {
+					description: "Der Farbton, in dem das Quadrat gezeichnet wird, 0 bis 360. Ein Regler oder Rad setzt ihn.",
+				},
+				size: { description: "Wie breit und hoch das Quadrat gezeichnet wird, wie CSS es schreibt." },
+				disabled: { description: "Das Quadrat lässt sich nicht ziehen und wird von der Tastatur übersprungen." },
+				x: { description: "Quer über das Quadrat: wie viel Farbe. Sättigung in HSV, Chroma in OKLCH." },
+				y: { description: "Nach oben: wie hell. Hellwert in HSV, Helligkeit in OKLCH." },
+				alpha: { description: "Wie deckend die gewählte Farbe ist. Sie zeigt sich über dem Schachbrett des Griffs." },
+				colorSpace: {
+					description: "In welchem Raum das Quadrat arbeitet. OKLCH hält eine Zeile auf einer Helligkeit.",
+				},
+				format: { description: "Wie die gewählte Farbe geschrieben wird: hex, rgb(), hsl() oder oklch()." },
+				mode: {
+					description:
+						"Welche zwei Dinge das Quadrat wählt. Die Regenbogen-Modi führen alle Farbtöne quer hindurch, sodass es den Farbton ohne Rad daneben wählt.",
+				},
+			},
+			presets: {
+				default: "Standard",
+				oklch: "OKLCH",
+				muted: "Eine gedämpfte Farbe",
+				disabled: "Deaktiviert",
+				rainbow: "Regenbogen",
+				rainbowSaturation: "Regenbogen nach Stärke",
+				rainbowOklch: "Regenbogen in OKLCH",
+			},
+		},
+		"color-loupe": {
+			name: "Farblupe",
+			description:
+				"Die Blase, die über einem gezogenen Griff aufsteigt und die Farbe unter dem Finger zeigt, der sonst genau das verdeckt, was gewählt wird.",
+			props: {
+				color: { description: "Die Farbe, mit der die Blase gefüllt ist." },
+				open: { description: "Die Blase ist oben. Die Farbkomponenten heben sie, solange gezogen wird." },
+				disabled: { description: "Das Bedienelement dazu lässt sich nicht benutzen." },
+				flipped: {
+					description:
+						"Umgedreht, unter dem Griff hängend. Nahe am oberen Fensterrand würde eine Lupe sonst über die Kante hinaus gezeichnet.",
+				},
+			},
+			presets: { default: "Oben", closed: "Unten", flipped: "Umgedreht" },
+		},
+		"color-handle": {
+			name: "Farbgriff",
+			description:
+				"Der Ring, der die gewählte Farbe auf einer Fläche, einem Regler oder einem Rad markiert. Die Farbkomponenten setzen ihren eigenen, selbst zu schreiben lohnt selten.",
+			props: {
+				color: { description: "Die Farbe im Ring: worauf der Griff gerade sitzt." },
+				focused: { description: "Das Bedienelement dazu hat die Aufmerksamkeit der Tastatur." },
+				disabled: { description: "Das Bedienelement dazu lässt sich nicht benutzen." },
+			},
+			presets: {
+				default: "Standard",
+				focused: "Fokussiert",
+				translucent: "Halb durchsichtig",
+				disabled: "Deaktiviert",
+			},
+		},
+		"coach-mark": {
+			name: "Einführungshinweis",
+			description:
+				"Die Karte, an der eine Produkttour haltmacht: eine Überschrift, ein Bild, ein paar Worte zu einer Sache auf der Seite und die Schaltflächen, die weiterführen.",
+			props: {
+				title: { description: "Die Überschrift: die eine Sache, um die es an dieser Station geht." },
+				step: { description: "Die wievielte Station das ist. Wird nur zusammen mit der Gesamtzahl gezeigt." },
+				steps: { description: "Wie viele Stationen die Tour hat. Wird nur zusammen mit der aktuellen gezeigt." },
+				image: { description: "Ein Bild oder kurzes Video über den Worten, als URL." },
+				imageAlt: { description: "Was das Bild zeigt, für alle, die es nicht sehen können." },
+				mobile: {
+					description:
+						"Schmales Layout: Die Schaltflächen dehnen sich, das Menü rückt um — so zeichnet Spectrum es auf dem Telefon.",
+				},
+				open: {
+					description:
+						"Ob die Karte oben ist. Eine Tour-Station erscheint, wenn die Tour sie erreicht, und verschwindet wieder.",
+				},
+			},
+			presets: { default: "Standard", withImage: "Mit Bild", alone: "Für sich allein", mobile: "Schmal", shut: "Zu" },
+			slots: {
+				menu: "Ein Menü neben der Überschrift, um die Tour zu verlassen oder zu überspringen.",
+				footer: "Die Schaltflächen, die die Tour weiterführen.",
+				default: "Was diese Station der Tour sagt.",
+			},
+			demo: {
+				body: "Eine lange Liste auf das eingrenzen, was Sie gesucht haben.",
+				previous: "Zurück",
+				next: "Weiter",
+				show: "Hinweis zeigen",
+				hide: "Hinweis ausblenden",
+			},
+		},
 		clickout: {
 			name: "Klick-daneben",
 			description:
@@ -1243,6 +1414,14 @@ const de: Messages = {
 		copied: "var() kopiert",
 		more: "Mehr anzeigen (%{count} übrig)",
 		none: "Keine Variable entspricht diesen Filtern.",
+	},
+	colorReadout: {
+		hue: "Farbton",
+		saturation: "Sättigung",
+		value: "Hellwert",
+		chroma: "Chroma",
+		lightness: "Helligkeit",
+		alpha: "Alpha",
 	},
 	colorStudio: {
 		description:

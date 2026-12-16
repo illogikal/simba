@@ -14,6 +14,12 @@ import { BADGE_COLOR_VARIANTS, BADGE_SEMANTIC_VARIANTS, createBadgeStore } from 
 import { createBreadcrumbsStore } from "../src/components/breadcrumbs/breadcrumbs.imba";
 import { ButtonStore, createButtonStore, internalPath } from "../src/components/button/button.imba";
 import { CLOSE_BUTTON_SIZES, createCloseButtonStore } from "../src/components/close-button/close-button.imba";
+import { createCoachMarkStore } from "../src/components/coach-mark/coach-mark.imba";
+import { createColorAreaStore } from "../src/components/color-area/color-area.imba";
+import { createColorHandleStore } from "../src/components/color-handle/color-handle.imba";
+import { createColorLoupeStore } from "../src/components/color-loupe/color-loupe.imba";
+import { createColorSliderStore } from "../src/components/color-slider/color-slider.imba";
+import { createColorWheelStore } from "../src/components/color-wheel/color-wheel.imba";
 import { createFieldLabelStore } from "../src/components/field-label/field-label.imba";
 import { createIconStore, setIconBaseUrl } from "../src/components/icon/icon.imba";
 import { createProgressCircleStore } from "../src/components/progress-circle/progress-circle.imba";
@@ -1111,5 +1117,264 @@ describe("AudioPlayerStore", () => {
 		expect(createAudioPlayerStore({}).playIcon).toBe("Play");
 		expect(createAudioPlayerStore({ playing: true }).playIcon).toBe("Pause");
 		expect(createAudioPlayerStore({ rate: 1.5 }).rateLabel).toBe("1.5×");
+	});
+});
+
+describe("CoachMarkStore", () => {
+	test("a step says nothing without the total it is out of", () => {
+		expect(createCoachMarkStore({ step: 2, steps: 5 }).stepLabel).toBe("2 of 5");
+		expect(createCoachMarkStore({ step: 2 }).stepLabel).toBe("");
+		expect(createCoachMarkStore({ steps: 5 }).stepLabel).toBe("");
+	});
+
+	test("counting through a tour stops at both ends", () => {
+		const store = createCoachMarkStore({ step: 1, steps: 3 });
+		store.next();
+		store.next();
+		expect(store.step).toBe(3);
+		store.next();
+		expect(store.step).toBe(3);
+		store.previous();
+		store.previous();
+		store.previous();
+		expect(store.step).toBe(1);
+	});
+
+	test("a tour of no length is not counted at all", () => {
+		const store = createCoachMarkStore({});
+		store.next();
+		expect(store.step).toBe(0);
+	});
+});
+
+describe("ColorAreaStore", () => {
+	test("the colour under the handle comes from the hue and the two axes", () => {
+		expect(createColorAreaStore({ hue: 0, x: 1, y: 1 }).color).toBe("#ff0000");
+		expect(createColorAreaStore({ hue: 0, x: 0, y: 1 }).color).toBe("#ffffff");
+		expect(createColorAreaStore({ hue: 0, x: 1, y: 0 }).color).toBe("#000000");
+	});
+
+	test("the format decides how the picked colour is written", () => {
+		expect(createColorAreaStore({ hue: 0, format: "rgb" }).color).toBe("rgb(255 0 0)");
+		expect(createColorAreaStore({ hue: 0, format: "hsl" }).color).toBe("hsl(0 100% 50%)");
+		expect(createColorAreaStore({ hue: 0, format: "oklch" }).color).toStartWith("oklch(");
+		// whatever the format, the things that paint get a plain hex
+		expect(createColorAreaStore({ hue: 0, format: "oklch" }).swatch).toBe("#ff0000");
+	});
+
+	test("an OKLCH square reads its axes as chroma and lightness", () => {
+		const store = createColorAreaStore({ colorSpace: "oklch", hue: 210, x: 0, y: 0.6 });
+		expect(store.isOklch).toBe(true);
+		// no chroma is a grey, and a grey is the same in all three channels
+		const grey = store.swatch;
+		expect(grey.slice(1, 3)).toBe(grey.slice(3, 5));
+		// the painted square replaces the gradients, so there is nothing to draw with CSS
+		expect(store.gradientStyle).toBe("");
+		expect(createColorAreaStore({}).gradientStyle).toContain("linear-gradient");
+	});
+
+	test("the handle sits where the two axes put it, with up inverted for a top", () => {
+		expect(createColorAreaStore({ x: 0.25, y: 0.75 }).handleStyle).toBe("left: 25%; top: 25%");
+	});
+
+	test("a drag cannot push the handle off the square", () => {
+		const store = createColorAreaStore({});
+		store.setPosition(2, -1);
+		expect(store.x).toBe(1);
+		expect(store.y).toBe(0);
+	});
+
+	test("a colour from elsewhere brings its hue with it, in any CSS syntax", () => {
+		const store = createColorAreaStore({});
+		expect(store.setColor("#ff0000")).toBe(true);
+		expect(store.hue).toBeCloseTo(0, 5);
+		expect(store.x).toBeCloseTo(1, 5);
+		expect(store.setColor("oklch(70% 0.15 150)")).toBe(true);
+		expect(Math.round(store.hue)).toBe(137);
+		// a colour it cannot read changes nothing
+		const before = store.color;
+		expect(store.setColor("octarine")).toBe(false);
+		expect(store.color).toBe(before);
+	});
+
+	test("the axes are named for the space they are in", () => {
+		expect(createColorAreaStore({}).axisLabels).toEqual({ x: "Saturation", y: "Brightness" });
+		expect(createColorAreaStore({ colorSpace: "oklch" }).axisLabels).toEqual({ x: "Chroma", y: "Lightness" });
+	});
+
+	test("says the colour rather than its numbers", () => {
+		expect(createColorAreaStore({ hue: 240, x: 1, y: 0.6 }).accessibleValue).toBe("vivid blue");
+	});
+});
+
+describe("ColorSliderStore", () => {
+	test("every channel reads its own axis, and the hue counts in degrees", () => {
+		expect(createColorSliderStore({ channel: "hue", hue: 180 }).fraction).toBe(0.5);
+		expect(createColorSliderStore({ channel: "alpha", alpha: 0.5 }).fraction).toBe(0.5);
+		expect(createColorSliderStore({ channel: "x", x: 0.25 }).fraction).toBe(0.25);
+		expect(createColorSliderStore({ channel: "y", y: 0.25 }).fraction).toBe(0.25);
+	});
+
+	test("a fraction of the track becomes the channel's own units", () => {
+		const hue = createColorSliderStore({ channel: "hue" });
+		hue.setFraction(0.25);
+		expect(hue.hue).toBe(90);
+		const alpha = createColorSliderStore({ channel: "alpha" });
+		alpha.setFraction(0.25);
+		expect(alpha.alpha).toBe(0.25);
+		// past either end it stops rather than wrapping or going negative
+		alpha.setFraction(2);
+		expect(alpha.alpha).toBe(1);
+	});
+
+	test("the colour under the handle is the one the slider is picking", () => {
+		expect(createColorSliderStore({ channel: "hue", hue: 0 }).color).toBe("#ff0000");
+		expect(createColorSliderStore({ channel: "x", x: 0, hue: 0 }).color).toBe("#ffffff");
+		expect(createColorSliderStore({ channel: "y", y: 0, hue: 0 }).color).toBe("#000000");
+		expect(createColorSliderStore({ channel: "alpha", alpha: 0.5, hue: 0 }).color).toBe("#ff000080");
+	});
+
+	test("the track is a gradient of what it runs through, and turns with the slider", () => {
+		const across = createColorSliderStore({ channel: "hue" });
+		expect(across.gradientStyle).toContain("to right");
+		expect(createColorSliderStore({ channel: "hue", vertical: true }).gradientStyle).toContain("to top");
+		// the stops are worked out, not left as two ends for the browser to join up
+		expect(across.gradientStyle.split("#").length).toBeGreaterThan(5);
+	});
+
+	test("each slider is named for its channel, in the space it is in", () => {
+		expect(createColorSliderStore({ channel: "hue" }).accessibleLabel).toBe("Hue");
+		expect(createColorSliderStore({ channel: "alpha" }).accessibleLabel).toBe("Opacity");
+		expect(createColorSliderStore({ channel: "x" }).accessibleLabel).toBe("Saturation");
+		expect(createColorSliderStore({ channel: "x", colorSpace: "oklch" }).accessibleLabel).toBe("Chroma");
+		expect(createColorSliderStore({ channel: "y", colorSpace: "oklch" }).accessibleLabel).toBe("Lightness");
+	});
+
+	test("a hue is named as well as counted, because degrees picture nothing", () => {
+		expect(createColorSliderStore({ channel: "hue", hue: 240 }).accessibleValue).toBe("240 degrees, blue");
+		expect(createColorSliderStore({ channel: "alpha", alpha: 0.5 }).accessibleValue).toBe("50%");
+	});
+});
+
+describe("ColorWheelStore", () => {
+	test("the hue goes round rather than stopping at either end", () => {
+		const store = createColorWheelStore({ hue: 350 });
+		store.setHue(370);
+		expect(store.hue).toBe(10);
+		store.setHue(-10);
+		expect(store.hue).toBe(350);
+	});
+
+	test("the handle is placed on the ring by its angle, not by a rotation", () => {
+		// a rotation would swing the loupe hanging above the handle round the circle with it
+		const style = createColorWheelStore({ hue: 90 }).handleStyle;
+		expect(style).toContain("transform: none");
+		// 90 degrees is straight down from the centre: no sideways reach, full downward one
+		expect(style).toContain("left: calc(50% + 0.00000 *");
+		expect(style).toContain("top: calc(50% + 1.00000 *");
+		// the reach is half the wheel's own box less half the ring, so a wheel of any size
+		// lands its handle on its own ring
+		expect(style).toContain("calc(50% - var(--spectrum-colorwheel-track-width) / 2)");
+	});
+
+	test("a hue handle shows what its own track paints under it", () => {
+		// in OKLCH a lightness of 1 is white at every hue, so the shown colour is the one the
+		// track runs its hues at
+		expect(createColorSliderStore({ channel: "hue", colorSpace: "oklch", hue: 140 }).swatch).not.toBe("#ffffff");
+		expect(createColorSliderStore({ channel: "hue", hue: 0 }).swatch).toBe("#ff0000");
+		// every other channel shows the colour it is actually holding
+		expect(createColorSliderStore({ channel: "y", y: 0, hue: 0 }).swatch).toBe("#000000");
+	});
+
+	test("the two sizes reach the styles as the mod hooks Spectrum reads", () => {
+		const style = createColorWheelStore({ size: "220px", thickness: "32px" }).sizeStyle;
+		expect(style).toContain("--mod-colorwheel-width: 220px");
+		expect(style).toContain("--mod-colorwheel-track-width: 32px");
+	});
+
+	test("a disabled wheel drops its gradient, so the styles can grey it", () => {
+		expect(createColorWheelStore({}).wheelStyle).toContain("conic-gradient(from 90deg");
+		expect(createColorWheelStore({ disabled: true }).wheelStyle).toBe("");
+	});
+
+	test("an OKLCH ring holds one lightness, so no hue shouts over the others", () => {
+		expect(createColorWheelStore({ colorSpace: "oklch" }).wheelStyle).toContain("conic-gradient");
+		expect(createColorWheelStore({ colorSpace: "oklch", hue: 0 }).swatch).not.toBe("#ff0000");
+	});
+
+	test("a colour from elsewhere gives the wheel its hue and nothing else", () => {
+		const store = createColorWheelStore({});
+		expect(store.setColor("#00ff00")).toBe(true);
+		expect(store.hue).toBeCloseTo(120, 5);
+		expect(store.setColor("not a colour")).toBe(false);
+	});
+});
+
+describe("ColorHandleStore and ColorLoupeStore", () => {
+	test("both hand their colour to Spectrum's own variable, which is what paints them", () => {
+		expect(createColorHandleStore({ color: "#1473e6" }).pickedStyle).toBe("--spectrum-picked-color: #1473e6");
+		expect(createColorLoupeStore({ color: "#1473e6" }).pickedStyle).toBe("--spectrum-picked-color: #1473e6");
+	});
+});
+
+describe("ColorSliderStore with a range of its own", () => {
+	const RANGE = "#fee8d2, #cfa87a, #658bb2";
+
+	test("a list of colours replaces the channel, and the ends are the ends", () => {
+		const store = createColorSliderStore({ colors: RANGE });
+		expect(store.isRange).toBe(true);
+		expect(store.swatch).toBe("#fee8d2");
+		store.setFraction(1);
+		expect(store.swatch).toBe("#658bb2");
+		// and in between it is mixed, not snapped to the nearest stop
+		store.setFraction(0.25);
+		expect(store.swatch).not.toBe("#fee8d2");
+		expect(store.swatch).not.toBe("#cfa87a");
+	});
+
+	test("the track is drawn from those colours", () => {
+		const style = createColorSliderStore({ colors: RANGE }).gradientStyle;
+		expect(style).toContain("#fee8d2");
+		expect(style).toContain("#658bb2");
+	});
+
+	test("the colours can be written one per line as well as comma-separated, and junk is dropped", () => {
+		expect(createColorSliderStore({ colors: "#fee8d2\n#658bb2" }).rangeColors).toEqual(["#fee8d2", "#658bb2"]);
+		expect(createColorSliderStore({ colors: "#fee8d2, octarine, #658bb2" }).rangeColors).toEqual([
+			"#fee8d2",
+			"#658bb2",
+		]);
+	});
+
+	test("one colour, or none, leaves the slider on its channel", () => {
+		expect(createColorSliderStore({ colors: "#fee8d2", channel: "hue", hue: 0 }).isRange).toBe(false);
+		expect(createColorSliderStore({ colors: "#fee8d2", channel: "hue", hue: 0 }).swatch).toBe("#ff0000");
+		expect(createColorSliderStore({ colors: "   ", channel: "hue" }).isRange).toBe(false);
+	});
+
+	test("a range keeps its own position, since no channel holds it", () => {
+		const store = createColorSliderStore({ colors: RANGE, position: 0.5 });
+		expect(store.fraction).toBe(0.5);
+		store.setFraction(0.75);
+		expect(store.position).toBe(0.75);
+		// the hue is left alone: it is not what this slider is picking
+		expect(store.hue).toBe(210);
+	});
+
+	test("an OKLCH range mixes through the colours between, not through sRGB's grey", () => {
+		const srgb = createColorSliderStore({ colors: "#fee8d2, #2f4b6b", position: 0.5 }).swatch;
+		const oklch = createColorSliderStore({ colors: "#fee8d2, #2f4b6b", position: 0.5, colorSpace: "oklch" }).swatch;
+		expect(oklch).not.toBe(srgb);
+	});
+
+	test("what it hands over is the colour it landed on", () => {
+		const store = createColorSliderStore({ colors: RANGE, position: 1 });
+		const detail = store.detail as { hex: string; channel: string; value: number };
+		expect(detail.hex).toBe("#658bb2");
+		expect(detail.channel).toBe("range");
+		expect(detail.value).toBe(1);
+		// and it says so in words
+		expect(store.accessibleLabel).toBe("Colour");
+		expect(store.accessibleValue).toContain("100%");
 	});
 });

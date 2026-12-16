@@ -917,6 +917,7 @@ global css .spectrum
 	--spectrum-color-loupe-inner-border: rgba(var(--spectrum-color-loupe-inner-border-rgb), var(--spectrum-color-loupe-inner-border-opacity))
 	--spectrum-color-loupe-outer-border: var(--spectrum-white)
 	--spectrum-card-selection-background-color-opacity: 0.95
+	--spectrum-coach-mark-pagination-color: var(--spectrum-gray-600)
 	--spectrum-color-handle-inner-border-color: var(--spectrum-black)
 	--spectrum-color-handle-inner-border-opacity: 0.42
 	--spectrum-color-handle-outer-border-color: var(--spectrum-black)
@@ -1523,6 +1524,16 @@ global css .spectrum--large
 	--spectrum-color-wheel-minimum-width: 219px
 	--spectrum-color-slider-length: 240px
 	--spectrum-color-slider-minimum-length: 100px
+	--spectrum-coach-mark-width: 216px
+	--spectrum-coach-mark-minimum-width: 216px
+	--spectrum-coach-mark-maximum-width: 248px
+	--spectrum-coach-mark-edge-to-content: var(--spectrum-spacing-300)
+	--spectrum-coach-mark-pagination-text-to-bottom-edge: 22px
+	--spectrum-coach-mark-media-height: 162px
+	--spectrum-coach-mark-media-minimum-height: 121px
+	--spectrum-coach-mark-title-size: var(--spectrum-heading-size-xxs)
+	--spectrum-coach-mark-body-size: var(--spectrum-body-size-xs)
+	--spectrum-coach-mark-pagination-body-size: var(--spectrum-body-size-xs)
 	--spectrum-accordion-top-to-text-regular-small: 7px
 	--spectrum-accordion-small-top-to-text-spacious: 12px
 	--spectrum-accordion-top-to-text-regular-medium: 9px
@@ -1706,6 +1717,14 @@ global css .spectrum--large
 	--spectrum-coach-indicator-gap: 8px
 	--spectrum-coach-indicator-ring-diameter: 20px
 	--spectrum-coach-indicator-quiet-ring-diameter: 10px
+	--spectrum-coachmark-buttongroup-display: none
+	--spectrum-coachmark-buttongroup-mobile-display: flex
+	--spectrum-coachmark-menu-display: none
+	--spectrum-coachmark-menu-mobile-display: inline-flex
+	--spectrum-colorwheel-path: "M 119 119 m -119 0 a 119 119 0 1 0 238 0 a 119 119 0 1 0 -238 0.2 M 119 119 m -91 0 a 91 91 0 1 0 182 0 a 91 91 0 1 0 -182 0"
+	--spectrum-colorwheel-path-borders: "M 120 120 m -120 0 a 120 120 0 1 0 240 0 a 120 120 0 1 0 -240 0.2 M 120 120 m -90 0 a 90 90 0 1 0 180 0 a 90 90 0 1 0 -180 0"
+	--spectrum-colorwheel-colorarea-container-size: 182px
+	--spectrum-colorloupe-checkerboard-fill: url(#checkerboard-secondary)
 	--spectrum-menu-item-selectable-edge-to-text-not-selected-small: 34px
 	--spectrum-menu-item-selectable-edge-to-text-not-selected-medium: 42px
 	--spectrum-menu-item-selectable-edge-to-text-not-selected-large: 47px
@@ -2644,6 +2663,16 @@ global css .spectrum--medium
 	--spectrum-color-wheel-minimum-width: 175px
 	--spectrum-color-slider-length: 192px
 	--spectrum-color-slider-minimum-length: 80px
+	--spectrum-coach-mark-width: 296px
+	--spectrum-coach-mark-minimum-width: 296px
+	--spectrum-coach-mark-maximum-width: 380px
+	--spectrum-coach-mark-edge-to-content: var(--spectrum-spacing-400)
+	--spectrum-coach-mark-pagination-text-to-bottom-edge: 33px
+	--spectrum-coach-mark-media-height: 222px
+	--spectrum-coach-mark-media-minimum-height: 166px
+	--spectrum-coach-mark-title-size: var(--spectrum-heading-size-xs)
+	--spectrum-coach-mark-body-size: var(--spectrum-body-size-s)
+	--spectrum-coach-mark-pagination-body-size: var(--spectrum-body-size-s)
 	--spectrum-accordion-top-to-text-regular-small: 5px
 	--spectrum-accordion-small-top-to-text-spacious: 9px
 	--spectrum-accordion-top-to-text-regular-medium: 8px
@@ -2827,6 +2856,14 @@ global css .spectrum--medium
 	--spectrum-coach-indicator-gap: 6px
 	--spectrum-coach-indicator-ring-diameter: var(--spectrum-spacing-300)
 	--spectrum-coach-indicator-quiet-ring-diameter: var(--spectrum-spacing-100)
+	--spectrum-coachmark-buttongroup-display: flex
+	--spectrum-coachmark-buttongroup-mobile-display: none
+	--spectrum-coachmark-menu-display: inline-flex
+	--spectrum-coachmark-menu-mobile-display: none
+	--spectrum-colorloupe-checkerboard-fill: url(#checkerboard-primary)
+	--spectrum-colorwheel-colorarea-container-size: 144px
+	--spectrum-colorwheel-path: "M 95 95 m -95 0 a 95 95 0 1 0 190 0 a 95 95 0 1 0 -190 0.2 M 95 95 m -73 0 a 73 73 0 1 0 146 0 a 73 73 0 1 0 -146 0"
+	--spectrum-colorwheel-path-borders: "M 96 96 m -96 0 a 96 96 0 1 0 192 0 a 96 96 0 1 0 -192 0.2 M 96 96 m -72 0 a 72 72 0 1 0 144 0 a 72 72 0 1 0 -144 0"
 	--spectrum-menu-item-checkmark-height-small: 10px
 	--spectrum-menu-item-checkmark-height-medium: 10px
 	--spectrum-menu-item-checkmark-height-large: 12px

@@ -132,6 +132,20 @@ const es: Messages = {
 			progress: "Progreso",
 		},
 		values: {
+			square: "El cuadrado de siempre",
+			"hue-lightness": "Arcoíris: tono y claridad",
+			"hue-saturation": "Arcoíris: tono e intensidad",
+			hsv: "HSV",
+			oklch: "OKLCH",
+			hex: "Hex",
+			rgb: "rgb()",
+			hsl: "hsl()",
+			x: "Cuánto color",
+			y: "Qué tan claro",
+			hue: "Tono",
+			saturation: "Cuánto color",
+			value: "Qué tan claro",
+			alpha: "Qué tan opaco",
 			center: "Centro",
 			"space-between": "Repartidos",
 			vertical: "De pie",
@@ -215,6 +229,169 @@ const es: Messages = {
 		},
 	},
 	components: {
+		"color-wheel": {
+			name: "Rueda de color",
+			description:
+				"El anillo que elige un tono, con sitio en el centro para un área de color que elija el resto. Juntos son un selector de color completo.",
+			props: {
+				hue: { description: "Dónde está el tirador en el anillo, de 0 a 360." },
+				size: { description: "Qué tan ancha se dibuja la rueda entera, como lo escribe CSS." },
+				thickness: { description: "Qué tan grueso es el anillo. Lo que queda en el centro es para un área de color." },
+				disabled: { description: "El anillo no se puede arrastrar y el teclado lo salta." },
+				withArea: {
+					description:
+						"Pone un área de color en el hueco del centro. Un control de esta demo, no una propiedad de la rueda: una app la anida ella misma.",
+				},
+				colorSpace: { description: "En qué espacio se dibuja el anillo. Un anillo OKLCH mantiene una misma claridad." },
+				format: { description: "Cómo se escribe el color al salir: hex, rgb(), hsl() u oklch()." },
+			},
+			presets: {
+				default: "Predeterminado",
+				withArea: "Con área de color",
+				oklch: "OKLCH",
+				thick: "Anillo más grueso",
+				disabled: "Desactivado",
+			},
+			slots: { default: "Lo que va en el hueco del centro, normalmente un área de color." },
+		},
+		"color-slider": {
+			name: "Deslizante de color",
+			description:
+				"Una parte de un color a lo largo de una pista: el tono con el que se dibuja un área de color, o cuánto color, qué tan claro o qué tan opaco es.",
+			props: {
+				channel: { description: "Qué parte del color recorre la pista." },
+				hue: { description: "El tono en el que se mantienen los demás canales. La pista de tono no lo usa." },
+				vertical: { description: "Una columna en vez de una fila, como va un deslizante junto a un área de color." },
+				length: { description: "Qué tan larga se dibuja la pista, como lo escribe CSS." },
+				disabled: { description: "La pista no se puede arrastrar y el teclado la salta." },
+				x: { description: "El primer eje en el que se mantiene el color: saturación en HSV, croma en OKLCH." },
+				y: { description: "El segundo eje: valor en HSV, luminosidad en OKLCH." },
+				alpha: { description: "Qué tan opaco es el color. La pista alfa lleva este eje de transparente a sólido." },
+				colorSpace: { description: "En qué espacio trabaja la pista. OKLCH mantiene una fila en una misma claridad." },
+				format: { description: "Cómo se escribe el color al salir: hex, rgb(), hsl() u oklch()." },
+				colors: {
+					placeholder: "#fee8d2, #cfa87a, #658bb2",
+					description:
+						"Una pista con los colores de la propia página en vez de un eje del color: colores CSS separados por comas, recorridos en orden.",
+				},
+				position: {
+					description:
+						"Dónde está el tirador en una pista propia, de 0 a 1. Los canales guardan su posición en el color mismo.",
+				},
+			},
+			presets: {
+				default: "Tono",
+				saturation: "Cuánto color",
+				alpha: "Qué tan opaco",
+				oklch: "Luminosidad OKLCH",
+				vertical: "Vertical",
+				disabled: "Desactivado",
+				range: "Una pista propia",
+				rangeOklch: "Una pista, mezclada en OKLCH",
+			},
+		},
+		"color-area": {
+			name: "Área de color",
+			description:
+				"El cuadrado que elige cuánto color hay y qué tan claro es; el tono viene de un control deslizante o de una rueda al lado.",
+			props: {
+				hue: {
+					description: "El tono con el que se dibuja el cuadrado, de 0 a 360. Lo fija un deslizante o una rueda.",
+				},
+				size: { description: "Qué tan ancho y alto se dibuja el cuadrado, como lo escribe CSS." },
+				disabled: { description: "El cuadrado no se puede arrastrar y el teclado lo salta." },
+				x: { description: "A lo ancho del cuadrado: cuánto color. Saturación en HSV, croma en OKLCH." },
+				y: { description: "Hacia arriba: qué tan claro. Valor en HSV, luminosidad en OKLCH." },
+				alpha: { description: "Qué tan opaco es el color elegido. Se ve sobre el damero del tirador." },
+				colorSpace: {
+					description: "En qué espacio trabaja el cuadrado. OKLCH mantiene una fila en una misma claridad.",
+				},
+				format: { description: "Cómo se escribe el color al salir: hex, rgb(), hsl() u oklch()." },
+				mode: {
+					description:
+						"Qué dos cosas elige el cuadrado. Los modos arcoíris recorren todos los tonos a lo ancho, así que elige el tono sin una rueda al lado.",
+				},
+			},
+			presets: {
+				default: "Predeterminado",
+				oklch: "OKLCH",
+				muted: "Un color apagado",
+				disabled: "Desactivado",
+				rainbow: "Arcoíris",
+				rainbowSaturation: "Arcoíris por intensidad",
+				rainbowOklch: "Arcoíris en OKLCH",
+			},
+		},
+		"color-loupe": {
+			name: "Lupa de color",
+			description:
+				"La burbuja que sube por encima de un tirador arrastrado para mostrar el color bajo el dedo, que si no taparía justo lo que se está eligiendo.",
+			props: {
+				color: { description: "El color con el que se rellena la burbuja." },
+				open: { description: "La burbuja está arriba. Los componentes de color la suben mientras se arrastra." },
+				disabled: { description: "El control al que pertenece no se puede usar." },
+				flipped: {
+					description:
+						"Dada la vuelta, colgando bajo el tirador. Cerca del borde superior de la ventana, si no, se dibujaría fuera.",
+				},
+			},
+			presets: { default: "Arriba", closed: "Abajo", flipped: "Dada la vuelta" },
+		},
+		"color-handle": {
+			name: "Tirador de color",
+			description:
+				"El anillo que marca el color elegido en un área, un deslizante o una rueda. Los componentes de color ponen el suyo, así que rara vez hace falta escribirlo.",
+			props: {
+				color: { description: "El color dentro del anillo: aquello sobre lo que está el tirador." },
+				focused: { description: "El control al que pertenece tiene la atención del teclado." },
+				disabled: { description: "El control al que pertenece no se puede usar." },
+			},
+			presets: {
+				default: "Predeterminado",
+				focused: "Enfocado",
+				translucent: "Semitransparente",
+				disabled: "Desactivado",
+			},
+		},
+		"coach-mark": {
+			name: "Marca de guía",
+			description:
+				"La tarjeta en la que se detiene un recorrido guiado: un título, una imagen, unas palabras sobre una cosa de la página y los botones que siguen adelante.",
+			props: {
+				title: { description: "El título: la única cosa de la que trata esta parada." },
+				step: { description: "Qué parada es esta. Solo se muestra junto al total." },
+				steps: { description: "Cuántas paradas tiene el recorrido. Solo se muestra junto a la actual." },
+				image: { description: "Una imagen o un vídeo corto sobre las palabras, como URL." },
+				imageAlt: { description: "Qué muestra la imagen, para quien no pueda verla." },
+				mobile: {
+					description:
+						"Disposición estrecha: los botones se estiran y el menú se mueve, como Spectrum lo dibuja en el móvil.",
+				},
+				open: {
+					description:
+						"Si la tarjeta está visible. Una parada del recorrido aparece cuando el recorrido llega y luego se va.",
+				},
+			},
+			presets: {
+				default: "Predeterminado",
+				withImage: "Con imagen",
+				alone: "Por sí sola",
+				mobile: "Estrecha",
+				shut: "Cerrada",
+			},
+			slots: {
+				menu: "Un menú junto al título, para salir del recorrido o saltárselo.",
+				footer: "Los botones que hacen avanzar el recorrido.",
+				default: "Lo que dice esta parada del recorrido.",
+			},
+			demo: {
+				body: "Reduce una lista larga a lo que estabas buscando.",
+				previous: "Anterior",
+				next: "Siguiente",
+				show: "Mostrar el aviso",
+				hide: "Ocultar el aviso",
+			},
+		},
 		clickout: {
 			name: "Clic fuera",
 			description:
@@ -1233,6 +1410,14 @@ const es: Messages = {
 		copied: "var() copiado",
 		more: "Mostrar más (%{count} restantes)",
 		none: "Ninguna variable coincide con estos filtros.",
+	},
+	colorReadout: {
+		hue: "tono",
+		saturation: "saturación",
+		value: "valor",
+		chroma: "croma",
+		lightness: "luminosidad",
+		alpha: "alfa",
 	},
 	colorStudio: {
 		description:
