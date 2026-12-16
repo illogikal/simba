@@ -1,0 +1,38 @@
+import { ColorWheel, ColorWheelStore } from 'simba/color-wheel'
+import { ColorArea, createColorAreaStore } from 'simba/color-area'
+import { changedValues } from '../../docs/preview-values'
+import { ColorReadout } from '../../docs/color-readout'
+
+# Renders a ColorWheel for the docs from the playground's values (see color-wheel.docs.ts),
+# carried into the tag by one ColorWheelStore, with the colour it is picking shown underneath.
+#
+# With `withArea` on, a ColorArea sits in the hole in the middle — the pair an app actually
+# ships — and the wheel's hue is pushed into it on every move, which is what the two components
+# do for each other: the ring picks the hue, the square picks the rest of the colour in it. The
+# colour shown is then the square's, since that is the one being picked.
+export tag ColorWheelPreview
+	prop values = {}
+	prop styleText = ''
+
+	store = ColorWheelStore.create!
+	area = createColorAreaStore({ size: '100%' })
+
+	#applied = {}
+
+	get nested
+		!!values.withArea
+
+	def render
+		# `withArea` is a control for the demo, not a field of the wheel's store
+		const { withArea, ...rest } = values
+		const changed = changedValues(#applied, rest)
+		if changed
+			#applied = { ...rest }
+			store.update(changed)
+		# the wheel hands its hue to whatever is nested in it, so only the rest is set here
+		area.update({ colorSpace: store.colorSpace, format: store.format, disabled: store.disabled })
+		<self.isn-ColorPreview>
+			<ColorWheel store=store style=styleText @input=imba.commit! @change=imba.commit!>
+				if nested
+					<ColorArea store=area @input=imba.commit! @change=imba.commit!>
+			<ColorReadout detail=(nested ? area.detail : store.detail)>

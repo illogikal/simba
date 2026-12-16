@@ -177,6 +177,42 @@ export const SOURCES: StyleSource[] = [
 		package: "@spectrum-css/coachindicator",
 		files: ["dist/index.css"],
 	},
+	{
+		out: "src/components/coach-mark/coach-mark.styles.imba",
+		title: "Spectrum coach mark",
+		package: "@spectrum-css/coachmark",
+		files: ["dist/index.css"],
+	},
+	{
+		out: "src/components/color-handle/color-handle.styles.imba",
+		title: "Spectrum color handle",
+		package: "@spectrum-css/colorhandle",
+		files: ["dist/index.css"],
+	},
+	{
+		out: "src/components/color-loupe/color-loupe.styles.imba",
+		title: "Spectrum color loupe",
+		package: "@spectrum-css/colorloupe",
+		files: ["dist/index.css"],
+	},
+	{
+		out: "src/components/color-area/color-area.styles.imba",
+		title: "Spectrum color area",
+		package: "@spectrum-css/colorarea",
+		files: ["dist/index.css"],
+	},
+	{
+		out: "src/components/color-slider/color-slider.styles.imba",
+		title: "Spectrum color slider",
+		package: "@spectrum-css/colorslider",
+		files: ["dist/index.css"],
+	},
+	{
+		out: "src/components/color-wheel/color-wheel.styles.imba",
+		title: "Spectrum color wheel",
+		package: "@spectrum-css/colorwheel",
+		files: ["dist/index.css", "dist/themes/express.css"],
+	},
 ];
 
 // ---------------------------------------------------------------- CSS parsing

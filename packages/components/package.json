@@ -30,6 +30,7 @@
 		"@spectrum-css/fieldlabel": "^10.2.0",
 		"@spectrum-css/menu": "^9.3.0",
 		"@spectrum-css/popover": "^8.3.0",
+		"culori": "^4.0.2",
 		"imba": "catalog:",
 		"mobx": "catalog:",
 		"mobx-state-tree": "catalog:"
@@ -44,6 +45,12 @@
 		"@spectrum-css/checkbox": "catalog:",
 		"@spectrum-css/clearbutton": "catalog:",
 		"@spectrum-css/coachindicator": "catalog:",
+		"@spectrum-css/coachmark": "catalog:",
+		"@spectrum-css/colorarea": "catalog:",
+		"@spectrum-css/colorhandle": "catalog:",
+		"@spectrum-css/colorloupe": "catalog:",
+		"@spectrum-css/colorslider": "catalog:",
+		"@spectrum-css/colorwheel": "catalog:",
 		"@spectrum-css/icon": "catalog:",
 		"@spectrum-css/progresscircle": "catalog:",
 		"@spectrum-css/tokens": "catalog:"

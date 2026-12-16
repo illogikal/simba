@@ -42,6 +42,9 @@ tag PropControl
 						type=(p.type == 'number' ? 'number' : 'text')
 						value=value
 						placeholder=(p.placeholder or '')
+						min=(p.min ?? null)
+						max=(p.max ?? null)
+						step=(p.step ?? null)
 						@input=playground.set(key, e.target.value)
 					>
 

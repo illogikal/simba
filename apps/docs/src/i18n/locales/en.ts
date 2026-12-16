@@ -130,6 +130,20 @@ export default {
 			progress: "Progress",
 		},
 		values: {
+			square: "The usual square",
+			"hue-lightness": "Rainbow: hue and lightness",
+			"hue-saturation": "Rainbow: hue and strength",
+			hsv: "HSV",
+			oklch: "OKLCH",
+			hex: "Hex",
+			rgb: "rgb()",
+			hsl: "hsl()",
+			x: "How much colour",
+			y: "How light",
+			hue: "Hue",
+			saturation: "How much colour",
+			value: "How light",
+			alpha: "How opaque",
 			center: "Centre",
 			"space-between": "Spread out",
 			vertical: "Upright",
@@ -213,6 +227,152 @@ export default {
 		},
 	},
 	components: {
+		"color-wheel": {
+			name: "Color wheel",
+			description:
+				"The ring that picks a hue, with room in the middle for a colour area to pick the rest. The two together are a whole colour picker.",
+			props: {
+				hue: { description: "Where the handle sits on the ring, 0 to 360." },
+				size: { description: "How wide the whole wheel is drawn, as CSS writes it." },
+				thickness: { description: "How thick the ring is. What is left in the middle is for a colour area." },
+				disabled: { description: "The ring cannot be dragged and is skipped by the keyboard." },
+				withArea: {
+					description:
+						"Puts a colour area in the hole in the middle. A control for this demo, not a prop of the wheel: an app nests one itself.",
+				},
+				colorSpace: { description: "Which space the ring is drawn in. An OKLCH ring holds its hues at one lightness." },
+				format: { description: "How the picked colour is written when it leaves: hex, rgb(), hsl() or oklch()." },
+			},
+			presets: {
+				default: "Default",
+				withArea: "With a colour area",
+				oklch: "OKLCH",
+				thick: "A thicker ring",
+				disabled: "Disabled",
+			},
+			slots: { default: "What sits in the hole in the middle, usually a colour area." },
+		},
+		"color-slider": {
+			name: "Color slider",
+			description:
+				"One part of a colour along a track: the hue a colour area is drawn in, or how much colour, how light, or how opaque it is.",
+			props: {
+				channel: { description: "Which part of the colour the track runs through." },
+				hue: { description: "The hue the other channels are held at while this one runs. The hue track ignores it." },
+				vertical: { description: "A column rather than a row, as a slider sits beside a colour area." },
+				length: { description: "How long the track is drawn, as CSS writes it." },
+				disabled: { description: "The track cannot be dragged and is skipped by the keyboard." },
+				x: { description: "The first axis the colour is held at: saturation in HSV, chroma in OKLCH." },
+				y: { description: "The second axis: brightness in HSV, lightness in OKLCH." },
+				alpha: { description: "How opaque the colour is. The alpha track runs this one from clear to solid." },
+				colorSpace: { description: "Which space the track works in. OKLCH keeps one row at one perceived lightness." },
+				format: { description: "How the picked colour is written when it leaves: hex, rgb(), hsl() or oklch()." },
+				colors: {
+					placeholder: "#fee8d2, #cfa87a, #658bb2",
+					description:
+						"A track of the page's own colours instead of one of a colour's own axes: CSS colours separated by commas, run through in order.",
+				},
+				position: {
+					description:
+						"Where the handle sits along a custom range, 0 to 1. The channels keep their own position in the colour itself.",
+				},
+			},
+			presets: {
+				default: "Hue",
+				saturation: "How much colour",
+				alpha: "How opaque",
+				oklch: "OKLCH lightness",
+				vertical: "Upright",
+				disabled: "Disabled",
+				range: "A range of its own",
+				rangeOklch: "A range, mixed in OKLCH",
+			},
+		},
+		"color-area": {
+			name: "Color area",
+			description:
+				"The square that picks how much colour there is and how light it is, with the hue coming from a slider or a wheel beside it.",
+			props: {
+				hue: { description: "The hue the square is drawn in, 0 to 360. A slider or a wheel sets it." },
+				size: { description: "How wide and tall the square is drawn, as CSS writes it." },
+				disabled: { description: "The square cannot be dragged and is skipped by the keyboard." },
+				x: { description: "Across the square: how much colour. Saturation in HSV, chroma in OKLCH." },
+				y: { description: "Up the square: how light. Value in HSV, lightness in OKLCH." },
+				alpha: { description: "How opaque the picked colour is. It shows through the handle's chequerboard." },
+				colorSpace: { description: "Which space the square works in. OKLCH keeps one row at one perceived lightness." },
+				format: { description: "How the picked colour is written when it leaves: hex, rgb(), hsl() or oklch()." },
+				mode: {
+					description:
+						"Which two things the square picks. The rainbow modes run every hue across it, so it picks a hue without a wheel beside it.",
+				},
+			},
+			presets: {
+				default: "Default",
+				oklch: "OKLCH",
+				muted: "A muted colour",
+				disabled: "Disabled",
+				rainbow: "Rainbow",
+				rainbowSaturation: "Rainbow by strength",
+				rainbowOklch: "Rainbow in OKLCH",
+			},
+		},
+		"color-loupe": {
+			name: "Color loupe",
+			description:
+				"The bubble that rises above a dragged handle to show the colour under a finger, which would otherwise be covering the very thing being picked.",
+			props: {
+				color: { description: "The colour the bubble is filled with." },
+				open: { description: "The bubble is up. The colour components raise it while a drag is in progress." },
+				disabled: { description: "The control it belongs to cannot be used." },
+				flipped: {
+					description:
+						"Turned over, hanging below the handle. A loupe near the top of the window would be drawn off the edge otherwise.",
+				},
+			},
+			presets: { default: "Up", closed: "Down", flipped: "Turned over" },
+		},
+		"color-handle": {
+			name: "Color handle",
+			description:
+				"The ring that marks the picked colour on an area, a slider or a wheel. The colour components place their own, so there is rarely a reason to write one.",
+			props: {
+				color: { description: "The colour inside the ring: whatever the handle is sitting on." },
+				focused: { description: "The control it belongs to has the keyboard's attention." },
+				disabled: { description: "The control it belongs to cannot be used." },
+			},
+			presets: { default: "Default", focused: "Focused", translucent: "Part transparent", disabled: "Disabled" },
+		},
+		"coach-mark": {
+			name: "Coach mark",
+			description:
+				"The card a product tour stops at: a heading, a picture, a few words about one thing on the page, and the buttons that move the tour along.",
+			props: {
+				title: { description: "The heading: the one thing this stop of the tour is about." },
+				step: { description: "Which stop this is. Shown only alongside the total." },
+				steps: { description: "How many stops the tour has. Shown only alongside the current one." },
+				image: { description: "A picture or short video above the words, as a URL." },
+				imageAlt: { description: "What the picture shows, for anyone who cannot see it." },
+				mobile: {
+					description: "Narrow layout: the buttons stretch and the menu moves, as Spectrum draws it on a phone.",
+				},
+				open: {
+					description: "Whether the card is up. A tour stop appears when the tour reaches it and goes away again.",
+				},
+			},
+			presets: { default: "Default", withImage: "With a picture", alone: "On its own", mobile: "Narrow", shut: "Shut" },
+			slots: {
+				menu: "A menu beside the heading, to leave or skip the tour.",
+				footer: "The buttons that move the tour along.",
+				default: "What this stop of the tour says.",
+			},
+			demo: {
+				body: "Narrow a long list down to what you were looking for.",
+				previous: "Previous",
+				next: "Next",
+				show: "Show the tip",
+				hide: "Hide the tip",
+			},
+		},
 		clickout: {
 			name: "Clickout",
 			description: "Tells a page when a press landed outside what it wraps — the piece every dismissable thing needs.",
@@ -1202,6 +1362,14 @@ export default {
 		copied: "Copied var()",
 		more: "Show more (%{count} left)",
 		none: "No variable matches these filters.",
+	},
+	colorReadout: {
+		hue: "hue",
+		saturation: "saturation",
+		value: "value",
+		chroma: "chroma",
+		lightness: "lightness",
+		alpha: "alpha",
 	},
 	colorStudio: {
 		description:

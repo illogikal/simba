@@ -7,6 +7,7 @@
       "devDependencies": {
         "@biomejs/biome": "^2.3.0",
         "@types/bun": "1.4.5",
+        "@types/culori": "^4.0.1",
         "axe-core": "4.14.1",
         "imba": "catalog:",
         "mobx-state-tree": "catalog:",
@@ -37,6 +38,12 @@
         "@spectrum-css/checkbox": "catalog:",
         "@spectrum-css/clearbutton": "catalog:",
         "@spectrum-css/coachindicator": "catalog:",
+        "@spectrum-css/coachmark": "catalog:",
+        "@spectrum-css/colorarea": "catalog:",
+        "@spectrum-css/colorhandle": "catalog:",
+        "@spectrum-css/colorloupe": "catalog:",
+        "@spectrum-css/colorslider": "catalog:",
+        "@spectrum-css/colorwheel": "catalog:",
         "@spectrum-css/icon": "catalog:",
         "@spectrum-css/progresscircle": "catalog:",
         "@types/tinycolor2": "^1.4.6",
@@ -58,6 +65,7 @@
         "@spectrum-css/fieldlabel": "^10.2.0",
         "@spectrum-css/menu": "^9.3.0",
         "@spectrum-css/popover": "^8.3.0",
+        "culori": "^4.0.2",
         "imba": "catalog:",
         "mobx": "catalog:",
         "mobx-state-tree": "catalog:",
@@ -72,6 +80,12 @@
         "@spectrum-css/checkbox": "catalog:",
         "@spectrum-css/clearbutton": "catalog:",
         "@spectrum-css/coachindicator": "catalog:",
+        "@spectrum-css/coachmark": "catalog:",
+        "@spectrum-css/colorarea": "catalog:",
+        "@spectrum-css/colorhandle": "catalog:",
+        "@spectrum-css/colorloupe": "catalog:",
+        "@spectrum-css/colorslider": "catalog:",
+        "@spectrum-css/colorwheel": "catalog:",
         "@spectrum-css/icon": "catalog:",
         "@spectrum-css/progresscircle": "catalog:",
         "@spectrum-css/tokens": "catalog:",
@@ -89,6 +103,12 @@
     "@spectrum-css/checkbox": "^10.2.0",
     "@spectrum-css/clearbutton": "^7.3.0",
     "@spectrum-css/coachindicator": "^4.2.0",
+    "@spectrum-css/coachmark": "^9.2.0",
+    "@spectrum-css/colorarea": "^7.2.0",
+    "@spectrum-css/colorhandle": "^10.2.0",
+    "@spectrum-css/colorloupe": "^7.2.0",
+    "@spectrum-css/colorslider": "^8.2.0",
+    "@spectrum-css/colorwheel": "^6.2.0",
     "@spectrum-css/icon": "^9.2.0",
     "@spectrum-css/progresscircle": "^5.2.0",
     "@spectrum-css/tokens": "^16.0.2",
@@ -225,6 +245,18 @@
 
     "@spectrum-css/coachindicator": ["@spectrum-css/coachindicator@4.2.0", "", { "peerDependencies": { "@spectrum-css/tokens": ">=16.0.1" }, "optionalPeers": ["@spectrum-css/tokens"] }, "sha512-1ACzJF+gryLzqRCMyoF3efGSeZa/Fvd5ax8wzz+YtSHPuk1gBegIWnpwYc1W/v7MnlFHEGKFdYZ/JgM8iyrWyA=="],
 
+    "@spectrum-css/coachmark": ["@spectrum-css/coachmark@9.2.0", "", { "peerDependencies": { "@spectrum-css/actionbutton": ">=7.0.0 <8.0.0", "@spectrum-css/actionmenu": ">=7.0.0 <8.0.0", "@spectrum-css/button": ">=14.0.0 <15.0.0", "@spectrum-css/buttongroup": ">=9.0.0 <10.0.0", "@spectrum-css/menu": ">=9.0.0 <10.0.0", "@spectrum-css/popover": ">=8.0.0 <9.0.0", "@spectrum-css/tokens": ">=16.0.0 <17.0.0" }, "optionalPeers": ["@spectrum-css/actionbutton", "@spectrum-css/actionmenu", "@spectrum-css/button", "@spectrum-css/buttongroup", "@spectrum-css/menu", "@spectrum-css/popover", "@spectrum-css/tokens"] }, "sha512-1PEeEpw5AEV3nZzEmMjwm4/HBzuRv1CtUOVwOrZUYIqvogZe00Xgyz4WlrXnZeSyXuv6WEHcgJtWfeMOrfLXxQ=="],
+
+    "@spectrum-css/colorarea": ["@spectrum-css/colorarea@7.2.0", "", { "peerDependencies": { "@spectrum-css/colorhandle": ">=10.0.0 <11.0.0", "@spectrum-css/tokens": ">=16.0.0 <17.0.0" }, "optionalPeers": ["@spectrum-css/colorhandle", "@spectrum-css/tokens"] }, "sha512-q6kTvkl42R7c7hTG+2faJGYRdy8l1efMLbYCr9/OyrRtM3R3Ty2jKWYrnKaAKyn+RW5EjVvjYe016L2ZjPn02g=="],
+
+    "@spectrum-css/colorhandle": ["@spectrum-css/colorhandle@10.2.0", "", { "peerDependencies": { "@spectrum-css/colorloupe": ">=7.0.0 <8.0.0", "@spectrum-css/opacitycheckerboard": ">=4.0.0 <5.0.0", "@spectrum-css/tokens": ">=16.0.0 <17.0.0" }, "optionalPeers": ["@spectrum-css/colorloupe", "@spectrum-css/opacitycheckerboard", "@spectrum-css/tokens"] }, "sha512-IRGxklSlqk+j0r1lvNzrSYK+SV+6vYaw3nfiKoOQcumqVcKHONy4eO3H0nAI6/w3EHUexdhzlECQDZdiudeMSw=="],
+
+    "@spectrum-css/colorloupe": ["@spectrum-css/colorloupe@7.2.0", "", { "peerDependencies": { "@spectrum-css/tokens": ">=16.0.1" }, "optionalPeers": ["@spectrum-css/tokens"] }, "sha512-zYfZV4ol+Vzb8muH45JoPO/Pg7JfaNyH7DSV+Z+G4CPahW6GMO2mRQ2vMdjbzek+CTGX2sqGBDCr4iyyBw3TKQ=="],
+
+    "@spectrum-css/colorslider": ["@spectrum-css/colorslider@8.2.0", "", { "peerDependencies": { "@spectrum-css/colorhandle": ">=10.0.0 <11.0.0", "@spectrum-css/opacitycheckerboard": ">=4.0.0 <5.0.0", "@spectrum-css/tokens": ">=16.0.0 <17.0.0" }, "optionalPeers": ["@spectrum-css/colorhandle", "@spectrum-css/opacitycheckerboard", "@spectrum-css/tokens"] }, "sha512-4P752yMuDxKTbOZBbjF6NhkyDruNWtwf2wYIH1bYGQPHEhHtCCskac2sEN70S9KdNOVjpuTlhrhyUCq4T/XP/Q=="],
+
+    "@spectrum-css/colorwheel": ["@spectrum-css/colorwheel@6.2.0", "", { "peerDependencies": { "@spectrum-css/colorarea": ">=7.0.0 <8.0.0", "@spectrum-css/colorhandle": ">=10.0.0 <11.0.0", "@spectrum-css/colorloupe": ">=7.0.0 <8.0.0", "@spectrum-css/tokens": ">=16.0.0 <17.0.0" }, "optionalPeers": ["@spectrum-css/colorarea", "@spectrum-css/colorhandle", "@spectrum-css/colorloupe", "@spectrum-css/tokens"] }, "sha512-4NNKOvaHkKHk3R8Vn+tqXDm1392HbCuk4JUf84QPBzltLZOZTDs80snZuRhrYXrd8a2GfeLMKL7NBxLa8CvB+Q=="],
+
     "@spectrum-css/fieldlabel": ["@spectrum-css/fieldlabel@10.2.0", "", { "peerDependencies": { "@spectrum-css/icon": ">=9.0.0 <10.0.0", "@spectrum-css/tokens": ">=16.0.0 <17.0.0" }, "optionalPeers": ["@spectrum-css/icon", "@spectrum-css/tokens"] }, "sha512-llQOacSfGMAja4W7wBX5JLtL0A+/VuIRFnHAWJToXjSntkDMJYfrurnBRtFRC/ZRMQjw2jsV6dkXBtSTpMgNhA=="],
 
     "@spectrum-css/icon": ["@spectrum-css/icon@9.2.0", "", { "peerDependencies": { "@spectrum-css/tokens": ">=16.0.0 <17.0.0" }, "optionalPeers": ["@spectrum-css/tokens"] }, "sha512-47Pvi8B8wg5zLB7a9A407SAfG6yHh3umMNx8itREC2okns1G7udwCXrQv6e0Cqn3lroBnzALeJLtc3kQ3zzc/Q=="],
@@ -240,6 +272,8 @@
     "@tokenizer/token": ["@tokenizer/token@0.3.0", "", {}, "sha512-OvjF+z51L3ov0OyAU0duzsYuvO01PH7x4t6DJx+guahgTnBHkhJdG7soQeTSFLWN3efnHyibZ4Z8l2EuWwJN3A=="],
 
     "@types/bun": ["@types/bun@1.4.5", "", { "dependencies": { "bun-types": "1.4.5" } }, "sha512-DpgwNI9z0L1S0gtb45QLCWgwCUcMLnsHYMJHQvpNj7erGiCGBvpggltAIeARrtobNMKMuy0UP7i56tKKgwFs/Q=="],
+
+    "@types/culori": ["@types/culori@4.0.1", "", {}, "sha512-43M51r/22CjhbOXyGT361GZ9vncSVQ39u62x5eJdBQFviI8zWp2X5jzqg7k4M6PVgDQAClpy2bUe2dtwEgEDVQ=="],
 
     "@types/node": ["@types/node@18.19.130", "", { "dependencies": { "undici-types": "~5.26.4" } }, "sha512-GRaXQx6jGfL8sKfaIDD6OupbIHBr9jv7Jnaml9tB7l4v068PAOXqfcujMMo5PhbIs6ggR1XODELqahT2R8v0fg=="],
 
@@ -330,6 +364,8 @@
     "chokidar": ["chokidar@5.0.0", "", { "dependencies": { "readdirp": "^5.0.0" } }, "sha512-TQMmc3w+5AxjpL8iIiwebF73dRDF4fBIieAqGn9RGCWaEVwQ6Fb2cGe31Yns0RRIzii5goJ1Y7xbMwo1TxMplw=="],
 
     "colord": ["colord@2.14.1", "", {}, "sha512-oAnRdUZtIoONz9y5JZEM/Ogg4m/eYIvpCvzFZIFOPfraLqVYTmevf61yeIhcLq/9EXztGOwF4O36pCu143BqGw=="],
+
+    "culori": ["culori@4.0.2", "", {}, "sha512-1+BhOB8ahCn4O0cep0Sh2l9KCOfOdY+BXJnKMHFFzDEouSr/el18QwXEMRlOj9UY5nCeA8UN3a/82rUWRBeyBw=="],
 
     "dompurify": ["dompurify@3.4.17", "", { "optionalDependencies": { "@types/trusted-types": "^2.0.7" } }, "sha512-B/pSlYVHQ58kqISD/yDjuJ1yfzI34m1gF4lAod2bwSRhiN4K5Cl3H8Af7hqB2PmTL911tdEudnnXn5FnhRoz0w=="],
 

@@ -9,6 +9,8 @@ import { UsedBy } from '../used-by'
 import { theme } from 'simba/theme'
 import { Button } from 'simba/button'
 import { Icon } from 'simba/icon'
+import { ColorArea, createColorAreaStore } from 'simba/color-area'
+import { ColorSlider, createColorSliderStore } from 'simba/color-slider'
 import { t } from '../../i18n/index'
 
 # labels: t("colorStudio.harmonies.<key>"), t("colorStudio.counts.<count key>")
@@ -35,60 +37,15 @@ tag SwatchRow
 				@click=studio.add(color)
 			> <span style="background: {color}">
 
-# The saturation/brightness square: drag, click or use the arrow keys.
-tag StudioColorArea
-	prop studio
-	#dragging = no
-
-	def pick e
-		const box = self.getBoundingClientRect!
-		const s = Math.min(1, Math.max(0, (e.clientX - box.left) / box.width))
-		const v = Math.min(1, Math.max(0, 1 - (e.clientY - box.top) / box.height))
-		studio.setHsv(studio.hsv.h, s, v)
-
-	def down e
-		#dragging = yes
-		self.setPointerCapture(e.pointerId)
-		pick(e)
-
-	def move e
-		pick(e) if #dragging
-
-	def up e
-		#dragging = no
-
-	def key e
-		const step = e.shiftKey ? 0.1 : 0.01
-		const { h, s, v } = studio.hsv
-		const moves = {
-			ArrowLeft: [s - step, v]
-			ArrowRight: [s + step, v]
-			ArrowUp: [s, v + step]
-			ArrowDown: [s, v - step]
-		}
-		const next = moves[e.key]
-		return unless next
-		e.preventDefault!
-		studio.setHsv(h, next[0], next[1])
-
-	<self.isn-ColorArea
-		style="background-color: {studio.hueColor}"
-		tabIndex=0
-		role='slider'
-		aria-label=t('colorStudio.area')
-		aria-valuetext=t("colorStudio.areaValue", saturation: Math.round(studio.hsv.s * 100), brightness: Math.round(studio.hsv.v * 100))
-		@pointerdown=down
-		@pointermove=move
-		@pointerup=up
-		@keydown=key
-	>
-		<span.isn-ColorArea-handle
-			style="left: {studio.hsv.s * 100}%; top: {(1 - studio.hsv.v) * 100}%; background: {studio.opaque}"
-		>
-
 # Pick colors, see their harmonies, collect a palette, and match them to Spectrum tokens.
 export tag ColorStudioPage
 	studio = createColorStudio!
+	# The library's own controls do the picking. The studio store stays the page's single
+	# source of truth — a colour can also arrive by typing, by a swatch or out of an image —
+	# so these three follow it, and hand what they pick straight back.
+	area = createColorAreaStore({ size: '100%' })
+	hueTrack = createColorSliderStore({ channel: 'hue', length: '100%' })
+	alphaTrack = createColorSliderStore({ channel: 'alpha', length: '100%' })
 	tokens = []
 	copied = null
 	draggingFile = no
@@ -96,13 +53,33 @@ export tag ColorStudioPage
 	#timer = null
 	#names = null
 
+	# studio → the three controls. Called on mount and from the snapshot listener below, so a
+	# colour typed into the field or lifted from an image moves them too.
+	def syncPickers
+		const { h, s, v } = studio.hsv
+		area.update({ hue: h, x: s, y: v, alpha: studio.alpha })
+		hueTrack.update({ hue: h, x: s, y: v, alpha: 1 })
+		alphaTrack.update({ hue: h, x: s, y: v, alpha: studio.alpha })
+
+	# the three controls → studio
+	def pickFromArea
+		studio.setHsv(area.hue, area.x, area.y)
+
+	def pickHue
+		studio.setHue(hueTrack.hue)
+
+	def pickAlpha
+		studio.setAlpha(alphaTrack.alpha)
+
 	def mount
 		readTokens!
+		syncPickers!
 		#off.push onSnapshot(studio) do(snapshot)
 			try
 				globalThis.localStorage.setItem(PALETTE_STORAGE_KEY, JSON.stringify(snapshot.palette))
 			catch
 				null
+			syncPickers!
 			imba.commit!
 		#off.push theme.subscribe do
 			globalThis.requestAnimationFrame do
@@ -171,17 +148,14 @@ export tag ColorStudioPage
 		<div.isn-Studio-grid>
 			<section.isn-Panel-card aria-label=t('colorStudio.picker')>
 				<h2.isn-H2> t("colorStudio.pick")
-				<StudioColorArea studio=studio>
-				<label.isn-Field>
+				<div.isn-Studio-area>
+					<ColorArea store=area @input=pickFromArea @change=pickFromArea>
+				<div.isn-Field>
 					<span.isn-Field-label> t("colorStudio.hue", value: studio.hue)
-					<input.isn-Range.isn-Range--hue type='range' min=0 max=360 value=studio.hue @input=studio.setHue(e.target.valueAsNumber)>
-				<label.isn-Field>
+					<ColorSlider store=hueTrack @input=pickHue @change=pickHue>
+				<div.isn-Field>
 					<span.isn-Field-label> t("colorStudio.opacity", value: Math.round(studio.alpha * 100))
-					<input.isn-Range.isn-Range--alpha
-						type='range' min=0 max=100 value=Math.round(studio.alpha * 100)
-						style="--isn-alpha-color: {studio.opaque}"
-						@input=studio.setAlpha(e.target.valueAsNumber / 100)
-					>
+					<ColorSlider store=alphaTrack @input=pickAlpha @change=pickAlpha>
 				<div.isn-Studio-current style="background: {studio.color}; color: {readableOn(studio.color)}">
 					<input.isn-Studio-text
 						.is-invalid=studio.draftInvalid

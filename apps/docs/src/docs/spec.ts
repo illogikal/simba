@@ -31,6 +31,14 @@ export interface PropSource {
 	example?: PropValue;
 	/** enum only */
 	options?: EnumOption[];
+	/**
+	 * number only: the range the field accepts, and how far one press of its arrows moves. A
+	 * hue runs 0 to 360 by ones, a fraction 0 to 1 by hundredths, and a field without them
+	 * takes any number the keyboard can type.
+	 */
+	min?: number;
+	max?: number;
+	step?: number;
 	/** Can also be written as the tag's text content (`<Button> "Save"`); the code parser reads it. */
 	content?: boolean;
 	/** Form group in the Options tab: a key of `docs.groups` in the locale files. */
