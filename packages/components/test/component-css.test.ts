@@ -16,6 +16,7 @@ import {
 	cssToImba,
 	expandTransition,
 	fillEmptyFallbacks,
+	flattenMedia,
 	generate,
 	globalModBlock,
 	groupHooks,
@@ -24,6 +25,8 @@ import {
 	modBlock,
 	modHooks,
 	SOURCES,
+	spaceColorAlpha,
+	spaceMathSlash,
 	splitLocal,
 	stripMods,
 } from "../../../tools/spectrum-to-imba";
@@ -187,6 +190,59 @@ describe("the --mod-* hooks a styles file reads", () => {
 				expect(tokens).toContain(`#   ${name}`);
 			}
 		}
+	});
+
+	test("a nested hover query is hoisted, and any other nesting is refused", () => {
+		// Imba cannot write `@media A and B` in any spelling, so the one nesting Spectrum uses —
+		// hover inside forced-colors — is inlined; its rules already carry :hover themselves
+		const nested = (inner: string) => [
+			{
+				kind: "at" as const,
+				name: "media",
+				params: "(forced-colors: active)",
+				children: [
+					{ kind: "rule" as const, selector: ".a", decls: [["color", "red"]] as [string, string][] },
+					{
+						kind: "at" as const,
+						name: "media",
+						params: inner,
+						children: [
+							{ kind: "rule" as const, selector: ".a:hover", decls: [["color", "blue"]] as [string, string][] },
+						],
+					},
+				],
+			},
+		];
+		const flat = flattenMedia(nested("(hover: hover)"));
+		expect(flat.length).toBe(1);
+		const children = (flat[0] as { children: unknown[] }).children;
+		expect(children.length).toBe(2);
+		expect(children.every((child) => (child as { kind: string }).kind === "rule")).toBe(true);
+		expect(() => flattenMedia(nested("(min-width: 600px)"))).toThrow(/cannot be written in Imba/);
+	});
+
+	test("a colour's alpha survives the slash", () => {
+		// Imba reads the slash as division when nothing separates it and drops the alpha, so a
+		// 10% wash came out as solid blue over an asset card's picture
+		expect(spaceColorAlpha("rgb(27 127 245/10%)")).toBe("rgb(27 127 245 / 10%)");
+		expect(spaceColorAlpha("rgba(27 127 245/0.1)")).toBe("rgba(27 127 245 / 0.1)");
+		// already spaced, or no alpha at all: left alone
+		expect(spaceColorAlpha("rgb(27 127 245 / 10%)")).toBe("rgb(27 127 245 / 10%)");
+		expect(spaceColorAlpha("rgb(27 127 245)")).toBe("rgb(27 127 245)");
+		// and it is not a general slash rewrite: a font shorthand or a grid area keeps its own
+		expect(spaceColorAlpha("font: 12px/1.5 sans-serif")).toBe("font: 12px/1.5 sans-serif");
+	});
+
+	test("division inside a math function keeps its spaces", () => {
+		// Imba's css parser gives up on a slash against a bracket, and reports nothing but an
+		// internal error: the whole menu stylesheet failed to compile over this one value
+		expect(spaceMathSlash("max(0px, (var(--a) - var(--b))/2)")).toBe("max(0px, (var(--a) - var(--b)) / 2)");
+		expect(spaceMathSlash("calc(100%/3)")).toBe("calc(100% / 3)");
+		// already spaced: left as it is
+		expect(spaceMathSlash("calc(100% / 3)")).toBe("calc(100% / 3)");
+		// outside a math function a slash is a separator, not division, and stays put
+		expect(spaceMathSlash("12px/1.5 sans-serif")).toBe("12px/1.5 sans-serif");
+		expect(spaceMathSlash("url(a/b.png)")).toBe("url(a/b.png)");
 	});
 
 	test("stripping the block leaves whatever follows it alone", () => {
@@ -354,9 +410,16 @@ describe("an app gets the CSS of the components it imports, and no other", () =>
 		// isn-Pressable class. A new button-ish component that renders <button> or <a> and
 		// forgets either of them would look dead under the finger, which is hard to notice
 		// in review and impossible to notice in a screenshot.
+		// A control that is a bar rather than a button is left out: scaling a full-width heading
+		// or row by 4% shifts its text under the finger, which reads as a fault rather than as
+		// a press. Keep this list short, and say why for each one.
+		const bars: Record<string, string> = {
+			accordion: "a section heading is a full-width bar, not a button-shaped control",
+		};
 		const dirs = readdirSync(join(root, "src/components"));
 		const missing: string[] = [];
 		for (const name of dirs) {
+			if (bars[name]) continue;
 			const file = join(root, `src/components/${name}/${name}.imba`);
 			const source = readFileSync(file, "utf8");
 			// a real <button>, or a link that is dressed as one (Button renders <a.spectrum-Button>

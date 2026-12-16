@@ -1,8 +1,10 @@
 /**
- * Adds a component: `bun run new <name> [--spectrum <package>]`, e.g. `bun run new checkbox`.
+ * Adds a component: `bun run new <name> [--spectrum <package> | --local]`, e.g.
+ * `bun run new checkbox`.
  *
  * - installs `@spectrum-css/<package>` (default: the name without dashes) in both workspaces,
- *   with its version in the root catalog
+ *   with its version in the root catalog — unless `--local` says Spectrum has no CSS for this
+ *   one, in which case the styles file is the tag's own rules and nothing else
  * - adds it to SOURCES in tools/spectrum-to-imba.ts and generates
  *   `<name>.styles.imba`, with a Local styles section for the tag's own rules
  * - writes the tag, its store, its docs spec and its preview, and regenerates the lists of
@@ -21,8 +23,10 @@ const docs = join(root, "apps/docs");
 const args = process.argv.slice(2);
 const name = args.find((a) => !a.startsWith("--"));
 const spectrumIndex = args.indexOf("--spectrum");
+// some of what Spectrum designs it has never shipped CSS for: an audio player is one
+const local = args.includes("--local");
 if (!name || !/^[a-z][a-z0-9]*(-[a-z0-9]+)*$/.test(name)) {
-	console.error("usage: bun run new <kebab-case-name> [--spectrum <@spectrum-css package name>]");
+	console.error("usage: bun run new <kebab-case-name> [--spectrum <@spectrum-css package name> | --local]");
 	process.exit(1);
 }
 const pkgName = spectrumIndex >= 0 ? args[spectrumIndex + 1] : name.replaceAll("-", "");
@@ -57,7 +61,7 @@ function edit(file: string, change: (text: string) => string) {
 // Its version is written once, in the root package.json's workspaces.catalog, and both
 // workspaces point at it with "catalog:" — one place to bump, one Dependabot PR.
 const pkgDir = join(lib, "node_modules", pkg);
-if (!existsSync(pkgDir)) {
+if (!local && !existsSync(pkgDir)) {
 	run(["bun", "add", "-d", pkg], lib);
 	const installed = JSON.parse(readFileSync(join(pkgDir, "package.json"), "utf8")).version;
 	edit(join(root, "package.json"), (text) =>
@@ -72,26 +76,31 @@ if (!existsSync(pkgDir)) {
 	}
 	run(["bun", "install"], root);
 }
-const themes = existsSync(join(pkgDir, "dist/themes/express.css")) ? ', "dist/themes/express.css"' : "";
-const hasMetadata = existsSync(join(pkgDir, "metadata.json"));
+const themes = !local && existsSync(join(pkgDir, "dist/themes/express.css")) ? ', "dist/themes/express.css"' : "";
+const hasMetadata = !local && existsSync(join(pkgDir, "metadata.json"));
 
 // 2. its styles
-edit(join(root, "tools/spectrum-to-imba.ts"), (text) =>
-	text.replace(
-		/(export const SOURCES: StyleSource\[\] = \[[\s\S]*?)\n\];/,
-		`$1\n\t{\n\t\tout: "src/components/${name}/${name}.styles.imba",\n\t\ttitle: "Spectrum ${title}",\n\t\tpackage: "${pkg}",\n\t\tfiles: ["dist/index.css"${themes}],\n\t},\n];`,
-	),
-);
+if (!local)
+	edit(join(root, "tools/spectrum-to-imba.ts"), (text) =>
+		// a component scaffolded twice (the first run failed, or it is being redone) must not
+		// leave two entries behind: the styles would be converted twice to the same file
+		text.includes(`src/components/${name}/${name}.styles.imba`)
+			? text
+			: text.replace(
+					/(export const SOURCES: StyleSource\[\] = \[[\s\S]*?)\n\];/,
+					`$1\n\t{\n\t\tout: "src/components/${name}/${name}.styles.imba",\n\t\ttitle: "Spectrum ${title}",\n\t\tpackage: "${pkg}",\n\t\tfiles: ["dist/index.css"${themes}],\n\t},\n];`,
+				),
+	);
 mkdirSync(libDir, { recursive: true });
 mkdirSync(docsDir, { recursive: true });
-run(["bun", "run", "styles"], root);
+if (!local) run(["bun", "run", "styles"], root);
 const stylesFile = join(libDir, `${name}.styles.imba`);
 writeFileSync(
 	stylesFile,
-	`${readFileSync(stylesFile, "utf8")}
+	`${local ? `# Styles of the ${Tag} tag.\n#\n# Spectrum ships no CSS for this one, so every rule here is ours, written from its tokens.\n` : readFileSync(stylesFile, "utf8")}
 # ==== Local styles of the ${Tag} tag (kept by \`bun run styles\`) ====
 #
-# Everything the ${Tag} adds to Spectrum. Spectrum's own rules are above.
+${local ? `# Everything the ${Tag} is drawn with.` : `# Everything the ${Tag} adds to Spectrum. Spectrum's own rules are above.`}
 
 global css .isn-${Tag}
 	display: inline-block

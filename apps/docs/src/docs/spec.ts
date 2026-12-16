@@ -103,6 +103,15 @@ export interface DocSource {
 	 * would be — a group whose buttons show their text.
 	 */
 	sample?: { imports?: string[]; children?: string[] | ((values: Record<string, PropValue>) => string[]) };
+	/**
+	 * For a component that holds a value the page needs back — a checkbox, and every other form
+	 * control as it lands. `code` is written above the tag (the page's own function), and
+	 * `attribute` is hung on the tag, so the sample shows the round trip rather than a handler
+	 * that logs: the value goes in, the component says when it changed, the page keeps it.
+	 *
+	 * TODO.md lists which components want one.
+	 */
+	binding?: { code: string[]; attribute: string };
 }
 
 /** The spec the docs use: the source plus its words in the current language. */

@@ -294,8 +294,74 @@ buttons show their text, how many items to draw. Mark that prop `preview: true`.
   every `theme.set(…)` in a method to the imported store. Don't reuse an imported name as a field.
 - mobx-state-tree refuses a view named after an `Object.prototype` member (`valueOf`, `toString`).
 - A real `<button>` inside another button is invalid and axe fails it; make the two siblings.
+- `def onclick` / `def onkeydown` on a tag are **not** bound automatically to its own element:
+  write the handler in the markup (`<self @keydown=handleKeydown>`). A method named `on<event>`
+  only looks like it is wired, and the event quietly does nothing (hit on ActionMenu).
+- `@click` written on a child *component* sets the same handler slot that component already uses
+  for its own `@click`: wrap it in an element of yours and put the handler there (ActionMenu's
+  `.isn-ActionMenu-trigger` span).
+- `rendered` runs before `mount`, and before the element is in the document. Anything that needs
+  the page — `showPopover()` above all — needs a `return unless self.isConnected` guard.
+- `audio.src` (the property) gives back the absolute URL the browser worked out, so comparing it
+  with a path a page wrote never matches and reassigning it reloads the media from the start.
+  Compare `getAttribute('src')` instead.
+- `transform` on an svg may not land at all: on the accordion's chevron neither a stylesheet rule
+  nor an inline `!important` moved it, while a clone of the same element in the same parent
+  turned fine. `rotate:` in Imba css is no way out either — it compiles to a `--t_rotate` custom
+  property that nothing in the build consumes. Turn an HTML wrapper instead.
+- A native `popover` of type `auto` shuts on the very click that opens it when the opening button
+  is not recognised as its invoker. `manual` plus a `pointerdown` listener of your own is the way
+  to a menu that stays open.
+- `aria-checked` is only allowed on `menuitemcheckbox` / `menuitemradio`, not on `menuitem`: axe
+  fails it as `aria-allowed-attr`. A row that can carry a tick takes the checkbox role even when
+  it is currently off.
+- Half the `ariaSomething` names do not exist as DOM properties: `ariaReadonly`,
+  `ariaValuetext`, `ariaMultiselectable`, `ariaLabelledby` and `ariaControls` are all no-ops,
+  and the attribute never reaches the element. The ones that work are `ariaReadOnly`,
+  `ariaValueText`, `ariaMultiSelectable` — and for `aria-labelledby` / `aria-controls` there is
+  no string property at all, so write those as dashed attributes.
+  `packages/components/test/aria-names.test.ts` fails on a name that does not reflect.
+- A dashed attribute given `null` is written out as the word `"null"`
+  (`aria-readonly="null"`), which axe fails as `aria-valid-attr-value`. Use `'false'`, or leave
+  the attribute out of the markup. Same test guards this.
+- `tabIndex` set to `null` reads back as `0`, so every element written that way lands in the
+  tab order. Set and remove the attribute in `rendered` instead.
+- `:empty` in a selector crashes the Imba compiler with an internal error; write `@empty`.
+- The native `change` from an `<input>` inside a tag bubbles alongside the tag's own `change`,
+  and a page listening once gets two events, one of them without `detail`. `e.stopPropagation`
+  in the tag's handler before emitting.
+- Spectrum draws a card as `inline-flex` that shrinks to fit its words, so a card in a grid
+  cell or a column sits adrift in it. `inline-size: 100%` on `.spectrum-Card` is what makes
+  the box it was given decide its width.
+- Monaco injects stylesheet rules of its own *after* the page's, with the same selectors. To
+  win without `!important`, repeat the class: `.dimmed-line-number.dimmed-line-number`.
+- `role='list'` wants `listitem` children. A container whose children are the page's own tags
+  cannot promise that; `role='group'` with a label says the same thing without the promise.
+- A scrolling region has to be focusable or the content past its edge is mouse-only: axe fails
+  it as `scrollable-region-focusable`.
+- Animating something open to a height nobody knows in advance: wrap it in a one-row grid and
+  move the row from `0fr` to `1fr`. `display: none` cannot be animated from, so a shut panel
+  takes `visibility: hidden` with its transition delayed until the slide ends — it is out of
+  the tab order and out of a screen reader just the same. Padding sits outside the row's
+  height, so it has to slide too or the shut panel keeps standing that tall.
+- A flex item does not shrink below its own content unless told: `min-inline-size: 0` plus
+  `flex: 1 1 auto` is what makes a card's words wrap instead of pushing past its edge.
 - Playwright's `fill()` does not run Imba's input handlers. Click and `keyboard.type()` instead —
   `fill()` on an Imba-bound field looks like it worked while the tag's field never changed.
+
+### Running the browser tests
+
+- `browser.newPage()` creates a context per page, and a run of this size then asks Chromium for
+  a couple of hundred of them: past about the hundred and fiftieth it answers "Failed to create
+  browser context" and whichever test is running looks broken. `open()` makes the context
+  itself and closes it with the page. Don't clean these up in an `afterEach` — the tests run
+  several at a time, and an afterEach closes contexts another test is still using.
+- Build before running: `bun run e2e` serves `apps/docs/public/assets`, so a stale build fails
+  tests that have nothing to do with what changed. A build running *while* the tests run gives
+  404s on the hashed assets.
+- Spectrum lays the checkbox's `<input>` over the whole control, the words included, so
+  Playwright reports the label as covered. `click({ force: true })` is right there: a press on
+  the words does land on the input.
 
 ## The package's public API
 

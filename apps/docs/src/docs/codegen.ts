@@ -95,10 +95,13 @@ export function generateCode(
 			? `${factory}({\n${entries.map((e) => `\t${e}`).join("\n")}\n})`
 			: `${factory}({ ${entries.join(", ")} })`;
 	const style = styleBlock(mods);
-	const tag = `<${spec.tag} store=${variable}${style ? ` ${style}` : ""}>`;
+	// what the page does with the value, for a component that hands one back
+	const binding = spec.binding;
+	const tag = `<${spec.tag} store=${variable}${binding ? ` ${binding.attribute}` : ""}${style ? ` ${style}` : ""}>`;
 	const children = sampleChildren(spec, values)
 		.map((line) => `\t${line}`)
 		.join("\n");
 	const imports = sampleImports(spec, [spec.tag, factory]);
-	return `${imports.join("\n")}\n\nconst ${variable} = ${create}\n\n${tag}\n${children ? `${children}\n` : ""}`;
+	const handler = binding ? `${binding.code.join("\n")}\n\n` : "";
+	return `${imports.join("\n")}\n\nconst ${variable} = ${create}\n\n${handler}${tag}\n${children ? `${children}\n` : ""}`;
 }

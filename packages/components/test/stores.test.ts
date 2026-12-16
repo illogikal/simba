@@ -1,8 +1,14 @@
 import { afterEach, describe, expect, test } from "bun:test";
 import { getSnapshot, isStateTreeNode } from "mobx-state-tree";
+import { createAccordionStore } from "../src/components/accordion/accordion.imba";
 import { createActionBarStore } from "../src/components/action-bar/action-bar.imba";
 import { createActionButtonStore } from "../src/components/action-button/action-button.imba";
 import { createActionGroupStore } from "../src/components/action-group/action-group.imba";
+import { createActionMenuStore } from "../src/components/action-menu/action-menu.imba";
+import { createAssetStore } from "../src/components/asset/asset.imba";
+import { createAssetCardStore } from "../src/components/asset-card/asset-card.imba";
+import { createAssetListStore } from "../src/components/asset-list/asset-list.imba";
+import { createAudioPlayerStore, formatTime } from "../src/components/audio-player/audio-player.imba";
 import { createAvatarStore } from "../src/components/avatar/avatar.imba";
 import { BADGE_COLOR_VARIANTS, BADGE_SEMANTIC_VARIANTS, createBadgeStore } from "../src/components/badge/badge.imba";
 import { createBreadcrumbsStore } from "../src/components/breadcrumbs/breadcrumbs.imba";
@@ -925,5 +931,185 @@ describe("ActionBarStore", () => {
 	test("the looks combine", () => {
 		const store = createActionBarStore({ emphasized: true, fixed: true });
 		expect(store.barClass).toBe("spectrum-ActionBar--emphasized spectrum-ActionBar--fixed");
+	});
+});
+
+describe("AssetStore", () => {
+	test("defaults", () => {
+		expect(getSnapshot(createAssetStore({}))).toEqual({ kind: "image", src: "", label: "" });
+	});
+
+	test("an image with nothing to show is drawn as a file", () => {
+		// an empty frame reads as a fault; the file drawing reads as a file
+		const store = createAssetStore({});
+		expect(store.shownKind).toBe("file");
+		expect(store.isImage).toBe(false);
+		store.set("src", "/photos/boat.jpg");
+		expect(store.shownKind).toBe("image");
+		expect(store.isImage).toBe(true);
+		// a folder stays a folder either way
+		store.set("kind", "folder");
+		expect(store.shownKind).toBe("folder");
+	});
+
+	test("without a label the drawing is decoration, and says nothing", () => {
+		expect(createAssetStore({}).accessibleLabel).toBe(null);
+		expect(createAssetStore({ label: "A boat" }).accessibleLabel).toBe("A boat");
+	});
+});
+
+describe("AssetCardStore", () => {
+	test("defaults", () => {
+		expect(getSnapshot(createAssetCardStore({}))).toEqual({
+			title: "",
+			detail: "",
+			content: "",
+			kind: "image",
+			src: "",
+			selection: "none",
+			selected: false,
+			order: 1,
+			dropTarget: false,
+		});
+	});
+
+	test("a card that cannot be picked does not change when it is", () => {
+		const store = createAssetCardStore({});
+		expect(store.selectable).toBe(false);
+		store.toggle();
+		expect(store.selected).toBe(false);
+
+		store.set("selection", "checkbox");
+		expect(store.selectable).toBe(true);
+		store.toggle();
+		expect(store.selected).toBe(true);
+	});
+
+	test("the indicator is for the marked and numbered kinds, not the highlighted one", () => {
+		const kinds = ["none", "checkbox", "ordered", "highlight"] as const;
+		const shows = kinds.map((selection) => createAssetCardStore({ selection }).showsIndicator);
+		expect(shows).toEqual([false, true, true, false]);
+		expect(createAssetCardStore({ selection: "highlight" }).selectionClass).toBe(
+			"spectrum-AssetCard--highlightSelection",
+		);
+		expect(createAssetCardStore({}).selectionClass).toBe("");
+	});
+
+	test("the whole card is what a screen reader hears, and 0 is unnumbered", () => {
+		const store = createAssetCardStore({ title: "Boat", detail: "JPG", content: "Plate 4" });
+		expect(store.accessibleLabel).toBe("Boat, JPG, Plate 4");
+		// the order starts at 1: a card numbered 0 is not one anybody picked first
+		expect(store.shownOrder).toBe("1");
+		store.set("order", 2);
+		expect(store.shownOrder).toBe("2");
+		// 0 is how a card says it is waiting its turn — an empty ring, no number
+		store.set("order", 0);
+		expect(store.shownOrder).toBe("");
+	});
+});
+
+describe("AssetListStore", () => {
+	test("defaults", () => {
+		expect(getSnapshot(createAssetListStore({}))).toEqual({ label: "", selectable: false });
+	});
+
+	test("a tree with no name announces nothing", () => {
+		expect(createAssetListStore({}).accessibleLabel).toBe(null);
+		expect(createAssetListStore({ label: "Project files" }).accessibleLabel).toBe("Project files");
+	});
+});
+
+describe("AccordionStore", () => {
+	test("defaults", () => {
+		expect(getSnapshot(createAccordionStore({}))).toEqual({
+			size: "M",
+			density: "regular",
+			single: false,
+			disabled: false,
+		});
+	});
+
+	test("size and density name their Spectrum classes", () => {
+		const store = createAccordionStore({ size: "L", density: "compact" });
+		expect(store.sizeClass).toBe("spectrum-Accordion--sizeL");
+		expect(store.densityClass).toBe("spectrum-Accordion--compact");
+		// regular is the density Spectrum draws without a class of its own
+		expect(createAccordionStore({}).densityClass).toBe("");
+	});
+});
+
+describe("ActionMenuStore", () => {
+	test("defaults", () => {
+		expect(getSnapshot(createActionMenuStore({}))).toEqual({
+			size: "M",
+			label: "More actions",
+			icon: "More",
+			alignment: "start",
+			quiet: false,
+			disabled: false,
+			open: false,
+		});
+	});
+
+	test("the rows take the smallest menu Spectrum draws when the button is smaller still", () => {
+		expect(createActionMenuStore({ size: "XS" }).sizeClass).toBe("spectrum-Menu--sizeS");
+		expect(createActionMenuStore({ size: "XS" }).buttonSize).toBe("XS");
+		expect(createActionMenuStore({ size: "L" }).sizeClass).toBe("spectrum-Menu--sizeL");
+	});
+
+	test("open can be set either way round", () => {
+		const store = createActionMenuStore({});
+		store.toggle();
+		expect(store.open).toBe(true);
+		store.setOpen(false);
+		expect(store.open).toBe(false);
+	});
+});
+
+describe("AudioPlayerStore", () => {
+	test("defaults", () => {
+		expect(getSnapshot(createAudioPlayerStore({}))).toEqual({
+			src: "",
+			label: "",
+			size: "M",
+			autoplay: false,
+			loop: false,
+			download: false,
+			disabled: false,
+			playing: false,
+			muted: false,
+			volume: 1,
+			rate: 1,
+		});
+	});
+
+	test("the clock drops the hour until there is one", () => {
+		expect(formatTime(0)).toBe("0:00");
+		expect(formatTime(64)).toBe("1:04");
+		expect(formatTime(3723)).toBe("1:02:03");
+		// nothing loaded yet, or a stream of unknown length
+		expect(formatTime(Number.NaN)).toBe("--:--");
+		expect(formatTime(Number.POSITIVE_INFINITY)).toBe("--:--");
+	});
+
+	test("the speaker wears as many waves as there is sound to hear", () => {
+		expect(createAudioPlayerStore({ volume: 0 }).volumeIcon).toBe("VolumeOff");
+		expect(createAudioPlayerStore({ muted: true }).volumeIcon).toBe("VolumeOff");
+		expect(createAudioPlayerStore({ volume: 0.2 }).volumeIcon).toBe("VolumeOne");
+		expect(createAudioPlayerStore({ volume: 1 }).volumeIcon).toBe("VolumeTwo");
+	});
+
+	test("the volume stays between silence and all of it", () => {
+		const store = createAudioPlayerStore({});
+		store.setVolume(2);
+		expect(store.volume).toBe(1);
+		store.setVolume(-1);
+		expect(store.volume).toBe(0);
+	});
+
+	test("the play button says what it will do next", () => {
+		expect(createAudioPlayerStore({}).playIcon).toBe("Play");
+		expect(createAudioPlayerStore({ playing: true }).playIcon).toBe("Pause");
+		expect(createAudioPlayerStore({ rate: 1.5 }).rateLabel).toBe("1.5×");
 	});
 });

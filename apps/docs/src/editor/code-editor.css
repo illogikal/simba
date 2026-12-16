@@ -23,3 +23,16 @@
 	font-size: var(--spectrum-font-size-75);
 	pointer-events: none;
 }
+
+/* Monaco dims the line numbers it considers out of the way — the last line of the model among
+   them — by painting them in its own default colour at 40% alpha: rgba(35, 120, 147, 0.4),
+   about 1.5:1 against our editor background. That is a line number nobody can read, and axe
+   fails it as color-contrast. The theme's `editorLineNumber.dimmedForeground` is not honoured
+   for them, so the colour is set here: the same grey as the rest of the gutter. The class is
+   written twice because Monaco injects a rule with exactly this selector of its own, after
+   ours — a repeat beats it on specificity without an !important. The colour is a token rather
+   than a fixed grey, because the editor is light on a light page and dark on a dark one, and
+   one grey cannot be read on both. */
+.monaco-editor .line-numbers.dimmed-line-number.dimmed-line-number {
+	color: var(--spectrum-gray-700);
+}

@@ -803,7 +803,17 @@ global css .spectrum--dark
 	--spectrum-notice-subtle-background-color-default: var(--spectrum-notice-color-300)
 	--spectrum-negative-subtle-background-color-default: var(--spectrum-negative-color-300)
 	--color-scheme: dark
+	--spectrum-assetcard-border-color-selected: var(--spectrum-blue-800)
+	--spectrum-assetcard-border-color-selected-hover: var(--spectrum-blue-800)
+	--spectrum-assetcard-border-color-selected-down: var(--spectrum-blue-900)
+	--spectrum-assetcard-selectionindicator-background-color-ordered: var(--spectrum-blue-800)
+	--spectrum-assestcard-focus-indicator-color: var(--spectrum-blue-700)
+	--spectrum-assetlist-item-background-color-selected-hover: rgb(var(--spectrum-blue-800-rgb), 0.25)
+	--spectrum-assetlist-item-background-color-selected: rgb(var(--spectrum-blue-800-rgb), 0.15)
+	--spectrum-assetlist-border-color-key-focus: var(--spectrum-blue-700)
 	--spectrum-badge-label-icon-color-primary: var(--spectrum-black)
+	--spectrum-card-selected-background-color-rgb: var(--spectrum-blue-500-rgb)
+	--spectrum-coach-indicator-ring-default-color: var(--spectrum-blue-700)
 
 global css .spectrum
 	--spectrum-focus-indicator-color: var(--spectrum-blue-800)
@@ -906,6 +916,7 @@ global css .spectrum
 	--spectrum-color-loupe-inner-border-opacity: var(--spectrum-transparent-black-200-opacity)
 	--spectrum-color-loupe-inner-border: rgba(var(--spectrum-color-loupe-inner-border-rgb), var(--spectrum-color-loupe-inner-border-opacity))
 	--spectrum-color-loupe-outer-border: var(--spectrum-white)
+	--spectrum-card-selection-background-color-opacity: 0.95
 	--spectrum-color-handle-inner-border-color: var(--spectrum-black)
 	--spectrum-color-handle-inner-border-opacity: 0.42
 	--spectrum-color-handle-outer-border-color: var(--spectrum-black)
@@ -923,7 +934,11 @@ global css .spectrum
 	--spectrum-action-button-edge-to-hold-icon-extra-small: 3px
 	--spectrum-action-button-edge-to-hold-icon-small: 3px
 	--spectrum-button-minimum-width-multiplier: 2.25
+	--spectrum-divider-thickness-small: 1px
+	--spectrum-divider-thickness-medium: 2px
 	--spectrum-in-line-alert-minimum-width: 240px
+	--spectrum-menu-item-label-to-description: 1px
+	--spectrum-menu-item-section-divider-height: 8px
 	--spectrum-text-field-minimum-width-multiplier: 1.5
 	--spectrum-breadcrumbs-height: var(--spectrum-component-height-300)
 	--spectrum-breadcrumbs-height-compact: var(--spectrum-component-height-200)
@@ -943,6 +958,15 @@ global css .spectrum
 	--spectrum-color-loupe-inner-border-width: 1px
 	--spectrum-color-loupe-drop-shadow-y: 2px
 	--spectrum-color-loupe-drop-shadow-blur: 8px
+	--spectrum-card-minimum-width: 100px
+	--spectrum-card-preview-minimum-height: 130px
+	--spectrum-card-selection-background-size: 40px
+	--spectrum-accordion-top-to-text-compact-small: 2px
+	--spectrum-accordion-top-to-text-compact-medium: 4px
+	--spectrum-accordion-disclosure-indicator-to-text: 0px
+	--spectrum-accordion-edge-to-disclosure-indicator: 0px
+	--spectrum-accordion-edge-to-text: 0px
+	--spectrum-accordion-focus-indicator-gap: 0px
 	--spectrum-color-handle-border-width: var(--spectrum-border-width-200)
 	--spectrum-color-handle-inner-border-width: 1px
 	--spectrum-color-handle-outer-border-width: 1px
@@ -1430,6 +1454,10 @@ global css .spectrum--large
 	--spectrum-dash-icon-size-400: 18px
 	--spectrum-dash-icon-size-500: 20px
 	--spectrum-dash-icon-size-600: 22px
+	--spectrum-checkbox-control-size-small: 16px
+	--spectrum-checkbox-control-size-medium: 18px
+	--spectrum-checkbox-control-size-large: 20px
+	--spectrum-checkbox-control-size-extra-large: 22px
 	--spectrum-field-label-text-to-asterisk-small: 5px
 	--spectrum-field-label-text-to-asterisk-medium: 5px
 	--spectrum-field-label-text-to-asterisk-large: 6px
@@ -1456,6 +1484,10 @@ global css .spectrum--large
 	--spectrum-progress-circle-thickness-large: 5px
 	--spectrum-action-bar-height: 56px
 	--spectrum-action-bar-top-to-item-counter: 16px
+	--spectrum-menu-item-top-to-selected-icon-small: 9px
+	--spectrum-menu-item-top-to-selected-icon-medium: 13px
+	--spectrum-menu-item-top-to-selected-icon-large: 17px
+	--spectrum-menu-item-top-to-selected-icon-extra-large: 22px
 	--spectrum-text-area-minimum-width: 140px
 	--spectrum-text-area-minimum-height: 70px
 	--spectrum-opacity-checkerboard-square-size: 10px
@@ -1491,6 +1523,31 @@ global css .spectrum--large
 	--spectrum-color-wheel-minimum-width: 219px
 	--spectrum-color-slider-length: 240px
 	--spectrum-color-slider-minimum-length: 100px
+	--spectrum-accordion-top-to-text-regular-small: 7px
+	--spectrum-accordion-small-top-to-text-spacious: 12px
+	--spectrum-accordion-top-to-text-regular-medium: 9px
+	--spectrum-accordion-top-to-text-spacious-medium: 14px
+	--spectrum-accordion-top-to-text-compact-large: 7px
+	--spectrum-accordion-top-to-text-regular-large: 12px
+	--spectrum-accordion-top-to-text-spacious-large: 14px
+	--spectrum-accordion-top-to-text-compact-extra-large: 7px
+	--spectrum-accordion-top-to-text-regular-extra-large: 12px
+	--spectrum-accordion-top-to-text-spacious-extra-large: 14px
+	--spectrum-accordion-bottom-to-text-compact-small: 4px
+	--spectrum-accordion-bottom-to-text-regular-small: 9px
+	--spectrum-accordion-bottom-to-text-spacious-small: 14px
+	--spectrum-accordion-bottom-to-text-compact-medium: 8px
+	--spectrum-accordion-bottom-to-text-regular-medium: 13px
+	--spectrum-accordion-bottom-to-text-spacious-medium: 18px
+	--spectrum-accordion-bottom-to-text-compact-large: 9px
+	--spectrum-accordion-bottom-to-text-regular-large: 14px
+	--spectrum-accordion-bottom-to-text-spacious-large: 19px
+	--spectrum-accordion-bottom-to-text-compact-extra-large: 10px
+	--spectrum-accordion-bottom-to-text-regular-extra-large: 15px
+	--spectrum-accordion-bottom-to-text-spacious-extra-large: 21px
+	--spectrum-accordion-minimum-width: 250px
+	--spectrum-accordion-content-area-top-to-content: 10px
+	--spectrum-accordion-content-area-bottom-to-content: 20px
 	--spectrum-color-handle-size: 20px
 	--spectrum-color-handle-size-key-focus: 40px
 	--spectrum-drop-shadow-y: 2px
@@ -1633,6 +1690,11 @@ global css .spectrum--large
 	--spectrum-font-size-1200: 62px
 	--spectrum-font-size-1300: 70px
 	--scale: large
+	--spectrum-assetcard-focus-ring-border-radius: 9px
+	--spectrum-assetcard-selectionindicator-margin: 15px
+	--spectrum-assetcard-title-font-size: var(--spectrum-heading-size-xxs)
+	--spectrum-assetcard-header-content-font-size: var(--spectrum-heading-size-xxs)
+	--spectrum-assetcard-content-font-size: var(--spectrum-body-size-xs)
 	--spectrum-button-top-to-text-small: 6px
 	--spectrum-button-bottom-to-text-small: 5px
 	--spectrum-button-top-to-text-medium: 9px
@@ -1641,6 +1703,21 @@ global css .spectrum--large
 	--spectrum-button-bottom-to-text-large: 13px
 	--spectrum-button-top-to-text-extra-large: 16px
 	--spectrum-button-bottom-to-text-extra-large: 17px
+	--spectrum-coach-indicator-gap: 8px
+	--spectrum-coach-indicator-ring-diameter: 20px
+	--spectrum-coach-indicator-quiet-ring-diameter: 10px
+	--spectrum-menu-item-selectable-edge-to-text-not-selected-small: 34px
+	--spectrum-menu-item-selectable-edge-to-text-not-selected-medium: 42px
+	--spectrum-menu-item-selectable-edge-to-text-not-selected-large: 47px
+	--spectrum-menu-item-selectable-edge-to-text-not-selected-extra-large: 54px
+	--spectrum-menu-item-checkmark-height-small: 12px
+	--spectrum-menu-item-checkmark-height-medium: 14px
+	--spectrum-menu-item-checkmark-height-large: 16px
+	--spectrum-menu-item-checkmark-height-extra-large: 16px
+	--spectrum-menu-item-checkmark-width-small: 12px
+	--spectrum-menu-item-checkmark-width-medium: 14px
+	--spectrum-menu-item-checkmark-width-large: 16px
+	--spectrum-menu-item-checkmark-width-extra-large: 16px
 	--spectrum-ui-icon-medium-display: none
 	--spectrum-ui-icon-large-display: block
 	--spectrum-workflow-icon-size-xxl: 40px
@@ -2435,7 +2512,17 @@ global css .spectrum--light
 	--spectrum-notice-subtle-background-color-default: var(--spectrum-notice-color-200)
 	--spectrum-negative-subtle-background-color-default: var(--spectrum-negative-color-200)
 	--color-scheme: light
+	--spectrum-assetcard-border-color-selected: var(--spectrum-blue-900)
+	--spectrum-assetcard-border-color-selected-hover: var(--spectrum-blue-900)
+	--spectrum-assetcard-border-color-selected-down: var(--spectrum-blue-1000)
+	--spectrum-assetcard-selectionindicator-background-color-ordered: var(--spectrum-blue-900)
+	--spectrum-assestcard-focus-indicator-color: var(--spectrum-blue-800)
+	--spectrum-assetlist-item-background-color-selected-hover: rgb(var(--spectrum-blue-900-rgb), 0.2)
+	--spectrum-assetlist-item-background-color-selected: rgb(var(--spectrum-blue-900-rgb), 0.1)
+	--spectrum-assetlist-border-color-key-focus: var(--spectrum-blue-800)
 	--spectrum-badge-label-icon-color-primary: var(--spectrum-white)
+	--spectrum-card-selected-background-color-rgb: var(--spectrum-blue-900-rgb)
+	--spectrum-coach-indicator-ring-default-color: var(--spectrum-blue-800)
 
 global css .spectrum--medium
 	--spectrum-workflow-icon-size-50: 14px
@@ -2488,6 +2575,10 @@ global css .spectrum--medium
 	--spectrum-dash-icon-size-400: 14px
 	--spectrum-dash-icon-size-500: 16px
 	--spectrum-dash-icon-size-600: 18px
+	--spectrum-checkbox-control-size-small: 12px
+	--spectrum-checkbox-control-size-medium: 14px
+	--spectrum-checkbox-control-size-large: 16px
+	--spectrum-checkbox-control-size-extra-large: 18px
 	--spectrum-field-label-text-to-asterisk-small: 4px
 	--spectrum-field-label-text-to-asterisk-medium: 4px
 	--spectrum-field-label-text-to-asterisk-large: 5px
@@ -2514,6 +2605,10 @@ global css .spectrum--medium
 	--spectrum-progress-circle-thickness-large: 4px
 	--spectrum-action-bar-height: 48px
 	--spectrum-action-bar-top-to-item-counter: 14px
+	--spectrum-menu-item-top-to-selected-icon-small: 7px
+	--spectrum-menu-item-top-to-selected-icon-medium: 11px
+	--spectrum-menu-item-top-to-selected-icon-large: 14px
+	--spectrum-menu-item-top-to-selected-icon-extra-large: 17px
 	--spectrum-text-area-minimum-width: 112px
 	--spectrum-text-area-minimum-height: 56px
 	--spectrum-opacity-checkerboard-square-size: 8px
@@ -2549,6 +2644,31 @@ global css .spectrum--medium
 	--spectrum-color-wheel-minimum-width: 175px
 	--spectrum-color-slider-length: 192px
 	--spectrum-color-slider-minimum-length: 80px
+	--spectrum-accordion-top-to-text-regular-small: 5px
+	--spectrum-accordion-small-top-to-text-spacious: 9px
+	--spectrum-accordion-top-to-text-regular-medium: 8px
+	--spectrum-accordion-top-to-text-spacious-medium: 12px
+	--spectrum-accordion-top-to-text-compact-large: 4px
+	--spectrum-accordion-top-to-text-regular-large: 9px
+	--spectrum-accordion-top-to-text-spacious-large: 12px
+	--spectrum-accordion-top-to-text-compact-extra-large: 5px
+	--spectrum-accordion-top-to-text-regular-extra-large: 9px
+	--spectrum-accordion-top-to-text-spacious-extra-large: 13px
+	--spectrum-accordion-bottom-to-text-compact-small: 2px
+	--spectrum-accordion-bottom-to-text-regular-small: 7px
+	--spectrum-accordion-bottom-to-text-spacious-small: 11px
+	--spectrum-accordion-bottom-to-text-compact-medium: 5px
+	--spectrum-accordion-bottom-to-text-regular-medium: 9px
+	--spectrum-accordion-bottom-to-text-spacious-medium: 13px
+	--spectrum-accordion-bottom-to-text-compact-large: 8px
+	--spectrum-accordion-bottom-to-text-regular-large: 11px
+	--spectrum-accordion-bottom-to-text-spacious-large: 16px
+	--spectrum-accordion-bottom-to-text-compact-extra-large: 8px
+	--spectrum-accordion-bottom-to-text-regular-extra-large: 12px
+	--spectrum-accordion-bottom-to-text-spacious-extra-large: 16px
+	--spectrum-accordion-minimum-width: 200px
+	--spectrum-accordion-content-area-top-to-content: 8px
+	--spectrum-accordion-content-area-bottom-to-content: 16px
 	--spectrum-color-handle-size: 16px
 	--spectrum-color-handle-size-key-focus: 32px
 	--spectrum-drop-shadow-y: 1px
@@ -2691,6 +2811,11 @@ global css .spectrum--medium
 	--spectrum-font-size-1200: 50px
 	--spectrum-font-size-1300: 60px
 	--scale: medium
+	--spectrum-assetcard-content-font-size: var(--spectrum-body-size-s)
+	--spectrum-assetcard-focus-ring-border-radius: 8px
+	--spectrum-assetcard-header-content-font-size: var(--spectrum-heading-size-xs)
+	--spectrum-assetcard-selectionindicator-margin: 12px
+	--spectrum-assetcard-title-font-size: var(--spectrum-heading-size-xs)
 	--spectrum-button-bottom-to-text-small: 4px
 	--spectrum-button-bottom-to-text-medium: 8px
 	--spectrum-button-bottom-to-text-large: 10px
@@ -2699,6 +2824,21 @@ global css .spectrum--medium
 	--spectrum-button-top-to-text-medium: 7px
 	--spectrum-button-top-to-text-large: 10px
 	--spectrum-button-top-to-text-extra-large: 13px
+	--spectrum-coach-indicator-gap: 6px
+	--spectrum-coach-indicator-ring-diameter: var(--spectrum-spacing-300)
+	--spectrum-coach-indicator-quiet-ring-diameter: var(--spectrum-spacing-100)
+	--spectrum-menu-item-checkmark-height-small: 10px
+	--spectrum-menu-item-checkmark-height-medium: 10px
+	--spectrum-menu-item-checkmark-height-large: 12px
+	--spectrum-menu-item-checkmark-height-extra-large: 14px
+	--spectrum-menu-item-checkmark-width-small: 10px
+	--spectrum-menu-item-checkmark-width-medium: 10px
+	--spectrum-menu-item-checkmark-width-large: 12px
+	--spectrum-menu-item-checkmark-width-extra-large: 14px
+	--spectrum-menu-item-selectable-edge-to-text-not-selected-small: 28px
+	--spectrum-menu-item-selectable-edge-to-text-not-selected-medium: 32px
+	--spectrum-menu-item-selectable-edge-to-text-not-selected-large: 38px
+	--spectrum-menu-item-selectable-edge-to-text-not-selected-extra-large: 45px
 	--spectrum-ui-icon-medium-display: block
 	--spectrum-ui-icon-large-display: none
 	--spectrum-workflow-icon-size-xxl: 32px
@@ -2713,10 +2853,45 @@ global css .spectrum--medium
 # hooks the library honours.
 #
 #   --mod-animation-duration-100
+#   --mod-assectcard-border-color-selected-down
+#   --mod-assectcard-focus-indicator-color
 #   --mod-bold-font-weight
+#   --mod-coach-animation-indicator-ring-center-delay-multiple
+#   --mod-coach-animation-indicator-ring-duration
+#   --mod-coach-animation-indicator-ring-outer-delay-multiple
 #   --mod-disabled-content-color
 #   --mod-focus-indicator-gap
+#   --mod-focus-indicator-thickness
 #   --mod-line-height-100
+#   --mod-menu-back-heading-color
+#   --mod-menu-back-icon-color-default
+#   --mod-menu-back-icon-margin-block
+#   --mod-menu-back-icon-margin-inline
+#   --mod-menu-back-padding-block-end
+#   --mod-menu-back-padding-block-start
+#   --mod-menu-back-padding-inline-end
+#   --mod-menu-back-padding-inline-start
+#   --mod-menu-checkmark-display
+#   --mod-menu-checkmark-icon-color-default
+#   --mod-menu-checkmark-icon-color-down
+#   --mod-menu-checkmark-icon-color-focus
+#   --mod-menu-checkmark-icon-color-hover
+#   --mod-menu-collapsible-icon-color
+#   --mod-menu-drillin-icon-color-default
+#   --mod-menu-drillin-icon-color-down
+#   --mod-menu-drillin-icon-color-focus
+#   --mod-menu-drillin-icon-color-hover
+#   --mod-menu-inline-size
+#   --mod-menu-section-divider-margin-block
+#   --mod-menu-section-header-bottom-edge-to-text
+#   --mod-menu-section-header-color
+#   --mod-menu-section-header-font-size
+#   --mod-menu-section-header-font-weight
+#   --mod-menu-section-header-line-height
+#   --mod-menu-section-header-line-height-cjk
+#   --mod-menu-section-header-min-width
+#   --mod-menu-section-header-top-edge-to-text
+#   --mod-overlay-animation-duration
 #   --mod-sans-font-family-stack
 #   --mod-static-black-focus-indicator-color
 #   --mod-ui-icon-large-display

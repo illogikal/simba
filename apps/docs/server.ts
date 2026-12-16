@@ -1,6 +1,7 @@
 /**
  * Docs server.
  *
+ *   /sounds/*            the audio player's example sound, kept in public/sounds
  *   /assets/*            built client (tools/build.ts → public/assets). Hashed names (app-<hash>.js,
  *                        chunks/, monaco-<hash>/) are cached for a year; anything else is revalidated.
  *   /icons/<Name>.svg    Spectrum workflow icons (20px) from @adobe/spectrum-css-workflow-icons
@@ -136,6 +137,14 @@ export const server = Bun.serve({
 			return new Response(Bun.file(file), {
 				headers: { "content-type": "image/svg+xml", "cache-control": "public, max-age=86400" },
 			});
+		}
+
+		// the audio player's example sound. public/assets is the build's own folder, cleaned
+		// on every build, so what the docs keep by hand lives beside it instead.
+		if (pathname.startsWith("/sounds/")) {
+			const file = inside(publicDir, pathname);
+			if (!file || !existsSync(file) || !statSync(file).isFile()) return new Response("Not found", { status: 404 });
+			return new Response(Bun.file(file), { headers: { "cache-control": "no-cache" } });
 		}
 
 		if (pathname.startsWith("/assets/")) {

@@ -205,7 +205,13 @@ export const theme =
 		'editor.background': '#@background'
 		'editorGutter.background': '#@background'
 		'editor.selectionBackground': '#30455f' # #33393f
-		'editorLineNumber.foreground': '#3c4e5d'
+		# 4.6:1 against the editor's own background. The line numbers were #3c4e5d, which is
+		# 1.8:1 — fine to glance past, not enough to read, and axe fails it. Monaco dims some of
+		# them further in places (`.dimmed-line-number`), so that colour is set here too rather
+		# than left to its default.
+		'editorLineNumber.foreground': '#7d90a3'
+		'editorLineNumber.dimmedForeground': '#7d90a3'
+		'editorLineNumber.activeForeground': '#c7d2de'
 		'editorWidget.background': '#2d3748'
 		'editorWidget.border': '#222a38'
 		'list.focusBackground': '#33393f'
