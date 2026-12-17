@@ -13,6 +13,9 @@
 			"apps/*"
 		],
 		"catalog": {
+			"@spectrum-css/datepicker": "^4.2.0",
+			"@spectrum-css/combobox": "^4.2.0",
+			"@spectrum-css/dial": "^5.3.0",
 			"@spectrum-css/colorwheel": "^6.2.0",
 			"@spectrum-css/colorslider": "^8.2.0",
 			"@spectrum-css/colorarea": "^7.2.0",

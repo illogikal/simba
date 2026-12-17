@@ -38,7 +38,7 @@ global css .spectrum-ActionGroup .spectrum-ActionGroup-item
 global css .spectrum-ActionGroup .spectrum-ActionGroup-item@focus-visible
 	z-index: 3
 
-global css .spectrum-ActionGroup@not(.spectrum-ActionGroup--vertical, .spectrum-ActionGroup--compact) .spectrum-ActionGroup-item
+global css .spectrum-ActionGroup@not(.spectrum-ActionGroup--vertical)@not(.spectrum-ActionGroup--compact) .spectrum-ActionGroup-item
 	flex-shrink: 0
 
 global css .spectrum-ActionGroup--vertical

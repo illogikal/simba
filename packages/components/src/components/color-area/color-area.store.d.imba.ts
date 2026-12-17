@@ -10,13 +10,17 @@ export interface ColorAreaProps {
 	y: number;
 	alpha: number;
 	mode: "square" | "hue-lightness" | "hue-saturation";
-	colorSpace: "hsv" | "oklch";
+	colorSpace: "hsv" | "oklch" | "okhsv";
 	format: "hex" | "rgb" | "hsl" | "oklch";
 	size: string;
+	validation: "none" | "valid" | "invalid";
 	disabled: boolean;
 }
 
 export interface ColorAreaInstance extends ColorAreaProps, StoreActions<ColorAreaProps>, IStateTreeNode {
+	readonly isValid: boolean;
+	readonly isInvalid: boolean;
+	readonly ariaInvalid: unknown;
 	readonly picked: unknown;
 	readonly isRainbow: boolean;
 	readonly across: number;
@@ -25,6 +29,7 @@ export interface ColorAreaInstance extends ColorAreaProps, StoreActions<ColorAre
 	readonly detail: unknown;
 	readonly swatch: string;
 	readonly isOklch: boolean;
+	readonly isPerceptual: boolean;
 	readonly isPainted: boolean;
 	readonly gradientStyle: string;
 	readonly handleStyle: string;

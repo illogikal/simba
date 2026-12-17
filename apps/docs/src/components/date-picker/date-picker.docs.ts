@@ -1,0 +1,49 @@
+import { DATE_PICKER_SIZES } from "simba/date-picker";
+import { VALIDATION_STATES } from "simba/field";
+import { defineDocs, enumOptions } from "../../docs/spec";
+
+export const datePickerDocs = defineDocs({
+	id: "date-picker",
+	tag: "DatePicker",
+	importFrom: "simba/date-picker",
+	props: {
+		value: { type: "string", default: "", example: "2027-03-10", group: "form" },
+		end: { type: "string", default: "", group: "form" },
+		range: { type: "boolean", default: false, group: "form" },
+		month: { type: "string", default: "", group: "state" },
+		cursor: { type: "string", default: "", group: "state", hidden: true },
+		today: { type: "string", default: "", group: "state", hidden: true },
+		min: { type: "string", default: "", group: "form" },
+		max: { type: "string", default: "", group: "form" },
+		locale: { type: "string", default: "", group: "appearance" },
+		label: { type: "string", default: "", example: "Starts", group: "content" },
+		placeholder: { type: "string", default: "", example: "Pick a day", group: "content" },
+		size: { type: "enum", default: "M", group: "appearance", options: enumOptions(DATE_PICKER_SIZES) },
+		quiet: { type: "boolean", default: false, group: "appearance" },
+		fullWidth: { type: "boolean", default: false, group: "appearance" },
+		validation: { type: "enum", default: "none", group: "state", options: enumOptions(VALIDATION_STATES) },
+		disabled: { type: "boolean", default: false, group: "state" },
+		readOnly: { type: "boolean", default: false, group: "state" },
+		open: { type: "boolean", default: false, group: "state" },
+		pickingEnd: { type: "boolean", default: false, group: "state", hidden: true },
+		hovered: { type: "string", default: "", group: "state", hidden: true },
+	},
+	events: ["change", "open"],
+	presets: [
+		{ id: "default", values: { label: "Starts", value: "2027-03-10" } },
+		{ id: "range", values: { label: "Stay", range: true, value: "2027-03-10", end: "2027-03-17" } },
+		{ id: "bounded", values: { label: "Starts", value: "2027-03-10", min: "2027-03-01", max: "2027-03-31" } },
+		{ id: "german", values: { label: "Beginnt", value: "2027-03-10", locale: "de" } },
+		{ id: "quiet", values: { label: "Starts", value: "2027-03-10", quiet: true } },
+		{ id: "invalid", values: { label: "Starts", value: "2027-03-10", validation: "invalid" } },
+	],
+	spectrum: {
+		package: "@spectrum-css/datepicker",
+		docs: "https://opensource.adobe.com/spectrum-css/?path=/docs/components-datepicker--docs",
+	},
+	binding: {
+		code: ["def setStart day", "\tbooking.start = day"],
+		attribute: "@change=(do setStart($1.detail.value))",
+	},
+	mods: ["--mod-date-picker-step-size", "--mod-date-picker-icon-size", "--mod-date-picker-focus-color"],
+});

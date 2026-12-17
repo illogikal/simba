@@ -1,6 +1,7 @@
 # All of the ColorWheel's styles: Spectrum's colour wheel CSS, copied into Imba by
 # `bun run styles`, and the tag's own rules in the file's "Local styles" section.
 import './color-wheel.styles'
+import '../../lib/validation.styles'
 import { ColorWheelStore } from './color-wheel.store'
 import { connectStore } from '../../lib/store-tag'
 import { ColorHandle } from '../color-handle/color-handle'
@@ -105,6 +106,9 @@ export tag ColorWheel
 
 	def handleInput e
 		return if store.disabled
+		# the range input's own `input` bubbles; the one a page listens for is ours, with the
+		# colour in its detail, so the native one stops here
+		e.stopPropagation!
 		store.setHue(Number(e.target.value))
 		emit('input', store.detail)
 		for area in nestedAreas!
@@ -120,13 +124,16 @@ export tag ColorWheel
 		for area in nestedAreas!
 			area.store.setHue(store.hue)
 
-	<self.isn-ColorWheel>
+	<self.isn-ColorWheel.isn-Validated
+		.is-valid=store.isValid
+		.is-invalid=store.isInvalid
+	>
 		<div$wheel.spectrum-ColorWheel
 			.is-disabled=store.disabled
 			.is-dragged=dragging
 			.is-focused=focused
 			style=store.sizeStyle
-			@touch.fit(0, 100, 0.1)=handleTouch
+			@touch.fit($wheel, 0, 100, 0.1)=handleTouch
 		>
 			<div.spectrum-ColorWheel-wheel.isn-ColorWheel-ring style=store.wheelStyle>
 			<div.spectrum-ColorWheel-border.isn-ColorWheel-border>
@@ -135,12 +142,12 @@ export tag ColorWheel
 				disabled=store.disabled
 				focused=focused
 				style=store.handleStyle
-				@touch.pin.fit($wheel, 0, 100, 0.1)=handleTouch
-				# style="transition: transform 0.3s; left: {split.x || 0}%;top: {split.y || 0}%;"
+				@touch.fit($wheel, 0, 100, 0.1)=handleTouch
 			>
 				<ColorLoupe color=store.swatch open=(dragging and !store.disabled) flipped=loupeFlipped>
 			<input$input.spectrum-ColorWheel-slider
 				type='range'
+				ariaInvalid=store.ariaInvalid
 				min='0'
 				max='360'
 				step='1'

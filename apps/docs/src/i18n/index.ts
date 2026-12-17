@@ -86,7 +86,12 @@ export async function setLocale(code: string): Promise<boolean> {
 
 /** The words simba's components use by default (a ProgressCircle's label, "Save pending"), in this language. */
 function setLibraryStrings(): void {
-	setStrings({ loading: i18n.t("library.loading"), pending: i18n.t("library.pending") });
+	setStrings({
+		loading: i18n.t("library.loading"),
+		pending: i18n.t("library.pending"),
+		selected: i18n.t("library.selected"),
+		ago: i18n.t("library.ago"),
+	});
 }
 
 /** The saved choice, else the browser's first language we have (exact, then by base: de-AT → de), else English. */

@@ -132,11 +132,22 @@ const es: Messages = {
 			progress: "Progreso",
 		},
 		values: {
+			invalid: "Comprobado y erróneo",
+			valid: "Comprobado y correcto",
+			contains: "En cualquier parte de la fila",
+			starts: "Al principio de la fila",
+			decimal: "Número llano",
+			currency: "Dinero",
+			percent: "Porcentaje",
+			browser: "Ventana de navegador",
+			phone: "Teléfono",
+			both: "Los dos",
 			square: "El cuadrado de siempre",
 			"hue-lightness": "Arcoíris: tono y claridad",
 			"hue-saturation": "Arcoíris: tono e intensidad",
 			hsv: "HSV",
 			oklch: "OKLCH",
+			okhsv: "OKHSV",
 			hex: "Hex",
 			rgb: "rgb()",
 			hsl: "hsl()",
@@ -174,6 +185,7 @@ const es: Messages = {
 			right: "A la derecha del campo",
 			informative: "Informativo",
 			neutral: "Neutro",
+			colored: "Según el estado",
 			positive: "Positivo",
 			notice: "Aviso",
 			negative: "Negativo",
@@ -229,6 +241,256 @@ const es: Messages = {
 		},
 	},
 	components: {
+		"date-picker": {
+			name: "Selector de fecha",
+			description:
+				"Un campo con un calendario debajo, para un día o para un intervalo. Los días entran y salen como fechas llanas, sin hora ni zona que perder.",
+			props: {
+				value: { placeholder: "2027-03-10", description: "El día elegido." },
+				end: { placeholder: "2027-03-17", description: "El otro extremo, cuando se elige un intervalo." },
+				range: { description: "Elegir dos días en lugar de uno." },
+				month: { description: "Qué mes enseña el calendario." },
+				cursor: { description: "El día en que están las flechas." },
+				today: { description: "Cuál es el día de hoy. El tag lo pone al montarse." },
+				min: { placeholder: "2027-01-01", description: "El primer día que se puede elegir." },
+				max: { placeholder: "2027-12-31", description: "El último día que se puede elegir." },
+				locale: {
+					placeholder: "es-MX",
+					description: "El idioma del mes, los días de la semana y el campo. Vacío es el del lector.",
+				},
+				label: { placeholder: "Empieza", description: "Para qué es el campo." },
+				placeholder: { placeholder: "Elige un día", description: "Lo que dice el campo vacío." },
+				size: { description: "Tamaño del campo." },
+				quiet: { description: "Deja el borde en una sola línea debajo." },
+				disabled: { description: "El campo no se puede usar y el teclado lo salta." },
+				readOnly: { description: "El día se puede leer, pero no cambiar." },
+				open: { description: "El calendario está abierto." },
+				validation: { description: "Si lo que hay en el campo se ha comprobado, y cómo salió." },
+				fullWidth: { description: "Ocupa toda la columna en la que está el campo, en vez de su propio ancho." },
+				pickingEnd: {
+					description: "Si el próximo día elegido es el otro extremo del intervalo en vez de su principio.",
+				},
+				hovered: {
+					description:
+						"El día sobre el que está el puntero mientras falta el otro extremo del intervalo; muestra por adelantado lo que tomaría una pulsación.",
+				},
+			},
+			presets: {
+				default: "Por defecto",
+				range: "Un intervalo",
+				bounded: "Dentro de un mes",
+				german: "En alemán",
+				quiet: "Discreto",
+				invalid: "Comprobado y erróneo",
+			},
+			events: {
+				change: "Se eligió un día. El detalle lleva el día y, en un intervalo, su otro extremo.",
+				open: "El calendario se abrió o se cerró.",
+			},
+		},
+		"combo-box": {
+			name: "Cuadro combinado",
+			description:
+				"Un campo de texto con una lista debajo, para elegir entre muchos cuando escribir las primeras letras es más rápido que desplazarse.",
+			props: {
+				options: {
+					placeholder: "gb=Reino Unido, fr=Francia, de=Alemania!",
+					description:
+						"Las filas, separadas por comas o una por línea. Una fila puede llevar su propio valor, y acaba en ! cuando no se puede elegir.",
+				},
+				value: { description: "El valor elegido." },
+				text: { description: "Lo que hay en el campo, que no es lo elegido hasta que se elige." },
+				label: { placeholder: "País", description: "Para qué es el campo." },
+				placeholder: { placeholder: "Escribe para buscar", description: "Lo que dice el campo vacío." },
+				filter: { description: "Cómo se estrecha la lista al escribir." },
+				size: { description: "Tamaño del campo." },
+				quiet: { description: "Deja el borde en una sola línea debajo." },
+				loading: { description: "Enseña que las filas vienen de camino." },
+				disabled: { description: "El campo no se puede usar y el teclado lo salta." },
+				readOnly: { description: "El campo se puede leer y copiar, pero no cambiar." },
+				open: { description: "La lista está abierta." },
+				active: { description: "En qué fila están las flechas." },
+				validation: { description: "Si lo que hay en el campo se ha comprobado, y cómo salió." },
+				fullWidth: { description: "Ocupa toda la columna en la que está el campo, en vez de su propio ancho." },
+				multiple: {
+					description:
+						"Elegir más de uno. La lista sigue abierta mientras se marcan filas, y el campo dice cuántas van.",
+				},
+				values: { placeholder: "fr,jp", description: "Todo lo elegido, como lista de valores separados por comas." },
+				selectedWord: {
+					description: "La palabra que sigue al número cuando hay varias filas elegidas («3 seleccionados»).",
+				},
+			},
+			presets: {
+				default: "Por defecto",
+				starts: "Por el principio",
+				quiet: "Discreto",
+				loading: "Cargando",
+				invalid: "Erróneo",
+				valid: "Comprobado y correcto",
+				multiple: "Varios a la vez",
+			},
+			events: {
+				input: "Se escribió en el campo. El detalle lleva el texto.",
+				change: "Se eligió una fila. El detalle lleva el valor, su etiqueta y el texto.",
+				open: "La lista se abrió o se cerró.",
+			},
+		},
+		dial: {
+			name: "Mando",
+			description:
+				"Una rueda que gira tres cuartos de círculo, para un valor al que una página le deja poco sitio: un volumen, una mezcla, una velocidad.",
+			props: {
+				value: { description: "Hasta dónde está girado el mando." },
+				min: { description: "El valor en su extremo bajo." },
+				max: { description: "El valor en su extremo alto." },
+				step: { description: "Cuánto lo mueve un paso. Cero lo deja girar sin saltos." },
+				label: { placeholder: "Volumen", description: "Para qué es el mando." },
+				showValue: { description: "Mostrar el número junto a la etiqueta." },
+				size: { description: "Tamaño del mando." },
+				disabled: { description: "El mando no se puede girar y el teclado lo salta." },
+				validation: { description: "Si lo que hay en el campo se ha comprobado, y cómo salió." },
+			},
+			presets: {
+				default: "Por defecto",
+				withValue: "Con su valor",
+				steps: "De cinco en cinco",
+				small: "Pequeño",
+				disabled: "Desactivado",
+				invalid: "Comprobado y erróneo",
+			},
+			events: {
+				input: "El mando se está girando. El detalle lleva el valor, su fracción y los dos extremos.",
+				change: "Se soltó el mando. El detalle es el mismo que el de input.",
+			},
+		},
+		"device-mockup": {
+			name: "Maqueta de dispositivo",
+			description:
+				"Una captura dentro de un dispositivo: una ventana de navegador, un teléfono o los dos, para enseñar un trabajo en una página que habla de él.",
+			props: {
+				kind: { description: "En qué dispositivo se enseña la pantalla." },
+				screen: { placeholder: "/images/screen.svg", description: "La imagen dentro de la ventana." },
+				phoneScreen: { placeholder: "/images/screen-small.svg", description: "La imagen dentro del teléfono." },
+				url: { placeholder: "simba.dev", description: "Lo que pone la barra de direcciones." },
+				alt: {
+					description:
+						"Qué se le dice a un lector de pantalla sobre las imágenes. Sin esto son adorno y se pasan por alto.",
+				},
+				shadow: { description: "Levanta los dispositivos de la página con una sombra." },
+				wide: { description: "Una ventana más ancha, para una captura que necesita sitio." },
+			},
+			presets: {
+				default: "Por defecto",
+				phone: "Teléfono",
+				both: "Los dos",
+				flat: "Sin sombra",
+			},
+			demo: { page: "Aquí va tu página", app: "Aquí va tu app" },
+			slots: {
+				browser: "Lo que enseña la ventana, en lugar de una imagen.",
+				phone: "Lo que enseña el teléfono, en lugar de una imagen.",
+			},
+		},
+		"cycle-button": {
+			name: "Botón cíclico",
+			description:
+				"Un botón que recorre una lista corta de estados, uno por pulsación: reproducir y pausar, cuadrícula y lista, encendido y apagado.",
+			props: {
+				states: { placeholder: "play,pause", description: "Los estados, separados por comas." },
+				icons: { placeholder: "Play,Pause", description: "El icono de cada estado, en el mismo orden." },
+				labels: {
+					placeholder: "Play,Pause",
+					description: "Cómo se llama cada estado. Sin esto se usan sus propios nombres.",
+				},
+				index: { description: "En qué estado está ahora." },
+				size: { description: "Tamaño del botón." },
+				treatment: { description: "El discreto quita el fondo hasta que el puntero pasa por encima." },
+				emphasized: { description: "Lo dibuja en el color de acento en lugar de en gris." },
+				hideLabel: { description: "Mostrar solo el icono; el nombre queda para los lectores de pantalla." },
+				disabled: { description: "El botón no se puede pulsar y el teclado lo salta." },
+				indeterminate: {
+					description:
+						"Ningún estado: la raya que lleva un botón cuando lo que cambia está a medias. La siguiente pulsación lo asienta.",
+				},
+				variant: {
+					description:
+						"Coloreado lee los estados como una opinión: verde en el primero, rojo en el último, amarillo mientras está a medias. Un botón discreto lo lleva en el icono y el texto.",
+				},
+			},
+			presets: {
+				default: "Por defecto",
+				play: "Reproducir y pausar",
+				views: "Tres vistas",
+				emphasized: "Destacado",
+				colored: "Coloreado según el estado",
+				coloredQuiet: "Coloreado, discreto, con etiquetas",
+				mixed: "A medias",
+			},
+			events: {
+				change: "El botón avanzó. El detalle lleva el estado, su índice y su nombre.",
+			},
+		},
+		countdown: {
+			name: "Cuenta atrás",
+			description:
+				"Cuánto falta para un momento, unidad a unidad: los días para un lanzamiento, los minutos para el saque — o cuánto hace que ocurrió.",
+			props: {
+				to: { placeholder: "2027-01-01T00:00:00Z", description: "El momento al que cuenta, como fecha y hora." },
+				units: {
+					placeholder: "days,hours,minutes,seconds",
+					description:
+						"Qué unidades se muestran, separadas por comas. Lo que sobra por encima de la mayor se suma a ella.",
+				},
+				now: { description: "El reloj. El tag escribe aquí la hora en cada tictac." },
+				interval: { description: "Cada cuánto hace tictac, en milisegundos." },
+				countUp: { description: "Pasado el momento, seguir contando cuánto hace que fue." },
+				agoWord: { description: "La palabra tras los números una vez pasado el momento («3 días atrás»)." },
+				pad: { description: "Rellenar cada número a dos cifras." },
+				labels: { description: "Mostrar la unidad debajo de cada número." },
+				locale: {
+					placeholder: "es-MX",
+					description: "El idioma de los nombres de las unidades. Vacío es el del lector.",
+				},
+				running: { description: "El reloj corre. Apágalo para dejar los números quietos." },
+			},
+			presets: {
+				default: "Por defecto",
+				short: "Horas, minutos, segundos",
+				long: "Años y meses",
+				bare: "Solo números",
+			},
+			events: {
+				finish: "Llegó el momento. El detalle lleva el momento contado.",
+			},
+		},
+		counter: {
+			name: "Contador",
+			description:
+				"Un número que sube hasta su valor en lugar de aparecer ya puesto, para las cifras de un panel o para el número sobre el que gira una página.",
+			props: {
+				value: { description: "El número hasta el que cuenta. Si se vuelve a fijar, cuenta desde donde iba." },
+				from: { description: "El número por el que empieza, y al que vuelve cuando se cuenta de nuevo." },
+				shown: { description: "Por dónde va la cuenta. El tag lo escribe en cada fotograma." },
+				duration: { description: "Cuánto dura la cuenta, en milisegundos. Cero pone el número de una vez." },
+				decimals: { description: "Cuántos decimales se cuentan y se muestran." },
+				format: { description: "Cómo se escribe el número: llano, como dinero, como porcentaje o abreviado." },
+				currency: { description: "Qué moneda, con su código de tres letras, cuando el número es dinero." },
+				locale: { placeholder: "es-MX", description: "El idioma en que se escribe el número. Vacío es el del lector." },
+				prefix: { description: "Se pone delante del número." },
+				suffix: { description: "Se pone detrás del número." },
+				counting: { description: "Lo pone el contador mientras cuenta." },
+			},
+			presets: {
+				default: "Por defecto",
+				money: "Dinero",
+				compact: "Abreviado",
+				slow: "Lento, con palabra",
+			},
+			events: {
+				complete: "La cuenta llegó a su valor. El detalle lleva el valor.",
+			},
+		},
 		"color-wheel": {
 			name: "Rueda de color",
 			description:
@@ -242,13 +504,17 @@ const es: Messages = {
 					description:
 						"Pone un área de color en el hueco del centro. Un control de esta demo, no una propiedad de la rueda: una app la anida ella misma.",
 				},
-				colorSpace: { description: "En qué espacio se dibuja el anillo. Un anillo OKLCH mantiene una misma claridad." },
+				colorSpace: {
+					description: "En qué espacio se dibuja el anillo. Ambos espacios perceptuales mantienen una misma claridad.",
+				},
 				format: { description: "Cómo se escribe el color al salir: hex, rgb(), hsl() u oklch()." },
+				validation: { description: "Si lo que hay en el campo se ha comprobado, y cómo salió." },
 			},
 			presets: {
 				default: "Predeterminado",
 				withArea: "Con área de color",
 				oklch: "OKLCH",
+				okhsv: "OKHSV",
 				thick: "Anillo más grueso",
 				disabled: "Desactivado",
 			},
@@ -267,7 +533,10 @@ const es: Messages = {
 				x: { description: "El primer eje en el que se mantiene el color: saturación en HSV, croma en OKLCH." },
 				y: { description: "El segundo eje: valor en HSV, luminosidad en OKLCH." },
 				alpha: { description: "Qué tan opaco es el color. La pista alfa lleva este eje de transparente a sólido." },
-				colorSpace: { description: "En qué espacio trabaja la pista. OKLCH mantiene una fila en una misma claridad." },
+				colorSpace: {
+					description:
+						"En qué espacio trabaja la pista. Los espacios perceptuales mantienen una fila en una misma claridad; OKHSV se queda dentro de la gama.",
+				},
 				format: { description: "Cómo se escribe el color al salir: hex, rgb(), hsl() u oklch()." },
 				colors: {
 					placeholder: "#fee8d2, #cfa87a, #658bb2",
@@ -278,12 +547,15 @@ const es: Messages = {
 					description:
 						"Dónde está el tirador en una pista propia, de 0 a 1. Los canales guardan su posición en el color mismo.",
 				},
+				validation: { description: "Si lo que hay en el campo se ha comprobado, y cómo salió." },
+				fullWidth: { description: "Ocupa toda la columna en la que está el campo, en vez de su propio ancho." },
 			},
 			presets: {
 				default: "Tono",
 				saturation: "Cuánto color",
 				alpha: "Qué tan opaco",
 				oklch: "Luminosidad OKLCH",
+				okhsv: "OKHSV",
 				vertical: "Vertical",
 				disabled: "Desactivado",
 				range: "Una pista propia",
@@ -304,17 +576,20 @@ const es: Messages = {
 				y: { description: "Hacia arriba: qué tan claro. Valor en HSV, luminosidad en OKLCH." },
 				alpha: { description: "Qué tan opaco es el color elegido. Se ve sobre el damero del tirador." },
 				colorSpace: {
-					description: "En qué espacio trabaja el cuadrado. OKLCH mantiene una fila en una misma claridad.",
+					description:
+						"En qué espacio trabaja el cuadrado. OKLCH mantiene una fila en una misma claridad; OKHSV también, y sin esquina fuera de gama.",
 				},
 				format: { description: "Cómo se escribe el color al salir: hex, rgb(), hsl() u oklch()." },
 				mode: {
 					description:
 						"Qué dos cosas elige el cuadrado. Los modos arcoíris recorren todos los tonos a lo ancho, así que elige el tono sin una rueda al lado.",
 				},
+				validation: { description: "Si lo que hay en el campo se ha comprobado, y cómo salió." },
 			},
 			presets: {
 				default: "Predeterminado",
 				oklch: "OKLCH",
+				okhsv: "OKHSV",
 				muted: "Un color apagado",
 				disabled: "Desactivado",
 				rainbow: "Arcoíris",
@@ -502,7 +777,6 @@ const es: Messages = {
 						"Ni una cosa ni la otra: la raya que lleva una casilla madre cuando solo algunas de las suyas están marcadas.",
 				},
 				emphasized: { description: "La marca acentuada, cuando la elección pesa." },
-				invalid: { description: "Lo que se marcó, o se dejó sin marcar, no sirve." },
 				readOnly: {
 					description:
 						"Se ve y se lee, pero no se cambia. A diferencia de deshabilitada, sigue en el orden de tabulación.",
@@ -510,8 +784,17 @@ const es: Messages = {
 				disabled: { description: "La casilla no se puede marcar y el teclado la salta." },
 				name: { description: "El nombre con el que la enviaría un formulario." },
 				value: { description: "El valor que enviaría un formulario cuando está marcada." },
+				validation: { description: "Si lo que hay en el campo se ha comprobado, y cómo salió." },
+				fullWidth: { description: "Ocupa toda la columna en la que está el campo, en vez de su propio ancho." },
 			},
-			presets: { default: "Predeterminado", checked: "Marcada", indeterminate: "A medias", disabled: "Deshabilitada" },
+			presets: {
+				default: "Predeterminado",
+				checked: "Marcada",
+				indeterminate: "A medias",
+				disabled: "Deshabilitada",
+				valid: "Comprobado y correcto",
+				invalid: "Comprobado y erróneo",
+			},
 		},
 		card: {
 			name: "Tarjeta",
@@ -1596,7 +1879,7 @@ const es: Messages = {
 				"Para un botón que no está en un formulario, `action=` hace lo mismo en una línea: `<Button action=(do(signal) await save(signal)) successLabel='Saved'> \"Save\"`. No ponga `action=` en un botón con `type='submit'`: el clic también enviaría el formulario, así que el trabajo se haría dos veces. En un formulario, use `type: 'submit'` y llame a `run` desde `@submit`, como arriba; el botón avisa durante el desarrollo si están los dos.",
 		},
 	},
-	library: { loading: "Cargando…", pending: "en curso" },
+	library: { loading: "Cargando…", pending: "en curso", selected: "seleccionados", ago: "atrás" },
 	why: {
 		kb: "%{size} kB",
 		toc: "En esta página",

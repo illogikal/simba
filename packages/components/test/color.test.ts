@@ -8,6 +8,7 @@ import {
 	hueName,
 	hueStops,
 	MAX_CHROMA,
+	type PickedColor,
 	parseColor,
 	toHex,
 	wrapDegrees,
@@ -53,6 +54,36 @@ describe("toHex", () => {
 		const grey = toHex({ hue: 90, x: 0, y: 0.6, alpha: 1 }, "oklch");
 		expect(grey.slice(1, 3)).toBe(grey.slice(3, 5));
 		expect(grey.slice(3, 5)).toBe(grey.slice(5, 7));
+	});
+
+	test("OKHSV reads its axes as HSV's, and every pair of them is a colour a screen can show", () => {
+		// the corners behave as HSV's do: no saturation is a grey, no value is black
+		expect(toHex({ hue: 210, x: 0, y: 1, alpha: 1 }, "okhsv")).toBe("#ffffff");
+		expect(toHex({ hue: 210, x: 1, y: 0, alpha: 1 }, "okhsv")).toBe("#000000");
+		const grey = toHex({ hue: 90, x: 0, y: 0.6, alpha: 1 }, "okhsv");
+		expect(grey.slice(1, 3)).toBe(grey.slice(3, 5));
+		expect(grey.slice(3, 5)).toBe(grey.slice(5, 7));
+	});
+
+	test("an OKHSV row is a different colour at every step, where an OKLCH row is not", () => {
+		// This is the whole reason okhsv is offered. A square's x axis is drawn across its
+		// width, so a pixel that picks the same colour as the one beside it is a pixel the
+		// drag cannot reach: in OKLCH the chroma axis runs well past what sRGB holds at some
+		// hues, and everything past the edge is clamped back to the edge's own colour.
+		const row = (space: "oklch" | "okhsv", hue: number, y: number) =>
+			Array.from({ length: 40 }, (_, i) => toHex({ hue, x: i / 39, y, alpha: 1 }, space));
+		const stuck = (space: "oklch" | "okhsv", hue: number, y: number) => {
+			const colors = row(space, hue, y);
+			return colors.length - new Set(colors).size;
+		};
+		// cyan is the worst of it: most of an OKLCH row there is one colour over and over
+		expect(stuck("oklch", 180, 0.5)).toBeGreaterThan(20);
+		// the same row in okhsv moves the whole way across (a step or two can round together)
+		for (const hue of [0, 60, 100, 180, 240, 300]) {
+			for (const y of [0.2, 0.5, 0.8]) {
+				expect(stuck("okhsv", hue, y), `okhsv hue ${hue} at ${y}`).toBeLessThanOrEqual(2);
+			}
+		}
 	});
 
 	test("chroma past what a screen can show is brought back in, not clipped to nonsense", () => {
@@ -107,11 +138,23 @@ describe("parseColor", () => {
 		expect(parsed?.x).toBeCloseTo(0.15 / MAX_CHROMA, 5);
 	});
 
-	test("a colour read into the other space comes back as that space's axes", () => {
+	test("a colour read into another space comes back as that space's axes", () => {
 		const hsv = parseColor("#ff0000", "hsv");
 		expect(hsv).toEqual({ hue: 0, x: 1, y: 1, alpha: 1 });
 		const oklch = parseColor("#ff0000", "oklch");
 		expect(oklch?.y).toBeCloseTo(0.6279, 3);
+		// okhsv puts pure red at the far corner the way HSV does, but by its own reckoning
+		const okhsv = parseColor("#ff0000", "okhsv");
+		expect(okhsv?.x).toBeCloseTo(1, 2);
+		expect(okhsv?.y).toBeCloseTo(1, 2);
+	});
+
+	test("a colour survives a round trip through okhsv", () => {
+		for (const text of ["#ff0000", "#1473e6", "#7f7f7f", "#2f4b6b"]) {
+			const picked = parseColor(text, "okhsv");
+			expect(picked, text).not.toBeNull();
+			expect(toHex(picked as PickedColor, "okhsv"), text).toBe(text);
+		}
 	});
 
 	test("an alpha comes through whichever way it was written", () => {

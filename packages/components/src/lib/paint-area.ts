@@ -8,6 +8,9 @@
  *   can actually show depends on how light the colour is, so the right-hand edge of the square
  *   is a curve — wide in the middle lightnesses, pinched at both ends — and no pair of
  *   gradients follows it.
+ * - **OKHSV** has no such edge to draw, since its axes are fitted to the gamut, but its ramps
+ *   are OKLab's rather than sRGB's: a gradient between two of its colours takes a different
+ *   path through the square than the space itself does, so it is painted too.
  * - **The rainbow modes**, where the hue runs across the square, are a dozen gradients' worth
  *   of hue stops crossed with a second axis; painting them is both exact and less code.
  *

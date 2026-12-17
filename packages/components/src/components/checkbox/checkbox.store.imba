@@ -1,4 +1,5 @@
 import { types } from 'mobx-state-tree'
+import { ariaInvalidFor, VALIDATION_STATES } from '../../lib/field'
 import { storeActions, storeFactory } from '../../lib/store-tag'
 
 export const CHECKBOX_SIZES = ['S', 'M', 'L', 'XL']
@@ -15,7 +16,10 @@ export const CheckboxStore = types.model('CheckboxStore', {
 	indeterminate: types.optional(types.boolean, no)
 	# The accented tick Spectrum uses where the choice carries weight.
 	emphasized: types.optional(types.boolean, no)
-	invalid: types.optional(types.boolean, no)
+	# Whether what the field holds has been checked, and how it came out. One prop rather than
+	# two booleans, so "valid and invalid at once" cannot be said (see lib/field.ts). Spectrum
+	# draws the invalid box; the valid one is ours, in validation.styles.imba.
+	validation: types.optional(types.enumeration('CheckboxValidation', VALIDATION_STATES), 'none')
 	# Shown, read out, and not to be changed. Unlike `disabled` it stays in the tab order,
 	# because a value worth reading is worth reaching.
 	readOnly: types.optional(types.boolean, no)
@@ -23,10 +27,21 @@ export const CheckboxStore = types.model('CheckboxStore', {
 	# The name and value a form would send, when the checkbox is in one.
 	name: types.optional(types.string, '')
 	value: types.optional(types.string, 'on')
+	# Fill the column the checkbox is in, rather than sitting at the width of its own label.
+	fullWidth: types.optional(types.boolean, no)
 }).views(do(store)
 	{
 		get sizeClass
 			"spectrum-Checkbox--size{store.size}"
+
+		get isValid
+			store.validation == 'valid'
+
+		get isInvalid
+			store.validation == 'invalid'
+
+		get ariaInvalid
+			ariaInvalidFor(store.validation)
 
 		get locked
 			store.disabled or store.readOnly

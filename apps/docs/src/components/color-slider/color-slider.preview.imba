@@ -11,10 +11,22 @@ import { ColorReadout } from '../../docs/color-readout'
 export tag ColorSliderPreview
 	prop values = {}
 	prop styleText = ''
+	prop change = null
 
 	store = ColorSliderStore.create!
 
 	#applied = {}
+
+	# Dragging the handle in the page is the same as moving it in the playground: the channel
+	# it carries goes back, so the Options tab and the code window show it.
+	def moved e
+		return unless change
+		const channel = e.detail.channel
+		if channel == 'range' then change('position', e.detail.value)
+		elif channel == 'hue' then change('hue', e.detail.hue)
+		elif channel == 'alpha' then change('alpha', e.detail.alpha)
+		elif channel == 'x' then change('x', e.detail.x)
+		elif channel == 'y' then change('y', e.detail.y)
 
 	def render
 		const changed = changedValues(#applied, values)
@@ -22,5 +34,5 @@ export tag ColorSliderPreview
 			#applied = { ...values }
 			store.update(changed)
 		<self.isn-ColorPreview>
-			<ColorSlider store=store style=styleText @input=imba.commit! @change=imba.commit!>
+			<ColorSlider store=store style=styleText @input=moved @change=moved>
 			<ColorReadout detail=store.detail>

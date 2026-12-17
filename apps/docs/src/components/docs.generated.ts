@@ -2,7 +2,7 @@
 import type { DocSpec } from "../docs/spec";
 
 /** Every documented component, in folder order. */
-export const docIds: string[] = ["accordion", "action-bar", "action-button", "action-group", "action-menu", "asset", "asset-card", "asset-list", "audio-player", "avatar", "badge", "breadcrumbs", "button", "button-group", "card", "card-container", "checkbox", "clear-button", "clickout", "close-button", "coach-indicator", "coach-mark", "color-area", "color-handle", "color-loupe", "color-slider", "color-wheel", "field-label", "gallery-card", "icon", "progress-circle"];
+export const docIds: string[] = ["accordion", "action-bar", "action-button", "action-group", "action-menu", "asset", "asset-card", "asset-list", "audio-player", "avatar", "badge", "breadcrumbs", "button", "button-group", "card", "card-container", "checkbox", "clear-button", "clickout", "close-button", "coach-indicator", "coach-mark", "color-area", "color-handle", "color-loupe", "color-slider", "color-wheel", "combo-box", "countdown", "counter", "cycle-button", "date-picker", "device-mockup", "dial", "field-label", "gallery-card", "icon", "progress-circle"];
 
 /** Each component's spec, loaded with its page (src/docs/registry.ts caches them). */
 export const docLoaders: Record<string, () => Promise<DocSpec>> = {
@@ -33,6 +33,13 @@ export const docLoaders: Record<string, () => Promise<DocSpec>> = {
 	"color-loupe": () => import("./color-loupe/color-loupe.docs").then((m) => m.colorLoupeDocs),
 	"color-slider": () => import("./color-slider/color-slider.docs").then((m) => m.colorSliderDocs),
 	"color-wheel": () => import("./color-wheel/color-wheel.docs").then((m) => m.colorWheelDocs),
+	"combo-box": () => import("./combo-box/combo-box.docs").then((m) => m.comboBoxDocs),
+	countdown: () => import("./countdown/countdown.docs").then((m) => m.countdownDocs),
+	counter: () => import("./counter/counter.docs").then((m) => m.counterDocs),
+	"cycle-button": () => import("./cycle-button/cycle-button.docs").then((m) => m.cycleButtonDocs),
+	"date-picker": () => import("./date-picker/date-picker.docs").then((m) => m.datePickerDocs),
+	"device-mockup": () => import("./device-mockup/device-mockup.docs").then((m) => m.deviceMockupDocs),
+	dial: () => import("./dial/dial.docs").then((m) => m.dialDocs),
 	"field-label": () => import("./field-label/field-label.docs").then((m) => m.fieldLabelDocs),
 	"gallery-card": () => import("./gallery-card/gallery-card.docs").then((m) => m.galleryCardDocs),
 	icon: () => import("./icon/icon.docs").then((m) => m.iconDocs),
