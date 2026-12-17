@@ -1842,11 +1842,25 @@ global css .isn-ComboBox-validationIcon
 	block-size: var(--mod-combo-box-validation-icon-size, var(--spectrum-workflow-icon-size-100))
 
 # The tick on a row that has been picked, in a list you can pick several from.
-global css .isn-ComboBox-tick
+# The tick on a picked row sits at the right end of it, in line with the label.
+#
+# Spectrum lays a row out as a grid and puts a `.spectrum-Menu-checkmark` in `checkmarkArea`,
+# a column to the *left* of the label — and gives it a top margin (for aligning to the first
+# line of a wrapping label) and an inline-end margin (for a chevron after it). So the
+# `margin-inline-start: auto` this used to push the tick right did nothing at all: `auto`
+# margins move a flex item, not a grid one. The tick was drawn on the left of every picked row
+# with Spectrum's two margins still on it.
+#
+# Three classes, because Spectrum's own rule carries the weight of two and is in the bundle
+# twice — this file and the ActionMenu's both ship the menu CSS — so source order cannot
+# settle it.
+global css .isn-ComboBox-popup .spectrum-Menu-item .isn-ComboBox-tick
+	grid-area: actionsArea
+	justify-self: end
+	align-self: center
+	margin: 0
 	inline-size: var(--mod-combo-box-tick-size, var(--spectrum-workflow-icon-size-75))
 	block-size: var(--mod-combo-box-tick-size, var(--spectrum-workflow-icon-size-75))
-	margin-inline-start: auto
-	flex: none
 
 # Spectrum's picker button draws its own chevron from an icon font-sized box; ours is drawn
 # as a path, so it takes the size from the button.

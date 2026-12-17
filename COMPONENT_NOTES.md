@@ -286,6 +286,36 @@ Nothing ever carries a class by that name, so none of them had ever played. They
 animation is shared now, in `lib/popover.styles.imba`, and `test/popover-css.test.ts` fails if
 any styles file mentions `@popover-open` again.
 
+### A leftover `gap` on a Spectrum grid
+
+Not an Imba trap, but the same shape of failure: a rule that stopped being true when the markup
+moved under it.
+
+`.isn-ActionMenuItem` carried `display: flex`, `align-items: center` and a `gap`, from when a
+menu row was a plain div. Once the row also carried `.spectrum-Menu-item`, Spectrum's `display:
+grid` won — same weight, later in the file — but the `gap` did not lose; a grid simply read it
+as a row gap. Spectrum's item grid has four rows, three of them empty in an ordinary row, so
+three 12px gaps were added to every item: a 33px row drawn 69px tall.
+
+Two things to take from it:
+
+- **A `gap` outlives the `display` it was written for.** When a Spectrum class takes over an
+  element's layout, delete the layout properties that were standing in for it, not just the
+  `display`.
+- **Spectrum places every part of a menu item by grid area** (`labelArea`, `checkmarkArea`,
+  `actionsArea`, and more), so a part positioned by flex tricks — `margin-inline-start: auto`
+  to push a tick right — stops working silently and lands wherever its area says. Place it by
+  area instead. Note that Spectrum's own `.spectrum-Menu .spectrum-Menu-checkmark` is in the
+  bundle **twice**, because the ComboBox ships the menu CSS as well, so a two-class override
+  cannot count on winning on source order. Use three.
+- **An `auto` margin moves a flex item, not a grid one.** `margin-inline-start: auto` is the
+  flex idiom for "push this to the end", and on a grid it does nothing at all — the item stays
+  wherever its area puts it. Both the ActionMenu's tick and the ComboBox's had one, and both
+  were silently sitting in Spectrum's left-hand `checkmarkArea`.
+- **Spectrum's checkmark carries margins of its own**: a top one, because it aligns to the
+  first line of a wrapping label (`align-self: start`), and an inline-end one for a chevron
+  after it. A tick that is centred and last in its row wants neither.
+
 ### A comma inside `@not()` in a `@media` block invalidates the rule
 
 The third of these, and the one that had cost the most. Imba reads a comma inside a modifier's
