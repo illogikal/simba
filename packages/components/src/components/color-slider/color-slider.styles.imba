@@ -104,6 +104,14 @@ global css @media(prefers-reduced-motion: no-preference)
 	global css .isn-ColorSlider .spectrum-ColorSlider-handle
 		transition: transform var(--spectrum-animation-duration-100) ease-out
 
+# A slider asked to fill its column takes the width it is given, rather than its own length.
+global css .isn-ColorSlider.is-full-width
+	display: block
+	inline-size: 100%
+
+global css .isn-ColorSlider.is-full-width .spectrum-ColorSlider
+	inline-size: 100%
+
 global css .isn-ColorSlider
 	display: inline-block
 

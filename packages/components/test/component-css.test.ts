@@ -91,12 +91,77 @@ describe("spectrum → imba conversion", () => {
 		]);
 	});
 
-	test("inset avoids Imba's position:absolute alias; !important is refused", () => {
+	test("inset avoids Imba's position:absolute alias; !important becomes a property modifier", () => {
 		expect(convertDecl(["inset", "0"])).toEqual([
 			["inset-block", "0"],
 			["inset-inline", "0"],
 		]);
-		expect(() => convertDecl(["color", "red !important"])).toThrow();
+		// Imba writes it on the property, and puts it on every longhand the shorthand becomes
+		expect(convertDecl(["color", "red !important"])).toEqual([["color@important", "red"]]);
+		expect(convertDecl(["inset", "0 !important"])).toEqual([
+			["inset-block@important", "0"],
+			["inset-inline@important", "0"],
+		]);
+	});
+
+	test("a vendor pseudo-class is dropped, a vendor pseudo-element kept", () => {
+		const imba = cssToImba(".a:-moz-ui-invalid { color: red } .b::-webkit-search-cancel-button { display: none }");
+		expect(imba).not.toContain("-moz-ui-invalid");
+		expect(imba).toContain("global css .b::-webkit-search-cancel-button");
+	});
+
+	test(":has() becomes @has(), which compiles back to :has()", () => {
+		expect(convertSelector(".a:has(:focus) .b")).toBe(".a@has(@focus) .b");
+		const result = compile("global css .a@has(@focus)\n\tcolor: red\n", {
+			sourcePath: "x.imba",
+			platform: "browser",
+		}) as { js: string; errors?: unknown[] };
+		expect(result.errors ?? []).toEqual([]);
+		expect(result.js).toContain(":has(");
+		expect(result.js).toContain(":focus");
+	});
+
+	test(":not() is chained one argument at a time, never a comma list", () => {
+		// A comma inside a modifier's brackets is read as the end of a selector in a list when
+		// the rule is in a @media block, and what follows is prefixed with the media condition:
+		//   .a@not(.x, .y)  ->  .a:not(.x, :media(hover: hover) .y)
+		// `:media(…)` is not a pseudo-class, so the selector is invalid and the browser throws
+		// the rule away. Nine rules were lost to this, every one of them a hover state, because
+		// `@media (hover: hover)` is where Spectrum puts hover.
+		expect(convertSelector(".a:hover:not(.x, .y)")).toBe(".a@hover@not(.x)@not(.y)");
+		expect(convertSelector(".a:not(.x)")).toBe(".a@not(.x)");
+		expect(convertSelector(".a:not(:disabled, .b, .c):focus")).toBe(".a@not(@disabled)@not(.b)@not(.c)@focus");
+
+		// the behaviour itself, so this still means something if Imba ever fixes it
+		const broken = compile("global css @media(hover: hover)\n\t.a@not(.x, .y)\n\t\tcolor: red\n", {
+			sourcePath: "x.imba",
+			platform: "browser",
+		}) as { js: string };
+		expect(broken.js).toContain(":media(");
+		const chained = compile("global css @media(hover: hover)\n\t.a@not(.x)@not(.y)\n\t\tcolor: red\n", {
+			sourcePath: "x.imba",
+			platform: "browser",
+		}) as { js: string };
+		expect(chained.js).not.toContain(":media(");
+		expect(chained.js).toContain(":not(.x):not(.y)");
+	});
+
+	test("no component ships a selector the browser would throw away", () => {
+		// the end of the chain: whatever the sources say, nothing compiled may carry `:media(`
+		const components = readdirSync(join(root, "src/components"));
+		for (const name of components) {
+			const path = join(root, `src/components/${name}/${name}.styles.imba`);
+			let source: string;
+			try {
+				source = readFileSync(path, "utf8");
+			} catch {
+				continue;
+			}
+			const result = compile(source, { sourcePath: path, platform: "browser" }) as { js: string };
+			expect(result.js, name).not.toContain(":media(");
+			// and the spelling that causes it, so the cause is caught before the symptom
+			expect(source, name).not.toMatch(/@not\([^)]*,/);
+		}
 	});
 
 	test("media queries and keyframes keep their rules", () => {
@@ -451,8 +516,18 @@ describe("an app gets the CSS of the components it imports, and no other", () =>
 		const components = readdirSync(join(root, "src/components")).map(
 			(name) => `src/components/${name}/${name}.styles.imba`,
 		);
-		// press.styles.imba comes with the buttons: it holds the press animation they share
-		expect(styles).toEqual([...components, "src/lib/press.styles.imba", "src/theme/tokens.styles.imba"].sort());
+		// the three shared files: press.styles.imba holds the press animation the buttons share,
+		// validation.styles.imba the valid and invalid look the fields share, and
+		// popover.styles.imba where every overlay sits
+		expect(styles).toEqual(
+			[
+				...components,
+				"src/lib/popover.styles.imba",
+				"src/lib/press.styles.imba",
+				"src/lib/validation.styles.imba",
+				"src/theme/tokens.styles.imba",
+			].sort(),
+		);
 	});
 
 	test("one component: its CSS and its dependencies' (a Button shows an Icon and a ProgressCircle)", async () => {

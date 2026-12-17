@@ -10,15 +10,19 @@ export interface CheckboxProps {
 	checked: boolean;
 	indeterminate: boolean;
 	emphasized: boolean;
-	invalid: boolean;
+	validation: "none" | "valid" | "invalid";
 	readOnly: boolean;
 	disabled: boolean;
 	name: string;
 	value: string;
+	fullWidth: boolean;
 }
 
 export interface CheckboxInstance extends CheckboxProps, StoreActions<CheckboxProps>, IStateTreeNode {
 	readonly sizeClass: string;
+	readonly isValid: boolean;
+	readonly isInvalid: boolean;
+	readonly ariaInvalid: unknown;
 	readonly locked: boolean;
 	readonly ariaChecked: string;
 	setChecked: (...args: any[]) => any;

@@ -1,4 +1,5 @@
 import { COLOR_AREA_MODES, COLOR_FORMATS, COLOR_SPACES } from "simba/color-area";
+import { VALIDATION_STATES } from "simba/field";
 import { defineDocs, enumOptions } from "../../docs/spec";
 
 export const colorAreaDocs = defineDocs({
@@ -18,11 +19,13 @@ export const colorAreaDocs = defineDocs({
 		colorSpace: { type: "enum", default: "hsv", group: "content", options: enumOptions(COLOR_SPACES) },
 		format: { type: "enum", default: "hex", group: "content", options: enumOptions(COLOR_FORMATS) },
 		size: { type: "string", default: "192px", example: "240px", group: "appearance" },
+		validation: { type: "enum", default: "none", group: "state", options: enumOptions(VALIDATION_STATES) },
 		disabled: { type: "boolean", default: false, group: "state" },
 	},
 	presets: [
 		{ id: "default", values: {} },
 		{ id: "oklch", values: { colorSpace: "oklch", format: "oklch", y: 0.7, x: 0.5 } },
+		{ id: "okhsv", values: { colorSpace: "okhsv", x: 0.8, y: 0.9 } },
 		{ id: "rainbow", values: { mode: "hue-lightness" } },
 		{ id: "rainbowSaturation", values: { mode: "hue-saturation", y: 0.9 } },
 		{ id: "rainbowOklch", values: { mode: "hue-lightness", colorSpace: "oklch", x: 0.5 } },

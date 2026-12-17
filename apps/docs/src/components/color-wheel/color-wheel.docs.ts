@@ -1,4 +1,5 @@
 import { COLOR_FORMATS, COLOR_SPACES } from "simba/color-wheel";
+import { VALIDATION_STATES } from "simba/field";
 import { defineDocs, enumOptions } from "../../docs/spec";
 
 export const colorWheelDocs = defineDocs({
@@ -15,6 +16,7 @@ export const colorWheelDocs = defineDocs({
 		format: { type: "enum", default: "hex", group: "content", options: enumOptions(COLOR_FORMATS) },
 		size: { type: "string", default: "192px", example: "240px", group: "appearance" },
 		thickness: { type: "string", default: "24px", example: "32px", group: "appearance" },
+		validation: { type: "enum", default: "none", group: "state", options: enumOptions(VALIDATION_STATES) },
 		disabled: { type: "boolean", default: false, group: "state" },
 		withArea: { type: "boolean", default: false, preview: true, group: "content" },
 	},
@@ -22,6 +24,7 @@ export const colorWheelDocs = defineDocs({
 		{ id: "default", values: {} },
 		{ id: "withArea", values: { withArea: true } },
 		{ id: "oklch", values: { colorSpace: "oklch" } },
+		{ id: "okhsv", values: { colorSpace: "okhsv" } },
 		{ id: "thick", values: { thickness: "36px", size: "220px" } },
 		{ id: "disabled", values: { disabled: true } },
 	],

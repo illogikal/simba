@@ -12,15 +12,20 @@ export interface ColorSliderProps {
 	y: number;
 	alpha: number;
 	position: number;
-	colorSpace: "hsv" | "oklch";
+	colorSpace: "hsv" | "oklch" | "okhsv";
 	format: "hex" | "rgb" | "hsl" | "oklch";
 	colors: string;
 	vertical: boolean;
 	length: string;
+	validation: "none" | "valid" | "invalid";
+	fullWidth: boolean;
 	disabled: boolean;
 }
 
 export interface ColorSliderInstance extends ColorSliderProps, StoreActions<ColorSliderProps>, IStateTreeNode {
+	readonly isValid: boolean;
+	readonly isInvalid: boolean;
+	readonly ariaInvalid: unknown;
 	readonly picked: unknown;
 	readonly shown: unknown;
 	readonly rangeColors: unknown[];

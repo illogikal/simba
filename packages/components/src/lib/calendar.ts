@@ -1,0 +1,148 @@
+/**
+ * The date arithmetic behind the DatePicker's calendar: parsing and writing plain `YYYY-MM-DD`
+ * days, stepping months, and laying a month out as the weeks a calendar draws.
+ *
+ * Everything here works in calendar days, not instants: a day is the date somebody wrote on a
+ * form, so it carries no time and no zone, and is held as a `YYYY-MM-DD` string. Inside, a day
+ * is a UTC `Date` at midnight, which makes the arithmetic the same everywhere in the world —
+ * a local-midnight `Date` moves a day either way across a daylight-saving change.
+ */
+
+export type Day = {
+	/** the day itself, `YYYY-MM-DD` */
+	iso: string;
+	/** the number drawn in the cell */
+	date: number;
+	/** belongs to the month before or after the one on show */
+	outside: boolean;
+};
+
+const DAY = 86_400_000;
+
+/** A `YYYY-MM-DD` day as a UTC Date, or null when it isn't one. */
+export function parseDay(text: string): Date | null {
+	const match = /^(\d{4})-(\d{2})-(\d{2})/.exec((text ?? "").trim());
+	if (!match) return null;
+	const [, year, month, day] = match as unknown as [string, string, string, string];
+	const date = new Date(Date.UTC(Number(year), Number(month) - 1, Number(day)));
+	// a date that rolled over (2026-02-31) is not the day that was written
+	if (date.getUTCMonth() !== Number(month) - 1 || date.getUTCDate() !== Number(day)) return null;
+	return Number.isNaN(date.getTime()) ? null : date;
+}
+
+/** A UTC Date as `YYYY-MM-DD`. */
+export function toDay(date: Date): string {
+	return date.toISOString().slice(0, 10);
+}
+
+/** Today, as the browser's own clock reads it — the local day, not the UTC one. */
+export function todayDay(now: Date = new Date()): string {
+	return toDay(new Date(Date.UTC(now.getFullYear(), now.getMonth(), now.getDate())));
+}
+
+export function addDays(date: Date, days: number): Date {
+	return new Date(date.getTime() + days * DAY);
+}
+
+/** Months step by calendar: the 31st of a month with a shorter one after it lands on its last day. */
+export function addMonths(date: Date, months: number): Date {
+	const year = date.getUTCFullYear();
+	const month = date.getUTCMonth() + months;
+	const last = new Date(Date.UTC(year, month + 1, 0)).getUTCDate();
+	return new Date(Date.UTC(year, month, Math.min(date.getUTCDate(), last)));
+}
+
+export function startOfMonth(date: Date): Date {
+	return new Date(Date.UTC(date.getUTCFullYear(), date.getUTCMonth(), 1));
+}
+
+/** Days apart, counted in whole days (negative when `a` is the later one). */
+export function daysBetween(a: Date, b: Date): number {
+	return Math.round((b.getTime() - a.getTime()) / DAY);
+}
+
+export function sameDay(a: Date | null, b: Date | null): boolean {
+	return !!a && !!b && a.getTime() === b.getTime();
+}
+
+export function isBefore(a: Date, b: Date): boolean {
+	return a.getTime() < b.getTime();
+}
+
+/**
+ * Which day a week starts on in a language: 0 for Sunday, 1 for Monday. Modern browsers know
+ * (`Intl.Locale`'s week info); where they don't, Monday is the answer for most of the world,
+ * and the languages that start on Sunday are listed.
+ */
+const SUNDAY_FIRST = new Set(["en-US", "en-CA", "en-AU", "ja", "he", "pt-BR", "ko", "zh-TW"]);
+
+export function firstDayOfWeek(locale?: string): number {
+	try {
+		const resolved = new Intl.Locale(locale || Intl.DateTimeFormat().resolvedOptions().locale);
+		// `getWeekInfo()` in newer browsers, `weekInfo` in slightly older ones
+		const info =
+			typeof (resolved as { getWeekInfo?: () => { firstDay: number } }).getWeekInfo === "function"
+				? (resolved as { getWeekInfo: () => { firstDay: number } }).getWeekInfo()
+				: (resolved as { weekInfo?: { firstDay: number } }).weekInfo;
+		// Intl counts Monday as 1 and Sunday as 7; a calendar column counts Sunday as 0
+		if (info?.firstDay) return info.firstDay % 7;
+		const tag = resolved.toString();
+		return SUNDAY_FIRST.has(tag) || SUNDAY_FIRST.has(tag.split("-")[0] ?? "") ? 0 : 1;
+	} catch {
+		return 1;
+	}
+}
+
+/**
+ * A month as the weeks a calendar draws: whole weeks, starting on the week's own first day,
+ * with the days either side of the month marked `outside`. Always six rows, so a calendar
+ * doesn't change height from one month to the next.
+ */
+export function monthWeeks(month: Date, weekStart = 1): Day[][] {
+	const first = startOfMonth(month);
+	const lead = (first.getUTCDay() - weekStart + 7) % 7;
+	const start = addDays(first, -lead);
+	const weeks: Day[][] = [];
+	for (let week = 0; week < 6; week++) {
+		const days: Day[] = [];
+		for (let day = 0; day < 7; day++) {
+			const date = addDays(start, week * 7 + day);
+			days.push({
+				iso: toDay(date),
+				date: date.getUTCDate(),
+				outside: date.getUTCMonth() !== first.getUTCMonth(),
+			});
+		}
+		weeks.push(days);
+	}
+	return weeks;
+}
+
+/** The week's days as a reader's own language writes them, narrow ('M') and long ('Monday'). */
+export function weekdayNames(locale: string | undefined, weekStart: number): { short: string; long: string }[] {
+	const narrow = new Intl.DateTimeFormat(locale || undefined, { weekday: "narrow", timeZone: "UTC" });
+	const long = new Intl.DateTimeFormat(locale || undefined, { weekday: "long", timeZone: "UTC" });
+	// 2024-01-07 is a Sunday, so day 0 of the week is where the walk starts
+	const sunday = new Date(Date.UTC(2024, 0, 7));
+	return Array.from({ length: 7 }, (_, at) => {
+		const date = addDays(sunday, (weekStart + at) % 7);
+		return { short: narrow.format(date), long: long.format(date) };
+	});
+}
+
+/** A month's own name and year, as the reader's language writes them ("March 2027"). */
+export function monthName(month: Date, locale?: string): string {
+	return new Intl.DateTimeFormat(locale || undefined, { month: "long", year: "numeric", timeZone: "UTC" }).format(
+		month,
+	);
+}
+
+/** A day written out for a page to read ("Monday, 1 March 2027"). */
+export function dayName(day: Date, locale?: string): string {
+	return new Intl.DateTimeFormat(locale || undefined, { dateStyle: "full", timeZone: "UTC" }).format(day);
+}
+
+/** A day written the short way a field shows it ("01/03/2027"), in the reader's own order. */
+export function shortDay(day: Date, locale?: string): string {
+	return new Intl.DateTimeFormat(locale || undefined, { dateStyle: "short", timeZone: "UTC" }).format(day);
+}

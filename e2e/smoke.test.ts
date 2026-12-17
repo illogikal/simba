@@ -2372,3 +2372,438 @@ describe("Second-pass fixes in the page", () => {
 		await page.close();
 	});
 });
+
+describe("Combo box behaviour in the page", () => {
+	test("typing narrows the list, and a row can be picked with the keyboard", async () => {
+		const { page, errors } = await open(
+			"/components/combo-box?label=Country&options=gb%3DUnited+Kingdom%2Cfr%3DFrance%2Cde%3DGermany%2Ces%3DSpain%2Cit%3DItaly",
+		);
+		const field = page.locator(".isn-Stage-canvas .spectrum-Combobox-input");
+		await field.click();
+		await field.type("fra");
+		await page.waitForTimeout(250);
+		expect(await page.locator("[role=option]").allTextContents()).toEqual(["France"]);
+		// the arrows walk the rows without taking the focus out of the field
+		await page.keyboard.press("ArrowDown");
+		expect(await field.evaluate((el) => document.activeElement === el)).toBe(true);
+		expect(await field.getAttribute("aria-activedescendant")).toBeTruthy();
+		await page.keyboard.press("Enter");
+		await page.waitForTimeout(200);
+		expect(await field.inputValue()).toBe("France");
+		expect(await page.locator("[role=listbox]:visible").count()).toBe(0);
+		expect(errors).toEqual([]);
+		await page.close();
+	});
+
+	test("typing points the keyboard at the first row, so Enter takes it", async () => {
+		const { page, errors } = await open("/components/combo-box?options=one!%2Ctwo%2Cthree");
+		const field = page.locator(".isn-Stage-canvas .spectrum-Combobox-input");
+		await field.click();
+		await field.type("e");
+		await page.waitForTimeout(250);
+		// "one" matches too, but it cannot be picked, so the keyboard passes over it
+		expect(await page.locator("[role=option]").allTextContents()).toEqual(["one", "three"]);
+		expect(await page.locator("[role=option].is-focused").allTextContents()).toEqual(["three"]);
+		await page.keyboard.press("Enter");
+		await page.waitForTimeout(200);
+		expect(await field.inputValue()).toBe("three");
+		expect(errors).toEqual([]);
+		await page.close();
+	});
+
+	test("the spinner sits inside the field, where Spectrum puts it", async () => {
+		const { page, errors } = await open("/components/combo-box?label=Country&options=gb%3DUnited+Kingdom&loading=true");
+		const field = (await page.locator(".isn-Stage-canvas .spectrum-Combobox").boundingBox())!;
+		const spinner = (await page.locator(".isn-Stage-canvas .spectrum-ProgressCircle").boundingBox())!;
+		expect(spinner.x).toBeGreaterThan(field.x);
+		expect(spinner.x + spinner.width).toBeLessThan(field.x + field.width);
+		expect(spinner.y).toBeGreaterThan(field.y);
+		expect(errors).toEqual([]);
+		await page.close();
+	});
+
+	test("the button opens the list, Escape shuts it, and the field keeps the focus", async () => {
+		const { page, errors } = await open(
+			"/components/combo-box?label=Country&options=gb%3DUnited+Kingdom%2Cfr%3DFrance%2Cde%3DGermany%2Ces%3DSpain%2Cit%3DItaly",
+		);
+		await page.locator(".isn-Stage-canvas .spectrum-Combobox-button").click();
+		await page.waitForTimeout(250);
+		expect(await page.locator("[role=option]").count()).toBeGreaterThan(3);
+		await page.keyboard.press("Escape");
+		await page.waitForTimeout(200);
+		expect(await page.locator("[role=listbox]:visible").count()).toBe(0);
+		expect(
+			await page.locator(".isn-Stage-canvas .spectrum-Combobox-input").evaluate((el) => document.activeElement === el),
+		).toBe(true);
+		expect(errors).toEqual([]);
+		await page.close();
+	});
+
+	test("a row that cannot be picked is passed over by the arrows", async () => {
+		const { page, errors } = await open("/components/combo-box?options=one,two!,three");
+		const field = page.locator(".isn-Stage-canvas .spectrum-Combobox-input");
+		await field.click();
+		await page.waitForTimeout(250);
+		await page.keyboard.press("ArrowDown");
+		await page.waitForTimeout(150);
+		await page.keyboard.press("ArrowDown");
+		await page.waitForTimeout(150);
+		const active = await field.getAttribute("aria-activedescendant");
+		const row = page.locator(`#${active}`);
+		expect(await row.innerText()).toBe("three");
+		expect(errors).toEqual([]);
+		await page.close();
+	});
+});
+
+describe("Date picker behaviour in the page", () => {
+	test("the calendar opens on the field, and a day can be pressed", async () => {
+		const { page, errors } = await open("/components/date-picker?label=Starts&value=2027-03-10");
+		await page.locator(".isn-Stage-canvas .spectrum-DatePicker-input").click();
+		await page.waitForTimeout(300);
+		expect(await page.locator(".isn-DatePicker-day").count()).toBe(42);
+		expect(await page.locator(".spectrum-Calendar-title").innerText()).toBe("March 2027");
+		await page.locator("[data-day='2027-03-18']").click();
+		await page.waitForTimeout(250);
+		expect(await page.locator(".isn-Stage-canvas .spectrum-DatePicker-input").inputValue()).toContain("18");
+		// a single day is all the calendar was open for
+		expect(await page.locator(".isn-DatePicker-day:visible").count()).toBe(0);
+		expect(errors).toEqual([]);
+		await page.close();
+	});
+
+	test("the arrows walk the grid and the page turns at the edges of the month", async () => {
+		const { page, errors } = await open("/components/date-picker?label=Starts&value=2027-03-10");
+		await page.locator(".isn-Stage-canvas .spectrum-DatePicker-input").click();
+		await page.waitForTimeout(300);
+		const focused = () => page.evaluate(() => document.activeElement?.getAttribute("data-day"));
+		expect(await focused()).toBe("2027-03-10");
+		await page.keyboard.press("ArrowRight");
+		expect(await focused()).toBe("2027-03-11");
+		await page.keyboard.press("ArrowDown");
+		expect(await focused()).toBe("2027-03-18");
+		await page.keyboard.press("PageUp");
+		await page.waitForTimeout(200);
+		expect(await page.locator(".spectrum-Calendar-title").innerText()).toBe("February 2027");
+		await page.keyboard.press("Escape");
+		await page.waitForTimeout(200);
+		expect(await page.locator(".isn-DatePicker-day:visible").count()).toBe(0);
+		expect(errors).toEqual([]);
+		await page.close();
+	});
+
+	test("a range takes two presses and stays open in between", async () => {
+		const { page, errors } = await open("/components/date-picker?range=true&label=Stay&value=&end=");
+		const fields = page.locator(".isn-Stage-canvas .spectrum-DatePicker-input");
+		await fields.first().click();
+		await page.waitForTimeout(300);
+		const day = (n: number) => page.locator(".isn-DatePicker-day").nth(n);
+		await day(10).click();
+		await page.waitForTimeout(200);
+		// still open, waiting for the far end (the days of the month on show are the visible ones)
+		expect(await page.locator(".isn-DatePicker-day:visible").count()).toBeGreaterThan(27);
+		expect(await fields.last().inputValue()).toBe("");
+		await day(14).click();
+		await page.waitForTimeout(250);
+		// both ends are held now, each in its own field
+		expect(await fields.first().inputValue()).not.toBe("");
+		expect(await fields.last().inputValue()).not.toBe("");
+		expect(await page.locator(".isn-DatePicker-day:visible").count()).toBe(0);
+		expect(errors).toEqual([]);
+		await page.close();
+	});
+
+	test("days outside the bounds cannot be pressed, and the months stop with them", async () => {
+		const { page, errors } = await open(
+			"/components/date-picker?label=Starts&value=2027-03-10&min=2027-03-01&max=2027-03-31",
+		);
+		await page.locator(".isn-Stage-canvas .spectrum-DatePicker-input").click();
+		await page.waitForTimeout(300);
+		expect(await page.locator("[data-day='2027-02-28']").getAttribute("class")).toContain("is-disabled");
+		expect(await page.locator(".spectrum-Calendar-prevMonth").isDisabled()).toBe(true);
+		expect(await page.locator(".spectrum-Calendar-nextMonth").isDisabled()).toBe(true);
+		expect(errors).toEqual([]);
+		await page.close();
+	});
+});
+
+describe("Dial, counter, countdown and cycle button in the page", () => {
+	test("the dial turns to where it is dragged, and the ends are the ends", async () => {
+		const { page, errors } = await open("/components/dial?label=Volume&value=40");
+		const knob = (await page.locator(".isn-Stage-canvas .spectrum-Dial-controls").boundingBox())!;
+		const middle = { x: knob.x + knob.width / 2, y: knob.y + knob.height / 2 };
+		const value = () => page.locator(".isn-Stage-canvas .spectrum-Dial-input").inputValue();
+		const drag = async (dx: number, dy: number) => {
+			await page.mouse.move(middle.x, middle.y);
+			await page.mouse.down();
+			await page.mouse.move(middle.x + dx, middle.y + dy, { steps: 4 });
+			await page.mouse.up();
+			await page.waitForTimeout(150);
+		};
+		// down and to the left is the low end, down and to the right the high one
+		await drag(-40, 40);
+		expect(await value()).toBe("0");
+		await drag(40, 40);
+		expect(await value()).toBe("100");
+		// straight up is half way round the sweep
+		await drag(0, -40);
+		expect(await value()).toBe("50");
+		expect(await page.locator(".spectrum-Dial-handle").getAttribute("style")).toContain("rotate(90");
+		expect(errors).toEqual([]);
+		await page.close();
+	});
+
+	test("the counter ends on its value, and says so where a screen reader can read it", async () => {
+		const { page, errors } = await open("/components/counter?value=1200&decimals=0&duration=200");
+		await page.waitForTimeout(600);
+		expect(await page.locator(".isn-Stage-canvas .isn-Counter-value").innerText()).toBe("1,200");
+		expect(await page.locator(".isn-Stage-canvas .isn-Counter-final").innerText()).toBe("1,200");
+		expect(await page.locator(".isn-Stage-canvas .isn-Counter-value").getAttribute("aria-hidden")).toBe("true");
+		expect(errors).toEqual([]);
+		await page.close();
+	});
+
+	test("the countdown counts in the units it was given, and names them for a screen reader", async () => {
+		const { page, errors } = await open("/components/countdown?to=2099-01-01T00:00:00Z&units=days,hours");
+		await page.waitForTimeout(400);
+		const parts = await page.locator(".isn-Stage-canvas .isn-Countdown-part").count();
+		expect(parts).toBe(2);
+		const label = await page.locator(".isn-Stage-canvas .isn-Countdown").getAttribute("aria-label");
+		expect(label).toContain("days");
+		expect(await page.locator(".isn-Stage-canvas .isn-Countdown").getAttribute("role")).toBe("timer");
+		expect(errors).toEqual([]);
+		await page.close();
+	});
+
+	test("the cycle button steps to the next state and says which it is in", async () => {
+		const { page, errors } = await open(
+			"/components/cycle-button?states=play%2Cpause&icons=Play%2CPause&labels=Play%2CPause",
+		);
+		const button = page.locator(".isn-Stage-canvas .isn-CycleButton button");
+		expect(await button.getAttribute("aria-label")).toBe("Play");
+		// it moves on rather than staying pressed, so it is not a toggle
+		expect(await button.getAttribute("aria-pressed")).toBe(null);
+		await button.click();
+		await page.waitForTimeout(250);
+		expect(await button.getAttribute("aria-label")).toBe("Pause");
+		await button.click();
+		await page.waitForTimeout(250);
+		expect(await button.getAttribute("aria-label")).toBe("Play");
+		expect(errors).toEqual([]);
+		await page.close();
+	});
+
+	test("a device mockup puts what it is given in the frame, and hides a picture with nothing to say", async () => {
+		const { page, errors } = await open(
+			"/components/device-mockup?kind=both&url=simba.dev&screen=%2Fimages%2Fscreen.svg",
+		);
+		expect(await page.locator(".isn-Stage-canvas .isn-DeviceMockup-browser").count()).toBe(1);
+		expect(await page.locator(".isn-Stage-canvas .isn-DeviceMockup-phone").count()).toBe(1);
+		expect(await page.locator(".isn-Stage-canvas .isn-DeviceMockup-url").innerText()).toBe("simba.dev");
+		expect(await page.locator(".isn-Stage-canvas .isn-DeviceMockup-image").first().getAttribute("aria-hidden")).toBe(
+			"true",
+		);
+		expect(errors).toEqual([]);
+		await page.close();
+	});
+});
+
+describe("Fields say whether what they hold is right", () => {
+	test("a combo box draws Spectrum's own mark, inside the field", async () => {
+		const { page, errors } = await open(
+			"/components/combo-box?label=Country&options=gb%3DUnited+Kingdom&value=gb&validation=valid",
+		);
+		const mark = page.locator(".isn-Stage-canvas .spectrum-Textfield-validationIcon");
+		expect(await mark.count()).toBe(1);
+		const field = (await page.locator(".isn-Stage-canvas .spectrum-Combobox").boundingBox())!;
+		const box = (await mark.boundingBox())!;
+		expect(box.x).toBeGreaterThan(field.x);
+		// clear of the button at the end of the field
+		expect(box.x + box.width).toBeLessThan(field.x + field.width - 20);
+		expect(await page.locator(".isn-Stage-canvas .spectrum-Combobox-input").getAttribute("aria-invalid")).toBe("false");
+		expect(errors).toEqual([]);
+		await page.close();
+	});
+
+	test("a dial has no field to colour, so it wears the ring the controls share", async () => {
+		const { page, errors } = await open("/components/dial?label=Volume&value=95&validation=invalid");
+		const dial = page.locator(".isn-Stage-canvas .spectrum-Dial");
+		expect(await dial.getAttribute("class")).toContain("isn-Validated");
+		expect(await dial.getAttribute("class")).toContain("is-invalid");
+		const outline = await dial.evaluate((el) => getComputedStyle(el).outlineColor);
+		expect(outline).not.toBe("rgba(0, 0, 0, 0)");
+		expect(await page.locator(".isn-Stage-canvas .spectrum-Dial-input").getAttribute("aria-invalid")).toBe("true");
+		expect(errors).toEqual([]);
+		await page.close();
+	});
+
+	test("a field told to fill its column does", async () => {
+		const { page, errors } = await open("/components/combo-box?label=Country&options=gb%3DUK&fullWidth=true");
+		const stage = (await page.locator(".isn-Stage-canvas").boundingBox())!;
+		const field = (await page.locator(".isn-Stage-canvas .spectrum-Combobox").boundingBox())!;
+		// Spectrum's own width is 192px; filling the column is wider than that
+		expect(field.width).toBeGreaterThan(192);
+		expect(field.width).toBeLessThanOrEqual(stage.width);
+		expect(errors).toEqual([]);
+		await page.close();
+	});
+});
+
+describe("A combo box that takes several", () => {
+	const MANY =
+		"/components/combo-box?label=Countries&multiple=true&options=gb%3DUnited+Kingdom%2Cfr%3DFrance%2Cjp%3DJapan";
+
+	test("rows tick, the list stays open, and the field counts what is picked", async () => {
+		const { page, errors } = await open(MANY);
+		await page.locator(".isn-Stage-canvas .spectrum-Combobox-button").click();
+		await page.waitForTimeout(300);
+		expect(await page.locator("[role=listbox]").getAttribute("aria-multiselectable")).toBe("true");
+		await page.locator("[role=option]").nth(1).click();
+		await page.waitForTimeout(200);
+		// still open, because picking several means picking again
+		expect(await page.locator("[role=option]:visible").count()).toBe(3);
+		await page.locator("[role=option]").nth(2).click();
+		await page.waitForTimeout(250);
+		expect(await page.locator("[role=option][aria-selected=true]").count()).toBe(2);
+		expect(await page.locator(".isn-Stage-canvas .spectrum-Combobox-input").inputValue()).toBe("2 selected");
+		// and the ticks are drawn on the rows that were picked
+		expect(await page.locator("[role=option] .spectrum-Menu-checkmark").count()).toBe(2);
+		expect(errors).toEqual([]);
+		await page.close();
+	});
+
+	test("picking again unticks, and the field goes back to naming the one left", async () => {
+		const { page, errors } = await open(`${MANY}&values=fr,jp`);
+		expect(await page.locator(".isn-Stage-canvas .spectrum-Combobox-input").inputValue()).toBe("2 selected");
+		await page.locator(".isn-Stage-canvas .spectrum-Combobox-button").click();
+		await page.waitForTimeout(300);
+		await page.locator("[role=option]").nth(2).click();
+		await page.waitForTimeout(250);
+		expect(await page.locator(".isn-Stage-canvas .spectrum-Combobox-input").inputValue()).toBe("France");
+		expect(errors).toEqual([]);
+		await page.close();
+	});
+});
+
+describe("The date picker's range, as it is drawn", () => {
+	const RANGE = "/components/date-picker?range=true&label=Stay&value=2027-03-10&end=2027-03-17&month=2027-03-01";
+
+	test("two fields with a dash between them, each holding one end", async () => {
+		const { page, errors } = await open(RANGE);
+		const fields = page.locator(".isn-Stage-canvas .spectrum-DatePicker-input");
+		expect(await fields.count()).toBe(2);
+		expect(await fields.first().inputValue()).toContain("10");
+		expect(await fields.last().inputValue()).toContain("17");
+		expect(await page.locator(".isn-Stage-canvas .spectrum-DatePicker-rangeDash").count()).toBe(1);
+		// the field is a field: Spectrum hides a read-only one's border, and ours brings it back
+		const border = await fields.first().evaluate((el) => getComputedStyle(el).borderColor);
+		expect(border).not.toBe("rgba(0, 0, 0, 0)");
+		expect(errors).toEqual([]);
+		await page.close();
+	});
+
+	test("the strip runs from one end to the other, with a cap at each end", async () => {
+		const { page, errors } = await open(RANGE);
+		await page.locator(".isn-Stage-canvas .spectrum-DatePicker-input").first().click();
+		await page.waitForTimeout(350);
+		const painted = await page.evaluate(() => {
+			const read = (iso: string) => {
+				const el = document.querySelector(`[data-day='${iso}']`);
+				if (!el) return null;
+				const style = getComputedStyle(el);
+				return {
+					strip: style.backgroundColor,
+					cap: getComputedStyle(el, "::before").backgroundColor,
+					cls: el.className,
+				};
+			};
+			return {
+				start: read("2027-03-10"),
+				middle: read("2027-03-13"),
+				end: read("2027-03-17"),
+				out: read("2027-03-18"),
+			};
+		});
+		const clear = "rgba(0, 0, 0, 0)";
+		// every day from one end to the other is striped
+		expect(painted.start?.strip).not.toBe(clear);
+		expect(painted.middle?.strip).not.toBe(clear);
+		expect(painted.end?.strip).not.toBe(clear);
+		expect(painted.out?.strip).toBe(clear);
+		// and only the two ends wear the circle
+		expect(painted.start?.cap).not.toBe(clear);
+		expect(painted.end?.cap).not.toBe(clear);
+		expect(painted.middle?.cap).toBe(clear);
+		expect(painted.start?.cls).toContain("is-selection-start");
+		expect(painted.end?.cls).toContain("is-selection-end");
+		expect(errors).toEqual([]);
+		await page.close();
+	});
+
+	test("two presses always make a new range, and the end field changes only the end", async () => {
+		const { page, errors } = await open(RANGE);
+		const fields = page.locator(".isn-Stage-canvas .spectrum-DatePicker-input");
+		await fields.first().click();
+		await page.waitForTimeout(300);
+		await page.locator("[data-day='2027-03-03']").click();
+		await page.waitForTimeout(200);
+		expect(await fields.last().inputValue()).toBe("");
+		await page.locator("[data-day='2027-03-06']").click();
+		await page.waitForTimeout(250);
+		expect(await fields.first().inputValue()).toContain("3");
+		expect(await fields.last().inputValue()).toContain("6");
+		// the far field picks up where the next press lands
+		await fields.last().click();
+		await page.waitForTimeout(300);
+		await page.locator("[data-day='2027-03-20']").click();
+		await page.waitForTimeout(250);
+		expect(await fields.first().inputValue()).toContain("3");
+		expect(await fields.last().inputValue()).toContain("20");
+		expect(errors).toEqual([]);
+		await page.close();
+	});
+});
+
+describe("What a control reports reaches the page around it", () => {
+	test("turning the dial writes the value into the playground and the link", async () => {
+		const { page, errors } = await open("/components/dial?label=Volume&value=40&showValue=true");
+		const knob = (await page.locator(".isn-Stage-canvas .spectrum-Dial-controls").boundingBox())!;
+		const middle = { x: knob.x + knob.width / 2, y: knob.y + knob.height / 2 };
+		await page.mouse.move(middle.x, middle.y);
+		await page.mouse.down();
+		await page.mouse.move(middle.x + 40, middle.y + 40, { steps: 4 });
+		await page.mouse.up();
+		await page.waitForTimeout(300);
+		expect((await page.locator(".isn-Stage-canvas .spectrum-Dial-value").innerText()).trim()).toBe("100");
+		// the options form and the shareable link follow the control, not the other way round
+		expect(await page.locator(".isn-Panel input[type=number]").first().inputValue()).toBe("100");
+		expect(page.url()).toContain("value=100");
+		expect(errors).toEqual([]);
+		await page.close();
+	});
+
+	test("a half-on cycle button settles on the next press, and says which state it is in", async () => {
+		const { page, errors } = await open("/components/cycle-button?states=on,off&labels=On,Off&indeterminate=true");
+		const button = page.locator(".isn-Stage-canvas .isn-CycleButton button");
+		expect(await page.locator(".isn-Stage-canvas .isn-CycleButton-dash").count()).toBe(1);
+		await button.click();
+		await page.waitForTimeout(250);
+		expect(await page.locator(".isn-Stage-canvas .isn-CycleButton-dash").count()).toBe(0);
+		expect(await button.getAttribute("aria-label")).toBe("On");
+		await button.click();
+		await page.waitForTimeout(250);
+		expect(await button.getAttribute("aria-label")).toBe("Off");
+		expect(errors).toEqual([]);
+		await page.close();
+	});
+
+	test("a countdown past its moment says so in words", async () => {
+		const { page, errors } = await open("/components/countdown?to=2020-01-01T00:00:00Z&countUp=true&units=days");
+		await page.waitForTimeout(400);
+		const ago = await page.locator(".isn-Stage-canvas .isn-Countdown-ago").innerText();
+		expect(ago).toContain("ago");
+		expect(await page.locator(".isn-Stage-canvas .isn-Countdown").getAttribute("aria-label")).toContain("ago");
+		expect(errors).toEqual([]);
+		await page.close();
+	});
+});

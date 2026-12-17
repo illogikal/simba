@@ -1,4 +1,5 @@
 import { CHECKBOX_SIZES } from "simba/checkbox";
+import { VALIDATION_STATES } from "simba/field";
 import { defineDocs, enumOptions } from "../../docs/spec";
 
 export const checkboxDocs = defineDocs({
@@ -15,13 +16,16 @@ export const checkboxDocs = defineDocs({
 		checked: { type: "boolean", default: false, group: "state" },
 		indeterminate: { type: "boolean", default: false, group: "state" },
 		emphasized: { type: "boolean", default: false, group: "appearance" },
-		invalid: { type: "boolean", default: false, group: "state" },
+		validation: { type: "enum", default: "none", group: "state", options: enumOptions(VALIDATION_STATES) },
 		readOnly: { type: "boolean", default: false, group: "state" },
 		disabled: { type: "boolean", default: false, group: "state" },
 		name: { type: "string", default: "", example: "", group: "content" },
 		value: { type: "string", default: "on", example: "on", group: "content" },
+		fullWidth: { type: "boolean", default: false, group: "appearance" },
 	},
 	presets: [
+		{ id: "valid", values: { label: "Remember me", checked: true, validation: "valid" } },
+		{ id: "invalid", values: { label: "Remember me", validation: "invalid" } },
 		{ id: "default", values: {} },
 		{ id: "checked", values: { checked: true, emphasized: true } },
 		{ id: "indeterminate", values: { indeterminate: true } },

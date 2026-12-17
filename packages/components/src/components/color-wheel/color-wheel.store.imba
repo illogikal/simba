@@ -1,5 +1,6 @@
 import { types } from 'mobx-state-tree'
 import { COLOR_FORMATS, COLOR_SPACES, colorDetail, formatColor, hueName, hueStops, parseColor, toHex, wrapDegrees } from '../../lib/color'
+import { ariaInvalidFor, VALIDATION_STATES } from '../../lib/field'
 import { storeActions, storeFactory } from '../../lib/store-tag'
 
 # The spaces a picker can work in and the ways a colour can be written, re-exported so a page
@@ -19,9 +20,22 @@ export const ColorWheelStore = types.model('ColorWheelStore', {
 	size: types.optional(types.string, '192px')
 	# How thick the ring is. What is left in the middle is for a colour area.
 	thickness: types.optional(types.string, '24px')
+	# Whether the colour this control holds has been checked, and how it came out (see
+	# lib/field.ts). Spectrum draws neither state on a colour control, so the ring in
+	# validation.styles.imba does.
+	validation: types.optional(types.enumeration('ColorWheelValidation', VALIDATION_STATES), 'none')
 	disabled: types.optional(types.boolean, no)
 }).views(do(store)
 	{
+		get isValid
+			store.validation == 'valid'
+
+		get isInvalid
+			store.validation == 'invalid'
+
+		get ariaInvalid
+			ariaInvalidFor(store.validation)
+
 		get picked
 			{ hue: store.hue, x: 1, y: store.colorSpace == 'oklch' ? 0.7 : 1, alpha: 1 }
 

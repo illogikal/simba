@@ -812,6 +812,16 @@ global css .spectrum--dark
 	--spectrum-assetlist-item-background-color-selected: rgb(var(--spectrum-blue-800-rgb), 0.15)
 	--spectrum-assetlist-border-color-key-focus: var(--spectrum-blue-700)
 	--spectrum-badge-label-icon-color-primary: var(--spectrum-black)
+	--spectrum-calendar-day-background-color-selected: rgb(var(--spectrum-blue-800-rgb), 0.15)
+	--spectrum-calendar-day-background-color-hover: rgb(var(--spectrum-white-rgb), 0.07)
+	--spectrum-calendar-day-today-background-color-selected-hover: rgb(var(--spectrum-blue-800-rgb), 0.25)
+	--spectrum-calendar-day-background-color-selected-hover: rgb(var(--spectrum-blue-800-rgb), 0.25)
+	--spectrum-calendar-day-background-color-down-rgb: var(--spectrum-transparent-white-200-rgb)
+	--spectrum-calendar-day-background-color-down-opacity: var(--spectrum-transparent-white-200-opacity)
+	--spectrum-calendar-day-background-color-down: rgb(var(--spectrum-calendar-day-background-color-down-rgb), var(--spectrum-calendar-day-background-color-down-opacity))
+	--spectrum-calendar-day-background-color-cap-selected: rgb(var(--spectrum-blue-800-rgb), 0.25)
+	--spectrum-calendar-day-background-color-key-focus: rgb(var(--spectrum-white-rgb), 0.07)
+	--spectrum-calendar-day-border-color-key-focus: var(--spectrum-blue-700)
 	--spectrum-card-selected-background-color-rgb: var(--spectrum-blue-500-rgb)
 	--spectrum-coach-indicator-ring-default-color: var(--spectrum-blue-700)
 
@@ -932,15 +942,21 @@ global css .spectrum
 	--spectrum-asterisk-icon-size-75: 8px
 	--spectrum-field-label-top-margin-small: 0px
 	--spectrum-field-label-to-component: 0px
+	--spectrum-help-text-to-component: 0px
 	--spectrum-action-button-edge-to-hold-icon-extra-small: 3px
 	--spectrum-action-button-edge-to-hold-icon-small: 3px
 	--spectrum-button-minimum-width-multiplier: 2.25
 	--spectrum-divider-thickness-small: 1px
 	--spectrum-divider-thickness-medium: 2px
 	--spectrum-in-line-alert-minimum-width: 240px
+	--spectrum-popover-tip-width: 16px
+	--spectrum-popover-tip-height: 8px
 	--spectrum-menu-item-label-to-description: 1px
 	--spectrum-menu-item-section-divider-height: 8px
 	--spectrum-text-field-minimum-width-multiplier: 1.5
+	--spectrum-combo-box-minimum-width-multiplier: 2.5
+	--spectrum-combo-box-quiet-minimum-width-multiplier: 2
+	--spectrum-combo-box-visual-to-field-button-quiet: 0px
 	--spectrum-breadcrumbs-height: var(--spectrum-component-height-300)
 	--spectrum-breadcrumbs-height-compact: var(--spectrum-component-height-200)
 	--spectrum-breadcrumbs-end-edge-to-text: 0px
@@ -1485,12 +1501,17 @@ global css .spectrum--large
 	--spectrum-progress-circle-thickness-large: 5px
 	--spectrum-action-bar-height: 56px
 	--spectrum-action-bar-top-to-item-counter: 16px
+	--spectrum-popover-top-to-content-area: 5px
 	--spectrum-menu-item-top-to-selected-icon-small: 9px
 	--spectrum-menu-item-top-to-selected-icon-medium: 13px
 	--spectrum-menu-item-top-to-selected-icon-large: 17px
 	--spectrum-menu-item-top-to-selected-icon-extra-large: 22px
 	--spectrum-text-area-minimum-width: 140px
 	--spectrum-text-area-minimum-height: 70px
+	--spectrum-combo-box-visual-to-field-button-small: 9px
+	--spectrum-combo-box-visual-to-field-button-medium: 10px
+	--spectrum-combo-box-visual-to-field-button-large: 11px
+	--spectrum-combo-box-visual-to-field-button-extra-large: 13px
 	--spectrum-opacity-checkerboard-square-size: 10px
 	--spectrum-breadcrumbs-height-multiline: 84px
 	--spectrum-breadcrumbs-top-to-text: 17px
@@ -1725,6 +1746,22 @@ global css .spectrum--large
 	--spectrum-colorwheel-path-borders: "M 120 120 m -120 0 a 120 120 0 1 0 240 0 a 120 120 0 1 0 -240 0.2 M 120 120 m -90 0 a 90 90 0 1 0 180 0 a 90 90 0 1 0 -180 0"
 	--spectrum-colorwheel-colorarea-container-size: 182px
 	--spectrum-colorloupe-checkerboard-fill: url(#checkerboard-secondary)
+	--spectrum-datepicker-initial-width: 160px
+	--spectrum-datepicker-generic-padding: 15px
+	--spectrum-datepicker-dash-line-height: 30px
+	--spectrum-datepicker-width-quiet-first: 90px
+	--spectrum-datepicker-width-quiet-second: 20px
+	--spectrum-datepicker-datetime-width-first: 45px
+	--spectrum-datepicker-invalid-icon-to-button: 10px
+	--spectrum-datepicker-invalid-icon-to-button-quiet: 9px
+	--spectrum-datepicker-input-datetime-width: 30px
+	--spectrum-dial-border-radius: 20px
+	--spectrum-dial-handle-position: 10px
+	--spectrum-dial-handle-block-margin: 20px
+	--spectrum-dial-handle-inline-margin: 20px
+	--spectrum-dial-controls-margin: 10px
+	--spectrum-dial-label-gap-y: 6px
+	--spectrum-dial-label-container-top-to-text: 5px
 	--spectrum-menu-item-selectable-edge-to-text-not-selected-small: 34px
 	--spectrum-menu-item-selectable-edge-to-text-not-selected-medium: 42px
 	--spectrum-menu-item-selectable-edge-to-text-not-selected-large: 47px
@@ -2540,6 +2577,16 @@ global css .spectrum--light
 	--spectrum-assetlist-item-background-color-selected: rgb(var(--spectrum-blue-900-rgb), 0.1)
 	--spectrum-assetlist-border-color-key-focus: var(--spectrum-blue-800)
 	--spectrum-badge-label-icon-color-primary: var(--spectrum-white)
+	--spectrum-calendar-day-background-color-selected: rgb(var(--spectrum-blue-900-rgb), 0.1)
+	--spectrum-calendar-day-background-color-hover: rgb(var(--spectrum-black-rgb), 0.06)
+	--spectrum-calendar-day-today-background-color-selected-hover: rgb(var(--spectrum-blue-900-rgb), 0.2)
+	--spectrum-calendar-day-background-color-selected-hover: rgb(var(--spectrum-blue-900-rgb), 0.2)
+	--spectrum-calendar-day-background-color-down-rgb: var(--spectrum-transparent-black-200-rgb)
+	--spectrum-calendar-day-background-color-down-opacity: var(--spectrum-transparent-black-200-opacity)
+	--spectrum-calendar-day-background-color-down: rgb(var(--spectrum-calendar-day-background-color-down-rgb), var(--spectrum-calendar-day-background-color-down-opacity))
+	--spectrum-calendar-day-background-color-cap-selected: rgb(var(--spectrum-blue-900-rgb), 0.2)
+	--spectrum-calendar-day-background-color-key-focus: rgb(var(--spectrum-black-rgb), 0.06)
+	--spectrum-calendar-day-border-color-key-focus: var(--spectrum-blue-800)
 	--spectrum-card-selected-background-color-rgb: var(--spectrum-blue-900-rgb)
 	--spectrum-coach-indicator-ring-default-color: var(--spectrum-blue-800)
 
@@ -2624,12 +2671,17 @@ global css .spectrum--medium
 	--spectrum-progress-circle-thickness-large: 4px
 	--spectrum-action-bar-height: 48px
 	--spectrum-action-bar-top-to-item-counter: 14px
+	--spectrum-popover-top-to-content-area: 4px
 	--spectrum-menu-item-top-to-selected-icon-small: 7px
 	--spectrum-menu-item-top-to-selected-icon-medium: 11px
 	--spectrum-menu-item-top-to-selected-icon-large: 14px
 	--spectrum-menu-item-top-to-selected-icon-extra-large: 17px
 	--spectrum-text-area-minimum-width: 112px
 	--spectrum-text-area-minimum-height: 56px
+	--spectrum-combo-box-visual-to-field-button-small: 7px
+	--spectrum-combo-box-visual-to-field-button-medium: 8px
+	--spectrum-combo-box-visual-to-field-button-large: 9px
+	--spectrum-combo-box-visual-to-field-button-extra-large: 10px
 	--spectrum-opacity-checkerboard-square-size: 8px
 	--spectrum-breadcrumbs-height-multiline: 72px
 	--spectrum-breadcrumbs-top-to-text: 13px
@@ -2864,6 +2916,22 @@ global css .spectrum--medium
 	--spectrum-colorwheel-colorarea-container-size: 144px
 	--spectrum-colorwheel-path: "M 95 95 m -95 0 a 95 95 0 1 0 190 0 a 95 95 0 1 0 -190 0.2 M 95 95 m -73 0 a 73 73 0 1 0 146 0 a 73 73 0 1 0 -146 0"
 	--spectrum-colorwheel-path-borders: "M 96 96 m -96 0 a 96 96 0 1 0 192 0 a 96 96 0 1 0 -192 0.2 M 96 96 m -72 0 a 72 72 0 1 0 144 0 a 72 72 0 1 0 -144 0"
+	--spectrum-datepicker-dash-line-height: 24px
+	--spectrum-datepicker-datetime-width-first: 36px
+	--spectrum-datepicker-generic-padding: var(--spectrum-spacing-200)
+	--spectrum-datepicker-initial-width: 128px
+	--spectrum-datepicker-input-datetime-width: var(--spectrum-spacing-400)
+	--spectrum-datepicker-invalid-icon-to-button: 8px
+	--spectrum-datepicker-invalid-icon-to-button-quiet: 7px
+	--spectrum-datepicker-width-quiet-first: 72px
+	--spectrum-datepicker-width-quiet-second: 16px
+	--spectrum-dial-border-radius: 16px
+	--spectrum-dial-controls-margin: 8px
+	--spectrum-dial-handle-block-margin: 16px
+	--spectrum-dial-handle-inline-margin: 16px
+	--spectrum-dial-handle-position: 8px
+	--spectrum-dial-label-container-top-to-text: 4px
+	--spectrum-dial-label-gap-y: 5px
 	--spectrum-menu-item-checkmark-height-small: 10px
 	--spectrum-menu-item-checkmark-height-medium: 10px
 	--spectrum-menu-item-checkmark-height-large: 12px
@@ -2929,7 +2997,79 @@ global css .spectrum--medium
 #   --mod-menu-section-header-min-width
 #   --mod-menu-section-header-top-edge-to-text
 #   --mod-overlay-animation-duration
+#   --mod-overlay-animation-duration-opened
 #   --mod-sans-font-family-stack
 #   --mod-static-black-focus-indicator-color
+#   --mod-texfield-animation-duration
+#   --mod-text-area-min-block-size
+#   --mod-text-area-min-block-size-quiet
+#   --mod-text-area-min-inline-size
+#   --mod-textfield-background-color
+#   --mod-textfield-background-color-disabled
+#   --mod-textfield-border-color
+#   --mod-textfield-border-color-disabled
+#   --mod-textfield-border-color-focus
+#   --mod-textfield-border-color-focus-hover
+#   --mod-textfield-border-color-hover
+#   --mod-textfield-border-color-invalid-default
+#   --mod-textfield-border-color-invalid-focus
+#   --mod-textfield-border-color-invalid-focus-hover
+#   --mod-textfield-border-color-invalid-hover
+#   --mod-textfield-border-color-invalid-keyboard-focus
+#   --mod-textfield-border-color-keyboard-focus
+#   --mod-textfield-border-width
+#   --mod-textfield-character-count-font-family
+#   --mod-textfield-character-count-font-size
+#   --mod-textfield-character-count-font-weight
+#   --mod-textfield-character-count-spacing-block
+#   --mod-textfield-character-count-spacing-block-quiet
+#   --mod-textfield-character-count-spacing-block-side
+#   --mod-textfield-character-count-spacing-inline
+#   --mod-textfield-character-count-spacing-inline-side
+#   --mod-textfield-corner-radius
+#   --mod-textfield-focus-indicator-color
+#   --mod-textfield-focus-indicator-gap
+#   --mod-textfield-focus-indicator-width
+#   --mod-textfield-font-family
+#   --mod-textfield-font-weight
+#   --mod-textfield-height
+#   --mod-textfield-helptext-spacing-block
+#   --mod-textfield-icon-color-invalid
+#   --mod-textfield-icon-color-valid
+#   --mod-textfield-icon-size-invalid
+#   --mod-textfield-icon-size-valid
+#   --mod-textfield-icon-spacing-block-invalid
+#   --mod-textfield-icon-spacing-block-valid
+#   --mod-textfield-icon-spacing-inline-end-invalid
+#   --mod-textfield-icon-spacing-inline-end-quiet-invalid
+#   --mod-textfield-icon-spacing-inline-end-quiet-valid
+#   --mod-textfield-icon-spacing-inline-end-valid
+#   --mod-textfield-icon-spacing-inline-start-invalid
+#   --mod-textfield-icon-spacing-inline-start-valid
+#   --mod-textfield-label-spacing-block
+#   --mod-textfield-label-spacing-block-quiet
+#   --mod-textfield-label-spacing-inline-side-label
+#   --mod-textfield-min-width
+#   --mod-textfield-placeholder-font-size
+#   --mod-textfield-spacing-block-end
+#   --mod-textfield-spacing-block-quiet
+#   --mod-textfield-spacing-block-start
+#   --mod-textfield-spacing-inline
+#   --mod-textfield-spacing-inline-quiet
+#   --mod-textfield-text-color-default
+#   --mod-textfield-text-color-disabled
+#   --mod-textfield-text-color-focus
+#   --mod-textfield-text-color-focus-hover
+#   --mod-textfield-text-color-hover
+#   --mod-textfield-text-color-invalid
+#   --mod-textfield-text-color-keyboard-focus
+#   --mod-textfield-text-color-readonly
+#   --mod-textfield-text-color-valid
+#   --mod-textfield-width
 #   --mod-ui-icon-large-display
 #   --mod-ui-icon-medium-display
+#   --mod-validation-invalid-color
+#   --mod-validation-ring-offset
+#   --mod-validation-ring-radius
+#   --mod-validation-ring-width
+#   --mod-validation-valid-color

@@ -1,6 +1,7 @@
 # All of the ColorArea's styles: Spectrum's colour area CSS, copied into Imba by
 # `bun run styles`, and the tag's own rules in the file's "Local styles" section.
 import './color-area.styles'
+import '../../lib/validation.styles'
 import { ColorAreaStore } from './color-area.store'
 import { connectStore } from '../../lib/store-tag'
 import { paintArea } from '../../lib/paint-area'
@@ -88,6 +89,9 @@ export tag ColorArea
 	# press of an arrow key is worth.
 	def handleInput e
 		return if store.disabled
+		# the range input's own `input` bubbles; the one a page listens for is ours, with the
+		# colour in its detail, so the native one stops here
+		e.stopPropagation!
 		const fraction = Number(e.target.value) / 100
 		if e.target == $across
 			store.setPosition(fraction, store.up)
@@ -106,7 +110,10 @@ export tag ColorArea
 		return unless $canvas
 		paintArea($canvas, store.mode, store.colorSpace, store.picked)
 
-	<self.isn-ColorArea>
+	<self.isn-ColorArea.isn-Validated
+		.is-valid=store.isValid
+		.is-invalid=store.isInvalid
+	>
 		<div$square.spectrum-ColorArea
 			.is-disabled=store.disabled
 			.isn-ColorArea--painted=store.isPainted
@@ -128,6 +135,7 @@ export tag ColorArea
 				<ColorLoupe color=store.swatch open=(dragging and !store.disabled) flipped=loupeFlipped>
 			<input$across.spectrum-ColorArea-slider
 				type='range'
+				ariaInvalid=store.ariaInvalid
 				min='0'
 				max='100'
 				step='1'
@@ -142,6 +150,7 @@ export tag ColorArea
 			>
 			<input$up.spectrum-ColorArea-slider
 				type='range'
+				ariaInvalid=store.ariaInvalid
 				min='0'
 				max='100'
 				step='1'

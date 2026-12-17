@@ -131,6 +131,225 @@ marks only some of its elements. Two things that are easy to get wrong:
 - `.styles.imba` files are large (Button's is ~70 KB): **grep, don't read them whole**.
   The local section is at the end (`grep -n "Local styles" …`).
 
+## Validation: one prop, three states
+
+Every field says whether what it holds has been checked with one `validation` prop —
+`'none' | 'valid' | 'invalid'` (`lib/field.ts`) — rather than a pair of booleans. A field
+cannot be valid and invalid at once, and two booleans let a page say it is; the enum makes
+that state impossible, keeps `aria-invalid` in one place (`ariaInvalidFor`), and leaves room
+for a third state if Spectrum ever gives its fields a warning. `none` is the default, which is
+what a field looks like before anybody has checked it — not "valid".
+
+Who draws what:
+
+- **Combo box and date picker** are text fields underneath, so Spectrum's own `.is-valid` /
+  `.is-invalid` do the work. Spectrum places the field's mark only for the invalid state (its
+  combo box has no valid one), so the checkmark gets the same placement locally, with the
+  input's padding opened up the way the alert's is.
+- **Checkbox** has Spectrum's invalid box; the valid one colours the box with the positive
+  border colour, in `lib/validation.styles.imba`.
+- **Dial and the colour controls** have no field to colour, so they wear the ring that file
+  draws: an `outline` (kept in Windows high contrast, unlike `box-shadow`) set off the control
+  so nothing moves when it appears. The element carries `isn-Validated` plus the state class.
+- **Cycle button** has no validation prop: it is a button, and its nine colours already say
+  that what it switches went right or wrong. Its doc comment says so.
+
+`fullWidth` goes with it, on the fields where filling a column means something — checkbox,
+combo box, date picker, colour slider — and is left off the fixed-aspect controls (dial,
+wheel, area), which would only stretch.
+
+## A component built out of several Spectrum packages
+
+Spectrum builds some components out of others: a combo box is a text field, a picker button
+and a menu in a popover; a date picker adds a calendar. Those packages ship their own CSS and
+simba has no component of its own to put it in, so a `SOURCES` entry can name more packages
+in `with`, whose files are converted after its own, in cascade order:
+
+```ts
+{
+    out: "src/components/combo-box/combo-box.styles.imba",
+    package: "@spectrum-css/combobox",
+    files: ["dist/index.css", "dist/themes/express.css"],
+    with: [{ package: "@spectrum-css/textfield", files: [...] }, …],
+}
+```
+
+Two components that both pull `@spectrum-css/menu` each get a copy of its rules: the CSS is
+duplicated in the bundle rather than shared. That is the price of "an app gets the CSS of the
+components it imports, and no other" (a test), and `TODO.md` carries the cleanup.
+
+Three things in Spectrum's CSS that the converter now handles, each learned the hard way:
+
+- **`:has(…)` is `@has(…)` in Imba**, like `:not`. Written with its colon the parser stops at
+  "Unexpected ':'". A modifier inside survives: `@has(@focus)` comes back as
+  `:has(:is(:focus, .\@focus))`, which still matches.
+- **`!important` is a modifier on the property**, not part of the value:
+  `background@important: transparent`. It goes on every longhand a shorthand becomes.
+- **A one-colon vendor pseudo-class** (`:-moz-ui-invalid`, `:-ms-input-placeholder`) crashes
+  Imba's compiler with an internal error that names no selector, so those rules are dropped —
+  each is a browser's own fallback for something Spectrum also styles the standard way.
+  Vendor pseudo-*elements* (`::-webkit-search-cancel-button`) compile and are kept.
+
+When a whole file fails with "Internal compiler error: undefined is not an object", compile
+each rule on its own to find the one that did it; the error's line number is the file's first.
+
+## Two Spectrum rules that caught us out
+
+- **A read-only text field has no border in Spectrum.** The date picker's input is `readonly`,
+  because the calendar does the typing — and that silently took the box away from the whole
+  component (`.spectrum-Textfield-input:read-only { border-color: transparent }`). The border
+  comes back in the date picker's local styles and goes away again only when the page itself
+  sets `readOnly`, which is what Spectrum's look is for.
+- **A range date picker is two fields and a dash**, not one field holding both days:
+  `.spectrum-DatePicker-startField` and `-endField` go on the *inputs*, where they drop the
+  border between them so the pair reads as one box. One field holding "10/03/2027 –
+  17/03/2027" runs out of room, which is what it looked like before.
+
+## How Spectrum paints a date range
+
+A day's bar comes from `--mod-calendar-day-background-layer-color` and its circle from
+`--mod-calendar-day-background-color`, and `.is-selected` sets **both**. Put `is-selected` on
+every day of a range and each one gets a circle; leave it off the days in between and they get
+nothing at all. So the two ends carry `is-selected` (plus `is-selection-start` / `-end` for the
+caps) and everything between them gets the bar from one local rule. The result is one stretch
+of days with a cap at each end, which is what a range is meant to look like.
+
+Which end the next press sets is a field (`pickingEnd`), not something worked out from the two
+days: "a start is waiting for its end" is a state the picker is in the middle of, and a page
+that hands it both days is not in it. Without that, a picker given a start and an end treats
+the next press as the end, and two presses never make a new range.
+
+## Spectrum markup that needs a local correction
+
+`.spectrum-Calendar-dayOfWeek` is `display: flex` in Spectrum's CSS. On a `<th>` that takes
+the cell out of the table, and the weekday headings stack down the left instead of running
+across the week; the calendar's local styles put them back to `table-cell`. Worth looking for
+whenever a Spectrum component is built on a table or a grid.
+
+## Overlays: one pattern, one copy of it
+
+ActionMenu, ComboBox and DatePicker all hang something off a control. All three now share
+`lib/popover.ts` and `lib/popover.styles.imba`; what is left in each component is only what is
+genuinely its own (which element is the anchor, the gap, the alignment, whether the popup takes
+the anchor's width). The shape:
+
+- the popup wears `.isn-Popup`, and `.isn-Popup--bare` as well when the visible card is a child
+  of it rather than the popup itself (ComboBox, DatePicker — the ActionMenu paints its own);
+- `asPopover($popup)` in `mount` sets `popover="manual"` **before** anything is shown (a store
+  that starts open would otherwise call `showPopover` on an element the browser does not yet
+  count as a popover);
+- `openPopover` / `closePopover` instead of `showPopover` / `hidePopover` — both throw if the
+  element is already in the state asked for, and the store and the browser can disagree for a
+  frame;
+- `placePopover` on open, on `resize` and on a capturing `scroll`;
+- a capturing `pointerdown` on the document to shut it from outside;
+- `rendered` reconciles the store with `isPopoverOpen($popup)`, so a page can open it through
+  the store as well as through the control.
+- **Don't guard the close on `store.open`.** Picking a row shuts the list in the store first,
+  and a `closeList` that returns early then leaves the popover on screen.
+
+### `inset` silently rewrites `position`, and it broke every popover at once
+
+Imba reads `inset:` as a declaration of intent to position something and rewrites a `position`
+in the same rule to `absolute` — including one written *before* it, and including one marked
+`@important`:
+
+```
+position: fixed      ->   position: absolute
+inset: auto               top/right/bottom/left: auto
+```
+
+All three popups had `position: fixed` followed by `inset: auto`, so all three were positioned
+in **document** coordinates while `placePopover` measures the anchor in **viewport**
+coordinates. The two agree only while the page is scrolled to the top, which is why it survived
+every test: the docs stage sits near the top of its page, and nothing scrolled first. Scrolled
+down, every popover opened exactly `scrollY` pixels above its trigger — off the screen on a long
+page.
+
+Nothing in the source shows it; the file plainly says `fixed`. Write the four longhands
+instead, which compile identically. `test/popover-css.test.ts` compiles the shared file and
+fails if `position` is not `fixed`, and also checks that no component has grown its own copy
+of the rule again.
+
+### `@popover-open` is a class selector, so three entry animations never ran
+
+The same family of trap, found right after. Imba compiles the modifier `@popover-open` to a
+*class* — `.\@popover-open` — and not to the `:popover-open` pseudo-class. All three overlays
+carried an entry animation hung off it:
+
+```
+global css .isn-ActionMenu-popup@popover-open
+	animation: isn-ActionMenu-in …
+```
+
+Nothing ever carries a class by that name, so none of them had ever played. They are gone; the
+animation is shared now, in `lib/popover.styles.imba`, and `test/popover-css.test.ts` fails if
+any styles file mentions `@popover-open` again.
+
+### A comma inside `@not()` in a `@media` block invalidates the rule
+
+The third of these, and the one that had cost the most. Imba reads a comma inside a modifier's
+brackets as the end of a selector in a list, and prefixes what follows with the media
+condition:
+
+```
+global css @media(hover: hover)
+	.a@not(.x, .y)          ->   .a:not(.x, :media(hover: hover) .y)
+```
+
+`:media(…)` is not a pseudo-class, so the selector is invalid and the browser throws the whole
+rule away. **Nine rules across three components were lost this way, and every one of them was a
+hover state** — because `@media (hover: hover)` is exactly where Spectrum puts hover, so the
+bug selected for the thing it broke. Among them were both rules that give a calendar day its
+hover background, which is how "the dates should have a hover state" came in.
+
+Write one argument per `@not()` instead — `@not(.x)@not(.y)`, which Imba compiles cleanly.
+`tools/spectrum-to-imba.ts` now chains them on conversion, so regenerating cannot bring it
+back, and `test/component-css.test.ts` compiles every component's styles and fails on any
+`:media(` in the output, as well as on the `@not(a, b)` spelling in any source.
+
+One caveat worth knowing: `:not(a, b)` takes the specificity of its heaviest argument while
+`:not(a):not(b)` adds them up, so a chained rule sits slightly higher in the cascade than
+Spectrum wrote it. For these nine it only means a hover state beats what it was always meant
+to beat.
+
+### Animating a popover: a class, not `:popover-open`
+
+`:popover-open` flips at the same moment `display` does, so there is no previous value for the
+browser to animate from — a transition written against it never runs even when the selector is
+right. `@starting-style` is the modern answer, and **Imba cannot write it**: it emits
+`@starting-style .sel { … }` rather than wrapping the rule, which browsers drop.
+
+So the popups animate the way Spectrum's own do, from an `.is-open` class, driven by
+`openPopover`/`closePopover`:
+
+- open: `showPopover` → place → read layout → add the class;
+- close: take the class off, wait out the duration found in the computed style, then
+  `hidePopover` — which is what gives the exit animation somewhere to happen, since hiding is
+  what sets `display: none`.
+
+Two things that are easy to get wrong and are handled in `lib/popover.ts`:
+
+- **Placing must not animate.** Placement decides `data-side`, which decides which way the
+  closed state is offset; with transitions live, that flip is itself a 130ms journey, and the
+  open class interrupts it part-way. `.is-placing` holds transitions off across the placement.
+- **The duration comes from the CSS**, read back through `getComputedStyle`, so
+  `--mod-overlay-animation-duration` and `prefers-reduced-motion` reach the JS timing too
+  rather than being duplicated as a constant.
+
+## Dates and numbers: Intl, not a word list
+
+The DatePicker and the Countdown take every word and every format from `Intl`:
+`DateTimeFormat` for the month, the weekday names and the short date; `Locale`'s week info for
+which day a week starts on; `NumberFormat` with `style: 'unit'` for "15 days" / "1 day" /
+"Stunden", picked out of `formatToParts`. The Counter does the same for money, percentages and
+compact numbers. None of it is in the locale files, so a component speaks a language the docs
+site doesn't have — and a currency or language tag it can't read falls back instead of throwing.
+
+`lib/calendar.ts` holds the day arithmetic. A calendar day is a `YYYY-MM-DD` string and, inside,
+a **UTC** Date at midnight: a local-midnight Date moves a day either way across a daylight-saving
+change, which is how date pickers lose a day in March.
+
 ## Docs spec and preview
 
 - `defineDocs` props: `type` (`enum` | `boolean` | `string` | `number` | `icon`), `default`
@@ -300,7 +519,7 @@ buttons show their text, how many items to draw. Mark that prop `preview: true`.
 - `<select value=…>` is set before its options exist; also mark the option with `selected=`.
 - `list=` on `<input>` is a read-only DOM property; set it as an attribute after render.
 - In mobx-state-tree callbacks, name the parameter `store`, not `self` (`views(do(store) …)`): `self` is reserved in Imba.
-- Inside `css`, Imba rewrites some names: `transition` and `inset` are shorthands of its own, and colour keywords such as `transparent` can be turned into theme colours. `tools/spectrum-to-imba.ts` already handles this; watch for it in hand-written local styles.
+- Inside `css`, Imba rewrites some names: `transition` and `inset` are shorthands of its own, and colour keywords such as `transparent` can be turned into theme colours. `tools/spectrum-to-imba.ts` already handles this; watch for it in hand-written local styles. `inset` is the dangerous one — it does not just expand, it **overwrites a `position` in the same rule with `absolute`**, `@important` and all. See "`inset` silently rewrites `position`" above: it broke every popover in the library at once, invisibly.
 - Imba's compiler crashes on the `:lang(ja)` selector; write `@lang(ja)`. The style converter does this for Spectrum's CSS (first needed by `@spectrum-css/checkbox`).
 - Imba raises specificity: global css gets `:not(._0)`, scoped css gets `:not(#_)`. Spectrum fixes in a Local styles section may need a matching selector to win.
 - The router catches clicks on any `<a href>` without `://` and without a `target`, including `mailto:` and `tel:`. Give such links the `external` class (the Button does). In-app links should use `route-to`; the Button picks it automatically for internal hrefs (`internalPath` in `button.store.imba`).
@@ -444,6 +663,48 @@ buttons show their text, how many items to draw. Mark that prop `preview: true`.
 - Spectrum lays the checkbox's `<input>` over the whole control, the words included, so
   Playwright reports the label as covered. `click({ force: true })` is right there: a press on
   the words does land on the input.
+
+## A component's own event and the native one underneath it
+
+Every one of these controls has a real `<input type='range'>` or `<input type='checkbox'>`
+inside it for the keyboard. That input fires its own `input` and `change`, which **bubble out
+of the component** — so a page listening for `@input` on a ColorArea gets two events: ours,
+with the colour in `detail`, and the browser's, with nothing in it. A handler that reads
+`e.detail.hue` throws on the second one, and only when the keyboard is used, which is why it
+survived a round of mouse-only testing.
+
+The component stops the native one (`e.stopPropagation!`) before emitting its own. A page
+should never have to ask which event it is holding.
+
+## More Imba gotchas (batch 7)
+
+- **A tag already has a `cursor`.** A getter named `cursor` on a tag is shadowed by the
+  element's own property, so `day.iso == cursor` is never true and nothing gets `tabindex="0"`.
+  Name it for what it holds (`cursorDay`).
+- **`performance?.now?()` doesn't compile to what you mean**: it threw
+  `Cannot read properties of undefined (reading 'nowΦ')` in the production build. `Date.now()`
+  is enough for an animation's clock.
+- **`do($1.x)` is not a lambda shorthand everywhere**: inside a `.map` in a tag it fails with
+  "Unexpected 'ARGVAR'". Name the parameter (`do(part) …`).
+- **Store actions are object entries, not `def`s**: `setShown: do(number) …` inside the object
+  `actions(do(store) { … })` returns. A `def` there is a syntax error pointing at the type
+  annotation.
+- **`aria-activedescendant` has no DOM property to write it through** (unlike `ariaLabel`), so
+  it goes on with `setAttribute` in `rendered` — and comes off again, rather than being written
+  as the text "null". `aria-expanded` and `aria-haspopup` on a plain text box fail axe's
+  `aria-allowed-attr`: the field that owns a calendar is a `role='combobox'`.
+- **A Spectrum class on one of our tags fights our own.** Spectrum places the combo box's
+  spinner with `.spectrum-Combobox-progress-circle { position: absolute }`, and our
+  `.isn-ProgressCircle` sets `position: relative` at the same specificity — ours is loaded
+  later, so it won, and the spinner sat off the side of the field. Put Spectrum's class on a
+  plain wrapper around the tag rather than on the tag itself.
+- **An `ActionButton` with no icon shows its label even when told to hide it** — sensibly,
+  since an icon-only button with no icon would be empty. The cycle button's half-on state
+  therefore keeps the state's icon in the layout and hides it (`visibility: hidden`), drawing
+  the dash over it, rather than clearing the icon.
+- **Focus follows the store, so focus after the render.** Moving a grid's cursor and then
+  looking for `[tabindex="0"]` finds the cell the keyboard was on a moment ago; the day is
+  found by `[data-day="…"]` instead, which is true as soon as the store changes.
 
 ## Colour: culori, and the two spaces
 

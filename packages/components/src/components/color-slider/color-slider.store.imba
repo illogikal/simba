@@ -1,5 +1,6 @@
 import { types } from 'mobx-state-tree'
 import { COLOR_FORMATS, COLOR_SPACES, axisNames, axisStops, clamp, colorDetail, describeColor, formatColor, hueName, hueStops, parseColor, rangeColor, rangeStops, toHex, wrapDegrees } from '../../lib/color'
+import { ariaInvalidFor, VALIDATION_STATES } from '../../lib/field'
 import { storeActions, storeFactory } from '../../lib/store-tag'
 
 # The spaces a picker can work in and the ways a colour can be written, re-exported so a page
@@ -34,9 +35,24 @@ export const ColorSliderStore = types.model('ColorSliderStore', {
 	vertical: types.optional(types.boolean, no)
 	# How long the track is drawn, as CSS writes it.
 	length: types.optional(types.string, '192px')
+	# Whether the colour this control holds has been checked, and how it came out (see
+	# lib/field.ts). Spectrum draws neither state on a colour control, so the ring in
+	# validation.styles.imba does.
+	validation: types.optional(types.enumeration('ColorSliderValidation', VALIDATION_STATES), 'none')
+	# Fill the column the slider is in, rather than its own `length`.
+	fullWidth: types.optional(types.boolean, no)
 	disabled: types.optional(types.boolean, no)
 }).views(do(store)
 	{
+		get isValid
+			store.validation == 'valid'
+
+		get isInvalid
+			store.validation == 'invalid'
+
+		get ariaInvalid
+			ariaInvalidFor(store.validation)
+
 		get picked
 			{ hue: store.hue, x: store.x, y: store.y, alpha: store.alpha }
 

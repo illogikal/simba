@@ -13,6 +13,7 @@ import { createAvatarStore } from "../src/components/avatar/avatar.imba";
 import { BADGE_COLOR_VARIANTS, BADGE_SEMANTIC_VARIANTS, createBadgeStore } from "../src/components/badge/badge.imba";
 import { createBreadcrumbsStore } from "../src/components/breadcrumbs/breadcrumbs.imba";
 import { ButtonStore, createButtonStore, internalPath } from "../src/components/button/button.imba";
+import { createCheckboxStore } from "../src/components/checkbox/checkbox.imba";
 import { CLOSE_BUTTON_SIZES, createCloseButtonStore } from "../src/components/close-button/close-button.imba";
 import { createCoachMarkStore } from "../src/components/coach-mark/coach-mark.imba";
 import { createColorAreaStore } from "../src/components/color-area/color-area.imba";
@@ -20,6 +21,13 @@ import { createColorHandleStore } from "../src/components/color-handle/color-han
 import { createColorLoupeStore } from "../src/components/color-loupe/color-loupe.imba";
 import { createColorSliderStore } from "../src/components/color-slider/color-slider.imba";
 import { createColorWheelStore } from "../src/components/color-wheel/color-wheel.imba";
+import { createComboBoxStore } from "../src/components/combo-box/combo-box.imba";
+import { createCountdownStore } from "../src/components/countdown/countdown.imba";
+import { createCounterStore } from "../src/components/counter/counter.imba";
+import { createCycleButtonStore } from "../src/components/cycle-button/cycle-button.imba";
+import { createDatePickerStore } from "../src/components/date-picker/date-picker.imba";
+import { createDeviceMockupStore } from "../src/components/device-mockup/device-mockup.imba";
+import { createDialStore } from "../src/components/dial/dial.imba";
 import { createFieldLabelStore } from "../src/components/field-label/field-label.imba";
 import { createIconStore, setIconBaseUrl } from "../src/components/icon/icon.imba";
 import { createProgressCircleStore } from "../src/components/progress-circle/progress-circle.imba";
@@ -1376,5 +1384,628 @@ describe("ColorSliderStore with a range of its own", () => {
 		// and it says so in words
 		expect(store.accessibleLabel).toBe("Colour");
 		expect(store.accessibleValue).toContain("100%");
+	});
+});
+
+describe("CounterStore", () => {
+	test("writes its number the way the reader's own language does", () => {
+		const store = createCounterStore({ value: 1234.5, decimals: 1, locale: "en-GB" });
+		expect(store.finalText).toBe("1,234.5");
+		store.update({ locale: "de" });
+		expect(store.finalText).toBe("1.234,5");
+	});
+
+	test("money, percentages and shortened numbers come from Intl, not from us", () => {
+		// Intl puts a non-breaking space before the symbol, which is the point of leaving it to Intl
+		const euros = createCounterStore({ value: 42, format: "currency", currency: "EUR", locale: "de" });
+		expect(euros.finalText.replace(/\s/g, " ")).toBe("42 €");
+		expect(createCounterStore({ value: 0.42, format: "percent", locale: "en" }).finalText).toBe("42%");
+		expect(createCounterStore({ value: 1284000, format: "compact", decimals: 1, locale: "en" }).finalText).toBe("1.3M");
+	});
+
+	test("a language or currency it cannot read falls back instead of throwing", () => {
+		const store = createCounterStore({ value: 7, locale: "not a language", format: "currency", currency: "nope" });
+		expect(store.finalText).toContain("7");
+	});
+
+	test("the prefix and suffix sit around the number, and `shown` is what is drawn", () => {
+		const store = createCounterStore({ value: 100, prefix: "+", suffix: " orders" });
+		expect(store.text).toBe("+0 orders");
+		store.setShown(60);
+		expect(store.text).toBe("+60 orders");
+		expect(store.isDone).toBe(false);
+		store.finish();
+		expect(store.text).toBe("+100 orders");
+		expect(store.isDone).toBe(true);
+		expect(store.counting).toBe(false);
+	});
+});
+
+describe("CountdownStore", () => {
+	const NOW = Date.parse("2026-12-16T21:00:00Z");
+
+	test("counts whole calendar months, not an average month's worth of days", () => {
+		const store = createCountdownStore({ to: "2027-03-01T00:00:00Z", now: NOW, units: "months,days,hours" });
+		expect(store.parts).toEqual([
+			{ unit: "months", value: 2 },
+			{ unit: "days", value: 12 },
+			{ unit: "hours", value: 3 },
+		]);
+	});
+
+	test("what is left above the largest unit shown is rolled into it", () => {
+		const store = createCountdownStore({ to: "2026-12-20T00:00:00Z", now: NOW, units: "hours,minutes" });
+		// three and a half days, with no days to put them in
+		expect(store.parts[0]).toEqual({ unit: "hours", value: 75 });
+	});
+
+	test("units are shown in their own order, and an unknown one is dropped", () => {
+		const store = createCountdownStore({ to: "2027-01-01T00:00:00Z", now: NOW, units: "seconds,fortnights,days" });
+		expect(store.shownUnits).toEqual(["days", "seconds"]);
+	});
+
+	test("past the moment it stops at zero, or counts the other way when asked", () => {
+		const past = createCountdownStore({ to: "2026-12-01T00:00:00Z", now: NOW, units: "days" });
+		expect(past.isPast).toBe(true);
+		expect(past.isFinished).toBe(true);
+		expect(past.parts).toEqual([{ unit: "days", value: 0 }]);
+		past.update({ countUp: true });
+		expect(past.isFinished).toBe(false);
+		expect(past.parts).toEqual([{ unit: "days", value: 15 }]);
+	});
+
+	test("a moment it cannot read leaves every number at zero", () => {
+		const store = createCountdownStore({ to: "soon", now: NOW, units: "days,hours" });
+		expect(store.target).toBe(null);
+		expect(store.parts).toEqual([
+			{ unit: "days", value: 0 },
+			{ unit: "hours", value: 0 },
+		]);
+	});
+
+	test("padding and the unit's name in the reader's own language", () => {
+		const store = createCountdownStore({ to: "2027-01-01T00:00:00Z", now: NOW, pad: true });
+		expect(store.write(9)).toBe("09");
+		expect(store.write(10)).toBe("10");
+		// the unit takes the form the number beside it asks for
+		expect(createCountdownStore({ locale: "en" }).label("days", 15)).toBe("days");
+		expect(createCountdownStore({ locale: "en" }).label("days", 1)).toBe("day");
+		expect(createCountdownStore({ locale: "de" }).label("hours", 2)).toBe("Stunden");
+	});
+});
+
+describe("CycleButtonStore", () => {
+	test("three lists line up into states, and a missing label falls back to the name", () => {
+		const store = createCycleButtonStore({ states: "play,pause", icons: "Play,Pause" });
+		expect(store.items).toEqual([
+			{ state: "play", icon: "Play", label: "play" },
+			{ state: "pause", icon: "Pause", label: "pause" },
+		]);
+		store.update({ labels: "Play,Pause" });
+		expect(store.currentLabel).toBe("Play");
+	});
+
+	test("it steps round the list and starts again", () => {
+		const store = createCycleButtonStore({ states: "a,b,c" });
+		expect(store.at).toBe(0);
+		store.advance();
+		store.advance();
+		expect(store.currentState).toBe("c");
+		store.advance();
+		expect(store.currentState).toBe("a");
+	});
+
+	test("an index outside the list is brought back into it, either way round", () => {
+		const store = createCycleButtonStore({ states: "a,b,c", index: 7 });
+		expect(store.at).toBe(1);
+		store.setIndex(-1);
+		expect(store.at).toBe(2);
+		expect(store.detail).toEqual({ index: 2, state: "c", label: "c", indeterminate: false, variant: "neutral" });
+	});
+});
+
+describe("DeviceMockupStore", () => {
+	test("which frames are drawn follows the kind", () => {
+		const browser = createDeviceMockupStore({});
+		expect([browser.showsBrowser, browser.showsPhone, browser.isScene]).toEqual([true, false, false]);
+		const phone = createDeviceMockupStore({ kind: "phone" });
+		expect([phone.showsBrowser, phone.showsPhone]).toEqual([false, true]);
+		const both = createDeviceMockupStore({ kind: "both" });
+		expect([both.showsBrowser, both.showsPhone, both.isScene]).toEqual([true, true, true]);
+	});
+
+	test("a picture with nothing to say about it is decoration", () => {
+		expect(createDeviceMockupStore({ screen: "/a.png" }).decorative).toBe(true);
+		expect(createDeviceMockupStore({ screen: "/a.png", alt: "The dashboard" }).decorative).toBe(false);
+	});
+});
+
+describe("DialStore", () => {
+	test("the sweep runs from the low end to the high one, three quarters of a turn apart", () => {
+		const store = createDialStore({ value: 50 });
+		expect(store.fraction).toBe(0.5);
+		expect(store.angle).toBe(90);
+		store.setFraction(0);
+		expect([store.value, store.angle]).toEqual([0, -45]);
+		store.setFraction(1);
+		expect([store.value, store.angle]).toEqual([100, 225]);
+	});
+
+	test("every value goes through the dial's own steps and ends", () => {
+		const store = createDialStore({ min: -50, max: 50, step: 5 });
+		store.setValue(3);
+		expect(store.value).toBe(5);
+		store.setValue(1000);
+		expect(store.value).toBe(50);
+		store.setValue(-1000);
+		expect(store.value).toBe(-50);
+	});
+
+	test("ends given the wrong way round still make a dial", () => {
+		const store = createDialStore({ min: 100, max: 0, value: 25 });
+		expect([store.low, store.high]).toEqual([0, 100]);
+		expect(store.fraction).toBe(0.25);
+	});
+
+	test("a step of zero turns smoothly, and the input is told so", () => {
+		const store = createDialStore({ step: 0 });
+		store.setValue(33.33);
+		expect(store.value).toBe(33.33);
+		expect(store.stepAttribute).toBe("any");
+		expect(createDialStore({ step: 0.1 }).decimals).toBe(1);
+	});
+});
+
+describe("ComboBoxStore", () => {
+	const OPTIONS = "gb=United Kingdom\nfr=France\nde=Germany!";
+
+	test("options carry a value of their own, and `!` marks a row that cannot be picked", () => {
+		const store = createComboBoxStore({ options: OPTIONS });
+		expect(store.items).toEqual([
+			{ value: "gb", label: "United Kingdom", disabled: false },
+			{ value: "fr", label: "France", disabled: false },
+			{ value: "de", label: "Germany", disabled: true },
+		]);
+	});
+
+	test("the list narrows as the field is typed in, ignoring case and accents", () => {
+		const store = createComboBoxStore({ options: "Éire,Spain,France" });
+		store.setText("eir");
+		expect(store.shown.map((item) => item.label)).toEqual(["Éire"]);
+		store.update({ filter: "starts" });
+		store.setText("an");
+		expect(store.shown).toEqual([]);
+		store.update({ filter: "none" });
+		expect(store.shown.length).toBe(3);
+	});
+
+	test("a field holding what was picked shows the whole list again", () => {
+		const store = createComboBoxStore({ options: OPTIONS });
+		store.select("fr");
+		expect(store.text).toBe("France");
+		expect(store.shown.length).toBe(3);
+	});
+
+	test("picking is refused for a row that cannot be picked", () => {
+		const store = createComboBoxStore({ options: OPTIONS });
+		store.select("de");
+		expect(store.value).toBe("");
+		store.select("gb");
+		expect(store.detail).toEqual({
+			value: "gb",
+			label: "United Kingdom",
+			text: "United Kingdom",
+			values: [],
+			multiple: false,
+		});
+	});
+
+	test("the arrows walk the rows, skip the ones that cannot be picked, and roll round", () => {
+		const store = createComboBoxStore({ options: OPTIONS });
+		store.moveActive(1);
+		expect(store.activeItem?.value).toBe("gb");
+		store.moveActive(1);
+		expect(store.activeItem?.value).toBe("fr");
+		// Germany cannot be picked, so the next step rolls round to the first row
+		store.moveActive(1);
+		expect(store.activeItem?.value).toBe("gb");
+		store.moveActive(-1);
+		expect(store.activeItem?.value).toBe("fr");
+	});
+
+	test("the first row that can be picked is where typing leaves the keyboard", () => {
+		const store = createComboBoxStore({ options: OPTIONS });
+		store.setText("an");
+		store.highlightFirst();
+		expect(store.activeItem?.value).toBe("fr");
+		// a first row that cannot be picked is passed over
+		store.setText("ger");
+		store.highlightFirst();
+		expect(store.activeAt).toBe(-1);
+		expect(store.activeItem).toBe(null);
+	});
+
+	test("shutting the list puts the keyboard's row away with it", () => {
+		const store = createComboBoxStore({ options: OPTIONS, open: true, active: 1 });
+		store.setOpen(false);
+		expect(store.activeAt).toBe(-1);
+	});
+});
+
+describe("DatePickerStore", () => {
+	test("a month is six weeks, starting on the week's own first day", () => {
+		const store = createDatePickerStore({ value: "2027-03-10", today: "2026-12-16", locale: "en-GB" });
+		expect(store.weeks.length).toBe(6);
+		expect(store.weeks[0]?.length).toBe(7);
+		expect(store.monthLabel).toBe("March 2027");
+		// March 2027 starts on a Monday, which is where a British week starts too
+		expect(store.weeks[0]?.[0]?.iso).toBe("2027-03-01");
+		expect(store.weeks[0]?.[0]?.outside).toBe(false);
+	});
+
+	test("the week starts where the reader's own language starts it", () => {
+		expect(createDatePickerStore({ locale: "en-GB" }).weekStart).toBe(1);
+		expect(createDatePickerStore({ locale: "en-US" }).weekStart).toBe(0);
+	});
+
+	test("the field writes the day the short way the reader's language writes it", () => {
+		expect(createDatePickerStore({ value: "2027-03-10", locale: "en-GB" }).fieldText).toBe("10/03/2027");
+		expect(createDatePickerStore({ value: "2027-03-10", locale: "de" }).fieldText).toBe("10.03.27");
+	});
+
+	test("a range is picked in two presses, and a day before the start becomes the start", () => {
+		const store = createDatePickerStore({ range: true, today: "2026-12-16" });
+		store.pick("2027-01-20");
+		expect([store.value, store.end]).toEqual(["2027-01-20", ""]);
+		store.pick("2027-01-10");
+		expect([store.value, store.end]).toEqual(["2027-01-10", "2027-01-20"]);
+		expect(store.inRange("2027-01-15")).toBe(true);
+		expect(store.inRange("2027-01-10")).toBe(false);
+		// a third press starts a new range
+		store.pick("2027-02-01");
+		expect([store.value, store.end]).toEqual(["2027-02-01", ""]);
+	});
+
+	test("days outside the bounds cannot be picked, and the months stop with them", () => {
+		const store = createDatePickerStore({ min: "2027-03-01", max: "2027-03-31", month: "2027-03-01" });
+		expect(store.outOfBounds("2027-02-28")).toBe(true);
+		expect(store.outOfBounds("2027-03-15")).toBe(false);
+		store.pick("2027-04-01");
+		expect(store.value).toBe("");
+		expect(store.canGoBack).toBe(false);
+		expect(store.canGoForward).toBe(false);
+	});
+
+	test("the keyboard walking off the edge of the month turns the page", () => {
+		const store = createDatePickerStore({ value: "2027-03-01", today: "2026-12-16" });
+		expect(store.cursorDay).toBe("2027-03-01");
+		store.setCursor("2027-02-28");
+		expect(store.monthLabel).toContain("February");
+	});
+
+	test("a day it cannot read is no day at all", () => {
+		const store = createDatePickerStore({ value: "2027-02-31", today: "2026-12-16" });
+		expect(store.startDate).toBe(null);
+		expect(store.fieldText).toBe("");
+	});
+});
+
+describe("validation, the pattern every field shares", () => {
+	test("one prop, three states, and the ARIA that goes with each", () => {
+		const field = createComboBoxStore({ options: "a=A" });
+		expect([field.isValid, field.isInvalid, field.ariaInvalid]).toEqual([false, false, null]);
+		field.update({ validation: "valid" });
+		expect([field.isValid, field.isInvalid, field.ariaInvalid]).toEqual([true, false, "false"]);
+		field.update({ validation: "invalid" });
+		expect([field.isValid, field.isInvalid, field.ariaInvalid]).toEqual([false, true, "true"]);
+	});
+
+	test("a state the enum doesn't have is refused, and the field keeps the one it had", () => {
+		const field = createCheckboxStore({ validation: "valid" });
+		// a value the enum doesn't have is refused rather than stored: the cast is the test
+		field.update({ validation: "nearly" as "valid" });
+		expect(field.validation).toBe("valid");
+	});
+
+	test("every field that holds a value has it", () => {
+		for (const make of [
+			createCheckboxStore,
+			createComboBoxStore,
+			createDatePickerStore,
+			createDialStore,
+			createColorAreaStore,
+			createColorSliderStore,
+			createColorWheelStore,
+		]) {
+			const store = make({}) as { validation: string; ariaInvalid: string | null };
+			expect(store.validation).toBe("none");
+			expect(store.ariaInvalid).toBe(null);
+		}
+	});
+});
+
+describe("ComboBoxStore picking several", () => {
+	const FRUIT = "a=Apple,b=Banana,c=Cherry,d=Date!";
+
+	test("rows tick and untick, and stay in the order the options are written", () => {
+		const store = createComboBoxStore({ options: FRUIT, multiple: true });
+		store.select("c");
+		store.select("a");
+		expect(store.values).toBe("a,c");
+		expect(store.picked).toEqual(["a", "c"]);
+		store.select("c");
+		expect(store.values).toBe("a");
+		expect([store.isPicked("a"), store.isPicked("c")]).toEqual([true, false]);
+	});
+
+	test("the field names one row and counts the rest", () => {
+		const store = createComboBoxStore({ options: FRUIT, multiple: true });
+		expect(store.summary).toBe("");
+		store.select("b");
+		expect(store.summary).toBe("Banana");
+		store.select("a");
+		expect(store.summary).toBe("2 selected");
+		store.update({ selectedWord: "picked" });
+		expect(store.summary).toBe("2 picked");
+	});
+
+	test("a row that cannot be picked stays unpicked", () => {
+		const store = createComboBoxStore({ options: FRUIT, multiple: true });
+		store.select("d");
+		expect(store.values).toBe("");
+	});
+
+	test("the event carries the whole list, so a page never works out what moved", () => {
+		const store = createComboBoxStore({ options: FRUIT, multiple: true, values: "a" });
+		store.select("b");
+		expect(store.detail).toEqual({
+			value: "b",
+			label: "2 selected",
+			text: "",
+			values: ["a", "b"],
+			multiple: true,
+		});
+	});
+
+	test("a single-pick field is unchanged by any of it", () => {
+		const store = createComboBoxStore({ options: FRUIT });
+		store.select("b");
+		expect(store.picked).toEqual(["b"]);
+		expect(store.summary).toBe("Banana");
+		expect(store.detail.multiple).toBe(false);
+	});
+});
+
+describe("CountdownStore past the moment", () => {
+	const NOW = Date.parse("2026-12-17T02:00:00Z");
+
+	test("counting up, one word says so — the numbers are already there", () => {
+		const made = (values: Record<string, unknown> = {}) =>
+			createCountdownStore({ to: "2026-12-14T00:00:00Z", now: NOW, countUp: true, units: "days,hours", ...values });
+		// the word alone: the "3" and the "days" are drawn beside it
+		expect(made().agoText).toBe("ago");
+		// an app in another language has set it with setStrings, or a page sets it here
+		expect(made({ agoWord: "her" }).agoText).toBe("her");
+		expect(made({ agoWord: "前" }).agoText).toBe("前");
+		// nothing to mark when it is not past, whatever the word
+		expect(createCountdownStore({ to: "2027-01-01T00:00:00Z", now: NOW, countUp: true, agoWord: "her" }).agoText).toBe(
+			"",
+		);
+	});
+
+	test("counting down, there is nothing to say", () => {
+		expect(createCountdownStore({ to: "2027-01-01T00:00:00Z", now: NOW, countUp: true }).agoText).toBe("");
+		// past the moment but not counting up: the numbers are zeroes, and no word either
+		expect(createCountdownStore({ to: "2026-12-01T00:00:00Z", now: NOW }).agoText).toBe("");
+	});
+
+	test("the word does not repeat the unit the numbers already show", () => {
+		const store = createCountdownStore({
+			to: "2026-12-17T00:30:00Z",
+			now: NOW,
+			countUp: true,
+			units: "days,hours,minutes",
+			locale: "en",
+		});
+		// the parts carry the number and the unit, so the word carries only the rest
+		expect(store.parts.map((part) => `${part.value} ${store.label(part.unit, part.value)}`)).toEqual([
+			"0 days",
+			"1 hour",
+			"30 minutes",
+		]);
+		expect(store.agoText).toBe("ago");
+	});
+});
+
+describe("CycleButtonStore's colour and its half-on state", () => {
+	test("a half-on button settles rather than moving on", () => {
+		const store = createCycleButtonStore({ states: "on,off", indeterminate: true });
+		// the state's own icon stays — the tag hides it and draws the dash over it
+		expect(store.currentIcon).toBe("Checkmark");
+		store.advance();
+		expect([store.indeterminate, store.currentState]).toEqual([false, "on"]);
+		store.advance();
+		expect(store.currentState).toBe("off");
+	});
+
+	test("it reports whether it is half on, and the colour that goes with it", () => {
+		const store = createCycleButtonStore({ states: "on,off", indeterminate: true, variant: "colored" });
+		expect(store.detail).toEqual({ index: 0, state: "on", label: "on", indeterminate: true, variant: "warning" });
+	});
+
+	test("a coloured cycle is green in the first state, red in the last, yellow while half on", () => {
+		const store = createCycleButtonStore({ states: "done,todo", variant: "colored" });
+		expect(store.shownVariant).toBe("success");
+		store.advance();
+		expect(store.shownVariant).toBe("danger");
+		// half on outranks the state it is sitting on, as the dash outranks the index
+		store.setIndeterminate(true);
+		expect(store.shownVariant).toBe("warning");
+		// and the press that settles it puts the state's own colour back
+		store.advance();
+		expect([store.indeterminate, store.shownVariant]).toEqual([false, "danger"]);
+	});
+
+	test("the states between the ends of a longer cycle are not an opinion", () => {
+		const store = createCycleButtonStore({ states: "grid,list,cards,fluid", variant: "colored" });
+		expect(store.shownVariant).toBe("success");
+		store.setIndex(1);
+		expect(store.shownVariant).toBe("neutral");
+		store.setIndex(2);
+		expect(store.shownVariant).toBe("neutral");
+		store.setIndex(3);
+		expect(store.shownVariant).toBe("danger");
+	});
+
+	test("a neutral cycle stays grey whatever state it is in", () => {
+		const store = createCycleButtonStore({ states: "done,todo" });
+		expect(store.shownVariant).toBe("neutral");
+		store.advance();
+		expect(store.shownVariant).toBe("neutral");
+		store.setIndeterminate(true);
+		expect(store.shownVariant).toBe("neutral");
+	});
+
+	test("it takes only the two variants it has", () => {
+		const store = createCycleButtonStore({ variant: "colored" });
+		expect(store.variant).toBe("colored");
+		// the nine button colours are not its own: a state decides which of them it wears
+		store.update({ variant: "success" as "colored" });
+		expect(store.variant).toBe("colored");
+	});
+});
+
+describe("DialStore following its ends", () => {
+	test("a value outside the new ends is brought back in", () => {
+		const store = createDialStore({ value: 80 });
+		store.update({ max: 50 });
+		expect(store.value).toBe(50);
+		store.update({ min: 60, max: 90 });
+		expect(store.value).toBe(60);
+	});
+
+	test("a value off the new step is settled onto the nearest one", () => {
+		const store = createDialStore({ value: 33 });
+		store.update({ step: 10 });
+		expect(store.value).toBe(30);
+	});
+
+	test("setting one end through `set` settles the value too", () => {
+		const store = createDialStore({ value: 80 });
+		store.set("max", 40);
+		expect(store.value).toBe(40);
+	});
+});
+
+describe("DatePickerStore's range, press by press", () => {
+	test("two presses always make a new range, even when both ends were already set", () => {
+		const store = createDatePickerStore({ range: true, value: "2027-03-10", end: "2027-03-17" });
+		expect(store.picking).toBe("start");
+		store.pick("2027-03-03");
+		expect([store.value, store.end, store.picking]).toEqual(["2027-03-03", "", "end"]);
+		store.pick("2027-03-06");
+		expect([store.value, store.end, store.picking]).toEqual(["2027-03-03", "2027-03-06", "start"]);
+	});
+
+	test("a field can say which end the next press sets", () => {
+		const store = createDatePickerStore({ range: true, value: "2027-03-10", end: "2027-03-17" });
+		store.setPicking(true);
+		store.pick("2027-03-20");
+		expect([store.value, store.end]).toEqual(["2027-03-10", "2027-03-20"]);
+	});
+
+	test("the days between the ends carry the strip, and the ends carry the caps", () => {
+		const store = createDatePickerStore({
+			range: true,
+			value: "2027-03-10",
+			end: "2027-03-13",
+			month: "2027-03-01",
+			today: "2026-12-16",
+		});
+		const days = store.weeks.flat();
+		const mark = (iso: string) => {
+			const day = days.find((entry) => entry.iso === iso);
+			return [day?.selected, day?.between, day?.start, day?.end];
+		};
+		expect(mark("2027-03-10")).toEqual([true, true, true, false]);
+		expect(mark("2027-03-11")).toEqual([false, true, false, false]);
+		expect(mark("2027-03-13")).toEqual([true, true, false, true]);
+		expect(mark("2027-03-14")).toEqual([false, false, false, false]);
+	});
+
+	test("hovering a day while the far end is open previews the stretch a press would take", () => {
+		const store = createDatePickerStore({ range: true, month: "2027-03-01", today: "2026-12-16" });
+		store.pick("2027-03-10");
+		const mark = (iso: string) => {
+			const day = store.weeks.flat().find((entry) => entry.iso === iso);
+			return [day?.selected, day?.between, day?.start, day?.end];
+		};
+		// nothing proposed yet: the one end is a cap on its own
+		expect(mark("2027-03-13")).toEqual([false, false, false, false]);
+		store.hover("2027-03-13");
+		// the proposed range draws exactly as a picked one does, because that is what it becomes
+		expect(store.shownRange).toEqual({ start: "2027-03-10", end: "2027-03-13" });
+		expect(mark("2027-03-10")).toEqual([true, true, true, false]);
+		expect(mark("2027-03-11")).toEqual([false, true, false, false]);
+		expect(mark("2027-03-13")).toEqual([true, true, false, true]);
+		expect(mark("2027-03-14")).toEqual([false, false, false, false]);
+		// and nothing has actually been picked by looking at it
+		expect([store.value, store.end]).toEqual(["2027-03-10", ""]);
+	});
+
+	test("hovering back past the start previews the range the other way round", () => {
+		const store = createDatePickerStore({ range: true, month: "2027-03-01" });
+		store.pick("2027-03-10");
+		store.hover("2027-03-06");
+		// which is what the press would make of it, so the preview has to agree
+		expect(store.shownRange).toEqual({ start: "2027-03-06", end: "2027-03-10" });
+		store.pick("2027-03-06");
+		expect([store.value, store.end]).toEqual(["2027-03-06", "2027-03-10"]);
+	});
+
+	test("the preview cannot outlive what it is previewing", () => {
+		const store = createDatePickerStore({ range: true, month: "2027-03-01" });
+		// no start yet: there is no stretch to propose
+		store.hover("2027-03-13");
+		expect(store.hovered).toBe("");
+		store.pick("2027-03-10");
+		store.hover("2027-03-13");
+		expect(store.hovered).toBe("2027-03-13");
+		// the press answers it
+		store.pick("2027-03-13");
+		expect(store.hovered).toBe("");
+		// and a finished range is not re-previewed by moving over it
+		store.hover("2027-03-20");
+		expect(store.hovered).toBe("");
+		expect(store.shownRange).toEqual({ start: "2027-03-10", end: "2027-03-13" });
+	});
+
+	test("a day out of bounds proposes nothing", () => {
+		const store = createDatePickerStore({ range: true, month: "2027-03-01", max: "2027-03-15" });
+		store.pick("2027-03-10");
+		store.hover("2027-03-20");
+		expect(store.shownRange).toBeNull();
+	});
+
+	test("putting the calendar away forgets what the pointer was over", () => {
+		const store = createDatePickerStore({ range: true, month: "2027-03-01", open: true });
+		store.pick("2027-03-10");
+		store.hover("2027-03-13");
+		store.setOpen(false);
+		expect(store.hovered).toBe("");
+	});
+
+	test("one end on its own is a cap and nothing else", () => {
+		const store = createDatePickerStore({ range: true, value: "2027-03-10", month: "2027-03-01" });
+		const day = store.weeks.flat().find((entry) => entry.iso === "2027-03-10");
+		expect([day?.selected, day?.between]).toEqual([true, false]);
+	});
+
+	test("each end of a range is written on its own", () => {
+		const store = createDatePickerStore({ range: true, value: "2027-03-10", end: "2027-03-17", locale: "en-GB" });
+		expect(store.startText).toBe("10/03/2027");
+		expect(store.endText).toBe("17/03/2027");
+		// no dash in the text: the markup draws the separator between the two fields
+		expect(store.fieldText).toBe("10/03/2027 17/03/2027");
 	});
 });

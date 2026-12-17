@@ -10,7 +10,7 @@
  * writes differently:
  *
  *   :hover :focus :focus-visible :active :disabled :empty :after :before   →  @hover @focus … @after
- *   :not(…)                                                               →  @not(…)
+ *   :not(…) :has(…)                                                      →  @not(…) @has(…)
  *   @media (…) { … }                                                      →  global css @media(…) with nested rules
  *   transition: …                                                         →  transition-property / -duration / -timing-function / -delay
  *                                                                            (Imba turns `transition` into its own tween system)
@@ -39,6 +39,13 @@ export interface StyleSource {
 	/** CSS files inside the package, in cascade order */
 	files: string[];
 	package: string;
+	/**
+	 * More packages whose CSS this component is drawn with, after its own, in cascade order.
+	 * A Spectrum component built out of others (a combo box is a text field, a picker button
+	 * and a menu in a popover) needs their rules too, and simba has no component of its own
+	 * to put them in.
+	 */
+	with?: { package: string; files: string[] }[];
 	/** the design tokens: leave out the tokens of Spectrum components simba doesn't have */
 	tokens?: boolean;
 }
@@ -213,6 +220,36 @@ export const SOURCES: StyleSource[] = [
 		package: "@spectrum-css/colorwheel",
 		files: ["dist/index.css", "dist/themes/express.css"],
 	},
+	{
+		out: "src/components/dial/dial.styles.imba",
+		title: "Spectrum dial",
+		package: "@spectrum-css/dial",
+		files: ["dist/index.css", "dist/themes/express.css"],
+	},
+	{
+		out: "src/components/combo-box/combo-box.styles.imba",
+		title: "Spectrum combo box",
+		package: "@spectrum-css/combobox",
+		files: ["dist/index.css", "dist/themes/express.css"],
+		with: [
+			{ package: "@spectrum-css/textfield", files: ["dist/index.css", "dist/themes/express.css"] },
+			{ package: "@spectrum-css/pickerbutton", files: ["dist/index.css", "dist/themes/express.css"] },
+			{ package: "@spectrum-css/menu", files: ["dist/index.css", "dist/themes/express.css"] },
+			{ package: "@spectrum-css/popover", files: ["dist/index.css", "dist/themes/express.css"] },
+		],
+	},
+	{
+		out: "src/components/date-picker/date-picker.styles.imba",
+		title: "Spectrum date picker",
+		package: "@spectrum-css/datepicker",
+		files: ["dist/index.css", "dist/themes/express.css"],
+		with: [
+			{ package: "@spectrum-css/calendar", files: ["dist/index.css", "dist/themes/express.css"] },
+			{ package: "@spectrum-css/textfield", files: ["dist/index.css", "dist/themes/express.css"] },
+			{ package: "@spectrum-css/pickerbutton", files: ["dist/index.css", "dist/themes/express.css"] },
+			{ package: "@spectrum-css/popover", files: ["dist/index.css", "dist/themes/express.css"] },
+		],
+	},
 ];
 
 // ---------------------------------------------------------------- CSS parsing
@@ -352,12 +389,57 @@ const PSEUDO_TO_MODIFIER = [
 
 const PSEUDO_PATTERN = new RegExp(`::?(${PSEUDO_TO_MODIFIER.join("|")})(?![\\w-])`, "g");
 
+/**
+ * `:not(a, b)` has to become `@not(a)@not(b)`, one argument each, never `@not(a, b)`.
+ *
+ * Imba mis-compiles a comma inside a modifier's parentheses when the rule sits in a `@media`
+ * block: it reads the comma as the end of a selector in a list and prefixes what follows with
+ * the media condition, giving `:not(.x, :media(hover: hover) .y)`. `:media(…)` is not a
+ * pseudo-class, so the selector is invalid and the browser drops the whole rule. Nine rules
+ * across three components were lost that way — every one of them a hover state, since
+ * `@media (hover: hover)` is where Spectrum puts those.
+ *
+ * Chaining is equivalent (`:not(a):not(b)` matches what `:not(a, b)` matches) and compiles
+ * cleanly. It is worth one note that it is not *identical*: `:not(a, b)` takes the specificity
+ * of its heaviest argument, while the chain adds them up, so a converted rule sits a little
+ * higher in the cascade than Spectrum wrote it. For these it only means a hover state beats
+ * what it is meant to beat.
+ */
+function chainNots(part: string): string {
+	let out = "";
+	let i = 0;
+	while (i < part.length) {
+		const at = part.indexOf(":not(", i);
+		if (at === -1) {
+			out += part.slice(i);
+			break;
+		}
+		out += part.slice(i, at);
+		// find this :not()'s own closing bracket, so a nested one does not end it early
+		let depth = 0;
+		let end = at + 4;
+		for (; end < part.length; end++) {
+			if (part[end] === "(") depth++;
+			else if (part[end] === ")" && --depth === 0) break;
+		}
+		const inner = part.slice(at + 5, end);
+		out += splitTop(inner, ",")
+			.map((one) => `@not(${one.trim()})`)
+			.join("");
+		i = end + 1;
+	}
+	return out;
+}
+
 export function convertSelector(selector: string): string {
 	return splitTop(selector, ",")
 		.map((part) =>
-			part
+			chainNots(part)
 				.replace(/\s+/g, " ")
-				.replace(/:not\(/g, "@not(")
+				// `:has(…)` is `@has(…)` in Imba, like `@not`; written as plain CSS its colon
+				// stops the parser ("Unexpected ':'"). A modifier inside it survives:
+				// `@has(@focus)` comes back as `:has(:is(:focus, .\@focus))`, which still matches.
+				.replace(/:has\(/g, "@has(")
 				// Imba fails on `:lang(ja)` and `:dir(rtl)`; its own form is `@lang(ja)` /
 				// `@dir(rtl)`, and both compile back to the plain CSS pseudo-class
 				.replace(/:lang\(/g, "@lang(")
@@ -471,8 +553,14 @@ export function spaceMathSlash(value: string): string {
 }
 
 export function convertDecl([property, rawValue]: Decl): Decl[] {
-	if (/!important/i.test(rawValue))
-		throw new Error(`!important is not supported by Imba css: ${property}: ${rawValue}`);
+	// Imba writes `!important` as a modifier on the property (`background@important: …`), and
+	// a bare `!important` in the value is a syntax error. Spectrum uses it in a handful of
+	// places (a transparent text field background, the calendar's selected day), so the
+	// modifier goes on every longhand the declaration turns into.
+	if (/!important/i.test(rawValue)) {
+		const plain = rawValue.replace(/\s*!important\s*/i, " ").trim();
+		return convertDecl([property, plain]).map(([name, value]) => [`${name}@important`, value] as Decl);
+	}
 	const value = spaceMathSlash(
 		spaceColorAlpha(fillEmptyFallbacks(/["']/.test(rawValue) ? rawValue : protectKeywords(rawValue))),
 	);
@@ -537,11 +625,18 @@ export function flattenMedia(nodes: Node[]): Node[] {
 	});
 }
 
+const VENDOR_PSEUDO_CLASS = /(?<!:):-(moz|ms|webkit|o)-/;
+
 function emit(nodes: Node[], indent: number, top: boolean): string[] {
 	const pad = "\t".repeat(indent);
 	const lines: string[] = [];
 	for (const node of top ? flattenMedia(nodes) : nodes) {
 		if (node.kind === "rule") {
+			// A one-colon vendor pseudo-class (`:-moz-ui-invalid`, `:-ms-input-placeholder`) has no
+			// Imba form and crashes its compiler, and each is a browser's own fallback for
+			// something Spectrum also styles the standard way, so the rule is left out.
+			// Vendor pseudo-*elements* (`::-webkit-search-cancel-button`) compile and are kept.
+			if (VENDOR_PSEUDO_CLASS.test(node.selector)) continue;
 			const selector = node.selector.match(/^[\d.]+%|^from$|^to$/) ? node.selector : convertSelector(node.selector);
 			lines.push(`${pad}${top ? "global css " : ""}${selector}`);
 			for (const decl of node.decls.flatMap(convertDecl)) lines.push(`${pad}\t${decl[0]}: ${decl[1]}`);
@@ -831,16 +926,22 @@ function trimTokens(imba: string, tokensOut: string): string {
 
 /** The generated Spectrum part of a .styles.imba file. */
 export function generate(source: StyleSource): string {
-	const dir = packageDir(source.package);
-	const version = JSON.parse(readFileSync(join(dir, "package.json"), "utf8")).version;
-	const parts = source.files.map((file) => {
-		const css = readFileSync(join(dir, file), "utf8");
-		const imba = source.tokens ? trimTokens(cssToImba(css), source.out) : cssToImba(css);
-		return `# ---- ${source.package}/${file}\n\n${imba}`;
-	});
+	const used = [{ package: source.package, files: source.files }, ...(source.with ?? [])];
+	const parts: string[] = [];
+	const credits: string[] = [];
+	for (const entry of used) {
+		const dir = packageDir(entry.package);
+		const version = JSON.parse(readFileSync(join(dir, "package.json"), "utf8")).version;
+		credits.push(`${entry.package}@${version} (${entry.files.join(", ")})`);
+		for (const file of entry.files) {
+			const css = readFileSync(join(dir, file), "utf8");
+			const imba = source.tokens ? trimTokens(cssToImba(css), source.out) : cssToImba(css);
+			parts.push(`# ---- ${entry.package}/${file}\n\n${imba}`);
+		}
+	}
 	return `# ${source.title}
 #
-# Copied from ${source.package}@${version} (${source.files.join(", ")}) and converted
+# Copied from ${credits.join(",\n# ")} and converted
 # to Imba css by tools/spectrum-to-imba.ts. Regenerate with \`bun run styles\` after
 # updating the package instead of editing this part. A component's own rules go in the
 # "${LOCAL_MARKER}" section at the end, if the file has one: regenerating keeps it.${

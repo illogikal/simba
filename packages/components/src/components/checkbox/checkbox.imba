@@ -1,6 +1,7 @@
 # All of the Checkbox's styles: Spectrum's checkbox CSS, copied into Imba by `bun run styles`,
 # and the tag's own rules in the file's "Local styles" section.
 import './checkbox.styles'
+import '../../lib/validation.styles'
 import { CheckboxStore } from './checkbox.store'
 import { connectStore } from '../../lib/store-tag'
 
@@ -44,11 +45,14 @@ export tag Checkbox
 		$input.indeterminate = store.indeterminate
 		$input.checked = store.checked
 
-	<self.isn-Checkbox>
+	<self.isn-Checkbox
+		.is-valid=store.isValid
+		.is-full-width=store.fullWidth
+	>
 		<label.spectrum-Checkbox.{store.sizeClass}
 			.spectrum-Checkbox--emphasized=store.emphasized
 			.is-indeterminate=store.indeterminate
-			.is-invalid=store.invalid
+			.is-invalid=store.isInvalid
 			.is-readOnly=store.readOnly
 			.is-disabled=store.disabled
 		>
@@ -60,7 +64,7 @@ export tag Checkbox
 				# 'false', not null: a dashed attribute set to null is written out as the word
 				# "null", which is not a value aria-readonly has
 				aria-readonly=(store.readOnly ? 'true' : 'false')
-				ariaInvalid=(store.invalid ? 'true' : null)
+				ariaInvalid=store.ariaInvalid
 				@change=handleChange
 			>
 			<span.spectrum-Checkbox-box>

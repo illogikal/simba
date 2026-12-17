@@ -44,6 +44,9 @@
         "@spectrum-css/colorloupe": "catalog:",
         "@spectrum-css/colorslider": "catalog:",
         "@spectrum-css/colorwheel": "catalog:",
+        "@spectrum-css/combobox": "catalog:",
+        "@spectrum-css/datepicker": "catalog:",
+        "@spectrum-css/dial": "catalog:",
         "@spectrum-css/icon": "catalog:",
         "@spectrum-css/progresscircle": "catalog:",
         "@types/tinycolor2": "^1.4.6",
@@ -61,10 +64,13 @@
         "@spectrum-css/assetcard": "^5.2.0",
         "@spectrum-css/assetlist": "^8.3.0",
         "@spectrum-css/breadcrumb": "^11.2.0",
+        "@spectrum-css/calendar": "^7.2.0",
         "@spectrum-css/closebutton": "^6.2.0",
         "@spectrum-css/fieldlabel": "^10.2.0",
         "@spectrum-css/menu": "^9.3.0",
+        "@spectrum-css/pickerbutton": "^6.2.0",
         "@spectrum-css/popover": "^8.3.0",
+        "@spectrum-css/textfield": "^8.2.0",
         "culori": "^4.0.2",
         "imba": "catalog:",
         "mobx": "catalog:",
@@ -86,6 +92,9 @@
         "@spectrum-css/colorloupe": "catalog:",
         "@spectrum-css/colorslider": "catalog:",
         "@spectrum-css/colorwheel": "catalog:",
+        "@spectrum-css/combobox": "catalog:",
+        "@spectrum-css/datepicker": "catalog:",
+        "@spectrum-css/dial": "catalog:",
         "@spectrum-css/icon": "catalog:",
         "@spectrum-css/progresscircle": "catalog:",
         "@spectrum-css/tokens": "catalog:",
@@ -109,6 +118,9 @@
     "@spectrum-css/colorloupe": "^7.2.0",
     "@spectrum-css/colorslider": "^8.2.0",
     "@spectrum-css/colorwheel": "^6.2.0",
+    "@spectrum-css/combobox": "^4.2.0",
+    "@spectrum-css/datepicker": "^4.2.0",
+    "@spectrum-css/dial": "^5.3.0",
     "@spectrum-css/icon": "^9.2.0",
     "@spectrum-css/progresscircle": "^5.2.0",
     "@spectrum-css/tokens": "^16.0.2",
@@ -235,6 +247,8 @@
 
     "@spectrum-css/buttongroup": ["@spectrum-css/buttongroup@9.2.0", "", { "peerDependencies": { "@spectrum-css/button": ">=14.0.0 <15.0.0", "@spectrum-css/tokens": ">=16.0.0 <17.0.0" }, "optionalPeers": ["@spectrum-css/button", "@spectrum-css/tokens"] }, "sha512-q2nwZXKzIUvCgkXAwL3BMkhWyea8dMOA5uWW7D9rZr/YxZpmXLjwqxiikBVIRZ9kwJyyf07ZCX0N1fxm8JgZ4w=="],
 
+    "@spectrum-css/calendar": ["@spectrum-css/calendar@7.2.0", "", { "peerDependencies": { "@spectrum-css/actionbutton": ">=7.0.0 <8.0.0", "@spectrum-css/tokens": ">=16.0.0 <17.0.0" }, "optionalPeers": ["@spectrum-css/actionbutton", "@spectrum-css/tokens"] }, "sha512-jFpVgwda/C6g++ErQy5Ye0Mot/qtL2aFwLKS/qa7g5ByRxYMkC8ZtonxXELWX4ZYXShPqvzQGw8YV4ZFTvoNFw=="],
+
     "@spectrum-css/card": ["@spectrum-css/card@11.2.0", "", { "peerDependencies": { "@spectrum-css/actionbutton": ">=7.0.0 <8.0.0", "@spectrum-css/asset": ">=7.0.0 <8.0.0", "@spectrum-css/checkbox": ">=10.0.0 <11.0.0", "@spectrum-css/icon": ">=9.0.0 <10.0.0", "@spectrum-css/quickaction": ">=3", "@spectrum-css/tokens": ">=16.0.0 <17.0.0", "@spectrum-css/typography": ">=8.0.0 <9.0.0" }, "optionalPeers": ["@spectrum-css/actionbutton", "@spectrum-css/asset", "@spectrum-css/checkbox", "@spectrum-css/icon", "@spectrum-css/quickaction", "@spectrum-css/tokens", "@spectrum-css/typography"] }, "sha512-8ysHQx69LB9UuStoXK9ejKaWXg6EFUy5aTCi5RQ08n64IP5gf+7J5tqNTWWI7p1l8M8xbDhdsISfY3PsPGxW2Q=="],
 
     "@spectrum-css/checkbox": ["@spectrum-css/checkbox@10.2.0", "", { "peerDependencies": { "@spectrum-css/icon": ">=9.0.0 <10.0.0", "@spectrum-css/tokens": ">=16.0.0 <17.0.0" }, "optionalPeers": ["@spectrum-css/icon", "@spectrum-css/tokens"] }, "sha512-d0YI/K9ASIqzdU5KeMfavuY8egCFbPqOOoy3gZo5l4T+lfAuNlON+Y03smt7+gqKzk/NIq3Y3uIg9tJGpA30Uw=="],
@@ -257,15 +271,25 @@
 
     "@spectrum-css/colorwheel": ["@spectrum-css/colorwheel@6.2.0", "", { "peerDependencies": { "@spectrum-css/colorarea": ">=7.0.0 <8.0.0", "@spectrum-css/colorhandle": ">=10.0.0 <11.0.0", "@spectrum-css/colorloupe": ">=7.0.0 <8.0.0", "@spectrum-css/tokens": ">=16.0.0 <17.0.0" }, "optionalPeers": ["@spectrum-css/colorarea", "@spectrum-css/colorhandle", "@spectrum-css/colorloupe", "@spectrum-css/tokens"] }, "sha512-4NNKOvaHkKHk3R8Vn+tqXDm1392HbCuk4JUf84QPBzltLZOZTDs80snZuRhrYXrd8a2GfeLMKL7NBxLa8CvB+Q=="],
 
+    "@spectrum-css/combobox": ["@spectrum-css/combobox@4.2.0", "", { "peerDependencies": { "@spectrum-css/menu": ">=9.0.0 <10.0.0", "@spectrum-css/pickerbutton": ">=6.0.0 <7.0.0", "@spectrum-css/popover": ">=8.0.0 <9.0.0", "@spectrum-css/progresscircle": ">=5.0.0 <6.0.0", "@spectrum-css/textfield": ">=8.0.0 <9.0.0", "@spectrum-css/tokens": ">=16.0.0 <17.0.0" }, "optionalPeers": ["@spectrum-css/menu", "@spectrum-css/pickerbutton", "@spectrum-css/popover", "@spectrum-css/progresscircle", "@spectrum-css/textfield", "@spectrum-css/tokens"] }, "sha512-AUIZsA/J8ehx33qlxu+k8nFK3mTdViYRI5MzzX8FX5ZFeB1242TeU6Yg2VtJvpMd0En7puuYOUUlWmtMHWfs1g=="],
+
+    "@spectrum-css/datepicker": ["@spectrum-css/datepicker@4.2.0", "", { "peerDependencies": { "@spectrum-css/calendar": ">=7.0.0 <8.0.0", "@spectrum-css/pickerbutton": ">=6.0.0 <7.0.0", "@spectrum-css/popover": ">=8.0.0 <9.0.0", "@spectrum-css/textfield": ">=8.0.0 <9.0.0", "@spectrum-css/tokens": ">=16.0.0 <17.0.0" }, "optionalPeers": ["@spectrum-css/calendar", "@spectrum-css/pickerbutton", "@spectrum-css/popover", "@spectrum-css/textfield", "@spectrum-css/tokens"] }, "sha512-C7VvRxSirOX47kypw6yaEk+M8T8owx3zJxkiWeT4NfUJQ44J/anTARtwo2CXvKv06bIjRBrORPwHart34SsjyQ=="],
+
+    "@spectrum-css/dial": ["@spectrum-css/dial@5.3.0", "", { "peerDependencies": { "@spectrum-css/tokens": ">=16.0.0 <17.0.0" }, "optionalPeers": ["@spectrum-css/tokens"] }, "sha512-9J8G8H8tVId4kXs3UT0bstoYnEbKcZZllABdlXwcvTyLc+/aWy0Mf0kRmGxUgqljjO5qudar/Y5DWbkffULv4g=="],
+
     "@spectrum-css/fieldlabel": ["@spectrum-css/fieldlabel@10.2.0", "", { "peerDependencies": { "@spectrum-css/icon": ">=9.0.0 <10.0.0", "@spectrum-css/tokens": ">=16.0.0 <17.0.0" }, "optionalPeers": ["@spectrum-css/icon", "@spectrum-css/tokens"] }, "sha512-llQOacSfGMAja4W7wBX5JLtL0A+/VuIRFnHAWJToXjSntkDMJYfrurnBRtFRC/ZRMQjw2jsV6dkXBtSTpMgNhA=="],
 
     "@spectrum-css/icon": ["@spectrum-css/icon@9.2.0", "", { "peerDependencies": { "@spectrum-css/tokens": ">=16.0.0 <17.0.0" }, "optionalPeers": ["@spectrum-css/tokens"] }, "sha512-47Pvi8B8wg5zLB7a9A407SAfG6yHh3umMNx8itREC2okns1G7udwCXrQv6e0Cqn3lroBnzALeJLtc3kQ3zzc/Q=="],
 
     "@spectrum-css/menu": ["@spectrum-css/menu@9.3.0", "", { "peerDependencies": { "@spectrum-css/checkbox": ">=10.0.0 <11.0.0", "@spectrum-css/divider": ">=5.0.0 <6.0.0", "@spectrum-css/icon": ">=9.0.0 <10.0.0", "@spectrum-css/switch": ">=6.0.0 <7.0.0", "@spectrum-css/tokens": ">=16.0.0 <17.0.0", "@spectrum-css/tray": ">=5.0.0 <6.0.0" }, "optionalPeers": ["@spectrum-css/checkbox", "@spectrum-css/divider", "@spectrum-css/icon", "@spectrum-css/switch", "@spectrum-css/tokens", "@spectrum-css/tray"] }, "sha512-WaxGF21Ni5Yx/Sy5YaugohtOFEam8UaFFMhxQRf5jLspp+O/0ZHzkM5ni7w4q1HsFcp6SSZHJt/rLMR7+NkvyA=="],
 
+    "@spectrum-css/pickerbutton": ["@spectrum-css/pickerbutton@6.2.0", "", { "peerDependencies": { "@spectrum-css/icon": ">=9.0.0 <10.0.0", "@spectrum-css/menu": ">=9.0.0 <10.0.0", "@spectrum-css/popover": ">=8.0.0 <9.0.0", "@spectrum-css/tokens": ">=16.0.0 <17.0.0" }, "optionalPeers": ["@spectrum-css/icon", "@spectrum-css/menu", "@spectrum-css/popover", "@spectrum-css/tokens"] }, "sha512-HQOsAQ7JNLjIAYv5XIKVAu3riFxk+ETXQ30DZEMex54ljtWoN2myVF0nChTaMMKhhgGxkbOWvyuTddoILRwz0g=="],
+
     "@spectrum-css/popover": ["@spectrum-css/popover@8.3.0", "", { "peerDependencies": { "@spectrum-css/alertdialog": ">=4.0.0 <5.0.0", "@spectrum-css/dialog": ">=12.0.0 <13.0.0", "@spectrum-css/divider": ">=5.0.0 <6.0.0", "@spectrum-css/menu": ">=9.0.0 <10.0.0", "@spectrum-css/tokens": ">=16.0.0 <17.0.0" }, "optionalPeers": ["@spectrum-css/alertdialog", "@spectrum-css/dialog", "@spectrum-css/divider", "@spectrum-css/menu", "@spectrum-css/tokens"] }, "sha512-25YFwjv2MGiTkdgPg8k0BKYDx/Z70kLnIEcHOSDsg0i5kduvXtNjxPXyFBtKhaESD+3YIjuoCVmGq1Df7hbE6Q=="],
 
     "@spectrum-css/progresscircle": ["@spectrum-css/progresscircle@5.2.0", "", { "peerDependencies": { "@spectrum-css/tokens": ">=16.0.1" }, "optionalPeers": ["@spectrum-css/tokens"] }, "sha512-OsBNoWwmQ/yy75VpA+RzarBZ2XEdCEdi39Q3samc6hTW0md3e7Hzs+OvYOShhxJYPGxR0IaCsJVDG2fQHXMI4Q=="],
+
+    "@spectrum-css/textfield": ["@spectrum-css/textfield@8.2.0", "", { "peerDependencies": { "@spectrum-css/helptext": ">=7.0.0 <8.0.0", "@spectrum-css/tokens": ">=16.0.0 <17.0.0" }, "optionalPeers": ["@spectrum-css/helptext", "@spectrum-css/tokens"] }, "sha512-Tuc1UJ7VSmLAQsIKzOTjfg/NoAtUCmP4lpAO4Uxifr0C+3dVjiQn1azOOvK7NjM9Fha+wPxajvET39o0tQ9PZQ=="],
 
     "@spectrum-css/tokens": ["@spectrum-css/tokens@16.0.2", "", {}, "sha512-VF/O5I903qpwO6TUZY4hTvYTy7t5HHe1nY6xBD2ZbaT4tX5Dm7RsSw8umVw5qbjCinHJL/pEsb0xsWtlsyUicQ=="],
 

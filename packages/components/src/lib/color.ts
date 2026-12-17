@@ -8,13 +8,19 @@
  * CSS Color 4 syntax, converts between spaces, formats back out, and maps an out-of-gamut
  * colour into sRGB by lowering its chroma, which is exactly what an OKLCH picker needs.
  *
- * Two spaces are offered to a picker, and `space` on each component chooses:
+ * Three spaces are offered to a picker, and `colorSpace` on each component chooses:
  *
  * - `hsv`, what Spectrum's own colour controls use: a hue, how much colour, how light. Simple,
  *   familiar, and what every design tool has shown for thirty years.
  * - `oklch`, perceptual: the same lightness number looks equally light at every hue, so a
  *   palette built along one row of the square really does read as one family. Its chroma runs
  *   past what a screen can show, so colours are mapped back into gamut on the way out.
+ * - `okhsv`, the same perception with HSV's handling: Björn Ottosson's gamut-fitted wrapper
+ *   around OKLab, where saturation and value run 0 to 1 and *every* pair inside the square is
+ *   already a colour sRGB can show. That is the one thing `oklch` cannot offer — past its
+ *   gamut edge several pixels of the square all pick the same colour, because what is out of
+ *   gamut is clamped back in. Pick `okhsv` for a picker someone drags, `oklch` when the
+ *   numbers themselves matter (a palette written as `oklch()`, a lightness held across hues).
  */
 import {
 	clampChroma,
@@ -24,6 +30,7 @@ import {
 	interpolate,
 	modeHsl,
 	modeHsv,
+	modeOkhsv,
 	modeOklab,
 	modeOklch,
 	modeRgb,
@@ -37,13 +44,16 @@ useMode(modeHsl);
 useMode(modeHsv);
 useMode(modeOklab);
 useMode(modeOklch);
+// okhsv rides on oklab, which is registered above
+useMode(modeOkhsv);
 
 const toRgb = converter("rgb");
 const toHsv = converter("hsv");
+const toOkhsv = converter("okhsv");
 const toOklch = converter("oklch");
 
 /** Which space a picker works in. */
-export const COLOR_SPACES = ["hsv", "oklch"] as const;
+export const COLOR_SPACES = ["hsv", "oklch", "okhsv"] as const;
 export type ColorSpace = (typeof COLOR_SPACES)[number];
 
 /** How a picked colour is written when it leaves a component. */
@@ -96,6 +106,17 @@ function toCulori(picked: PickedColor, space: ColorSpace) {
 			"oklch",
 			"rgb",
 		);
+	}
+	// okhsv is fitted to the gamut by construction: every s and v in 0 to 1 is already a
+	// colour a screen can show, so there is nothing to clamp on the way out.
+	if (space === "okhsv") {
+		return {
+			mode: "okhsv",
+			h: wrapDegrees(picked.hue),
+			s: clamp(picked.x, 0, 1),
+			v: clamp(picked.y, 0, 1),
+			alpha,
+		} as const;
 	}
 	return {
 		mode: "hsv",
@@ -156,6 +177,11 @@ export function parseColor(text: string, space: ColorSpace = "hsv"): PickedColor
 			y: clamp(oklch.l ?? 0, 0, 1),
 			alpha,
 		};
+	}
+	if (space === "okhsv") {
+		const okhsv = toOkhsv(parsed);
+		if (!okhsv) return null;
+		return { hue: wrapDegrees(okhsv.h ?? 0), x: clamp(okhsv.s ?? 0, 0, 1), y: clamp(okhsv.v ?? 0, 0, 1), alpha };
 	}
 	const hsv = toHsv(parsed);
 	if (!hsv) return null;
@@ -221,7 +247,10 @@ export function axisStops(picked: PickedColor, space: ColorSpace, axis: "x" | "y
 	return stops;
 }
 
-/** What the two axes of a square are called in this space, for a screen reader. */
+/**
+ * What the two axes of a square are called in this space, for a screen reader. okhsv's axes
+ * are a saturation and a value like HSV's — perceptual underneath, but the same two words.
+ */
 export function axisNames(space: ColorSpace): { x: string; y: string } {
 	return space === "oklch" ? { x: "Chroma", y: "Lightness" } : { x: "Saturation", y: "Brightness" };
 }
@@ -260,9 +289,9 @@ export interface ColorDetail {
 	oklch: string;
 	/** 0 to 360 */
 	hue: number;
-	/** across the square, 0 to 1 */
+	/** across the square, 0 to 1 — in okhsv this *is* its saturation, in its own units */
 	x: number;
-	/** up the square, 0 to 1 */
+	/** up the square, 0 to 1 — in okhsv this *is* its value, in its own units */
 	y: number;
 	/** 0 to 1 */
 	alpha: number;
@@ -303,9 +332,9 @@ export function colorDetail(picked: PickedColor, space: ColorSpace = "hsv", form
  * A track of a page's own colours rather than one of a colour's own axes: a slider given a
  * `colors` list runs through them in order, and this is the colour at a point along it.
  *
- * The stops are spread evenly and mixed in the space the slider is working in, so an OKLCH
- * slider crossfades the way OKLCH does — through the colours between, rather than through the
- * grey that sRGB passes on the way. Anything culori cannot read is dropped; fewer than two
+ * The stops are spread evenly and mixed to suit the space the slider is working in, so a
+ * perceptual slider crossfades perceptually — through the colours between, rather than through
+ * the grey that sRGB passes on the way. Anything culori cannot read is dropped; fewer than two
  * readable colours means there is no range to run through, and the caller falls back to its
  * channel.
  */
@@ -313,7 +342,9 @@ export function rangeColor(colors: string[], fraction: number, space: ColorSpace
 	const stops = rangeStops(colors);
 	if (stops.length === 0) return null;
 	if (stops.length === 1) return stops[0] as string;
-	const mix = interpolate(stops, space === "oklch" ? "oklch" : "rgb");
+	// either perceptual space crossfades perceptually — through the colours between rather than
+	// through the grey sRGB passes on the way — and oklch is the path for both of them
+	const mix = interpolate(stops, space === "hsv" ? "rgb" : "oklch");
 	const rgb = toRgb(mix(clamp(fraction, 0, 1)));
 	return rgb ? formatHex(rgb) : null;
 }

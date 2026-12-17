@@ -13,6 +13,7 @@ import { ColorReadout } from '../../docs/color-readout'
 export tag ColorWheelPreview
 	prop values = {}
 	prop styleText = ''
+	prop change = null
 
 	store = ColorWheelStore.create!
 	area = createColorAreaStore({ size: '100%' })
@@ -21,6 +22,10 @@ export tag ColorWheelPreview
 
 	get nested
 		!!values.withArea
+
+	# Turning the ring in the page is the same as changing the hue in the playground.
+	def turned e
+		change and change('hue', e.detail.hue)
 
 	def render
 		# `withArea` is a control for the demo, not a field of the wheel's store
@@ -32,7 +37,7 @@ export tag ColorWheelPreview
 		# the wheel hands its hue to whatever is nested in it, so only the rest is set here
 		area.update({ colorSpace: store.colorSpace, format: store.format, disabled: store.disabled })
 		<self.isn-ColorPreview>
-			<ColorWheel store=store style=styleText @input=imba.commit! @change=imba.commit!>
+			<ColorWheel store=store style=styleText @input=turned @change=turned>
 				if nested
 					<ColorArea store=area @input=imba.commit! @change=imba.commit!>
 			<ColorReadout detail=(nested ? area.detail : store.detail)>

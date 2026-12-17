@@ -269,11 +269,11 @@ global css .spectrum-Menu .spectrum-Menu-backIcon
 global css .spectrum-Menu .spectrum-Menu-itemIcon--workflowIcon
 	margin-inline-end: var(--mod-menu-item-label-text-to-visual, var(--spectrum-menu-item-label-text-to-visual))
 
-global css .spectrum-Menu .spectrum-Menu-itemIcon@not(.spectrum-Menu-chevron, .spectrum-Menu-checkmark)
+global css .spectrum-Menu .spectrum-Menu-itemIcon@not(.spectrum-Menu-chevron)@not(.spectrum-Menu-checkmark)
 	block-size: var(--mod-menu-item-icon-height, var(--spectrum-menu-item-icon-height))
 	inline-size: var(--mod-menu-item-icon-width, var(--spectrum-menu-item-icon-width))
 
-global css .spectrum-Menu li@not(.spectrum-Menu-item, .spectrum-Menu-divider)
+global css .spectrum-Menu li@not(.spectrum-Menu-item)@not(.spectrum-Menu-divider)
 	display: block
 	position: relative
 	box-sizing: border-box
@@ -345,7 +345,7 @@ global css .spectrum-Menu-item.is-focused > .spectrum-Menu-itemDescription, .spe
 global css .spectrum-Menu-item.is-focused > .spectrum-Menu-itemValue, .spectrum-Menu-item@focus > .spectrum-Menu-itemValue
 	color: var(--highcontrast-menu-item-color-focus, var(--mod-menu-item-value-color-focus, var(--spectrum-menu-item-value-color-focus)))
 
-global css .spectrum-Menu-item.is-focused > .spectrum-Menu-itemIcon@not(.spectrum-Menu-chevron, .spectrum-Menu-checkmark), .spectrum-Menu-item@focus > .spectrum-Menu-itemIcon@not(.spectrum-Menu-chevron, .spectrum-Menu-checkmark)
+global css .spectrum-Menu-item.is-focused > .spectrum-Menu-itemIcon@not(.spectrum-Menu-chevron)@not(.spectrum-Menu-checkmark), .spectrum-Menu-item@focus > .spectrum-Menu-itemIcon@not(.spectrum-Menu-chevron)@not(.spectrum-Menu-checkmark)
 	fill: var(--highcontrast-menu-item-color-focus, var(--mod-menu-item-label-icon-color-focus, var(--spectrum-menu-item-label-icon-color-focus)))
 	color: var(--highcontrast-menu-item-color-focus, var(--mod-menu-item-label-icon-color-focus, var(--spectrum-menu-item-label-icon-color-focus)))
 
@@ -372,7 +372,7 @@ global css .spectrum-Menu-item@active > .spectrum-Menu-itemDescription
 global css .spectrum-Menu-item@active > .spectrum-Menu-itemValue
 	color: var(--highcontrast-menu-item-color-focus, var(--mod-menu-item-value-color-down, var(--spectrum-menu-item-value-color-down)))
 
-global css .spectrum-Menu-item@active > .spectrum-Menu-itemIcon@not(.spectrum-Menu-chevron, .spectrum-Menu-checkmark)
+global css .spectrum-Menu-item@active > .spectrum-Menu-itemIcon@not(.spectrum-Menu-chevron)@not(.spectrum-Menu-checkmark)
 	fill: var(--highcontrast-menu-item-color-focus, var(--mod-menu-item-label-icon-color-down, var(--spectrum-menu-item-label-icon-color-down)))
 	color: var(--highcontrast-menu-item-color-focus, var(--mod-menu-item-label-icon-color-down, var(--spectrum-menu-item-label-icon-color-down)))
 
@@ -502,7 +502,7 @@ global css .spectrum-Menu-item--drillIn .spectrum-Menu-chevron
 global css .spectrum-Menu-item--drillIn.is-open
 	--spectrum-menu-item-background-color-default: var(--highcontrast-menu-item-selected-background-color, var(--mod-menu-item-background-color-hover, var(--spectrum-menu-item-background-color-hover)))
 
-global css .spectrum-Menu-item--drillIn.is-open .spectrum-Menu-itemIcon@not(.spectrum-Menu-chevron, .spectrum-Menu-checkmark)
+global css .spectrum-Menu-item--drillIn.is-open .spectrum-Menu-itemIcon@not(.spectrum-Menu-chevron)@not(.spectrum-Menu-checkmark)
 	fill: var(--highcontrast-menu-item-color-focus, var(--mod-menu-item-label-icon-color-hover, var(--spectrum-menu-item-label-icon-color-hover)))
 	color: var(--highcontrast-menu-item-color-focus, var(--mod-menu-item-label-icon-color-hover, var(--spectrum-menu-item-label-icon-color-hover)))
 
@@ -525,7 +525,7 @@ global css @media(hover: hover)
 		color: var(--highcontrast-menu-item-color-focus, var(--mod-menu-item-description-color-hover, var(--spectrum-menu-item-description-color-hover)))
 	.spectrum-Menu-item@hover > .spectrum-Menu-itemValue
 		color: var(--highcontrast-menu-item-color-focus, var(--mod-menu-item-value-color-hover, var(--spectrum-menu-item-value-color-hover)))
-	.spectrum-Menu-item@hover > .spectrum-Menu-itemIcon@not(.spectrum-Menu-chevron, .spectrum-Menu-checkmark)
+	.spectrum-Menu-item@hover > .spectrum-Menu-itemIcon@not(.spectrum-Menu-chevron)@not(.spectrum-Menu-checkmark)
 		fill: var(--highcontrast-menu-item-color-focus, var(--mod-menu-item-label-icon-color-hover, var(--spectrum-menu-item-label-icon-color-hover)))
 		color: var(--highcontrast-menu-item-color-focus, var(--mod-menu-item-label-icon-color-hover, var(--spectrum-menu-item-label-icon-color-hover)))
 	.spectrum-Menu-item@hover > .spectrum-Menu-chevron
@@ -612,10 +612,9 @@ global css .isn-ActionMenu-trigger
 # The popup is a native popover, so the browser puts it in the top layer and gives it a border
 # and a backdrop of its own to clear. Everything it is drawn with comes from the tokens, which
 # is where Spectrum's own popover takes its card from too.
+# Where it sits is `.isn-Popup` in lib/popover.styles.imba, which the popup carries as well;
+# this is the card itself, which the menu draws rather than wrapping a Spectrum popover.
 global css .isn-ActionMenu-popup
-	position: fixed
-	inset: auto
-	margin: 0
 	padding: 0
 	border: var(--spectrum-border-width-100) solid var(--spectrum-gray-300)
 	border-radius: var(--spectrum-corner-radius-100)
@@ -624,23 +623,6 @@ global css .isn-ActionMenu-popup
 	color: inherit
 	overflow: auto
 	max-block-size: 50vh
-
-# The popover opens with no animation of its own; this is the same short fade Spectrum gives a
-# popover, and it is skipped for anyone who asked for less movement.
-global css .isn-ActionMenu-popup@popover-open
-	animation: isn-ActionMenu-in var(--spectrum-animation-duration-100) ease-out
-
-global css @keyframes isn-ActionMenu-in
-	from
-		opacity: 0
-		translate: 0 -4px
-	to
-		opacity: 1
-		translate: 0 0
-
-global css @media(prefers-reduced-motion: reduce)
-	.isn-ActionMenu-popup@popover-open
-		animation: none
 
 # A row is a div in a div, not a list: Spectrum's item rules want the layout back.
 global css .isn-ActionMenuItem

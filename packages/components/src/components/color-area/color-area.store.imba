@@ -1,6 +1,7 @@
 import { types } from 'mobx-state-tree'
 import { COLOR_FORMATS, COLOR_SPACES, axisNames, clamp, colorDetail, describeColor, formatColor, parseColor, toHex, wrapDegrees } from '../../lib/color'
 import { COLOR_AREA_MODES, colorAt } from '../../lib/paint-area'
+import { ariaInvalidFor, VALIDATION_STATES } from '../../lib/field'
 import { storeActions, storeFactory } from '../../lib/store-tag'
 
 # The spaces a picker can work in, the ways a colour can be written, and the ways a square's
@@ -27,16 +28,30 @@ export const ColorAreaStore = types.model('ColorAreaStore', {
 	# The rainbow modes pick a hue without a wheel or a hue slider, which is the whole picker
 	# in one control when the third axis can be left where it is.
 	mode: types.optional(types.enumeration('ColorAreaMode', COLOR_AREA_MODES), 'square')
-	# Which space the square works in: `hsv` as Spectrum's own controls do, or `oklch`, where
-	# one row really does read as one lightness at every hue.
+	# Which space the square works in: `hsv` as Spectrum's own controls do, `oklch`, where one
+	# row really does read as one lightness at every hue, or `okhsv`, which is that same
+	# perception with HSV's two axes and no out-of-gamut corner to drag into.
 	colorSpace: types.optional(types.enumeration('ColorSpace', COLOR_SPACES), 'hsv')
 	# How the picked colour is written when it leaves: hex, rgb(), hsl() or oklch().
 	format: types.optional(types.enumeration('ColorFormat', COLOR_FORMATS), 'hex')
 	# How wide and tall the square is drawn, as CSS writes it.
 	size: types.optional(types.string, '192px')
+	# Whether the colour this control holds has been checked, and how it came out (see
+	# lib/field.ts). Spectrum draws neither state on a colour control, so the ring in
+	# validation.styles.imba does.
+	validation: types.optional(types.enumeration('ColorAreaValidation', VALIDATION_STATES), 'none')
 	disabled: types.optional(types.boolean, no)
 }).views(do(store)
 	{
+		get isValid
+			store.validation == 'valid'
+
+		get isInvalid
+			store.validation == 'invalid'
+
+		get ariaInvalid
+			ariaInvalidFor(store.validation)
+
 		get picked
 			{ hue: store.hue, x: store.x, y: store.y, alpha: store.alpha }
 
@@ -67,12 +82,16 @@ export const ColorAreaStore = types.model('ColorAreaStore', {
 		get isOklch
 			store.colorSpace == 'oklch'
 
+		# either of the perceptual spaces: neither is a pair of gradients over a flat hue
+		get isPerceptual
+			store.colorSpace != 'hsv'
+
 		# A plain HSV square is two gradients over a flat hue, which is how Spectrum draws it
 		# and what the browser is good at. Everything else is painted pixel by pixel instead
-		# (see lib/paint-area.ts): OKLCH's gamut edge is a curve no pair of gradients follows,
-		# and a rainbow is a dozen hue stops crossed with a second axis.
+		# (see lib/paint-area.ts): a perceptual square's edges are curves no pair of gradients
+		# follows, and a rainbow is a dozen hue stops crossed with a second axis.
 		get isPainted
-			store.isOklch or store.isRainbow
+			store.isPerceptual or store.isRainbow
 
 		get gradientStyle
 			return '' if store.isPainted

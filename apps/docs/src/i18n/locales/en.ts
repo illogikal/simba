@@ -130,11 +130,22 @@ export default {
 			progress: "Progress",
 		},
 		values: {
+			invalid: "Checked and wrong",
+			valid: "Checked and right",
+			contains: "Anywhere in the row",
+			starts: "At the start of the row",
+			decimal: "Plain number",
+			currency: "Money",
+			percent: "Percentage",
+			browser: "Browser window",
+			phone: "Phone",
+			both: "Both",
 			square: "The usual square",
 			"hue-lightness": "Rainbow: hue and lightness",
 			"hue-saturation": "Rainbow: hue and strength",
 			hsv: "HSV",
 			oklch: "OKLCH",
+			okhsv: "OKHSV",
 			hex: "Hex",
 			rgb: "rgb()",
 			hsl: "hsl()",
@@ -172,6 +183,7 @@ export default {
 			right: "Right of the field",
 			informative: "Informative",
 			neutral: "Neutral",
+			colored: "Coloured by state",
 			positive: "Positive",
 			notice: "Notice",
 			negative: "Negative",
@@ -227,6 +239,255 @@ export default {
 		},
 	},
 	components: {
+		"date-picker": {
+			name: "Date picker",
+			description:
+				"A field with a calendar under it, for one day or for a range. Days go in and come out as plain dates, with no time and no zone to lose.",
+			props: {
+				value: { placeholder: "2027-03-10", description: "The day that has been picked." },
+				end: { placeholder: "2027-03-17", description: "The far end, when a range is being picked." },
+				range: { description: "Pick two days rather than one." },
+				month: { description: "Which month the calendar is showing." },
+				cursor: { description: "The day the arrow keys are on." },
+				today: { description: "Which day is today. The tag sets it when it is mounted." },
+				min: { placeholder: "2027-01-01", description: "The earliest day that can be picked." },
+				max: { placeholder: "2027-12-31", description: "The latest day that can be picked." },
+				locale: {
+					placeholder: "de-AT",
+					description: "The language the month, the weekdays and the field are written in. Empty is the reader's own.",
+				},
+				label: { placeholder: "Starts", description: "What the field is for." },
+				placeholder: { placeholder: "Pick a day", description: "What the empty field says." },
+				size: { description: "Size of the field." },
+				quiet: { description: "Drops the field's box down to one line under it." },
+				disabled: { description: "The field cannot be used and is skipped by the keyboard." },
+				readOnly: { description: "The day can be read, but not changed." },
+				open: { description: "The calendar is open." },
+				validation: { description: "Whether what the field holds has been checked, and how it came out." },
+				fullWidth: { description: "Fill the column the field is in, rather than its own width." },
+				pickingEnd: { description: "Whether the next day picked is the far end of the range rather than its start." },
+				hovered: {
+					description:
+						"The day the reader is over while a range waits for its far end, which previews the stretch a press would take.",
+				},
+			},
+			presets: {
+				default: "Default",
+				range: "A range",
+				bounded: "Inside one month",
+				german: "In German",
+				quiet: "Quiet",
+				invalid: "Checked and wrong",
+			},
+			events: {
+				change: "A day was picked. The detail carries the day and, on a range, its far end.",
+				open: "The calendar opened or shut.",
+			},
+		},
+		"combo-box": {
+			name: "Combo box",
+			description:
+				"A text field with a list under it, for picking one of many when typing the first letters is quicker than scrolling.",
+			props: {
+				options: {
+					placeholder: "gb=United Kingdom, fr=France, de=Germany!",
+					description:
+						"The rows, separated by commas or one to a line. A row can carry a value of its own, and ends in ! when it cannot be picked.",
+				},
+				value: { description: "The value that has been picked." },
+				text: { description: "What is in the field, which is not what has been picked until it is." },
+				label: { placeholder: "Country", description: "What the field is for." },
+				placeholder: { placeholder: "Type to search", description: "What the empty field says." },
+				filter: { description: "How the list narrows as the field is typed in." },
+				size: { description: "Size of the field." },
+				quiet: { description: "Drops the field's box down to one line under it." },
+				loading: { description: "Shows that the rows are on their way." },
+				disabled: { description: "The field cannot be used and is skipped by the keyboard." },
+				readOnly: { description: "The field can be read and copied, but not changed." },
+				open: { description: "The list is open." },
+				active: { description: "Which row the arrow keys are on." },
+				validation: { description: "Whether what the field holds has been checked, and how it came out." },
+				fullWidth: { description: "Fill the column the field is in, rather than its own width." },
+				multiple: {
+					description:
+						"Pick more than one. The list stays open as rows are ticked, and the field says how many are picked.",
+				},
+				values: { placeholder: "fr,jp", description: "Everything picked, as a comma-separated list of values." },
+				selectedWord: { description: 'The word after the count once several rows are picked ("3 selected").' },
+			},
+			presets: {
+				default: "Default",
+				starts: "Matching the start",
+				quiet: "Quiet",
+				loading: "Loading",
+				invalid: "Wrong",
+				valid: "Checked and right",
+				multiple: "Several at once",
+			},
+			events: {
+				input: "The field was typed in. The detail carries the text.",
+				change: "A row was picked. The detail carries the value, its label and the text.",
+				open: "The list opened or shut.",
+			},
+		},
+		dial: {
+			name: "Dial",
+			description:
+				"A knob that turns through three quarters of a circle, for a value a page wants in little room: a volume, a mix, a speed.",
+			props: {
+				value: { description: "Where the dial is turned to." },
+				min: { description: "The value at the dial's low end." },
+				max: { description: "The value at its high end." },
+				step: { description: "How far one step moves it. Zero lets it turn smoothly." },
+				label: { placeholder: "Volume", description: "What the dial is for." },
+				showValue: { description: "Show the number beside the label." },
+				size: { description: "Size of the dial." },
+				disabled: { description: "The dial cannot be turned and is skipped by the keyboard." },
+				validation: { description: "Whether what the field holds has been checked, and how it came out." },
+			},
+			presets: {
+				default: "Default",
+				withValue: "With its value",
+				steps: "In steps of five",
+				small: "Small",
+				disabled: "Disabled",
+				invalid: "Checked and wrong",
+			},
+			events: {
+				input: "The dial is being turned. The detail carries the value, its fraction and the two ends.",
+				change: "The dial was let go. The detail is the same as the input's.",
+			},
+		},
+		"device-mockup": {
+			name: "Device mockup",
+			description:
+				"A screenshot in a device: a browser window, a phone, or the two together, for showing a piece of work on a page about it.",
+			props: {
+				kind: { description: "Which device the screen is shown in." },
+				screen: { placeholder: "/images/screen.svg", description: "The picture inside the browser window." },
+				phoneScreen: { placeholder: "/images/screen-small.svg", description: "The picture inside the phone." },
+				url: { placeholder: "simba.dev", description: "What the browser's address bar reads." },
+				alt: {
+					description:
+						"What a screen reader is told the pictures show. Without it they are decoration and are passed over.",
+				},
+				shadow: { description: "Lift the devices off the page with a shadow." },
+				wide: { description: "A wider browser window, for a screenshot that needs the room." },
+			},
+			presets: {
+				default: "Default",
+				phone: "Phone",
+				both: "Both",
+				flat: "No shadow",
+			},
+			demo: { page: "Your page here", app: "Your app here" },
+			slots: {
+				browser: "What the browser window shows, in place of a picture.",
+				phone: "What the phone shows, in place of a picture.",
+			},
+		},
+		"cycle-button": {
+			name: "Cycle button",
+			description:
+				"A button that steps through a short list of states, one press at a time: play then pause, grid then list, on then off.",
+			props: {
+				states: { placeholder: "play,pause", description: "The states it steps through, separated by commas." },
+				icons: { placeholder: "Play,Pause", description: "The icon for each state, in the same order." },
+				labels: {
+					placeholder: "Play,Pause",
+					description: "What each state is called. Without them, the states' own names are used.",
+				},
+				index: { description: "Which state it is in now." },
+				size: { description: "Size of the button." },
+				treatment: { description: "Quiet drops the button's own background until it is hovered." },
+				emphasized: { description: "Draws it in the accent colour rather than in grey." },
+				hideLabel: { description: "Show the icon alone, with the state's name left for screen readers." },
+				disabled: { description: "The button cannot be pressed and is skipped by the keyboard." },
+				indeterminate: {
+					description:
+						"Neither state: the dash a button wears when what it switches is half on. The next press settles it.",
+				},
+				variant: {
+					description:
+						"Coloured reads the states as an opinion: green in the first, red in the last, yellow while half on. A quiet button wears it on the icon and label.",
+				},
+			},
+			presets: {
+				default: "Default",
+				play: "Play and pause",
+				views: "Three views",
+				emphasized: "Emphasized",
+				colored: "Coloured by state",
+				coloredQuiet: "Coloured, quiet, with labels",
+				mixed: "Half on",
+			},
+			events: {
+				change: "The button moved on. The detail carries the new state, its index and its label.",
+			},
+		},
+		countdown: {
+			name: "Countdown",
+			description:
+				"How long until a moment, counted down a unit at a time: the days to a launch, the minutes to a kick-off, or how long ago something was.",
+			props: {
+				to: { placeholder: "2027-01-01T00:00:00Z", description: "The moment it counts to, as a date and time." },
+				units: {
+					placeholder: "days,hours,minutes,seconds",
+					description:
+						"Which units are shown, separated by commas. What is left over above the largest one is rolled into it.",
+				},
+				now: { description: "The clock. The tag writes the time here on every tick." },
+				interval: { description: "How often it ticks, in milliseconds." },
+				countUp: { description: "Past the moment, carry on counting into how long ago it was." },
+				agoWord: { description: 'The word drawn after the numbers once the moment has gone ("3 days ago").' },
+				pad: { description: "Pad every number to two digits." },
+				labels: { description: "Show each number's unit under it." },
+				locale: {
+					placeholder: "de-AT",
+					description: "The language the unit names are written in. Empty is the reader's own.",
+				},
+				running: { description: "The clock is ticking. Turn it off to hold the numbers where they are." },
+			},
+			presets: {
+				default: "Default",
+				short: "Hours, minutes, seconds",
+				long: "Years and months",
+				bare: "Numbers only",
+			},
+			events: {
+				finish: "The moment arrived. The detail carries the moment it was counting to.",
+			},
+		},
+		counter: {
+			name: "Counter",
+			description:
+				"A number that counts up to its value instead of appearing at it, for the figures on a dashboard or the one number a page is built around.",
+			props: {
+				value: { description: "The number it counts to. Setting it again counts from wherever the number has got to." },
+				from: { description: "The number it starts from, and goes back to when the count is started again." },
+				shown: { description: "Where the count has got to. The tag writes it on every frame." },
+				duration: { description: "How long the count takes, in milliseconds. Zero puts the number straight there." },
+				decimals: { description: "How many digits after the point, counted and shown." },
+				format: { description: "How the number is written: plainly, as money, as a percentage, or shortened." },
+				currency: { description: "Which currency, as its three-letter code, when the number is money." },
+				locale: {
+					placeholder: "de-AT",
+					description: "The language the number is written in. Empty is the reader's own.",
+				},
+				prefix: { description: "Put before the number." },
+				suffix: { description: "Put after the number." },
+				counting: { description: "Set by the counter while it is counting." },
+			},
+			presets: {
+				default: "Default",
+				money: "Money",
+				compact: "Shortened",
+				slow: "Slow, with words",
+			},
+			events: {
+				complete: "The count reached its value. The detail carries the value.",
+			},
+		},
 		"color-wheel": {
 			name: "Color wheel",
 			description:
@@ -240,13 +501,17 @@ export default {
 					description:
 						"Puts a colour area in the hole in the middle. A control for this demo, not a prop of the wheel: an app nests one itself.",
 				},
-				colorSpace: { description: "Which space the ring is drawn in. An OKLCH ring holds its hues at one lightness." },
+				colorSpace: {
+					description: "Which space the ring is drawn in. Either perceptual space holds its hues at one lightness.",
+				},
 				format: { description: "How the picked colour is written when it leaves: hex, rgb(), hsl() or oklch()." },
+				validation: { description: "Whether what the field holds has been checked, and how it came out." },
 			},
 			presets: {
 				default: "Default",
 				withArea: "With a colour area",
 				oklch: "OKLCH",
+				okhsv: "OKHSV",
 				thick: "A thicker ring",
 				disabled: "Disabled",
 			},
@@ -265,7 +530,10 @@ export default {
 				x: { description: "The first axis the colour is held at: saturation in HSV, chroma in OKLCH." },
 				y: { description: "The second axis: brightness in HSV, lightness in OKLCH." },
 				alpha: { description: "How opaque the colour is. The alpha track runs this one from clear to solid." },
-				colorSpace: { description: "Which space the track works in. OKLCH keeps one row at one perceived lightness." },
+				colorSpace: {
+					description:
+						"Which space the track works in. Either perceptual space keeps one row at one perceived lightness; OKHSV stays inside the gamut.",
+				},
 				format: { description: "How the picked colour is written when it leaves: hex, rgb(), hsl() or oklch()." },
 				colors: {
 					placeholder: "#fee8d2, #cfa87a, #658bb2",
@@ -276,12 +544,15 @@ export default {
 					description:
 						"Where the handle sits along a custom range, 0 to 1. The channels keep their own position in the colour itself.",
 				},
+				validation: { description: "Whether what the field holds has been checked, and how it came out." },
+				fullWidth: { description: "Fill the column the field is in, rather than its own width." },
 			},
 			presets: {
 				default: "Hue",
 				saturation: "How much colour",
 				alpha: "How opaque",
 				oklch: "OKLCH lightness",
+				okhsv: "OKHSV",
 				vertical: "Upright",
 				disabled: "Disabled",
 				range: "A range of its own",
@@ -299,16 +570,21 @@ export default {
 				x: { description: "Across the square: how much colour. Saturation in HSV, chroma in OKLCH." },
 				y: { description: "Up the square: how light. Value in HSV, lightness in OKLCH." },
 				alpha: { description: "How opaque the picked colour is. It shows through the handle's chequerboard." },
-				colorSpace: { description: "Which space the square works in. OKLCH keeps one row at one perceived lightness." },
+				colorSpace: {
+					description:
+						"Which space the square works in. OKLCH keeps one row at one perceived lightness; OKHSV does too and has no out-of-gamut corner.",
+				},
 				format: { description: "How the picked colour is written when it leaves: hex, rgb(), hsl() or oklch()." },
 				mode: {
 					description:
 						"Which two things the square picks. The rainbow modes run every hue across it, so it picks a hue without a wheel beside it.",
 				},
+				validation: { description: "Whether what the field holds has been checked, and how it came out." },
 			},
 			presets: {
 				default: "Default",
 				oklch: "OKLCH",
+				okhsv: "OKHSV",
 				muted: "A muted colour",
 				disabled: "Disabled",
 				rainbow: "Rainbow",
@@ -471,15 +747,23 @@ export default {
 					description: "Neither on nor off: the dash a parent box wears when some of its children are ticked.",
 				},
 				emphasized: { description: "The accented tick, where the choice carries weight." },
-				invalid: { description: "What was ticked, or left unticked, will not do." },
 				readOnly: {
 					description: "Shown and read out, but not to be changed. Unlike disabled it stays in the tab order.",
 				},
 				disabled: { description: "The box cannot be ticked and is skipped by the keyboard." },
 				name: { description: "The name a form would send it under." },
 				value: { description: "The value a form would send when it is ticked." },
+				validation: { description: "Whether what the field holds has been checked, and how it came out." },
+				fullWidth: { description: "Fill the column the field is in, rather than its own width." },
 			},
-			presets: { default: "Default", checked: "Ticked", indeterminate: "Half-ticked", disabled: "Disabled" },
+			presets: {
+				default: "Default",
+				checked: "Ticked",
+				indeterminate: "Half-ticked",
+				disabled: "Disabled",
+				valid: "Checked and right",
+				invalid: "Checked and wrong",
+			},
 		},
 		card: {
 			name: "Card",
@@ -1547,7 +1831,7 @@ export default {
 				"For a button that isn't in a form, `action=` does the same in one line: `<Button action=(do(signal) await save(signal)) successLabel='Saved'> \"Save\"`. Don't put `action=` on a `type='submit'` button: the click would also submit the form, so the work would run twice. In a form, use `type: 'submit'` and call `run` from `@submit`, as above; the Button warns in development when both are set.",
 		},
 	},
-	library: { loading: "Loading…", pending: "pending" },
+	library: { loading: "Loading…", pending: "pending", selected: "selected", ago: "ago" },
 	why: {
 		kb: "%{size} kB",
 		toc: "On this page",

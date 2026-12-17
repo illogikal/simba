@@ -1,8 +1,10 @@
 # All of the ActionMenu's styles: Spectrum's menu CSS, copied into Imba by `bun run styles`,
 # and the tag's own rules in the file's "Local styles" section.
 import './action-menu.styles'
+import '../../lib/popover.styles'
 import { ActionMenuStore } from './action-menu.store'
 import { connectStore } from '../../lib/store-tag'
+import { asPopover, closePopover, isPopoverOpen, openPopover, placePopover } from '../../lib/popover'
 import { ActionButton } from '../action-button/action-button'
 
 export * from './action-menu.store'
@@ -109,39 +111,26 @@ export tag ActionMenu
 
 	def openMenu focusFirst = no
 		return if store.disabled
-		ensurePopover!
 		store.setOpen(yes)
-		$popup.showPopover! unless $popup.matches(':popover-open')
-		place!
+		openPopover($popup, do place!)
 		if focusFirst
 			const first = pickableItems[0]
 			first and first.focus!
 
 	def closeMenu returnFocus = yes
 		store.setOpen(no)
-		$popup.hidePopover! if $popup.matches(':popover-open')
+		closePopover($popup)
 		$trigger.focus! if returnFocus
 
 	# for a page that works the menu itself, rather than through the button
 	def toggleMenu
 		store.open ? closeMenu! : openMenu!
 
-	# The popup is in the top layer, so it is placed against the viewport. It hangs below the
-	# button, or above it when there is no room below, and lines up with whichever edge the
-	# store's `alignment` names.
+	# The menu hangs off its button, lines up with whichever edge `alignment` names, and is
+	# never narrower than the button it came from. The rest is lib/popover.ts.
 	def place
-		const button = $trigger.getBoundingClientRect!
-		const popup = $popup.getBoundingClientRect!
-		const gap = GAP
-		const below = window.innerHeight - button.bottom - gap
-		const above = button.top - gap
-		const drop = below >= popup.height or below >= above
-		const top = drop ? button.bottom + gap : Math.max(gap, button.top - gap - popup.height)
-		const atStart = store.alignment == 'start'
-		const left = atStart ? button.left : button.right - popup.width
-		$popup.style.top = "{Math.round(top)}px"
-		$popup.style.left = "{Math.round(Math.min(Math.max(gap, left), window.innerWidth - popup.width - gap))}px"
-		$popup.style.minWidth = "{Math.round(button.width)}px"
+		return unless $trigger and $popup
+		placePopover({ anchor: $trigger, popup: $popup, gap: GAP, align: store.alignment, minWidth: yes })
 
 	def moveFocus step
 		const list = pickableItems
@@ -195,14 +184,8 @@ export tag ActionMenu
 		return unless store.open
 		closeMenu(no) unless self.contains(e.target)
 
-	# `popover` is an attribute the browser acts on, not a prop of ours, and it has to be set
-	# before anything is shown: a menu whose store opens it on the very first render would
-	# otherwise call showPopover on an element the browser does not yet count as a popover.
-	def ensurePopover
-		$popup.setAttribute('popover', 'manual') unless $popup.hasAttribute('popover')
-
 	def mount
-		ensurePopover!
+		asPopover($popup)
 		#reposition = do place! if store.open
 		window.addEventListener('resize', #reposition)
 		# a scroll anywhere can move the button out from under its menu
@@ -227,8 +210,8 @@ export tag ActionMenu
 		# shown, and the first render of a menu whose store already says `open` happens while
 		# it is still being built.
 		return unless self.isConnected
-		if store.open and !$popup.matches(':popover-open') then openMenu!
-		elif !store.open and $popup.matches(':popover-open') then $popup.hidePopover!
+		if store.open and !isPopoverOpen($popup) then openMenu!
+		elif !store.open and isPopoverOpen($popup) then closePopover($popup)
 
 	def render
 		<self.isn-ActionMenu @keydown=handleKeydown @select=handleSelect>
@@ -246,7 +229,7 @@ export tag ActionMenu
 					disabled=store.disabled
 					selected=store.open
 				>
-			<div$popup.isn-ActionMenu-popup @toggle=handleToggle>
+			<div$popup.isn-Popup.isn-ActionMenu-popup @toggle=handleToggle>
 				<div.spectrum-Menu.{store.sizeClass}
 					role='menu'
 					ariaLabel=store.label

@@ -5,14 +5,18 @@ export { COLOR_FORMATS, COLOR_SPACES } from "../../lib/color";
 
 export interface ColorWheelProps {
 	hue: number;
-	colorSpace: "hsv" | "oklch";
+	colorSpace: "hsv" | "oklch" | "okhsv";
 	format: "hex" | "rgb" | "hsl" | "oklch";
 	size: string;
 	thickness: string;
+	validation: "none" | "valid" | "invalid";
 	disabled: boolean;
 }
 
 export interface ColorWheelInstance extends ColorWheelProps, StoreActions<ColorWheelProps>, IStateTreeNode {
+	readonly isValid: boolean;
+	readonly isInvalid: boolean;
+	readonly ariaInvalid: unknown;
 	readonly picked: unknown;
 	readonly color: string;
 	readonly swatch: string;

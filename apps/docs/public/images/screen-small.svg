@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 620" width="300" height="620" role="img" aria-label="A sample app screen">
+<rect width="300" height="620" fill="#f8f9fb"/>
+<rect x="0" y="0" width="300" height="96" fill="#1473e6"/>
+<rect x="24" y="44" width="120" height="14" rx="7" fill="#ffffff" opacity="0.9"/>
+<rect x="232" y="42" width="44" height="18" rx="9" fill="#ffffff" opacity="0.35"/>
+<rect x="20" y="124" width="260" height="92" rx="14" fill="#ffffff" stroke="#e5e8ee"/>
+<rect x="40" y="148" width="96" height="12" rx="6" fill="#d9dde5"/>
+<rect x="40" y="176" width="180" height="10" rx="5" fill="#eef1f5"/>
+<rect x="20" y="236" width="260" height="92" rx="14" fill="#ffffff" stroke="#e5e8ee"/>
+<rect x="40" y="260" width="120" height="12" rx="6" fill="#d9dde5"/>
+<rect x="40" y="288" width="160" height="10" rx="5" fill="#eef1f5"/>
+<rect x="20" y="348" width="260" height="92" rx="14" fill="#ffffff" stroke="#e5e8ee"/>
+<rect x="40" y="372" width="104" height="12" rx="6" fill="#d9dde5"/>
+<rect x="40" y="400" width="196" height="10" rx="5" fill="#eef1f5"/>
+<rect x="20" y="468" width="260" height="40" rx="20" fill="#1473e6" opacity="0.85"/>
+<rect x="0" y="548" width="300" height="72" fill="#ffffff"/>
+<circle cx="70" cy="584" r="12" fill="#1473e6" opacity="0.85"/>
+<circle cx="150" cy="584" r="12" fill="#cfd4dd"/>
+<circle cx="230" cy="584" r="12" fill="#cfd4dd"/>
+</svg>

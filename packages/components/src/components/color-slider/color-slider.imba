@@ -1,6 +1,7 @@
 # All of the ColorSlider's styles: Spectrum's colour slider CSS, copied into Imba by
 # `bun run styles`, and the tag's own rules in the file's "Local styles" section.
 import './color-slider.styles'
+import '../../lib/validation.styles'
 import { ColorSliderStore } from './color-slider.store'
 import { connectStore } from '../../lib/store-tag'
 import { ColorHandle } from '../color-handle/color-handle'
@@ -76,6 +77,9 @@ export tag ColorSlider
 
 	def handleInput e
 		return if store.disabled
+		# the range input's own `input` bubbles; the one a page listens for is ours, with the
+		# colour in its detail, so the native one stops here
+		e.stopPropagation!
 		store.setFraction(Number(e.target.value) / 100)
 		emit('input', store.detail)
 
@@ -84,7 +88,11 @@ export tag ColorSlider
 		e.stopPropagation!
 		emit('change', store.detail)
 
-	<self.isn-ColorSlider>
+	<self.isn-ColorSlider.isn-Validated
+		.is-valid=store.isValid
+		.is-invalid=store.isInvalid
+		.is-full-width=store.fullWidth
+	>
 		<div$track.spectrum-ColorSlider
 			.spectrum-ColorSlider--vertical=store.vertical
 			.is-disabled=store.disabled
@@ -104,6 +112,7 @@ export tag ColorSlider
 				<ColorLoupe color=store.swatch open=(dragging and !store.disabled) flipped=loupeFlipped>
 			<input$input.spectrum-ColorSlider-slider
 				type='range'
+				ariaInvalid=store.ariaInvalid
 				min='0'
 				max='100'
 				step='1'

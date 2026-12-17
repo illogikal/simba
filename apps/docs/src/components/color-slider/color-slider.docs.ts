@@ -1,4 +1,5 @@
 import { COLOR_FORMATS, COLOR_SLIDER_CHANNELS, COLOR_SPACES } from "simba/color-slider";
+import { VALIDATION_STATES } from "simba/field";
 import { defineDocs, enumOptions } from "../../docs/spec";
 
 export const colorSliderDocs = defineDocs({
@@ -23,6 +24,8 @@ export const colorSliderDocs = defineDocs({
 		format: { type: "enum", default: "hex", group: "content", options: enumOptions(COLOR_FORMATS) },
 		vertical: { type: "boolean", default: false, group: "appearance" },
 		length: { type: "string", default: "192px", example: "240px", group: "appearance" },
+		validation: { type: "enum", default: "none", group: "state", options: enumOptions(VALIDATION_STATES) },
+		fullWidth: { type: "boolean", default: false, group: "appearance" },
 		disabled: { type: "boolean", default: false, group: "state" },
 	},
 	presets: [
@@ -30,6 +33,7 @@ export const colorSliderDocs = defineDocs({
 		{ id: "saturation", values: { channel: "x", x: 0.6 } },
 		{ id: "alpha", values: { channel: "alpha", alpha: 0.5 } },
 		{ id: "oklch", values: { colorSpace: "oklch", channel: "y", y: 0.7, format: "oklch" } },
+		{ id: "okhsv", values: { colorSpace: "okhsv", channel: "x", x: 0.8 } },
 		{ id: "range", values: { colors: "#fee8d2, #cfa87a, #658bb2, #2f4b6b", position: 0.35 } },
 		{ id: "rangeOklch", values: { colors: "#fee8d2, #2f4b6b", colorSpace: "oklch", position: 0.5 } },
 		{ id: "vertical", values: { vertical: true } },

@@ -330,6 +330,12 @@ global css .spectrum.spectrum--express
 global css .isn-Checkbox
 	display: inline-block
 
+# A checkbox in a form row can be asked to fill its column, so a column of them lines up and
+# the whole row is a target rather than just the words beside the box.
+global css .isn-Checkbox.is-full-width, .isn-Checkbox.is-full-width .spectrum-Checkbox
+	display: flex
+	inline-size: 100%
+
 # Spectrum colours `.spectrum-Checkbox-checkmark` and `-partialCheckmark` and positions them,
 # but the drawing inside is whoever builds it. Both are ours, and both are sized to the box
 # Spectrum left for them.
