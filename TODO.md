@@ -8,7 +8,8 @@
 
 ## Components
 - [ ] Static data components
-- [ ] Icon field autocomplete — the docs icon picker is a text field with a list under it; it wants a real **Combo box** (`apps/docs/src/docs/icon-picker.imba`).
+- [ ] Icon field autocomplete — the docs icon picker is a text field with a list under it;
+  **ComboBox** is now built, so move it onto that (`apps/docs/src/docs/icon-picker.imba`).
 
 ## Swap in components as they land
 
@@ -21,7 +22,8 @@ sample still matches what the component renders.
 - [ ] **AudioPlayer** (`audio-player.imba`) — an ActionButton, two native `<input type='range'>`
   and a plain `<button>` for the speed. Wants **Slider** (the scrubber), **Dial** (volume),
   **Well** (the frame) and **Link** (the download); the old `imba-spectrum` one used all four,
-  plus WaveSurfer for the waveform. The two range inputs are the first things to go.
+  plus WaveSurfer for the waveform. **Dial** has landed, so the volume is the first to go, and
+  the scrubber follows when Slider does.
 - [ ] **AssetCard**, **GalleryCard**, **AssetList** — the selection tick is a hand-drawn mark
   (`asset-card.imba`, `gallery-card.imba`) and a bare `<input type='checkbox'>` on a list row
   (`asset-list.imba`, around the `ticked` handler), because Spectrum's checkbox lives in a
@@ -44,8 +46,26 @@ sample still matches what the component renders.
   place the three are shown working together.
 - [ ] **ActionBar**, **ActionGroup** — the overflow and the tooltips on icon-only buttons wait
   on **Tooltip**; today an icon-only ActionButton carries `aria-label` and nothing visible.
+- [ ] **ComboBox** (`combo-box.imba`) and **DatePicker** (`date-picker.imba`) — each hangs its
+  own popover off the field: `ensurePopover`, `place!`, the outside-press close, ~60 lines
+  apiece, the same ones ActionMenu has. Wants **Popover** (the surface and its placement).
+- [ ] **ComboBox**, **DatePicker** — both carry the CSS of `@spectrum-css/textfield` and
+  `@spectrum-css/pickerbutton` (and the menu and popover) in their own `.styles.imba`, because
+  simba has no **TextField** or **PickerButton** component to put it in. Two components that
+  pull the same package each ship a copy of its rules. When those components land, move the
+  packages to them and take them out of the `with` lists in `tools/spectrum-to-imba.ts`.
+- [ ] **DatePicker**'s calendar — the month grid, the weekday headings and the arrow-key walk
+  live inside the date picker. Wants a **Calendar** component of its own (the CSS is already
+  pulled in from `@spectrum-css/calendar`), which a page could also show on its own.
+- [ ] **Dial**, **ColorSlider**, **ColorArea**, **ColorWheel** — four components now place a
+  handle from a value and drag it with `@touch`. Worth a shared helper (a `lib/track.ts`) once
+  **Slider** lands and makes it five.
 
 ## Form components that bind their data
+
+Every field here carries `validation` ('none' | 'valid' | 'invalid') and, where filling a
+column means something, `fullWidth` — the pattern is in COMPONENT_NOTES.md, and a new field
+should arrive with both rather than with an `invalid` boolean of its own.
 Every component here holds a value a page needs back: it takes the value in, and says when it
 changed, so a page can keep its own copy. The pattern is the same for all of them — a prop in,
 an event out, and the docs page shows a handler of the page's own being called:
@@ -65,15 +85,23 @@ add the example to its page at the same time.
 - [x] **Checkbox** — `checked` in, `change` out with `{ checked, value }`. Indeterminate settles
   to checked on the next press, and the event says so.
 - [ ] **Radio / radio group** — one value for the set.
+- [ ] **A form row** — label, field, help text and the validation message in one piece, so the
+  `validation` prop has somewhere to put its words. Today a field says it is wrong but cannot
+  say why; `HelpText` is the missing part.
 - [ ] **Switch** — the same shape as the checkbox, with no indeterminate.
 - [ ] **Text field** / **Text area** — `value` in, `input` as it is typed and `change` when it
   is left.
 - [ ] **Number field** / **Stepper**
 - [ ] **Slider** and **Range slider** — also wanted by the AudioPlayer, above.
-- [ ] **Dial** — also wanted by the AudioPlayer.
-- [ ] **Picker** (select) and **Combo box** — the docs icon picker wants the combo box too.
+- [x] **Dial** — `value` in, `input` as it is turned and `change` when it is let go, each with
+  `{ value, fraction, min, max }`. The AudioPlayer's volume can move onto it.
+- [x] **Combo box** — `value` and `text` in, `input` as it is typed and `change` when a row is
+  picked, with `{ value, label, text, values, multiple }`. With `multiple`, rows tick instead
+  of closing the list and `values` holds them all. **Picker** (select) is still to come, and the docs
+  icon picker wants the combo box.
 - [ ] **Search field** — `value`, `change`, and a `clear` of its own (the ClearButton is built).
-- [ ] **Date picker** / **Calendar**
+- [x] **Date picker** — `value` (and `end` for a range) in as plain `YYYY-MM-DD` days,
+  `change` out with the same. **Calendar** on its own is still to come.
 - [x] **Color slider** — `input` as the handle moves and `change` when it is let go, each with
   `{ value, hue, color }`. **Color area** and **Color wheel** the same, with `{ color, x, y }`
   and `{ hue, color }`. All three take `colorSpace` (hsv or oklch) and `format` (hex, rgb,

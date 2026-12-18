@@ -91,13 +91,32 @@ export tag app-root
 
 	def mount
 		imba.router.on('change') do imba.commit!
+		watchHeader!
+
+	# The sidebar is stuck below the header and scrolls on its own, which needs the header's
+	# height as a number. It is not a constant — the header wraps on a narrow window, and a
+	# longer brand name or a taller control in another language changes it — so it is measured
+	# and written to the root as `--isn-site-header-height`, with a sensible default in the CSS
+	# for the first paint and for a browser without ResizeObserver.
+	def watchHeader
+		return unless $header
+		const write = do
+			const root = globalThis.document.documentElement
+			root.style.setProperty('--isn-site-header-height', "{Math.round($header.offsetHeight)}px")
+		write()
+		return unless globalThis.ResizeObserver
+		#headerWatch = new globalThis.ResizeObserver(write)
+		#headerWatch.observe($header)
+
+	def unmount
+		#headerWatch.disconnect() if #headerWatch
 
 	def rendered
 		# screen readers announce the new title after a route change
 		globalThis.document.title = pageTitle(imba.router.pathname)
 
 	<self.isn-Site>
-		<header.isn-Site-header>
+		<header$header.isn-Site-header>
 			<a.isn-Site-brand route-to='/'>
 				<img.isn-Site-brandLogo src=lion alt="">
 				t("app.brandName")

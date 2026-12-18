@@ -13,6 +13,7 @@ import { createAvatarStore } from "../src/components/avatar/avatar.imba";
 import { BADGE_COLOR_VARIANTS, BADGE_SEMANTIC_VARIANTS, createBadgeStore } from "../src/components/badge/badge.imba";
 import { createBreadcrumbsStore } from "../src/components/breadcrumbs/breadcrumbs.imba";
 import { ButtonStore, createButtonStore, internalPath } from "../src/components/button/button.imba";
+import { createCarouselStore } from "../src/components/carousel/carousel.imba";
 import { createCheckboxStore } from "../src/components/checkbox/checkbox.imba";
 import { CLOSE_BUTTON_SIZES, createCloseButtonStore } from "../src/components/close-button/close-button.imba";
 import { createCoachMarkStore } from "../src/components/coach-mark/coach-mark.imba";
@@ -28,9 +29,17 @@ import { createCycleButtonStore } from "../src/components/cycle-button/cycle-but
 import { createDatePickerStore } from "../src/components/date-picker/date-picker.imba";
 import { createDeviceMockupStore } from "../src/components/device-mockup/device-mockup.imba";
 import { createDialStore } from "../src/components/dial/dial.imba";
+import { createDialogStore } from "../src/components/dialog/dialog.imba";
+import { createDrawerStore } from "../src/components/drawer/drawer.imba";
+import { createDropZoneStore } from "../src/components/drop-zone/drop-zone.imba";
+import { createFieldGroupStore } from "../src/components/field-group/field-group.imba";
 import { createFieldLabelStore } from "../src/components/field-label/field-label.imba";
+import { createFloatingActionButtonStore } from "../src/components/floating-action-button/floating-action-button.imba";
 import { createIconStore, setIconBaseUrl } from "../src/components/icon/icon.imba";
 import { createProgressCircleStore } from "../src/components/progress-circle/progress-circle.imba";
+import { createScrollMenuStore } from "../src/components/scroll-menu/scroll-menu.imba";
+import { createTabsStore } from "../src/components/tabs/tabs.imba";
+import { createTourStore } from "../src/components/tour/tour.imba";
 import { connectStore, storeWarnings, unwatchStore, watchStore } from "../src/lib/store-tag";
 import { setStrings, strings } from "../src/lib/strings";
 
@@ -2007,5 +2016,373 @@ describe("DatePickerStore's range, press by press", () => {
 		expect(store.endText).toBe("17/03/2027");
 		// no dash in the text: the markup draws the separator between the two fields
 		expect(store.fieldText).toBe("10/03/2027 17/03/2027");
+	});
+});
+
+describe("DropZoneStore taking files", () => {
+	test("a zone is empty until something arrives, and knows how much did", () => {
+		const store = createDropZoneStore({});
+		expect(store.filled).toBe(false);
+		store.took([{ name: "boat.jpg" }, { name: "pier.jpg" }]);
+		expect(store.filled).toBe(true);
+		expect(store.fileCount).toBe(2);
+		expect(store.fileName).toBe("boat.jpg");
+		store.clear();
+		expect(store.fileCount).toBe(0);
+		expect(store.fileName).toBe("");
+	});
+
+	test("a drop clears the highlight, since the drag is over", () => {
+		const store = createDropZoneStore({ dragged: true });
+		store.took([{ name: "boat.jpg" }]);
+		expect(store.dragged).toBe(false);
+	});
+
+	test("a disabled zone never lights up, however the pointer arrives", () => {
+		const store = createDropZoneStore({ disabled: true });
+		store.setDragged(true);
+		expect(store.dragged).toBe(false);
+		expect(store.ariaDisabled).toBe("true");
+	});
+
+	test("nothing arriving is nothing taken, not a file called undefined", () => {
+		const store = createDropZoneStore({});
+		store.took([]);
+		expect(store.fileCount).toBe(0);
+		expect(store.fileName).toBe("");
+	});
+
+	test("a picture is shown with a label, or decorative without one", () => {
+		const store = createDropZoneStore({});
+		expect(store.showsPreview).toBe(false);
+
+		store.show("blob:whatever", "A headland at sunset");
+		expect(store.showsPreview).toBe(true);
+		expect(store.previewLabel).toBe("A headland at sunset");
+
+		// a picture with no label of its own is decorative: the file's name is beside it
+		store.show("blob:whatever");
+		expect(store.previewLabel).toBe("");
+
+		// and a label with no picture is nothing at all, rather than alt text for a gap
+		store.show("", "A headland at sunset");
+		expect(store.showsPreview).toBe(false);
+		expect(store.previewLabel).toBe("");
+	});
+
+	test("a clear button appears once there is something to clear", () => {
+		const store = createDropZoneStore({});
+		expect(store.showsClear).toBe(false);
+		store.took([{ name: "sunset.png" }]);
+		expect(store.showsClear).toBe(true);
+		// a zone out of use draws no button, and a page can turn it off outright
+		store.set("disabled", true);
+		expect(store.showsClear).toBe(false);
+		store.set("disabled", false);
+		store.set("clearable", false);
+		expect(store.showsClear).toBe(false);
+	});
+
+	test("what was turned away is said, and the next good drop stops saying it", () => {
+		const store = createDropZoneStore({ accept: "image/*" });
+		expect(store.filters).toBe(true);
+		expect(store.showsRefused).toBe(false);
+
+		store.refused(2);
+		expect(store.showsRefused).toBe(true);
+		expect(store.refusedCount).toBe(2);
+
+		store.took([{ name: "sunset.png" }]);
+		expect(store.showsRefused).toBe(false);
+	});
+
+	test("a zone with no accept list filters nothing", () => {
+		const store = createDropZoneStore({});
+		expect(store.filters).toBe(false);
+		expect(store.acceptRules).toEqual([]);
+	});
+
+	test("clearing takes the picture with it", () => {
+		const store = createDropZoneStore({});
+		store.took([{ name: "sunset.png" }]);
+		store.show("blob:whatever", "A sunset");
+		store.clear();
+		expect(store.showsPreview).toBe(false);
+		expect(store.previewLabel).toBe("");
+		expect(store.filled).toBe(false);
+	});
+});
+
+describe("FloatingActionButtonStore's variants and sizes", () => {
+	test("accent and primary are the same button, and only the rest carry a class", () => {
+		const store = createFloatingActionButtonStore({ variant: "primary" });
+		expect(store.variantClass).toBe("");
+		store.set("variant", "accent");
+		expect(store.variantClass).toBe("");
+		store.set("variant", "secondary");
+		expect(store.variantClass).toBe("spectrum-FloatingActionButton--secondary");
+		store.set("variant", "danger");
+		expect(store.variantClass).toBe("isn-FloatingActionButton--danger");
+	});
+
+	test("the icon is sized with the button", () => {
+		const store = createFloatingActionButtonStore({ size: "L" });
+		expect(store.iconSize).toBe("L");
+		expect(store.sizeClass).toBe("isn-FloatingActionButton--sizeL");
+	});
+
+	test("a variant that is not one is dropped rather than drawn", () => {
+		const store = createFloatingActionButtonStore({ variant: "chartreuse" });
+		expect(store.variant).toBe("primary");
+	});
+});
+
+describe("FieldGroupStore's two kinds of words underneath", () => {
+	test("the help shows until the group is wrong and has something better to say", () => {
+		const store = createFieldGroupStore({ helpText: "Pick one or more" });
+		expect(store.shownHelp).toBe("Pick one or more");
+		expect(store.helpVariantClass).toBe("spectrum-HelpText--neutral");
+
+		store.set("validation", "invalid");
+		// invalid with nothing of its own to say keeps the help rather than going blank
+		expect(store.shownHelp).toBe("Pick one or more");
+
+		store.set("errorText", "Pick at least one");
+		expect(store.shownHelp).toBe("Pick at least one");
+		expect(store.helpVariantClass).toBe("spectrum-HelpText--negative");
+	});
+
+	test("a group with nothing to say underneath draws nothing underneath", () => {
+		const store = createFieldGroupStore({});
+		expect(store.showsHelp).toBe(false);
+	});
+
+	test("validation reaches aria-invalid the way every other field does", () => {
+		const store = createFieldGroupStore({ validation: "invalid" });
+		expect(store.ariaInvalid).toBe("true");
+		store.set("validation", "valid");
+		expect(store.ariaInvalid).toBe("false");
+		expect(store.isValid).toBe(true);
+	});
+
+	test("the layout classes follow the two axes, not one of four names", () => {
+		const store = createFieldGroupStore({});
+		expect(store.layoutClass).toBe("spectrum-FieldGroup--vertical");
+		expect(store.labelClass).toBe("spectrum-FieldGroup--toplabel");
+		store.set("horizontal", true);
+		store.set("sideLabel", true);
+		expect(store.layoutClass).toBe("spectrum-FieldGroup--horizontal");
+		expect(store.labelClass).toBe("spectrum-FieldGroup--sidelabel");
+	});
+});
+
+describe("DialogStore and DrawerStore, the two that open", () => {
+	test("a dialog shows and hides by action, not only by prop", () => {
+		const store = createDialogStore({});
+		expect(store.open).toBe(false);
+		store.show();
+		expect(store.open).toBe(true);
+		store.toggle();
+		expect(store.open).toBe(false);
+	});
+
+	test("the close cross is there when the dialog can be dismissed, and not otherwise", () => {
+		const store = createDialogStore({ dismissable: true });
+		expect(store.showsClose).toBe(true);
+		store.set("dismissable", false);
+		expect(store.showsClose).toBe(false);
+	});
+
+	test("a dialog is named by its heading, or by its label when it has none", () => {
+		const store = createDialogStore({ heading: "Delete this file?" });
+		expect(store.accessibleLabel).toBe("Delete this file?");
+		store.set("heading", "");
+		store.set("label", "Confirm deletion");
+		expect(store.accessibleLabel).toBe("Confirm deletion");
+	});
+
+	test("a drawer's side is a class, and start and end are not up and down", () => {
+		const store = createDrawerStore({});
+		expect(store.side).toBe("end");
+		expect(store.isHorizontal).toBe(true);
+		store.set("side", "bottom");
+		expect(store.isHorizontal).toBe(false);
+		expect(store.sideClass).toBe("isn-Drawer-panel--bottom");
+	});
+
+	test("a size that is not a size is dropped rather than drawn", () => {
+		const store = createDrawerStore({ size: "XXL" });
+		expect(store.size).toBe("M");
+	});
+});
+
+describe("TabsStore", () => {
+	test("the orientation decides the class, the arrow keys and what a reader is told", () => {
+		const store = createTabsStore({});
+		expect(store.isVertical).toBe(false);
+		expect(store.orientationClass).toBe("spectrum-Tabs--horizontal");
+		expect(store.ariaOrientation).toBe("horizontal");
+
+		store.set("orientation", "verticalRight");
+		expect(store.isVertical).toBe(true);
+		expect(store.orientationClass).toBe("spectrum-Tabs--vertical-right");
+		expect(store.ariaOrientation).toBe("vertical");
+	});
+
+	test("the look modifiers stack, and none of them is on by default", () => {
+		const store = createTabsStore({});
+		expect(store.modifierClass).toBe("");
+		store.set("quiet", true);
+		store.set("emphasized", true);
+		expect(store.modifierClass).toBe("spectrum-Tabs--quiet spectrum-Tabs--emphasized");
+	});
+
+	test("selecting is by key, and clearing it means the first tab again", () => {
+		const store = createTabsStore({ selected: "usage" });
+		expect(store.selected).toBe("usage");
+		store.select("billing");
+		expect(store.selected).toBe("billing");
+		store.select("");
+		expect(store.selected).toBe("");
+	});
+
+	test("moving focus does not open a tab unless the page asks for it", () => {
+		// the WAI-ARIA default, and the one that matters when a panel costs something to open
+		expect(createTabsStore({}).followFocus).toBe(false);
+	});
+});
+
+describe("CarouselStore", () => {
+	test("the ends are the ends, unless it loops", () => {
+		const store = createCarouselStore({ count: 4 });
+		expect(store.atStart).toBe(true);
+		expect(store.canGoBack).toBe(false);
+		store.previous();
+		expect(store.index).toBe(0);
+
+		store.go(3);
+		expect(store.atEnd).toBe(true);
+		store.next();
+		expect(store.index).toBe(3);
+
+		store.set("loop", true);
+		store.next();
+		expect(store.index).toBe(0);
+		store.previous();
+		expect(store.index).toBe(3);
+	});
+
+	test("with several in view the strip stops when the last slide reaches the edge", () => {
+		// scrolling the last slide to the left would leave two slide-widths of nothing
+		const store = createCarouselStore({ count: 5, perView: 3 });
+		expect(store.lastIndex).toBe(2);
+		expect(store.dotCount).toBe(3);
+		store.go(9);
+		expect(store.index).toBe(2);
+	});
+
+	test("losing slides does not leave the carousel pointing past its own end", () => {
+		const store = createCarouselStore({ count: 5, index: 4 });
+		store.setCount(2);
+		expect(store.index).toBe(1);
+	});
+
+	test("one slide needs neither dots nor chevrons", () => {
+		const store = createCarouselStore({ count: 1 });
+		expect(store.showsDots).toBe(false);
+		expect(store.showsArrows).toBe(false);
+	});
+});
+
+describe("ScrollMenuStore", () => {
+	const sections = [
+		{ key: "intro", label: "Introduction" },
+		{ key: "terms", label: "Terms" },
+		{ key: "gone", label: "Appendix", disabled: true },
+	];
+
+	test("the marked section is the one named, or the first that can be marked", () => {
+		const store = createScrollMenuStore({ sections });
+		expect(store.currentKey).toBe("intro");
+		store.select("terms");
+		expect(store.currentKey).toBe("terms");
+		expect(store.currentIndex).toBe(1);
+		// a section that is not there, or cannot be reached, falls back rather than marking nothing
+		store.select("nowhere");
+		expect(store.currentKey).toBe("intro");
+		store.select("gone");
+		expect(store.currentKey).toBe("intro");
+	});
+
+	test("the sections can be replaced while the menu is up", () => {
+		const store = createScrollMenuStore({ sections });
+		store.setSections([{ key: "only", label: "Only" }]);
+		expect(store.currentKey).toBe("only");
+		expect(store.sections.length).toBe(1);
+	});
+
+	test("a menu with nothing in it marks nothing, rather than guessing", () => {
+		const store = createScrollMenuStore({});
+		expect(store.currentKey).toBe("");
+		expect(store.currentIndex).toBe(-1);
+	});
+});
+
+describe("TourStore", () => {
+	const steps = [
+		{ target: "#filters", title: "Filters" },
+		{ target: "#save", title: "Saving" },
+		{ target: "#share", title: "Sharing" },
+	];
+
+	test("a tour is a line, not a circle: it stops at both ends", () => {
+		const store = createTourStore({ steps });
+		store.start();
+		expect(store.open).toBe(true);
+		expect(store.atStart).toBe(true);
+		store.back();
+		expect(store.index).toBe(0);
+
+		store.go(2);
+		expect(store.atEnd).toBe(true);
+		// the last step finishes rather than going nowhere
+		store.next();
+		expect(store.open).toBe(false);
+		expect(store.index).toBe(2);
+	});
+
+	test("the button that moves on says what it will do", () => {
+		const store = createTourStore({ steps });
+		expect(store.forwardLabel).toBe("Next");
+		// all three buttons are there from the first step; Back is simply dimmed
+		expect(store.showsBack).toBe(true);
+		expect(store.canGoBack).toBe(false);
+		store.go(2);
+		expect(store.forwardLabel).toBe("Done");
+		expect(store.canGoBack).toBe(true);
+		// there is nothing to skip on the last step: the way out is the way on
+		expect(store.showsSkip).toBe(false);
+	});
+
+	test("the step count is what a reader is shown: 1 of 3, not 0 of 3", () => {
+		const store = createTourStore({ steps });
+		expect(store.stepNumber).toBe(1);
+		expect(store.count).toBe(3);
+	});
+
+	test("a tour with no steps cannot be started", () => {
+		const store = createTourStore({});
+		store.start();
+		expect(store.open).toBe(false);
+		expect(store.hasSteps).toBe(false);
+		expect(store.step).toBe(null);
+	});
+
+	test("replacing the steps mid-tour does not leave it past the end", () => {
+		const store = createTourStore({ steps });
+		store.go(2);
+		store.setSteps([{ target: "#one", title: "One" }]);
+		expect(store.index).toBe(0);
+		expect((store.step as { title?: string } | null)?.title).toBe("One");
 	});
 });

@@ -24,6 +24,10 @@ export function formatValue(value: PropValue): string {
 	if (value === null) return "null";
 	if (typeof value === "boolean") return value ? "yes" : "no";
 	if (typeof value === "number") return String(value);
+	// a `list` prop (the calendar's `values`, `disabledDays`) is written as an Imba array.
+	// `Array.isArray` does not narrow a `readonly string[]` out of the union, so the check is
+	// on the type instead.
+	if (typeof value !== "string") return `[${value.map(quote).join(", ")}]`;
 	return quote(value);
 }
 
@@ -34,6 +38,10 @@ export function storeEntries(spec: DocSpec, values: Record<string, PropValue>): 
 		// a control for the demo is not a store field, so it never belongs in the sample
 		if (prop.preview) continue;
 		const value = values[key] ?? prop.default;
+		// A `list` prop (the calendar's `values`, the tour's `steps`) holds several of
+		// something, which the playground cannot edit: it carries an empty string where the
+		// store has an empty array, and `[] !== []` anyway. Either way, nothing to write.
+		if (prop.type === "list" && (!value || (Array.isArray(value) && value.length === 0))) continue;
 		// an empty string that differs from a non-empty default is written too (`name: ''`),
 		// or reading the code back would bring the default back
 		if (value === prop.default) continue;

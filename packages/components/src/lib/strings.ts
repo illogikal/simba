@@ -22,6 +22,29 @@ export const strings = {
 	 * past with a preposition wants whichever of its words goes last ("her", "atrás", "前").
 	 */
 	ago: "ago",
+	/** what the cross in a Dialog's corner is called, for a reader who cannot see it */
+	close: "Close",
+	/** what a DropZone's button for taking the dropped file back out again is called */
+	clear: "Remove",
+	/**
+	 * what a DropZone says when something was dropped on it that its `accept` list does not
+	 * allow. It names no file type, because the zone already says which ones it takes.
+	 */
+	rejected: "That kind of file can't go here",
+	/** the Calendar's button for putting the month back where today is */
+	today: "Today",
+	/** the Calendar's button for putting the month back where the picked day is */
+	goToSelection: "Go to selection",
+	/** what the Calendar's chevron back a month is called */
+	previousMonth: "Previous month",
+	/** what the Calendar's chevron on a month is called */
+	nextMonth: "Next month",
+	/** what the Calendar's chevron back a year is called */
+	previousYear: "Previous year",
+	/** what the Calendar's chevron on a year is called */
+	nextYear: "Next year",
+	/** the Tour's button for leaving before the end */
+	skip: "Skip",
 };
 
 export type Strings = typeof strings;

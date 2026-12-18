@@ -55,6 +55,23 @@ body {
 .isn-Site-nav {
 	padding: 16px 12px;
 	border-inline-end: 1px solid var(--spectrum-gray-200);
+	/* The page itself is what scrolls — anchors, scroll-margin and every popover's placement
+	   are written against the window — so the sidebar is stuck to the top rather than made a
+	   second scroller beside a scrolling main. It sits under the header (which is sticky at 0
+	   and painted over it), and takes whatever is left of the window's height, scrolling its
+	   own list when the list is longer than that. The height comes from app.imba, which
+	   measures the header; 57px is what it is in English at the default scale, for the first
+	   paint and for a browser with no ResizeObserver. */
+	position: sticky;
+	inset-block-start: var(--isn-site-header-height, 57px);
+	/* border-box, or the 16px of padding would be added to the height and the sidebar would
+	   be taller than the space it is stuck in — which a sticky box answers by riding up out
+	   of view at the end of the page */
+	box-sizing: border-box;
+	block-size: calc(100vh - var(--isn-site-header-height, 57px));
+	overflow-y: auto;
+	/* a flick that reaches the end of the list doesn't carry on into the page behind it */
+	overscroll-behavior: contain;
 }
 
 .isn-Site-navHeading {
@@ -104,6 +121,11 @@ body {
 		display: flex;
 		flex-wrap: wrap;
 		gap: 4px;
+		/* on a narrow window the nav is a wrapping row above the page, not a column beside
+		   it, so it scrolls with the page like everything else */
+		position: static;
+		block-size: auto;
+		overflow: visible;
 	}
 	.isn-Site-main {
 		padding: 20px 16px 48px;
@@ -175,7 +197,7 @@ body {
 .isn-Select:focus-visible,
 .isn-Input:focus-visible,
 .isn-Check input:focus-visible,
-.isn-Tab:focus-visible {
+.isn-DocTab:focus-visible {
 	outline: 2px solid var(--spectrum-focus-indicator-color);
 	outline-offset: 2px;
 }
@@ -348,14 +370,14 @@ body {
 }
 
 /* ---------- tabs ---------- */
-.isn-Tabs {
+.isn-DocTabs {
 	display: flex;
 	gap: 24px;
 	border-block-end: 2px solid var(--spectrum-gray-200);
 	margin-block-end: 20px;
 }
 
-.isn-Tab {
+.isn-DocTab {
 	appearance: none;
 	background: none;
 	border: 0;
@@ -368,11 +390,11 @@ body {
 	cursor: pointer;
 }
 
-.isn-Tab:hover {
+.isn-DocTab:hover {
 	color: var(--spectrum-gray-900);
 }
 
-.isn-Tab.is-selected {
+.isn-DocTab.is-selected {
 	color: var(--spectrum-gray-900);
 	border-block-end-color: var(--spectrum-gray-900);
 	font-weight: var(--spectrum-bold-font-weight);
@@ -658,7 +680,7 @@ body {
 	color: var(--spectrum-negative-content-color-default, var(--spectrum-negative-color-900));
 }
 
-.isn-Tabs--compact {
+.isn-DocTabs--compact {
 	gap: 16px;
 	margin-block-end: 8px;
 }

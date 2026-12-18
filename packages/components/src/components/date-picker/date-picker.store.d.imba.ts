@@ -7,13 +7,18 @@ export declare const DATE_PICKER_SIZES: readonly ["S", "M", "L", "XL"];
 export interface DatePickerProps {
 	value: string;
 	end: string;
+	values: string[];
 	range: boolean;
+	multiple: boolean;
 	month: string;
 	cursor: string;
 	today: string;
 	min: string;
 	max: string;
+	disabledDays: string[];
 	locale: string;
+	hovered: string;
+	pickingEnd: boolean;
 	label: string;
 	placeholder: string;
 	size: "S" | "M" | "L" | "XL";
@@ -23,11 +28,10 @@ export interface DatePickerProps {
 	disabled: boolean;
 	readOnly: boolean;
 	open: boolean;
-	pickingEnd: boolean;
-	hovered: string;
 }
 
 export interface DatePickerInstance extends DatePickerProps, StoreActions<DatePickerProps>, IStateTreeNode {
+	readonly mode: string;
 	readonly startDate: unknown;
 	readonly endDate: unknown;
 	readonly todayDate: unknown;
@@ -37,11 +41,18 @@ export interface DatePickerInstance extends DatePickerProps, StoreActions<DatePi
 	readonly weekStart: number;
 	readonly weekdays: { short: string, long: string }[];
 	readonly monthLabel: string;
+	readonly yearLabel: string;
 	readonly shownRange: { start: string, end: string } | null;
 	readonly weeks: { iso: string, date: number, outside: boolean, disabled: boolean, today: boolean, selected: boolean, start: boolean, end: boolean, between: boolean, name: string }[][];
 	readonly cursorDay: string;
 	readonly canGoBack: boolean;
 	readonly canGoForward: boolean;
+	readonly canGoBackYear: boolean;
+	readonly canGoForwardYear: boolean;
+	readonly picking: string;
+	readonly picked: string[];
+	readonly hasSelection: boolean;
+	readonly firstPicked: string;
 	readonly fieldText: string;
 	readonly accessibleValue: string;
 	readonly isValid: boolean;
@@ -53,20 +64,22 @@ export interface DatePickerInstance extends DatePickerProps, StoreActions<DatePi
 	readonly textfieldSizeClass: string;
 	readonly buttonSizeClass: string;
 	readonly inert: boolean;
-	readonly picking: string;
 	readonly detail: { value: string, end: string, range: boolean };
 	outOfBounds: (...args: any[]) => any;
 	inRange: (...args: any[]) => any;
 	inRangeInclusive: (...args: any[]) => any;
+	isPicked: (...args: any[]) => any;
 	setToday: (...args: any[]) => any;
 	setMonth: (...args: any[]) => any;
 	stepMonth: (...args: any[]) => any;
+	stepYear: (...args: any[]) => any;
+	goToSelection: (...args: any[]) => any;
 	setCursor: (...args: any[]) => any;
-	setOpen: (...args: any[]) => any;
 	hover: (...args: any[]) => any;
 	setPicking: (...args: any[]) => any;
 	pick: (...args: any[]) => any;
 	clear: (...args: any[]) => any;
+	setOpen: (...args: any[]) => any;
 }
 
 export declare const DatePickerStore: StoreModel<DatePickerProps, DatePickerInstance>;

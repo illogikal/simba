@@ -1057,7 +1057,10 @@ describe("accessibility (axe-core)", () => {
 				await page.waitForLoadState("networkidle");
 				const skip = AXE_SKIPS[path] ?? [];
 				for (const v of await axeViolations(page, undefined, skip)) found.push(v);
-				for (const tab of await page.getByRole("tab").all()) {
+				// the docs page's own section tabs (Options / Code / API / Mods), not any tabs a
+				// component on the page happens to draw: those belong to the preview, one of
+				// them is disabled on purpose, and clicking it would wait for ever
+				for (const tab of await page.locator('.isn-DocTabs [role="tab"]').all()) {
 					if ((await tab.getAttribute("aria-selected")) === "true") continue;
 					await tab.click();
 					// the tab's panel is there once the tab is selected; its code (the editor) once the network is quiet
@@ -2461,13 +2464,13 @@ describe("Date picker behaviour in the page", () => {
 		const { page, errors } = await open("/components/date-picker?label=Starts&value=2027-03-10");
 		await page.locator(".isn-Stage-canvas .spectrum-DatePicker-input").click();
 		await page.waitForTimeout(300);
-		expect(await page.locator(".isn-DatePicker-day").count()).toBe(42);
+		expect(await page.locator(".isn-Calendar-day").count()).toBe(42);
 		expect(await page.locator(".spectrum-Calendar-title").innerText()).toBe("March 2027");
 		await page.locator("[data-day='2027-03-18']").click();
 		await page.waitForTimeout(250);
 		expect(await page.locator(".isn-Stage-canvas .spectrum-DatePicker-input").inputValue()).toContain("18");
 		// a single day is all the calendar was open for
-		expect(await page.locator(".isn-DatePicker-day:visible").count()).toBe(0);
+		expect(await page.locator(".isn-Calendar-day:visible").count()).toBe(0);
 		expect(errors).toEqual([]);
 		await page.close();
 	});
@@ -2487,7 +2490,7 @@ describe("Date picker behaviour in the page", () => {
 		expect(await page.locator(".spectrum-Calendar-title").innerText()).toBe("February 2027");
 		await page.keyboard.press("Escape");
 		await page.waitForTimeout(200);
-		expect(await page.locator(".isn-DatePicker-day:visible").count()).toBe(0);
+		expect(await page.locator(".isn-Calendar-day:visible").count()).toBe(0);
 		expect(errors).toEqual([]);
 		await page.close();
 	});
@@ -2497,18 +2500,18 @@ describe("Date picker behaviour in the page", () => {
 		const fields = page.locator(".isn-Stage-canvas .spectrum-DatePicker-input");
 		await fields.first().click();
 		await page.waitForTimeout(300);
-		const day = (n: number) => page.locator(".isn-DatePicker-day").nth(n);
+		const day = (n: number) => page.locator(".isn-Calendar-day").nth(n);
 		await day(10).click();
 		await page.waitForTimeout(200);
 		// still open, waiting for the far end (the days of the month on show are the visible ones)
-		expect(await page.locator(".isn-DatePicker-day:visible").count()).toBeGreaterThan(27);
+		expect(await page.locator(".isn-Calendar-day:visible").count()).toBeGreaterThan(27);
 		expect(await fields.last().inputValue()).toBe("");
 		await day(14).click();
 		await page.waitForTimeout(250);
 		// both ends are held now, each in its own field
 		expect(await fields.first().inputValue()).not.toBe("");
 		expect(await fields.last().inputValue()).not.toBe("");
-		expect(await page.locator(".isn-DatePicker-day:visible").count()).toBe(0);
+		expect(await page.locator(".isn-Calendar-day:visible").count()).toBe(0);
 		expect(errors).toEqual([]);
 		await page.close();
 	});

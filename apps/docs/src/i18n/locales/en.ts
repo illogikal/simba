@@ -236,9 +236,417 @@ export default {
 			dark: "Dark",
 			fill: "Fill",
 			outline: "Outline",
+			top: "Top",
+			bottom: "Bottom",
+			fullscreen: "Filling the window",
+			fullscreenTakeover: "Filling the window, edge to edge",
+			verticalRight: "Down the right side",
 		},
 	},
 	components: {
+		tour: {
+			name: "Tour",
+			description:
+				"A guided walk around a page: a card that stops at one thing after another and says what each is for.",
+			props: {
+				steps: {
+					description:
+						"The stops: what each points at, as a CSS selector, and what it says there. A step with no target is shown in the middle of the window.",
+				},
+				index: { description: "Which step is showing, counted from 0." },
+				open: { description: "The tour is running." },
+				overlay: { description: "Dim the rest of the page and cut a hole around the thing being pointed at." },
+				spotlightPadding: { description: "How far outside the target the hole reaches, in pixels." },
+				dismissOnEscape: { description: "Escape ends the tour." },
+				backLabel: { description: "What the button back a step is called." },
+				nextLabel: { description: "What the button on a step is called." },
+				doneLabel: { description: "What that button says on the last step." },
+				skipLabel: { description: "What the button that leaves early is called." },
+				skippable: { description: "Draw the button that leaves early." },
+			},
+			presets: {
+				default: "Default",
+				noOverlay: "Without the dim",
+				wideSpotlight: "A wider hole",
+				noSkip: "No way to skip",
+			},
+			slots: {
+				default: "What the step says, when the step itself does not carry the words.",
+			},
+			events: {
+				start: "The tour started.",
+				step: "The tour moved to another step. The detail carries which, and what it points at.",
+				end: "The tour finished or was left.",
+			},
+			demo: {
+				start: "Show me around",
+				filtersTitle: "Filters",
+				filters: "Narrow a long list down to what you were looking for.",
+				saveTitle: "Saving",
+				save: "Keep a search you know you will want again.",
+				shareTitle: "Sharing",
+				share: "Send what you are looking at to somebody else.",
+			},
+		},
+		"scroll-menu": {
+			name: "Scroll menu",
+			description: "A long page beside a menu of its sections, with the section you are reading marked.",
+			props: {
+				sections: {
+					description:
+						"The sections: a key, which is the id of the part of the page it names, and what to call it in the menu.",
+				},
+				current: { description: "Which section is marked, by key. Empty marks the first." },
+				side: { description: "Which side of the content the menu is on. A narrow window puts it above either way." },
+				menuWidth: { description: "How wide the menu column is." },
+				label: { description: "What the menu is for, for a reader meeting it on its own." },
+				offset: {
+					description:
+						"How far below the top of the content a section counts as the one being read. A page with a header of its own wants about that header's height.",
+				},
+			},
+			presets: {
+				default: "Default",
+				end: "Menu on the other side",
+				wide: "Wider menu",
+			},
+			slots: {
+				default: "The content, in sections with ids that match the keys.",
+			},
+			events: {
+				change: "The section being read changed. The detail carries its key.",
+				select: "A section was chosen from the menu.",
+			},
+			demo: {
+				section1: "Introduction",
+				section2: "What you agree to",
+				section3: "What we do with your data",
+				section4: "Getting in touch",
+			},
+		},
+		carousel: {
+			name: "Carousel",
+			description: "A strip of slides with one of them in view, moved by pressing, swiping or a timer.",
+			props: {
+				index: { description: "Which slide is in view, counted from 0." },
+				count: { description: "How many slides there are. The carousel counts its own children." },
+				perView: {
+					description:
+						"How many slides are in view at once. More than one makes it a shelf that scrolls a slide at a time.",
+				},
+				autoplay: {
+					description:
+						"Move on by itself. The timer stops while the pointer is over it, while the keyboard is in it, and while the tab is in the background — and never starts for a reader who has asked for less motion.",
+				},
+				interval: { description: "How long each slide is left up, in milliseconds." },
+				loop: { description: "Going past the end comes back to the beginning." },
+				arrows: { description: "The chevrons either side." },
+				dots: { description: "The row of dots underneath." },
+				label: { description: "What the carousel is for, for a reader meeting it on its own." },
+				previousLabel: { description: "What the chevron back is called." },
+				nextLabel: { description: "What the chevron on is called." },
+			},
+			presets: {
+				default: "Default",
+				shelf: "Three at a time",
+				autoplay: "Moving by itself",
+				bare: "Without chevrons",
+			},
+			slots: {
+				default: "The slides.",
+			},
+			events: {
+				change: "A different slide came into view, by press, swipe or timer. The detail carries which.",
+			},
+			demo: {
+				slide: "slide",
+			},
+		},
+		calendar: {
+			name: "Calendar",
+			description: "A month of days to pick from: one day, a stretch of them, or several separate ones.",
+			props: {
+				value: { description: "The day picked, or the near end of a range, as YYYY-MM-DD." },
+				end: { description: "The far end of a range." },
+				range: { description: "Pick a stretch of days: the first press starts it, the second closes it." },
+				multiple: { description: "Pick several separate days; pressing one that is picked takes it back out." },
+				month: { description: "Which month is on show. Empty follows the day picked, or today." },
+				values: { description: "Every day picked, when several can be." },
+				disabledDays: {
+					description:
+						"Days inside the bounds that still cannot be picked — the ones already booked, the days a shop is shut.",
+				},
+				cursor: { description: "The day the keyboard is on inside the grid." },
+				hovered: { description: "The day the pointer is over, while a range is waiting for its far end." },
+				pickingEnd: {
+					description: "Whether the next press sets the far end of the range rather than starting a new one.",
+				},
+				today: { description: "Which day is drawn as today. Empty reads the clock." },
+				min: { description: "The earliest day that can be picked." },
+				max: { description: "The latest day that can be picked." },
+				locale: {
+					description:
+						"The language the month and the weekdays are written in, and which day the week starts on. Empty is the reader's own.",
+				},
+				size: { description: "Size of the grid and its text." },
+				label: { description: "What the calendar is for, for a reader meeting the grid on its own." },
+				years: { description: "A second pair of chevrons that steps a year at a time." },
+				buttons: { description: "The row of buttons under the grid." },
+				todayLabel: { description: "What the button that goes back to today is called." },
+				clearLabel: { description: "What the button that takes the selection back out is called." },
+				selectionLabel: { description: "What the button that goes back to the picked day is called." },
+				disabled: { description: "The calendar is read, not answered." },
+				readOnly: { description: "The days shown cannot be changed, but the calendar is not dimmed." },
+			},
+			presets: {
+				default: "Default",
+				range: "A stretch of days",
+				multiple: "Several days",
+				bounded: "Bounded",
+				withButtons: "With the buttons",
+				disabled: "Disabled",
+			},
+			events: {
+				change:
+					"A day was picked, or the selection was taken back out. The detail carries the day, the far end, and every day picked.",
+				month: "A different month was put on show.",
+			},
+		},
+		tabs: {
+			name: "Tabs",
+			description: "A strip of names for the panels of one thing, with one of them open and a line under it.",
+			props: {
+				selected: { description: "Which tab is open, by its key. Empty opens the first one that can be opened." },
+				orientation: { description: "Which way the strip runs, and which side the line sits on." },
+				size: { description: "Size of the names in the strip." },
+				quiet: { description: "No background and no divider, for tabs inside something that already has edges." },
+				compact: { description: "Tighter, for a strip in a panel or a toolbar." },
+				emphasized: {
+					description: "The accent colour on the line and the open tab, for the main navigation of a page.",
+				},
+				label: { description: "What the strip is for, for a reader meeting it on its own." },
+				followFocus: {
+					description:
+						"Arrowing onto a tab opens it. Off, moving focus only moves focus, which is what you want when a panel costs something to open.",
+				},
+			},
+			presets: {
+				default: "Default",
+				emphasized: "Emphasized",
+				quiet: "Quiet",
+				vertical: "Down the side",
+				compact: "Compact",
+			},
+			slots: {
+				default: "The tabs.",
+			},
+			events: {
+				change: "A different tab was opened. The detail carries its key.",
+			},
+			demo: {
+				overview: "Overview",
+				usage: "Usage",
+				billing: "Billing",
+			},
+		},
+		drawer: {
+			name: "Drawer",
+			description:
+				"A panel that slides in from an edge of the window, for the settings or the details that belong beside the page rather than over it.",
+			props: {
+				open: { description: "The drawer is showing." },
+				side: { description: "Which edge it slides in from. Start and end follow the reading direction." },
+				size: { description: "How far it reaches in from its edge." },
+				heading: { description: "The line at the top, which names what is in it." },
+				content: { description: "What the drawer says." },
+				dismissable: { description: "Adds the close cross, and lets a press outside the drawer shut it." },
+				modal: { description: "Dims the page and holds the keyboard inside the drawer until it is shut." },
+				dismissOnEscape: { description: "Escape shuts the drawer." },
+				label: { description: "What the drawer is for, for a reader who cannot see the heading." },
+				closeLabel: { description: "What the close cross is called." },
+			},
+			presets: { default: "Default", start: "From the start edge", bottom: "From the bottom", large: "Large" },
+			slots: {
+				default: "What the drawer holds.",
+				footer: "The line at the bottom, for the buttons.",
+			},
+			events: {
+				close: "The drawer shut. The detail says what shut it.",
+			},
+			demo: {
+				open: "Show the drawer",
+				done: "Done",
+			},
+		},
+		"field-group": {
+			name: "Field group",
+			description:
+				"The set of fields that answer one question, with a name over them and the words underneath that say what is expected, or what went wrong.",
+			props: {
+				label: { description: "What the whole set is for." },
+				size: { description: "Size of the label and the words underneath." },
+				horizontal: { description: "The fields side by side rather than stacked." },
+				sideLabel: { description: "The name beside the fields rather than above them." },
+				helpText: { description: "The words under the set, which say what is expected of it." },
+				errorText: { description: "The words under the set while it is wrong, in place of the help." },
+				validation: { description: "Whether what the set holds has been checked, and how it came out." },
+				required: { description: "Marks the set as one that has to be answered." },
+				disabled: { description: "The whole set is out of use." },
+			},
+			presets: {
+				default: "Default",
+				horizontal: "Side by side",
+				sideLabel: "Name beside the fields",
+				invalid: "Checked and wrong",
+				required: "Required",
+			},
+			slots: {
+				default: "The fields in the set.",
+			},
+			demo: { email: "By email", text: "By text message" },
+		},
+		"drop-zone": {
+			name: "Drop zone",
+			description:
+				"The dashed area a file is dragged onto, with a link behind it for everyone who would rather pick one.",
+			props: {
+				heading: { description: "The line in the middle, which says what can be dropped." },
+				description: { description: "The line under it, where the link to pick a file sits." },
+				accept: { description: "Which files the picker offers, as the file input takes it." },
+				multiple: { description: "More than one file can be dropped or picked." },
+				disabled: { description: "The zone takes nothing and is skipped by the keyboard." },
+				dragged: { description: "Something is over the zone. The tag sets this as a drag arrives and leaves." },
+				fileCount: { description: "How many files have arrived." },
+				fileName: { description: "What the first of them is called." },
+				preview: {
+					description:
+						"A picture to show in place of the message: a photo that has just been dropped, or one the page already has.",
+				},
+				previewLabel: {
+					description:
+						"What a reader who cannot see the picture is told it is. Empty, the picture is decorative and the file's name speaks for it.",
+				},
+				clearable: { description: "Draws a button for taking the dropped file back out again." },
+				clearLabel: { description: "What that button is called, for a reader who cannot see it." },
+				refusedCount: { description: "How many of the last drop were turned away for not matching the allowed types." },
+				refusedText: { description: "What the zone says when something was dropped that it does not take." },
+			},
+			presets: {
+				default: "Default",
+				dragged: "While a file is over it",
+				images: "Pictures only",
+				disabled: "Disabled",
+				picture: "A photo dropped on it",
+				filled: "Files taken",
+				refused: "Something it does not take",
+			},
+			slots: {
+				default: "The words on the link that picks a file.",
+				illustration: "The picture above the words.",
+			},
+			events: {
+				change: "Files arrived, by drop or by picking. The detail carries them, how many, and the first one's name.",
+				refuse: "Files were dropped that the allowed types do not cover. The detail carries them and how many.",
+				clear: "The dropped file was taken back out.",
+			},
+		},
+		dialog: {
+			name: "Dialog",
+			description:
+				"A window over the page that waits for an answer: a confirmation, a form, a warning the reader has to see before anything else.",
+			props: {
+				open: { description: "The dialog is showing." },
+				size: { description: "How wide the dialog is, up to filling the window." },
+				heading: { description: "The line at the top, which names what is being asked." },
+				header: { description: "A second line beside the heading, for a step count or a date." },
+				content: { description: "What the dialog says." },
+				footer: { description: "The line at the bottom, beside the buttons." },
+				dismissable: { description: "Adds the close cross, and lets a press outside the dialog shut it." },
+				divider: { description: "Draws the rule under the heading." },
+				modal: { description: "Dims the page and holds the keyboard inside the dialog until it is answered." },
+				dismissOnEscape: { description: "Escape shuts the dialog." },
+				label: { description: "What the dialog is for, for a reader who cannot see the heading." },
+				closeLabel: { description: "What the close cross is called." },
+			},
+			presets: {
+				default: "Default",
+				dismissable: "With a close cross",
+				small: "Small",
+				takeover: "Filling the window",
+			},
+			slots: {
+				default: "What the dialog says.",
+				hero: "A picture across the top, above the heading.",
+				buttons: "The buttons at the bottom right.",
+			},
+			events: {
+				close: "The dialog shut. The detail says what shut it.",
+			},
+			demo: {
+				open: "Show the dialog",
+				cancel: "Cancel",
+				confirm: "Confirm",
+			},
+		},
+		"floating-action-button": {
+			name: "Floating action button",
+			description:
+				"The round button that sits over a page, for the one thing it is mostly there to do: write a message, add a record, start a call.",
+			props: {
+				variant: { description: "How loud the button is." },
+				icon: { description: "Which icon it carries." },
+				label: { description: "What the button does, for a reader who cannot see the icon." },
+				disabled: { description: "The button cannot be pressed and is skipped by the keyboard." },
+				size: { description: "Size of the button and the icon in it." },
+			},
+			presets: {
+				default: "Default",
+				secondary: "Secondary",
+				disabled: "Disabled",
+				danger: "Danger",
+				light: "Over a picture",
+				large: "Large",
+				small: "Small",
+			},
+			events: {
+				click: "The button was pressed.",
+			},
+		},
+		"drop-indicator": {
+			name: "Drop indicator",
+			description: "The line that shows where a dragged thing would land, between two rows or between two columns.",
+			props: {
+				vertical: { description: "Stands upright, for a drop between two columns." },
+				label: {
+					description:
+						"What the line means, for a reader who cannot see it. With no label it is hidden from them, because a line between two rows says nothing out loud.",
+				},
+			},
+			presets: { default: "Default", vertical: "Upright", labelled: "Named for a screen reader" },
+		},
+		divider: {
+			name: "Divider",
+			description:
+				"The rule that separates one part of a page from the next, with words in the middle if it needs them.",
+			props: {
+				size: { description: "How heavy the rule is." },
+				vertical: { description: "Stands upright, between two things side by side." },
+				static: {
+					description: "Holds its colour over a picture or a block of colour, where the page's own would be lost.",
+				},
+				label: {
+					description:
+						"Words in the middle of the rule. Without them the rule is hidden from a screen reader, since a line is not something to read out.",
+				},
+			},
+			presets: {
+				default: "Default",
+				large: "Large",
+				small: "Small",
+				labelled: "With words in the middle",
+				vertical: "Upright",
+			},
+		},
 		"date-picker": {
 			name: "Date picker",
 			description:
@@ -270,6 +678,9 @@ export default {
 					description:
 						"The day the reader is over while a range waits for its far end, which previews the stretch a press would take.",
 				},
+				disabledDays: { description: "Days inside the bounds that still cannot be picked — the ones already booked." },
+				multiple: { description: "Not for a field: picking several separate days is what the Calendar is for." },
+				values: { description: "Every day picked, which only a calendar picking several uses." },
 			},
 			presets: {
 				default: "Default",
@@ -1831,7 +2242,22 @@ export default {
 				"For a button that isn't in a form, `action=` does the same in one line: `<Button action=(do(signal) await save(signal)) successLabel='Saved'> \"Save\"`. Don't put `action=` on a `type='submit'` button: the click would also submit the form, so the work would run twice. In a form, use `type: 'submit'` and call `run` from `@submit`, as above; the Button warns in development when both are set.",
 		},
 	},
-	library: { loading: "Loading…", pending: "pending", selected: "selected", ago: "ago" },
+	library: {
+		loading: "Loading…",
+		pending: "pending",
+		selected: "selected",
+		ago: "ago",
+		close: "Close",
+		clear: "Remove",
+		rejected: "That kind of file can't go here",
+		today: "Today",
+		goToSelection: "Go to selection",
+		previousMonth: "Previous month",
+		nextMonth: "Next month",
+		previousYear: "Previous year",
+		nextYear: "Next year",
+		skip: "Skip",
+	},
 	why: {
 		kb: "%{size} kB",
 		toc: "On this page",
