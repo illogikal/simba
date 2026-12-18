@@ -238,9 +238,428 @@ const de: Messages = {
 			dark: "Dunkel",
 			fill: "Gefüllt",
 			outline: "Umriss",
+			top: "Oben",
+			bottom: "Unten",
+			fullscreen: "Füllt das Fenster",
+			fullscreenTakeover: "Füllt das Fenster, randlos",
+			verticalRight: "An der rechten Seite",
 		},
 	},
 	components: {
+		tour: {
+			name: "Rundgang",
+			description:
+				"Ein geführter Gang über die Seite: eine Karte, die an einer Sache nach der anderen hält und sagt, wofür sie da ist.",
+			props: {
+				steps: {
+					description:
+						"Die Halte: worauf jeder zeigt, als CSS-Selektor, und was er dort sagt. Ein Halt ohne Ziel erscheint in der Mitte des Fensters.",
+				},
+				index: { description: "Welcher Halt zu sehen ist, ab 0 gezählt." },
+				open: { description: "Der Rundgang läuft." },
+				overlay: { description: "Den Rest der Seite abdunkeln und um das Gezeigte ein Loch lassen." },
+				spotlightPadding: { description: "Wie weit das Loch über das Ziel hinausreicht, in Pixeln." },
+				dismissOnEscape: { description: "Escape beendet den Rundgang." },
+				backLabel: { description: "Wie die Schaltfläche einen Halt zurück heißt." },
+				nextLabel: { description: "Wie die Schaltfläche einen Halt weiter heißt." },
+				doneLabel: { description: "Was dieselbe Schaltfläche am letzten Halt sagt." },
+				skipLabel: { description: "Wie die Schaltfläche zum vorzeitigen Verlassen heißt." },
+				skippable: { description: "Die Schaltfläche zum vorzeitigen Verlassen zeichnen." },
+			},
+			presets: {
+				default: "Standard",
+				noOverlay: "Ohne Abdunkeln",
+				wideSpotlight: "Größeres Loch",
+				noSkip: "Kein Überspringen",
+			},
+			slots: {
+				default: "Was der Halt sagt, wenn der Halt die Worte nicht selbst trägt.",
+			},
+			events: {
+				start: "Der Rundgang begann.",
+				step: "Der Rundgang ging zu einem anderen Halt. Das Detail trägt welcher und worauf er zeigt.",
+				end: "Der Rundgang endete oder wurde verlassen.",
+			},
+			demo: {
+				start: "Zeig mir alles",
+				filtersTitle: "Filter",
+				filters: "Eine lange Liste auf das eingrenzen, was gesucht war.",
+				saveTitle: "Sichern",
+				save: "Eine Suche behalten, die man wieder brauchen wird.",
+				shareTitle: "Teilen",
+				share: "Das Gesehene an jemand anderen schicken.",
+			},
+		},
+		"scroll-menu": {
+			name: "Scroll-Menü",
+			description: "Eine lange Seite neben einem Menü ihrer Abschnitte, mit dem gerade gelesenen markiert.",
+			props: {
+				sections: {
+					description:
+						"Die Abschnitte: ein Schlüssel, der die id des gemeinten Seitenteils ist, und wie er im Menü heißt.",
+				},
+				current: { description: "Welcher Abschnitt markiert ist, über den Schlüssel. Leer markiert den ersten." },
+				side: {
+					description: "Auf welcher Seite des Inhalts das Menü steht. Ein schmales Fenster stellt es ohnehin darüber.",
+				},
+				menuWidth: { description: "Wie breit die Menüspalte ist." },
+				label: { description: "Wofür das Menü da ist, für wen ihm allein begegnet." },
+				offset: {
+					description:
+						"Wie weit unter dem oberen Rand des Inhalts ein Abschnitt als der gelesene gilt. Eine Seite mit eigener Kopfzeile will etwa deren Höhe.",
+				},
+			},
+			presets: {
+				default: "Standard",
+				end: "Menü auf der anderen Seite",
+				wide: "Breiteres Menü",
+			},
+			slots: {
+				default: "Der Inhalt, in Abschnitten mit ids, die zu den Schlüsseln passen.",
+			},
+			events: {
+				change: "Der gelesene Abschnitt hat gewechselt. Das Detail trägt seinen Schlüssel.",
+				select: "Ein Abschnitt wurde im Menü gewählt.",
+			},
+			demo: {
+				section1: "Einführung",
+				section2: "Was Sie zusagen",
+				section3: "Was wir mit Ihren Daten tun",
+				section4: "Kontakt",
+			},
+		},
+		carousel: {
+			name: "Karussell",
+			description: "Ein Streifen von Folien, von denen eine zu sehen ist, bewegt per Druck, Wischen oder Zeitgeber.",
+			props: {
+				index: { description: "Welche Folie zu sehen ist, ab 0 gezählt." },
+				count: { description: "Wie viele Folien es gibt. Das Karussell zählt seine eigenen Kinder." },
+				perView: {
+					description:
+						"Wie viele Folien gleichzeitig zu sehen sind. Mehr als eine macht daraus ein Regal, das sich um je eine Folie weiterschiebt.",
+				},
+				autoplay: {
+					description:
+						"Läuft von selbst weiter. Der Zeitgeber hält an, solange der Zeiger darüber ist, die Tastatur darin, oder der Tab im Hintergrund — und startet nie für wen weniger Bewegung erbeten hat.",
+				},
+				interval: { description: "Wie lange jede Folie stehen bleibt, in Millisekunden." },
+				loop: { description: "Über das Ende hinaus geht es wieder von vorne los." },
+				arrows: { description: "Die Pfeile an beiden Seiten." },
+				dots: { description: "Die Punktreihe darunter." },
+				label: { description: "Wofür das Karussell da ist, für wen ihm allein begegnet." },
+				previousLabel: { description: "Wie der Pfeil zurück heißt." },
+				nextLabel: { description: "Wie der Pfeil vorwärts heißt." },
+			},
+			presets: {
+				default: "Standard",
+				shelf: "Drei auf einmal",
+				autoplay: "Läuft von selbst",
+				bare: "Ohne Pfeile",
+			},
+			slots: {
+				default: "Die Folien.",
+			},
+			events: {
+				change: "Eine andere Folie kam ins Bild, per Druck, Wischen oder Zeitgeber. Das Detail trägt welche.",
+			},
+			demo: {
+				slide: "Folie",
+			},
+		},
+		calendar: {
+			name: "Kalender",
+			description: "Ein Monat zum Auswählen: ein Tag, eine Strecke davon oder mehrere einzelne.",
+			props: {
+				value: { description: "Der gewählte Tag oder das nahe Ende einer Strecke, als YYYY-MM-DD." },
+				end: { description: "Das ferne Ende einer Strecke." },
+				range: { description: "Eine Strecke von Tagen wählen: der erste Druck beginnt sie, der zweite schließt sie." },
+				multiple: {
+					description: "Mehrere einzelne Tage wählen; ein Druck auf einen gewählten nimmt ihn wieder heraus.",
+				},
+				month: { description: "Welcher Monat zu sehen ist. Leer folgt dem gewählten Tag oder heute." },
+				values: { description: "Alle gewählten Tage, wenn mehrere möglich sind." },
+				disabledDays: {
+					description:
+						"Tage innerhalb der Grenzen, die trotzdem nicht gewählt werden können — die schon belegten, die Tage, an denen geschlossen ist.",
+				},
+				cursor: { description: "Der Tag, auf dem die Tastatur im Raster steht." },
+				hovered: { description: "Der Tag unter dem Zeiger, solange eine Strecke auf ihr fernes Ende wartet." },
+				pickingEnd: { description: "Ob der nächste Druck das ferne Ende setzt statt eine neue Strecke zu beginnen." },
+				today: { description: "Welcher Tag als heute gezeichnet wird. Leer liest die Uhr." },
+				min: { description: "Der früheste wählbare Tag." },
+				max: { description: "Der späteste wählbare Tag." },
+				locale: {
+					description:
+						"Die Sprache für Monat und Wochentage und der Tag, an dem die Woche beginnt. Leer ist die des Lesers.",
+				},
+				size: { description: "Größe des Rasters und seiner Schrift." },
+				label: { description: "Wofür der Kalender da ist, für wen dem Raster allein begegnet." },
+				years: { description: "Ein zweites Paar Pfeile, das um ein Jahr springt." },
+				buttons: { description: "Die Schaltflächenreihe unter dem Raster." },
+				todayLabel: { description: "Wie die Schaltfläche zurück zu heute heißt." },
+				clearLabel: { description: "Wie die Schaltfläche heißt, die die Auswahl wieder herausnimmt." },
+				selectionLabel: { description: "Wie die Schaltfläche zurück zum gewählten Tag heißt." },
+				disabled: { description: "Der Kalender wird gelesen, nicht beantwortet." },
+				readOnly: {
+					description: "Die gezeigten Tage lassen sich nicht ändern, der Kalender ist aber nicht ausgegraut.",
+				},
+			},
+			presets: {
+				default: "Standard",
+				range: "Eine Strecke von Tagen",
+				multiple: "Mehrere Tage",
+				bounded: "Mit Grenzen",
+				withButtons: "Mit den Schaltflächen",
+				disabled: "Deaktiviert",
+			},
+			events: {
+				change:
+					"Ein Tag wurde gewählt oder die Auswahl herausgenommen. Das Detail trägt den Tag, das ferne Ende und alle gewählten Tage.",
+				month: "Ein anderer Monat wurde gezeigt.",
+			},
+		},
+		tabs: {
+			name: "Reiter",
+			description:
+				"Eine Leiste mit den Namen der Bereiche einer Sache, von denen einer offen ist und eine Linie darunter hat.",
+			props: {
+				selected: {
+					description:
+						"Welcher Reiter offen ist, über seinen Schlüssel. Leer öffnet den ersten, der sich öffnen lässt.",
+				},
+				orientation: { description: "In welche Richtung die Leiste läuft und auf welcher Seite die Linie sitzt." },
+				size: { description: "Größe der Namen in der Leiste." },
+				quiet: { description: "Ohne Hintergrund und ohne Trennlinie, für Reiter in etwas, das schon Kanten hat." },
+				compact: { description: "Enger, für eine Leiste in einem Bereich oder einer Werkzeugleiste." },
+				emphasized: {
+					description: "Die Akzentfarbe auf der Linie und dem offenen Reiter, für die Hauptnavigation einer Seite.",
+				},
+				label: { description: "Wofür die Leiste da ist, für wen ihr allein begegnet." },
+				followFocus: {
+					description:
+						"Mit dem Pfeil auf einen Reiter zu gehen, öffnet ihn. Aus bewegt sich nur der Fokus, was richtig ist, wenn das Öffnen eines Bereichs etwas kostet.",
+				},
+			},
+			presets: {
+				default: "Standard",
+				emphasized: "Betont",
+				quiet: "Ruhig",
+				vertical: "An der Seite",
+				compact: "Kompakt",
+			},
+			slots: {
+				default: "Die Reiter.",
+			},
+			events: {
+				change: "Ein anderer Reiter wurde geöffnet. Das Detail trägt seinen Schlüssel.",
+			},
+			demo: {
+				overview: "Überblick",
+				usage: "Nutzung",
+				billing: "Abrechnung",
+			},
+		},
+		drawer: {
+			name: "Schublade",
+			description:
+				"Ein Feld, das von einem Fensterrand hereinfährt, für die Einstellungen oder Einzelheiten, die neben die Seite gehören statt darüber.",
+			props: {
+				open: { description: "Die Schublade ist zu sehen." },
+				side: { description: "Von welchem Rand sie hereinfährt. Anfang und Ende folgen der Leserichtung." },
+				size: { description: "Wie weit sie von ihrem Rand hereinreicht." },
+				heading: { description: "Die Zeile oben, die benennt, was darin steht." },
+				content: { description: "Was die Schublade sagt." },
+				dismissable: { description: "Fügt das Schließkreuz hinzu und lässt einen Druck außerhalb schließen." },
+				modal: { description: "Dunkelt die Seite ab und hält die Tastatur in der Schublade, bis sie geschlossen ist." },
+				dismissOnEscape: { description: "Escape schließt die Schublade." },
+				label: { description: "Wofür die Schublade da ist, für wen die Überschrift nicht sehen kann." },
+				closeLabel: { description: "Wie das Schließkreuz heißt." },
+			},
+			presets: { default: "Standard", start: "Vom Anfangsrand", bottom: "Von unten", large: "Groß" },
+			slots: {
+				default: "Was die Schublade enthält.",
+				footer: "Die Zeile unten, für die Schaltflächen.",
+			},
+			events: {
+				close: "Die Schublade wurde geschlossen. Das Detail sagt, wodurch.",
+			},
+			demo: {
+				open: "Schublade zeigen",
+				done: "Fertig",
+			},
+		},
+		"field-group": {
+			name: "Feldgruppe",
+			description:
+				"Die Felder, die zusammen eine Frage beantworten, mit einem Namen darüber und den Worten darunter, die sagen, was erwartet wird oder was schiefging.",
+			props: {
+				label: { description: "Wofür die ganze Gruppe da ist." },
+				size: { description: "Größe der Beschriftung und der Worte darunter." },
+				horizontal: { description: "Die Felder nebeneinander statt untereinander." },
+				sideLabel: { description: "Der Name neben den Feldern statt darüber." },
+				helpText: { description: "Die Worte unter der Gruppe, die sagen, was von ihr erwartet wird." },
+				errorText: { description: "Die Worte unter der Gruppe, solange sie falsch ist, anstelle der Hilfe." },
+				validation: { description: "Ob geprüft wurde, was die Gruppe enthält, und wie es ausging." },
+				required: { description: "Kennzeichnet die Gruppe als eine, die beantwortet werden muss." },
+				disabled: { description: "Die ganze Gruppe ist außer Betrieb." },
+			},
+			presets: {
+				default: "Standard",
+				horizontal: "Nebeneinander",
+				sideLabel: "Name neben den Feldern",
+				invalid: "Geprüft und falsch",
+				required: "Pflicht",
+			},
+			slots: {
+				default: "Die Felder der Gruppe.",
+			},
+			demo: { email: "Per E-Mail", text: "Per SMS" },
+		},
+		"drop-zone": {
+			name: "Ablegefeld",
+			description:
+				"Die gestrichelte Fläche, auf die eine Datei gezogen wird, mit einem Link dahinter für alle, die lieber eine aussuchen.",
+			props: {
+				heading: { description: "Die Zeile in der Mitte, die sagt, was abgelegt werden kann." },
+				description: { description: "Die Zeile darunter, in der der Link zum Aussuchen steht." },
+				accept: { description: "Welche Dateien die Auswahl anbietet, so wie das Dateifeld es nimmt." },
+				multiple: { description: "Mehr als eine Datei kann abgelegt oder ausgesucht werden." },
+				disabled: { description: "Das Feld nimmt nichts an und wird von der Tastatur übersprungen." },
+				dragged: { description: "Etwas ist über dem Feld. Das Tag setzt dies, wenn ein Zug ankommt und geht." },
+				fileCount: { description: "Wie viele Dateien angekommen sind." },
+				fileName: { description: "Wie die erste davon heißt." },
+				preview: {
+					description:
+						"Ein Bild, das statt der Meldung erscheint: ein gerade abgelegtes Foto oder eines, das die Seite schon hat.",
+				},
+				previewLabel: {
+					description:
+						"Was jemandem gesagt wird, der das Bild nicht sehen kann. Leer ist das Bild Schmuck, und der Dateiname spricht für es.",
+				},
+				clearable: { description: "Zeigt eine Schaltfläche, mit der die abgelegte Datei wieder herauskommt." },
+				clearLabel: { description: "Wie diese Schaltfläche heißt, für wen sie nicht sehen kann." },
+				refusedCount: {
+					description:
+						"Wie viele des letzten Ablegens abgewiesen wurden, weil sie nicht zu den erlaubten Arten passten.",
+				},
+				refusedText: { description: "Was das Feld sagt, wenn etwas abgelegt wurde, das es nicht nimmt." },
+			},
+			presets: {
+				default: "Standard",
+				dragged: "Während eine Datei darüber ist",
+				images: "Nur Bilder",
+				disabled: "Deaktiviert",
+				picture: "Ein abgelegtes Foto",
+				filled: "Dateien angenommen",
+				refused: "Etwas, das es nicht nimmt",
+			},
+			slots: {
+				default: "Die Worte auf dem Link, der eine Datei aussucht.",
+				illustration: "Das Bild über den Worten.",
+			},
+			events: {
+				change:
+					"Dateien sind angekommen, abgelegt oder ausgesucht. Das Detail trägt sie, ihre Anzahl und den Namen der ersten.",
+				refuse:
+					"Es wurden Dateien abgelegt, die die erlaubten Arten nicht abdecken. Das Detail trägt sie und ihre Anzahl.",
+				clear: "Die abgelegte Datei wurde wieder herausgenommen.",
+			},
+		},
+		dialog: {
+			name: "Dialog",
+			description:
+				"Ein Fenster über der Seite, das auf eine Antwort wartet: eine Bestätigung, ein Formular, eine Warnung, die zuerst gelesen werden muss.",
+			props: {
+				open: { description: "Der Dialog ist zu sehen." },
+				size: { description: "Wie breit der Dialog ist, bis hin zum ganzen Fenster." },
+				heading: { description: "Die Zeile oben, die benennt, worum es geht." },
+				header: { description: "Eine zweite Zeile neben der Überschrift, für einen Schritt oder ein Datum." },
+				content: { description: "Was der Dialog sagt." },
+				footer: { description: "Die Zeile unten, neben den Schaltflächen." },
+				dismissable: {
+					description: "Fügt das Schließkreuz hinzu und lässt einen Druck außerhalb des Dialogs schließen.",
+				},
+				divider: { description: "Zeichnet die Linie unter der Überschrift." },
+				modal: { description: "Dunkelt die Seite ab und hält die Tastatur im Dialog, bis er beantwortet ist." },
+				dismissOnEscape: { description: "Escape schließt den Dialog." },
+				label: { description: "Wofür der Dialog da ist, für wen die Überschrift nicht sehen kann." },
+				closeLabel: { description: "Wie das Schließkreuz heißt." },
+			},
+			presets: { default: "Standard", dismissable: "Mit Schließkreuz", small: "Klein", takeover: "Füllt das Fenster" },
+			slots: {
+				default: "Was der Dialog sagt.",
+				hero: "Ein Bild über die ganze Breite, über der Überschrift.",
+				buttons: "Die Schaltflächen unten rechts.",
+			},
+			events: {
+				close: "Der Dialog wurde geschlossen. Das Detail sagt, wodurch.",
+			},
+			demo: {
+				open: "Dialog zeigen",
+				cancel: "Abbrechen",
+				confirm: "Bestätigen",
+			},
+		},
+		"floating-action-button": {
+			name: "Schwebende Aktionsschaltfläche",
+			description:
+				"Die runde Schaltfläche über der Seite, für das eine, wofür sie meist da ist: eine Nachricht schreiben, einen Eintrag anlegen, einen Anruf beginnen.",
+			props: {
+				variant: { description: "Wie laut die Schaltfläche ist." },
+				icon: { description: "Welches Symbol sie trägt." },
+				label: { description: "Was die Schaltfläche tut, für wen das Symbol nicht sehen kann." },
+				disabled: { description: "Die Schaltfläche lässt sich nicht drücken und wird von der Tastatur übersprungen." },
+				size: { description: "Größe der Schaltfläche und des Symbols darin." },
+			},
+			presets: {
+				default: "Standard",
+				secondary: "Zweitrangig",
+				disabled: "Deaktiviert",
+				danger: "Gefahr",
+				light: "Über einem Bild",
+				large: "Groß",
+				small: "Klein",
+			},
+			events: {
+				click: "Die Schaltfläche wurde gedrückt.",
+			},
+		},
+		"drop-indicator": {
+			name: "Ablegemarke",
+			description:
+				"Die Linie, die zeigt, wo das Gezogene landen würde, zwischen zwei Zeilen oder zwischen zwei Spalten.",
+			props: {
+				vertical: { description: "Steht aufrecht, für ein Ablegen zwischen zwei Spalten." },
+				label: {
+					description:
+						"Was die Linie bedeutet, für wen sie nicht sehen kann. Ohne Beschriftung bleibt sie ihnen verborgen, denn eine Linie zwischen zwei Zeilen sagt nichts.",
+				},
+			},
+			presets: { default: "Standard", vertical: "Aufrecht", labelled: "Für Screenreader benannt" },
+		},
+		divider: {
+			name: "Trennlinie",
+			description:
+				"Die Linie, die einen Teil der Seite vom nächsten trennt, mit Worten in der Mitte, wenn sie welche braucht.",
+			props: {
+				size: { description: "Wie kräftig die Linie ist." },
+				vertical: { description: "Steht aufrecht, zwischen zwei Dingen nebeneinander." },
+				static: {
+					description: "Hält ihre Farbe über einem Bild oder einer Farbfläche, wo die der Seite verloren ginge.",
+				},
+				label: {
+					description:
+						"Worte in der Mitte der Linie. Ohne sie bleibt die Linie Screenreadern verborgen, denn eine Linie liest man nicht vor.",
+				},
+			},
+			presets: {
+				default: "Standard",
+				large: "Groß",
+				small: "Klein",
+				labelled: "Mit Worten in der Mitte",
+				vertical: "Aufrecht",
+			},
+		},
 		"date-picker": {
 			name: "Datumsauswahl",
 			description:
@@ -272,6 +691,11 @@ const de: Messages = {
 					description:
 						"Der Tag unter dem Zeiger, solange einem Bereich das andere Ende fehlt – zeigt vorab, was ein Druck nähme.",
 				},
+				disabledDays: {
+					description: "Tage innerhalb der Grenzen, die trotzdem nicht gewählt werden können — die schon belegten.",
+				},
+				multiple: { description: "Nichts für ein Feld: mehrere einzelne Tage zu wählen ist Sache des Kalenders." },
+				values: { description: "Alle gewählten Tage, was nur ein Kalender mit Mehrfachauswahl nutzt." },
 			},
 			presets: {
 				default: "Standard",
@@ -1885,7 +2309,22 @@ const de: Messages = {
 				"Für einen Button außerhalb eines Formulars macht `action=` dasselbe in einer Zeile: `<Button action=(do(signal) await save(signal)) successLabel='Saved'> \"Save\"`. Setze `action=` nicht auf einen Button mit `type='submit'`: Der Klick würde zusätzlich das Formular absenden, die Arbeit liefe also doppelt. Im Formular nimm `type: 'submit'` und ruf `run` in `@submit` auf, wie oben; der Button warnt in der Entwicklung, wenn beides gesetzt ist.",
 		},
 	},
-	library: { loading: "Wird geladen …", pending: "läuft", selected: "ausgewählt", ago: "her" },
+	library: {
+		loading: "Wird geladen …",
+		pending: "läuft",
+		selected: "ausgewählt",
+		ago: "her",
+		close: "Schließen",
+		clear: "Entfernen",
+		rejected: "Diese Art Datei gehört hier nicht hin",
+		today: "Heute",
+		goToSelection: "Zur Auswahl springen",
+		previousMonth: "Voriger Monat",
+		nextMonth: "Nächster Monat",
+		previousYear: "Voriges Jahr",
+		nextYear: "Nächstes Jahr",
+		skip: "Überspringen",
+	},
 	why: {
 		kb: "%{size} kB",
 		toc: "Auf dieser Seite",

@@ -34,7 +34,15 @@ const SPEC_KIND: Record<string, string> = {
 	string: "string",
 	icon: "string",
 	enum: "enum",
+	// a `list` is a field holding several of something: strings, or small models of their own
+	// (the scroll menu's sections)
+	list: "string[]",
 };
+
+/** Does a store field of this kind match a `list` prop? Any array of anything does. */
+function isList(kind: string): boolean {
+	return kind.endsWith("[]");
+}
 
 describe("docs specs match the stores", () => {
 	for (const spec of docs) {
@@ -52,13 +60,16 @@ describe("docs specs match the stores", () => {
 			for (const [key, prop] of own) {
 				const field = fieldKind(fields[key]!);
 				const where = `${spec.id}.${key}`;
-				expect(field.kind, `${where}: kind`).toBe(SPEC_KIND[prop.type]!);
+				if (prop.type === "list") expect(isList(field.kind), `${where}: kind ${field.kind}`).toBe(true);
+				else expect(field.kind, `${where}: kind`).toBe(SPEC_KIND[prop.type]!);
 				if (prop.type === "enum") {
 					expect((prop.options ?? []).map((o) => String(o.value)).sort(), `${where}: options`).toEqual(
 						[...field.values!].sort(),
 					);
 				}
-				expect(prop.default, `${where}: default`).toBe(initial[key]);
+				// toEqual, not toBe: a `list` prop's default is an array, and two empty arrays are
+				// never the same object
+				expect(prop.default, `${where}: default`).toEqual(initial[key]);
 			}
 		});
 	}

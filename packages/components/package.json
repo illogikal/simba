@@ -59,8 +59,17 @@
 		"@spectrum-css/combobox": "catalog:",
 		"@spectrum-css/datepicker": "catalog:",
 		"@spectrum-css/dial": "catalog:",
+		"@spectrum-css/dialog": "catalog:",
+		"@spectrum-css/divider": "catalog:",
+		"@spectrum-css/dropindicator": "catalog:",
+		"@spectrum-css/dropzone": "catalog:",
+		"@spectrum-css/fieldgroup": "catalog:",
+		"@spectrum-css/floatingactionbutton": "catalog:",
+		"@spectrum-css/helptext": "catalog:",
 		"@spectrum-css/icon": "catalog:",
+		"@spectrum-css/illustratedmessage": "catalog:",
 		"@spectrum-css/progresscircle": "catalog:",
+		"@spectrum-css/tabs": "catalog:",
 		"@spectrum-css/tokens": "catalog:"
 	}
 }

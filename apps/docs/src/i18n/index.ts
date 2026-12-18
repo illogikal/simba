@@ -91,6 +91,16 @@ function setLibraryStrings(): void {
 		pending: i18n.t("library.pending"),
 		selected: i18n.t("library.selected"),
 		ago: i18n.t("library.ago"),
+		close: i18n.t("library.close"),
+		clear: i18n.t("library.clear"),
+		rejected: i18n.t("library.rejected"),
+		today: i18n.t("library.today"),
+		goToSelection: i18n.t("library.goToSelection"),
+		previousMonth: i18n.t("library.previousMonth"),
+		nextMonth: i18n.t("library.nextMonth"),
+		previousYear: i18n.t("library.previousYear"),
+		nextYear: i18n.t("library.nextYear"),
+		skip: i18n.t("library.skip"),
 	});
 }
 

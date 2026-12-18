@@ -1,0 +1,10 @@
+<!-- A stand-in for the photo someone drops on a drop zone: a headland, a sun and some water.
+     Drawn rather than photographed so it needs no network, weighs nothing, and looks the same
+     in every run of the snapshot tests. -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 120" role="img" aria-label="A headland at sunset">
+	<rect width="160" height="120" fill="#cfe3f2"/>
+	<circle cx="112" cy="40" r="18" fill="#f6c667"/>
+	<path d="M0 78l34-30 26 22 22-16 34 28 44-22v40H0z" fill="#6f9a74"/>
+	<path d="M0 86h160v34H0z" fill="#7fb0d4"/>
+	<path d="M14 98h40M24 108h52M96 98h50M110 108h38" stroke="#a7cde6" stroke-width="4" stroke-linecap="round"/>
+</svg>

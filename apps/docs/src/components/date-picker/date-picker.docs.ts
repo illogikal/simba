@@ -10,6 +10,14 @@ export const datePickerDocs = defineDocs({
 		value: { type: "string", default: "", example: "2027-03-10", group: "form" },
 		end: { type: "string", default: "", group: "form" },
 		range: { type: "boolean", default: false, group: "form" },
+		// Days a page can shut off one at a time — the ones already booked — on top of min
+		// and max. The playground cannot edit a list, so it is hidden from the form.
+		disabledDays: { type: "list", default: [], group: "form", hidden: true },
+		// Both of these come with the shared calendar model the picker is built from
+		// (lib/calendar-model.imba). A field shows one day or a range, so picking several
+		// separate days is the Calendar component's job, not this one's.
+		multiple: { type: "boolean", default: false, group: "form", hidden: true },
+		values: { type: "list", default: [], group: "state", hidden: true },
 		month: { type: "string", default: "", group: "state" },
 		cursor: { type: "string", default: "", group: "state", hidden: true },
 		today: { type: "string", default: "", group: "state", hidden: true },

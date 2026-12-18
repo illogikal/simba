@@ -243,12 +243,69 @@ export const SOURCES: StyleSource[] = [
 		title: "Spectrum date picker",
 		package: "@spectrum-css/datepicker",
 		files: ["dist/index.css", "dist/themes/express.css"],
+		// Spectrum's calendar CSS is not listed here: the picker renders the Calendar
+		// component, which brings its own (date-picker.imba imports calendar.styles). Listing
+		// it would put the same 300 lines in two bundles and make either file's local rules a
+		// coin toss, since both would be fighting the same Spectrum selectors.
 		with: [
-			{ package: "@spectrum-css/calendar", files: ["dist/index.css", "dist/themes/express.css"] },
 			{ package: "@spectrum-css/textfield", files: ["dist/index.css", "dist/themes/express.css"] },
 			{ package: "@spectrum-css/pickerbutton", files: ["dist/index.css", "dist/themes/express.css"] },
 			{ package: "@spectrum-css/popover", files: ["dist/index.css", "dist/themes/express.css"] },
 		],
+	},
+	{
+		out: "src/components/divider/divider.styles.imba",
+		title: "Spectrum divider",
+		package: "@spectrum-css/divider",
+		files: ["dist/index.css", "dist/themes/express.css"],
+	},
+	{
+		out: "src/components/drop-indicator/drop-indicator.styles.imba",
+		title: "Spectrum drop indicator",
+		package: "@spectrum-css/dropindicator",
+		files: ["dist/index.css"],
+	},
+	{
+		out: "src/components/floating-action-button/floating-action-button.styles.imba",
+		title: "Spectrum floating action button",
+		package: "@spectrum-css/floatingactionbutton",
+		files: ["dist/index.css"],
+	},
+	{
+		out: "src/components/dialog/dialog.styles.imba",
+		title: "Spectrum dialog",
+		package: "@spectrum-css/dialog",
+		files: ["dist/index.css"],
+	},
+	{
+		out: "src/components/drop-zone/drop-zone.styles.imba",
+		title: "Spectrum drop zone",
+		package: "@spectrum-css/dropzone",
+		files: ["dist/index.css", "dist/themes/express.css"],
+		// what a drop zone holds before anything is dropped on it: a drawing, a heading and a
+		// line of help. There is no IllustratedMessage component yet to keep this in.
+		with: [{ package: "@spectrum-css/illustratedmessage", files: ["dist/index.css"] }],
+	},
+	{
+		out: "src/components/field-group/field-group.styles.imba",
+		title: "Spectrum field group",
+		package: "@spectrum-css/fieldgroup",
+		files: ["dist/index.css"],
+		// the words under a group — its help, and what it says when the group is wrong. There
+		// is no HelpText component yet to keep this in; TODO.md has it.
+		with: [{ package: "@spectrum-css/helptext", files: ["dist/index.css"] }],
+	},
+	{
+		out: "src/components/tabs/tabs.styles.imba",
+		title: "Spectrum tabs",
+		package: "@spectrum-css/tabs",
+		files: ["dist/index.css", "dist/themes/express.css"],
+	},
+	{
+		out: "src/components/calendar/calendar.styles.imba",
+		title: "Spectrum calendar",
+		package: "@spectrum-css/calendar",
+		files: ["dist/index.css", "dist/themes/express.css"],
 	},
 ];
 
@@ -429,6 +486,27 @@ function chainNots(part: string): string {
 		i = end + 1;
 	}
 	return out;
+}
+
+/**
+ * Imba's `@media` takes one parenthesised condition and nothing else.
+ *
+ * `@media(hover: hover)` compiles; `@media screen and (hover: hover)` is a parse error that
+ * takes the whole file down with it, and a bare `@media screen` quietly compiles to
+ * `@media (undefined)`. Spectrum writes one query with a media type — the Dialog's
+ * `@media screen and (width <= 700px)`, which switches it to its full-screen layout on a small
+ * window — so the type is dropped and the condition kept.
+ *
+ * Dropping `screen` widens the query to print as well. For the rules Spectrum puts behind it,
+ * all of them layout, that is the better of the two wrong answers: a narrow-window dialog
+ * layout is a reasonable thing to print, and the alternative is losing the file.
+ */
+function mediaParams(name: string, params: string): string {
+	const text = params.trim();
+	if (text.startsWith("(")) return text;
+	const withoutType = text.replace(/^(?:only\s+)?(?:screen|all|print|speech)\s+and\s+/i, "");
+	if (withoutType.startsWith("(")) return withoutType;
+	throw new Error(`@${name} ${params}: Imba can only write a single parenthesised condition`);
 }
 
 export function convertSelector(selector: string): string {
@@ -642,7 +720,7 @@ function emit(nodes: Node[], indent: number, top: boolean): string[] {
 			for (const decl of node.decls.flatMap(convertDecl)) lines.push(`${pad}\t${decl[0]}: ${decl[1]}`);
 		} else if (node.name === "media" || node.name === "supports" || node.name === "container") {
 			if (!top) throw new Error(`Nested @${node.name} is not supported`);
-			lines.push(`global css @${node.name}${node.params.startsWith("(") ? node.params : ` ${node.params}`}`);
+			lines.push(`global css @${node.name}${mediaParams(node.name, node.params)}`);
 			lines.push(...emit(node.children, indent + 1, false));
 		} else if (node.name === "keyframes") {
 			if (!top) throw new Error("Nested @keyframes is not supported");

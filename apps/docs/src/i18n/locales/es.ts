@@ -238,9 +238,418 @@ const es: Messages = {
 			dark: "Oscuro",
 			fill: "Relleno",
 			outline: "Contorno",
+			top: "Arriba",
+			bottom: "Abajo",
+			fullscreen: "Llenando la ventana",
+			fullscreenTakeover: "Llenando la ventana, de borde a borde",
+			verticalRight: "Al lado derecho",
 		},
 	},
 	components: {
+		tour: {
+			name: "Recorrido",
+			description:
+				"Un paseo guiado por la página: una tarjeta que se detiene en una cosa tras otra y dice para qué es cada una.",
+			props: {
+				steps: {
+					description:
+						"Las paradas: a qué apunta cada una, como selector CSS, y qué dice allí. Una parada sin objetivo se muestra en el centro de la ventana.",
+				},
+				index: { description: "Qué parada está a la vista, contando desde 0." },
+				open: { description: "El recorrido está en marcha." },
+				overlay: { description: "Atenuar el resto de la página y dejar un hueco alrededor de lo señalado." },
+				spotlightPadding: { description: "Cuánto se sale el hueco del objetivo, en píxeles." },
+				dismissOnEscape: { description: "Escape termina el recorrido." },
+				backLabel: { description: "Cómo se llama el botón de una parada atrás." },
+				nextLabel: { description: "Cómo se llama el botón de una parada adelante." },
+				doneLabel: { description: "Qué dice ese mismo botón en la última parada." },
+				skipLabel: { description: "Cómo se llama el botón para salir antes." },
+				skippable: { description: "Dibujar el botón para salir antes." },
+			},
+			presets: {
+				default: "Por defecto",
+				noOverlay: "Sin atenuar",
+				wideSpotlight: "Hueco más amplio",
+				noSkip: "Sin salida anticipada",
+			},
+			slots: {
+				default: "Lo que dice la parada, cuando la parada no lleva las palabras.",
+			},
+			events: {
+				start: "Empezó el recorrido.",
+				step: "El recorrido pasó a otra parada. El detalle lleva cuál y a qué apunta.",
+				end: "El recorrido terminó o se abandonó.",
+			},
+			demo: {
+				start: "Enséñame",
+				filtersTitle: "Filtros",
+				filters: "Reducir una lista larga a lo que buscabas.",
+				saveTitle: "Guardar",
+				save: "Conservar una búsqueda que sabes que volverás a querer.",
+				shareTitle: "Compartir",
+				share: "Enviar a otra persona lo que estás viendo.",
+			},
+		},
+		"scroll-menu": {
+			name: "Menú de desplazamiento",
+			description: "Una página larga junto a un menú de sus secciones, con la que se está leyendo marcada.",
+			props: {
+				sections: {
+					description:
+						"Las secciones: una clave, que es el id de la parte de la página a la que apunta, y cómo se llama en el menú.",
+				},
+				current: { description: "Qué sección está marcada, por clave. Vacío marca la primera." },
+				side: { description: "De qué lado del contenido va el menú. Una ventana estrecha lo pone arriba igualmente." },
+				menuWidth: { description: "Qué ancho tiene la columna del menú." },
+				label: { description: "Para qué es el menú, para quien se lo encuentre solo." },
+				offset: {
+					description:
+						"A qué distancia del borde superior del contenido una sección cuenta como la que se está leyendo. Una página con su propia cabecera querrá más o menos esa altura.",
+				},
+			},
+			presets: {
+				default: "Por defecto",
+				end: "Menú al otro lado",
+				wide: "Menú más ancho",
+			},
+			slots: {
+				default: "El contenido, en secciones con ids que coinciden con las claves.",
+			},
+			events: {
+				change: "Cambió la sección que se está leyendo. El detalle lleva su clave.",
+				select: "Se eligió una sección en el menú.",
+			},
+			demo: {
+				section1: "Introducción",
+				section2: "Lo que aceptas",
+				section3: "Qué hacemos con tus datos",
+				section4: "Cómo contactarnos",
+			},
+		},
+		carousel: {
+			name: "Carrusel",
+			description: "Una tira de diapositivas con una a la vista, movida al pulsar, al deslizar o por un temporizador.",
+			props: {
+				index: { description: "Qué diapositiva está a la vista, contando desde 0." },
+				count: { description: "Cuántas diapositivas hay. El carrusel cuenta sus propios hijos." },
+				perView: {
+					description:
+						"Cuántas diapositivas se ven a la vez. Más de una lo convierte en un estante que avanza de una en una.",
+				},
+				autoplay: {
+					description:
+						"Avanza solo. El temporizador se detiene mientras el puntero está encima, mientras el teclado está dentro y mientras la pestaña está en segundo plano — y no arranca nunca para quien ha pedido menos movimiento.",
+				},
+				interval: { description: "Cuánto se deja cada diapositiva, en milisegundos." },
+				loop: { description: "Pasado el final se vuelve al principio." },
+				arrows: { description: "Las flechas de los lados." },
+				dots: { description: "La fila de puntos de abajo." },
+				label: { description: "Para qué es el carrusel, para quien se lo encuentre solo." },
+				previousLabel: { description: "Cómo se llama la flecha hacia atrás." },
+				nextLabel: { description: "Cómo se llama la flecha hacia delante." },
+			},
+			presets: {
+				default: "Por defecto",
+				shelf: "Tres a la vez",
+				autoplay: "Se mueve solo",
+				bare: "Sin flechas",
+			},
+			slots: {
+				default: "Las diapositivas.",
+			},
+			events: {
+				change: "Entró otra diapositiva, por pulsación, deslizamiento o temporizador. El detalle lleva cuál.",
+			},
+			demo: {
+				slide: "diapositiva",
+			},
+		},
+		calendar: {
+			name: "Calendario",
+			description: "Un mes de días para elegir: un día, un tramo de ellos o varios sueltos.",
+			props: {
+				value: { description: "El día elegido, o el extremo cercano de un tramo, como YYYY-MM-DD." },
+				end: { description: "El extremo lejano de un tramo." },
+				range: { description: "Elegir un tramo de días: la primera pulsación lo empieza, la segunda lo cierra." },
+				multiple: { description: "Elegir varios días sueltos; pulsar uno ya elegido lo quita." },
+				month: { description: "Qué mes está a la vista. Vacío sigue al día elegido, o a hoy." },
+				values: { description: "Todos los días elegidos, cuando se pueden elegir varios." },
+				disabledDays: {
+					description:
+						"Días dentro de los límites que aun así no se pueden elegir — los ya ocupados, los días que está cerrado.",
+				},
+				cursor: { description: "El día en el que está el teclado dentro de la cuadrícula." },
+				hovered: { description: "El día bajo el puntero mientras un tramo espera su extremo lejano." },
+				pickingEnd: { description: "Si la próxima pulsación pone el extremo lejano en vez de empezar un tramo nuevo." },
+				today: { description: "Qué día se dibuja como hoy. Vacío lee el reloj." },
+				min: { description: "El primer día que se puede elegir." },
+				max: { description: "El último día que se puede elegir." },
+				locale: {
+					description:
+						"El idioma del mes y de los días de la semana, y en qué día empieza la semana. Vacío es el de quien lee.",
+				},
+				size: { description: "Tamaño de la cuadrícula y de su texto." },
+				label: { description: "Para qué es el calendario, para quien se encuentre la cuadrícula sola." },
+				years: { description: "Un segundo par de flechas que salta un año." },
+				buttons: { description: "La fila de botones bajo la cuadrícula." },
+				todayLabel: { description: "Cómo se llama el botón que vuelve a hoy." },
+				clearLabel: { description: "Cómo se llama el botón que quita la selección." },
+				selectionLabel: { description: "Cómo se llama el botón que vuelve al día elegido." },
+				disabled: { description: "El calendario se lee, no se responde." },
+				readOnly: { description: "Los días mostrados no se pueden cambiar, pero el calendario no se atenúa." },
+			},
+			presets: {
+				default: "Por defecto",
+				range: "Un tramo de días",
+				multiple: "Varios días",
+				bounded: "Con límites",
+				withButtons: "Con los botones",
+				disabled: "Desactivado",
+			},
+			events: {
+				change:
+					"Se eligió un día o se quitó la selección. El detalle lleva el día, el extremo lejano y todos los días elegidos.",
+				month: "Se puso a la vista otro mes.",
+			},
+		},
+		tabs: {
+			name: "Pestañas",
+			description: "Una tira con los nombres de los paneles de una misma cosa, con uno abierto y una línea debajo.",
+			props: {
+				selected: { description: "Qué pestaña está abierta, por su clave. Vacío abre la primera que se pueda abrir." },
+				orientation: { description: "Hacia dónde va la tira y de qué lado queda la línea." },
+				size: { description: "Tamaño de los nombres de la tira." },
+				quiet: { description: "Sin fondo ni separador, para pestañas dentro de algo que ya tiene bordes." },
+				compact: { description: "Más apretada, para una tira en un panel o una barra de herramientas." },
+				emphasized: {
+					description:
+						"El color de acento en la línea y en la pestaña abierta, para la navegación principal de una página.",
+				},
+				label: { description: "Para qué es la tira, para quien se la encuentre sola." },
+				followFocus: {
+					description:
+						"Llegar a una pestaña con las flechas la abre. Apagado, mover el foco solo mueve el foco, que es lo que conviene cuando abrir un panel cuesta algo.",
+				},
+			},
+			presets: {
+				default: "Por defecto",
+				emphasized: "Destacada",
+				quiet: "Discreta",
+				vertical: "A un lado",
+				compact: "Compacta",
+			},
+			slots: {
+				default: "Las pestañas.",
+			},
+			events: {
+				change: "Se abrió otra pestaña. El detalle lleva su clave.",
+			},
+			demo: {
+				overview: "Resumen",
+				usage: "Uso",
+				billing: "Facturación",
+			},
+		},
+		drawer: {
+			name: "Cajón",
+			description:
+				"Un panel que entra desde un borde de la ventana, para los ajustes o los detalles que van al lado de la página y no encima.",
+			props: {
+				open: { description: "El cajón está a la vista." },
+				side: { description: "Desde qué borde entra. Inicio y fin siguen el sentido de lectura." },
+				size: { description: "Hasta dónde llega desde su borde." },
+				heading: { description: "La línea de arriba, que nombra lo que contiene." },
+				content: { description: "Lo que dice el cajón." },
+				dismissable: { description: "Añade la cruz de cerrar y deja que un toque fuera lo cierre." },
+				modal: { description: "Oscurece la página y retiene el teclado dentro del cajón hasta cerrarlo." },
+				dismissOnEscape: { description: "Escape cierra el cajón." },
+				label: { description: "Para qué es el cajón, para quien no pueda ver el título." },
+				closeLabel: { description: "Cómo se llama la cruz de cerrar." },
+			},
+			presets: { default: "Por defecto", start: "Desde el borde inicial", bottom: "Desde abajo", large: "Grande" },
+			slots: {
+				default: "Lo que contiene el cajón.",
+				footer: "La línea de abajo, para los botones.",
+			},
+			events: {
+				close: "El cajón se cerró. El detalle dice qué lo cerró.",
+			},
+			demo: {
+				open: "Mostrar el cajón",
+				done: "Listo",
+			},
+		},
+		"field-group": {
+			name: "Grupo de campos",
+			description:
+				"Los campos que juntos responden a una pregunta, con un nombre encima y las palabras de debajo que dicen qué se espera, o qué salió mal.",
+			props: {
+				label: { description: "Para qué es todo el grupo." },
+				size: { description: "Tamaño de la etiqueta y de las palabras de debajo." },
+				horizontal: { description: "Los campos al lado en vez de apilados." },
+				sideLabel: { description: "El nombre junto a los campos en vez de encima." },
+				helpText: { description: "Las palabras bajo el grupo, que dicen qué se espera de él." },
+				errorText: { description: "Las palabras bajo el grupo mientras está mal, en lugar de la ayuda." },
+				validation: { description: "Si lo que tiene el grupo se ha comprobado, y cómo salió." },
+				required: { description: "Marca el grupo como uno que hay que responder." },
+				disabled: { description: "Todo el grupo queda fuera de uso." },
+			},
+			presets: {
+				default: "Por defecto",
+				horizontal: "Al lado",
+				sideLabel: "Nombre junto a los campos",
+				invalid: "Comprobado y erróneo",
+				required: "Obligatorio",
+			},
+			slots: {
+				default: "Los campos del grupo.",
+			},
+			demo: { email: "Por correo", text: "Por mensaje de texto" },
+		},
+		"drop-zone": {
+			name: "Zona de soltar",
+			description:
+				"El área de borde discontinuo donde se arrastra un archivo, con un enlace detrás para quien prefiera elegir uno.",
+			props: {
+				heading: { description: "La línea del centro, que dice qué se puede soltar." },
+				description: { description: "La línea de debajo, donde está el enlace para elegir un archivo." },
+				accept: { description: "Qué archivos ofrece el selector, tal como lo toma el campo de archivo." },
+				multiple: { description: "Se puede soltar o elegir más de un archivo." },
+				disabled: { description: "La zona no acepta nada y el teclado la salta." },
+				dragged: { description: "Algo está encima de la zona. La etiqueta lo marca cuando un arrastre llega y se va." },
+				fileCount: { description: "Cuántos archivos han llegado." },
+				fileName: { description: "Cómo se llama el primero." },
+				preview: {
+					description:
+						"Una imagen que se muestra en lugar del mensaje: una foto recién soltada, o una que la página ya tiene.",
+				},
+				previewLabel: {
+					description:
+						"Qué se le dice a quien no puede ver la imagen. Vacío, la imagen es decorativa y el nombre del archivo habla por ella.",
+				},
+				clearable: { description: "Dibuja un botón para volver a sacar el archivo soltado." },
+				clearLabel: { description: "Cómo se llama ese botón, para quien no pueda verlo." },
+				refusedCount: {
+					description: "Cuántos del último envío se rechazaron por no coincidir con los tipos permitidos.",
+				},
+				refusedText: { description: "Qué dice la zona cuando se suelta algo que no admite." },
+			},
+			presets: {
+				default: "Por defecto",
+				dragged: "Con un archivo encima",
+				images: "Solo imágenes",
+				disabled: "Desactivada",
+				picture: "Una foto soltada encima",
+				filled: "Archivos recibidos",
+				refused: "Algo que no admite",
+			},
+			slots: {
+				default: "Las palabras del enlace que elige un archivo.",
+				illustration: "La imagen sobre las palabras.",
+			},
+			events: {
+				change: "Llegaron archivos, soltados o elegidos. El detalle los lleva, cuántos son y el nombre del primero.",
+				refuse: "Se soltaron archivos que los tipos permitidos no cubren. El detalle los lleva y cuántos son.",
+				clear: "Se volvió a sacar el archivo soltado.",
+			},
+		},
+		dialog: {
+			name: "Diálogo",
+			description:
+				"Una ventana sobre la página que espera una respuesta: una confirmación, un formulario, un aviso que hay que leer antes que nada.",
+			props: {
+				open: { description: "El diálogo está a la vista." },
+				size: { description: "Lo ancho que es el diálogo, hasta llenar la ventana." },
+				heading: { description: "La línea de arriba, que nombra lo que se pregunta." },
+				header: { description: "Una segunda línea junto al título, para un paso o una fecha." },
+				content: { description: "Lo que dice el diálogo." },
+				footer: { description: "La línea de abajo, junto a los botones." },
+				dismissable: { description: "Añade la cruz de cerrar y deja que un toque fuera del diálogo lo cierre." },
+				divider: { description: "Dibuja la raya bajo el título." },
+				modal: { description: "Oscurece la página y retiene el teclado dentro del diálogo hasta que se responda." },
+				dismissOnEscape: { description: "Escape cierra el diálogo." },
+				label: { description: "Para qué es el diálogo, para quien no pueda ver el título." },
+				closeLabel: { description: "Cómo se llama la cruz de cerrar." },
+			},
+			presets: {
+				default: "Por defecto",
+				dismissable: "Con cruz de cerrar",
+				small: "Pequeño",
+				takeover: "Llenando la ventana",
+			},
+			slots: {
+				default: "Lo que dice el diálogo.",
+				hero: "Una imagen de lado a lado, sobre el título.",
+				buttons: "Los botones de abajo a la derecha.",
+			},
+			events: {
+				close: "El diálogo se cerró. El detalle dice qué lo cerró.",
+			},
+			demo: {
+				open: "Mostrar el diálogo",
+				cancel: "Cancelar",
+				confirm: "Confirmar",
+			},
+		},
+		"floating-action-button": {
+			name: "Botón de acción flotante",
+			description:
+				"El botón redondo sobre la página, para lo único a lo que suele estar: escribir un mensaje, añadir un registro, iniciar una llamada.",
+			props: {
+				variant: { description: "Lo fuerte que suena el botón." },
+				icon: { description: "Qué icono lleva." },
+				label: { description: "Qué hace el botón, para quien no pueda ver el icono." },
+				disabled: { description: "El botón no se puede pulsar y el teclado lo salta." },
+				size: { description: "Tamaño del botón y del icono que lleva." },
+			},
+			presets: {
+				default: "Por defecto",
+				secondary: "Secundario",
+				disabled: "Desactivado",
+				danger: "Peligro",
+				light: "Sobre una imagen",
+				large: "Grande",
+				small: "Pequeño",
+			},
+			events: {
+				click: "Se pulsó el botón.",
+			},
+		},
+		"drop-indicator": {
+			name: "Indicador de destino",
+			description: "La línea que muestra dónde caería lo arrastrado, entre dos filas o entre dos columnas.",
+			props: {
+				vertical: { description: "Va de pie, para soltar entre dos columnas." },
+				label: {
+					description:
+						"Qué significa la línea, para quien no pueda verla. Sin etiqueta queda oculta para ellos, porque una línea entre dos filas no dice nada.",
+				},
+			},
+			presets: { default: "Por defecto", vertical: "De pie", labelled: "Con nombre para el lector de pantalla" },
+		},
+		divider: {
+			name: "Separador",
+			description:
+				"La raya que separa una parte de la página de la siguiente, con palabras en medio si le hacen falta.",
+			props: {
+				size: { description: "Lo grueso que es la raya." },
+				vertical: { description: "Va de pie, entre dos cosas puestas al lado." },
+				static: {
+					description: "Mantiene su color sobre una imagen o un bloque de color, donde el de la página se perdería.",
+				},
+				label: {
+					description:
+						"Palabras en medio de la raya. Sin ellas la raya queda oculta al lector de pantalla, porque una línea no se lee en voz alta.",
+				},
+			},
+			presets: {
+				default: "Por defecto",
+				large: "Grande",
+				small: "Pequeño",
+				labelled: "Con palabras en medio",
+				vertical: "De pie",
+			},
+		},
 		"date-picker": {
 			name: "Selector de fecha",
 			description:
@@ -274,6 +683,9 @@ const es: Messages = {
 					description:
 						"El día sobre el que está el puntero mientras falta el otro extremo del intervalo; muestra por adelantado lo que tomaría una pulsación.",
 				},
+				disabledDays: { description: "Días dentro de los límites que aun así no se pueden elegir — los ya ocupados." },
+				multiple: { description: "No es para un campo: elegir varios días sueltos es cosa del calendario." },
+				values: { description: "Todos los días elegidos, que solo usa un calendario de varios días." },
 			},
 			presets: {
 				default: "Por defecto",
@@ -1879,7 +2291,22 @@ const es: Messages = {
 				"Para un botón que no está en un formulario, `action=` hace lo mismo en una línea: `<Button action=(do(signal) await save(signal)) successLabel='Saved'> \"Save\"`. No ponga `action=` en un botón con `type='submit'`: el clic también enviaría el formulario, así que el trabajo se haría dos veces. En un formulario, use `type: 'submit'` y llame a `run` desde `@submit`, como arriba; el botón avisa durante el desarrollo si están los dos.",
 		},
 	},
-	library: { loading: "Cargando…", pending: "en curso", selected: "seleccionados", ago: "atrás" },
+	library: {
+		loading: "Cargando…",
+		pending: "en curso",
+		selected: "seleccionados",
+		ago: "atrás",
+		close: "Cerrar",
+		clear: "Quitar",
+		rejected: "Ese tipo de archivo no va aquí",
+		today: "Hoy",
+		goToSelection: "Ir a la selección",
+		previousMonth: "Mes anterior",
+		nextMonth: "Mes siguiente",
+		previousYear: "Año anterior",
+		nextYear: "Año siguiente",
+		skip: "Saltar",
+	},
 	why: {
 		kb: "%{size} kB",
 		toc: "En esta página",

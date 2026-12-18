@@ -736,6 +736,158 @@ should never have to ask which event it is holding.
   looking for `[tabindex="0"]` finds the cell the keyboard was on a moment ago; the day is
   found by `[data-day="…"]` instead, which is true as soon as the store changes.
 
+## Tabs, Calendar, Carousel, ScrollMenu, Tour (batch 9)
+
+### Imba traps
+
+- **A prop called `key` never arrives.** Imba takes a `key` attribute for the render cache
+  that keeps list items in step, so `<Tab key='usage'>` left the prop at its default and the
+  tab fell back to its own words — which is how the scroll menu ended up scrolling to a
+  section called "What we do with your data". The prop is `value`, and
+  `test/tag-source.test.ts` fails any component that declares `prop key`.
+- **Two class flags on one line are an assignment.** `.is-selected=selected.is-disabled=disabled`
+  parses as `selected.isDisabled = disabled` — it compiles, then throws at runtime ("Cannot
+  create property 'isΞdisabled' on boolean"). One flag per line; guarded by the same test.
+- **`"#{'#'}{key}"` is not an escaped hash.** It produced `##section1`, and every
+  `querySelector` threw. String concatenation (`"#" + key`) is the readable way.
+- **A scoped `css .isn-Thing` block in a tag does not style the tag's own root.** Scoped rules
+  match what the tag *renders*; for the root element the selector is `css self`.
+- **A slotted child renders before its parent.** A tab cannot read "am I the selected one?"
+  during its own render — it would always be a commit behind — so the strip writes
+  `aria-selected`, the tab order and the selected class onto its tabs afterwards, in one place.
+
+### What the browser needed
+
+- **Focus after a commit can land on the node that was there.** Turning the calendar's month
+  redraws every cell, and focusing the cursor before the paint put the keyboard on the same
+  *cell* a month later: PageDown from 20 March left it on 17 April. Focus is set again after
+  the frame.
+- **A scrollspy cannot mark what cannot reach the top.** The last sections of a page have
+  nothing below them to scroll up, so they never cross the line: at the bottom of the content
+  the menu marks the last section with any of itself in view instead.
+- **The docs site already used `.isn-Tabs` and `.isn-Tab`** for its own Options/Code/API
+  strip, so the new component and the site restyled each other — the component's strip had the
+  site's `border-block-end` and `gap`, and the site's tabs got the component's. The site's own
+  classes are now `.isn-DocTabs` / `.isn-DocTab`. Worth remembering before naming the next
+  component after something the docs app already draws.
+- **Spectrum's tab spacing is `.spectrum-Tabs-item + :not(.selectionIndicator)`**, which only
+  sees real siblings — and the items are each inside a button, so nothing matched and the tabs
+  ran together. The same tokens, applied to the buttons.
+- **`.spectrum-Tabs` is where the tokens live.** Without the base class on the strip, the
+  selection indicator had no thickness: `block-size: var(--spectrum-tabs-divider-size)`
+  resolved to nothing.
+
+### The old implementations, and what they got wrong
+
+Written up here because the brief was to port them, and a port that carries the bugs over is
+not a port. All of these are fixed in the new ones:
+
+- **Calendar drew five weeks** (`for row in [0 ... 5]`). A month that needs six — August 2026
+  begins on a Saturday and runs to the 31st — simply lost its last days. `monthWeeks` always
+  returns six.
+- **Calendar's `decrement_month` was `add(-10, 'day').startOf('month')`**, which from a focus
+  already at the start of a week in the previous month could land two months back.
+- **Every day cell carried `aria-disabled="true"` and `aria-selected="false"`**, hardcoded, so
+  a screen reader was told the whole month was disabled and nothing was selected.
+- **No keyboard at all**: the days were `<span @click>`, with no tab stop, no arrow keys and
+  no way to pick a date without a pointer.
+- **The range preview never cleared** — `set_range_end` on mouseover with nothing on
+  mouseleave, so the proposed range stayed drawn after the pointer had left.
+- **`is_in_range_selection` read `calculated_range` unqualified** inside the store's views
+  (and `current_year` read `is_day_view` the same way), which is not in scope there.
+- **Tabs listened on `mousedown`** on `<div tabIndex=0>` elements with no `role`, so Enter and
+  Space did nothing, arrow keys did nothing, and a drag off the tab still selected it.
+  Disabled tabs were `pointer-events: none` and still focusable, and `e.target.disabled` on a
+  div is always undefined, so the guard never fired.
+- **Tabs placed its selection indicator with two 50ms sleeps on mount** and a prop-diff in
+  `rendered`; a font finishing loading or a resize left the line behind. It is a
+  ResizeObserver now.
+- **ScrollMenu added a `scroll` listener to every ancestor of itself and removed none of
+  them** — `addEventListener` and `removeEventListener` were given different closures, so the
+  handlers outlived the component — then recomputed every section's position on every frame
+  and positioned a `fixed` menu by hand. It is `position: sticky` plus one observer now.
+- **ScrollMenu's `findIndex` returned -1 past the last section**, leaving no tab marked at the
+  bottom of the page.
+- **Carousel was Swiper** (a 40kB dependency) driven by a global `.swiper` selector — two
+  carousels on one page both bound to the first — with `swiper.stop()` called for
+  `autoplay: no`, which is not Swiper's API (`autoplay.stop()` is), so autoplay could not be
+  turned off at all. It is CSS scroll-snap now, with autoplay that stops for the pointer, the
+  keyboard, a hidden tab and `prefers-reduced-motion`.
+- **Tour was intro.js**, started from `rendered` with a `prev_props` guard, so its steps could
+  not use anything from the design system and its CSS came from another library entirely. It
+  is the CoachMark and lib/popover.ts now.
+- **The same Spectrum package in two `SOURCES` entries is a trap.** The date picker listed
+  `@spectrum-css/calendar` alongside its own CSS while the Calendar component had it too, so the
+  same ~300 lines appeared in both bundles and each file's local overrides were fighting the
+  other's copy of the Spectrum selectors — whichever loaded last won. A component that renders
+  another one imports that one's styles instead (`import '../calendar/calendar.styles'`), and
+  only the owner lists the package.
+- **Spectrum's calendar header is placed with `order`** (prev 0, title 1, next 2), which assumes
+  exactly three children. With the year chevrons there are five, so the local section resets
+  `order: unset` on all three. Commenting those rules out of the generated part of the styles
+  file does the same thing until someone runs `bun run styles`, which writes them straight back.
+- **The header chevrons are `Icon`**, not inline SVG, so a year step is one `ChevronDouble…`
+  glyph rather than two overlapping chevrons.
+
+## Spectrum packages that are only half a component (batch 8)
+
+- **Dialog ships no panel.** `@spectrum-css/dialog` draws the grid inside the dialog —
+  heading, divider, content, button group — and nothing of the box itself: the background,
+  the corner radius and the shadow live in Spectrum's Modal package, which a native
+  `<dialog>` otherwise makes unnecessary. Those three declarations are in `.isn-Dialog-panel`
+  rather than a package away. A dialog with no panel rule looks like text spilled over a
+  dimmed page, which is exactly how it first rendered.
+- **`.spectrum-DropZone-content` is not the content.** It is `display: none` until
+  `.is-filled.is-dragged`, because it is the "drop to replace" overlay. The illustrated
+  message is a direct child of `.spectrum-DropZone`. Putting it inside `-content` renders
+  real markup that is invisible, and nothing warns.
+- **`is-filled` turns the message off** (`--mod-illustrated-message-display: none`), so a
+  zone that has taken a file needs something of its own to say — here the file's name.
+- **Floating action button has no disabled rule.** `disabled` on the button leaves the accent
+  background and only pales the icon, which reads as a button that works. Two declarations in
+  the local section fix it.
+- **The workflow icon set is S2, so the names are S2 names.** There is no `Alert`; it is
+  `AlertTriangle` (and `AlertDiamond`). A name that does not exist is a 404 in the console, a
+  20×26 gap in the layout, and no other sign. `/icons/index.json` lists every name the docs
+  server will serve.
+- **Imba's `@media` takes one parenthesised condition.** `@media screen and (width <= 700px)`
+  crashes the compiler, so `mediaParams` in `tools/spectrum-to-imba.ts` strips the media type
+  before the condition is written.
+- **A named slot after other children can swallow the default slot's fallback.**
+  `<div slot='footer'.isn-X>` left `<slot> store.content` empty, while
+  `<div.isn-X slot='footer'>` did not. Write the classes first and the `slot` attribute after
+  them.
+- **A prop's `example` in the docs spec is where the playground *starts*, not a placeholder.**
+  Giving the drop zone's `preview` an example put a photo on every preset and hid the message
+  each one was there to show. An example belongs on a prop whose value is wanted from the
+  first paint; anything a single preset turns on carries its value in the preset.
+- **A preview tag that takes real interaction must apply `changedValues`, not `values`.**
+  `store.update(values)` on every render writes the playground's numbers back a frame after
+  the reader acts, so a file really dropped on the zone vanished immediately. Only the drop
+  zone, dialog, drawer and the other interactive previews need this; a preview that only
+  displays can write `values` straight through.
+- **`accept` is the file picker's rule and nothing else's.** The browser applies it to the
+  dialog it opens and never to a drop — anything at all can be dragged onto a page — so a zone
+  that says "images only" takes a zip file unless it checks for itself. `lib/accept.ts` does
+  the matching (extension, `type/*`, exact type) and the zone applies it on drop.
+- **A drag in flight has types but no names.** `dataTransfer.items` gives each item's MIME
+  type during `dragover`, never its filename, so an extension rule cannot be judged until the
+  drop lands. `dragAllowed` therefore only decides *against* a drag when every item has a
+  type and none matches, and an item with no type is left to the drop, which has the name.
+- **Spectrum's floating action button centres its icon with padding alone.** There is no
+  `display` on it anywhere, so the icon sits in normal flow and lands in the middle only while
+  the padding is exactly half of what is left over — true at Spectrum's one size and nowhere
+  else. At S the icon was 9px from the top and 3px from the bottom, hanging out of its circle.
+  `display: inline-grid; place-items: center` fixes it for every size, and each size now moves
+  all three numbers together (circle, icon, padding).
+- **An object URL has to be revoked by whoever made it.** `URL.createObjectURL(file)` pins the
+  whole file in memory until `revokeObjectURL`, so the drop zone makes it in the *tag* (which
+  has an `unmount`) rather than the store, drops the previous one before making the next, and
+  leaves a URL a page set itself alone.
+- **`ariaDescribedBy` is not a reflected DOM property** (see `test/aria-names.test.ts`), so
+  the group's help text is tied on with the dashed `aria-describedby=` — which also means
+  an empty string, not `null`, when there is nothing to point at.
+
 ## Colour: culori, and the two spaces
 
 `packages/components/src/lib/color.ts` is the only place that does colour arithmetic, and

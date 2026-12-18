@@ -43,9 +43,9 @@ export tag GetStartedPage
 		<section id='install'>
 			<h2.isn-H2> t("getStarted.sections.install")
 			<p> <Rich text=t("getStarted.install.registry")>
-			<div.isn-Tabs.isn-Tabs--compact role='tablist' aria-label=t('getStarted.install.manager')>
+			<div.isn-DocTabs.isn-DocTabs--compact role='tablist' aria-label=t('getStarted.install.manager')>
 				for m in MANAGERS
-					<button.isn-Tab
+					<button.isn-DocTab
 						type='button'
 						role='tab'
 						aria-selected=(manager == m.id ? 'true' : 'false')

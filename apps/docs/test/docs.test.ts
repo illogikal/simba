@@ -242,7 +242,7 @@ describe("generated code parses back to the same values", () => {
 			// a control for the demo never reaches the code, so there is nothing to read back
 			const keys = Object.keys(spec.props).filter((key) => !spec.props[key]!.preview);
 			for (let round = 0; round < 24; round++) {
-				const values: Record<string, string | number | boolean> = {};
+				const values: Record<string, string | number | boolean | readonly string[]> = {};
 				keys.forEach((key, i) => {
 					const prop = spec.props[key]!;
 					const n = round + i;
@@ -253,7 +253,11 @@ describe("generated code parses back to the same values", () => {
 								? prop.options![n % prop.options!.length]!.value
 								: prop.type === "number"
 									? (n * 7) % 101
-									: STRINGS[n % STRINGS.length]!;
+									: // a `list` is never typed into the playground, so what goes round the
+										// loop is the list the prop already had
+										prop.type === "list"
+										? (prop.default as readonly string[])
+										: STRINGS[n % STRINGS.length]!;
 				});
 				const parsed = parseCode(spec, generateCode(spec, values));
 				expect(parsed.ok).toBe(true);

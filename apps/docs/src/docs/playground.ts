@@ -59,7 +59,12 @@ export function playgroundModel(spec: DocSpec) {
 			/** Whether the value is still the one the page started with (marked • in the form when not). */
 			isDefault(key: string): boolean {
 				const prop = spec.props[key];
-				return !!prop && (self.values as any)[key] === initialValue(prop);
+				if (!prop) return false;
+				// A `list` cannot be set from the playground or a link, so it is always its own
+				// default as far as this is concerned — comparing by identity would say two
+				// empty lists differ and put `sections=` in every URL.
+				if (prop.type === "list") return true;
+				return (self.values as any)[key] === initialValue(prop);
 			},
 		}))
 		.views((self) => ({

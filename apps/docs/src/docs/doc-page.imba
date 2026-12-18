@@ -153,9 +153,9 @@ export tag DocPage
 					else
 						<p.isn-Help> t("docPage.noPreview", id: spec.id)
 
-			<div.isn-Tabs role='tablist' aria-label=t('docPage.sections') @keydown=tabKeydown>
+			<div.isn-DocTabs role='tablist' aria-label=t('docPage.sections') @keydown=tabKeydown>
 				for item in TABS
-					<button.isn-Tab
+					<button.isn-DocTab
 						id="tab-{item.id}"
 						role='tab'
 						type='button'

@@ -5,9 +5,11 @@ import './date-picker.styles'
 import '../../lib/press.styles'
 import '../../lib/validation.styles'
 import '../../lib/popover.styles'
+import '../calendar/calendar.styles'
 import { DatePickerStore } from './date-picker.store'
 import { connectStore } from '../../lib/store-tag'
-import { addDays, parseDay, toDay, todayDay } from '../../lib/calendar'
+import { todayDay } from '../../lib/calendar'
+import { Calendar } from '../calendar/calendar'
 import { asPopover, closePopover, isPopoverOpen, openPopover, placePopover } from '../../lib/popover'
 
 export * from './date-picker.store'
@@ -61,7 +63,8 @@ export tag DatePicker
 		store.setOpen(yes)
 		openPopover($popup, do place!)
 		emit('open', yes)
-		focusCursor!
+		# the day the arrows are on is where the keyboard lands, which the Calendar knows
+		$calendar.focusCursor() if $calendar
 
 	def closeCalendar returnFocus = yes
 		return unless store.open
@@ -78,55 +81,20 @@ export tag DatePicker
 	def place
 		placePopover({ anchor: $wrapper, popup: $popup }) if $wrapper and $popup
 
-	# Moving the cursor is also moving what a press would take, so the preview follows it —
-	# which is what gives a keyboard the same sight of the range a pointer gets.
-	def handleDayFocus iso
-		store.setCursor(iso)
-		store.hover(iso)
-
-	# The one day in the tab order is the one the arrows are on: moving the cursor moves the
-	# focus with it, which is what makes a grid walkable. The day is found by its own date
-	# rather than by the tab order, which is a render behind at the moment the key is pressed.
-	def focusCursor
-		return unless $grid
-		const cell = $grid.querySelector("[data-day='{store.cursorDay}']")
-		cell and cell.focus!
-
-	def moveCursor step
-		const from = parseDay(cursorDay)
-		return unless from
-		store.setCursor(toDay(addDays(from, step)))
-		imba.commit!
-		focusCursor!
-
-	def pickDay iso
-		return if store.inert
-		const was = store.detail
-		store.pick(iso)
-		return if was.value == store.value and was.end == store.end
+	# The Calendar picks the day and tells the picker; the picker decides what that means for
+	# the popover and passes the change on to the page.
+	def handleCalendarChange e
 		emit('change', store.detail)
 		# a single day is all the calendar was open for; a range stays open for its far end
 		closeCalendar! unless store.range and store.picking == 'end'
 
-	def handleGridKeydown e
-		if e.key == 'ArrowLeft' then (e.preventDefault!; moveCursor(-1))
-		elif e.key == 'ArrowRight' then (e.preventDefault!; moveCursor(1))
-		elif e.key == 'ArrowUp' then (e.preventDefault!; moveCursor(-7))
-		elif e.key == 'ArrowDown' then (e.preventDefault!; moveCursor(7))
-		elif e.key == 'Home' or e.key == 'End'
-			e.preventDefault!
-			const from = parseDay(cursorDay)
-			return unless from
-			const column = (from.getUTCDay() - store.weekStart + 7) % 7
-			moveCursor(e.key == 'Home' ? -column : 6 - column)
-		elif e.key == 'PageUp' or e.key == 'PageDown'
-			e.preventDefault!
-			store.stepMonth(e.key == 'PageUp' ? -1 : 1)
-			imba.commit!
-			focusCursor!
-		elif e.key == 'Escape'
-			e.preventDefault!
-			closeCalendar!
+	# Everything a calendar grid does with a key is the Calendar's own — it is the same grid
+	# the Calendar component draws. What belongs to the picker is the one key that is about the
+	# popover rather than the days: Escape puts it away and hands the field back.
+	def handlePopupKeydown e
+		return unless e.key == 'Escape'
+		e.preventDefault!
+		closeCalendar!
 
 	def handleFieldKeydown e
 		if e.key == 'ArrowDown' or e.key == 'Enter' or e.key == ' '
@@ -252,67 +220,15 @@ export tag DatePicker
 					>
 						<rect x='2.5' y='3.5' width='13' height='12' rx='1.5'>
 						<path d='M2.5 7h13M6 2.5v2M12 2.5v2'>
-		<div$popup.isn-Popup.isn-Popup--bare.isn-DatePicker-popup @keydown=handleGridKeydown>
+		<div$popup.isn-Popup.isn-Popup--bare.isn-DatePicker-popup @keydown=handlePopupKeydown>
 			<div.spectrum-Popover.is-open.isn-DatePicker-card
 				role='dialog'
 				ariaLabel=(store.accessibleValue or store.label or 'Calendar')
 			>
-				<div.spectrum-Calendar.spectrum-Calendar--padded>
-					<div.spectrum-Calendar-header>
-						<div$title.spectrum-Calendar-title role='heading' ariaLive='polite'> store.monthLabel
-						<button.spectrum-Calendar-prevMonth.isn-Pressable.spectrum-ActionButton.spectrum-ActionButton--quiet.isn-DatePicker-step
-							type='button'
-							disabled=!store.canGoBack
-							ariaLabel='Previous month'
-							@click=(store.stepMonth(-1))
-						>
-							<svg.isn-DatePicker-stepMark viewBox='0 0 10 10' fill='none' stroke='currentColor' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round' focusable='false' aria-hidden='true'>
-								<path d='M6 2.5L3.5 5 6 7.5'>
-						<button.spectrum-Calendar-nextMonth.isn-Pressable.spectrum-ActionButton.spectrum-ActionButton--quiet.isn-DatePicker-step
-							type='button'
-							disabled=!store.canGoForward
-							ariaLabel='Next month'
-							@click=(store.stepMonth(1))
-						>
-							<svg.isn-DatePicker-stepMark viewBox='0 0 10 10' fill='none' stroke='currentColor' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round' focusable='false' aria-hidden='true'>
-								<path d='M4 2.5L6.5 5 4 7.5'>
-					# the proposed range follows the pointer across the grid and stops at its edge
-					<div.spectrum-Calendar-body @pointerleave=(store.hover(''))>
-						<table$grid.spectrum-Calendar-table role='grid' ariaLabel=store.monthLabel>
-							<thead>
-								<tr>
-									for weekday in store.weekdays
-										<th.spectrum-Calendar-dayOfWeek scope='col' abbr=weekday.long>
-											<abbr title=weekday.long> weekday.short
-							<tbody>
-								for week in store.weeks
-									<tr>
-										for day in week
-											<td.spectrum-Calendar-tableCell
-												role='gridcell'
-												ariaSelected=(day.selected ? 'true' : null)
-												ariaDisabled=(day.disabled ? 'true' : null)
-											>
-												<span.spectrum-Calendar-date.isn-DatePicker-day
-													.is-today=day.today
-													.is-selected=day.selected
-													.is-disabled=day.disabled
-													.is-outsideMonth=day.outside
-													.is-range-selection=(day.between or day.start or day.end)
-													.is-selection-start=day.start
-													.is-selection-end=day.end
-													role='button'
-													data-day=day.iso
-													tabIndex=(day.iso == cursorDay ? '0' : '-1')
-													ariaLabel=day.name
-													ariaDisabled=(day.disabled ? 'true' : null)
-													@click=(day.disabled ? null : pickDay(day.iso))
-													@keydown.enter.prevent=(day.disabled ? null : pickDay(day.iso))
-													@keydown.space.prevent=(day.disabled ? null : pickDay(day.iso))
-													# the keyboard previews too: the day the arrows are on is the day a press
-													# would take, so the strip follows them the way it follows the pointer
-													@focus=(handleDayFocus(day.iso))
-													@pointerenter=(store.hover(day.iso))
-												> day.date
+				# The calendar is the Calendar component, handed this very store: both are built
+				# from CalendarCore (lib/calendar-model.imba), so there is one grid, one set of
+				# keyboard rules and one place where a range is worked out — not two that have
+				# to be kept in step.
+				<Calendar$calendar store=store @change=handleCalendarChange>
 
 connectStore(DatePicker, DatePickerStore)

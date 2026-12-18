@@ -2,7 +2,7 @@
 import type { DocSpec } from "../docs/spec";
 
 /** Every documented component, in folder order. */
-export const docIds: string[] = ["accordion", "action-bar", "action-button", "action-group", "action-menu", "asset", "asset-card", "asset-list", "audio-player", "avatar", "badge", "breadcrumbs", "button", "button-group", "card", "card-container", "checkbox", "clear-button", "clickout", "close-button", "coach-indicator", "coach-mark", "color-area", "color-handle", "color-loupe", "color-slider", "color-wheel", "combo-box", "countdown", "counter", "cycle-button", "date-picker", "device-mockup", "dial", "field-label", "gallery-card", "icon", "progress-circle"];
+export const docIds: string[] = ["accordion", "action-bar", "action-button", "action-group", "action-menu", "asset", "asset-card", "asset-list", "audio-player", "avatar", "badge", "breadcrumbs", "button", "button-group", "calendar", "card", "card-container", "carousel", "checkbox", "clear-button", "clickout", "close-button", "coach-indicator", "coach-mark", "color-area", "color-handle", "color-loupe", "color-slider", "color-wheel", "combo-box", "countdown", "counter", "cycle-button", "date-picker", "device-mockup", "dial", "dialog", "divider", "drawer", "drop-indicator", "drop-zone", "field-group", "field-label", "floating-action-button", "gallery-card", "icon", "progress-circle", "scroll-menu", "tabs", "tour"];
 
 /** Each component's spec, loaded with its page (src/docs/registry.ts caches them). */
 export const docLoaders: Record<string, () => Promise<DocSpec>> = {
@@ -20,8 +20,10 @@ export const docLoaders: Record<string, () => Promise<DocSpec>> = {
 	breadcrumbs: () => import("./breadcrumbs/breadcrumbs.docs").then((m) => m.breadcrumbsDocs),
 	button: () => import("./button/button.docs").then((m) => m.buttonDocs),
 	"button-group": () => import("./button-group/button-group.docs").then((m) => m.buttonGroupDocs),
+	calendar: () => import("./calendar/calendar.docs").then((m) => m.calendarDocs),
 	card: () => import("./card/card.docs").then((m) => m.cardDocs),
 	"card-container": () => import("./card-container/card-container.docs").then((m) => m.cardContainerDocs),
+	carousel: () => import("./carousel/carousel.docs").then((m) => m.carouselDocs),
 	checkbox: () => import("./checkbox/checkbox.docs").then((m) => m.checkboxDocs),
 	"clear-button": () => import("./clear-button/clear-button.docs").then((m) => m.clearButtonDocs),
 	clickout: () => import("./clickout/clickout.docs").then((m) => m.clickoutDocs),
@@ -40,8 +42,18 @@ export const docLoaders: Record<string, () => Promise<DocSpec>> = {
 	"date-picker": () => import("./date-picker/date-picker.docs").then((m) => m.datePickerDocs),
 	"device-mockup": () => import("./device-mockup/device-mockup.docs").then((m) => m.deviceMockupDocs),
 	dial: () => import("./dial/dial.docs").then((m) => m.dialDocs),
+	dialog: () => import("./dialog/dialog.docs").then((m) => m.dialogDocs),
+	divider: () => import("./divider/divider.docs").then((m) => m.dividerDocs),
+	drawer: () => import("./drawer/drawer.docs").then((m) => m.drawerDocs),
+	"drop-indicator": () => import("./drop-indicator/drop-indicator.docs").then((m) => m.dropIndicatorDocs),
+	"drop-zone": () => import("./drop-zone/drop-zone.docs").then((m) => m.dropZoneDocs),
+	"field-group": () => import("./field-group/field-group.docs").then((m) => m.fieldGroupDocs),
 	"field-label": () => import("./field-label/field-label.docs").then((m) => m.fieldLabelDocs),
+	"floating-action-button": () => import("./floating-action-button/floating-action-button.docs").then((m) => m.floatingActionButtonDocs),
 	"gallery-card": () => import("./gallery-card/gallery-card.docs").then((m) => m.galleryCardDocs),
 	icon: () => import("./icon/icon.docs").then((m) => m.iconDocs),
 	"progress-circle": () => import("./progress-circle/progress-circle.docs").then((m) => m.progressCircleDocs),
+	"scroll-menu": () => import("./scroll-menu/scroll-menu.docs").then((m) => m.scrollMenuDocs),
+	tabs: () => import("./tabs/tabs.docs").then((m) => m.tabsDocs),
+	tour: () => import("./tour/tour.docs").then((m) => m.tourDocs),
 };
