@@ -13,7 +13,7 @@ export interface ColorAreaProps {
 	colorSpace: "hsv" | "oklch" | "okhsv";
 	format: "hex" | "rgb" | "hsl" | "oklch";
 	size: string;
-	validation: "none" | "valid" | "invalid";
+	validation: "valid" | "invalid" | "neutral";
 	disabled: boolean;
 }
 

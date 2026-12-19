@@ -38,7 +38,7 @@ export const ColorSliderStore = types.model('ColorSliderStore', {
 	# Whether the colour this control holds has been checked, and how it came out (see
 	# lib/field.ts). Spectrum draws neither state on a colour control, so the ring in
 	# validation.styles.imba does.
-	validation: types.optional(types.enumeration('ColorSliderValidation', VALIDATION_STATES), 'none')
+	validation: types.optional(types.enumeration('ColorSliderValidation', VALIDATION_STATES), 'neutral')
 	# Fill the column the slider is in, rather than its own `length`.
 	fullWidth: types.optional(types.boolean, no)
 	disabled: types.optional(types.boolean, no)

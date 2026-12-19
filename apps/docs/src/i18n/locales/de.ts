@@ -132,6 +132,10 @@ const de: Messages = {
 			progress: "Fortschritt",
 		},
 		values: {
+			"top-start": "Oben links",
+			"top-end": "Oben rechts",
+			"bottom-start": "Unten links",
+			"bottom-end": "Unten rechts",
 			page: "Eine Schaltfläche je Seite",
 			and: "Alle davon",
 			or: "Eine davon",
@@ -267,6 +271,304 @@ const de: Messages = {
 		},
 	},
 	components: {
+		"quick-actions": {
+			name: "Schnellaktionen",
+			description:
+				"Die kleine Schaltflächenleiste, die über einem Objekt erscheint — einer Karte, einem Bild, einer Zeile — mit den zwei, drei Dingen, die man damit tut.",
+			props: {
+				open: { description: "Ob die Leiste zu sehen ist. Üblicherweise überlässt die Seite das onHover." },
+				onHover: {
+					description:
+						"Die Leiste zeigen, solange der Zeiger über dem zugehörigen Objekt ist oder etwas darin die Tastatur hat.",
+				},
+				placement: { description: "In welcher Ecke dieses Objekts sie sitzt." },
+				label: { description: "Wofür der Satz Schaltflächen da ist; wird als Name der Gruppe vorgelesen." },
+				overlay: {
+					description:
+						"Ein Schleier hinter den Schaltflächen — für eine Leiste über einem Bild, auf dem sie sonst keinen Halt hätten.",
+				},
+				disabled: {
+					description: "Gar keine Leiste. Nicht ausgegraut — eine deaktivierte Leiste wird schlicht nicht gezeichnet.",
+				},
+			},
+			presets: {
+				default: "Standard",
+				bottomStart: "Unten links",
+				overlay: "Über einem Bild",
+				always: "Immer sichtbar",
+			},
+			slots: {
+				default: "Die Schaltflächen: ActionButton, meist nur mit Symbol und leise.",
+			},
+			demo: {
+				edit: "Bearbeiten",
+				delete: "Löschen",
+				hover: "Zeiger darüber oder hineintabben",
+			},
+		},
+		rating: {
+			name: "Bewertung",
+			description:
+				'Eine Reihe Sterne, teils gefüllt. Es ist ein Schieberegler und kein Satz Schaltflächen: Screenreader hören "3 von 5", und die Pfeiltasten verhalten sich wie überall sonst.',
+			props: {
+				value: { description: "Wie viele Sterne gefüllt sind." },
+				max: { description: "Wie viele Sterne es gibt." },
+				label: { description: "Was bewertet wird. Ohne Beschriftung ist es eine Sternenreihe ohne Bezug." },
+				emphasized: { description: "Der betonte Stern, den Spectrum bei gewichtigen Bewertungen verwendet." },
+				readOnly: {
+					description:
+						"Sichtbar, vorgelesen und nicht änderbar. Anders als deaktiviert bleibt es in der Tabulatorreihenfolge.",
+				},
+				disabled: { description: "Kann nicht bewertet werden." },
+				name: { description: "Der Name, unter dem ein Formular den Wert sendet." },
+			},
+			presets: {
+				default: "Standard",
+				emphasized: "Betont",
+				readOnly: "Schreibgeschützt",
+				outOfTen: "Von zehn",
+				disabled: "Deaktiviert",
+			},
+			events: {
+				change: "Die Bewertung hat sich geändert, mit dem neuen Wert.",
+			},
+		},
+		radio: {
+			name: "Optionsfeldgruppe",
+			description:
+				"Ein Satz Optionsfelder: eine Frage, eine Antwort. Die Gruppe hält den Wert und gibt jedem Feld dieselbe Größe und Darstellung.",
+			props: {
+				label: { description: "Was der Satz als Ganzes fragt. Wird als Name der Gruppe vorgelesen." },
+				value: { description: "Der Wert des gewählten Feldes." },
+				horizontal: { description: "Die Felder nebeneinander statt untereinander." },
+				size: { description: "Größe der Felder und ihrer Worte." },
+				emphasized: { description: "Der betonte Punkt, den Spectrum bei gewichtigen Entscheidungen verwendet." },
+				validation: {
+					description:
+						"Ob die Seite die Antwort für gut oder schlecht erklärt. Zeichnet den Ring und sagt es dem Screenreader.",
+				},
+				readOnly: {
+					description:
+						"Sichtbar, vorgelesen und nicht änderbar. Anders als deaktiviert bleibt es in der Tabulatorreihenfolge.",
+				},
+				disabled: { description: "Kann nicht beantwortet werden." },
+				required: { description: "Kennzeichnet die Frage als zu beantwortende." },
+				name: {
+					description:
+						"Der Name, unter dem jedes Feld in einem Formular gesendet wird. Leer gelassen, erfindet die Gruppe einen.",
+				},
+				sideLabel: { description: "Die Beschriftung neben den Feldern statt darüber." },
+				helpText: { description: "Die Worte unter dem Satz: was erwartet wird." },
+				errorText: { description: "Die Worte unter dem Satz, solange er ungültig ist, anstelle des Hilfetexts." },
+			},
+			presets: {
+				default: "Standard",
+				horizontal: "Nebeneinander",
+				emphasized: "Betont",
+				invalid: "Ungültig",
+				readOnly: "Schreibgeschützt",
+			},
+			slots: {
+				default: "Die Felder: Radio, jedes mit eigener Beschriftung und eigenem Wert.",
+			},
+			events: {
+				change: "Ein Feld wurde gewählt, mit seinem Wert.",
+			},
+			demo: {
+				email: "Per E-Mail",
+				text: "Per SMS",
+				none: "Gar nicht",
+			},
+		},
+		"progress-bar": {
+			name: "Fortschrittsbalken",
+			description:
+				"Wie weit eine Aufgabe fortgeschritten ist. Ohne Wert ist es der gleitende Balken, für eine Aufgabe unbekannter Länge.",
+			props: {
+				value: {
+					description:
+						"Wie weit die Aufgabe ist, zwischen min und max. Ohne Angabe gleitet der Balken, statt sich zu füllen.",
+				},
+				min: { description: "Die Zahl, bei der die Leiste beginnt." },
+				max: { description: "Die Zahl, bei der die Leiste endet." },
+				label: { description: "Worum es geht. Ein Balken ohne Beschriftung ist nicht lesbar." },
+				size: { description: "Höhe der Leiste und Größe der Worte." },
+				indeterminate: { description: "Der gleitende Balken, auch wenn ein Wert angegeben ist." },
+				showValue: { description: "Zeichnet den Fortschritt am Ende der Beschriftungszeile." },
+				valueLabel: { description: "Die Worte für den Wert, wenn ein Prozentsatz nicht das Gemeinte ist." },
+				sideLabel: { description: "Die Beschriftung neben dem Balken statt darüber." },
+				staticWhite: { description: "Weiß, was das Thema auch sagt — für einen Balken auf Bild oder farbiger Fläche." },
+			},
+			presets: {
+				default: "Standard",
+				indeterminate: "Noch kein Wert",
+				sideLabel: "Beschriftung daneben",
+				ownWords: "Eigene Worte",
+				large: "Groß",
+			},
+			slots: {
+				default: "Worte für die Beschriftung, anstelle der Eigenschaft `label`.",
+			},
+		},
+		picker: {
+			name: "Auswahl",
+			description:
+				"Eine Schaltfläche, die zeigt, was gewählt ist, und eine Liste des Übrigen öffnet — ein Select mit Spectrums Zeilen und Zeichen. Als Feld oder als Auswahlschaltfläche, mit einer Antwort oder mehreren.",
+			props: {
+				options: {
+					description:
+						"Die Zeilen zur Auswahl: eine pro Zeile oder durch Kommas getrennt, `value=Label`, wenn der Wert von den Worten abweicht, mit `!` am Ende für eine nicht wählbare Zeile.",
+				},
+				value: { description: "Der Wert der gewählten Zeile, in der einfachen Form." },
+				values: {
+					description:
+						"Die Werte der gewählten Zeilen, durch Kommas getrennt, in der Mehrfachform. `value` bleibt unberührt, sodass eine Seite zwischen beiden Formen wechseln kann.",
+				},
+				multiple: { description: "Mehrere Zeilen können gewählt werden. Die Liste bleibt dabei offen." },
+				selectedWord: {
+					description:
+						'Das Wort nach der Anzahl, sobald mehr als eine Zeile gewählt ist: "3 ausgewählt", "3 Gerichte". Eine einzelne Zeile zeigt stattdessen ihre eigenen Worte.',
+				},
+				allSelector: {
+					description:
+						'Eine Zeile über den anderen, die alle meint — das "kein Filter" eines Filters. Sie zu wählen, hebt die anderen auf.',
+				},
+				allSelectorText: {
+					description: "Was diese Zeile sagt, und was die Schaltfläche zeigt, solange nichts anderes gewählt ist.",
+				},
+				label: { description: "Wie die Auswahl heißt, über der Schaltfläche oder daneben." },
+				placeholder: {
+					description: "Was die Schaltfläche zeigt, wenn nichts gewählt ist und es keine Alle-Zeile gibt.",
+				},
+				size: { description: "Größe der Schaltfläche und ihrer Zeilen." },
+				asButton: {
+					description:
+						"Als Spectrums Auswahlschaltfläche mit dieser Liste darunter gezeichnet, statt als eigenes Feld — die Form für eine Symbolleiste oder das Ende eines fremden Feldes.",
+				},
+				buttonRounded: { description: "Die Schaltflächenform mit Rundungen ringsum, an nichts angesetzt." },
+				direction: { description: "An welcher Kante eines Feldes die Schaltflächenform sitzt." },
+				iconOnly: { description: "Die Schaltflächenform ganz ohne Worte, nur mit dem Zeichen." },
+				icon: {
+					description:
+						"Das Zeichen in der Schaltfläche. Leer ist der Chevron jeder Auswahl; jeder andere Wert ist der Name eines Workflow-Symbols.",
+				},
+				fullWidth: { description: "So breit wie das, was sie umgibt." },
+				sideLabel: { description: "Die Beschriftung neben der Schaltfläche statt darüber." },
+				quiet: { description: "Kein Rahmen und kein Hintergrund, bis der Zeiger darauf liegt." },
+				loading: {
+					description:
+						"Die Zeilen sind unterwegs: ein Spinner statt des Chevrons, und die Liste öffnet erst, wenn sie da sind.",
+				},
+				open: { description: "Ob die Liste zu sehen ist." },
+				disabled: { description: "Kann nicht geöffnet oder gewählt werden." },
+				readOnly: { description: "Zeigt das Gewählte und öffnet nicht." },
+				validation: {
+					description:
+						"Ob die Seite die Antwort für gut oder schlecht erklärt. Zeichnet Spectrums Zeichen und sagt es dem Screenreader.",
+				},
+				helpText: { description: "Die Worte unter dem Feld: was erwartet wird." },
+				errorText: { description: "Die Worte unter dem Feld, solange es ungültig ist, anstelle des Hilfetexts." },
+			},
+			presets: {
+				default: "Standard",
+				picked: "Etwas gewählt",
+				multiple: "Mehrere zugleich",
+				allSelector: "Mit Alle-Zeile",
+				asButton: "Als Auswahlschaltfläche",
+				iconOnly: "Nur das Zeichen",
+				loading: "Zeilen unterwegs",
+				quiet: "Leise",
+				invalid: "Ungültig",
+			},
+			events: {
+				change:
+					"Eine Zeile wurde gewählt, mit dem Wert, allen gewählten Werten und den Worten, die die Schaltfläche nun zeigt.",
+				open: "Die Liste ging auf oder zu.",
+			},
+		},
+		"picker-button": {
+			name: "Auswahlschaltfläche",
+			description:
+				"Die kleine Schaltfläche am Ende eines Feldes, die öffnet, woraus das Feld wählt — die Liste einer Combobox, der Kalender einer Datumsauswahl, das Menü einer Auswahl.",
+			props: {
+				size: { description: "Größe der Schaltfläche, passend zum Feld, an dem sie sitzt." },
+				position: {
+					description:
+						"An welcher Kante eines Feldes sie sitzt. Eigenständig ist die Schaltfläche allein, mit Rundungen ringsum.",
+				},
+				icon: {
+					description:
+						"Das Zeichen darin: chevron oder calendar, beide von der Komponente gezeichnet, oder der Name eines zu ladenden Workflow-Symbols.",
+				},
+				label: {
+					description:
+						"Worte neben dem Zeichen, für eine Schaltfläche, die selbst eine Auswahl ist und nicht das Ende eines Feldes.",
+				},
+				quiet: { description: "Kein Rahmen und kein Hintergrund, bis der Zeiger darauf liegt." },
+				rounded: { description: "Rundungen ringsum, für eine Schaltfläche ohne Feld daneben." },
+				open: { description: "Ob das Geöffnete zu sehen ist. Zeichnet den gedrückten Zustand." },
+				invalid: { description: "Mit dem zugehörigen Feld stimmt etwas nicht." },
+				disabled: { description: "Kann nicht gedrückt werden." },
+				focusable: {
+					description:
+						"Die Schaltfläche nimmt die Tastatur. Aus in einem Feld, wo das Feld sie nimmt und die Pfeiltasten die Liste öffnen.",
+				},
+			},
+			presets: {
+				default: "Standard",
+				calendar: "Kalenderzeichen",
+				withLabel: "Mit Worten",
+				quietOpen: "Leise, offen",
+			},
+			events: {
+				click: "Die Schaltfläche wurde gedrückt.",
+			},
+		},
+		popover: {
+			name: "Popover",
+			description:
+				"Eine Karte, die an etwas hängt und über allem anderen auf der Seite liegt. Die Menüs, Listen und Kalender der Bibliothek sind alle dies mit anderem Inhalt.",
+			props: {
+				open: { description: "Ob das Popover zu sehen ist." },
+				placement: {
+					description: "An welcher Seite des Ankers es hängt. Ist dort kein Platz, klappt es auf die andere Seite.",
+				},
+				alignment: { description: "An welcher Kante des Ankers es auf der anderen Achse ausgerichtet wird." },
+				tip: { description: "Spectrums kleines Dreieck zeichnen, das zurück auf den Anker zeigt." },
+				card: {
+					description:
+						"Eine Karte um den Inhalt zeichnen. Aus für Inhalt, der seine eigene zeichnet — dann ist das Popover nur Position.",
+				},
+				gap: { description: "Abstand zwischen Anker und Popover, in Pixeln." },
+				matchWidth: { description: "Genau die Breite des Ankers annehmen, wie eine Liste unter ihrem Feld." },
+				minWidth: { description: "Nie schmaler als der Anker sein, wie ein Menü unter seiner Schaltfläche." },
+				dismissable: {
+					description:
+						"Escape und ein Klick außerhalb schließen es. Aus für ein Popover, das die Seite selbst schließt.",
+				},
+				label: {
+					description:
+						"Wie das Popover heißt, für Screenreader, wenn es für sich steht und nicht die Liste eines Feldes ist.",
+				},
+			},
+			presets: {
+				default: "Standard",
+				withTip: "Mit Spitze",
+				beside: "Neben dem Anker",
+				above: "Über dem Anker",
+			},
+			slots: {
+				default: "Was immer im Popover steht.",
+			},
+			events: {
+				open: "Das Popover ging auf oder zu, auf welchem Weg auch immer.",
+				dismiss: "Der Nutzer hat es geschlossen: Escape, Klick außerhalb oder Tab.",
+			},
+			demo: {
+				open: "Popover zeigen",
+				text: "Ein Popover fasst alles, was eine Seite neben etwas stellen möchte: ein paar Worte, ein Formular, eine Liste.",
+			},
+		},
 		"miller-columns": {
 			name: "Miller-Spalten",
 			description:

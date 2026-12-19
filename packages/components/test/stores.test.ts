@@ -49,6 +49,7 @@ import { createMeterStore } from "../src/components/meter/meter.imba";
 import { createMillerColumnsStore } from "../src/components/miller-columns/miller-columns.imba";
 import { createModalStore } from "../src/components/modal/modal.imba";
 import { createPaginationStore } from "../src/components/pagination/pagination.imba";
+import { createPickerStore } from "../src/components/picker/picker.imba";
 import { createProgressCircleStore } from "../src/components/progress-circle/progress-circle.imba";
 import { createScrollMenuStore } from "../src/components/scroll-menu/scroll-menu.imba";
 import { createTabsStore } from "../src/components/tabs/tabs.imba";
@@ -1740,7 +1741,9 @@ describe("validation, the pattern every field shares", () => {
 			createColorWheelStore,
 		]) {
 			const store = make({}) as { validation: string; ariaInvalid: string | null };
-			expect(store.validation).toBe("none");
+			// a field nobody has checked is neutral, which is neither valid nor invalid and
+			// says nothing to a screen reader
+			expect(store.validation).toBe("neutral");
 			expect(store.ariaInvalid).toBe(null);
 		}
 	});
@@ -2709,5 +2712,86 @@ describe("MillerColumnsStore", () => {
 		expect(store.isPicked("readme")).toBe(true);
 		store.toggleSelected("readme");
 		expect(store.isPicked("readme")).toBe(false);
+	});
+});
+
+describe("PickerStore", () => {
+	const FOOD = "burger=Burger,fries=Fries!,taco=Taco,donut=Donut";
+
+	test("the button says what is picked, and the placeholder when nothing is", () => {
+		const store = createPickerStore({ options: FOOD });
+		expect(store.shownLabel).toBe("Select an option");
+		expect(store.isPlaceholder).toBe(true);
+		store.select("taco");
+		expect([store.value, store.shownLabel, store.isPlaceholder]).toEqual(["taco", "Taco", false]);
+	});
+
+	test("a row that cannot be picked, and a value that is not a row at all", () => {
+		const store = createPickerStore({ options: FOOD, value: "taco" });
+		store.select("fries");
+		// the disabled row leaves the picker as it was
+		expect(store.value).toBe("taco");
+		store.select("pizza");
+		// a value with no row clears it rather than being kept: the button would read as
+		// something that is not in the list
+		expect([store.value, store.shownLabel]).toEqual(["", "Select an option"]);
+	});
+
+	test("the multiple form keeps its answer in values, and names one or counts several", () => {
+		const store = createPickerStore({ options: FOOD, multiple: true });
+		store.select("donut");
+		expect([store.values, store.shownLabel]).toEqual(["donut", "Donut"]);
+		store.select("burger");
+		// kept in the order the options are written, not the order they were pressed
+		expect([store.values, store.shownLabel]).toEqual(["burger,donut", "2 selected"]);
+		store.select("donut");
+		expect([store.values, store.shownLabel]).toEqual(["burger", "Burger"]);
+		store.update({ selectedWord: "foods" });
+		store.select("taco");
+		expect(store.shownLabel).toBe("2 foods");
+		// `value` is left alone throughout, so a page can move between the two forms
+		expect(store.value).toBe("");
+	});
+
+	test("the all-row means everything, and is ticked while nothing else is", () => {
+		const store = createPickerStore({
+			options: FOOD,
+			multiple: true,
+			allSelector: true,
+			allSelectorText: "Everything",
+		});
+		const first = store.rows[0];
+		expect([first?.value, first?.label, store.shownLabel]).toEqual(["all", "Everything", "Everything"]);
+		expect(store.isPicked("all")).toBe(true);
+		store.select("taco");
+		expect([store.values, store.isPicked("all"), store.isPicked("taco")]).toEqual(["taco", false, true]);
+		store.select("all");
+		expect([store.values, store.shownLabel, store.isPicked("all")]).toEqual(["", "Everything", true]);
+	});
+
+	test("what a page is told when a row is picked", () => {
+		const single = createPickerStore({ options: FOOD });
+		single.select("taco");
+		expect(single.detail).toEqual({ value: "taco", values: ["taco"], label: "Taco" });
+		const many = createPickerStore({ options: FOOD, multiple: true });
+		many.select("taco");
+		many.select("burger");
+		expect(many.detail).toEqual({ value: "burger,taco", values: ["burger", "taco"], label: "2 selected" });
+	});
+
+	test("the words underneath: the error while invalid, the help text otherwise", () => {
+		const store = createPickerStore({ helpText: "Pick what you fancy", errorText: "Pick something" });
+		expect(store.shownHelp).toBe("Pick what you fancy");
+		store.update({ validation: "invalid" });
+		expect([store.shownHelp, store.ariaInvalid]).toEqual(["Pick something", "true"]);
+	});
+
+	test("nothing can be opened while it is loading, disabled or read-only", () => {
+		const store = createPickerStore({ options: FOOD });
+		expect(store.inert).toBe(false);
+		for (const state of [{ loading: true }, { disabled: true }, { readOnly: true }] as const) {
+			const one = createPickerStore({ options: FOOD, ...state });
+			expect(one.inert, JSON.stringify(state)).toBe(true);
+		}
 	});
 });

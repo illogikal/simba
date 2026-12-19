@@ -368,6 +368,42 @@ export const SOURCES: StyleSource[] = [
 		package: "@spectrum-css/pagination",
 		files: ["dist/index.css"],
 	},
+	{
+		out: "src/components/popover/popover.styles.imba",
+		title: "Spectrum popover",
+		package: "@spectrum-css/popover",
+		files: ["dist/index.css", "dist/themes/express.css"],
+	},
+	{
+		out: "src/components/picker-button/picker-button.styles.imba",
+		title: "Spectrum picker button",
+		package: "@spectrum-css/pickerbutton",
+		files: ["dist/index.css", "dist/themes/express.css"],
+	},
+	{
+		out: "src/components/picker/picker.styles.imba",
+		title: "Spectrum picker",
+		package: "@spectrum-css/picker",
+		files: ["dist/index.css", "dist/themes/express.css"],
+	},
+	{
+		out: "src/components/progress-bar/progress-bar.styles.imba",
+		title: "Spectrum progress bar",
+		package: "@spectrum-css/progressbar",
+		files: ["dist/index.css", "dist/themes/express.css"],
+	},
+	{
+		out: "src/components/radio/radio.styles.imba",
+		title: "Spectrum radio",
+		package: "@spectrum-css/radio",
+		files: ["dist/index.css", "dist/themes/express.css"],
+	},
+	{
+		out: "src/components/rating/rating.styles.imba",
+		title: "Spectrum rating",
+		package: "@spectrum-css/rating",
+		files: ["dist/index.css", "dist/themes/express.css"],
+	},
 ];
 
 // ---------------------------------------------------------------- CSS parsing

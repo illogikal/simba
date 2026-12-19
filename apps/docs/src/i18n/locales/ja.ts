@@ -132,6 +132,10 @@ const ja: Messages = {
 			progress: "進行状況",
 		},
 		values: {
+			"top-start": "左上",
+			"top-end": "右上",
+			"bottom-start": "左下",
+			"bottom-end": "右下",
 			page: "ページごとのボタン",
 			and: "すべて",
 			or: "どれか一つ",
@@ -267,6 +271,265 @@ const ja: Messages = {
 		},
 	},
 	components: {
+		"quick-actions": {
+			name: "クイックアクション",
+			description: "カードや画像、行などの上に現れる小さなボタンバー。そこで行う 2〜3 の操作を並べます。",
+			props: {
+				open: { description: "バーが表示されているか。通常は onHover に任せます。" },
+				onHover: {
+					description: "対象の上にポインターがある間、またはその中の何かがキーボード焦点を持つ間、バーを表示します。",
+				},
+				placement: { description: "対象のどの隅に置くか。" },
+				label: { description: "このボタン群が何のためのものか。グループの名前として読み上げられます。" },
+				overlay: { description: "ボタンの後ろに敷くスクリム。画像の上など、そのままでは土台のない場合に使います。" },
+				disabled: { description: "バーを出しません。薄く表示するのではなく、そもそも描画しません。" },
+			},
+			presets: {
+				default: "デフォルト",
+				bottomStart: "左下",
+				overlay: "画像の上",
+				always: "常に表示",
+			},
+			slots: {
+				default: "ボタン（ActionButton）。通常はアイコンのみ、静かな表示で。",
+			},
+			demo: {
+				edit: "編集",
+				delete: "削除",
+				hover: "ポインターを載せるか Tab で入る",
+			},
+		},
+		rating: {
+			name: "レーティング",
+			description:
+				"いくつか塗られた星の列。ボタンの集まりではなくスライダーなので、スクリーンリーダーは「5 段階中 3」と読み、矢印キーも他と同じように使えます。",
+			props: {
+				value: { description: "塗られている星の数。" },
+				max: { description: "星の総数。" },
+				label: { description: "何を評価しているか。ラベルがないと、何の星列か分かりません。" },
+				emphasized: { description: "評価が重い場面で Spectrum が使う強調された星。" },
+				readOnly: { description: "表示され、読み上げられ、変更できません。無効とは違い、タブ順には残ります。" },
+				disabled: { description: "評価できません。" },
+				name: { description: "フォームが値を送るときの名前。" },
+			},
+			presets: {
+				default: "デフォルト",
+				emphasized: "強調",
+				readOnly: "読み取り専用",
+				outOfTen: "10 段階",
+				disabled: "無効",
+			},
+			events: {
+				change: "評価が変わった（新しい値つき）。",
+			},
+		},
+		radio: {
+			name: "ラジオグループ",
+			description:
+				"ラジオボタンのひとそろい。問いはひとつ、答えもひとつ。グループが値を保持し、すべてのボタンに同じ大きさと装いを渡します。",
+			props: {
+				label: { description: "ひとそろい全体が尋ねていること。グループの名前として読み上げられます。" },
+				value: { description: "選ばれているボタンの値。" },
+				horizontal: { description: "ボタンを縦ではなく横に並べます。" },
+				size: { description: "ボタンと文字の大きさ。" },
+				emphasized: { description: "重い選択に Spectrum が使う強調された点。" },
+				validation: {
+					description: "答えが正しいか誤りかをページが示すかどうか。リングを描き、スクリーンリーダーにも伝えます。",
+				},
+				readOnly: { description: "表示され、読み上げられ、変更できません。無効とは違い、タブ順には残ります。" },
+				disabled: { description: "答えられません。" },
+				required: { description: "答えが必須であることを示します。" },
+				name: { description: "フォーム送信時に各ボタンが使う名前。空にするとグループが自動で作ります。" },
+				sideLabel: { description: "ラベルをボタンの上ではなく横に置きます。" },
+				helpText: { description: "ひとそろいの下に置く文字。何が求められているか。" },
+				errorText: { description: "不正な間、ヘルプ文の代わりにひとそろいの下に置く文字。" },
+			},
+			presets: {
+				default: "デフォルト",
+				horizontal: "横並び",
+				emphasized: "強調",
+				invalid: "不正",
+				readOnly: "読み取り専用",
+			},
+			slots: {
+				default: "ボタン（Radio）。それぞれにラベルと値を持たせます。",
+			},
+			events: {
+				change: "ボタンが選ばれた（値つき）。",
+			},
+			demo: {
+				email: "メールで",
+				text: "SMS で",
+				none: "受け取らない",
+			},
+		},
+		"progress-bar": {
+			name: "プログレスバー",
+			description:
+				"処理がどこまで進んだか。値がない場合は、長さがまだ分からない処理向けに、スライドするバーになります。",
+			props: {
+				value: { description: "min と max の間での進み具合。省略するとバーは満ちずにスライドします。" },
+				min: { description: "トラックの始まりの数値。" },
+				max: { description: "トラックの終わりの数値。" },
+				label: { description: "何の処理か。ラベルのないバーは読み取れません。" },
+				size: { description: "トラックの高さと文字の大きさ。" },
+				indeterminate: { description: "値があってもスライドするバーにします。" },
+				showValue: { description: "ラベル行の末尾に進み具合を表示します。" },
+				valueLabel: { description: "パーセントでは意味が伝わらないときの、値を表す文字。" },
+				sideLabel: { description: "ラベルをバーの上ではなく横に置きます。" },
+				staticWhite: { description: "テーマに関わらず白。画像や色付きの面の上のバー向け。" },
+			},
+			presets: {
+				default: "デフォルト",
+				indeterminate: "値なし",
+				sideLabel: "ラベルを横に",
+				ownWords: "独自の文字",
+				large: "大",
+			},
+			slots: {
+				default: "`label` プロパティの代わりに表示するラベルの文字。",
+			},
+		},
+		picker: {
+			name: "ピッカー",
+			description:
+				"選ばれているものを示し、ほかの選択肢の一覧を開くボタン。Spectrum の行と記号による select です。フィールドとしてもピッカーボタンとしても描け、単一選択にも複数選択にも対応します。",
+			props: {
+				options: {
+					description:
+						"選択肢の行。1 行に 1 つ、またはカンマ区切り。値と文字が違う場合は `value=Label`、選べない行は末尾に `!` を付けます。",
+				},
+				value: { description: "単一選択のときに選ばれている行の値。" },
+				values: {
+					description:
+						"複数選択のときに選ばれている行の値（カンマ区切り）。`value` はそのまま残るので、ページは両形式を行き来しても値を失いません。",
+				},
+				multiple: { description: "複数の行を選べます。その間、一覧は開いたままです。" },
+				selectedWord: {
+					description:
+						"2 つ以上選ばれたときに件数のあとに付く語。「3 件選択」「3 品」など。1 つだけならその行の文字を表示します。",
+				},
+				allSelector: {
+					description:
+						"ほかの行の上に置く「すべて」の行。フィルターでいう「絞り込みなし」です。選ぶとほかの選択が解除されます。",
+				},
+				allSelectorText: { description: "その行に表示する文字。ほかに何も選ばれていない間、ボタンにも表示されます。" },
+				label: { description: "ピッカーの名前。ボタンの上または横に表示します。" },
+				placeholder: { description: "何も選ばれておらず「すべて」の行もないときにボタンが表示する文字。" },
+				size: { description: "ボタンと行の大きさ。" },
+				asButton: {
+					description:
+						"独立したフィールドではなく、Spectrum のピッカーボタンとして描画し、その下に一覧を出します。ツールバーや他のフィールドの端に向く形です。",
+				},
+				buttonRounded: { description: "ボタン形式で四隅すべてを丸くし、何にもつなぎません。" },
+				direction: { description: "ボタン形式をフィールドのどちらの端につなぐか。" },
+				iconOnly: { description: "ボタン形式で文字をいっさい出さず、記号だけにします。" },
+				icon: {
+					description: "ボタン内の記号。空ならどのピッカーも持つシェブロン、それ以外はワークフローアイコンの名前です。",
+				},
+				fullWidth: { description: "外側の要素いっぱいの幅にします。" },
+				sideLabel: { description: "ラベルをボタンの上ではなく横に置きます。" },
+				quiet: { description: "ポインターが載るまで枠も背景も描きません。" },
+				loading: { description: "行が読み込み中。シェブロンの代わりにスピナーを出し、届くまで一覧は開きません。" },
+				open: { description: "一覧が開いているか。" },
+				disabled: { description: "開くことも選ぶこともできません。" },
+				readOnly: { description: "選ばれているものを表示し、開きません。" },
+				validation: {
+					description:
+						"答えが正しいか誤りかをページが示すかどうか。Spectrum の記号を描き、スクリーンリーダーにも伝えます。",
+				},
+				helpText: { description: "フィールドの下に置く文字。何が求められているか。" },
+				errorText: { description: "不正な間、ヘルプ文の代わりにフィールドの下に置く文字。" },
+			},
+			presets: {
+				default: "デフォルト",
+				picked: "選択済み",
+				multiple: "複数選択",
+				allSelector: "「すべて」の行つき",
+				asButton: "ピッカーボタンとして",
+				iconOnly: "記号のみ",
+				loading: "行を読み込み中",
+				quiet: "静かな表示",
+				invalid: "不正",
+			},
+			events: {
+				change: "行が選ばれた。値、選ばれているすべての値、ボタンに表示される文字つき。",
+				open: "一覧が開いた、または閉じた。",
+			},
+		},
+		"picker-button": {
+			name: "ピッカーボタン",
+			description:
+				"フィールドの端にある小さなボタン。コンボボックスのリスト、日付ピッカーのカレンダー、ピッカーのメニューなど、そのフィールドが選ぶ対象を開きます。",
+			props: {
+				size: { description: "ボタンの大きさ。つながるフィールドに合わせます。" },
+				position: {
+					description: "フィールドのどちらの端につなぐか。単独の場合はボタン単体で、四隅すべてが丸くなります。",
+				},
+				icon: {
+					description:
+						"中の記号。chevron と calendar はコンポーネントが描画し、それ以外は読み込むワークフローアイコンの名前です。",
+				},
+				label: { description: "記号の横に置く文字。フィールドの端ではなく、それ自体がピッカーであるボタン向け。" },
+				quiet: { description: "ポインターが載るまで枠も背景も描きません。" },
+				rounded: { description: "四隅すべてを丸くします。何にもつながないボタン向け。" },
+				open: { description: "開く対象が表示されているか。押された状態で描画します。" },
+				invalid: { description: "属するフィールドに問題があります。" },
+				disabled: { description: "押せません。" },
+				focusable: {
+					description:
+						"ボタンがキーボードを受け取ります。フィールド内ではオフにし、フィールドが受け取って矢印キーでリストを開きます。",
+				},
+			},
+			presets: {
+				default: "デフォルト",
+				calendar: "カレンダー記号",
+				withLabel: "文字つき",
+				quietOpen: "静かで開いた状態",
+			},
+			events: {
+				click: "ボタンが押された。",
+			},
+		},
+		popover: {
+			name: "ポップオーバー",
+			description:
+				"何かに付いて開き、ページ上の他のすべてより前面に表示されるカード。ライブラリのメニュー、リスト、カレンダーはいずれも中身が違うだけでこれです。",
+			props: {
+				open: { description: "ポップオーバーが開いているかどうか。" },
+				placement: { description: "アンカーのどちら側に開くか。場所がなければ反対側に反転します。" },
+				alignment: { description: "もう一方の軸で、アンカーのどの端に揃えるか。" },
+				tip: { description: "アンカーを指す Spectrum の小さな三角を描きます。" },
+				card: {
+					description:
+						"内容の周りにカードを描きます。自前のカードを描く内容ではオフにすると、ポップオーバーは位置だけになります。",
+				},
+				gap: { description: "アンカーとポップオーバーの間隔（ピクセル）。" },
+				matchWidth: { description: "フィールドの下のリストのように、アンカーと同じ幅にします。" },
+				minWidth: { description: "ボタンの下のメニューのように、アンカーより狭くしません。" },
+				dismissable: {
+					description: "Escape と外側のクリックで閉じます。ページが自分で閉じるポップオーバーではオフにします。",
+				},
+				label: { description: "フィールドのリストではなく独立したものであるとき、スクリーンリーダーが読む名前。" },
+			},
+			presets: {
+				default: "デフォルト",
+				withTip: "三角つき",
+				beside: "アンカーの横",
+				above: "アンカーの上",
+			},
+			slots: {
+				default: "ポップオーバーに入れるもの。",
+			},
+			events: {
+				open: "経路を問わず、ポップオーバーが開いた、または閉じた。",
+				dismiss: "利用者が閉じた（Escape、外側のクリック、Tab）。",
+			},
+			demo: {
+				open: "ポップオーバーを表示",
+				text: "ポップオーバーには、何かの隣に置きたいものを何でも入れられます。短い文章、フォーム、リストなど。",
+			},
+		},
 		"miller-columns": {
 			name: "ミラーカラム",
 			description: "横に歩く木。各列は、前の列で選んだ行が抱えているものを並べるので、上からの道筋がすべて画面に残る。",

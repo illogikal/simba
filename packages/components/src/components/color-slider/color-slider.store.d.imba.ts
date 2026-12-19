@@ -17,7 +17,7 @@ export interface ColorSliderProps {
 	colors: string;
 	vertical: boolean;
 	length: string;
-	validation: "none" | "valid" | "invalid";
+	validation: "valid" | "invalid" | "neutral";
 	fullWidth: boolean;
 	disabled: boolean;
 }

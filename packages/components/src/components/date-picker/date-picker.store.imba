@@ -26,7 +26,7 @@ export const DatePickerStore = types.compose(
 		size: types.optional(types.enumeration('DatePickerSize', DATE_PICKER_SIZES), 'M')
 		quiet: types.optional(types.boolean, no)
 		# Whether the day the field holds has been checked, and how it came out (see lib/field.ts).
-		validation: types.optional(types.enumeration('DatePickerValidation', VALIDATION_STATES), 'none')
+		validation: types.optional(types.enumeration('DatePickerValidation', VALIDATION_STATES), 'neutral')
 		# Fill the column the field is in, rather than Spectrum's own fixed width.
 		fullWidth: types.optional(types.boolean, no)
 		disabled: types.optional(types.boolean, no)

@@ -51,7 +51,7 @@ export const ComboBoxStore = types.model('ComboBoxStore', {
 	quiet: types.optional(types.boolean, no)
 	# Whether what the field holds has been checked, and how it came out (see lib/field.ts).
 	# Spectrum draws both states, with the checkmark or the alert icon in the field.
-	validation: types.optional(types.enumeration('ComboBoxValidation', VALIDATION_STATES), 'none')
+	validation: types.optional(types.enumeration('ComboBoxValidation', VALIDATION_STATES), 'neutral')
 	# Fill the column the field is in, rather than Spectrum's own fixed width.
 	fullWidth: types.optional(types.boolean, no)
 	loading: types.optional(types.boolean, no)

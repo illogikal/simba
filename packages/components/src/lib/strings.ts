@@ -59,6 +59,8 @@ export const strings = {
 	page: "Page",
 	/** Pagination's "of 20", between the page number and how many there are */
 	of: "of",
+	/** what a PickerButton on the end of a field is called, when it has no words of its own */
+	showOptions: "Show options",
 };
 
 export type Strings = typeof strings;

@@ -10,7 +10,8 @@ import { DatePickerStore } from './date-picker.store'
 import { connectStore } from '../../lib/store-tag'
 import { todayDay } from '../../lib/calendar'
 import { Calendar } from '../calendar/calendar'
-import { asPopover, closePopover, isPopoverOpen, openPopover, placePopover } from '../../lib/popover'
+import { Popover } from '../popover/popover'
+import { PickerButton } from '../picker-button/picker-button'
 
 export * from './date-picker.store'
 
@@ -58,28 +59,28 @@ export tag DatePicker
 	get endLabel
 		store.label ? "{store.label} end" : 'End date'
 
+	# Opening and shutting is the store's; the <Popover> in the markup does the rest — the top
+	# layer, the placement, the listeners that keep the calendar under the field, and the press
+	# outside that puts it away (COMPONENT_NOTES.md, batch 12).
 	def openCalendar
 		return if store.inert
+		return if store.open
+		# The calendar cannot be focused yet: the popover is shown by the render this very call
+		# sets off, and a grid inside a popover that is still `display: none` takes no focus. So
+		# the keyboard is put on the day the arrows are on in `handlePopover`, which the
+		# popover's own toggle event drives.
+		#focusCalendar = yes
 		store.setOpen(yes)
-		openPopover($popup, do place!)
 		emit('open', yes)
-		# the day the arrows are on is where the keyboard lands, which the Calendar knows
-		$calendar.focusCursor() if $calendar
 
 	def closeCalendar returnFocus = yes
 		return unless store.open
 		store.setOpen(no)
-		closePopover($popup)
 		emit('open', no)
 		$field.focus! if returnFocus
 
 	def toggleCalendar
 		store.open ? closeCalendar! : openCalendar!
-
-	# The calendar hangs off the whole field — both ends of a range, not just the one that was
-	# pressed — so it stays put while the reader moves between them. The rest is lib/popover.ts.
-	def place
-		placePopover({ anchor: $wrapper, popup: $popup }) if $wrapper and $popup
 
 	# The Calendar picks the day and tells the picker; the picker decides what that means for
 	# the popover and passes the change on to the page.
@@ -87,14 +88,6 @@ export tag DatePicker
 		emit('change', store.detail)
 		# a single day is all the calendar was open for; a range stays open for its far end
 		closeCalendar! unless store.range and store.picking == 'end'
-
-	# Everything a calendar grid does with a key is the Calendar's own — it is the same grid
-	# the Calendar component draws. What belongs to the picker is the one key that is about the
-	# popover rather than the days: Escape puts it away and hands the field back.
-	def handlePopupKeydown e
-		return unless e.key == 'Escape'
-		e.preventDefault!
-		closeCalendar!
 
 	def handleFieldKeydown e
 		if e.key == 'ArrowDown' or e.key == 'Enter' or e.key == ' '
@@ -104,29 +97,25 @@ export tag DatePicker
 			e.preventDefault!
 			closeCalendar!
 
-	def handleOutside e
-		return unless store.open
-		closeCalendar(no) unless self.contains(e.target)
+	# The popover went up or came down by any route — its own Escape and press-outside
+	# included — so the store follows it, and a page that mirrors `open` hears it here.
+	def handlePopover e
+		const open = !!e.detail
+		if open and #focusCalendar
+			#focusCalendar = no
+			# the day the arrows are on is where the keyboard lands, which the Calendar knows
+			$calendar.focusCursor() if $calendar
+		return if open == store.open
+		store.setOpen(open)
+		emit('open', open)
+
+	# The reader put it away: hand the field back, but only if the keyboard was in the calendar
+	# — a press elsewhere on the page has already put focus where the reader wanted it.
+	def handleDismiss
+		$field.focus! if self.contains(document.activeElement)
 
 	def mount
-		asPopover($popup)
 		store.setToday(todayDay()) unless store.today
-		#reposition = do place! if store.open
-		window.addEventListener('resize', #reposition)
-		window.addEventListener('scroll', #reposition, { capture: yes, passive: yes })
-		#outside = do(e) handleOutside(e)
-		document.addEventListener('pointerdown', #outside, yes)
-
-	def unmount
-		window.removeEventListener('resize', #reposition)
-		window.removeEventListener('scroll', #reposition, { capture: yes })
-		document.removeEventListener('pointerdown', #outside, yes)
-
-	def rendered
-		return unless self.isConnected
-		if store.open and !isPopoverOpen($popup) then openCalendar!
-		elif !store.open and isPopoverOpen($popup) then closeCalendar(no)
-		place! if store.open
 
 	<self.isn-DatePicker
 		.is-full-width=store.fullWidth
@@ -198,29 +187,29 @@ export tag DatePicker
 						@click=(store.inert ? null : openFrom(yes))
 						@keydown=handleFieldKeydown
 					>
-			<button$button.spectrum-PickerButton.isn-Pressable.spectrum-PickerButton--right.spectrum-PickerButton--uiicononly.spectrum-DatePicker-button.{store.buttonSizeClass}
-				.spectrum-PickerButton--quiet=store.quiet
-				.is-open=store.open
-				.is-invalid=store.isInvalid
-				type='button'
-				tabIndex='-1'
+			<PickerButton$button.isn-DatePicker-button
+				buttonClass='spectrum-DatePicker-button'
+				size=store.size
+				position='right'
+				icon='calendar'
+				quiet=store.quiet
+				open=store.open
+				invalid=store.isInvalid
 				disabled=store.disabled
-				ariaHidden='true'
+				focusable=no
 				@click=toggleCalendar
 			>
-				<div.spectrum-PickerButton-fill>
-					<svg.spectrum-PickerButton-icon.isn-DatePicker-calendarMark
-						viewBox='0 0 18 18'
-						fill='none'
-						stroke='currentColor'
-						stroke-width='1.4'
-						stroke-linecap='round'
-						focusable='false'
-						aria-hidden='true'
-					>
-						<rect x='2.5' y='3.5' width='13' height='12' rx='1.5'>
-						<path d='M2.5 7h13M6 2.5v2M12 2.5v2'>
-		<div$popup.isn-Popup.isn-Popup--bare.isn-DatePicker-popup @keydown=handlePopupKeydown>
+		# `card=no`: the card below is the picker's own, and a popover card around it would draw
+		# a box inside a box. The calendar hangs off the whole field — both ends of a range, not
+		# just the one that was pressed — so it stays put as the reader moves between them.
+		<Popover$popup
+				popupClass='isn-DatePicker-popup'
+			anchor=$wrapper
+			card=no
+			open=store.open
+			@open=handlePopover
+			@dismiss=handleDismiss
+		>
 			<div.spectrum-Popover.is-open.isn-DatePicker-card
 				role='dialog'
 				ariaLabel=(store.accessibleValue or store.label or 'Calendar')

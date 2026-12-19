@@ -81,6 +81,24 @@ global css .isn-Popup
 global css .isn-Popup[data-side='top']
 	--isn-popup-slide: var(--mod-popover-animation-distance, var(--spectrum-popover-animation-distance, var(--spectrum-spacing-100, 8px)))
 
+# Hanging off the side of its anchor rather than below it: the slide is sideways too, out of the
+# anchor's left or right edge. `placePopover` writes `start` or `end` for those, which are the
+# page's own edges — in a right-to-left page `end` is the left-hand side — so the sign follows
+# the writing direction rather than the word.
+global css .isn-Popup[data-side='end']
+	--isn-popup-slide: calc(var(--mod-popover-animation-distance, var(--spectrum-popover-animation-distance, var(--spectrum-spacing-100, 8px))) * -1)
+	translate: var(--isn-popup-slide) 0
+
+global css .isn-Popup[data-side='start']
+	--isn-popup-slide: var(--mod-popover-animation-distance, var(--spectrum-popover-animation-distance, var(--spectrum-spacing-100, 8px)))
+	translate: var(--isn-popup-slide) 0
+
+global css .isn-Popup[data-side='end']@dir(rtl), [dir="rtl"] .isn-Popup[data-side='end']
+	--isn-popup-slide: var(--mod-popover-animation-distance, var(--spectrum-popover-animation-distance, var(--spectrum-spacing-100, 8px)))
+
+global css .isn-Popup[data-side='start']@dir(rtl), [dir="rtl"] .isn-Popup[data-side='start']
+	--isn-popup-slide: calc(var(--mod-popover-animation-distance, var(--spectrum-popover-animation-distance, var(--spectrum-spacing-100, 8px))) * -1)
+
 # Being placed is not a move to animate. The popup is placed between being shown and being
 # opened, and placing it can flip `data-side` — which changes how far the closed state is
 # translated. With transitions live that flip is itself a 130ms journey from one closed

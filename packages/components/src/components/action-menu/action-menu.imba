@@ -2,11 +2,10 @@
 # file's "Local styles" section. The list inside it is a <Menu>, which brings Spectrum's menu
 # CSS with it.
 import './action-menu.styles'
-import '../../lib/popover.styles'
 import { ActionMenuStore } from './action-menu.store'
 import { connectStore } from '../../lib/store-tag'
-import { asPopover, closePopover, isPopoverOpen, openPopover, placePopover } from '../../lib/popover'
 import { ActionButton } from '../action-button/action-button'
+import { Popover } from '../popover/popover'
 import { Menu, MenuItem } from '../menu/menu'
 
 export * from './action-menu.store'
@@ -35,12 +34,10 @@ export tag ActionMenuItem < MenuItem
 #   <ActionMenu size='L' quiet alignment='end'>
 #   <ActionMenu store=myStore @select=(do console.log($1.detail.value))>
 #
-# The popup is a native popover, so the browser puts it in the top layer — above anything on
-# the page, with no z-index to pick. It is a `manual` popover, not an `auto` one: an auto
-# popover shuts on the very click that opens it, because the browser's own light dismiss sees
-# that same click and the button is not recognised as its invoker. So Escape and a click
-# elsewhere are ours to answer, and both come back through `open` on the store. The popup is
-# placed by hand on each open, because anchor positioning is not in every browser yet.
+# The list opens in a <Popover>, which is where the top layer, the placement, and the Escape
+# and press-outside that put it away all live — one copy of that for every overlay in the
+# library (COMPONENT_NOTES.md, batch 12). What is left here is the menu's own part: the button,
+# the keyboard, and passing on the row that was picked.
 #
 # Keyboard: Enter, Space or Down on the button opens the menu and lands on the first row; the
 # arrow keys walk the rows, Home and End jump to the ends, Enter or Space picks one, Escape
@@ -57,26 +54,20 @@ export tag ActionMenu
 
 	def openMenu focusFirst = no
 		return if store.disabled
+		# The rows cannot be focused yet: the popover is shown by the render this very call
+		# sets off, and a row inside a popover that is still `display: none` takes no focus. So
+		# the wish is remembered and granted in `handlePopover`, which the popover's own toggle
+		# event drives — the one moment the rows are both drawn and in the top layer.
+		#focusFirst = focusFirst
 		store.setOpen(yes)
-		openPopover($popup, do place!)
-		if focusFirst
-			const first = pickableItems[0]
-			first and first.focus!
 
 	def closeMenu returnFocus = yes
 		store.setOpen(no)
-		closePopover($popup)
 		$trigger.focus! if returnFocus
 
 	# for a page that works the menu itself, rather than through the button
 	def toggleMenu
 		store.open ? closeMenu! : openMenu!
-
-	# The menu hangs off its button, lines up with whichever edge `alignment` names, and is
-	# never narrower than the button it came from. The rest is lib/popover.ts.
-	def place
-		return unless $trigger and $popup
-		placePopover({ anchor: $trigger, popup: $popup, gap: GAP, align: store.alignment, minWidth: yes })
 
 	def handleKeydown e
 		if !store.open
@@ -91,12 +82,6 @@ export tag ActionMenu
 			const list = pickableItems
 			const row = e.key == 'ArrowDown' ? list[0] : list[list.length - 1]
 			row and row.focus!
-		elif e.key == 'Escape'
-			e.preventDefault!
-			closeMenu!
-		elif e.key == 'Tab'
-			# a menu is a trap door, not part of the tab order: tabbing away shuts it
-			closeMenu(no)
 
 	# A row was picked: pass it on under the menu's own name, then shut.
 	def handleSelect e
@@ -107,36 +92,22 @@ export tag ActionMenu
 		emit('select', e.detail)
 		closeMenu!
 
-	# The browser closes a popover on Escape or a click elsewhere without telling the store, so
-	# the store follows the popup rather than the other way round. A popover's toggle event
-	# does not bubble, so this one is bound on the popup itself.
-	def handleToggle e
-		const open = e.newState == 'open'
+	# The popover went up or came down by any route, its own Escape and press-outside included,
+	# so the store follows it and a page that mirrors `open` hears it here.
+	def handlePopover e
+		const open = !!e.detail
+		if open and #focusFirst
+			#focusFirst = no
+			const first = pickableItems[0]
+			first and first.focus!
+		return if open == store.open
 		store.setOpen(open)
-		place! if open
-		# a page that mirrors `open` somewhere of its own hears it here
 		emit('open', open)
-		$trigger.focus! if !open and self.contains(document.activeElement)
 
-	# A press anywhere outside the menu shuts it, the way every other menu on a page behaves.
-	# It is pointerdown rather than click: a press that starts outside has already left.
-	def handleOutside e
-		return unless store.open
-		closeMenu(no) unless self.contains(e.target)
-
-	def mount
-		asPopover($popup)
-		#reposition = do place! if store.open
-		window.addEventListener('resize', #reposition)
-		# a scroll anywhere can move the button out from under its menu
-		window.addEventListener('scroll', #reposition, { capture: yes, passive: yes })
-		#outside = do(e) handleOutside(e)
-		document.addEventListener('pointerdown', #outside, yes)
-
-	def unmount
-		window.removeEventListener('resize', #reposition)
-		window.removeEventListener('scroll', #reposition, { capture: yes })
-		document.removeEventListener('pointerdown', #outside, yes)
+	# The reader put it away: hand the button back, but only if the keyboard was inside the menu
+	# — a press elsewhere on the page has already put focus where the reader wanted it.
+	def handleDismiss
+		$trigger.focus! if self.contains(document.activeElement)
 
 	# The button is a tag of ours, so these go on the element inside it that the screen reader
 	# actually reads: set on the tag they would be properties no attribute selector can see.
@@ -145,13 +116,6 @@ export tag ActionMenu
 		if button
 			button.setAttribute('aria-haspopup', 'true')
 			button.setAttribute('aria-expanded', store.open ? 'true' : 'false')
-		# a page can open the menu through the store as well as through the button. Not before
-		# the menu is in the page, though: a popover that is not in the document cannot be
-		# shown, and the first render of a menu whose store already says `open` happens while
-		# it is still being built.
-		return unless self.isConnected
-		if store.open and !isPopoverOpen($popup) then openMenu!
-		elif !store.open and isPopoverOpen($popup) then closePopover($popup)
 
 	def render
 		<self.isn-ActionMenu @keydown=handleKeydown>
@@ -169,7 +133,19 @@ export tag ActionMenu
 					disabled=store.disabled
 					selected=store.open
 				>
-			<div$popup.isn-Popup.isn-ActionMenu-popup @toggle=handleToggle>
+			# `card=no`: the menu paints its own, and a popover card around it would be a box
+			# inside a box. It is never narrower than the button it came from.
+			<Popover$popup
+				popupClass='isn-ActionMenu-popup'
+				anchor=$trigger
+				gap=GAP
+				alignment=store.alignment
+				minWidth=yes
+				card=no
+				open=store.open
+				@open=handlePopover
+				@dismiss=handleDismiss
+			>
 				<Menu$list size=store.menuSize label=store.label @select=handleSelect>
 					<slot>
 

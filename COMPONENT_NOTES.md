@@ -975,6 +975,102 @@ not a port. All of these are fixed in the new ones:
   of that CSS was not worth it, so `.isn-Pagination-field` is drawn from the same tokens. When
   a TextField lands, that rule is the one place to replace.
 
+## The Picker, rebuilt from the old library's (batch 12)
+
+The first pass at the Picker was a select and nothing more. The old `imba-spectrum` Picker had
+a good deal else, and this one now has the lot: `multiple` with a counted summary, an
+all-selector row, the picker-button shape with `direction`, `buttonRounded`, `icon` and
+`iconOnly`, `loading`, `fullWidth`, and help text that turns into the error while the field is
+invalid. Two of its props did not come over: `selected_index`/`selected_indexes` (this library
+picks by value, which survives a list being reordered) and `value_key`, which the old one
+declared and never used.
+
+What the rebuild turned up:
+
+- **Two branches of an `if` cannot share a ref.** `<PickerButton$button>` in one and
+  `<button$button>` in the other were reconciled onto one element: the field form came out as
+  a `<picker-button>` element wearing `.spectrum-Picker`, with none of its own attributes —
+  not focusable, so every keyboard test failed in a way that looked like a keyboard bug. The
+  Link had this exact bug in batch 10; it is worth a glance at every `if` in a render.
+- **A drawn mark needs a width and a height.** An `<svg>` with nothing but a viewBox has no
+  intrinsic size, and in a flex row it stretches: the chevron grew to the height of the field
+  and covered it. Spectrum sizes its own marks through the icon sprite, which these drawn ones
+  do not use. This was wrong in PickerButton too, and so in the ComboBox and the DatePicker —
+  fixed in all of them.
+- **`rotate:` in an Imba stylesheet is not the CSS `rotate` property.** Imba reads it as part
+  of its own transform sugar and writes `--t_rotate`, a variable nothing in this library
+  composes into a transform; `getComputedStyle(el).rotate` read `none` and the chevron sat
+  still. Spelled `transform: rotate(180deg)` it is plain CSS and turns.
+- **The popover draws the card for a picker.** Spectrum composes picker + popover + menu with
+  the popover carrying the background, border and shadow and the menu transparent — with
+  `card=no` the list came up as bare rows on the page. The ActionMenu is the other way round,
+  which is why it passes `card=no`: its menu paints its own.
+- The list caps at 208px and scrolls, which is Spectrum's own thirteen rows in round numbers,
+  and `Menu.moveFocus` now scrolls the focused row into view (`block: 'nearest'`) — without it
+  the arrow keys walk off the bottom of a long list and nothing appears to happen.
+
+## `validation` is valid, invalid or neutral (batch 12)
+
+The third state is called `neutral` rather than `none`, across every field that has one:
+Checkbox, ComboBox, DatePicker, Dial, ColorArea, ColorSlider, ColorWheel, FieldGroup, Picker
+and RadioGroup. It is still the default and still means "nobody has checked this", which is
+neither valid nor invalid — and `none` read like "no validation here" rather than a state of
+its own. `ariaInvalidFor` is unchanged: neutral says nothing, valid says `false`, invalid says
+`true`.
+
+## One Popover, one PickerButton (batch 12)
+
+Three components had grown their own copy of the same overlay: the native `popover` attribute,
+the placement maths, the resize and scroll listeners, the press outside, the Escape. `lib/
+popover.ts` had already taken the maths; batch 12 takes the rest, as a component. `<Popover>`
+is now the only thing in the library that opens an overlay, and the ActionMenu, the ComboBox
+and the DatePicker each render one. The chevron and calendar buttons on the end of those
+fields are a `<PickerButton>` for the same reason. What came out of doing it:
+
+- **A tag element cannot be the popover.** Imba gives every custom tag a `display: block` of
+  its own, and an author rule beats the browser's `[popover]:not(:popover-open) { display:
+  none }` — so a closed popover stayed drawn in the page. The date picker's calendar sat under
+  its shut field with `:popover-open` reading false and 31 days on screen. The popover is a
+  plain `<div>` inside the tag now, and the tag element is `display: contents`.
+- **So is a picker button.** Same rule, different symptom: Spectrum lays out
+  `.spectrum-PickerButton` as a direct child of the field, and an element of ours in between
+  became the thing the field laid out. `display: contents` again.
+- **A class written on a tag lands on the host**, which is the element that now holds nothing.
+  `popupClass` and `buttonClass` put a class where the CSS expects it — on the popover and on
+  the `<button>` — which is also where the e2e tests look for them.
+- **Spectrum's popover card is `position: absolute`**, which is how it used to be placed
+  against a trigger. As the only child of the element being placed it gives that element no
+  size at all: the popover opened as an empty 8px square with the card hanging out of it.
+  `position: relative` on the card puts it back in the flow and keeps the tip anchored.
+- **The popover element is always `--bare`.** The card is a child in both shapes — ours when
+  `card` is on, the control's own when it is off — so the border, background and padding the
+  browser gives every popover would draw a second box around it either way.
+- **The tip is an SVG.** Spectrum sizes `.spectrum-Popover-tip` and then paints the shape with
+  `fill` and `stroke` on the triangle inside it, which only a path answers to; two nested divs
+  drew nothing.
+- **A control that drives the popover through its store hears nothing from the popover.** The
+  browser's toggle event arrives, the popover's handler compares it with a store that already
+  says the same thing, and stays quiet — so `open` never reached the page by that route. The
+  event is sent from the reconcile step as well now. Until it was, an action menu opened with
+  the keyboard never heard the one moment its rows were both drawn and in the top layer, which
+  is the only moment they can take focus: `openPopover` is called by the render that the key
+  press sets off, and `imba.commit!` does not bring it forward.
+- **Focus-after-open is a two-step dance** everywhere, for that reason: the control remembers
+  that it wants to focus something (`#focusFirst`, `#focusCalendar`, `#focusRow`) and does it
+  when the popover says it is up.
+- `placePopover` grew sides (`start`, `end`) and centring, since a Popover a page uses directly
+  wants to hang beside something as often as below it. The three existing callers pass what
+  they always passed and behave exactly as before.
+- **Quick actions is written from simba's tokens, not Spectrum's package.**
+  `@spectrum-css/quickaction` is from before the token rename: it reads
+  `--spectrum-global-dimension-*` and `--spectrum-alias-*`, which nothing in this library
+  declares, so every rule in it would have fallen back to nothing. The component is `--local`
+  and the notes above it say why.
+- **A preview that writes every value on every render fights its own component.** The quick
+  actions bar came up on hover and was shut again a frame later, because the playground pushed
+  `open: false` back in. `changedValues(#applied, values)` is the pattern; it exists for
+  exactly this and is now in every preview whose component changes its own state.
+
 ### Fixed after a read-through of batch 11
 
 - **One press, four `select` events.** A row emits `select`, which bubbles; the Menu answered

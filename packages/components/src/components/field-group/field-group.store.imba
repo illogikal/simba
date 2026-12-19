@@ -23,7 +23,7 @@ export const FieldGroupStore = types.model('FieldGroupStore', {
 	# invalid and has nothing to say here is a group that tells a reader only that something
 	# is wrong, which is the thing `validation` on its own could never fix.
 	errorText: types.optional(types.string, '')
-	validation: types.optional(types.enumeration('ValidationState', VALIDATION_STATES), 'none')
+	validation: types.optional(types.enumeration('ValidationState', VALIDATION_STATES), 'neutral')
 	required: types.optional(types.boolean, no)
 	disabled: types.optional(types.boolean, no)
 }).views(do(store)

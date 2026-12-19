@@ -1351,6 +1351,318 @@ describe("Accordion behaviour in the page", () => {
 	});
 });
 
+describe("Picker behaviour in the page", () => {
+	test("the button opens the list, a row is picked, and the button says so", async () => {
+		const { page, errors } = await open(
+			"/components/picker?label=Country&options=gb%3DUnited+Kingdom%2Cfr%3DFrance%2Cde%3DGermany",
+		);
+		const button = page.locator(".isn-Stage-canvas .spectrum-Picker");
+		expect((await button.innerText()).trim()).toBe("Select an option");
+		await button.click();
+		await page.waitForTimeout(250);
+		expect(
+			await page
+				.locator(".isn-Picker-popup")
+				.first()
+				.evaluate((el) => el.matches(":popover-open")),
+		).toBe(true);
+		expect(await page.locator(".isn-Picker-popup [role=option]").count()).toBe(3);
+		await page.locator(".isn-Picker-popup [role=option]", { hasText: "France" }).click();
+		await page.waitForTimeout(250);
+		expect((await button.innerText()).trim()).toBe("France");
+		// the list shuts behind the pick, and the row that was picked is the ticked one
+		expect(
+			await page
+				.locator(".isn-Picker-popup")
+				.first()
+				.evaluate((el) => el.matches(":popover-open")),
+		).toBe(false);
+		await button.click();
+		await page.waitForTimeout(250);
+		expect(await page.locator(".isn-Picker-popup [role=option][aria-selected=true]").allTextContents()).toEqual([
+			"France",
+		]);
+		expect(errors).toEqual([]);
+		await page.close();
+	});
+
+	test("several at once: the list stays open, and the button counts them", async () => {
+		const { page, errors } = await open(
+			"/components/picker?label=Food&multiple=true&options=a%3DApple%2Cb%3DBanana%2Cc%3DCherry",
+		);
+		const button = page.locator(".isn-Stage-canvas .spectrum-Picker");
+		const rows = page.locator(".isn-Picker-popup [role=option]");
+		await button.click();
+		await page.waitForTimeout(250);
+		await rows.filter({ hasText: "Cherry" }).click();
+		await page.waitForTimeout(200);
+		// a multiple stays open: shutting it on every pick is how a page makes a reader open it
+		// five times
+		expect(
+			await page
+				.locator(".isn-Picker-popup")
+				.first()
+				.evaluate((el) => el.matches(":popover-open")),
+		).toBe(true);
+		expect((await button.innerText()).trim()).toBe("Cherry");
+		await rows.filter({ hasText: "Apple" }).click();
+		await page.waitForTimeout(200);
+		expect((await button.innerText()).trim()).toBe("2 selected");
+		// ticked in the order the options are written, whatever order they were pressed in
+		expect(await page.locator(".isn-Picker-popup [role=option][aria-selected=true]").allTextContents()).toEqual([
+			"Apple",
+			"Cherry",
+		]);
+		await rows.filter({ hasText: "Apple" }).click();
+		await page.waitForTimeout(200);
+		expect((await button.innerText()).trim()).toBe("Cherry");
+		expect(errors).toEqual([]);
+		await page.close();
+	});
+
+	test("the all-row means everything, and the button says so", async () => {
+		const { page, errors } = await open(
+			"/components/picker?label=Food&multiple=true&allSelector=true&allSelectorText=Everything&options=a%3DApple%2Cb%3DBanana",
+		);
+		const button = page.locator(".isn-Stage-canvas .spectrum-Picker");
+		const rows = page.locator(".isn-Picker-popup [role=option]");
+		expect((await button.innerText()).trim()).toBe("Everything");
+		await button.click();
+		await page.waitForTimeout(250);
+		expect((await rows.first().innerText()).trim()).toBe("Everything");
+		expect(await rows.first().getAttribute("aria-selected")).toBe("true");
+		await rows.filter({ hasText: "Banana" }).click();
+		await page.waitForTimeout(200);
+		expect([(await button.innerText()).trim(), await rows.first().getAttribute("aria-selected")]).toEqual([
+			"Banana",
+			"false",
+		]);
+		// the all-row clears the others rather than joining them
+		await rows.first().click();
+		await page.waitForTimeout(200);
+		expect((await button.innerText()).trim()).toBe("Everything");
+		expect(errors).toEqual([]);
+		await page.close();
+	});
+
+	test("the button form, and the one with nothing but a mark", async () => {
+		const { page, errors } = await open("/components/picker?asButton=true&value=b&options=a%3DApple%2Cb%3DBanana");
+		const button = page.locator(".isn-Stage-canvas .spectrum-PickerButton");
+		expect((await button.innerText()).trim()).toBe("Banana");
+		// a mark with nothing but a viewBox has no size of its own, and the fill is a flex row:
+		// it grew to the height of the button and pushed the words out of it (batch 12)
+		expect(
+			await button
+				.locator("svg")
+				.first()
+				.evaluate((el) => Math.round(el.getBoundingClientRect().width)),
+		).toBe(10);
+		await button.click();
+		await page.waitForTimeout(250);
+		expect(
+			await page
+				.locator(".isn-Picker-popup")
+				.first()
+				.evaluate((el) => el.matches(":popover-open")),
+		).toBe(true);
+		await page.keyboard.press("Escape");
+		await page.goto(
+			`${page.url().split("?")[0]}?asButton=true&iconOnly=true&buttonRounded=true&label=Food&options=a%3DApple%2Cb%3DBanana`,
+		);
+		await page.waitForTimeout(400);
+		// no words at all, so the picker's own label is what a screen reader is given: "Show
+		// options", what a button on the end of somebody else's field is called, says nothing
+		// about which list this one opens
+		expect((await button.innerText()).trim()).toBe("");
+		expect(await button.getAttribute("aria-label")).toBe("Food");
+		expect(errors).toEqual([]);
+		await page.close();
+	});
+
+	test("the rows are on their way: no list until they are here", async () => {
+		const { page, errors } = await open("/components/picker?label=Food&loading=true&options=a%3DApple");
+		const button = page.locator(".isn-Stage-canvas .spectrum-Picker");
+		expect(await page.locator(".isn-Stage-canvas .spectrum-ProgressCircle").count()).toBe(1);
+		expect(await page.locator(".isn-Stage-canvas .isn-Picker-chevron").count()).toBe(0);
+		await button.click();
+		await page.waitForTimeout(250);
+		expect(
+			await page
+				.locator(".isn-Picker-popup")
+				.first()
+				.evaluate((el) => el.matches(":popover-open")),
+		).toBe(false);
+		expect(errors).toEqual([]);
+		await page.close();
+	});
+
+	test("the arrow keys open the list and walk it, Escape gives the button back", async () => {
+		const { page, errors } = await open(
+			"/components/picker?label=Country&options=gb%3DUnited+Kingdom%2Cfr%3DFrance%2Cde%3DGermany&value=fr",
+		);
+		const button = page.locator(".isn-Stage-canvas .spectrum-Picker");
+		await button.focus();
+		await page.keyboard.press("ArrowDown");
+		await page.waitForTimeout(300);
+		// it opens on the row that is picked rather than at the top of the list
+		expect(await page.evaluate(() => document.activeElement?.textContent?.trim())).toBe("France");
+		await page.keyboard.press("ArrowDown");
+		await page.keyboard.press("Enter");
+		await page.waitForTimeout(250);
+		expect((await button.innerText()).trim()).toBe("Germany");
+		expect(await button.evaluate((el) => document.activeElement === el)).toBe(true);
+		await page.keyboard.press("ArrowDown");
+		await page.waitForTimeout(250);
+		await page.keyboard.press("Escape");
+		await page.waitForTimeout(250);
+		expect(
+			await page
+				.locator(".isn-Picker-popup")
+				.first()
+				.evaluate((el) => el.matches(":popover-open")),
+		).toBe(false);
+		expect(await button.evaluate((el) => document.activeElement === el)).toBe(true);
+		// a letter picks the next row starting with it, the way a native select does
+		await page.keyboard.press("u");
+		await page.waitForTimeout(250);
+		expect((await button.innerText()).trim()).toBe("United Kingdom");
+		expect(errors).toEqual([]);
+		await page.close();
+	});
+
+	test("the chevron turns over while the list is up", async () => {
+		const { page, errors } = await open("/components/picker?label=Food&options=a%3DApple%2Cb%3DBanana");
+		const chevron = page.locator(".isn-Stage-canvas .isn-Picker-chevron");
+		expect(await chevron.evaluate((el) => getComputedStyle(el).transform)).toBe("none");
+		await page.locator(".isn-Stage-canvas .spectrum-Picker").click();
+		await page.waitForTimeout(350);
+		// `transform`, not `rotate`: Imba reads `rotate` as its own transform sugar and writes
+		// it out as a variable nothing composes into a transform (batch 12)
+		expect(await chevron.evaluate((el) => getComputedStyle(el).transform)).toBe("matrix(-1, 0, 0, -1, 0, 0)");
+		expect(errors).toEqual([]);
+		await page.close();
+	});
+});
+
+describe("Popover behaviour in the page", () => {
+	test("it opens on its anchor, Escape and a press outside put it away", async () => {
+		const { page, errors } = await open("/components/popover");
+		const popup = page.locator(".isn-Stage-canvas .isn-Popover").first();
+		const button = page.locator(".isn-Stage-canvas .spectrum-Button").first();
+		expect(await popup.evaluate((el) => el.matches(":popover-open"))).toBe(false);
+		await button.click();
+		await page.waitForTimeout(300);
+		expect(await popup.evaluate((el) => el.matches(":popover-open"))).toBe(true);
+		// it hangs under the button it was given as an anchor
+		const card = (await popup.boundingBox())!;
+		const trigger = (await button.boundingBox())!;
+		expect(card.y).toBeGreaterThanOrEqual(trigger.y + trigger.height);
+		await page.keyboard.press("Escape");
+		await page.waitForTimeout(300);
+		expect(await popup.evaluate((el) => el.matches(":popover-open"))).toBe(false);
+		await button.click();
+		await page.waitForTimeout(300);
+		expect(await popup.evaluate((el) => el.matches(":popover-open"))).toBe(true);
+		// a press anywhere else shuts it, and the press that opened it does not count
+		await page.mouse.click(20, 20);
+		await page.waitForTimeout(300);
+		expect(await popup.evaluate((el) => el.matches(":popover-open"))).toBe(false);
+		expect(errors).toEqual([]);
+		await page.close();
+	});
+});
+
+describe("Radio group behaviour in the page", () => {
+	test("picking one button unpicks the rest, and the group reports the value", async () => {
+		const { page, errors } = await open("/components/radio?label=Notify+me&value=email");
+		const inputs = page.locator(".isn-Stage-canvas .spectrum-Radio-input");
+		expect(await inputs.count()).toBe(3);
+		expect(await inputs.evaluateAll((els) => els.map((el) => (el as HTMLInputElement).checked))).toEqual([
+			true,
+			false,
+			false,
+		]);
+		// one name across the set is what makes the browser treat them as one group
+		const names = await inputs.evaluateAll((els) => els.map((el) => (el as HTMLInputElement).name));
+		expect(new Set(names).size).toBe(1);
+		expect(names[0]).toBeTruthy();
+		await page.locator(".isn-Stage-canvas .spectrum-Radio", { hasText: "By text" }).click();
+		await page.waitForTimeout(250);
+		expect(await inputs.evaluateAll((els) => els.map((el) => (el as HTMLInputElement).checked))).toEqual([
+			false,
+			true,
+			false,
+		]);
+		expect(errors).toEqual([]);
+		await page.close();
+	});
+
+	test("read-only puts a press back", async () => {
+		const { page, errors } = await open("/components/radio?label=Notify+me&value=email&readOnly=true");
+		const inputs = page.locator(".isn-Stage-canvas .spectrum-Radio-input");
+		await page.locator(".isn-Stage-canvas .spectrum-Radio", { hasText: "By text" }).click();
+		await page.waitForTimeout(250);
+		expect(await inputs.evaluateAll((els) => els.map((el) => (el as HTMLInputElement).checked))).toEqual([
+			true,
+			false,
+			false,
+		]);
+		expect(errors).toEqual([]);
+		await page.close();
+	});
+});
+
+describe("Rating behaviour in the page", () => {
+	test("a press rates, pressing the last star again clears it, and the arrows step", async () => {
+		const { page, errors } = await open("/components/rating?label=Rate+this+film&value=2");
+		const rating = page.locator(".isn-Stage-canvas .spectrum-Rating");
+		const stars = page.locator(".isn-Stage-canvas .spectrum-Rating-icon");
+		expect(await rating.getAttribute("aria-valuenow")).toBe("2");
+		expect(await rating.getAttribute("aria-valuetext")).toBe("2 of 5");
+		await stars.nth(3).click();
+		await page.waitForTimeout(250);
+		expect(await rating.getAttribute("aria-valuenow")).toBe("4");
+		expect(await stars.evaluateAll((els) => els.filter((el) => el.classList.contains("is-selected")).length)).toBe(4);
+		// pressing the star that is the rating clears it: the only way back to none with a pointer
+		await stars.nth(3).click();
+		await page.waitForTimeout(250);
+		expect(await rating.getAttribute("aria-valuenow")).toBe("0");
+		await rating.focus();
+		await page.keyboard.press("ArrowRight");
+		await page.keyboard.press("ArrowRight");
+		await page.waitForTimeout(250);
+		expect(await rating.getAttribute("aria-valuenow")).toBe("2");
+		await page.keyboard.press("End");
+		await page.waitForTimeout(250);
+		expect(await rating.getAttribute("aria-valuenow")).toBe("5");
+		expect(errors).toEqual([]);
+		await page.close();
+	});
+});
+
+describe("Quick actions behaviour in the page", () => {
+	test("the bar comes up on hover and on focus, and is out of reach while it is down", async () => {
+		const { page, errors } = await open("/components/quick-actions");
+		const bar = page.locator(".isn-Stage-canvas .isn-QuickActions");
+		expect(await bar.evaluate((el) => getComputedStyle(el).opacity)).toBe("0");
+		// down means out of reach, not merely invisible
+		expect(await bar.getAttribute("aria-hidden")).toBe("true");
+		await page.locator(".isn-QuickActionsDemo-thing").hover();
+		await page.waitForTimeout(350);
+		expect(await bar.evaluate((el) => getComputedStyle(el).opacity)).toBe("1");
+		expect(await bar.getAttribute("aria-hidden")).toBe(null);
+		await page.mouse.move(5, 5);
+		await page.waitForTimeout(350);
+		expect(await bar.evaluate((el) => getComputedStyle(el).opacity)).toBe("0");
+		// the half that is usually left out: the keyboard brings it up too
+		await page.locator(".isn-QuickActionsDemo-thing").focus();
+		await page.waitForTimeout(350);
+		expect(await bar.evaluate((el) => getComputedStyle(el).opacity)).toBe("1");
+		expect(errors).toEqual([]);
+		await page.close();
+	});
+});
+
 describe("Menu behaviour in the page", () => {
 	test("a menu you can pick from does the picking: one row, or several", async () => {
 		const { page, errors } = await open("/components/menu?selection=multiple");

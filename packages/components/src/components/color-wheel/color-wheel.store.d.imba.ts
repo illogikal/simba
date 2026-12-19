@@ -9,7 +9,7 @@ export interface ColorWheelProps {
 	format: "hex" | "rgb" | "hsl" | "oklch";
 	size: string;
 	thickness: string;
-	validation: "none" | "valid" | "invalid";
+	validation: "valid" | "invalid" | "neutral";
 	disabled: boolean;
 }
 

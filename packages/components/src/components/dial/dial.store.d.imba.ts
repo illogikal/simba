@@ -16,7 +16,7 @@ export interface DialProps {
 	label: string;
 	showValue: boolean;
 	size: "M" | "S";
-	validation: "none" | "valid" | "invalid";
+	validation: "valid" | "invalid" | "neutral";
 	disabled: boolean;
 }
 

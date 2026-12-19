@@ -29,7 +29,7 @@ export const datePickerDocs = defineDocs({
 		size: { type: "enum", default: "M", group: "appearance", options: enumOptions(DATE_PICKER_SIZES) },
 		quiet: { type: "boolean", default: false, group: "appearance" },
 		fullWidth: { type: "boolean", default: false, group: "appearance" },
-		validation: { type: "enum", default: "none", group: "state", options: enumOptions(VALIDATION_STATES) },
+		validation: { type: "enum", default: "neutral", group: "state", options: enumOptions(VALIDATION_STATES) },
 		disabled: { type: "boolean", default: false, group: "state" },
 		readOnly: { type: "boolean", default: false, group: "state" },
 		open: { type: "boolean", default: false, group: "state" },

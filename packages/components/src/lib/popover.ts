@@ -20,6 +20,9 @@ export const POPOVER_GAP = 4;
 /** Which edge of the trigger the popup lines up with. */
 export type PopoverAlign = "start" | "end";
 
+/** Which side of the trigger the popup hangs off. */
+export type PopoverSide = "bottom" | "top" | "start" | "end";
+
 export type PlacePopoverOptions = {
 	/** what the popup hangs off — the field, the button, the whole control */
 	anchor: HTMLElement;
@@ -27,8 +30,12 @@ export type PlacePopoverOptions = {
 	popup: HTMLElement;
 	/** space between the two; defaults to `POPOVER_GAP` */
 	gap?: number;
+	/** which side it hangs off; defaults to below, flipping above when there is no room */
+	side?: PopoverSide;
 	/** which edge they line up on; defaults to the start edge */
 	align?: PopoverAlign;
+	/** centre it on the anchor instead, on whichever axis `align` is not the one in use */
+	centered?: boolean;
 	/** the popup takes the anchor's width exactly (a combo box's list under its field) */
 	matchWidth?: boolean;
 	/** the popup is never narrower than the anchor (a menu under its button) */
@@ -157,7 +164,15 @@ export function closePopover(popup: HTMLElement | null | undefined): void {
  * resize and on scroll — a scroll anywhere can move the anchor out from under its popup.
  */
 export function placePopover(options: PlacePopoverOptions): void {
-	const { anchor, popup, align = "start", matchWidth = false, minWidth = false } = options;
+	const {
+		anchor,
+		popup,
+		side = "bottom",
+		align = "start",
+		centered = false,
+		matchWidth = false,
+		minWidth = false,
+	} = options;
 	if (!anchor || !popup) return;
 	const gap = options.gap ?? POPOVER_GAP;
 
@@ -167,15 +182,56 @@ export function placePopover(options: PlacePopoverOptions): void {
 	if (minWidth) popup.style.minWidth = `${Math.round(trigger.width)}px`;
 
 	const box = popup.getBoundingClientRect();
-	const below = window.innerHeight - trigger.bottom - gap;
-	const above = trigger.top - gap;
-	const drop = below >= box.height || below >= above;
-	const top = drop ? trigger.bottom + gap : Math.max(gap, trigger.top - gap - box.height);
-	const edge = align === "end" ? trigger.right - box.width : trigger.left;
-	const left = Math.min(Math.max(gap, edge), Math.max(gap, window.innerWidth - box.width - gap));
+	// in a right-to-left page the start edge is the right-hand one, and a popover on the
+	// "start" side of its anchor is the one to its right
+	const rtl = getComputedStyle(anchor).direction === "rtl";
+	const sideways = side === "start" || side === "end";
+
+	/** keep a coordinate inside the viewport, whichever axis it is on */
+	const clamp = (value: number, length: number, room: number) =>
+		Math.min(Math.max(gap, value), Math.max(gap, room - length - gap));
+
+	let top: number;
+	let left: number;
+	let landed: string;
+
+	if (sideways) {
+		// left or right of the anchor, flipping to the other side only when this one has no
+		// room and the other has more
+		const wantsRight = side === "end" ? !rtl : rtl;
+		const roomRight = window.innerWidth - trigger.right - gap;
+		const roomLeft = trigger.left - gap;
+		const right = wantsRight
+			? roomRight >= box.width || roomRight >= roomLeft
+			: !(roomLeft >= box.width || roomLeft >= roomRight);
+		left = right ? trigger.right + gap : Math.max(gap, trigger.left - gap - box.width);
+		const edge = centered
+			? trigger.top + (trigger.height - box.height) / 2
+			: align === "end"
+				? trigger.bottom - box.height
+				: trigger.top;
+		top = clamp(edge, box.height, window.innerHeight);
+		landed = right ? "end" : "start";
+	} else {
+		// below the anchor, flipping above only when there is not room below *and* there is
+		// more room above — so a field near the bottom of a long page opens upwards, but one
+		// with a little room below still opens the way the reader expects
+		const wantsDown = side !== "top";
+		const below = window.innerHeight - trigger.bottom - gap;
+		const above = trigger.top - gap;
+		const drop = wantsDown ? below >= box.height || below >= above : !(above >= box.height || above >= below);
+		top = drop ? trigger.bottom + gap : Math.max(gap, trigger.top - gap - box.height);
+		const edge = centered
+			? trigger.left + (trigger.width - box.width) / 2
+			: align === "end"
+				? trigger.right - box.width
+				: trigger.left;
+		left = clamp(edge, box.width, window.innerWidth);
+		landed = drop ? "bottom" : "top";
+	}
 
 	popup.style.top = `${Math.round(top)}px`;
 	popup.style.left = `${Math.round(left)}px`;
 	// which way the entry animation travels, so the popup comes out of its trigger either way
-	popup.dataset.side = drop ? "bottom" : "top";
+	popup.dataset.side = landed;
 }

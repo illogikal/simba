@@ -5,10 +5,10 @@
  * One `validation` prop rather than two booleans. A field cannot be valid and invalid at the
  * same time, and a pair of booleans lets a page say it is: the enum makes the impossible state
  * impossible, keeps `aria-invalid` in one place, and leaves room for a third state later
- * (Spectrum has no "warning" field today, but its buttons do). `none` is the default, which is
- * what a field looks like before anybody has checked it — not "valid".
+ * (Spectrum has no "warning" field today, but its buttons do). `neutral` is the default, which
+ * is what a field looks like before anybody has checked it — not "valid".
  */
-export const VALIDATION_STATES = ["none", "valid", "invalid"] as const;
+export const VALIDATION_STATES = ["valid", "invalid", "neutral"] as const;
 
 export type ValidationState = (typeof VALIDATION_STATES)[number];
 

@@ -18,7 +18,7 @@ export interface ComboBoxProps {
 	filter: "contains" | "starts" | "none";
 	size: "S" | "M" | "L" | "XL";
 	quiet: boolean;
-	validation: "none" | "valid" | "invalid";
+	validation: "valid" | "invalid" | "neutral";
 	fullWidth: boolean;
 	loading: boolean;
 	disabled: boolean;
