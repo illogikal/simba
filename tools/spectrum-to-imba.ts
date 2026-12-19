@@ -282,18 +282,15 @@ export const SOURCES: StyleSource[] = [
 		title: "Spectrum drop zone",
 		package: "@spectrum-css/dropzone",
 		files: ["dist/index.css", "dist/themes/express.css"],
-		// what a drop zone holds before anything is dropped on it: a drawing, a heading and a
-		// line of help. There is no IllustratedMessage component yet to keep this in.
-		with: [{ package: "@spectrum-css/illustratedmessage", files: ["dist/index.css"] }],
+		// what a drop zone holds before anything is dropped on it is an <IllustratedMessage>,
+		// which carries @spectrum-css/illustratedmessage itself
 	},
 	{
 		out: "src/components/field-group/field-group.styles.imba",
 		title: "Spectrum field group",
 		package: "@spectrum-css/fieldgroup",
 		files: ["dist/index.css"],
-		// the words under a group — its help, and what it says when the group is wrong. There
-		// is no HelpText component yet to keep this in; TODO.md has it.
-		with: [{ package: "@spectrum-css/helptext", files: ["dist/index.css"] }],
+		// the words under a group are a <HelpText>, which carries @spectrum-css/helptext itself
 	},
 	{
 		out: "src/components/tabs/tabs.styles.imba",
@@ -306,6 +303,36 @@ export const SOURCES: StyleSource[] = [
 		title: "Spectrum calendar",
 		package: "@spectrum-css/calendar",
 		files: ["dist/index.css", "dist/themes/express.css"],
+	},
+	{
+		out: "src/components/help-text/help-text.styles.imba",
+		title: "Spectrum help text",
+		package: "@spectrum-css/helptext",
+		files: ["dist/index.css"],
+	},
+	{
+		out: "src/components/illustrated-message/illustrated-message.styles.imba",
+		title: "Spectrum illustrated message",
+		package: "@spectrum-css/illustratedmessage",
+		files: ["dist/index.css"],
+	},
+	{
+		out: "src/components/in-field-button/in-field-button.styles.imba",
+		title: "Spectrum in field button",
+		package: "@spectrum-css/infieldbutton",
+		files: ["dist/index.css", "dist/themes/express.css"],
+	},
+	{
+		out: "src/components/in-line-alert/in-line-alert.styles.imba",
+		title: "Spectrum in line alert",
+		package: "@spectrum-css/inlinealert",
+		files: ["dist/index.css"],
+	},
+	{
+		out: "src/components/link/link.styles.imba",
+		title: "Spectrum link",
+		package: "@spectrum-css/link",
+		files: ["dist/index.css"],
 	},
 ];
 

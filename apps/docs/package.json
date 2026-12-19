@@ -20,6 +20,16 @@
 		"tinycolor2": "^1.6.0"
 	},
 	"devDependencies": {
+		"@spectrum-css/link": "catalog:",
+		"@spectrum-css/inlinealert": "catalog:",
+		"@spectrum-css/infieldbutton": "catalog:",
+		"@spectrum-css/tabs": "catalog:",
+		"@spectrum-css/fieldgroup": "catalog:",
+		"@spectrum-css/dropzone": "catalog:",
+		"@spectrum-css/dialog": "catalog:",
+		"@spectrum-css/floatingactionbutton": "catalog:",
+		"@spectrum-css/dropindicator": "catalog:",
+		"@spectrum-css/divider": "catalog:",
 		"@spectrum-css/colorwheel": "catalog:",
 		"@spectrum-css/colorslider": "catalog:",
 		"@spectrum-css/colorarea": "catalog:",

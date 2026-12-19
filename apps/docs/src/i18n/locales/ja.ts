@@ -132,6 +132,18 @@ const ja: Messages = {
 			progress: "進行状況",
 		},
 		values: {
+			standalone: "単独",
+			marker: "蛍光ペンの帯",
+			full: "行全体",
+			underline: "下線",
+			upload: "アップロード",
+			notFound: "見つからない",
+			error: "エラー",
+			polite: "合間を待つ",
+			assertive: "割り込む",
+			staticBlack: "常に黒",
+			inline: "行の中",
+			screen: "ページの上",
 			invalid: "検査して誤り",
 			valid: "検査して問題なし",
 			contains: "行のどこかに一致",
@@ -246,6 +258,282 @@ const ja: Messages = {
 		},
 	},
 	components: {
+		loading: {
+			name: "読み込み中",
+			description:
+				"待ち時間を描く。進捗の輪、あるいは自前のアイコンを回して、待っている場所に置く。行の中、面の中央、面の上、ページの上。",
+			props: {
+				active: {
+					description: "何かを待っている。束ねておけば、それに合わせて出入りする。",
+				},
+				placement: {
+					description: "どこに置くか。後ろを暗くするかどうかも決まる。",
+				},
+				size: {
+					description: "輪の大きさ。",
+				},
+				label: {
+					description: "何を待っているか。文言を描かないときも読み上げられる。",
+				},
+				showLabel: {
+					description: "読み上げるだけでなく、輪の下に文言も描く。",
+				},
+				icon: {
+					description: "進捗の輪の代わりに回すワークフローアイコン。",
+				},
+				delay: {
+					description: "何も描かずに待つ時間（ミリ秒）。これより早く終われば何も出ない。",
+				},
+				value: {
+					description: "どこまで進んだか（0〜100）。長さが分からないときは空のまま。",
+				},
+				current: {
+					description: "周りの文字と同じ色で描く。画像や色のついた面のために。",
+				},
+			},
+			presets: {
+				partWayThrough: "途中まで",
+				unknownLength: "長さの分からない待ち",
+				default: "既定",
+				inAPanel: "面の中",
+				overAPanel: "面の上",
+				anIcon: "自前のアイコン",
+				delayed: "少し待ってから",
+			},
+			demo: { panel: "この面の中身" },
+		},
+
+		"highlight-text": {
+			name: "ハイライト",
+			description: "蛍光ペン。文言の後ろに色の帯を敷く。色は飾りなので読み上げには出ない。",
+			props: {
+				label: {
+					description: "印をつける文言。",
+				},
+				color: {
+					description: "どの Spectrum の色で引くか。",
+				},
+				customColor: {
+					description: "任意の CSS の色。上の指定より優先される。",
+				},
+				treatment: {
+					description: "文言を横切る帯、行全体の塗り、あるいは下の太い線。",
+				},
+				weight: {
+					description: "帯の高さ。行に対する割合で、1 は行全体。",
+				},
+			},
+			presets: {
+				default: "既定",
+				underline: "下線",
+				full: "行全体",
+				thin: "細い帯",
+				aColourOfYourOwn: "自前の色",
+			},
+			demo: { fromTheSlot: "スロットから", fromTheStore: "ストアから" },
+			slots: {
+				default: "`label` で渡さないときの文言。",
+			},
+		},
+
+		link: {
+			name: "リンク",
+			description:
+				"文章の中の、どこかへ連れていく一語二語。このアプリ内へのリンクはルーターが引き受けるのでページは読み込み直されず、それ以外はただのアンカーになる。",
+			props: {
+				label: {
+					description: "リンクになる文言。",
+				},
+				href: {
+					description: "どこへ行くか。",
+				},
+				target: {
+					description: "どの窓で開くか。_blank は新しいタブで開き、rel=noopener が付く。",
+				},
+				download: {
+					description: "開かずに、この名前で保存する。",
+				},
+				variant: {
+					description: "青、または周りの文字と同じ色。",
+				},
+				treatment: {
+					description: "テーマに関わらず白か黒。画像の上のリンクのために。",
+				},
+				quiet: {
+					description: "ポインターが乗るまで下線を引かない。文章の中のリンクには向かない。",
+				},
+				active: {
+					description: "いま見ているページ。",
+				},
+				disabled: {
+					description: "無効。文言はそのままだが、タブで止まらず Enter でも動かない。",
+				},
+			},
+			presets: {
+				default: "既定",
+				inText: "文章の中",
+				quiet: "控えめ",
+				external: "外部サイト",
+				current: "いまのページ",
+				disabled: "無効",
+			},
+			slots: {
+				default: "`label` で渡さないときの文言。",
+			},
+		},
+
+		"in-line-alert": {
+			name: "インラインアラート",
+			description:
+				"ページの中、関わりのある場所に置く囲み。ダイアログのように上に重ねず、トーストのように隅にも出さない。",
+			props: {
+				footerButtons: { description: "消すボタンの代わりに、自前のボタンを二つ文言の下に置く。" },
+				header: {
+					description: "上に置く太字の一行。",
+				},
+				content: {
+					description: "伝えたい内容。",
+				},
+				variant: {
+					description: "何についてか。知らせ、うまくいったこと、気をつけること、うまくいかなかったこと。",
+				},
+				live: {
+					description: "読み上げへの伝え方。最初からページにあるものは none のままでよい。",
+				},
+				dismissible: {
+					description: "文言の下に、このアラートを消すボタンを描く。",
+				},
+				dismissLabel: {
+					description: "そのボタンの名前。",
+				},
+				dismissed: {
+					description: "すでに消されていて、何も描いていない。",
+				},
+			},
+			presets: {
+				buttonsOfYourOwn: "自前のボタン",
+				default: "既定",
+				positive: "うまくいった",
+				negative: "うまくいかなかった",
+				notice: "知っておくこと",
+				dismissible: "消せる",
+			},
+			demo: { later: "あとで", plans: "プランを見る" },
+			slots: {
+				default: "`content` で渡さないときの内容。",
+				header: "`header` で渡さないときの上の行。",
+				footer: "消すボタンに代わる、自前のボタン。",
+			},
+			events: {
+				dismiss: "ボタンでアラートが消された。",
+			},
+		},
+
+		"in-field-button": {
+			name: "入力欄内ボタン",
+			description: "入力欄の端につながったボタン。一覧を開く山形、数を上げ下げする二つ半分、伏せ字を見せる目。",
+			props: {
+				icon: {
+					description: "どのワークフローアイコンを描くか。",
+				},
+				label: {
+					description: "何をするボタンか。アイコンが見えない人のために。",
+				},
+				position: {
+					description:
+						"入力欄のどの辺につながるか。その辺は角を立てたままになる。上と下は数の上げ下げの二つ半分、単独なら四隅とも丸いまま。",
+				},
+				size: {
+					description: "乗る入力欄に合わせたボタンの大きさ。",
+				},
+				quiet: {
+					description: "背景とつなぎ目をなくし、入力欄の上にアイコンだけを残す。",
+				},
+				controls: {
+					description: "結びついている入力欄の id。読み上げのために。",
+					placeholder: "乗っている入力欄の id",
+				},
+				disabled: {
+					description: "無効。ポインターもキーボードも押下も受け付けない。",
+				},
+			},
+			presets: {
+				standalone: "単独",
+				onTheLeft: "左側",
+				default: "既定",
+				stepperUp: "数の上げ下げの片方",
+				quiet: "控えめ",
+				large: "大",
+				disabled: "無効",
+			},
+			events: {
+				click: "ボタンが押された。",
+			},
+		},
+
+		"illustrated-message": {
+			name: "イラスト付きメッセージ",
+			description:
+				"絵と、何が起きたかの一行と、どうすればよいかの一行。空の一覧、結果のない検索、存在しないページのために。",
+			props: {
+				heading: {
+					description: "何が起きたかを伝える行。",
+				},
+				description: {
+					description: "どうすればよいかを伝える行。",
+				},
+				illustration: {
+					description: "どの絵を出すか。none を選べば、イラスト用スロットに自前の絵を置ける。",
+				},
+				cta: {
+					description: "文言の下にボタンの場所を空ける。",
+				},
+			},
+			presets: {
+				default: "既定",
+				noResults: "見つからない",
+				error: "消えている",
+				wordsOnly: "文言のみ",
+			},
+			slots: {
+				default: "`description` で渡さないときの、どうすればよいかの行。",
+				illustration: "備え付けの絵に代わる自前の絵。",
+				heading: "`heading` で渡さないときの、何が起きたかの行。",
+				cta: "文言の下のボタン。`cta` が要る。",
+			},
+		},
+
+		"help-text": {
+			name: "ヘルプテキスト",
+			description: "入力欄の下に置く一文。何を書けばよいか、あるいは書かれたものの何が違うかを伝える。",
+			props: {
+				label: {
+					description: "表示する文言。",
+				},
+				variant: {
+					description: "助言なら灰色、誤りなら赤。",
+				},
+				size: {
+					description: "上の入力欄に合わせた文字の大きさ。",
+				},
+				icon: {
+					description: "文言の前に警告の印を置く。赤のときだけ。",
+				},
+				disabled: {
+					description: "灰色にする。入力欄が使えないとき。",
+				},
+			},
+			presets: {
+				default: "既定",
+				error: "誤りの説明",
+				large: "大",
+				disabled: "無効",
+			},
+			slots: {
+				default: "`label` で渡さないときの文言。",
+			},
+		},
+
 		tour: {
 			name: "ツアー",
 			description: "ページを案内して回る仕組み。一つずつ立ち止まり、それが何のためのものかを札で伝える。",
@@ -492,6 +780,7 @@ const ja: Messages = {
 			name: "ドロップゾーン",
 			description: "ファイルをドラッグして落とす破線の枠。選んで渡したい人のために、裏にリンクも置いてある。",
 			props: {
+				illustration: { description: "文言の上に置く絵。none を選べば、イラスト用スロットに自前の絵を置ける。" },
 				heading: { description: "中央の行。何を落とせるかを示す。" },
 				description: { description: "その下の行。ファイルを選ぶリンクが入る。" },
 				accept: { description: "選択時に出すファイルの種類。ファイル入力がそのまま受け取る書き方。" },

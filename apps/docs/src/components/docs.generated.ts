@@ -2,7 +2,7 @@
 import type { DocSpec } from "../docs/spec";
 
 /** Every documented component, in folder order. */
-export const docIds: string[] = ["accordion", "action-bar", "action-button", "action-group", "action-menu", "asset", "asset-card", "asset-list", "audio-player", "avatar", "badge", "breadcrumbs", "button", "button-group", "calendar", "card", "card-container", "carousel", "checkbox", "clear-button", "clickout", "close-button", "coach-indicator", "coach-mark", "color-area", "color-handle", "color-loupe", "color-slider", "color-wheel", "combo-box", "countdown", "counter", "cycle-button", "date-picker", "device-mockup", "dial", "dialog", "divider", "drawer", "drop-indicator", "drop-zone", "field-group", "field-label", "floating-action-button", "gallery-card", "icon", "progress-circle", "scroll-menu", "tabs", "tour"];
+export const docIds: string[] = ["accordion", "action-bar", "action-button", "action-group", "action-menu", "asset", "asset-card", "asset-list", "audio-player", "avatar", "badge", "breadcrumbs", "button", "button-group", "calendar", "card", "card-container", "carousel", "checkbox", "clear-button", "clickout", "close-button", "coach-indicator", "coach-mark", "color-area", "color-handle", "color-loupe", "color-slider", "color-wheel", "combo-box", "countdown", "counter", "cycle-button", "date-picker", "device-mockup", "dial", "dialog", "divider", "drawer", "drop-indicator", "drop-zone", "field-group", "field-label", "floating-action-button", "gallery-card", "help-text", "highlight-text", "icon", "illustrated-message", "in-field-button", "in-line-alert", "link", "loading", "progress-circle", "scroll-menu", "tabs", "tour"];
 
 /** Each component's spec, loaded with its page (src/docs/registry.ts caches them). */
 export const docLoaders: Record<string, () => Promise<DocSpec>> = {
@@ -51,7 +51,14 @@ export const docLoaders: Record<string, () => Promise<DocSpec>> = {
 	"field-label": () => import("./field-label/field-label.docs").then((m) => m.fieldLabelDocs),
 	"floating-action-button": () => import("./floating-action-button/floating-action-button.docs").then((m) => m.floatingActionButtonDocs),
 	"gallery-card": () => import("./gallery-card/gallery-card.docs").then((m) => m.galleryCardDocs),
+	"help-text": () => import("./help-text/help-text.docs").then((m) => m.helpTextDocs),
+	"highlight-text": () => import("./highlight-text/highlight-text.docs").then((m) => m.highlightTextDocs),
 	icon: () => import("./icon/icon.docs").then((m) => m.iconDocs),
+	"illustrated-message": () => import("./illustrated-message/illustrated-message.docs").then((m) => m.illustratedMessageDocs),
+	"in-field-button": () => import("./in-field-button/in-field-button.docs").then((m) => m.inFieldButtonDocs),
+	"in-line-alert": () => import("./in-line-alert/in-line-alert.docs").then((m) => m.inLineAlertDocs),
+	link: () => import("./link/link.docs").then((m) => m.linkDocs),
+	loading: () => import("./loading/loading.docs").then((m) => m.loadingDocs),
 	"progress-circle": () => import("./progress-circle/progress-circle.docs").then((m) => m.progressCircleDocs),
 	"scroll-menu": () => import("./scroll-menu/scroll-menu.docs").then((m) => m.scrollMenuDocs),
 	tabs: () => import("./tabs/tabs.docs").then((m) => m.tabsDocs),

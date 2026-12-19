@@ -68,6 +68,9 @@
 		"@spectrum-css/helptext": "catalog:",
 		"@spectrum-css/icon": "catalog:",
 		"@spectrum-css/illustratedmessage": "catalog:",
+		"@spectrum-css/infieldbutton": "catalog:",
+		"@spectrum-css/inlinealert": "catalog:",
+		"@spectrum-css/link": "catalog:",
 		"@spectrum-css/progresscircle": "catalog:",
 		"@spectrum-css/tabs": "catalog:",
 		"@spectrum-css/tokens": "catalog:"

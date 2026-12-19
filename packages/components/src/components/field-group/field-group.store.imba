@@ -43,9 +43,6 @@ export const FieldGroupStore = types.model('FieldGroupStore', {
 		get labelClass
 			store.sideLabel ? 'spectrum-FieldGroup--sidelabel' : 'spectrum-FieldGroup--toplabel'
 
-		get helpSizeClass
-			"spectrum-HelpText--size{store.size}"
-
 		# the error replaces the help when there is one, because two lines of small grey and
 		# red text under one group is two things to read and one of them is stale
 		get shownHelp
@@ -55,8 +52,12 @@ export const FieldGroupStore = types.model('FieldGroupStore', {
 			!!store.shownHelp
 
 		# red words for the error, grey for the help
-		get helpVariantClass
-			store.isInvalid and store.errorText ? 'spectrum-HelpText--negative' : 'spectrum-HelpText--neutral'
+		get helpVariant
+			store.isInvalid and store.errorText ? 'negative' : 'neutral'
+
+		# the alert triangle belongs to the error, not to a hint
+		get showsErrorIcon
+			store.isInvalid and !!store.errorText
 	}
 ).actions(do(store)
 	{

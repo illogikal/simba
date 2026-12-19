@@ -890,10 +890,12 @@ body {
 }
 
 .isn-PresetCell-stage {
-	/* a fixed height, overriding the stage's own 220px minimum: these cells are for comparing
-	   at a glance, and a taller stage would push its caption out of line with its row */
-	min-block-size: 0;
-	block-size: 124px;
+	/* a short stage, overriding the stage's own 220px minimum: these cells are for comparing
+	   at a glance. It is a minimum rather than a fixed height, so a component that needs more
+	   room — an alert with buttons under it — grows the whole row instead of spilling over
+	   the caption and the cell below it. A grid row is as tall as its tallest cell, so the
+	   captions in a row stay in line either way. */
+	min-block-size: 124px;
 	padding: 16px;
 	border: 1px solid var(--spectrum-gray-300);
 	border-radius: var(--spectrum-corner-radius-100);

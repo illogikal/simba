@@ -35,7 +35,14 @@ import { createDropZoneStore } from "../src/components/drop-zone/drop-zone.imba"
 import { createFieldGroupStore } from "../src/components/field-group/field-group.imba";
 import { createFieldLabelStore } from "../src/components/field-label/field-label.imba";
 import { createFloatingActionButtonStore } from "../src/components/floating-action-button/floating-action-button.imba";
+import { createHelpTextStore } from "../src/components/help-text/help-text.imba";
+import { createHighlightTextStore } from "../src/components/highlight-text/highlight-text.imba";
 import { createIconStore, setIconBaseUrl } from "../src/components/icon/icon.imba";
+import { createIllustratedMessageStore } from "../src/components/illustrated-message/illustrated-message.imba";
+import { createInFieldButtonStore } from "../src/components/in-field-button/in-field-button.imba";
+import { createInLineAlertStore } from "../src/components/in-line-alert/in-line-alert.imba";
+import { createLinkStore } from "../src/components/link/link.imba";
+import { createLoadingStore } from "../src/components/loading/loading.imba";
 import { createProgressCircleStore } from "../src/components/progress-circle/progress-circle.imba";
 import { createScrollMenuStore } from "../src/components/scroll-menu/scroll-menu.imba";
 import { createTabsStore } from "../src/components/tabs/tabs.imba";
@@ -2141,7 +2148,8 @@ describe("FieldGroupStore's two kinds of words underneath", () => {
 	test("the help shows until the group is wrong and has something better to say", () => {
 		const store = createFieldGroupStore({ helpText: "Pick one or more" });
 		expect(store.shownHelp).toBe("Pick one or more");
-		expect(store.helpVariantClass).toBe("spectrum-HelpText--neutral");
+		expect(store.helpVariant).toBe("neutral");
+		expect(store.showsErrorIcon).toBe(false);
 
 		store.set("validation", "invalid");
 		// invalid with nothing of its own to say keeps the help rather than going blank
@@ -2149,7 +2157,8 @@ describe("FieldGroupStore's two kinds of words underneath", () => {
 
 		store.set("errorText", "Pick at least one");
 		expect(store.shownHelp).toBe("Pick at least one");
-		expect(store.helpVariantClass).toBe("spectrum-HelpText--negative");
+		expect(store.helpVariant).toBe("negative");
+		expect(store.showsErrorIcon).toBe(true);
 	});
 
 	test("a group with nothing to say underneath draws nothing underneath", () => {
@@ -2384,5 +2393,163 @@ describe("TourStore", () => {
 		store.setSteps([{ target: "#one", title: "One" }]);
 		expect(store.index).toBe(0);
 		expect((store.step as { title?: string } | null)?.title).toBe("One");
+	});
+});
+
+describe("HelpTextStore", () => {
+	test("the alert mark is only drawn on the red one", () => {
+		const neutral = createHelpTextStore({ icon: true });
+		expect(neutral.showsIcon).toBe(false);
+		const negative = createHelpTextStore({ icon: true, variant: "negative" });
+		expect(negative.showsIcon).toBe(true);
+		// red words without the mark asked for stay without it
+		expect(createHelpTextStore({ variant: "negative" }).showsIcon).toBe(false);
+	});
+
+	test("the classes follow size and variant", () => {
+		const store = createHelpTextStore({ size: "XL", variant: "negative" });
+		expect(store.sizeClass).toBe("spectrum-HelpText--sizeXL");
+		expect(store.variantClass).toBe("spectrum-HelpText--negative");
+	});
+});
+
+describe("InFieldButtonStore", () => {
+	test("the default size carries no class, but every join carries one", () => {
+		const store = createInFieldButtonStore({});
+		expect(store.sizeClass).toBe("");
+		// joined to the end of a field: Spectrum flattens the corners on that side, and
+		// without the class the button is drawn as if it were joined to nothing
+		expect(store.positionClass).toBe("spectrum-InfieldButton--right");
+		expect(createInFieldButtonStore({ position: "left" }).positionClass).toBe("spectrum-InfieldButton--left");
+		// the one that is joined to nothing is the bare class: all four corners rounded
+		expect(createInFieldButtonStore({ position: "standalone" }).positionClass).toBe("");
+	});
+
+	test("a stepper half is half the height, so it takes the smaller chevron", () => {
+		const half = createInFieldButtonStore({ position: "top", size: "L" });
+		expect(half.isStacked).toBe(true);
+		expect(half.iconSize).toBe("S");
+		const whole = createInFieldButtonStore({ position: "right", size: "L" });
+		expect(whole.isStacked).toBe(false);
+		expect(whole.iconSize).toBe("L");
+	});
+});
+
+describe("InLineAlertStore", () => {
+	test("each variant brings its own icon, and the plain one has none", () => {
+		expect(createInLineAlertStore({ variant: "negative" }).icon).toBe("AlertDiamond");
+		expect(createInLineAlertStore({ variant: "notice" }).icon).toBe("AlertTriangle");
+		expect(createInLineAlertStore({ variant: "positive" }).icon).toBe("CheckmarkCircle");
+		expect(createInLineAlertStore({ variant: "info" }).icon).toBe("InfoCircle");
+		const plain = createInLineAlertStore({});
+		expect(plain.icon).toBe("");
+		expect(plain.showsIcon).toBe(false);
+		expect(plain.variantClass).toBe("");
+	});
+
+	test("nothing is announced unless the alert says how", () => {
+		expect(createInLineAlertStore({}).role).toBe(null);
+		expect(createInLineAlertStore({ live: "polite" }).role).toBe("status");
+		expect(createInLineAlertStore({ live: "assertive" }).role).toBe("alert");
+	});
+
+	test("dismissing takes it off the page, and it can be put back", () => {
+		const store = createInLineAlertStore({ dismissible: true });
+		expect(store.isOpen).toBe(true);
+		store.dismiss();
+		expect(store.isOpen).toBe(false);
+		store.show();
+		expect(store.isOpen).toBe(true);
+	});
+});
+
+describe("LinkStore", () => {
+	const o = "https://example.com/docs/button";
+
+	test("a link into the app is routed; anything else is a plain anchor", () => {
+		expect(createLinkStore({ href: "/pricing" }).routePath).toBe("/pricing");
+		expect(createLinkStore({ href: "mailto:a@b.c" }).isRoute).toBe(false);
+		expect(createLinkStore({ href: "https://adobe.com" }).isRoute).toBe(false);
+	});
+
+	test("a new tab, a download and a disabled link are never routed", () => {
+		expect(createLinkStore({ href: "/pricing", target: "_blank" }).isRoute).toBe(false);
+		expect(createLinkStore({ href: "/report.csv", download: "report.csv" }).isRoute).toBe(false);
+		expect(createLinkStore({ href: "/pricing", disabled: true }).isRoute).toBe(false);
+	});
+
+	test("a new tab gets rel, and the current page gets aria-current", () => {
+		const blank = createLinkStore({ href: "https://adobe.com", target: "_blank" });
+		expect(blank.linkRel).toBe("noopener noreferrer");
+		expect(createLinkStore({ href: "https://adobe.com" }).linkRel).toBe("");
+		expect(createLinkStore({ href: "/docs", active: true }).ariaCurrent).toBe("page");
+		expect(createLinkStore({ href: "/docs" }).ariaCurrent).toBe(null);
+	});
+
+	test("a link with nowhere to go is not a link at all", () => {
+		const store = createLinkStore({ label: "Nowhere" });
+		expect(store.isLink).toBe(false);
+		expect(store.isRoute).toBe(false);
+	});
+
+	test("same-origin URLs are app paths, other origins are not", () => {
+		expect(createLinkStore({ href: o }).isLink).toBe(true);
+		expect(internalPath(o, "https://example.com/")).toBe("/docs/button");
+	});
+});
+
+describe("HighlightTextStore", () => {
+	test("a named colour becomes a Spectrum token at marker-pen transparency", () => {
+		expect(createHighlightTextStore({}).shownColor).toBe("rgb(var(--spectrum-yellow-400-rgb), 0.45)");
+		expect(createHighlightTextStore({ color: "none" }).shownColor).toBe("transparent");
+	});
+
+	test("a colour of your own wins over the named one", () => {
+		const store = createHighlightTextStore({ color: "green", customColor: "rgb(0 0 0 / 0.1)" });
+		expect(store.shownColor).toBe("rgb(0 0 0 / 0.1)");
+	});
+
+	test("the band is the whole line, a thin rule, or as deep as the weight says", () => {
+		expect(createHighlightTextStore({ treatment: "full" }).bandSize).toBe("100%");
+		expect(createHighlightTextStore({ treatment: "underline" }).bandSize).toBe("0.18em");
+		// in em, so a marked phrase looks the same wherever it is used
+		expect(createHighlightTextStore({ weight: 0.5 }).bandSize).toBe("0.55em");
+		// a weight outside 0–1 is pulled back into it rather than drawing a band taller than the line
+		expect(createHighlightTextStore({ weight: 4 }).bandSize).toBe("1.10em");
+		expect(createHighlightTextStore({ weight: -1 }).bandSize).toBe("0.00em");
+	});
+});
+
+describe("LoadingStore", () => {
+	test("a wait over something says the region is busy; one in the line does not", () => {
+		expect(createLoadingStore({ placement: "fill" }).ariaBusy).toBe("true");
+		expect(createLoadingStore({ placement: "screen" }).ariaBusy).toBe("true");
+		expect(createLoadingStore({}).ariaBusy).toBe("");
+	});
+
+	test("a value turns the wait into a share of the way through", () => {
+		expect(createLoadingStore({}).isIndeterminate).toBe(true);
+		expect(createLoadingStore({ value: 40 }).isIndeterminate).toBe(false);
+	});
+
+	test("it can be switched on and off from anywhere", () => {
+		const store = createLoadingStore({});
+		expect(store.active).toBe(true);
+		store.stop();
+		expect(store.active).toBe(false);
+		store.start();
+		expect(store.active).toBe(true);
+	});
+
+	test("an icon of your own stands in for the progress circle", () => {
+		expect(createLoadingStore({ icon: "Refresh" }).usesIcon).toBe(true);
+		expect(createLoadingStore({}).usesIcon).toBe(false);
+	});
+});
+
+describe("IllustratedMessageStore", () => {
+	test("none means the drawing is yours to supply", () => {
+		expect(createIllustratedMessageStore({}).showsIllustration).toBe(false);
+		expect(createIllustratedMessageStore({ illustration: "notFound" }).showsIllustration).toBe(true);
 	});
 });

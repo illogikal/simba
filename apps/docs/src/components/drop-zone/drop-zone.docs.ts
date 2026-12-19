@@ -1,4 +1,5 @@
-import { defineDocs } from "../../docs/spec";
+import { ILLUSTRATIONS } from "simba/illustrated-message";
+import { defineDocs, enumOptions } from "../../docs/spec";
 
 export const dropZoneDocs = defineDocs({
 	id: "drop-zone",
@@ -9,6 +10,12 @@ export const dropZoneDocs = defineDocs({
 		docs: "https://opensource.adobe.com/spectrum-css/?path=/docs/components-drop-zone--docs",
 	},
 	props: {
+		illustration: {
+			type: "enum",
+			default: "upload",
+			group: "appearance",
+			options: enumOptions(ILLUSTRATIONS),
+		},
 		heading: {
 			type: "string",
 			default: "",

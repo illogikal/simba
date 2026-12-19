@@ -132,6 +132,18 @@ const es: Messages = {
 			progress: "Progreso",
 		},
 		values: {
+			standalone: "Por su cuenta",
+			marker: "Franja de rotulador",
+			full: "Línea entera",
+			underline: "Subrayado",
+			upload: "Subir",
+			notFound: "Sin resultados",
+			error: "Algo ha fallado",
+			polite: "Esperar un hueco",
+			assertive: "Interrumpir",
+			staticBlack: "Negro fijo",
+			inline: "En la línea",
+			screen: "Sobre la página",
 			invalid: "Comprobado y erróneo",
 			valid: "Comprobado y correcto",
 			contains: "En cualquier parte de la fila",
@@ -246,6 +258,285 @@ const es: Messages = {
 		},
 	},
 	components: {
+		loading: {
+			name: "Cargando",
+			description:
+				"Una espera, dibujada: el círculo de progreso —o un icono propio girando— puesto donde está la espera. En la línea, en medio de un panel, sobre un panel o sobre la página.",
+			props: {
+				active: {
+					description: "Se está esperando algo. Enlázalo y el indicador aparece y desaparece con ello.",
+				},
+				placement: {
+					description: "Dónde va el indicador, y si se atenúa lo que hay detrás.",
+				},
+				size: {
+					description: "Tamaño del indicador.",
+				},
+				label: {
+					description: "Qué se está esperando. Se lee en voz alta aunque el texto no se dibuje.",
+				},
+				showLabel: {
+					description: "Dibujar el texto bajo el indicador, además de leerlo.",
+				},
+				icon: {
+					description: "Un icono de flujo que gire en lugar del círculo de progreso.",
+				},
+				delay: {
+					description: "Cuánto esperar antes de dibujar nada, en milisegundos. Una espera más corta no muestra nada.",
+				},
+				value: {
+					description: "Cuánto lleva hecho, de 0 a 100. Déjalo vacío si no se sabe cuánto durará.",
+				},
+				current: {
+					description: "Dibujarlo del color del texto que lo rodea, para una imagen o un panel de color.",
+				},
+			},
+			presets: {
+				partWayThrough: "A medio camino",
+				unknownLength: "Espera de duración desconocida",
+				default: "Por defecto",
+				inAPanel: "En un panel",
+				overAPanel: "Sobre un panel",
+				anIcon: "Icono propio",
+				delayed: "Con retardo",
+			},
+			demo: { panel: "Para qué sirve el panel" },
+		},
+
+		"highlight-text": {
+			name: "Texto resaltado",
+			description:
+				"Un rotulador: palabras con una franja de color detrás. El color es decoración y no se lee en voz alta.",
+			props: {
+				label: {
+					description: "Las palabras que se marcan.",
+				},
+				color: {
+					description: "De qué color de Spectrum es el rotulador.",
+				},
+				customColor: {
+					description: "Cualquier color CSS, que manda sobre el anterior.",
+				},
+				treatment: {
+					description: "Una franja sobre las palabras, la línea entera llena, o una raya gruesa debajo.",
+				},
+				weight: {
+					description: "Qué alta es la franja, como parte de la línea. 1 es la línea entera.",
+				},
+			},
+			presets: {
+				default: "Por defecto",
+				underline: "Subrayado",
+				full: "Línea entera",
+				thin: "Franja fina",
+				aColourOfYourOwn: "Color propio",
+			},
+			demo: { fromTheSlot: "desde el hueco", fromTheStore: "desde el store" },
+			slots: {
+				default: "Las palabras, cuando no se pasan como `label`.",
+			},
+		},
+
+		link: {
+			name: "Enlace",
+			description:
+				"Una o dos palabras dentro del texto que llevan a algún sitio. Un enlace dentro de esta app lo lleva el enrutador, así que abre sin recargar la página; lo demás es un ancla normal.",
+			props: {
+				label: {
+					description: "Las palabras que son el enlace.",
+				},
+				href: {
+					description: "Adónde lleva.",
+				},
+				target: {
+					description: "En qué ventana abre. _blank abre una pestaña nueva y el enlace recibe rel=noopener.",
+				},
+				download: {
+					description: "Guardar el archivo con este nombre en lugar de abrirlo.",
+				},
+				variant: {
+					description: "Azul, o del color del texto que lo rodea.",
+				},
+				treatment: {
+					description: "Blanco o negro diga lo que diga el tema, para un enlace sobre una imagen.",
+				},
+				quiet: {
+					description: "Sin subrayado hasta que el puntero esté encima. No para un enlace dentro de un párrafo.",
+				},
+				active: {
+					description: "Esta es la página en la que se está.",
+				},
+				disabled: {
+					description: "Apagado: las palabras correctas, pero fuera del tabulador y sin efecto al pulsar Intro.",
+				},
+			},
+			presets: {
+				default: "Por defecto",
+				inText: "Dentro de un párrafo",
+				quiet: "Discreto",
+				external: "Otro sitio",
+				current: "La página actual",
+				disabled: "Desactivado",
+			},
+			slots: {
+				default: "Las palabras, cuando no se pasan como `label`.",
+			},
+		},
+
+		"in-line-alert": {
+			name: "Alerta en línea",
+			description:
+				"Un mensaje enmarcado dentro de la propia página, donde está aquello de lo que habla: ni encima como un diálogo, ni en una esquina como un aviso emergente.",
+			props: {
+				footerButtons: { description: "Poner dos botones propios bajo el texto, en lugar del botón de cerrar." },
+				header: {
+					description: "La línea de arriba, en negrita.",
+				},
+				content: {
+					description: "Lo que tiene que decir.",
+				},
+				variant: {
+					description:
+						"De qué trata: una noticia, algo que ha salido bien, algo a tener en cuenta o algo que ha fallado.",
+				},
+				live: {
+					description: "Cómo se avisa al lector de pantalla. Déjalo en «none» si la alerta está desde el principio.",
+				},
+				dismissible: {
+					description: "Dibujar bajo el texto un botón que quita la alerta.",
+				},
+				dismissLabel: {
+					description: "Cómo se llama ese botón.",
+				},
+				dismissed: {
+					description: "La alerta se ha quitado y ya no dibuja nada.",
+				},
+			},
+			presets: {
+				buttonsOfYourOwn: "Botones propios",
+				default: "Por defecto",
+				positive: "Ha ido bien",
+				negative: "Ha ido mal",
+				notice: "Conviene saberlo",
+				dismissible: "Se puede cerrar",
+			},
+			demo: { later: "Ahora no", plans: "Ver los planes" },
+			slots: {
+				default: "Lo que tiene que decir, cuando no se pasa como `content`.",
+				header: "La línea de arriba, cuando no se pasa como `header`.",
+				footer: "Botones propios bajo el texto, en lugar del botón de cerrar.",
+			},
+			events: {
+				dismiss: "La alerta se ha quitado con su botón.",
+			},
+		},
+
+		"in-field-button": {
+			name: "Botón en el campo",
+			description:
+				"El botón pegado al extremo de un campo: la flecha que abre una lista, las dos mitades de un contador, el ojo que muestra una contraseña.",
+			props: {
+				icon: {
+					description: "Qué icono de flujo dibuja.",
+				},
+				label: {
+					description: "Qué hace, para quien no ve el icono.",
+				},
+				position: {
+					description:
+						"A qué borde del campo se une: ese borde queda recto. Arriba y abajo son las dos mitades de un contador; por su cuenta mantiene las cuatro esquinas redondeadas.",
+				},
+				size: {
+					description: "Tamaño del botón, a juego con el campo.",
+				},
+				quiet: {
+					description: "Quitar el fondo y la unión, dejando el icono sobre el campo.",
+				},
+				controls: {
+					description: "El id del campo al que pertenece, para el lector de pantalla.",
+					placeholder: "el id del campo sobre el que se apoya",
+				},
+				disabled: {
+					description: "Apagado: ni puntero, ni teclado, ni pulsación.",
+				},
+			},
+			presets: {
+				standalone: "Por su cuenta",
+				onTheLeft: "A la izquierda",
+				default: "Por defecto",
+				stepperUp: "Media mitad de contador",
+				quiet: "Discreto",
+				large: "Grande",
+				disabled: "Desactivado",
+			},
+			events: {
+				click: "Se ha pulsado el botón.",
+			},
+		},
+
+		"illustrated-message": {
+			name: "Mensaje ilustrado",
+			description:
+				"Un dibujo, una línea que dice qué ha pasado y otra que dice qué hacer. Para una lista vacía, una búsqueda sin resultados o una página que no existe.",
+			props: {
+				heading: {
+					description: "La línea que dice qué ha pasado.",
+				},
+				description: {
+					description: "La línea que dice qué hacer.",
+				},
+				illustration: {
+					description: "Qué dibujo mostrar. Elige «none» para poner uno propio en el hueco de ilustración.",
+				},
+				cta: {
+					description: "Dejar sitio bajo el texto para un botón.",
+				},
+			},
+			presets: {
+				default: "Por defecto",
+				noResults: "Sin resultados",
+				error: "Ya no está",
+				wordsOnly: "Solo texto",
+			},
+			slots: {
+				default: "La línea que dice qué hacer, cuando no se pasa como `description`.",
+				illustration: "Un dibujo propio en lugar de los incluidos.",
+				heading: "La línea que dice qué ha pasado, cuando no se pasa como `heading`.",
+				cta: "El botón bajo el texto. Necesita `cta`.",
+			},
+		},
+
+		"help-text": {
+			name: "Texto de ayuda",
+			description: "Las palabras bajo un campo: lo que se espera de la persona, o qué falla en lo que ha escrito.",
+			props: {
+				label: {
+					description: "Lo que dice.",
+				},
+				variant: {
+					description: "Gris para una pista, rojo para un error.",
+				},
+				size: {
+					description: "Tamaño del texto, a juego con el campo de encima.",
+				},
+				icon: {
+					description: "Dibujar el aviso delante del texto. Solo en el rojo.",
+				},
+				disabled: {
+					description: "Atenuado, para un campo apagado.",
+				},
+			},
+			presets: {
+				default: "Por defecto",
+				error: "Qué ha fallado",
+				large: "Grande",
+				disabled: "Desactivado",
+			},
+			slots: {
+				default: "Las palabras, cuando no se pasan como `label`.",
+			},
+		},
+
 		tour: {
 			name: "Recorrido",
 			description:
@@ -511,6 +802,9 @@ const es: Messages = {
 			description:
 				"El área de borde discontinuo donde se arrastra un archivo, con un enlace detrás para quien prefiera elegir uno.",
 			props: {
+				illustration: {
+					description: "Qué dibujo va sobre el texto. Elige «none» para poner uno propio en el hueco de ilustración.",
+				},
 				heading: { description: "La línea del centro, que dice qué se puede soltar." },
 				description: { description: "La línea de debajo, donde está el enlace para elegir un archivo." },
 				accept: { description: "Qué archivos ofrece el selector, tal como lo toma el campo de archivo." },

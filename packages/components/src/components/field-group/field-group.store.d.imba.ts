@@ -22,10 +22,10 @@ export interface FieldGroupInstance extends FieldGroupProps, StoreActions<FieldG
 	readonly ariaInvalid: unknown;
 	readonly layoutClass: string;
 	readonly labelClass: string;
-	readonly helpSizeClass: string;
 	readonly shownHelp: string;
 	readonly showsHelp: boolean;
-	readonly helpVariantClass: string;
+	readonly helpVariant: string;
+	readonly showsErrorIcon: boolean;
 }
 
 export declare const FieldGroupStore: StoreModel<FieldGroupProps, FieldGroupInstance>;
