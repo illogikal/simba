@@ -1,7 +1,6 @@
 # Spectrum drop zone
 #
-# Copied from @spectrum-css/dropzone@8.2.0 (dist/index.css, dist/themes/express.css),
-# @spectrum-css/illustratedmessage@9.2.0 (dist/index.css) and converted
+# Copied from @spectrum-css/dropzone@8.2.0 (dist/index.css, dist/themes/express.css) and converted
 # to Imba css by tools/spectrum-to-imba.ts. Regenerate with `bun run styles` after
 # updating the package instead of editing this part. A component's own rules go in the
 # "# ==== Local styles" section at the end, if the file has one: regenerating keeps it.
@@ -110,80 +109,6 @@ global css @media(forced-colors: active)
 
 global css .spectrum.spectrum--express
 	--system-drop-zone-border-color: var(--spectrum-gray-300)
-
-# ---- @spectrum-css/illustratedmessage/dist/index.css
-
-global css @media(forced-colors: active)
-	.spectrum-IllustratedMessage
-		--highcontrast-illustrated-message-illustration-color: CanvasText
-		--highcontrast-illustrated-message-illustration-accent-color: Highlight
-
-global css .spectrum-IllustratedMessage
-	--spectrum-illustrated-message-description-max-inline-size: var(--spectrum-illustrated-message-maximum-width)
-	--spectrum-illustrated-message-heading-max-inline-size: var(--spectrum-illustrated-message-maximum-width)
-	--spectrum-illustrated-message-title-to-heading: var(--spectrum-spacing-400)
-	--spectrum-illustrated-message-heading-to-description: var(--spectrum-spacing-75)
-	--spectrum-illustrated-message-illustration-color: var(--spectrum-neutral-visual-color)
-	--spectrum-illustrated-message-illustration-accent-color: var(--spectrum-accent-visual-color)
-	--spectrum-illustrated-message-title-font-family: var(--spectrum-sans-font-family-stack)
-	--spectrum-illustrated-message-title-font-weight: var(--spectrum-heading-sans-serif-font-weight)
-	--spectrum-illustrated-message-title-font-style: var(--spectrum-heading-sans-serif-font-style)
-	--spectrum-illustrated-message-title-font-size: var(--spectrum-illustrated-message-title-size)
-	--spectrum-illustrated-message-title-line-height: var(--spectrum-heading-line-height)
-	--spectrum-illustrated-message-title-color: var(--spectrum-heading-color)
-	--spectrum-illustrated-message-description-font-family: var(--spectrum-sans-font-family-stack)
-	--spectrum-illustrated-message-description-font-weight: var(--spectrum-body-sans-serif-font-weight)
-	--spectrum-illustrated-message-description-font-style: var(--spectrum-body-sans-serif-font-style)
-	--spectrum-illustrated-message-description-font-size: var(--spectrum-illustrated-message-body-size)
-	--spectrum-illustrated-message-description-line-height: var(--spectrum-body-line-height)
-	--spectrum-illustrated-message-description-color: var(--spectrum-body-color)
-	block-size: 100%
-	display: var(--mod-illustrated-message-display, flex)
-	flex-direction: column
-	align-items: center
-	justify-content: center
-	text-align: center
-	pointer-events: var(--mod-illustrated-message-pointer-events, auto)
-	max-inline-size: var(--mod-illustrated-message-content-maximum-width)
-
-global css .spectrum-IllustratedMessage@lang(ja), .spectrum-IllustratedMessage@lang(ko), .spectrum-IllustratedMessage@lang(zh)
-	--spectrum-illustrated-message-title-font-size: var(--spectrum-illustrated-message-cjk-title-size)
-
-global css .spectrum-IllustratedMessage-illustration
-	margin-block-end: var(--mod-illustrated-message-title-to-heading, var(--spectrum-illustrated-message-title-to-heading))
-	color: var(--highcontrast-illustrated-message-illustration-color, var(--mod-illustrated-message-illustration-color, var(--spectrum-illustrated-message-illustration-color)))
-	fill: currentColor
-	stroke: currentColor
-
-global css .spectrum-IllustratedMessage-accent
-	color: var(--highcontrast-illustrated-message-illustration-accent-color, var(--mod-illustrated-message-illustration-accent-color, var(--spectrum-illustrated-message-illustration-accent-color)))
-	fill: currentColor
-	stroke: currentColor
-
-global css .spectrum-IllustratedMessage-heading
-	font-family: var(--mod-illustrated-message-title-font-family, var(--spectrum-illustrated-message-title-font-family))
-	font-weight: var(--mod-illustrated-message-title-font-weight, var(--spectrum-illustrated-message-title-font-weight))
-	font-style: var(--mod-illustrated-message-title-font-style, var(--spectrum-illustrated-message-title-font-style))
-	font-size: var(--mod-illustrated-message-title-font-size, var(--spectrum-illustrated-message-title-font-size))
-	line-height: var(--mod-illustrated-message-title-line-height, var(--spectrum-illustrated-message-title-line-height))
-	color: var(--mod-illustrated-message-title-color, var(--spectrum-illustrated-message-title-color))
-	max-inline-size: var(--mod-illustrated-message-heading-max-inline-size, var(--spectrum-illustrated-message-heading-max-inline-size))
-	margin-block-start: 0
-	margin-block-end: var(--mod-illustrated-message-heading-to-body, 0)
-
-global css .spectrum-IllustratedMessage-description
-	position: var(--mod-illustrated-message-description-position)
-	z-index: var(--mod-illustrated-message-description-z-index)
-	pointer-events: var(--mod-illustrated-message-description-pointer-events, auto)
-	font-family: var(--mod-illustrated-message-description-font-family, var(--spectrum-illustrated-message-description-font-family))
-	font-weight: var(--mod-illustrated-message-description-font-weight, var(--spectrum-illustrated-message-description-font-weight))
-	font-style: var(--mod-illustrated-message-description-font-style, var(--spectrum-illustrated-message-description-font-style))
-	font-size: var(--mod-illustrated-message-description-font-size, var(--spectrum-illustrated-message-description-font-size))
-	line-height: var(--mod-illustrated-message-description-line-height, var(--spectrum-illustrated-message-description-line-height))
-	color: var(--mod-illustrated-message-description-color, var(--spectrum-illustrated-message-description-color))
-	max-inline-size: var(--mod-illustrated-message-description-max-inline-size, var(--spectrum-illustrated-message-description-max-inline-size))
-	margin-block-start: var(--mod-illustrated-message-heading-to-description, var(--spectrum-illustrated-message-heading-to-description))
-	margin-block-end: 0
 
 # ==== Local styles of the DropZone tag (kept by `bun run styles`) ====
 #
@@ -324,30 +249,3 @@ global css .isn-DropZone-thumb
 #   --mod-drop-zone-refused-color
 #   --mod-drop-zone-thumbnail-size
 #   --mod-drop-zone-width
-#
-# Another component's, read through this one:
-#   --mod-illustrated-message-content-maximum-width
-#   --mod-illustrated-message-description-color
-#   --mod-illustrated-message-description-font-family
-#   --mod-illustrated-message-description-font-size
-#   --mod-illustrated-message-description-font-style
-#   --mod-illustrated-message-description-font-weight
-#   --mod-illustrated-message-description-line-height
-#   --mod-illustrated-message-description-max-inline-size
-#   --mod-illustrated-message-description-pointer-events
-#   --mod-illustrated-message-description-position
-#   --mod-illustrated-message-description-z-index
-#   --mod-illustrated-message-display
-#   --mod-illustrated-message-heading-max-inline-size
-#   --mod-illustrated-message-heading-to-body
-#   --mod-illustrated-message-heading-to-description
-#   --mod-illustrated-message-illustration-accent-color
-#   --mod-illustrated-message-illustration-color
-#   --mod-illustrated-message-pointer-events
-#   --mod-illustrated-message-title-color
-#   --mod-illustrated-message-title-font-family
-#   --mod-illustrated-message-title-font-size
-#   --mod-illustrated-message-title-font-style
-#   --mod-illustrated-message-title-font-weight
-#   --mod-illustrated-message-title-line-height
-#   --mod-illustrated-message-title-to-heading

@@ -1,10 +1,11 @@
-# All of the FieldGroup's styles: Spectrum's field group and help text CSS, copied into Imba
-# by `bun run styles`, and the tag's own rules in the file's "Local styles" section.
+# All of the FieldGroup's styles: Spectrum's field group CSS, copied into Imba by
+# `bun run styles`, and the tag's own rules in the file's "Local styles" section. The help
+# text under the group is a <HelpText>, which brings its own styles.
 import './field-group.styles'
 import { FieldGroupStore } from './field-group.store'
 import { connectStore } from '../../lib/store-tag'
 import { FieldLabel } from '../field-label/field-label'
-import { Icon } from '../icon/icon'
+import { HelpText } from '../help-text/help-text'
 
 export * from './field-group.store'
 
@@ -58,12 +59,12 @@ export tag FieldGroup
 				<div.spectrum-FieldGroupInputLayout.isn-FieldGroup-items>
 					<slot>
 				if store.showsHelp
-					<div.spectrum-HelpText.{store.helpSizeClass}.{store.helpVariantClass}
-						.isn-FieldGroup-help
+					<HelpText.isn-FieldGroup-help
 						id=helpId
-					>
-						if store.isInvalid and store.errorText
-							<Icon.spectrum-HelpText-validationIcon name='AlertTriangle' size=store.size>
-						<div.spectrum-HelpText-text> store.shownHelp
+						size=store.size
+						variant=store.helpVariant
+						icon=store.showsErrorIcon
+						disabled=store.disabled
+					> store.shownHelp
 
 connectStore(FieldGroup, FieldGroupStore)

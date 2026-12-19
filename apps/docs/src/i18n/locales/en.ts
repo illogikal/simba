@@ -130,6 +130,18 @@ export default {
 			progress: "Progress",
 		},
 		values: {
+			standalone: "On its own",
+			marker: "Marker stripe",
+			full: "The whole line",
+			underline: "Underline",
+			upload: "Upload",
+			notFound: "Nothing found",
+			error: "Something went wrong",
+			polite: "Wait for a gap",
+			assertive: "Interrupt",
+			staticBlack: "Static black",
+			inline: "In the line",
+			screen: "Over the page",
 			invalid: "Checked and wrong",
 			valid: "Checked and right",
 			contains: "Anywhere in the row",
@@ -244,6 +256,286 @@ export default {
 		},
 	},
 	components: {
+		loading: {
+			name: "Loading",
+			description:
+				"A wait, drawn: the progress circle — or an icon of your own, turning — put where the wait is. In the line, in the middle of a panel, over a panel, or over the page.",
+			props: {
+				active: {
+					description: "Something is being waited for. Bind it and the spinner comes and goes with it.",
+				},
+				placement: {
+					description: "Where the spinner goes, and whether what is behind it is dimmed.",
+				},
+				size: {
+					description: "Size of the spinner.",
+				},
+				label: {
+					description: "What is being waited for. Read out even when the words are not drawn.",
+				},
+				showLabel: {
+					description: "Draw the label under the spinner as well as reading it out.",
+				},
+				icon: {
+					description: "A workflow icon to turn in place of the progress circle.",
+				},
+				delay: {
+					description:
+						"How long to wait before drawing anything, in milliseconds. A wait that ends sooner shows nothing at all.",
+				},
+				value: {
+					description: "How far through it is, 0 to 100. Leave it empty for a wait of unknown length.",
+				},
+				current: {
+					description: "Draw it in the colour of the text around it, for a picture or a coloured panel.",
+				},
+			},
+			presets: {
+				partWayThrough: "Part of the way through",
+				unknownLength: "A wait of unknown length",
+				default: "Default",
+				inAPanel: "In a panel",
+				overAPanel: "Over a panel",
+				anIcon: "An icon of your own",
+				delayed: "After a delay",
+			},
+			demo: { panel: "What the panel is for" },
+		},
+
+		"highlight-text": {
+			name: "Highlight text",
+			description:
+				"A marker pen: words with a stripe of colour behind them. The colour is decoration, so nothing about it is read out.",
+			props: {
+				label: {
+					description: "The words to mark.",
+				},
+				color: {
+					description: "Which Spectrum colour the marker is.",
+				},
+				customColor: {
+					description: "Any CSS colour, which wins over the one above.",
+				},
+				treatment: {
+					description: "A stripe across the words, the whole line filled, or a thick line under them.",
+				},
+				weight: {
+					description: "How deep the stripe is, as a share of the line. 1 is the whole line.",
+				},
+			},
+			presets: {
+				default: "Default",
+				underline: "Underline",
+				full: "The whole line",
+				thin: "A thin stripe",
+				aColourOfYourOwn: "A colour of your own",
+			},
+			demo: { fromTheSlot: "in the slot", fromTheStore: "from the store" },
+			slots: {
+				default: "The words to mark, when they are not given as `label`.",
+			},
+		},
+
+		link: {
+			name: "Link",
+			description:
+				"A word or two in running text that goes somewhere. A link into this app is handed to the router, so it opens without the page reloading; anything else is a plain anchor.",
+			props: {
+				label: {
+					description: "The words that are the link.",
+				},
+				href: {
+					description: "Where it goes.",
+				},
+				target: {
+					description: "Which window it opens in. _blank opens a new tab, and the link is given rel=noopener.",
+				},
+				download: {
+					description: "Save the file instead of opening it, under this name.",
+				},
+				variant: {
+					description: "Blue, or the colour of the text around it.",
+				},
+				treatment: {
+					description: "White or black whatever the theme says, for a link on a picture.",
+				},
+				quiet: {
+					description: "No underline until the pointer is on it. Not for a link inside a block of text.",
+				},
+				active: {
+					description: "This is the page the person is on.",
+				},
+				disabled: {
+					description: "Switched off: the right words, but not a tab stop and nothing happens on Enter.",
+				},
+			},
+			presets: {
+				default: "Default",
+				inText: "In a block of text",
+				quiet: "Quiet",
+				external: "Another site",
+				current: "The page you are on",
+				disabled: "Disabled",
+			},
+			slots: {
+				default: "The words, when they are not given as `label`.",
+			},
+		},
+
+		"in-line-alert": {
+			name: "In-line alert",
+			description:
+				"A boxed message in the page itself, where the thing it is about is — not over the page like a dialog, and not off in a corner like a toast.",
+			props: {
+				footerButtons: { description: "Put two buttons of your own under the words, in place of the dismiss button." },
+				header: {
+					description: "The line at the top, in bold.",
+				},
+				content: {
+					description: "What it has to say.",
+				},
+				variant: {
+					description:
+						"What it is about: news, something that went well, something to watch, or something that went wrong.",
+				},
+				live: {
+					description: "How a screen reader is told. Leave it at none for an alert that is on the page from the start.",
+				},
+				dismissible: {
+					description: "Draw a button under the words that takes the alert off the page.",
+				},
+				dismissLabel: {
+					description: "What that button is called.",
+				},
+				dismissed: {
+					description: "The alert has been taken off the page and draws nothing.",
+				},
+			},
+			presets: {
+				buttonsOfYourOwn: "Buttons of your own",
+				default: "Default",
+				positive: "It went well",
+				negative: "It went wrong",
+				notice: "Worth knowing",
+				dismissible: "Can be dismissed",
+			},
+			demo: { later: "Not now", plans: "See the plans" },
+			slots: {
+				default: "What it has to say, when it is not given as `content`.",
+				header: "The line at the top, when it is not given as `header`.",
+				footer: "Buttons of your own under the words, in place of the dismiss button.",
+			},
+			events: {
+				dismiss: "The alert was taken off the page by its button.",
+			},
+		},
+
+		"in-field-button": {
+			name: "In-field button",
+			description:
+				"The button joined to the end of a field: the chevron that opens a picker, the two halves of a stepper, the eye that shows a password.",
+			props: {
+				icon: {
+					description: "Which workflow icon it draws.",
+				},
+				label: {
+					description: "What it does, for a reader who cannot see the icon.",
+				},
+				position: {
+					description:
+						"Which edge of the field it is joined to — that edge is kept square. Top and bottom are the two halves of a stepper; standalone keeps all four corners rounded.",
+				},
+				size: {
+					description: "Size of the button, to match the field it sits on.",
+				},
+				quiet: {
+					description: "Drop the background and the join, leaving the icon on the field.",
+				},
+				controls: {
+					description: "The id of the field it belongs to, for a screen reader.",
+					placeholder: "the id of the input it sits on",
+				},
+				disabled: {
+					description: "Switched off: no pointer, no keyboard, no press.",
+				},
+			},
+			presets: {
+				standalone: "On its own",
+				onTheLeft: "On the left",
+				default: "Default",
+				stepperUp: "Half a stepper",
+				quiet: "Quiet",
+				large: "Large",
+				disabled: "Disabled",
+			},
+			events: {
+				click: "The button was pressed.",
+			},
+		},
+
+		"illustrated-message": {
+			name: "Illustrated message",
+			description:
+				"A drawing, a line saying what has happened, and a line saying what to do about it. For an empty list, a search with no hits, or a page that is not there.",
+			props: {
+				heading: {
+					description: "The line that says what has happened.",
+				},
+				description: {
+					description: "The line that says what to do about it.",
+				},
+				illustration: {
+					description: "Which drawing to show. Pick none to put one of your own in the illustration slot.",
+				},
+				cta: {
+					description: "Make room under the words for a button.",
+				},
+			},
+			presets: {
+				default: "Default",
+				noResults: "Nothing found",
+				error: "Gone",
+				wordsOnly: "Words only",
+			},
+			slots: {
+				default: "The line that says what to do about it, when it is not given as `description`.",
+				illustration: "A drawing of your own, in place of the built-in ones.",
+				heading: "The line that says what has happened, when it is not given as `heading`.",
+				cta: "The button under the words. Needs `cta`.",
+			},
+		},
+
+		"help-text": {
+			name: "Help text",
+			description: "The words under a field: what is expected of the person, or what went wrong with what they gave.",
+			props: {
+				label: {
+					description: "What it says.",
+				},
+				variant: {
+					description: "Grey for a hint, red for what went wrong.",
+				},
+				size: {
+					description: "Size of the words, to match the field above them.",
+				},
+				icon: {
+					description: "Draw the alert mark in front of the words. Only on the red one.",
+				},
+				disabled: {
+					description: "Greyed out, for a field that is switched off.",
+				},
+			},
+			presets: {
+				default: "Default",
+				error: "What went wrong",
+				large: "Large",
+				disabled: "Disabled",
+			},
+			slots: {
+				default: "The words, when they are not given as `label`.",
+			},
+		},
+
 		tour: {
 			name: "Tour",
 			description:
@@ -510,6 +802,9 @@ export default {
 			description:
 				"The dashed area a file is dragged onto, with a link behind it for everyone who would rather pick one.",
 			props: {
+				illustration: {
+					description: "Which drawing sits above the words. Pick none to put one of your own in the illustration slot.",
+				},
 				heading: { description: "The line in the middle, which says what can be dropped." },
 				description: { description: "The line under it, where the link to pick a file sits." },
 				accept: { description: "Which files the picker offers, as the file input takes it." },

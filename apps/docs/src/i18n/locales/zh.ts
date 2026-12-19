@@ -132,6 +132,18 @@ const zh: Messages = {
 			progress: "进度",
 		},
 		values: {
+			standalone: "独立",
+			marker: "荧光色带",
+			full: "整行",
+			underline: "下划线",
+			upload: "上传",
+			notFound: "没有找到",
+			error: "出了问题",
+			polite: "等待间隙",
+			assertive: "打断",
+			staticBlack: "固定黑色",
+			inline: "行内",
+			screen: "整页之上",
 			invalid: "已检查，有错",
 			valid: "已检查，没问题",
 			contains: "行内任意位置",
@@ -246,6 +258,278 @@ const zh: Messages = {
 		},
 	},
 	components: {
+		loading: {
+			name: "加载中",
+			description:
+				"把等待画出来：进度圈，或者自备的图标在转，放在等待发生的地方。行内、面板中央、面板之上，或整页之上。",
+			props: {
+				active: {
+					description: "正在等待某件事。绑定它，指示就随之出现和消失。",
+				},
+				placement: {
+					description: "指示放在哪里，以及后面的内容是否变暗。",
+				},
+				size: {
+					description: "指示的大小。",
+				},
+				label: {
+					description: "在等什么。即使不画出文字也会读出来。",
+				},
+				showLabel: {
+					description: "除了读出来，也把文字画在指示下方。",
+				},
+				icon: {
+					description: "用一个工作流图标旋转，代替进度圈。",
+				},
+				delay: {
+					description: "多久之后才画出东西，单位毫秒。比这更快结束的等待什么都不显示。",
+				},
+				value: {
+					description: "已经走到哪里，0 到 100。时长未知就留空。",
+				},
+				current: {
+					description: "用周围文字的颜色来画，用于图片或有色面板。",
+				},
+			},
+			presets: {
+				partWayThrough: "进行到一半",
+				unknownLength: "时长未知的等待",
+				default: "默认",
+				inAPanel: "在面板里",
+				overAPanel: "在面板之上",
+				anIcon: "自备图标",
+				delayed: "延迟之后",
+			},
+			demo: { panel: "这个面板的内容" },
+		},
+
+		"highlight-text": {
+			name: "高亮文字",
+			description: "一支荧光笔：文字后面衬一条色带。颜色只是装饰，不会被读出来。",
+			props: {
+				label: {
+					description: "要标出的文字。",
+				},
+				color: {
+					description: "荧光笔用哪种 Spectrum 颜色。",
+				},
+				customColor: {
+					description: "任意 CSS 颜色，优先于上面的选择。",
+				},
+				treatment: {
+					description: "横过文字的色带、整行填满，或者下面一道粗线。",
+				},
+				weight: {
+					description: "色带有多高，按整行的比例算，1 就是整行。",
+				},
+			},
+			presets: {
+				default: "默认",
+				underline: "下划线",
+				full: "整行",
+				thin: "细带",
+				aColourOfYourOwn: "自定颜色",
+			},
+			demo: { fromTheSlot: "来自插槽", fromTheStore: "来自 store" },
+			slots: {
+				default: "不用 `label` 传入时的文字。",
+			},
+		},
+
+		link: {
+			name: "链接",
+			description: "正文里通向别处的一两个词。指向本应用的链接交给路由，页面不会重新加载；其余的就是普通锚点。",
+			props: {
+				label: {
+					description: "作为链接的那几个字。",
+				},
+				href: {
+					description: "通向哪里。",
+				},
+				target: {
+					description: "在哪个窗口打开。_blank 会新开一个标签页，并加上 rel=noopener。",
+				},
+				download: {
+					description: "以这个名字保存文件，而不是打开它。",
+				},
+				variant: {
+					description: "蓝色，或与周围文字同色。",
+				},
+				treatment: {
+					description: "不论主题都用白或黑，用于图片上的链接。",
+				},
+				quiet: {
+					description: "指针移上去之前不画下划线。不适合正文段落里的链接。",
+				},
+				active: {
+					description: "这就是当前所在的页面。",
+				},
+				disabled: {
+					description: "已停用：文字照旧，但不进入 Tab 顺序，按 Enter 也没有反应。",
+				},
+			},
+			presets: {
+				default: "默认",
+				inText: "在段落里",
+				quiet: "安静",
+				external: "外部站点",
+				current: "当前页面",
+				disabled: "已停用",
+			},
+			slots: {
+				default: "不用 `label` 传入时的文字。",
+			},
+		},
+
+		"in-line-alert": {
+			name: "行内提示",
+			description: "画在页面之中、就在相关内容旁边的一个方框，不像对话框那样盖在页面上，也不像浮条那样待在角落。",
+			props: {
+				footerButtons: { description: "在文字下面放两个自备按钮，取代收起按钮。" },
+				header: {
+					description: "上面那行加粗的字。",
+				},
+				content: {
+					description: "要说的话。",
+				},
+				variant: {
+					description: "说的是哪一类事：消息、办成了、要留意，还是出了问题。",
+				},
+				live: {
+					description: "如何告知屏幕阅读器。页面一开始就有的提示保持 none。",
+				},
+				dismissible: {
+					description: "在文字下面画一个把提示收起来的按钮。",
+				},
+				dismissLabel: {
+					description: "那个按钮叫什么。",
+				},
+				dismissed: {
+					description: "提示已被收起，不再画出任何东西。",
+				},
+			},
+			presets: {
+				buttonsOfYourOwn: "自备按钮",
+				default: "默认",
+				positive: "办成了",
+				negative: "出了问题",
+				notice: "值得留意",
+				dismissible: "可收起",
+			},
+			demo: { later: "以后再说", plans: "查看方案" },
+			slots: {
+				default: "不用 `content` 传入时要说的话。",
+				header: "不用 `header` 传入时上面那一行。",
+				footer: "文字下面自备的按钮，取代收起按钮。",
+			},
+			events: {
+				dismiss: "提示已被它的按钮收起。",
+			},
+		},
+
+		"in-field-button": {
+			name: "字段内按钮",
+			description: "贴在字段末端的按钮：打开列表的尖角、加减数值的上下两半、显示密码的眼睛。",
+			props: {
+				icon: {
+					description: "画哪个工作流图标。",
+				},
+				label: {
+					description: "它做什么，给看不见图标的人。",
+				},
+				position: {
+					description: "贴在字段的哪一边：那一边保持方角。上和下是加减数值的两半；独立时四角都是圆的。",
+				},
+				size: {
+					description: "按钮大小，与所在字段相称。",
+				},
+				quiet: {
+					description: "去掉底色和接缝，只在字段上留下图标。",
+				},
+				controls: {
+					description: "所属字段的 id，供屏幕阅读器使用。",
+					placeholder: "它所在输入框的 id",
+				},
+				disabled: {
+					description: "已停用：指针、键盘和按下都不起作用。",
+				},
+			},
+			presets: {
+				standalone: "独立",
+				onTheLeft: "在左侧",
+				default: "默认",
+				stepperUp: "加减的一半",
+				quiet: "安静",
+				large: "大",
+				disabled: "已停用",
+			},
+			events: {
+				click: "按钮被按下。",
+			},
+		},
+
+		"illustrated-message": {
+			name: "插图信息",
+			description: "一幅画、一句说明发生了什么、一句说明该怎么办。用于空列表、没有结果的搜索，或并不存在的页面。",
+			props: {
+				heading: {
+					description: "说明发生了什么的那一行。",
+				},
+				description: {
+					description: "说明该怎么办的那一行。",
+				},
+				illustration: {
+					description: "显示哪幅画。选 none 可在插图插槽里放自己的画。",
+				},
+				cta: {
+					description: "在文字下面给按钮留出位置。",
+				},
+			},
+			presets: {
+				default: "默认",
+				noResults: "没有找到",
+				error: "已不在",
+				wordsOnly: "只有文字",
+			},
+			slots: {
+				default: "不用 `description` 传入时，说明该怎么办的那一行。",
+				illustration: "自己的画，取代内置的那几幅。",
+				heading: "不用 `heading` 传入时，说明发生了什么的那一行。",
+				cta: "文字下面的按钮。需要 `cta`。",
+			},
+		},
+
+		"help-text": {
+			name: "帮助文字",
+			description: "字段下面的一句话：该填什么，或者填的哪里不对。",
+			props: {
+				label: {
+					description: "显示的文字。",
+				},
+				variant: {
+					description: "提示用灰色，出错用红色。",
+				},
+				size: {
+					description: "文字大小，与上面的字段相称。",
+				},
+				icon: {
+					description: "在文字前画出警告标记。只用于红色那种。",
+				},
+				disabled: {
+					description: "变灰，用于已关闭的字段。",
+				},
+			},
+			presets: {
+				default: "默认",
+				error: "哪里出错",
+				large: "大",
+				disabled: "已停用",
+			},
+			slots: {
+				default: "不用 `label` 传入时的文字。",
+			},
+		},
+
 		tour: {
 			name: "导览",
 			description: "带着走一遍页面：一张卡片依次停在各处，说明每处是做什么的。",
@@ -484,6 +768,7 @@ const zh: Messages = {
 			name: "拖放区",
 			description: "把文件拖进来的虚线框，后面还藏着一个链接，给更想自己挑一个的人。",
 			props: {
+				illustration: { description: "文字上方放哪幅画。选 none 可在插图插槽里放自己的画。" },
 				heading: { description: "中间那行，说明能放什么进来。" },
 				description: { description: "下面那行，挑选文件的链接就在这里。" },
 				accept: { description: "挑选时提供哪些文件，按文件输入框接受的写法。" },

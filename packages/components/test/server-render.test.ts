@@ -3,7 +3,10 @@ import { storeWarnings } from "../src/lib/store-tag";
 import * as fixture from "./server-render.imba";
 
 // the fixture is Imba: no types for it
-const { renderAll } = fixture as unknown as { renderAll(): string };
+const { renderAll, renderSlotted } = fixture as unknown as {
+	renderAll(): string;
+	renderSlotted(): string;
+};
 
 storeWarnings.enabled = false;
 
@@ -29,5 +32,26 @@ describe("server rendering (no DOM)", () => {
 		);
 		// a null value leaves the attribute out rather than writing "null"
 		expect(html).not.toContain('"null"');
+	});
+});
+
+describe("a slot passed on to a component inside another one", () => {
+	test("the app's drawing reaches the drop zone's illustrated message, and replaces the built-in one", () => {
+		const html = renderSlotted();
+		expect(html).toContain("app-drawing");
+		// the app's drawing is inside the message, not beside it
+		const message = html.slice(html.indexOf("spectrum-IllustratedMessage"));
+		expect(message.slice(0, message.indexOf("spectrum-IllustratedMessage-heading"))).toContain("app-drawing");
+		// and the built-in upload drawing is not drawn as well
+		expect(html.split("isn-Illustration").length - 1).toBe(1);
+	});
+
+	test("a message left to itself draws the built-in illustration", () => {
+		const html = renderSlotted();
+		expect(html).toContain("isn-Illustration");
+		// the Spectrum class is on the <svg> itself, which is what carries the drawing's size:
+		// on the wrapper instead, the svg has a viewBox and no size at all and comes out 0x0
+		expect(html).toMatch(/<svg[^>]*class="[^"]*spectrum-IllustratedMessage-illustration/);
+		expect(html).toMatch(/<svg[^>]*width="200"[^>]*height="100"/);
 	});
 });

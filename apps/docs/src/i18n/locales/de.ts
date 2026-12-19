@@ -132,6 +132,18 @@ const de: Messages = {
 			progress: "Fortschritt",
 		},
 		values: {
+			standalone: "Allein stehend",
+			marker: "Markerstreifen",
+			full: "Ganze Zeile",
+			underline: "Unterstrichen",
+			upload: "Hochladen",
+			notFound: "Nichts gefunden",
+			error: "Fehler",
+			polite: "Auf eine Pause warten",
+			assertive: "Unterbrechen",
+			staticBlack: "Statisch schwarz",
+			inline: "In der Zeile",
+			screen: "Über der Seite",
 			invalid: "Geprüft und falsch",
 			valid: "Geprüft und richtig",
 			contains: "Irgendwo in der Zeile",
@@ -246,6 +258,289 @@ const de: Messages = {
 		},
 	},
 	components: {
+		loading: {
+			name: "Ladeanzeige",
+			description:
+				"Ein Warten, gezeichnet: der Fortschrittskreis — oder ein eigenes, sich drehendes Symbol — dort, wo gewartet wird. In der Zeile, mitten in einem Bereich, über einem Bereich oder über der Seite.",
+			props: {
+				active: {
+					description: "Es wird auf etwas gewartet. Binden, und die Anzeige kommt und geht damit.",
+				},
+				placement: {
+					description: "Wo die Anzeige sitzt und ob das Dahinterliegende abgedunkelt wird.",
+				},
+				size: {
+					description: "Größe der Anzeige.",
+				},
+				label: {
+					description: "Worauf gewartet wird. Wird auch vorgelesen, wenn der Text nicht gezeichnet wird.",
+				},
+				showLabel: {
+					description: "Den Text unter der Anzeige zeichnen, nicht nur vorlesen.",
+				},
+				icon: {
+					description: "Ein Workflow-Symbol, das sich anstelle des Fortschrittskreises dreht.",
+				},
+				delay: {
+					description:
+						"Wie lange gewartet wird, bevor etwas gezeichnet wird, in Millisekunden. Ein kürzeres Warten zeigt gar nichts.",
+				},
+				value: {
+					description: "Wie weit es ist, 0 bis 100. Leer lassen, wenn die Dauer unbekannt ist.",
+				},
+				current: {
+					description: "In der Farbe des umgebenden Textes zeichnen, für ein Bild oder einen farbigen Bereich.",
+				},
+			},
+			presets: {
+				partWayThrough: "Teilweise erledigt",
+				unknownLength: "Warten unbekannter Dauer",
+				default: "Standard",
+				inAPanel: "In einem Bereich",
+				overAPanel: "Über einem Bereich",
+				anIcon: "Eigenes Symbol",
+				delayed: "Mit Verzögerung",
+			},
+			demo: { panel: "Wofür der Bereich da ist" },
+		},
+
+		"highlight-text": {
+			name: "Textmarker",
+			description:
+				"Ein Marker: Wörter mit einem Farbstreifen dahinter. Die Farbe ist Schmuck und wird nicht vorgelesen.",
+			props: {
+				label: {
+					description: "Die Wörter, die markiert werden.",
+				},
+				color: {
+					description: "Welche Spectrum-Farbe der Marker hat.",
+				},
+				customColor: {
+					description: "Eine beliebige CSS-Farbe, die Vorrang hat.",
+				},
+				treatment: {
+					description: "Ein Streifen über den Wörtern, die ganze Zeile gefüllt oder ein dicker Strich darunter.",
+				},
+				weight: {
+					description: "Wie hoch der Streifen ist, als Anteil der Zeile. 1 ist die ganze Zeile.",
+				},
+			},
+			presets: {
+				default: "Standard",
+				underline: "Unterstrichen",
+				full: "Ganze Zeile",
+				thin: "Schmaler Streifen",
+				aColourOfYourOwn: "Eigene Farbe",
+			},
+			demo: { fromTheSlot: "aus dem Slot", fromTheStore: "aus dem Store" },
+			slots: {
+				default: "Die Wörter, wenn sie nicht als `label` übergeben werden.",
+			},
+		},
+
+		link: {
+			name: "Link",
+			description:
+				"Ein paar Wörter im laufenden Text, die irgendwohin führen. Ein Link in diese App übernimmt der Router, die Seite lädt also nicht neu; alles andere ist ein gewöhnlicher Anker.",
+			props: {
+				label: {
+					description: "Die Wörter, die der Link sind.",
+				},
+				href: {
+					description: "Wohin er führt.",
+				},
+				target: {
+					description:
+						"In welchem Fenster er öffnet. _blank öffnet einen neuen Tab, der Link bekommt dann rel=noopener.",
+				},
+				download: {
+					description: "Die Datei unter diesem Namen speichern statt öffnen.",
+				},
+				variant: {
+					description: "Blau oder in der Farbe des umgebenden Textes.",
+				},
+				treatment: {
+					description: "Weiß oder schwarz, unabhängig vom Thema — für einen Link auf einem Bild.",
+				},
+				quiet: {
+					description: "Keine Unterstreichung, bis der Zeiger darauf liegt. Nicht für einen Link mitten im Text.",
+				},
+				active: {
+					description: "Das ist die Seite, auf der man gerade ist.",
+				},
+				disabled: {
+					description: "Abgeschaltet: der richtige Text, aber kein Tabstopp und keine Wirkung bei Enter.",
+				},
+			},
+			presets: {
+				default: "Standard",
+				inText: "Im Fließtext",
+				quiet: "Leise",
+				external: "Andere Seite",
+				current: "Aktuelle Seite",
+				disabled: "Abgeschaltet",
+			},
+			slots: {
+				default: "Die Wörter, wenn sie nicht als `label` übergeben werden.",
+			},
+		},
+
+		"in-line-alert": {
+			name: "Inline-Meldung",
+			description:
+				"Eine umrandete Meldung in der Seite selbst, dort, wo es um sie geht — nicht über der Seite wie ein Dialog und nicht in einer Ecke wie ein Toast.",
+			props: {
+				footerButtons: {
+					description: "Zwei eigene Schaltflächen unter den Text setzen, anstelle der Entfernen-Schaltfläche.",
+				},
+				header: {
+					description: "Die fette Zeile oben.",
+				},
+				content: {
+					description: "Was sie zu sagen hat.",
+				},
+				variant: {
+					description: "Worum es geht: eine Nachricht, etwas Gelungenes, etwas zu Beachtendes oder ein Fehler.",
+				},
+				live: {
+					description:
+						"Wie ein Screenreader davon erfährt. Bei einer Meldung, die von Anfang an da ist, bleibt es bei „none“.",
+				},
+				dismissible: {
+					description: "Unter dem Text eine Schaltfläche zeichnen, die die Meldung entfernt.",
+				},
+				dismissLabel: {
+					description: "Wie diese Schaltfläche heißt.",
+				},
+				dismissed: {
+					description: "Die Meldung wurde entfernt und zeichnet nichts mehr.",
+				},
+			},
+			presets: {
+				buttonsOfYourOwn: "Eigene Schaltflächen",
+				default: "Standard",
+				positive: "Hat geklappt",
+				negative: "Ist schiefgegangen",
+				notice: "Gut zu wissen",
+				dismissible: "Entfernbar",
+			},
+			demo: { later: "Später", plans: "Tarife ansehen" },
+			slots: {
+				default: "Was sie zu sagen hat, wenn es nicht als `content` übergeben wird.",
+				header: "Die Zeile oben, wenn sie nicht als `header` übergeben wird.",
+				footer: "Eigene Schaltflächen unter dem Text anstelle der Entfernen-Schaltfläche.",
+			},
+			events: {
+				dismiss: "Die Meldung wurde über ihre Schaltfläche entfernt.",
+			},
+		},
+
+		"in-field-button": {
+			name: "Feldschaltfläche",
+			description:
+				"Die Schaltfläche am Ende eines Feldes: der Pfeil, der eine Liste öffnet, die beiden Hälften eines Zählers, das Auge, das ein Passwort zeigt.",
+			props: {
+				icon: {
+					description: "Welches Workflow-Symbol gezeichnet wird.",
+				},
+				label: {
+					description: "Was sie tut, für alle, die das Symbol nicht sehen.",
+				},
+				position: {
+					description:
+						"An welcher Kante des Feldes sie sitzt — diese Kante bleibt eckig. Oben und unten sind die beiden Hälften eines Zählers; allein stehend bleiben alle vier Ecken rund.",
+				},
+				size: {
+					description: "Größe der Schaltfläche, passend zum Feld.",
+				},
+				quiet: {
+					description: "Hintergrund und Naht weglassen, nur das Symbol auf dem Feld.",
+				},
+				controls: {
+					description: "Die id des zugehörigen Feldes, für Screenreader.",
+					placeholder: "die id des Feldes, auf dem sie sitzt",
+				},
+				disabled: {
+					description: "Abgeschaltet: kein Zeiger, keine Tastatur, kein Druck.",
+				},
+			},
+			presets: {
+				standalone: "Für sich allein",
+				onTheLeft: "Links",
+				default: "Standard",
+				stepperUp: "Halber Zähler",
+				quiet: "Leise",
+				large: "Groß",
+				disabled: "Abgeschaltet",
+			},
+			events: {
+				click: "Die Schaltfläche wurde gedrückt.",
+			},
+		},
+
+		"illustrated-message": {
+			name: "Illustrierte Meldung",
+			description:
+				"Eine Zeichnung, eine Zeile mit dem, was passiert ist, und eine Zeile mit dem, was nun zu tun ist. Für eine leere Liste, eine Suche ohne Treffer oder eine Seite, die es nicht gibt.",
+			props: {
+				heading: {
+					description: "Die Zeile mit dem, was passiert ist.",
+				},
+				description: {
+					description: "Die Zeile mit dem, was nun zu tun ist.",
+				},
+				illustration: {
+					description: "Welche Zeichnung gezeigt wird. Mit „none“ kommt eine eigene in den Illustrations-Slot.",
+				},
+				cta: {
+					description: "Unter dem Text Platz für eine Schaltfläche lassen.",
+				},
+			},
+			presets: {
+				default: "Standard",
+				noResults: "Nichts gefunden",
+				error: "Verschwunden",
+				wordsOnly: "Nur Text",
+			},
+			slots: {
+				default: "Die Zeile mit dem, was zu tun ist, wenn sie nicht als `description` übergeben wird.",
+				illustration: "Eine eigene Zeichnung anstelle der mitgelieferten.",
+				heading: "Die Zeile mit dem, was passiert ist, wenn sie nicht als `heading` übergeben wird.",
+				cta: "Die Schaltfläche unter dem Text. Braucht `cta`.",
+			},
+		},
+
+		"help-text": {
+			name: "Hilfetext",
+			description: "Die Zeile unter einem Feld: was erwartet wird — oder was an der Eingabe nicht stimmt.",
+			props: {
+				label: {
+					description: "Was dort steht.",
+				},
+				variant: {
+					description: "Grau für einen Hinweis, rot für einen Fehler.",
+				},
+				size: {
+					description: "Schriftgröße, passend zum Feld darüber.",
+				},
+				icon: {
+					description: "Das Warnzeichen vor den Text setzen. Nur beim roten.",
+				},
+				disabled: {
+					description: "Ausgegraut, für ein abgeschaltetes Feld.",
+				},
+			},
+			presets: {
+				default: "Standard",
+				error: "Fehler",
+				large: "Groß",
+				disabled: "Abgeschaltet",
+			},
+			slots: {
+				default: "Der Text, wenn er nicht als `label` übergeben wird.",
+			},
+		},
+
 		tour: {
 			name: "Rundgang",
 			description:
@@ -520,6 +815,9 @@ const de: Messages = {
 			description:
 				"Die gestrichelte Fläche, auf die eine Datei gezogen wird, mit einem Link dahinter für alle, die lieber eine aussuchen.",
 			props: {
+				illustration: {
+					description: "Welche Zeichnung über dem Text steht. Mit „none“ kommt eine eigene in den Illustrations-Slot.",
+				},
 				heading: { description: "Die Zeile in der Mitte, die sagt, was abgelegt werden kann." },
 				description: { description: "Die Zeile darunter, in der der Link zum Aussuchen steht." },
 				accept: { description: "Welche Dateien die Auswahl anbietet, so wie das Dateifeld es nimmt." },

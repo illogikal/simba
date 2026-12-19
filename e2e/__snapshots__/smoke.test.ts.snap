@@ -12493,6 +12493,12 @@ exports[`component layout drop-zone presets match the snapshot 1`] = `
       },
       {
         "height": 0,
+        "part": "spectrum-IllustratedMessage-illustration",
+        "top": -301,
+        "width": 0,
+      },
+      {
+        "height": 0,
         "part": "spectrum-IllustratedMessage-heading",
         "top": -301,
       },
@@ -12517,43 +12523,55 @@ exports[`component layout drop-zone presets match the snapshot 1`] = `
     "top": 0,
   },
   "Default": {
-    "height": 220,
+    "height": 226,
     "parts": [
       {
-        "height": 172,
+        "height": 178,
         "part": "spectrum-IllustratedMessage",
         "top": 24,
       },
       {
+        "height": 100,
+        "part": "spectrum-IllustratedMessage-illustration",
+        "top": 24,
+        "width": 200,
+      },
+      {
         "height": 29,
         "part": "spectrum-IllustratedMessage-heading",
-        "top": 83,
+        "top": 148,
       },
       {
         "height": 21,
         "part": "spectrum-IllustratedMessage-description",
-        "top": 116,
+        "top": 181,
       },
     ],
     "top": 0,
   },
   "Disabled": {
-    "height": 220,
+    "height": 226,
     "parts": [
       {
-        "height": 172,
+        "height": 178,
         "part": "spectrum-IllustratedMessage",
         "top": 24,
       },
       {
+        "height": 100,
+        "part": "spectrum-IllustratedMessage-illustration",
+        "top": 24,
+        "width": 200,
+      },
+      {
         "height": 29,
         "part": "spectrum-IllustratedMessage-heading",
-        "top": 83,
+        "top": 148,
       },
       {
         "height": 21,
         "part": "spectrum-IllustratedMessage-description",
-        "top": 116,
+        "top": 181,
       },
     ],
     "top": 0,
@@ -12565,6 +12583,12 @@ exports[`component layout drop-zone presets match the snapshot 1`] = `
         "height": 0,
         "part": "spectrum-IllustratedMessage",
         "top": -301,
+      },
+      {
+        "height": 0,
+        "part": "spectrum-IllustratedMessage-illustration",
+        "top": -301,
+        "width": 0,
       },
       {
         "height": 0,
@@ -12592,64 +12616,82 @@ exports[`component layout drop-zone presets match the snapshot 1`] = `
     "top": 0,
   },
   "Pictures only": {
-    "height": 220,
+    "height": 226,
     "parts": [
       {
-        "height": 172,
+        "height": 178,
         "part": "spectrum-IllustratedMessage",
         "top": 24,
       },
       {
+        "height": 100,
+        "part": "spectrum-IllustratedMessage-illustration",
+        "top": 24,
+        "width": 200,
+      },
+      {
         "height": 29,
         "part": "spectrum-IllustratedMessage-heading",
-        "top": 83,
+        "top": 148,
       },
       {
         "height": 21,
         "part": "spectrum-IllustratedMessage-description",
-        "top": 116,
+        "top": 181,
       },
     ],
     "top": 0,
   },
   "Something it does not take": {
-    "height": 220,
+    "height": 249,
     "parts": [
       {
-        "height": 101,
+        "height": 178,
         "part": "spectrum-IllustratedMessage",
         "top": 24,
       },
       {
+        "height": 100,
+        "part": "spectrum-IllustratedMessage-illustration",
+        "top": 24,
+        "width": 200,
+      },
+      {
         "height": 29,
         "part": "spectrum-IllustratedMessage-heading",
-        "top": 48,
+        "top": 148,
       },
       {
         "height": 21,
         "part": "spectrum-IllustratedMessage-description",
-        "top": 80,
+        "top": 181,
       },
     ],
     "top": 0,
   },
   "While a file is over it": {
-    "height": 220,
+    "height": 226,
     "parts": [
       {
-        "height": 172,
+        "height": 178,
         "part": "spectrum-IllustratedMessage",
         "top": 24,
       },
       {
+        "height": 100,
+        "part": "spectrum-IllustratedMessage-illustration",
+        "top": 24,
+        "width": 200,
+      },
+      {
         "height": 29,
         "part": "spectrum-IllustratedMessage-heading",
-        "top": 83,
+        "top": 148,
       },
       {
         "height": 21,
         "part": "spectrum-IllustratedMessage-description",
-        "top": 116,
+        "top": 181,
       },
     ],
     "top": 0,
@@ -12660,7 +12702,7 @@ exports[`component layout drop-zone presets match the snapshot 1`] = `
 exports[`component layout field-group presets match the snapshot 1`] = `
 {
   "Checked and wrong": {
-    "height": 131,
+    "height": 158,
     "parts": [
       {
         "height": 25,
@@ -12698,7 +12740,7 @@ exports[`component layout field-group presets match the snapshot 1`] = `
       {
         "height": 0,
         "part": "spectrum-Checkbox-partialCheckmark",
-        "top": -306,
+        "top": -301,
         "width": 0,
       },
       {
@@ -12732,7 +12774,7 @@ exports[`component layout field-group presets match the snapshot 1`] = `
       {
         "height": 0,
         "part": "spectrum-Checkbox-partialCheckmark",
-        "top": -306,
+        "top": -301,
         "width": 0,
       },
       {
@@ -12741,7 +12783,7 @@ exports[`component layout field-group presets match the snapshot 1`] = `
         "top": 71,
       },
       {
-        "height": 26,
+        "height": 54,
         "part": "spectrum-HelpText",
         "top": 105,
       },
@@ -12752,9 +12794,9 @@ exports[`component layout field-group presets match the snapshot 1`] = `
         "width": 20,
       },
       {
-        "height": 26,
+        "height": 25,
         "part": "spectrum-HelpText-text",
-        "top": 105,
+        "top": 134,
       },
     ],
     "top": 0,
@@ -12940,7 +12982,7 @@ exports[`component layout field-group presets match the snapshot 1`] = `
         "top": 8,
       },
       {
-        "height": 64,
+        "height": 25,
         "part": "spectrum-HelpText-text",
         "top": 8,
       },
@@ -13429,6 +13471,91 @@ exports[`component layout gallery-card presets match the snapshot 1`] = `
 }
 `;
 
+exports[`component layout help-text presets match the snapshot 1`] = `
+{
+  "Default": {
+    "height": 25,
+    "parts": [
+      {
+        "height": 25,
+        "part": "spectrum-HelpText-text",
+        "top": 0,
+      },
+    ],
+    "top": 0,
+  },
+  "Disabled": {
+    "height": 25,
+    "parts": [
+      {
+        "height": 25,
+        "part": "spectrum-HelpText-text",
+        "top": 0,
+      },
+    ],
+    "top": 0,
+  },
+  "Large": {
+    "height": 33,
+    "parts": [
+      {
+        "height": 33,
+        "part": "spectrum-HelpText-text",
+        "top": 0,
+      },
+    ],
+    "top": 0,
+  },
+  "What went wrong": {
+    "height": 54,
+    "parts": [
+      {
+        "height": 26,
+        "part": "spectrum-HelpText-validationIcon",
+        "top": 0,
+        "width": 20,
+      },
+      {
+        "height": 25,
+        "part": "spectrum-HelpText-text",
+        "top": 29,
+      },
+    ],
+    "top": 0,
+  },
+}
+`;
+
+exports[`component layout highlight-text presets match the snapshot 1`] = `
+{
+  "A colour of your own": {
+    "height": 17,
+    "parts": [],
+    "top": 0,
+  },
+  "A thin stripe": {
+    "height": 17,
+    "parts": [],
+    "top": 0,
+  },
+  "Default": {
+    "height": 17,
+    "parts": [],
+    "top": 0,
+  },
+  "The whole line": {
+    "height": 17,
+    "parts": [],
+    "top": 0,
+  },
+  "Underline": {
+    "height": 17,
+    "parts": [],
+    "top": 0,
+  },
+}
+`;
+
 exports[`component layout icon presets match the snapshot 1`] = `
 {
   "Default": {
@@ -13454,6 +13581,877 @@ exports[`component layout icon presets match the snapshot 1`] = `
     "parts": [],
     "top": 0,
     "width": 16,
+  },
+}
+`;
+
+exports[`component layout illustrated-message presets match the snapshot 1`] = `
+{
+  "Default": {
+    "height": 178,
+    "parts": [
+      {
+        "height": 100,
+        "part": "spectrum-IllustratedMessage-illustration",
+        "top": 0,
+        "width": 200,
+      },
+      {
+        "height": 29,
+        "part": "spectrum-IllustratedMessage-heading",
+        "top": 124,
+      },
+      {
+        "height": 21,
+        "part": "spectrum-IllustratedMessage-description",
+        "top": 157,
+      },
+    ],
+    "top": 0,
+  },
+  "Gone": {
+    "height": 178,
+    "parts": [
+      {
+        "height": 100,
+        "part": "spectrum-IllustratedMessage-illustration",
+        "top": 0,
+        "width": 200,
+      },
+      {
+        "height": 29,
+        "part": "spectrum-IllustratedMessage-heading",
+        "top": 124,
+      },
+      {
+        "height": 21,
+        "part": "spectrum-IllustratedMessage-description",
+        "top": 157,
+      },
+      {
+        "height": 0,
+        "part": "spectrum-IllustratedMessage-accent",
+        "top": 178,
+        "width": 0,
+      },
+    ],
+    "top": 0,
+  },
+  "Nothing found": {
+    "height": 178,
+    "parts": [
+      {
+        "height": 100,
+        "part": "spectrum-IllustratedMessage-illustration",
+        "top": 0,
+        "width": 200,
+      },
+      {
+        "height": 29,
+        "part": "spectrum-IllustratedMessage-heading",
+        "top": 124,
+      },
+      {
+        "height": 21,
+        "part": "spectrum-IllustratedMessage-description",
+        "top": 157,
+      },
+    ],
+    "top": 0,
+  },
+  "Words only": {
+    "height": 54,
+    "parts": [
+      {
+        "height": 29,
+        "part": "spectrum-IllustratedMessage-heading",
+        "top": 0,
+      },
+      {
+        "height": 21,
+        "part": "spectrum-IllustratedMessage-description",
+        "top": 33,
+      },
+    ],
+    "top": 0,
+  },
+}
+`;
+
+exports[`component layout in-field-button presets match the snapshot 1`] = `
+{
+  "Default": {
+    "height": 32,
+    "parts": [
+      {
+        "height": 32,
+        "part": "spectrum-InfieldButton",
+        "top": 0,
+        "width": 32,
+      },
+      {
+        "height": 34,
+        "part": "spectrum-InfieldButton-fill",
+        "top": -1,
+        "width": 32,
+      },
+      {
+        "height": 20,
+        "part": "spectrum-InfieldButton-icon",
+        "top": 6,
+        "width": 20,
+      },
+    ],
+    "top": 0,
+    "width": 32,
+  },
+  "Disabled": {
+    "height": 32,
+    "parts": [
+      {
+        "height": 32,
+        "part": "spectrum-InfieldButton",
+        "top": 0,
+        "width": 32,
+      },
+      {
+        "height": 34,
+        "part": "spectrum-InfieldButton-fill",
+        "top": -1,
+        "width": 32,
+      },
+      {
+        "height": 20,
+        "part": "spectrum-InfieldButton-icon",
+        "top": 6,
+        "width": 20,
+      },
+    ],
+    "top": 0,
+    "width": 32,
+  },
+  "Half a stepper": {
+    "height": 16,
+    "parts": [
+      {
+        "height": 16,
+        "part": "spectrum-InfieldButton",
+        "top": 0,
+        "width": 28,
+      },
+      {
+        "height": 16,
+        "part": "spectrum-InfieldButton-fill",
+        "top": 0,
+        "width": 28,
+      },
+      {
+        "height": 16,
+        "part": "spectrum-InfieldButton-icon",
+        "top": 0,
+        "width": 16,
+      },
+    ],
+    "top": 0,
+    "width": 28,
+  },
+  "Large": {
+    "height": 40,
+    "parts": [
+      {
+        "height": 40,
+        "part": "spectrum-InfieldButton",
+        "top": 0,
+        "width": 40,
+      },
+      {
+        "height": 42,
+        "part": "spectrum-InfieldButton-fill",
+        "top": -1,
+        "width": 40,
+      },
+      {
+        "height": 22,
+        "part": "spectrum-InfieldButton-icon",
+        "top": 9,
+        "width": 22,
+      },
+    ],
+    "top": 0,
+    "width": 40,
+  },
+  "On its own": {
+    "height": 32,
+    "parts": [
+      {
+        "height": 32,
+        "part": "spectrum-InfieldButton",
+        "top": 0,
+        "width": 32,
+      },
+      {
+        "height": 34,
+        "part": "spectrum-InfieldButton-fill",
+        "top": -1,
+        "width": 32,
+      },
+      {
+        "height": 20,
+        "part": "spectrum-InfieldButton-icon",
+        "top": 6,
+        "width": 20,
+      },
+    ],
+    "top": 0,
+    "width": 32,
+  },
+  "On the left": {
+    "height": 32,
+    "parts": [
+      {
+        "height": 32,
+        "part": "spectrum-InfieldButton",
+        "top": 0,
+        "width": 32,
+      },
+      {
+        "height": 34,
+        "part": "spectrum-InfieldButton-fill",
+        "top": -1,
+        "width": 32,
+      },
+      {
+        "height": 20,
+        "part": "spectrum-InfieldButton-icon",
+        "top": 6,
+        "width": 20,
+      },
+    ],
+    "top": 0,
+    "width": 32,
+  },
+  "Quiet": {
+    "height": 32,
+    "parts": [
+      {
+        "height": 32,
+        "part": "spectrum-InfieldButton",
+        "top": 0,
+        "width": 32,
+      },
+      {
+        "height": 32,
+        "part": "spectrum-InfieldButton-fill",
+        "top": 0,
+        "width": 32,
+      },
+      {
+        "height": 20,
+        "part": "spectrum-InfieldButton-icon",
+        "top": 6,
+        "width": 20,
+      },
+    ],
+    "top": 0,
+    "width": 32,
+  },
+}
+`;
+
+exports[`component layout in-line-alert presets match the snapshot 1`] = `
+{
+  "Buttons of your own": {
+    "height": 120,
+    "parts": [
+      {
+        "height": 20,
+        "part": "spectrum-InLineAlert-header",
+        "top": 26,
+      },
+      {
+        "height": 20,
+        "part": "spectrum-InLineAlert-icon",
+        "top": 26,
+        "width": 20,
+      },
+      {
+        "height": 32,
+        "part": "spectrum-InLineAlert-content",
+        "top": 62,
+      },
+      {
+        "height": 32,
+        "part": "spectrum-ButtonGroup",
+        "top": 62,
+      },
+      {
+        "height": 32,
+        "part": "spectrum-ButtonGroup-item",
+        "top": 62,
+      },
+      {
+        "height": 32,
+        "part": "spectrum-Button",
+        "top": 62,
+      },
+      {
+        "height": 28,
+        "part": "spectrum-Button-label",
+        "top": 64,
+      },
+      {
+        "height": 32,
+        "part": "spectrum-ButtonGroup-item",
+        "top": 62,
+      },
+      {
+        "height": 32,
+        "part": "spectrum-Button",
+        "top": 62,
+      },
+      {
+        "height": 28,
+        "part": "spectrum-Button-label",
+        "top": 64,
+      },
+    ],
+    "top": 0,
+  },
+  "Can be dismissed": {
+    "height": 157,
+    "parts": [
+      {
+        "height": 20,
+        "part": "spectrum-InLineAlert-header",
+        "top": 26,
+      },
+      {
+        "height": 20,
+        "part": "spectrum-InLineAlert-icon",
+        "top": 26,
+        "width": 20,
+      },
+      {
+        "height": 21,
+        "part": "spectrum-InLineAlert-content",
+        "top": 62,
+      },
+      {
+        "height": 32,
+        "part": "spectrum-InLineAlert-footer",
+        "top": 99,
+      },
+      {
+        "height": 32,
+        "part": "spectrum-Button",
+        "top": 99,
+      },
+      {
+        "height": 28,
+        "part": "spectrum-Button-label",
+        "top": 101,
+      },
+    ],
+    "top": 0,
+  },
+  "Default": {
+    "height": 109,
+    "parts": [
+      {
+        "height": 20,
+        "part": "spectrum-InLineAlert-header",
+        "top": 26,
+      },
+      {
+        "height": 21,
+        "part": "spectrum-InLineAlert-content",
+        "top": 62,
+      },
+    ],
+    "top": 0,
+  },
+  "It went well": {
+    "height": 109,
+    "parts": [
+      {
+        "height": 20,
+        "part": "spectrum-InLineAlert-header",
+        "top": 26,
+      },
+      {
+        "height": 20,
+        "part": "spectrum-InLineAlert-icon",
+        "top": 26,
+        "width": 20,
+      },
+      {
+        "height": 21,
+        "part": "spectrum-InLineAlert-content",
+        "top": 62,
+      },
+    ],
+    "top": 0,
+  },
+  "It went wrong": {
+    "height": 109,
+    "parts": [
+      {
+        "height": 20,
+        "part": "spectrum-InLineAlert-header",
+        "top": 26,
+      },
+      {
+        "height": 20,
+        "part": "spectrum-InLineAlert-icon",
+        "top": 26,
+        "width": 20,
+      },
+      {
+        "height": 21,
+        "part": "spectrum-InLineAlert-content",
+        "top": 62,
+      },
+    ],
+    "top": 0,
+  },
+  "Worth knowing": {
+    "height": 109,
+    "parts": [
+      {
+        "height": 20,
+        "part": "spectrum-InLineAlert-header",
+        "top": 26,
+      },
+      {
+        "height": 20,
+        "part": "spectrum-InLineAlert-icon",
+        "top": 26,
+        "width": 20,
+      },
+      {
+        "height": 21,
+        "part": "spectrum-InLineAlert-content",
+        "top": 62,
+      },
+    ],
+    "top": 0,
+  },
+}
+`;
+
+exports[`component layout link presets match the snapshot 1`] = `
+{
+  "Another site": {
+    "height": 20,
+    "parts": [],
+    "top": 0,
+  },
+  "Default": {
+    "height": 20,
+    "parts": [],
+    "top": 0,
+  },
+  "Disabled": {
+    "height": 20,
+    "parts": [],
+    "top": 0,
+  },
+  "In a block of text": {
+    "height": 20,
+    "parts": [],
+    "top": 0,
+  },
+  "Quiet": {
+    "height": 20,
+    "parts": [],
+    "top": 0,
+  },
+  "The page you are on": {
+    "height": 20,
+    "parts": [],
+    "top": 0,
+  },
+}
+`;
+
+exports[`component layout loading presets match the snapshot 1`] = `
+{
+  "A wait of unknown length": {
+    "height": 61,
+    "parts": [
+      {
+        "height": 32,
+        "part": "spectrum-ProgressCircle",
+        "top": 0,
+        "width": 32,
+      },
+      {
+        "height": 32,
+        "part": "spectrum-ProgressCircle-track",
+        "top": 0,
+        "width": 32,
+      },
+      {
+        "height": 32,
+        "part": "spectrum-ProgressCircle-fills",
+        "top": 0,
+        "width": 32,
+      },
+      {
+        "height": 32,
+        "part": "spectrum-ProgressCircle-fillMask1",
+        "top": 0,
+        "width": 16,
+      },
+      {
+        "height": 32,
+        "part": "spectrum-ProgressCircle-fillSubMask1",
+        "top": 0,
+        "width": 16,
+      },
+      {
+        "height": 32,
+        "part": "spectrum-ProgressCircle-fill",
+        "top": 0,
+        "width": 32,
+      },
+      {
+        "height": 32,
+        "part": "spectrum-ProgressCircle-fillMask2",
+        "top": 0,
+        "width": 16,
+      },
+      {
+        "height": 32,
+        "part": "spectrum-ProgressCircle-fillSubMask2",
+        "top": 0,
+        "width": 16,
+      },
+      {
+        "height": 32,
+        "part": "spectrum-ProgressCircle-fill",
+        "top": 0,
+        "width": 32,
+      },
+    ],
+    "top": 0,
+  },
+  "After a delay": {
+    "height": 32,
+    "parts": [
+      {
+        "height": 32,
+        "part": "spectrum-ProgressCircle",
+        "top": 0,
+        "width": 32,
+      },
+      {
+        "height": 32,
+        "part": "spectrum-ProgressCircle-track",
+        "top": 0,
+        "width": 32,
+      },
+      {
+        "height": 32,
+        "part": "spectrum-ProgressCircle-fills",
+        "top": 0,
+        "width": 32,
+      },
+      {
+        "height": 32,
+        "part": "spectrum-ProgressCircle-fillMask1",
+        "top": 0,
+        "width": 16,
+      },
+      {
+        "height": 32,
+        "part": "spectrum-ProgressCircle-fillSubMask1",
+        "top": 0,
+        "width": 16,
+      },
+      {
+        "height": 32,
+        "part": "spectrum-ProgressCircle-fill",
+        "top": 0,
+        "width": 32,
+      },
+      {
+        "height": 32,
+        "part": "spectrum-ProgressCircle-fillMask2",
+        "top": 0,
+        "width": 16,
+      },
+      {
+        "height": 32,
+        "part": "spectrum-ProgressCircle-fillSubMask2",
+        "top": 0,
+        "width": 16,
+      },
+      {
+        "height": 32,
+        "part": "spectrum-ProgressCircle-fill",
+        "top": 0,
+        "width": 32,
+      },
+    ],
+    "top": 0,
+    "width": 32,
+  },
+  "An icon of your own": {
+    "height": 22,
+    "parts": [
+      {
+        "height": 22,
+        "part": "spectrum-Icon",
+        "top": 0,
+        "width": 22,
+      },
+    ],
+    "top": 0,
+    "width": 22,
+  },
+  "Default": {
+    "height": 32,
+    "parts": [
+      {
+        "height": 32,
+        "part": "spectrum-ProgressCircle",
+        "top": 0,
+        "width": 32,
+      },
+      {
+        "height": 32,
+        "part": "spectrum-ProgressCircle-track",
+        "top": 0,
+        "width": 32,
+      },
+      {
+        "height": 32,
+        "part": "spectrum-ProgressCircle-fills",
+        "top": 0,
+        "width": 32,
+      },
+      {
+        "height": 32,
+        "part": "spectrum-ProgressCircle-fillMask1",
+        "top": 0,
+        "width": 16,
+      },
+      {
+        "height": 32,
+        "part": "spectrum-ProgressCircle-fillSubMask1",
+        "top": 0,
+        "width": 16,
+      },
+      {
+        "height": 32,
+        "part": "spectrum-ProgressCircle-fill",
+        "top": 0,
+        "width": 32,
+      },
+      {
+        "height": 32,
+        "part": "spectrum-ProgressCircle-fillMask2",
+        "top": 0,
+        "width": 16,
+      },
+      {
+        "height": 32,
+        "part": "spectrum-ProgressCircle-fillSubMask2",
+        "top": 0,
+        "width": 16,
+      },
+      {
+        "height": 32,
+        "part": "spectrum-ProgressCircle-fill",
+        "top": 0,
+        "width": 32,
+      },
+    ],
+    "top": 0,
+    "width": 32,
+  },
+  "In a panel": {
+    "height": 61,
+    "parts": [
+      {
+        "height": 32,
+        "part": "spectrum-ProgressCircle",
+        "top": 0,
+        "width": 32,
+      },
+      {
+        "height": 32,
+        "part": "spectrum-ProgressCircle-track",
+        "top": 0,
+        "width": 32,
+      },
+      {
+        "height": 32,
+        "part": "spectrum-ProgressCircle-fills",
+        "top": 0,
+        "width": 32,
+      },
+      {
+        "height": 32,
+        "part": "spectrum-ProgressCircle-fillMask1",
+        "top": 0,
+        "width": 16,
+      },
+      {
+        "height": 32,
+        "part": "spectrum-ProgressCircle-fillSubMask1",
+        "top": 0,
+        "width": 16,
+      },
+      {
+        "height": 32,
+        "part": "spectrum-ProgressCircle-fill",
+        "top": 0,
+        "width": 32,
+      },
+      {
+        "height": 32,
+        "part": "spectrum-ProgressCircle-fillMask2",
+        "top": 0,
+        "width": 16,
+      },
+      {
+        "height": 32,
+        "part": "spectrum-ProgressCircle-fillSubMask2",
+        "top": 0,
+        "width": 16,
+      },
+      {
+        "height": 32,
+        "part": "spectrum-ProgressCircle-fill",
+        "top": 0,
+        "width": 32,
+      },
+    ],
+    "top": 0,
+  },
+  "Over a panel": {
+    "height": 212,
+    "parts": [
+      {
+        "height": 32,
+        "part": "spectrum-ProgressCircle",
+        "top": 90,
+        "width": 32,
+      },
+      {
+        "height": 32,
+        "part": "spectrum-ProgressCircle-track",
+        "top": 90,
+        "width": 32,
+      },
+      {
+        "height": 32,
+        "part": "spectrum-ProgressCircle-fills",
+        "top": 90,
+        "width": 32,
+      },
+      {
+        "height": 32,
+        "part": "spectrum-ProgressCircle-fillMask1",
+        "top": 90,
+        "width": 16,
+      },
+      {
+        "height": 32,
+        "part": "spectrum-ProgressCircle-fillSubMask1",
+        "top": 90,
+        "width": 16,
+      },
+      {
+        "height": 32,
+        "part": "spectrum-ProgressCircle-fill",
+        "top": 90,
+        "width": 32,
+      },
+      {
+        "height": 32,
+        "part": "spectrum-ProgressCircle-fillMask2",
+        "top": 90,
+        "width": 16,
+      },
+      {
+        "height": 32,
+        "part": "spectrum-ProgressCircle-fillSubMask2",
+        "top": 90,
+        "width": 16,
+      },
+      {
+        "height": 32,
+        "part": "spectrum-ProgressCircle-fill",
+        "top": 90,
+        "width": 32,
+      },
+    ],
+    "top": 0,
+    "width": 928,
+  },
+  "Part of the way through": {
+    "height": 32,
+    "parts": [
+      {
+        "height": 32,
+        "part": "spectrum-ProgressCircle",
+        "top": 0,
+        "width": 32,
+      },
+      {
+        "height": 32,
+        "part": "spectrum-ProgressCircle-track",
+        "top": 0,
+        "width": 32,
+      },
+      {
+        "height": 32,
+        "part": "spectrum-ProgressCircle-fills",
+        "top": 0,
+        "width": 32,
+      },
+      {
+        "height": 32,
+        "part": "spectrum-ProgressCircle-fillMask1",
+        "top": 0,
+        "width": 16,
+      },
+      {
+        "height": 32,
+        "part": "spectrum-ProgressCircle-fillSubMask1",
+        "top": 0,
+        "width": 16,
+      },
+      {
+        "height": 32,
+        "part": "spectrum-ProgressCircle-fill",
+        "top": 0,
+        "width": 32,
+      },
+      {
+        "height": 32,
+        "part": "spectrum-ProgressCircle-fillMask2",
+        "top": 0,
+        "width": 16,
+      },
+      {
+        "height": 35,
+        "part": "spectrum-ProgressCircle-fillSubMask2",
+        "top": -6,
+        "width": 32,
+      },
+      {
+        "height": 45,
+        "part": "spectrum-ProgressCircle-fill",
+        "top": -6,
+        "width": 45,
+      },
+    ],
+    "top": 0,
+    "width": 32,
   },
 }
 `;
@@ -22884,6 +23882,7 @@ exports[`component colors drop-zone presets match the snapshot in light, dark an
     "dark": [
       "spectrum-DropZone: rgba(86, 129, 255, 0.3) | rgb(50, 50, 50) | rgb(219, 219, 219) | rgb(0, 0, 0)",
       "spectrum-IllustratedMessage: rgba(0, 0, 0, 0) | rgb(219, 219, 219) | rgb(219, 219, 219) | rgb(0, 0, 0)",
+      "spectrum-IllustratedMessage-illustration: rgba(0, 0, 0, 0) | rgb(138, 138, 138) | rgb(138, 138, 138) | none",
       "spectrum-IllustratedMessage-heading: rgba(0, 0, 0, 0) | rgb(242, 242, 242) | rgb(242, 242, 242) | rgb(0, 0, 0)",
       "spectrum-IllustratedMessage-description: rgba(0, 0, 0, 0) | rgb(219, 219, 219) | rgb(219, 219, 219) | rgb(0, 0, 0)",
       "spectrum-CloseButton: rgba(0, 0, 0, 0) | rgba(0, 0, 0, 0) | rgb(219, 219, 219) | rgb(0, 0, 0)",
@@ -22892,6 +23891,7 @@ exports[`component colors drop-zone presets match the snapshot in light, dark an
     "express": [
       "spectrum-DropZone: rgba(75, 117, 255, 0.3) | rgb(225, 225, 225) | rgb(41, 41, 41) | rgb(0, 0, 0)",
       "spectrum-IllustratedMessage: rgba(0, 0, 0, 0) | rgb(41, 41, 41) | rgb(41, 41, 41) | rgb(0, 0, 0)",
+      "spectrum-IllustratedMessage-illustration: rgba(0, 0, 0, 0) | rgb(143, 143, 143) | rgb(143, 143, 143) | none",
       "spectrum-IllustratedMessage-heading: rgba(0, 0, 0, 0) | rgb(19, 19, 19) | rgb(19, 19, 19) | rgb(0, 0, 0)",
       "spectrum-IllustratedMessage-description: rgba(0, 0, 0, 0) | rgb(41, 41, 41) | rgb(41, 41, 41) | rgb(0, 0, 0)",
       "spectrum-CloseButton: rgba(0, 0, 0, 0) | rgba(0, 0, 0, 0) | rgb(41, 41, 41) | rgb(0, 0, 0)",
@@ -22900,6 +23900,7 @@ exports[`component colors drop-zone presets match the snapshot in light, dark an
     "light": [
       "spectrum-DropZone: rgba(75, 117, 255, 0.3) | rgb(225, 225, 225) | rgb(41, 41, 41) | rgb(0, 0, 0)",
       "spectrum-IllustratedMessage: rgba(0, 0, 0, 0) | rgb(41, 41, 41) | rgb(41, 41, 41) | rgb(0, 0, 0)",
+      "spectrum-IllustratedMessage-illustration: rgba(0, 0, 0, 0) | rgb(143, 143, 143) | rgb(143, 143, 143) | none",
       "spectrum-IllustratedMessage-heading: rgba(0, 0, 0, 0) | rgb(19, 19, 19) | rgb(19, 19, 19) | rgb(0, 0, 0)",
       "spectrum-IllustratedMessage-description: rgba(0, 0, 0, 0) | rgb(41, 41, 41) | rgb(41, 41, 41) | rgb(0, 0, 0)",
       "spectrum-CloseButton: rgba(0, 0, 0, 0) | rgba(0, 0, 0, 0) | rgb(41, 41, 41) | rgb(0, 0, 0)",
@@ -22910,18 +23911,21 @@ exports[`component colors drop-zone presets match the snapshot in light, dark an
     "dark": [
       "spectrum-DropZone: rgba(0, 0, 0, 0) | rgb(50, 50, 50) | rgb(219, 219, 219) | rgb(0, 0, 0)",
       "spectrum-IllustratedMessage: rgba(0, 0, 0, 0) | rgb(219, 219, 219) | rgb(219, 219, 219) | rgb(0, 0, 0)",
+      "spectrum-IllustratedMessage-illustration: rgba(0, 0, 0, 0) | rgb(138, 138, 138) | rgb(138, 138, 138) | none",
       "spectrum-IllustratedMessage-heading: rgba(0, 0, 0, 0) | rgb(242, 242, 242) | rgb(242, 242, 242) | rgb(0, 0, 0)",
       "spectrum-IllustratedMessage-description: rgba(0, 0, 0, 0) | rgb(219, 219, 219) | rgb(219, 219, 219) | rgb(0, 0, 0)",
     ],
     "express": [
       "spectrum-DropZone: rgba(0, 0, 0, 0) | rgb(225, 225, 225) | rgb(41, 41, 41) | rgb(0, 0, 0)",
       "spectrum-IllustratedMessage: rgba(0, 0, 0, 0) | rgb(41, 41, 41) | rgb(41, 41, 41) | rgb(0, 0, 0)",
+      "spectrum-IllustratedMessage-illustration: rgba(0, 0, 0, 0) | rgb(143, 143, 143) | rgb(143, 143, 143) | none",
       "spectrum-IllustratedMessage-heading: rgba(0, 0, 0, 0) | rgb(19, 19, 19) | rgb(19, 19, 19) | rgb(0, 0, 0)",
       "spectrum-IllustratedMessage-description: rgba(0, 0, 0, 0) | rgb(41, 41, 41) | rgb(41, 41, 41) | rgb(0, 0, 0)",
     ],
     "light": [
       "spectrum-DropZone: rgba(0, 0, 0, 0) | rgb(225, 225, 225) | rgb(41, 41, 41) | rgb(0, 0, 0)",
       "spectrum-IllustratedMessage: rgba(0, 0, 0, 0) | rgb(41, 41, 41) | rgb(41, 41, 41) | rgb(0, 0, 0)",
+      "spectrum-IllustratedMessage-illustration: rgba(0, 0, 0, 0) | rgb(143, 143, 143) | rgb(143, 143, 143) | none",
       "spectrum-IllustratedMessage-heading: rgba(0, 0, 0, 0) | rgb(19, 19, 19) | rgb(19, 19, 19) | rgb(0, 0, 0)",
       "spectrum-IllustratedMessage-description: rgba(0, 0, 0, 0) | rgb(41, 41, 41) | rgb(41, 41, 41) | rgb(0, 0, 0)",
     ],
@@ -22930,18 +23934,21 @@ exports[`component colors drop-zone presets match the snapshot in light, dark an
     "dark": [
       "spectrum-DropZone: rgba(0, 0, 0, 0) | rgb(50, 50, 50) | rgb(219, 219, 219) | rgb(0, 0, 0)",
       "spectrum-IllustratedMessage: rgba(0, 0, 0, 0) | rgb(219, 219, 219) | rgb(219, 219, 219) | rgb(0, 0, 0)",
+      "spectrum-IllustratedMessage-illustration: rgba(0, 0, 0, 0) | rgb(138, 138, 138) | rgb(138, 138, 138) | none",
       "spectrum-IllustratedMessage-heading: rgba(0, 0, 0, 0) | rgb(242, 242, 242) | rgb(242, 242, 242) | rgb(0, 0, 0)",
       "spectrum-IllustratedMessage-description: rgba(0, 0, 0, 0) | rgb(219, 219, 219) | rgb(219, 219, 219) | rgb(0, 0, 0)",
     ],
     "express": [
       "spectrum-DropZone: rgba(0, 0, 0, 0) | rgb(225, 225, 225) | rgb(41, 41, 41) | rgb(0, 0, 0)",
       "spectrum-IllustratedMessage: rgba(0, 0, 0, 0) | rgb(41, 41, 41) | rgb(41, 41, 41) | rgb(0, 0, 0)",
+      "spectrum-IllustratedMessage-illustration: rgba(0, 0, 0, 0) | rgb(143, 143, 143) | rgb(143, 143, 143) | none",
       "spectrum-IllustratedMessage-heading: rgba(0, 0, 0, 0) | rgb(19, 19, 19) | rgb(19, 19, 19) | rgb(0, 0, 0)",
       "spectrum-IllustratedMessage-description: rgba(0, 0, 0, 0) | rgb(41, 41, 41) | rgb(41, 41, 41) | rgb(0, 0, 0)",
     ],
     "light": [
       "spectrum-DropZone: rgba(0, 0, 0, 0) | rgb(225, 225, 225) | rgb(41, 41, 41) | rgb(0, 0, 0)",
       "spectrum-IllustratedMessage: rgba(0, 0, 0, 0) | rgb(41, 41, 41) | rgb(41, 41, 41) | rgb(0, 0, 0)",
+      "spectrum-IllustratedMessage-illustration: rgba(0, 0, 0, 0) | rgb(143, 143, 143) | rgb(143, 143, 143) | none",
       "spectrum-IllustratedMessage-heading: rgba(0, 0, 0, 0) | rgb(19, 19, 19) | rgb(19, 19, 19) | rgb(0, 0, 0)",
       "spectrum-IllustratedMessage-description: rgba(0, 0, 0, 0) | rgb(41, 41, 41) | rgb(41, 41, 41) | rgb(0, 0, 0)",
     ],
@@ -22950,6 +23957,7 @@ exports[`component colors drop-zone presets match the snapshot in light, dark an
     "dark": [
       "spectrum-DropZone: rgba(86, 129, 255, 0.3) | rgb(50, 50, 50) | rgb(219, 219, 219) | rgb(0, 0, 0)",
       "spectrum-IllustratedMessage: rgba(0, 0, 0, 0) | rgb(219, 219, 219) | rgb(219, 219, 219) | rgb(0, 0, 0)",
+      "spectrum-IllustratedMessage-illustration: rgba(0, 0, 0, 0) | rgb(138, 138, 138) | rgb(138, 138, 138) | none",
       "spectrum-IllustratedMessage-heading: rgba(0, 0, 0, 0) | rgb(242, 242, 242) | rgb(242, 242, 242) | rgb(0, 0, 0)",
       "spectrum-IllustratedMessage-description: rgba(0, 0, 0, 0) | rgb(219, 219, 219) | rgb(219, 219, 219) | rgb(0, 0, 0)",
       "spectrum-CloseButton: rgba(0, 0, 0, 0) | rgba(0, 0, 0, 0) | rgb(219, 219, 219) | rgb(0, 0, 0)",
@@ -22958,6 +23966,7 @@ exports[`component colors drop-zone presets match the snapshot in light, dark an
     "express": [
       "spectrum-DropZone: rgba(75, 117, 255, 0.3) | rgb(225, 225, 225) | rgb(41, 41, 41) | rgb(0, 0, 0)",
       "spectrum-IllustratedMessage: rgba(0, 0, 0, 0) | rgb(41, 41, 41) | rgb(41, 41, 41) | rgb(0, 0, 0)",
+      "spectrum-IllustratedMessage-illustration: rgba(0, 0, 0, 0) | rgb(143, 143, 143) | rgb(143, 143, 143) | none",
       "spectrum-IllustratedMessage-heading: rgba(0, 0, 0, 0) | rgb(19, 19, 19) | rgb(19, 19, 19) | rgb(0, 0, 0)",
       "spectrum-IllustratedMessage-description: rgba(0, 0, 0, 0) | rgb(41, 41, 41) | rgb(41, 41, 41) | rgb(0, 0, 0)",
       "spectrum-CloseButton: rgba(0, 0, 0, 0) | rgba(0, 0, 0, 0) | rgb(41, 41, 41) | rgb(0, 0, 0)",
@@ -22966,6 +23975,7 @@ exports[`component colors drop-zone presets match the snapshot in light, dark an
     "light": [
       "spectrum-DropZone: rgba(75, 117, 255, 0.3) | rgb(225, 225, 225) | rgb(41, 41, 41) | rgb(0, 0, 0)",
       "spectrum-IllustratedMessage: rgba(0, 0, 0, 0) | rgb(41, 41, 41) | rgb(41, 41, 41) | rgb(0, 0, 0)",
+      "spectrum-IllustratedMessage-illustration: rgba(0, 0, 0, 0) | rgb(143, 143, 143) | rgb(143, 143, 143) | none",
       "spectrum-IllustratedMessage-heading: rgba(0, 0, 0, 0) | rgb(19, 19, 19) | rgb(19, 19, 19) | rgb(0, 0, 0)",
       "spectrum-IllustratedMessage-description: rgba(0, 0, 0, 0) | rgb(41, 41, 41) | rgb(41, 41, 41) | rgb(0, 0, 0)",
       "spectrum-CloseButton: rgba(0, 0, 0, 0) | rgba(0, 0, 0, 0) | rgb(41, 41, 41) | rgb(0, 0, 0)",
@@ -22976,18 +23986,21 @@ exports[`component colors drop-zone presets match the snapshot in light, dark an
     "dark": [
       "spectrum-DropZone: rgba(0, 0, 0, 0) | rgb(50, 50, 50) | rgb(219, 219, 219) | rgb(0, 0, 0)",
       "spectrum-IllustratedMessage: rgba(0, 0, 0, 0) | rgb(219, 219, 219) | rgb(219, 219, 219) | rgb(0, 0, 0)",
+      "spectrum-IllustratedMessage-illustration: rgba(0, 0, 0, 0) | rgb(138, 138, 138) | rgb(138, 138, 138) | none",
       "spectrum-IllustratedMessage-heading: rgba(0, 0, 0, 0) | rgb(242, 242, 242) | rgb(242, 242, 242) | rgb(0, 0, 0)",
       "spectrum-IllustratedMessage-description: rgba(0, 0, 0, 0) | rgb(219, 219, 219) | rgb(219, 219, 219) | rgb(0, 0, 0)",
     ],
     "express": [
       "spectrum-DropZone: rgba(0, 0, 0, 0) | rgb(225, 225, 225) | rgb(41, 41, 41) | rgb(0, 0, 0)",
       "spectrum-IllustratedMessage: rgba(0, 0, 0, 0) | rgb(41, 41, 41) | rgb(41, 41, 41) | rgb(0, 0, 0)",
+      "spectrum-IllustratedMessage-illustration: rgba(0, 0, 0, 0) | rgb(143, 143, 143) | rgb(143, 143, 143) | none",
       "spectrum-IllustratedMessage-heading: rgba(0, 0, 0, 0) | rgb(19, 19, 19) | rgb(19, 19, 19) | rgb(0, 0, 0)",
       "spectrum-IllustratedMessage-description: rgba(0, 0, 0, 0) | rgb(41, 41, 41) | rgb(41, 41, 41) | rgb(0, 0, 0)",
     ],
     "light": [
       "spectrum-DropZone: rgba(0, 0, 0, 0) | rgb(225, 225, 225) | rgb(41, 41, 41) | rgb(0, 0, 0)",
       "spectrum-IllustratedMessage: rgba(0, 0, 0, 0) | rgb(41, 41, 41) | rgb(41, 41, 41) | rgb(0, 0, 0)",
+      "spectrum-IllustratedMessage-illustration: rgba(0, 0, 0, 0) | rgb(143, 143, 143) | rgb(143, 143, 143) | none",
       "spectrum-IllustratedMessage-heading: rgba(0, 0, 0, 0) | rgb(19, 19, 19) | rgb(19, 19, 19) | rgb(0, 0, 0)",
       "spectrum-IllustratedMessage-description: rgba(0, 0, 0, 0) | rgb(41, 41, 41) | rgb(41, 41, 41) | rgb(0, 0, 0)",
     ],
@@ -22996,18 +24009,21 @@ exports[`component colors drop-zone presets match the snapshot in light, dark an
     "dark": [
       "spectrum-DropZone: rgba(0, 0, 0, 0) | rgb(50, 50, 50) | rgb(219, 219, 219) | rgb(0, 0, 0)",
       "spectrum-IllustratedMessage: rgba(0, 0, 0, 0) | rgb(219, 219, 219) | rgb(219, 219, 219) | rgb(0, 0, 0)",
+      "spectrum-IllustratedMessage-illustration: rgba(0, 0, 0, 0) | rgb(138, 138, 138) | rgb(138, 138, 138) | none",
       "spectrum-IllustratedMessage-heading: rgba(0, 0, 0, 0) | rgb(242, 242, 242) | rgb(242, 242, 242) | rgb(0, 0, 0)",
       "spectrum-IllustratedMessage-description: rgba(0, 0, 0, 0) | rgb(219, 219, 219) | rgb(219, 219, 219) | rgb(0, 0, 0)",
     ],
     "express": [
       "spectrum-DropZone: rgba(0, 0, 0, 0) | rgb(225, 225, 225) | rgb(41, 41, 41) | rgb(0, 0, 0)",
       "spectrum-IllustratedMessage: rgba(0, 0, 0, 0) | rgb(41, 41, 41) | rgb(41, 41, 41) | rgb(0, 0, 0)",
+      "spectrum-IllustratedMessage-illustration: rgba(0, 0, 0, 0) | rgb(143, 143, 143) | rgb(143, 143, 143) | none",
       "spectrum-IllustratedMessage-heading: rgba(0, 0, 0, 0) | rgb(19, 19, 19) | rgb(19, 19, 19) | rgb(0, 0, 0)",
       "spectrum-IllustratedMessage-description: rgba(0, 0, 0, 0) | rgb(41, 41, 41) | rgb(41, 41, 41) | rgb(0, 0, 0)",
     ],
     "light": [
       "spectrum-DropZone: rgba(0, 0, 0, 0) | rgb(225, 225, 225) | rgb(41, 41, 41) | rgb(0, 0, 0)",
       "spectrum-IllustratedMessage: rgba(0, 0, 0, 0) | rgb(41, 41, 41) | rgb(41, 41, 41) | rgb(0, 0, 0)",
+      "spectrum-IllustratedMessage-illustration: rgba(0, 0, 0, 0) | rgb(143, 143, 143) | rgb(143, 143, 143) | none",
       "spectrum-IllustratedMessage-heading: rgba(0, 0, 0, 0) | rgb(19, 19, 19) | rgb(19, 19, 19) | rgb(0, 0, 0)",
       "spectrum-IllustratedMessage-description: rgba(0, 0, 0, 0) | rgb(41, 41, 41) | rgb(41, 41, 41) | rgb(0, 0, 0)",
     ],
@@ -23016,18 +24032,21 @@ exports[`component colors drop-zone presets match the snapshot in light, dark an
     "dark": [
       "spectrum-DropZone: rgba(86, 129, 255, 0.1) | rgb(86, 129, 255) | rgb(219, 219, 219) | rgb(0, 0, 0)",
       "spectrum-IllustratedMessage: rgba(0, 0, 0, 0) | rgb(219, 219, 219) | rgb(219, 219, 219) | rgb(0, 0, 0)",
+      "spectrum-IllustratedMessage-illustration: rgba(0, 0, 0, 0) | rgb(86, 129, 255) | rgb(86, 129, 255) | none",
       "spectrum-IllustratedMessage-heading: rgba(0, 0, 0, 0) | rgb(242, 242, 242) | rgb(242, 242, 242) | rgb(0, 0, 0)",
       "spectrum-IllustratedMessage-description: rgba(0, 0, 0, 0) | rgb(219, 219, 219) | rgb(219, 219, 219) | rgb(0, 0, 0)",
     ],
     "express": [
       "spectrum-DropZone: rgba(75, 117, 255, 0.1) | rgb(75, 117, 255) | rgb(41, 41, 41) | rgb(0, 0, 0)",
       "spectrum-IllustratedMessage: rgba(0, 0, 0, 0) | rgb(41, 41, 41) | rgb(41, 41, 41) | rgb(0, 0, 0)",
+      "spectrum-IllustratedMessage-illustration: rgba(0, 0, 0, 0) | rgb(75, 117, 255) | rgb(75, 117, 255) | none",
       "spectrum-IllustratedMessage-heading: rgba(0, 0, 0, 0) | rgb(19, 19, 19) | rgb(19, 19, 19) | rgb(0, 0, 0)",
       "spectrum-IllustratedMessage-description: rgba(0, 0, 0, 0) | rgb(41, 41, 41) | rgb(41, 41, 41) | rgb(0, 0, 0)",
     ],
     "light": [
       "spectrum-DropZone: rgba(75, 117, 255, 0.1) | rgb(75, 117, 255) | rgb(41, 41, 41) | rgb(0, 0, 0)",
       "spectrum-IllustratedMessage: rgba(0, 0, 0, 0) | rgb(41, 41, 41) | rgb(41, 41, 41) | rgb(0, 0, 0)",
+      "spectrum-IllustratedMessage-illustration: rgba(0, 0, 0, 0) | rgb(75, 117, 255) | rgb(75, 117, 255) | none",
       "spectrum-IllustratedMessage-heading: rgba(0, 0, 0, 0) | rgb(19, 19, 19) | rgb(19, 19, 19) | rgb(0, 0, 0)",
       "spectrum-IllustratedMessage-description: rgba(0, 0, 0, 0) | rgb(41, 41, 41) | rgb(41, 41, 41) | rgb(0, 0, 0)",
     ],
@@ -23628,6 +24647,130 @@ exports[`component colors gallery-card presets match the snapshot in light, dark
 }
 `;
 
+exports[`component colors help-text presets match the snapshot in light, dark and Express 1`] = `
+{
+  "Default": {
+    "dark": [
+      "spectrum-HelpText: rgba(0, 0, 0, 0) | rgb(175, 175, 175) | rgb(175, 175, 175) | rgb(0, 0, 0)",
+      "spectrum-HelpText-text: rgba(0, 0, 0, 0) | rgb(175, 175, 175) | rgb(175, 175, 175) | rgb(0, 0, 0)",
+    ],
+    "express": [
+      "spectrum-HelpText: rgba(0, 0, 0, 0) | rgb(80, 80, 80) | rgb(80, 80, 80) | rgb(0, 0, 0)",
+      "spectrum-HelpText-text: rgba(0, 0, 0, 0) | rgb(80, 80, 80) | rgb(80, 80, 80) | rgb(0, 0, 0)",
+    ],
+    "light": [
+      "spectrum-HelpText: rgba(0, 0, 0, 0) | rgb(80, 80, 80) | rgb(80, 80, 80) | rgb(0, 0, 0)",
+      "spectrum-HelpText-text: rgba(0, 0, 0, 0) | rgb(80, 80, 80) | rgb(80, 80, 80) | rgb(0, 0, 0)",
+    ],
+  },
+  "Disabled": {
+    "dark": [
+      "spectrum-HelpText: rgba(0, 0, 0, 0) | rgb(68, 68, 68) | rgb(68, 68, 68) | rgb(0, 0, 0)",
+      "spectrum-HelpText-text: rgba(0, 0, 0, 0) | rgb(68, 68, 68) | rgb(68, 68, 68) | rgb(0, 0, 0)",
+    ],
+    "express": [
+      "spectrum-HelpText: rgba(0, 0, 0, 0) | rgb(198, 198, 198) | rgb(198, 198, 198) | rgb(0, 0, 0)",
+      "spectrum-HelpText-text: rgba(0, 0, 0, 0) | rgb(198, 198, 198) | rgb(198, 198, 198) | rgb(0, 0, 0)",
+    ],
+    "light": [
+      "spectrum-HelpText: rgba(0, 0, 0, 0) | rgb(198, 198, 198) | rgb(198, 198, 198) | rgb(0, 0, 0)",
+      "spectrum-HelpText-text: rgba(0, 0, 0, 0) | rgb(198, 198, 198) | rgb(198, 198, 198) | rgb(0, 0, 0)",
+    ],
+  },
+  "Large": {
+    "dark": [
+      "spectrum-HelpText: rgba(0, 0, 0, 0) | rgb(175, 175, 175) | rgb(175, 175, 175) | rgb(0, 0, 0)",
+      "spectrum-HelpText-text: rgba(0, 0, 0, 0) | rgb(175, 175, 175) | rgb(175, 175, 175) | rgb(0, 0, 0)",
+    ],
+    "express": [
+      "spectrum-HelpText: rgba(0, 0, 0, 0) | rgb(80, 80, 80) | rgb(80, 80, 80) | rgb(0, 0, 0)",
+      "spectrum-HelpText-text: rgba(0, 0, 0, 0) | rgb(80, 80, 80) | rgb(80, 80, 80) | rgb(0, 0, 0)",
+    ],
+    "light": [
+      "spectrum-HelpText: rgba(0, 0, 0, 0) | rgb(80, 80, 80) | rgb(80, 80, 80) | rgb(0, 0, 0)",
+      "spectrum-HelpText-text: rgba(0, 0, 0, 0) | rgb(80, 80, 80) | rgb(80, 80, 80) | rgb(0, 0, 0)",
+    ],
+  },
+  "What went wrong": {
+    "dark": [
+      "spectrum-HelpText: rgba(0, 0, 0, 0) | rgb(252, 67, 46) | rgb(252, 67, 46) | rgb(0, 0, 0)",
+      "spectrum-HelpText-validationIcon: rgba(0, 0, 0, 0) | rgb(252, 67, 46) | rgb(252, 67, 46) | rgb(252, 67, 46)",
+      "spectrum-HelpText-text: rgba(0, 0, 0, 0) | rgb(252, 67, 46) | rgb(252, 67, 46) | rgb(0, 0, 0)",
+    ],
+    "express": [
+      "spectrum-HelpText: rgba(0, 0, 0, 0) | rgb(215, 50, 32) | rgb(215, 50, 32) | rgb(0, 0, 0)",
+      "spectrum-HelpText-validationIcon: rgba(0, 0, 0, 0) | rgb(215, 50, 32) | rgb(215, 50, 32) | rgb(215, 50, 32)",
+      "spectrum-HelpText-text: rgba(0, 0, 0, 0) | rgb(215, 50, 32) | rgb(215, 50, 32) | rgb(0, 0, 0)",
+    ],
+    "light": [
+      "spectrum-HelpText: rgba(0, 0, 0, 0) | rgb(215, 50, 32) | rgb(215, 50, 32) | rgb(0, 0, 0)",
+      "spectrum-HelpText-validationIcon: rgba(0, 0, 0, 0) | rgb(215, 50, 32) | rgb(215, 50, 32) | rgb(215, 50, 32)",
+      "spectrum-HelpText-text: rgba(0, 0, 0, 0) | rgb(215, 50, 32) | rgb(215, 50, 32) | rgb(0, 0, 0)",
+    ],
+  },
+}
+`;
+
+exports[`component colors highlight-text presets match the snapshot in light, dark and Express 1`] = `
+{
+  "A colour of your own": {
+    "dark": [
+      "undefined: rgba(0, 0, 0, 0) | rgb(219, 219, 219) | rgb(219, 219, 219) | rgb(0, 0, 0)",
+    ],
+    "express": [
+      "undefined: rgba(0, 0, 0, 0) | rgb(41, 41, 41) | rgb(41, 41, 41) | rgb(0, 0, 0)",
+    ],
+    "light": [
+      "undefined: rgba(0, 0, 0, 0) | rgb(41, 41, 41) | rgb(41, 41, 41) | rgb(0, 0, 0)",
+    ],
+  },
+  "A thin stripe": {
+    "dark": [
+      "undefined: rgba(0, 0, 0, 0) | rgb(219, 219, 219) | rgb(219, 219, 219) | rgb(0, 0, 0)",
+    ],
+    "express": [
+      "undefined: rgba(0, 0, 0, 0) | rgb(41, 41, 41) | rgb(41, 41, 41) | rgb(0, 0, 0)",
+    ],
+    "light": [
+      "undefined: rgba(0, 0, 0, 0) | rgb(41, 41, 41) | rgb(41, 41, 41) | rgb(0, 0, 0)",
+    ],
+  },
+  "Default": {
+    "dark": [
+      "undefined: rgba(0, 0, 0, 0) | rgb(219, 219, 219) | rgb(219, 219, 219) | rgb(0, 0, 0)",
+    ],
+    "express": [
+      "undefined: rgba(0, 0, 0, 0) | rgb(41, 41, 41) | rgb(41, 41, 41) | rgb(0, 0, 0)",
+    ],
+    "light": [
+      "undefined: rgba(0, 0, 0, 0) | rgb(41, 41, 41) | rgb(41, 41, 41) | rgb(0, 0, 0)",
+    ],
+  },
+  "The whole line": {
+    "dark": [
+      "undefined: rgba(0, 0, 0, 0) | rgb(219, 219, 219) | rgb(219, 219, 219) | rgb(0, 0, 0)",
+    ],
+    "express": [
+      "undefined: rgba(0, 0, 0, 0) | rgb(41, 41, 41) | rgb(41, 41, 41) | rgb(0, 0, 0)",
+    ],
+    "light": [
+      "undefined: rgba(0, 0, 0, 0) | rgb(41, 41, 41) | rgb(41, 41, 41) | rgb(0, 0, 0)",
+    ],
+  },
+  "Underline": {
+    "dark": [
+      "undefined: rgba(0, 0, 0, 0) | rgb(219, 219, 219) | rgb(219, 219, 219) | rgb(0, 0, 0)",
+    ],
+    "express": [
+      "undefined: rgba(0, 0, 0, 0) | rgb(41, 41, 41) | rgb(41, 41, 41) | rgb(0, 0, 0)",
+    ],
+    "light": [
+      "undefined: rgba(0, 0, 0, 0) | rgb(41, 41, 41) | rgb(41, 41, 41) | rgb(0, 0, 0)",
+    ],
+  },
+}
+`;
+
 exports[`component colors icon presets match the snapshot in light, dark and Express 1`] = `
 {
   "Default": {
@@ -23672,6 +24815,706 @@ exports[`component colors icon presets match the snapshot in light, dark and Exp
     ],
     "light": [
       "spectrum-Icon: rgba(0, 0, 0, 0) | rgb(41, 41, 41) | rgb(41, 41, 41) | rgb(41, 41, 41)",
+    ],
+  },
+}
+`;
+
+exports[`component colors illustrated-message presets match the snapshot in light, dark and Express 1`] = `
+{
+  "Default": {
+    "dark": [
+      "spectrum-IllustratedMessage: rgba(0, 0, 0, 0) | rgb(219, 219, 219) | rgb(219, 219, 219) | rgb(0, 0, 0)",
+      "spectrum-IllustratedMessage-illustration: rgba(0, 0, 0, 0) | rgb(138, 138, 138) | rgb(138, 138, 138) | none",
+      "spectrum-IllustratedMessage-heading: rgba(0, 0, 0, 0) | rgb(242, 242, 242) | rgb(242, 242, 242) | rgb(0, 0, 0)",
+      "spectrum-IllustratedMessage-description: rgba(0, 0, 0, 0) | rgb(219, 219, 219) | rgb(219, 219, 219) | rgb(0, 0, 0)",
+    ],
+    "express": [
+      "spectrum-IllustratedMessage: rgba(0, 0, 0, 0) | rgb(41, 41, 41) | rgb(41, 41, 41) | rgb(0, 0, 0)",
+      "spectrum-IllustratedMessage-illustration: rgba(0, 0, 0, 0) | rgb(143, 143, 143) | rgb(143, 143, 143) | none",
+      "spectrum-IllustratedMessage-heading: rgba(0, 0, 0, 0) | rgb(19, 19, 19) | rgb(19, 19, 19) | rgb(0, 0, 0)",
+      "spectrum-IllustratedMessage-description: rgba(0, 0, 0, 0) | rgb(41, 41, 41) | rgb(41, 41, 41) | rgb(0, 0, 0)",
+    ],
+    "light": [
+      "spectrum-IllustratedMessage: rgba(0, 0, 0, 0) | rgb(41, 41, 41) | rgb(41, 41, 41) | rgb(0, 0, 0)",
+      "spectrum-IllustratedMessage-illustration: rgba(0, 0, 0, 0) | rgb(143, 143, 143) | rgb(143, 143, 143) | none",
+      "spectrum-IllustratedMessage-heading: rgba(0, 0, 0, 0) | rgb(19, 19, 19) | rgb(19, 19, 19) | rgb(0, 0, 0)",
+      "spectrum-IllustratedMessage-description: rgba(0, 0, 0, 0) | rgb(41, 41, 41) | rgb(41, 41, 41) | rgb(0, 0, 0)",
+    ],
+  },
+  "Gone": {
+    "dark": [
+      "spectrum-IllustratedMessage: rgba(0, 0, 0, 0) | rgb(219, 219, 219) | rgb(219, 219, 219) | rgb(0, 0, 0)",
+      "spectrum-IllustratedMessage-illustration: rgba(0, 0, 0, 0) | rgb(138, 138, 138) | rgb(138, 138, 138) | none",
+      "spectrum-IllustratedMessage-heading: rgba(0, 0, 0, 0) | rgb(242, 242, 242) | rgb(242, 242, 242) | rgb(0, 0, 0)",
+      "spectrum-IllustratedMessage-description: rgba(0, 0, 0, 0) | rgb(219, 219, 219) | rgb(219, 219, 219) | rgb(0, 0, 0)",
+      "spectrum-IllustratedMessage-accent: rgba(0, 0, 0, 0) | rgb(86, 129, 255) | rgb(86, 129, 255) | rgb(86, 129, 255)",
+    ],
+    "express": [
+      "spectrum-IllustratedMessage: rgba(0, 0, 0, 0) | rgb(41, 41, 41) | rgb(41, 41, 41) | rgb(0, 0, 0)",
+      "spectrum-IllustratedMessage-illustration: rgba(0, 0, 0, 0) | rgb(143, 143, 143) | rgb(143, 143, 143) | none",
+      "spectrum-IllustratedMessage-heading: rgba(0, 0, 0, 0) | rgb(19, 19, 19) | rgb(19, 19, 19) | rgb(0, 0, 0)",
+      "spectrum-IllustratedMessage-description: rgba(0, 0, 0, 0) | rgb(41, 41, 41) | rgb(41, 41, 41) | rgb(0, 0, 0)",
+      "spectrum-IllustratedMessage-accent: rgba(0, 0, 0, 0) | rgb(75, 117, 255) | rgb(75, 117, 255) | rgb(75, 117, 255)",
+    ],
+    "light": [
+      "spectrum-IllustratedMessage: rgba(0, 0, 0, 0) | rgb(41, 41, 41) | rgb(41, 41, 41) | rgb(0, 0, 0)",
+      "spectrum-IllustratedMessage-illustration: rgba(0, 0, 0, 0) | rgb(143, 143, 143) | rgb(143, 143, 143) | none",
+      "spectrum-IllustratedMessage-heading: rgba(0, 0, 0, 0) | rgb(19, 19, 19) | rgb(19, 19, 19) | rgb(0, 0, 0)",
+      "spectrum-IllustratedMessage-description: rgba(0, 0, 0, 0) | rgb(41, 41, 41) | rgb(41, 41, 41) | rgb(0, 0, 0)",
+      "spectrum-IllustratedMessage-accent: rgba(0, 0, 0, 0) | rgb(75, 117, 255) | rgb(75, 117, 255) | rgb(75, 117, 255)",
+    ],
+  },
+  "Nothing found": {
+    "dark": [
+      "spectrum-IllustratedMessage: rgba(0, 0, 0, 0) | rgb(219, 219, 219) | rgb(219, 219, 219) | rgb(0, 0, 0)",
+      "spectrum-IllustratedMessage-illustration: rgba(0, 0, 0, 0) | rgb(138, 138, 138) | rgb(138, 138, 138) | none",
+      "spectrum-IllustratedMessage-heading: rgba(0, 0, 0, 0) | rgb(242, 242, 242) | rgb(242, 242, 242) | rgb(0, 0, 0)",
+      "spectrum-IllustratedMessage-description: rgba(0, 0, 0, 0) | rgb(219, 219, 219) | rgb(219, 219, 219) | rgb(0, 0, 0)",
+    ],
+    "express": [
+      "spectrum-IllustratedMessage: rgba(0, 0, 0, 0) | rgb(41, 41, 41) | rgb(41, 41, 41) | rgb(0, 0, 0)",
+      "spectrum-IllustratedMessage-illustration: rgba(0, 0, 0, 0) | rgb(143, 143, 143) | rgb(143, 143, 143) | none",
+      "spectrum-IllustratedMessage-heading: rgba(0, 0, 0, 0) | rgb(19, 19, 19) | rgb(19, 19, 19) | rgb(0, 0, 0)",
+      "spectrum-IllustratedMessage-description: rgba(0, 0, 0, 0) | rgb(41, 41, 41) | rgb(41, 41, 41) | rgb(0, 0, 0)",
+    ],
+    "light": [
+      "spectrum-IllustratedMessage: rgba(0, 0, 0, 0) | rgb(41, 41, 41) | rgb(41, 41, 41) | rgb(0, 0, 0)",
+      "spectrum-IllustratedMessage-illustration: rgba(0, 0, 0, 0) | rgb(143, 143, 143) | rgb(143, 143, 143) | none",
+      "spectrum-IllustratedMessage-heading: rgba(0, 0, 0, 0) | rgb(19, 19, 19) | rgb(19, 19, 19) | rgb(0, 0, 0)",
+      "spectrum-IllustratedMessage-description: rgba(0, 0, 0, 0) | rgb(41, 41, 41) | rgb(41, 41, 41) | rgb(0, 0, 0)",
+    ],
+  },
+  "Words only": {
+    "dark": [
+      "spectrum-IllustratedMessage: rgba(0, 0, 0, 0) | rgb(219, 219, 219) | rgb(219, 219, 219) | rgb(0, 0, 0)",
+      "spectrum-IllustratedMessage-heading: rgba(0, 0, 0, 0) | rgb(242, 242, 242) | rgb(242, 242, 242) | rgb(0, 0, 0)",
+      "spectrum-IllustratedMessage-description: rgba(0, 0, 0, 0) | rgb(219, 219, 219) | rgb(219, 219, 219) | rgb(0, 0, 0)",
+    ],
+    "express": [
+      "spectrum-IllustratedMessage: rgba(0, 0, 0, 0) | rgb(41, 41, 41) | rgb(41, 41, 41) | rgb(0, 0, 0)",
+      "spectrum-IllustratedMessage-heading: rgba(0, 0, 0, 0) | rgb(19, 19, 19) | rgb(19, 19, 19) | rgb(0, 0, 0)",
+      "spectrum-IllustratedMessage-description: rgba(0, 0, 0, 0) | rgb(41, 41, 41) | rgb(41, 41, 41) | rgb(0, 0, 0)",
+    ],
+    "light": [
+      "spectrum-IllustratedMessage: rgba(0, 0, 0, 0) | rgb(41, 41, 41) | rgb(41, 41, 41) | rgb(0, 0, 0)",
+      "spectrum-IllustratedMessage-heading: rgba(0, 0, 0, 0) | rgb(19, 19, 19) | rgb(19, 19, 19) | rgb(0, 0, 0)",
+      "spectrum-IllustratedMessage-description: rgba(0, 0, 0, 0) | rgb(41, 41, 41) | rgb(41, 41, 41) | rgb(0, 0, 0)",
+    ],
+  },
+}
+`;
+
+exports[`component colors in-field-button presets match the snapshot in light, dark and Express 1`] = `
+{
+  "Default": {
+    "dark": [
+      "undefined: rgba(0, 0, 0, 0) | rgb(219, 219, 219) | rgb(219, 219, 219) | rgb(0, 0, 0)",
+      "spectrum-InfieldButton: rgba(0, 0, 0, 0) | rgb(255, 255, 255) | rgb(255, 255, 255) | rgb(0, 0, 0)",
+      "spectrum-InfieldButton-fill: rgb(44, 44, 44) | rgb(255, 255, 255) | rgb(255, 255, 255) | rgb(0, 0, 0)",
+      "spectrum-InfieldButton-icon: rgba(0, 0, 0, 0) | rgb(219, 219, 219) | rgb(219, 219, 219) | rgb(219, 219, 219)",
+    ],
+    "express": [
+      "undefined: rgba(0, 0, 0, 0) | rgb(41, 41, 41) | rgb(41, 41, 41) | rgb(0, 0, 0)",
+      "spectrum-InfieldButton: rgba(0, 0, 0, 0) | rgb(0, 0, 0) | rgb(0, 0, 0) | rgb(0, 0, 0)",
+      "spectrum-InfieldButton-fill: rgb(233, 233, 233) | rgb(0, 0, 0) | rgb(0, 0, 0) | rgb(0, 0, 0)",
+      "spectrum-InfieldButton-icon: rgba(0, 0, 0, 0) | rgb(41, 41, 41) | rgb(41, 41, 41) | rgb(41, 41, 41)",
+    ],
+    "light": [
+      "undefined: rgba(0, 0, 0, 0) | rgb(41, 41, 41) | rgb(41, 41, 41) | rgb(0, 0, 0)",
+      "spectrum-InfieldButton: rgba(0, 0, 0, 0) | rgb(0, 0, 0) | rgb(0, 0, 0) | rgb(0, 0, 0)",
+      "spectrum-InfieldButton-fill: rgb(233, 233, 233) | rgb(0, 0, 0) | rgb(0, 0, 0) | rgb(0, 0, 0)",
+      "spectrum-InfieldButton-icon: rgba(0, 0, 0, 0) | rgb(41, 41, 41) | rgb(41, 41, 41) | rgb(41, 41, 41)",
+    ],
+  },
+  "Disabled": {
+    "dark": [
+      "undefined: rgba(0, 0, 0, 0) | rgb(219, 219, 219) | rgb(219, 219, 219) | rgb(0, 0, 0)",
+      "spectrum-InfieldButton: rgba(0, 0, 0, 0) | rgba(195, 195, 195, 0.3) | rgba(255, 255, 255, 0.3) | rgb(0, 0, 0)",
+      "spectrum-InfieldButton-fill: rgb(44, 44, 44) | rgb(57, 57, 57) | rgba(255, 255, 255, 0.3) | rgb(0, 0, 0)",
+      "spectrum-InfieldButton-icon: rgba(0, 0, 0, 0) | rgb(68, 68, 68) | rgb(68, 68, 68) | rgb(68, 68, 68)",
+    ],
+    "express": [
+      "undefined: rgba(0, 0, 0, 0) | rgb(41, 41, 41) | rgb(41, 41, 41) | rgb(0, 0, 0)",
+      "spectrum-InfieldButton: rgba(0, 0, 0, 0) | rgba(118, 118, 118, 0.3) | rgba(16, 16, 16, 0.3) | rgb(0, 0, 0)",
+      "spectrum-InfieldButton-fill: rgb(233, 233, 233) | rgb(218, 218, 218) | rgba(16, 16, 16, 0.3) | rgb(0, 0, 0)",
+      "spectrum-InfieldButton-icon: rgba(0, 0, 0, 0) | rgb(198, 198, 198) | rgb(198, 198, 198) | rgb(198, 198, 198)",
+    ],
+    "light": [
+      "undefined: rgba(0, 0, 0, 0) | rgb(41, 41, 41) | rgb(41, 41, 41) | rgb(0, 0, 0)",
+      "spectrum-InfieldButton: rgba(0, 0, 0, 0) | rgba(118, 118, 118, 0.3) | rgba(16, 16, 16, 0.3) | rgb(0, 0, 0)",
+      "spectrum-InfieldButton-fill: rgb(233, 233, 233) | rgb(218, 218, 218) | rgba(16, 16, 16, 0.3) | rgb(0, 0, 0)",
+      "spectrum-InfieldButton-icon: rgba(0, 0, 0, 0) | rgb(198, 198, 198) | rgb(198, 198, 198) | rgb(198, 198, 198)",
+    ],
+  },
+  "Half a stepper": {
+    "dark": [
+      "undefined: rgba(0, 0, 0, 0) | rgb(219, 219, 219) | rgb(219, 219, 219) | rgb(0, 0, 0)",
+      "spectrum-InfieldButton: rgba(0, 0, 0, 0) | rgb(255, 255, 255) | rgb(255, 255, 255) | rgb(0, 0, 0)",
+      "spectrum-InfieldButton-fill: rgb(44, 44, 44) | rgb(255, 255, 255) | rgb(255, 255, 255) | rgb(0, 0, 0)",
+      "spectrum-InfieldButton-icon: rgba(0, 0, 0, 0) | rgb(219, 219, 219) | rgb(219, 219, 219) | rgb(219, 219, 219)",
+    ],
+    "express": [
+      "undefined: rgba(0, 0, 0, 0) | rgb(41, 41, 41) | rgb(41, 41, 41) | rgb(0, 0, 0)",
+      "spectrum-InfieldButton: rgba(0, 0, 0, 0) | rgb(0, 0, 0) | rgb(0, 0, 0) | rgb(0, 0, 0)",
+      "spectrum-InfieldButton-fill: rgb(233, 233, 233) | rgb(0, 0, 0) | rgb(0, 0, 0) | rgb(0, 0, 0)",
+      "spectrum-InfieldButton-icon: rgba(0, 0, 0, 0) | rgb(41, 41, 41) | rgb(41, 41, 41) | rgb(41, 41, 41)",
+    ],
+    "light": [
+      "undefined: rgba(0, 0, 0, 0) | rgb(41, 41, 41) | rgb(41, 41, 41) | rgb(0, 0, 0)",
+      "spectrum-InfieldButton: rgba(0, 0, 0, 0) | rgb(0, 0, 0) | rgb(0, 0, 0) | rgb(0, 0, 0)",
+      "spectrum-InfieldButton-fill: rgb(233, 233, 233) | rgb(0, 0, 0) | rgb(0, 0, 0) | rgb(0, 0, 0)",
+      "spectrum-InfieldButton-icon: rgba(0, 0, 0, 0) | rgb(41, 41, 41) | rgb(41, 41, 41) | rgb(41, 41, 41)",
+    ],
+  },
+  "Large": {
+    "dark": [
+      "undefined: rgba(0, 0, 0, 0) | rgb(219, 219, 219) | rgb(219, 219, 219) | rgb(0, 0, 0)",
+      "spectrum-InfieldButton: rgba(0, 0, 0, 0) | rgb(255, 255, 255) | rgb(255, 255, 255) | rgb(0, 0, 0)",
+      "spectrum-InfieldButton-fill: rgb(44, 44, 44) | rgb(255, 255, 255) | rgb(255, 255, 255) | rgb(0, 0, 0)",
+      "spectrum-InfieldButton-icon: rgba(0, 0, 0, 0) | rgb(219, 219, 219) | rgb(219, 219, 219) | rgb(219, 219, 219)",
+    ],
+    "express": [
+      "undefined: rgba(0, 0, 0, 0) | rgb(41, 41, 41) | rgb(41, 41, 41) | rgb(0, 0, 0)",
+      "spectrum-InfieldButton: rgba(0, 0, 0, 0) | rgb(0, 0, 0) | rgb(0, 0, 0) | rgb(0, 0, 0)",
+      "spectrum-InfieldButton-fill: rgb(233, 233, 233) | rgb(0, 0, 0) | rgb(0, 0, 0) | rgb(0, 0, 0)",
+      "spectrum-InfieldButton-icon: rgba(0, 0, 0, 0) | rgb(41, 41, 41) | rgb(41, 41, 41) | rgb(41, 41, 41)",
+    ],
+    "light": [
+      "undefined: rgba(0, 0, 0, 0) | rgb(41, 41, 41) | rgb(41, 41, 41) | rgb(0, 0, 0)",
+      "spectrum-InfieldButton: rgba(0, 0, 0, 0) | rgb(0, 0, 0) | rgb(0, 0, 0) | rgb(0, 0, 0)",
+      "spectrum-InfieldButton-fill: rgb(233, 233, 233) | rgb(0, 0, 0) | rgb(0, 0, 0) | rgb(0, 0, 0)",
+      "spectrum-InfieldButton-icon: rgba(0, 0, 0, 0) | rgb(41, 41, 41) | rgb(41, 41, 41) | rgb(41, 41, 41)",
+    ],
+  },
+  "On its own": {
+    "dark": [
+      "undefined: rgba(0, 0, 0, 0) | rgb(219, 219, 219) | rgb(219, 219, 219) | rgb(0, 0, 0)",
+      "spectrum-InfieldButton: rgba(0, 0, 0, 0) | rgb(255, 255, 255) | rgb(255, 255, 255) | rgb(0, 0, 0)",
+      "spectrum-InfieldButton-fill: rgb(44, 44, 44) | rgb(255, 255, 255) | rgb(255, 255, 255) | rgb(0, 0, 0)",
+      "spectrum-InfieldButton-icon: rgba(0, 0, 0, 0) | rgb(219, 219, 219) | rgb(219, 219, 219) | rgb(219, 219, 219)",
+    ],
+    "express": [
+      "undefined: rgba(0, 0, 0, 0) | rgb(41, 41, 41) | rgb(41, 41, 41) | rgb(0, 0, 0)",
+      "spectrum-InfieldButton: rgba(0, 0, 0, 0) | rgb(0, 0, 0) | rgb(0, 0, 0) | rgb(0, 0, 0)",
+      "spectrum-InfieldButton-fill: rgb(233, 233, 233) | rgb(0, 0, 0) | rgb(0, 0, 0) | rgb(0, 0, 0)",
+      "spectrum-InfieldButton-icon: rgba(0, 0, 0, 0) | rgb(41, 41, 41) | rgb(41, 41, 41) | rgb(41, 41, 41)",
+    ],
+    "light": [
+      "undefined: rgba(0, 0, 0, 0) | rgb(41, 41, 41) | rgb(41, 41, 41) | rgb(0, 0, 0)",
+      "spectrum-InfieldButton: rgba(0, 0, 0, 0) | rgb(0, 0, 0) | rgb(0, 0, 0) | rgb(0, 0, 0)",
+      "spectrum-InfieldButton-fill: rgb(233, 233, 233) | rgb(0, 0, 0) | rgb(0, 0, 0) | rgb(0, 0, 0)",
+      "spectrum-InfieldButton-icon: rgba(0, 0, 0, 0) | rgb(41, 41, 41) | rgb(41, 41, 41) | rgb(41, 41, 41)",
+    ],
+  },
+  "On the left": {
+    "dark": [
+      "undefined: rgba(0, 0, 0, 0) | rgb(219, 219, 219) | rgb(219, 219, 219) | rgb(0, 0, 0)",
+      "spectrum-InfieldButton: rgba(0, 0, 0, 0) | rgb(255, 255, 255) | rgb(255, 255, 255) | rgb(0, 0, 0)",
+      "spectrum-InfieldButton-fill: rgb(44, 44, 44) | rgb(255, 255, 255) | rgb(255, 255, 255) | rgb(0, 0, 0)",
+      "spectrum-InfieldButton-icon: rgba(0, 0, 0, 0) | rgb(219, 219, 219) | rgb(219, 219, 219) | rgb(219, 219, 219)",
+    ],
+    "express": [
+      "undefined: rgba(0, 0, 0, 0) | rgb(41, 41, 41) | rgb(41, 41, 41) | rgb(0, 0, 0)",
+      "spectrum-InfieldButton: rgba(0, 0, 0, 0) | rgb(0, 0, 0) | rgb(0, 0, 0) | rgb(0, 0, 0)",
+      "spectrum-InfieldButton-fill: rgb(233, 233, 233) | rgb(0, 0, 0) | rgb(0, 0, 0) | rgb(0, 0, 0)",
+      "spectrum-InfieldButton-icon: rgba(0, 0, 0, 0) | rgb(41, 41, 41) | rgb(41, 41, 41) | rgb(41, 41, 41)",
+    ],
+    "light": [
+      "undefined: rgba(0, 0, 0, 0) | rgb(41, 41, 41) | rgb(41, 41, 41) | rgb(0, 0, 0)",
+      "spectrum-InfieldButton: rgba(0, 0, 0, 0) | rgb(0, 0, 0) | rgb(0, 0, 0) | rgb(0, 0, 0)",
+      "spectrum-InfieldButton-fill: rgb(233, 233, 233) | rgb(0, 0, 0) | rgb(0, 0, 0) | rgb(0, 0, 0)",
+      "spectrum-InfieldButton-icon: rgba(0, 0, 0, 0) | rgb(41, 41, 41) | rgb(41, 41, 41) | rgb(41, 41, 41)",
+    ],
+  },
+  "Quiet": {
+    "dark": [
+      "undefined: rgba(0, 0, 0, 0) | rgb(219, 219, 219) | rgb(219, 219, 219) | rgb(0, 0, 0)",
+      "spectrum-InfieldButton: rgba(0, 0, 0, 0) | rgb(255, 255, 255) | rgb(255, 255, 255) | rgb(0, 0, 0)",
+      "spectrum-InfieldButton-fill: rgba(0, 0, 0, 0) | rgb(255, 255, 255) | rgb(255, 255, 255) | rgb(0, 0, 0)",
+      "spectrum-InfieldButton-icon: rgba(0, 0, 0, 0) | rgb(219, 219, 219) | rgb(219, 219, 219) | rgb(219, 219, 219)",
+    ],
+    "express": [
+      "undefined: rgba(0, 0, 0, 0) | rgb(41, 41, 41) | rgb(41, 41, 41) | rgb(0, 0, 0)",
+      "spectrum-InfieldButton: rgba(0, 0, 0, 0) | rgb(0, 0, 0) | rgb(0, 0, 0) | rgb(0, 0, 0)",
+      "spectrum-InfieldButton-fill: rgba(0, 0, 0, 0) | rgb(0, 0, 0) | rgb(0, 0, 0) | rgb(0, 0, 0)",
+      "spectrum-InfieldButton-icon: rgba(0, 0, 0, 0) | rgb(41, 41, 41) | rgb(41, 41, 41) | rgb(41, 41, 41)",
+    ],
+    "light": [
+      "undefined: rgba(0, 0, 0, 0) | rgb(41, 41, 41) | rgb(41, 41, 41) | rgb(0, 0, 0)",
+      "spectrum-InfieldButton: rgba(0, 0, 0, 0) | rgb(0, 0, 0) | rgb(0, 0, 0) | rgb(0, 0, 0)",
+      "spectrum-InfieldButton-fill: rgba(0, 0, 0, 0) | rgb(0, 0, 0) | rgb(0, 0, 0) | rgb(0, 0, 0)",
+      "spectrum-InfieldButton-icon: rgba(0, 0, 0, 0) | rgb(41, 41, 41) | rgb(41, 41, 41) | rgb(41, 41, 41)",
+    ],
+  },
+}
+`;
+
+exports[`component colors in-line-alert presets match the snapshot in light, dark and Express 1`] = `
+{
+  "Buttons of your own": {
+    "dark": [
+      "spectrum-InLineAlert: rgb(34, 34, 34) | rgb(224, 100, 0) | rgb(219, 219, 219) | rgb(0, 0, 0)",
+      "spectrum-InLineAlert-header: rgba(0, 0, 0, 0) | rgb(242, 242, 242) | rgb(242, 242, 242) | rgb(0, 0, 0)",
+      "spectrum-InLineAlert-icon: rgba(0, 0, 0, 0) | rgb(224, 100, 0) | rgb(224, 100, 0) | rgb(224, 100, 0)",
+      "spectrum-InLineAlert-content: rgba(0, 0, 0, 0) | rgb(219, 219, 219) | rgb(219, 219, 219) | rgb(0, 0, 0)",
+      "spectrum-ButtonGroup: rgba(0, 0, 0, 0) | rgb(219, 219, 219) | rgb(219, 219, 219) | rgb(0, 0, 0)",
+      "spectrum-ButtonGroup-item: rgba(0, 0, 0, 0) | rgb(219, 219, 219) | rgb(219, 219, 219) | rgb(0, 0, 0)",
+      "spectrum-Button: rgba(0, 0, 0, 0) | rgb(57, 57, 57) | rgb(219, 219, 219) | rgb(0, 0, 0)",
+      "spectrum-Button-label: rgba(0, 0, 0, 0) | rgb(219, 219, 219) | rgb(219, 219, 219) | rgb(0, 0, 0)",
+      "spectrum-ButtonGroup-item: rgba(0, 0, 0, 0) | rgb(219, 219, 219) | rgb(219, 219, 219) | rgb(0, 0, 0)",
+      "spectrum-Button: rgb(64, 105, 253) | rgba(0, 0, 0, 0) | rgb(255, 255, 255) | rgb(0, 0, 0)",
+      "spectrum-Button-label: rgba(0, 0, 0, 0) | rgb(255, 255, 255) | rgb(255, 255, 255) | rgb(0, 0, 0)",
+    ],
+    "express": [
+      "spectrum-InLineAlert: rgb(255, 255, 255) | rgb(212, 91, 0) | rgb(41, 41, 41) | rgb(0, 0, 0)",
+      "spectrum-InLineAlert-header: rgba(0, 0, 0, 0) | rgb(19, 19, 19) | rgb(19, 19, 19) | rgb(0, 0, 0)",
+      "spectrum-InLineAlert-icon: rgba(0, 0, 0, 0) | rgb(212, 91, 0) | rgb(212, 91, 0) | rgb(212, 91, 0)",
+      "spectrum-InLineAlert-content: rgba(0, 0, 0, 0) | rgb(41, 41, 41) | rgb(41, 41, 41) | rgb(0, 0, 0)",
+      "spectrum-ButtonGroup: rgba(0, 0, 0, 0) | rgb(41, 41, 41) | rgb(41, 41, 41) | rgb(0, 0, 0)",
+      "spectrum-ButtonGroup-item: rgba(0, 0, 0, 0) | rgb(41, 41, 41) | rgb(41, 41, 41) | rgb(0, 0, 0)",
+      "spectrum-Button: rgba(0, 0, 0, 0) | rgb(218, 218, 218) | rgb(41, 41, 41) | rgb(0, 0, 0)",
+      "spectrum-Button-label: rgba(0, 0, 0, 0) | rgb(41, 41, 41) | rgb(41, 41, 41) | rgb(0, 0, 0)",
+      "spectrum-ButtonGroup-item: rgba(0, 0, 0, 0) | rgb(41, 41, 41) | rgb(41, 41, 41) | rgb(0, 0, 0)",
+      "spectrum-Button: rgb(59, 99, 251) | rgba(0, 0, 0, 0) | rgb(255, 255, 255) | rgb(0, 0, 0)",
+      "spectrum-Button-label: rgba(0, 0, 0, 0) | rgb(255, 255, 255) | rgb(255, 255, 255) | rgb(0, 0, 0)",
+    ],
+    "light": [
+      "spectrum-InLineAlert: rgb(255, 255, 255) | rgb(212, 91, 0) | rgb(41, 41, 41) | rgb(0, 0, 0)",
+      "spectrum-InLineAlert-header: rgba(0, 0, 0, 0) | rgb(19, 19, 19) | rgb(19, 19, 19) | rgb(0, 0, 0)",
+      "spectrum-InLineAlert-icon: rgba(0, 0, 0, 0) | rgb(212, 91, 0) | rgb(212, 91, 0) | rgb(212, 91, 0)",
+      "spectrum-InLineAlert-content: rgba(0, 0, 0, 0) | rgb(41, 41, 41) | rgb(41, 41, 41) | rgb(0, 0, 0)",
+      "spectrum-ButtonGroup: rgba(0, 0, 0, 0) | rgb(41, 41, 41) | rgb(41, 41, 41) | rgb(0, 0, 0)",
+      "spectrum-ButtonGroup-item: rgba(0, 0, 0, 0) | rgb(41, 41, 41) | rgb(41, 41, 41) | rgb(0, 0, 0)",
+      "spectrum-Button: rgba(0, 0, 0, 0) | rgb(218, 218, 218) | rgb(41, 41, 41) | rgb(0, 0, 0)",
+      "spectrum-Button-label: rgba(0, 0, 0, 0) | rgb(41, 41, 41) | rgb(41, 41, 41) | rgb(0, 0, 0)",
+      "spectrum-ButtonGroup-item: rgba(0, 0, 0, 0) | rgb(41, 41, 41) | rgb(41, 41, 41) | rgb(0, 0, 0)",
+      "spectrum-Button: rgb(59, 99, 251) | rgba(0, 0, 0, 0) | rgb(255, 255, 255) | rgb(0, 0, 0)",
+      "spectrum-Button-label: rgba(0, 0, 0, 0) | rgb(255, 255, 255) | rgb(255, 255, 255) | rgb(0, 0, 0)",
+    ],
+  },
+  "Can be dismissed": {
+    "dark": [
+      "spectrum-InLineAlert: rgb(34, 34, 34) | rgb(86, 129, 255) | rgb(219, 219, 219) | rgb(0, 0, 0)",
+      "spectrum-InLineAlert-header: rgba(0, 0, 0, 0) | rgb(242, 242, 242) | rgb(242, 242, 242) | rgb(0, 0, 0)",
+      "spectrum-InLineAlert-icon: rgba(0, 0, 0, 0) | rgb(86, 129, 255) | rgb(86, 129, 255) | rgb(86, 129, 255)",
+      "spectrum-InLineAlert-content: rgba(0, 0, 0, 0) | rgb(219, 219, 219) | rgb(219, 219, 219) | rgb(0, 0, 0)",
+      "spectrum-InLineAlert-footer: rgba(0, 0, 0, 0) | rgb(219, 219, 219) | rgb(219, 219, 219) | rgb(0, 0, 0)",
+      "spectrum-Button: rgba(0, 0, 0, 0) | rgb(57, 57, 57) | rgb(219, 219, 219) | rgb(0, 0, 0)",
+      "spectrum-Button-label: rgba(0, 0, 0, 0) | rgb(219, 219, 219) | rgb(219, 219, 219) | rgb(0, 0, 0)",
+    ],
+    "express": [
+      "spectrum-InLineAlert: rgb(255, 255, 255) | rgb(75, 117, 255) | rgb(41, 41, 41) | rgb(0, 0, 0)",
+      "spectrum-InLineAlert-header: rgba(0, 0, 0, 0) | rgb(19, 19, 19) | rgb(19, 19, 19) | rgb(0, 0, 0)",
+      "spectrum-InLineAlert-icon: rgba(0, 0, 0, 0) | rgb(75, 117, 255) | rgb(75, 117, 255) | rgb(75, 117, 255)",
+      "spectrum-InLineAlert-content: rgba(0, 0, 0, 0) | rgb(41, 41, 41) | rgb(41, 41, 41) | rgb(0, 0, 0)",
+      "spectrum-InLineAlert-footer: rgba(0, 0, 0, 0) | rgb(41, 41, 41) | rgb(41, 41, 41) | rgb(0, 0, 0)",
+      "spectrum-Button: rgba(0, 0, 0, 0) | rgb(218, 218, 218) | rgb(41, 41, 41) | rgb(0, 0, 0)",
+      "spectrum-Button-label: rgba(0, 0, 0, 0) | rgb(41, 41, 41) | rgb(41, 41, 41) | rgb(0, 0, 0)",
+    ],
+    "light": [
+      "spectrum-InLineAlert: rgb(255, 255, 255) | rgb(75, 117, 255) | rgb(41, 41, 41) | rgb(0, 0, 0)",
+      "spectrum-InLineAlert-header: rgba(0, 0, 0, 0) | rgb(19, 19, 19) | rgb(19, 19, 19) | rgb(0, 0, 0)",
+      "spectrum-InLineAlert-icon: rgba(0, 0, 0, 0) | rgb(75, 117, 255) | rgb(75, 117, 255) | rgb(75, 117, 255)",
+      "spectrum-InLineAlert-content: rgba(0, 0, 0, 0) | rgb(41, 41, 41) | rgb(41, 41, 41) | rgb(0, 0, 0)",
+      "spectrum-InLineAlert-footer: rgba(0, 0, 0, 0) | rgb(41, 41, 41) | rgb(41, 41, 41) | rgb(0, 0, 0)",
+      "spectrum-Button: rgba(0, 0, 0, 0) | rgb(218, 218, 218) | rgb(41, 41, 41) | rgb(0, 0, 0)",
+      "spectrum-Button-label: rgba(0, 0, 0, 0) | rgb(41, 41, 41) | rgb(41, 41, 41) | rgb(0, 0, 0)",
+    ],
+  },
+  "Default": {
+    "dark": [
+      "spectrum-InLineAlert: rgb(34, 34, 34) | rgb(138, 138, 138) | rgb(219, 219, 219) | rgb(0, 0, 0)",
+      "spectrum-InLineAlert-header: rgba(0, 0, 0, 0) | rgb(242, 242, 242) | rgb(242, 242, 242) | rgb(0, 0, 0)",
+      "spectrum-InLineAlert-content: rgba(0, 0, 0, 0) | rgb(219, 219, 219) | rgb(219, 219, 219) | rgb(0, 0, 0)",
+    ],
+    "express": [
+      "spectrum-InLineAlert: rgb(255, 255, 255) | rgb(143, 143, 143) | rgb(41, 41, 41) | rgb(0, 0, 0)",
+      "spectrum-InLineAlert-header: rgba(0, 0, 0, 0) | rgb(19, 19, 19) | rgb(19, 19, 19) | rgb(0, 0, 0)",
+      "spectrum-InLineAlert-content: rgba(0, 0, 0, 0) | rgb(41, 41, 41) | rgb(41, 41, 41) | rgb(0, 0, 0)",
+    ],
+    "light": [
+      "spectrum-InLineAlert: rgb(255, 255, 255) | rgb(143, 143, 143) | rgb(41, 41, 41) | rgb(0, 0, 0)",
+      "spectrum-InLineAlert-header: rgba(0, 0, 0, 0) | rgb(19, 19, 19) | rgb(19, 19, 19) | rgb(0, 0, 0)",
+      "spectrum-InLineAlert-content: rgba(0, 0, 0, 0) | rgb(41, 41, 41) | rgb(41, 41, 41) | rgb(0, 0, 0)",
+    ],
+  },
+  "It went well": {
+    "dark": [
+      "spectrum-InLineAlert: rgb(34, 34, 34) | rgb(9, 157, 89) | rgb(219, 219, 219) | rgb(0, 0, 0)",
+      "spectrum-InLineAlert-header: rgba(0, 0, 0, 0) | rgb(242, 242, 242) | rgb(242, 242, 242) | rgb(0, 0, 0)",
+      "spectrum-InLineAlert-icon: rgba(0, 0, 0, 0) | rgb(9, 157, 89) | rgb(9, 157, 89) | rgb(9, 157, 89)",
+      "spectrum-InLineAlert-content: rgba(0, 0, 0, 0) | rgb(219, 219, 219) | rgb(219, 219, 219) | rgb(0, 0, 0)",
+    ],
+    "express": [
+      "spectrum-InLineAlert: rgb(255, 255, 255) | rgb(7, 147, 85) | rgb(41, 41, 41) | rgb(0, 0, 0)",
+      "spectrum-InLineAlert-header: rgba(0, 0, 0, 0) | rgb(19, 19, 19) | rgb(19, 19, 19) | rgb(0, 0, 0)",
+      "spectrum-InLineAlert-icon: rgba(0, 0, 0, 0) | rgb(7, 147, 85) | rgb(7, 147, 85) | rgb(7, 147, 85)",
+      "spectrum-InLineAlert-content: rgba(0, 0, 0, 0) | rgb(41, 41, 41) | rgb(41, 41, 41) | rgb(0, 0, 0)",
+    ],
+    "light": [
+      "spectrum-InLineAlert: rgb(255, 255, 255) | rgb(7, 147, 85) | rgb(41, 41, 41) | rgb(0, 0, 0)",
+      "spectrum-InLineAlert-header: rgba(0, 0, 0, 0) | rgb(19, 19, 19) | rgb(19, 19, 19) | rgb(0, 0, 0)",
+      "spectrum-InLineAlert-icon: rgba(0, 0, 0, 0) | rgb(7, 147, 85) | rgb(7, 147, 85) | rgb(7, 147, 85)",
+      "spectrum-InLineAlert-content: rgba(0, 0, 0, 0) | rgb(41, 41, 41) | rgb(41, 41, 41) | rgb(0, 0, 0)",
+    ],
+  },
+  "It went wrong": {
+    "dark": [
+      "spectrum-InLineAlert: rgb(34, 34, 34) | rgb(252, 67, 46) | rgb(219, 219, 219) | rgb(0, 0, 0)",
+      "spectrum-InLineAlert-header: rgba(0, 0, 0, 0) | rgb(242, 242, 242) | rgb(242, 242, 242) | rgb(0, 0, 0)",
+      "spectrum-InLineAlert-icon: rgba(0, 0, 0, 0) | rgb(252, 67, 46) | rgb(252, 67, 46) | rgb(252, 67, 46)",
+      "spectrum-InLineAlert-content: rgba(0, 0, 0, 0) | rgb(219, 219, 219) | rgb(219, 219, 219) | rgb(0, 0, 0)",
+    ],
+    "express": [
+      "spectrum-InLineAlert: rgb(255, 255, 255) | rgb(240, 56, 35) | rgb(41, 41, 41) | rgb(0, 0, 0)",
+      "spectrum-InLineAlert-header: rgba(0, 0, 0, 0) | rgb(19, 19, 19) | rgb(19, 19, 19) | rgb(0, 0, 0)",
+      "spectrum-InLineAlert-icon: rgba(0, 0, 0, 0) | rgb(240, 56, 35) | rgb(240, 56, 35) | rgb(240, 56, 35)",
+      "spectrum-InLineAlert-content: rgba(0, 0, 0, 0) | rgb(41, 41, 41) | rgb(41, 41, 41) | rgb(0, 0, 0)",
+    ],
+    "light": [
+      "spectrum-InLineAlert: rgb(255, 255, 255) | rgb(240, 56, 35) | rgb(41, 41, 41) | rgb(0, 0, 0)",
+      "spectrum-InLineAlert-header: rgba(0, 0, 0, 0) | rgb(19, 19, 19) | rgb(19, 19, 19) | rgb(0, 0, 0)",
+      "spectrum-InLineAlert-icon: rgba(0, 0, 0, 0) | rgb(240, 56, 35) | rgb(240, 56, 35) | rgb(240, 56, 35)",
+      "spectrum-InLineAlert-content: rgba(0, 0, 0, 0) | rgb(41, 41, 41) | rgb(41, 41, 41) | rgb(0, 0, 0)",
+    ],
+  },
+  "Worth knowing": {
+    "dark": [
+      "spectrum-InLineAlert: rgb(34, 34, 34) | rgb(224, 100, 0) | rgb(219, 219, 219) | rgb(0, 0, 0)",
+      "spectrum-InLineAlert-header: rgba(0, 0, 0, 0) | rgb(242, 242, 242) | rgb(242, 242, 242) | rgb(0, 0, 0)",
+      "spectrum-InLineAlert-icon: rgba(0, 0, 0, 0) | rgb(224, 100, 0) | rgb(224, 100, 0) | rgb(224, 100, 0)",
+      "spectrum-InLineAlert-content: rgba(0, 0, 0, 0) | rgb(219, 219, 219) | rgb(219, 219, 219) | rgb(0, 0, 0)",
+    ],
+    "express": [
+      "spectrum-InLineAlert: rgb(255, 255, 255) | rgb(212, 91, 0) | rgb(41, 41, 41) | rgb(0, 0, 0)",
+      "spectrum-InLineAlert-header: rgba(0, 0, 0, 0) | rgb(19, 19, 19) | rgb(19, 19, 19) | rgb(0, 0, 0)",
+      "spectrum-InLineAlert-icon: rgba(0, 0, 0, 0) | rgb(212, 91, 0) | rgb(212, 91, 0) | rgb(212, 91, 0)",
+      "spectrum-InLineAlert-content: rgba(0, 0, 0, 0) | rgb(41, 41, 41) | rgb(41, 41, 41) | rgb(0, 0, 0)",
+    ],
+    "light": [
+      "spectrum-InLineAlert: rgb(255, 255, 255) | rgb(212, 91, 0) | rgb(41, 41, 41) | rgb(0, 0, 0)",
+      "spectrum-InLineAlert-header: rgba(0, 0, 0, 0) | rgb(19, 19, 19) | rgb(19, 19, 19) | rgb(0, 0, 0)",
+      "spectrum-InLineAlert-icon: rgba(0, 0, 0, 0) | rgb(212, 91, 0) | rgb(212, 91, 0) | rgb(212, 91, 0)",
+      "spectrum-InLineAlert-content: rgba(0, 0, 0, 0) | rgb(41, 41, 41) | rgb(41, 41, 41) | rgb(0, 0, 0)",
+    ],
+  },
+}
+`;
+
+exports[`component colors link presets match the snapshot in light, dark and Express 1`] = `
+{
+  "Another site": {
+    "dark": [
+      "spectrum-Link: rgba(0, 0, 0, 0) | rgb(86, 129, 255) | rgb(86, 129, 255) | rgb(0, 0, 0)",
+    ],
+    "express": [
+      "spectrum-Link: rgba(0, 0, 0, 0) | rgb(59, 99, 251) | rgb(59, 99, 251) | rgb(0, 0, 0)",
+    ],
+    "light": [
+      "spectrum-Link: rgba(0, 0, 0, 0) | rgb(59, 99, 251) | rgb(59, 99, 251) | rgb(0, 0, 0)",
+    ],
+  },
+  "Default": {
+    "dark": [
+      "spectrum-Link: rgba(0, 0, 0, 0) | rgb(86, 129, 255) | rgb(86, 129, 255) | rgb(0, 0, 0)",
+    ],
+    "express": [
+      "spectrum-Link: rgba(0, 0, 0, 0) | rgb(59, 99, 251) | rgb(59, 99, 251) | rgb(0, 0, 0)",
+    ],
+    "light": [
+      "spectrum-Link: rgba(0, 0, 0, 0) | rgb(59, 99, 251) | rgb(59, 99, 251) | rgb(0, 0, 0)",
+    ],
+  },
+  "Disabled": {
+    "dark": [
+      "spectrum-Link: rgba(0, 0, 0, 0) | rgb(68, 68, 68) | rgb(68, 68, 68) | rgb(0, 0, 0)",
+    ],
+    "express": [
+      "spectrum-Link: rgba(0, 0, 0, 0) | rgb(198, 198, 198) | rgb(198, 198, 198) | rgb(0, 0, 0)",
+    ],
+    "light": [
+      "spectrum-Link: rgba(0, 0, 0, 0) | rgb(198, 198, 198) | rgb(198, 198, 198) | rgb(0, 0, 0)",
+    ],
+  },
+  "In a block of text": {
+    "dark": [
+      "spectrum-Link: rgba(0, 0, 0, 0) | rgb(219, 219, 219) | rgb(219, 219, 219) | rgb(0, 0, 0)",
+    ],
+    "express": [
+      "spectrum-Link: rgba(0, 0, 0, 0) | rgb(41, 41, 41) | rgb(41, 41, 41) | rgb(0, 0, 0)",
+    ],
+    "light": [
+      "spectrum-Link: rgba(0, 0, 0, 0) | rgb(41, 41, 41) | rgb(41, 41, 41) | rgb(0, 0, 0)",
+    ],
+  },
+  "Quiet": {
+    "dark": [
+      "spectrum-Link: rgba(0, 0, 0, 0) | rgb(86, 129, 255) | rgb(86, 129, 255) | rgb(0, 0, 0)",
+    ],
+    "express": [
+      "spectrum-Link: rgba(0, 0, 0, 0) | rgb(59, 99, 251) | rgb(59, 99, 251) | rgb(0, 0, 0)",
+    ],
+    "light": [
+      "spectrum-Link: rgba(0, 0, 0, 0) | rgb(59, 99, 251) | rgb(59, 99, 251) | rgb(0, 0, 0)",
+    ],
+  },
+  "The page you are on": {
+    "dark": [
+      "spectrum-Link: rgba(0, 0, 0, 0) | rgb(219, 219, 219) | rgb(219, 219, 219) | rgb(0, 0, 0)",
+    ],
+    "express": [
+      "spectrum-Link: rgba(0, 0, 0, 0) | rgb(41, 41, 41) | rgb(41, 41, 41) | rgb(0, 0, 0)",
+    ],
+    "light": [
+      "spectrum-Link: rgba(0, 0, 0, 0) | rgb(41, 41, 41) | rgb(41, 41, 41) | rgb(0, 0, 0)",
+    ],
+  },
+}
+`;
+
+exports[`component colors loading presets match the snapshot in light, dark and Express 1`] = `
+{
+  "A wait of unknown length": {
+    "dark": [
+      "undefined: rgba(0, 0, 0, 0) | rgb(219, 219, 219) | rgb(219, 219, 219) | rgb(0, 0, 0)",
+      "spectrum-ProgressCircle: rgba(0, 0, 0, 0) | rgb(219, 219, 219) | rgb(219, 219, 219) | rgb(0, 0, 0)",
+      "spectrum-ProgressCircle-track: rgba(0, 0, 0, 0) | rgb(57, 57, 57) | rgb(219, 219, 219) | rgb(0, 0, 0)",
+      "spectrum-ProgressCircle-fills: rgba(0, 0, 0, 0) | rgb(219, 219, 219) | rgb(219, 219, 219) | rgb(0, 0, 0)",
+      "spectrum-ProgressCircle-fillMask1: rgba(0, 0, 0, 0) | rgb(219, 219, 219) | rgb(219, 219, 219) | rgb(0, 0, 0)",
+      "spectrum-ProgressCircle-fillSubMask1: rgba(0, 0, 0, 0) | rgb(219, 219, 219) | rgb(219, 219, 219) | rgb(0, 0, 0)",
+      "spectrum-ProgressCircle-fill: rgba(0, 0, 0, 0) | rgb(86, 129, 255) | rgb(219, 219, 219) | rgb(0, 0, 0)",
+      "spectrum-ProgressCircle-fillMask2: rgba(0, 0, 0, 0) | rgb(219, 219, 219) | rgb(219, 219, 219) | rgb(0, 0, 0)",
+      "spectrum-ProgressCircle-fillSubMask2: rgba(0, 0, 0, 0) | rgb(219, 219, 219) | rgb(219, 219, 219) | rgb(0, 0, 0)",
+      "spectrum-ProgressCircle-fill: rgba(0, 0, 0, 0) | rgb(86, 129, 255) | rgb(219, 219, 219) | rgb(0, 0, 0)",
+    ],
+    "express": [
+      "undefined: rgba(0, 0, 0, 0) | rgb(41, 41, 41) | rgb(41, 41, 41) | rgb(0, 0, 0)",
+      "spectrum-ProgressCircle: rgba(0, 0, 0, 0) | rgb(41, 41, 41) | rgb(41, 41, 41) | rgb(0, 0, 0)",
+      "spectrum-ProgressCircle-track: rgba(0, 0, 0, 0) | rgb(218, 218, 218) | rgb(41, 41, 41) | rgb(0, 0, 0)",
+      "spectrum-ProgressCircle-fills: rgba(0, 0, 0, 0) | rgb(41, 41, 41) | rgb(41, 41, 41) | rgb(0, 0, 0)",
+      "spectrum-ProgressCircle-fillMask1: rgba(0, 0, 0, 0) | rgb(41, 41, 41) | rgb(41, 41, 41) | rgb(0, 0, 0)",
+      "spectrum-ProgressCircle-fillSubMask1: rgba(0, 0, 0, 0) | rgb(41, 41, 41) | rgb(41, 41, 41) | rgb(0, 0, 0)",
+      "spectrum-ProgressCircle-fill: rgba(0, 0, 0, 0) | rgb(59, 99, 251) | rgb(41, 41, 41) | rgb(0, 0, 0)",
+      "spectrum-ProgressCircle-fillMask2: rgba(0, 0, 0, 0) | rgb(41, 41, 41) | rgb(41, 41, 41) | rgb(0, 0, 0)",
+      "spectrum-ProgressCircle-fillSubMask2: rgba(0, 0, 0, 0) | rgb(41, 41, 41) | rgb(41, 41, 41) | rgb(0, 0, 0)",
+      "spectrum-ProgressCircle-fill: rgba(0, 0, 0, 0) | rgb(59, 99, 251) | rgb(41, 41, 41) | rgb(0, 0, 0)",
+    ],
+    "light": [
+      "undefined: rgba(0, 0, 0, 0) | rgb(41, 41, 41) | rgb(41, 41, 41) | rgb(0, 0, 0)",
+      "spectrum-ProgressCircle: rgba(0, 0, 0, 0) | rgb(41, 41, 41) | rgb(41, 41, 41) | rgb(0, 0, 0)",
+      "spectrum-ProgressCircle-track: rgba(0, 0, 0, 0) | rgb(218, 218, 218) | rgb(41, 41, 41) | rgb(0, 0, 0)",
+      "spectrum-ProgressCircle-fills: rgba(0, 0, 0, 0) | rgb(41, 41, 41) | rgb(41, 41, 41) | rgb(0, 0, 0)",
+      "spectrum-ProgressCircle-fillMask1: rgba(0, 0, 0, 0) | rgb(41, 41, 41) | rgb(41, 41, 41) | rgb(0, 0, 0)",
+      "spectrum-ProgressCircle-fillSubMask1: rgba(0, 0, 0, 0) | rgb(41, 41, 41) | rgb(41, 41, 41) | rgb(0, 0, 0)",
+      "spectrum-ProgressCircle-fill: rgba(0, 0, 0, 0) | rgb(59, 99, 251) | rgb(41, 41, 41) | rgb(0, 0, 0)",
+      "spectrum-ProgressCircle-fillMask2: rgba(0, 0, 0, 0) | rgb(41, 41, 41) | rgb(41, 41, 41) | rgb(0, 0, 0)",
+      "spectrum-ProgressCircle-fillSubMask2: rgba(0, 0, 0, 0) | rgb(41, 41, 41) | rgb(41, 41, 41) | rgb(0, 0, 0)",
+      "spectrum-ProgressCircle-fill: rgba(0, 0, 0, 0) | rgb(59, 99, 251) | rgb(41, 41, 41) | rgb(0, 0, 0)",
+    ],
+  },
+  "After a delay": {
+    "dark": [
+      "undefined: rgba(0, 0, 0, 0) | rgb(219, 219, 219) | rgb(219, 219, 219) | rgb(0, 0, 0)",
+      "spectrum-ProgressCircle: rgba(0, 0, 0, 0) | rgb(219, 219, 219) | rgb(219, 219, 219) | rgb(0, 0, 0)",
+      "spectrum-ProgressCircle-track: rgba(0, 0, 0, 0) | rgb(57, 57, 57) | rgb(219, 219, 219) | rgb(0, 0, 0)",
+      "spectrum-ProgressCircle-fills: rgba(0, 0, 0, 0) | rgb(219, 219, 219) | rgb(219, 219, 219) | rgb(0, 0, 0)",
+      "spectrum-ProgressCircle-fillMask1: rgba(0, 0, 0, 0) | rgb(219, 219, 219) | rgb(219, 219, 219) | rgb(0, 0, 0)",
+      "spectrum-ProgressCircle-fillSubMask1: rgba(0, 0, 0, 0) | rgb(219, 219, 219) | rgb(219, 219, 219) | rgb(0, 0, 0)",
+      "spectrum-ProgressCircle-fill: rgba(0, 0, 0, 0) | rgb(86, 129, 255) | rgb(219, 219, 219) | rgb(0, 0, 0)",
+      "spectrum-ProgressCircle-fillMask2: rgba(0, 0, 0, 0) | rgb(219, 219, 219) | rgb(219, 219, 219) | rgb(0, 0, 0)",
+      "spectrum-ProgressCircle-fillSubMask2: rgba(0, 0, 0, 0) | rgb(219, 219, 219) | rgb(219, 219, 219) | rgb(0, 0, 0)",
+      "spectrum-ProgressCircle-fill: rgba(0, 0, 0, 0) | rgb(86, 129, 255) | rgb(219, 219, 219) | rgb(0, 0, 0)",
+    ],
+    "express": [
+      "undefined: rgba(0, 0, 0, 0) | rgb(41, 41, 41) | rgb(41, 41, 41) | rgb(0, 0, 0)",
+      "spectrum-ProgressCircle: rgba(0, 0, 0, 0) | rgb(41, 41, 41) | rgb(41, 41, 41) | rgb(0, 0, 0)",
+      "spectrum-ProgressCircle-track: rgba(0, 0, 0, 0) | rgb(218, 218, 218) | rgb(41, 41, 41) | rgb(0, 0, 0)",
+      "spectrum-ProgressCircle-fills: rgba(0, 0, 0, 0) | rgb(41, 41, 41) | rgb(41, 41, 41) | rgb(0, 0, 0)",
+      "spectrum-ProgressCircle-fillMask1: rgba(0, 0, 0, 0) | rgb(41, 41, 41) | rgb(41, 41, 41) | rgb(0, 0, 0)",
+      "spectrum-ProgressCircle-fillSubMask1: rgba(0, 0, 0, 0) | rgb(41, 41, 41) | rgb(41, 41, 41) | rgb(0, 0, 0)",
+      "spectrum-ProgressCircle-fill: rgba(0, 0, 0, 0) | rgb(59, 99, 251) | rgb(41, 41, 41) | rgb(0, 0, 0)",
+      "spectrum-ProgressCircle-fillMask2: rgba(0, 0, 0, 0) | rgb(41, 41, 41) | rgb(41, 41, 41) | rgb(0, 0, 0)",
+      "spectrum-ProgressCircle-fillSubMask2: rgba(0, 0, 0, 0) | rgb(41, 41, 41) | rgb(41, 41, 41) | rgb(0, 0, 0)",
+      "spectrum-ProgressCircle-fill: rgba(0, 0, 0, 0) | rgb(59, 99, 251) | rgb(41, 41, 41) | rgb(0, 0, 0)",
+    ],
+    "light": [
+      "undefined: rgba(0, 0, 0, 0) | rgb(41, 41, 41) | rgb(41, 41, 41) | rgb(0, 0, 0)",
+      "spectrum-ProgressCircle: rgba(0, 0, 0, 0) | rgb(41, 41, 41) | rgb(41, 41, 41) | rgb(0, 0, 0)",
+      "spectrum-ProgressCircle-track: rgba(0, 0, 0, 0) | rgb(218, 218, 218) | rgb(41, 41, 41) | rgb(0, 0, 0)",
+      "spectrum-ProgressCircle-fills: rgba(0, 0, 0, 0) | rgb(41, 41, 41) | rgb(41, 41, 41) | rgb(0, 0, 0)",
+      "spectrum-ProgressCircle-fillMask1: rgba(0, 0, 0, 0) | rgb(41, 41, 41) | rgb(41, 41, 41) | rgb(0, 0, 0)",
+      "spectrum-ProgressCircle-fillSubMask1: rgba(0, 0, 0, 0) | rgb(41, 41, 41) | rgb(41, 41, 41) | rgb(0, 0, 0)",
+      "spectrum-ProgressCircle-fill: rgba(0, 0, 0, 0) | rgb(59, 99, 251) | rgb(41, 41, 41) | rgb(0, 0, 0)",
+      "spectrum-ProgressCircle-fillMask2: rgba(0, 0, 0, 0) | rgb(41, 41, 41) | rgb(41, 41, 41) | rgb(0, 0, 0)",
+      "spectrum-ProgressCircle-fillSubMask2: rgba(0, 0, 0, 0) | rgb(41, 41, 41) | rgb(41, 41, 41) | rgb(0, 0, 0)",
+      "spectrum-ProgressCircle-fill: rgba(0, 0, 0, 0) | rgb(59, 99, 251) | rgb(41, 41, 41) | rgb(0, 0, 0)",
+    ],
+  },
+  "An icon of your own": {
+    "dark": [
+      "undefined: rgba(0, 0, 0, 0) | rgb(219, 219, 219) | rgb(219, 219, 219) | rgb(0, 0, 0)",
+      "spectrum-Icon: rgba(0, 0, 0, 0) | rgb(219, 219, 219) | rgb(219, 219, 219) | rgb(219, 219, 219)",
+    ],
+    "express": [
+      "undefined: rgba(0, 0, 0, 0) | rgb(41, 41, 41) | rgb(41, 41, 41) | rgb(0, 0, 0)",
+      "spectrum-Icon: rgba(0, 0, 0, 0) | rgb(41, 41, 41) | rgb(41, 41, 41) | rgb(41, 41, 41)",
+    ],
+    "light": [
+      "undefined: rgba(0, 0, 0, 0) | rgb(41, 41, 41) | rgb(41, 41, 41) | rgb(0, 0, 0)",
+      "spectrum-Icon: rgba(0, 0, 0, 0) | rgb(41, 41, 41) | rgb(41, 41, 41) | rgb(41, 41, 41)",
+    ],
+  },
+  "Default": {
+    "dark": [
+      "undefined: rgba(0, 0, 0, 0) | rgb(219, 219, 219) | rgb(219, 219, 219) | rgb(0, 0, 0)",
+      "spectrum-ProgressCircle: rgba(0, 0, 0, 0) | rgb(219, 219, 219) | rgb(219, 219, 219) | rgb(0, 0, 0)",
+      "spectrum-ProgressCircle-track: rgba(0, 0, 0, 0) | rgb(57, 57, 57) | rgb(219, 219, 219) | rgb(0, 0, 0)",
+      "spectrum-ProgressCircle-fills: rgba(0, 0, 0, 0) | rgb(219, 219, 219) | rgb(219, 219, 219) | rgb(0, 0, 0)",
+      "spectrum-ProgressCircle-fillMask1: rgba(0, 0, 0, 0) | rgb(219, 219, 219) | rgb(219, 219, 219) | rgb(0, 0, 0)",
+      "spectrum-ProgressCircle-fillSubMask1: rgba(0, 0, 0, 0) | rgb(219, 219, 219) | rgb(219, 219, 219) | rgb(0, 0, 0)",
+      "spectrum-ProgressCircle-fill: rgba(0, 0, 0, 0) | rgb(86, 129, 255) | rgb(219, 219, 219) | rgb(0, 0, 0)",
+      "spectrum-ProgressCircle-fillMask2: rgba(0, 0, 0, 0) | rgb(219, 219, 219) | rgb(219, 219, 219) | rgb(0, 0, 0)",
+      "spectrum-ProgressCircle-fillSubMask2: rgba(0, 0, 0, 0) | rgb(219, 219, 219) | rgb(219, 219, 219) | rgb(0, 0, 0)",
+      "spectrum-ProgressCircle-fill: rgba(0, 0, 0, 0) | rgb(86, 129, 255) | rgb(219, 219, 219) | rgb(0, 0, 0)",
+    ],
+    "express": [
+      "undefined: rgba(0, 0, 0, 0) | rgb(41, 41, 41) | rgb(41, 41, 41) | rgb(0, 0, 0)",
+      "spectrum-ProgressCircle: rgba(0, 0, 0, 0) | rgb(41, 41, 41) | rgb(41, 41, 41) | rgb(0, 0, 0)",
+      "spectrum-ProgressCircle-track: rgba(0, 0, 0, 0) | rgb(218, 218, 218) | rgb(41, 41, 41) | rgb(0, 0, 0)",
+      "spectrum-ProgressCircle-fills: rgba(0, 0, 0, 0) | rgb(41, 41, 41) | rgb(41, 41, 41) | rgb(0, 0, 0)",
+      "spectrum-ProgressCircle-fillMask1: rgba(0, 0, 0, 0) | rgb(41, 41, 41) | rgb(41, 41, 41) | rgb(0, 0, 0)",
+      "spectrum-ProgressCircle-fillSubMask1: rgba(0, 0, 0, 0) | rgb(41, 41, 41) | rgb(41, 41, 41) | rgb(0, 0, 0)",
+      "spectrum-ProgressCircle-fill: rgba(0, 0, 0, 0) | rgb(59, 99, 251) | rgb(41, 41, 41) | rgb(0, 0, 0)",
+      "spectrum-ProgressCircle-fillMask2: rgba(0, 0, 0, 0) | rgb(41, 41, 41) | rgb(41, 41, 41) | rgb(0, 0, 0)",
+      "spectrum-ProgressCircle-fillSubMask2: rgba(0, 0, 0, 0) | rgb(41, 41, 41) | rgb(41, 41, 41) | rgb(0, 0, 0)",
+      "spectrum-ProgressCircle-fill: rgba(0, 0, 0, 0) | rgb(59, 99, 251) | rgb(41, 41, 41) | rgb(0, 0, 0)",
+    ],
+    "light": [
+      "undefined: rgba(0, 0, 0, 0) | rgb(41, 41, 41) | rgb(41, 41, 41) | rgb(0, 0, 0)",
+      "spectrum-ProgressCircle: rgba(0, 0, 0, 0) | rgb(41, 41, 41) | rgb(41, 41, 41) | rgb(0, 0, 0)",
+      "spectrum-ProgressCircle-track: rgba(0, 0, 0, 0) | rgb(218, 218, 218) | rgb(41, 41, 41) | rgb(0, 0, 0)",
+      "spectrum-ProgressCircle-fills: rgba(0, 0, 0, 0) | rgb(41, 41, 41) | rgb(41, 41, 41) | rgb(0, 0, 0)",
+      "spectrum-ProgressCircle-fillMask1: rgba(0, 0, 0, 0) | rgb(41, 41, 41) | rgb(41, 41, 41) | rgb(0, 0, 0)",
+      "spectrum-ProgressCircle-fillSubMask1: rgba(0, 0, 0, 0) | rgb(41, 41, 41) | rgb(41, 41, 41) | rgb(0, 0, 0)",
+      "spectrum-ProgressCircle-fill: rgba(0, 0, 0, 0) | rgb(59, 99, 251) | rgb(41, 41, 41) | rgb(0, 0, 0)",
+      "spectrum-ProgressCircle-fillMask2: rgba(0, 0, 0, 0) | rgb(41, 41, 41) | rgb(41, 41, 41) | rgb(0, 0, 0)",
+      "spectrum-ProgressCircle-fillSubMask2: rgba(0, 0, 0, 0) | rgb(41, 41, 41) | rgb(41, 41, 41) | rgb(0, 0, 0)",
+      "spectrum-ProgressCircle-fill: rgba(0, 0, 0, 0) | rgb(59, 99, 251) | rgb(41, 41, 41) | rgb(0, 0, 0)",
+    ],
+  },
+  "In a panel": {
+    "dark": [
+      "undefined: rgba(0, 0, 0, 0) | rgb(219, 219, 219) | rgb(219, 219, 219) | rgb(0, 0, 0)",
+      "spectrum-ProgressCircle: rgba(0, 0, 0, 0) | rgb(219, 219, 219) | rgb(219, 219, 219) | rgb(0, 0, 0)",
+      "spectrum-ProgressCircle-track: rgba(0, 0, 0, 0) | rgb(57, 57, 57) | rgb(219, 219, 219) | rgb(0, 0, 0)",
+      "spectrum-ProgressCircle-fills: rgba(0, 0, 0, 0) | rgb(219, 219, 219) | rgb(219, 219, 219) | rgb(0, 0, 0)",
+      "spectrum-ProgressCircle-fillMask1: rgba(0, 0, 0, 0) | rgb(219, 219, 219) | rgb(219, 219, 219) | rgb(0, 0, 0)",
+      "spectrum-ProgressCircle-fillSubMask1: rgba(0, 0, 0, 0) | rgb(219, 219, 219) | rgb(219, 219, 219) | rgb(0, 0, 0)",
+      "spectrum-ProgressCircle-fill: rgba(0, 0, 0, 0) | rgb(86, 129, 255) | rgb(219, 219, 219) | rgb(0, 0, 0)",
+      "spectrum-ProgressCircle-fillMask2: rgba(0, 0, 0, 0) | rgb(219, 219, 219) | rgb(219, 219, 219) | rgb(0, 0, 0)",
+      "spectrum-ProgressCircle-fillSubMask2: rgba(0, 0, 0, 0) | rgb(219, 219, 219) | rgb(219, 219, 219) | rgb(0, 0, 0)",
+      "spectrum-ProgressCircle-fill: rgba(0, 0, 0, 0) | rgb(86, 129, 255) | rgb(219, 219, 219) | rgb(0, 0, 0)",
+    ],
+    "express": [
+      "undefined: rgba(0, 0, 0, 0) | rgb(41, 41, 41) | rgb(41, 41, 41) | rgb(0, 0, 0)",
+      "spectrum-ProgressCircle: rgba(0, 0, 0, 0) | rgb(41, 41, 41) | rgb(41, 41, 41) | rgb(0, 0, 0)",
+      "spectrum-ProgressCircle-track: rgba(0, 0, 0, 0) | rgb(218, 218, 218) | rgb(41, 41, 41) | rgb(0, 0, 0)",
+      "spectrum-ProgressCircle-fills: rgba(0, 0, 0, 0) | rgb(41, 41, 41) | rgb(41, 41, 41) | rgb(0, 0, 0)",
+      "spectrum-ProgressCircle-fillMask1: rgba(0, 0, 0, 0) | rgb(41, 41, 41) | rgb(41, 41, 41) | rgb(0, 0, 0)",
+      "spectrum-ProgressCircle-fillSubMask1: rgba(0, 0, 0, 0) | rgb(41, 41, 41) | rgb(41, 41, 41) | rgb(0, 0, 0)",
+      "spectrum-ProgressCircle-fill: rgba(0, 0, 0, 0) | rgb(59, 99, 251) | rgb(41, 41, 41) | rgb(0, 0, 0)",
+      "spectrum-ProgressCircle-fillMask2: rgba(0, 0, 0, 0) | rgb(41, 41, 41) | rgb(41, 41, 41) | rgb(0, 0, 0)",
+      "spectrum-ProgressCircle-fillSubMask2: rgba(0, 0, 0, 0) | rgb(41, 41, 41) | rgb(41, 41, 41) | rgb(0, 0, 0)",
+      "spectrum-ProgressCircle-fill: rgba(0, 0, 0, 0) | rgb(59, 99, 251) | rgb(41, 41, 41) | rgb(0, 0, 0)",
+    ],
+    "light": [
+      "undefined: rgba(0, 0, 0, 0) | rgb(41, 41, 41) | rgb(41, 41, 41) | rgb(0, 0, 0)",
+      "spectrum-ProgressCircle: rgba(0, 0, 0, 0) | rgb(41, 41, 41) | rgb(41, 41, 41) | rgb(0, 0, 0)",
+      "spectrum-ProgressCircle-track: rgba(0, 0, 0, 0) | rgb(218, 218, 218) | rgb(41, 41, 41) | rgb(0, 0, 0)",
+      "spectrum-ProgressCircle-fills: rgba(0, 0, 0, 0) | rgb(41, 41, 41) | rgb(41, 41, 41) | rgb(0, 0, 0)",
+      "spectrum-ProgressCircle-fillMask1: rgba(0, 0, 0, 0) | rgb(41, 41, 41) | rgb(41, 41, 41) | rgb(0, 0, 0)",
+      "spectrum-ProgressCircle-fillSubMask1: rgba(0, 0, 0, 0) | rgb(41, 41, 41) | rgb(41, 41, 41) | rgb(0, 0, 0)",
+      "spectrum-ProgressCircle-fill: rgba(0, 0, 0, 0) | rgb(59, 99, 251) | rgb(41, 41, 41) | rgb(0, 0, 0)",
+      "spectrum-ProgressCircle-fillMask2: rgba(0, 0, 0, 0) | rgb(41, 41, 41) | rgb(41, 41, 41) | rgb(0, 0, 0)",
+      "spectrum-ProgressCircle-fillSubMask2: rgba(0, 0, 0, 0) | rgb(41, 41, 41) | rgb(41, 41, 41) | rgb(0, 0, 0)",
+      "spectrum-ProgressCircle-fill: rgba(0, 0, 0, 0) | rgb(59, 99, 251) | rgb(41, 41, 41) | rgb(0, 0, 0)",
+    ],
+  },
+  "Over a panel": {
+    "dark": [
+      "undefined: rgba(27, 27, 27, 0.75) | rgb(219, 219, 219) | rgb(219, 219, 219) | rgb(0, 0, 0)",
+      "spectrum-ProgressCircle: rgba(0, 0, 0, 0) | rgb(219, 219, 219) | rgb(219, 219, 219) | rgb(0, 0, 0)",
+      "spectrum-ProgressCircle-track: rgba(0, 0, 0, 0) | rgb(57, 57, 57) | rgb(219, 219, 219) | rgb(0, 0, 0)",
+      "spectrum-ProgressCircle-fills: rgba(0, 0, 0, 0) | rgb(219, 219, 219) | rgb(219, 219, 219) | rgb(0, 0, 0)",
+      "spectrum-ProgressCircle-fillMask1: rgba(0, 0, 0, 0) | rgb(219, 219, 219) | rgb(219, 219, 219) | rgb(0, 0, 0)",
+      "spectrum-ProgressCircle-fillSubMask1: rgba(0, 0, 0, 0) | rgb(219, 219, 219) | rgb(219, 219, 219) | rgb(0, 0, 0)",
+      "spectrum-ProgressCircle-fill: rgba(0, 0, 0, 0) | rgb(86, 129, 255) | rgb(219, 219, 219) | rgb(0, 0, 0)",
+      "spectrum-ProgressCircle-fillMask2: rgba(0, 0, 0, 0) | rgb(219, 219, 219) | rgb(219, 219, 219) | rgb(0, 0, 0)",
+      "spectrum-ProgressCircle-fillSubMask2: rgba(0, 0, 0, 0) | rgb(219, 219, 219) | rgb(219, 219, 219) | rgb(0, 0, 0)",
+      "spectrum-ProgressCircle-fill: rgba(0, 0, 0, 0) | rgb(86, 129, 255) | rgb(219, 219, 219) | rgb(0, 0, 0)",
+    ],
+    "express": [
+      "undefined: rgba(248, 248, 248, 0.75) | rgb(41, 41, 41) | rgb(41, 41, 41) | rgb(0, 0, 0)",
+      "spectrum-ProgressCircle: rgba(0, 0, 0, 0) | rgb(41, 41, 41) | rgb(41, 41, 41) | rgb(0, 0, 0)",
+      "spectrum-ProgressCircle-track: rgba(0, 0, 0, 0) | rgb(218, 218, 218) | rgb(41, 41, 41) | rgb(0, 0, 0)",
+      "spectrum-ProgressCircle-fills: rgba(0, 0, 0, 0) | rgb(41, 41, 41) | rgb(41, 41, 41) | rgb(0, 0, 0)",
+      "spectrum-ProgressCircle-fillMask1: rgba(0, 0, 0, 0) | rgb(41, 41, 41) | rgb(41, 41, 41) | rgb(0, 0, 0)",
+      "spectrum-ProgressCircle-fillSubMask1: rgba(0, 0, 0, 0) | rgb(41, 41, 41) | rgb(41, 41, 41) | rgb(0, 0, 0)",
+      "spectrum-ProgressCircle-fill: rgba(0, 0, 0, 0) | rgb(59, 99, 251) | rgb(41, 41, 41) | rgb(0, 0, 0)",
+      "spectrum-ProgressCircle-fillMask2: rgba(0, 0, 0, 0) | rgb(41, 41, 41) | rgb(41, 41, 41) | rgb(0, 0, 0)",
+      "spectrum-ProgressCircle-fillSubMask2: rgba(0, 0, 0, 0) | rgb(41, 41, 41) | rgb(41, 41, 41) | rgb(0, 0, 0)",
+      "spectrum-ProgressCircle-fill: rgba(0, 0, 0, 0) | rgb(59, 99, 251) | rgb(41, 41, 41) | rgb(0, 0, 0)",
+    ],
+    "light": [
+      "undefined: rgba(248, 248, 248, 0.75) | rgb(41, 41, 41) | rgb(41, 41, 41) | rgb(0, 0, 0)",
+      "spectrum-ProgressCircle: rgba(0, 0, 0, 0) | rgb(41, 41, 41) | rgb(41, 41, 41) | rgb(0, 0, 0)",
+      "spectrum-ProgressCircle-track: rgba(0, 0, 0, 0) | rgb(218, 218, 218) | rgb(41, 41, 41) | rgb(0, 0, 0)",
+      "spectrum-ProgressCircle-fills: rgba(0, 0, 0, 0) | rgb(41, 41, 41) | rgb(41, 41, 41) | rgb(0, 0, 0)",
+      "spectrum-ProgressCircle-fillMask1: rgba(0, 0, 0, 0) | rgb(41, 41, 41) | rgb(41, 41, 41) | rgb(0, 0, 0)",
+      "spectrum-ProgressCircle-fillSubMask1: rgba(0, 0, 0, 0) | rgb(41, 41, 41) | rgb(41, 41, 41) | rgb(0, 0, 0)",
+      "spectrum-ProgressCircle-fill: rgba(0, 0, 0, 0) | rgb(59, 99, 251) | rgb(41, 41, 41) | rgb(0, 0, 0)",
+      "spectrum-ProgressCircle-fillMask2: rgba(0, 0, 0, 0) | rgb(41, 41, 41) | rgb(41, 41, 41) | rgb(0, 0, 0)",
+      "spectrum-ProgressCircle-fillSubMask2: rgba(0, 0, 0, 0) | rgb(41, 41, 41) | rgb(41, 41, 41) | rgb(0, 0, 0)",
+      "spectrum-ProgressCircle-fill: rgba(0, 0, 0, 0) | rgb(59, 99, 251) | rgb(41, 41, 41) | rgb(0, 0, 0)",
+    ],
+  },
+  "Part of the way through": {
+    "dark": [
+      "undefined: rgba(0, 0, 0, 0) | rgb(219, 219, 219) | rgb(219, 219, 219) | rgb(0, 0, 0)",
+      "spectrum-ProgressCircle: rgba(0, 0, 0, 0) | rgb(219, 219, 219) | rgb(219, 219, 219) | rgb(0, 0, 0)",
+      "spectrum-ProgressCircle-track: rgba(0, 0, 0, 0) | rgb(57, 57, 57) | rgb(219, 219, 219) | rgb(0, 0, 0)",
+      "spectrum-ProgressCircle-fills: rgba(0, 0, 0, 0) | rgb(219, 219, 219) | rgb(219, 219, 219) | rgb(0, 0, 0)",
+      "spectrum-ProgressCircle-fillMask1: rgba(0, 0, 0, 0) | rgb(219, 219, 219) | rgb(219, 219, 219) | rgb(0, 0, 0)",
+      "spectrum-ProgressCircle-fillSubMask1: rgba(0, 0, 0, 0) | rgb(219, 219, 219) | rgb(219, 219, 219) | rgb(0, 0, 0)",
+      "spectrum-ProgressCircle-fill: rgba(0, 0, 0, 0) | rgb(86, 129, 255) | rgb(219, 219, 219) | rgb(0, 0, 0)",
+      "spectrum-ProgressCircle-fillMask2: rgba(0, 0, 0, 0) | rgb(219, 219, 219) | rgb(219, 219, 219) | rgb(0, 0, 0)",
+      "spectrum-ProgressCircle-fillSubMask2: rgba(0, 0, 0, 0) | rgb(219, 219, 219) | rgb(219, 219, 219) | rgb(0, 0, 0)",
+      "spectrum-ProgressCircle-fill: rgba(0, 0, 0, 0) | rgb(86, 129, 255) | rgb(219, 219, 219) | rgb(0, 0, 0)",
+    ],
+    "express": [
+      "undefined: rgba(0, 0, 0, 0) | rgb(41, 41, 41) | rgb(41, 41, 41) | rgb(0, 0, 0)",
+      "spectrum-ProgressCircle: rgba(0, 0, 0, 0) | rgb(41, 41, 41) | rgb(41, 41, 41) | rgb(0, 0, 0)",
+      "spectrum-ProgressCircle-track: rgba(0, 0, 0, 0) | rgb(218, 218, 218) | rgb(41, 41, 41) | rgb(0, 0, 0)",
+      "spectrum-ProgressCircle-fills: rgba(0, 0, 0, 0) | rgb(41, 41, 41) | rgb(41, 41, 41) | rgb(0, 0, 0)",
+      "spectrum-ProgressCircle-fillMask1: rgba(0, 0, 0, 0) | rgb(41, 41, 41) | rgb(41, 41, 41) | rgb(0, 0, 0)",
+      "spectrum-ProgressCircle-fillSubMask1: rgba(0, 0, 0, 0) | rgb(41, 41, 41) | rgb(41, 41, 41) | rgb(0, 0, 0)",
+      "spectrum-ProgressCircle-fill: rgba(0, 0, 0, 0) | rgb(59, 99, 251) | rgb(41, 41, 41) | rgb(0, 0, 0)",
+      "spectrum-ProgressCircle-fillMask2: rgba(0, 0, 0, 0) | rgb(41, 41, 41) | rgb(41, 41, 41) | rgb(0, 0, 0)",
+      "spectrum-ProgressCircle-fillSubMask2: rgba(0, 0, 0, 0) | rgb(41, 41, 41) | rgb(41, 41, 41) | rgb(0, 0, 0)",
+      "spectrum-ProgressCircle-fill: rgba(0, 0, 0, 0) | rgb(59, 99, 251) | rgb(41, 41, 41) | rgb(0, 0, 0)",
+    ],
+    "light": [
+      "undefined: rgba(0, 0, 0, 0) | rgb(41, 41, 41) | rgb(41, 41, 41) | rgb(0, 0, 0)",
+      "spectrum-ProgressCircle: rgba(0, 0, 0, 0) | rgb(41, 41, 41) | rgb(41, 41, 41) | rgb(0, 0, 0)",
+      "spectrum-ProgressCircle-track: rgba(0, 0, 0, 0) | rgb(218, 218, 218) | rgb(41, 41, 41) | rgb(0, 0, 0)",
+      "spectrum-ProgressCircle-fills: rgba(0, 0, 0, 0) | rgb(41, 41, 41) | rgb(41, 41, 41) | rgb(0, 0, 0)",
+      "spectrum-ProgressCircle-fillMask1: rgba(0, 0, 0, 0) | rgb(41, 41, 41) | rgb(41, 41, 41) | rgb(0, 0, 0)",
+      "spectrum-ProgressCircle-fillSubMask1: rgba(0, 0, 0, 0) | rgb(41, 41, 41) | rgb(41, 41, 41) | rgb(0, 0, 0)",
+      "spectrum-ProgressCircle-fill: rgba(0, 0, 0, 0) | rgb(59, 99, 251) | rgb(41, 41, 41) | rgb(0, 0, 0)",
+      "spectrum-ProgressCircle-fillMask2: rgba(0, 0, 0, 0) | rgb(41, 41, 41) | rgb(41, 41, 41) | rgb(0, 0, 0)",
+      "spectrum-ProgressCircle-fillSubMask2: rgba(0, 0, 0, 0) | rgb(41, 41, 41) | rgb(41, 41, 41) | rgb(0, 0, 0)",
+      "spectrum-ProgressCircle-fill: rgba(0, 0, 0, 0) | rgb(59, 99, 251) | rgb(41, 41, 41) | rgb(0, 0, 0)",
     ],
   },
 }

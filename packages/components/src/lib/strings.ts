@@ -45,6 +45,8 @@ export const strings = {
 	nextYear: "Next year",
 	/** the Tour's button for leaving before the end */
 	skip: "Skip",
+	/** the InLineAlert's button for taking the alert off the page once it has been read */
+	dismiss: "OK",
 };
 
 export type Strings = typeof strings;

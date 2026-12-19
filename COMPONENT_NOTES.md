@@ -829,6 +829,76 @@ not a port. All of these are fixed in the new ones:
 - **The header chevrons are `Icon`**, not inline SVG, so a year step is one `ChevronDouble…`
   glyph rather than two overlapping chevrons.
 
+## Help text, Illustrated message, In-field button, In-line alert, Link, Highlight text, Loading (batch 10)
+
+- **Label was not ported.** Spectrum deprecated `@spectrum-css/label`; Badge replaced it, and
+  simba's Badge already carries all twelve of Label's colours plus the semantic ones. The old
+  `Label`'s API maps onto it: `color` → `variant`, `size` S/M/L → S/M/L, `icon` → the Badge's
+  own icon.
+- **Two components came out of other components.** `HelpText` was markup inside FieldGroup and
+  `IllustratedMessage` was markup inside DropZone, each with the Spectrum package in that
+  component's `SOURCES` entry. Both are now components of their own, both parents render them,
+  and both `with:` entries are gone — the same duplicate-CSS trap as the calendar in batch 9.
+- **A slot can be passed on to a component inside another one**: `<slot name='illustration'
+  slot='illustration'>` inside DropZone's `<IllustratedMessage>` hands the app's drawing
+  through, and the built-in drawing is the slot's fallback, so supplying one replaces it.
+  `packages/components/test/server-render.test.ts` holds that down.
+- **A local rule that sets `display` can quietly switch off a mod hook.** The scaffold gave
+  `.isn-IllustratedMessage` a `display: inline-block`, which beat Spectrum's
+  `display: var(--mod-illustrated-message-display, flex)` — so a filled DropZone, which hides
+  its message by setting that hook to `none`, kept drawing it. Local rules leave `display`
+  alone where Spectrum reads a hook for it.
+- **axe reads dimmed disabled text as a contrast fault** unless something says the thing is
+  switched off. Spectrum's disabled help-text colour is below 4.5:1 on purpose, so the tag
+  sets `aria-disabled` when `disabled` and the checker skips it.
+- **The code window cannot read a bound attribute back.** A `binding.attribute` that is not an
+  event (`active=saving` rather than `@dismiss=…`) is parsed as a value of that prop and fails
+  with "only literal values can be edited here", which breaks the round-trip test in
+  `apps/docs/test/docs.test.ts`. Loading's binding was dropped and the wiring written into the
+  tag's own comment instead.
+- **The docs playground resets a component that changes itself.** The in-line alert dismisses
+  itself, so its preview uses `changedValues(#applied, values)` and writes `dismissed` back to
+  the playground — the same shape as drop zone, tabs and the calendar.
+- **Spectrum's in-field button class is `.spectrum-InfieldButton`** — one lowercase f — while
+  the in-line alert's is `.spectrum-InLineAlert`, with both capitals. The tags are `InFieldButton`
+  and `InLineAlert`; only the CSS differs.
+- **`internalPath` moved to `lib/links.imba`.** Link needed it and importing it from
+  button.store would have pulled the whole Button store in with it. `simba/button` still
+  exports it, so nothing outside changed.
+- **Link's disabled state is a `<span>`, not an `<a>`.** There is no disabled attribute for an
+  anchor: a disabled one is still a tab stop and still follows on Enter.
+
+### Fixes after the first read-through of batch 10
+
+- **One `$ref` name across two branches merges them into one element.** Link had three
+  branches — routed `<a>`, plain `<a>`, disabled `<span>` — all holding `$link`. Imba kept one
+  element and wrote both branches onto it: a disabled link came out as a live anchor with its
+  words in it twice. Each branch has a reference of its own now ($route, $plain). `key=` on
+  the elements is not the fix: a plain element given a `key` throws
+  "Cannot set properties of undefined (setting Symbol(##up))".
+- **`route-to=''` is a route to "/"**, so a single anchor whose `route-to` comes and goes is
+  not an option either — the router rewrites the href to the current page and marks it active.
+- **An attribute given null reaches the browser as the word "null"** (`href="null"`), while
+  server rendering drops it. Empty is the value to use — and then, for `href`, `target`, `rel`
+  and `download`, removed outright in `rendered`: `href=""` is a link to the current page and
+  keeps the anchor in the tab order, and `download=""` turns any link into a download.
+- **An `<svg>` with a viewBox and no width or height is 0×0 in a flex column.** The
+  IllustratedMessage's drawings carry `width`/`height` and the Spectrum class themselves —
+  Spectrum's own illustrations do the same, and the class brings `fill: currentColor` with it,
+  which fills every closed shape in a line drawing unless the local rule puts `fill: none`
+  back. On the wrapper instead of the svg, the class colours nothing and sizes nothing.
+- **Spectrum's in-field button has no unstyled default.** The visuals live on
+  `.spectrum-InfieldButton-fill`, which rounds all four corners; `--right` and `--left` flatten
+  the side that meets the field. Treating 'right' as "no class needed" drew a standalone
+  button where a joined one belonged, so every join has its class and the bare one is
+  `position='standalone'`.
+- **A marker stripe measured in percent moves about.** The highlight's band is in em — the
+  size of the words — rather than a share of whatever box the phrase happens to sit in.
+- **The preset cells in the docs were a fixed 124px**, so anything taller spilled over its
+  caption and the cell below: an in-line alert's buttons landed under the next row and looked
+  like they were missing. It is a minimum now, and a grid row is as tall as its tallest cell,
+  so the captions still line up.
+
 ## Spectrum packages that are only half a component (batch 8)
 
 - **Dialog ships no panel.** `@spectrum-css/dialog` draws the grid inside the dialog —

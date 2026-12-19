@@ -3,6 +3,7 @@
 import './drop-zone.styles'
 import { DropZoneStore } from './drop-zone.store'
 import { connectStore } from '../../lib/store-tag'
+import { IllustratedMessage } from '../illustrated-message/illustrated-message'
 import { dragAllowed, partitionFiles } from '../../lib/accept'
 import { CloseButton } from '../close-button/close-button'
 
@@ -136,26 +137,27 @@ export tag DropZone
 				@dragleave=handleDragleave
 				@drop=handleDrop
 			>
-				# Spectrum's own markup: the illustrated message is a child of the zone itself.
+				# Spectrum's own markup: the illustrated message is a child of the zone itself,
+				# so this is an <IllustratedMessage>, which brings that CSS with it.
 				# `.spectrum-DropZone-content` is something else — the "drop to replace" overlay
 				# the zone shows only once it is filled and a second file is dragged over it.
-				<div.spectrum-IllustratedMessage.isn-DropZone-message>
-					<slot name='illustration'>
-					if store.heading
-						<h2.spectrum-IllustratedMessage-heading> store.heading
-					<p.spectrum-IllustratedMessage-description>
-						# The link is a <label> around a real file input: pressing it opens the
-						# file picker, and the input stays in the page for the keyboard rather
-						# than being replaced by a click handler that only a pointer can reach.
-						<label.isn-DropZone-pick>
-							<slot> store.description
-							<input.isn-DropZone-input
-								type='file'
-								accept=(store.accept or null)
-								multiple=store.multiple
-								disabled=store.disabled
-								@input=handleInput
-							>
+				<IllustratedMessage.isn-DropZone-message
+					heading=store.heading
+					illustration=store.illustration
+				>
+					<slot name='illustration' slot='illustration'>
+					# The link is a <label> around a real file input: pressing it opens the
+					# file picker, and the input stays in the page for the keyboard rather
+					# than being replaced by a click handler that only a pointer can reach.
+					<label.isn-DropZone-pick>
+						<slot> store.description
+						<input.isn-DropZone-input
+							type='file'
+							accept=(store.accept or null)
+							multiple=store.multiple
+							disabled=store.disabled
+							@input=handleInput
+						>
 				# A filled zone hides the message (Spectrum turns it off with a mod hook), so
 				# this is what stands in its place: the picture if there is one, and what came,
 				# in the reader's own words rather than a tick that says nothing.

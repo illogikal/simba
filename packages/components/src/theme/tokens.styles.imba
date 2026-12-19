@@ -3091,6 +3091,7 @@ global css .spectrum--medium
 #   --mod-disabled-content-color
 #   --mod-focus-indicator-gap
 #   --mod-focus-indicator-thickness
+#   --mod-infield-border-color-quiet
 #   --mod-line-height-100
 #   --mod-menu-back-heading-color
 #   --mod-menu-back-icon-color-default

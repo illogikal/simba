@@ -2,6 +2,7 @@ import { types } from 'mobx-state-tree'
 import { storeActions, storeFactory } from '../../lib/store-tag'
 import { strings } from '../../lib/strings'
 import { splitAccept } from '../../lib/accept'
+import { ILLUSTRATIONS } from '../illustrated-message/illustrated-message.store'
 
 # Everything a DropZone shows.
 #
@@ -10,6 +11,8 @@ import { splitAccept } from '../../lib/accept'
 # of its fields — so the drop is reported as an event carrying the `FileList`, and what the
 # store holds is what is on screen: how many came, and what the one file is called.
 export const DropZoneStore = types.model('DropZoneStore', {
+	# the drawing above the words. 'none' leaves it to the `illustration` slot.
+	illustration: types.optional(types.enumeration('Illustration', ILLUSTRATIONS), 'upload')
 	# the words in the middle, above the link
 	heading: types.optional(types.string, '')
 	# the line under them, where the "select a file" link sits
