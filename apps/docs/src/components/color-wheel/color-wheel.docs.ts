@@ -16,7 +16,7 @@ export const colorWheelDocs = defineDocs({
 		format: { type: "enum", default: "hex", group: "content", options: enumOptions(COLOR_FORMATS) },
 		size: { type: "string", default: "192px", example: "240px", group: "appearance" },
 		thickness: { type: "string", default: "24px", example: "32px", group: "appearance" },
-		validation: { type: "enum", default: "none", group: "state", options: enumOptions(VALIDATION_STATES) },
+		validation: { type: "enum", default: "neutral", group: "state", options: enumOptions(VALIDATION_STATES) },
 		disabled: { type: "boolean", default: false, group: "state" },
 		withArea: { type: "boolean", default: false, preview: true, group: "content" },
 	},

@@ -21,7 +21,7 @@ export const comboBoxDocs = defineDocs({
 		size: { type: "enum", default: "M", group: "appearance", options: enumOptions(COMBO_BOX_SIZES) },
 		quiet: { type: "boolean", default: false, group: "appearance" },
 		fullWidth: { type: "boolean", default: false, group: "appearance" },
-		validation: { type: "enum", default: "none", group: "state", options: enumOptions(VALIDATION_STATES) },
+		validation: { type: "enum", default: "neutral", group: "state", options: enumOptions(VALIDATION_STATES) },
 		loading: { type: "boolean", default: false, group: "state" },
 		disabled: { type: "boolean", default: false, group: "state" },
 		readOnly: { type: "boolean", default: false, group: "state" },

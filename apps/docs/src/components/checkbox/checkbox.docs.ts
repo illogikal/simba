@@ -16,7 +16,7 @@ export const checkboxDocs = defineDocs({
 		checked: { type: "boolean", default: false, group: "state" },
 		indeterminate: { type: "boolean", default: false, group: "state" },
 		emphasized: { type: "boolean", default: false, group: "appearance" },
-		validation: { type: "enum", default: "none", group: "state", options: enumOptions(VALIDATION_STATES) },
+		validation: { type: "enum", default: "neutral", group: "state", options: enumOptions(VALIDATION_STATES) },
 		readOnly: { type: "boolean", default: false, group: "state" },
 		disabled: { type: "boolean", default: false, group: "state" },
 		name: { type: "string", default: "", example: "", group: "content" },

@@ -132,6 +132,10 @@ const es: Messages = {
 			progress: "Progreso",
 		},
 		values: {
+			"top-start": "Arriba a la izquierda",
+			"top-end": "Arriba a la derecha",
+			"bottom-start": "Abajo a la izquierda",
+			"bottom-end": "Abajo a la derecha",
 			page: "Un botón por página",
 			and: "Todas",
 			or: "Cualquiera",
@@ -267,6 +271,302 @@ const es: Messages = {
 		},
 	},
 	components: {
+		"quick-actions": {
+			name: "Acciones rápidas",
+			description:
+				"La pequeña barra de botones que aparece sobre algo — una tarjeta, una imagen, una fila — con las dos o tres cosas que harías con ello.",
+			props: {
+				open: { description: "Si la barra está visible. Normalmente la página lo deja en manos de onHover." },
+				onHover: {
+					description:
+						"Mostrar la barra mientras el puntero está sobre el elemento al que pertenece, o mientras algo dentro tiene el teclado.",
+				},
+				placement: { description: "En qué esquina de ese elemento se coloca." },
+				label: { description: "Para qué es el conjunto de botones; se lee como el nombre del grupo." },
+				overlay: {
+					description:
+						"Un velo tras los botones, para una barra sobre una imagen donde si no no tendrían dónde apoyarse.",
+				},
+				disabled: { description: "Ninguna barra. No atenuada: una barra deshabilitada simplemente no se dibuja." },
+			},
+			presets: {
+				default: "Predeterminado",
+				bottomStart: "Abajo a la izquierda",
+				overlay: "Sobre una imagen",
+				always: "Siempre visible",
+			},
+			slots: {
+				default: "Los botones: ActionButton, normalmente solo con icono y discretos.",
+			},
+			demo: {
+				edit: "Editar",
+				delete: "Eliminar",
+				hover: "Pasa el puntero o entra con Tab",
+			},
+		},
+		rating: {
+			name: "Valoración",
+			description:
+				'Una fila de estrellas, algunas rellenas. Es un control deslizante y no un conjunto de botones: quien usa lector de pantalla oye "3 de 5" y las flechas funcionan como en cualquier otro sitio.',
+			props: {
+				value: { description: "Cuántas estrellas están rellenas." },
+				max: { description: "Cuántas estrellas hay." },
+				label: { description: "Qué se está valorando. Sin etiqueta es una fila de estrellas sin contexto." },
+				emphasized: { description: "La estrella acentuada que Spectrum usa cuando la valoración pesa." },
+				readOnly: {
+					description:
+						"Visible, leída y no modificable. A diferencia de deshabilitada, sigue en el orden de tabulación.",
+				},
+				disabled: { description: "No se puede valorar." },
+				name: { description: "El nombre con el que un formulario enviaría el valor." },
+			},
+			presets: {
+				default: "Predeterminado",
+				emphasized: "Acentuado",
+				readOnly: "Solo lectura",
+				outOfTen: "Sobre diez",
+				disabled: "Deshabilitado",
+			},
+			events: {
+				change: "La valoración cambió, con su nuevo valor.",
+			},
+		},
+		radio: {
+			name: "Grupo de opciones",
+			description:
+				"Un conjunto de botones de opción: una pregunta, una respuesta. El grupo guarda el valor y da a cada botón el mismo tamaño y tratamiento.",
+			props: {
+				label: { description: "Lo que pregunta el conjunto. Se lee como el nombre del grupo." },
+				value: { description: "El valor del botón elegido." },
+				horizontal: { description: "Los botones en fila en vez de uno debajo de otro." },
+				size: { description: "Tamaño de los botones y de sus palabras." },
+				emphasized: { description: "El punto acentuado que Spectrum usa cuando la elección pesa." },
+				validation: {
+					description:
+						"Si la página considera la respuesta buena o mala. Dibuja el anillo y lo comunica al lector de pantalla.",
+				},
+				readOnly: {
+					description:
+						"Visible, leído y no modificable. A diferencia de deshabilitado, sigue en el orden de tabulación.",
+				},
+				disabled: { description: "No se puede responder." },
+				required: { description: "Marca la pregunta como obligatoria." },
+				name: {
+					description:
+						"El nombre con el que se envía cada botón en un formulario. Si se deja vacío, el grupo inventa uno.",
+				},
+				sideLabel: { description: "La etiqueta al lado de los botones en vez de encima." },
+				helpText: { description: "Las palabras bajo el conjunto: lo que se espera." },
+				errorText: { description: "Las palabras bajo el conjunto mientras no es válido, en lugar del texto de ayuda." },
+			},
+			presets: {
+				default: "Predeterminado",
+				horizontal: "En fila",
+				emphasized: "Acentuado",
+				invalid: "No válido",
+				readOnly: "Solo lectura",
+			},
+			slots: {
+				default: "Los botones: Radio, cada uno con su etiqueta y su valor.",
+			},
+			events: {
+				change: "Se eligió un botón, con su valor.",
+			},
+			demo: {
+				email: "Por correo",
+				text: "Por SMS",
+				none: "Nunca",
+			},
+		},
+		"progress-bar": {
+			name: "Barra de progreso",
+			description:
+				"Cuánto se ha avanzado en una tarea. Sin valor es la barra deslizante, para una tarea de duración aún desconocida.",
+			props: {
+				value: {
+					description: "Cuánto se lleva hecho, entre min y max. Si se omite, la barra se desliza en vez de llenarse.",
+				},
+				min: { description: "El número en el que empieza la pista." },
+				max: { description: "El número en el que termina la pista." },
+				label: { description: "De qué va la tarea. Una barra sin etiqueta no se puede leer." },
+				size: { description: "Altura de la pista y tamaño de las palabras." },
+				indeterminate: { description: "La barra deslizante, aunque se haya dado un valor." },
+				showValue: { description: "Dibuja el avance al final de la línea de la etiqueta." },
+				valueLabel: {
+					description: "Las palabras para el valor, cuando un porcentaje no expresa lo que el número significa.",
+				},
+				sideLabel: { description: "La etiqueta al lado de la barra en vez de encima." },
+				staticWhite: {
+					description: "Blanco diga lo que diga el tema, para una barra sobre una imagen o un panel de color.",
+				},
+			},
+			presets: {
+				default: "Predeterminado",
+				indeterminate: "Aún sin valor",
+				sideLabel: "Etiqueta al lado",
+				ownWords: "Palabras propias",
+				large: "Grande",
+			},
+			slots: {
+				default: "Palabras para la etiqueta, en lugar de la propiedad `label`.",
+			},
+		},
+		picker: {
+			name: "Selector",
+			description:
+				"Un botón que indica lo elegido y abre una lista con el resto: un select con las filas y marcas de Spectrum. Como campo o como botón de selector, con una respuesta o con varias.",
+			props: {
+				options: {
+					description:
+						"Las filas entre las que elegir: una por línea o separadas por comas, `value=Label` cuando el valor difiere de las palabras, terminando en `!` para una fila que no se puede elegir.",
+				},
+				value: { description: "El valor de la fila elegida, en la forma simple." },
+				values: {
+					description:
+						"Los valores de las filas elegidas, separados por comas, en la forma múltiple. `value` se deja intacto, así una página puede pasar de una forma a otra sin perder ninguna.",
+				},
+				multiple: { description: "Se pueden elegir varias filas. La lista permanece abierta mientras tanto." },
+				selectedWord: {
+					description:
+						'La palabra tras el número cuando hay más de una fila elegida: "3 seleccionados", "3 platos". Una sola fila muestra sus propias palabras.',
+				},
+				allSelector: {
+					description:
+						'Una fila por encima del resto que significa todas: el "sin filtro" de un filtro. Elegirla anula las demás.',
+				},
+				allSelectorText: {
+					description: "Lo que dice esa fila, y lo que dice el botón mientras no hay nada más elegido.",
+				},
+				label: { description: "Cómo se llama el selector, encima del botón o al lado." },
+				placeholder: { description: "Lo que dice el botón sin nada elegido y sin fila de todas." },
+				size: { description: "Tamaño del botón y de sus filas." },
+				asButton: {
+					description:
+						"Dibujado como el botón de selector de Spectrum con esta lista debajo, en vez de como campo propio: la forma para una barra de herramientas o el final de un campo ajeno.",
+				},
+				buttonRounded: {
+					description: "La forma de botón con esquinas redondeadas por todos lados, sin unirse a nada.",
+				},
+				direction: { description: "A qué borde de un campo se une la forma de botón." },
+				iconOnly: { description: "La forma de botón sin palabra alguna, solo la marca." },
+				icon: {
+					description:
+						"La marca del botón. Vacío es el chevron de todo selector; cualquier otro valor es el nombre de un icono de flujo de trabajo.",
+				},
+				fullWidth: { description: "Tan ancho como aquello que lo contiene." },
+				sideLabel: { description: "La etiqueta al lado del botón en vez de encima." },
+				quiet: { description: "Sin borde ni fondo hasta que el puntero pasa por encima." },
+				loading: {
+					description:
+						"Las filas están en camino: un indicador en lugar del chevron, y la lista no se abrirá hasta que lleguen.",
+				},
+				open: { description: "Si la lista está desplegada." },
+				disabled: { description: "No se puede abrir ni elegir." },
+				readOnly: { description: "Muestra lo elegido y no se abre." },
+				validation: {
+					description:
+						"Si la página considera la respuesta buena o mala. Dibuja la marca de Spectrum y lo comunica al lector de pantalla.",
+				},
+				helpText: { description: "Las palabras bajo el campo: lo que se espera." },
+				errorText: { description: "Las palabras bajo el campo mientras no es válido, en lugar del texto de ayuda." },
+			},
+			presets: {
+				default: "Predeterminado",
+				picked: "Algo elegido",
+				multiple: "Varias a la vez",
+				allSelector: "Con fila de todas",
+				asButton: "Como botón de selector",
+				iconOnly: "Solo la marca",
+				loading: "Filas en camino",
+				quiet: "Discreto",
+				invalid: "No válido",
+			},
+			events: {
+				change:
+					"Se eligió una fila, con el valor, todos los valores elegidos y las palabras que ahora muestra el botón.",
+				open: "La lista se abrió o se cerró.",
+			},
+		},
+		"picker-button": {
+			name: "Botón de selector",
+			description:
+				"El botoncito al final de un campo que abre aquello entre lo que el campo elige: la lista de un combo, el calendario de un selector de fecha, el menú de un selector.",
+			props: {
+				size: { description: "Tamaño del botón, a juego con el campo al que se une." },
+				position: {
+					description:
+						"A qué borde de un campo se une. Independiente es el botón solo, con esquinas redondeadas por todos lados.",
+				},
+				icon: {
+					description:
+						"La marca que lleva: chevron o calendar, ambas dibujadas por el componente, o el nombre de un icono de flujo de trabajo que cargar.",
+				},
+				label: {
+					description:
+						"Palabras junto a la marca, para un botón que es un selector por sí mismo y no el final de un campo.",
+				},
+				quiet: { description: "Sin borde ni fondo hasta que el puntero pasa por encima." },
+				rounded: { description: "Esquinas redondeadas por todos lados, para un botón que no se une a nada." },
+				open: { description: "Si lo que abre está desplegado. Dibuja el estado pulsado." },
+				invalid: { description: "El campo al que pertenece tiene algo mal." },
+				disabled: { description: "No se puede pulsar." },
+				focusable: {
+					description:
+						"El botón recibe el teclado. Desactivado dentro de un campo, donde lo recibe el campo y las flechas abren la lista.",
+				},
+			},
+			presets: {
+				default: "Predeterminado",
+				calendar: "Marca de calendario",
+				withLabel: "Con palabras",
+				quietOpen: "Discreto, abierto",
+			},
+			events: {
+				click: "Se pulsó el botón.",
+			},
+		},
+		popover: {
+			name: "Popover",
+			description:
+				"Una tarjeta que cuelga de algo y queda por encima de todo lo demás en la página. Los menús, listas y calendarios de la biblioteca son esto con otro contenido dentro.",
+			props: {
+				open: { description: "Si el popover está visible." },
+				placement: { description: "De qué lado de su ancla cuelga. Salta al lado opuesto cuando no hay sitio." },
+				alignment: { description: "Con qué borde del ancla se alinea, en el otro eje." },
+				tip: { description: "Dibujar el triangulito de Spectrum que apunta al ancla." },
+				card: {
+					description:
+						"Pintar una tarjeta alrededor del contenido. Desactivado para contenido que pinta la suya; entonces el popover es solo posición.",
+				},
+				gap: { description: "Espacio entre el ancla y el popover, en píxeles." },
+				matchWidth: { description: "Tomar exactamente el ancho del ancla, como una lista bajo su campo." },
+				minWidth: { description: "Nunca ser más estrecho que el ancla, como un menú bajo su botón." },
+				dismissable: {
+					description: "Escape y un clic fuera lo cierran. Desactivado para un popover que cierra la propia página.",
+				},
+				label: {
+					description:
+						"Cómo se llama el popover, para un lector de pantalla, cuando es algo propio y no la lista de un campo.",
+				},
+			},
+			presets: {
+				default: "Predeterminado",
+				withTip: "Con punta",
+				beside: "Junto a su ancla",
+				above: "Encima de su ancla",
+			},
+			slots: {
+				default: "Lo que vaya dentro del popover.",
+			},
+			events: {
+				open: "El popover se abrió o se cerró, por cualquier vía.",
+				dismiss: "La persona lo cerró: Escape, un clic fuera o Tab.",
+			},
+			demo: {
+				open: "Mostrar el popover",
+				text: "Un popover admite cualquier cosa que una página quiera poner al lado de algo: unas palabras, un formulario, una lista.",
+			},
+		},
 		"miller-columns": {
 			name: "Columnas Miller",
 			description:

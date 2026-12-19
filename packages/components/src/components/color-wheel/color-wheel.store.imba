@@ -23,7 +23,7 @@ export const ColorWheelStore = types.model('ColorWheelStore', {
 	# Whether the colour this control holds has been checked, and how it came out (see
 	# lib/field.ts). Spectrum draws neither state on a colour control, so the ring in
 	# validation.styles.imba does.
-	validation: types.optional(types.enumeration('ColorWheelValidation', VALIDATION_STATES), 'none')
+	validation: types.optional(types.enumeration('ColorWheelValidation', VALIDATION_STATES), 'neutral')
 	disabled: types.optional(types.boolean, no)
 }).views(do(store)
 	{

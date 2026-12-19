@@ -10,7 +10,7 @@ export interface CheckboxProps {
 	checked: boolean;
 	indeterminate: boolean;
 	emphasized: boolean;
-	validation: "none" | "valid" | "invalid";
+	validation: "valid" | "invalid" | "neutral";
 	readOnly: boolean;
 	disabled: boolean;
 	name: string;

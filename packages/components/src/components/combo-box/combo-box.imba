@@ -8,7 +8,8 @@ import '../../lib/popover.styles'
 import { ComboBoxStore } from './combo-box.store'
 import { connectStore } from '../../lib/store-tag'
 import { Menu, MenuItem } from '../menu/menu'
-import { asPopover, closePopover, isPopoverOpen, openPopover, placePopover } from '../../lib/popover'
+import { Popover } from '../popover/popover'
+import { PickerButton } from '../picker-button/picker-button'
 import { ProgressCircle } from '../progress-circle/progress-circle'
 
 export * from './combo-box.store'
@@ -47,24 +48,30 @@ export tag ComboBox
 	def blur
 		$input.blur!
 
+	# Opening and shutting is the store's; the <Popover> in the markup follows `store.open` and
+	# does the rest — the top layer, the placement, the listeners that keep the list under the
+	# field through a resize or a scroll, and the press outside (COMPONENT_NOTES.md, batch 12).
 	def openList
 		return if store.inert or store.isEmpty
+		return if store.open
 		store.setOpen(yes)
-		openPopover($popup, do place!)
 		emit('open', yes)
 
-	# Not guarded on `store.open`: picking a row shuts the list in the store, and the popover
-	# itself still has to be told. The event is sent only when something actually changed.
 	def closeList
-		const wasOpen = store.open or isPopoverOpen($popup)
+		const wasOpen = store.open
 		store.setOpen(no)
-		closePopover($popup)
 		emit('open', no) if wasOpen
 
-	# The list hangs off the field and is exactly as wide as it, so the two read as one control.
-	# The rest is lib/popover.ts.
-	def place
-		placePopover({ anchor: $field, popup: $popup, matchWidth: yes }) if $field and $popup
+	# The popover put itself away — Escape, a press elsewhere, Tab — so the store follows it.
+	def handlePopover e
+		const open = !!e.detail
+		return if open == store.open
+		store.setOpen(open)
+		emit('open', open)
+
+	# ...and hands the field back, so the keyboard is where the reader left it.
+	def handleDismiss
+		$input.focus! if self.contains(document.activeElement) or document.activeElement == document.body
 
 	# Keep the row the keyboard is on in view, without scrolling the page under it. The rows
 	# are asked for by class rather than taken as the list's children: the list is a <Menu>,
@@ -128,26 +135,9 @@ export tag ComboBox
 		if store.open then closeList! else openList!
 		$input.focus!
 
-	# A press anywhere outside shuts the list. It is pointerdown rather than click: a press
-	# that starts outside has already left.
-	def handleOutside e
-		return unless store.open
-		closeList! unless self.contains(e.target)
-
 	def mount
-		asPopover($popup)
-		#reposition = do place! if store.open
-		window.addEventListener('resize', #reposition)
-		window.addEventListener('scroll', #reposition, { capture: yes, passive: yes })
-		#outside = do(e) handleOutside(e)
-		document.addEventListener('pointerdown', #outside, yes)
 		# a field that is handed a value starts showing it; a multiple shows its summary
 		store.setText(store.selectedLabel) if store.value and !store.text and !store.multiple
-
-	def unmount
-		window.removeEventListener('resize', #reposition)
-		window.removeEventListener('scroll', #reposition, { capture: yes })
-		document.removeEventListener('pointerdown', #outside, yes)
 
 	def rendered
 		# `aria-activedescendant` has no DOM property to write it through, so it goes on as an
@@ -156,11 +146,6 @@ export tag ComboBox
 			$input.setAttribute('aria-activedescendant', activeId)
 		else
 			$input.removeAttribute('aria-activedescendant')
-		return unless self.isConnected
-		# a page can open the list through the store as well as through the field
-		if store.open and !isPopoverOpen($popup) then openList!
-		elif !store.open and isPopoverOpen($popup) then closeList!
-		place! if store.open
 
 	# the row the arrows are on is named rather than focused: focus stays in the field
 	get activeId
@@ -225,29 +210,29 @@ export tag ComboBox
 				if store.loading
 					<span.spectrum-Combobox-progress-circle.isn-ComboBox-spinner>
 						<ProgressCircle size='S' indeterminate=yes>
-			<button$button.spectrum-PickerButton.isn-Pressable.spectrum-PickerButton--right.spectrum-PickerButton--uiicononly.spectrum-Combobox-button.{store.buttonSizeClass}
-				.spectrum-PickerButton--quiet=store.quiet
-				.is-open=store.open
-				.is-invalid=store.isInvalid
-				type='button'
-				tabIndex='-1'
+			<PickerButton$button.isn-ComboBox-button
+				buttonClass='spectrum-Combobox-button'
+				size=store.size
+				position='right'
+				icon='chevron'
+				quiet=store.quiet
+				open=store.open
+				invalid=store.isInvalid
 				disabled=store.disabled
-				ariaHidden='true'
+				focusable=no
 				@click=handleButton
 			>
-				<div.spectrum-PickerButton-fill>
-					<svg.spectrum-PickerButton-icon.isn-ComboBox-chevron
-						viewBox='0 0 10 10'
-						fill='none'
-						stroke='currentColor'
-						stroke-width='1.5'
-						stroke-linecap='round'
-						stroke-linejoin='round'
-						focusable='false'
-						aria-hidden='true'
-					>
-						<path d='M2.5 4L5 6.5 7.5 4'>
-		<div$popup.isn-Popup.isn-Popup--bare.isn-ComboBox-popup>
+		# The list is a <Popover> with `card=no`: the card below is the combo box's own, and a
+		# second one around it would draw a box inside a box.
+		<Popover$popup
+				popupClass='isn-ComboBox-popup'
+			anchor=$field
+			matchWidth=yes
+			card=no
+			open=store.open
+			@open=handlePopover
+			@dismiss=handleDismiss
+		>
 			<div.spectrum-Popover.is-open.isn-ComboBox-card>
 				<Menu$list
 					role='listbox'

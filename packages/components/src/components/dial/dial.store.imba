@@ -24,7 +24,7 @@ export const DialStore = types.model('DialStore', {
 	size: types.optional(types.enumeration('DialSize', DIAL_SIZES), 'M')
 	# Whether what the dial holds has been checked, and how it came out (see lib/field.ts).
 	# Spectrum draws neither state on a dial, so the ring in validation.styles.imba does.
-	validation: types.optional(types.enumeration('DialValidation', VALIDATION_STATES), 'none')
+	validation: types.optional(types.enumeration('DialValidation', VALIDATION_STATES), 'neutral')
 	disabled: types.optional(types.boolean, no)
 }).views(do(store)
 	{

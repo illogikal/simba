@@ -89,15 +89,23 @@ describe("the shared popover styles", () => {
 		}
 	});
 
-	test("no component writes its own popup position any more", () => {
-		// every overlay wears `.isn-Popup`; a copy that drifts is how the bug got in
+	test("no component opens or places a popup of its own any more", () => {
+		// Every overlay is a <Popover>, which is the one copy of the top layer, the placement
+		// maths and the listeners around it; a component that reached for lib/popover itself
+		// would be a second copy, which is how the bug got in the first time.
 		for (const component of ["action-menu", "combo-box", "date-picker"]) {
 			const tag = readFileSync(src(`src/components/${component}/${component}.imba`), "utf8");
-			expect(tag, component).toContain("isn-Popup");
-			expect(tag, component).toContain("lib/popover");
+			expect(tag, component).toContain("<Popover");
+			expect(tag, component).not.toContain("lib/popover'");
+			expect(tag, component).not.toContain("placePopover");
+			expect(tag, component).not.toContain("isn-Popup");
 			const styles = readFileSync(src(`src/components/${component}/${component}.styles.imba`), "utf8");
 			const local = styles.slice(styles.indexOf("# ==== Local styles"));
 			expect(local, component).not.toMatch(/^\s*position: fixed$/m);
 		}
+		// the Popover itself is the exception: it is where all of that lives
+		const popover = readFileSync(src("src/components/popover/popover.imba"), "utf8");
+		expect(popover).toContain("lib/popover'");
+		expect(popover).toContain("isn-Popup");
 	});
 });

@@ -130,6 +130,10 @@ export default {
 			progress: "Progress",
 		},
 		values: {
+			"top-start": "Top left",
+			"top-end": "Top right",
+			"bottom-start": "Bottom left",
+			"bottom-end": "Bottom right",
 			page: "A button per page",
 			and: "All of them",
 			or: "Any of them",
@@ -265,6 +269,286 @@ export default {
 		},
 	},
 	components: {
+		"quick-actions": {
+			name: "Quick actions",
+			description:
+				"The little bar of buttons that appears over a thing — a card, a picture, a row — with the two or three things you would do to it.",
+			props: {
+				open: { description: "Whether the bar is up. A page usually leaves this to onHover." },
+				onHover: {
+					description:
+						"Show the bar while the pointer is over the thing it belongs to, or while anything in there has the keyboard.",
+				},
+				placement: { description: "Which corner of that thing it sits in." },
+				label: { description: "What the set of buttons is for, read out as the name of the group." },
+				overlay: {
+					description:
+						"A scrim behind the buttons, for a bar over a picture where they would otherwise have nothing to stand on.",
+				},
+				disabled: { description: "No bar at all. Not a dimmed one — a disabled bar is simply not drawn." },
+			},
+			presets: {
+				default: "Default",
+				bottomStart: "Bottom left",
+				overlay: "Over a picture",
+				always: "Always showing",
+			},
+			slots: {
+				default: "The buttons: ActionButton, usually icon-only and quiet.",
+			},
+			demo: {
+				edit: "Edit",
+				delete: "Delete",
+				hover: "Hover or tab in",
+			},
+		},
+		rating: {
+			name: "Rating",
+			description:
+				'A row of stars, some of them filled. It is a slider rather than a set of buttons, so a reader hears "3 of 5" and the arrow keys work the way they do elsewhere.',
+			props: {
+				value: { description: "How many stars are filled." },
+				max: { description: "How many stars there are." },
+				label: { description: "What is being rated. A rating without one is a row of stars nobody can place." },
+				emphasized: { description: "The accented star Spectrum uses where the rating carries weight." },
+				readOnly: { description: "Shown, read out, and not to be changed. Unlike disabled it stays in the tab order." },
+				disabled: { description: "Cannot be rated." },
+				name: { description: "The name a form would send the value under." },
+			},
+			presets: {
+				default: "Default",
+				emphasized: "Emphasized",
+				readOnly: "Read-only",
+				outOfTen: "Out of ten",
+				disabled: "Disabled",
+			},
+			events: {
+				change: "The rating changed, with its new value.",
+			},
+		},
+		radio: {
+			name: "Radio group",
+			description:
+				"A set of radio buttons: one question, one answer. The group holds the value and hands every button the same size and treatment.",
+			props: {
+				label: { description: "What the set as a whole is asking. Read out as the group's name." },
+				value: { description: "The value of the button that is picked." },
+				horizontal: { description: "The buttons in a row rather than down the page." },
+				size: { description: "Size of the buttons and their words." },
+				emphasized: { description: "The accented dot Spectrum uses where the choice carries weight." },
+				validation: {
+					description: "Whether a page says the answer is good or bad. Draws the ring and tells a screen reader.",
+				},
+				readOnly: { description: "Shown, read out, and not to be changed. Unlike disabled it stays in the tab order." },
+				disabled: { description: "Cannot be answered." },
+				required: { description: "Marks the question as one that has to be answered." },
+				name: { description: "The name every button is sent under in a form. Left empty, the group makes one up." },
+				sideLabel: { description: "The label beside the buttons rather than above them." },
+				helpText: { description: "The words under the set: what is expected." },
+				errorText: { description: "The words under the set while it is invalid, in place of the help text." },
+			},
+			presets: {
+				default: "Default",
+				horizontal: "In a row",
+				emphasized: "Emphasized",
+				invalid: "Invalid",
+				readOnly: "Read-only",
+			},
+			slots: {
+				default: "The buttons: Radio, each with its own label and value.",
+			},
+			events: {
+				change: "A button was picked, with its value.",
+			},
+			demo: {
+				email: "By email",
+				text: "By text",
+				none: "Not at all",
+			},
+		},
+		"progress-bar": {
+			name: "Progress bar",
+			description:
+				"How far through a job something is. With no value it is the sliding bar, for a job whose length is not known yet.",
+			props: {
+				value: {
+					description: "How far along the job is, between min and max. Left out, the bar slides instead of filling.",
+				},
+				min: { description: "The number the track starts at." },
+				max: { description: "The number the track ends at." },
+				label: { description: "What the job is. A bar without one is a bar nobody can read." },
+				size: { description: "Height of the track and size of the words." },
+				indeterminate: { description: "The sliding bar, even though a value was given." },
+				showValue: { description: "Draws how far along it is at the end of the label line." },
+				valueLabel: { description: "The words for the value, when a percentage is not what the number means." },
+				sideLabel: { description: "The label beside the bar rather than above it." },
+				staticWhite: { description: "White whatever the theme says, for a bar on a picture or a coloured panel." },
+			},
+			presets: {
+				default: "Default",
+				indeterminate: "No value yet",
+				sideLabel: "Label beside it",
+				ownWords: "Words of its own",
+				large: "Large",
+			},
+			slots: {
+				default: "Words for the label, in place of the `label` prop.",
+			},
+		},
+		picker: {
+			name: "Picker",
+			description:
+				"A button that says what is picked and opens a list of what else there is — a select, with Spectrum's rows and marks instead of the browser's. Drawn as a field or as a picker button, with one answer or several.",
+			props: {
+				options: {
+					description:
+						"The rows to choose between: one per line or separated by commas, `value=Label` where the value differs from the words, ending in `!` for a row that cannot be picked.",
+				},
+				value: { description: "The value of the row that is picked, in the single form." },
+				values: {
+					description:
+						"The values of the rows that are picked, comma separated, in the multiple form. `value` is left alone, so a page can move between the two forms without losing either.",
+				},
+				multiple: { description: "Several rows can be picked at once. The list stays open as they are." },
+				selectedWord: {
+					description:
+						'The word after the count once more than one row is picked: "3 selected", "3 foods". One row shows its own words instead.',
+				},
+				allSelector: {
+					description:
+						'A row above the rest that means all of them — a filter\'s "no filter". Picking it clears the others.',
+				},
+				allSelectorText: { description: "What that row says, and what the button says while nothing else is picked." },
+				label: { description: "What the picker is called, above the button or beside it." },
+				placeholder: { description: "What the button says with nothing picked and no all-row." },
+				size: { description: "Size of the button and its rows." },
+				asButton: {
+					description:
+						"Drawn as Spectrum's picker button with this list under it, rather than as a field of its own — the shape for a toolbar or the end of somebody else's field.",
+				},
+				buttonRounded: { description: "The button form with corners all the way round, joined to nothing." },
+				direction: { description: "Which end of a field the button form is joined to." },
+				iconOnly: { description: "The button form with no words at all, just the mark." },
+				icon: {
+					description:
+						"The mark in the button. Empty is the chevron every picker wears; any other value is a workflow icon's name.",
+				},
+				fullWidth: { description: "As wide as whatever holds it." },
+				sideLabel: { description: "The label beside the button rather than above it." },
+				quiet: { description: "No border or background until it is hovered." },
+				loading: {
+					description:
+						"The rows are on their way: a spinner in place of the chevron, and the list will not open until they are here.",
+				},
+				open: { description: "Whether the list is up." },
+				disabled: { description: "Cannot be opened or picked from." },
+				readOnly: { description: "Shows what is picked and will not open." },
+				validation: {
+					description:
+						"Whether a page says the answer is good or bad. Draws Spectrum's mark and tells a screen reader.",
+				},
+				helpText: { description: "The words under the field: what is expected." },
+				errorText: { description: "The words under the field while it is invalid, in place of the help text." },
+			},
+			presets: {
+				default: "Default",
+				picked: "Something picked",
+				multiple: "Several at once",
+				allSelector: "With an all-row",
+				asButton: "As a picker button",
+				iconOnly: "Just the mark",
+				loading: "Rows on their way",
+				quiet: "Quiet",
+				invalid: "Invalid",
+			},
+			events: {
+				change: "A row was picked, with the value, every picked value, and the words the button now shows.",
+				open: "The list opened or shut.",
+			},
+		},
+		"picker-button": {
+			name: "Picker button",
+			description:
+				"The little button on the end of a field that opens what the field chooses from — a combo box's list, a date picker's calendar, a picker's menu.",
+			props: {
+				size: { description: "Size of the button, matching the field it is joined to." },
+				position: {
+					description:
+						"Which edge of a field it is joined to. Standalone is the button on its own, with corners all the way round.",
+				},
+				icon: {
+					description:
+						"The mark in it: chevron or calendar, both drawn by the component, or the name of a workflow icon to load.",
+				},
+				label: {
+					description:
+						"Words beside the mark, for a button that is a picker in its own right rather than the end of a field.",
+				},
+				quiet: { description: "No border or background until it is hovered." },
+				rounded: { description: "Corners all the way round, for a button joined to nothing." },
+				open: { description: "Whether what it opens is up. Draws the pressed state." },
+				invalid: { description: "The field it belongs to has something wrong with it." },
+				disabled: { description: "Cannot be pressed." },
+				focusable: {
+					description:
+						"The button takes the keyboard. Off inside a field, where the field takes it and the arrow keys open the list.",
+				},
+			},
+			presets: {
+				default: "Default",
+				calendar: "Calendar mark",
+				withLabel: "With words",
+				quietOpen: "Quiet, open",
+			},
+			events: {
+				click: "The button was pressed.",
+			},
+		},
+		popover: {
+			name: "Popover",
+			description:
+				"A card that hangs off something and sits above everything else on the page. The library's menus, lists and calendars are all this with something different inside.",
+			props: {
+				open: { description: "Whether the popover is up." },
+				placement: {
+					description:
+						"Which side of its anchor it hangs off. It flips to the opposite side when there is no room for it.",
+				},
+				alignment: { description: "Which edge of the anchor it lines up with, on the other axis." },
+				tip: { description: "Draw Spectrum's little triangle pointing back at the anchor." },
+				card: {
+					description:
+						"Paint a card around the content. Off for content that paints its own, where the popover is position and nothing else.",
+				},
+				gap: { description: "Space between the anchor and the popover, in pixels." },
+				matchWidth: { description: "Take the anchor's width exactly, the way a list sits under its field." },
+				minWidth: { description: "Never be narrower than the anchor, the way a menu sits under its button." },
+				dismissable: {
+					description: "Escape and a press outside put it away. Off for a popover the page closes itself.",
+				},
+				label: {
+					description:
+						"What the popover is called, for a screen reader, when it is a thing of its own rather than a list belonging to a field.",
+				},
+			},
+			presets: {
+				default: "Default",
+				withTip: "With a tip",
+				beside: "Beside its anchor",
+				above: "Above its anchor",
+			},
+			slots: {
+				default: "Whatever goes in the popover.",
+			},
+			events: {
+				open: "The popover went up or came down, by any route.",
+				dismiss: "The reader put it away: Escape, a press outside, or Tab.",
+			},
+			demo: {
+				open: "Show the popover",
+				text: "A popover holds anything a page wants to put beside something: a few words, a form, a list.",
+			},
+		},
 		"miller-columns": {
 			name: "Miller columns",
 			description:

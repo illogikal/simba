@@ -956,6 +956,7 @@ global css .spectrum
 	--spectrum-icon-color-inverse: var(--spectrum-gray-50)
 	--spectrum-icon-color-primary-default: var(--spectrum-neutral-content-color-default)
 	--spectrum-asterisk-icon-size-75: 8px
+	--spectrum-radio-button-selection-indicator: 4px
 	--spectrum-field-label-top-margin-small: 0px
 	--spectrum-field-label-to-component: 0px
 	--spectrum-help-text-to-component: 0px
@@ -975,6 +976,10 @@ global css .spectrum
 	--spectrum-popover-tip-height: 8px
 	--spectrum-menu-item-label-to-description: 1px
 	--spectrum-menu-item-section-divider-height: 8px
+	--spectrum-picker-minimum-width-multiplier: 2
+	--spectrum-picker-border-width: var(--spectrum-border-width-100)
+	--spectrum-picker-end-edge-to-disclousure-icon-quiet: var(--spectrum-picker-end-edge-to-disclosure-icon-quiet)
+	--spectrum-picker-end-edge-to-disclosure-icon-quiet: 0px
 	--spectrum-text-field-minimum-width-multiplier: 1.5
 	--spectrum-combo-box-minimum-width-multiplier: 2.5
 	--spectrum-combo-box-quiet-minimum-width-multiplier: 2
@@ -1513,6 +1518,14 @@ global css .spectrum--large
 	--spectrum-checkbox-control-size-medium: 18px
 	--spectrum-checkbox-control-size-large: 20px
 	--spectrum-checkbox-control-size-extra-large: 22px
+	--spectrum-radio-button-control-size-small: 16px
+	--spectrum-radio-button-control-size-medium: 18px
+	--spectrum-radio-button-control-size-large: 20px
+	--spectrum-radio-button-control-size-extra-large: 22px
+	--spectrum-radio-button-top-to-control-small: 7px
+	--spectrum-radio-button-top-to-control-medium: 11px
+	--spectrum-radio-button-top-to-control-large: 15px
+	--spectrum-radio-button-top-to-control-extra-large: 19px
 	--spectrum-field-label-text-to-asterisk-small: 5px
 	--spectrum-field-label-text-to-asterisk-medium: 5px
 	--spectrum-field-label-text-to-asterisk-large: 6px
@@ -1554,6 +1567,10 @@ global css .spectrum--large
 	--spectrum-menu-item-top-to-selected-icon-medium: 13px
 	--spectrum-menu-item-top-to-selected-icon-large: 17px
 	--spectrum-menu-item-top-to-selected-icon-extra-large: 22px
+	--spectrum-picker-visual-to-disclosure-icon-small: 9px
+	--spectrum-picker-visual-to-disclosure-icon-medium: 10px
+	--spectrum-picker-visual-to-disclosure-icon-large: 11px
+	--spectrum-picker-visual-to-disclosure-icon-extra-large: 13px
 	--spectrum-text-area-minimum-width: 140px
 	--spectrum-text-area-minimum-height: 70px
 	--spectrum-combo-box-visual-to-field-button-small: 9px
@@ -1585,6 +1602,7 @@ global css .spectrum--large
 	--spectrum-avatar-size-500: 40px
 	--spectrum-avatar-size-600: 46px
 	--spectrum-avatar-size-700: 50px
+	--spectrum-rating-indicator-width: 22px
 	--spectrum-color-area-width: 240px
 	--spectrum-color-area-minimum-width: 80px
 	--spectrum-color-area-height: 240px
@@ -1869,6 +1887,7 @@ global css .spectrum--large
 	--spectrum-menu-item-checkmark-width-extra-large: 16px
 	--spectrum-pagination-textfield-width: 60px
 	--spectrum-pagination-item-inline-spacing: 6px
+	--spectrum-rating-icon-spacing: var(--spectrum-spacing-100)
 	--spectrum-ui-icon-medium-display: none
 	--spectrum-ui-icon-large-display: block
 	--spectrum-workflow-icon-size-xxl: 40px
@@ -2750,6 +2769,14 @@ global css .spectrum--medium
 	--spectrum-checkbox-control-size-medium: 14px
 	--spectrum-checkbox-control-size-large: 16px
 	--spectrum-checkbox-control-size-extra-large: 18px
+	--spectrum-radio-button-control-size-small: 12px
+	--spectrum-radio-button-control-size-medium: 14px
+	--spectrum-radio-button-control-size-large: 16px
+	--spectrum-radio-button-control-size-extra-large: 18px
+	--spectrum-radio-button-top-to-control-small: 6px
+	--spectrum-radio-button-top-to-control-medium: 9px
+	--spectrum-radio-button-top-to-control-large: 12px
+	--spectrum-radio-button-top-to-control-extra-large: 15px
 	--spectrum-field-label-text-to-asterisk-small: 4px
 	--spectrum-field-label-text-to-asterisk-medium: 4px
 	--spectrum-field-label-text-to-asterisk-large: 5px
@@ -2791,6 +2818,10 @@ global css .spectrum--medium
 	--spectrum-menu-item-top-to-selected-icon-medium: 11px
 	--spectrum-menu-item-top-to-selected-icon-large: 14px
 	--spectrum-menu-item-top-to-selected-icon-extra-large: 17px
+	--spectrum-picker-visual-to-disclosure-icon-small: 7px
+	--spectrum-picker-visual-to-disclosure-icon-medium: 8px
+	--spectrum-picker-visual-to-disclosure-icon-large: 9px
+	--spectrum-picker-visual-to-disclosure-icon-extra-large: 10px
 	--spectrum-text-area-minimum-width: 112px
 	--spectrum-text-area-minimum-height: 56px
 	--spectrum-combo-box-visual-to-field-button-small: 7px
@@ -2822,6 +2853,7 @@ global css .spectrum--medium
 	--spectrum-avatar-size-500: 32px
 	--spectrum-avatar-size-600: 36px
 	--spectrum-avatar-size-700: 40px
+	--spectrum-rating-indicator-width: 18px
 	--spectrum-color-area-width: 192px
 	--spectrum-color-area-minimum-width: 64px
 	--spectrum-color-area-height: 192px
@@ -3106,6 +3138,7 @@ global css .spectrum--medium
 	--spectrum-menu-item-selectable-edge-to-text-not-selected-extra-large: 45px
 	--spectrum-pagination-item-inline-spacing: 5px
 	--spectrum-pagination-textfield-width: var(--spectrum-spacing-700)
+	--spectrum-rating-icon-spacing: var(--spectrum-spacing-75)
 	--spectrum-ui-icon-medium-display: block
 	--spectrum-ui-icon-large-display: none
 	--spectrum-workflow-icon-size-xxl: 32px

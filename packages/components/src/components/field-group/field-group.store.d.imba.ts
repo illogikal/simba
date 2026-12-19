@@ -11,7 +11,7 @@ export interface FieldGroupProps {
 	sideLabel: boolean;
 	helpText: string;
 	errorText: string;
-	validation: "none" | "valid" | "invalid";
+	validation: "valid" | "invalid" | "neutral";
 	required: boolean;
 	disabled: boolean;
 }

@@ -14,7 +14,7 @@ export const dialDocs = defineDocs({
 		label: { type: "string", default: "", example: "Volume", group: "content" },
 		showValue: { type: "boolean", default: false, group: "appearance" },
 		size: { type: "enum", default: "M", group: "appearance", options: enumOptions(DIAL_SIZES) },
-		validation: { type: "enum", default: "none", group: "state", options: enumOptions(VALIDATION_STATES) },
+		validation: { type: "enum", default: "neutral", group: "state", options: enumOptions(VALIDATION_STATES) },
 		disabled: { type: "boolean", default: false, group: "state" },
 	},
 	events: ["input", "change"],

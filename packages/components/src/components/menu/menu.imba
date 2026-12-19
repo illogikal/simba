@@ -186,7 +186,12 @@ export tag Menu
 		const list = pickableItems
 		return unless list.length
 		const at = list.indexOf(document.activeElement)
-		list[at < 0 ? 0 : (at + step + list.length) % list.length].focus!
+		const row = list[at < 0 ? 0 : (at + step + list.length) % list.length]
+		row.focus!
+		# A menu long enough to scroll — a picker's list of twenty — would otherwise walk off
+		# its own bottom edge: focus moves, the row is out of sight, and the reader sees nothing
+		# happen. `nearest` scrolls only when it has to, so a row already on screen stays put.
+		row.scrollIntoView({ block: 'nearest' }) if row.scrollIntoView
 
 	def handleKeydown e
 		return unless store.roving

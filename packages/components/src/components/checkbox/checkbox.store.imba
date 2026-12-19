@@ -19,7 +19,7 @@ export const CheckboxStore = types.model('CheckboxStore', {
 	# Whether what the field holds has been checked, and how it came out. One prop rather than
 	# two booleans, so "valid and invalid at once" cannot be said (see lib/field.ts). Spectrum
 	# draws the invalid box; the valid one is ours, in validation.styles.imba.
-	validation: types.optional(types.enumeration('CheckboxValidation', VALIDATION_STATES), 'none')
+	validation: types.optional(types.enumeration('CheckboxValidation', VALIDATION_STATES), 'neutral')
 	# Shown, read out, and not to be changed. Unlike `disabled` it stays in the tab order,
 	# because a value worth reading is worth reaching.
 	readOnly: types.optional(types.boolean, no)

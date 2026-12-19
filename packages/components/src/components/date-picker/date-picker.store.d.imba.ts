@@ -23,7 +23,7 @@ export interface DatePickerProps {
 	placeholder: string;
 	size: "S" | "M" | "L" | "XL";
 	quiet: boolean;
-	validation: "none" | "valid" | "invalid";
+	validation: "valid" | "invalid" | "neutral";
 	fullWidth: boolean;
 	disabled: boolean;
 	readOnly: boolean;

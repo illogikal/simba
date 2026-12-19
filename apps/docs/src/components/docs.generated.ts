@@ -2,7 +2,7 @@
 import type { DocSpec } from "../docs/spec";
 
 /** Every documented component, in folder order. */
-export const docIds: string[] = ["accordion", "action-bar", "action-button", "action-group", "action-menu", "asset", "asset-card", "asset-list", "audio-player", "avatar", "badge", "breadcrumbs", "button", "button-group", "calendar", "card", "card-container", "carousel", "checkbox", "clear-button", "clickout", "close-button", "coach-indicator", "coach-mark", "color-area", "color-handle", "color-loupe", "color-slider", "color-wheel", "combo-box", "countdown", "counter", "cycle-button", "date-picker", "device-mockup", "dial", "dialog", "divider", "drawer", "drop-indicator", "drop-zone", "field-group", "field-label", "floating-action-button", "gallery-card", "help-text", "highlight-text", "icon", "illustrated-message", "in-field-button", "in-line-alert", "link", "loading", "logic-button", "menu", "meter", "miller-columns", "modal", "pagination", "progress-circle", "scroll-menu", "tabs", "tour"];
+export const docIds: string[] = ["accordion", "action-bar", "action-button", "action-group", "action-menu", "asset", "asset-card", "asset-list", "audio-player", "avatar", "badge", "breadcrumbs", "button", "button-group", "calendar", "card", "card-container", "carousel", "checkbox", "clear-button", "clickout", "close-button", "coach-indicator", "coach-mark", "color-area", "color-handle", "color-loupe", "color-slider", "color-wheel", "combo-box", "countdown", "counter", "cycle-button", "date-picker", "device-mockup", "dial", "dialog", "divider", "drawer", "drop-indicator", "drop-zone", "field-group", "field-label", "floating-action-button", "gallery-card", "help-text", "highlight-text", "icon", "illustrated-message", "in-field-button", "in-line-alert", "link", "loading", "logic-button", "menu", "meter", "miller-columns", "modal", "pagination", "picker", "picker-button", "popover", "progress-bar", "progress-circle", "quick-actions", "radio", "rating", "scroll-menu", "tabs", "tour"];
 
 /** Each component's spec, loaded with its page (src/docs/registry.ts caches them). */
 export const docLoaders: Record<string, () => Promise<DocSpec>> = {
@@ -65,7 +65,14 @@ export const docLoaders: Record<string, () => Promise<DocSpec>> = {
 	"miller-columns": () => import("./miller-columns/miller-columns.docs").then((m) => m.millerColumnsDocs),
 	modal: () => import("./modal/modal.docs").then((m) => m.modalDocs),
 	pagination: () => import("./pagination/pagination.docs").then((m) => m.paginationDocs),
+	picker: () => import("./picker/picker.docs").then((m) => m.pickerDocs),
+	"picker-button": () => import("./picker-button/picker-button.docs").then((m) => m.pickerButtonDocs),
+	popover: () => import("./popover/popover.docs").then((m) => m.popoverDocs),
+	"progress-bar": () => import("./progress-bar/progress-bar.docs").then((m) => m.progressBarDocs),
 	"progress-circle": () => import("./progress-circle/progress-circle.docs").then((m) => m.progressCircleDocs),
+	"quick-actions": () => import("./quick-actions/quick-actions.docs").then((m) => m.quickActionsDocs),
+	radio: () => import("./radio/radio.docs").then((m) => m.radioDocs),
+	rating: () => import("./rating/rating.docs").then((m) => m.ratingDocs),
 	"scroll-menu": () => import("./scroll-menu/scroll-menu.docs").then((m) => m.scrollMenuDocs),
 	tabs: () => import("./tabs/tabs.docs").then((m) => m.tabsDocs),
 	tour: () => import("./tour/tour.docs").then((m) => m.tourDocs),

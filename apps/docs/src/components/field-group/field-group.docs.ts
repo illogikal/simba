@@ -29,7 +29,7 @@ export const fieldGroupDocs = defineDocs({
 		errorText: { type: "string", default: "", example: "Pick at least one", group: "content" },
 		validation: {
 			type: "enum",
-			default: "none",
+			default: "neutral",
 			group: "form",
 			options: enumOptions(VALIDATION_STATES),
 		},
