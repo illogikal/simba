@@ -17,7 +17,7 @@ export interface ActionMenuProps {
 }
 
 export interface ActionMenuInstance extends ActionMenuProps, StoreActions<ActionMenuProps>, IStateTreeNode {
-	readonly sizeClass: string;
+	readonly menuSize: string;
 	readonly buttonSize: string;
 	setOpen: (...args: any[]) => any;
 	toggle: (...args: any[]) => any;

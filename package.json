@@ -13,6 +13,10 @@
 			"apps/*"
 		],
 		"catalog": {
+			"@spectrum-css/pagination": "^10.2.0",
+			"@spectrum-css/modal": "^7.2.0",
+			"@spectrum-css/meter": "^1.2.0",
+			"@spectrum-css/logicbutton": "^6.2.0",
 			"@spectrum-css/link": "^7.2.0",
 			"@spectrum-css/inlinealert": "^10.2.0",
 			"@spectrum-css/infieldbutton": "^6.2.0",

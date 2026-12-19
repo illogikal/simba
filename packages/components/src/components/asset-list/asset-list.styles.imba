@@ -156,6 +156,14 @@ global css .isn-AssetList
 global css .isn-AssetListItem
 	display: block
 
+# Spectrum draws the row's selected and hover states with an absolutely positioned `::before`
+# filling the row. A positioned element paints over its parent's unpositioned children, so
+# that overlay sat on top of the checkbox and took every press meant for it: the row ticked
+# nothing and the box could not be reached by pointer at all. Positioning the tick puts it
+# back on top.
+global css .isn-AssetListItem-tick
+	position: relative
+
 # A folder's children are indented under it, and gone when it is shut.
 global css .isn-AssetListItem-children
 	padding-inline-start: var(--spectrum-spacing-300)

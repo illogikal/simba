@@ -2,7 +2,7 @@
 import type { DocSpec } from "../docs/spec";
 
 /** Every documented component, in folder order. */
-export const docIds: string[] = ["accordion", "action-bar", "action-button", "action-group", "action-menu", "asset", "asset-card", "asset-list", "audio-player", "avatar", "badge", "breadcrumbs", "button", "button-group", "calendar", "card", "card-container", "carousel", "checkbox", "clear-button", "clickout", "close-button", "coach-indicator", "coach-mark", "color-area", "color-handle", "color-loupe", "color-slider", "color-wheel", "combo-box", "countdown", "counter", "cycle-button", "date-picker", "device-mockup", "dial", "dialog", "divider", "drawer", "drop-indicator", "drop-zone", "field-group", "field-label", "floating-action-button", "gallery-card", "help-text", "highlight-text", "icon", "illustrated-message", "in-field-button", "in-line-alert", "link", "loading", "progress-circle", "scroll-menu", "tabs", "tour"];
+export const docIds: string[] = ["accordion", "action-bar", "action-button", "action-group", "action-menu", "asset", "asset-card", "asset-list", "audio-player", "avatar", "badge", "breadcrumbs", "button", "button-group", "calendar", "card", "card-container", "carousel", "checkbox", "clear-button", "clickout", "close-button", "coach-indicator", "coach-mark", "color-area", "color-handle", "color-loupe", "color-slider", "color-wheel", "combo-box", "countdown", "counter", "cycle-button", "date-picker", "device-mockup", "dial", "dialog", "divider", "drawer", "drop-indicator", "drop-zone", "field-group", "field-label", "floating-action-button", "gallery-card", "help-text", "highlight-text", "icon", "illustrated-message", "in-field-button", "in-line-alert", "link", "loading", "logic-button", "menu", "meter", "miller-columns", "modal", "pagination", "progress-circle", "scroll-menu", "tabs", "tour"];
 
 /** Each component's spec, loaded with its page (src/docs/registry.ts caches them). */
 export const docLoaders: Record<string, () => Promise<DocSpec>> = {
@@ -59,6 +59,12 @@ export const docLoaders: Record<string, () => Promise<DocSpec>> = {
 	"in-line-alert": () => import("./in-line-alert/in-line-alert.docs").then((m) => m.inLineAlertDocs),
 	link: () => import("./link/link.docs").then((m) => m.linkDocs),
 	loading: () => import("./loading/loading.docs").then((m) => m.loadingDocs),
+	"logic-button": () => import("./logic-button/logic-button.docs").then((m) => m.logicButtonDocs),
+	menu: () => import("./menu/menu.docs").then((m) => m.menuDocs),
+	meter: () => import("./meter/meter.docs").then((m) => m.meterDocs),
+	"miller-columns": () => import("./miller-columns/miller-columns.docs").then((m) => m.millerColumnsDocs),
+	modal: () => import("./modal/modal.docs").then((m) => m.modalDocs),
+	pagination: () => import("./pagination/pagination.docs").then((m) => m.paginationDocs),
 	"progress-circle": () => import("./progress-circle/progress-circle.docs").then((m) => m.progressCircleDocs),
 	"scroll-menu": () => import("./scroll-menu/scroll-menu.docs").then((m) => m.scrollMenuDocs),
 	tabs: () => import("./tabs/tabs.docs").then((m) => m.tabsDocs),

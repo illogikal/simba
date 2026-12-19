@@ -130,6 +130,15 @@ export default {
 			progress: "Progress",
 		},
 		values: {
+			page: "A button per page",
+			and: "All of them",
+			or: "Any of them",
+			menu: "Things to do",
+			listbox: "Things to choose from",
+			single: "One at a time",
+			multiple: "Several",
+			explicit: "Type a page number",
+			button: "Previous and Next",
 			standalone: "On its own",
 			marker: "Marker stripe",
 			full: "The whole line",
@@ -256,6 +265,267 @@ export default {
 		},
 	},
 	components: {
+		"miller-columns": {
+			name: "Miller columns",
+			description:
+				"A tree walked sideways: each column lists what the row picked in the column before it holds, so the whole path from the top stays on screen.",
+			props: {
+				items: {
+					description: "The tree: rows with rows under them.",
+				},
+				path: {
+					description: "Which row is picked in each column, from the left. Written as the reader walks it.",
+				},
+				selected: {
+					description: "The rows ticked, when it is selectable.",
+				},
+				label: {
+					description: "What the whole thing is called, for a screen reader.",
+				},
+				selectable: {
+					description: "A tick on every row, for picking several things rather than walking to one.",
+				},
+				columnWidth: {
+					description: "How wide each column is.",
+				},
+				height: {
+					description: "How tall the columns are.",
+				},
+			},
+			presets: {
+				default: "Default",
+				selectable: "With ticks",
+				narrowColumns: "Narrow columns",
+				tall: "Tall",
+			},
+			events: {
+				choose: "A row was picked, with its column, its value and the path to it.",
+				select: "A row was ticked or unticked.",
+			},
+			demo: {
+				projects: "Projects",
+				twentySix: "2026",
+				twentyFive: "2025",
+				music: "Music",
+			},
+		},
+
+		pagination: {
+			name: "Pagination",
+			description:
+				"The way through a list too long for one screen, in the three shapes Spectrum draws: Previous and Next, a box to type a page number into, or a numbered button per page.",
+			props: {
+				variant: {
+					description: "Which of the three shapes to draw.",
+				},
+				page: {
+					description: "The page being looked at, counted from 1.",
+				},
+				total: {
+					description: "How many pages there are.",
+				},
+				size: {
+					description: "Size of the buttons.",
+				},
+				label: {
+					description: "What the whole thing is called, for a screen reader.",
+				},
+				siblings: {
+					description: "How many numbered buttons to draw either side of the current page, before a gap.",
+				},
+				previousLabel: {
+					description: "What the button to the page before is called.",
+				},
+				nextLabel: {
+					description: "What the button to the page after is called.",
+				},
+				pageLabel: {
+					description: "What the page field is called, for a screen reader.",
+				},
+				ofLabel: {
+					description: "The word between the page number and how many pages there are.",
+				},
+				disabled: {
+					description: "Switched off: nothing can be pressed or typed.",
+				},
+			},
+			presets: {
+				default: "Default",
+				explicit: "Type a page number",
+				numbered: "A button per page",
+				fewPages: "Few enough to draw",
+				disabled: "Disabled",
+			},
+			events: {
+				change: "The page changed, with the page it landed on.",
+			},
+		},
+
+		modal: {
+			name: "Modal",
+			description:
+				"The box that comes up over a dimmed page, holding whatever you put in it. A Dialog is the box with a heading and buttons; this is the container around content of your own.",
+			props: {
+				open: {
+					description: "Whether the box is up.",
+				},
+				size: {
+					description: "How much of the window it takes. The last two fill it.",
+				},
+				label: {
+					description: "What the box is called, for a screen reader.",
+				},
+				dismissable: {
+					description: "A press on the dimmed page behind closes it.",
+				},
+				dismissOnEscape: {
+					description: "Escape closes it. Off for something that has to be answered.",
+				},
+				responsive: {
+					description: "On a phone-sized window, fill the screen rather than floating in the middle of it.",
+				},
+			},
+			presets: {
+				cannotEscape: "Escape will not close it",
+				default: "Default",
+				large: "Large, dismissable",
+				fullscreen: "Filling the window",
+			},
+			slots: {
+				default: "Whatever goes in the box.",
+			},
+			events: {
+				close: "The box has gone — by Escape, by a press on the dimmed page, or by being told to.",
+			},
+			demo: {
+				open: "Open it",
+				close: "Close",
+				heading: "Pick a plan",
+				text: "Everything in Standard, plus the things you asked for.",
+			},
+		},
+
+		meter: {
+			name: "Meter",
+			description:
+				"A bar showing how much of something is left or used up — storage, a quota, a battery — in a colour that says whether that is fine or not.",
+			props: {
+				label: {
+					description: "What is being measured. A meter without one is a bar nobody can read.",
+				},
+				value: {
+					description: "Where the bar is filled to, between the smallest and largest it can show.",
+				},
+				min: {
+					description: "The number the bar is empty at.",
+				},
+				max: {
+					description: "The number the bar is full at.",
+				},
+				variant: {
+					description: "What the number means: nothing in particular, plenty left, getting tight, or run out.",
+				},
+				size: {
+					description: "How thick the bar is.",
+				},
+				showValue: {
+					description: "Draw how far along it is at the end of the label line.",
+				},
+				valueLabel: {
+					description: "The words for the value, where a percentage is not what the number means.",
+				},
+				sideLabel: {
+					description: "Put the label beside the bar rather than above it.",
+				},
+				staticWhite: {
+					description: "White whatever the theme says, for a meter on a picture or a coloured panel.",
+				},
+			},
+			presets: {
+				default: "Default",
+				gettingTight: "Getting tight",
+				full: "Run out",
+				plenty: "Plenty left",
+				small: "Small, label beside",
+			},
+			slots: {
+				default: "The label's words, when they are not given as `label`.",
+			},
+		},
+
+		"logic-button": {
+			name: "Logic button",
+			description:
+				"The AND or OR between two rules in a query builder: press it to say whether both of them have to match or just one.",
+			props: {
+				operator: {
+					description: "How the rules around it are joined.",
+				},
+				label: {
+					description: "What it says. Empty means the operator's own name, in the language the library is set to.",
+				},
+				readOnly: {
+					description: "Says how the rules are joined without being the way to change it.",
+				},
+				disabled: {
+					description: "Switched off: no pointer, no keyboard, no press.",
+				},
+			},
+			presets: {
+				default: "Default",
+				or: "Any of them",
+				readOnly: "Read only",
+				disabled: "Disabled",
+			},
+			events: {
+				change: "The operator was switched, and is now the other one.",
+			},
+		},
+
+		menu: {
+			name: "Menu",
+			description:
+				"The list of rows that opens out of a button, a picker or a field — things to do, or things to choose between. The list itself: opening and placing it belong to whatever holds it.",
+			props: {
+				label: {
+					description: "What the menu as a whole is called, for a screen reader.",
+				},
+				size: {
+					description: "Size of the rows and their words.",
+				},
+				role: {
+					description:
+						"What the menu is for: things to do, things to choose between, or a run of rows inside something that is already one of those.",
+				},
+				selection: {
+					description: "How many rows can be chosen at once. None is a menu of actions, where nothing stays picked.",
+				},
+				roving: {
+					description:
+						"The arrow keys move focus from row to row. Off where focus belongs somewhere else, such as a combo box's field.",
+				},
+			},
+			presets: {
+				default: "Default",
+				settings: "Settings you can tick",
+				options: "Options to choose from",
+				large: "Large",
+			},
+			slots: {
+				default: "The rows: MenuItem, MenuSection and MenuDivider.",
+			},
+			events: {
+				select: "A row was picked, with its value and its words.",
+			},
+			demo: {
+				rename: "Rename",
+				duplicate: "Duplicate",
+				export: "Export",
+				exportKinds: "PNG, JPG or PDF",
+				delete: "Delete",
+			},
+		},
+
 		loading: {
 			name: "Loading",
 			description:
@@ -1547,7 +1817,14 @@ export default {
 				open: { description: "Whether the menu is showing. Closing it any other way comes back here." },
 			},
 			presets: { default: "Default", open: "Open", quiet: "Quiet", disabled: "Disabled" },
-			demo: { rename: "Rename", duplicate: "Duplicate", rulers: "Show rulers", delete: "Delete" },
+			demo: {
+				rename: "Rename",
+				duplicate: "Duplicate",
+				sortName: "Sort by name",
+				sortDate: "Sort by date",
+				rulers: "Show rulers",
+				delete: "Delete",
+			},
 			slots: { default: "The rows, as `<ActionMenuItem>` children." },
 		},
 		accordion: {

@@ -334,6 +334,40 @@ export const SOURCES: StyleSource[] = [
 		package: "@spectrum-css/link",
 		files: ["dist/index.css"],
 	},
+	{
+		out: "src/components/menu/menu.styles.imba",
+		title: "Spectrum menu",
+		package: "@spectrum-css/menu",
+		files: ["dist/index.css", "dist/themes/express.css"],
+	},
+	{
+		out: "src/components/logic-button/logic-button.styles.imba",
+		title: "Spectrum logic button",
+		package: "@spectrum-css/logicbutton",
+		files: ["dist/index.css", "dist/themes/express.css"],
+	},
+	{
+		out: "src/components/meter/meter.styles.imba",
+		title: "Spectrum meter",
+		package: "@spectrum-css/meter",
+		files: ["dist/index.css"],
+		// @spectrum-css/meter is a layer of --mod-progressbar-* values and nothing else: the
+		// bar it colours in is the progress bar's, so that package comes with it. simba has no
+		// ProgressBar component, so the meter is the only thing carrying this CSS.
+		with: [{ package: "@spectrum-css/progressbar", files: ["dist/index.css"] }],
+	},
+	{
+		out: "src/components/modal/modal.styles.imba",
+		title: "Spectrum modal",
+		package: "@spectrum-css/modal",
+		files: ["dist/index.css", "dist/themes/express.css"],
+	},
+	{
+		out: "src/components/pagination/pagination.styles.imba",
+		title: "Spectrum pagination",
+		package: "@spectrum-css/pagination",
+		files: ["dist/index.css"],
+	},
 ];
 
 // ---------------------------------------------------------------- CSS parsing
@@ -534,6 +568,18 @@ function mediaParams(name: string, params: string): string {
 	const withoutType = text.replace(/^(?:only\s+)?(?:screen|all|print|speech)\s+and\s+/i, "");
 	if (withoutType.startsWith("(")) return withoutType;
 	throw new Error(`@${name} ${params}: Imba can only write a single parenthesised condition`);
+}
+
+/**
+ * The conditions of one at-rule, one per emitted block.
+ *
+ * Imba writes a single parenthesised condition after `@media`: a comma-separated list is
+ * "Rule expected after ','", and a media type in front of the condition crashes the compiler.
+ * A list of conditions means the same as the same rules under each of them on its own, so
+ * that is what is written — one block per condition, each with the rule's children.
+ */
+function mediaConditions(name: string, params: string): string[] {
+	return splitTop(params, ",").map((part) => mediaParams(name, part));
 }
 
 export function convertSelector(selector: string): string {
@@ -747,8 +793,10 @@ function emit(nodes: Node[], indent: number, top: boolean): string[] {
 			for (const decl of node.decls.flatMap(convertDecl)) lines.push(`${pad}\t${decl[0]}: ${decl[1]}`);
 		} else if (node.name === "media" || node.name === "supports" || node.name === "container") {
 			if (!top) throw new Error(`Nested @${node.name} is not supported`);
-			lines.push(`global css @${node.name}${mediaParams(node.name, node.params)}`);
-			lines.push(...emit(node.children, indent + 1, false));
+			for (const condition of mediaConditions(node.name, node.params)) {
+				lines.push(`global css @${node.name}${condition}`);
+				lines.push(...emit(node.children, indent + 1, false));
+			}
 		} else if (node.name === "keyframes") {
 			if (!top) throw new Error("Nested @keyframes is not supported");
 			lines.push(`global css @keyframes ${node.params}`);

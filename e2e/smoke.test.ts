@@ -1351,6 +1351,110 @@ describe("Accordion behaviour in the page", () => {
 	});
 });
 
+describe("Menu behaviour in the page", () => {
+	test("a menu you can pick from does the picking: one row, or several", async () => {
+		const { page, errors } = await open("/components/menu?selection=multiple");
+		const rows = page.locator(".isn-Stage-canvas .isn-MenuItem");
+		// the demo starts with the first row ticked, so the tick's column is already there
+		expect(await rows.nth(0).getAttribute("aria-checked")).toBe("true");
+		await rows.nth(1).click();
+		await page.waitForTimeout(150);
+		expect(await rows.nth(1).getAttribute("aria-checked")).toBe("true");
+		// several at a time: the first one stays ticked
+		expect(await rows.nth(0).getAttribute("aria-checked")).toBe("true");
+		// and a second press takes it off again
+		await rows.nth(1).click();
+		await page.waitForTimeout(150);
+		expect(await rows.nth(1).getAttribute("aria-checked")).toBe("false");
+		expect(errors).toEqual([]);
+		await page.close();
+	});
+
+	test("with one at a time, picking a row unpicks the one before it", async () => {
+		const { page, errors } = await open("/components/menu?selection=single");
+		const rows = page.locator(".isn-Stage-canvas .isn-MenuItem");
+		await rows.nth(1).click();
+		await page.waitForTimeout(150);
+		expect(await rows.nth(1).getAttribute("aria-checked")).toBe("true");
+		expect(await rows.nth(0).getAttribute("aria-checked")).toBe("false");
+		expect(errors).toEqual([]);
+		await page.close();
+	});
+
+	test("a menu of actions leaves its rows as it found them", async () => {
+		const { page, errors } = await open("/components/menu");
+		const rows = page.locator(".isn-Stage-canvas .isn-MenuItem");
+		await rows.nth(1).click();
+		await page.waitForTimeout(150);
+		// nothing to stay picked: the row is a thing to do, not a setting
+		expect(await rows.nth(1).getAttribute("aria-checked")).toBe(null);
+		expect(errors).toEqual([]);
+		await page.close();
+	});
+});
+
+describe("Pagination behaviour in the page", () => {
+	test("typing a page number goes to that page, and the field's own change stays inside", async () => {
+		const { page, errors } = await open("/components/pagination?variant=explicit&total=20&page=4");
+		const field = page.locator(".isn-Stage-canvas .isn-Pagination-field");
+		await field.fill("7");
+		await field.press("Enter");
+		await page.waitForTimeout(250);
+		expect(new URL(page.url()).searchParams.get("page")).toBe("7");
+		// the <input> fires a `change` of its own with no detail on it; it must not reach
+		// whatever is listening for the component's own `change`
+		expect(errors).toEqual([]);
+		await page.close();
+	});
+
+	test("a page number past the end lands on the last page", async () => {
+		const { page, errors } = await open("/components/pagination?variant=explicit&total=20&page=4");
+		const field = page.locator(".isn-Stage-canvas .isn-Pagination-field");
+		await field.fill("99");
+		await field.press("Enter");
+		await page.waitForTimeout(250);
+		expect(new URL(page.url()).searchParams.get("page")).toBe("20");
+		expect(errors).toEqual([]);
+		await page.close();
+	});
+});
+
+describe("Miller columns behaviour in the page", () => {
+	test("a row opens the next column, and a tick can be reached", async () => {
+		const { page, errors } = await open("/components/miller-columns?selectable=true");
+		const ticks = page.locator(".isn-Stage-canvas input[type=checkbox]");
+		expect(await ticks.count()).toBeGreaterThan(0);
+		// Spectrum draws the row's states with an overlay that used to sit on top of the box
+		await ticks.first().click();
+		await page.waitForTimeout(200);
+		expect(await ticks.first().isChecked()).toBe(true);
+		expect(errors).toEqual([]);
+		await page.close();
+	});
+});
+
+describe("Progress circle behaviour in the page", () => {
+	test("a circle with a value sweeps to a new one, the spinner is left alone", async () => {
+		const { page, errors } = await open("/components/progress-circle");
+		const mask = page.locator(".isn-Stage-canvas .isn-ProgressCircle .spectrum-ProgressCircle-fillSubMask1");
+		// the two half-circle masks are turned by transform, so a value that changes has to be
+		// eased or it jumps; the indeterminate spinner animates the same property and must not
+		// be given a transition on top of its keyframes
+		const withValue = await mask.evaluate((el) => getComputedStyle(el).transitionProperty);
+		expect(withValue).toBe("transform");
+		const spinning = await page.evaluate(() => {
+			const circle = document.querySelector(".isn-Stage-canvas .isn-ProgressCircle")!;
+			circle.classList.add("spectrum-ProgressCircle--indeterminate");
+			const read = getComputedStyle(circle.querySelector(".spectrum-ProgressCircle-fillSubMask1")!).transitionProperty;
+			circle.classList.remove("spectrum-ProgressCircle--indeterminate");
+			return read;
+		});
+		expect(spinning).toBe("all");
+		expect(errors).toEqual([]);
+		await page.close();
+	});
+});
+
 describe("Action menu behaviour in the page", () => {
 	test("the button opens the menu, a row picks and shuts it", async () => {
 		const { page, errors } = await open("/components/action-menu");
@@ -1387,14 +1491,70 @@ describe("Action menu behaviour in the page", () => {
 		expect(await page.evaluate(() => document.activeElement?.textContent?.trim())).toBe("Rename");
 		await page.keyboard.press("ArrowDown");
 		expect(await page.evaluate(() => document.activeElement?.textContent?.trim())).toBe("Duplicate");
-		// the row that cannot be picked is stepped over, and the walk comes round again
-		await page.keyboard.press("ArrowDown");
-		await page.keyboard.press("ArrowDown");
+		// the row that cannot be picked is stepped over, and the walk comes round again: five
+		// rows can be reached (Delete is disabled), so five presses land back on the first
+		for (let i = 0; i < 4; i++) await page.keyboard.press("ArrowDown");
 		expect(await page.evaluate(() => document.activeElement?.textContent?.trim())).toBe("Rename");
 		await page.keyboard.press("Escape");
 		await page.waitForTimeout(200);
 		expect(await page.evaluate(() => document.activeElement?.tagName)).toBe("BUTTON");
 		expect(await page.locator(".isn-ActionMenu-popup").evaluate((el) => el.matches(":popover-open"))).toBe(false);
+		expect(errors).toEqual([]);
+		await page.close();
+	});
+
+	test("a pick is one event, and the demo moves its own ticks", async () => {
+		const { page, errors } = await open("/components/action-menu");
+		const open_ = async () => {
+			await page.locator(".isn-Stage-canvas .isn-ActionMenu button").first().click();
+			await page.waitForTimeout(200);
+		};
+		// a row's select, the menu's and the action menu's used to reach a page as four events
+		// for one press, so anything a page toggled on a pick toggled back again
+		await page.evaluate(() => {
+			(window as unknown as { picks: string[] }).picks = [];
+			document.querySelector(".isn-Stage-canvas .isn-ActionMenu")!.addEventListener("select", (e) => {
+				(window as unknown as { picks: string[] }).picks.push((e as CustomEvent).detail.value);
+			});
+		});
+		const ticks = async () =>
+			await page
+				.locator(".isn-ActionMenu-popup .isn-MenuItem")
+				.evaluateAll((els) => els.map((el) => `${el.textContent?.trim()}:${el.getAttribute("aria-checked") ?? "-"}`));
+		await open_();
+		expect(await ticks()).toEqual([
+			"Rename:-",
+			"Duplicate:-",
+			"Sort by name:true",
+			"Sort by date:-",
+			"Show rulers:true",
+			"Delete:-",
+		]);
+		// one of two rows of a single choice: the tick moves to the row that was picked
+		await page.locator(".isn-ActionMenu-popup .isn-MenuItem", { hasText: "Sort by date" }).click();
+		await page.waitForTimeout(200);
+		await open_();
+		expect(await ticks()).toEqual([
+			"Rename:-",
+			"Duplicate:-",
+			"Sort by name:-",
+			"Sort by date:true",
+			"Show rulers:true",
+			"Delete:-",
+		]);
+		// a setting: its own tick goes off, which only works if the pick arrives once
+		await page.locator(".isn-ActionMenu-popup .isn-MenuItem", { hasText: "Show rulers" }).click();
+		await page.waitForTimeout(200);
+		await open_();
+		expect(await ticks()).toEqual([
+			"Rename:-",
+			"Duplicate:-",
+			"Sort by name:-",
+			"Sort by date:true",
+			"Show rulers:false",
+			"Delete:-",
+		]);
+		expect(await page.evaluate(() => (window as unknown as { picks: string[] }).picks)).toEqual(["date", "rulers"]);
 		expect(errors).toEqual([]);
 		await page.close();
 	});
@@ -2162,19 +2322,20 @@ describe("Second-pass fixes in the page", () => {
 		await alone.page.close();
 	});
 
-	test("a shut coach mark is out of the page, and the checkbox beside it puts it up", async () => {
+	test("a shut coach mark is out of the page, and the button beside it puts it up", async () => {
 		const { page, errors } = await open("/components/coach-mark?open=false");
 		const popover = page.locator(".isn-Stage-canvas .isn-CoachMark-popover");
+		const toggle = page.locator(".isn-CoachMarkDemo-controls button");
 		expect(await popover.evaluate((el) => getComputedStyle(el).visibility)).toBe("hidden");
 		// out of the page means out of the tab order too: a tour's buttons are not reachable
 		// before the tour has got to them
 		expect(await popover.getAttribute("aria-hidden")).toBe("true");
-		await page.locator(".isn-Stage-canvas .spectrum-Checkbox input").click({ force: true });
+		await toggle.click();
 		await page.waitForTimeout(400);
 		expect(await popover.evaluate((el) => getComputedStyle(el).visibility)).toBe("visible");
 		expect(await popover.getAttribute("aria-hidden")).toBe("false");
-		// and the button beside it takes it down again
-		await page.locator(".isn-CoachMarkDemo-controls button").click();
+		// and the same button takes it down again
+		await toggle.click();
 		await page.waitForTimeout(400);
 		expect(await popover.evaluate((el) => getComputedStyle(el).visibility)).toBe("hidden");
 		expect(errors).toEqual([]);

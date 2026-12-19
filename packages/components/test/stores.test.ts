@@ -43,6 +43,12 @@ import { createInFieldButtonStore } from "../src/components/in-field-button/in-f
 import { createInLineAlertStore } from "../src/components/in-line-alert/in-line-alert.imba";
 import { createLinkStore } from "../src/components/link/link.imba";
 import { createLoadingStore } from "../src/components/loading/loading.imba";
+import { createLogicButtonStore } from "../src/components/logic-button/logic-button.imba";
+import { createMenuStore } from "../src/components/menu/menu.imba";
+import { createMeterStore } from "../src/components/meter/meter.imba";
+import { createMillerColumnsStore } from "../src/components/miller-columns/miller-columns.imba";
+import { createModalStore } from "../src/components/modal/modal.imba";
+import { createPaginationStore } from "../src/components/pagination/pagination.imba";
 import { createProgressCircleStore } from "../src/components/progress-circle/progress-circle.imba";
 import { createScrollMenuStore } from "../src/components/scroll-menu/scroll-menu.imba";
 import { createTabsStore } from "../src/components/tabs/tabs.imba";
@@ -1082,9 +1088,9 @@ describe("ActionMenuStore", () => {
 	});
 
 	test("the rows take the smallest menu Spectrum draws when the button is smaller still", () => {
-		expect(createActionMenuStore({ size: "XS" }).sizeClass).toBe("spectrum-Menu--sizeS");
+		expect(createActionMenuStore({ size: "XS" }).menuSize).toBe("S");
 		expect(createActionMenuStore({ size: "XS" }).buttonSize).toBe("XS");
-		expect(createActionMenuStore({ size: "L" }).sizeClass).toBe("spectrum-Menu--sizeL");
+		expect(createActionMenuStore({ size: "L" }).menuSize).toBe("L");
 	});
 
 	test("open can be set either way round", () => {
@@ -2551,5 +2557,157 @@ describe("IllustratedMessageStore", () => {
 	test("none means the drawing is yours to supply", () => {
 		expect(createIllustratedMessageStore({}).showsIllustration).toBe(false);
 		expect(createIllustratedMessageStore({ illustration: "notFound" }).showsIllustration).toBe(true);
+	});
+});
+
+describe("MenuStore", () => {
+	test("the rows' role follows what the menu is for", () => {
+		expect(createMenuStore({}).itemRole).toBe("menuitem");
+		expect(createMenuStore({ selection: "single" }).itemRole).toBe("menuitemradio");
+		expect(createMenuStore({ selection: "multiple" }).itemRole).toBe("menuitemcheckbox");
+		// a listbox has options whatever its selection is
+		expect(createMenuStore({ role: "listbox", selection: "multiple" }).itemRole).toBe("option");
+	});
+
+	test("a group is a run of rows inside something already named, so it takes no role", () => {
+		expect(createMenuStore({ role: "group" }).ariaRole).toBe(null);
+		expect(createMenuStore({}).ariaRole).toBe("menu");
+	});
+
+	test("Spectrum keeps room for the tick on a menu you can pick from", () => {
+		expect(createMenuStore({}).selectionClass).toBe("");
+		expect(createMenuStore({ selection: "single" }).selectionClass).toBe("is-selectable");
+		expect(createMenuStore({ selection: "multiple" }).selectionClass).toBe("is-selectableMultiple");
+	});
+});
+
+describe("LogicButtonStore", () => {
+	test("pressing it takes the two operators in turns", () => {
+		const store = createLogicButtonStore({});
+		expect(store.operator).toBe("and");
+		store.toggle();
+		expect(store.operator).toBe("or");
+		store.toggle();
+		expect(store.operator).toBe("and");
+	});
+
+	test("an operator it does not know is ignored rather than drawn", () => {
+		const store = createLogicButtonStore({});
+		store.setOperator("maybe");
+		expect(store.operator).toBe("and");
+	});
+});
+
+describe("MeterStore", () => {
+	test("a value outside its range is pulled back between the ends", () => {
+		expect(createMeterStore({ value: 140 }).percent).toBe(100);
+		expect(createMeterStore({ value: -20 }).percent).toBe(0);
+	});
+
+	test("the percentage is of the range, not of the number", () => {
+		const store = createMeterStore({ min: 20, max: 40, value: 30 });
+		expect(store.percent).toBe(50);
+		expect(store.fillWidth).toBe("50%");
+	});
+
+	test("a range of nothing is full rather than dividing by zero", () => {
+		expect(createMeterStore({ min: 5, max: 5, value: 5 }).percent).toBe(0);
+		expect(Number.isNaN(createMeterStore({ min: 5, max: 5, value: 5 }).percent)).toBe(false);
+	});
+
+	test("the words beat the percentage where they are given", () => {
+		expect(createMeterStore({ value: 50 }).shownValue).toBe("50%");
+		expect(createMeterStore({ value: 50, valueLabel: "10 of 20 GB" }).shownValue).toBe("10 of 20 GB");
+	});
+});
+
+describe("PaginationStore", () => {
+	test("the page is never off the ends", () => {
+		const store = createPaginationStore({ total: 10 });
+		store.setPage(40);
+		expect(store.currentPage).toBe(10);
+		store.setPage(-3);
+		expect(store.currentPage).toBe(1);
+		store.setPage("not a number");
+		expect(store.currentPage).toBe(1);
+	});
+
+	test("there is always a page, even with nothing to page through", () => {
+		const store = createPaginationStore({ total: 0 });
+		expect(store.lastPage).toBe(1);
+		expect(store.isFirst).toBe(true);
+		expect(store.isLast).toBe(true);
+	});
+
+	test("the numbered row keeps its width however many pages there are", () => {
+		// 0 is a gap: first page, a gap, the current page and its neighbours, a gap, last page
+		expect(createPaginationStore({ variant: "page", total: 40, page: 12 }).pages).toEqual([
+			1, 0, 10, 11, 12, 13, 14, 0, 40,
+		]);
+		// few enough to draw, so no gaps at all
+		expect(createPaginationStore({ variant: "page", total: 5, page: 2 }).pages).toEqual([1, 2, 3, 4, 5]);
+		// at the start there is nothing to leave out on the left
+		expect(createPaginationStore({ variant: "page", total: 40, page: 1 }).pages).toEqual([1, 2, 3, 0, 40]);
+		expect(createPaginationStore({ variant: "page", total: 1, page: 1 }).pages).toEqual([1]);
+	});
+});
+
+describe("ModalStore", () => {
+	test("only the two that fill the window carry a Spectrum size class", () => {
+		expect(createModalStore({ size: "M" }).sizeClass).toBe("");
+		expect(createModalStore({ size: "fullscreen" }).sizeClass).toBe("spectrum-Modal--fullscreen");
+		expect(createModalStore({ size: "L" }).widthClass).toBe("isn-Modal--sizeL");
+		expect(createModalStore({ size: "fullscreen" }).widthClass).toBe("");
+	});
+});
+
+describe("MillerColumnsStore", () => {
+	const tree = [
+		{
+			label: "Projects",
+			value: "projects",
+			kind: "folder",
+			children: [
+				{ label: "2026", value: "2026", kind: "folder", children: [{ label: "notes.md", value: "notes" }] },
+				{ label: "2025", value: "2025", kind: "folder" },
+			],
+		},
+		{ label: "readme.txt", value: "readme" },
+	];
+
+	test("a column per step of the path, and no column for a row with nothing in it", () => {
+		const store = createMillerColumnsStore({ items: tree });
+		expect(store.columns.length).toBe(1);
+		store.choose(0, "projects");
+		expect(store.columns.length).toBe(2);
+		store.choose(1, "2026");
+		expect(store.columns.length).toBe(3);
+		// a file holds nothing, so it opens no column of its own
+		store.choose(2, "notes");
+		expect(store.columns.length).toBe(3);
+	});
+
+	test("picking in a column cuts off everything to the right of it", () => {
+		const store = createMillerColumnsStore({ items: tree });
+		store.choose(0, "projects");
+		store.choose(1, "2026");
+		store.choose(2, "notes");
+		store.choose(1, "2025");
+		expect(store.path.slice()).toEqual(["projects", "2025"]);
+		expect(store.trail.slice()).toEqual(["Projects", "2025"]);
+	});
+
+	test("a row with children is a folder whether or not it says so", () => {
+		const store = createMillerColumnsStore({ items: tree });
+		expect(store.items[0].isFolder).toBe(true);
+		expect(store.items[1].isFolder).toBe(false);
+	});
+
+	test("ticking a row and ticking it again", () => {
+		const store = createMillerColumnsStore({ items: tree, selectable: true });
+		store.toggleSelected("readme");
+		expect(store.isPicked("readme")).toBe(true);
+		store.toggleSelected("readme");
+		expect(store.isPicked("readme")).toBe(false);
 	});
 });

@@ -132,6 +132,15 @@ const ja: Messages = {
 			progress: "進行状況",
 		},
 		values: {
+			page: "ページごとのボタン",
+			and: "すべて",
+			or: "どれか一つ",
+			menu: "すること",
+			listbox: "選ぶもの",
+			single: "一つずつ",
+			multiple: "いくつも",
+			explicit: "番号を打つ",
+			button: "前へと次へ",
 			standalone: "単独",
 			marker: "蛍光ペンの帯",
 			full: "行全体",
@@ -258,6 +267,264 @@ const ja: Messages = {
 		},
 	},
 	components: {
+		"miller-columns": {
+			name: "ミラーカラム",
+			description: "横に歩く木。各列は、前の列で選んだ行が抱えているものを並べるので、上からの道筋がすべて画面に残る。",
+			props: {
+				items: {
+					description: "木。行の下に行がある。",
+				},
+				path: {
+					description: "各列でどの行が選ばれているか、左から。歩くにつれて書かれる。",
+				},
+				selected: {
+					description: "印を付けた行。印を付けられるときだけ。",
+				},
+				label: {
+					description: "全体の呼び名。読み上げのために。",
+				},
+				selectable: {
+					description: "各行に印。一つへ歩くのではなく、いくつも選ぶために。",
+				},
+				columnWidth: {
+					description: "各列の幅。",
+				},
+				height: {
+					description: "列の高さ。",
+				},
+			},
+			presets: {
+				default: "既定",
+				selectable: "印つき",
+				narrowColumns: "狭い列",
+				tall: "高い",
+			},
+			events: {
+				choose: "行が選ばれた。列、値、そこまでの道筋付き。",
+				select: "行の印が付いた、または外れた。",
+			},
+			demo: {
+				projects: "プロジェクト",
+				twentySix: "2026",
+				twentyFive: "2025",
+				music: "音楽",
+			},
+		},
+
+		pagination: {
+			name: "ページ送り",
+			description:
+				"一画面に収まらない一覧をたどる道。Spectrum の三つの形。前へと次へ、ページ番号を打つ欄、ページごとのボタン。",
+			props: {
+				variant: {
+					description: "三つのうちどれを描くか。",
+				},
+				page: {
+					description: "いま見ているページ。1 から数える。",
+				},
+				total: {
+					description: "ページがいくつあるか。",
+				},
+				size: {
+					description: "ボタンの大きさ。",
+				},
+				label: {
+					description: "全体の呼び名。読み上げのために。",
+				},
+				siblings: {
+					description: "現在のページの両側に、省略に入る前いくつ番号ボタンを描くか。",
+				},
+				previousLabel: {
+					description: "前のページへのボタンの名前。",
+				},
+				nextLabel: {
+					description: "次のページへのボタンの名前。",
+				},
+				pageLabel: {
+					description: "ページ欄の呼び名。読み上げのために。",
+				},
+				ofLabel: {
+					description: "ページ番号と総数のあいだに入る語。",
+				},
+				disabled: {
+					description: "無効。押すことも打つこともできない。",
+				},
+			},
+			presets: {
+				default: "既定",
+				explicit: "番号を打つ",
+				numbered: "ページごとのボタン",
+				fewPages: "ページが少ない",
+				disabled: "無効",
+			},
+			events: {
+				change: "ページが変わった。",
+			},
+		},
+
+		modal: {
+			name: "モーダル",
+			description:
+				"暗くしたページの上に出る箱。中身は自由。ダイアログは見出しとボタンのある箱で、これは自前の中身を入れる器。",
+			props: {
+				open: {
+					description: "箱が出ているかどうか。",
+				},
+				size: {
+					description: "窓のどれだけを占めるか。最後の二つは窓いっぱい。",
+				},
+				label: {
+					description: "箱の呼び名。読み上げのために。",
+				},
+				dismissable: {
+					description: "暗い部分を押すと閉じる。",
+				},
+				dismissOnEscape: {
+					description: "Escape で閉じる。必ず答えさせたいときは切る。",
+				},
+				responsive: {
+					description: "電話ほどの窓では、中央に浮かべず画面いっぱいにする。",
+				},
+			},
+			presets: {
+				cannotEscape: "Escape では閉じない",
+				default: "既定",
+				large: "大、閉じられる",
+				fullscreen: "窓いっぱい",
+			},
+			slots: {
+				default: "箱に入れるもの。",
+			},
+			events: {
+				close: "箱が消えた。Escape、外側の押下、または指示によって。",
+			},
+			demo: {
+				open: "開く",
+				close: "閉じる",
+				heading: "プランを選ぶ",
+				text: "Standard のすべてに、ご要望のものを加えて。",
+			},
+		},
+
+		meter: {
+			name: "メーター",
+			description:
+				"容量・割当・電池などが、どれだけ残っているか使われているかを示す棒。色がその状態の良し悪しを伝える。",
+			props: {
+				label: {
+					description: "何を測っているか。これがないと読めない棒になる。",
+				},
+				value: {
+					description: "棒がどこまで満ちているか。最小と最大のあいだ。",
+				},
+				min: {
+					description: "棒が空になる値。",
+				},
+				max: {
+					description: "棒が満ちる値。",
+				},
+				variant: {
+					description: "その数が何を意味するか。特になし、十分、心もとない、尽きた。",
+				},
+				size: {
+					description: "棒の太さ。",
+				},
+				showValue: {
+					description: "ラベルの行末に進み具合を描く。",
+				},
+				valueLabel: {
+					description: "百分率が意味に合わないときの、値の言い換え。",
+				},
+				sideLabel: {
+					description: "ラベルを棒の上ではなく横に置く。",
+				},
+				staticWhite: {
+					description: "テーマに関わらず白。画像や色のついた面のために。",
+				},
+			},
+			presets: {
+				default: "既定",
+				gettingTight: "心もとない",
+				full: "尽きた",
+				plenty: "十分",
+				small: "小、ラベルは横",
+			},
+			slots: {
+				default: "`label` で渡さないときのラベルの文言。",
+			},
+		},
+
+		"logic-button": {
+			name: "論理ボタン",
+			description:
+				"クエリビルダーで二つの条件をつなぐ AND と OR。押すと、両方満たす必要があるか、どちらか一つでよいかが切り替わる。",
+			props: {
+				operator: {
+					description: "周りの条件のつなぎ方。",
+				},
+				label: {
+					description: "表示する文言。空なら、設定された言語での演算子の名前。",
+				},
+				readOnly: {
+					description: "つなぎ方を示すだけで、変える手段にはしない。",
+				},
+				disabled: {
+					description: "無効。ポインターもキーボードも押下も受け付けない。",
+				},
+			},
+			presets: {
+				default: "既定",
+				or: "どれか一つ",
+				readOnly: "読み取り専用",
+				disabled: "無効",
+			},
+			events: {
+				change: "演算子が切り替わった。",
+			},
+		},
+
+		menu: {
+			name: "メニュー",
+			description:
+				"ボタンやピッカー、入力欄から開く行の一覧。することか、選ぶもの。一覧そのものだけで、開く場所や位置は、それを抱えている側のもの。",
+			props: {
+				label: {
+					description: "メニュー全体の呼び名。読み上げのために。",
+				},
+				size: {
+					description: "行と文字の大きさ。",
+				},
+				role: {
+					description: "何のためのメニューか。すること、選ぶもの、あるいはその中の一区切り。",
+				},
+				selection: {
+					description: "同時にいくつ選べるか。none は操作のメニューで、何も選ばれたままにならない。",
+				},
+				roving: {
+					description: "矢印キーで行から行へ移る。焦点が別の場所にあるときは切る。",
+				},
+			},
+			presets: {
+				default: "既定",
+				settings: "印を付ける設定",
+				options: "選ぶ候補",
+				large: "大",
+			},
+			slots: {
+				default: "行。MenuItem、MenuSection、MenuDivider。",
+			},
+			events: {
+				select: "行が選ばれた。値と文言付き。",
+			},
+			demo: {
+				rename: "名前を変更",
+				duplicate: "複製",
+				export: "書き出し",
+				exportKinds: "PNG、JPG、PDF",
+				delete: "削除",
+			},
+		},
+
 		loading: {
 			name: "読み込み中",
 			description:
@@ -1441,7 +1708,14 @@ const ja: Messages = {
 				open: { description: "メニューが出ているかどうか。ほかの方法で閉じてもここに戻ります。" },
 			},
 			presets: { default: "既定", open: "開いた状態", quiet: "控えめ", disabled: "無効" },
-			demo: { rename: "名前を変更", duplicate: "複製", rulers: "ルーラーを表示", delete: "削除" },
+			demo: {
+				rename: "名前を変更",
+				duplicate: "複製",
+				sortName: "名前順で並べ替え",
+				sortDate: "日付順で並べ替え",
+				rulers: "ルーラーを表示",
+				delete: "削除",
+			},
 			slots: { default: "行。`<ActionMenuItem>` の子要素として書きます。" },
 		},
 		accordion: {

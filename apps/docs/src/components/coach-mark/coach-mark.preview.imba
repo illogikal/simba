@@ -42,7 +42,6 @@ export tag CoachMarkPreview
 		nextStore.update({ label: t('components.coach-mark.demo.next') })
 		<self.isn-CoachMarkDemo>
 			<div.isn-CoachMarkDemo-controls>
-				<Checkbox store=showStore @change=store.update({ open: $1.detail.checked })>
 				<Button store=toggleStore @click=store.toggle!>
 			<CoachMark store=store style=styleText>
 				t('components.coach-mark.demo.body')

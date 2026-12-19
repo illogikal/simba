@@ -71,6 +71,11 @@
 		"@spectrum-css/infieldbutton": "catalog:",
 		"@spectrum-css/inlinealert": "catalog:",
 		"@spectrum-css/link": "catalog:",
+		"@spectrum-css/logicbutton": "catalog:",
+		"@spectrum-css/meter": "catalog:",
+		"@spectrum-css/modal": "catalog:",
+		"@spectrum-css/pagination": "catalog:",
+		"@spectrum-css/progressbar": "^6.2.0",
 		"@spectrum-css/progresscircle": "catalog:",
 		"@spectrum-css/tabs": "catalog:",
 		"@spectrum-css/tokens": "catalog:"
