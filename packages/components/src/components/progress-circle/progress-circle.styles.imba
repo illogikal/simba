@@ -381,6 +381,24 @@ global css .spectrum.spectrum--express
 global css .isn-ProgressCircle
 	flex-shrink: 0
 
+# A circle with a value sweeps to a new one rather than jumping to it, on the same second-long
+# ease Spectrum gives the progress bar's fill, so a number that goes up reads as progress.
+#
+# The two half-circle masks are turned by `transform`, which is also what the indeterminate
+# animation turns them with — a transition on those keyframes would drag the spinner a second
+# behind itself, so this is only for a circle that has a value.
+global css .isn-ProgressCircle@not(.spectrum-ProgressCircle--indeterminate) .spectrum-ProgressCircle-fillSubMask1, .isn-ProgressCircle@not(.spectrum-ProgressCircle--indeterminate) .spectrum-ProgressCircle-fillSubMask2
+	transition-property: transform
+	transition-duration: 1s
+	transition-timing-function: ease
+
+# the value still changes with "reduce motion" on, it just arrives at once
+global css @media(prefers-reduced-motion: reduce)
+	.isn-ProgressCircle .spectrum-ProgressCircle-fillSubMask1
+		transition-duration: 0s
+	.isn-ProgressCircle .spectrum-ProgressCircle-fillSubMask2
+		transition-duration: 0s
+
 # color='current': the fill in the text color, the track a faint version of it
 global css .isn-ProgressCircle.isn-ProgressCircle--current
 	--mod-progress-circle-fill-border-color: currentColor

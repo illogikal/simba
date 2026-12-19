@@ -62,9 +62,28 @@ export const actionMenuDocs = defineDocs({
 		children: [
 			"<ActionMenuItem label='Rename'>",
 			"<ActionMenuItem label='Duplicate' value='copy'>",
-			"<ActionMenuItem label='Show rulers' selected>",
+			"<ActionMenuItem label='Sort by name' value='name' selected=(sort == 'name')>",
+			"<ActionMenuItem label='Sort by date' value='date' selected=(sort == 'date')>",
+			"<ActionMenuItem label='Show rulers' value='rulers' checkable selected=rulers>",
 			"<ActionMenuItem label='Delete' disabled>",
 		],
+	},
+	// The rows of an action menu are the page's own: the menu reports the pick and leaves the
+	// ticks alone, so a page that shows a choice or a setting moves them itself. (A list that
+	// keeps its own selection is a <Menu> with selection='single' or 'multiple'.)
+	binding: {
+		code: [
+			"let sort = 'name'",
+			"let rulers = yes",
+			"",
+			"def pickRow e",
+			"\tconst value = e.detail.value",
+			"\tif value == 'name' or value == 'date'",
+			"\t\tsort = value",
+			"\telif value == 'rulers'",
+			"\t\trulers = !rulers",
+		],
+		attribute: "@select=pickRow",
 	},
 	mods: [],
 });

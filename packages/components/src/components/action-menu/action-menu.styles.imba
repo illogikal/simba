@@ -634,11 +634,11 @@ global css .isn-ActionMenu-popup
 # weight and its comes later — but the `gap` stayed, and a grid takes it as a *row* gap: three
 # gaps between four rows, three of which are empty, is 36px of nothing added to every item.
 # A 33px row was being drawn 69px tall.
-global css .isn-ActionMenuItem
+global css .isn-ActionMenu-popup .isn-MenuItem
 	cursor: default
 	user-select: none
 
-global css .isn-ActionMenuItem[aria-disabled='true']
+global css .isn-ActionMenu-popup .isn-MenuItem[aria-disabled='true']
 	cursor: default
 
 # The tick belongs at the end of the row, away from the label. Spectrum's own
@@ -647,10 +647,9 @@ global css .isn-ActionMenuItem[aria-disabled='true']
 # leaving the right end empty. `actionsArea` is the grid's right-hand column, which is where
 # this library has always put it, so the tick is placed there by name rather than by an `auto`
 # margin that only worked under flex.
-# Three classes on purpose. Spectrum's own `.spectrum-Menu .spectrum-Menu-checkmark` carries
-# the same weight as two would, and it is in the bundle *twice* — the combo box ships the menu
-# CSS as well — so which copy comes last is not something this file can decide.
-global css .isn-ActionMenu-popup .isn-ActionMenuItem .isn-ActionMenuItem-checkmark
+# Three classes on purpose: Spectrum's own `.spectrum-Menu .spectrum-Menu-checkmark` carries
+# the same weight as two would, and this has to win wherever the two files land in the bundle.
+global css .isn-ActionMenu-popup .isn-MenuItem .isn-MenuItem-checkmark
 	grid-area: actionsArea
 	justify-self: end
 	align-self: center
@@ -672,6 +671,25 @@ global css .isn-ActionMenu-popup .isn-ActionMenuItem .isn-ActionMenuItem-checkma
 # list of what the file reads, not a declaration of it.
 #
 # Another component's, read through this one:
+#   --mod-menu-back-heading-color
+#   --mod-menu-back-icon-color-default
+#   --mod-menu-back-icon-margin-block
+#   --mod-menu-back-icon-margin-inline
+#   --mod-menu-back-padding-block-end
+#   --mod-menu-back-padding-block-start
+#   --mod-menu-back-padding-inline-end
+#   --mod-menu-back-padding-inline-start
+#   --mod-menu-checkmark-display
+#   --mod-menu-checkmark-icon-color-default
+#   --mod-menu-checkmark-icon-color-down
+#   --mod-menu-checkmark-icon-color-focus
+#   --mod-menu-checkmark-icon-color-hover
+#   --mod-menu-collapsible-icon-color
+#   --mod-menu-drillin-icon-color-default
+#   --mod-menu-drillin-icon-color-down
+#   --mod-menu-drillin-icon-color-focus
+#   --mod-menu-drillin-icon-color-hover
+#   --mod-menu-inline-size
 #   --mod-menu-item-background-color-default
 #   --mod-menu-item-background-color-down
 #   --mod-menu-item-background-color-hover
@@ -720,27 +738,6 @@ global css .isn-ActionMenu-popup .isn-ActionMenuItem .isn-ActionMenuItem-checkma
 #   --mod-menu-item-value-color-down
 #   --mod-menu-item-value-color-focus
 #   --mod-menu-item-value-color-hover
-#
-# Global, for a token of the same name (see theme/tokens.styles.imba):
-#   --mod-menu-back-heading-color
-#   --mod-menu-back-icon-color-default
-#   --mod-menu-back-icon-margin-block
-#   --mod-menu-back-icon-margin-inline
-#   --mod-menu-back-padding-block-end
-#   --mod-menu-back-padding-block-start
-#   --mod-menu-back-padding-inline-end
-#   --mod-menu-back-padding-inline-start
-#   --mod-menu-checkmark-display
-#   --mod-menu-checkmark-icon-color-default
-#   --mod-menu-checkmark-icon-color-down
-#   --mod-menu-checkmark-icon-color-focus
-#   --mod-menu-checkmark-icon-color-hover
-#   --mod-menu-collapsible-icon-color
-#   --mod-menu-drillin-icon-color-default
-#   --mod-menu-drillin-icon-color-down
-#   --mod-menu-drillin-icon-color-focus
-#   --mod-menu-drillin-icon-color-hover
-#   --mod-menu-inline-size
 #   --mod-menu-section-divider-margin-block
 #   --mod-menu-section-header-bottom-edge-to-text
 #   --mod-menu-section-header-color

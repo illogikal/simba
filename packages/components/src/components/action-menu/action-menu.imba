@@ -1,83 +1,29 @@
-# All of the ActionMenu's styles: Spectrum's menu CSS, copied into Imba by `bun run styles`,
-# and the tag's own rules in the file's "Local styles" section.
+# All of the ActionMenu's styles: the popover it opens in, and the tag's own rules in the
+# file's "Local styles" section. The list inside it is a <Menu>, which brings Spectrum's menu
+# CSS with it.
 import './action-menu.styles'
 import '../../lib/popover.styles'
 import { ActionMenuStore } from './action-menu.store'
 import { connectStore } from '../../lib/store-tag'
 import { asPopover, closePopover, isPopoverOpen, openPopover, placePopover } from '../../lib/popover'
 import { ActionButton } from '../action-button/action-button'
+import { Menu, MenuItem } from '../menu/menu'
 
 export * from './action-menu.store'
 
-# One row of an ActionMenu. The rows are the menu's children, so a page writes what it has
-# rather than handing the store an array:
+# One row of an ActionMenu — the Menu's row under its old name, so a page that was written
+# against `<ActionMenuItem>` keeps working. Everything it takes is MenuItem's (menu.imba):
 #
 #   <ActionMenuItem label='Rename'>
 #   <ActionMenuItem label='Duplicate' value='copy'>
 #   <ActionMenuItem label='Delete' disabled>
-#   <ActionMenuItem label='Show rulers' selected>     # a checkmark, for a setting
+#   <ActionMenuItem label='Show rulers' selected>     # a tick, for a setting
 #   <ActionMenuItem label='Show grid' checkable>      # the same setting, currently off
-#
-# Picking one fires `select` on the item, with `{ value, label }`, which the menu turns into
-# its own `select` and then closes. `value` falls back to the label.
-export tag ActionMenuItem
-	prop label = ''
-	prop value = null
-	prop disabled = no
-	# A row that carries a setting rather than an action: it shows a tick when it is on. ARIA
-	# has a role of its own for that, and `aria-checked` is only allowed on that role, so a
-	# row marked `selected` is checkable whether or not `checkable` says so as well — which is
-	# how a setting that is currently off still reads as one.
-	prop checkable = no
-	prop selected = no
-
-	get pickedValue
-		value ?? label
-
-	get isCheckable
-		!!checkable or !!selected
-
-	def pick
-		return if disabled
-		emit('select', { value: pickedValue, label: label })
-
-	def handleClick e
-		e.stopPropagation!
-		pick!
-
-	def handleItemKeydown e
-		# a row is a div, not a button: Enter and Space are ours to act on
-		return unless e.key == 'Enter' or e.key == ' '
-		e.preventDefault!
-		pick!
-
-	# `aria-disabled` rather than `disabled`: a row that cannot be picked is still read out and
-	# still reached by the arrow keys, which is how a menu tells you an option exists but is
-	# not available now.
-	<self.isn-ActionMenuItem
-		.spectrum-Menu-item
-		.is-disabled=disabled
-		.is-selected=selected
-		role=(isCheckable ? 'menuitemcheckbox' : 'menuitem')
-		tabIndex=-1
-		ariaDisabled=(disabled ? 'true' : 'false')
-		ariaChecked=(isCheckable ? (selected ? 'true' : 'false') : null)
-		@click=handleClick
-		@keydown=handleItemKeydown
-	>
-		<span.spectrum-Menu-itemLabel> label
-		if selected
-			<svg.spectrum-Menu-checkmark.isn-ActionMenuItem-checkmark
-				viewBox='0 0 10 10'
-				fill='none'
-				stroke='currentColor'
-				stroke-width='1.5'
-				stroke-linecap='round'
-				stroke-linejoin='round'
-				focusable='false'
-				aria-hidden='true'
-			>
-				<path d='M1.5 5.5L4 8l4.5-5.5'>
+export tag ActionMenuItem < MenuItem
+	# The row is a MenuItem now, so its own class is `isn-MenuItem`; this keeps the old one on
+	# it as well, for a page that styled `.isn-ActionMenuItem` or looks for it.
+	def mount
+		self.classList.add('isn-ActionMenuItem')
 
 # Spectrum action menu: an action button that opens a menu of things to do. Its own data lives
 # in an ActionMenuStore (action-menu.store.imba); the rows are its children.
@@ -104,7 +50,7 @@ const GAP = 6
 
 export tag ActionMenu
 	get items
-		Array.from(self.querySelectorAll('.isn-ActionMenuItem'))
+		Array.from(self.querySelectorAll('.isn-MenuItem'))
 
 	get pickableItems
 		items.filter do(item) item.getAttribute('aria-disabled') != 'true'
@@ -132,28 +78,19 @@ export tag ActionMenu
 		return unless $trigger and $popup
 		placePopover({ anchor: $trigger, popup: $popup, gap: GAP, align: store.alignment, minWidth: yes })
 
-	def moveFocus step
-		const list = pickableItems
-		return unless list.length
-		const at = list.indexOf(document.activeElement)
-		list[at < 0 ? 0 : (at + step + list.length) % list.length].focus!
-
 	def handleKeydown e
 		if !store.open
 			return unless e.key == 'ArrowDown' or e.key == 'ArrowUp'
 			e.preventDefault!
 			openMenu(yes)
-		elif e.key == 'ArrowDown'
-			e.preventDefault!
-			moveFocus(1)
-		elif e.key == 'ArrowUp'
-			e.preventDefault!
-			moveFocus(-1)
-		elif e.key == 'Home' or e.key == 'End'
+		elif (e.key == 'ArrowDown' or e.key == 'ArrowUp') and $trigger.contains(e.target)
+			# the menu is open but focus is still inside the button — on the <button> element
+			# within the ActionButton tag, which is where a press on it leaves focus. Walking the rows from there is the Menu's own job, so this only has to
+			# put focus on one: the first going down, the last going up.
 			e.preventDefault!
 			const list = pickableItems
-			const edge = e.key == 'Home' ? list[0] : list[list.length - 1]
-			edge and edge.focus!
+			const row = e.key == 'ArrowDown' ? list[0] : list[list.length - 1]
+			row and row.focus!
 		elif e.key == 'Escape'
 			e.preventDefault!
 			closeMenu!
@@ -163,7 +100,10 @@ export tag ActionMenu
 
 	# A row was picked: pass it on under the menu's own name, then shut.
 	def handleSelect e
-		return if e.target == self
+		# Only the Menu's own `select` counts. A row's `select` passes this same element on its
+		# way up to the Menu's handler, and answering that one as well would send a page two
+		# events for one press (COMPONENT_NOTES.md, batch 11).
+		return unless e.target == $list
 		emit('select', e.detail)
 		closeMenu!
 
@@ -214,7 +154,7 @@ export tag ActionMenu
 		elif !store.open and isPopoverOpen($popup) then closePopover($popup)
 
 	def render
-		<self.isn-ActionMenu @keydown=handleKeydown @select=handleSelect>
+		<self.isn-ActionMenu @keydown=handleKeydown>
 			# the click is taken on a wrapper of ours: @click written on the ActionButton itself
 			# would be setting the same handler slot the button already uses for its own
 			<span.isn-ActionMenu-trigger @click=toggleMenu>
@@ -230,10 +170,7 @@ export tag ActionMenu
 					selected=store.open
 				>
 			<div$popup.isn-Popup.isn-ActionMenu-popup @toggle=handleToggle>
-				<div.spectrum-Menu.{store.sizeClass}
-					role='menu'
-					ariaLabel=store.label
-				>
+				<Menu$list size=store.menuSize label=store.label @select=handleSelect>
 					<slot>
 
 connectStore(ActionMenu, ActionMenuStore)

@@ -158,3 +158,9 @@ add the example to its page at the same time.
   vendor the metadata into the repo, so installing simba doesn't resolve ~30 packages. Their
   versions live in the root `package.json` under `workspaces.catalog`. `bun run styles --check`
   and the variables page (`/variables`) are what to re-run afterwards.
+
+add extra icons from imba-spectrum and loading indicators for loading indicator too
+
+imba-spectrum/src/pages/color_area_page.imba#56 shows how to implement a "color field, which requires text field. please implement
+
+progress circle progress not indeterminate still wrong

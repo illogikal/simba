@@ -1935,6 +1935,25 @@ global css .isn-ComboBox-chevron
 #   --mod-combobox-spacing-label-to-combobox
 #
 # Another component's, read through this one:
+#   --mod-menu-back-heading-color
+#   --mod-menu-back-icon-color-default
+#   --mod-menu-back-icon-margin-block
+#   --mod-menu-back-icon-margin-inline
+#   --mod-menu-back-padding-block-end
+#   --mod-menu-back-padding-block-start
+#   --mod-menu-back-padding-inline-end
+#   --mod-menu-back-padding-inline-start
+#   --mod-menu-checkmark-display
+#   --mod-menu-checkmark-icon-color-default
+#   --mod-menu-checkmark-icon-color-down
+#   --mod-menu-checkmark-icon-color-focus
+#   --mod-menu-checkmark-icon-color-hover
+#   --mod-menu-collapsible-icon-color
+#   --mod-menu-drillin-icon-color-default
+#   --mod-menu-drillin-icon-color-down
+#   --mod-menu-drillin-icon-color-focus
+#   --mod-menu-drillin-icon-color-hover
+#   --mod-menu-inline-size
 #   --mod-menu-item-background-color-default
 #   --mod-menu-item-background-color-down
 #   --mod-menu-item-background-color-hover
@@ -1983,6 +2002,15 @@ global css .isn-ComboBox-chevron
 #   --mod-menu-item-value-color-down
 #   --mod-menu-item-value-color-focus
 #   --mod-menu-item-value-color-hover
+#   --mod-menu-section-divider-margin-block
+#   --mod-menu-section-header-bottom-edge-to-text
+#   --mod-menu-section-header-color
+#   --mod-menu-section-header-font-size
+#   --mod-menu-section-header-font-weight
+#   --mod-menu-section-header-line-height
+#   --mod-menu-section-header-line-height-cjk
+#   --mod-menu-section-header-min-width
+#   --mod-menu-section-header-top-edge-to-text
 #   --mod-picker-button-background-animation-duration
 #   --mod-picker-button-background-color
 #   --mod-picker-button-background-color-disabled
@@ -2043,34 +2071,6 @@ global css .isn-ComboBox-chevron
 #   --mod-popover-shadow-vertical
 #
 # Global, for a token of the same name (see theme/tokens.styles.imba):
-#   --mod-menu-back-heading-color
-#   --mod-menu-back-icon-color-default
-#   --mod-menu-back-icon-margin-block
-#   --mod-menu-back-icon-margin-inline
-#   --mod-menu-back-padding-block-end
-#   --mod-menu-back-padding-block-start
-#   --mod-menu-back-padding-inline-end
-#   --mod-menu-back-padding-inline-start
-#   --mod-menu-checkmark-display
-#   --mod-menu-checkmark-icon-color-default
-#   --mod-menu-checkmark-icon-color-down
-#   --mod-menu-checkmark-icon-color-focus
-#   --mod-menu-checkmark-icon-color-hover
-#   --mod-menu-collapsible-icon-color
-#   --mod-menu-drillin-icon-color-default
-#   --mod-menu-drillin-icon-color-down
-#   --mod-menu-drillin-icon-color-focus
-#   --mod-menu-drillin-icon-color-hover
-#   --mod-menu-inline-size
-#   --mod-menu-section-divider-margin-block
-#   --mod-menu-section-header-bottom-edge-to-text
-#   --mod-menu-section-header-color
-#   --mod-menu-section-header-font-size
-#   --mod-menu-section-header-font-weight
-#   --mod-menu-section-header-line-height
-#   --mod-menu-section-header-line-height-cjk
-#   --mod-menu-section-header-min-width
-#   --mod-menu-section-header-top-edge-to-text
 #   --mod-overlay-animation-duration
 #   --mod-overlay-animation-duration-opened
 #   --mod-texfield-animation-duration

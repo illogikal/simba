@@ -899,6 +899,117 @@ not a port. All of these are fixed in the new ones:
   like they were missing. It is a minimum now, and a grid row is as tall as its tallest cell,
   so the captions still line up.
 
+## Menu, Logic button, Meter, Modal, Pagination, Miller columns (batch 11)
+
+- **Label and MiniButton were not ported, and Menu came out of two components.** The menu
+  markup was written by hand inside ActionMenu and ComboBox, both listing `@spectrum-css/menu`
+  in their own `SOURCES` entry. `Menu`, `MenuItem`, `MenuSection` and `MenuDivider` are a
+  component now; ActionMenu renders one and keeps `ActionMenuItem` as `tag ActionMenuItem <
+  MenuItem` so pages written against it still work, and ComboBox renders one with
+  `roving=no` because its focus stays in the field.
+- **`role` is a property every element already has.** A tag that declares `prop role` does not
+  get a prop at all: reads go straight through to the element's own reflected `role`, so a
+  Menu asking a row what role it was given always got the one it was already drawn with and
+  never set another. MenuItem's is `itemRole`. The lesson is wider than this one name — a prop
+  named after anything on `HTMLElement` is not yours.
+- **`connectStore` turns every store field into a property of the tag, so a field named `role`
+  shadows the attribute.** `<Menu role='listbox'>` sets the store field, which is right — but
+  inside the tag's own markup `role=store.ariaRole` set that same field again instead of
+  reaching the element, and the menu went out with no role at all for a screen reader. It is
+  set in `rendered` with `setAttribute` instead. The same goes for any store field named after
+  a DOM attribute.
+- **A `rendered` hook that walks the DOM breaks server rendering.** `self.querySelectorAll` is
+  not there on the server, so the Menu's row-role pass returns early; the rows keep the plain
+  `menuitem` they start with until the browser has them.
+- **Imba writes one parenthesised media condition and no more.** `@media (a), (b)` is "Rule
+  expected after ','" and a media type in front of the condition crashes the compiler, so
+  `tools/spectrum-to-imba.ts` now emits one block per condition — @spectrum-css/modal has a
+  two-condition query that stopped the whole build.
+- **Spectrum's own row overlay was eating the asset list's checkbox.** The row draws its
+  hover and selected states with an absolutely positioned `::before` filling it, and a
+  positioned element paints over its parent's unpositioned children — so the box could not be
+  pressed at all, in the miller columns or on the asset list's own page. `position: relative`
+  on the tick puts it back on top. It had been there since the asset list landed.
+- **A field's own `change` event looks exactly like a component's.** The explicit pagination's
+  `<input>` fires `change` when it is left, with no detail on it, and that reached pages
+  listening for the component's `change`: "Cannot read properties of undefined (reading
+  'page')". It is stopped at the input. Any component wrapping a native control has this.
+- **A class that animates has to go on a frame later.** The Modal's `.is-open` was set in the
+  same render that opened the dialog, so there was nothing to animate from and the box
+  appeared rather than fading in. It goes on in a `requestAnimationFrame` now.
+- **A menu you can pick from does its own picking.** `selection` was only deciding what the
+  rows were called for a screen reader; pressing one did nothing until the page listened for
+  `select` and set `selected` back. The Menu ticks the row itself — one at a time, or several
+  — and a menu of actions still leaves its rows alone.
+- **A local `display` rule beat Spectrum's layout for the third time** (illustrated message,
+  then the drop zone's message, now the meter): the scaffold's `display: inline-block` on
+  `.isn-Meter` turned the progress bar's inline-flex row into a stack. Local rules leave
+  `display` alone unless Spectrum has none.
+- **`@spectrum-css/meter` is a layer of `--mod-progressbar-*` values and nothing else.** The
+  bar it colours in belongs to `@spectrum-css/progressbar`, which the meter now carries: simba
+  has no ProgressBar component, so there is only one copy of it.
+- **`showModal` throws on an element that is not in the document yet**, and the throw takes
+  the whole page's render with it — a Modal whose store already said `open` left a blank page.
+  Both Modal and Dialog check `isConnected` and open again from `mount`.
+- **A tree may not hold trees.** Miller columns is a group of AssetLists, each of which is a
+  tree of its own; the frame around them started as `role='tree'` and axe called it
+  (aria-required-children). Each column carries the name of the row it came from instead.
+- **A listbox holds options and groups and nothing else**, so a divider inside one is
+  `presentation` rather than `separator`; and a row given a checkbox or radio role must say
+  `aria-checked`, while a plain `menuitem` must not.
+- **`types.late` goes around the reference, not around the array.** A tree that holds itself
+  was written `children: types.optional(types.late(do types.array(MillerNode)), [])`, and
+  `optional` resolves its own type to check the default against it — which runs the thunk
+  while `MillerNode` is still being assigned, and the page dies at module scope with
+  "expected mobx-state-tree type as argument 1, got undefined". It does not throw in Bun,
+  where the module has finished evaluating before anything builds a store; it throws in the
+  browser. `types.optional(types.array(types.late(do MillerNode)), [])` checks an empty
+  default without resolving what the array holds.
+- **A store field can carry a `# type:` comment** now, the way views already could:
+  mobx-state-tree describes a late field as `late(function(){ … })`, which is a function
+  rather than a type, so `tools/store-types.ts` reads the comment first.
+- **Spectrum has no miller columns package**, so the columns are simba's own CSS over
+  AssetList rows — which is what the old library did too.
+- **The explicit pagination field is not a Spectrum textfield.** The package sizes it through
+  `--mod-textfield-*`, which belongs to a TextField component simba does not have; a third copy
+  of that CSS was not worth it, so `.isn-Pagination-field` is drawn from the same tokens. When
+  a TextField lands, that rule is the one place to replace.
+
+### Fixed after a read-through of batch 11
+
+- **One press, four `select` events.** A row emits `select`, which bubbles; the Menu answered
+  it and emitted one of its own, which bubbled as well; the ActionMenu, listening on itself,
+  heard both and emitted twice — so a page that toggled something on a pick toggled it an even
+  number of times and nothing appeared to happen. Anything idempotent (moving a tick to the
+  row that was picked) hid the bug completely; the demo's "Show rulers" row is what found it.
+  Three parts to the fix, and the shape is worth copying for any component that wraps another:
+  - the Menu stops the row's event (`e.stopPropagation`) and sends its own in its place, so a
+    page listening on a `<Menu>` hears one event per press;
+  - the Menu's own event is emitted `{ bubbles: no }` — a listener written on that same
+    `<Menu>` still hears it, since an event always reaches its own target, but it no longer
+    climbs out of whatever the menu is nested in;
+  - the ActionMenu listens on the `<Menu>` element rather than on itself and answers only the
+    event whose target *is* that element (`return unless e.target == $list`), because the
+    row's event passes the same node on its way up to the Menu's handler.
+- **The checkmarks in an action menu are the page's to move.** An action menu is a list of
+  things to do: picking a row fires `select` and changes nothing. A page that shows a choice or
+  a setting in one keeps the state and hands it back as `selected=`, which is now what the demo
+  and the generated sample do (`sort` for two rows of one choice, `rulers` for a setting that
+  toggles). A list that owns its own selection is a `<Menu selection='single'>` or
+  `'multiple'`; that is the one to reach for when the rows are a choice rather than actions.
+- **`followFocus` on Tabs is WAI-ARIA's automatic activation.** Off — the default — arrowing
+  along the strip only moves focus, and Space or Enter opens the focused tab (manual
+  activation). On, each tab opens as the arrow keys reach it. Manual is the safer default
+  because a panel that fetches something would fetch once per tab passed; automatic is the
+  nicer one for panels that are already in the page and cost nothing to show. Either way the
+  strip keeps one tab in the page's tab order (roving `tabIndex`), which is what makes the
+  arrow keys the way through it.
+- **The progress circle sweeps to a new value.** The two half-circle masks are turned by
+  `transform`, so a change of value used to jump. They now carry the same 1s ease Spectrum
+  gives the progress bar's fill — but only while the circle has a value: the indeterminate
+  spinner animates those same masks, and a transition on top of its keyframes would drag it a
+  second behind itself. Reduced motion drops the duration to zero rather than the change.
+
 ## Spectrum packages that are only half a component (batch 8)
 
 - **Dialog ships no panel.** `@spectrum-css/dialog` draws the grid inside the dialog —

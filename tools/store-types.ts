@@ -86,7 +86,11 @@ function annotation(source: string, name: string): string | null {
 function modelDeclarations(name: string, model: any, source: string): string[] {
 	const base = name.replace(/(Store|Model)$/, "");
 	const props = Object.entries(model.properties as Record<string, any>).map(
-		([key, type]) => `\t${key}: ${fieldType(type)};`,
+		// A `# type: <type>` comment on the field's own line wins. A field has one where what
+		// mobx-state-tree says it is cannot be written in TypeScript: a tree that holds itself
+		// describes its rows as `late(function(){ return Node })`, which is the function, not a
+		// type.
+		([key, type]) => `\t${key}: ${annotation(source, key) ?? fieldType(type)};`,
 	);
 	const instance = model.create();
 	const views: string[] = [];

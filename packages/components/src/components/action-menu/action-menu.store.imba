@@ -23,9 +23,9 @@ export const ActionMenuStore = types.model('ActionMenuStore', {
 	open: types.optional(types.boolean, no)
 }).views(do(store)
 	{
-		get sizeClass
-			# the menu list has no XS of its own: it takes the smallest Spectrum draws
-			"spectrum-Menu--size{store.size == 'XS' ? 'S' : store.size}"
+		# the menu list has no XS of its own: it takes the smallest Spectrum draws
+		get menuSize
+			store.size == 'XS' ? 'S' : store.size
 
 		get buttonSize
 			store.size

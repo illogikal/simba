@@ -7,6 +7,7 @@ import '../../lib/validation.styles'
 import '../../lib/popover.styles'
 import { ComboBoxStore } from './combo-box.store'
 import { connectStore } from '../../lib/store-tag'
+import { Menu, MenuItem } from '../menu/menu'
 import { asPopover, closePopover, isPopoverOpen, openPopover, placePopover } from '../../lib/popover'
 import { ProgressCircle } from '../progress-circle/progress-circle'
 
@@ -65,10 +66,12 @@ export tag ComboBox
 	def place
 		placePopover({ anchor: $field, popup: $popup, matchWidth: yes }) if $field and $popup
 
-	# Keep the row the keyboard is on in view, without scrolling the page under it.
+	# Keep the row the keyboard is on in view, without scrolling the page under it. The rows
+	# are asked for by class rather than taken as the list's children: the list is a <Menu>,
+	# and anything else it holds — a divider, a heading — would put the count out.
 	def revealActive
 		return unless $list
-		const row = $list.children[store.activeAt]
+		const row = $list.querySelectorAll('.isn-MenuItem')[store.activeAt]
 		row and row.scrollIntoView and row.scrollIntoView({ block: 'nearest' })
 
 	# Typing puts the keyboard on the first row that can be picked, so Enter takes what the
@@ -246,37 +249,22 @@ export tag ComboBox
 						<path d='M2.5 4L5 6.5 7.5 4'>
 		<div$popup.isn-Popup.isn-Popup--bare.isn-ComboBox-popup>
 			<div.spectrum-Popover.is-open.isn-ComboBox-card>
-				<ul$list.spectrum-Menu
-					.is-selectable=store.multiple
+				<Menu$list
 					role='listbox'
-					ariaMultiSelectable=(store.multiple ? 'true' : null)
-					ariaLabel=(store.label or 'Options')
+					selection=(store.multiple ? 'multiple' : 'single')
+					label=(store.label or 'Options')
+					roving=no
 				>
 					for item, index in rows
-						<li.spectrum-Menu-item
-							.is-selected=store.isPicked(item.value)
-							.is-focused=(index == store.activeAt)
-							.is-disabled=item.disabled
+						<MenuItem
+							label=item.label
+							value=item.value
+							itemRole='option'
+							selected=store.isPicked(item.value)
+							focused=(index == store.activeAt)
+							disabled=item.disabled
 							id="{self.id or 'combobox'}-row-{index}"
-							role='option'
-							ariaSelected=(store.isPicked(item.value) ? 'true' : 'false')
-							ariaDisabled=(item.disabled ? 'true' : null)
 							@pointerdown.prevent=(pick(item))
 						>
-							<span.spectrum-Menu-itemLabel> item.label
-							# the tick Spectrum puts on a chosen row in a list you can pick
-							# several from; drawn here, like every other mark in simba
-							if store.multiple and store.isPicked(item.value)
-								<svg.spectrum-Menu-checkmark.isn-ComboBox-tick
-									viewBox='0 0 12 12'
-									fill='none'
-									stroke='currentColor'
-									stroke-width='1.6'
-									stroke-linecap='round'
-									stroke-linejoin='round'
-									focusable='false'
-									aria-hidden='true'
-								>
-									<path d='M2.5 6.5L5 9l4.5-6'>
 
 connectStore(ComboBox, ComboBoxStore)

@@ -132,6 +132,15 @@ const es: Messages = {
 			progress: "Progreso",
 		},
 		values: {
+			page: "Un botón por página",
+			and: "Todas",
+			or: "Cualquiera",
+			menu: "Cosas que hacer",
+			listbox: "Cosas para elegir",
+			single: "De una en una",
+			multiple: "Varias",
+			explicit: "Escribir el número",
+			button: "Anterior y Siguiente",
 			standalone: "Por su cuenta",
 			marker: "Franja de rotulador",
 			full: "Línea entera",
@@ -258,6 +267,265 @@ const es: Messages = {
 		},
 	},
 	components: {
+		"miller-columns": {
+			name: "Columnas Miller",
+			description:
+				"Un árbol recorrido de lado: cada columna lista lo que contiene la fila elegida en la anterior, así que todo el camino queda a la vista.",
+			props: {
+				items: {
+					description: "El árbol: filas con filas debajo.",
+				},
+				path: {
+					description: "Qué fila está elegida en cada columna, desde la izquierda. Se escribe según se camina.",
+				},
+				selected: {
+					description: "Las filas marcadas, cuando se pueden marcar.",
+				},
+				label: {
+					description: "Cómo se llama el conjunto, para el lector de pantalla.",
+				},
+				selectable: {
+					description: "Una marca en cada fila, para elegir varias cosas en vez de caminar hasta una.",
+				},
+				columnWidth: {
+					description: "Qué ancho tiene cada columna.",
+				},
+				height: {
+					description: "Qué altas son las columnas.",
+				},
+			},
+			presets: {
+				default: "Por defecto",
+				selectable: "Con marcas",
+				narrowColumns: "Columnas estrechas",
+				tall: "Alto",
+			},
+			events: {
+				choose: "Se ha elegido una fila, con su columna, su valor y el camino.",
+				select: "Se ha marcado o desmarcado una fila.",
+			},
+			demo: {
+				projects: "Proyectos",
+				twentySix: "2026",
+				twentyFive: "2025",
+				music: "Música",
+			},
+		},
+
+		pagination: {
+			name: "Paginación",
+			description:
+				"La forma de recorrer una lista que no cabe en una pantalla, en las tres formas de Spectrum: Anterior y Siguiente, un campo para el número de página, o un botón por página.",
+			props: {
+				variant: {
+					description: "Cuál de las tres formas se dibuja.",
+				},
+				page: {
+					description: "La página que se está viendo, contando desde 1.",
+				},
+				total: {
+					description: "Cuántas páginas hay.",
+				},
+				size: {
+					description: "Tamaño de los botones.",
+				},
+				label: {
+					description: "Cómo se llama el conjunto, para el lector de pantalla.",
+				},
+				siblings: {
+					description: "Cuántos botones numerados se dibujan a cada lado de la página actual antes de un hueco.",
+				},
+				previousLabel: {
+					description: "Cómo se llama el botón a la página anterior.",
+				},
+				nextLabel: {
+					description: "Cómo se llama el botón a la página siguiente.",
+				},
+				pageLabel: {
+					description: "Cómo se llama el campo de página, para el lector de pantalla.",
+				},
+				ofLabel: {
+					description: "La palabra entre el número de página y cuántas hay.",
+				},
+				disabled: {
+					description: "Apagado: no se puede pulsar ni escribir nada.",
+				},
+			},
+			presets: {
+				default: "Por defecto",
+				explicit: "Escribir el número",
+				numbered: "Un botón por página",
+				fewPages: "Pocas páginas",
+				disabled: "Desactivado",
+			},
+			events: {
+				change: "La página ha cambiado.",
+			},
+		},
+
+		modal: {
+			name: "Modal",
+			description:
+				"La caja que aparece sobre una página atenuada, con lo que quieras dentro. Un diálogo es la caja con título y botones; esto es el contenedor para contenido propio.",
+			props: {
+				open: {
+					description: "Si la caja está abierta.",
+				},
+				size: {
+					description: "Cuánto ocupa de la ventana. Las dos últimas la llenan.",
+				},
+				label: {
+					description: "Cómo se llama la caja, para el lector de pantalla.",
+				},
+				dismissable: {
+					description: "Pulsar la página atenuada la cierra.",
+				},
+				dismissOnEscape: {
+					description: "Escape la cierra. Desactívalo si hay que responder.",
+				},
+				responsive: {
+					description: "En ventanas de móvil, llenar la pantalla en vez de flotar en el medio.",
+				},
+			},
+			presets: {
+				cannotEscape: "Escape no la cierra",
+				default: "Por defecto",
+				large: "Grande, se puede cerrar",
+				fullscreen: "Llenando la ventana",
+			},
+			slots: {
+				default: "Lo que va dentro de la caja.",
+			},
+			events: {
+				close: "La caja se ha ido: por Escape, por una pulsación fuera, o porque se lo han dicho.",
+			},
+			demo: {
+				open: "Ábrela",
+				close: "Cerrar",
+				heading: "Elige un plan",
+				text: "Todo lo de Standard, más lo que pediste.",
+			},
+		},
+
+		meter: {
+			name: "Medidor",
+			description:
+				"Una barra que muestra cuánto queda o cuánto se ha usado de algo —almacenamiento, una cuota, una batería— en un color que dice si eso está bien.",
+			props: {
+				label: {
+					description: "Qué se está midiendo. Sin eso es una barra ilegible.",
+				},
+				value: {
+					description: "Hasta dónde se llena la barra, entre el mínimo y el máximo.",
+				},
+				min: {
+					description: "El número en el que la barra está vacía.",
+				},
+				max: {
+					description: "El número en el que la barra está llena.",
+				},
+				variant: {
+					description: "Qué significa el número: nada en concreto, queda de sobra, va justo, o se acabó.",
+				},
+				size: {
+					description: "Qué grosor tiene la barra.",
+				},
+				showValue: {
+					description: "Dibujar lo avanzado al final de la línea de la etiqueta.",
+				},
+				valueLabel: {
+					description: "El texto del valor cuando un porcentaje no es lo que el número significa.",
+				},
+				sideLabel: {
+					description: "Poner la etiqueta al lado de la barra en vez de encima.",
+				},
+				staticWhite: {
+					description: "Blanco diga lo que diga el tema, para imágenes o paneles de color.",
+				},
+			},
+			presets: {
+				default: "Por defecto",
+				gettingTight: "Va justo",
+				full: "Se acabó",
+				plenty: "De sobra",
+				small: "Pequeño, etiqueta al lado",
+			},
+			slots: {
+				default: "El texto de la etiqueta, cuando no se pasa como `label`.",
+			},
+		},
+
+		"logic-button": {
+			name: "Botón lógico",
+			description:
+				"El Y o el O entre dos reglas de un constructor de consultas: al pulsarlo dices si deben cumplirse ambas o basta con una.",
+			props: {
+				operator: {
+					description: "Cómo se unen las reglas de alrededor.",
+				},
+				label: {
+					description: "Lo que dice. Vacío significa el nombre del operador en el idioma de la biblioteca.",
+				},
+				readOnly: {
+					description: "Indica cómo se unen sin ser la forma de cambiarlo.",
+				},
+				disabled: {
+					description: "Apagado: ni puntero, ni teclado, ni pulsación.",
+				},
+			},
+			presets: {
+				default: "Por defecto",
+				or: "Cualquiera",
+				readOnly: "Solo lectura",
+				disabled: "Desactivado",
+			},
+			events: {
+				change: "El operador ha cambiado al otro.",
+			},
+		},
+
+		menu: {
+			name: "Menú",
+			description:
+				"La lista que se abre desde un botón, un selector o un campo: cosas que hacer, o cosas entre las que elegir. Solo la lista: abrirla y colocarla son de quien la contiene.",
+			props: {
+				label: {
+					description: "Cómo se llama el menú entero, para el lector de pantalla.",
+				},
+				size: {
+					description: "Tamaño de las filas y su texto.",
+				},
+				role: {
+					description: "Para qué es el menú: cosas que hacer, cosas que elegir, o un grupo dentro de uno de esos.",
+				},
+				selection: {
+					description: "Cuántas filas pueden estar elegidas a la vez. «none» es un menú de acciones.",
+				},
+				roving: {
+					description: "Las flechas mueven el foco de fila en fila. Desactívalo si el foco vive en otro sitio.",
+				},
+			},
+			presets: {
+				default: "Por defecto",
+				settings: "Ajustes que se marcan",
+				options: "Opciones para elegir",
+				large: "Grande",
+			},
+			slots: {
+				default: "Las filas: MenuItem, MenuSection y MenuDivider.",
+			},
+			events: {
+				select: "Se ha elegido una fila, con su valor y su texto.",
+			},
+			demo: {
+				rename: "Cambiar el nombre",
+				duplicate: "Duplicar",
+				export: "Exportar",
+				exportKinds: "PNG, JPG o PDF",
+				delete: "Eliminar",
+			},
+		},
+
 		loading: {
 			name: "Cargando",
 			description:
@@ -1579,7 +1847,14 @@ const es: Messages = {
 				open: { description: "Si el menú está a la vista. Cerrarlo de cualquier otra forma vuelve aquí." },
 			},
 			presets: { default: "Predeterminado", open: "Abierto", quiet: "Discreto", disabled: "Deshabilitado" },
-			demo: { rename: "Cambiar nombre", duplicate: "Duplicar", rulers: "Mostrar reglas", delete: "Eliminar" },
+			demo: {
+				rename: "Cambiar nombre",
+				duplicate: "Duplicar",
+				sortName: "Ordenar por nombre",
+				sortDate: "Ordenar por fecha",
+				rulers: "Mostrar reglas",
+				delete: "Eliminar",
+			},
 			slots: { default: "Las filas, como hijos `<ActionMenuItem>`." },
 		},
 		accordion: {

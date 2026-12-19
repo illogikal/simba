@@ -62,7 +62,7 @@ export tag ScrollMenu
 		#observer = new globalThis.IntersectionObserver(handleIntersect.bind(self), {
 			root: $content
 			rootMargin: margin
-			threshold: 0
+			threshold: 0.5
 		})
 		for element in sectionElements
 			#observer.observe(element)
@@ -122,7 +122,7 @@ export tag ScrollMenu
 							section.label or section.key
 			<div$content.isn-ScrollMenu-content
 				tabIndex='0'
-				@scroll.passive.debounce(80ms)=updateCurrent
+				@scroll.passive.debounce(30ms).throttle(80ms)=updateCurrent
 				role='region'
 				ariaLabel=(store.label or null)
 			>

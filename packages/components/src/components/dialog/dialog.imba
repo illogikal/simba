@@ -33,6 +33,9 @@ export tag Dialog
 	def mount
 		reconcile!
 
+	def mount
+		reconcile!
+
 	def rendered
 		reconcile!
 
@@ -41,6 +44,10 @@ export tag Dialog
 	# that direction, and is called on every render for the same reason the popovers are.
 	def reconcile
 		return unless $dialog
+		# `showModal` throws on an element that is not in the document yet, which the first
+		# render of one that is already open is — and the throw takes the whole page's render
+		# with it. `mount` runs this again once it is in.
+		return unless $dialog.isConnected
 		const wanted = store.open
 		const showing = $dialog.open
 		return if wanted == showing

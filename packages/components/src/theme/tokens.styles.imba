@@ -826,6 +826,14 @@ global css .spectrum--dark
 	--spectrum-coach-indicator-ring-default-color: var(--spectrum-blue-700)
 	--spectrum-drop-zone-background-color-rgb: var(--spectrum-blue-900-rgb)
 	--spectrum-dropindicator-color: var(--spectrum-blue-700)
+	--spectrum-logic-button-and-background-color: var(--spectrum-blue-800)
+	--spectrum-logic-button-and-border-color: var(--spectrum-blue-800)
+	--spectrum-logic-button-and-background-color-hover: var(--spectrum-blue-1000)
+	--spectrum-logic-button-and-border-color-hover: var(--spectrum-blue-1000)
+	--spectrum-logic-button-or-background-color: var(--spectrum-magenta-700)
+	--spectrum-logic-button-or-border-color: var(--spectrum-magenta-700)
+	--spectrum-logic-button-or-background-color-hover: var(--spectrum-magenta-900)
+	--spectrum-logic-button-or-border-color-hover: var(--spectrum-magenta-900)
 
 global css .spectrum
 	--spectrum-focus-indicator-color: var(--spectrum-blue-800)
@@ -957,6 +965,11 @@ global css .spectrum
 	--spectrum-divider-thickness-small: 1px
 	--spectrum-divider-thickness-medium: 2px
 	--spectrum-divider-thickness-large: 4px
+	--spectrum-progress-bar-minimum-width: 48px
+	--spectrum-progress-bar-maximum-width: 768px
+	--spectrum-meter-minimum-width: 48px
+	--spectrum-meter-maximum-width: 768px
+	--spectrum-meter-default-width: var(--spectrum-meter-width)
 	--spectrum-in-line-alert-minimum-width: 240px
 	--spectrum-popover-tip-width: 16px
 	--spectrum-popover-tip-height: 8px
@@ -1530,6 +1543,12 @@ global css .spectrum--large
 	--spectrum-progress-circle-thickness-large: 5px
 	--spectrum-action-bar-height: 56px
 	--spectrum-action-bar-top-to-item-counter: 16px
+	--spectrum-progress-bar-thickness-small: 5px
+	--spectrum-progress-bar-thickness-large: 10px
+	--spectrum-progress-bar-thickness-extra-large: 13px
+	--spectrum-meter-width: 240px
+	--spectrum-meter-thickness-small: 5px
+	--spectrum-meter-thickness-large: 8px
 	--spectrum-popover-top-to-content-area: 5px
 	--spectrum-menu-item-top-to-selected-icon-small: 9px
 	--spectrum-menu-item-top-to-selected-icon-medium: 13px
@@ -1830,6 +1849,7 @@ global css .spectrum--large
 	--spectrum-dial-controls-margin: 10px
 	--spectrum-dial-label-gap-y: 6px
 	--spectrum-dial-label-container-top-to-text: 5px
+	--spectrum-dialog-confirm-entry-animation-distance: 25px
 	--spectrum-dialog-confirm-hero-height: 160px
 	--spectrum-dialog-confirm-border-radius: 5px
 	--spectrum-dialog-confirm-title-text-size: 19px
@@ -1847,6 +1867,8 @@ global css .spectrum--large
 	--spectrum-menu-item-checkmark-width-medium: 14px
 	--spectrum-menu-item-checkmark-width-large: 16px
 	--spectrum-menu-item-checkmark-width-extra-large: 16px
+	--spectrum-pagination-textfield-width: 60px
+	--spectrum-pagination-item-inline-spacing: 6px
 	--spectrum-ui-icon-medium-display: none
 	--spectrum-ui-icon-large-display: block
 	--spectrum-workflow-icon-size-xxl: 40px
@@ -2664,6 +2686,14 @@ global css .spectrum--light
 	--spectrum-coach-indicator-ring-default-color: var(--spectrum-blue-800)
 	--spectrum-drop-zone-background-color-rgb: var(--spectrum-blue-800-rgb)
 	--spectrum-dropindicator-color: var(--spectrum-blue-800)
+	--spectrum-logic-button-and-background-color: var(--spectrum-blue-900)
+	--spectrum-logic-button-and-border-color: var(--spectrum-blue-900)
+	--spectrum-logic-button-and-background-color-hover: var(--spectrum-blue-1100)
+	--spectrum-logic-button-and-border-color-hover: var(--spectrum-blue-1100)
+	--spectrum-logic-button-or-background-color: var(--spectrum-magenta-900)
+	--spectrum-logic-button-or-border-color: var(--spectrum-magenta-900)
+	--spectrum-logic-button-or-background-color-hover: var(--spectrum-magenta-1100)
+	--spectrum-logic-button-or-border-color-hover: var(--spectrum-magenta-1100)
 
 global css .spectrum--medium
 	--spectrum-workflow-icon-size-50: 14px
@@ -2750,6 +2780,12 @@ global css .spectrum--medium
 	--spectrum-progress-circle-thickness-large: 4px
 	--spectrum-action-bar-height: 48px
 	--spectrum-action-bar-top-to-item-counter: 14px
+	--spectrum-progress-bar-thickness-small: 4px
+	--spectrum-progress-bar-thickness-large: 8px
+	--spectrum-progress-bar-thickness-extra-large: 10px
+	--spectrum-meter-width: 192px
+	--spectrum-meter-thickness-small: 4px
+	--spectrum-meter-thickness-large: 6px
 	--spectrum-popover-top-to-content-area: 4px
 	--spectrum-menu-item-top-to-selected-icon-small: 7px
 	--spectrum-menu-item-top-to-selected-icon-medium: 11px
@@ -3052,6 +3088,7 @@ global css .spectrum--medium
 	--spectrum-dial-label-gap-y: 5px
 	--spectrum-dialog-confirm-border-radius: 4px
 	--spectrum-dialog-confirm-description-text-size: 14px
+	--spectrum-dialog-confirm-entry-animation-distance: 20px
 	--spectrum-dialog-confirm-hero-height: 128px
 	--spectrum-dialog-confirm-padding-grid: 40px
 	--spectrum-dialog-confirm-title-text-size: 18px
@@ -3067,6 +3104,8 @@ global css .spectrum--medium
 	--spectrum-menu-item-selectable-edge-to-text-not-selected-medium: 32px
 	--spectrum-menu-item-selectable-edge-to-text-not-selected-large: 38px
 	--spectrum-menu-item-selectable-edge-to-text-not-selected-extra-large: 45px
+	--spectrum-pagination-item-inline-spacing: 5px
+	--spectrum-pagination-textfield-width: var(--spectrum-spacing-700)
 	--spectrum-ui-icon-medium-display: block
 	--spectrum-ui-icon-large-display: none
 	--spectrum-workflow-icon-size-xxl: 32px
@@ -3093,34 +3132,6 @@ global css .spectrum--medium
 #   --mod-focus-indicator-thickness
 #   --mod-infield-border-color-quiet
 #   --mod-line-height-100
-#   --mod-menu-back-heading-color
-#   --mod-menu-back-icon-color-default
-#   --mod-menu-back-icon-margin-block
-#   --mod-menu-back-icon-margin-inline
-#   --mod-menu-back-padding-block-end
-#   --mod-menu-back-padding-block-start
-#   --mod-menu-back-padding-inline-end
-#   --mod-menu-back-padding-inline-start
-#   --mod-menu-checkmark-display
-#   --mod-menu-checkmark-icon-color-default
-#   --mod-menu-checkmark-icon-color-down
-#   --mod-menu-checkmark-icon-color-focus
-#   --mod-menu-checkmark-icon-color-hover
-#   --mod-menu-collapsible-icon-color
-#   --mod-menu-drillin-icon-color-default
-#   --mod-menu-drillin-icon-color-down
-#   --mod-menu-drillin-icon-color-focus
-#   --mod-menu-drillin-icon-color-hover
-#   --mod-menu-inline-size
-#   --mod-menu-section-divider-margin-block
-#   --mod-menu-section-header-bottom-edge-to-text
-#   --mod-menu-section-header-color
-#   --mod-menu-section-header-font-size
-#   --mod-menu-section-header-font-weight
-#   --mod-menu-section-header-line-height
-#   --mod-menu-section-header-line-height-cjk
-#   --mod-menu-section-header-min-width
-#   --mod-menu-section-header-top-edge-to-text
 #   --mod-overlay-animation-duration
 #   --mod-overlay-animation-duration-opened
 #   --mod-sans-font-family-stack

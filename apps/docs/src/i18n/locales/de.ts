@@ -132,6 +132,15 @@ const de: Messages = {
 			progress: "Fortschritt",
 		},
 		values: {
+			page: "Eine Schaltfläche je Seite",
+			and: "Alle davon",
+			or: "Eine davon",
+			menu: "Dinge zum Tun",
+			listbox: "Dinge zur Auswahl",
+			single: "Eins nach dem anderen",
+			multiple: "Mehrere",
+			explicit: "Seitenzahl eingeben",
+			button: "Zurück und Weiter",
 			standalone: "Allein stehend",
 			marker: "Markerstreifen",
 			full: "Ganze Zeile",
@@ -258,6 +267,266 @@ const de: Messages = {
 		},
 	},
 	components: {
+		"miller-columns": {
+			name: "Miller-Spalten",
+			description:
+				"Ein Baum, seitwärts begangen: Jede Spalte zeigt, was die in der Spalte davor gewählte Zeile enthält, sodass der ganze Weg sichtbar bleibt.",
+			props: {
+				items: {
+					description: "Der Baum: Zeilen mit Zeilen darunter.",
+				},
+				path: {
+					description: "Welche Zeile in jeder Spalte gewählt ist, von links. Wird beim Gehen geschrieben.",
+				},
+				selected: {
+					description: "Die angekreuzten Zeilen, wenn ankreuzbar.",
+				},
+				label: {
+					description: "Wie das Ganze heißt, für Screenreader.",
+				},
+				selectable: {
+					description: "Ein Kreuzchen an jeder Zeile, um mehreres zu wählen statt zu einem zu gehen.",
+				},
+				columnWidth: {
+					description: "Wie breit jede Spalte ist.",
+				},
+				height: {
+					description: "Wie hoch die Spalten sind.",
+				},
+			},
+			presets: {
+				default: "Standard",
+				selectable: "Mit Kreuzchen",
+				narrowColumns: "Schmale Spalten",
+				tall: "Hoch",
+			},
+			events: {
+				choose: "Eine Zeile wurde gewählt, mit Spalte, Wert und Pfad.",
+				select: "Eine Zeile wurde an- oder abgekreuzt.",
+			},
+			demo: {
+				projects: "Projekte",
+				twentySix: "2026",
+				twentyFive: "2025",
+				music: "Musik",
+			},
+		},
+
+		pagination: {
+			name: "Seitennavigation",
+			description:
+				"Der Weg durch eine Liste, die nicht auf einen Bildschirm passt, in den drei Formen von Spectrum: Zurück und Weiter, ein Feld für die Seitenzahl oder eine Schaltfläche je Seite.",
+			props: {
+				variant: {
+					description: "Welche der drei Formen gezeichnet wird.",
+				},
+				page: {
+					description: "Die Seite, die gerade zu sehen ist, ab 1 gezählt.",
+				},
+				total: {
+					description: "Wie viele Seiten es gibt.",
+				},
+				size: {
+					description: "Größe der Schaltflächen.",
+				},
+				label: {
+					description: "Wie das Ganze heißt, für Screenreader.",
+				},
+				siblings: {
+					description:
+						"Wie viele nummerierte Schaltflächen beidseits der aktuellen Seite gezeichnet werden, bevor eine Lücke kommt.",
+				},
+				previousLabel: {
+					description: "Wie die Schaltfläche zur vorherigen Seite heißt.",
+				},
+				nextLabel: {
+					description: "Wie die Schaltfläche zur nächsten Seite heißt.",
+				},
+				pageLabel: {
+					description: "Wie das Seitenfeld heißt, für Screenreader.",
+				},
+				ofLabel: {
+					description: "Das Wort zwischen Seitenzahl und Gesamtzahl.",
+				},
+				disabled: {
+					description: "Abgeschaltet: nichts lässt sich drücken oder tippen.",
+				},
+			},
+			presets: {
+				default: "Standard",
+				explicit: "Seitenzahl eingeben",
+				numbered: "Eine Schaltfläche je Seite",
+				fewPages: "Wenige Seiten",
+				disabled: "Abgeschaltet",
+			},
+			events: {
+				change: "Die Seite hat gewechselt.",
+			},
+		},
+
+		modal: {
+			name: "Modal",
+			description:
+				"Der Kasten, der über der abgedunkelten Seite erscheint, mit beliebigem Inhalt. Ein Dialog ist der Kasten mit Überschrift und Schaltflächen; dies ist der Rahmen für eigenen Inhalt.",
+			props: {
+				open: {
+					description: "Ob der Kasten offen ist.",
+				},
+				size: {
+					description: "Wie viel vom Fenster er einnimmt. Die letzten beiden füllen es.",
+				},
+				label: {
+					description: "Wie der Kasten heißt, für Screenreader.",
+				},
+				dismissable: {
+					description: "Ein Druck auf die abgedunkelte Seite schließt ihn.",
+				},
+				dismissOnEscape: {
+					description: "Escape schließt ihn. Aus, wenn etwas beantwortet werden muss.",
+				},
+				responsive: {
+					description: "Auf Telefongröße den Bildschirm füllen statt in der Mitte zu schweben.",
+				},
+			},
+			presets: {
+				cannotEscape: "Escape schließt nicht",
+				default: "Standard",
+				large: "Groß, schließbar",
+				fullscreen: "Fensterfüllend",
+			},
+			slots: {
+				default: "Was in den Kasten kommt.",
+			},
+			events: {
+				close: "Der Kasten ist weg — per Escape, per Druck daneben oder auf Befehl.",
+			},
+			demo: {
+				open: "Öffnen",
+				close: "Schließen",
+				heading: "Tarif wählen",
+				text: "Alles aus Standard, plus das, worum Sie gebeten haben.",
+			},
+		},
+
+		meter: {
+			name: "Messanzeige",
+			description:
+				"Ein Balken, der zeigt, wie viel von etwas übrig oder verbraucht ist — Speicher, Kontingent, Akku — in einer Farbe, die sagt, ob das in Ordnung ist.",
+			props: {
+				label: {
+					description: "Was gemessen wird. Ohne das ist es ein Balken, den niemand lesen kann.",
+				},
+				value: {
+					description: "Wie weit der Balken gefüllt ist, zwischen Minimum und Maximum.",
+				},
+				min: {
+					description: "Der Wert, bei dem der Balken leer ist.",
+				},
+				max: {
+					description: "Der Wert, bei dem der Balken voll ist.",
+				},
+				variant: {
+					description: "Was die Zahl bedeutet: nichts Bestimmtes, reichlich, knapp oder aufgebraucht.",
+				},
+				size: {
+					description: "Wie dick der Balken ist.",
+				},
+				showValue: {
+					description: "Den Stand am Ende der Beschriftungszeile anzeigen.",
+				},
+				valueLabel: {
+					description: "Der Text für den Wert, wenn Prozent nicht das Richtige ist.",
+				},
+				sideLabel: {
+					description: "Die Beschriftung neben den Balken statt darüber.",
+				},
+				staticWhite: {
+					description: "Weiß, unabhängig vom Thema — für Bilder oder farbige Flächen.",
+				},
+			},
+			presets: {
+				default: "Standard",
+				gettingTight: "Wird knapp",
+				full: "Aufgebraucht",
+				plenty: "Reichlich",
+				small: "Klein, Text daneben",
+			},
+			slots: {
+				default: "Der Text der Beschriftung, wenn nicht als `label` übergeben.",
+			},
+		},
+
+		"logic-button": {
+			name: "Logik-Schaltfläche",
+			description:
+				"Das UND oder ODER zwischen zwei Regeln in einem Abfrage-Builder: Ein Druck sagt, ob beide zutreffen müssen oder nur eine.",
+			props: {
+				operator: {
+					description: "Wie die Regeln ringsum verknüpft sind.",
+				},
+				label: {
+					description: "Was darauf steht. Leer heißt: der Name des Operators in der eingestellten Sprache.",
+				},
+				readOnly: {
+					description: "Zeigt die Verknüpfung an, ohne sie ändern zu können.",
+				},
+				disabled: {
+					description: "Abgeschaltet: kein Zeiger, keine Tastatur, kein Druck.",
+				},
+			},
+			presets: {
+				default: "Standard",
+				or: "Eine davon",
+				readOnly: "Nur lesen",
+				disabled: "Abgeschaltet",
+			},
+			events: {
+				change: "Der Operator wurde umgeschaltet.",
+			},
+		},
+
+		menu: {
+			name: "Menü",
+			description:
+				"Die Liste, die sich aus einer Schaltfläche, einem Picker oder einem Feld öffnet — Dinge zum Tun oder zur Auswahl. Nur die Liste: Öffnen und Platzieren gehören dem, was sie hält.",
+			props: {
+				label: {
+					description: "Wie das Menü insgesamt heißt, für Screenreader.",
+				},
+				size: {
+					description: "Größe der Zeilen und ihrer Schrift.",
+				},
+				role: {
+					description: "Wofür das Menü da ist: Dinge zum Tun, zur Auswahl, oder eine Gruppe innerhalb eines solchen.",
+				},
+				selection: {
+					description: "Wie viele Zeilen gleichzeitig gewählt sein können. „none“ ist ein Aktionsmenü.",
+				},
+				roving: {
+					description: "Die Pfeiltasten bewegen den Fokus von Zeile zu Zeile. Aus, wenn der Fokus woanders hingehört.",
+				},
+			},
+			presets: {
+				default: "Standard",
+				settings: "Einstellungen zum Ankreuzen",
+				options: "Optionen zur Auswahl",
+				large: "Groß",
+			},
+			slots: {
+				default: "Die Zeilen: MenuItem, MenuSection und MenuDivider.",
+			},
+			events: {
+				select: "Eine Zeile wurde gewählt, mit Wert und Text.",
+			},
+			demo: {
+				rename: "Umbenennen",
+				duplicate: "Duplizieren",
+				export: "Exportieren",
+				exportKinds: "PNG, JPG oder PDF",
+				delete: "Löschen",
+			},
+		},
+
 		loading: {
 			name: "Ladeanzeige",
 			description:
@@ -1590,7 +1859,14 @@ const de: Messages = {
 				open: { description: "Ob das Menü zu sehen ist. Jedes andere Schließen kommt hier an." },
 			},
 			presets: { default: "Standard", open: "Offen", quiet: "Leise", disabled: "Deaktiviert" },
-			demo: { rename: "Umbenennen", duplicate: "Duplizieren", rulers: "Lineale zeigen", delete: "Löschen" },
+			demo: {
+				rename: "Umbenennen",
+				duplicate: "Duplizieren",
+				sortName: "Nach Name sortieren",
+				sortDate: "Nach Datum sortieren",
+				rulers: "Lineale zeigen",
+				delete: "Löschen",
+			},
 			slots: { default: "Die Zeilen, als `<ActionMenuItem>`-Kinder." },
 		},
 		accordion: {

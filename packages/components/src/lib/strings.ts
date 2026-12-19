@@ -47,6 +47,18 @@ export const strings = {
 	skip: "Skip",
 	/** the InLineAlert's button for taking the alert off the page once it has been read */
 	dismiss: "OK",
+	/** the LogicButton, when every rule around it has to match */
+	and: "AND",
+	/** the LogicButton, when any one of the rules around it is enough */
+	or: "OR",
+	/** Pagination's button to the page before this one */
+	previous: "Previous",
+	/** Pagination's button to the page after this one */
+	next: "Next",
+	/** Pagination's field for typing a page number into */
+	page: "Page",
+	/** Pagination's "of 20", between the page number and how many there are */
+	of: "of",
 };
 
 export type Strings = typeof strings;

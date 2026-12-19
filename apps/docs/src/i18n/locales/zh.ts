@@ -132,6 +132,15 @@ const zh: Messages = {
 			progress: "进度",
 		},
 		values: {
+			page: "每页一个按钮",
+			and: "全部满足",
+			or: "满足其一",
+			menu: "要做的事",
+			listbox: "可选的项",
+			single: "一次一个",
+			multiple: "多个",
+			explicit: "输入页码",
+			button: "上一页和下一页",
 			standalone: "独立",
 			marker: "荧光色带",
 			full: "整行",
@@ -258,6 +267,260 @@ const zh: Messages = {
 		},
 	},
 	components: {
+		"miller-columns": {
+			name: "米勒列",
+			description: "横着走的树：每一列列出前一列选中那行所包含的东西，于是从头到此的整条路都留在屏幕上。",
+			props: {
+				items: {
+					description: "这棵树：行下面还有行。",
+				},
+				path: {
+					description: "每一列选中的是哪一行，从左往右。随着走动写入。",
+				},
+				selected: {
+					description: "勾选的行，在可勾选时。",
+				},
+				label: {
+					description: "整个控件叫什么，供屏幕阅读器使用。",
+				},
+				selectable: {
+					description: "每行一个勾，用来选若干项而不是走到某一项。",
+				},
+				columnWidth: {
+					description: "每列多宽。",
+				},
+				height: {
+					description: "列有多高。",
+				},
+			},
+			presets: {
+				default: "默认",
+				selectable: "带勾选",
+				narrowColumns: "窄列",
+				tall: "高",
+			},
+			events: {
+				choose: "选中了一行，带着它的列、值和路径。",
+				select: "某行被勾上或取消勾选。",
+			},
+			demo: {
+				projects: "项目",
+				twentySix: "2026",
+				twentyFive: "2025",
+				music: "音乐",
+			},
+		},
+
+		pagination: {
+			name: "分页",
+			description: "走过一屏装不下的列表的办法，Spectrum 的三种样子：上一页和下一页、输入页码的框，或者每页一个按钮。",
+			props: {
+				variant: {
+					description: "画三种中的哪一种。",
+				},
+				page: {
+					description: "正在看的页，从 1 开始数。",
+				},
+				total: {
+					description: "一共有几页。",
+				},
+				size: {
+					description: "按钮的大小。",
+				},
+				label: {
+					description: "整个控件叫什么，供屏幕阅读器使用。",
+				},
+				siblings: {
+					description: "当前页两侧各画几个页码按钮，再往外就是省略号。",
+				},
+				previousLabel: {
+					description: "去上一页的按钮叫什么。",
+				},
+				nextLabel: {
+					description: "去下一页的按钮叫什么。",
+				},
+				pageLabel: {
+					description: "页码输入框叫什么，供屏幕阅读器使用。",
+				},
+				ofLabel: {
+					description: "页码和总页数之间的那个词。",
+				},
+				disabled: {
+					description: "已停用：按不动也输不了。",
+				},
+			},
+			presets: {
+				default: "默认",
+				explicit: "输入页码",
+				numbered: "每页一个按钮",
+				fewPages: "页数不多",
+				disabled: "已停用",
+			},
+			events: {
+				change: "页码变了。",
+			},
+		},
+
+		modal: {
+			name: "模态框",
+			description: "浮在变暗页面之上的盒子，里面放什么都行。对话框是带标题和按钮的那种盒子；这个是放自备内容的容器。",
+			props: {
+				open: {
+					description: "盒子是不是开着。",
+				},
+				size: {
+					description: "占窗口多大。最后两种会铺满。",
+				},
+				label: {
+					description: "盒子叫什么，供屏幕阅读器使用。",
+				},
+				dismissable: {
+					description: "按变暗的页面就关掉它。",
+				},
+				dismissOnEscape: {
+					description: "Escape 关掉它。必须作答时关掉这项。",
+				},
+				responsive: {
+					description: "在手机大小的窗口里铺满屏幕，而不是浮在中间。",
+				},
+			},
+			presets: {
+				cannotEscape: "Escape 关不掉",
+				default: "默认",
+				large: "大，可关闭",
+				fullscreen: "铺满窗口",
+			},
+			slots: {
+				default: "放进盒子里的东西。",
+			},
+			events: {
+				close: "盒子已经消失——按 Escape、按变暗处，或被下令关闭。",
+			},
+			demo: {
+				open: "打开",
+				close: "关闭",
+				heading: "挑一个方案",
+				text: "标准版的一切，外加你要的那些。",
+			},
+		},
+
+		meter: {
+			name: "计量条",
+			description: "一根显示某样东西还剩多少、用掉多少的条——存储、配额、电量——颜色说明这个状况要不要紧。",
+			props: {
+				label: {
+					description: "在量什么。没有它就是一根看不懂的条。",
+				},
+				value: {
+					description: "条填到哪里，在最小和最大之间。",
+				},
+				min: {
+					description: "条为空时的数值。",
+				},
+				max: {
+					description: "条填满时的数值。",
+				},
+				variant: {
+					description: "这个数意味着什么：没什么特别、还很充裕、快不够了，或者已经用完。",
+				},
+				size: {
+					description: "条有多粗。",
+				},
+				showValue: {
+					description: "在标签行末画出进度。",
+				},
+				valueLabel: {
+					description: "当百分比不是这个数的含义时，值的说法。",
+				},
+				sideLabel: {
+					description: "把标签放在条旁边而不是上面。",
+				},
+				staticWhite: {
+					description: "不论主题都用白色，用于图片或有色面板。",
+				},
+			},
+			presets: {
+				default: "默认",
+				gettingTight: "快不够了",
+				full: "已用完",
+				plenty: "很充裕",
+				small: "小，标签在旁",
+			},
+			slots: {
+				default: "不用 `label` 传入时的标签文字。",
+			},
+		},
+
+		"logic-button": {
+			name: "逻辑按钮",
+			description: "查询构建器里连接两条规则的「与」或「或」：按一下，就决定是两条都要满足，还是满足其一即可。",
+			props: {
+				operator: {
+					description: "周围的规则怎么连接。",
+				},
+				label: {
+					description: "按钮上的字。留空就用当前语言里该运算符的名字。",
+				},
+				readOnly: {
+					description: "只显示连接方式，不作为改动的入口。",
+				},
+				disabled: {
+					description: "已停用：指针、键盘和按下都不起作用。",
+				},
+			},
+			presets: {
+				default: "默认",
+				or: "满足其一",
+				readOnly: "只读",
+				disabled: "已停用",
+			},
+			events: {
+				change: "运算符已切换成另一个。",
+			},
+		},
+
+		menu: {
+			name: "菜单",
+			description:
+				"从按钮、选择器或字段里展开的一列行：要做的事，或者可选的项。只是这一列本身，打开和定位属于容纳它的东西。",
+			props: {
+				label: {
+					description: "整个菜单叫什么，供屏幕阅读器使用。",
+				},
+				size: {
+					description: "行和文字的大小。",
+				},
+				role: {
+					description: "菜单是做什么的：要做的事、可选的项，或者其中的一组。",
+				},
+				selection: {
+					description: "同时能选中几行。none 是动作菜单，什么都不会留在选中状态。",
+				},
+				roving: {
+					description: "方向键在行间移动焦点。焦点在别处时关掉它。",
+				},
+			},
+			presets: {
+				default: "默认",
+				settings: "可勾选的设置",
+				options: "可选的项",
+				large: "大",
+			},
+			slots: {
+				default: "那些行：MenuItem、MenuSection 和 MenuDivider。",
+			},
+			events: {
+				select: "选中了一行，带着它的值和文字。",
+			},
+			demo: {
+				rename: "重命名",
+				duplicate: "复制一份",
+				export: "导出",
+				exportKinds: "PNG、JPG 或 PDF",
+				delete: "删除",
+			},
+		},
+
 		loading: {
 			name: "加载中",
 			description:
@@ -1385,7 +1648,14 @@ const zh: Messages = {
 				open: { description: "菜单是否显示。以其他方式关闭也会回到这里。" },
 			},
 			presets: { default: "默认", open: "打开", quiet: "安静", disabled: "禁用" },
-			demo: { rename: "重命名", duplicate: "复制", rulers: "显示标尺", delete: "删除" },
+			demo: {
+				rename: "重命名",
+				duplicate: "复制",
+				sortName: "按名称排序",
+				sortDate: "按日期排序",
+				rulers: "显示标尺",
+				delete: "删除",
+			},
 			slots: { default: "各行，写作 `<ActionMenuItem>` 子元素。" },
 		},
 		accordion: {
