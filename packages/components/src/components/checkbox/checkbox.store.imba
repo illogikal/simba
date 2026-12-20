@@ -9,6 +9,10 @@ export const CheckboxStore = types.model('CheckboxStore', {
 	# The words beside the box. A checkbox with no label is a box that says nothing, so give
 	# one here or an `aria-label` on the tag.
 	label: types.optional(types.string, '')
+	# The label is read out but not drawn, for a box whose meaning is plain from where it sits —
+	# the one at the head of a table's column, or the one on each of its rows. The words are
+	# still needed: without them a screen reader has nothing to say but "checkbox".
+	hideLabel: types.optional(types.boolean, no)
 	size: types.optional(types.enumeration('CheckboxSize', CHECKBOX_SIZES), 'M')
 	checked: types.optional(types.boolean, no)
 	# Neither on nor off: the dash a parent box wears when some of its children are ticked.
@@ -31,6 +35,14 @@ export const CheckboxStore = types.model('CheckboxStore', {
 	fullWidth: types.optional(types.boolean, no)
 }).views(do(store)
 	{
+		get showLabel
+			store.label.length > 0 and !store.hideLabel
+
+		# A box with no words beside it takes its name from the label instead, which is why the
+		# label is still required when it is hidden.
+		get accessibleLabel
+			store.hideLabel and store.label ? store.label : null
+
 		get sizeClass
 			"spectrum-Checkbox--size{store.size}"
 

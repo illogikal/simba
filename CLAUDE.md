@@ -46,3 +46,9 @@ theme overrides, and the pitfalls hit there.
   same keys and placeholders; edit them with one script, not by hand.
 - When syncing to the user's Mac, hash-check its copies against the last synced commit before
   overwriting; a mismatch means the user edited it, so merge.
+- **Don't write to the Mac while a pull request is open.** `bun run pr` commits the working tree
+  to a `pr/<date>-<slug>` branch, and the PR is squash-merged, which rewrites that commit on
+  main. A second batch written into the tree and committed onto the same branch then carries a
+  commit whose content is already on main under another hash, and the PR conflicts for reasons
+  that have nothing to do with the code. Keep finished work in the cloud workspace until the
+  open PR has landed, then sync against the new main.

@@ -50,10 +50,19 @@ function run(cmd: string[], cwd: string) {
 	if (result.exitCode !== 0) process.exit(result.exitCode ?? 1);
 }
 
-function edit(file: string, change: (text: string) => string) {
+/**
+ * Rewrites a file, and fails loudly when the change found nothing to change — a scaffold that
+ * quietly skips a step leaves a half-made component. `optional` is for the steps that are
+ * already done when a component is scaffolded twice (the first run failed, or it is being
+ * redone), where no change is the right outcome rather than a mistake.
+ */
+function edit(file: string, change: (text: string) => string, optional = false) {
 	const text = readFileSync(file, "utf8");
 	const next = change(text);
-	if (next === text) throw new Error(`could not update ${file}`);
+	if (next === text) {
+		if (optional) return;
+		throw new Error(`could not update ${file}`);
+	}
 	writeFileSync(file, next);
 }
 
@@ -81,15 +90,18 @@ const hasMetadata = !local && existsSync(join(pkgDir, "metadata.json"));
 
 // 2. its styles
 if (!local)
-	edit(join(root, "tools/spectrum-to-imba.ts"), (text) =>
-		// a component scaffolded twice (the first run failed, or it is being redone) must not
-		// leave two entries behind: the styles would be converted twice to the same file
-		text.includes(`src/components/${name}/${name}.styles.imba`)
-			? text
-			: text.replace(
-					/(export const SOURCES: StyleSource\[\] = \[[\s\S]*?)\n\];/,
-					`$1\n\t{\n\t\tout: "src/components/${name}/${name}.styles.imba",\n\t\ttitle: "Spectrum ${title}",\n\t\tpackage: "${pkg}",\n\t\tfiles: ["dist/index.css"${themes}],\n\t},\n];`,
-				),
+	edit(
+		join(root, "tools/spectrum-to-imba.ts"),
+		(text) =>
+			// a component scaffolded twice (the first run failed, or it is being redone) must not
+			// leave two entries behind: the styles would be converted twice to the same file
+			text.includes(`src/components/${name}/${name}.styles.imba`)
+				? text
+				: text.replace(
+						/(export const SOURCES: StyleSource\[\] = \[[\s\S]*?)\n\];/,
+						`$1\n\t{\n\t\tout: "src/components/${name}/${name}.styles.imba",\n\t\ttitle: "Spectrum ${title}",\n\t\tpackage: "${pkg}",\n\t\tfiles: ["dist/index.css"${themes}],\n\t},\n];`,
+					),
+		true,
 	);
 mkdirSync(libDir, { recursive: true });
 mkdirSync(docsDir, { recursive: true });

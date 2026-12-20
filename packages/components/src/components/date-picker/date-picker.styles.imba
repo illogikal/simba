@@ -1109,10 +1109,15 @@ global css .isn-DatePicker-calendarMark
 # read-only text field with no border at all, which left the date picker as a date floating on
 # the page. The border comes back here, and goes away again only when the page itself says the
 # field is read-only, which is what Spectrum's look is for.
-global css .isn-DatePicker .spectrum-DatePicker-input
+#
+# Both classes of the input are named, rather than only the one, so that this outweighs
+# Spectrum's own `.spectrum-Textfield-input:read-only` rather than tying with it. The tie used
+# to fall this way by the order the files happened to load in, and adding another component
+# that carries the same Spectrum CSS — the TextField — turned the border off again.
+global css .isn-DatePicker .spectrum-DatePicker-input.spectrum-Textfield-input
 	border-color: var(--highcontrast-textfield-border-color, var(--mod-textfield-border-color, var(--spectrum-textfield-border-color)))
 
-global css .isn-DatePicker.is-read-only .spectrum-DatePicker-input
+global css .isn-DatePicker.is-read-only .spectrum-DatePicker-input.spectrum-Textfield-input
 	border-color: rgb(0 0 0 / 0%)
 
 # A field asked to fill its column takes the width it is given, rather than Spectrum's own.
@@ -1258,11 +1263,6 @@ global css .isn-DatePicker .spectrum-DatePicker--quiet .spectrum-DatePicker-inpu
 #   --mod-popover-shadow-color
 #   --mod-popover-shadow-horizontal
 #   --mod-popover-shadow-vertical
-#
-# Global, for a token of the same name (see theme/tokens.styles.imba):
-#   --mod-overlay-animation-duration
-#   --mod-overlay-animation-duration-opened
-#   --mod-texfield-animation-duration
 #   --mod-text-area-min-block-size
 #   --mod-text-area-min-block-size-quiet
 #   --mod-text-area-min-inline-size
@@ -1328,3 +1328,8 @@ global css .isn-DatePicker .spectrum-DatePicker--quiet .spectrum-DatePicker-inpu
 #   --mod-textfield-text-color-readonly
 #   --mod-textfield-text-color-valid
 #   --mod-textfield-width
+#
+# Global, for a token of the same name (see theme/tokens.styles.imba):
+#   --mod-overlay-animation-duration
+#   --mod-overlay-animation-duration-opened
+#   --mod-texfield-animation-duration

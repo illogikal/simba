@@ -1,0 +1,411 @@
+# Spectrum switch
+#
+# Copied from @spectrum-css/switch@6.2.0 (dist/index.css, dist/themes/express.css) and converted
+# to Imba css by tools/spectrum-to-imba.ts. Regenerate with `bun run styles` after
+# updating the package instead of editing this part. A component's own rules go in the
+# "# ==== Local styles" section at the end, if the file has one: regenerating keeps it.
+#
+# Copyright Adobe. Licensed under the Apache License, Version 2.0
+# <http://www.apache.org/licenses/LICENSE-2.0>. Distributed on an "AS IS" BASIS,
+# WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND.
+
+# ---- @spectrum-css/switch/dist/index.css
+
+global css .spectrum-Switch
+	--spectrum-switch-handle-border-color-default: var(--spectrum-gray-600)
+	--spectrum-switch-handle-border-color-hover: var(--spectrum-gray-700)
+	--spectrum-switch-handle-border-color-down: var(--spectrum-gray-800)
+	--spectrum-switch-handle-border-color-focus: var(--spectrum-gray-700)
+	--spectrum-switch-handle-border-color-selected-default: var(--spectrum-gray-700)
+	--spectrum-switch-handle-border-color-selected-hover: var(--spectrum-gray-800)
+	--spectrum-switch-handle-border-color-selected-down: var(--spectrum-gray-900)
+	--spectrum-switch-handle-border-color-selected-focus: var(--spectrum-gray-800)
+	--spectrum-switch-background-color: var(--spectrum-gray-200)
+	--spectrum-switch-background-color-disabled: var(--spectrum-gray-200)
+	--spectrum-switch-handle-background-color: var(--spectrum-gray-50)
+	--spectrum-switch-label-color-default: var(--spectrum-neutral-content-color-default)
+	--spectrum-switch-label-color-hover: var(--spectrum-neutral-content-color-hover)
+	--spectrum-switch-label-color-down: var(--spectrum-neutral-content-color-down)
+	--spectrum-switch-label-color-focus: var(--spectrum-neutral-content-color-key-focus)
+	--spectrum-switch-label-color-disabled: var(--spectrum-disabled-content-color)
+	--spectrum-switch-background-color-selected-default: var(--spectrum-neutral-background-color-selected-default)
+	--spectrum-switch-background-color-selected-hover: var(--spectrum-neutral-background-color-selected-hover)
+	--spectrum-switch-background-color-selected-down: var(--spectrum-neutral-background-color-selected-down)
+	--spectrum-switch-background-color-selected-focus: var(--spectrum-neutral-background-color-selected-key-focus)
+	--spectrum-switch-background-color-selected-disabled: var(--spectrum-disabled-content-color)
+	--spectrum-switch-focus-indicator-thickness: var(--mod-focus-indicator-thickness, var(--spectrum-focus-indicator-thickness))
+	--spectrum-switch-focus-indicator-color: var(--spectrum-focus-indicator-color)
+	--spectrum-switch-handle-border-color-disabled: var(--spectrum-disabled-content-color)
+
+global css .spectrum-Switch--disabled
+	--spectrum-switch-label-color-default: var(--spectrum-disabled-content-color)
+
+global css .spectrum-Switch.spectrum-Switch--emphasized
+	--spectrum-switch-background-color-selected-default: var(--spectrum-accent-color-900)
+	--spectrum-switch-background-color-selected-hover: var(--spectrum-accent-color-1000)
+	--spectrum-switch-background-color-selected-down: var(--spectrum-accent-color-1100)
+	--spectrum-switch-background-color-selected-focus: var(--spectrum-accent-color-1000)
+	--spectrum-switch-handle-border-color-selected-default: var(--spectrum-accent-color-900)
+	--spectrum-switch-handle-border-color-selected-hover: var(--spectrum-accent-color-1000)
+	--spectrum-switch-handle-border-color-selected-down: var(--spectrum-accent-color-1100)
+	--spectrum-switch-handle-border-color-selected-focus: var(--spectrum-accent-color-1000)
+
+global css .spectrum-Switch, .spectrum-Switch--sizeM
+	--spectrum-switch-min-height: var(--spectrum-component-height-100)
+	--spectrum-switch-control-width: var(--spectrum-switch-control-width-medium)
+	--spectrum-switch-control-height: var(--spectrum-switch-control-height-medium)
+	--spectrum-switch-control-label-spacing: var(--spectrum-text-to-control-100)
+	--spectrum-switch-spacing-top-to-control: var(--spectrum-switch-top-to-control-medium)
+	--spectrum-switch-spacing-top-to-label: var(--spectrum-component-top-to-text-100)
+	--spectrum-switch-font-size: var(--spectrum-font-size-100)
+
+global css .spectrum-Switch--sizeS
+	--spectrum-switch-min-height: var(--spectrum-component-height-75)
+	--spectrum-switch-control-width: var(--spectrum-switch-control-width-small)
+	--spectrum-switch-control-height: var(--spectrum-switch-control-height-small)
+	--spectrum-switch-control-label-spacing: var(--spectrum-text-to-control-75)
+	--spectrum-switch-spacing-top-to-control: var(--spectrum-switch-top-to-control-small)
+	--spectrum-switch-spacing-top-to-label: var(--spectrum-component-top-to-text-75)
+	--spectrum-switch-font-size: var(--spectrum-font-size-75)
+
+global css .spectrum-Switch--sizeL
+	--spectrum-switch-min-height: var(--spectrum-component-height-200)
+	--spectrum-switch-control-width: var(--spectrum-switch-control-width-large)
+	--spectrum-switch-control-height: var(--spectrum-switch-control-height-large)
+	--spectrum-switch-control-label-spacing: var(--spectrum-text-to-control-200)
+	--spectrum-switch-spacing-top-to-control: var(--spectrum-switch-top-to-control-large)
+	--spectrum-switch-spacing-top-to-label: var(--spectrum-component-top-to-text-200)
+	--spectrum-switch-font-size: var(--spectrum-font-size-200)
+
+global css .spectrum-Switch--sizeXL
+	--spectrum-switch-min-height: var(--spectrum-component-height-300)
+	--spectrum-switch-control-width: var(--spectrum-switch-control-width-extra-large)
+	--spectrum-switch-control-height: var(--spectrum-switch-control-height-extra-large)
+	--spectrum-switch-control-label-spacing: var(--spectrum-text-to-control-300)
+	--spectrum-switch-spacing-top-to-control: var(--spectrum-switch-top-to-control-extra-large)
+	--spectrum-switch-spacing-top-to-label: var(--spectrum-component-top-to-text-300)
+	--spectrum-switch-font-size: var(--spectrum-font-size-300)
+
+global css .spectrum-Switch
+	display: inline-flex
+	align-items: flex-start
+	position: relative
+	min-block-size: var(--mod-switch-height, var(--spectrum-switch-min-height))
+	max-inline-size: 100%
+	vertical-align: top
+
+global css .spectrum-Switch-input
+	margin: 0
+	box-sizing: border-box
+	padding: 0
+	position: absolute
+	inline-size: 100%
+	block-size: 100%
+	inset-block-start: 0
+	inset-inline-start: 0
+	opacity: 0
+	z-index: 1
+	cursor: pointer
+
+global css .spectrum-Switch-input@checked + .spectrum-Switch-switch@before
+	transform: translateX(calc(var(--mod-switch-control-width, var(--spectrum-switch-control-width)) - 100%))
+
+global css .spectrum-Switch-input@checked + .spectrum-Switch-switch@dir(rtl)@before, [dir="rtl"] .spectrum-Switch-input@checked + .spectrum-Switch-switch@before
+	transform: translateX(calc((var(--mod-switch-control-width, var(--spectrum-switch-control-width)) - 100%) * -1))
+
+global css .spectrum-Switch-input@disabled, .spectrum-Switch-input[disabled]
+	cursor: default
+
+global css .spectrum-Switch-input@focus-visible + .spectrum-Switch-switch@after
+	margin: calc(var(--mod-focus-indicator-gap, var(--spectrum-focus-indicator-gap)) * -1)
+
+global css .spectrum-Switch-label
+	color: var(--highcontrast-switch-label-color-default, var(--mod-switch-label-color-default, var(--spectrum-switch-label-color-default)))
+	margin-inline: var(--mod-switch-control-label-spacing, var(--spectrum-switch-control-label-spacing))
+	margin-block-start: var(--mod-switch-spacing-top-to-label, var(--spectrum-switch-spacing-top-to-label))
+	margin-block-end: 0
+	font-size: var(--mod-switch-font-size, var(--spectrum-switch-font-size))
+	line-height: var(--mod-line-height-100, var(--spectrum-line-height-100))
+	transition-property: color
+	transition-duration: var(--mod-animation-duration-200, var(--spectrum-animation-duration-200))
+	transition-timing-function: ease-in-out
+	transition-delay: 0s
+
+global css .spectrum-Switch-switch
+	display: inline-block
+	box-sizing: border-box
+	position: relative
+	inline-size: var(--mod-switch-control-width, var(--spectrum-switch-control-width))
+	margin-block: calc(var(--mod-switch-height, var(--spectrum-switch-min-height)) - var(--mod-switch-control-height, var(--spectrum-switch-control-height)) - var(--mod-switch-spacing-top-to-control, var(--spectrum-switch-spacing-top-to-control)))
+	margin-inline: 0
+	flex-grow: 0
+	flex-shrink: 0
+	vertical-align: middle
+	transition-property: background, border
+	transition-duration: var(--mod-animation-duration-100, var(--spectrum-animation-duration-100)), var(--mod-animation-duration-100, var(--spectrum-animation-duration-100))
+	transition-timing-function: ease-in-out, ease-in-out
+	transition-delay: 0s, 0s
+	block-size: var(--mod-switch-control-height, var(--spectrum-switch-control-height))
+	inset-inline-start: 0
+	inset-inline-end: 0
+	border-radius: calc(var(--mod-switch-control-height, var(--spectrum-switch-control-height)) / 2)
+
+global css .spectrum-Switch-switch@before
+	box-sizing: border-box
+	transition-property: background, border, transform, box-shadow
+	transition-duration: var(--mod-animation-duration-100, var(--spectrum-animation-duration-100)), var(--mod-animation-duration-100, var(--spectrum-animation-duration-100)), var(--mod-animation-duration-100, var(--spectrum-animation-duration-100)), var(--mod-animation-duration-100, var(--spectrum-animation-duration-100))
+	transition-timing-function: ease-in-out, ease-in-out, ease-in-out, ease-in-out
+	transition-delay: 0s, 0s, 0s, 0s
+	inline-size: var(--mod-switch-control-height, var(--spectrum-switch-control-height))
+	block-size: var(--mod-switch-control-height, var(--spectrum-switch-control-height))
+	border-width: var(--mod-border-width-200, var(--spectrum-border-width-200))
+	border-radius: calc(var(--mod-switch-control-height, var(--spectrum-switch-control-height)) / 2)
+	border-style: solid
+
+global css .spectrum-Switch-switch@after, .spectrum-Switch-switch@before
+	display: block
+	position: absolute
+	content: ""
+	inset-block-start: 0
+	inset-inline-start: 0
+
+global css .spectrum-Switch-switch@after
+	border-radius: calc(var(--mod-switch-control-height, var(--spectrum-switch-control-height)) / 2 + var(--mod-focus-indicator-gap, var(--spectrum-focus-indicator-gap)) * 2)
+	inset-inline-end: 0
+	inset-block-end: 0
+	margin: 0
+	transition-property: opacity, margin
+	transition-duration: var(--mod-animation-duration-100, var(--spectrum-animation-duration-100)), var(--spectrum-animation-duration-100, var(--spectrum-animation-duration-100))
+	transition-timing-function: ease-out, ease-out
+	transition-delay: 0s, 0s
+
+global css .spectrum-Switch .spectrum-Switch-switch
+	background-color: var(--highcontrast-switch-background-color, var(--mod-switch-background-color, var(--spectrum-switch-background-color)))
+
+global css .spectrum-Switch .spectrum-Switch-switch@before
+	background-color: var(--highcontrast-switch-handle-background-color, var(--mod-switch-handle-background-color, var(--spectrum-switch-handle-background-color)))
+	border-color: var(--highcontrast-switch-handle-border-color-default, var(--mod-switch-handle-border-color-default, var(--spectrum-switch-handle-border-color-default)))
+
+global css .spectrum-Switch@active .spectrum-Switch-input + .spectrum-Switch-switch@before
+	border-color: var(--highcontrast-switch-handle-border-color-down, var(--mod-switch-handle-border-color-down, var(--spectrum-switch-handle-border-color-down)))
+
+global css .spectrum-Switch@active .spectrum-Switch-input ~ .spectrum-Switch-label
+	color: var(--highcontrast-switch-label-color-down, var(--mod-switch-label-color-down, var(--spectrum-switch-label-color-down)))
+
+global css .spectrum-Switch@active .spectrum-Switch-input@checked@enabled + .spectrum-Switch-switch
+	background-color: var(--highcontrast-switch-background-color-selected-down, var(--mod-switch-background-color-selected-down, var(--spectrum-switch-background-color-selected-down)))
+
+global css .spectrum-Switch@active .spectrum-Switch-input@checked@enabled + .spectrum-Switch-switch@before
+	border-color: var(--highcontrast-switch-handle-border-color-selected-down, var(--mod-switch-handle-border-color-selected-down, var(--spectrum-switch-handle-border-color-selected-down)))
+
+global css .spectrum-Switch .spectrum-Switch-input@focus-visible + .spectrum-Switch-switch@after
+	box-shadow: 0 0 0 var(--mod-switch-focus-indicator-thickness, var(--spectrum-switch-focus-indicator-thickness)) var(--highcontrast-switch-focus-indicator-color, var(--mod-switch-focus-indicator-color, var(--spectrum-switch-focus-indicator-color)))
+
+global css .spectrum-Switch .spectrum-Switch-input@focus-visible + .spectrum-Switch-switch@before
+	border-color: var(--highcontrast-switch-handle-border-color-focus, var(--mod-switch-handle-border-color-focus, var(--spectrum-switch-handle-border-color-focus)))
+
+global css .spectrum-Switch .spectrum-Switch-input@focus-visible@checked + .spectrum-Switch-switch
+	background-color: var(--highcontrast-switch-background-color-selected-focus, var(--mod-switch-background-color-selected-focus, var(--spectrum-switch-background-color-selected-focus)))
+
+global css .spectrum-Switch .spectrum-Switch-input@focus-visible@checked + .spectrum-Switch-switch@before
+	border-color: var(--highcontrast-switch-handle-border-color-selected-focus, var(--mod-switch-handle-border-color-selected-focus, var(--spectrum-switch-handle-border-color-selected-focus)))
+
+global css .spectrum-Switch .spectrum-Switch-input@focus-visible ~ .spectrum-Switch-label
+	color: var(--highcontrast-switch-label-color-focus, var(--mod-switch-label-color-focus, var(--spectrum-switch-label-color-focus)))
+
+global css @media(hover: hover)
+	.spectrum-Switch@hover .spectrum-Switch-input + .spectrum-Switch-switch@before
+		border-color: var(--highcontrast-switch-handle-border-color-hover, var(--mod-switch-handle-border-color-hover, var(--spectrum-switch-handle-border-color-hover)))
+		box-shadow: none
+	.spectrum-Switch@hover .spectrum-Switch-input ~ .spectrum-Switch-label
+		color: var(--highcontrast-switch-label-color-hover, var(--mod-switch-label-color-hover, var(--spectrum-switch-label-color-hover)))
+	.spectrum-Switch@hover .spectrum-Switch-input@checked@enabled + .spectrum-Switch-switch
+		background-color: var(--highcontrast-switch-background-color-selected-hover, var(--mod-switch-background-color-selected-hover, var(--spectrum-switch-background-color-selected-hover)))
+	.spectrum-Switch@hover .spectrum-Switch-input@checked@enabled + .spectrum-Switch-switch@before
+		border-color: var(--highcontrast-switch-handle-border-color-selected-hover, var(--mod-switch-handle-border-color-selected-hover, var(--spectrum-switch-handle-border-color-selected-hover)))
+	.spectrum-Switch@hover .spectrum-Switch-input@disabled + .spectrum-Switch-switch, .spectrum-Switch@hover .spectrum-Switch-input[disabled] + .spectrum-Switch-switch
+		background-color: var(--mod-switch-background-color-disabled, var(--spectrum-switch-background-color-disabled))
+	.spectrum-Switch@hover .spectrum-Switch-input@disabled + .spectrum-Switch-switch@before, .spectrum-Switch@hover .spectrum-Switch-input[disabled] + .spectrum-Switch-switch@before
+		border-color: var(--highcontrast-switch-handle-border-color-disabled, var(--mod-switch-handle-border-color-disabled, var(--spectrum-switch-handle-border-color-disabled)))
+	.spectrum-Switch@hover .spectrum-Switch-input@disabled ~ .spectrum-Switch-label, .spectrum-Switch@hover .spectrum-Switch-input[disabled] ~ .spectrum-Switch-label
+		color: var(--highcontrast-switch-label-color-disabled, var(--mod-switch-label-color-disabled, var(--spectrum-switch-label-color-disabled)))
+	.spectrum-Switch@hover .spectrum-Switch-input@disabled@checked + .spectrum-Switch-switch, .spectrum-Switch@hover .spectrum-Switch-input[disabled]@checked + .spectrum-Switch-switch
+		background-color: var(--highcontrast-switch-background-color-selected-disabled, var(--mod-switch-background-color-selected-disabled, var(--spectrum-switch-background-color-selected-disabled)))
+	.spectrum-Switch@hover .spectrum-Switch-input@disabled@checked + .spectrum-Switch-switch@before, .spectrum-Switch@hover .spectrum-Switch-input[disabled]@checked + .spectrum-Switch-switch@before
+		border-color: var(--highcontrast-switch-handle-border-color-disabled, var(--mod-switch-handle-border-color-disabled, var(--spectrum-switch-handle-border-color-disabled)))
+	.spectrum-Switch@hover .spectrum-Switch-input@disabled@checked ~ .spectrum-Switch-label, .spectrum-Switch@hover .spectrum-Switch-input[disabled]@checked ~ .spectrum-Switch-label
+		color: var(--highcontrast-switch-label-color-disabled, var(--mod-switch-label-color-disabled, var(--spectrum-switch-label-color-disabled)))
+	.spectrum-Switch@hover .spectrum-Switch-input@focus-visible + .spectrum-Switch-switch@after
+		box-shadow: 0 0 0 var(--mod-switch-focus-indicator-thickness, var(--spectrum-switch-focus-indicator-thickness)) var(--highcontrast-switch-focus-indicator-color, var(--mod-switch-focus-indicator-color, var(--spectrum-switch-focus-indicator-color)))
+	.spectrum-Switch@hover .spectrum-Switch-input@focus-visible + .spectrum-Switch-switch@before
+		border-color: var(--highcontrast-switch-handle-border-color-focus, var(--mod-switch-handle-border-color-focus, var(--spectrum-switch-handle-border-color-focus)))
+	.spectrum-Switch@hover .spectrum-Switch-input@focus-visible@checked + .spectrum-Switch-switch
+		background-color: var(--highcontrast-switch-background-color-selected-focus, var(--mod-switch-background-color-selected-focus, var(--spectrum-switch-background-color-selected-focus)))
+	.spectrum-Switch@hover .spectrum-Switch-input@focus-visible@checked + .spectrum-Switch-switch@before
+		border-color: var(--highcontrast-switch-handle-border-color-selected-focus, var(--mod-switch-handle-border-color-selected-focus, var(--spectrum-switch-handle-border-color-selected-focus)))
+	.spectrum-Switch@hover .spectrum-Switch-input@focus-visible ~ .spectrum-Switch-label
+		color: var(--highcontrast-switch-label-color-focus, var(--mod-switch-label-color-focus, var(--spectrum-switch-label-color-focus)))
+
+global css .spectrum-Switch-input@checked + .spectrum-Switch-switch
+	background-color: var(--highcontrast-switch-background-color-selected-default, var(--mod-switch-background-color-selected-default, var(--spectrum-switch-background-color-selected-default)))
+
+global css .spectrum-Switch-input@checked + .spectrum-Switch-switch@before
+	border-color: var(--highcontrast-switch-handle-border-color-selected-default, var(--mod-switch-handle-border-color-selected-default, var(--spectrum-switch-handle-border-color-selected-default)))
+
+global css .spectrum-Switch-input@disabled + .spectrum-Switch-switch, .spectrum-Switch-input[disabled] + .spectrum-Switch-switch
+	background-color: var(--mod-switch-background-color-disabled, var(--spectrum-switch-background-color-disabled))
+
+global css .spectrum-Switch-input@disabled + .spectrum-Switch-switch@before, .spectrum-Switch-input[disabled] + .spectrum-Switch-switch@before
+	border-color: var(--highcontrast-switch-handle-border-color-disabled, var(--mod-switch-handle-border-color-disabled, var(--spectrum-switch-handle-border-color-disabled)))
+
+global css .spectrum-Switch-input@disabled@checked + .spectrum-Switch-switch, .spectrum-Switch-input[disabled]@checked + .spectrum-Switch-switch
+	background-color: var(--highcontrast-switch-background-color-selected-disabled, var(--mod-switch-background-color-selected-disabled, var(--spectrum-switch-background-color-selected-disabled)))
+
+global css .spectrum-Switch-input@disabled@checked + .spectrum-Switch-switch@before, .spectrum-Switch-input[disabled]@checked + .spectrum-Switch-switch@before
+	border-color: var(--highcontrast-switch-handle-border-color-disabled, var(--mod-switch-handle-border-color-disabled, var(--spectrum-switch-handle-border-color-disabled)))
+
+global css .spectrum-Switch-input@disabled ~ .spectrum-Switch-label, .spectrum-Switch-input[disabled] ~ .spectrum-Switch-label
+	color: var(--highcontrast-switch-label-color-disabled, var(--mod-switch-label-color-disabled, var(--spectrum-switch-label-color-disabled)))
+
+global css @media(forced-colors: active)
+	.spectrum-Switch
+		--highcontrast-switch-label-color-default: ButtonText
+		--highcontrast-switch-label-color-hover: ButtonText
+		--highcontrast-switch-label-color-down: ButtonText
+		--highcontrast-switch-label-color-focus: ButtonText
+		--highcontrast-switch-label-color-disabled: GrayText
+		--highcontrast-switch-handle-background-color: ButtonFace
+		--highcontrast-switch-handle-border-color-default: ButtonText
+		--highcontrast-switch-handle-border-color-hover: Highlight
+		--highcontrast-switch-handle-border-color-down: Highlight
+		--highcontrast-switch-handle-border-color-focus: Highlight
+		--highcontrast-switch-handle-border-color-disabled: Highlight
+		--highcontrast-switch-handle-border-color-selected-default: Highlight
+		--highcontrast-switch-handle-border-color-selected-hover: Highlight
+		--highcontrast-switch-handle-border-color-selected-down: Highlight
+		--highcontrast-switch-handle-border-color-selected-focus: Highlight
+		--highcontrast-switch-background-color: ButtonFace
+		--highcontrast-switch-background-color-selected-default: Highlight
+		--highcontrast-switch-background-color-selected-hover: Highlight
+		--highcontrast-switch-background-color-selected-down: Highlight
+		--highcontrast-switch-background-color-selected-focus: Highlight
+		--highcontrast-switch-background-color-selected-disabled: Highlight
+		--highcontrast-switch-focus-indicator-color: ButtonText
+		forced-color-adjust: none
+	.spectrum-Switch .spectrum-Switch-input@not(@checked) + .spectrum-Switch-switch
+		box-shadow: inset 0 0 0 1px ButtonText
+	.spectrum-Switch@hover .spectrum-Switch-input@not(@checked) + .spectrum-Switch-switch
+		box-shadow: inset 0 0 0 1px Highlight
+	.spectrum-Switch@hover .spectrum-Switch-input@disabled@checked + .spectrum-Switch-switch, .spectrum-Switch@hover .spectrum-Switch-input[disabled]@checked + .spectrum-Switch-switch
+		box-shadow: inset 0 0 0 1px GrayText
+		background-color: GrayText
+	.spectrum-Switch@hover .spectrum-Switch-input@disabled@checked + .spectrum-Switch-switch@before, .spectrum-Switch@hover .spectrum-Switch-input[disabled]@checked + .spectrum-Switch-switch@before
+		border-color: GrayText
+		background-color: ButtonFace
+	.spectrum-Switch .spectrum-Switch-input@disabled@not(@checked) + .spectrum-Switch-switch, .spectrum-Switch .spectrum-Switch-input[disabled]@not(@checked) + .spectrum-Switch-switch
+		box-shadow: inset 0 0 0 1px GrayText
+		background-color: ButtonFace
+	.spectrum-Switch .spectrum-Switch-input@disabled@not(@checked) + .spectrum-Switch-switch@before, .spectrum-Switch .spectrum-Switch-input[disabled]@not(@checked) + .spectrum-Switch-switch@before
+		border-color: GrayText
+		background-color: ButtonFace
+	.spectrum-Switch .spectrum-Switch-input@disabled@checked + .spectrum-Switch-switch, .spectrum-Switch .spectrum-Switch-input[disabled]@checked + .spectrum-Switch-switch
+		box-shadow: inset 0 0 0 1px GrayText
+		background-color: GrayText
+	.spectrum-Switch .spectrum-Switch-input@disabled@checked + .spectrum-Switch-switch@before, .spectrum-Switch .spectrum-Switch-input[disabled]@checked + .spectrum-Switch-switch@before
+		border-color: GrayText
+		background-color: ButtonFace
+	.spectrum-Switch .spectrum-Switch-input@disabled ~ .spectrum-Switch-label, .spectrum-Switch .spectrum-Switch-input[disabled] ~ .spectrum-Switch-label
+		color: GrayText
+
+# ---- @spectrum-css/switch/dist/themes/express.css
+
+global css .spectrum.spectrum--express
+	--system-switch-handle-border-color-default: var(--spectrum-gray-800)
+	--system-switch-handle-border-color-hover: var(--spectrum-gray-900)
+	--system-switch-handle-border-color-down: var(--spectrum-gray-900)
+	--system-switch-handle-border-color-focus: var(--spectrum-gray-900)
+	--system-switch-handle-border-color-selected-default: var(--spectrum-gray-800)
+	--system-switch-handle-border-color-selected-hover: var(--spectrum-gray-900)
+	--system-switch-handle-border-color-selected-down: var(--spectrum-gray-900)
+	--system-switch-handle-border-color-selected-focus: var(--spectrum-gray-900)
+	--system-switch-background-color: var(--spectrum-gray-300)
+	--system-switch-background-color-disabled: var(--spectrum-gray-300)
+	--system-switch-handle-background-color: var(--spectrum-gray-75)
+
+# ==== Local styles of the Switch tag (kept by `bun run styles`) ====
+#
+# Everything the Switch adds to Spectrum. Spectrum's own rules are above.
+
+global css .isn-Switch
+	display: inline-block
+
+# A switch in a row of settings fills its column, so the words line up down one side and the
+# switches down the other.
+global css .isn-Switch.is-full-width, .isn-Switch.is-full-width .spectrum-Switch
+	display: flex
+	inline-size: 100%
+
+# With the label first, the words take the room that is left and the switch sits at the end.
+global css .isn-Switch--labelFirst .spectrum-Switch
+	flex-direction: row-reverse
+	justify-content: flex-end
+
+global css .isn-Switch--labelFirst.is-full-width .spectrum-Switch-label
+	flex: 1 1 auto
+
+# A read-only switch is not disabled: it keeps its colour and stays in the tab order, and only
+# the pointer says that nothing will happen.
+global css .isn-Switch .spectrum-Switch.is-readOnly
+	cursor: default
+
+global css .isn-Switch .spectrum-Switch.is-readOnly .spectrum-Switch-input
+	cursor: default
+
+# ==== Mod hooks read by this file (generated by `bun run styles`) ====
+#
+# Spectrum's --mod-* custom properties are override hooks: nothing declares them, so every
+# read here falls through to the --spectrum-* token behind it until an app — or the docs Mods
+# panel, which sets them on the wrapper — gives one a value on the element or an ancestor.
+# Declaring them here with a value of their own would shadow those overrides, so this is a
+# list of what the file reads, not a declaration of it.
+#
+# Its own:
+#   --mod-switch-background-color
+#   --mod-switch-background-color-disabled
+#   --mod-switch-background-color-selected-default
+#   --mod-switch-background-color-selected-disabled
+#   --mod-switch-background-color-selected-down
+#   --mod-switch-background-color-selected-focus
+#   --mod-switch-background-color-selected-hover
+#   --mod-switch-control-height
+#   --mod-switch-control-label-spacing
+#   --mod-switch-control-width
+#   --mod-switch-focus-indicator-color
+#   --mod-switch-focus-indicator-thickness
+#   --mod-switch-font-size
+#   --mod-switch-handle-background-color
+#   --mod-switch-handle-border-color-default
+#   --mod-switch-handle-border-color-disabled
+#   --mod-switch-handle-border-color-down
+#   --mod-switch-handle-border-color-focus
+#   --mod-switch-handle-border-color-hover
+#   --mod-switch-handle-border-color-selected-default
+#   --mod-switch-handle-border-color-selected-down
+#   --mod-switch-handle-border-color-selected-focus
+#   --mod-switch-handle-border-color-selected-hover
+#   --mod-switch-height
+#   --mod-switch-label-color-default
+#   --mod-switch-label-color-disabled
+#   --mod-switch-label-color-down
+#   --mod-switch-label-color-focus
+#   --mod-switch-label-color-hover
+#   --mod-switch-spacing-top-to-control
+#   --mod-switch-spacing-top-to-label
+#
+# Global, for a token of the same name (see theme/tokens.styles.imba):
+#   --mod-animation-duration-100
+#   --mod-animation-duration-200
+#   --mod-border-width-200
+#   --mod-focus-indicator-gap
+#   --mod-focus-indicator-thickness
+#   --mod-line-height-100

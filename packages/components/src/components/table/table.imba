@@ -1,0 +1,209 @@
+# All of the Table's styles: Spectrum's table CSS, copied into Imba by `bun run styles`, and the
+# tag's own rules in the file's "Local styles" section.
+import './table.styles'
+import '../../lib/press.styles'
+import { TableStore } from './table.store'
+import { connectStore } from '../../lib/store-tag'
+import { Checkbox } from '../checkbox/checkbox'
+import { uiIcon } from '../../lib/ui-icons.generated'
+
+export * from './table.store'
+
+# The arrow a sortable column's head carries, and the one that opens a row. Both are Spectrum's
+# own chevron, by name from the UI icon set: nothing here is drawn by hand.
+export tag TableArrow
+	prop mark = 'sorted'
+
+	<self>
+		<svg.spectrum-UIIcon.spectrum-UIIcon-ChevronDown100
+			.spectrum-Table-sortedIcon=(mark == 'sorted')
+			.spectrum-Table-disclosureIcon=(mark == 'disclosure')
+			.isn-Table-arrow
+			focusable='false'
+			aria-hidden='true'
+		>
+			for part in uiIcon('ChevronDown100')
+				<path d=part.d
+					.spectrum-UIIcon--medium=(part.scale == 'medium')
+					.spectrum-UIIcon--large=(part.scale == 'large')
+				>
+
+# One cell of a row a page wrote itself. Whatever is in it is drawn as it stands, so a cell can
+# hold a button, a link, a badge — anything a text cell cannot.
+#
+#   <TableCell align='right'> "2 KB"
+#   <TableCell divider> <Badge label='New'>
+export tag TableCell
+	prop align = 'start'
+	prop divider = no
+
+	<self.spectrum-Table-cell.isn-Table-cell
+		.spectrum-Table-cell--alignCenter=(align == 'center')
+		.spectrum-Table-cell--alignRight=(align == 'right' or align == 'end')
+		.spectrum-Table-cell--divider=divider
+		role='gridcell'
+	> <slot>
+
+# One row a page wrote itself, holding `<TableCell>` children.
+#
+#   <TableRow key='readme.md' selected>
+#   	<TableCell> "readme.md"
+#   	<TableCell align='right'> "2 KB"
+export tag TableRow
+	prop selected = no
+
+	<self.spectrum-Table-row.isn-Table-row
+		.is-selected=selected
+		role='row'
+		ariaSelected=(selected ? 'true' : null)
+	> <slot>
+
+# Spectrum table: columns of values, with a head that can be sorted, rows that can be ticked,
+# and rows that open for more underneath them. Its own data lives in a TableStore
+# (table.store.imba).
+#
+#   <Table columns='name=Name, size=Size' rows='readme.md | 2 KB\npackage.json | 1 KB'>
+#   <Table store=files sortable selection='multiple' stickyHeader maxHeight=320>
+#   <Table columns='name=Name, size=Size'>
+#   	<TableRow key='readme.md'>
+#   		<TableCell> "readme.md"
+#   		<TableCell align='right'> "2 KB"
+#
+# The rows can come from the store, as `columns` and `rows`, or the page can write `<TableRow>`
+# and `<TableCell>` children itself. Children win: a page whose cells hold buttons, links or
+# badges cannot flatten them into text, and the table then draws the head and leaves the body
+# to the page.
+#
+# Sorting says which column and which way; it does not reorder the rows. The page knows what
+# its values mean — a date column sorts by date, not by the words in it — so it does the
+# sorting and hands back the rows in their new order.
+export tag Table
+	def sortBy key
+		store.sortBy(key)
+		emit('sort', { column: store.sortColumn, direction: store.sortDirection })
+
+	def handleHeadKeydown key, e
+		return unless e.key == 'Enter' or e.key == ' '
+		e.preventDefault!
+		sortBy(key)
+
+	# The tick box reports its own change, and that event would carry on past the table to the
+	# page, which is listening for the table's: one tick, two events, the first of them about a
+	# checkbox rather than a row.
+	def picked key, e
+		e and e.stopPropagation!
+		store.select(key)
+		emit('change', { value: key, selected: store.selectedItems })
+
+	def pickedAll e
+		e and e.stopPropagation!
+		store.selectAll!
+		emit('change', { value: '', selected: store.selectedItems })
+
+	def toggled key, e
+		e and e.stopPropagation!
+		store.toggle(key)
+		emit('expand', { value: key, expanded: store.expandedItems })
+
+	# The head, which is the same whether the body came from the store or from the page.
+	def head
+		<div.spectrum-Table-head.isn-Table-head role='rowgroup'>
+			<div.isn-Table-headRow role='row'>
+				if store.picks
+					<div.spectrum-Table-headCell.spectrum-Table-checkboxCell.isn-Table-checkCell role='columnheader'>
+						# A column with no words in its head is read out as nothing at all, so this
+						# one says what it is for where it cannot be seen.
+						<span.isn-Table-hiddenTitle> 'Select'
+						if store.selection == 'multiple'
+							<Checkbox.spectrum-Table-checkbox.isn-Table-check
+								size='S'
+								label='Select all rows'
+								hideLabel=yes
+								checked=store.allSelected
+								indeterminate=store.someSelected
+								emphasized=store.emphasized
+								@change=pickedAll(e)
+							>
+				if store.expandable
+					<div.spectrum-Table-headCell.isn-Table-openCell role='columnheader'>
+						<span.isn-Table-hiddenTitle> 'More'
+				for column in store.columnItems
+					<div.spectrum-Table-headCell.isn-Table-headCell
+						.is-sortable=store.sortable
+						.is-sorted-asc=(store.sortOf(column.key) == 'asc')
+						.is-sorted-desc=(store.sortOf(column.key) == 'desc')
+						role='columnheader'
+						tabIndex=(store.sortable ? 0 : null)
+						ariaSort=store.ariaSortOf(column.key)
+						@click=(store.sortable and sortBy(column.key))
+						@keydown=(store.sortable and handleHeadKeydown(column.key, e))
+					>
+						<TableArrow mark='sorted'>
+						<span.spectrum-Table-columnTitle.isn-Table-title> column.name
+
+	def render
+		<self.isn-Table
+			.isn-Table--scrolls=store.scrolls
+			role='grid'
+			ariaLabel=(store.label or null)
+			ariaMultiSelectable=(store.selection == 'multiple' ? 'true' : null)
+			ariaRowCount=(store.count > 0 ? String(store.count + 1) : null)
+		>
+			<div.isn-Table-frame
+				.spectrum-Table-scroller=store.scrolls
+				.spectrum-Table--quiet=(store.scrolls and store.quiet)
+				style=store.scrollStyle
+			>
+				<div.spectrum-Table.isn-Table-main.{store.sizeClass}.{store.densityClass}
+					.spectrum-Table-main=store.scrolls
+					.spectrum-Table--quiet=store.quiet
+					.spectrum-Table--emphasized=store.emphasized
+				>
+					head!
+					<div.spectrum-Table-body.isn-Table-body role='rowgroup'>
+						<slot>
+							for row in store.rowItems
+								<div.spectrum-Table-row.isn-Table-row
+									.is-selected=store.isSelected(row.key)
+									role='row'
+									ariaSelected=(store.picks ? (store.isSelected(row.key) ? 'true' : 'false') : null)
+								>
+									if store.picks
+										<div.spectrum-Table-cell.spectrum-Table-checkboxCell.isn-Table-checkCell role='gridcell'>
+											<Checkbox.spectrum-Table-checkbox.isn-Table-check
+												size='S'
+												label="Select {row.key}"
+												hideLabel=yes
+												checked=store.isSelected(row.key)
+												emphasized=store.emphasized
+												@change=picked(row.key, e)
+											>
+									if store.expandable
+										<div.spectrum-Table-cell.isn-Table-openCell role='gridcell'>
+											if row.detail
+												<button.isn-Table-open.isn-Pressable
+													.is-open=store.isExpanded(row.key)
+													type='button'
+													ariaLabel="Show more about {row.key}"
+													ariaExpanded=(store.isExpanded(row.key) ? 'true' : 'false')
+													@click=toggled(row.key, e)
+												>
+													<TableArrow mark='disclosure'>
+									for cell, index in row.cells
+										<div.spectrum-Table-cell.isn-Table-cell
+											role='gridcell'
+											aria-colindex=String(index + 1 + store.extraColumns)
+										> cell
+								# The detail sits in a row of its own under the one it belongs to, across
+								# the whole table. It is in the markup only while it is open, so a
+								# screen reader reads the rows and not a run of empty ones.
+								if store.expandable and row.detail and store.isExpanded(row.key)
+									<div.spectrum-Table-row.isn-Table-detailRow role='row'>
+										<div.spectrum-Table-cell.spectrum-Table-collapseContent.isn-Table-detail
+											role='gridcell'
+											aria-colindex='1'
+											aria-colspan=String(store.detailSpan)
+										>
+											<div.spectrum-Table-collapseInner.isn-Table-detailInner> row.detail
+
+connectStore(Table, TableStore)

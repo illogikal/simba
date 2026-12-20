@@ -1,0 +1,140 @@
+# The TextArea is drawn with Spectrum's textfield CSS — its own package covers both, and the
+# multiline rules are in there — plus this tag's own rules in text-area.styles.imba.
+import '../text-field/text-field.styles'
+import './text-area.styles'
+import '../../lib/validation.styles'
+import { TextAreaStore } from './text-area.store'
+import { connectStore } from '../../lib/store-tag'
+import { FieldLabel } from '../field-label/field-label'
+import { HelpText } from '../help-text/help-text'
+import { Icon } from '../icon/icon'
+import { uiIcon } from '../../lib/ui-icons.generated'
+
+export * from './text-area.store'
+
+# Spectrum text area: several lines of writing, with its name above or beside it and its help
+# underneath. Its own data lives in a TextAreaStore (text-area.store.imba).
+#
+#   <TextArea label='Notes' rows=6 @input=(do draft.notes = $1.detail.value)>
+#   <TextArea label='Message' maxLength=280 showCount grows>
+#   <TextArea store=comment quiet fullWidth resize='none'>
+#
+# For one line of a known kind — an email address, a date, a number — use the TextField.
+#
+# An area can be dragged bigger, or it can grow with the writing, which is the same control
+# measuring itself after every keystroke. A growing area is never dragged: it is already the
+# size of what is in it.
+export tag TextArea
+	get input
+		$input
+
+	def focus
+		$input and $input.focus!
+
+	def select
+		$input and $input.select!
+
+	# An area that grows is sized by its own content: the height is cleared and then set to
+	# what the writing needs, which is the one way to shrink it again when a line is deleted.
+	def fit
+		return unless store.grows and $input
+		$input.style.height = 'auto'
+		$input.style.height = "{$input.scrollHeight}px"
+
+	def handleInput e
+		return if store.inert
+		store.setValue(e.target.value)
+		fit!
+		emit('input', { value: store.value })
+
+	def handleChange e
+		e.stopPropagation!
+		return if store.inert
+		emit('change', { value: store.value })
+
+	def rendered
+		return unless $input
+		# A limit of 0 means none at all, and `maxlength="0"` would mean a field that takes
+		# nothing, so the attribute is put there and taken away rather than set to a number.
+		if store.hasLimit
+			$input.setAttribute('maxlength', String(store.maxLength))
+		else
+			$input.removeAttribute('maxlength')
+		# the area follows the store except while it is being written in, where writing the
+		# value back would move the cursor to the end on every keystroke
+		unless document.activeElement == $input
+			$input.value = store.value
+			fit!
+
+	def render
+		<self.isn-TextArea.isn-Validated
+			.is-full-width=store.fullWidth
+			.isn-TextArea--sideLabel=store.sideLabel
+			.is-valid=store.isValid
+			.is-invalid=store.isInvalid
+		>
+			if store.label or store.countsDown
+				<div.isn-TextArea-labelRow>
+					if store.label
+						<FieldLabel.isn-TextArea-label
+							label=store.label
+							size=store.size
+							side=(store.sideLabel ? 'left' : 'top')
+							required=store.required
+							disabled=store.disabled
+							forId=(self.id ? "{self.id}-input" : '')
+						>
+					if store.countsDown
+						# what is left of the limit, not read out: the area carries `maxlength`,
+						# which a screen reader announces, and a number that changes on every
+						# keystroke would talk over the writing
+						<div.spectrum-Textfield-characterCount.isn-TextArea-count
+							.is-over=store.isOverLimit
+							aria-hidden='true'
+						> store.countLabel
+			<div.spectrum-Textfield.spectrum-Textfield--multiline.isn-TextArea-field.{store.sizeClass}
+				.spectrum-Textfield--quiet=store.quiet
+				.spectrum-Textfield--grows=store.grows
+				.is-disabled=store.disabled
+				.is-invalid=store.isInvalid
+				.is-valid=store.isValid
+			>
+				if store.isInvalid
+					<Icon.spectrum-Textfield-validationIcon.isn-TextArea-validationIcon
+						name='AlertTriangle'
+						size='S'
+						decorative=yes
+					>
+				elif store.isValid
+					<svg.spectrum-Textfield-validationIcon.isn-TextArea-validationIcon.spectrum-UIIcon.spectrum-UIIcon-Checkmark100
+						focusable='false'
+						aria-hidden='true'
+					>
+						for part in uiIcon('Checkmark100')
+							<path d=part.d
+								.spectrum-UIIcon--medium=(part.scale == 'medium')
+								.spectrum-UIIcon--large=(part.scale == 'large')
+							>
+				<textarea$input.spectrum-Textfield-input.isn-TextArea-input
+					id=(self.id ? "{self.id}-input" : null)
+					name=(store.name or null)
+					rows=store.rowsAttribute
+					placeholder=(store.placeholder or null)
+					required=store.required
+					disabled=store.disabled
+					readOnly=store.readOnly
+					style=store.resizeStyle
+					ariaLabel=(store.label ? null : 'Text area')
+					ariaInvalid=store.ariaInvalid
+					@input=handleInput
+					@change=handleChange
+				>
+			if store.shownHelp
+				<HelpText.isn-TextArea-help
+					label=store.shownHelp
+					size=store.size
+					variant=(store.isInvalid ? 'negative' : 'neutral')
+					disabled=store.disabled
+				>
+
+connectStore(TextArea, TextAreaStore)

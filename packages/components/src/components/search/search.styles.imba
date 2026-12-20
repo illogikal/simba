@@ -253,6 +253,8 @@ global css .isn-Search-tags
 	overflow-x: auto
 	scrollbar-width: none
 
+# The chips in the field are Tag components (tag/), so everything but their place in the row
+# comes from there.
 global css .isn-Search-tag
 	flex: 0 0 auto
 

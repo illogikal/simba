@@ -50,9 +50,65 @@ export function storeEntries(spec: DocSpec, values: Record<string, PropValue>): 
 	return out;
 }
 
-/** The variable that holds the component's store: Button → button, ProgressCircle → progressCircle. */
+/**
+ * A word Imba keeps for itself, which cannot name a variable. Lower-casing a tag name usually
+ * gives a fine variable — Button → button — but a few land on a keyword, and `const switch =`
+ * does not compile.
+ */
+const RESERVED = new Set([
+	"await",
+	"break",
+	"case",
+	"catch",
+	"class",
+	"const",
+	"continue",
+	"debugger",
+	"def",
+	"default",
+	"delete",
+	"do",
+	"elif",
+	"else",
+	"export",
+	"extend",
+	"extends",
+	"finally",
+	"for",
+	"function",
+	"if",
+	"import",
+	"in",
+	"instanceof",
+	"let",
+	"new",
+	"return",
+	"self",
+	"super",
+	"switch",
+	"tag",
+	"then",
+	"this",
+	"throw",
+	"try",
+	"typeof",
+	"unless",
+	"until",
+	"var",
+	"void",
+	"when",
+	"while",
+	"with",
+	"yield",
+]);
+
+/**
+ * The variable that holds the component's store: Button → button, ProgressCircle →
+ * progressCircle, Switch → switchStore (since `switch` is Imba's).
+ */
 export function storeVariable(spec: DocSpec): string {
-	return spec.tag[0]!.toLowerCase() + spec.tag.slice(1);
+	const name = spec.tag[0]!.toLowerCase() + spec.tag.slice(1);
+	return RESERVED.has(name) ? `${name}Store` : name;
 }
 
 export function styleBlock(mods: Record<string, string>): string | null {

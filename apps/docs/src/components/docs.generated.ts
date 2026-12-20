@@ -2,7 +2,7 @@
 import type { DocSpec } from "../docs/spec";
 
 /** Every documented component, in folder order. */
-export const docIds: string[] = ["accordion", "action-bar", "action-button", "action-group", "action-menu", "asset", "asset-card", "asset-list", "audio-player", "avatar", "badge", "breadcrumbs", "button", "button-group", "calendar", "card", "card-container", "carousel", "checkbox", "clear-button", "clickout", "close-button", "coach-indicator", "coach-mark", "color-area", "color-handle", "color-loupe", "color-slider", "color-wheel", "combo-box", "countdown", "counter", "cycle-button", "date-picker", "device-mockup", "dial", "dialog", "divider", "drawer", "drop-indicator", "drop-zone", "field-group", "field-label", "floating-action-button", "gallery-card", "help-text", "highlight-text", "icon", "illustrated-message", "in-field-button", "in-line-alert", "link", "loading", "logic-button", "menu", "meter", "miller-columns", "modal", "pagination", "picker", "picker-button", "popover", "progress-bar", "progress-circle", "quick-actions", "radio", "rating", "scroll-menu", "search", "side-nav", "slider", "split-button", "split-view", "status-light", "steplist", "stepper", "tabs", "tour"];
+export const docIds: string[] = ["accordion", "action-bar", "action-button", "action-group", "action-menu", "asset", "asset-card", "asset-list", "audio-player", "avatar", "badge", "breadcrumbs", "button", "button-group", "calendar", "card", "card-container", "carousel", "checkbox", "clear-button", "clickout", "close-button", "coach-indicator", "coach-mark", "color-area", "color-handle", "color-loupe", "color-slider", "color-wheel", "combo-box", "countdown", "counter", "cycle-button", "date-picker", "device-mockup", "dial", "dialog", "divider", "drawer", "drop-indicator", "drop-zone", "field-group", "field-label", "floating-action-button", "gallery-card", "help-text", "highlight-text", "icon", "illustrated-message", "in-field-button", "in-line-alert", "link", "loading", "logic-button", "menu", "meter", "miller-columns", "modal", "pagination", "picker", "picker-button", "popover", "progress-bar", "progress-circle", "quick-actions", "radio", "rating", "scroll-menu", "search", "side-nav", "slider", "split-button", "split-view", "status-light", "steplist", "stepper", "swatch", "swatch-group", "switch", "table", "tabs", "tag", "tag-group", "text-area", "text-field", "tour"];
 
 /** Each component's spec, loaded with its page (src/docs/registry.ts caches them). */
 export const docLoaders: Record<string, () => Promise<DocSpec>> = {
@@ -82,6 +82,14 @@ export const docLoaders: Record<string, () => Promise<DocSpec>> = {
 	"status-light": () => import("./status-light/status-light.docs").then((m) => m.statusLightDocs),
 	steplist: () => import("./steplist/steplist.docs").then((m) => m.steplistDocs),
 	stepper: () => import("./stepper/stepper.docs").then((m) => m.stepperDocs),
+	swatch: () => import("./swatch/swatch.docs").then((m) => m.swatchDocs),
+	"swatch-group": () => import("./swatch-group/swatch-group.docs").then((m) => m.swatchGroupDocs),
+	switch: () => import("./switch/switch.docs").then((m) => m.switchDocs),
+	table: () => import("./table/table.docs").then((m) => m.tableDocs),
 	tabs: () => import("./tabs/tabs.docs").then((m) => m.tabsDocs),
+	tag: () => import("./tag/tag.docs").then((m) => m.tagDocs),
+	"tag-group": () => import("./tag-group/tag-group.docs").then((m) => m.tagGroupDocs),
+	"text-area": () => import("./text-area/text-area.docs").then((m) => m.textAreaDocs),
+	"text-field": () => import("./text-field/text-field.docs").then((m) => m.textFieldDocs),
 	tour: () => import("./tour/tour.docs").then((m) => m.tourDocs),
 };

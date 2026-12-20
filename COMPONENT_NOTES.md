@@ -1395,3 +1395,118 @@ app can serve them from `node_modules` with nothing to fetch from the web.
 `bun run icons:split <sprite> <out>` turns a sprite into one file per icon plus an index, ready
 to host — including an Imba tag file whose symbols are written without closing tags, which is
 how the old library's `icons.imba` keeps its 2,048 drawings.
+
+## Batch 14: Swatch, Swatch group, Switch, Table, Tag, Tag group, Text area, Text field
+
+Tabs already existed, so this round is eight components rather than nine. Four of them are a
+single thing and a group that lays several of them out — Tag and TagGroup, Swatch and
+SwatchGroup — and the pair follows the same shape both times, which is worth writing down once:
+
+**The group takes a list, or it takes children.** `<TagGroup tags='Oranges, Apples'>` and
+`<SwatchGroup colors='#f50, #0af'>` draw the items themselves from a string, the same
+comma-or-newline list the Search and the ComboBox take. Write `<Tag>` or `<Swatch>` children
+instead and the group lays those out and leaves what they say to them. Children win, because a
+page whose tags carry avatars, or whose swatches carry images and names, cannot flatten them
+into a string — and a page that only has words should not have to write a child per word. The
+Table does the same with `<TableRow>` and `<TableCell>`.
+
+**The group is one tab stop.** The arrow keys move between the items inside it, each item
+carrying `tabindex="0"` or `-1` by whether the group's `active` points at it. It stops at each
+end rather than wrapping: the items wrap onto the next line, so "the first" and "the last" are
+real places, and jumping between them loses the reader.
+
+**One press, one event.** A child reports its own press — the Tag's `remove`, the Swatch's
+`click`, a Checkbox's `change` — and that event carries on past the group to whatever the page
+is listening on, which then hears two: the child's, without the list the page expects, and the
+group's. Every group here stops the child's event in the handler before emitting its own. The
+Swatch goes further and stops its own button's native click as well, since it emits a `click`
+of its own with the colour in it: without that, picking in a group picked the colour and then
+unpicked it in the same press.
+
+### Switch
+
+A real `<input type='checkbox' role='switch'>`, so it is reached, flicked and read out by the
+browser. A read-only switch undoes the flick in its change handler rather than setting
+`readonly`, which inputs of this kind do not have. `labelFirst` turns the row around for a
+settings list, where the name reads first and the switch sits at the end of the line.
+
+### Text field and text area
+
+Two components with two stores, rather than one with a `multiline` flag, because they differ in
+what they hold and not only in how they look: a field takes one line of a known kind — an email
+address, a date, a number, which is what decides the keyboard a phone offers and what a browser
+will fill in — and an area takes prose, with a height of its own, a way to grow, and a limit
+worth counting. They share Spectrum's `textfield` CSS, which covers both.
+
+- **A limit of 0 is no limit**, and `maxlength="0"` is a field that takes nothing, so the
+  attribute is added and removed in `rendered` rather than set to a number.
+- **The field follows the store except while it is being typed into.** Writing the value back
+  on every keystroke would put the cursor at the end; `document.activeElement` decides.
+- **An area that grows measures itself**: the height is cleared and then set to `scrollHeight`
+  after each keystroke, which is the only way it shrinks again when a line is deleted.
+- Spectrum's input rule fixes the height to one line, which is right for a field and wrong for
+  an area: `block-size: auto` on the area's own input lets `rows` decide, with Spectrum's
+  multiline minimum underneath.
+
+### Tag
+
+The chips the Search collects are `<Tag>` components now, and `lib/tag.styles.imba` is gone:
+the CSS lives with the component that owns it. A tag with a cross is a choice the reader can
+undo; one without is a label. The cross reports `remove` and takes nothing away by itself —
+what the tag stands for belongs to the page.
+
+### Swatch
+
+Spectrum paints the colour on `.spectrum-Swatch-fill::before`, not on the fill itself, and
+takes it from `--spectrum-picked-color`; so the colour goes in as a variable rather than as a
+background. An image is a real `<img>` inside the fill, which is how Spectrum sizes and crops
+it. "No colour" is a slash drawn by Spectrum's own CSS, and "several colours at once" is the
+Dash UI icon — not a colour of its own, but "it depends which one".
+
+### Table
+
+The store holds `columns` as `key=Name` pairs and `rows` as one row per line, cells separated
+by a bar; a line beginning with `>` is the detail of the row above it, which is what an
+expandable table opens. Sorting says **which column and which way and nothing more**: the table
+does not reorder the rows, because the page knows what its values mean — a date column sorts by
+date, not by the words in it. The docs preview does that sorting, so the page shows what it
+looks like when somebody does.
+
+- A sticky head needs a box to scroll inside and a height to scroll within: `stickyHeader` or
+  any `maxHeight` puts the table in Spectrum's scroller, and without a height nothing sticks
+  because nothing scrolls.
+- **Spectrum's "take the spacing off a tick box in a row" rule lands on the tag, not on the box
+  inside it.** `.spectrum-Table-checkbox { min-block-size: 0 }` applied to our host element
+  while the `<label.spectrum-Checkbox>` inside kept its own minimum, and every ticked table's
+  rows were 20px taller than its plain ones. The local rule reaches the label.
+- The Checkbox gained `hideLabel`: a label that is read out but not drawn. A box at the head of
+  a column or on each row has no room for words and still needs them — without them a screen
+  reader has nothing to say but "checkbox".
+- The arrow that opens a row sits in a cell with no padding of its own, as Spectrum's tick-box
+  cell does, or the arrow's own height (a component height, by Spectrum's token) is added to a
+  row that is already that tall.
+
+### What the accessibility pass turned up
+
+- **A tag has no role of its own.** `role="listitem"` outside a list, and `aria-selected` on
+  anything but an option, are both lies a checker catches. So the Tag carries whatever the list
+  around it says it is — `listitem` in a plain list, `option` in one whose tags can be picked —
+  and nothing at all on its own. The TagGroup is a `list` when it drew the tags itself, a
+  `listbox` when they can be picked, and a plain `group` around children the page wrote, since
+  a list whose children are not list items is the same lie from the other end.
+- **A store field may not be called `role`.** Every field becomes a prop of the tag, so
+  `<self role=store.role>` wrote the value straight back into the store instead of onto the
+  element, and the attribute never appeared. The field is `listRole`.
+- **A column with no words in its head is read out as nothing at all.** The tick-box column and
+  the open-arrow column each carry a title that is there for readers and not on screen.
+
+### A cascade tie that only broke once a second component shared the CSS
+
+`.isn-DatePicker .spectrum-DatePicker-input` and Spectrum's own
+`.spectrum-Textfield-input:read-only` weigh the same, so which won came down to the order the
+stylesheets happened to load in — and the date picker's border-back rule happened to win. Then
+the TextField arrived carrying the same Spectrum CSS, the order changed, and a read-only date
+picker lost its border again. The rule now names both of the input's classes, so it outweighs
+Spectrum's rather than tying with it. Worth remembering for every other place where a local
+rule overrides a Spectrum one at equal weight: a tie is not a win, it is a coin that has not
+been flipped yet.

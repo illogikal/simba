@@ -1,7 +1,6 @@
 # All of the Search's styles: Spectrum's search CSS, copied into Imba by `bun run styles`, the
 # shared tag CSS the chips are drawn with, and the tag's own rules in the "Local styles" section.
 import './search.styles'
-import '../../lib/tag.styles'
 import '../../lib/press.styles'
 import '../../lib/validation.styles'
 import '../../lib/popover.styles'
@@ -13,6 +12,7 @@ import { Icon } from '../icon/icon'
 import { Menu, MenuItem } from '../menu/menu'
 import { Popover } from '../popover/popover'
 import { ProgressCircle } from '../progress-circle/progress-circle'
+import { Tag } from '../tag/tag'
 import { HelpText } from '../help-text/help-text'
 
 export * from './search.store'
@@ -98,7 +98,11 @@ export tag Search
 		report('select', { value: text })
 		report('tags', { tags: store.tagItems })
 
-	def removeTag text
+	# The chip reports its own `remove` as its cross is pressed, and that event would carry on
+	# past the search to the page: one press, two events, the second of them about a chip rather
+	# than the search. The search stops it and reports the list it is left with.
+	def removeTag text, e
+		e and e.stopPropagation!
 		return if store.inert
 		store.removeTag(text)
 		report('tags', { tags: store.tagItems })
@@ -230,23 +234,21 @@ export tag Search
 					if store.tagItems.length > 0
 						<div.isn-Search-tags.spectrum-TagGroup role='list'>
 							for word, index in store.tagItems
-								<div.spectrum-Tag.spectrum-Tag--sizeS.isn-Search-tag
+								<Tag.isn-Search-tag
 									.isn-Search-tag--draggable=store.tagsReorderable
-									role='listitem'
+									label=word
+									value=word
+									listRole='listitem'
+									size='S'
+									removable=store.tagsRemovable
+									disabled=store.inert
 									draggable=(store.tagsReorderable and !store.inert)
 									@dragstart=handleDragStart(index, e)
 									@dragover=handleDragOver(index, e)
 									@drop=handleDrop(index, e)
 									@dragend=handleDragEnd
+									@remove=removeTag(word, e)
 								>
-									<span.spectrum-Tag-label> word
-									if store.tagsRemovable
-										<ClearButton.isn-Search-tagClear
-											size='S'
-											label=strings.clear
-											disabled=store.inert
-											@click=removeTag(word)
-										>
 				# While a search is running the cross is a spinner: there is nothing to empty
 				# until it comes back. An empty field shows neither.
 				<span.spectrum-Search-clearButton.isn-Search-clear>

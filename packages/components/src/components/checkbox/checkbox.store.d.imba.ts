@@ -6,6 +6,7 @@ export declare const CHECKBOX_SIZES: readonly ["S", "M", "L", "XL"];
 
 export interface CheckboxProps {
 	label: string;
+	hideLabel: boolean;
 	size: "S" | "M" | "L" | "XL";
 	checked: boolean;
 	indeterminate: boolean;
@@ -19,6 +20,8 @@ export interface CheckboxProps {
 }
 
 export interface CheckboxInstance extends CheckboxProps, StoreActions<CheckboxProps>, IStateTreeNode {
+	readonly showLabel: boolean;
+	readonly accessibleLabel: unknown;
 	readonly sizeClass: string;
 	readonly isValid: boolean;
 	readonly isInvalid: boolean;
