@@ -2069,11 +2069,6 @@ global css .isn-ComboBox-chevron
 #   --mod-popover-shadow-color
 #   --mod-popover-shadow-horizontal
 #   --mod-popover-shadow-vertical
-#
-# Global, for a token of the same name (see theme/tokens.styles.imba):
-#   --mod-overlay-animation-duration
-#   --mod-overlay-animation-duration-opened
-#   --mod-texfield-animation-duration
 #   --mod-text-area-min-block-size
 #   --mod-text-area-min-block-size-quiet
 #   --mod-text-area-min-inline-size
@@ -2139,3 +2134,8 @@ global css .isn-ComboBox-chevron
 #   --mod-textfield-text-color-readonly
 #   --mod-textfield-text-color-valid
 #   --mod-textfield-width
+#
+# Global, for a token of the same name (see theme/tokens.styles.imba):
+#   --mod-overlay-animation-duration
+#   --mod-overlay-animation-duration-opened
+#   --mod-texfield-animation-duration

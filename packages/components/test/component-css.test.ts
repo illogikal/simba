@@ -207,7 +207,10 @@ describe("generated .styles.imba files", () => {
 			expect(splitLocal(stripMods(file)).generated).toBe(generate(source));
 			const result = compile(file, { sourcePath: source.out, platform: "browser" }) as any;
 			expect(result.errors ?? []).toEqual([]);
-			expect(result.css.length).toBeGreaterThan(1000);
+			// something came out, and it is most of what went in. A package can be small — a tag
+			// group and a swatch group are a few layout rules over the items inside them — so
+			// this is measured against the file rather than against a fixed size.
+			expect(result.css.length).toBeGreaterThan(file.length / 4);
 		});
 	}
 });
@@ -516,15 +519,15 @@ describe("an app gets the CSS of the components it imports, and no other", () =>
 		const components = readdirSync(join(root, "src/components")).map(
 			(name) => `src/components/${name}/${name}.styles.imba`,
 		);
-		// the four shared files: press.styles.imba holds the press animation the buttons share,
-		// validation.styles.imba the valid and invalid look the fields share, popover.styles.imba
-		// where every overlay sits, and tag.styles.imba the chips a Search collects
+		// the three shared files: press.styles.imba holds the press animation the buttons share,
+		// validation.styles.imba the valid and invalid look the fields share, and
+		// popover.styles.imba where every overlay sits (the chips a Search collects are Tags, so
+		// their CSS comes from the Tag component itself)
 		expect(styles).toEqual(
 			[
 				...components,
 				"src/lib/popover.styles.imba",
 				"src/lib/press.styles.imba",
-				"src/lib/tag.styles.imba",
 				"src/lib/validation.styles.imba",
 				"src/theme/tokens.styles.imba",
 			].sort(),

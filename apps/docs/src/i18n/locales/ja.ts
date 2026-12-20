@@ -132,6 +132,11 @@ const ja: Messages = {
 			progress: "進行状況",
 		},
 		values: {
+			asc: "小さい順",
+			desc: "大きい順",
+			rectangle: "長方形",
+			password: "パスワード",
+			time: "時刻",
 			noSearchResults: "検索結果なし",
 			timeout: "時間切れ",
 			unauthorized: "権限がありません",
@@ -282,6 +287,295 @@ const ja: Messages = {
 		},
 	},
 	components: {
+		table: {
+			name: "テーブル",
+			description:
+				"値を列に並べ、見出しで並べ替え、行にチェックを付け、行の下を開いて詳しく見せます。並べ替えはどの列をどちら向きにかを伝えるだけで、実際の並べ替えはページが行います。値の意味を知っているのはページだからです。",
+			props: {
+				columns: { description: "列。'キー=名前' の形で並べて書きます。" },
+				rows: { description: "行。1 行に 1 つ、セルは縦棒で区切ります。> で始まる行は、その上の行の詳細です。" },
+				label: { description: "このテーブルが何のものか。読み上げにも使われます。" },
+				size: { description: "テーブル内の文字の大きさ。" },
+				density: { description: "行の高さ。詰めると画面に多く入り、空けると横に読みやすくなります。" },
+				quiet: { description: "テーブル全体の輪郭をなくします。すでに枠の中にあるテーブル向け。" },
+				emphasized: { description: "チェックした行を灰色ではなくアクセント色で描きます。" },
+				sortable: {
+					description:
+						"列を並べ替えられるようにします。テーブルはどの列をどちら向きにかを伝えるだけで、行は並べ替えません。",
+				},
+				sortColumn: { description: "並べ替えの対象の列。キーで指定します。" },
+				sortDirection: { description: "その列をどちら向きに並べ替えるか。" },
+				selection: { description: "行にチェックを付けられるかどうかと、一度にいくつ付けられるか。" },
+				selected: { description: "チェックされている行。キーで指定します。" },
+				expandable: { description: "行の下を開いて詳細を見せられるようにします。" },
+				expanded: { description: "開いている行。キーで指定します。" },
+				stickyHeader: { description: "本体がスクロールしても見出しをその場に留めます。スクロールする高さが必要です。" },
+				maxHeight: { description: "スクロールが始まるまでにテーブルが伸びられる高さ。0 は好きなだけ。" },
+			},
+			presets: {
+				default: "既定",
+				sortable: "並べ替えできる列",
+				picking: "行にチェック",
+				expandable: "開く行",
+				sticky: "見出し固定",
+				compact: "詰めて静かに",
+				spacious: "ゆったり",
+			},
+			slots: {
+				default: "rows の行の代わりに置く `<TableRow>` と `<TableCell>` の子要素。",
+			},
+			events: {
+				sort: "列の見出しが押されたときに、その列と現在の向きとともに。",
+				change: "行にチェックが付いた、または外れたときに、そのときチェックされている全行とともに。",
+				expand: "行が開いた、または閉じたときに、そのとき開いている全行とともに。",
+			},
+		},
+		"swatch-group": {
+			name: "スウォッチ グループ",
+			description:
+				"複数のスウォッチを格子状に並べ、場所がなくなると次の行へ折り返します。グループ全体で 1 つのタブ位置になり、矢印キーで中のスウォッチを移動します。",
+			props: {
+				colors: { description: "色。1 行に 1 つ、またはコンマ区切り。CSS が受け取るどの書き方でも構いません。" },
+				label: { description: "このグループが何のものか。読み上げにも使われます。" },
+				size: { description: "グループ内のすべてのスウォッチの大きさ。" },
+				density: { description: "互いの間隔。詰めると一枚の色面に見え、空けると選ぶものが並んでいるように見えます。" },
+				selection: { description: "色を選べるかどうかと、一度にいくつ選べるか。" },
+				selected: { description: "選ばれている色。colors と同じ名前で指定します。" },
+				border: { description: "グループ内のすべてのスウォッチの輪郭。" },
+				rounding: { description: "すべてのスウォッチの角の丸さ。" },
+				disabled: { description: "グループ全体を灰色にします。" },
+				active: { description: "矢印キーがどのスウォッチにあるか。" },
+			},
+			presets: {
+				default: "既定",
+				picked: "1 つ選択",
+				compact: "詰めて配置",
+				several: "複数選択",
+				round: "完全な丸",
+				disabled: "無効",
+			},
+			slots: {
+				default: "colors の色の代わりに置く `<Swatch>` の子要素。",
+			},
+			events: {
+				change: "色が選ばれた、または外されたときに、そのとき選ばれているすべてとともに。",
+			},
+		},
+		swatch: {
+			name: "スウォッチ",
+			description:
+				"一つの色、または一つの画像を小さな四角として示し、選べるようにします。色を選ぶのは操作なのでボタンとして作られており、名前のない四角を読み上げさせないよう、色の名前を伝えます。",
+			props: {
+				color: { description: "示す色。CSS が受け取るどの書き方でも構いません。" },
+				image: { description: "色の代わりに置く画像。模様や写真のため。色と画像はどちらか一方です。" },
+				label: { description: "色の名前。値の代わりに読み上げられます。" },
+				size: { description: "スウォッチの大きさ。" },
+				shape: { description: "正方形、または名前と並べて一覧の行にするときの長方形。" },
+				rounding: { description: "角の丸さ。" },
+				border: { description: "周囲の輪郭。薄い輪郭は暗い背景向け、輪郭なしは隣もスウォッチという格子向けです。" },
+				selected: { description: "選ばれた状態として描きます。" },
+				nothing: { description: "色なし。斜線で示します。" },
+				mixed: { description: "複数が選ばれていて色がそろっていない状態。ダッシュで示します。" },
+				disabled: { description: "灰色にして、押しても何も起きません。" },
+				value: { description: "表示されている色がそのもの自体でないときに、何を表すか。" },
+			},
+			presets: {
+				default: "既定",
+				selected: "選択済み",
+				rectangle: "長方形",
+				round: "完全な丸",
+				lightBorder: "薄い輪郭",
+				nothing: "色なし",
+				mixed: "複数の色",
+				disabled: "無効",
+			},
+			events: {
+				click: "押されたときに、それが表すものとともに。",
+			},
+		},
+		"tag-group": {
+			name: "タグ グループ",
+			description:
+				"複数のタグを横に並べ、場所がなくなると次の行へ折り返します。グループ全体で 1 つのタブ位置になり、矢印キーで中のタグを移動し、グループが許していれば Backspace で 1 つ外せます。",
+			props: {
+				tags: { description: "タグ。1 行に 1 つ、またはコンマ区切り。" },
+				label: { description: "このグループが何のものか。読み上げにも使われます。" },
+				size: { description: "グループ内のすべてのタグの大きさ。" },
+				removable: { description: "すべてのタグに × を付けます。" },
+				selection: { description: "タグを選べるかどうかと、一度にいくつ選べるか。" },
+				selected: { description: "選ばれているタグ。tags と同じ名前で指定します。" },
+				emphasized: { description: "選ばれたタグを灰色ではなくアクセント色で描きます。" },
+				disabled: { description: "グループ全体を灰色にします。" },
+				active: { description: "矢印キーがどのタグにあるか。" },
+			},
+			presets: {
+				default: "既定",
+				removable: "× つき",
+				picking: "複数選択",
+				oneAtATime: "単一選択",
+				small: "小",
+				disabled: "無効",
+			},
+			slots: {
+				default: "tags の文字の代わりに置く `<Tag>` の子要素。",
+			},
+			events: {
+				change: "タグが選ばれた、または外されたときに、そのとき選ばれているすべてとともに。",
+				remove: "タグの × が押されたときに、残ったものとともに。",
+			},
+		},
+		tag: {
+			name: "タグ",
+			description:
+				"選ばれた、または適用された一つのものをチップとして示します。前に印を置くことも、末尾の × で取り除けるようにすることもできます。× のあるタグは取り消せる選択、ないタグは単なる名札です。",
+			props: {
+				label: { description: "タグの文字。" },
+				size: { description: "タグの大きさ。" },
+				icon: { description: "文字の前に置くワークフローアイコン。" },
+				avatar: { description: "タグが人を表すときに文字の前に置く顔。顔と記号は同時に出しません。" },
+				removable: {
+					description: "末尾に × を付けます。× は「外してよい」と知らせるだけで、それ自体は何も消しません。",
+				},
+				selected: { description: "選ばれた状態として描きます。" },
+				emphasized: { description: "選ばれたタグを灰色ではなくアクセント色で描きます。" },
+				invalid: { description: "このタグに問題があります — 多すぎる、許されない、見つからない。" },
+				disabled: { description: "灰色にして、押しても何も起きません。" },
+				value: {
+					description: "表示されている文字がそのもの自体でないときに、何を表すか。remove イベントで渡されます。",
+				},
+				listRole: {
+					description:
+						"周りのリストの中でこのタグが何であるか。単独のタグには役割がありません。リストの外の 'listitem' は検査で見破られる嘘です。",
+				},
+			},
+			presets: {
+				default: "既定",
+				removable: "× つき",
+				icon: "アイコンつき",
+				avatar: "顔つき",
+				selected: "選択済み",
+				invalid: "問題あり",
+				disabled: "無効",
+			},
+			slots: {
+				default: "タグの文字。ただの文字列でないとき。",
+			},
+			events: {
+				remove: "× が押されたときに、そのタグが表すものとともに。",
+			},
+		},
+		"text-field": {
+			name: "テキストフィールド",
+			description:
+				"1 行の入力欄で、名前は上か横に、説明は下に置かれます。受け取る文字の種類を示すため、スマートフォンのキーボードやブラウザーの自動入力もそれに従います。",
+			props: {
+				label: { description: "フィールドの名前。読み上げにも使われます。" },
+				placeholder: {
+					description: "空のときに灰色で出る文字。入力を始めると消えるため、その後も必要なことは名前か説明に書きます。",
+				},
+				value: { description: "フィールドの中身。" },
+				type: { description: "受け取る文字の種類。" },
+				size: { description: "フィールドの大きさ。" },
+				quiet: { description: "枠ではなく 1 本の下線として描きます。" },
+				sideLabel: { description: "名前を上ではなく横に置きます。" },
+				fullWidth: { description: "与えられた幅いっぱいに広がります。" },
+				validation: { description: "中身が確認済みかどうかと、その結果。" },
+				helpText: { description: "何を期待しているかを示す、フィールドの下の文字。" },
+				errorText: { description: "中身が誤っている間、説明の代わりに出る文字。" },
+				maxLength: { description: "受け取れる最大の文字数。0 は無制限。" },
+				showCount: { description: "名前の行の端に、上限までの残りを表示します。" },
+				required: { description: "必ず入力する欄として示します。" },
+				readOnly: { description: "中身は見えますが入力はできません。" },
+				disabled: { description: "灰色にして入力を受け付けません。" },
+				name: { description: "フォームが送るときの名前。" },
+				autoComplete: { description: "ブラウザーがここに自動入力してよいもの。" },
+				pattern: { description: "フォームが入力を照らし合わせるパターン。" },
+			},
+			presets: {
+				default: "既定",
+				help: "残り文字数と説明つき",
+				invalid: "確認して誤り",
+				valid: "確認して正しい",
+				quiet: "静かな表示",
+				sideLabel: "名前を横に",
+				readOnly: "読み取り専用",
+				disabled: "無効",
+			},
+			events: {
+				input: "打鍵ごとに、そのときの中身とともに。",
+				change: "入力が終わったときに、中身とともに。",
+			},
+		},
+		"text-area": {
+			name: "テキストエリア",
+			description:
+				"複数行の入力欄で、名前は上か横に、説明は下に置かれます。ドラッグして大きくすることも、打鍵のたびに自分の高さを測って文章に合わせて伸びることもできます。",
+			props: {
+				label: { description: "エリアの名前。読み上げにも使われます。" },
+				placeholder: { description: "空のときに灰色で出る文字。入力を始めると消えます。" },
+				value: { description: "エリアの中身。" },
+				size: { description: "エリアの大きさ。" },
+				rows: { description: "書き込む前に何行で描くか。0 は Spectrum の最小の高さに任せます。" },
+				grows: { description: "決まった高さの中でスクロールせず、文章とともに伸びます。" },
+				resize: { description: "どの向きにドラッグして大きくできるか。伸びるエリアはドラッグしません。" },
+				quiet: { description: "枠ではなく 1 本の下線として描きます。" },
+				sideLabel: { description: "名前を上ではなく横に置きます。" },
+				fullWidth: { description: "与えられた幅いっぱいに広がります。" },
+				validation: { description: "中身が確認済みかどうかと、その結果。" },
+				helpText: { description: "何を期待しているかを示す、エリアの下の文字。" },
+				errorText: { description: "中身が誤っている間、説明の代わりに出る文字。" },
+				maxLength: { description: "受け取れる最大の文字数。0 は無制限。" },
+				showCount: { description: "名前の行の端に、上限までの残りを表示します。" },
+				required: { description: "必ず入力する欄として示します。" },
+				readOnly: { description: "中身は見えますが入力はできません。" },
+				disabled: { description: "灰色にして入力を受け付けません。" },
+				name: { description: "フォームが送るときの名前。" },
+			},
+			presets: {
+				default: "既定",
+				counted: "残り文字数つき",
+				grows: "文章とともに伸びる",
+				invalid: "確認して誤り",
+				quiet: "静かな表示",
+				fixed: "高さ固定",
+				readOnly: "読み取り専用",
+				disabled: "無効",
+			},
+			events: {
+				input: "打鍵ごとに、そのときの中身とともに。",
+				change: "入力が終わったときに、中身とともに。",
+			},
+		},
+		switch: {
+			name: "スイッチ",
+			description:
+				"切り替えた瞬間に効く設定です。確認の要らない場面に使います。あとでフォームが送る選択にはチェックボックスを使ってください。",
+			props: {
+				label: { description: "スイッチの横の文字。何を切り替えるかを示します。" },
+				size: { description: "スイッチと文字の大きさ。" },
+				checked: { description: "オンかどうか。" },
+				emphasized: { description: "強調表示のスイッチ。重要な設定に。" },
+				readOnly: {
+					description:
+						"読み取りとフォーカスはできますが切り替えられません。ポインターで示し、スクリーンリーダーにも伝えます。",
+				},
+				disabled: { description: "読み取りも切り替えもできません。" },
+				labelFirst: { description: "文字を先に置き、スイッチを末尾に。設定を縦に並べる場合に。" },
+				name: { description: "フォームが送信するときの名前。" },
+				value: { description: "オンのときにフォームが送る値。" },
+				fullWidth: { description: "文字の幅ではなく、列いっぱいに広がります。" },
+			},
+			presets: {
+				default: "デフォルト",
+				on: "オン",
+				settingsRow: "設定の行",
+				readOnly: "読み取り専用",
+				disabled: "使用不可",
+			},
+			events: {
+				change: "切り替えられた（オンかどうかと、持っている値つき）。",
+			},
+		},
 		search: {
 			name: "検索",
 			description:
@@ -2190,6 +2484,10 @@ const ja: Messages = {
 			description: "入・切・どちらでもない、の三つを取る箱。脇の文字も操作の一部で、押せばチェックが付きます。",
 			props: {
 				label: { description: "箱の脇の文字。" },
+				hideLabel: {
+					description:
+						"ラベルを読み上げには使い、画面には出しません。表の列の見出しにあるチェックボックスなど、置かれた場所から意味が分かる場合に。",
+				},
 				size: { description: "箱と文字の大きさ。" },
 				checked: { description: "チェックが付いている。" },
 				indeterminate: { description: "入でも切でもない状態。配下の一部だけが選ばれている親の箱が示す横線です。" },

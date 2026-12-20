@@ -12,6 +12,7 @@ export const checkboxDocs = defineDocs({
 	},
 	props: {
 		label: { type: "string", default: "", example: "Remember me", group: "content" },
+		hideLabel: { type: "boolean", default: false, group: "appearance" },
 		size: { type: "enum", default: "M", group: "appearance", options: enumOptions(CHECKBOX_SIZES) },
 		checked: { type: "boolean", default: false, group: "state" },
 		indeterminate: { type: "boolean", default: false, group: "state" },

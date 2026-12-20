@@ -132,6 +132,11 @@ const de: Messages = {
 			progress: "Fortschritt",
 		},
 		values: {
+			asc: "Kleinste zuerst",
+			desc: "Größte zuerst",
+			rectangle: "Rechteck",
+			password: "Passwort",
+			time: "Uhrzeit",
 			noSearchResults: "Keine Treffer",
 			timeout: "Zeitüberschreitung",
 			unauthorized: "Nicht erlaubt",
@@ -282,6 +287,325 @@ const de: Messages = {
 		},
 	},
 	components: {
+		table: {
+			name: "Tabelle",
+			description:
+				"Spalten von Werten, mit einem Kopf zum Sortieren, Zeilen zum Ankreuzen und Zeilen, die sich darunter für mehr öffnen. Das Sortieren nennt Spalte und Richtung; sortiert wird von der Seite selbst, denn sie weiß, was ihre Werte bedeuten.",
+			props: {
+				columns: { description: "Die Spalten, nacheinander als 'schlüssel=Name' geschrieben." },
+				rows: {
+					description:
+						"Die Zeilen, eine pro Zeile, Zellen durch einen Strich getrennt. Eine Zeile, die mit > beginnt, ist das Detail der Zeile darüber.",
+				},
+				label: { description: "Worum es in der Tabelle geht; wird mit vorgelesen." },
+				size: { description: "Schriftgröße in der Tabelle." },
+				density: {
+					description: "Wie hoch die Zeilen sind. Kompakt zeigt mehr auf einmal, weit ist leichter zu lesen.",
+				},
+				quiet: { description: "Keine Umrandung um die ganze Tabelle, für eine, die in einem eigenen Bereich sitzt." },
+				emphasized: { description: "Stellt angekreuzte Zeilen in der Akzentfarbe statt in Grau dar." },
+				sortable: {
+					description:
+						"Macht die Spalten sortierbar. Die Tabelle nennt Spalte und Richtung, ordnet die Zeilen aber nicht um.",
+				},
+				sortColumn: { description: "Welche Spalte sortiert ist, über ihren Schlüssel." },
+				sortDirection: { description: "In welche Richtung diese Spalte sortiert ist." },
+				selection: { description: "Ob Zeilen angekreuzt werden können und wie viele auf einmal." },
+				selected: { description: "Welche Zeilen angekreuzt sind, über ihre Schlüssel." },
+				expandable: { description: "Lässt Zeilen sich darunter für ihr Detail öffnen." },
+				expanded: { description: "Welche Zeilen offen sind, über ihre Schlüssel." },
+				stickyHeader: {
+					description:
+						"Hält den Kopf fest, während der Rumpf darunter scrollt. Dafür braucht es eine Höhe zum Scrollen.",
+				},
+				maxHeight: { description: "Wie hoch die Tabelle werden darf, bevor sie scrollt. 0 heißt so hoch sie mag." },
+			},
+			presets: {
+				default: "Standard",
+				sortable: "Sortierbare Spalten",
+				picking: "Zeilen ankreuzbar",
+				expandable: "Zeilen, die sich öffnen",
+				sticky: "Kopf bleibt stehen",
+				compact: "Kompakt und leise",
+				spacious: "Weit",
+			},
+			slots: {
+				default: "`<TableRow>`- und `<TableCell>`-Kinder anstelle der Zeilen in rows.",
+			},
+			events: {
+				sort: "Wenn ein Spaltenkopf gedrückt wird, mit der Spalte und der jetzigen Richtung.",
+				change: "Wenn eine Zeile an- oder abgekreuzt wird, mit allen jetzt angekreuzten Zeilen.",
+				expand: "Wenn eine Zeile geöffnet oder geschlossen wird, mit allen jetzt offenen Zeilen.",
+			},
+		},
+		"swatch-group": {
+			name: "Farbfeldgruppe",
+			description:
+				"Mehrere Farbfelder in einem Raster, die bei Platzmangel in die nächste Zeile umbrechen. Die Gruppe ist ein Tabstopp, und die Pfeiltasten wechseln zwischen den Farbfeldern darin.",
+			props: {
+				colors: {
+					description: "Die Farben, eine pro Zeile oder durch Kommas getrennt, in jeder Form, die CSS annimmt.",
+				},
+				label: { description: "Worum es in der Gruppe geht; wird mit vorgelesen." },
+				size: { description: "Größe aller Farbfelder in der Gruppe." },
+				density: {
+					description:
+						"Wie viel Platz dazwischen liegt. Ein enges Raster wirkt wie eine Farbfläche, ein weites wie einzelne Dinge zur Auswahl.",
+				},
+				selection: { description: "Ob Farben ausgewählt werden können und wie viele auf einmal." },
+				selected: { description: "Welche Farben ausgewählt sind, mit denselben Namen wie in colors." },
+				border: { description: "Die Umrandung aller Farbfelder der Gruppe." },
+				rounding: { description: "Wie rund die Ecken aller Farbfelder sind." },
+				disabled: { description: "Graut die ganze Gruppe aus." },
+				active: { description: "Auf welchem Farbfeld die Pfeiltasten stehen." },
+			},
+			presets: {
+				default: "Standard",
+				picked: "Eine ausgewählt",
+				compact: "Eng gepackt",
+				several: "Mehrere auf einmal",
+				round: "Ganz rund",
+				disabled: "Deaktiviert",
+			},
+			slots: {
+				default: "`<Swatch>`-Kinder anstelle der Farben in colors.",
+			},
+			events: {
+				change: "Wenn eine Farbe aus- oder abgewählt wird, mit allem, was jetzt ausgewählt ist.",
+			},
+		},
+		swatch: {
+			name: "Farbfeld",
+			description:
+				"Eine Farbe oder ein Bild als kleiner Block zum Auswählen. Es ist eine Schaltfläche, denn eine Farbe zu wählen heißt etwas zu tun, und es nennt den Namen der Farbe, statt einem Screenreader ein namenloses Quadrat zu überlassen.",
+			props: {
+				color: { description: "Die gezeigte Farbe, in jeder Form, die CSS annimmt." },
+				image: {
+					description:
+						"Ein Bild statt einer Farbe, für ein Muster oder ein Foto. Ein Farbfeld zeigt das eine oder das andere.",
+				},
+				label: { description: "Wie die Farbe heißt; wird anstelle des Wertes vorgelesen." },
+				size: { description: "Größe des Farbfelds." },
+				shape: { description: "Ein Quadrat, oder ein Rechteck, wenn es als Zeile neben einem Namen steht." },
+				rounding: { description: "Wie rund die Ecken sind." },
+				border: {
+					description:
+						"Die Umrandung. Eine helle ist für dunkle Hintergründe, gar keine für ein Raster, in dem jede Kante ein weiteres Farbfeld ist.",
+				},
+				selected: { description: "Stellt es als ausgewählt dar." },
+				nothing: { description: "Gar keine Farbe; wird als Schrägstrich dargestellt." },
+				mixed: {
+					description:
+						"Mehrere Dinge sind ausgewählt und nicht alle haben dieselbe Farbe; wird als Strich dargestellt.",
+				},
+				disabled: { description: "Graut es aus und reagiert nicht auf Klicks." },
+				value: { description: "Wofür es steht, wenn die gezeigte Farbe nicht die Sache selbst ist." },
+			},
+			presets: {
+				default: "Standard",
+				selected: "Ausgewählt",
+				rectangle: "Rechteck",
+				round: "Ganz rund",
+				lightBorder: "Helle Umrandung",
+				nothing: "Keine Farbe",
+				mixed: "Mehrere Farben",
+				disabled: "Deaktiviert",
+			},
+			events: {
+				click: "Wenn es gedrückt wird, mit dem, wofür es steht.",
+			},
+		},
+		"tag-group": {
+			name: "Tag-Gruppe",
+			description:
+				"Mehrere Tags in einer Reihe, die bei Platzmangel in die nächste Zeile umbrechen. Die Gruppe ist ein Tabstopp, die Pfeiltasten wechseln zwischen den Tags darin, und die Rücktaste entfernt eines, wo die Gruppe das erlaubt.",
+			props: {
+				tags: { description: "Die Tags, eines pro Zeile oder durch Kommas getrennt." },
+				label: { description: "Worum es in der Gruppe geht; wird mit vorgelesen." },
+				size: { description: "Größe aller Tags in der Gruppe." },
+				removable: { description: "Gibt jedem Tag ein Kreuz." },
+				selection: { description: "Ob Tags ausgewählt werden können und wie viele auf einmal." },
+				selected: { description: "Welche Tags ausgewählt sind, mit denselben Namen wie in tags." },
+				emphasized: { description: "Stellt ausgewählte Tags in der Akzentfarbe statt in Grau dar." },
+				disabled: { description: "Graut die ganze Gruppe aus." },
+				active: { description: "Auf welchem Tag die Pfeiltasten stehen." },
+			},
+			presets: {
+				default: "Standard",
+				removable: "Mit Kreuzen",
+				picking: "Mehrere auf einmal",
+				oneAtATime: "Eines auf einmal",
+				small: "Klein",
+				disabled: "Deaktiviert",
+			},
+			slots: {
+				default: "`<Tag>`-Kinder anstelle der Wörter in tags.",
+			},
+			events: {
+				change: "Wenn ein Tag aus- oder abgewählt wird, mit allem, was jetzt ausgewählt ist.",
+				remove: "Wenn das Kreuz eines Tags gedrückt wird, mit dem, was übrig bleibt.",
+			},
+		},
+		tag: {
+			name: "Tag",
+			description:
+				"Eine ausgewählte oder angewendete Sache, als Chip dargestellt, wahlweise mit einem Zeichen davor und einem Kreuz zum Entfernen. Ein Tag mit Kreuz ist eine Wahl, die zurückgenommen werden kann; eines ohne ist eine Beschriftung.",
+			props: {
+				label: { description: "Die Wörter des Tags." },
+				size: { description: "Größe des Tags." },
+				icon: { description: "Ein Workflow-Symbol vor den Wörtern." },
+				avatar: {
+					description:
+						"Ein Gesicht vor den Wörtern, wenn das Tag für eine Person steht. Ein Tag zeigt Gesicht oder Symbol, nicht beides.",
+				},
+				removable: {
+					description: "Setzt ein Kreuz ans Ende. Es meldet nur, dass das Tag weg soll, und entfernt selbst nichts.",
+				},
+				selected: { description: "Stellt es als ausgewählt dar." },
+				emphasized: { description: "Stellt ein ausgewähltes Tag in der Akzentfarbe statt in Grau dar." },
+				invalid: { description: "Mit diesem stimmt etwas nicht — zu viele, nicht erlaubt, nicht gefunden." },
+				disabled: { description: "Graut es aus und reagiert nicht auf Klicks." },
+				value: {
+					description:
+						"Wofür es steht, wenn die gezeigten Wörter nicht die Sache selbst sind. Das geht mit dem remove-Ereignis hinaus.",
+				},
+				listRole: {
+					description:
+						"Was dieses Tag in der Liste um es herum ist. Ein einzelnes Tag hat keine Rolle: 'listitem' außerhalb einer Liste ist eine Lüge, die ein Prüfer bemerkt.",
+				},
+			},
+			presets: {
+				default: "Standard",
+				removable: "Mit Kreuz",
+				icon: "Mit Symbol",
+				avatar: "Mit Gesicht",
+				selected: "Ausgewählt",
+				invalid: "Etwas stimmt nicht",
+				disabled: "Deaktiviert",
+			},
+			slots: {
+				default: "Die Wörter des Tags, wenn sie kein einfacher Text sind.",
+			},
+			events: {
+				remove: "Wenn das Kreuz gedrückt wird, mit dem, wofür das Tag steht.",
+			},
+		},
+		"text-field": {
+			name: "Textfeld",
+			description:
+				"Eine Zeile Text, mit dem Namen darüber oder daneben und der Hilfe darunter. Das Feld sagt, welche Art von Text es annimmt, und das bestimmt die Tastatur auf dem Handy und was der Browser ausfüllen darf.",
+			props: {
+				label: { description: "Der Name des Feldes, der mit vorgelesen wird." },
+				placeholder: {
+					description:
+						"Graue Wörter im leeren Feld. Sie verschwinden, sobald getippt wird; was weiter gebraucht wird, gehört in den Namen oder die Hilfe.",
+				},
+				value: { description: "Was im Feld steht." },
+				type: { description: "Welche Art von Text es annimmt." },
+				size: { description: "Größe des Feldes." },
+				quiet: { description: "Zeichnet es als einzelne Linie statt als Kasten." },
+				sideLabel: { description: "Setzt den Namen neben das Feld statt darüber." },
+				fullWidth: { description: "Nimmt die ganze verfügbare Breite ein." },
+				validation: { description: "Ob der Inhalt geprüft wurde und wie es ausging." },
+				helpText: { description: "Worte unter dem Feld, die sagen, was erwartet wird." },
+				errorText: { description: "Worte unter dem Feld, solange der Inhalt falsch ist, anstelle der Hilfe." },
+				maxLength: { description: "Die meisten Zeichen, die es annimmt. 0 heißt kein Limit." },
+				showCount: { description: "Zeigt am Ende der Namenszeile, wie viel vom Limit übrig ist." },
+				required: { description: "Kennzeichnet es als Pflichtfeld." },
+				readOnly: { description: "Zeigt den Inhalt, nimmt aber keine Eingabe an." },
+				disabled: { description: "Graut es aus und nimmt keine Eingabe an." },
+				name: { description: "Unter welchem Namen ein Formular es sendet." },
+				autoComplete: { description: "Was der Browser hier ausfüllen darf." },
+				pattern: { description: "Das Muster, gegen das ein Formular die Eingabe prüft." },
+			},
+			presets: {
+				default: "Standard",
+				help: "Mit Zähler und Hilfe",
+				invalid: "Geprüft und falsch",
+				valid: "Geprüft und richtig",
+				quiet: "Leise",
+				sideLabel: "Name daneben",
+				readOnly: "Nur lesen",
+				disabled: "Deaktiviert",
+			},
+			events: {
+				input: "Bei jedem Tastendruck, mit dem jetzigen Inhalt.",
+				change: "Wenn das Tippen endet, mit dem Inhalt des Feldes.",
+			},
+		},
+		"text-area": {
+			name: "Textbereich",
+			description:
+				"Mehrere Zeilen Text, mit dem Namen darüber oder daneben und der Hilfe darunter. Er lässt sich größer ziehen oder wächst mit dem Text mit, wobei er sich nach jedem Tastendruck selbst vermisst.",
+			props: {
+				label: { description: "Der Name des Bereichs, der mit vorgelesen wird." },
+				placeholder: { description: "Graue Wörter im leeren Bereich. Sie verschwinden, sobald getippt wird." },
+				value: { description: "Was im Bereich steht." },
+				size: { description: "Größe des Bereichs." },
+				rows: {
+					description: "Mit wie vielen Zeilen er anfangs gezeichnet wird. 0 überlässt es Spectrums kleinster Höhe.",
+				},
+				grows: { description: "Er wächst mit dem Text, statt in fester Höhe zu scrollen." },
+				resize: {
+					description: "In welche Richtung er größer gezogen werden darf. Ein mitwachsender Bereich wird nie gezogen.",
+				},
+				quiet: { description: "Zeichnet ihn als einzelne Linie statt als Kasten." },
+				sideLabel: { description: "Setzt den Namen neben den Bereich statt darüber." },
+				fullWidth: { description: "Nimmt die ganze verfügbare Breite ein." },
+				validation: { description: "Ob der Inhalt geprüft wurde und wie es ausging." },
+				helpText: { description: "Worte unter dem Bereich, die sagen, was erwartet wird." },
+				errorText: { description: "Worte unter dem Bereich, solange der Inhalt falsch ist, anstelle der Hilfe." },
+				maxLength: { description: "Die meisten Zeichen, die er annimmt. 0 heißt kein Limit." },
+				showCount: { description: "Zeigt am Ende der Namenszeile, wie viel vom Limit übrig ist." },
+				required: { description: "Kennzeichnet ihn als Pflichtfeld." },
+				readOnly: { description: "Zeigt den Inhalt, nimmt aber keine Eingabe an." },
+				disabled: { description: "Graut ihn aus und nimmt keine Eingabe an." },
+				name: { description: "Unter welchem Namen ein Formular ihn sendet." },
+			},
+			presets: {
+				default: "Standard",
+				counted: "Mit Zähler",
+				grows: "Wächst mit dem Text",
+				invalid: "Geprüft und falsch",
+				quiet: "Leise",
+				fixed: "Feste Höhe",
+				readOnly: "Nur lesen",
+				disabled: "Deaktiviert",
+			},
+			events: {
+				input: "Bei jedem Tastendruck, mit dem jetzigen Inhalt.",
+				change: "Wenn das Tippen endet, mit dem Inhalt des Bereichs.",
+			},
+		},
+		switch: {
+			name: "Schalter",
+			description:
+				"Eine Einstellung, die sofort greift. Für Fälle ohne Bestätigung; ein Kontrollkästchen ist für eine Wahl, die ein Formular später sendet.",
+			props: {
+				label: { description: "Die Worte neben dem Schalter: was er einschaltet." },
+				size: { description: "Größe des Schalters und seiner Worte." },
+				checked: { description: "Ob er an ist." },
+				emphasized: { description: "Der akzentuierte Schalter, für eine Einstellung mit Gewicht." },
+				readOnly: {
+					description: "Lesbar und erreichbar, aber nicht umlegbar; der Zeiger zeigt es, und Screenreader erfahren es.",
+				},
+				disabled: { description: "Weder lesbar noch umlegbar." },
+				labelFirst: { description: "Die Worte zuerst, der Schalter am Ende — für eine Spalte von Einstellungen." },
+				name: { description: "Unter welchem Namen ein Formular ihn sendet." },
+				value: { description: "Was ein Formular sendet, wenn er an ist." },
+				fullWidth: { description: "Er füllt seine Spalte statt nur die Breite seiner Worte." },
+			},
+			presets: {
+				default: "Standard",
+				on: "An",
+				settingsRow: "Eine Reihe Einstellungen",
+				readOnly: "Schreibgeschützt",
+				disabled: "Deaktiviert",
+			},
+			events: {
+				change: "Er wurde umgelegt — mit dem neuen Zustand und dem Wert, den er trägt.",
+			},
+		},
 		search: {
 			name: "Suche",
 			description:
@@ -2391,6 +2715,10 @@ const de: Messages = {
 				"Ein Kästchen, das an, aus oder weder noch ist. Die Worte daneben gehören dazu: ein Klick darauf setzt das Häkchen.",
 			props: {
 				label: { description: "Die Worte neben dem Kästchen." },
+				hideLabel: {
+					description:
+						"Die Beschriftung wird vorgelesen, aber nicht gezeichnet — für ein Kästchen, dessen Sinn sich aus seinem Platz ergibt, etwa am Kopf einer Tabellenspalte.",
+				},
 				size: { description: "Größe des Kästchens und seiner Worte." },
 				checked: { description: "Das Kästchen ist angehakt." },
 				indeterminate: {

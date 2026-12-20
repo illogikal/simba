@@ -92,7 +92,12 @@
         "@spectrum-css/statuslight": "^9.2.0",
         "@spectrum-css/steplist": "^7.2.0",
         "@spectrum-css/stepper": "^7.2.0",
+        "@spectrum-css/swatch": "^8.2.0",
+        "@spectrum-css/swatchgroup": "^5.2.0",
+        "@spectrum-css/switch": "^6.2.0",
+        "@spectrum-css/table": "^8.2.0",
         "@spectrum-css/tag": "^10.2.0",
+        "@spectrum-css/taggroup": "^7.2.0",
         "@spectrum-css/textfield": "^8.2.0",
         "culori": "^4.0.2",
         "imba": "catalog:",
@@ -414,9 +419,19 @@
 
     "@spectrum-css/stepper": ["@spectrum-css/stepper@7.2.0", "", { "peerDependencies": { "@spectrum-css/actionbutton": ">=7.0.0 <8.0.0", "@spectrum-css/icon": ">=9.0.0 <10.0.0", "@spectrum-css/infieldbutton": ">=6.0.0 <7.0.0", "@spectrum-css/textfield": ">=8.0.0 <9.0.0", "@spectrum-css/tokens": ">=16.0.0 <17.0.0" }, "optionalPeers": ["@spectrum-css/actionbutton", "@spectrum-css/icon", "@spectrum-css/infieldbutton", "@spectrum-css/textfield", "@spectrum-css/tokens"] }, "sha512-ZL/sDiwmClmPqMOCv7VnJrnRxPHPYmUi3XNACShaeO5jSMJuAtGJDbHMKtyoZ/kHOyZ9tUajgEsdj3gouMihCQ=="],
 
+    "@spectrum-css/swatch": ["@spectrum-css/swatch@8.2.0", "", { "peerDependencies": { "@spectrum-css/opacitycheckerboard": ">=4.0.0 <5.0.0", "@spectrum-css/tokens": ">=16.0.0 <17.0.0" }, "optionalPeers": ["@spectrum-css/opacitycheckerboard", "@spectrum-css/tokens"] }, "sha512-Jg7kOXBDRc+mKsNCqKq1VIv9RtoHftZzlHWg411Nc+X3r7DITw6U4htgCzFlhPdk0frrXEfzG/XDDo0ZLgxhsw=="],
+
+    "@spectrum-css/swatchgroup": ["@spectrum-css/swatchgroup@5.2.0", "", { "peerDependencies": { "@spectrum-css/swatch": ">=8.0.0 <9.0.0", "@spectrum-css/tokens": ">=16.0.0 <17.0.0" }, "optionalPeers": ["@spectrum-css/swatch", "@spectrum-css/tokens"] }, "sha512-L8+NG9CGD6R0gQS8WfhRZ9vMExUPacqOJoOYC02Rqcnxi2MH3hr83xPO1kz1mlel/ujAwqSWNUoV91arI5TLaw=="],
+
+    "@spectrum-css/switch": ["@spectrum-css/switch@6.2.0", "", { "peerDependencies": { "@spectrum-css/tokens": ">=16.0.1" }, "optionalPeers": ["@spectrum-css/tokens"] }, "sha512-qvoU7zYjMdMAqlqHiw2JtNN3Al/0v/Zr1Q4zPGzGFrjXT7YGblwm086Zye04EsuLVuIWWOr09j3o3BhUSVhu+A=="],
+
+    "@spectrum-css/table": ["@spectrum-css/table@8.2.0", "", { "peerDependencies": { "@spectrum-css/button": ">=14.0.0 <15.0.0", "@spectrum-css/checkbox": ">=10.0.0 <11.0.0", "@spectrum-css/icon": ">=9.0.0 <10.0.0", "@spectrum-css/thumbnail": ">=8.0.0 <9.0.0", "@spectrum-css/tokens": ">=16.0.0 <17.0.0" }, "optionalPeers": ["@spectrum-css/button", "@spectrum-css/checkbox", "@spectrum-css/icon", "@spectrum-css/thumbnail", "@spectrum-css/tokens"] }, "sha512-9LccDkKBvcEL9IFiteXjoFcUG/2PzGXkpsowUvqyZ5vJ2eU17Zj4/YO/E+wtFjgqRFay9MWFqmA+Mki9uid74A=="],
+
     "@spectrum-css/tabs": ["@spectrum-css/tabs@6.2.0", "", { "peerDependencies": { "@spectrum-css/icon": ">=9.0.0 <10.0.0", "@spectrum-css/menu": ">=9.0.0 <10.0.0", "@spectrum-css/picker": ">=9.0.0 <10.0.0", "@spectrum-css/tokens": ">=16.0.0 <17.0.0" }, "optionalPeers": ["@spectrum-css/icon", "@spectrum-css/menu", "@spectrum-css/picker", "@spectrum-css/tokens"] }, "sha512-hFnO6IlJIGOn2o8leFqhrIXDLiTonOGCHdVk1hZ+8ut/8lGBiPfoom5ls/oyAHE0PfGYqMmfmf5TNY/A/CShmA=="],
 
     "@spectrum-css/tag": ["@spectrum-css/tag@10.2.0", "", { "peerDependencies": { "@spectrum-css/avatar": ">=9.0.0 <10.0.0", "@spectrum-css/clearbutton": ">=7.0.0 <8.0.0", "@spectrum-css/icon": ">=9.0.0 <10.0.0", "@spectrum-css/tokens": ">=16.0.0 <17.0.0" }, "optionalPeers": ["@spectrum-css/avatar", "@spectrum-css/clearbutton", "@spectrum-css/icon", "@spectrum-css/tokens"] }, "sha512-qBxIyCQW8cy9wHN0p4v4GnorVkD8rWd5unFAtwDJaGxq3QNljF70sR4+PY+FfTyqub3q+AbFrP7irvGiZ4tgbQ=="],
+
+    "@spectrum-css/taggroup": ["@spectrum-css/taggroup@7.2.0", "", { "peerDependencies": { "@spectrum-css/tag": ">=10.0.0 <11.0.0", "@spectrum-css/tokens": ">=16.0.0 <17.0.0" }, "optionalPeers": ["@spectrum-css/tag", "@spectrum-css/tokens"] }, "sha512-vQPKDJl/7TdIeU+2+O89Ao760G1JiCvNJkthcaMOX3grC8Tl4XEg2yykk66jNNs0vENMfat0Db1y+03EnuVZ8w=="],
 
     "@spectrum-css/textfield": ["@spectrum-css/textfield@8.2.0", "", { "peerDependencies": { "@spectrum-css/helptext": ">=7.0.0 <8.0.0", "@spectrum-css/tokens": ">=16.0.0 <17.0.0" }, "optionalPeers": ["@spectrum-css/helptext", "@spectrum-css/tokens"] }, "sha512-Tuc1UJ7VSmLAQsIKzOTjfg/NoAtUCmP4lpAO4Uxifr0C+3dVjiQn1azOOvK7NjM9Fha+wPxajvET39o0tQ9PZQ=="],
 

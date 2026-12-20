@@ -65,6 +65,7 @@ export tag Checkbox
 				# 'false', not null: a dashed attribute set to null is written out as the word
 				# "null", which is not a value aria-readonly has
 				aria-readonly=(store.readOnly ? 'true' : 'false')
+				ariaLabel=store.accessibleLabel
 				ariaInvalid=store.ariaInvalid
 				@change=handleChange
 			>
@@ -88,7 +89,7 @@ export tag Checkbox
 							.spectrum-UIIcon--medium=(part.scale == 'medium')
 							.spectrum-UIIcon--large=(part.scale == 'large')
 						>
-			if store.label
+			if store.showLabel
 				<span.spectrum-Checkbox-label> store.label
 
 connectStore(Checkbox, CheckboxStore)

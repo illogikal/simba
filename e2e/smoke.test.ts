@@ -3465,12 +3465,15 @@ describe("Batch 13 behaviour in the page", () => {
 		await page.waitForTimeout(350);
 		await page.locator(".isn-Search-card [role=option]", { hasText: "Grape" }).click();
 		await page.waitForTimeout(350);
-		expect(await page.locator(".isn-Stage-canvas .spectrum-Tag-label").allTextContents()).toEqual(["Pear", "Grape"]);
+		expect(await page.locator(".isn-Stage-canvas .spectrum-Tag-itemLabel").allTextContents()).toEqual([
+			"Pear",
+			"Grape",
+		]);
 		// the field is emptied once the pick has become a chip
 		expect(await input.inputValue()).toBe("");
 		await page.locator(".isn-Stage-canvas .isn-Search-tag .spectrum-ClearButton").first().click();
 		await page.waitForTimeout(350);
-		expect(await page.locator(".isn-Stage-canvas .spectrum-Tag-label").allTextContents()).toEqual(["Grape"]);
+		expect(await page.locator(".isn-Stage-canvas .spectrum-Tag-itemLabel").allTextContents()).toEqual(["Grape"]);
 		expect(errors).toEqual([]);
 		await page.close();
 	});
@@ -3481,6 +3484,257 @@ describe("Batch 13 behaviour in the page", () => {
 		);
 		await page.waitForTimeout(400);
 		expect((await page.locator(".isn-Search-card [role=option]").first().innerText()).trim()).toContain("Loading");
+		expect(errors).toEqual([]);
+		await page.close();
+	});
+	test("a switch is a real switch, and a read-only one flicks back", async () => {
+		const { page, errors } = await open("/components/switch?label=Wi-Fi");
+		const input = page.locator(".isn-Stage-canvas .isn-Switch-input");
+		expect(await input.getAttribute("role")).toBe("switch");
+		await input.click();
+		await page.waitForTimeout(250);
+		expect(await input.isChecked()).toBe(true);
+
+		const held = await open("/components/switch?label=Managed&checked=true&readOnly=true");
+		const locked = held.page.locator(".isn-Stage-canvas .isn-Switch-input");
+		expect(await locked.getAttribute("aria-readonly")).toBe("true");
+		await locked.click();
+		await held.page.waitForTimeout(250);
+		// the flick is undone: a read-only switch shows a setting rather than changing one
+		expect(await locked.isChecked()).toBe(true);
+		expect(errors).toEqual([]);
+		expect(held.errors).toEqual([]);
+		await page.close();
+		await held.page.close();
+	});
+
+	test("a text field counts down to its limit and stops at it", async () => {
+		const { page, errors } = await open(
+			"/components/text-field?label=Nickname&maxLength=8&showCount=true&helpText=Up+to+8+letters",
+		);
+		const input = page.locator(".isn-Stage-canvas .isn-TextField-input");
+		const count = page.locator(".isn-Stage-canvas .isn-TextField-count");
+		expect((await count.innerText()).trim()).toBe("8");
+		await input.click();
+		await input.type("Ada", { delay: 30 });
+		await page.waitForTimeout(250);
+		expect((await count.innerText()).trim()).toBe("5");
+		// the field itself will not take more than it says
+		await input.type("Lovelace", { delay: 20 });
+		await page.waitForTimeout(250);
+		expect((await input.inputValue()).length).toBe(8);
+		expect(errors).toEqual([]);
+		await page.close();
+	});
+
+	test("a checked field says so to a screen reader, and shows which way it went", async () => {
+		const { page, errors } = await open(
+			"/components/text-field?label=Email&value=nope&validation=invalid&errorText=Enter+an+email+address",
+		);
+		const input = page.locator(".isn-Stage-canvas .isn-TextField-input");
+		expect(await input.getAttribute("aria-invalid")).toBe("true");
+		// the error replaces the help text rather than stacking under it
+		expect(await page.locator(".isn-Stage-canvas .isn-TextField-help").innerText()).toContain("Enter an email address");
+		expect(await page.locator(".isn-Stage-canvas .isn-TextField-validationIcon").count()).toBe(1);
+
+		const good = await open("/components/text-field?label=Email&value=ada%40example.com&validation=valid");
+		expect(await good.page.locator(".isn-Stage-canvas .isn-TextField-input").getAttribute("aria-invalid")).toBe(
+			"false",
+		);
+		expect(errors).toEqual([]);
+		expect(good.errors).toEqual([]);
+		await page.close();
+		await good.page.close();
+	});
+
+	test("a text area is as tall as the rows it was asked for, and a growing one follows the writing", async () => {
+		const { page, errors } = await open("/components/text-area?label=Notes&rows=4");
+		const four = await page.locator(".isn-Stage-canvas .isn-TextArea-input").boundingBox();
+		const small = await open("/components/text-area?label=Notes&rows=2");
+		const two = await small.page.locator(".isn-Stage-canvas .isn-TextArea-input").boundingBox();
+		expect(four!.height).toBeGreaterThan(two!.height);
+
+		const grows = await open("/components/text-area?label=Message&grows=true&value=one+line");
+		const area = grows.page.locator(".isn-Stage-canvas .isn-TextArea-input");
+		const before = (await area.boundingBox())!.height;
+		await area.click();
+		await area.press("End");
+		await area.type("\nand another\nand a third", { delay: 20 });
+		await grows.page.waitForTimeout(250);
+		expect((await area.boundingBox())!.height).toBeGreaterThan(before);
+		expect(errors).toEqual([]);
+		expect(grows.errors).toEqual([]);
+		await page.close();
+		await small.page.close();
+		await grows.page.close();
+	});
+
+	test("a tag's cross reports what it stands for, and a plain tag has none", async () => {
+		const { page, errors } = await open("/components/tag?label=Oranges&removable=true");
+		expect(await page.locator(".isn-Stage-canvas .isn-Tag-label").innerText()).toBe("Oranges");
+		expect(await page.locator(".isn-Stage-canvas .isn-Tag-clear").count()).toBe(1);
+
+		const plain = await open("/components/tag?label=Oranges");
+		expect(await plain.page.locator(".isn-Stage-canvas .isn-Tag-clear").count()).toBe(0);
+		// a disabled tag's cross goes: there is nothing to be done with it
+		const off = await open("/components/tag?label=Oranges&removable=true&disabled=true");
+		expect(await off.page.locator(".isn-Stage-canvas .isn-Tag-clear").count()).toBe(0);
+		expect(errors).toEqual([]);
+		expect(plain.errors).toEqual([]);
+		expect(off.errors).toEqual([]);
+		await page.close();
+		await plain.page.close();
+		await off.page.close();
+	});
+
+	test("a tag group is walked with the arrow keys, and Backspace takes one away", async () => {
+		const { page, errors } = await open(
+			"/components/tag-group?label=Fruit&tags=Oranges%2C+Apples%2C+Pears&removable=true",
+		);
+		const tags = page.locator(".isn-Stage-canvas .isn-TagGroup .isn-Tag");
+		expect(await tags.count()).toBe(3);
+		await tags.first().focus();
+		await page.keyboard.press("ArrowRight");
+		await page.waitForTimeout(200);
+		expect(await page.evaluate(() => document.activeElement?.textContent?.trim())).toBe("Apples");
+		await page.keyboard.press("Backspace");
+		await page.waitForTimeout(300);
+		expect(await page.locator(".isn-Stage-canvas .isn-Tag-label").allTextContents()).toEqual(["Oranges", "Pears"]);
+		expect(errors).toEqual([]);
+		await page.close();
+	});
+
+	test("picking in a tag group says what is picked, several at a time", async () => {
+		const { page, errors } = await open(
+			"/components/tag-group?label=Fruit&tags=Oranges%2C+Apples%2C+Pears&selection=multiple",
+		);
+		const tags = page.locator(".isn-Stage-canvas .isn-TagGroup .isn-Tag");
+		await tags.nth(0).click();
+		await page.waitForTimeout(200);
+		await tags.nth(2).click();
+		await page.waitForTimeout(250);
+		expect(
+			await page
+				.locator(".isn-Stage-canvas .isn-TagGroup .isn-Tag")
+				.evaluateAll((els) => els.map((el) => el.getAttribute("aria-selected"))),
+		).toEqual(["true", "false", "true"]);
+		expect(errors).toEqual([]);
+		await page.close();
+	});
+
+	test("a swatch paints what it stands for and says what it is called", async () => {
+		const { page, errors } = await open("/components/swatch?color=%234bcf7f&label=Celery");
+		const button = page.locator(".isn-Stage-canvas .isn-Swatch-button");
+		expect(await button.getAttribute("aria-label")).toBe("Celery");
+		expect(
+			await page
+				.locator(".isn-Stage-canvas .isn-Swatch-fill")
+				.evaluate((el) => getComputedStyle(el, "::before").backgroundColor),
+		).toBe("rgb(75, 207, 127)");
+		// a swatch for nothing, and one for several colours at once, are not colours of their own
+		const none = await open("/components/swatch?nothing=true&label=No+fill");
+		expect(await none.page.locator(".isn-Stage-canvas .isn-Swatch-button").getAttribute("aria-label")).toBe("None");
+		const mixed = await open("/components/swatch?mixed=true");
+		expect(await mixed.page.locator(".isn-Stage-canvas .isn-Swatch-mixed").count()).toBe(1);
+		expect(errors).toEqual([]);
+		expect(none.errors).toEqual([]);
+		expect(mixed.errors).toEqual([]);
+		await page.close();
+		await none.page.close();
+		await mixed.page.close();
+	});
+
+	test("a swatch group picks one colour at a time, and the arrows walk it", async () => {
+		const { page, errors } = await open(
+			"/components/swatch-group?label=Brand&colors=%234bcf7f%2C+%230af%2C+%23f50&selected=%230af",
+		);
+		const swatches = page.locator(".isn-Stage-canvas .isn-SwatchGroup .isn-Swatch-button");
+		expect(await swatches.evaluateAll((els) => els.map((el) => el.getAttribute("aria-pressed")))).toEqual([
+			"false",
+			"true",
+			"false",
+		]);
+		await swatches.nth(2).click();
+		await page.waitForTimeout(300);
+		expect(await swatches.evaluateAll((els) => els.map((el) => el.getAttribute("aria-pressed")))).toEqual([
+			"false",
+			"false",
+			"true",
+		]);
+		await swatches.first().focus();
+		await page.keyboard.press("ArrowRight");
+		await page.waitForTimeout(200);
+		expect(await page.evaluate(() => document.activeElement?.getAttribute("aria-label"))).toBe("#0af");
+		expect(errors).toEqual([]);
+		await page.close();
+	});
+
+	test("a table's head sorts a column, and says which way to a screen reader", async () => {
+		const { page, errors } = await open(
+			"/components/table?label=Files&columns=name%3DName%2C+size%3DSize&rows=readme.md+%7C+2+KB%0Apackage.json+%7C+1+KB%0Aindex.imba+%7C+14+KB&sortable=true",
+		);
+		const heads = page.locator(".isn-Stage-canvas .isn-Table-headCell");
+		await heads.nth(0).click();
+		await page.waitForTimeout(350);
+		expect(await heads.evaluateAll((els) => els.map((el) => el.getAttribute("aria-sort")))).toEqual([
+			"ascending",
+			"none",
+		]);
+		expect(
+			await page
+				.locator(".isn-Stage-canvas .spectrum-Table-body .isn-Table-row .isn-Table-cell")
+				.evaluateAll((els) => els.filter((_, i) => i % 2 === 0).map((el) => el.textContent?.trim())),
+		).toEqual(["index.imba", "package.json", "readme.md"]);
+		// a second press on the same column turns it around
+		await heads.nth(0).click();
+		await page.waitForTimeout(350);
+		expect(await heads.nth(0).getAttribute("aria-sort")).toBe("descending");
+		expect(errors).toEqual([]);
+		await page.close();
+	});
+
+	test("a table ticks every row from its head, and opens a row for its detail", async () => {
+		const rows = "readme.md+%7C+2+KB%0A%3E+Written+at+the+top.%0Apackage.json+%7C+1+KB";
+		const { page, errors } = await open(
+			`/components/table?label=Files&columns=name%3DName%2C+size%3DSize&rows=${rows}&selection=multiple`,
+		);
+		await page.locator(".isn-Stage-canvas .isn-Table-head .isn-Table-check input").click();
+		await page.waitForTimeout(350);
+		expect(
+			await page
+				.locator(".isn-Stage-canvas .spectrum-Table-body .isn-Table-row")
+				.evaluateAll((els) => els.map((el) => el.getAttribute("aria-selected"))),
+		).toEqual(["true", "true"]);
+
+		const open2 = await open(
+			`/components/table?label=Files&columns=name%3DName%2C+size%3DSize&rows=${rows}&expandable=true`,
+		);
+		expect(await open2.page.locator(".isn-Stage-canvas .isn-Table-detail").count()).toBe(0);
+		await open2.page.locator(".isn-Stage-canvas .isn-Table-open").first().click();
+		await open2.page.waitForTimeout(350);
+		expect(await open2.page.locator(".isn-Stage-canvas .isn-Table-detail").innerText()).toContain(
+			"Written at the top.",
+		);
+		expect(errors).toEqual([]);
+		expect(open2.errors).toEqual([]);
+		await page.close();
+		await open2.page.close();
+	});
+
+	test("a table with a sticky head scrolls its body under it", async () => {
+		const rows = "a+%7C+1%0Ab+%7C+2%0Ac+%7C+3%0Ad+%7C+4%0Ae+%7C+5%0Af+%7C+6";
+		const { page, errors } = await open(
+			`/components/table?label=Files&columns=name%3DName%2C+size%3DSize&rows=${rows}&stickyHeader=true&maxHeight=120`,
+		);
+		const head = page.locator(".isn-Stage-canvas .isn-Table-head");
+		expect(await head.evaluate((el) => getComputedStyle(el).position)).toBe("sticky");
+		const before = (await head.boundingBox())!.y;
+		await page.locator(".isn-Stage-canvas .spectrum-Table-scroller").evaluate((el) => {
+			el.scrollTop = 80;
+		});
+		await page.waitForTimeout(250);
+		// the head has not moved, though the rows under it have
+		expect(Math.round((await head.boundingBox())!.y - before)).toBe(0);
 		expect(errors).toEqual([]);
 		await page.close();
 	});

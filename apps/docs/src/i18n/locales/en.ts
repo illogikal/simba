@@ -130,6 +130,11 @@ export default {
 			progress: "Progress",
 		},
 		values: {
+			asc: "Smallest first",
+			desc: "Largest first",
+			rectangle: "Rectangle",
+			password: "Password",
+			time: "Time",
 			noSearchResults: "No search results",
 			timeout: "Timed out",
 			unauthorized: "Not allowed",
@@ -280,6 +285,319 @@ export default {
 		},
 	},
 	components: {
+		table: {
+			name: "Table",
+			description:
+				"Columns of values, with a head that can be sorted, rows that can be ticked, and rows that open for more underneath them. Sorting says which column and which way; the page does the sorting itself, because it knows what its values mean.",
+			props: {
+				columns: { description: "The columns, written as 'key=Name' one after another." },
+				rows: {
+					description:
+						"The rows, one per line, cells separated by a bar. A line beginning with > is the detail of the row above it.",
+				},
+				label: { description: "What the table is of, read out with it." },
+				size: { description: "Size of the text in the table." },
+				density: {
+					description: "How tall the rows are. Compact fits more on a screen; spacious is easier to read across.",
+				},
+				quiet: { description: "No outline around the whole table, for one that sits inside a panel of its own." },
+				emphasized: { description: "Draws ticked rows in the accent colour rather than grey." },
+				sortable: {
+					description:
+						"Lets the columns be sorted. The table says which column and which way; it does not reorder the rows.",
+				},
+				sortColumn: { description: "Which column is sorted, by its key." },
+				sortDirection: { description: "Which way that column is sorted." },
+				selection: { description: "Whether rows can be ticked, and how many at once." },
+				selected: { description: "Which rows are ticked, by their keys." },
+				expandable: { description: "Lets rows open for their detail underneath them." },
+				expanded: { description: "Which rows are open, by their keys." },
+				stickyHeader: {
+					description: "Keeps the head in place as the body scrolls under it. It needs a height to scroll inside.",
+				},
+				maxHeight: { description: "How tall the table may grow before it scrolls. 0 is as tall as it likes." },
+			},
+			presets: {
+				default: "Default",
+				sortable: "Sortable columns",
+				picking: "Rows can be ticked",
+				expandable: "Rows that open",
+				sticky: "Head stays put",
+				compact: "Compact and quiet",
+				spacious: "Spacious",
+			},
+			slots: {
+				default: "`<TableRow>` and `<TableCell>` children, in place of the rows in rows.",
+			},
+			events: {
+				sort: "When a column's head is pressed, with the column and which way it is now sorted.",
+				change: "When a row is ticked or unticked, with every row now ticked.",
+				expand: "When a row is opened or shut, with every row now open.",
+			},
+		},
+		"swatch-group": {
+			name: "Swatch group",
+			description:
+				"Several swatches laid out in a grid, wrapping onto the next line as they run out of room. The group is one tab stop, and the arrow keys move between the swatches inside it.",
+			props: {
+				colors: { description: "The colours, one per line or separated by commas, in any form CSS takes." },
+				label: { description: "What the group is of, read out with it." },
+				size: { description: "Size of every swatch in the group." },
+				density: {
+					description:
+						"How much room there is between them. A tight grid reads as one surface of colour; a loose one as separate things to choose from.",
+				},
+				selection: { description: "Whether colours can be picked, and how many at once." },
+				selected: { description: "Which colours are picked, by the same names as the colours." },
+				border: { description: "The outline every swatch in the group is drawn with." },
+				rounding: { description: "How round the corners of every swatch are." },
+				disabled: { description: "Greys the whole group out." },
+				active: { description: "Which swatch the arrow keys are on." },
+			},
+			presets: {
+				default: "Default",
+				picked: "One picked",
+				compact: "Tightly packed",
+				several: "Several at a time",
+				round: "Fully round",
+				disabled: "Disabled",
+			},
+			slots: {
+				default: "`<Swatch>` children, in place of the colours in colors.",
+			},
+			events: {
+				change: "When a colour is picked or unpicked, with everything now picked.",
+			},
+		},
+		swatch: {
+			name: "Swatch",
+			description:
+				"One colour, or one image, as a small block the reader can pick. It is a button, because picking a colour is doing something, and it says what the colour is called rather than leaving a screen reader with an unnamed square.",
+			props: {
+				color: { description: "The colour it shows, in any form CSS takes." },
+				image: {
+					description: "An image in place of a colour, for a pattern or a photo. A swatch shows one or the other.",
+				},
+				label: { description: "What the colour is called, read out in place of the value." },
+				size: { description: "Size of the swatch." },
+				shape: { description: "A square, or a rectangle where it stands beside a name as a row in a list." },
+				rounding: { description: "How round its corners are." },
+				border: {
+					description:
+						"The outline around it. A light one is for a dark background; none at all is for a grid where every edge is another swatch.",
+				},
+				selected: { description: "Draws it as picked." },
+				nothing: { description: "No colour at all, which is drawn as a slash." },
+				mixed: {
+					description: "Several things are picked and they are not all the same colour, which is drawn as a dash.",
+				},
+				disabled: { description: "Greys it out and does nothing when pressed." },
+				value: { description: "What it stands for, where the colour shown is not the thing itself." },
+			},
+			presets: {
+				default: "Default",
+				selected: "Picked",
+				rectangle: "A rectangle",
+				round: "Fully round",
+				lightBorder: "Light outline",
+				nothing: "No colour",
+				mixed: "Several colours",
+				disabled: "Disabled",
+			},
+			events: {
+				click: "When it is pressed, with what it stands for.",
+			},
+		},
+		"tag-group": {
+			name: "Tag group",
+			description:
+				"Several tags laid out in a row, wrapping onto the next line as they run out of room. The group is one tab stop, and the arrow keys move between the tags inside it; Backspace takes one away where the group says they can be.",
+			props: {
+				tags: { description: "The tags, one per line or separated by commas." },
+				label: { description: "What the group is of, read out with it." },
+				size: { description: "Size of every tag in the group." },
+				removable: { description: "Gives every tag a cross." },
+				selection: { description: "Whether tags can be picked, and how many at once." },
+				selected: { description: "Which tags are picked, by the same names as the tags." },
+				emphasized: { description: "Draws picked tags in the accent colour rather than grey." },
+				disabled: { description: "Greys the whole group out." },
+				active: { description: "Which tag the arrow keys are on." },
+			},
+			presets: {
+				default: "Default",
+				removable: "With crosses",
+				picking: "Several at a time",
+				oneAtATime: "One at a time",
+				small: "Small",
+				disabled: "Disabled",
+			},
+			slots: {
+				default: "`<Tag>` children, in place of the words in tags.",
+			},
+			events: {
+				change: "When a tag is picked or unpicked, with everything now picked.",
+				remove: "When a tag's cross is pressed, with what is left.",
+			},
+		},
+		tag: {
+			name: "Tag",
+			description:
+				"One thing that has been chosen or applied, drawn as a chip, with an optional mark in front of it and a cross to take it away. A tag with a cross is a choice the reader can undo; one without is a label.",
+			props: {
+				label: { description: "The words of the tag." },
+				size: { description: "Size of the tag." },
+				icon: { description: "A workflow icon in front of the words." },
+				avatar: {
+					description:
+						"A face in front of the words, where the tag stands for a person. A tag shows a face or a symbol, not both.",
+				},
+				removable: {
+					description: "Puts a cross at the end. It reports that the tag should go and takes nothing away by itself.",
+				},
+				selected: { description: "Draws it as picked." },
+				emphasized: { description: "Draws a picked tag in the accent colour rather than grey." },
+				invalid: { description: "Something is wrong with this one — too many, not allowed, not found." },
+				disabled: { description: "Greys it out and does nothing when pressed." },
+				value: {
+					description:
+						"What it stands for, where the words shown are not the thing itself. It is what goes out with the remove event.",
+				},
+				listRole: {
+					description:
+						"What this tag is in the list around it. A tag on its own has none: 'listitem' outside a list is a lie a checker will catch.",
+				},
+			},
+			presets: {
+				default: "Default",
+				removable: "With a cross",
+				icon: "With an icon",
+				avatar: "With a face",
+				selected: "Picked",
+				invalid: "Something is wrong",
+				disabled: "Disabled",
+			},
+			slots: {
+				default: "The words of the tag, where they are not plain text.",
+			},
+			events: {
+				remove: "When the cross is pressed, with what the tag stands for.",
+			},
+		},
+		"text-field": {
+			name: "Text field",
+			description:
+				"One line of writing, with its name above or beside it and its help underneath. It says what kind of writing it takes, which decides the keyboard a phone offers and what a browser will fill in.",
+			props: {
+				label: { description: "The name of the field, read out with it." },
+				placeholder: {
+					description:
+						"Grey words in the empty field. They go when writing starts, so anything still needed belongs in the label or the help text.",
+				},
+				value: { description: "What the field holds." },
+				type: { description: "What kind of writing it takes." },
+				size: { description: "Size of the field." },
+				quiet: { description: "Draws it as a single underline rather than a box." },
+				sideLabel: { description: "Puts the name beside the field rather than above it." },
+				fullWidth: { description: "Takes the whole width it is given." },
+				validation: { description: "Whether what the field holds has been checked, and how it came out." },
+				helpText: { description: "Words under the field saying what is expected." },
+				errorText: { description: "Words under the field while what it holds is wrong, in place of the help text." },
+				maxLength: { description: "The most characters it takes. 0 is no limit." },
+				showCount: { description: "Shows how much is left of the limit, at the end of the name's row." },
+				required: { description: "Marks it as one that must be filled in." },
+				readOnly: { description: "Shows what it holds but takes no writing." },
+				disabled: { description: "Greys it out and takes no writing." },
+				name: { description: "What a form sends it under." },
+				autoComplete: { description: "What the browser may fill in here." },
+				pattern: { description: "The pattern a form checks the writing against." },
+			},
+			presets: {
+				default: "Default",
+				help: "With a count and help",
+				invalid: "Checked and wrong",
+				valid: "Checked and right",
+				quiet: "Quiet",
+				sideLabel: "Name beside it",
+				readOnly: "Read only",
+				disabled: "Disabled",
+			},
+			events: {
+				input: "Every keystroke, with what the field now holds.",
+				change: "When writing stops, with what the field holds.",
+			},
+		},
+		"text-area": {
+			name: "Text area",
+			description:
+				"Several lines of writing, with its name above or beside it and its help underneath. It can be dragged bigger, or it can grow with the writing, which is the same control measuring itself after every keystroke.",
+			props: {
+				label: { description: "The name of the area, read out with it." },
+				placeholder: { description: "Grey words in the empty area. They go when writing starts." },
+				value: { description: "What the area holds." },
+				size: { description: "Size of the area." },
+				rows: {
+					description:
+						"How many lines it is drawn at before it is written in. 0 leaves it to Spectrum's smallest height.",
+				},
+				grows: { description: "It grows as the writing does, rather than scrolling inside a fixed height." },
+				resize: { description: "Which way the reader may drag it bigger. A growing area is never dragged." },
+				quiet: { description: "Draws it as a single underline rather than a box." },
+				sideLabel: { description: "Puts the name beside the area rather than above it." },
+				fullWidth: { description: "Takes the whole width it is given." },
+				validation: { description: "Whether what the area holds has been checked, and how it came out." },
+				helpText: { description: "Words under the area saying what is expected." },
+				errorText: { description: "Words under the area while what it holds is wrong, in place of the help text." },
+				maxLength: { description: "The most characters it takes. 0 is no limit." },
+				showCount: { description: "Shows how much is left of the limit, at the end of the name's row." },
+				required: { description: "Marks it as one that must be filled in." },
+				readOnly: { description: "Shows what it holds but takes no writing." },
+				disabled: { description: "Greys it out and takes no writing." },
+				name: { description: "What a form sends it under." },
+			},
+			presets: {
+				default: "Default",
+				counted: "With a count",
+				grows: "Grows with the writing",
+				invalid: "Checked and wrong",
+				quiet: "Quiet",
+				fixed: "Fixed height",
+				readOnly: "Read only",
+				disabled: "Disabled",
+			},
+			events: {
+				input: "Every keystroke, with what the area now holds.",
+				change: "When writing stops, with what the area holds.",
+			},
+		},
+		switch: {
+			name: "Switch",
+			description:
+				"A setting that takes effect the moment it is flicked. Use it where there is nothing to confirm; a checkbox is for a choice a form will send later.",
+			props: {
+				label: { description: "The words beside the switch, saying what it turns on." },
+				size: { description: "Size of the switch and its words." },
+				checked: { description: "Whether it is on." },
+				emphasized: { description: "The accented switch, for a setting that carries weight." },
+				readOnly: {
+					description: "It can be read and reached but not flicked; the pointer says so, and a screen reader is told.",
+				},
+				disabled: { description: "It cannot be read or flicked." },
+				labelFirst: { description: "The words come first and the switch sits at the end, for a column of settings." },
+				name: { description: "What a form would send it under." },
+				value: { description: "What a form would send when it is on." },
+				fullWidth: { description: "It fills the column it is in rather than the width of its own words." },
+			},
+			presets: {
+				default: "Default",
+				on: "On",
+				settingsRow: "A row of settings",
+				readOnly: "Read-only",
+				disabled: "Disabled",
+			},
+			events: {
+				change: "It was flicked, with whether it is now on and the value it carries.",
+			},
+		},
 		search: {
 			name: "Search",
 			description:
@@ -2348,6 +2666,10 @@ export default {
 				"A box that is on, off, or neither. The words beside it are part of the control: clicking them ticks the box.",
 			props: {
 				label: { description: "The words beside the box." },
+				hideLabel: {
+					description:
+						"The label is read out but not drawn, for a box whose meaning is plain from where it sits — the one at the head of a table's column, say.",
+				},
 				size: { description: "Size of the box and its words." },
 				checked: { description: "The box is ticked." },
 				indeterminate: {

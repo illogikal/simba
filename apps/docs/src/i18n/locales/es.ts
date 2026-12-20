@@ -132,6 +132,11 @@ const es: Messages = {
 			progress: "Progreso",
 		},
 		values: {
+			asc: "De menor a mayor",
+			desc: "De mayor a menor",
+			rectangle: "Rectángulo",
+			password: "Contraseña",
+			time: "Hora",
 			noSearchResults: "Sin resultados",
 			timeout: "Tiempo agotado",
 			unauthorized: "No permitido",
@@ -282,6 +287,323 @@ const es: Messages = {
 		},
 	},
 	components: {
+		table: {
+			name: "Tabla",
+			description:
+				"Columnas de valores, con una cabecera que se puede ordenar, filas que se pueden marcar y filas que se abren debajo para mostrar más. Ordenar dice qué columna y en qué sentido; la página ordena por su cuenta, porque sabe qué significan sus valores.",
+			props: {
+				columns: { description: "Las columnas, escritas una tras otra como 'clave=Nombre'." },
+				rows: {
+					description:
+						"Las filas, una por línea, con las celdas separadas por una barra. Una línea que empieza por > es el detalle de la fila anterior.",
+				},
+				label: { description: "De qué es la tabla; se lee junto a ella." },
+				size: { description: "Tamaño del texto de la tabla." },
+				density: {
+					description:
+						"Cuánto miden de alto las filas. Compacta cabe más en pantalla; amplia se lee mejor de lado a lado.",
+				},
+				quiet: {
+					description: "Sin contorno alrededor de toda la tabla, para una que ya está dentro de su propio panel.",
+				},
+				emphasized: { description: "Dibuja las filas marcadas en el color de acento en vez de gris." },
+				sortable: {
+					description:
+						"Permite ordenar las columnas. La tabla dice qué columna y en qué sentido; no reordena las filas.",
+				},
+				sortColumn: { description: "Qué columna está ordenada, por su clave." },
+				sortDirection: { description: "En qué sentido está ordenada esa columna." },
+				selection: { description: "Si las filas se pueden marcar, y cuántas a la vez." },
+				selected: { description: "Qué filas están marcadas, por sus claves." },
+				expandable: { description: "Permite que las filas se abran debajo para su detalle." },
+				expanded: { description: "Qué filas están abiertas, por sus claves." },
+				stickyHeader: {
+					description:
+						"Mantiene la cabecera en su sitio mientras el cuerpo se desplaza. Necesita una altura dentro de la cual desplazarse.",
+				},
+				maxHeight: { description: "Cuánto puede crecer la tabla antes de desplazarse. 0 es tan alta como quiera." },
+			},
+			presets: {
+				default: "Predeterminado",
+				sortable: "Columnas ordenables",
+				picking: "Filas marcables",
+				expandable: "Filas que se abren",
+				sticky: "Cabecera fija",
+				compact: "Compacta y discreta",
+				spacious: "Amplia",
+			},
+			slots: {
+				default: "Hijos `<TableRow>` y `<TableCell>`, en lugar de las filas de rows.",
+			},
+			events: {
+				sort: "Al pulsar la cabecera de una columna, con la columna y el sentido actual.",
+				change: "Al marcar o desmarcar una fila, con todas las filas marcadas ahora.",
+				expand: "Al abrir o cerrar una fila, con todas las filas abiertas ahora.",
+			},
+		},
+		"swatch-group": {
+			name: "Grupo de muestras",
+			description:
+				"Varias muestras en una cuadrícula, que pasan a la línea siguiente cuando se quedan sin sitio. El grupo es una sola parada de tabulación y las flechas se mueven entre las muestras.",
+			props: {
+				colors: { description: "Los colores, uno por línea o separados por comas, en cualquier forma que acepte CSS." },
+				label: { description: "De qué es el grupo; se lee junto a él." },
+				size: { description: "Tamaño de todas las muestras del grupo." },
+				density: {
+					description:
+						"Cuánto sitio hay entre ellas. Una cuadrícula apretada se lee como una superficie de color; una suelta, como cosas distintas que elegir.",
+				},
+				selection: { description: "Si los colores se pueden elegir, y cuántos a la vez." },
+				selected: { description: "Qué colores están elegidos, con los mismos nombres que en colors." },
+				border: { description: "El contorno con el que se dibuja cada muestra del grupo." },
+				rounding: { description: "Cuánto se redondean las esquinas de cada muestra." },
+				disabled: { description: "Atenúa todo el grupo." },
+				active: { description: "En qué muestra están las flechas." },
+			},
+			presets: {
+				default: "Predeterminado",
+				picked: "Una elegida",
+				compact: "Muy juntas",
+				several: "Varias a la vez",
+				round: "Totalmente redondas",
+				disabled: "Desactivado",
+			},
+			slots: {
+				default: "Hijos `<Swatch>`, en lugar de los colores de colors.",
+			},
+			events: {
+				change: "Al elegir o desmarcar un color, con todo lo elegido ahora.",
+			},
+		},
+		swatch: {
+			name: "Muestra de color",
+			description:
+				"Un color, o una imagen, como un bloque pequeño que se puede elegir. Es un botón, porque elegir un color es hacer algo, y dice cómo se llama el color en vez de dejar a un lector de pantalla con un cuadrado sin nombre.",
+			props: {
+				color: { description: "El color que muestra, en cualquier forma que acepte CSS." },
+				image: {
+					description:
+						"Una imagen en lugar de un color, para un patrón o una foto. La muestra enseña una cosa o la otra.",
+				},
+				label: { description: "Cómo se llama el color; se lee en lugar del valor." },
+				size: { description: "Tamaño de la muestra." },
+				shape: { description: "Un cuadrado, o un rectángulo cuando va junto a un nombre como fila de una lista." },
+				rounding: { description: "Cuánto se redondean sus esquinas." },
+				border: {
+					description:
+						"El contorno. Uno claro es para fondos oscuros; ninguno es para una cuadrícula donde cada borde es otra muestra.",
+				},
+				selected: { description: "La dibuja como elegida." },
+				nothing: { description: "Ningún color, dibujado como una barra." },
+				mixed: { description: "Hay varias cosas elegidas y no todas del mismo color, dibujado como un guion." },
+				disabled: { description: "La atenúa y no hace nada al pulsarla." },
+				value: { description: "Lo que representa, cuando el color mostrado no es la cosa misma." },
+			},
+			presets: {
+				default: "Predeterminado",
+				selected: "Elegida",
+				rectangle: "Rectángulo",
+				round: "Totalmente redonda",
+				lightBorder: "Contorno claro",
+				nothing: "Sin color",
+				mixed: "Varios colores",
+				disabled: "Desactivada",
+			},
+			events: {
+				click: "Al pulsarla, con lo que representa.",
+			},
+		},
+		"tag-group": {
+			name: "Grupo de etiquetas",
+			description:
+				"Varias etiquetas en fila, que pasan a la línea siguiente cuando se quedan sin sitio. El grupo es una sola parada de tabulación, las flechas se mueven entre las etiquetas y Retroceso quita una donde el grupo lo permite.",
+			props: {
+				tags: { description: "Las etiquetas, una por línea o separadas por comas." },
+				label: { description: "De qué es el grupo; se lee junto a él." },
+				size: { description: "Tamaño de todas las etiquetas del grupo." },
+				removable: { description: "Da una cruz a cada etiqueta." },
+				selection: { description: "Si las etiquetas se pueden elegir, y cuántas a la vez." },
+				selected: { description: "Qué etiquetas están elegidas, con los mismos nombres que en tags." },
+				emphasized: { description: "Dibuja las etiquetas elegidas en el color de acento en vez de gris." },
+				disabled: { description: "Atenúa todo el grupo." },
+				active: { description: "En qué etiqueta están las flechas." },
+			},
+			presets: {
+				default: "Predeterminado",
+				removable: "Con cruces",
+				picking: "Varias a la vez",
+				oneAtATime: "Una a la vez",
+				small: "Pequeñas",
+				disabled: "Desactivado",
+			},
+			slots: {
+				default: "Hijos `<Tag>`, en lugar de las palabras de tags.",
+			},
+			events: {
+				change: "Al elegir o desmarcar una etiqueta, con todo lo elegido ahora.",
+				remove: "Al pulsar la cruz de una etiqueta, con lo que queda.",
+			},
+		},
+		tag: {
+			name: "Etiqueta",
+			description:
+				"Una cosa elegida o aplicada, dibujada como una ficha, con una marca opcional delante y una cruz para quitarla. Una etiqueta con cruz es una elección que se puede deshacer; una sin cruz es un rótulo.",
+			props: {
+				label: { description: "Las palabras de la etiqueta." },
+				size: { description: "Tamaño de la etiqueta." },
+				icon: { description: "Un icono de flujo de trabajo delante de las palabras." },
+				avatar: {
+					description:
+						"Una cara delante de las palabras, cuando la etiqueta representa a una persona. Muestra cara o símbolo, no ambos.",
+				},
+				removable: {
+					description: "Pone una cruz al final. Solo avisa de que la etiqueta debe irse; no quita nada por sí misma.",
+				},
+				selected: { description: "La dibuja como elegida." },
+				emphasized: { description: "Dibuja una etiqueta elegida en el color de acento en vez de gris." },
+				invalid: { description: "Algo no va bien con esta: demasiadas, no permitida, no encontrada." },
+				disabled: { description: "La atenúa y no hace nada al pulsarla." },
+				value: {
+					description:
+						"Lo que representa, cuando las palabras mostradas no son la cosa misma. Es lo que sale con el evento remove.",
+				},
+				listRole: {
+					description:
+						"Qué es esta etiqueta dentro de la lista que la rodea. Una etiqueta suelta no tiene ninguna: 'listitem' fuera de una lista es una mentira que un verificador detecta.",
+				},
+			},
+			presets: {
+				default: "Predeterminado",
+				removable: "Con cruz",
+				icon: "Con icono",
+				avatar: "Con cara",
+				selected: "Elegida",
+				invalid: "Algo no va bien",
+				disabled: "Desactivada",
+			},
+			slots: {
+				default: "Las palabras de la etiqueta, cuando no son texto plano.",
+			},
+			events: {
+				remove: "Al pulsar la cruz, con lo que la etiqueta representa.",
+			},
+		},
+		"text-field": {
+			name: "Campo de texto",
+			description:
+				"Una línea de escritura, con su nombre encima o al lado y la ayuda debajo. El campo dice qué clase de escritura admite, y eso decide el teclado que ofrece un móvil y lo que el navegador puede rellenar.",
+			props: {
+				label: { description: "El nombre del campo, que se lee junto a él." },
+				placeholder: {
+					description:
+						"Palabras grises en el campo vacío. Desaparecen al escribir, así que lo que siga haciendo falta va en el nombre o en la ayuda.",
+				},
+				value: { description: "Lo que contiene el campo." },
+				type: { description: "Qué clase de escritura admite." },
+				size: { description: "Tamaño del campo." },
+				quiet: { description: "Lo dibuja como una sola línea en vez de una caja." },
+				sideLabel: { description: "Pone el nombre al lado del campo en vez de encima." },
+				fullWidth: { description: "Ocupa todo el ancho disponible." },
+				validation: { description: "Si lo que contiene se ha comprobado y cómo salió." },
+				helpText: { description: "Palabras bajo el campo que dicen qué se espera." },
+				errorText: { description: "Palabras bajo el campo mientras lo que contiene está mal, en lugar de la ayuda." },
+				maxLength: { description: "El máximo de caracteres que admite. 0 es sin límite." },
+				showCount: { description: "Muestra cuánto queda del límite, al final de la fila del nombre." },
+				required: { description: "Lo marca como obligatorio." },
+				readOnly: { description: "Muestra lo que contiene pero no admite escritura." },
+				disabled: { description: "Lo atenúa y no admite escritura." },
+				name: { description: "Con qué nombre lo envía un formulario." },
+				autoComplete: { description: "Lo que el navegador puede rellenar aquí." },
+				pattern: { description: "El patrón con el que un formulario comprueba la escritura." },
+			},
+			presets: {
+				default: "Predeterminado",
+				help: "Con recuento y ayuda",
+				invalid: "Comprobado y mal",
+				valid: "Comprobado y bien",
+				quiet: "Discreto",
+				sideLabel: "Nombre al lado",
+				readOnly: "Solo lectura",
+				disabled: "Desactivado",
+			},
+			events: {
+				input: "En cada pulsación, con lo que el campo contiene ahora.",
+				change: "Cuando se deja de escribir, con lo que contiene el campo.",
+			},
+		},
+		"text-area": {
+			name: "Área de texto",
+			description:
+				"Varias líneas de escritura, con su nombre encima o al lado y la ayuda debajo. Se puede arrastrar para agrandarla, o puede crecer con la escritura, midiéndose a sí misma tras cada pulsación.",
+			props: {
+				label: { description: "El nombre del área, que se lee junto a ella." },
+				placeholder: { description: "Palabras grises en el área vacía. Desaparecen al escribir." },
+				value: { description: "Lo que contiene el área." },
+				size: { description: "Tamaño del área." },
+				rows: {
+					description:
+						"Con cuántas líneas se dibuja antes de escribir en ella. 0 lo deja a la altura mínima de Spectrum.",
+				},
+				grows: { description: "Crece con la escritura en vez de desplazarse dentro de una altura fija." },
+				resize: { description: "Hacia dónde puede arrastrarse para agrandarla. Un área que crece nunca se arrastra." },
+				quiet: { description: "La dibuja como una sola línea en vez de una caja." },
+				sideLabel: { description: "Pone el nombre al lado del área en vez de encima." },
+				fullWidth: { description: "Ocupa todo el ancho disponible." },
+				validation: { description: "Si lo que contiene se ha comprobado y cómo salió." },
+				helpText: { description: "Palabras bajo el área que dicen qué se espera." },
+				errorText: { description: "Palabras bajo el área mientras lo que contiene está mal, en lugar de la ayuda." },
+				maxLength: { description: "El máximo de caracteres que admite. 0 es sin límite." },
+				showCount: { description: "Muestra cuánto queda del límite, al final de la fila del nombre." },
+				required: { description: "La marca como obligatoria." },
+				readOnly: { description: "Muestra lo que contiene pero no admite escritura." },
+				disabled: { description: "La atenúa y no admite escritura." },
+				name: { description: "Con qué nombre la envía un formulario." },
+			},
+			presets: {
+				default: "Predeterminado",
+				counted: "Con recuento",
+				grows: "Crece con la escritura",
+				invalid: "Comprobado y mal",
+				quiet: "Discreta",
+				fixed: "Altura fija",
+				readOnly: "Solo lectura",
+				disabled: "Desactivada",
+			},
+			events: {
+				input: "En cada pulsación, con lo que el área contiene ahora.",
+				change: "Cuando se deja de escribir, con lo que contiene el área.",
+			},
+		},
+		switch: {
+			name: "Interruptor",
+			description:
+				"Un ajuste que surte efecto en cuanto se acciona. Úsalo cuando no hay nada que confirmar; la casilla es para una elección que un formulario enviará después.",
+			props: {
+				label: { description: "Las palabras junto al interruptor, que dicen qué activa." },
+				size: { description: "Tamaño del interruptor y de sus palabras." },
+				checked: { description: "Si está activado." },
+				emphasized: { description: "El interruptor acentuado, para un ajuste con peso." },
+				readOnly: {
+					description:
+						"Se puede leer y alcanzar pero no accionar; el puntero lo indica y el lector de pantalla lo anuncia.",
+				},
+				disabled: { description: "No se puede leer ni accionar." },
+				labelFirst: { description: "Las palabras primero y el interruptor al final, para una columna de ajustes." },
+				name: { description: "Con qué nombre lo enviaría un formulario." },
+				value: { description: "Lo que enviaría un formulario cuando está activado." },
+				fullWidth: { description: "Ocupa toda la columna en vez del ancho de sus palabras." },
+			},
+			presets: {
+				default: "Predeterminado",
+				on: "Activado",
+				settingsRow: "Una fila de ajustes",
+				readOnly: "Solo lectura",
+				disabled: "Deshabilitado",
+			},
+			events: {
+				change: "Se accionó, con si ahora está activado y el valor que lleva.",
+			},
+		},
 		search: {
 			name: "Búsqueda",
 			description:
@@ -2384,6 +2706,10 @@ const es: Messages = {
 				"Una casilla que está marcada, sin marcar, o en medio. Las palabras de al lado forman parte del control: al pulsarlas se marca.",
 			props: {
 				label: { description: "Las palabras junto a la casilla." },
+				hideLabel: {
+					description:
+						"El rótulo se lee pero no se dibuja, para una casilla cuyo sentido se ve por dónde está, como la de la cabecera de una columna.",
+				},
 				size: { description: "Tamaño de la casilla y de sus palabras." },
 				checked: { description: "La casilla está marcada." },
 				indeterminate: {
