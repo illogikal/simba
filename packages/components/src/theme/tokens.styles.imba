@@ -834,6 +834,7 @@ global css .spectrum--dark
 	--spectrum-logic-button-or-border-color: var(--spectrum-magenta-700)
 	--spectrum-logic-button-or-background-color-hover: var(--spectrum-magenta-900)
 	--spectrum-logic-button-or-border-color-hover: var(--spectrum-magenta-900)
+	--spectrum-steplist-current-marker-color-key-focus: var(--spectrum-blue-700)
 
 global css .spectrum
 	--spectrum-focus-indicator-color: var(--spectrum-blue-800)
@@ -960,6 +961,7 @@ global css .spectrum
 	--spectrum-field-label-top-margin-small: 0px
 	--spectrum-field-label-to-component: 0px
 	--spectrum-help-text-to-component: 0px
+	--spectrum-status-light-dot-size-small: 8px
 	--spectrum-action-button-edge-to-hold-icon-extra-small: 3px
 	--spectrum-action-button-edge-to-hold-icon-small: 3px
 	--spectrum-button-minimum-width-multiplier: 2.25
@@ -976,6 +978,8 @@ global css .spectrum
 	--spectrum-popover-tip-height: 8px
 	--spectrum-menu-item-label-to-description: 1px
 	--spectrum-menu-item-section-divider-height: 8px
+	--spectrum-slider-track-thickness: 2px
+	--spectrum-slider-handle-gap: 4px
 	--spectrum-picker-minimum-width-multiplier: 2
 	--spectrum-picker-border-width: var(--spectrum-border-width-100)
 	--spectrum-picker-end-edge-to-disclousure-icon-quiet: var(--spectrum-picker-end-edge-to-disclosure-icon-quiet)
@@ -998,6 +1002,7 @@ global css .spectrum
 	--spectrum-floating-action-button-drop-shadow-blur: 12px
 	--spectrum-floating-action-button-drop-shadow-y: 4px
 	--spectrum-illustrated-message-maximum-width: 380px
+	--spectrum-search-field-minimum-width-multiplier: 3
 	--spectrum-color-loupe-height: 64px
 	--spectrum-color-loupe-width: 48px
 	--spectrum-color-loupe-bottom-to-color-handle: 12px
@@ -1545,6 +1550,13 @@ global css .spectrum--large
 	--spectrum-help-text-top-to-workflow-icon-medium: 4px
 	--spectrum-help-text-top-to-workflow-icon-large: 8px
 	--spectrum-help-text-top-to-workflow-icon-extra-large: 11px
+	--spectrum-status-light-dot-size-medium: 10px
+	--spectrum-status-light-dot-size-large: 12px
+	--spectrum-status-light-dot-size-extra-large: 12px
+	--spectrum-status-light-top-to-dot-small: 11px
+	--spectrum-status-light-top-to-dot-medium: 15px
+	--spectrum-status-light-top-to-dot-large: 19px
+	--spectrum-status-light-top-to-dot-extra-large: 24px
 	--spectrum-action-button-edge-to-hold-icon-medium: 5px
 	--spectrum-action-button-edge-to-hold-icon-large: 6px
 	--spectrum-action-button-edge-to-hold-icon-extra-large: 7px
@@ -1562,11 +1574,29 @@ global css .spectrum--large
 	--spectrum-meter-width: 240px
 	--spectrum-meter-thickness-small: 5px
 	--spectrum-meter-thickness-large: 8px
+	--spectrum-tag-top-to-avatar-small: 5px
+	--spectrum-tag-top-to-avatar-medium: 7px
+	--spectrum-tag-top-to-avatar-large: 11px
+	--spectrum-tag-top-to-cross-icon-small: 10px
+	--spectrum-tag-top-to-cross-icon-medium: 15px
+	--spectrum-tag-top-to-cross-icon-large: 19px
 	--spectrum-popover-top-to-content-area: 5px
 	--spectrum-menu-item-top-to-selected-icon-small: 9px
 	--spectrum-menu-item-top-to-selected-icon-medium: 13px
 	--spectrum-menu-item-top-to-selected-icon-large: 17px
 	--spectrum-menu-item-top-to-selected-icon-extra-large: 22px
+	--spectrum-slider-handle-size-small: 18px
+	--spectrum-slider-handle-size-medium: 20px
+	--spectrum-slider-handle-size-large: 22px
+	--spectrum-slider-handle-size-extra-large: 26px
+	--spectrum-slider-handle-border-width-down-small: 7px
+	--spectrum-slider-handle-border-width-down-medium: 8px
+	--spectrum-slider-handle-border-width-down-large: 9px
+	--spectrum-slider-handle-border-width-down-extra-large: 11px
+	--spectrum-slider-control-to-field-label-small: 6px
+	--spectrum-slider-control-to-field-label-medium: 10px
+	--spectrum-slider-control-to-field-label-large: 14px
+	--spectrum-slider-control-to-field-label-extra-large: 17px
 	--spectrum-picker-visual-to-disclosure-icon-small: 9px
 	--spectrum-picker-visual-to-disclosure-icon-medium: 10px
 	--spectrum-picker-visual-to-disclosure-icon-large: 11px
@@ -1687,6 +1717,16 @@ global css .spectrum--large
 	--spectrum-tab-item-focus-indicator-gap-medium: 10px
 	--spectrum-tab-item-focus-indicator-gap-large: 11px
 	--spectrum-tab-item-focus-indicator-gap-extra-large: 12px
+	--spectrum-side-navigation-minimum-width: 200px
+	--spectrum-side-navigation-maximum-width: 300px
+	--spectrum-side-navigation-second-level-edge-to-text: 30px
+	--spectrum-side-navigation-third-level-edge-to-text: 45px
+	--spectrum-side-navigation-with-icon-second-level-edge-to-text: 62px
+	--spectrum-side-navigation-with-icon-third-level-edge-to-text: 77px
+	--spectrum-side-navigation-item-to-item: 5px
+	--spectrum-side-navigation-item-to-header: 30px
+	--spectrum-side-navigation-header-to-item: 10px
+	--spectrum-side-navigation-bottom-to-text: 10px
 	--spectrum-drop-shadow-y: 2px
 	--spectrum-drop-shadow-blur: 6px
 	--spectrum-text-to-visual-50: 7px
@@ -1888,6 +1928,8 @@ global css .spectrum--large
 	--spectrum-pagination-textfield-width: 60px
 	--spectrum-pagination-item-inline-spacing: 6px
 	--spectrum-rating-icon-spacing: var(--spectrum-spacing-100)
+	--spectrum-slider-tick-mark-height: 13px
+	--spectrum-slider-ramp-track-height: 20px
 	--spectrum-ui-icon-medium-display: none
 	--spectrum-ui-icon-large-display: block
 	--spectrum-workflow-icon-size-xxl: 40px
@@ -2713,6 +2755,7 @@ global css .spectrum--light
 	--spectrum-logic-button-or-border-color: var(--spectrum-magenta-900)
 	--spectrum-logic-button-or-background-color-hover: var(--spectrum-magenta-1100)
 	--spectrum-logic-button-or-border-color-hover: var(--spectrum-magenta-1100)
+	--spectrum-steplist-current-marker-color-key-focus: var(--spectrum-blue-800)
 
 global css .spectrum--medium
 	--spectrum-workflow-icon-size-50: 14px
@@ -2796,6 +2839,13 @@ global css .spectrum--medium
 	--spectrum-help-text-top-to-workflow-icon-medium: 3px
 	--spectrum-help-text-top-to-workflow-icon-large: 6px
 	--spectrum-help-text-top-to-workflow-icon-extra-large: 9px
+	--spectrum-status-light-dot-size-medium: 8px
+	--spectrum-status-light-dot-size-large: 10px
+	--spectrum-status-light-dot-size-extra-large: 10px
+	--spectrum-status-light-top-to-dot-small: 8px
+	--spectrum-status-light-top-to-dot-medium: 12px
+	--spectrum-status-light-top-to-dot-large: 15px
+	--spectrum-status-light-top-to-dot-extra-large: 19px
 	--spectrum-action-button-edge-to-hold-icon-medium: 4px
 	--spectrum-action-button-edge-to-hold-icon-large: 5px
 	--spectrum-action-button-edge-to-hold-icon-extra-large: 6px
@@ -2813,11 +2863,29 @@ global css .spectrum--medium
 	--spectrum-meter-width: 192px
 	--spectrum-meter-thickness-small: 4px
 	--spectrum-meter-thickness-large: 6px
+	--spectrum-tag-top-to-avatar-small: 4px
+	--spectrum-tag-top-to-avatar-medium: 6px
+	--spectrum-tag-top-to-avatar-large: 9px
+	--spectrum-tag-top-to-cross-icon-small: 8px
+	--spectrum-tag-top-to-cross-icon-medium: 12px
+	--spectrum-tag-top-to-cross-icon-large: 15px
 	--spectrum-popover-top-to-content-area: 4px
 	--spectrum-menu-item-top-to-selected-icon-small: 7px
 	--spectrum-menu-item-top-to-selected-icon-medium: 11px
 	--spectrum-menu-item-top-to-selected-icon-large: 14px
 	--spectrum-menu-item-top-to-selected-icon-extra-large: 17px
+	--spectrum-slider-handle-size-small: 14px
+	--spectrum-slider-handle-size-medium: 16px
+	--spectrum-slider-handle-size-large: 18px
+	--spectrum-slider-handle-size-extra-large: 20px
+	--spectrum-slider-handle-border-width-down-small: 5px
+	--spectrum-slider-handle-border-width-down-medium: 6px
+	--spectrum-slider-handle-border-width-down-large: 7px
+	--spectrum-slider-handle-border-width-down-extra-large: 8px
+	--spectrum-slider-control-to-field-label-small: 5px
+	--spectrum-slider-control-to-field-label-medium: 8px
+	--spectrum-slider-control-to-field-label-large: 11px
+	--spectrum-slider-control-to-field-label-extra-large: 14px
 	--spectrum-picker-visual-to-disclosure-icon-small: 7px
 	--spectrum-picker-visual-to-disclosure-icon-medium: 8px
 	--spectrum-picker-visual-to-disclosure-icon-large: 9px
@@ -2938,6 +3006,16 @@ global css .spectrum--medium
 	--spectrum-tab-item-focus-indicator-gap-medium: 8px
 	--spectrum-tab-item-focus-indicator-gap-large: 9px
 	--spectrum-tab-item-focus-indicator-gap-extra-large: 10px
+	--spectrum-side-navigation-minimum-width: 160px
+	--spectrum-side-navigation-maximum-width: 240px
+	--spectrum-side-navigation-second-level-edge-to-text: 24px
+	--spectrum-side-navigation-third-level-edge-to-text: 36px
+	--spectrum-side-navigation-with-icon-second-level-edge-to-text: 50px
+	--spectrum-side-navigation-with-icon-third-level-edge-to-text: 62px
+	--spectrum-side-navigation-item-to-item: 4px
+	--spectrum-side-navigation-item-to-header: 24px
+	--spectrum-side-navigation-header-to-item: 8px
+	--spectrum-side-navigation-bottom-to-text: 8px
 	--spectrum-drop-shadow-y: 1px
 	--spectrum-drop-shadow-blur: 4px
 	--spectrum-text-to-visual-50: 5px
@@ -3139,6 +3217,8 @@ global css .spectrum--medium
 	--spectrum-pagination-item-inline-spacing: 5px
 	--spectrum-pagination-textfield-width: var(--spectrum-spacing-700)
 	--spectrum-rating-icon-spacing: var(--spectrum-spacing-75)
+	--spectrum-slider-ramp-track-height: 16px
+	--spectrum-slider-tick-mark-height: 10px
 	--spectrum-ui-icon-medium-display: block
 	--spectrum-ui-icon-large-display: none
 	--spectrum-workflow-icon-size-xxl: 32px
@@ -3160,14 +3240,17 @@ global css .spectrum--medium
 #   --mod-coach-animation-indicator-ring-center-delay-multiple
 #   --mod-coach-animation-indicator-ring-duration
 #   --mod-coach-animation-indicator-ring-outer-delay-multiple
+#   --mod-disabled-border-color
 #   --mod-disabled-content-color
 #   --mod-focus-indicator-gap
 #   --mod-focus-indicator-thickness
+#   --mod-font-size-75
 #   --mod-infield-border-color-quiet
 #   --mod-line-height-100
 #   --mod-overlay-animation-duration
 #   --mod-overlay-animation-duration-opened
 #   --mod-sans-font-family-stack
+#   --mod-sectrum-slider-ramp-handle-border-color-active
 #   --mod-static-black-focus-indicator-color
 #   --mod-texfield-animation-duration
 #   --mod-text-area-min-block-size

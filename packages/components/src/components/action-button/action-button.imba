@@ -6,6 +6,7 @@ import { ActionButtonStore, isQuietError } from './action-button.store'
 import { connectStore } from '../../lib/store-tag'
 import { Icon } from '../icon/icon'
 import { ProgressCircle } from '../progress-circle/progress-circle'
+import { uiIcon } from '../../lib/ui-icons.generated'
 
 export * from './action-button.store'
 
@@ -80,15 +81,16 @@ export tag ActionButton
 			if store.hold
 				# Spectrum's corner mark. Its CSS only places it, so the size is here, and the
 				# fill follows the button's own colour instead of defaulting to black.
-				<svg.spectrum-ActionButton-hold
-					viewBox='0 0 5 5'
-					width='5'
-					height='5'
-					fill='currentColor'
+				# Spectrum's corner mark: its own CornerTriangle75 UI icon, which the class sizes.
+				<svg.spectrum-ActionButton-hold.spectrum-UIIcon.spectrum-UIIcon-CornerTriangle75
 					aria-hidden='true'
 					focusable='false'
 				>
-					<path d='M5 0v5H0z'>
+					for part in uiIcon('CornerTriangle75')
+						<path d=part.d
+							.spectrum-UIIcon--medium=(part.scale == 'medium')
+							.spectrum-UIIcon--large=(part.scale == 'large')
+						>
 			if store.pending
 				# in place of the icon, as on Button
 				<ProgressCircle size='S' indeterminate=yes label=store.pendingLabel>

@@ -19,7 +19,8 @@ export interface FieldLabelInstance extends FieldLabelProps, StoreActions<FieldL
 	readonly sizeClass: string;
 	readonly sideClass: string;
 	readonly labelsAControl: boolean;
-	readonly asteriskSize: number;
+	readonly asteriskName: string;
+	readonly asteriskClass: string;
 }
 
 export declare const FieldLabelStore: StoreModel<FieldLabelProps, FieldLabelInstance>;

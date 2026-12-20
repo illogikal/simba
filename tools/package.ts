@@ -14,7 +14,7 @@
  * copy only differs in its name, its registry and having no devDependencies. Bump `version`
  * in packages/components/package.json before publishing.
  */
-import { cpSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
+import { cpSync, mkdirSync, mkdtempSync, readdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join, resolve } from "node:path";
 
@@ -35,12 +35,33 @@ function run(cmd: string[], cwd: string): string {
 	return out;
 }
 
+/**
+ * Spectrum's workflow icons, copied into the package under their plain names (Edit.svg), with
+ * an index.json beside them. They ship with the library so an app can serve `/icons` from
+ * node_modules and draw icons with no server of its own and nothing to fetch from the web.
+ */
+export function copyIcons(into: string): string[] {
+	const from = join(lib, "node_modules/@adobe/spectrum-css-workflow-icons/dist/assets/svg");
+	const pattern = /^S2_Icon_([A-Za-z0-9]+)_20_N\.svg$/;
+	mkdirSync(into, { recursive: true });
+	const names: string[] = [];
+	for (const file of readdirSync(from).sort()) {
+		const name = pattern.exec(file)?.[1];
+		if (!name) continue;
+		cpSync(join(from, file), join(into, `${name}.svg`));
+		names.push(name);
+	}
+	writeFileSync(join(into, "index.json"), `${JSON.stringify(names)}\n`);
+	return names;
+}
+
 /** Builds the package tarball into dist/ and returns its path. */
 export function pack(): string {
 	const pkg = JSON.parse(readFileSync(join(lib, "package.json"), "utf8"));
 	const stage = mkdtempSync(join(tmpdir(), "isn-package-"));
 	try {
 		for (const entry of ["src", "bun-plugin.ts"]) cpSync(join(lib, entry), join(stage, entry), { recursive: true });
+		copyIcons(join(stage, "icons"));
 		const { private: _, devDependencies: __, ...rest } = pkg;
 		// `catalog:` versions live in the root package.json; the package is packed outside the
 		// workspace, so write the versions themselves

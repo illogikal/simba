@@ -3,27 +3,26 @@
 import './field-label.styles'
 import { FieldLabelStore } from './field-label.store'
 import { connectStore } from '../../lib/store-tag'
+import { uiIcon } from '../../lib/ui-icons.generated'
 
 export * from './field-label.store'
 
-# The asterisk Spectrum shows after a required field's name. It is drawn here because Spectrum's
-# CSS colours and spaces the glyph but never sizes it.
+# The asterisk Spectrum shows after a required field's name: its own Asterisk75 UI icon, which
+# the class sizes from the asterisk token.
 tag RequiredMark
-	prop size = 8
+	prop name = 'Asterisk75'
+	prop markClass = 'spectrum-UIIcon-Asterisk75'
 
 	<self.isn-FieldLabel-required>
-		<svg.spectrum-FieldLabel-requiredIcon
-			viewBox='0 0 10 10'
-			width=size
-			height=size
-			fill='none'
-			stroke='currentColor'
-			stroke-width='1.4'
-			stroke-linecap='round'
+		<svg.spectrum-FieldLabel-requiredIcon.spectrum-UIIcon.{markClass}
 			aria-hidden='true'
 			focusable='false'
 		>
-			<path d='M5 1.4v7.2M1.9 3.2l6.2 3.6M8.1 3.2L1.9 6.8'>
+			for part in uiIcon(name)
+				<path d=part.d
+					.spectrum-UIIcon--medium=(part.scale == 'medium')
+					.spectrum-UIIcon--large=(part.scale == 'large')
+				>
 
 # Spectrum field label: the small text that names a field, and the asterisk that marks it
 # required. All of its data lives in a FieldLabelStore (field-label.store.imba):
@@ -41,13 +40,13 @@ export tag FieldLabel
 				for=store.forId
 			>
 				<slot> store.label
-				<RequiredMark size=store.asteriskSize> if store.required
+				<RequiredMark name=store.asteriskName markClass=store.asteriskClass> if store.required
 		else
 			# standing text: a <label> that labels nothing is a promise it can't keep
 			<span.spectrum-FieldLabel.{store.sizeClass}.{store.sideClass}
 				.is-disabled=store.disabled
 			>
 				<slot> store.label
-				<RequiredMark size=store.asteriskSize> if store.required
+				<RequiredMark name=store.asteriskName markClass=store.asteriskClass> if store.required
 
 connectStore(FieldLabel, FieldLabelStore)

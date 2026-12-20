@@ -132,6 +132,17 @@ const de: Messages = {
 			progress: "Fortschritt",
 		},
 		values: {
+			noSearchResults: "Keine Treffer",
+			timeout: "Zeitüberschreitung",
+			unauthorized: "Nicht erlaubt",
+			unavailable: "Nicht verfügbar",
+			search: "Suche",
+			text: "Text",
+			date: "Datum",
+			number: "Zahl",
+			email: "E-Mail",
+			tel: "Telefon",
+			url: "Webadresse",
 			"top-start": "Oben links",
 			"top-end": "Oben rechts",
 			"bottom-start": "Unten links",
@@ -271,6 +282,334 @@ const de: Messages = {
 		},
 	},
 	components: {
+		search: {
+			name: "Suche",
+			description:
+				"Ein Feld mit Lupe und einem Kreuz zum Leeren. Es kann beim Tippen Vorschläge anbieten und bereits Gesuchtes als Chips behalten.",
+			props: {
+				value: { description: "Was im Feld steht." },
+				placeholder: { description: "Die grauen Worte im leeren Feld." },
+				defaultValue: {
+					description:
+						"Worauf eine Suche ohne Eingabe zurückfällt; steht an der Stelle des Platzhalters, wenn es keinen gibt.",
+				},
+				label: { description: "Wofür das Feld da ist, darüber geschrieben." },
+				size: { description: "Größe des Feldes, seiner Lupe und seines Kreuzes." },
+				quiet: { description: "Kein Rahmen, bis überfahren oder fokussiert." },
+				disabled: { description: "Das Feld lässt sich weder lesen noch beschreiben." },
+				readOnly: { description: "Das Feld lässt sich lesen, aber nicht beschreiben." },
+				loading: { description: "Eine Suche läuft bereits: Das Kreuz ist bis zur Antwort ein Ladekreis." },
+				fullWidth: { description: "Das Feld nimmt die ganze verfügbare Breite ein." },
+				fullHeight: { description: "Höheres Feld mit größerer Lupe — für eine Suche, um die es auf der Seite geht." },
+				name: { description: "Unter welchem Namen ein Formular den Text sendet." },
+				inputType: {
+					description:
+						"Was das Feld annimmt: Ein Datumsfeld öffnet einen Kalender, ein Zahlenfeld eine Zifferntastatur.",
+				},
+				validation: { description: "Ob der Inhalt gültig, ungültig oder noch nicht bewertet ist." },
+				helpText: { description: "Die Worte unter dem Feld: was erwartet wird." },
+				errorText: { description: "Die Worte unter dem Feld, solange es ungültig ist — anstelle des Hilfetexts." },
+				tags: { description: "Bereits Gesuchtes als Chips im Feld: eines pro Zeile oder durch Kommas getrennt." },
+				tagsRemovable: { description: "Jeder Chip trägt ein Kreuz, das ihn entfernt." },
+				tagsReorderable: {
+					description: "Die Chips lassen sich umsortieren — für Suchen, bei denen die Reihenfolge die Abfrage ist.",
+				},
+				collects: { description: "Eine gewählte Zeile wird zum Chip, statt das Feld zu füllen." },
+				suggestions: {
+					description:
+						"Wonach gesucht werden kann: eines pro Zeile oder durch Kommas getrennt. Tippen schränkt ein — gefunden wird überall im Wort, nicht nur am Anfang.",
+				},
+				external: {
+					description:
+						"Die Seite schränkt die Vorschläge selbst ein; sie kommen bereits gefiltert an und werden so gezeigt, wie sie kamen.",
+				},
+				suggestionsLoading: {
+					description: "Die Vorschläge sind unterwegs: Die Liste sagt, dass sie wartet, statt dass es nichts gibt.",
+				},
+				open: { description: "Die Liste unter dem Feld ist offen." },
+				highlighted: { description: "Auf welcher Zeile der Liste die Tastatur steht." },
+				limit: { description: "Wie viele Zeilen höchstens auf einmal angeboten werden." },
+			},
+			presets: {
+				default: "Standard",
+				suggestions: "Mit Vorschlägen",
+				collecting: "Chips sammeln",
+				loading: "Suche läuft",
+				waiting: "Warten auf Vorschläge",
+				quiet: "Dezent",
+				fullHeight: "Volle Höhe",
+				invalid: "Ungültig",
+				disabled: "Deaktiviert",
+			},
+			events: {
+				input: "Es wurde getippt, mit dem jetzigen Inhalt.",
+				search: "Die Eingabetaste wurde ohne wählbare Zeile gedrückt: Der Text ist die Suche.",
+				select: "Eine Zeile wurde aus der Liste übernommen.",
+				clear: "Das Kreuz hat das Feld geleert.",
+				tags: "Ein Chip kam hinzu, fiel weg oder wurde verschoben — mit der ganzen Reihe, wie sie jetzt ist.",
+				open: "Die Liste ging auf oder zu.",
+			},
+		},
+		"side-nav": {
+			demo: {
+				overview: "Übersicht",
+				reports: "Berichte",
+				settings: "Einstellungen",
+				recent: "Zuletzt",
+				all: "Alles",
+				daily: "Täglich",
+				weekly: "Wöchentlich",
+			},
+			name: "Seitennavigation",
+			description:
+				"Die Liste der Seiten am Rand einer App. Die Zeilen werden als Kinder geschrieben: je ein Link auf eine Seite oder eine Überschrift über einer Gruppe.",
+			props: {
+				multiLevel: { description: "Zeilen können eigene Zeilen enthalten, die eingerückt darunter erscheinen." },
+				hasIcon: { description: "Jede Zeile hält Platz für ein Symbol frei, damit die Worte bündig stehen." },
+				label: { description: "Wofür die ganze Liste steht; wird als ihr Name vorgelesen." },
+				value: { description: "Welche Zeile die aktuelle Seite ist — verglichen mit dem Wert oder Link jeder Zeile." },
+				disabled: { description: "Keine Zeile lässt sich drücken." },
+			},
+			presets: {
+				default: "Standard",
+				icons: "Mit Symbolen",
+				multiLevel: "Gruppen und Überschriften",
+				disabled: "Deaktiviert",
+			},
+			slots: {
+				default:
+					"Die Zeilen: je ein SideNavItem mit Beschriftung und Link oder Wert — oder eine Überschrift mit Zeilen darin.",
+			},
+			events: {
+				select: "Eine Zeile wurde gedrückt, mit Wert, Worten und Link.",
+			},
+		},
+		"split-view": {
+			demo: {
+				first: "Navigation",
+				second: "Inhalt",
+			},
+			name: "Geteilte Ansicht",
+			description:
+				"Zwei Bereiche mit einer Leiste dazwischen, die den Platz aufteilt. Die Leiste wird gezogen, um der Seite mehr Raum zu geben, an der gerade gearbeitet wird.",
+			props: {
+				split: { description: "Wie viel Platz der erste Bereich bekommt, in Prozent." },
+				min: { description: "Das Mindestmaß für den ersten Bereich." },
+				max: { description: "Das Höchstmaß für den ersten Bereich." },
+				vertical: { description: "Ein Bereich über dem anderen statt nebeneinander." },
+				resizable: { description: "Die Leiste lässt sich ziehen. Aus ist sie nur eine Linie zwischen den Bereichen." },
+				collapsible: {
+					description:
+						"Der erste Bereich lässt sich ganz einklappen — durch Ziehen über das Mindestmaß hinaus oder mit der Eingabetaste.",
+				},
+				collapsed: { description: "Der erste Bereich ist eingeklappt." },
+				gripper: { description: "Die Leiste bekommt einen Griff, damit sie als greifbar erkennbar ist." },
+				label: { description: "Wie die Leiste für Screenreader heißt." },
+				step: { description: "Wie weit eine Pfeiltaste die Leiste bewegt." },
+				disabled: { description: "Die Leiste lässt sich nicht bewegen." },
+			},
+			presets: {
+				default: "Standard",
+				gripper: "Mit Griff",
+				vertical: "Übereinander",
+				collapsible: "Einklappbarer erster Bereich",
+				fixed: "Fest",
+			},
+			slots: {
+				first: "Was in den ersten Bereich kommt — links oder oben.",
+				second: "Was in den zweiten Bereich kommt.",
+			},
+			events: {
+				input: "Die Leiste bewegt sich, mit ihrer Position.",
+				change: "Die Leiste wurde losgelassen — mit ihrer Position und ob der erste Bereich eingeklappt ist.",
+			},
+		},
+		slider: {
+			name: "Schieberegler",
+			description:
+				"Eine Zahl, die durch Schieben eines Griffs auf einer Schiene gewählt wird. Für Werte, bei denen das Gefühl mehr zählt als die Ziffern — Lautstärke, Preisgrenze, Weichheit eines Pinsels.",
+			props: {
+				value: { description: "Die Zahl des Griffs. Bei einem Bereich die des ersten Griffs." },
+				secondValue: {
+					description:
+						"Die Zahl des zweiten Griffs bei einem Bereich. Die Reihenfolge ist frei: Jeder Griff darf am anderen vorbei.",
+				},
+				min: { description: "Der niedrigste Wert." },
+				max: { description: "Der höchste Wert." },
+				step: { description: "Wie weit eine Pfeiltaste oder eine Raste beim Ziehen den Griff bewegt." },
+				range: { description: "Zwei Griffe mit gefülltem Bereich dazwischen: von und bis." },
+				ramp: {
+					description:
+						"Die Schiene wird als Keil gezeichnet, von nichts bis zur vollen Stärke — für Werte ohne natürliche Einheit.",
+				},
+				filled: { description: "Die Schiene ist von einem Ende bis zum Griff eingefärbt." },
+				fillFrom: {
+					description: "Wo die Füllung beginnt — für einen Regler beiderseits einer Mitte, etwa eine Balance.",
+				},
+				label: { description: "Wofür die Zahl steht, über der Schiene." },
+				showValue: { description: "Die Zahl selbst, am Ende der Beschriftungszeile." },
+				sideLabel: { description: "Die Beschriftung neben der Schiene statt darüber." },
+				ticks: { description: "Wie viele Markierungen gleichmäßig auf der Schiene liegen." },
+				tickLabels: {
+					description:
+						"Worte unter den Markierungen: eines pro Zeile oder durch Kommas getrennt. Leere Einträge bleiben unbeschriftet.",
+				},
+				size: { description: "Größe von Griff und Schiene." },
+				disabled: { description: "Die Griffe lassen sich nicht bewegen." },
+				name: { description: "Unter welchem Namen ein Formular die Zahl bzw. die beiden Zahlen sendet." },
+			},
+			presets: {
+				default: "Standard",
+				filled: "Gefüllte Schiene",
+				fromMiddle: "Aus der Mitte gefüllt",
+				range: "Bereich",
+				ramp: "Keil",
+				ticks: "Markierungen und Worte",
+				sideLabel: "Beschriftung daneben",
+				disabled: "Deaktiviert",
+			},
+			events: {
+				input: "Ein Griff bewegt sich, mit der Zahl, die er gerade durchläuft.",
+				change: "Ein Griff wurde losgelassen, mit der Zahl, auf der er liegt.",
+			},
+		},
+		"split-button": {
+			demo: {
+				acted: "Gespeichert",
+				copy: "Kopie speichern",
+				template: "Als Vorlage speichern",
+				export: "Als PDF exportieren",
+			},
+			name: "Geteilte Schaltfläche",
+			description:
+				"Eine Schaltfläche für das Übliche, verbunden mit einer kleineren, die den Rest öffnet. Zwei Schaltflächen statt einer mit zwei Aufgaben: Die Hauptseite soll handeln, nicht eine Liste öffnen.",
+			props: {
+				label: { description: "Was die Hauptseite sagt — und tut." },
+				icon: { description: "Name eines Workflow-Symbols, vor den Worten der Hauptseite." },
+				variant: { description: "Farbe und Bedeutung, wie bei der Schaltfläche." },
+				treatment: { description: "Gefüllt oder umrandet, wie bei der Schaltfläche." },
+				size: { description: "Größe beider Hälften." },
+				side: { description: "An welchem Ende der Chevron sitzt." },
+				open: { description: "Ob die Liste zu sehen ist." },
+				disabled: { description: "Keine der beiden Hälften lässt sich drücken." },
+				actionDisabled: {
+					description:
+						"Die Hauptseite ist aus, die Liste bleibt offen — für Seiten, auf denen es standardmäßig nichts zu tun, aber viel zu wählen gibt.",
+				},
+				menuLabel: { description: "Wie die Chevron-Hälfte für Screenreader heißt." },
+			},
+			presets: {
+				default: "Standard",
+				secondary: "Sekundär, umrandet",
+				left: "Chevron links",
+				actionOff: "Hauptseite aus",
+				disabled: "Deaktiviert",
+			},
+			slots: {
+				default: "Was der Chevron öffnet: ein Menü oder beliebiger Inhalt.",
+			},
+			events: {
+				action: "Die Hauptseite wurde gedrückt.",
+				select: "Eine Zeile der Liste wurde gewählt; die Liste schließt sich.",
+				open: "Die Liste ging auf oder zu.",
+			},
+		},
+		stepper: {
+			name: "Zahlenfeld",
+			description:
+				"Eine Zahl mit zwei kleinen Schaltflächen, die sie weiterzählen. Für Werte, die angetippt statt eingetippt werden — Kopien, Plätze, eine Zoomstufe.",
+			props: {
+				value: {
+					description: "Die Zahl selbst. Woher sie auch kommt, sie landet auf einem Schritt und innerhalb der Grenzen.",
+				},
+				min: { description: "Der niedrigste Wert." },
+				max: { description: "Der höchste Wert." },
+				step: { description: "Wie weit ein Druck oder eine Pfeiltaste zählt. Auch Brüche: `0.25` zählt in Vierteln." },
+				label: { description: "Wofür die Zahl steht, über dem Feld." },
+				size: { description: "Größe des Feldes und seiner Schaltflächen." },
+				quiet: { description: "Kein Rahmen, bis überfahren oder fokussiert." },
+				autoWidth: { description: "Das Feld ist nur so breit wie seine Zahl statt fest breit." },
+				typable: { description: "Die Zahl kann auch getippt werden. Aus bleiben nur die Schaltflächen." },
+				disabled: { description: "Die Zahl kann weder gelesen noch geändert werden." },
+				readOnly: { description: "Die Zahl kann gelesen, aber nicht geändert werden." },
+				validation: { description: "Ob der Inhalt gültig, ungültig oder noch nicht bewertet ist." },
+				helpText: { description: "Die Worte unter dem Feld: was erwartet wird." },
+				errorText: { description: "Die Worte unter dem Feld, solange es ungültig ist — anstelle des Hilfetexts." },
+				name: { description: "Unter welchem Namen ein Formular die Zahl sendet." },
+			},
+			presets: {
+				default: "Standard",
+				quiet: "Dezent",
+				fractions: "In Vierteln",
+				buttonsOnly: "Nur Schaltflächen",
+				invalid: "Ungültig",
+				disabled: "Deaktiviert",
+			},
+			events: {
+				change: "Die Zahl hat sich geändert — durch Druck, Taste oder Tippen.",
+			},
+		},
+		steplist: {
+			name: "Schrittliste",
+			description:
+				"Wie weit jemand durch etwas ist — eine Kasse, einen Assistenten, ein geteiltes Formular. Alles vor dem aktuellen Schritt gilt als erledigt, alles danach als noch offen.",
+			props: {
+				steps: {
+					description:
+						"Die Schritte: einer pro Zeile oder durch Kommas getrennt, mit `!` am Ende für einen Schritt, zu dem nicht gesprungen werden kann.",
+				},
+				at: { description: "Auf welchem Schritt der Nutzer ist, ab null gezählt." },
+				showLabels: {
+					description: "Die Worte unter jeder Markierung. Aus bleiben sie für Screenreader und Tooltip erhalten.",
+				},
+				interactive: { description: "Zu den Schritten kann gesprungen werden; jede Markierung wird zur Schaltfläche." },
+				small: {
+					description: "Kleinere Markierungen und engere Abstände, für eine Liste innerhalb von etwas anderem.",
+				},
+				tooltip: { description: "Die Worte des Schritts beim Überfahren, für eine Liste ohne Beschriftungen." },
+				label: { description: "Wofür die ganze Liste steht; wird als ihr Name vorgelesen." },
+			},
+			presets: {
+				default: "Standard",
+				interactive: "Schritte zum Anspringen",
+				markersOnly: "Nur Markierungen",
+				small: "Klein",
+			},
+			events: {
+				change: "Der Nutzer ist zu einem anderen Schritt gewechselt, mit Nummer und Worten.",
+			},
+		},
+		"status-light": {
+			name: "Statusanzeige",
+			description:
+				"Ein farbiger Punkt mit Worten daneben, für den Zustand von etwas — einem Build, einem Dienst, einem Dokument. Die Worte sind der Status; die Farbe wiederholt ihn.",
+			props: {
+				label: {
+					description:
+						"Der Status in Worten. Ohne sie sagt die Anzeige jemandem, der Grün nicht von Rot unterscheidet, gar nichts.",
+				},
+				variant: {
+					description:
+						"Farbe und Bedeutung. Die ersten sechs werden als Bedeutung gelesen; die übrigen sind Farben, um Dinge zu unterscheiden.",
+				},
+				size: { description: "Größe des Punktes und seiner Worte." },
+				disabled: { description: "Die beschriebene Sache ist nicht im Spiel." },
+				live: {
+					description: "Den Status ansagen, wenn er sich ändert. Aus für eine Anzeige, die einfach Teil der Seite ist.",
+				},
+			},
+			presets: {
+				default: "Standard",
+				positive: "Positiv",
+				notice: "Hinweis",
+				negative: "Negativ",
+				colour: "Eigene Farbe",
+				disabled: "Deaktiviert",
+			},
+			slots: {
+				default: "Die Worte, anstelle der Eigenschaft `label`.",
+			},
+		},
 		"quick-actions": {
 			name: "Schnellaktionen",
 			description:
@@ -2943,7 +3282,11 @@ const de: Messages = {
 		},
 		icons: {
 			serve:
-				"Symbole sind Spectrum-Workflow-Symbole, nach Namen geladen von `/icons/<Name>.svg`. Stellen Sie sie aus dem Paket bereit (der Docs-Server macht dasselbe), oder verweisen Sie die Komponenten mit `setIconBaseUrl(url)` anderswohin.",
+				"Symbole kommen aus Paketen. Eines ist von Haus aus da — `spectrum` —, das Spectrums Workflow-Symbole nach Namen von `/icons/<Name>.svg` lädt; das Paket liefert sie mit, also stellen Sie sie daraus bereit oder verweisen Sie dieses Symbolpaket mit `setIconBaseUrl(url)` anderswohin.",
+			packs:
+				"Ein Paket ist jede benannte Sammlung von Zeichnungen: Ihre eigene Bibliothek ist damit eine Zeile Einrichtung statt einer Abspaltung. Symbole einzeln zu laden ist der günstigste Weg für eine große Bibliothek — jede Datei ist ein paar hundert Byte groß, wird einzeln zwischengespeichert, und eine Seite zahlt nur für das, was sie zeichnet. Ein kleiner Satz, den eine App immer braucht, lässt sich stattdessen fest einbauen, ganz ohne Abruf.",
+			sprite:
+				"Schon ein Sprite vorhanden? `spriteIconPack` lädt eine Datei mit `<symbol>`-Elementen oder eine JSON-Zuordnung, und `symbolIconPack` liest die Symbole, die eine App in ihr eigenes HTML eingebettet hat. `bun run icons:split <sprite> <out>` macht aus einem Sprite eine Datei je Symbol, bereit zum Hosten.",
 		},
 		button: {
 			attributes:

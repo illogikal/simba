@@ -3,52 +3,64 @@
 import './illustrated-message.styles'
 import { IllustratedMessageStore } from './illustrated-message.store'
 import { connectStore } from '../../lib/store-tag'
+import { illustration } from './illustrations.generated'
 
 export * from './illustrated-message.store'
+export { ILLUSTRATION_ART, illustration } from './illustrations.generated'
 
-# The drawings, as one tag each so the message's markup stays readable. They are decoration:
-# the heading and the description say what has happened, so each is hidden from a reader.
+# The drawing over the words. They are Adobe's own Spectrum illustrations, read out of
+# @spectrum-icons/illustrations by `bun run illustrations` and kept as markup
+# (illustrations.generated.ts) — nothing in this library is drawn by hand.
+#
+# A drawing is decoration: the heading and the description say what has happened, so it is
+# hidden from a screen reader.
 export tag Illustration
 	prop name = 'upload'
+
+	get art
+		illustration(name)
 
 	def render
 		# The class goes on the <svg> itself, not on this wrapper: Spectrum's rules for an
 		# illustration set its colour and the space under it, and it carries its own size the
 		# way Spectrum's own illustrations do — an <svg> with a viewBox and nothing else is
 		# drawn at nothing by nothing inside a flex column.
+		#
+		# The shapes are drawn as real elements rather than set as markup: markup handed to
+		# `innerHTML` never reaches a page rendered on a server.
 		<self.isn-Illustration role='presentation' ariaHidden='true'>
 			<svg.spectrum-IllustratedMessage-illustration
-				viewBox='0 0 200 100'
-				width='200'
-				height='100'
+				viewBox="0 0 {art.width} {art.height}"
+				width=art.width
+				height=art.height
 				focusable='false'
 				aria-hidden='true'
-				fill='none'
-				stroke='currentColor'
-				stroke-linecap='round'
-				stroke-linejoin='round'
 			>
-				if name == 'upload'
-					# a tray, with a page coming up out of it
-					<path stroke-width='3' d='M40 62v22a4 4 0 0 0 4 4h112a4 4 0 0 0 4-4V62'>
-					<path stroke-width='3' d='M100 72V16'>
-					<path stroke-width='3' d='M78 38l22-22 22 22'>
-					<path stroke-width='2' d='M40 62h34l8 12h36l8-12h34'>
-				elif name == 'notFound'
-					# an empty frame, and a glass held over it
-					<rect stroke-width='3' x='34' y='22' width='92' height='64' rx='4'>
-					<path stroke-width='2' d='M34 68l24-22 18 16 14-12 20 18'>
-					<circle stroke-width='3' cx='136' cy='44' r='22'>
-					<path stroke-width='3' d='M152 60l16 16'>
-					<path stroke-width='2' d='M128 36l16 16M144 36l-16 16'>
-				elif name == 'error'
-					# a page with a corner turned, and the mark that says to stop
-					<path stroke-width='3' d='M56 10h52l28 28v36'>
-					<path stroke-width='3' d='M136 88H60a4 4 0 0 1-4-4V10'>
-					<path stroke-width='2' d='M108 10v24a4 4 0 0 0 4 4h24'>
-					<circle stroke-width='3' cx='150' cy='70' r='22'>
-					<path stroke-width='3' d='M150 60v12'>
-					<path stroke-width='3' d='M150 80v1'>
+				for part in art.parts
+					if part.tag == 'circle'
+						<circle
+							cx=part.cx
+							cy=part.cy
+							r=part.r
+							fill=part.fill
+							stroke=part.stroke
+							stroke-width=part.strokeWidth
+							stroke-linecap=part.strokeLinecap
+							stroke-linejoin=part.strokeLinejoin
+							stroke-miterlimit=part.strokeMiterlimit
+							transform=part.transform
+						>
+					else
+						<path
+							d=part.d
+							fill=part.fill
+							stroke=part.stroke
+							stroke-width=part.strokeWidth
+							stroke-linecap=part.strokeLinecap
+							stroke-linejoin=part.strokeLinejoin
+							stroke-miterlimit=part.strokeMiterlimit
+							transform=part.transform
+						>
 
 # Spectrum illustrated message: a drawing, a line that says what has happened, and a line that
 # says what to do about it. For an empty list, a search with no hits, a page that is not there,

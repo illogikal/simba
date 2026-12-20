@@ -19,6 +19,14 @@ export const ClearButtonStore = types.model('ClearButtonStore', {
 	disabled: types.optional(types.boolean, no)
 }).views(do(store)
 	{
+		# Which of Spectrum's crosses this button draws: a UI icon, sized by the class it
+		# carries rather than by anything written here.
+		get crossName
+			({ S: 'Cross75', M: 'Cross100', L: 'Cross200', XL: 'Cross300' })[store.size] or 'Cross100'
+
+		get crossClass
+			"spectrum-UIIcon-{store.crossName}"
+
 		# M is the size Spectrum draws without a class of its own.
 		get sizeClass
 			store.size == 'M' ? '' : "spectrum-ClearButton--size{store.size}"

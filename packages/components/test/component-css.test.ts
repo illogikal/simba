@@ -516,14 +516,15 @@ describe("an app gets the CSS of the components it imports, and no other", () =>
 		const components = readdirSync(join(root, "src/components")).map(
 			(name) => `src/components/${name}/${name}.styles.imba`,
 		);
-		// the three shared files: press.styles.imba holds the press animation the buttons share,
-		// validation.styles.imba the valid and invalid look the fields share, and
-		// popover.styles.imba where every overlay sits
+		// the four shared files: press.styles.imba holds the press animation the buttons share,
+		// validation.styles.imba the valid and invalid look the fields share, popover.styles.imba
+		// where every overlay sits, and tag.styles.imba the chips a Search collects
 		expect(styles).toEqual(
 			[
 				...components,
 				"src/lib/popover.styles.imba",
 				"src/lib/press.styles.imba",
+				"src/lib/tag.styles.imba",
 				"src/lib/validation.styles.imba",
 				"src/theme/tokens.styles.imba",
 			].sort(),

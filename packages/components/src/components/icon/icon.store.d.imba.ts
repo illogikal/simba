@@ -18,6 +18,7 @@ export interface IconInstance extends IconProps, StoreActions<IconProps>, IState
 	readonly loading: boolean;
 	readonly decorative: boolean;
 	readonly needsLoad: boolean;
+	readonly pixels: number;
 	load: () => Promise<import("./icon-loader").IconData | null>;
 	loaded: (name: string, icon: import("./icon-loader").IconData | null) => import("./icon-loader").IconData | null;
 }

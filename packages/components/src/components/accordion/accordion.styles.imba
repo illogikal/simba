@@ -290,9 +290,8 @@ global css .isn-AccordionItem-chevron
 	justify-content: center
 	transition: transform var(--spectrum-animation-duration-100) ease-in-out
 
-global css .isn-AccordionItem-chevronMark
-	inline-size: 10px
-	block-size: 10px
+# The mark takes its size from Spectrum's chevron token, through the UI icon class it carries,
+# so it grows with the page's scale rather than sitting at a fixed 10px.
 
 global css .isn-AccordionItem.is-open .isn-AccordionItem-chevron
 	transform: rotate(90deg)

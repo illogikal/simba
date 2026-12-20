@@ -1533,12 +1533,15 @@ describe("Picker behaviour in the page", () => {
 	test("the chevron turns over while the list is up", async () => {
 		const { page, errors } = await open("/components/picker?label=Food&options=a%3DApple%2Cb%3DBanana");
 		const chevron = page.locator(".isn-Stage-canvas .isn-Picker-chevron");
-		expect(await chevron.evaluate((el) => getComputedStyle(el).transform)).toBe("none");
+		// Spectrum's own chevron points right and its ChevronDown class turns it a quarter, so
+		// a shut picker is that quarter turn
+		expect(await chevron.evaluate((el) => getComputedStyle(el).transform)).toBe("matrix(0, 1, -1, 0, 0, 0)");
 		await page.locator(".isn-Stage-canvas .spectrum-Picker").click();
 		await page.waitForTimeout(350);
-		// `transform`, not `rotate`: Imba reads `rotate` as its own transform sugar and writes
-		// it out as a variable nothing composes into a transform (batch 12)
-		expect(await chevron.evaluate((el) => getComputedStyle(el).transform)).toBe("matrix(-1, 0, 0, -1, 0, 0)");
+		// three quarters, which points it up. `transform`, not `rotate`: Imba reads `rotate` as
+		// its own transform sugar and writes it out as a variable nothing composes into a
+		// transform (batch 12)
+		expect(await chevron.evaluate((el) => getComputedStyle(el).transform)).toBe("matrix(0, -1, 1, 0, 0, 0)");
 		expect(errors).toEqual([]);
 		await page.close();
 	});
@@ -3279,6 +3282,205 @@ describe("What a control reports reaches the page around it", () => {
 		const ago = await page.locator(".isn-Stage-canvas .isn-Countdown-ago").innerText();
 		expect(ago).toContain("ago");
 		expect(await page.locator(".isn-Stage-canvas .isn-Countdown").getAttribute("aria-label")).toContain("ago");
+		expect(errors).toEqual([]);
+		await page.close();
+	});
+});
+
+describe("Batch 13 behaviour in the page", () => {
+	test("a status light says what it is for, and a live one announces changes", async () => {
+		const { page, errors } = await open("/components/status-light?label=Deploying&variant=positive&live=true");
+		const light = page.locator(".isn-Stage-canvas .isn-StatusLight");
+		expect((await light.innerText()).trim()).toBe("Deploying");
+		expect(await light.getAttribute("aria-live")).toBe("polite");
+		expect(errors).toEqual([]);
+		await page.close();
+	});
+
+	test("a steplist marks what is done, what is current and what is still to come", async () => {
+		const { page, errors } = await open("/components/steplist?steps=Cart%2CDelivery%2CPayment%2CDone&at=1");
+		const items = page.locator(".isn-Stage-canvas .isn-Steplist-item");
+		expect(await items.count()).toBe(4);
+		expect(await items.nth(0).evaluate((el) => el.className)).toContain("is-complete");
+		expect(await items.nth(1).getAttribute("aria-current")).toBe("step");
+		expect(errors).toEqual([]);
+		await page.close();
+	});
+
+	test("an interactive steplist jumps to the step that is pressed", async () => {
+		const { page, errors } = await open(
+			"/components/steplist?steps=Cart%2CDelivery%2CPayment&at=0&interactive=true&showLabels=true",
+		);
+		await page.locator(".isn-Stage-canvas .isn-Steplist-marker").nth(2).click();
+		await page.waitForTimeout(250);
+		expect(page.url()).toContain("at=2");
+		expect(errors).toEqual([]);
+		await page.close();
+	});
+
+	test("a split button acts on its main half and opens its list on the chevron", async () => {
+		const { page, errors } = await open("/components/split-button?label=Save");
+		const halves = page.locator(".isn-Stage-canvas .isn-SplitButton button");
+		expect(await halves.count()).toBe(2);
+		await halves.nth(1).click();
+		await page.waitForTimeout(300);
+		expect(
+			await page
+				.locator(".isn-SplitButton-popup")
+				.first()
+				.evaluate((el) => el.matches(":popover-open")),
+		).toBe(true);
+		expect(errors).toEqual([]);
+		await page.close();
+	});
+
+	test("a stepper steps its number, keeps it on a step, and stops at its bounds", async () => {
+		const { page, errors } = await open("/components/stepper?label=Copies&value=1&min=1&max=3&step=1");
+		const input = page.locator(".isn-Stage-canvas .isn-Stepper-input");
+		const up = page.locator(".isn-Stage-canvas .spectrum-Stepper-button--stepUp");
+		await up.click();
+		await page.waitForTimeout(250);
+		expect(await input.inputValue()).toBe("2");
+		await up.click();
+		await page.waitForTimeout(250);
+		// it stops at the top, and the button that would go past it is off — so it cannot be
+		// pressed again from here
+		expect(await input.inputValue()).toBe("3");
+		expect(await up.isDisabled()).toBe(true);
+		await input.press("ArrowDown");
+		await page.waitForTimeout(250);
+		expect(await input.inputValue()).toBe("2");
+		expect(errors).toEqual([]);
+		await page.close();
+	});
+
+	test("a stepper counting in quarters lands on quarters, with no float noise", async () => {
+		const { page, errors } = await open("/components/stepper?label=Zoom&value=1&min=0.5&max=4&step=0.25");
+		const input = page.locator(".isn-Stage-canvas .isn-Stepper-input");
+		await input.press("ArrowUp");
+		await page.waitForTimeout(250);
+		expect(await input.inputValue()).toBe("1.25");
+		await input.press("ArrowDown");
+		await input.press("ArrowDown");
+		await page.waitForTimeout(250);
+		expect(await input.inputValue()).toBe("0.75");
+		expect(errors).toEqual([]);
+		await page.close();
+	});
+
+	test("a slider is dragged along its track and the number follows", async () => {
+		const { page, errors } = await open("/components/slider?label=Volume&value=50&min=0&max=100&step=1");
+		const handle = page.locator(".isn-Stage-canvas .spectrum-Slider-handle").first();
+		await handle.scrollIntoViewIfNeeded();
+		const box = await handle.boundingBox();
+		if (!box) throw new Error("no handle");
+		await page.mouse.move(box.x + box.width / 2, box.y + box.height / 2);
+		await page.mouse.down();
+		await page.mouse.move(box.x + box.width / 2 + 60, box.y + box.height / 2, { steps: 8 });
+		await page.mouse.up();
+		await page.waitForTimeout(300);
+		const shown = Number((await page.locator(".isn-Stage-canvas .spectrum-Slider-value").innerText()).trim());
+		expect(shown).toBeGreaterThan(50);
+		expect(errors).toEqual([]);
+		await page.close();
+	});
+
+	test("a range slider has two handles and reads as a span", async () => {
+		const { page, errors } = await open(
+			"/components/slider?label=Price&range=true&value=20&secondValue=80&min=0&max=100&step=5",
+		);
+		expect(await page.locator(".isn-Stage-canvas .spectrum-Slider-handle").count()).toBe(2);
+		expect((await page.locator(".isn-Stage-canvas .spectrum-Slider-value").innerText()).trim()).toContain("20");
+		const first = page.locator(".isn-Stage-canvas .spectrum-Slider-input").first();
+		await first.focus();
+		await first.press("ArrowRight");
+		await page.waitForTimeout(300);
+		expect((await page.locator(".isn-Stage-canvas .spectrum-Slider-value").innerText()).trim()).toContain("25");
+		expect(errors).toEqual([]);
+		await page.close();
+	});
+
+	test("a split view's bar is dragged, and the arrows move it too", async () => {
+		const { page, errors } = await open("/components/split-view?label=Panes&split=50&min=10&max=90&step=5");
+		const bar = page.locator(".isn-Stage-canvas .isn-SplitView-splitter");
+		await bar.scrollIntoViewIfNeeded();
+		const box = await bar.boundingBox();
+		if (!box) throw new Error("no splitter");
+		await page.mouse.move(box.x + box.width / 2, box.y + box.height / 2);
+		await page.mouse.down();
+		await page.mouse.move(box.x - 50, box.y + box.height / 2, { steps: 8 });
+		await page.mouse.up();
+		await page.waitForTimeout(300);
+		const after = Number(await bar.getAttribute("aria-valuenow"));
+		expect(after).toBeLessThan(50);
+		await bar.focus();
+		await bar.press("ArrowRight");
+		await page.waitForTimeout(250);
+		expect(Number(await bar.getAttribute("aria-valuenow"))).toBe(after + 5);
+		expect(errors).toEqual([]);
+		await page.close();
+	});
+
+	test("a side nav marks the page the reader is on, and pressing a row moves it", async () => {
+		const { page, errors } = await open("/components/side-nav?label=Sections&value=reports");
+		const current = page.locator(".isn-Stage-canvas [aria-current=page]");
+		expect((await current.innerText()).trim()).toBe("Reports");
+		await page.locator(".isn-Stage-canvas .isn-SideNavItem-link").nth(2).click();
+		await page.waitForTimeout(300);
+		expect(page.url()).toContain("value=settings");
+		expect(errors).toEqual([]);
+		await page.close();
+	});
+
+	test("a search narrows its suggestions anywhere in a word, and the arrows take one", async () => {
+		const { page, errors } = await open(
+			"/components/search?label=Find&suggestions=Apple%2CApricot%2CGrape%2CPineapple%2CPear",
+		);
+		const input = page.locator(".isn-Stage-canvas .isn-Search-input");
+		await input.click({ position: { x: 20, y: 10 } });
+		await input.type("ap", { delay: 40 });
+		await page.waitForTimeout(350);
+		// matched anywhere in the word, not only at its start
+		expect(await page.locator(".isn-Search-card [role=option]").allTextContents()).toEqual([
+			"Apple",
+			"Apricot",
+			"Grape",
+			"Pineapple",
+		]);
+		await input.press("ArrowDown");
+		await input.press("Enter");
+		await page.waitForTimeout(300);
+		expect(await input.inputValue()).toBe("Apricot");
+		expect(errors).toEqual([]);
+		await page.close();
+	});
+
+	test("a search that collects turns a pick into a chip, and the cross takes it off", async () => {
+		const { page, errors } = await open(
+			"/components/search?label=Find&collects=true&suggestions=Apple%2CApricot%2CGrape&tags=Pear",
+		);
+		const input = page.locator(".isn-Stage-canvas .isn-Search-input");
+		await input.click({ position: { x: 20, y: 10 } });
+		await input.type("gra", { delay: 40 });
+		await page.waitForTimeout(350);
+		await page.locator(".isn-Search-card [role=option]", { hasText: "Grape" }).click();
+		await page.waitForTimeout(350);
+		expect(await page.locator(".isn-Stage-canvas .spectrum-Tag-label").allTextContents()).toEqual(["Pear", "Grape"]);
+		// the field is emptied once the pick has become a chip
+		expect(await input.inputValue()).toBe("");
+		await page.locator(".isn-Stage-canvas .isn-Search-tag .spectrum-ClearButton").first().click();
+		await page.waitForTimeout(350);
+		expect(await page.locator(".isn-Stage-canvas .spectrum-Tag-label").allTextContents()).toEqual(["Grape"]);
+		expect(errors).toEqual([]);
+		await page.close();
+	});
+
+	test("a search that is waiting says so, rather than saying there is nothing", async () => {
+		const { page, errors } = await open(
+			"/components/search?label=Find&external=true&suggestionsLoading=true&open=true",
+		);
+		await page.waitForTimeout(400);
+		expect((await page.locator(".isn-Search-card [role=option]").first().innerText()).trim()).toContain("Loading");
 		expect(errors).toEqual([]);
 		await page.close();
 	});

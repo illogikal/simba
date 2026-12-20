@@ -2,12 +2,12 @@
 import type { IStateTreeNode } from "mobx-state-tree";
 import type { StoreActions, StoreModel } from "../../lib/store-tag";
 
-export declare const ILLUSTRATIONS: readonly ["none", "upload", "notFound", "error"];
+export declare const ILLUSTRATIONS: readonly ["none", "upload", "notFound", "error", "file", "folder", "noSearchResults", "timeout", "unauthorized", "unavailable"];
 
 export interface IllustratedMessageProps {
 	heading: string;
 	description: string;
-	illustration: "none" | "upload" | "notFound" | "error";
+	illustration: "none" | "upload" | "notFound" | "error" | "file" | "folder" | "noSearchResults" | "timeout" | "unauthorized" | "unavailable";
 	cta: boolean;
 }
 

@@ -336,16 +336,16 @@ global css .isn-Checkbox.is-full-width, .isn-Checkbox.is-full-width .spectrum-Ch
 	display: flex
 	inline-size: 100%
 
-# Spectrum colours `.spectrum-Checkbox-checkmark` and `-partialCheckmark` and positions them,
-# but the drawing inside is whoever builds it. Both are ours, and both are sized to the box
-# Spectrum left for them.
+# Spectrum colours `.spectrum-Checkbox-checkmark` and `-partialCheckmark` and animates them in,
+# but never sizes them: the tick and the dash are Spectrum's own UI icons, and this is the room
+# the box leaves for them.
 global css .isn-Checkbox .spectrum-Checkbox-checkmark
-	inline-size: 10px
-	block-size: 10px
+	inline-size: 14px
+	block-size: 14px
 
 global css .isn-Checkbox .spectrum-Checkbox-partialCheckmark
-	inline-size: 10px
-	block-size: 10px
+	inline-size: 14px
+	block-size: 14px
 
 # A read-only checkbox is not disabled: it keeps its colour and stays in the tab order, and
 # only the pointer says that nothing will happen.

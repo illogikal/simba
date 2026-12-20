@@ -61,6 +61,8 @@ export const strings = {
 	of: "of",
 	/** what a PickerButton on the end of a field is called, when it has no words of its own */
 	showOptions: "Show options",
+	/** what a Search's list says when nothing it can offer matches what has been typed */
+	noResults: "No results",
 };
 
 export type Strings = typeof strings;

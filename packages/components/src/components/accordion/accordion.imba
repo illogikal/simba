@@ -3,6 +3,7 @@
 import './accordion.styles'
 import { AccordionStore } from './accordion.store'
 import { connectStore } from '../../lib/store-tag'
+import { uiIcon } from '../../lib/ui-icons.generated'
 
 export * from './accordion.store'
 
@@ -54,16 +55,19 @@ export tag AccordionItem
 				# on this span, not on the svg: a transform set on the svg never lands, not
 				# even inline and !important (see accordion.styles.imba).
 				<span.isn-AccordionItem-chevron>
-					<svg.spectrum-Accordion-itemIndicator.isn-AccordionItem-chevronMark
-						viewBox='0 0 10 10'
-						fill='none'
-						stroke='currentColor'
-						stroke-width='1.5'
-						stroke-linecap='round'
-						stroke-linejoin='round'
+					# Spectrum's own chevron, from the UI icon set: `.spectrum-UIIcon` gives it
+					# the text's colour, `.spectrum-UIIcon-ChevronRight100` its size from the
+					# chevron token, and the drawing holds both scales
+					# (lib/ui-icons.generated.ts).
+					<svg.spectrum-Accordion-itemIndicator.spectrum-UIIcon.spectrum-UIIcon-ChevronRight100.isn-AccordionItem-chevronMark
 						focusable='false'
+						aria-hidden='true'
 					>
-						<path d='M4 2.5L6.5 5 4 7.5'>
+						for part in uiIcon('ChevronRight100')
+							<path d=part.d
+								.spectrum-UIIcon--medium=(part.scale == 'medium')
+								.spectrum-UIIcon--large=(part.scale == 'large')
+							>
 		# The content slides open and shut rather than appearing: the wrapper is a one-row grid
 		# whose row goes from 0fr to 1fr, which is the one way to animate to a height nobody
 		# knows in advance. `hidden` cannot be used for that — a display of none has nothing to

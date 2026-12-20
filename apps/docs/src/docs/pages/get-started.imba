@@ -105,15 +105,32 @@ setStrings(loading: 'Wird geladen …', pending: 'läuft')
 			<h2.isn-H2> t("getStarted.sections.icons")
 			<p> <Rich text=t("getStarted.icons.serve")>
 			<CodeBlock title='server.ts' code="""
-const iconDir = 'node_modules/@adobe/spectrum-css-workflow-icons/dist/assets/svg'
+// the package ships Spectrum's workflow icons under its own icons/ folder
+const iconDir = 'node_modules/simba/icons'
 
 // inside your fetch handler
 const icon = /^\\/icons\\/([A-Za-z0-9]+)\\.svg$/.exec(pathname)
-if (icon) return new Response(Bun.file(`$\{iconDir\}/S2_Icon_$\{icon[1]\}_20_N.svg`), \{
+if (icon) return new Response(Bun.file(`$\{iconDir\}/$\{icon[1]\}.svg`), \{
 	headers: \{ 'content-type': 'image/svg+xml' \},
 \})
 """
 			>
+			<p> <Rich text=t("getStarted.icons.packs")>
+			<CodeBlock title='src/main.imba' code="""
+import \{ registerIconPack, urlIconPack, inlineIconPack, setDefaultIconPack \} from 'simba'
+
+# your own library, hosted: one small request per icon, cached on its own
+registerIconPack(urlIconPack(name: 'acme', baseUrl: 'https://icons.acme.com', sizes: [18, 24]))
+
+# or a handful compiled into the app, with nothing to fetch at all
+registerIconPack(inlineIconPack(name: 'brand', icons: \{ Logo: '<svg viewBox="0 0 24 24">…</svg>' \}))
+
+# <Icon name='acme:Rocket'> draws from the pack its prefix names;
+# an unprefixed name goes to the default pack, which you can change:
+setDefaultIconPack('acme')
+"""
+			>
+			<p> <Rich text=t("getStarted.icons.sprite")>
 
 		<section id='button'>
 			<h2.isn-H2> t("getStarted.sections.button")

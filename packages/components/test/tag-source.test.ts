@@ -40,4 +40,31 @@ describe("things Imba will compile but not the way they read", () => {
 		}
 		expect(missing).toEqual([]);
 	});
+
+	test("no component draws a mark of its own: every icon comes from Spectrum", () => {
+		// Hand-drawn chevrons and crosses were how this library started, and they were wrong:
+		// they drift from Spectrum's own geometry, they have to be redrawn at every size, and
+		// nobody can swap them. Marks come from the UI icon set (lib/ui-icons.generated.ts),
+		// pictures from an icon pack, and illustrations from Adobe's own drawings
+		// (illustrations.generated.ts) — all of them data, drawn as `part.d`.
+		//
+		// What is left is Spectrum's own markup, copied as it is written in Spectrum's docs:
+		// shapes a component is built out of rather than icons it shows.
+		const shapes: Record<string, string> = {
+			"src/components/asset/asset.imba": "Spectrum's file and folder drawings, which are the component",
+			"src/components/color-loupe/color-loupe.imba": "the loupe's own outline and its checkerboard",
+			"src/components/popover/popover.imba": "the tip, which Spectrum paints with CSS",
+			"src/components/slider/slider.imba": "the ramp, which is the track at its widest",
+			"src/components/illustrated-message/illustrated-message.imba": "Adobe's drawings, as data",
+		};
+		const drawn: string[] = [];
+		for (const { file, text } of tags) {
+			if (shapes[file]) continue;
+			for (const [line] of text.matchAll(/^\s*<(path|circle|rect|polyline|polygon|ellipse|line)\b.*$/gm)) {
+				if (/\bd=part\.d\b/.test(line)) continue; // a drawing from the icon set
+				drawn.push(`${file}: ${line.trim()}`);
+			}
+		}
+		expect(drawn).toEqual([]);
+	});
 });

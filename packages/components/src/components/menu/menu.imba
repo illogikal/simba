@@ -6,6 +6,7 @@ import './menu.styles'
 import '../divider/divider.styles'
 import { MenuStore } from './menu.store'
 import { connectStore } from '../../lib/store-tag'
+import { uiIcon } from '../../lib/ui-icons.generated'
 
 export * from './menu.store'
 
@@ -105,17 +106,15 @@ export tag MenuItem
 		@keydown=handleKeydown
 	>
 		if selected
-			<svg.spectrum-Menu-checkmark.isn-MenuItem-checkmark
-				viewBox='0 0 10 10'
-				fill='none'
-				stroke='currentColor'
-				stroke-width='1.5'
-				stroke-linecap='round'
-				stroke-linejoin='round'
+			<svg.spectrum-Menu-checkmark.isn-MenuItem-checkmark.spectrum-UIIcon.spectrum-UIIcon-Checkmark100
 				focusable='false'
 				aria-hidden='true'
 			>
-				<path d='M1.5 5.5L4 8l4.5-5.5'>
+				for part in uiIcon('Checkmark100')
+					<path d=part.d
+						.spectrum-UIIcon--medium=(part.scale == 'medium')
+						.spectrum-UIIcon--large=(part.scale == 'large')
+					>
 		<span.spectrum-Menu-itemLabel>
 			<slot> label
 		if detail

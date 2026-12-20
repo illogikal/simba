@@ -3,6 +3,8 @@
 import './asset-list.styles'
 import { AssetListStore } from './asset-list.store'
 import { connectStore } from '../../lib/store-tag'
+import { Icon } from '../icon/icon'
+import { uiIcon } from '../../lib/ui-icons.generated'
 
 export * from './asset-list.store'
 
@@ -30,19 +32,23 @@ export tag AssetListItem
 	get isFolder
 		kind == 'folder'
 
-	# The three drawings a row can carry in place of a picture. They are small enough to belong
-	# here rather than in the icon set: a row is a file, a folder or a sound.
+	# Which of Spectrum's icons stands for what this row holds, when it has no picture.
+	get thumbnailIcon
+		return 'Folder' if isFolder
+		return 'VolumeOne' if kind == 'sound'
+		return 'Image' if kind == 'image'
+		'FileText'
+
 	def thumbnail
 		if kind == 'image' and src
 			<img.spectrum-AssetList-itemThumbnail src=src alt=''>
 		else
-			<svg.spectrum-AssetList-itemThumbnail viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round' aria-hidden='true' focusable='false'>
-				if isFolder
-					<path d='M3 7a2 2 0 012-2h4l2 2h8a2 2 0 012 2v8a2 2 0 01-2 2H5a2 2 0 01-2-2z'>
-				elif kind == 'sound'
-					<path d='M10 9L6.5 11.5H4v5h2.5L10 19zM14 10.5a4 4 0 010 7M16.5 8a7 7 0 010 12'>
-				else
-					<path d='M7 3h7l4 4v14H7zM14 3v4h4'>
+			# No picture of its own: Spectrum's workflow icon for what the row holds.
+			<Icon.spectrum-AssetList-itemThumbnail.isn-AssetListItem-thumbnailIcon
+				name=thumbnailIcon
+				size='M'
+				decorative=yes
+			>
 
 	def ticked e
 		e.stopPropagation!
@@ -86,17 +92,15 @@ export tag AssetListItem
 			thumbnail!
 			<span.spectrum-AssetList-itemLabel> label
 			if isFolder
-				<svg.spectrum-AssetList-itemChildIndicator.isn-AssetListItem-chevron
-					viewBox='0 0 10 10'
-					fill='none'
-					stroke='currentColor'
-					stroke-width='1.5'
-					stroke-linecap='round'
-					stroke-linejoin='round'
-					aria-hidden='true'
+				<svg.spectrum-AssetList-itemChildIndicator.isn-AssetListItem-chevron.spectrum-UIIcon.spectrum-UIIcon-ChevronRight100
 					focusable='false'
+					aria-hidden='true'
 				>
-					<path d='M4 2.5L6.5 5 4 7.5'>
+					for part in uiIcon('ChevronRight100')
+						<path d=part.d
+							.spectrum-UIIcon--medium=(part.scale == 'medium')
+							.spectrum-UIIcon--large=(part.scale == 'large')
+						>
 		if isFolder
 			# The children of a folder row: a list of their own, indented, and out of everyone's
 			# way when the folder is shut. They slide, as an accordion's sections do — the

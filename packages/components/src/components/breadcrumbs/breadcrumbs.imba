@@ -3,6 +3,7 @@
 import './breadcrumbs.styles'
 import { BreadcrumbsStore } from './breadcrumbs.store'
 import { connectStore } from '../../lib/store-tag'
+import { uiIcon } from '../../lib/ui-icons.generated'
 
 export * from './breadcrumbs.store'
 
@@ -45,17 +46,15 @@ export tag BreadcrumbItem
 		# cannot hand a slotted child a prop — so the chevron is drawn here and the trail's own
 		# rules swap it for a character or take it away.
 		<span.spectrum-Breadcrumbs-itemSeparator aria-hidden='true'>
-			<svg.isn-Breadcrumbs-chevron
-				viewBox='0 0 10 10'
-				fill='none'
-				stroke='currentColor'
-				stroke-width='1.5'
-				stroke-linecap='round'
-				stroke-linejoin='round'
+			<svg.isn-Breadcrumbs-chevron.spectrum-UIIcon.spectrum-UIIcon-ChevronRight100
 				focusable='false'
+				aria-hidden='true'
 			>
-				<path d='M4 2.5L6.5 5 4 7.5'>
-
+				for part in uiIcon('ChevronRight100')
+					<path d=part.d
+						.spectrum-UIIcon--medium=(part.scale == 'medium')
+						.spectrum-UIIcon--large=(part.scale == 'large')
+					>
 # Spectrum breadcrumbs: the trail of where this page sits. The crumbs are its children:
 #
 #   <Breadcrumbs>

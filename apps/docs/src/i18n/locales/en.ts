@@ -130,6 +130,17 @@ export default {
 			progress: "Progress",
 		},
 		values: {
+			noSearchResults: "No search results",
+			timeout: "Timed out",
+			unauthorized: "Not allowed",
+			unavailable: "Unavailable",
+			search: "Search",
+			text: "Text",
+			date: "Date",
+			number: "Number",
+			email: "Email",
+			tel: "Phone",
+			url: "Web address",
 			"top-start": "Top left",
 			"top-end": "Top right",
 			"bottom-start": "Bottom left",
@@ -269,6 +280,342 @@ export default {
 		},
 	},
 	components: {
+		search: {
+			name: "Search",
+			description:
+				"A field with a magnifier in it and a cross for emptying it. It can offer what can be searched for as you type, and hold what has already been searched for as chips.",
+			props: {
+				value: { description: "What is in the field." },
+				placeholder: { description: "The grey words in an empty field." },
+				defaultValue: {
+					description:
+						"What a search falls back to with nothing typed, shown where a placeholder would be when there is none.",
+				},
+				label: { description: "What the field is for, written above it." },
+				size: { description: "Size of the field, its magnifier and its cross." },
+				quiet: { description: "No border until it is hovered or has the keyboard." },
+				disabled: { description: "The field cannot be read or typed in." },
+				readOnly: { description: "The field can be read but not typed in." },
+				loading: { description: "A search is already running: the cross is a spinner until it comes back." },
+				fullWidth: { description: "The field takes the whole width it is given." },
+				fullHeight: {
+					description: "A taller field with a larger magnifier, for a search that is the point of the page.",
+				},
+				name: { description: "What a form would send the text under." },
+				inputType: {
+					description: "What the field takes: a date field gives a date picker, a number field a number pad.",
+				},
+				validation: { description: "Whether what is in the field passed, failed, or has not been judged." },
+				helpText: { description: "The words under the field: what is expected." },
+				errorText: { description: "The words under the field while it is invalid, in place of the help text." },
+				tags: {
+					description:
+						"What has already been searched for, as chips in the field: one per line or separated by commas.",
+				},
+				tagsRemovable: { description: "Each chip carries a cross that takes it off." },
+				tagsReorderable: {
+					description: "The chips can be dragged into another order, for a search where the order is the query.",
+				},
+				collects: { description: "A row picked from the list becomes a chip rather than filling the field." },
+				suggestions: {
+					description:
+						"What can be searched for: one per line or separated by commas. Typing narrows it, matched anywhere in a word rather than only at its start.",
+				},
+				external: {
+					description:
+						"The page narrows the suggestions itself — they arrive already filtered, so the list is shown as it came.",
+				},
+				suggestionsLoading: {
+					description:
+						"The suggestions are on their way: the list says it is waiting rather than that there is nothing.",
+				},
+				open: { description: "The list under the field is up." },
+				highlighted: { description: "Which row of the list the keyboard is on." },
+				limit: { description: "The most rows to offer at once." },
+			},
+			presets: {
+				default: "Default",
+				suggestions: "With suggestions",
+				collecting: "Collecting chips",
+				loading: "Searching",
+				waiting: "Waiting for suggestions",
+				quiet: "Quiet",
+				fullHeight: "Full height",
+				invalid: "Invalid",
+				disabled: "Disabled",
+			},
+			events: {
+				input: "The field was typed in, with what is in it now.",
+				search: "Enter was pressed with no row to take, so the text is the search.",
+				select: "A row was taken from the list.",
+				clear: "The cross emptied the field.",
+				tags: "A chip was added, taken off or moved, with the whole row as it now stands.",
+				open: "The list opened or shut.",
+			},
+		},
+		"side-nav": {
+			demo: {
+				overview: "Overview",
+				reports: "Reports",
+				settings: "Settings",
+				recent: "Recent",
+				all: "Everything",
+				daily: "Daily",
+				weekly: "Weekly",
+			},
+			name: "Side navigation",
+			description:
+				"The list of pages down the side of an app. The rows are written as children, each a link to a page or a heading over a group of them.",
+			props: {
+				multiLevel: { description: "Rows can hold rows of their own, drawn indented under them." },
+				hasIcon: {
+					description: "Every row keeps room for an icon, so their words line up whether or not each has one.",
+				},
+				label: { description: "What the whole list is for, read out as its name." },
+				value: { description: "Which row is the page the reader is on, matched against each row's value or link." },
+				disabled: { description: "No row can be pressed." },
+			},
+			presets: {
+				default: "Default",
+				icons: "With icons",
+				multiLevel: "Groups and headings",
+				disabled: "Disabled",
+			},
+			slots: {
+				default: "The rows: a SideNavItem each, with a label and a link or a value, or a heading with rows inside it.",
+			},
+			events: {
+				select: "A row was pressed, with its value, its words and its link.",
+			},
+		},
+		"split-view": {
+			demo: {
+				first: "Navigation",
+				second: "Content",
+			},
+			name: "Split view",
+			description:
+				"Two panes with a bar between them that shares the room out. The reader drags the bar to give more of the window to whichever side they are working in.",
+			props: {
+				split: { description: "How much of the room the first pane takes, as a percentage." },
+				min: { description: "The least the first pane can be given." },
+				max: { description: "The most the first pane can be given." },
+				vertical: { description: "One pane above the other rather than side by side." },
+				resizable: { description: "The bar can be dragged. Off, it is only a line between the panes." },
+				collapsible: {
+					description:
+						"The first pane can be folded away entirely, by dragging the bar past its minimum or pressing Enter on it.",
+				},
+				collapsed: { description: "The first pane is folded away." },
+				gripper: { description: "The bar is drawn with a grip, so it reads as something to take hold of." },
+				label: { description: "What the bar is called, for a screen reader." },
+				step: { description: "How far one arrow key moves the bar." },
+				disabled: { description: "The bar cannot be moved." },
+			},
+			presets: {
+				default: "Default",
+				gripper: "With a grip",
+				vertical: "One above the other",
+				collapsible: "Foldable first pane",
+				fixed: "Fixed",
+			},
+			slots: {
+				first: "What goes in the first pane — the left one, or the top one.",
+				second: "What goes in the second pane.",
+			},
+			events: {
+				input: "The bar is moving, with where it is.",
+				change: "The bar was let go, with where it landed and whether the first pane is folded away.",
+			},
+		},
+		slider: {
+			name: "Slider",
+			description:
+				"A number picked by sliding a handle along a track. For a figure whose feel matters more than its digits — a volume, a price ceiling, how soft a brush is.",
+			props: {
+				value: { description: "The handle's number. On a range, the first handle's." },
+				secondValue: {
+					description:
+						"The second handle's number, on a range. The two are not kept in order: either can be dragged past the other.",
+				},
+				min: { description: "The lowest it goes." },
+				max: { description: "The highest it goes." },
+				step: { description: "How far one arrow key, or one notch of a drag, moves a handle." },
+				range: { description: "Two handles, with the span between them filled: a from and a to." },
+				ramp: {
+					description:
+						"The track is drawn as a wedge, growing from nothing to its full thickness — for something with no natural units.",
+				},
+				filled: { description: "The track is coloured from one end up to the handle." },
+				fillFrom: {
+					description: "Where the fill starts, for a slider that runs either side of a middle, like a balance control.",
+				},
+				label: { description: "What the number is for, written above the track." },
+				showValue: { description: "The number itself, at the end of the label row." },
+				sideLabel: { description: "The label beside the track rather than above it." },
+				ticks: { description: "How many marks along the track, evenly spaced." },
+				tickLabels: {
+					description:
+						"Words under the marks: one per line or separated by commas. Leave one empty to label only some of them.",
+				},
+				size: { description: "Size of the handle and the track." },
+				disabled: { description: "The handles cannot be moved." },
+				name: { description: "What a form would send the number, or the two numbers, under." },
+			},
+			presets: {
+				default: "Default",
+				filled: "Filled track",
+				fromMiddle: "Filled from the middle",
+				range: "Range",
+				ramp: "Ramp",
+				ticks: "Ticks and labels",
+				sideLabel: "Label beside it",
+				disabled: "Disabled",
+			},
+			events: {
+				input: "A handle is moving, with the number it is passing through.",
+				change: "A handle was let go, with the number it landed on.",
+			},
+		},
+		"split-button": {
+			demo: {
+				acted: "Saved",
+				copy: "Save a copy",
+				template: "Save as template",
+				export: "Export as PDF",
+			},
+			name: "Split button",
+			description:
+				"One button that does the usual thing, joined to a smaller one that opens the rest. Two buttons rather than one with two jobs: a reader expects the main half to act, not to open a list.",
+			props: {
+				label: { description: "What the main half says, and what it does." },
+				icon: { description: "A workflow icon's name, drawn before the words on the main half." },
+				variant: { description: "Colour and meaning, the same set the Button has." },
+				treatment: { description: "Filled or outlined, as on the Button." },
+				size: { description: "Size of both halves." },
+				side: { description: "Which end the chevron sits on." },
+				open: { description: "Whether the list is up." },
+				disabled: { description: "Neither half can be pressed." },
+				actionDisabled: {
+					description:
+						"The main half is off while the list stays open for business — a page with nothing to do by default but plenty to choose from.",
+				},
+				menuLabel: { description: "What the chevron half is called, for a screen reader." },
+			},
+			presets: {
+				default: "Default",
+				secondary: "Secondary, outlined",
+				left: "Chevron on the left",
+				actionOff: "Main half off",
+				disabled: "Disabled",
+			},
+			slots: {
+				default: "What the chevron opens: a Menu, or anything else.",
+			},
+			events: {
+				action: "The main half was pressed.",
+				select: "A row in the list was picked; the list shuts behind it.",
+				open: "The list opened or shut.",
+			},
+		},
+		stepper: {
+			name: "Stepper",
+			description:
+				"A number with two little buttons that walk it. For a figure a reader nudges — copies, seats, a zoom level — rather than one they type from scratch.",
+			props: {
+				value: { description: "The number itself. Whatever it is set from, it lands on a step and inside its bounds." },
+				min: { description: "The lowest it goes." },
+				max: { description: "The highest it goes." },
+				step: {
+					description: "How far one press, or one arrow key, moves it. Fractions are fine: `0.25` counts in quarters.",
+				},
+				label: { description: "What the number is for, written above the field." },
+				size: { description: "Size of the field and its buttons." },
+				quiet: { description: "No border until it is hovered or has the keyboard." },
+				autoWidth: { description: "The field is only as wide as its number, rather than a fixed width." },
+				typable: {
+					description: "The number can be typed as well as stepped. Off, the buttons are the only way to move it.",
+				},
+				disabled: { description: "The number cannot be read or changed." },
+				readOnly: { description: "The number can be read but not changed." },
+				validation: { description: "Whether what is in the field passed, failed, or has not been judged." },
+				helpText: { description: "The words under the field: what is expected." },
+				errorText: { description: "The words under the field while it is invalid, in place of the help text." },
+				name: { description: "What a form would send the number under." },
+			},
+			presets: {
+				default: "Default",
+				quiet: "Quiet",
+				fractions: "Counting in quarters",
+				buttonsOnly: "Buttons only",
+				invalid: "Invalid",
+				disabled: "Disabled",
+			},
+			events: {
+				change: "The number moved, by a press, a key, or typing.",
+			},
+		},
+		steplist: {
+			name: "Steplist",
+			description:
+				"How far through something the reader is — a checkout, a wizard, a form in parts. Everything before the current step is drawn as done, everything after it as still to come.",
+			props: {
+				steps: {
+					description:
+						"The steps: one per line or separated by commas, ending in `!` for a step that cannot be jumped to.",
+				},
+				at: { description: "Which step the reader is on, counting from zero." },
+				showLabels: {
+					description:
+						"The words under each marker. Off, they are still there for a screen reader and for the tooltip.",
+				},
+				interactive: { description: "The steps can be jumped to, which makes every marker a button." },
+				small: { description: "Smaller markers and tighter spacing, for a list that is part of something else." },
+				tooltip: { description: "The step's words on hover, for a list drawn without labels." },
+				label: { description: "What the whole list is for, read out as its name." },
+			},
+			presets: {
+				default: "Default",
+				interactive: "Steps you can jump to",
+				markersOnly: "Markers only",
+				small: "Small",
+			},
+			events: {
+				change: "The reader moved to another step, with its number and its words.",
+			},
+		},
+		"status-light": {
+			name: "Status light",
+			description:
+				"A coloured dot with words beside it, for the state of something — a build, a service, a document. The words are the status; the colour repeats them.",
+			props: {
+				label: {
+					description:
+						"The status, in words. A light without them tells a reader who cannot sort green from red nothing at all.",
+				},
+				variant: {
+					description:
+						"Colour and meaning. The first six are read as meaning; the rest are colours for telling one kind of thing from another.",
+				},
+				size: { description: "Size of the dot and its words." },
+				disabled: { description: "The thing it describes is not in play." },
+				live: {
+					description:
+						"Announce the status when it changes under the reader. Off for a light that is simply part of the page.",
+				},
+			},
+			presets: {
+				default: "Default",
+				positive: "Positive",
+				notice: "Notice",
+				negative: "Negative",
+				colour: "A colour of its own",
+				disabled: "Disabled",
+			},
+			slots: {
+				default: "The words, in place of the `label` prop.",
+			},
+		},
 		"quick-actions": {
 			name: "Quick actions",
 			description:
@@ -2857,7 +3204,11 @@ export default {
 		},
 		icons: {
 			serve:
-				"Icons are Spectrum workflow icons, loaded by name from `/icons/<Name>.svg`. Serve them from the package (the docs server does the same), or point the components elsewhere with `setIconBaseUrl(url)`.",
+				"Icons come from packs. Out of the box there is one, `spectrum`, which fetches Spectrum's workflow icons by name from `/icons/<Name>.svg` — the package ships them, so serve them from it, or point that pack elsewhere with `setIconBaseUrl(url)`.",
+			packs:
+				"A pack is any named set of drawings, so your own library is a line of setup rather than a fork. Fetching one icon at a time is the cheapest way to carry a big library: each file is a few hundred bytes, cached on its own, and a page pays only for what it draws. A small set an app always needs can be compiled in instead, with nothing to fetch at all.",
+			sprite:
+				"Already have a sprite? `spriteIconPack` fetches one file of `<symbol>` elements or a JSON map, and `symbolIconPack` reads the symbols an app has inlined in its own HTML. `bun run icons:split <sprite> <out>` turns a sprite into one file per icon, ready to host.",
 		},
 		button: {
 			attributes:

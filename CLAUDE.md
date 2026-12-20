@@ -14,8 +14,10 @@ theme overrides, and the pitfalls hit there.
 
 - `bun run new <name> [--spectrum <package>]`: scaffold a component (its words go into all 5
   locales in English: translate them).
-- `bun run types` / `bun run styles` / `bun run registry`: regenerate the types, the Spectrum
-  styles and the component lists (each has `--check`, run by `lint`).
+- `bun run types` / `bun run styles` / `bun run registry` / `bun run ui-icons` /
+  `bun run illustrations`: regenerate the types, the Spectrum styles, the component lists,
+  Spectrum's UI icons and Adobe's illustrations (each has `--check`, run by `lint`).
+- `bun run icons:split <sprite> <out>`: turns an SVG sprite into one file per icon, to host.
 - `bun run check`: lint + typecheck + unit tests.
 - `bun run build && bun run e2e`: browser tests against the built site. Always rebuild first.
 - `bun run test:package`: packs the library and builds a fresh app with it.
@@ -25,6 +27,16 @@ theme overrides, and the pitfalls hit there.
 
 ## Rules
 
+- **Never draw an icon by hand.** No invented `<path d='M…'>` chevrons, crosses, checkmarks,
+  dashes, asterisks, stars or magnifiers, at any size, however small. A mark a component draws
+  on itself comes from Spectrum's UI icon set (`uiIcon('ChevronDown100')` in
+  `lib/ui-icons.generated.ts`, drawn as `<path d=part.d>` with the matching
+  `.spectrum-UIIcon-*` class); a picture comes from an icon pack through `<Icon name=…>`; an
+  illustration comes from `illustrations.generated.ts`. `tag-source.test.ts` fails on anything
+  else, and its allowlist is for Spectrum's own shapes (the loupe, the popover tip, the slider
+  ramp, the asset drawings), not for new marks.
+- Icons are open-ended: packs are registered at runtime (`registerIconPack`), names may say
+  which pack they come from (`acme:Rocket`), and nothing may assume Spectrum is the only set.
 - Don't edit `TODO.md` unless asked.
 - Write the pull request description to `pr-body.md` (git-ignored), for the change.
 - Files under `.github/` are added by the user; don't write them.

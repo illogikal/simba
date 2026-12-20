@@ -4,6 +4,7 @@ import './checkbox.styles'
 import '../../lib/validation.styles'
 import { CheckboxStore } from './checkbox.store'
 import { connectStore } from '../../lib/store-tag'
+import { uiIcon } from '../../lib/ui-icons.generated'
 
 export * from './checkbox.store'
 
@@ -68,28 +69,25 @@ export tag Checkbox
 				@change=handleChange
 			>
 			<span.spectrum-Checkbox-box>
-				# Spectrum colours the tick and the dash but draws neither: both are ours.
-				<svg.spectrum-Checkbox-checkmark
-					viewBox='0 0 12 12'
-					fill='none'
-					stroke='currentColor'
-					stroke-width='2'
-					stroke-linecap='round'
-					stroke-linejoin='round'
+				# Spectrum colours the tick and the dash; the drawings are its own UI icons.
+				<svg.spectrum-Checkbox-checkmark.spectrum-UIIcon.spectrum-UIIcon-Checkmark100
 					focusable='false'
 					aria-hidden='true'
 				>
-					<path d='M2 6.5L4.75 9.25 10 3.5'>
-				<svg.spectrum-Checkbox-partialCheckmark
-					viewBox='0 0 12 12'
-					fill='none'
-					stroke='currentColor'
-					stroke-width='2'
-					stroke-linecap='round'
+					for part in uiIcon('Checkmark100')
+						<path d=part.d
+							.spectrum-UIIcon--medium=(part.scale == 'medium')
+							.spectrum-UIIcon--large=(part.scale == 'large')
+						>
+				<svg.spectrum-Checkbox-partialCheckmark.spectrum-UIIcon.spectrum-UIIcon-Dash100
 					focusable='false'
 					aria-hidden='true'
 				>
-					<path d='M2.5 6h7'>
+					for part in uiIcon('Dash100')
+						<path d=part.d
+							.spectrum-UIIcon--medium=(part.scale == 'medium')
+							.spectrum-UIIcon--large=(part.scale == 'large')
+						>
 			if store.label
 				<span.spectrum-Checkbox-label> store.label
 
