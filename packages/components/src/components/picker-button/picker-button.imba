@@ -5,6 +5,7 @@ import '../../lib/press.styles'
 import { PickerButtonStore } from './picker-button.store'
 import { connectStore } from '../../lib/store-tag'
 import { Icon } from '../icon/icon'
+import { uiIcon } from '../../lib/ui-icons.generated'
 
 export * from './picker-button.store'
 
@@ -49,38 +50,25 @@ export tag PickerButton
 				<div.spectrum-PickerButton-fill>
 					if store.label
 						<span.spectrum-PickerButton-label> store.label
-					# The chevron and the calendar are drawn here rather than fetched: the
-					# library's Icon loads a workflow icon by name over the network, and a
-					# field's own arrow arriving a moment after the field does not read as one
-					# control. Any other name is a workflow icon, which is fetched.
+					# The chevron is Spectrum's own UI icon, which ships with the library: a
+					# field's arrow arriving a moment after the field does not read as one
+					# control. Any other name is a workflow icon, which the Icon fetches.
 					if store.drawnIcon == 'chevron'
-						<svg.spectrum-PickerButton-icon.isn-PickerButton-mark
-							viewBox='0 0 10 10'
-							width='10'
-							height='10'
-							fill='none'
-							stroke='currentColor'
-							stroke-width='1.5'
-							stroke-linecap='round'
-							stroke-linejoin='round'
+						<svg.spectrum-PickerButton-icon.isn-PickerButton-mark.spectrum-UIIcon.spectrum-UIIcon-ChevronDown100
 							focusable='false'
 							aria-hidden='true'
 						>
-							<path d='M2.5 4L5 6.5 7.5 4'>
+							for part in uiIcon('ChevronDown100')
+								<path d=part.d
+									.spectrum-UIIcon--medium=(part.scale == 'medium')
+									.spectrum-UIIcon--large=(part.scale == 'large')
+								>
 					elif store.drawnIcon == 'calendar'
-						<svg.spectrum-PickerButton-icon.isn-PickerButton-mark
-							viewBox='0 0 18 18'
-							width='18'
-							height='18'
-							fill='none'
-							stroke='currentColor'
-							stroke-width='1.4'
-							stroke-linecap='round'
-							focusable='false'
-							aria-hidden='true'
+						<Icon.spectrum-PickerButton-icon.isn-PickerButton-mark
+							name='Calendar'
+							size=store.size
+							decorative=yes
 						>
-							<rect x='2.5' y='3.5' width='13' height='12' rx='1.5'>
-							<path d='M2.5 7h13M6 2.5v2M12 2.5v2'>
 					else
 						<Icon.spectrum-PickerButton-icon name=store.icon size=store.size>
 

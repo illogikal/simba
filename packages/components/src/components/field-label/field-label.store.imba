@@ -28,9 +28,13 @@ export const FieldLabelStore = types.model('FieldLabelStore', {
 		get labelsAControl
 			store.forId != ''
 
-		# Spectrum's CSS gives the asterisk its colour and its margin but never its size.
-		get asteriskSize
-			({ S: 7, M: 8, L: 9, XL: 10 })[store.size] or 8
+		# Which of Spectrum's asterisks marks a required field at this size. It is a UI icon,
+		# so the class sizes it from the matching token.
+		get asteriskName
+			({ S: 'Asterisk75', M: 'Asterisk75', L: 'Asterisk100', XL: 'Asterisk200' })[store.size] or 'Asterisk75'
+
+		get asteriskClass
+			"spectrum-UIIcon-{store.asteriskName}"
 	}
 ).actions(do(store)
 	{

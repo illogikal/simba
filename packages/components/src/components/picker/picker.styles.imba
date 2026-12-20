@@ -456,13 +456,16 @@ global css .isn-Picker.is-side-label .spectrum-Picker
 # writes it out as `--t_rotate`, a variable nothing here composes into a transform — the
 # chevron sat still and `getComputedStyle(el).rotate` read `none`. Spelled as a transform, it
 # is plain CSS and turns (COMPONENT_NOTES.md, batch 12).
+# The mark is Spectrum's ChevronDown100, which is its right-pointing chevron turned a quarter
+# by the class it carries. A rule here replaces that turn rather than adding to it, so the open
+# state is written as the whole turn from the drawing: three quarters, which points it up.
 global css .isn-Picker-chevron
 	transition-property: transform
 	transition-duration: var(--mod-picker-animation-duration, var(--spectrum-picker-animation-duration, 130ms))
 	transition-timing-function: ease-out
 
 global css .isn-Picker.is-open .isn-Picker-chevron
-	transform: rotate(180deg)
+	transform: rotate(270deg)
 
 global css @media(prefers-reduced-motion: reduce)
 	.isn-Picker-chevron

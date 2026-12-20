@@ -5,6 +5,7 @@ import '../../lib/press.styles'
 import { AssetCardStore } from './asset-card.store'
 import { Asset, createAssetStore } from '../asset/asset'
 import { connectStore } from '../../lib/store-tag'
+import { uiIcon } from '../../lib/ui-icons.generated'
 
 export * from './asset-card.store'
 
@@ -22,9 +23,15 @@ export tag AssetCard
 	# Spectrum's own checkbox lives in a package simba doesn't carry, and a card needs one mark
 	# rather than a whole control: the indicator is a box with a checkmark drawn in it.
 	def checkmark
-		<svg viewBox='0 0 12 12' width='10' height='10' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round' aria-hidden='true' focusable='false'>
-			<path d='M2.5 6.2l2.4 2.4 4.6-5'>
-
+		<svg.spectrum-UIIcon.spectrum-UIIcon-Checkmark75
+			aria-hidden='true'
+			focusable='false'
+		>
+			for part in uiIcon('Checkmark75')
+				<path d=part.d
+					.spectrum-UIIcon--medium=(part.scale == 'medium')
+					.spectrum-UIIcon--large=(part.scale == 'large')
+				>
 	def pick
 		return unless store.selectable
 		store.toggle!

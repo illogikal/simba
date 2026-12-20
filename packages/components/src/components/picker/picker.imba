@@ -7,10 +7,12 @@ import '../../lib/validation.styles'
 import { PickerStore } from './picker.store'
 import { connectStore } from '../../lib/store-tag'
 import { HelpText } from '../help-text/help-text'
+import { Icon } from '../icon/icon'
 import { Loading } from '../loading/loading'
 import { Menu, MenuItem } from '../menu/menu'
 import { PickerButton } from '../picker-button/picker-button'
 import { Popover } from '../popover/popover'
+import { uiIcon } from '../../lib/ui-icons.generated'
 
 export * from './picker.store'
 
@@ -199,53 +201,29 @@ export tag Picker
 					@keydown=handleKeydown
 				>
 					<span.spectrum-Picker-label.isn-Picker-value .is-placeholder=store.isPlaceholder> store.shownLabel
-					# Spectrum's own field marks, drawn here rather than fetched, like every
-					# other mark in simba.
+					# The marks the field draws on itself: Spectrum's own alert icon while what
+					# is picked is wrong, its spinner while the rows are on their way, and its
+					# chevron the rest of the time. None of them is drawn by hand.
 					if store.isInvalid
-						<svg.spectrum-Picker-validationIcon.isn-Picker-validationIcon
-							viewBox='0 0 12 12'
-							width='12'
-							height='12'
-							fill='none'
-							stroke='currentColor'
-							stroke-width='1.6'
-							stroke-linecap='round'
-							focusable='false'
-							aria-hidden='true'
+						<Icon.spectrum-Picker-validationIcon.isn-Picker-validationIcon
+							name='AlertTriangle'
+							size='S'
+							decorative=yes
 						>
-							<path d='M6 2.5v4.2M6 9.3v.2'>
 					elif store.loading
-						# the rows are on their way: the spinner stands where the chevron goes
 						# Spectrum's field spacing is drawn around its small circle; a medium one
 						# is taller than the field it sits in.
 						<Loading.isn-Picker-loading placement='inline' size='S'>
-					if store.icon and !store.loading
-						<svg.spectrum-Picker-menuIcon.isn-Picker-chevron
-							viewBox='0 0 18 18'
-							width='18'
-							height='18'
-							fill='none'
-							stroke='currentColor'
-							stroke-width='1.4'
-							stroke-linecap='round'
+					if !store.loading
+						<svg.spectrum-Picker-menuIcon.isn-Picker-chevron.spectrum-UIIcon.spectrum-UIIcon-ChevronDown100
 							focusable='false'
 							aria-hidden='true'
 						>
-							<path d='M4 7l5 5 5-5'>
-					elif !store.loading
-						<svg.spectrum-Picker-menuIcon.isn-Picker-chevron
-							viewBox='0 0 10 10'
-							width='10'
-							height='10'
-							fill='none'
-							stroke='currentColor'
-							stroke-width='1.5'
-							stroke-linecap='round'
-							stroke-linejoin='round'
-							focusable='false'
-							aria-hidden='true'
-						>
-							<path d='M2.5 4L5 6.5 7.5 4'>
+							for part in uiIcon('ChevronDown100')
+								<path d=part.d
+									.spectrum-UIIcon--medium=(part.scale == 'medium')
+									.spectrum-UIIcon--large=(part.scale == 'large')
+								>
 			# The popover draws the card, which is how Spectrum composes this one: the picker's
 			# menu is transparent and the popover around it is what has the background, the
 			# border and the shadow. The list is never narrower than the button it came from,

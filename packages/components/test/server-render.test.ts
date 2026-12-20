@@ -52,6 +52,10 @@ describe("a slot passed on to a component inside another one", () => {
 		// the Spectrum class is on the <svg> itself, which is what carries the drawing's size:
 		// on the wrapper instead, the svg has a viewBox and no size at all and comes out 0x0
 		expect(html).toMatch(/<svg[^>]*class="[^"]*spectrum-IllustratedMessage-illustration/);
-		expect(html).toMatch(/<svg[^>]*width="200"[^>]*height="100"/);
+		// the drawing carries the size Adobe drew it at, which is what gives it a size at all
+		expect(html).toMatch(/<svg[^>]*width="[\d.]+"[^>]*height="[\d.]+"/);
+		// and its shapes are real elements: markup set through innerHTML never reaches a page
+		// rendered on a server
+		expect(html).toMatch(/<path d="[^"]+" fill="none" stroke="currentColor"/);
 	});
 });

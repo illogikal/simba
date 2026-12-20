@@ -132,6 +132,17 @@ const es: Messages = {
 			progress: "Progreso",
 		},
 		values: {
+			noSearchResults: "Sin resultados",
+			timeout: "Tiempo agotado",
+			unauthorized: "No permitido",
+			unavailable: "No disponible",
+			search: "Búsqueda",
+			text: "Texto",
+			date: "Fecha",
+			number: "Número",
+			email: "Correo",
+			tel: "Teléfono",
+			url: "Dirección web",
 			"top-start": "Arriba a la izquierda",
 			"top-end": "Arriba a la derecha",
 			"bottom-start": "Abajo a la izquierda",
@@ -271,6 +282,335 @@ const es: Messages = {
 		},
 	},
 	components: {
+		search: {
+			name: "Búsqueda",
+			description:
+				"Un campo con una lupa y una cruz para vaciarlo. Puede ofrecer sugerencias mientras se escribe y guardar lo ya buscado como fichas.",
+			props: {
+				value: { description: "Lo que hay en el campo." },
+				placeholder: { description: "Las palabras grises del campo vacío." },
+				defaultValue: {
+					description: "A qué recurre una búsqueda sin texto; se muestra donde iría el marcador cuando no hay ninguno.",
+				},
+				label: { description: "Para qué es el campo, escrito encima." },
+				size: { description: "Tamaño del campo, de su lupa y de su cruz." },
+				quiet: { description: "Sin borde hasta que se pasa el puntero o recibe el teclado." },
+				disabled: { description: "El campo no se puede leer ni escribir." },
+				readOnly: { description: "El campo se puede leer pero no escribir." },
+				loading: { description: "Ya hay una búsqueda en marcha: la cruz es un indicador hasta que vuelva." },
+				fullWidth: { description: "El campo ocupa todo el ancho disponible." },
+				fullHeight: {
+					description: "Campo más alto con una lupa más grande, para una búsqueda que es el centro de la página.",
+				},
+				name: { description: "Con qué nombre enviaría el texto un formulario." },
+				inputType: {
+					description: "Qué admite el campo: uno de fecha abre un calendario; uno numérico, un teclado numérico.",
+				},
+				validation: { description: "Si lo que hay en el campo es válido, inválido o aún sin juzgar." },
+				helpText: { description: "Las palabras bajo el campo: lo que se espera." },
+				errorText: { description: "Las palabras bajo el campo mientras es inválido, en lugar del texto de ayuda." },
+				tags: { description: "Lo ya buscado, como fichas en el campo: una por línea o separadas por comas." },
+				tagsRemovable: { description: "Cada ficha lleva una cruz que la quita." },
+				tagsReorderable: {
+					description: "Las fichas se pueden arrastrar a otro orden, para búsquedas donde el orden es la consulta.",
+				},
+				collects: { description: "Una fila elegida de la lista se convierte en ficha en vez de llenar el campo." },
+				suggestions: {
+					description:
+						"Lo que se puede buscar: uno por línea o separados por comas. Escribir lo reduce, buscando en cualquier parte de la palabra y no solo al principio.",
+				},
+				external: {
+					description:
+						"La página filtra las sugerencias por su cuenta: llegan ya filtradas y la lista se muestra tal cual.",
+				},
+				suggestionsLoading: {
+					description: "Las sugerencias vienen en camino: la lista dice que espera en vez de que no hay nada.",
+				},
+				open: { description: "La lista bajo el campo está desplegada." },
+				highlighted: { description: "En qué fila de la lista está el teclado." },
+				limit: { description: "Cuántas filas se ofrecen como mucho a la vez." },
+			},
+			presets: {
+				default: "Predeterminado",
+				suggestions: "Con sugerencias",
+				collecting: "Reuniendo fichas",
+				loading: "Buscando",
+				waiting: "Esperando sugerencias",
+				quiet: "Discreto",
+				fullHeight: "Altura completa",
+				invalid: "Inválido",
+				disabled: "Deshabilitado",
+			},
+			events: {
+				input: "Se escribió en el campo, con lo que hay ahora.",
+				search: "Se pulsó Intro sin fila que tomar, así que el texto es la búsqueda.",
+				select: "Se tomó una fila de la lista.",
+				clear: "La cruz vació el campo.",
+				tags: "Se añadió, quitó o movió una ficha, con toda la fila tal como queda.",
+				open: "La lista se abrió o se cerró.",
+			},
+		},
+		"side-nav": {
+			demo: {
+				overview: "Resumen",
+				reports: "Informes",
+				settings: "Ajustes",
+				recent: "Recientes",
+				all: "Todo",
+				daily: "Diario",
+				weekly: "Semanal",
+			},
+			name: "Navegación lateral",
+			description:
+				"La lista de páginas al lado de una aplicación. Las filas se escriben como hijos: cada una un enlace a una página o un encabezado sobre un grupo de ellas.",
+			props: {
+				multiLevel: { description: "Las filas pueden contener filas propias, dibujadas con sangría debajo." },
+				hasIcon: { description: "Cada fila reserva sitio para un icono, para que las palabras queden alineadas." },
+				label: { description: "Para qué es la lista entera; se lee como su nombre." },
+				value: { description: "Qué fila es la página actual, comparada con el valor o el enlace de cada fila." },
+				disabled: { description: "Ninguna fila se puede pulsar." },
+			},
+			presets: {
+				default: "Predeterminado",
+				icons: "Con iconos",
+				multiLevel: "Grupos y encabezados",
+				disabled: "Deshabilitado",
+			},
+			slots: {
+				default: "Las filas: un SideNavItem cada una, con etiqueta y enlace o valor, o un encabezado con filas dentro.",
+			},
+			events: {
+				select: "Se pulsó una fila, con su valor, sus palabras y su enlace.",
+			},
+		},
+		"split-view": {
+			demo: {
+				first: "Navegación",
+				second: "Contenido",
+			},
+			name: "Vista dividida",
+			description:
+				"Dos paneles con una barra entre ellos que reparte el espacio. Se arrastra la barra para dar más ventana al lado en el que se está trabajando.",
+			props: {
+				split: { description: "Cuánto espacio ocupa el primer panel, en porcentaje." },
+				min: { description: "Lo mínimo que se le puede dar al primer panel." },
+				max: { description: "Lo máximo que se le puede dar al primer panel." },
+				vertical: { description: "Un panel encima del otro en vez de uno al lado del otro." },
+				resizable: { description: "La barra se puede arrastrar. Desactivado, es solo una línea entre los paneles." },
+				collapsible: {
+					description:
+						"El primer panel se puede plegar del todo, arrastrando la barra más allá de su mínimo o pulsando Intro sobre ella.",
+				},
+				collapsed: { description: "El primer panel está plegado." },
+				gripper: { description: "La barra se dibuja con un asidero, para que se lea como algo que agarrar." },
+				label: { description: "Cómo se llama la barra para un lector de pantalla." },
+				step: { description: "Cuánto mueve la barra una tecla de flecha." },
+				disabled: { description: "La barra no se puede mover." },
+			},
+			presets: {
+				default: "Predeterminado",
+				gripper: "Con asidero",
+				vertical: "Uno encima del otro",
+				collapsible: "Primer panel plegable",
+				fixed: "Fijo",
+			},
+			slots: {
+				first: "Lo que va en el primer panel: el de la izquierda o el de arriba.",
+				second: "Lo que va en el segundo panel.",
+			},
+			events: {
+				input: "La barra se está moviendo, con su posición.",
+				change: "Se soltó la barra, con dónde quedó y si el primer panel está plegado.",
+			},
+		},
+		slider: {
+			name: "Control deslizante",
+			description:
+				"Un número elegido arrastrando un tirador por una pista. Para cifras donde importa más la sensación que los dígitos: un volumen, un tope de precio, la suavidad de un pincel.",
+			props: {
+				value: { description: "El número del tirador. En un rango, el del primero." },
+				secondValue: {
+					description:
+						"El número del segundo tirador, en un rango. No se mantienen en orden: cualquiera puede pasar al otro.",
+				},
+				min: { description: "Lo más bajo que llega." },
+				max: { description: "Lo más alto que llega." },
+				step: { description: "Cuánto mueve un tirador una tecla de flecha o un tope del arrastre." },
+				range: { description: "Dos tiradores, con el tramo entre ellos relleno: un desde y un hasta." },
+				ramp: {
+					description:
+						"La pista se dibuja como una cuña, creciendo de la nada a su grosor completo, para algo sin unidades naturales.",
+				},
+				filled: { description: "La pista se colorea desde un extremo hasta el tirador." },
+				fillFrom: {
+					description: "Dónde empieza el relleno, para un control que va a ambos lados de un centro, como un balance.",
+				},
+				label: { description: "Para qué es el número, escrito sobre la pista." },
+				showValue: { description: "El número en sí, al final de la fila de la etiqueta." },
+				sideLabel: { description: "La etiqueta junto a la pista en vez de encima." },
+				ticks: { description: "Cuántas marcas hay a lo largo de la pista, repartidas por igual." },
+				tickLabels: {
+					description:
+						"Palabras bajo las marcas: una por línea o separadas por comas. Deja alguna vacía para etiquetar solo algunas.",
+				},
+				size: { description: "Tamaño del tirador y de la pista." },
+				disabled: { description: "Los tiradores no se pueden mover." },
+				name: { description: "Con qué nombre enviaría un formulario el número, o los dos números." },
+			},
+			presets: {
+				default: "Predeterminado",
+				filled: "Pista rellena",
+				fromMiddle: "Relleno desde el centro",
+				range: "Rango",
+				ramp: "Cuña",
+				ticks: "Marcas y palabras",
+				sideLabel: "Etiqueta al lado",
+				disabled: "Deshabilitado",
+			},
+			events: {
+				input: "Un tirador se está moviendo, con el número por el que pasa.",
+				change: "Se soltó un tirador, con el número en el que quedó.",
+			},
+		},
+		"split-button": {
+			demo: {
+				acted: "Guardado",
+				copy: "Guardar una copia",
+				template: "Guardar como plantilla",
+				export: "Exportar como PDF",
+			},
+			name: "Botón dividido",
+			description:
+				"Un botón que hace lo habitual, unido a otro más pequeño que abre el resto. Dos botones en vez de uno con dos tareas: se espera que la mitad principal actúe, no que abra una lista.",
+			props: {
+				label: { description: "Lo que dice la mitad principal, y lo que hace." },
+				icon: { description: "Nombre de un icono de flujo de trabajo, antes de las palabras de la mitad principal." },
+				variant: { description: "Color y significado, el mismo conjunto que tiene el botón." },
+				treatment: { description: "Relleno o con contorno, como en el botón." },
+				size: { description: "Tamaño de ambas mitades." },
+				side: { description: "En qué extremo queda el chevron." },
+				open: { description: "Si la lista está desplegada." },
+				disabled: { description: "No se puede pulsar ninguna de las dos mitades." },
+				actionDisabled: {
+					description:
+						"La mitad principal está apagada mientras la lista sigue disponible: una página sin nada que hacer por defecto pero con mucho que elegir.",
+				},
+				menuLabel: { description: "Cómo se llama la mitad del chevron para un lector de pantalla." },
+			},
+			presets: {
+				default: "Predeterminado",
+				secondary: "Secundario, con contorno",
+				left: "Chevron a la izquierda",
+				actionOff: "Mitad principal apagada",
+				disabled: "Deshabilitado",
+			},
+			slots: {
+				default: "Lo que abre el chevron: un Menu o cualquier otra cosa.",
+			},
+			events: {
+				action: "Se pulsó la mitad principal.",
+				select: "Se eligió una fila de la lista; la lista se cierra tras ello.",
+				open: "La lista se abrió o se cerró.",
+			},
+		},
+		stepper: {
+			name: "Paso numérico",
+			description:
+				"Un número con dos botoncitos que lo recorren. Para una cifra que se ajusta a toques — copias, plazas, un nivel de zoom — más que una que se escribe de cero.",
+			props: {
+				value: { description: "El número en sí. Venga de donde venga, cae en un paso y dentro de sus límites." },
+				min: { description: "Lo más bajo que llega." },
+				max: { description: "Lo más alto que llega." },
+				step: {
+					description:
+						"Cuánto mueve una pulsación o una tecla de flecha. Admite fracciones: `0.25` cuenta de cuarto en cuarto.",
+				},
+				label: { description: "Para qué es el número, escrito sobre el campo." },
+				size: { description: "Tamaño del campo y de sus botones." },
+				quiet: { description: "Sin borde hasta que se pasa el puntero o recibe el teclado." },
+				autoWidth: { description: "El campo solo es tan ancho como su número, en vez de un ancho fijo." },
+				typable: {
+					description: "El número también se puede escribir. Desactivado, los botones son la única forma de moverlo.",
+				},
+				disabled: { description: "El número no se puede leer ni cambiar." },
+				readOnly: { description: "El número se puede leer pero no cambiar." },
+				validation: { description: "Si lo que hay en el campo es válido, inválido o aún sin juzgar." },
+				helpText: { description: "Las palabras bajo el campo: lo que se espera." },
+				errorText: { description: "Las palabras bajo el campo mientras es inválido, en lugar del texto de ayuda." },
+				name: { description: "Con qué nombre enviaría el número un formulario." },
+			},
+			presets: {
+				default: "Predeterminado",
+				quiet: "Discreto",
+				fractions: "De cuarto en cuarto",
+				buttonsOnly: "Solo botones",
+				invalid: "Inválido",
+				disabled: "Deshabilitado",
+			},
+			events: {
+				change: "El número se movió, por pulsación, tecla o escritura.",
+			},
+		},
+		steplist: {
+			name: "Lista de pasos",
+			description:
+				"Hasta dónde ha llegado la persona: una compra, un asistente, un formulario por partes. Todo lo anterior al paso actual se dibuja como hecho; lo posterior, como pendiente.",
+			props: {
+				steps: {
+					description:
+						"Los pasos: uno por línea o separados por comas, terminando en `!` para un paso al que no se puede saltar.",
+				},
+				at: { description: "En qué paso está la persona, contando desde cero." },
+				showLabels: {
+					description:
+						"Las palabras bajo cada marcador. Desactivado, siguen ahí para el lector de pantalla y el tooltip.",
+				},
+				interactive: { description: "Se puede saltar a los pasos, lo que convierte cada marcador en un botón." },
+				small: { description: "Marcadores más pequeños y espaciado más ajustado, para una lista dentro de otra cosa." },
+				tooltip: { description: "Las palabras del paso al pasar el puntero, para una lista sin etiquetas." },
+				label: { description: "Para qué es la lista entera; se lee como su nombre." },
+			},
+			presets: {
+				default: "Predeterminado",
+				interactive: "Pasos a los que saltar",
+				markersOnly: "Solo marcadores",
+				small: "Pequeño",
+			},
+			events: {
+				change: "La persona pasó a otro paso, con su número y sus palabras.",
+			},
+		},
+		"status-light": {
+			name: "Indicador de estado",
+			description:
+				"Un punto de color con palabras al lado, para el estado de algo: una compilación, un servicio, un documento. Las palabras son el estado; el color las repite.",
+			props: {
+				label: {
+					description: "El estado, en palabras. Sin ellas, a quien no distingue el verde del rojo no le dice nada.",
+				},
+				variant: {
+					description:
+						"Color y significado. Los seis primeros se leen como significado; el resto son colores para distinguir categorías.",
+				},
+				size: { description: "Tamaño del punto y de sus palabras." },
+				disabled: { description: "Aquello que describe no está en juego." },
+				live: {
+					description:
+						"Anunciar el estado cuando cambia. Desactivado para un indicador que es solo parte de la página.",
+				},
+			},
+			presets: {
+				default: "Predeterminado",
+				positive: "Positivo",
+				notice: "Aviso",
+				negative: "Negativo",
+				colour: "Color propio",
+				disabled: "Deshabilitado",
+			},
+			slots: {
+				default: "Las palabras, en lugar de la propiedad `label`.",
+			},
+		},
 		"quick-actions": {
 			name: "Acciones rápidas",
 			description:
@@ -2918,7 +3258,11 @@ const es: Messages = {
 		},
 		icons: {
 			serve:
-				"Los iconos son iconos de flujo de trabajo de Spectrum, cargados por nombre desde `/icons/<Name>.svg`. Sírvalos desde el paquete (el servidor de documentación hace lo mismo), o indique a los componentes otra ubicación con `setIconBaseUrl(url)`.",
+				"Los iconos vienen de paquetes. De fábrica hay uno, `spectrum`, que carga los iconos de flujo de trabajo de Spectrum por nombre desde `/icons/<Name>.svg`: el paquete los incluye, así que sírvalos desde ahí o apunte ese paquete a otro sitio con `setIconBaseUrl(url)`.",
+			packs:
+				"Un paquete es cualquier conjunto de dibujos con nombre, así que su propia biblioteca es una línea de configuración y no una bifurcación. Pedir un icono cada vez es lo más barato para una biblioteca grande: cada archivo pesa unos cientos de bytes, se guarda en caché por separado y una página solo paga por lo que dibuja. Un conjunto pequeño que la aplicación siempre necesita puede compilarse dentro, sin nada que pedir.",
+			sprite:
+				"¿Ya tiene un sprite? `spriteIconPack` carga un archivo de elementos `<symbol>` o un mapa JSON, y `symbolIconPack` lee los símbolos que la aplicación ha incrustado en su propio HTML. `bun run icons:split <sprite> <out>` convierte un sprite en un archivo por icono, listo para alojar.",
 		},
 		button: {
 			attributes:

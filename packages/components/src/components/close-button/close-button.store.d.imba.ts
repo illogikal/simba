@@ -16,8 +16,8 @@ export interface CloseButtonProps {
 export interface CloseButtonInstance extends CloseButtonProps, StoreActions<CloseButtonProps>, IStateTreeNode {
 	readonly sizeClass: string;
 	readonly staticClass: string;
-	readonly crossSize: number;
-	readonly crossStroke: number;
+	readonly crossName: string;
+	readonly crossClass: string;
 }
 
 export declare const CloseButtonStore: StoreModel<CloseButtonProps, CloseButtonInstance>;

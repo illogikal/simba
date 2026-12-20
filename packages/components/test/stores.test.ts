@@ -810,16 +810,16 @@ describe("CloseButtonStore", () => {
 		expect(store.staticClass).toBe("spectrum-CloseButton--staticBlack");
 	});
 
-	test("the cross grows with the button, since Spectrum's CSS never sizes it", () => {
+	test("each button size draws the cross Spectrum pairs with it", () => {
 		const store = createCloseButtonStore({});
-		const sizes = CLOSE_BUTTON_SIZES.map((size: string) => {
+		const names = CLOSE_BUTTON_SIZES.map((size: string) => {
 			store.set("size", size);
-			return store.crossSize;
+			return store.crossName;
 		});
-		// every size is distinct and they only grow
-		expect(sizes).toEqual([...sizes].sort((a, b) => a - b));
-		expect(new Set(sizes).size).toBe(sizes.length);
-		expect(sizes.every((size) => size > 0)).toBe(true);
+		// a real UI icon per size, each one bigger than the last
+		expect(names).toEqual(["Cross75", "Cross100", "Cross200", "Cross300"]);
+		store.set("size", "L");
+		expect(store.crossClass).toBe("spectrum-UIIcon-Cross200");
 	});
 
 	test("the label is the whole accessible name, so it is never empty by default", () => {

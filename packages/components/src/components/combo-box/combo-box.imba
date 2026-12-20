@@ -11,6 +11,8 @@ import { Menu, MenuItem } from '../menu/menu'
 import { Popover } from '../popover/popover'
 import { PickerButton } from '../picker-button/picker-button'
 import { ProgressCircle } from '../progress-circle/progress-circle'
+import { Icon } from '../icon/icon'
+import { uiIcon } from '../../lib/ui-icons.generated'
 
 export * from './combo-box.store'
 
@@ -170,24 +172,24 @@ export tag ComboBox
 				.is-invalid=store.isInvalid
 				.is-disabled=store.disabled
 			>
-				# Spectrum's own field icons: a checkmark when a page says the value is good, an
-				# alert when it says it isn't. Both are drawn here rather than fetched, like
-				# every other mark in simba.
-				if store.isValid or store.isInvalid
-					<svg.spectrum-Textfield-validationIcon.isn-ComboBox-validationIcon
-						viewBox='0 0 12 12'
-						fill='none'
-						stroke='currentColor'
-						stroke-width='1.6'
-						stroke-linecap='round'
-						stroke-linejoin='round'
+				# Spectrum's own field marks: its Checkmark UI icon when a page says the value
+				# is good, its workflow alert when it says it isn't.
+				if store.isValid
+					<svg.spectrum-Textfield-validationIcon.isn-ComboBox-validationIcon.spectrum-UIIcon.spectrum-UIIcon-Checkmark100
 						focusable='false'
 						aria-hidden='true'
 					>
-						if store.isValid
-							<path d='M2.5 6.5L5 9l4.5-6'>
-						else
-							<path d='M6 2.5v4.2M6 9.3v.2'>
+						for part in uiIcon('Checkmark100')
+							<path d=part.d
+								.spectrum-UIIcon--medium=(part.scale == 'medium')
+								.spectrum-UIIcon--large=(part.scale == 'large')
+							>
+				elif store.isInvalid
+					<Icon.spectrum-Textfield-validationIcon.isn-ComboBox-validationIcon
+						name='AlertTriangle'
+						size='S'
+						decorative=yes
+					>
 				<input$input.spectrum-Textfield-input.spectrum-Combobox-input
 					type='text'
 					role='combobox'

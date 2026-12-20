@@ -11,10 +11,14 @@
 		"./store-tag": "./src/lib/store-tag.ts",
 		"./field": "./src/lib/field.ts",
 		"./bun-plugin": "./bun-plugin.ts",
+		"./icon-packs": "./src/lib/icon-packs.ts",
+		"./ui-icons": "./src/lib/ui-icons.generated.ts",
+		"./icons/*": "./icons/*",
 		"./*": "./src/components/*/*.imba"
 	},
 	"files": [
 		"src",
+		"icons",
 		"bun-plugin.ts",
 		"!src/**/*.test.ts"
 	],
@@ -36,6 +40,14 @@
 		"@spectrum-css/popover": "^8.3.0",
 		"@spectrum-css/radio": "^10.2.0",
 		"@spectrum-css/rating": "^6.2.0",
+		"@spectrum-css/search": "^8.2.0",
+		"@spectrum-css/sidenav": "^7.2.0",
+		"@spectrum-css/slider": "^6.4.0",
+		"@spectrum-css/splitview": "^7.2.0",
+		"@spectrum-css/statuslight": "^9.2.0",
+		"@spectrum-css/steplist": "^7.2.0",
+		"@spectrum-css/stepper": "^7.2.0",
+		"@spectrum-css/tag": "^10.2.0",
 		"@spectrum-css/textfield": "^8.2.0",
 		"culori": "^4.0.2",
 		"imba": "catalog:",
@@ -80,6 +92,7 @@
 		"@spectrum-css/progressbar": "^6.2.0",
 		"@spectrum-css/progresscircle": "catalog:",
 		"@spectrum-css/tabs": "catalog:",
-		"@spectrum-css/tokens": "catalog:"
+		"@spectrum-css/tokens": "catalog:",
+		"@spectrum-css/ui-icons": "^1.1.2"
 	}
 }

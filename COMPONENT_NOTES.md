@@ -1278,3 +1278,120 @@ or drop one without a thought for the people using it.
 - **Screenshots:** compose one grid image of all states rather than one per state.
 - **Background shell jobs** can outlive the session's view of them; prefer foreground runs
   with a timeout.
+
+## Search, Slider, Split view, Side navigation, Stepper (batch 13)
+
+Eight components, and most of what they cost was not the drawing. What came out of it:
+
+- **A method cannot share a name with a store field.** `connectStore` gives the tag a prop for
+  every field in its store, so the Stepper's `def step by` was written over by the store's own
+  `step` number: every press and every arrow key threw `step is not a function`, silently, into
+  the console. It is `nudge` now. Anything a store holds — `value`, `size`, `open`, `step` — is
+  a name the tag has already spent.
+- **A field that follows its store must still let the reader type.** The Stepper writes the
+  store's number into the input on every render, which fights someone reaching for "12" by
+  pulling "1" onto a step as they type. Skipping the write while the field has focus fixes the
+  typing and breaks the arrow keys, which move the store without touching the field. A
+  `#typing` flag, set by `input` and cleared by every other route in, tells the two apart.
+- **`<self$ref>` still breaks a tag.** Noted in batch 12 for the Popover; the SplitView hit it
+  again, with no render at all and `Cannot set properties of undefined` from the touch gesture
+  that referenced the ref. A gesture that needs the host measures `self`, and refs go on
+  children.
+- **A gesture on the bar, fitted to the view.** `@touch.fit(self, 0, 100, 0.1)` on the
+  SplitView's splitter hands the handler a point from 0 to 100 across the whole view however
+  far the pointer travels, which is what a drag across a window needs. The same shape does the
+  Slider: the track takes the gesture and moves whichever handle is nearer, each handle takes
+  it pinned to its middle so grabbing one does not jump it under the cursor.
+- **`bun run styles` rewrites the whole file, local section included**, if the "Local styles"
+  banner is not intact. A python rewrite that ate the `# ` off the mod-hooks banner left the
+  SplitView with the scaffold's `display: inline-block` and two panes stacked at full width.
+  Check the local section after every regeneration.
+- **A parent cannot mark its slot children.** The SideNav walked its rows and set
+  `item.selected`; the next render of the page that holds them put every prop back to its
+  default and the marks vanished. The rows work it out for themselves instead: each finds the
+  list on `mount` (it cannot see it while it is first being rendered, since it is not in the
+  page yet) and asks it. One value on the list, every row still its own.
+- **The chips in a Search are placed, not laid out.** Spectrum draws the input itself as the
+  box with the magnifier placed over it, so flexing the wrapper leaves the input with a border
+  inside a border. The chips are positioned at the end of the field the same way the magnifier
+  is at its start, and the input is given room so what is typed never runs under them. A press
+  anywhere in the field that is not on a chip hands the keyboard back to the text.
+- **Spectrum's tag CSS is shared, not a component's.** The chips need it and a Tag component
+  will want it later, so it is generated to `src/lib/tag.styles.imba` alongside press,
+  validation and popover. `component-css.test.ts` lists the shared files by name; it has four
+  now.
+- **An `example` in a docs spec is the playground's starting value**, so `tags: "Apple, Pear"`
+  put two chips in every preset of the Search and quietly broke the suggestion tests, since a
+  word that is already a chip is left out of the list. Examples belong on props a reader wants
+  pre-filled, not on ones a preset supplies.
+- **Axe, batch 13:** a `textbox` role with no name (the Slider's number — it is drawn for the
+  eye, the handle's input says it, so it is `aria-hidden` now), a spinbutton whose written
+  label is not tied to it by `for` (the Stepper names itself), a list holding something that is
+  not a `listitem` (a SideNav heading is one), and a pane that scrolls with no way in from the
+  keyboard (the SplitView's panes take `tabindex`).
+- **Split button is written from simba's tokens, not Spectrum's package**, for the same reason
+  quick actions was in batch 12: `@spectrum-css/splitbutton` is from before the token rename.
+  Two `<Button>`s with their inner corners squared, a 1px gap, and a `<Popover>` under the
+  chevron.
+
+## Icons: never drawn by hand (batch 14)
+
+Every mark in the library used to be drawn by hand — a `<path d='M2.5 4L5 6.5 7.5 4'>` chevron
+here, a stroked cross there, twenty-one of them across seventeen components. They looked close
+enough and were wrong in every way that matters: they drift from Spectrum's geometry, each one
+has its own stroke width and optical centre, they have to be redrawn for every size, and an app
+cannot swap them. They are gone. What replaced them:
+
+- **Marks a component draws on itself** — chevron, cross, checkmark, dash, asterisk, corner
+  triangle, gripper — come from Spectrum's own UI icon set. `bun run ui-icons` reads
+  `@spectrum-css/ui-icons` and writes `lib/ui-icons.generated.ts`: 49 names, each holding a
+  path per scale. A component writes the mark once —
+  `<svg.spectrum-UIIcon.spectrum-UIIcon-ChevronDown100>` with
+  `for part in uiIcon('ChevronDown100')` inside — and Spectrum's CSS shows the path for the
+  page's scale and sizes it from the matching token. A direction in the name is Spectrum's CSS
+  turning one drawing, so `ChevronUp75` and `ChevronDown75` share geometry.
+- **Pictures a page chooses** (a magnifier, a star, a folder, an alert) come from an icon pack
+  through `<Icon name=…>`.
+- **Illustrations** are Adobe's own, read out of `@spectrum-icons/illustrations` — React
+  components, which the tool runs with a React that builds markup instead of elements — by
+  `bun run illustrations`. Nine drawings, each as shapes with their paint folded in from the
+  groups around them.
+
+### What the work turned up
+
+- **`innerHTML` does not survive a server render, and not at all on an SVG.** Imba's node
+  renderer honours `innerHTML` on an HTML element but writes it as an attribute on an SVG one,
+  so a page rendered on a server came out with `innerHTML="<path …>"` and no drawing. Both
+  generated sets therefore hold *data* — a list of paths, a list of shapes — which the
+  components draw as real elements. Imba has no spread for tag attributes, so every attribute
+  a shape can carry is written out and the generator fills in a value for each, which is also
+  why the illustrations' groups are flattened at generation time.
+- **CSS on the `<svg>` beats a `fill` attribute on the `<svg>`, but not one on its children.**
+  The local rule that forced `fill: none; stroke: currentColor` on an illustration was right
+  for hand-drawn line art and wrong for Adobe's filled drawings; now each shape carries its own
+  paint and the rule is gone.
+- **Adobe's older drawings paint with Spectrum 1 tokens** (`--spectrum-global-color-gray-50`),
+  which this token set hasn't got, so `file` and `folder` came out invisible. The generator
+  rewrites them to `var(--spectrum-gray-50, var(--spectrum-global-color-gray-50))`.
+- **A UI icon is sized by its class, not by a `width` attribute.** `.spectrum-UIIcon` gives it
+  `fill: currentColor` and the icon size variable; `.spectrum-UIIcon-Cross200` sets that
+  variable from the cross token. Local rules that pinned a mark to 10px were deleted, so the
+  marks now grow with the page's scale.
+- **Spectrum's UI icons carry no viewBox** (the `combined` files are drawn at the exact pixel
+  size each scale is used at), which is why the markup must not set one either.
+
+### Icon packs
+
+Which icons exist is no longer the library's business. `lib/icon-packs.ts` holds a registry:
+a pack is a name and a `load(name, size)`, and four kinds come with it — `urlIconPack` (one
+small request per icon, deduplicated and cached: the cheapest way to carry a library of
+thousands), `inlineIconPack` (compiled in, no request), `spriteIconPack` (one file of symbols
+or a JSON map) and `symbolIconPack` (the symbols a page has already inlined). `<Icon
+name='acme:Rocket'>` picks a pack by name; an unprefixed name goes to the default, which is
+Spectrum's and which `setDefaultIconPack` moves. `setIconBaseUrl` still works: it moves the
+built-in pack. The published package ships Spectrum's 396 workflow icons under `icons/`, so an
+app can serve them from `node_modules` with nothing to fetch from the web.
+
+`bun run icons:split <sprite> <out>` turns a sprite into one file per icon plus an index, ready
+to host — including an Imba tag file whose symbols are written without closing tags, which is
+how the old library's `icons.imba` keeps its 2,048 drawings.

@@ -2,7 +2,7 @@
 import type { DocSpec } from "../docs/spec";
 
 /** Every documented component, in folder order. */
-export const docIds: string[] = ["accordion", "action-bar", "action-button", "action-group", "action-menu", "asset", "asset-card", "asset-list", "audio-player", "avatar", "badge", "breadcrumbs", "button", "button-group", "calendar", "card", "card-container", "carousel", "checkbox", "clear-button", "clickout", "close-button", "coach-indicator", "coach-mark", "color-area", "color-handle", "color-loupe", "color-slider", "color-wheel", "combo-box", "countdown", "counter", "cycle-button", "date-picker", "device-mockup", "dial", "dialog", "divider", "drawer", "drop-indicator", "drop-zone", "field-group", "field-label", "floating-action-button", "gallery-card", "help-text", "highlight-text", "icon", "illustrated-message", "in-field-button", "in-line-alert", "link", "loading", "logic-button", "menu", "meter", "miller-columns", "modal", "pagination", "picker", "picker-button", "popover", "progress-bar", "progress-circle", "quick-actions", "radio", "rating", "scroll-menu", "tabs", "tour"];
+export const docIds: string[] = ["accordion", "action-bar", "action-button", "action-group", "action-menu", "asset", "asset-card", "asset-list", "audio-player", "avatar", "badge", "breadcrumbs", "button", "button-group", "calendar", "card", "card-container", "carousel", "checkbox", "clear-button", "clickout", "close-button", "coach-indicator", "coach-mark", "color-area", "color-handle", "color-loupe", "color-slider", "color-wheel", "combo-box", "countdown", "counter", "cycle-button", "date-picker", "device-mockup", "dial", "dialog", "divider", "drawer", "drop-indicator", "drop-zone", "field-group", "field-label", "floating-action-button", "gallery-card", "help-text", "highlight-text", "icon", "illustrated-message", "in-field-button", "in-line-alert", "link", "loading", "logic-button", "menu", "meter", "miller-columns", "modal", "pagination", "picker", "picker-button", "popover", "progress-bar", "progress-circle", "quick-actions", "radio", "rating", "scroll-menu", "search", "side-nav", "slider", "split-button", "split-view", "status-light", "steplist", "stepper", "tabs", "tour"];
 
 /** Each component's spec, loaded with its page (src/docs/registry.ts caches them). */
 export const docLoaders: Record<string, () => Promise<DocSpec>> = {
@@ -74,6 +74,14 @@ export const docLoaders: Record<string, () => Promise<DocSpec>> = {
 	radio: () => import("./radio/radio.docs").then((m) => m.radioDocs),
 	rating: () => import("./rating/rating.docs").then((m) => m.ratingDocs),
 	"scroll-menu": () => import("./scroll-menu/scroll-menu.docs").then((m) => m.scrollMenuDocs),
+	search: () => import("./search/search.docs").then((m) => m.searchDocs),
+	"side-nav": () => import("./side-nav/side-nav.docs").then((m) => m.sideNavDocs),
+	slider: () => import("./slider/slider.docs").then((m) => m.sliderDocs),
+	"split-button": () => import("./split-button/split-button.docs").then((m) => m.splitButtonDocs),
+	"split-view": () => import("./split-view/split-view.docs").then((m) => m.splitViewDocs),
+	"status-light": () => import("./status-light/status-light.docs").then((m) => m.statusLightDocs),
+	steplist: () => import("./steplist/steplist.docs").then((m) => m.steplistDocs),
+	stepper: () => import("./stepper/stepper.docs").then((m) => m.stepperDocs),
 	tabs: () => import("./tabs/tabs.docs").then((m) => m.tabsDocs),
 	tour: () => import("./tour/tour.docs").then((m) => m.tourDocs),
 };

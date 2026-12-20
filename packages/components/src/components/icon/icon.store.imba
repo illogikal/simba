@@ -4,9 +4,12 @@ import { loadIcon } from './icon-loader'
 
 export const ICON_SIZES = ['XXS', 'XS', 'S', 'M', 'L', 'XL', 'XXL']
 
-# Everything an Icon shows: which workflow icon, its size and label, and (volatile, not in
-# the snapshot) the SVG once it has loaded. `load` fetches the SVG for the current name;
+# Everything an Icon shows: which icon, its size and label, and (volatile, not in the
+# snapshot) the drawing once it has loaded. `load` asks the icon packs for the current name;
 # a load that finishes after the name changed again is discarded.
+#
+# A name may say which pack it comes from — `acme:Rocket` — and an unprefixed name goes to the
+# default pack, which is Spectrum's workflow set unless an app says otherwise.
 export const IconStore = types.model('IconStore', {
 	name: types.optional(types.string, '')
 	size: types.optional(types.enumeration('IconSize', ICON_SIZES), 'M')
@@ -29,6 +32,11 @@ export const IconStore = types.model('IconStore', {
 
 		get needsLoad
 			store.loadedName != store.name and store.failedName != store.name
+
+		# What the icon will be drawn at, in pixels, for a pack that draws an icon differently
+		# at one size and another rather than scaling the one drawing.
+		get pixels
+			({ XXS: 12, XS: 14, S: 18, M: 18, L: 20, XL: 24, XXL: 32 })[store.size] or 18
 	}
 ).actions(do(store)
 	{
@@ -44,7 +52,7 @@ export const IconStore = types.model('IconStore', {
 			store.loading = no
 			return Promise.resolve(null) unless name
 			store.loading = yes
-			loadIcon(name).then(do(icon) store.loaded(name, icon))
+			loadIcon(name, store.pixels).then(do(icon) store.loaded(name, icon))
 		loaded: do(name, icon) # type: (name: string, icon: import("./icon-loader").IconData | null) => import("./icon-loader").IconData | null
 			# a newer name may have been set while this one loaded
 			return null unless store.name == name and store.loadedName == name

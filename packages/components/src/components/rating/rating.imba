@@ -3,6 +3,7 @@
 import './rating.styles'
 import { RatingStore } from './rating.store'
 import { connectStore } from '../../lib/store-tag'
+import { Icon } from '../icon/icon'
 
 export * from './rating.store'
 
@@ -96,26 +97,7 @@ export tag Rating
 						ariaHidden='true'
 						@click=(handleStar(star.at))
 					>
-						<svg.spectrum-Rating-starActive
-							viewBox='0 0 18 18'
-							width='18'
-							height='18'
-							fill='currentColor'
-							focusable='false'
-							aria-hidden='true'
-						>
-							<path d='M9 1.6l2.3 4.7 5.2.8-3.8 3.7.9 5.2L9 13.5l-4.6 2.5.9-5.2L1.5 7.1l5.2-.8z'>
-						<svg.spectrum-Rating-starInactive
-							viewBox='0 0 18 18'
-							width='18'
-							height='18'
-							fill='none'
-							stroke='currentColor'
-							stroke-width='1.3'
-							stroke-linejoin='round'
-							focusable='false'
-							aria-hidden='true'
-						>
-							<path d='M9 1.6l2.3 4.7 5.2.8-3.8 3.7.9 5.2L9 13.5l-4.6 2.5.9-5.2L1.5 7.1l5.2-.8z'>
+						<Icon.spectrum-Rating-starActive name='StarFilled' size='S' decorative=yes>
+						<Icon.spectrum-Rating-starInactive name='Star' size='S' decorative=yes>
 
 connectStore(Rating, RatingStore)

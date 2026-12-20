@@ -1,11 +1,14 @@
 import { types } from 'mobx-state-tree'
+import { ILLUSTRATIONS as ILLUSTRATION_NAMES } from './illustrations.generated'
 import { storeActions, storeFactory } from '../../lib/store-tag'
 
 # The drawings the component carries. Spectrum ships none in CSS — its illustrations are a
 # separate library — so these are simba's own line drawings, in the same spirit: one weight
 # of stroke, no fill, and `currentColor`, so they follow the theme and the text colour.
 # 'none' leaves the picture to you: put one in the `illustration` slot.
-export const ILLUSTRATIONS = ['none', 'upload', 'notFound', 'error']
+# Every drawing a message can show: Adobe's own illustrations, plus `none` for a message with
+# words only. The drawings themselves come from illustrations.generated.ts.
+export const ILLUSTRATIONS = ['none', ...ILLUSTRATION_NAMES]
 
 # Everything an IllustratedMessage shows. Add a field per attribute;
 # `<IllustratedMessage illustration='error'>` sets it.

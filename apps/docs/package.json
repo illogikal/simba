@@ -20,6 +20,10 @@
 		"tinycolor2": "^1.6.0"
 	},
 	"devDependencies": {
+		"@spectrum-css/pagination": "catalog:",
+		"@spectrum-css/modal": "catalog:",
+		"@spectrum-css/meter": "catalog:",
+		"@spectrum-css/logicbutton": "catalog:",
 		"@spectrum-css/link": "catalog:",
 		"@spectrum-css/inlinealert": "catalog:",
 		"@spectrum-css/infieldbutton": "catalog:",

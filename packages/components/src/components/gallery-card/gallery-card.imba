@@ -4,6 +4,7 @@ import '../card/card.styles'
 import './gallery-card.styles'
 import { GalleryCardStore } from './gallery-card.store'
 import { connectStore } from '../../lib/store-tag'
+import { uiIcon } from '../../lib/ui-icons.generated'
 
 export * from './gallery-card.store'
 
@@ -67,17 +68,15 @@ export tag GalleryCard
 						if store.selection == 'ordered'
 							<span.isn-GalleryCard-selectionOrder> store.shownOrder
 						else
-							<svg.isn-GalleryCard-checkmark
-								viewBox='0 0 12 12'
-								fill='none'
-								stroke='currentColor'
-								stroke-width='2'
-								stroke-linecap='round'
-								stroke-linejoin='round'
+							<svg.isn-GalleryCard-checkmark.spectrum-UIIcon.spectrum-UIIcon-Checkmark100
 								focusable='false'
 								aria-hidden='true'
 							>
-								<path d='M2 6.5L4.75 9.25 10 3.5'>
+								for part in uiIcon('Checkmark100')
+									<path d=part.d
+										.spectrum-UIIcon--medium=(part.scale == 'medium')
+										.spectrum-UIIcon--large=(part.scale == 'large')
+									>
 			if store.hasBody
 				<div.spectrum-Card-body.isn-GalleryCard-body>
 					<div.spectrum-Card-header>

@@ -3,7 +3,7 @@ import type { IStateTreeNode } from "mobx-state-tree";
 import type { StoreActions, StoreModel } from "../../lib/store-tag";
 
 export interface DropZoneProps {
-	illustration: "none" | "upload" | "notFound" | "error";
+	illustration: "none" | "upload" | "notFound" | "error" | "file" | "folder" | "noSearchResults" | "timeout" | "unauthorized" | "unavailable";
 	heading: string;
 	description: string;
 	accept: string;

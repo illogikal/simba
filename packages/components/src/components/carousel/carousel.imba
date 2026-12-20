@@ -4,6 +4,7 @@ import './carousel.styles'
 import '../../lib/press.styles'
 import { CarouselStore } from './carousel.store'
 import { connectStore } from '../../lib/store-tag'
+import { uiIcon } from '../../lib/ui-icons.generated'
 
 export * from './carousel.store'
 
@@ -151,8 +152,15 @@ export tag Carousel
 						ariaLabel=store.previousLabel
 						@click=previous
 					>
-						<svg.isn-Carousel-chevron viewBox='0 0 10 10' aria-hidden='true' focusable='false'>
-							<path d='M7 1.5 3.5 5 7 8.5' fill='none' stroke='currentColor' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'>
+						<svg.isn-Carousel-chevron.spectrum-UIIcon.spectrum-UIIcon-ChevronLeft100
+							focusable='false'
+							aria-hidden='true'
+						>
+							for part in uiIcon('ChevronLeft100')
+								<path d=part.d
+									.spectrum-UIIcon--medium=(part.scale == 'medium')
+									.spectrum-UIIcon--large=(part.scale == 'large')
+								>
 				# The strip itself: one tab stop, so the arrow keys have somewhere to land, and
 				# `aria-live` off — a carousel that announced every slide as it went past would
 				# talk over whatever else the reader was doing.
@@ -170,8 +178,15 @@ export tag Carousel
 						ariaLabel=store.nextLabel
 						@click=next
 					>
-						<svg.isn-Carousel-chevron viewBox='0 0 10 10' aria-hidden='true' focusable='false'>
-							<path d='M3 1.5 6.5 5 3 8.5' fill='none' stroke='currentColor' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'>
+						<svg.isn-Carousel-chevron.spectrum-UIIcon.spectrum-UIIcon-ChevronRight100
+							focusable='false'
+							aria-hidden='true'
+						>
+							for part in uiIcon('ChevronRight100')
+								<path d=part.d
+									.spectrum-UIIcon--medium=(part.scale == 'medium')
+									.spectrum-UIIcon--large=(part.scale == 'large')
+								>
 			if store.showsDots
 				<div.isn-Carousel-dots>
 					for _, i in Array.from({ length: store.dotCount })

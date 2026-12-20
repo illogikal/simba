@@ -23,13 +23,13 @@ export const CloseButtonStore = types.model('CloseButtonStore', {
 		get staticClass
 			store.static == 'none' ? '' : "spectrum-CloseButton--static{store.static == 'white' ? 'White' : 'Black'}"
 
-		# Spectrum's CSS colours the cross but never sizes it, so the size comes from here. The
-		# steps follow the UI icon Spectrum pairs with each button size (Cross75 … Cross300).
-		get crossSize
-			({ S: 8, M: 10, L: 12, XL: 14 })[store.size] or 10
+		# Which of Spectrum's crosses this button draws. The cross is a UI icon, so its class
+		# sizes it from the matching token and the drawing holds both scales.
+		get crossName
+			({ S: 'Cross75', M: 'Cross100', L: 'Cross200', XL: 'Cross300' })[store.size] or 'Cross100'
 
-		get crossStroke
-			store.size == 'S' ? 1.25 : store.size == 'XL' ? 2 : 1.5
+		get crossClass
+			"spectrum-UIIcon-{store.crossName}"
 	}
 ).actions(do(store)
 	{

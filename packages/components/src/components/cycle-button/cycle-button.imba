@@ -5,6 +5,7 @@ import { CycleButtonStore } from './cycle-button.store'
 import { connectStore } from '../../lib/store-tag'
 import { ActionButton } from '../action-button/action-button'
 import { preloadIcons } from '../icon/icon-loader'
+import { uiIcon } from '../../lib/ui-icons.generated'
 
 export * from './cycle-button.store'
 
@@ -73,15 +74,13 @@ export tag CycleButton
 		# state's own icon — which is hidden rather than dropped, so the button keeps the shape
 		# and the spacing it has in either state.
 		if store.indeterminate
-			<svg.isn-CycleButton-dash
-				viewBox='0 0 12 12'
-				fill='none'
-				stroke='currentColor'
-				stroke-width='2'
-				stroke-linecap='round'
+			<svg.isn-CycleButton-dash.spectrum-UIIcon.spectrum-UIIcon-Dash100
 				focusable='false'
 				aria-hidden='true'
 			>
-				<path d='M3 6h6'>
-
+				for part in uiIcon('Dash100')
+					<path d=part.d
+						.spectrum-UIIcon--medium=(part.scale == 'medium')
+						.spectrum-UIIcon--large=(part.scale == 'large')
+					>
 connectStore(CycleButton, CycleButtonStore)

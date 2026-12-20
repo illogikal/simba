@@ -132,6 +132,17 @@ const ja: Messages = {
 			progress: "進行状況",
 		},
 		values: {
+			noSearchResults: "検索結果なし",
+			timeout: "時間切れ",
+			unauthorized: "権限がありません",
+			unavailable: "利用できません",
+			search: "検索",
+			text: "テキスト",
+			date: "日付",
+			number: "数値",
+			email: "メール",
+			tel: "電話",
+			url: "ウェブアドレス",
 			"top-start": "左上",
 			"top-end": "右上",
 			"bottom-start": "左下",
@@ -271,6 +282,302 @@ const ja: Messages = {
 		},
 	},
 	components: {
+		search: {
+			name: "検索",
+			description:
+				"虫眼鏡と、中身を消すバツ印を備えた入力欄。入力に応じて候補を出したり、すでに検索した語をチップとして保持したりできます。",
+			props: {
+				value: { description: "入力欄の中身。" },
+				placeholder: { description: "空のときに出る薄い文字。" },
+				defaultValue: {
+					description: "何も入力せずに検索したときの既定値。プレースホルダーがなければその位置に表示されます。",
+				},
+				label: { description: "この入力欄が何のためのものか。上に書かれます。" },
+				size: { description: "入力欄と虫眼鏡、バツ印の大きさ。" },
+				quiet: { description: "ホバーまたはフォーカスされるまで枠線を出しません。" },
+				disabled: { description: "読み取りも入力もできません。" },
+				readOnly: { description: "読み取れますが入力できません。" },
+				loading: { description: "すでに検索中：結果が返るまでバツ印が回転表示になります。" },
+				fullWidth: { description: "与えられた幅いっぱいに広がります。" },
+				fullHeight: { description: "背の高い入力欄と大きな虫眼鏡。検索がページの主役である場合に。" },
+				name: { description: "フォームが文字を送信するときの名前。" },
+				inputType: { description: "受け取る種類。日付なら日付選択、数値なら数字キーパッドになります。" },
+				validation: { description: "入力内容が有効か、無効か、まだ判定していないか。" },
+				helpText: { description: "入力欄の下の文字。何を入れるべきか。" },
+				errorText: { description: "無効なあいだ、ヘルプテキストの代わりに下に出す文字。" },
+				tags: { description: "すでに検索した語を入力欄内のチップとして。1 行に 1 つ、またはカンマ区切り。" },
+				tagsRemovable: { description: "各チップにバツ印が付き、押すと外せます。" },
+				tagsReorderable: {
+					description: "チップをドラッグして並べ替えられます。順序が問い合わせそのものになる検索向け。",
+				},
+				collects: { description: "一覧から選んだ行は、入力欄を埋めるのではなくチップになります。" },
+				suggestions: {
+					description:
+						"検索できる候補。1 行に 1 つ、またはカンマ区切り。入力で絞り込まれ、語頭だけでなく語中でも一致します。",
+				},
+				external: { description: "候補はページ側で絞り込み済み。届いたものをそのまま表示します。" },
+				suggestionsLoading: { description: "候補を取得中：「何もない」ではなく「待っている」と表示します。" },
+				open: { description: "入力欄の下の一覧が開いている。" },
+				highlighted: { description: "一覧のどの行にキーボードがあるか。" },
+				limit: { description: "一度に出す行の上限。" },
+			},
+			presets: {
+				default: "デフォルト",
+				suggestions: "候補つき",
+				collecting: "チップを集める",
+				loading: "検索中",
+				waiting: "候補を待つ",
+				quiet: "静かな表示",
+				fullHeight: "全高",
+				invalid: "無効",
+				disabled: "使用不可",
+			},
+			events: {
+				input: "入力があった（現在の中身つき）。",
+				search: "選べる行がない状態で Enter が押された。入力文字がそのまま検索語になる。",
+				select: "一覧から行が選ばれた。",
+				clear: "バツ印で中身が消された。",
+				tags: "チップが追加・削除・移動された（並び全体つき）。",
+				open: "一覧が開いた、または閉じた。",
+			},
+		},
+		"side-nav": {
+			demo: {
+				overview: "概要",
+				reports: "レポート",
+				settings: "設定",
+				recent: "最近",
+				all: "すべて",
+				daily: "日次",
+				weekly: "週次",
+			},
+			name: "サイドナビゲーション",
+			description:
+				"アプリの横に並ぶページの一覧。各行は子要素として書き、ページへのリンク、またはひとまとまりの行に付ける見出しになります。",
+			props: {
+				multiLevel: { description: "行の中にさらに行を置け、その下に字下げして描かれます。" },
+				hasIcon: { description: "どの行にもアイコンの場所を空け、アイコンの有無にかかわらず文字をそろえます。" },
+				label: { description: "一覧全体が何のためのものか。名前として読み上げられます。" },
+				value: { description: "今いるページがどの行か。各行の値またはリンクと照らし合わせます。" },
+				disabled: { description: "どの行も押せません。" },
+			},
+			presets: {
+				default: "デフォルト",
+				icons: "アイコンつき",
+				multiLevel: "グループと見出し",
+				disabled: "使用不可",
+			},
+			slots: {
+				default: "行。ラベルとリンクまたは値を持つ SideNavItem、あるいは中に行を含む見出し。",
+			},
+			events: {
+				select: "行が押された（値・文字・リンクつき）。",
+			},
+		},
+		"split-view": {
+			demo: {
+				first: "ナビゲーション",
+				second: "コンテンツ",
+			},
+			name: "分割ビュー",
+			description:
+				"2 つのペインとその間のバーで場所を分け合います。作業している側に窓を広く割り当てるため、読み手はバーをドラッグします。",
+			props: {
+				split: { description: "1 つ目のペインが占める割合（パーセント）。" },
+				min: { description: "1 つ目のペインに与えられる最小量。" },
+				max: { description: "1 つ目のペインに与えられる最大量。" },
+				vertical: { description: "横並びではなく上下に並べます。" },
+				resizable: { description: "バーをドラッグできます。オフならペインの間の線にすぎません。" },
+				collapsible: {
+					description: "1 つ目のペインを完全にたためます。バーを最小量より先へドラッグするか、Enter を押します。",
+				},
+				collapsed: { description: "1 つ目のペインがたたまれている。" },
+				gripper: { description: "バーにつまみを描き、つかめるものだと分かるようにします。" },
+				label: { description: "バーの名前（スクリーンリーダー用）。" },
+				step: { description: "矢印キー 1 回でバーが動く量。" },
+				disabled: { description: "バーを動かせません。" },
+			},
+			presets: {
+				default: "デフォルト",
+				gripper: "つまみ付き",
+				vertical: "上下に並べる",
+				collapsible: "たためる 1 つ目のペイン",
+				fixed: "固定",
+			},
+			slots: {
+				first: "1 つ目のペイン（左または上）の中身。",
+				second: "2 つ目のペインの中身。",
+			},
+			events: {
+				input: "バーが動いている（現在位置つき）。",
+				change: "バーを離した（確定位置と、1 つ目のペインがたたまれているかどうかつき）。",
+			},
+		},
+		slider: {
+			name: "スライダー",
+			description:
+				"つまみをトラック上で滑らせて数値を選びます。音量や価格の上限、ブラシの柔らかさのように、数字そのものより感覚が大事な値に。",
+			props: {
+				value: { description: "つまみの数値。範囲指定では 1 つ目のつまみの値。" },
+				secondValue: {
+					description: "範囲指定での 2 つ目のつまみの数値。順序は固定せず、どちらのつまみも相手を追い越せます。",
+				},
+				min: { description: "下限。" },
+				max: { description: "上限。" },
+				step: { description: "矢印キー 1 回、またはドラッグ 1 目盛りで動く幅。" },
+				range: { description: "つまみ 2 つで、その間を塗りつぶします。開始と終了の指定に。" },
+				ramp: {
+					description: "トラックをくさび形に描き、何もない状態から最大の太さまで広げます。自然な単位のない値に。",
+				},
+				filled: { description: "トラックの端からつまみまでを色で塗ります。" },
+				fillFrom: { description: "塗りの起点。バランス調整のように中央の左右へ振れるスライダー向け。" },
+				label: { description: "この数値が何を表すか。トラックの上に書かれます。" },
+				showValue: { description: "数値そのもの。ラベル行の末尾に表示します。" },
+				sideLabel: { description: "ラベルをトラックの上ではなく横に置きます。" },
+				ticks: { description: "トラック上に等間隔で置く目盛りの数。" },
+				tickLabels: {
+					description: "目盛りの下の文字。1 行に 1 つ、またはカンマ区切り。空にすれば一部だけに文字を付けられます。",
+				},
+				size: { description: "つまみとトラックの大きさ。" },
+				disabled: { description: "つまみを動かせません。" },
+				name: { description: "フォームが数値（範囲なら 2 つ）を送信するときの名前。" },
+			},
+			presets: {
+				default: "デフォルト",
+				filled: "塗りつぶし",
+				fromMiddle: "中央から塗る",
+				range: "範囲",
+				ramp: "くさび形",
+				ticks: "目盛りと文字",
+				sideLabel: "ラベルを横に",
+				disabled: "使用不可",
+			},
+			events: {
+				input: "つまみが動いている（通過中の数値つき）。",
+				change: "つまみを離した（確定した数値つき）。",
+			},
+		},
+		"split-button": {
+			demo: {
+				acted: "保存しました",
+				copy: "コピーを保存",
+				template: "テンプレートとして保存",
+				export: "PDF として書き出し",
+			},
+			name: "分割ボタン",
+			description:
+				"通常の操作を行うボタンと、その他の操作を開く小さなボタンをつないだもの。1 つに 2 つの役割を持たせず 2 つに分けます。主ボタンは操作を実行するもので、一覧を開くものではないからです。",
+			props: {
+				label: { description: "主ボタンの文字であり、その動作。" },
+				icon: { description: "主ボタンの文字の前に描くワークフローアイコンの名前。" },
+				variant: { description: "色と意味。ボタンと同じ一式です。" },
+				treatment: { description: "塗りか枠線か。ボタンと同じです。" },
+				size: { description: "両方のボタンの大きさ。" },
+				side: { description: "シェブロンをどちら端に置くか。" },
+				open: { description: "一覧が開いているか。" },
+				disabled: { description: "どちらのボタンも押せません。" },
+				actionDisabled: {
+					description: "主ボタンだけを無効にし、一覧は使えるままにします。既定の操作はないが選択肢は多い画面向け。",
+				},
+				menuLabel: { description: "シェブロン側のボタンの名前（スクリーンリーダー用）。" },
+			},
+			presets: {
+				default: "デフォルト",
+				secondary: "セカンダリ（枠線）",
+				left: "シェブロンを左に",
+				actionOff: "主ボタンを無効",
+				disabled: "無効",
+			},
+			slots: {
+				default: "シェブロンが開く中身。Menu でも、それ以外でも。",
+			},
+			events: {
+				action: "主ボタンが押された。",
+				select: "一覧の行が選ばれた（選択後、一覧は閉じます）。",
+				open: "一覧が開いた、または閉じた。",
+			},
+		},
+		stepper: {
+			name: "ステッパー",
+			description:
+				"小さなボタン 2 つで値を上げ下げする数値入力。コピー部数や席数、ズーム倍率のように、打ち込むより少しずつ調整したい数値に。",
+			props: {
+				value: { description: "数値そのもの。どこから設定されても、刻みと範囲に収められます。" },
+				min: { description: "下限。" },
+				max: { description: "上限。" },
+				step: { description: "1 回の押下、または矢印キー 1 回で動く幅。小数も可：`0.25` なら 1/4 刻み。" },
+				label: { description: "この数値が何を表すか。フィールドの上に書かれます。" },
+				size: { description: "フィールドとボタンの大きさ。" },
+				quiet: { description: "ホバーまたはフォーカスされるまで枠線を出しません。" },
+				autoWidth: { description: "固定幅ではなく、数値の長さぶんだけの幅にします。" },
+				typable: { description: "数値を直接入力できます。オフならボタンだけで動かします。" },
+				disabled: { description: "数値の読み取りも変更もできません。" },
+				readOnly: { description: "数値は読めますが変更できません。" },
+				validation: { description: "入力内容が有効か、無効か、まだ判定していないか。" },
+				helpText: { description: "フィールドの下の文字。何を入れるべきか。" },
+				errorText: { description: "無効なあいだ、ヘルプテキストの代わりにフィールドの下に出す文字。" },
+				name: { description: "フォームが送信するときの名前。" },
+			},
+			presets: {
+				default: "デフォルト",
+				quiet: "静かな表示",
+				fractions: "1/4 刻み",
+				buttonsOnly: "ボタンのみ",
+				invalid: "無効",
+				disabled: "使用不可",
+			},
+			events: {
+				change: "押下・キー・入力のいずれかで数値が動いた。",
+			},
+		},
+		steplist: {
+			name: "ステップリスト",
+			description:
+				"購入手続きやウィザード、分割されたフォームなどで、どこまで進んだかを示します。現在のステップより前は完了、後ろはこれからとして描かれます。",
+			props: {
+				steps: {
+					description: "ステップ。1 行に 1 つ、またはカンマ区切り。末尾に `!` を付けると、そのステップには飛べません。",
+				},
+				at: { description: "現在のステップ（0 から数えます）。" },
+				showLabels: { description: "各マーカーの下の文字。オフにしてもスクリーンリーダーとツールチップには残ります。" },
+				interactive: { description: "ステップに飛べるようにし、各マーカーをボタンにします。" },
+				small: { description: "マーカーを小さく、間隔を詰めます。別のものの一部として置く場合に。" },
+				tooltip: { description: "ラベルなしで描くとき、ホバーでそのステップの文字を表示します。" },
+				label: { description: "リスト全体が何のためのものか。名前として読み上げられます。" },
+			},
+			presets: {
+				default: "デフォルト",
+				interactive: "飛べるステップ",
+				markersOnly: "マーカーのみ",
+				small: "小",
+			},
+			events: {
+				change: "別のステップに移動した（番号と文字つき）。",
+			},
+		},
+		"status-light": {
+			name: "ステータスライト",
+			description:
+				"色付きの点と、その横の文字。ビルド、サービス、ドキュメントなどの状態を表します。状態を伝えるのは文字で、色はそれを繰り返すだけです。",
+			props: {
+				label: { description: "状態を表す文字。これがないと、緑と赤を見分けられない人には何も伝わりません。" },
+				variant: { description: "色と意味。最初の 6 つは意味として読まれ、残りは種類を見分けるための色です。" },
+				size: { description: "点と文字の大きさ。" },
+				disabled: { description: "対象が動いていないことを示します。" },
+				live: { description: "状態が変わったら読み上げます。ページの一部として置くだけの場合はオフにします。" },
+			},
+			presets: {
+				default: "デフォルト",
+				positive: "ポジティブ",
+				notice: "注意",
+				negative: "ネガティブ",
+				colour: "独自の色",
+				disabled: "無効",
+			},
+			slots: {
+				default: "`label` プロパティの代わりに表示する文字。",
+			},
+		},
 		"quick-actions": {
 			name: "クイックアクション",
 			description: "カードや画像、行などの上に現れる小さなボタンバー。そこで行う 2〜3 の操作を並べます。",
@@ -2700,7 +3007,11 @@ const ja: Messages = {
 		},
 		icons: {
 			serve:
-				"アイコンはSpectrumのワークフローアイコンで、`/icons/<Name>.svg` から名前で読み込まれます。パッケージから配信するか(ドキュメントサーバーも同様にしています)、`setIconBaseUrl(url)` でコンポーネントに別の場所を指定してください。",
+				"アイコンはパックから読み込まれます。既定では `spectrum` パックがあり、Spectrum のワークフローアイコンを `/icons/<Name>.svg` から名前で取得します。アイコン自体はパッケージに同梱されているので、そこから配信するか、`setIconBaseUrl(url)` で取得元を変更してください。",
+			packs:
+				"パックとは名前の付いた図形の集まりです。独自のライブラリも、フォークではなく設定 1 行で使えます。大きなライブラリでは 1 つずつ取得するのが最も安上がりです。各ファイルは数百バイトで、個別にキャッシュされ、ページは描いたぶんだけ支払います。アプリが必ず使う少数のアイコンは、取得なしでバンドルに埋め込むこともできます。",
+			sprite:
+				"すでにスプライトがある場合：`spriteIconPack` は `<symbol>` 要素のファイルまたは JSON マップを 1 回で取得し、`symbolIconPack` はアプリが HTML に埋め込んだシンボルを読み取ります。`bun run icons:split <sprite> <out>` はスプライトをアイコン 1 つにつき 1 ファイルへ分割し、そのまま配信できます。",
 		},
 		button: {
 			attributes:

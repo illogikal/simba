@@ -1,29 +1,68 @@
 /**
- * Loads Spectrum workflow icons (@adobe/spectrum-css-workflow-icons, 20px set) by name
- * from the server (`/icons/<Name>.svg`, see server.ts) and caches them.
+ * Loading the drawings that icons are made of.
  *
- * Fill attributes are removed so the icon takes `fill: currentColor` from
- * .spectrum-Icon and follows the button's content color in every state and theme.
+ * Which drawings exist is not this file's business: icons come from packs (lib/icon-packs.ts),
+ * and a pack can be Spectrum's workflow set, a company's own library, or a few marks compiled
+ * into an app. What lives here is the sanitiser every pack runs its SVG through, and the
+ * lookup a component calls.
+ *
+ * Out of the box one pack is registered, `spectrum`, which fetches Spectrum's workflow icons
+ * one at a time from `/icons/<Name>.svg` — the docs server serves them, the published package
+ * ships them, and `setIconBaseUrl` points them anywhere else.
+ *
+ * Fill attributes are removed so an icon takes `fill: currentColor` from .spectrum-Icon and
+ * follows the text it sits in, in every state and theme.
  */
+
+import {
+	getIconPack,
+	type IconPack,
+	isIconName,
+	registerIconPack,
+	splitIconName,
+	urlIconPack,
+} from "../../lib/icon-packs";
+
+export type { IconPack } from "../../lib/icon-packs";
+export {
+	defaultIconPack,
+	getIconPack,
+	iconPacks,
+	inlineIconPack,
+	isIconName,
+	registerIconPack,
+	setDefaultIconPack,
+	spriteIconPack,
+	symbolIconPack,
+	unregisterIconPack,
+	urlIconPack,
+} from "../../lib/icon-packs";
 
 export interface IconData {
 	viewBox: string;
 	body: string;
 }
 
-const cache = new Map<string, Promise<IconData | null>>();
-let names: Promise<string[]> | null = null;
-let baseUrl = "/icons";
+/** The pack an unprefixed name goes to unless an app says otherwise. */
+export const SPECTRUM_PACK = "spectrum";
 
-/** Where icons are fetched from (default "/icons"). */
-export function setIconBaseUrl(url: string) {
-	baseUrl = url.replace(/\/$/, "");
-	cache.clear();
-	names = null;
+let spectrumBase = "/icons";
+
+function spectrumPack(): IconPack {
+	return urlIconPack({ name: SPECTRUM_PACK, baseUrl: spectrumBase });
 }
 
-export function isIconName(name: unknown): name is string {
-	return typeof name === "string" && /^[A-Za-z0-9]+$/.test(name);
+registerIconPack(spectrumPack());
+
+/**
+ * Where Spectrum's workflow icons are fetched from (default "/icons").
+ *
+ * This is the built-in pack's own setting. An app with icons of its own registers a pack
+ * instead — see lib/icon-packs.ts.
+ */
+export function setIconBaseUrl(url: string) {
+	spectrumBase = url.replace(/\/$/, "");
+	registerIconPack(spectrumPack());
 }
 
 /** The drawing elements an icon may contain; anything else is dropped with its content. */
@@ -138,35 +177,25 @@ export function parseSvg(svg: string): IconData | null {
 }
 
 /** Starts loading icons that will be needed soon, so they don't pop in late. */
-export function preloadIcons(names: string[]): void {
-	for (const name of names) void loadIcon(name);
+export function preloadIcons(names: string[], size?: number): void {
+	for (const name of names) void loadIcon(name, size);
 }
 
-export function loadIcon(name: string): Promise<IconData | null> {
+/**
+ * The drawing for `name`, from the pack its prefix names (`acme:Rocket`) or from the default
+ * pack. `size` is the pixel size it will be drawn at, for a pack whose icons differ by size.
+ */
+export function loadIcon(name: string, size?: number): Promise<IconData | null> {
 	if (!isIconName(name)) return Promise.resolve(null);
-	let entry = cache.get(name);
-	if (!entry) {
-		entry = globalThis
-			.fetch(`${baseUrl}/${name}.svg`)
-			.then((res) => (res.ok ? res.text() : ""))
-			.then((svg) => (svg ? parseSvg(svg) : null))
-			.catch(() => {
-				cache.delete(name); // a network error: try again next time
-				return null;
-			});
-		cache.set(name, entry);
-	}
-	return entry;
+	const { pack, icon } = splitIconName(name);
+	const found = getIconPack(pack);
+	if (!found) return Promise.resolve(null);
+	return Promise.resolve(found.load(icon, size)).catch(() => null);
 }
 
-/** All icon names the server offers (for pickers). */
-export function loadIconNames(): Promise<string[]> {
-	names ||= globalThis
-		.fetch(`${baseUrl}/index.json`)
-		.then((res) => (res.ok ? res.json() : []))
-		.catch(() => {
-			names = null; // a network error: try again next time
-			return [];
-		});
-	return names;
+/** Every name a pack can draw, for pickers. Defaults to the pack unprefixed names go to. */
+export function loadIconNames(pack?: string): Promise<string[]> {
+	const found = getIconPack(pack ?? splitIconName("").pack);
+	if (!found?.names) return Promise.resolve([]);
+	return Promise.resolve(found.names()).catch(() => []);
 }

@@ -15,6 +15,8 @@ export interface ClearButtonProps {
 }
 
 export interface ClearButtonInstance extends ClearButtonProps, StoreActions<ClearButtonProps>, IStateTreeNode {
+	readonly crossName: string;
+	readonly crossClass: string;
 	readonly sizeClass: string;
 	readonly treatmentClass: string;
 }

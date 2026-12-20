@@ -404,6 +404,54 @@ export const SOURCES: StyleSource[] = [
 		package: "@spectrum-css/rating",
 		files: ["dist/index.css", "dist/themes/express.css"],
 	},
+	{
+		out: "src/components/status-light/status-light.styles.imba",
+		title: "Spectrum status light",
+		package: "@spectrum-css/statuslight",
+		files: ["dist/index.css"],
+	},
+	{
+		out: "src/components/steplist/steplist.styles.imba",
+		title: "Spectrum steplist",
+		package: "@spectrum-css/steplist",
+		files: ["dist/index.css", "dist/themes/express.css"],
+	},
+	{
+		out: "src/components/stepper/stepper.styles.imba",
+		title: "Spectrum stepper",
+		package: "@spectrum-css/stepper",
+		files: ["dist/index.css", "dist/themes/express.css"],
+	},
+	{
+		out: "src/components/slider/slider.styles.imba",
+		title: "Spectrum slider",
+		package: "@spectrum-css/slider",
+		files: ["dist/index.css", "dist/themes/express.css"],
+	},
+	{
+		out: "src/components/split-view/split-view.styles.imba",
+		title: "Spectrum split view",
+		package: "@spectrum-css/splitview",
+		files: ["dist/index.css", "dist/themes/express.css"],
+	},
+	{
+		out: "src/components/side-nav/side-nav.styles.imba",
+		title: "Spectrum side nav",
+		package: "@spectrum-css/sidenav",
+		files: ["dist/index.css", "dist/themes/express.css"],
+	},
+	{
+		out: "src/lib/tag.styles.imba",
+		title: "Spectrum tag: the chips a Search collects, and the Tag component when it lands",
+		package: "@spectrum-css/tag",
+		files: ["dist/index.css"],
+	},
+	{
+		out: "src/components/search/search.styles.imba",
+		title: "Spectrum search",
+		package: "@spectrum-css/search",
+		files: ["dist/index.css", "dist/themes/express.css"],
+	},
 ];
 
 // ---------------------------------------------------------------- CSS parsing
