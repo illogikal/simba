@@ -46,7 +46,7 @@ export tag Checkbox
 		$input.indeterminate = store.indeterminate
 		$input.checked = store.checked
 
-	<self.isn-Checkbox
+	<self.spectrum-Checkbox-host
 		.is-valid=store.isValid
 		.is-full-width=store.fullWidth
 	>

@@ -611,7 +611,7 @@ global css .spectrum-ActionMenu-trigger
 # The popup is a native popover, so the browser puts it in the top layer and gives it a border
 # and a backdrop of its own to clear. Everything it is drawn with comes from the tokens, which
 # is where Spectrum's own popover takes its card from too.
-# Where it sits is `.isn-Popup` in lib/popover.styles.imba, which the popup carries as well;
+# Where it sits is `.spectrum-Popup` in lib/popover.styles.imba, which the popup carries as well;
 # this is the card itself, which the menu draws rather than wrapping a Spectrum popover.
 global css .spectrum-ActionMenu-popup
 	padding: 0
@@ -633,11 +633,11 @@ global css .spectrum-ActionMenu-popup
 # weight and its comes later — but the `gap` stayed, and a grid takes it as a *row* gap: three
 # gaps between four rows, three of which are empty, is 36px of nothing added to every item.
 # A 33px row was being drawn 69px tall.
-global css .spectrum-ActionMenu-popup .isn-MenuItem
+global css .spectrum-ActionMenu-popup .spectrum-Menu-item
 	cursor: default
 	user-select: none
 
-global css .spectrum-ActionMenu-popup .isn-MenuItem[aria-disabled='true']
+global css .spectrum-ActionMenu-popup .spectrum-Menu-item[aria-disabled='true']
 	cursor: default
 
 # The tick belongs at the end of the row, away from the label. Spectrum's own
@@ -648,7 +648,7 @@ global css .spectrum-ActionMenu-popup .isn-MenuItem[aria-disabled='true']
 # margin that only worked under flex.
 # Three classes on purpose: Spectrum's own `.spectrum-Menu .spectrum-Menu-checkmark` carries
 # the same weight as two would, and this has to win wherever the two files land in the bundle.
-global css .spectrum-ActionMenu-popup .isn-MenuItem .isn-MenuItem-checkmark
+global css .spectrum-ActionMenu-popup .spectrum-Menu-item .spectrum-Menu-itemCheckmark
 	grid-area: actionsArea
 	justify-self: end
 	align-self: center

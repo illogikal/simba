@@ -6,25 +6,25 @@
 # colour controls, which have no field around them to colour.
 #
 # So those get the state the same way, in one place: a ring in the positive or negative colour
-# around the control itself. Any component that uses it adds `isn-Validated` plus
+# around the control itself. Any component that uses it adds `spectrum-Validated` plus
 # `is-valid` / `is-invalid` to the element the ring belongs on, and imports this file.
 #
 # The ring sits outside the control (`outline-offset`), so it never moves anything, and it is
 # drawn with `outline` rather than `box-shadow` so Windows high contrast keeps it.
 
-global css .isn-Validated.is-valid
+global css .spectrum-Validated.is-valid
 	outline: var(--mod-validation-ring-width, var(--spectrum-border-width-200)) solid var(--highcontrast-validation-valid-color, var(--mod-validation-valid-color, var(--spectrum-positive-border-color-default)))
 	outline-offset: var(--mod-validation-ring-offset, var(--spectrum-spacing-50))
 	border-radius: var(--mod-validation-ring-radius, var(--spectrum-corner-radius-100))
 
-global css .isn-Validated.is-invalid
+global css .spectrum-Validated.is-invalid
 	outline: var(--mod-validation-ring-width, var(--spectrum-border-width-200)) solid var(--highcontrast-validation-invalid-color, var(--mod-validation-invalid-color, var(--spectrum-negative-border-color-default)))
 	outline-offset: var(--mod-validation-ring-offset, var(--spectrum-spacing-50))
 	border-radius: var(--mod-validation-ring-radius, var(--spectrum-corner-radius-100))
 
 # A checkbox is Spectrum's own for invalid; valid is ours, and belongs on the box rather than
 # around the whole control with its label.
-global css .isn-Checkbox.is-valid .spectrum-Checkbox-box
+global css .spectrum-Checkbox-host.is-valid .spectrum-Checkbox-box
 	--mod-checkbox-control-color-default: var(--spectrum-positive-border-color-default)
 	--mod-checkbox-control-color-hover: var(--spectrum-positive-border-color-hover)
 	--mod-checkbox-control-color-down: var(--spectrum-positive-border-color-down)

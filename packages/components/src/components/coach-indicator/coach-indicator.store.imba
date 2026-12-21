@@ -33,7 +33,7 @@ export const CoachIndicatorStore = types.model('CoachIndicatorStore', {
 		get variantClass
 			return '' if store.variant == 'standard'
 			return "spectrum-CoachIndicator--{store.variant}" if store.variant == 'light' or store.variant == 'dark'
-			"isn-CoachIndicator--{store.variant}"
+			"spectrum-CoachIndicator--{store.variant}"
 
 		# Three rings when it pulses, one when it is quiet.
 		get rings

@@ -84,8 +84,8 @@ export tag Counter
 		# from where the number is now
 		count! if #target != store.value
 
-	<self.isn-Counter>
-		<span.isn-Counter-value ariaHidden='true'> store.text
-		<span.isn-Counter-final> store.finalText
+	<self.spectrum-Counter>
+		<span.spectrum-Counter-value ariaHidden='true'> store.text
+		<span.spectrum-Counter-final> store.finalText
 
 connectStore(Counter, CounterStore)

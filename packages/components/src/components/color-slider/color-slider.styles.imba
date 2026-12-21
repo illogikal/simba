@@ -1,9 +1,8 @@
 # Spectrum color slider
 #
-# Copied from @spectrum-css/colorslider@8.2.0 (dist/index.css) and converted
-# to Imba css by tools/spectrum-to-imba.ts. Regenerate with `bun run styles` after
-# updating the package instead of editing this part. A component's own rules go in the
-# "# ==== Local styles" section at the end, if the file has one: regenerating keeps it.
+# Every rule this component is drawn with. It started as @spectrum-css/colorslider, converted to
+# Imba css by tools/spectrum-to-imba.ts, and is now the component's own: the package is no
+# longer read and `bun run styles` no longer rewrites this file. Edit it here.
 #
 # Copyright Adobe. Licensed under the Apache License, Version 2.0
 # <http://www.apache.org/licenses/LICENSE-2.0>. Distributed on an "AS IS" BASIS,
@@ -89,7 +88,7 @@ global css .spectrum-ColorSlider-slider
 	margin: 0
 	pointer-events: none
 
-# ==== Local styles of the ColorSlider tag (kept by `bun run styles`) ====
+# ---- What the ColorSlider tag adds to the rules above ----
 #
 # Everything the ColorSlider adds to Spectrum. Spectrum's own rules are above.
 
@@ -97,27 +96,27 @@ global css .spectrum-ColorSlider-slider
 # it is let go — no state to keep.
 # Imba marks the element a gesture is on with `_touch_` for the length of the drag: the
 # control itself when the press landed on it, the handle when the handle was grabbed.
-global css .isn-ColorSlider .spectrum-ColorSlider._touch_ .spectrum-ColorSlider-handle, .isn-ColorSlider .spectrum-ColorSlider-handle._touch_
+global css .spectrum-ColorSlider-host .spectrum-ColorSlider._touch_ .spectrum-ColorSlider-handle, .spectrum-ColorSlider-host .spectrum-ColorSlider-handle._touch_
 	transform: scale(1.25)
 
 global css @media(prefers-reduced-motion: no-preference)
-	global css .isn-ColorSlider .spectrum-ColorSlider-handle
+	global css .spectrum-ColorSlider-host .spectrum-ColorSlider-handle
 		transition: transform var(--spectrum-animation-duration-100) ease-out
 
 # A slider asked to fill its column takes the width it is given, rather than its own length.
-global css .isn-ColorSlider.is-full-width
+global css .spectrum-ColorSlider-host.is-full-width
 	display: block
 	inline-size: 100%
 
-global css .isn-ColorSlider.is-full-width .spectrum-ColorSlider
+global css .spectrum-ColorSlider-host.is-full-width .spectrum-ColorSlider
 	inline-size: 100%
 
-global css .isn-ColorSlider
+global css .spectrum-ColorSlider-host
 	display: inline-block
 
 # What shows through a part-transparent colour on an alpha track. Spectrum names the squares
 # and leaves the drawing to the page.
-global css .isn-ColorSlider-checkerboard
+global css .spectrum-ColorSlider-checkerboard
 	position: absolute
 	inset: 0
 	overflow: hidden

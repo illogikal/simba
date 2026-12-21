@@ -284,6 +284,8 @@ const zh: Messages = {
 			fullscreen: "占满窗口",
 			fullscreenTakeover: "占满窗口，直到边缘",
 			verticalRight: "靠右竖排",
+			step: "逐张切换",
+			continuous: "不停歇",
 		},
 	},
 	components: {
@@ -1673,6 +1675,13 @@ const zh: Messages = {
 						"自己往下走。指针停在上面、键盘在里面、标签页退到后台时都会停；对要求减少动效的人，根本不会开始。",
 				},
 				interval: { description: "每张停留多久，单位毫秒。" },
+				motion: {
+					description: "轮播自行移动时的方式。逐张会让每张停住再换到下一张；连续则永不停歇，像一排标识那样匀速掠过。",
+				},
+				speed: {
+					description:
+						"移动一张幻灯片所需的时间。0 表示交给浏览器自己的平滑滚动；其他数值即这次移动的时长，数值越大越慢。",
+				},
 				loop: { description: "走过最后一张就回到第一张。" },
 				arrows: { description: "两侧的箭头。" },
 				dots: { description: "下面那排圆点。" },
@@ -1684,6 +1693,8 @@ const zh: Messages = {
 				default: "默认",
 				shelf: "一次三张",
 				autoplay: "自己走",
+				drifting: "持续流动",
+				slowStep: "更慢的切换",
 				bare: "不要箭头",
 			},
 			slots: {

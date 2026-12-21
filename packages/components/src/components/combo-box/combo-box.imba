@@ -80,7 +80,7 @@ export tag ComboBox
 	# and anything else it holds — a divider, a heading — would put the count out.
 	def revealActive
 		return unless $list
-		const row = $list.querySelectorAll('.isn-MenuItem')[store.activeAt]
+		const row = $list.querySelectorAll('.spectrum-Menu-item')[store.activeAt]
 		row and row.scrollIntoView and row.scrollIntoView({ block: 'nearest' })
 
 	# Typing puts the keyboard on the first row that can be picked, so Enter takes what the
@@ -153,11 +153,11 @@ export tag ComboBox
 	get activeId
 		store.activeAt >= 0 ? "{self.id or 'combobox'}-row-{store.activeAt}" : null
 
-	<self.isn-ComboBox
+	<self.spectrum-ComboBox-host
 		.is-full-width=store.fullWidth
 	>
 		if store.label
-			<label$fieldLabel.spectrum-FieldLabel.isn-ComboBox-label for=(self.id or null)> store.label
+			<label$fieldLabel.spectrum-FieldLabel.spectrum-ComboBox-label for=(self.id or null)> store.label
 		<div$field.spectrum-Combobox.{store.sizeClass}
 			.spectrum-Combobox--quiet=store.quiet
 			.is-open=store.open
@@ -175,7 +175,7 @@ export tag ComboBox
 				# Spectrum's own field marks: its Checkmark UI icon when a page says the value
 				# is good, its workflow alert when it says it isn't.
 				if store.isValid
-					<svg.spectrum-Textfield-validationIcon.isn-ComboBox-validationIcon.spectrum-UIIcon.spectrum-UIIcon-Checkmark100
+					<svg.spectrum-Textfield-validationIcon.spectrum-ComboBox-validationIcon.spectrum-UIIcon.spectrum-UIIcon-Checkmark100
 						focusable='false'
 						aria-hidden='true'
 					>
@@ -185,7 +185,7 @@ export tag ComboBox
 								.spectrum-UIIcon--large=(part.scale == 'large')
 							>
 				elif store.isInvalid
-					<Icon.spectrum-Textfield-validationIcon.isn-ComboBox-validationIcon
+					<Icon.spectrum-Textfield-validationIcon.spectrum-ComboBox-validationIcon
 						name='AlertTriangle'
 						size='S'
 						decorative=yes
@@ -206,13 +206,13 @@ export tag ComboBox
 					@keydown=handleKeydown
 				>
 				# The spinner is placed by Spectrum's own rule, which lands on a wrapper rather
-				# than on the ProgressCircle itself: our `.isn-ProgressCircle` carries the same
+				# than on the ProgressCircle itself: our `.spectrum-ProgressCircle` carries the same
 				# specificity and would win on order, leaving it `position: relative` and
 				# shunted off the side of the field.
 				if store.loading
-					<span.spectrum-Combobox-progress-circle.isn-ComboBox-spinner>
+					<span.spectrum-Combobox-progress-circle.spectrum-ComboBox-spinner>
 						<ProgressCircle size='S' indeterminate=yes>
-			<PickerButton$button.isn-ComboBox-button
+			<PickerButton$button.spectrum-ComboBox-button
 				buttonClass='spectrum-Combobox-button'
 				size=store.size
 				position='right'
@@ -227,7 +227,7 @@ export tag ComboBox
 		# The list is a <Popover> with `card=no`: the card below is the combo box's own, and a
 		# second one around it would draw a box inside a box.
 		<Popover$popup
-				popupClass='isn-ComboBox-popup'
+				popupClass='spectrum-ComboBox-popup'
 			anchor=$field
 			matchWidth=yes
 			card=no
@@ -235,7 +235,7 @@ export tag ComboBox
 			@open=handlePopover
 			@dismiss=handleDismiss
 		>
-			<div.spectrum-Popover.is-open.isn-ComboBox-card>
+			<div.spectrum-Popover.is-open.spectrum-ComboBox-card>
 				<Menu$list
 					role='listbox'
 					selection=(store.multiple ? 'multiple' : 'single')

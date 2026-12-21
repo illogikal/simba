@@ -1558,7 +1558,7 @@ describe("Picker behaviour in the page", () => {
 describe("Popover behaviour in the page", () => {
 	test("it opens on its anchor, Escape and a press outside put it away", async () => {
 		const { page, errors } = await open("/components/popover");
-		const popup = page.locator(".docs-Stage-canvas .isn-Popover").first();
+		const popup = page.locator(".docs-Stage-canvas .spectrum-Popover-popup").first();
 		const button = page.locator(".docs-Stage-canvas .spectrum-Button").first();
 		expect(await popup.evaluate((el) => el.matches(":popover-open"))).toBe(false);
 		await button.click();
@@ -1677,7 +1677,7 @@ describe("Quick actions behaviour in the page", () => {
 describe("Menu behaviour in the page", () => {
 	test("a menu you can pick from does the picking: one row, or several", async () => {
 		const { page, errors } = await open("/components/menu?selection=multiple");
-		const rows = page.locator(".docs-Stage-canvas .isn-MenuItem");
+		const rows = page.locator(".docs-Stage-canvas .spectrum-Menu-item");
 		// the demo starts with the first row ticked, so the tick's column is already there
 		expect(await rows.nth(0).getAttribute("aria-checked")).toBe("true");
 		await rows.nth(1).click();
@@ -1695,7 +1695,7 @@ describe("Menu behaviour in the page", () => {
 
 	test("with one at a time, picking a row unpicks the one before it", async () => {
 		const { page, errors } = await open("/components/menu?selection=single");
-		const rows = page.locator(".docs-Stage-canvas .isn-MenuItem");
+		const rows = page.locator(".docs-Stage-canvas .spectrum-Menu-item");
 		await rows.nth(1).click();
 		await page.waitForTimeout(150);
 		expect(await rows.nth(1).getAttribute("aria-checked")).toBe("true");
@@ -1706,7 +1706,7 @@ describe("Menu behaviour in the page", () => {
 
 	test("a menu of actions leaves its rows as it found them", async () => {
 		const { page, errors } = await open("/components/menu");
-		const rows = page.locator(".docs-Stage-canvas .isn-MenuItem");
+		const rows = page.locator(".docs-Stage-canvas .spectrum-Menu-item");
 		await rows.nth(1).click();
 		await page.waitForTimeout(150);
 		// nothing to stay picked: the row is a thing to do, not a setting
@@ -1759,14 +1759,14 @@ describe("Miller columns behaviour in the page", () => {
 describe("Progress circle behaviour in the page", () => {
 	test("a circle with a value sweeps to a new one, the spinner is left alone", async () => {
 		const { page, errors } = await open("/components/progress-circle");
-		const mask = page.locator(".docs-Stage-canvas .isn-ProgressCircle .spectrum-ProgressCircle-fillSubMask1");
+		const mask = page.locator(".docs-Stage-canvas .spectrum-ProgressCircle .spectrum-ProgressCircle-fillSubMask1");
 		// the two half-circle masks are turned by transform, so a value that changes has to be
 		// eased or it jumps; the indeterminate spinner animates the same property and must not
 		// be given a transition on top of its keyframes
 		const withValue = await mask.evaluate((el) => getComputedStyle(el).transitionProperty);
 		expect(withValue).toBe("transform");
 		const spinning = await page.evaluate(() => {
-			const circle = document.querySelector(".docs-Stage-canvas .isn-ProgressCircle")!;
+			const circle = document.querySelector(".docs-Stage-canvas .spectrum-ProgressCircle")!;
 			circle.classList.add("spectrum-ProgressCircle--indeterminate");
 			const read = getComputedStyle(circle.querySelector(".spectrum-ProgressCircle-fillSubMask1")!).transitionProperty;
 			circle.classList.remove("spectrum-ProgressCircle--indeterminate");
@@ -1842,7 +1842,7 @@ describe("Action menu behaviour in the page", () => {
 		});
 		const ticks = async () =>
 			await page
-				.locator(".spectrum-ActionMenu-popup .isn-MenuItem")
+				.locator(".spectrum-ActionMenu-popup .spectrum-Menu-item")
 				.evaluateAll((els) => els.map((el) => `${el.textContent?.trim()}:${el.getAttribute("aria-checked") ?? "-"}`));
 		await open_();
 		expect(await ticks()).toEqual([
@@ -1854,7 +1854,7 @@ describe("Action menu behaviour in the page", () => {
 			"Delete:-",
 		]);
 		// one of two rows of a single choice: the tick moves to the row that was picked
-		await page.locator(".spectrum-ActionMenu-popup .isn-MenuItem", { hasText: "Sort by date" }).click();
+		await page.locator(".spectrum-ActionMenu-popup .spectrum-Menu-item", { hasText: "Sort by date" }).click();
 		await page.waitForTimeout(200);
 		await open_();
 		expect(await ticks()).toEqual([
@@ -1866,7 +1866,7 @@ describe("Action menu behaviour in the page", () => {
 			"Delete:-",
 		]);
 		// a setting: its own tick goes off, which only works if the pick arrives once
-		await page.locator(".spectrum-ActionMenu-popup .isn-MenuItem", { hasText: "Show rulers" }).click();
+		await page.locator(".spectrum-ActionMenu-popup .spectrum-Menu-item", { hasText: "Show rulers" }).click();
 		await page.waitForTimeout(200);
 		await open_();
 		expect(await ticks()).toEqual([
@@ -2406,7 +2406,7 @@ describe("Second-pass fixes in the page", () => {
 		const inputs = page.locator(".docs-Stage-canvas .spectrum-ColorArea-slider");
 		expect(await inputs.first().getAttribute("aria-label")).toBe("Chroma");
 		expect(await inputs.nth(1).getAttribute("aria-label")).toBe("Lightness");
-		const canvas = page.locator(".docs-Stage-canvas .isn-ColorArea-canvas");
+		const canvas = page.locator(".docs-Stage-canvas .spectrum-ColorArea-canvas");
 		expect(await canvas.count()).toBe(1);
 		// the gradients are gone: the canvas is the square
 		expect(
@@ -2633,7 +2633,7 @@ describe("Second-pass fixes in the page", () => {
 
 	test("a coach mark is a dialog named by its own heading, and says which stop it is", async () => {
 		const { page, errors } = await open("/components/coach-mark");
-		const popover = page.locator(".docs-Stage-canvas .isn-CoachMark-popover");
+		const popover = page.locator(".docs-Stage-canvas .spectrum-CoachMark-popover");
 		expect(await popover.getAttribute("role")).toBe("dialog");
 		expect(await popover.getAttribute("aria-label")).toBe("Filters");
 		expect(await page.locator(".docs-Stage-canvas .spectrum-CoachMark-step").innerText()).toBe("2 of 5");
@@ -2658,7 +2658,7 @@ describe("Second-pass fixes in the page", () => {
 
 	test("a shut coach mark is out of the page, and the button beside it puts it up", async () => {
 		const { page, errors } = await open("/components/coach-mark?open=false");
-		const popover = page.locator(".docs-Stage-canvas .isn-CoachMark-popover");
+		const popover = page.locator(".docs-Stage-canvas .spectrum-CoachMark-popover");
 		const toggle = page.locator(".docs-CoachMarkDemo-controls button");
 		expect(await popover.evaluate((el) => getComputedStyle(el).visibility)).toBe("hidden");
 		// out of the page means out of the tab order too: a tour's buttons are not reachable
@@ -2682,7 +2682,7 @@ describe("Second-pass fixes in the page", () => {
 		expect(await inputs.first().getAttribute("aria-label")).toBe("Hue");
 		expect(await inputs.nth(1).getAttribute("aria-label")).toBe("Brightness");
 		// the square is painted, and it really is a rainbow: red at both ends, cyan in the middle
-		const canvas = page.locator(".docs-Stage-canvas .isn-ColorArea-canvas");
+		const canvas = page.locator(".docs-Stage-canvas .spectrum-ColorArea-canvas");
 		const colours = await canvas.evaluate((el) => {
 			const context = (el as HTMLCanvasElement).getContext("2d")!;
 			const at = (x: number) => Array.from(context.getImageData(x, 10, 1, 1).data).slice(0, 3);
@@ -3054,9 +3054,9 @@ describe("Dial, counter, countdown and cycle button in the page", () => {
 	test("the counter ends on its value, and says so where a screen reader can read it", async () => {
 		const { page, errors } = await open("/components/counter?value=1200&decimals=0&duration=200");
 		await page.waitForTimeout(600);
-		expect(await page.locator(".docs-Stage-canvas .isn-Counter-value").innerText()).toBe("1,200");
-		expect(await page.locator(".docs-Stage-canvas .isn-Counter-final").innerText()).toBe("1,200");
-		expect(await page.locator(".docs-Stage-canvas .isn-Counter-value").getAttribute("aria-hidden")).toBe("true");
+		expect(await page.locator(".docs-Stage-canvas .spectrum-Counter-value").innerText()).toBe("1,200");
+		expect(await page.locator(".docs-Stage-canvas .spectrum-Counter-final").innerText()).toBe("1,200");
+		expect(await page.locator(".docs-Stage-canvas .spectrum-Counter-value").getAttribute("aria-hidden")).toBe("true");
 		expect(errors).toEqual([]);
 		await page.close();
 	});
@@ -3064,11 +3064,11 @@ describe("Dial, counter, countdown and cycle button in the page", () => {
 	test("the countdown counts in the units it was given, and names them for a screen reader", async () => {
 		const { page, errors } = await open("/components/countdown?to=2099-01-01T00:00:00Z&units=days,hours");
 		await page.waitForTimeout(400);
-		const parts = await page.locator(".docs-Stage-canvas .isn-Countdown-part").count();
+		const parts = await page.locator(".docs-Stage-canvas .spectrum-Countdown-part").count();
 		expect(parts).toBe(2);
-		const label = await page.locator(".docs-Stage-canvas .isn-Countdown").getAttribute("aria-label");
+		const label = await page.locator(".docs-Stage-canvas .spectrum-Countdown").getAttribute("aria-label");
 		expect(label).toContain("days");
-		expect(await page.locator(".docs-Stage-canvas .isn-Countdown").getAttribute("role")).toBe("timer");
+		expect(await page.locator(".docs-Stage-canvas .spectrum-Countdown").getAttribute("role")).toBe("timer");
 		expect(errors).toEqual([]);
 		await page.close();
 	});
@@ -3128,7 +3128,7 @@ describe("Fields say whether what they hold is right", () => {
 	test("a dial has no field to colour, so it wears the ring the controls share", async () => {
 		const { page, errors } = await open("/components/dial?label=Volume&value=95&validation=invalid");
 		const dial = page.locator(".docs-Stage-canvas .spectrum-Dial");
-		expect(await dial.getAttribute("class")).toContain("isn-Validated");
+		expect(await dial.getAttribute("class")).toContain("spectrum-Validated");
 		expect(await dial.getAttribute("class")).toContain("is-invalid");
 		const outline = await dial.evaluate((el) => getComputedStyle(el).outlineColor);
 		expect(outline).not.toBe("rgba(0, 0, 0, 0)");
@@ -3300,9 +3300,9 @@ describe("What a control reports reaches the page around it", () => {
 	test("a countdown past its moment says so in words", async () => {
 		const { page, errors } = await open("/components/countdown?to=2020-01-01T00:00:00Z&countUp=true&units=days");
 		await page.waitForTimeout(400);
-		const ago = await page.locator(".docs-Stage-canvas .isn-Countdown-ago").innerText();
+		const ago = await page.locator(".docs-Stage-canvas .spectrum-Countdown-ago").innerText();
 		expect(ago).toContain("ago");
-		expect(await page.locator(".docs-Stage-canvas .isn-Countdown").getAttribute("aria-label")).toContain("ago");
+		expect(await page.locator(".docs-Stage-canvas .spectrum-Countdown").getAttribute("aria-label")).toContain("ago");
 		expect(errors).toEqual([]);
 		await page.close();
 	});
@@ -3758,6 +3758,118 @@ describe("Batch 13 behaviour in the page", () => {
 		await page.waitForTimeout(250);
 		// the head has not moved, though the rows under it have
 		expect(Math.round((await head.boundingBox())!.y - before)).toBe(0);
+		expect(errors).toEqual([]);
+		await page.close();
+	});
+	test("a menu that takes several draws a box on every row, and the labels keep their place", async () => {
+		const { page, errors } = await open("/components/combo-box?label=Country&multiple=true&values=fr");
+		await page.click(".docs-Stage-canvas .spectrum-ComboBox-button");
+		await page.waitForTimeout(350);
+		const rows = page.locator(".spectrum-Menu-item");
+		// every row keeps a box, picked or not, so nothing shifts as rows are ticked
+		expect(await rows.count()).toBeGreaterThan(2);
+		expect(await page.locator(".spectrum-Menu-item .spectrum-Menu-itemBox").count()).toBe(await rows.count());
+		const lefts = await rows.evaluateAll((els) =>
+			els.map((el) =>
+				Math.round((el.querySelector(".spectrum-Menu-itemLabel") as HTMLElement).getBoundingClientRect().x),
+			),
+		);
+		expect(new Set(lefts).size).toBe(1);
+		// the ticked row's box is filled; the others are empty
+		const filled = () =>
+			rows.evaluateAll((els) =>
+				els.map(
+					(el) =>
+						getComputedStyle(el.querySelector(".spectrum-Checkbox-box") as HTMLElement, "::before").backgroundColor,
+				),
+			);
+		const before = await filled();
+		expect(before.filter((c) => c !== "rgba(0, 0, 0, 0)").length).toBe(1);
+		await rows.nth(2).click();
+		await page.waitForTimeout(400);
+		expect((await filled()).filter((c) => c !== "rgba(0, 0, 0, 0)").length).toBe(2);
+		// and the tick a single-pick menu uses is not drawn as well
+		expect(
+			await page
+				.locator(".spectrum-Menu-item .spectrum-Menu-checkmark")
+				.evaluateAll((els) => els.every((el) => getComputedStyle(el).display === "none")),
+		).toBe(true);
+		expect(errors).toEqual([]);
+		await page.close();
+	});
+
+	test("a menu that takes one at a time still ticks, with no box", async () => {
+		const { page, errors } = await open("/components/combo-box?label=Country&value=fr");
+		await page.click(".docs-Stage-canvas .spectrum-ComboBox-button");
+		await page.waitForTimeout(350);
+		expect(
+			await page
+				.locator(".spectrum-Menu-item .spectrum-Menu-itemBox")
+				.evaluateAll((els) => els.every((el) => getComputedStyle(el).display === "none")),
+		).toBe(true);
+		expect(await page.locator(".spectrum-Menu-item.is-selected .spectrum-Menu-checkmark").count()).toBe(1);
+		expect(errors).toEqual([]);
+		await page.close();
+	});
+	test("a carousel set to continuous motion drifts, and stops while somebody is reading it", async () => {
+		const { page, errors } = await open(
+			"/components/carousel?label=Logos&autoplay=true&motion=continuous&perView=3&arrows=false&dots=false",
+		);
+		const track = page.locator(".docs-Stage-canvas .spectrum-Carousel-track");
+		const at = () => track.evaluate((el) => Math.round(el.scrollLeft));
+		// the slides are repeated so the wrap cannot be seen, and the copies are not slides
+		expect(await page.locator(".docs-Stage-canvas [data-carousel-copy]").count()).toBe(
+			await track.evaluate((el) => el.querySelectorAll(":scope > *:not([data-carousel-copy])").length),
+		);
+		expect(
+			await page
+				.locator(".docs-Stage-canvas [data-carousel-copy]")
+				.evaluateAll((els) => els.every((el) => el.getAttribute("aria-hidden") === "true")),
+		).toBe(true);
+		// snapping is off while it moves, or the browser would pull it back every few pixels
+		expect(await track.evaluate((el) => getComputedStyle(el).scrollSnapType)).toBe("none");
+		const start = await at();
+		await page.waitForTimeout(1000);
+		const moved = (await at()) - start;
+		expect(moved).toBeGreaterThan(10);
+		// the pointer over it holds it still, and taking the pointer away sets it going again
+		await track.hover();
+		await page.waitForTimeout(250);
+		const held = await at();
+		await page.waitForTimeout(600);
+		expect(await at()).toBe(held);
+		await page.mouse.move(0, 0);
+		await page.waitForTimeout(700);
+		expect(await at()).toBeGreaterThan(held);
+		expect(errors).toEqual([]);
+		await page.close();
+	});
+
+	test("a carousel told how long a step takes eases over that time", async () => {
+		const { page, errors } = await open("/components/carousel?label=Rooms&speed=1200&loop=true");
+		const track = page.locator(".docs-Stage-canvas .spectrum-Carousel-track");
+		const at = () => track.evaluate((el) => Math.round(el.scrollLeft));
+		expect(await at()).toBe(0);
+		await page.click(".docs-Stage-canvas .spectrum-Carousel-arrow--next");
+		await page.waitForTimeout(300);
+		// part way, not there yet: the browser's own smooth scroll would have finished by now
+		const part = await at();
+		expect(part).toBeGreaterThan(0);
+		await page.waitForTimeout(1300);
+		const settled = await at();
+		expect(settled).toBeGreaterThan(part);
+		// and it lands on the slide, with snapping back on afterwards
+		expect(await track.evaluate((el) => el.classList.contains("spectrum-Carousel-track--stepping"))).toBe(false);
+		expect(errors).toEqual([]);
+		await page.close();
+	});
+
+	test("a carousel left as it comes still hands its steps to the browser", async () => {
+		const { page, errors } = await open("/components/carousel?label=Rooms");
+		const track = page.locator(".docs-Stage-canvas .spectrum-Carousel-track");
+		expect(await track.evaluate((el) => getComputedStyle(el).scrollSnapType)).toBe("x mandatory");
+		expect(await track.evaluate((el) => getComputedStyle(el).scrollBehavior)).toBe("smooth");
+		expect(await page.locator(".docs-Stage-canvas [data-carousel-copy]").count()).toBe(0);
 		expect(errors).toEqual([]);
 		await page.close();
 	});

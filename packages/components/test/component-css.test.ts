@@ -415,7 +415,7 @@ const components = [
 		styles: "src/components/progress-circle/progress-circle.styles.imba",
 		spectrum: [".spectrum-ProgressCircle--indeterminate", "@keyframes spectrum-fill-mask-1"],
 		local: [],
-		stylesLocal: [".isn-ProgressCircle:not(._0)"],
+		stylesLocal: [".spectrum-ProgressCircle:not(._0)"],
 	},
 ];
 

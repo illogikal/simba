@@ -8,14 +8,14 @@
 
 # A row of parts, each as wide as it needs to be, with the numbers in tabular figures so the
 # row doesn't shuffle sideways every second.
-global css .isn-Countdown
+global css .spectrum-Countdown
 	display: inline-flex
 	gap: var(--mod-countdown-gap, var(--spectrum-spacing-300))
 	align-items: baseline
 	font-variant-numeric: tabular-nums
 	color: var(--highcontrast-countdown-color, var(--mod-countdown-color, inherit))
 
-global css .isn-Countdown-part
+global css .spectrum-Countdown-part
 	display: flex
 	flex-direction: column
 	align-items: center
@@ -23,19 +23,19 @@ global css .isn-Countdown-part
 
 # The number carries the component's own size; the label under it is the small print, in the
 # subdued colour Spectrum gives secondary text.
-global css .isn-Countdown-value
+global css .spectrum-Countdown-value
 	font-size: var(--mod-countdown-value-font-size, var(--spectrum-heading-size-m))
 	font-weight: var(--mod-countdown-value-font-weight, var(--spectrum-heading-sans-serif-font-weight))
 	line-height: var(--mod-countdown-value-line-height, var(--spectrum-heading-line-height))
 
 # The word that marks the numbers as past, beside the numbers it belongs to.
-global css .isn-Countdown-ago
+global css .spectrum-Countdown-ago
 	align-self: center
 	font-size: var(--mod-countdown-ago-font-size, var(--spectrum-font-size-75))
 	line-height: var(--mod-countdown-ago-line-height, var(--spectrum-line-height-100))
 	color: var(--highcontrast-countdown-label-color, var(--mod-countdown-label-color, var(--spectrum-neutral-subdued-content-color-default)))
 
-global css .isn-Countdown-label
+global css .spectrum-Countdown-label
 	font-size: var(--mod-countdown-label-font-size, var(--spectrum-font-size-75))
 	line-height: var(--mod-countdown-label-line-height, var(--spectrum-line-height-100))
 	color: var(--highcontrast-countdown-label-color, var(--mod-countdown-label-color, var(--spectrum-neutral-subdued-content-color-default)))

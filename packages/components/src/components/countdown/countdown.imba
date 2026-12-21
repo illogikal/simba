@@ -62,17 +62,17 @@ export tag Countdown
 		const parts = store.parts.map(do(part) "{part.value} {store.label(part.unit, part.value)}").join(', ')
 		store.agoText ? "{parts} {store.agoText}" : parts
 
-	<self.isn-Countdown
+	<self.spectrum-Countdown
 		.is-finished=store.isFinished
 		role='timer'
 		ariaLabel=accessibleValue
 	>
 		for part in store.parts
-			<div.isn-Countdown-part ariaHidden='true'>
-				<span.isn-Countdown-value> store.write(part.value)
+			<div.spectrum-Countdown-part ariaHidden='true'>
+				<span.spectrum-Countdown-value> store.write(part.value)
 				if store.labels
-					<span.isn-Countdown-label> store.label(part.unit, part.value)
+					<span.spectrum-Countdown-label> store.label(part.unit, part.value)
 		if store.agoText
-			<div.isn-Countdown-ago ariaHidden='true'> store.agoText
+			<div.spectrum-Countdown-ago ariaHidden='true'> store.agoText
 
 connectStore(Countdown, CountdownStore)

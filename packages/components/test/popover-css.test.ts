@@ -33,14 +33,14 @@ const cssOf = (path: string) => {
 describe("the shared popover styles", () => {
 	test("the popup is positioned against the viewport, not the document", () => {
 		const css = cssOf("src/lib/popover.styles.imba");
-		const rule = css.slice(css.indexOf(".isn-Popup:not"));
+		const rule = css.slice(css.indexOf(".spectrum-Popup:not"));
 		expect(rule).toContain("position: fixed");
 		expect(rule.slice(0, rule.indexOf("}"))).not.toContain("position: absolute");
 	});
 
 	test("the four edges are released, so a placed popup is not stretched by the browser", () => {
 		const css = cssOf("src/lib/popover.styles.imba");
-		const rule = css.slice(css.indexOf(".isn-Popup:not")).split("}")[0];
+		const rule = css.slice(css.indexOf(".spectrum-Popup:not")).split("}")[0];
 		for (const edge of ["top", "right", "bottom", "left"]) {
 			expect(rule, edge).toContain(`${edge}: auto`);
 		}
@@ -69,7 +69,7 @@ describe("the shared popover styles", () => {
 		expect(css).toContain("--mod-popover-animation-distance");
 		// the open state is a class, because `:popover-open` flips with `display` and so has
 		// nothing to animate from
-		expect(css).toContain(".isn-Popup.is-open");
+		expect(css).toContain(".spectrum-Popup.is-open");
 		expect(css).toContain("prefers-reduced-motion");
 	});
 
@@ -98,7 +98,7 @@ describe("the shared popover styles", () => {
 			expect(tag, component).toContain("<Popover");
 			expect(tag, component).not.toContain("lib/popover'");
 			expect(tag, component).not.toContain("placePopover");
-			expect(tag, component).not.toContain("isn-Popup");
+			expect(tag, component).not.toContain("spectrum-Popup");
 			const styles = readFileSync(src(`src/components/${component}/${component}.styles.imba`), "utf8");
 			const local = styles.slice(styles.indexOf("# ==== Local styles"));
 			expect(local, component).not.toMatch(/^\s*position: fixed$/m);
@@ -106,6 +106,6 @@ describe("the shared popover styles", () => {
 		// the Popover itself is the exception: it is where all of that lives
 		const popover = readFileSync(src("src/components/popover/popover.imba"), "utf8");
 		expect(popover).toContain("lib/popover'");
-		expect(popover).toContain("isn-Popup");
+		expect(popover).toContain("spectrum-Popup");
 	});
 });

@@ -1084,7 +1084,7 @@ global css .isn-DatePicker-label
 	display: block
 
 # The calendar is a native popover. Everything that makes the popup element itself invisible
-# is shared, on `.isn-Popup` in lib/popover.styles.imba, which this carries as well; what is
+# is shared, on `.spectrum-Popup` in lib/popover.styles.imba, which this carries as well; what is
 # left here is the calendar's own.
 
 global css .isn-DatePicker-card

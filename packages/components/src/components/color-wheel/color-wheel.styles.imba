@@ -1,9 +1,8 @@
 # Spectrum color wheel
 #
-# Copied from @spectrum-css/colorwheel@6.2.0 (dist/index.css, dist/themes/express.css) and converted
-# to Imba css by tools/spectrum-to-imba.ts. Regenerate with `bun run styles` after
-# updating the package instead of editing this part. A component's own rules go in the
-# "# ==== Local styles" section at the end, if the file has one: regenerating keeps it.
+# Every rule this component is drawn with. It started as @spectrum-css/colorwheel, converted to
+# Imba css by tools/spectrum-to-imba.ts, and is now the component's own: the package is no
+# longer read and `bun run styles` no longer rewrites this file. Edit it here.
 #
 # Copyright Adobe. Licensed under the Apache License, Version 2.0
 # <http://www.apache.org/licenses/LICENSE-2.0>. Distributed on an "AS IS" BASIS,
@@ -114,7 +113,7 @@ global css .spectrum-ColorWheel-wheel.is-disabled
 global css .spectrum.spectrum--express
 	--system-color-wheel-border-color: var(--spectrum-transparent-black-200)
 
-# ==== Local styles of the ColorWheel tag (kept by `bun run styles`) ====
+# ---- What the ColorWheel tag adds to the rules above ----
 #
 # Everything the ColorWheel adds to Spectrum. Spectrum's own rules are above.
 
@@ -122,31 +121,31 @@ global css .spectrum.spectrum--express
 # it is let go — no state to keep.
 # Imba marks the element a gesture is on with `_touch_` for the length of the drag: the
 # control itself when the press landed on it, the handle when the handle was grabbed.
-global css .isn-ColorWheel .spectrum-ColorWheel._touch_ .spectrum-ColorWheel-handle, .isn-ColorWheel .spectrum-ColorWheel-handle._touch_
+global css .spectrum-ColorWheel-host .spectrum-ColorWheel._touch_ .spectrum-ColorWheel-handle, .spectrum-ColorWheel-host .spectrum-ColorWheel-handle._touch_
 	transform: scale(1.25)
 
 global css @media(prefers-reduced-motion: no-preference)
-	global css .isn-ColorWheel .spectrum-ColorWheel-handle
+	global css .spectrum-ColorWheel-host .spectrum-ColorWheel-handle
 		transition: transform var(--spectrum-animation-duration-100) ease-out
 
-global css .isn-ColorWheel
+global css .spectrum-ColorWheel-host
 	display: inline-block
 
 # Spectrum clips its ring with a path drawn for one size of wheel. A mask cut from the track
 # width holds at any size, and leaves the hole in the middle free for what is nested there.
-global css .isn-ColorWheel-ring
+global css .spectrum-ColorWheel-ring
 	position: absolute
 	inset: 0
 	clip-path: none
 	border-radius: 100%
 	mask: radial-gradient(circle at center, rgb(0 0 0 / 0%) calc(50% - var(--spectrum-colorwheel-track-width)), #000 calc(50% - var(--spectrum-colorwheel-track-width)))
 
-global css .spectrum-ColorWheel.is-disabled .isn-ColorWheel-ring
+global css .spectrum-ColorWheel.is-disabled .spectrum-ColorWheel-ring
 	background: var(--highcontrast-colorwheel-fill-color-disabled, var(--spectrum-colorwheel-fill-color-disabled))
 
 # The hairline on both edges of the ring, which is what keeps a pale hue from floating off a
 # pale page.
-global css .isn-ColorWheel-border
+global css .spectrum-ColorWheel-border
 	position: absolute
 	inset: 0
 	clip-path: none
@@ -157,7 +156,7 @@ global css .isn-ColorWheel-border
 
 # What is nested inside a wheel — a colour area, usually — sits in the hole, as the square that
 # fits inside the circle: the diameter less the ring, over the square root of two.
-global css .isn-ColorWheel .spectrum-ColorWheel-inner
+global css .spectrum-ColorWheel-host .spectrum-ColorWheel-inner
 	position: absolute
 	inset-block-start: 50%
 	inset-inline-start: 50%
@@ -170,7 +169,7 @@ global css .isn-ColorWheel .spectrum-ColorWheel-inner
 
 # A component nested in the hole is a custom element with a height of its own to work out, and
 # a `block-size: 100%` inside it would resolve against nothing. This gives it the hole.
-global css .isn-ColorWheel .spectrum-ColorWheel-inner > *
+global css .spectrum-ColorWheel-host .spectrum-ColorWheel-inner > *
 	inline-size: 100%
 	block-size: 100%
 

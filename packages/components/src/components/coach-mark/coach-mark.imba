@@ -35,8 +35,8 @@ export * from './coach-mark.store'
 # The mark itself is a `dialog` to a screen reader, named by its own heading, because a tour
 # stop is something that has just appeared and asks to be read.
 export tag CoachMark
-	<self.isn-CoachMark .is-open=store.open>
-		<div.isn-CoachMark-popover
+	<self.spectrum-CoachMark-host .is-open=store.open>
+		<div.spectrum-CoachMark-popover
 			.is-open=store.open
 			role='dialog'
 			ariaLabel=(store.title or 'Tour step')

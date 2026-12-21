@@ -18,7 +18,7 @@ export * from './close-button.store'
 # event — the button does not decide what closes.
 export tag CloseButton
 	def render
-		<self.isn-CloseButton>
+		<self.spectrum-CloseButton-host>
 			<button.spectrum-CloseButton.spectrum-Pressable.{store.sizeClass}.{store.staticClass}
 				type='button'
 				disabled=store.disabled

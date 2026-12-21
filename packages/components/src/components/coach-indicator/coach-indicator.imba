@@ -17,7 +17,7 @@ export * from './coach-indicator.store'
 # makes the pulse. With no `label` the whole thing is hidden from a screen reader — a ring that
 # says nothing is decoration, and the tour's own words are what carry the meaning.
 export tag CoachIndicator
-	<self.isn-CoachIndicator
+	<self.spectrum-CoachIndicator
 		.spectrum-CoachIndicator
 		.{store.variantClass}
 		.spectrum-CoachIndicator--quiet=store.quiet

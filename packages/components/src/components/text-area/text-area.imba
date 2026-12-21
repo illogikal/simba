@@ -67,7 +67,7 @@ export tag TextArea
 			fit!
 
 	def render
-		<self.isn-TextArea.isn-Validated
+		<self.isn-TextArea.spectrum-Validated
 			.is-full-width=store.fullWidth
 			.isn-TextArea--sideLabel=store.sideLabel
 			.is-valid=store.isValid

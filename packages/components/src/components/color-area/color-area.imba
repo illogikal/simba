@@ -110,13 +110,13 @@ export tag ColorArea
 		return unless $canvas
 		paintArea($canvas, store.mode, store.colorSpace, store.picked)
 
-	<self.isn-ColorArea.isn-Validated
+	<self.spectrum-ColorArea-host.spectrum-Validated
 		.is-valid=store.isValid
 		.is-invalid=store.isInvalid
 	>
 		<div$square.spectrum-ColorArea
 			.is-disabled=store.disabled
-			.isn-ColorArea--painted=store.isPainted
+			.spectrum-ColorArea--painted=store.isPainted
 			style=store.sizeStyle
 			role='group'
 			ariaLabel='Colour'
@@ -124,7 +124,7 @@ export tag ColorArea
 		>
 			<div.spectrum-ColorArea-gradient style=store.gradientStyle>
 				if store.isPainted
-					<canvas$canvas.isn-ColorArea-canvas width=96 height=96 aria-hidden='true'>
+					<canvas$canvas.spectrum-ColorArea-canvas width=96 height=96 aria-hidden='true'>
 			<ColorHandle$handle.spectrum-ColorArea-handle
 				color=store.swatch
 				disabled=store.disabled

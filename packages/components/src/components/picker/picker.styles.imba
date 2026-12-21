@@ -475,7 +475,7 @@ global css @media(prefers-reduced-motion: reduce)
 # picker caps its popover at thirteen rows; this is that, in round numbers. The scroll belongs
 # to the card rather than to the popover element, so the card's own border and padding stay
 # put while the rows move under them.
-global css .isn-Picker-popup .isn-Popover-card
+global css .isn-Picker-popup .spectrum-Popover-card
 	max-block-size: 208px
 	overflow-y: auto
 	overscroll-behavior: contain

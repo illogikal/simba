@@ -58,6 +58,12 @@ export tag MenuItem
 	get isCheckable
 		!!checkable or !!selected
 
+	# Whether the row draws a box at all. Every row of a menu that picks keeps one — the menu
+	# tells each row what it is by giving it a role — and Spectrum's CSS hides it again where
+	# the menu takes one at a time.
+	get showsBox
+		isCheckable or itemRole == 'option' or itemRole == 'menuitemcheckbox' or itemRole == 'menuitemradio'
+
 	# aria-checked belongs to a checkbox or radio row, aria-selected to an option, and neither
 	# to a plain row that does something when pressed. The role decides, not `checkable`: a
 	# menu whose selection is 'multiple' gives every row a checkbox role, and a checkbox row
@@ -93,7 +99,7 @@ export tag MenuItem
 	# `aria-disabled` rather than `disabled`: a row that cannot be picked is still read out and
 	# still reached by the arrow keys, which is how a menu says an option exists but is not
 	# available now.
-	<self.isn-MenuItem.spectrum-Menu-item
+	<self.spectrum-Menu-item
 		.is-disabled=disabled
 		.is-selected=selected
 		.is-focused=focused
@@ -105,8 +111,33 @@ export tag MenuItem
 		@click=handleClick
 		@keydown=handleKeydown
 	>
+		# A row of a menu that takes several at once shows a box rather than a tick, as Spectrum
+		# does: a tick says "this one", and a reader picking three of seven needs to see the four
+		# they have not picked as well. The box is drawn on every row of such a menu, ticked or
+		# not, so the labels keep their place instead of shuffling along as rows are picked.
+		#
+		# It is a picture of a checkbox, not one: the row is the control, it carries the
+		# `aria-checked` that says how it stands, and a real input inside it would be a second
+		# control inside a row that is already one. Which of the two marks is drawn is left to
+		# Spectrum's own CSS, which keys off the menu's `is-selectableMultiple`, so a row needs
+		# to know nothing about the menu it is in.
+		if showsBox
+			<div.spectrum-Menu-itemCheckbox.spectrum-Checkbox.spectrum-Menu-itemBox
+				.is-checked=selected
+				aria-hidden='true'
+			>
+				<span.spectrum-Checkbox-box>
+					<svg.spectrum-Checkbox-checkmark.spectrum-UIIcon.spectrum-UIIcon-Checkmark100
+						focusable='false'
+						aria-hidden='true'
+					>
+						for part in uiIcon('Checkmark100')
+							<path d=part.d
+								.spectrum-UIIcon--medium=(part.scale == 'medium')
+								.spectrum-UIIcon--large=(part.scale == 'large')
+							>
 		if selected
-			<svg.spectrum-Menu-checkmark.isn-MenuItem-checkmark.spectrum-UIIcon.spectrum-UIIcon-Checkmark100
+			<svg.spectrum-Menu-checkmark.spectrum-Menu-itemCheckmark.spectrum-UIIcon.spectrum-UIIcon-Checkmark100
 				focusable='false'
 				aria-hidden='true'
 			>
@@ -130,7 +161,7 @@ export tag MenuItem
 export tag MenuSection
 	prop heading = ''
 
-	<self.isn-MenuSection role='group' ariaLabel=(heading or null)>
+	<self.spectrum-Menu-section role='group' ariaLabel=(heading or null)>
 		if heading
 			<span.spectrum-Menu-sectionHeading ariaHidden='true'> heading
 		<slot>
@@ -142,7 +173,7 @@ export tag MenuDivider
 	# aria-required-children). The Menu sets this on the dividers it holds.
 	prop role = 'separator'
 
-	<self.isn-MenuDivider.spectrum-Menu-divider.spectrum-Divider.spectrum-Divider--sizeS
+	<self.spectrum-Menu-divider.spectrum-Divider.spectrum-Divider--sizeS
 		role=role
 	>
 
@@ -168,11 +199,11 @@ export tag Menu
 	get items
 		# rendered on a server there is no DOM to ask, only the markup being written out
 		return [] unless self.querySelectorAll
-		Array.from(self.querySelectorAll('.isn-MenuItem'))
+		Array.from(self.querySelectorAll('.spectrum-Menu-item'))
 
 	get dividers
 		return [] unless self.querySelectorAll
-		Array.from(self.querySelectorAll('.isn-MenuDivider'))
+		Array.from(self.querySelectorAll('.spectrum-Menu-divider'))
 
 	get pickableItems
 		items.filter do(item) item.getAttribute('aria-disabled') != 'true'
@@ -252,7 +283,7 @@ export tag Menu
 		for divider in dividers
 			divider.role = store.dividerRole
 
-	<self.isn-Menu.spectrum-Menu.{store.sizeClass}
+	<self.spectrum-Menu.{store.sizeClass}
 		.{store.selectionClass}
 		ariaLabel=(store.label or null)
 		ariaMultiSelectable=store.ariaMultiSelectable

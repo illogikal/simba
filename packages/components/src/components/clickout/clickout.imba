@@ -57,7 +57,7 @@ export tag Clickout
 		document.addEventListener(store.on, #press, yes)
 		#watched = store.on
 
-	<self.isn-Clickout>
+	<self.spectrum-Clickout>
 		<slot>
 
 connectStore(Clickout, ClickoutStore)

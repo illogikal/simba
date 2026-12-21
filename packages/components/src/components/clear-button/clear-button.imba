@@ -27,7 +27,7 @@ export tag ClearButton
 	def focus
 		$button.focus!
 
-	<self.isn-ClearButton>
+	<self.spectrum-ClearButton-host>
 		<button$button.spectrum-ClearButton.spectrum-Pressable
 			.{store.sizeClass}
 			.{store.treatmentClass}

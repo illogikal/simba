@@ -64,7 +64,7 @@ export tag Dial
 		emit('change', store.detail)
 
 	<self.isn-Dial>
-		<div.spectrum-Dial.isn-Validated
+		<div.spectrum-Dial.spectrum-Validated
 			.spectrum-Dial--small=(store.size == 'S')
 			.is-disabled=store.disabled
 			.is-dragged=dragging

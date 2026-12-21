@@ -88,7 +88,7 @@ export tag ColorSlider
 		e.stopPropagation!
 		emit('change', store.detail)
 
-	<self.isn-ColorSlider.isn-Validated
+	<self.spectrum-ColorSlider-host.spectrum-Validated
 		.is-valid=store.isValid
 		.is-invalid=store.isInvalid
 		.is-full-width=store.fullWidth
@@ -100,7 +100,7 @@ export tag ColorSlider
 			style=store.trackStyle
 			@touch.fit($track, 0, 100, 0.1)=handleTouch
 		>
-			<div.spectrum-ColorSlider-checkerboard.isn-ColorSlider-checkerboard>
+			<div.spectrum-ColorSlider-checkerboard>
 				<div.spectrum-ColorSlider-gradient style=store.gradientStyle>
 			<ColorHandle$handle.spectrum-ColorSlider-handle
 				color=store.swatch

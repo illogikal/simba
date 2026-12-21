@@ -150,7 +150,7 @@ export tag Popover
 		reconcile!
 
 	def render
-		# `.isn-Popup` is the position and nothing else, so content that paints its own card can
+		# `.spectrum-Popup` is the position and nothing else, so content that paints its own card can
 		# wear it without a specificity argument; `--bare` takes off the border, background and
 		# padding the browser gives every popover, which would otherwise draw a second box
 		# around that card.
@@ -161,13 +161,13 @@ export tag Popover
 		# the page with `:popover-open` false: the date picker's calendar sat under its shut
 		# field with 31 days on screen (COMPONENT_NOTES.md, batch 12). The host is
 		# `display: contents`, so it adds nothing of its own to the layout.
-		<self.isn-PopoverHost>
+		<self.spectrum-Popover-host>
 			# `--bare` whichever way `card` goes: the browser gives every popover a border, a
 			# background and padding of its own, and the card — ours or the page's — is always a
 			# child of it, so those three would draw a second box around whatever is inside.
-			<div$popup.isn-Popover.isn-Popup.isn-Popup--bare.{popupClass} @toggle=handleToggle>
+			<div$popup.spectrum-Popover-popup.spectrum-Popup.spectrum-Popup--bare.{popupClass} @toggle=handleToggle>
 				if store.card
-					<div.spectrum-Popover.is-open.isn-Popover-card.{store.placementClass} .{store.tipClass}=store.tip>
+					<div.spectrum-Popover.is-open.spectrum-Popover-card.{store.placementClass} .{store.tipClass}=store.tip>
 						<slot>
 						# The tip is an SVG, not a box: Spectrum sizes `.spectrum-Popover-tip` and
 						# then paints the shape with `fill` and `stroke` on the triangle inside

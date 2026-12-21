@@ -2,12 +2,16 @@
 import type { IStateTreeNode } from "mobx-state-tree";
 import type { StoreActions, StoreModel } from "../../lib/store-tag";
 
+export declare const CAROUSEL_MOTION: readonly ["step", "continuous"];
+
 export interface CarouselProps {
 	index: number;
 	count: number;
 	perView: number;
 	autoplay: boolean;
 	interval: number;
+	motion: "step" | "continuous";
+	speed: number;
 	loop: boolean;
 	arrows: boolean;
 	dots: boolean;
@@ -25,6 +29,9 @@ export interface CarouselInstance extends CarouselProps, StoreActions<CarouselPr
 	readonly dotCount: number;
 	readonly showsDots: boolean;
 	readonly showsArrows: boolean;
+	readonly isContinuous: boolean;
+	readonly timesItsOwnSteps: boolean;
+	readonly slideMs: number;
 	readonly detail: { index: number, count: number };
 	setCount: (...args: any[]) => any;
 	go: (...args: any[]) => any;
