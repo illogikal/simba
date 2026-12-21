@@ -1,9 +1,8 @@
 # Spectrum popover
 #
-# Copied from @spectrum-css/popover@8.3.0 (dist/index.css, dist/themes/express.css) and converted
-# to Imba css by tools/spectrum-to-imba.ts. Regenerate with `bun run styles` after
-# updating the package instead of editing this part. A component's own rules go in the
-# "# ==== Local styles" section at the end, if the file has one: regenerating keeps it.
+# Every rule this component is drawn with. It started as @spectrum-css/popover, converted to
+# Imba css by tools/spectrum-to-imba.ts, and is now the component's own: the package is no
+# longer read and `bun run styles` no longer rewrites this file. Edit it here.
 #
 # Copyright Adobe. Licensed under the Apache License, Version 2.0
 # <http://www.apache.org/licenses/LICENSE-2.0>. Distributed on an "AS IS" BASIS,
@@ -192,7 +191,7 @@ global css .spectrum-Popover--withTip.spectrum-Popover--end .spectrum-Popover-ti
 global css .spectrum.spectrum--express
 	--system-popover-border-width: 0
 
-# ==== Local styles of the Popover tag (kept by `bun run styles`) ====
+# ---- What the Popover tag adds to the rules above ----
 #
 # Everything the Popover adds to Spectrum. Spectrum's own rules are above.
 #
@@ -209,7 +208,7 @@ global css .spectrum.spectrum--express
 
 # The tag element around the popover adds nothing to the layout: the popover inside it is in
 # the top layer, and the host would otherwise be an empty block in the page's flow.
-global css .isn-PopoverHost
+global css .spectrum-Popover-host
 	display: contents
 
 # Spectrum draws the card `position: absolute`, which is how a popover used to be placed
@@ -217,7 +216,7 @@ global css .isn-PopoverHost
 # only child gives its parent no size at all: the popover opened as an empty 8px square with
 # the card hanging out of it. `relative` puts it back in the flow — and keeps the tip, which
 # Spectrum positions against the card, anchored to it.
-global css .isn-Popover-card
+global css .spectrum-Popover-card
 	position: relative
 	max-inline-size: 100%
 

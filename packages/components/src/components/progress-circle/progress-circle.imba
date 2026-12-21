@@ -10,10 +10,10 @@ export * from './progress-circle.store'
 # <ProgressCircle size='S' indeterminate> or <ProgressCircle store=uploadProgress>.
 # color='current' draws it in the surrounding text color (white on a photo, inside a button).
 export tag ProgressCircle
-	<self.isn-ProgressCircle.spectrum-ProgressCircle
+	<self.spectrum-ProgressCircle
 		.spectrum-ProgressCircle--{store.sizeClass}
 		.spectrum-ProgressCircle--indeterminate=store.isIndeterminate
-		.isn-ProgressCircle--current=(store.color == 'current')
+		.spectrum-ProgressCircle--current=(store.color == 'current')
 		role='progressbar'
 		ariaLabel=(store.label or null)
 		ariaValueMin=(store.isIndeterminate ? null : '0')

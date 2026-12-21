@@ -1,11 +1,11 @@
 # The two base styles every popover in the library wears, next to its own class.
 #
-# `.isn-Popup` is the position, and nothing else — it says *where* the popup is, never what it
+# `.spectrum-Popup` is the position, and nothing else — it says *where* the popup is, never what it
 # looks like, so a popup that paints its own card (the ActionMenu) and one whose card is a
 # Spectrum popover inside it (the ComboBox, the DatePicker) can both wear it without either
 # having to win a specificity argument with it.
 #
-# `.isn-Popup--bare` is for the second kind: the browser gives every popover a border, a
+# `.spectrum-Popup--bare` is for the second kind: the browser gives every popover a border, a
 # background and padding of its own, and when the real card is a child, all three have to come
 # back off or they draw a second box around it.
 #
@@ -26,7 +26,7 @@
 #
 # `test/popover-css.test.ts` compiles this file and fails if `position` is not `fixed`.
 # ---------------------------------------------------------------------------------------------
-global css .isn-Popup
+global css .spectrum-Popup
 	position: fixed
 	top: auto
 	right: auto
@@ -35,7 +35,7 @@ global css .isn-Popup
 	# the browser's own popover centres itself with `margin: auto`, which fights being placed
 	margin: 0
 
-global css .isn-Popup--bare
+global css .spectrum-Popup--bare
 	padding: 0
 	border: 0
 	background: none
@@ -69,7 +69,7 @@ global css .isn-Popup--bare
 # compiles `@popover-open` to a *class* selector, `.\@popover-open` — not the pseudo-class —
 # and nothing ever carries a class by that name. See COMPONENT_NOTES.md.
 # ---------------------------------------------------------------------------------------------
-global css .isn-Popup
+global css .spectrum-Popup
 	--isn-popup-slide: calc(var(--mod-popover-animation-distance, var(--spectrum-popover-animation-distance, var(--spectrum-spacing-100, 8px))) * -1)
 	opacity: 0
 	translate: 0 var(--isn-popup-slide)
@@ -78,25 +78,25 @@ global css .isn-Popup
 	transition-timing-function: ease-out
 
 # flipped above its trigger: it comes up out of it rather than down into it
-global css .isn-Popup[data-side='top']
+global css .spectrum-Popup[data-side='top']
 	--isn-popup-slide: var(--mod-popover-animation-distance, var(--spectrum-popover-animation-distance, var(--spectrum-spacing-100, 8px)))
 
 # Hanging off the side of its anchor rather than below it: the slide is sideways too, out of the
 # anchor's left or right edge. `placePopover` writes `start` or `end` for those, which are the
 # page's own edges — in a right-to-left page `end` is the left-hand side — so the sign follows
 # the writing direction rather than the word.
-global css .isn-Popup[data-side='end']
+global css .spectrum-Popup[data-side='end']
 	--isn-popup-slide: calc(var(--mod-popover-animation-distance, var(--spectrum-popover-animation-distance, var(--spectrum-spacing-100, 8px))) * -1)
 	translate: var(--isn-popup-slide) 0
 
-global css .isn-Popup[data-side='start']
+global css .spectrum-Popup[data-side='start']
 	--isn-popup-slide: var(--mod-popover-animation-distance, var(--spectrum-popover-animation-distance, var(--spectrum-spacing-100, 8px)))
 	translate: var(--isn-popup-slide) 0
 
-global css .isn-Popup[data-side='end']@dir(rtl), [dir="rtl"] .isn-Popup[data-side='end']
+global css .spectrum-Popup[data-side='end']@dir(rtl), [dir="rtl"] .spectrum-Popup[data-side='end']
 	--isn-popup-slide: var(--mod-popover-animation-distance, var(--spectrum-popover-animation-distance, var(--spectrum-spacing-100, 8px)))
 
-global css .isn-Popup[data-side='start']@dir(rtl), [dir="rtl"] .isn-Popup[data-side='start']
+global css .spectrum-Popup[data-side='start']@dir(rtl), [dir="rtl"] .spectrum-Popup[data-side='start']
 	--isn-popup-slide: calc(var(--mod-popover-animation-distance, var(--spectrum-popover-animation-distance, var(--spectrum-spacing-100, 8px))) * -1)
 
 # Being placed is not a move to animate. The popup is placed between being shown and being
@@ -105,17 +105,17 @@ global css .isn-Popup[data-side='start']@dir(rtl), [dir="rtl"] .isn-Popup[data-s
 # position to the other, and the open class then interrupts it part-way, so a calendar that
 # flipped above its field still slid in from above. `openPopover` holds this class across the
 # placement so the closed state simply *is*, wherever it ends up.
-global css .isn-Popup.is-placing
+global css .spectrum-Popup.is-placing
 	transition-property: none
 
-global css .isn-Popup.is-open
+global css .spectrum-Popup.is-open
 	opacity: 1
 	translate: 0 0
 
 # Someone who has asked for less motion still gets the popup, with no travel and a duration
 # short enough that `closePopover` hides it on the next frame rather than waiting.
 global css @media(prefers-reduced-motion: reduce)
-	.isn-Popup
+	.spectrum-Popup
 		--isn-popup-slide: 0px
 		transition-duration: 1ms
 

@@ -60,7 +60,7 @@ export tag TextField
 		$input.value = store.value unless document.activeElement == $input
 
 	def render
-		<self.isn-TextField.isn-Validated
+		<self.isn-TextField.spectrum-Validated
 			.is-full-width=store.fullWidth
 			.isn-TextField--sideLabel=store.sideLabel
 			.is-valid=store.isValid

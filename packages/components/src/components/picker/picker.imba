@@ -99,7 +99,7 @@ export tag Picker
 	# the row elements, in the order they are drawn
 	get rowElements
 		return [] unless $list and $list.querySelectorAll
-		Array.from($list.querySelectorAll('.isn-MenuItem'))
+		Array.from($list.querySelectorAll('.spectrum-Menu-item'))
 
 	def focusRowFor value
 		const list = rowElements

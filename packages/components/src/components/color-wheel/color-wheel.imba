@@ -102,7 +102,7 @@ export tag ColorWheel
 	# is found by its class rather than by `color-area`.
 	def nestedAreas
 		return [] unless $inner
-		Array.from($inner.querySelectorAll('.isn-ColorArea')).filter(do $1.store and $1.store.setHue)
+		Array.from($inner.querySelectorAll('.spectrum-ColorArea-host')).filter(do $1.store and $1.store.setHue)
 
 	def handleInput e
 		return if store.disabled
@@ -124,7 +124,7 @@ export tag ColorWheel
 		for area in nestedAreas!
 			area.store.setHue(store.hue)
 
-	<self.isn-ColorWheel.isn-Validated
+	<self.spectrum-ColorWheel-host.spectrum-Validated
 		.is-valid=store.isValid
 		.is-invalid=store.isInvalid
 	>
@@ -135,8 +135,8 @@ export tag ColorWheel
 			style=store.sizeStyle
 			@touch.fit($wheel, 0, 100, 0.1)=handleTouch
 		>
-			<div.spectrum-ColorWheel-wheel.isn-ColorWheel-ring style=store.wheelStyle>
-			<div.spectrum-ColorWheel-border.isn-ColorWheel-border>
+			<div.spectrum-ColorWheel-wheel.spectrum-ColorWheel-ring style=store.wheelStyle>
+			<div.spectrum-ColorWheel-border>
 			<ColorHandle$handle.spectrum-ColorWheel-handle
 				color=store.swatch
 				disabled=store.disabled

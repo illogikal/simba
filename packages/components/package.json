@@ -25,9 +25,7 @@
 	"dependencies": {
 		"@adobe/spectrum-css-workflow-icons": "catalog:",
 		"@spectrum-css/actiongroup": "^6.2.0",
-		"@spectrum-css/closebutton": "^6.2.0",
 		"@spectrum-css/fieldlabel": "^10.2.0",
-		"@spectrum-css/menu": "^9.3.0",
 		"@spectrum-css/picker": "^9.2.0",
 		"@spectrum-css/pickerbutton": "^6.2.0",
 		"@spectrum-css/popover": "^8.3.0",
@@ -68,7 +66,6 @@
 		"@spectrum-css/colorloupe": "catalog:",
 		"@spectrum-css/colorslider": "catalog:",
 		"@spectrum-css/colorwheel": "catalog:",
-		"@spectrum-css/combobox": "catalog:",
 		"@spectrum-css/datepicker": "catalog:",
 		"@spectrum-css/dial": "catalog:",
 		"@spectrum-css/dialog": "catalog:",

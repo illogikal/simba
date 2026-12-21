@@ -8,5 +8,5 @@
 #
 # Everything the Clickout is drawn with.
 
-global css .isn-Clickout
+global css .spectrum-Clickout
 	display: contents

@@ -32,13 +32,13 @@ let nextId = 0
 export tag ColorLoupe
 	#id = "isn-colorloupe-{nextId++}"
 
-	<self.isn-ColorLoupe.spectrum-ColorLoupe
+	<self.spectrum-ColorLoupe
 		.is-open=store.open
 		.is-flipped=store.flipped
 		.is-disabled=store.disabled
 		aria-hidden='true'
 	>
-		<svg.isn-ColorLoupe-shape viewBox='0 0 48 64' focusable='false'>
+		<svg.spectrum-ColorLoupe-shape viewBox='0 0 48 64' focusable='false'>
 			<defs>
 				<pattern id="{#id}-checkerboard" width='8' height='8' patternUnits='userSpaceOnUse'>
 					<rect.spectrum-ColorLoupe-checkerboard-background width='8' height='8'>

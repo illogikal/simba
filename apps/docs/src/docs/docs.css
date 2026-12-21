@@ -1399,14 +1399,14 @@ button.docs-VarRow-name:hover {
 	aspect-ratio: 1;
 }
 
-.docs-Studio-area .isn-ColorArea,
+.docs-Studio-area .spectrum-ColorArea-host,
 .docs-Studio-area .spectrum-ColorArea {
 	inline-size: 100%;
 	block-size: 100%;
 }
 
 /* The hue and opacity tracks fill the column the same way. */
-.docs-Field .isn-ColorSlider,
+.docs-Field .spectrum-ColorSlider-host,
 .docs-Field .spectrum-ColorSlider {
 	inline-size: 100%;
 }

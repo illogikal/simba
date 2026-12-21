@@ -1,6 +1,12 @@
 import { types } from 'mobx-state-tree'
 import { storeActions, storeFactory } from '../../lib/store-tag'
 
+export const CAROUSEL_MOTION = ['step', 'continuous']
+
+# How long one slide's worth of movement takes when a page has not said, in milliseconds. Only
+# continuous motion needs a number of its own: stepping leaves it to the browser.
+const GLIDE_MS = 2400
+
 # Everything a Carousel shows. The slides themselves are its children — see carousel.imba.
 export const CarouselStore = types.model('CarouselStore', {
 	# which slide is in view, counted from 0
@@ -17,6 +23,19 @@ export const CarouselStore = types.model('CarouselStore', {
 	autoplay: types.optional(types.boolean, no)
 	# how long each slide is left up, in milliseconds
 	interval: types.optional(types.number, 6000)
+	# How the carousel moves when it moves itself. Stepping holds each slide still and then
+	# moves to the next, which is what a carousel of pictures or offers wants. Continuous never
+	# stops: the strip drifts past at a steady pace, the way a row of logos or a ticker of
+	# headlines does, and the slides are repeated so the wrap cannot be seen.
+	#
+	# It describes how `autoplay` moves, not whether: a carousel nobody has asked to move is
+	# still, whichever this says.
+	motion: types.optional(types.enumeration('CarouselMotion', CAROUSEL_MOTION), 'step')
+	# How long one slide's worth of movement takes, in milliseconds. 0 leaves a step to the
+	# browser's own smooth scrolling, which is what it does best; any other number is how long
+	# the move takes, and in continuous motion it is how long a slide takes to drift past — so
+	# a bigger number is slower, in both.
+	speed: types.optional(types.number, 0)
 	# Going past the end comes back to the beginning. Off, the chevrons stop at the ends and
 	# say so by going dim.
 	loop: types.optional(types.boolean, no)
@@ -55,6 +74,19 @@ export const CarouselStore = types.model('CarouselStore', {
 
 		get showsArrows
 			store.arrows and store.count > 1
+
+		get isContinuous
+			store.motion == 'continuous'
+
+		# Whether the carousel animates a step itself rather than handing it to the browser.
+		get timesItsOwnSteps
+			store.speed > 0
+
+		# How long one slide's worth of movement takes. Stepping says 0 for "the browser's own";
+		# drifting always needs a real number, since nothing else is deciding the pace.
+		get slideMs
+			return store.speed if store.speed > 0
+			store.isContinuous ? GLIDE_MS : 0
 
 		# what a page is handed when the slide changes
 		get detail # type: { index: number, count: number }

@@ -1,9 +1,8 @@
 # Spectrum color handle
 #
-# Copied from @spectrum-css/colorhandle@10.2.0 (dist/index.css) and converted
-# to Imba css by tools/spectrum-to-imba.ts. Regenerate with `bun run styles` after
-# updating the package instead of editing this part. A component's own rules go in the
-# "# ==== Local styles" section at the end, if the file has one: regenerating keeps it.
+# Every rule this component is drawn with. It started as @spectrum-css/colorhandle, converted to
+# Imba css by tools/spectrum-to-imba.ts, and is now the component's own: the package is no
+# longer read and `bun run styles` no longer rewrites this file. Edit it here.
 #
 # Copyright Adobe. Licensed under the Apache License, Version 2.0
 # <http://www.apache.org/licenses/LICENSE-2.0>. Distributed on an "AS IS" BASIS,
@@ -74,11 +73,11 @@ global css .spectrum-ColorHandle-inner
 	box-shadow: inset 0 0 0 var(--mod-colorhandle-inner-border-width, var(--spectrum-color-handle-inner-border-width)) var(--mod-colorhandle-inner-border-color, var(--spectrum-colorhandle-inner-border-color))
 	background-color: var(--spectrum-picked-color)
 
-# ==== Local styles of the ColorHandle tag (kept by `bun run styles`) ====
+# ---- What the ColorHandle tag adds to the rules above ----
 #
 # Everything the ColorHandle adds to Spectrum. Spectrum's own rules are above.
 
-global css .isn-ColorHandle
+global css .spectrum-ColorHandle
 	# Spectrum's own rules give the handle its size, its border and its shadow; it is the
 	# element they are written for. (An earlier `display: contents` here landed on the same
 	# element and left the handle with no box at all — 0 by 0, invisible.)
@@ -87,7 +86,7 @@ global css .isn-ColorHandle
 # What shows through a part-transparent colour: the squares go on the handle itself, under the
 # element Spectrum paints the colour onto. (As a div of its own it would have to be positioned,
 # and a positioned box paints over its unpositioned siblings — which is the colour.)
-global css .isn-ColorHandle
+global css .spectrum-ColorHandle
 	background-image: linear-gradient(45deg, var(--spectrum-opacity-checkerboard-square-dark) 25%, rgb(0 0 0 / 0%) 25%), linear-gradient(-45deg, var(--spectrum-opacity-checkerboard-square-dark) 25%, rgb(0 0 0 / 0%) 25%), linear-gradient(45deg, rgb(0 0 0 / 0%) 75%, var(--spectrum-opacity-checkerboard-square-dark) 75%), linear-gradient(-45deg, rgb(0 0 0 / 0%) 75%, var(--spectrum-opacity-checkerboard-square-dark) 75%)
 	background-size: 8px 8px
 	background-position: 0 0, 0 4px, 4px -4px, -4px 0px

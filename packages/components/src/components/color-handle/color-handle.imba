@@ -21,7 +21,7 @@ export * from './color-handle.store'
 # inside the handle, which is where the loupe belongs: Spectrum places it against the handle's
 # own box, so it rises from wherever the handle is.
 export tag ColorHandle
-	<self.isn-ColorHandle.spectrum-ColorHandle
+	<self.spectrum-ColorHandle
 		.is-disabled=store.disabled
 		.is-focused=store.focused
 		aria-hidden='true'

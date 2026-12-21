@@ -1634,3 +1634,125 @@ Two traps in that pass, both worth knowing before the next batch:
 
 `tools/new-component.ts` scaffolds the new convention, so a component made today starts with
 `spectrum-<Tag>` rather than the old prefix.
+
+## Sweep batch 2: Card container to Counter, and the overlay family
+
+Twenty components: the next sixteen in folder order — Card container, Carousel, Checkbox, Clear
+button, Clickout, Close button, Coach indicator, Coach mark, Color area, Color handle, Color
+loupe, Color slider, Color wheel, Combo box, Countdown, Counter — plus Menu, the Popup
+positioning layer, Popover and Progress circle, taken out of turn so that nothing in the batch is
+left half-renamed and so the overlay CSS is settled before the components that sit on it are
+reached. `lib/validation.styles.imba` came too: `isn-Validated` is now `spectrum-Validated`, which
+is the last of the three shared helpers.
+
+**The colour controls move as one piece.** The Color area, Color slider and Color wheel each draw
+a Color handle and a Color loupe, and the wheel nests an area inside its ring, so all five had to
+be renamed together or the selectors between them would have broken.
+
+**Where `.spectrum-Popover` already means something.** Spectrum's class is on the popover's card,
+so the element that *positions* that card could not take the component's name. It became
+`spectrum-Popover-popup`, the host is `spectrum-Popover-host`, and the card keeps
+`spectrum-Popover-card` beside Spectrum's own. The generic positioning layer that several other
+components place their own card inside is `spectrum-Popup`, with `spectrum-Popup--bare`.
+
+**The menu's sub-tags fold into the menu's namespace.** `isn-MenuItem` and `isn-MenuDivider` each
+sat on an element that already carried `spectrum-Menu-item` and `spectrum-Menu-divider`, so they
+merged. A section had no Spectrum class of its own and became `spectrum-Menu-section`, and the
+item's tick became `spectrum-Menu-itemCheckmark`.
+
+**The snapshot comparison came out clean this time**: 157 of 174 byte-identical, 17 gained
+entries as renamed parts started counting as Spectrum parts, and nothing changed. Batch 1 had two
+genuine changes, both from the docs/Card class collision; there was no equivalent here.
+
+Fourteen of the twenty had `SOURCES` entries and have left them, each styles file now one body
+under its own header. Three more packages are out of `packages/components/package.json`:
+closebutton, combobox and menu. `@spectrum-css/popover` stays — a component the sweep has not
+reached still generates from it — and ten others stay listed by the docs app even though nothing
+under `apps/docs/src` imports them: checkbox, clearbutton, coachindicator, coachmark, colorarea,
+colorhandle, colorloupe, colorslider, colorwheel and progresscircle. That list is worth pruning
+once somebody can run an install and watch the build.
+
+Two loose ends from batch 1 closed here: the Action bar's Close button, and the Action menu,
+whose page is now free of `isn-` entirely. What is left in the batch's own pages belongs to the
+final sweep: the Combo box still draws a Picker button, and the Action bar a Field label.
+
+## A menu that takes several shows boxes, not ticks
+
+Spectrum's menu CSS has two looks for a list you pick from, and we were only drawing one of
+them. `.spectrum-Menu.is-selectable` is a tick on the row that is picked; `is-selectableMultiple`
+is a **checkbox on every row**, with `.spectrum-Menu-itemCheckbox` placed in the same grid cell the
+tick would use. The Menu was setting the class correctly and the rows were still drawing a tick, so
+a multi-select combo box had two faults at once: no box anywhere, and labels that shuffled 20px
+sideways as rows were picked, because the tick was inserted inline and nothing reserved its place.
+
+The row now draws a box whenever the menu around it has given it a role that means picking —
+`option`, `menuitemcheckbox`, `menuitemradio` — and Spectrum's own CSS decides which of the two
+marks is shown, keyed off the menu's class. Two local rules complete the switch: the box is hidden
+outside a multiple menu, and the tick inside one. **A row never has to know what menu it is in**,
+which matters because a parent cannot mark its slot children — the next render puts the props back.
+
+The box is a **picture of a checkbox, not one**. Spectrum's checked look keys off
+`.spectrum-Checkbox-input:checked + .spectrum-Checkbox-box`, and a real input inside the row would
+be a second control inside a control: the row already carries `aria-checked`, and a focusable input
+under `aria-hidden` is its own accessibility error. So the markup is the box alone, marked
+`is-checked` by the row, with two local rules repeating what Spectrum's `:checked` rules say.
+
+The behaviour was never broken — picking, the field's "3 selected" summary, the list staying open
+all worked, and the e2e tests covering them passed throughout. It was only ever what it looked
+like, which is worth remembering: a test that asserts state says nothing about whether anybody can
+see it.
+
+## The carousel can drift as well as step
+
+Two new props. `motion` is `step` (unchanged: each slide holds still, then moves to the next) or
+`continuous` (the strip drifts past at a steady pace, the way a row of logos does). `speed` is how
+long one slide's worth of movement takes, in milliseconds, and means the same thing in both: 0
+leaves a step to the browser's own smooth scrolling, and any other number is how long the movement
+takes, so a bigger number is slower. `motion` describes how `autoplay` moves, not whether — a
+carousel nobody asked to move is still, whichever it says.
+
+Three things this turned up, all about fighting the browser rather than using it:
+
+**Snapping has to come off while anything is moved by script.** The strip is a scroll container
+with `scroll-snap-type: x mandatory`, so every time a frame loop sets `scrollLeft` the browser
+snaps it back to the nearest slide: a slow step stood still until it crossed the halfway mark and
+then jumped the rest. The track carries a modifier for as long as it drifts, and a class the tag
+adds and removes directly — not through a render, which would land in the middle of the movement —
+for as long as a step is being eased.
+
+**A drifting strip fires scroll events, and a scroll event re-renders.** The first version read
+"should I be moving?" afresh on each render, so the pause the pointer asked for was undone a
+frame later by a render the drift itself had caused. There is a flag now: the pointer, the keyboard
+and a backgrounded tab set it, and only `startMotion` clears it.
+
+**The wrap needs the slides twice.** A marquee that scrolls back to the start when it reaches the
+end shows the seam. The slides are cloned once, marked `data-carousel-copy`, hidden from screen
+readers and excluded from `slides`, so the strip can jump back exactly one strip's width and land
+on the same picture. The copies are added and removed as the mode changes, and never exist for a
+reader who has asked for less motion — who gets no drift and no timer, as before.
+
+### Still to look at: what a multi-select combo box actually does
+
+The look is fixed — boxes on every row, labels that hold their place — and the state machine
+works: picking and unpicking, the field's summary, the list staying open, the arrow keys and
+Enter are all covered by tests that pass. **What has not been signed off is whether the
+behaviour is the right behaviour**, which is a question for the person whose component it is
+rather than for the tests. The decisions currently baked in, each of which could reasonably go
+the other way:
+
+- **The typed text is cleared on every pick** (`select` sets `text` to `''` in a multiple), so
+  the field goes back to being a summary of what has been picked. The alternative is to leave
+  what was typed, so a reader can pick several things out of one search.
+- **The field shows a count once more than one is picked** — one label while there is one,
+  then "3 selected" — because five labels do not fit on a line. A page can change the word with
+  `selectedWord` but not the shape of it.
+- **Nothing can be unpicked from the field itself.** The rows carry the boxes, so taking
+  something off means opening the list again. A field that collected chips, the way the Search
+  does, would be a different component — but it is the obvious thing a reader reaches for.
+- **`value` holds the last thing picked** in a multiple, with the whole list in `values` and in
+  the `change` detail. Convenient for a page that only wants to know what just happened; easy to
+  misread as "the" value.
+- **Typing filters against everything**, picked or not, and a picked row stays in the list. A
+  list that moved picked rows to the top, or dropped them, is a different reading of the same
+  thing.
+

@@ -9,7 +9,7 @@
 # The number inherits the type it sits in — a counter is a figure inside a heading, a card or
 # a line of text, not a component with a size of its own. Tabular figures keep the digits in
 # the same places while they run, so nothing beside the number shifts as it counts.
-global css .isn-Counter
+global css .spectrum-Counter
 	display: inline-block
 	font-variant-numeric: tabular-nums
 	font-feature-settings: var(--mod-counter-font-feature-settings, "tnum")
@@ -17,7 +17,7 @@ global css .isn-Counter
 
 # The count is a blur of digits that no screen reader should have to read: the value it ends
 # on is next to it, where only a screen reader finds it.
-global css .isn-Counter-final
+global css .spectrum-Counter-final
 	position: absolute
 	inline-size: 1px
 	block-size: 1px

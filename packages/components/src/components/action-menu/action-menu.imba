@@ -19,7 +19,7 @@ export * from './action-menu.store'
 #   <ActionMenuItem label='Show rulers' selected>     # a tick, for a setting
 #   <ActionMenuItem label='Show grid' checkable>      # the same setting, currently off
 export tag ActionMenuItem < MenuItem
-	# The row is a MenuItem now, so its own class is `isn-MenuItem`; this keeps the old one on
+	# The row is a MenuItem now, so its own class is `spectrum-Menu-item`; this keeps the old one on
 	# it as well, for a page that styled `.spectrum-ActionMenu-item` or looks for it.
 	def mount
 		self.classList.add('spectrum-ActionMenu-item')
@@ -47,7 +47,7 @@ const GAP = 6
 
 export tag ActionMenu
 	get items
-		Array.from(self.querySelectorAll('.isn-MenuItem'))
+		Array.from(self.querySelectorAll('.spectrum-Menu-item'))
 
 	get pickableItems
 		items.filter do(item) item.getAttribute('aria-disabled') != 'true'

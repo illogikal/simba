@@ -1,9 +1,8 @@
 # Spectrum color loupe
 #
-# Copied from @spectrum-css/colorloupe@7.2.0 (dist/index.css) and converted
-# to Imba css by tools/spectrum-to-imba.ts. Regenerate with `bun run styles` after
-# updating the package instead of editing this part. A component's own rules go in the
-# "# ==== Local styles" section at the end, if the file has one: regenerating keeps it.
+# Every rule this component is drawn with. It started as @spectrum-css/colorloupe, converted to
+# Imba css by tools/spectrum-to-imba.ts, and is now the component's own: the package is no
+# longer read and `bun run styles` no longer rewrites this file. Edit it here.
 #
 # Copyright Adobe. Licensed under the Apache License, Version 2.0
 # <http://www.apache.org/licenses/LICENSE-2.0>. Distributed on an "AS IS" BASIS,
@@ -60,11 +59,11 @@ global css @media(forced-colors: active)
 	.spectrum-ColorLoupe
 		--highcontrast-colorloupe-outer-border-color: CanvasText
 
-# ==== Local styles of the ColorLoupe tag (kept by `bun run styles`) ====
+# ---- What the ColorLoupe tag adds to the rules above ----
 #
 # Everything the ColorLoupe adds to Spectrum. Spectrum's own rules are above.
 
-global css .isn-ColorLoupe
+global css .spectrum-ColorLoupe
 	# Spectrum's own rules size the bubble, give it its shadow and make it rise; it is the
 	# element they are written for.
 	box-sizing: border-box
@@ -75,7 +74,7 @@ global css .isn-ColorLoupe
 # Turned over, for a handle near the top of the window: the bubble hangs below it instead, and
 # its point still touches the handle. Everything inside is turned back the right way up, since
 # only the shape should be upside down.
-global css .isn-ColorLoupe.is-flipped
+global css .spectrum-ColorLoupe.is-flipped
 	inset-block-end: auto
 	inset-block-start: calc(var(--spectrum-color-handle-size) - var(--spectrum-color-handle-outer-border-width) + var(--mod-colorloupe-offset, 2px))
 	# turned in place: Spectrum spins the bubble about its bottom edge to make it rise, which
@@ -85,7 +84,7 @@ global css .isn-ColorLoupe.is-flipped
 
 # The bubble is drawn as one path, used three times over: a chequerboard under the colour, the
 # colour itself, and a white outline over the top.
-global css .isn-ColorLoupe-shape
+global css .spectrum-ColorLoupe-shape
 	display: block
 	inline-size: 100%
 	block-size: 100%

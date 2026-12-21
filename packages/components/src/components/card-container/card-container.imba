@@ -35,9 +35,9 @@ export tag CardContainer
 		else
 			self.removeAttribute('tabindex')
 
-	<self.isn-CardContainer
-		.isn-CardContainer--scrolls=store.scrolls
-		.isn-CardContainer--padded=store.padded
+	<self.spectrum-CardContainer
+		.spectrum-CardContainer--scrolls=store.scrolls
+		.spectrum-CardContainer--padded=store.padded
 		role=(store.label ? 'group' : null)
 		ariaLabel=(store.label or null)
 		style=store.layoutStyle

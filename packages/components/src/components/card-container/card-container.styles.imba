@@ -10,7 +10,7 @@
 # `auto-fill` rather than `auto-fit`: a container holding two cards keeps them their own size
 # instead of stretching them across the room, which is what a half-empty shelf should look
 # like. The gap and the smallest card come from the store, as two custom properties.
-global css .isn-CardContainer
+global css .spectrum-CardContainer
 	display: grid
 	grid-template-columns: repeat(auto-fill, minmax(var(--isn-card-container-min, 240px), 1fr))
 	gap: var(--isn-card-container-gap, var(--spectrum-spacing-300))
@@ -18,12 +18,12 @@ global css .isn-CardContainer
 	# and each card fills the height its row was given
 	align-items: stretch
 
-global css .isn-CardContainer--padded
+global css .spectrum-CardContainer--padded
 	padding: var(--isn-card-container-gap, var(--spectrum-spacing-300))
 
 # One row that scrolls sideways, for a shelf under a heading. The cards hold their width
 # rather than squeezing, and the row keeps a little room under it for the scrollbar.
-global css .isn-CardContainer--scrolls
+global css .spectrum-CardContainer--scrolls
 	display: flex
 	flex-wrap: nowrap
 	overflow-x: auto
@@ -31,11 +31,11 @@ global css .isn-CardContainer--scrolls
 	padding-block-end: var(--spectrum-spacing-100)
 	scroll-snap-type: x proximity
 
-global css .isn-CardContainer--scrolls > *
+global css .spectrum-CardContainer--scrolls > *
 	flex: 0 0 var(--isn-card-container-min, 240px)
 	scroll-snap-align: start
 
 # The scrolling row takes focus, so it shows that it has it.
-global css .isn-CardContainer--scrolls@focus-visible
+global css .spectrum-CardContainer--scrolls@focus-visible
 	outline: var(--spectrum-focus-indicator-thickness) solid var(--spectrum-focus-indicator-color)
 	outline-offset: var(--spectrum-focus-indicator-gap)

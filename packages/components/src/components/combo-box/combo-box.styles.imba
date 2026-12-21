@@ -1,13 +1,8 @@
 # Spectrum combo box
 #
-# Copied from @spectrum-css/combobox@4.2.0 (dist/index.css, dist/themes/express.css),
-# @spectrum-css/textfield@8.2.0 (dist/index.css, dist/themes/express.css),
-# @spectrum-css/pickerbutton@6.2.0 (dist/index.css, dist/themes/express.css),
-# @spectrum-css/menu@9.3.0 (dist/index.css, dist/themes/express.css),
-# @spectrum-css/popover@8.3.0 (dist/index.css, dist/themes/express.css) and converted
-# to Imba css by tools/spectrum-to-imba.ts. Regenerate with `bun run styles` after
-# updating the package instead of editing this part. A component's own rules go in the
-# "# ==== Local styles" section at the end, if the file has one: regenerating keeps it.
+# Every rule this component is drawn with. It started as @spectrum-css/combobox and @spectrum-css/menu and @spectrum-css/pickerbutton and @spectrum-css/popover and @spectrum-css/textfield, converted to
+# Imba css by tools/spectrum-to-imba.ts, and is now the component's own: the package is no
+# longer read and `bun run styles` no longer rewrites this file. Edit it here.
 #
 # Copyright Adobe. Licensed under the Apache License, Version 2.0
 # <http://www.apache.org/licenses/LICENSE-2.0>. Distributed on an "AS IS" BASIS,
@@ -1777,24 +1772,24 @@ global css .spectrum-Popover--withTip.spectrum-Popover--end .spectrum-Popover-ti
 global css .spectrum.spectrum--express
 	--system-popover-border-width: 0
 
-# ==== Local styles of the ComboBox tag (kept by `bun run styles`) ====
+# ---- What the ComboBox tag adds to the rules above ----
 #
 # Everything the ComboBox adds to Spectrum. Spectrum's own rules are above.
 
-global css .isn-ComboBox
+global css .spectrum-ComboBox-host
 	display: inline-flex
 	flex-direction: column
 	gap: var(--spectrum-spacing-75)
 
-global css .isn-ComboBox-label
+global css .spectrum-ComboBox-label
 	display: block
 
 # The list is a native popover, so the browser puts it in the top layer, where no parent's
 # overflow can cut it off — and gives it a border, a background and padding of its own, which
 # Spectrum's popover inside it already draws. Both of those — where the popup is, and taking
-# the browser's own chrome back off — are shared, on `.isn-Popup` and `.isn-Popup--bare` in
+# the browser's own chrome back off — are shared, on `.spectrum-Popup` and `.spectrum-Popup--bare` in
 # lib/popover.styles.imba, which the popup carries as well.
-global css .isn-ComboBox-card
+global css .spectrum-ComboBox-card
 	position: static
 	inline-size: 100%
 	max-block-size: var(--mod-combo-box-popup-max-height, 16rem)
@@ -1803,41 +1798,41 @@ global css .isn-ComboBox-card
 
 # The row the arrow keys are on is named by aria-activedescendant rather than focused, so it
 # is marked here the way Spectrum marks a focused row.
-global css .isn-ComboBox .spectrum-Menu-item.is-focused
+global css .spectrum-ComboBox-host .spectrum-Menu-item.is-focused
 	background-color: var(--highcontrast-menu-item-background-color-hover, var(--mod-menu-item-background-color-hover, var(--spectrum-menu-item-background-color-hover)))
 	color: var(--highcontrast-menu-item-label-content-color-hover, var(--mod-menu-item-label-content-color-hover, var(--spectrum-menu-item-label-content-color-hover)))
 
 # The spinner's own box: Spectrum places this one, and the ProgressCircle inside it is left
 # to be a progress circle.
-global css .isn-ComboBox-spinner
+global css .spectrum-ComboBox-spinner
 	display: flex
 	align-items: center
 
 # A field asked to fill its column takes the width it is given, rather than Spectrum's own.
-global css .isn-ComboBox.is-full-width
+global css .spectrum-ComboBox-host.is-full-width
 	display: flex
 	inline-size: 100%
 
-global css .isn-ComboBox.is-full-width .spectrum-Combobox
+global css .spectrum-ComboBox-host.is-full-width .spectrum-Combobox
 	inline-size: 100%
 	max-inline-size: none
 
 # Spectrum places the field's mark only for the invalid state — its combo box has no valid
 # one. The checkmark is put in the same place, clear of the button, and the text makes room
 # for it the way it does for the alert.
-global css .isn-ComboBox .spectrum-Combobox-textfield.is-valid .spectrum-Textfield-validationIcon
+global css .spectrum-ComboBox-host .spectrum-Combobox-textfield.is-valid .spectrum-Textfield-validationIcon
 	inline-size: var(--mod-combobox-icon-size, var(--spectrum-combobox-icon-size))
 	block-size: var(--mod-combobox-icon-size, var(--spectrum-combobox-icon-size))
 	inset-block-start: var(--mod-combobox-block-spacing-edge-to-alert, var(--spectrum-combobox-block-spacing-edge-to-alert))
 	inset-block-end: var(--mod-combobox-block-spacing-edge-to-alert, var(--spectrum-combobox-block-spacing-edge-to-alert))
 	inset-inline-end: calc(var(--mod-combobox-spacing-inline-icon-to-button, var(--spectrum-combobox-spacing-inline-icon-to-button)) + var(--mod-combobox-button-width, var(--spectrum-combobox-button-width)))
 
-global css .isn-ComboBox .spectrum-Combobox-textfield.is-valid .spectrum-Combobox-input
+global css .spectrum-ComboBox-host .spectrum-Combobox-textfield.is-valid .spectrum-Combobox-input
 	padding-inline-end: calc(var(--mod-combobox-icon-size, var(--spectrum-combobox-icon-size)) + var(--mod-combobox-spacing-inline-icon-to-button, var(--spectrum-combobox-spacing-inline-icon-to-button)) + var(--mod-combobox-button-width, var(--spectrum-combobox-button-width)))
 
 # The valid and invalid marks, drawn rather than fetched: Spectrum positions the box they sit
 # in, and they take their colour from the state it sets.
-global css .isn-ComboBox-validationIcon
+global css .spectrum-ComboBox-validationIcon
 	inline-size: var(--mod-combo-box-validation-icon-size, var(--spectrum-workflow-icon-size-100))
 	block-size: var(--mod-combo-box-validation-icon-size, var(--spectrum-workflow-icon-size-100))
 
@@ -1854,7 +1849,7 @@ global css .isn-ComboBox-validationIcon
 # Three classes, because Spectrum's own rule carries the weight of two and is in the bundle
 # twice — this file and the ActionMenu's both ship the menu CSS — so source order cannot
 # settle it.
-global css .isn-ComboBox-popup .spectrum-Menu-item .isn-ComboBox-tick
+global css .spectrum-ComboBox-popup .spectrum-Menu-item .spectrum-ComboBox-tick
 	grid-area: actionsArea
 	justify-self: end
 	align-self: center
@@ -1864,7 +1859,7 @@ global css .isn-ComboBox-popup .spectrum-Menu-item .isn-ComboBox-tick
 
 # Spectrum's picker button draws its own chevron from an icon font-sized box; ours is drawn
 # as a path, so it takes the size from the button.
-global css .isn-ComboBox-chevron
+global css .spectrum-ComboBox-chevron
 	inline-size: var(--mod-combo-box-chevron-size, var(--spectrum-workflow-icon-size-100))
 	block-size: var(--mod-combo-box-chevron-size, var(--spectrum-workflow-icon-size-100))
 

@@ -1,9 +1,8 @@
 # Spectrum coach mark
 #
-# Copied from @spectrum-css/coachmark@9.2.0 (dist/index.css) and converted
-# to Imba css by tools/spectrum-to-imba.ts. Regenerate with `bun run styles` after
-# updating the package instead of editing this part. A component's own rules go in the
-# "# ==== Local styles" section at the end, if the file has one: regenerating keeps it.
+# Every rule this component is drawn with. It started as @spectrum-css/coachmark, converted to
+# Imba css by tools/spectrum-to-imba.ts, and is now the component's own: the package is no
+# longer read and `bun run styles` no longer rewrites this file. Edit it here.
 #
 # Copyright Adobe. Licensed under the Apache License, Version 2.0
 # <http://www.apache.org/licenses/LICENSE-2.0>. Distributed on an "AS IS" BASIS,
@@ -106,16 +105,16 @@ global css .spectrum-CoachMark-buttongroup--mobile
 	--spectrum-coachmark-buttongroup-display: var(--spectrum-coachmark-buttongroup-mobile-display)
 	--mod-buttongroup-spacing: var(--spectrum-spacing-100)
 
-# ==== Local styles of the CoachMark tag (kept by `bun run styles`) ====
+# ---- What the CoachMark tag adds to the rules above ----
 #
 # Everything the CoachMark adds to Spectrum. Spectrum's own rules are above.
 
-global css .isn-CoachMark
+global css .spectrum-CoachMark-host
 	display: inline-block
 
 # The card Spectrum draws its coach mark inside: it sets this popover's own border width and
 # corner radius for it, and expects the popover to bring the rest.
-global css .isn-CoachMark-popover
+global css .spectrum-CoachMark-popover
 	box-sizing: border-box
 	background-color: var(--spectrum-background-layer-2-color)
 	border: var(--mod-popover-border-width, var(--spectrum-border-width-100)) solid var(--spectrum-gray-300)
@@ -128,14 +127,14 @@ global css .isn-CoachMark-popover
 	transform: translateY(-4px)
 	transition: opacity var(--spectrum-animation-duration-100) ease-out, transform var(--spectrum-animation-duration-100) ease-out, visibility 0s linear var(--spectrum-animation-duration-100)
 
-global css .isn-CoachMark-popover.is-open
+global css .spectrum-CoachMark-popover.is-open
 	visibility: visible
 	opacity: 1
 	transform: translateY(0)
 	transition-delay: 0s
 
 global css @media(prefers-reduced-motion: reduce)
-	global css .isn-CoachMark-popover
+	global css .spectrum-CoachMark-popover
 		transition: none
 		transform: none
 

@@ -196,7 +196,7 @@ export tag Tour
 			if store.overlay and store.open
 				<div.isn-Tour-overlay aria-hidden='true'>
 				<div$spotlight.isn-Tour-spotlight aria-hidden='true'>
-			<div$popup.isn-Popup.isn-Popup--bare.isn-Tour-popup @keydown=handleKeydown>
+			<div$popup.spectrum-Popup.spectrum-Popup--bare.isn-Tour-popup @keydown=handleKeydown>
 				<CoachMark store=#markStore>
 					if step and step.content
 						step.content

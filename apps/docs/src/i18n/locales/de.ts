@@ -284,6 +284,8 @@ const de: Messages = {
 			fullscreen: "Füllt das Fenster",
 			fullscreenTakeover: "Füllt das Fenster, randlos",
 			verticalRight: "An der rechten Seite",
+			step: "Folie für Folie",
+			continuous: "Hört nie auf",
 		},
 	},
 	components: {
@@ -1872,6 +1874,14 @@ const de: Messages = {
 						"Läuft von selbst weiter. Der Zeitgeber hält an, solange der Zeiger darüber ist, die Tastatur darin, oder der Tab im Hintergrund — und startet nie für wen weniger Bewegung erbeten hat.",
 				},
 				interval: { description: "Wie lange jede Folie stehen bleibt, in Millisekunden." },
+				motion: {
+					description:
+						"Wie sich das Karussell bewegt, wenn es sich selbst bewegt. Schrittweise hält jede Folie an und geht dann zur nächsten; fortlaufend hört nie auf und lässt den Streifen gleichmäßig vorbeiziehen, wie eine Reihe von Logos.",
+				},
+				speed: {
+					description:
+						"Wie lange eine Folienbreite Bewegung dauert. 0 überlässt den Schritt dem sanften Scrollen des Browsers; jede andere Zahl ist die Dauer der Bewegung — größer heißt also langsamer.",
+				},
 				loop: { description: "Über das Ende hinaus geht es wieder von vorne los." },
 				arrows: { description: "Die Pfeile an beiden Seiten." },
 				dots: { description: "Die Punktreihe darunter." },
@@ -1883,6 +1893,8 @@ const de: Messages = {
 				default: "Standard",
 				shelf: "Drei auf einmal",
 				autoplay: "Läuft von selbst",
+				drifting: "Zieht vorbei",
+				slowStep: "Langsamerer Schritt",
 				bare: "Ohne Pfeile",
 			},
 			slots: {

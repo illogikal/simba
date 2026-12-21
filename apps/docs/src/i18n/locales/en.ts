@@ -282,6 +282,8 @@ export default {
 			fullscreen: "Filling the window",
 			fullscreenTakeover: "Filling the window, edge to edge",
 			verticalRight: "Down the right side",
+			step: "A slide at a time",
+			continuous: "Never stops",
 		},
 	},
 	components: {
@@ -1850,6 +1852,14 @@ export default {
 						"Move on by itself. The timer stops while the pointer is over it, while the keyboard is in it, and while the tab is in the background — and never starts for a reader who has asked for less motion.",
 				},
 				interval: { description: "How long each slide is left up, in milliseconds." },
+				motion: {
+					description:
+						"How the carousel moves when it moves itself. Stepping holds each slide still and then moves to the next; continuous never stops, drifting the strip past at a steady pace, the way a row of logos does.",
+				},
+				speed: {
+					description:
+						"How long one slide's worth of movement takes. 0 leaves a step to the browser's own smooth scrolling; any other number is how long the move takes, so a bigger number is slower.",
+				},
 				loop: { description: "Going past the end comes back to the beginning." },
 				arrows: { description: "The chevrons either side." },
 				dots: { description: "The row of dots underneath." },
@@ -1861,6 +1871,8 @@ export default {
 				default: "Default",
 				shelf: "Three at a time",
 				autoplay: "Moving by itself",
+				drifting: "Drifting past",
+				slowStep: "A slower step",
 				bare: "Without chevrons",
 			},
 			slots: {

@@ -191,7 +191,7 @@ export tag Search
 			$input.removeAttribute('aria-controls')
 
 	def render
-		<self.isn-Search.isn-Validated
+		<self.isn-Search.spectrum-Validated
 			.is-full-width=store.fullWidth
 			.is-valid=store.isValid
 			.is-invalid=store.isInvalid
