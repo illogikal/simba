@@ -41,7 +41,7 @@ export tag LogicButton
 					.isn-LogicButton--readOnly
 				> shownLabel
 			else
-				<button.spectrum-LogicButton.isn-Pressable.{store.operatorClass}
+				<button.spectrum-LogicButton.spectrum-Pressable.{store.operatorClass}
 					.is-disabled=store.disabled
 					type='button'
 					disabled=store.disabled

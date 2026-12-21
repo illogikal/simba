@@ -9,8 +9,8 @@ export tag UsedBy
 
 	def render
 		const ids = componentsUsing(name)
-		return <self.isn-UsedBy hidden> unless ids.length
-		<self.isn-UsedBy .isn-UsedBy--compact=compact>
-			<span.isn-UsedBy-label> compact ? '' : t("usedBy.label")
+		return <self.docs-UsedBy hidden> unless ids.length
+		<self.docs-UsedBy .docs-UsedBy--compact=compact>
+			<span.docs-UsedBy-label> compact ? '' : t("usedBy.label")
 			for id in ids
-				<span.isn-UsedBy-chip key=id> id
+				<span.docs-UsedBy-chip key=id> id

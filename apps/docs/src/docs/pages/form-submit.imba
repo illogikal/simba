@@ -108,7 +108,7 @@ export tag FormSubmitPage
 	# after the next render, so the field is marked first
 	def focusFirstError
 		Promise.resolve(imba.commit!).then do
-			self.querySelector('.isn-FormDemo [aria-invalid="true"]')..focus!
+			self.querySelector('.docs-FormDemo [aria-invalid="true"]')..focus!
 
 	def submit
 		message = null
@@ -177,32 +177,32 @@ export tag FormSubmitPage
 			slowLabel: t("formSubmit.demo.stillSending")
 			waitLabel: t("formSubmit.demo.wait")
 		)
-		<self.isn-Guide>
-			<h1.isn-H1> t("guides.formSubmit")
-			<p.isn-DocPage-description> <Rich text=t("formSubmit.description")>
+		<self.docs-Guide>
+			<h1.docs-H1> t("guides.formSubmit")
+			<p.docs-DocPage-description> <Rich text=t("formSubmit.description")>
 
-			<nav.isn-Guide-toc aria-label=t('getStarted.toc')>
+			<nav.docs-Guide-toc aria-label=t('getStarted.toc')>
 				for id in SECTIONS
 					<a href="#{id}"> t("formSubmit.sections.{id}")
 
 			<section id='demo'>
-				<h2.isn-H2> t("formSubmit.sections.demo")
+				<h2.docs-H2> t("formSubmit.sections.demo")
 				<p> t("formSubmit.demo.intro")
-				<div.isn-FormDemo>
-					<div.isn-FormDemo-server>
-						<label.isn-Field>
-							<span.isn-Field-label> t("formSubmit.demo.server")
-							<select.isn-Select value=mode @change=setMode(e.target.value) disabled=send.pending>
+				<div.docs-FormDemo>
+					<div.docs-FormDemo-server>
+						<label.docs-Field>
+							<span.docs-Field-label> t("formSubmit.demo.server")
+							<select.docs-Select value=mode @change=setMode(e.target.value) disabled=send.pending>
 								for id in MODES
 									<option value=id selected=(mode == id)> t("formSubmit.demo.modes.{id}")
-						<label.isn-Check>
+						<label.docs-Check>
 							<input type='checkbox' checked=offline @change=setOffline(e.target.checked)>
 							<span> t("formSubmit.demo.pretendOffline")
-					<form.isn-FormDemo-form novalidate @submit.prevent=submit>
-						<fieldset.isn-FormDemo-fields disabled=send.pending>
-							<div.isn-Field>
-								<label.isn-Field-label for='fs-name'> t("formSubmit.demo.name")
-								<input#fs-name.isn-Input
+					<form.docs-FormDemo-form novalidate @submit.prevent=submit>
+						<fieldset.docs-FormDemo-fields disabled=send.pending>
+							<div.docs-Field>
+								<label.docs-Field-label for='fs-name'> t("formSubmit.demo.name")
+								<input#fs-name.docs-Input
 									defaultValue="John Doe"
 									value=values.name
 									@input=edit('name', e.target.value)
@@ -210,10 +210,10 @@ export tag FormSubmitPage
 									aria-invalid=(errors.name ? 'true' : 'false')
 									aria-describedby='fs-name-error'
 								>
-								<span#fs-name-error.isn-FormDemo-fieldError> errors.name
-							<div.isn-Field>
-								<label.isn-Field-label for='fs-email'> t("formSubmit.demo.email")
-								<input#fs-email.isn-Input
+								<span#fs-name-error.docs-FormDemo-fieldError> errors.name
+							<div.docs-Field>
+								<label.docs-Field-label for='fs-email'> t("formSubmit.demo.email")
+								<input#fs-email.docs-Input
 									type='email'
 									defaultValue="john@example.com"
 									value=values.email
@@ -222,24 +222,24 @@ export tag FormSubmitPage
 									aria-invalid=(errors.email ? 'true' : 'false')
 									aria-describedby='fs-email-error'
 								>
-								<span#fs-email-error.isn-FormDemo-fieldError> errors.email
-						<div.isn-FormDemo-actions>
+								<span#fs-email-error.docs-FormDemo-fieldError> errors.email
+						<div.docs-FormDemo-actions>
 							<Button store=send>
 							if send.pending
 								<Button variant='secondary' treatment='outline' @click=send.cancel!> t("formSubmit.demo.cancel")
 						# one block for both messages: the (empty) status line takes no room
-						<div.isn-FormDemo-messages>
-							<p.isn-FormDemo-status role='status'>
+						<div.docs-FormDemo-messages>
+							<p.docs-FormDemo-status role='status'>
 								if message and message.kind == 'status'
 									message.text
 							if message and message.kind == 'error'
-								<p.isn-FormDemo-error role='alert'>
+								<p.docs-FormDemo-error role='alert'>
 									message.text
 									if message.login
 										" "
-										<button.isn-FormDemo-link type='button' @click=logIn> t("formSubmit.demo.logIn")
-					<div.isn-FormDemo-log>
-						<h3.isn-FormDemo-logTitle> t("formSubmit.demo.logTitle")
+										<button.docs-FormDemo-link type='button' @click=logIn> t("formSubmit.demo.logIn")
+					<div.docs-FormDemo-log>
+						<h3.docs-FormDemo-logTitle> t("formSubmit.demo.logTitle")
 						if log.length
 							<ol>
 								for entry in log
@@ -248,7 +248,7 @@ export tag FormSubmitPage
 							<p> t("formSubmit.demo.logEmpty")
 
 			<section id='how'>
-				<h2.isn-H2> t("formSubmit.sections.how")
+				<h2.docs-H2> t("formSubmit.sections.how")
 				<ol>
 					<li> <Rich text=t("formSubmit.how.store")>
 					<li> <Rich text=t("formSubmit.how.submit")>
@@ -257,10 +257,10 @@ export tag FormSubmitPage
 
 			for id in ['validation', 'errors', 'timeout', 'duplicates', 'offline', 'limits', 'partial', 'leaving']
 				<section id=id>
-					<h2.isn-H2> t("formSubmit.sections.{id}")
+					<h2.docs-H2> t("formSubmit.sections.{id}")
 					<p> <Rich text=t("formSubmit.{id}.body")>
 
 			<section id='code'>
-				<h2.isn-H2> t("formSubmit.sections.code")
+				<h2.docs-H2> t("formSubmit.sections.code")
 				<CodeBlock title='contact-form.imba' language='imba' code=CODE>
 				<p> <Rich text=t("formSubmit.code.action")>

@@ -28,7 +28,7 @@ export tag ActionBar
 		store.hide!
 		emit('close')
 
-	<self.isn-ActionBar.spectrum-ActionBar.{store.barClass}
+	<self.spectrum-ActionBar.{store.barClass}
 		.is-open=store.open
 		inert=store.hidden
 		ariaHidden=(store.hidden ? 'true' : null)

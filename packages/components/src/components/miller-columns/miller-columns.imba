@@ -27,7 +27,7 @@ export tag MillerColumns
 	def rowsIn level
 		const column = columnElements[level]
 		return [] unless column
-		Array.from(column.querySelectorAll('.isn-AssetListItem [role="treeitem"]'))
+		Array.from(column.querySelectorAll('.spectrum-AssetList-itemHost [role="treeitem"]'))
 
 	def focusRow level, index
 		const rows = rowsIn(level)

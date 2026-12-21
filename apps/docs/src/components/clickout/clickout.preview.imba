@@ -29,10 +29,10 @@ export tag ClickoutPreview
 		const watching = values.enabled != false
 		last = '' unless watching
 		store.update(values)
-		<self.isn-ClickoutDemo>
+		<self.docs-ClickoutDemo>
 			<Clickout store=store @inside=pressedInside @outside=pressedOutside>
-				<div.isn-ClickoutDemo-panel style=styleText> t("components.clickout.demo.panel")
-			<span.isn-ClickoutDemo-last>
+				<div.docs-ClickoutDemo-panel style=styleText> t("components.clickout.demo.panel")
+			<span.docs-ClickoutDemo-last>
 				if !store.enabled
 					t("components.clickout.demo.off")
 				elif last

@@ -1,9 +1,8 @@
 # Spectrum badge
 #
-# Copied from @spectrum-css/badge@6.2.0 (dist/index.css) and converted
-# to Imba css by tools/spectrum-to-imba.ts. Regenerate with `bun run styles` after
-# updating the package instead of editing this part. A component's own rules go in the
-# "# ==== Local styles" section at the end, if the file has one: regenerating keeps it.
+# Every rule this component is drawn with. It started as @spectrum-css/badge, converted to
+# Imba css by tools/spectrum-to-imba.ts, and is now the component's own: the package is no
+# longer read and `bun run styles` no longer rewrites this file. Edit it here.
 #
 # Copyright Adobe. Licensed under the Apache License, Version 2.0
 # <http://www.apache.org/licenses/LICENSE-2.0>. Distributed on an "AS IS" BASIS,
@@ -212,13 +211,13 @@ global css .spectrum-Badge-icon--no-label
 	padding-inline-start: var(--mod-badge-icon-only-spacing-horizontal, var(--spectrum-badge-icon-only-spacing-horizontal))
 	padding-inline-end: var(--mod-badge-icon-only-spacing-horizontal, var(--spectrum-badge-icon-only-spacing-horizontal))
 
-# ==== Local styles of the Badge tag (kept by `bun run styles`) ====
+# ---- What the Badge tag adds to the rules above ----
 #
 # Everything the Badge adds to Spectrum. Spectrum's own rules are above.
 
 # Spectrum lays the badge out as a centred flex row; the scaffold's `display: inline-block`
 # came later in the cascade and won, which left the icon and the label on different baselines.
-global css .isn-Badge
+global css .spectrum-Badge
 	display: inline-flex
 
 # The icon carries both .spectrum-Badge-icon and the Icon's own .spectrum-Icon--size*, which

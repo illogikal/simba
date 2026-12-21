@@ -30,10 +30,10 @@ export const BreadcrumbsStore = types.model('BreadcrumbsStore', {
 		# Both of these are simba's own: Spectrum's breadcrumbs come in one size and with one
 		# separator, so the classes are matched by rules in the file's local section.
 		get sizeClass
-			"isn-Breadcrumbs--size{store.size}"
+			"spectrum-Breadcrumbs-host--size{store.size}"
 
 		get separatorClass
-			"isn-Breadcrumbs--separator{store.separator.charAt(0).toUpperCase()}{store.separator.slice(1)}"
+			"spectrum-Breadcrumbs-host--separator{store.separator.charAt(0).toUpperCase()}{store.separator.slice(1)}"
 	}
 ).actions(do(store)
 	{

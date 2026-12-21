@@ -13,8 +13,8 @@ export tag CoachIndicatorPreview
 
 	def render
 		store.update(values)
-		<self.isn-CoachIndicatorDemo
-			.isn-CoachIndicatorDemo--dark=(store.variant == 'light')
-			.isn-CoachIndicatorDemo--light=(store.variant == 'dark')
+		<self.docs-CoachIndicatorDemo
+			.docs-CoachIndicatorDemo--dark=(store.variant == 'light')
+			.docs-CoachIndicatorDemo--light=(store.variant == 'dark')
 		>
 			<CoachIndicator store=store style=styleText>

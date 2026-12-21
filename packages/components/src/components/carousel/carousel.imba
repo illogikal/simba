@@ -146,7 +146,7 @@ export tag Carousel
 		>
 			<div.isn-Carousel-viewport>
 				if store.showsArrows
-					<button.spectrum-ActionButton.spectrum-ActionButton--quiet.isn-Pressable.isn-Carousel-arrow.isn-Carousel-arrow--previous
+					<button.spectrum-ActionButton.spectrum-ActionButton--quiet.spectrum-Pressable.isn-Carousel-arrow.isn-Carousel-arrow--previous
 						type='button'
 						disabled=!store.canGoBack
 						ariaLabel=store.previousLabel
@@ -172,7 +172,7 @@ export tag Carousel
 				>
 					<slot>
 				if store.showsArrows
-					<button.spectrum-ActionButton.spectrum-ActionButton--quiet.isn-Pressable.isn-Carousel-arrow.isn-Carousel-arrow--next
+					<button.spectrum-ActionButton.spectrum-ActionButton--quiet.spectrum-Pressable.isn-Carousel-arrow.isn-Carousel-arrow--next
 						type='button'
 						disabled=!store.canGoForward
 						ariaLabel=store.nextLabel
@@ -190,7 +190,7 @@ export tag Carousel
 			if store.showsDots
 				<div.isn-Carousel-dots>
 					for _, i in Array.from({ length: store.dotCount })
-						<button.isn-Carousel-dot.isn-Pressable
+						<button.isn-Carousel-dot.spectrum-Pressable
 							.is-current=(i == store.index)
 							type='button'
 							ariaLabel="{i + 1}"

@@ -191,7 +191,21 @@ describe("local section of a .styles.imba file", () => {
 	for (const [name, tagClass] of tags) {
 		test(`${name}: every style is in ${name}.styles.imba, none in ${name}.imba`, () => {
 			const styles = readFileSync(join(root, `src/components/${name}/${name}.styles.imba`), "utf8");
-			expect(splitLocal(styles).local).toContain(`global css .isn-${tagClass}`);
+			// The component's own rules are written against its root class: `.spectrum-<Tag>` where
+			// the host carries the Spectrum class itself, `.spectrum-<Tag>-host` where it wraps a
+			// Spectrum element, or `.isn-<Tag>` for a component the renaming sweep has not reached
+			// yet. The last of those goes when the sweep finishes.
+			//
+			// A component that has left SOURCES owns its whole file, so there is no local section
+			// to look in: the rules are the file.
+			const split = splitLocal(styles);
+			const local = split.local || split.generated;
+			const roots = [
+				`global css .spectrum-${tagClass}`,
+				`global css .spectrum-${tagClass}-host`,
+				`global css .isn-${tagClass}`,
+			];
+			expect(roots.some((root) => local.includes(root))).toBe(true);
 			const tag = readFileSync(join(root, `src/components/${name}/${name}.imba`), "utf8");
 			expect(tag).not.toMatch(/^\s*(global )?css\b/m);
 		});
@@ -211,6 +225,26 @@ describe("generated .styles.imba files", () => {
 			// group and a swatch group are a few layout rules over the items inside them — so
 			// this is measured against the file rather than against a fixed size.
 			expect(result.css.length).toBeGreaterThan(file.length / 4);
+		});
+	}
+});
+
+describe("every .styles.imba file compiles", () => {
+	// The suite above covers the files still generated from a package. A component that has left
+	// SOURCES is nobody's output any more, so its file is checked here instead: it has to compile
+	// and it has to produce CSS, or a component would quietly lose its looks.
+	for (const name of readdirSync(join(root, "src/components"))) {
+		const path = `src/components/${name}/${name}.styles.imba`;
+		test(`${path} compiles to CSS`, () => {
+			const file = readFileSync(join(root, path), "utf8");
+			const result = compile(file, { sourcePath: path, platform: "browser" }) as any;
+			expect(result.errors ?? []).toEqual([]);
+			// every class the file writes a rule for comes out the other side. Size is no use as a
+			// measure here: a file can be mostly prose over one rule (the Clickout is behaviour
+			// and draws nothing), and a component can be a few layout rules over its items.
+			const classes = [...file.matchAll(/^global css \.([A-Za-z][\w-]*)/gm)].map((m) => m[1]);
+			expect(classes.length).toBeGreaterThan(0);
+			for (const name of new Set(classes)) expect(result.css).toContain(name);
 		});
 	}
 });
@@ -361,11 +395,11 @@ const components = [
 		spectrum: [".spectrum-Button--accent", ".spectrum-Button--staticWhite", ".spectrum.spectrum--express"],
 		local: [],
 		// the Button keeps all its styles in button.styles.imba: its layout, the extra variants and
-		// the pending look (under .isn-Button, so they outrank Spectrum's base rules) are in the local section
+		// the pending look (under .spectrum-Button-host, so they outrank Spectrum's base rules) are in the local section
 		stylesLocal: [
 			"display: inline-flex",
-			".isn-Button .spectrum-Button.spectrum-Button--success:not(._0)",
-			".isn-Button .spectrum-Button.spectrum-Button--dark.spectrum-Button--outline:not(._0)",
+			".spectrum-Button-host .spectrum-Button.spectrum-Button--success:not(._0)",
+			".spectrum-Button-host .spectrum-Button.spectrum-Button--dark.spectrum-Button--outline:not(._0)",
 			"opacity: 0.7",
 		],
 	},
@@ -374,7 +408,7 @@ const components = [
 		styles: "src/components/icon/icon.styles.imba",
 		spectrum: [".spectrum-Icon--sizeL", "fill: currentColor"],
 		local: [],
-		stylesLocal: [".isn-Icon:not(._0)", '[dir="rtl"] .isn-Icon--flipRtl'],
+		stylesLocal: [".spectrum-Icon:not(._0)", '[dir="rtl"] .spectrum-Icon--flipRtl'],
 	},
 	{
 		file: "src/components/progress-circle/progress-circle.imba",
@@ -475,7 +509,7 @@ describe("an app gets the CSS of the components it imports, and no other", () =>
 
 	test("every component with a real button or link presses when it is held", () => {
 		// the animation lives in one file (lib/press.styles.imba) and is switched on by the
-		// isn-Pressable class. A new button-ish component that renders <button> or <a> and
+		// spectrum-Pressable class. A new button-ish component that renders <button> or <a> and
 		// forgets either of them would look dead under the finger, which is hard to notice
 		// in review and impossible to notice in a screenshot.
 		// A control that is a bar rather than a button is left out: scaling a full-width heading
@@ -495,11 +529,11 @@ describe("an app gets the CSS of the components it imports, and no other", () =>
 			// and is left alone.
 			const isButton = /<button[.\s$]/.test(source) || /<a\.spectrum-\w*Button/.test(source);
 			if (!isButton) continue;
-			const presses = source.includes("isn-Pressable") && source.includes("lib/press.styles");
+			const presses = source.includes("spectrum-Pressable") && source.includes("lib/press.styles");
 			if (!presses) missing.push(name);
 			// every element that can be pressed, not just the first
 			const elements = (source.match(/<button[.$][\w$-]*|<a\.spectrum-\w*Button/g) ?? []).length;
-			const marked = (source.match(/isn-Pressable/g) ?? []).length;
+			const marked = (source.match(/spectrum-Pressable/g) ?? []).length;
 			if (presses && marked < elements) missing.push(`${name} (${marked} of ${elements} marked)`);
 		}
 		expect(missing).toEqual([]);

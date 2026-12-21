@@ -23,7 +23,7 @@ export tag IconPicker
 	active = -1
 	# what the user typed since the last pick; null shows `value`
 	typed = null
-	#listId = "isn-IconPicker-{++pickers}"
+	#listId = "spectrum-IconPicker-{++pickers}"
 
 	def mount
 		names = await loadIconNames!
@@ -100,11 +100,11 @@ export tag IconPicker
 		else
 			input.removeAttribute('aria-activedescendant')
 
-	<self.isn-IconPicker .is-known=known>
+	<self.spectrum-IconPicker .is-known=known>
 		if known
-			<span.isn-IconPicker-current aria-hidden='true'>
+			<span.spectrum-IconPicker-current aria-hidden='true'>
 				<Icon name=value size='S'>
-		<input$input.isn-Input
+		<input$input.docs-Input
 			id=inputId
 			type='text'
 			role='combobox'
@@ -123,11 +123,11 @@ export tag IconPicker
 		# tabindex -1: the list scrolls, but focus stays in the field (aria-activedescendant)
 		# mousedown.prevent: pressing in the list (its scrollbar too) must not move focus out of
 		# the field, which would close the list
-		<ul$list.isn-IconPicker-list id=#listId role='listbox' ariaLabel='Icons' tabindex='-1' hidden=!open @mousedown.prevent>
+		<ul$list.spectrum-IconPicker-list id=#listId role='listbox' ariaLabel='Icons' tabindex='-1' hidden=!open @mousedown.prevent>
 			if open
 				for name, i in matches
 					# pointerdown, not click: picking must happen before the field's blur closes the list
-					<li.isn-IconPicker-option
+					<li.spectrum-IconPicker-option
 						id="{#listId}-{i}"
 						role='option'
 						ariaSelected=(i == active ? 'true' : 'false')
@@ -137,4 +137,4 @@ export tag IconPicker
 						<Icon name=name size='S'>
 						<span> name
 				unless matches.length
-					<li.isn-IconPicker-empty role='presentation'> names.length ? t('iconPicker.none') : t('iconPicker.loading')
+					<li.spectrum-IconPicker-empty role='presentation'> names.length ? t('iconPicker.none') : t('iconPicker.loading')

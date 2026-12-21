@@ -14,6 +14,6 @@ export tag ColorHandlePreview
 
 	def render
 		store.update(values)
-		<self.isn-ColorHandleDemo>
-			<div.isn-ColorHandleDemo-stage>
+		<self.docs-ColorHandleDemo>
+			<div.docs-ColorHandleDemo-stage>
 				<ColorHandle store=store style=styleText>

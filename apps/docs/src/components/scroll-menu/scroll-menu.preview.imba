@@ -50,19 +50,19 @@ export tag ScrollMenuPreview
 		<self>
 			<ScrollMenu store=store style=styleText @change=moved @select=moved>
 				for section in sections
-					<section.isn-ScrollMenuDemo-section id=section.key>
-						<div.isn-ScrollMenuDemo-heading> section.label
+					<section.docs-ScrollMenuDemo-section id=section.key>
+						<div.docs-ScrollMenuDemo-heading> section.label
 						for _, line in Array.from({ length: 14 })
-							<p.isn-ScrollMenuDemo-line>
+							<p.docs-ScrollMenuDemo-line>
 
-	css .isn-ScrollMenuDemo-section
+	css .docs-ScrollMenuDemo-section
 		padding-block-end: var(--spectrum-spacing-400)
 
-	css .isn-ScrollMenuDemo-heading
+	css .docs-ScrollMenuDemo-heading
 		margin: 0 0 var(--spectrum-spacing-200)
 		font-size: var(--spectrum-font-size-200)
 
-	css .isn-ScrollMenuDemo-line
+	css .docs-ScrollMenuDemo-line
 		block-size: 10px
 		margin: 0 0 var(--spectrum-spacing-100)
 		border-radius: 4px

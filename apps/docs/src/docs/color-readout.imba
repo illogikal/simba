@@ -24,18 +24,18 @@ export tag ColorReadout
 			axes = [['saturation', "{detail.saturation}%"], ['value', "{detail.value}%"]]
 		[['hue', "{detail.hue}°"], ...axes, ['alpha', detail.alpha]]
 
-	<self.isn-ColorReadout>
-		<div.isn-ColorReadout-colour>
-			<span.isn-ColorReadout-swatch style="background-color: {detail.hex}">
-			<code.isn-ColorReadout-text> detail.color
-		<dl.isn-ColorReadout-numbers>
+	<self.docs-ColorReadout>
+		<div.docs-ColorReadout-colour>
+			<span.docs-ColorReadout-swatch style="background-color: {detail.hex}">
+			<code.docs-ColorReadout-text> detail.color
+		<dl.docs-ColorReadout-numbers>
 			for [key, value] in rows
-				<div.isn-ColorReadout-pair>
+				<div.docs-ColorReadout-pair>
 					<dt> t("colorReadout.{key}")
 					<dd> <code> String(value)
 		# a definition list, like the numbers above: `dt`/`dd` pairs need one around them
-		<dl.isn-ColorReadout-formats>
+		<dl.docs-ColorReadout-formats>
 			for key in ['hex', 'rgb', 'hsl', 'oklch']
-				<div.isn-ColorReadout-pair>
-					<dt.isn-ColorReadout-formatName> key
+				<div.docs-ColorReadout-pair>
+					<dt.docs-ColorReadout-formatName> key
 					<dd> <code> detail[key]

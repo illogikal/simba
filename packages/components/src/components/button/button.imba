@@ -16,7 +16,7 @@ export * from './button.store'
 tag ButtonContent
 	prop store
 
-	<self.isn-Button-content>
+	<self.spectrum-Button-content>
 		if store.pending
 			# in place of the icon, before the label (button.styles.imba keeps the label visible)
 			<ProgressCircle size='S' indeterminate=yes label=store.pendingLabel>
@@ -207,10 +207,10 @@ export tag Button
 	def unmount
 		store.cancel! if #running
 
-	<self.isn-Button .isn-Button--fullWidth=store.fullWidth @click.capture=guard @click=runAction>
+	<self.spectrum-Button-host .spectrum-Button-host--fullWidth=store.fullWidth @click.capture=guard @click=runAction>
 		if store.isRoute
 			# a link into this app: the router navigates without reloading the page
-			<a.spectrum-Button.isn-Pressable
+			<a.spectrum-Button.spectrum-Pressable
 				.spectrum-Button--{store.shownVariant}
 				.spectrum-Button--{store.treatment}
 				.spectrum-Button--size{store.size}
@@ -225,7 +225,7 @@ export tag Button
 				<ButtonContent store=store> <slot> store.label
 		elif store.isLink
 			# any other link; `.external` stops the router from catching mailto:, tel: and similar
-			<a.spectrum-Button.external.isn-Pressable
+			<a.spectrum-Button.external.spectrum-Pressable
 				.spectrum-Button--{store.shownVariant}
 				.spectrum-Button--{store.treatment}
 				.spectrum-Button--size{store.size}
@@ -242,7 +242,7 @@ export tag Button
 				<ButtonContent store=store> <slot> store.label
 		elif store.href
 			# a disabled link: no href, so it can't be followed or focused
-			<a.spectrum-Button.is-disabled.isn-Pressable
+			<a.spectrum-Button.is-disabled.spectrum-Pressable
 				.spectrum-Button--{store.shownVariant}
 				.spectrum-Button--{store.treatment}
 				.spectrum-Button--size{store.size}
@@ -254,8 +254,8 @@ export tag Button
 			>
 				<ButtonContent store=store> <slot> store.label
 		else
-			<button.spectrum-Button.isn-Pressable
-				.isn-Alarmed=(store.outcome == 'error' or store.outcome == 'warning')
+			<button.spectrum-Button.spectrum-Pressable
+				.spectrum-Alarmed=(store.outcome == 'error' or store.outcome == 'warning')
 				.spectrum-Button--{store.shownVariant}
 				.spectrum-Button--{store.treatment}
 				.spectrum-Button--size{store.size}
@@ -272,6 +272,6 @@ export tag Button
 			>
 				<ButtonContent store=store> <slot> store.label
 		# visually hidden; outside the real button so it isn't part of its name
-		<span.isn-Button-status role='status'> store.announcement
+		<span.spectrum-Button-status role='status'> store.announcement
 
 connectStore(Button, ButtonStore)

@@ -36,10 +36,10 @@ export tag ModsPanel
 			measure!
 			imba.commit! if JSON.stringify(resolved) != before
 
-	<self.isn-ModsPanel>
-		<p.isn-Help>
+	<self.docs-ModsPanel>
+		<p.docs-Help>
 			t("mods.help")
-		<input.isn-Input.isn-ModsPanel-filter
+		<input.docs-Input.docs-ModsPanel-filter
 			type='search'
 			placeholder=t('mods.filter')
 			value=filter
@@ -56,7 +56,7 @@ export tag ModsPanel
 						<td> <code> name
 						<td.isn-Table-muted> <code> resolved[name] or '—'
 						<td>
-							<input.isn-Input
+							<input.docs-Input
 								value=(playground.mods.get(name) or '')
 								placeholder=(resolved[name] or t('mods.value'))
 								aria-label=t("mods.overrideName", name: name)

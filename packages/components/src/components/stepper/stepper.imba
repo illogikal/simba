@@ -125,7 +125,7 @@ export tag Stepper
 				# they do, so a reader tabbing through a form does not meet three stops where
 				# there is one control.
 				<span.spectrum-Stepper-buttons.isn-Stepper-buttons>
-					<button.spectrum-Stepper-button.spectrum-Stepper-button--stepUp.isn-Pressable
+					<button.spectrum-Stepper-button.spectrum-Stepper-button--stepUp.spectrum-Pressable
 						type='button'
 						tabIndex='-1'
 						ariaHidden='true'
@@ -141,7 +141,7 @@ export tag Stepper
 									.spectrum-UIIcon--medium=(part.scale == 'medium')
 									.spectrum-UIIcon--large=(part.scale == 'large')
 								>
-					<button.spectrum-Stepper-button.spectrum-Stepper-button--stepDown.isn-Pressable
+					<button.spectrum-Stepper-button.spectrum-Stepper-button--stepDown.spectrum-Pressable
 						type='button'
 						tabIndex='-1'
 						ariaHidden='true'

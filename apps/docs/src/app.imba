@@ -23,36 +23,36 @@ const guidePages = {}
 
 tag HomePage
 	<self>
-		<h1.isn-H1> "simba"
-		<p.isn-DocPage-description>
+		<h1.docs-H1> "simba"
+		<p.docs-DocPage-description>
 			t("app.home.description")
-		<div.isn-Why-ctas>
+		<div.docs-Why-ctas>
 			<Button variant='accent' size='L' href='/why'> t("app.home.why")
 			<Button variant='secondary' treatment='outline' size='L' href='/get-started'> t("guides.getStarted")
 		<CodeBlock title=t('app.home.useComponent') language='imba' code="import \{ theme \} from 'simba/theme'\nimport \{ Button \} from 'simba/button'\n\ntheme.apply!\n\n<Button variant='accent' @click=save> \"Save\"">
-		<div.isn-Cards>
+		<div.docs-Cards>
 			for g in GUIDES
-				<a.isn-Card route-to=g.path>
+				<a.docs-Card route-to=g.path>
 					# h2: the guides come before the "Components" heading
 					<h2> t(g.key)
-		<h2.isn-H2> t("app.components")
-		<div.isn-Cards>
+		<h2.docs-H2> t("app.components")
+		<div.docs-Cards>
 			for id in docIds
-				<a.isn-Card route-to="/components/{id}">
+				<a.docs-Card route-to="/components/{id}">
 					<h3> t("components.{id}.name")
 					<p> t("components.{id}.description")
 
 tag NotFound
 	<self>
-		<h1.isn-H1> t("app.notFound.title")
-		<p.isn-DocPage-description> t("app.notFound.body", path: imba.router.pathname)
+		<h1.docs-H1> t("app.notFound.title")
+		<p.docs-DocPage-description> t("app.notFound.body", path: imba.router.pathname)
 		<a route-to='/'> t("app.notFound.back")
 
 tag NavLink
 	prop path
 	prop title
 	<self[d:contents]>
-		<a.isn-Site-navLink
+		<a.docs-Site-navLink
 			route-to=path
 			.is-selected=(imba.router.pathname == path)
 			ariaCurrent=(imba.router.pathname == path ? 'page' : null)
@@ -79,7 +79,7 @@ export tag app-root
 				imba.commit!
 			)
 		if #failed[key]
-			<div.isn-PageError role='alert'>
+			<div.docs-PageError role='alert'>
 				<p> t("app.pageFailed")
 				<Button variant='secondary' treatment='outline' @click=retry(key)> t("app.retry")
 
@@ -96,13 +96,13 @@ export tag app-root
 	# The sidebar is stuck below the header and scrolls on its own, which needs the header's
 	# height as a number. It is not a constant — the header wraps on a narrow window, and a
 	# longer brand name or a taller control in another language changes it — so it is measured
-	# and written to the root as `--isn-site-header-height`, with a sensible default in the CSS
+	# and written to the root as `--docs-site-header-height`, with a sensible default in the CSS
 	# for the first paint and for a browser without ResizeObserver.
 	def watchHeader
 		return unless $header
 		const write = do
 			const root = globalThis.document.documentElement
-			root.style.setProperty('--isn-site-header-height', "{Math.round($header.offsetHeight)}px")
+			root.style.setProperty('--docs-site-header-height', "{Math.round($header.offsetHeight)}px")
 		write()
 		return unless globalThis.ResizeObserver
 		#headerWatch = new globalThis.ResizeObserver(write)
@@ -115,20 +115,20 @@ export tag app-root
 		# screen readers announce the new title after a route change
 		globalThis.document.title = pageTitle(imba.router.pathname)
 
-	<self.isn-Site>
-		<header$header.isn-Site-header>
-			<a.isn-Site-brand route-to='/'>
-				<img.isn-Site-brandLogo src=lion alt="">
+	<self.docs-Site>
+		<header$header.docs-Site-header>
+			<a.docs-Site-brand route-to='/'>
+				<img.docs-Site-brandLogo src=lion alt="">
 				t("app.brandName")
 			<ThemeSwitcher>
-		<nav.isn-Site-nav aria-label=t('app.siteNav')>
-			<p.isn-Site-navHeading> t("app.guides")
+		<nav.docs-Site-nav aria-label=t('app.siteNav')>
+			<p.docs-Site-navHeading> t("app.guides")
 			for g in GUIDES
 				<NavLink path=g.path title=t(g.key)>
-			<p.isn-Site-navHeading> t("app.components")
+			<p.docs-Site-navHeading> t("app.components")
 			for id in docIds
 				<NavLink path="/components/{id}" title=t("components.{id}.name")>
-		<main.isn-Site-main>
+		<main.docs-Site-main>
 			const path = imba.router.pathname
 			const id = docIdForPath(path)
 			const guide = GUIDES.find(do $1.path == path)

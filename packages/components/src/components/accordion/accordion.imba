@@ -31,14 +31,14 @@ export tag AccordionItem
 	prop headingLevel = 3
 
 	# the heading and its content point at each other, so the two are a pair for a screen reader
-	#id = "isn-accordion-{nextId++}"
+	#id = "spectrum-accordion-{nextId++}"
 
 	def act
 		return if disabled
 		expanded = !expanded
 		emit('toggle', expanded)
 
-	<self.isn-AccordionItem.spectrum-Accordion-item .is-open=expanded .is-disabled=disabled>
+	<self.spectrum-Accordion-item .is-open=expanded .is-disabled=disabled>
 		<div.spectrum-Accordion-itemHeading role='heading' ariaLevel=String(headingLevel)>
 			<button.spectrum-Accordion-itemHeader
 				type='button'
@@ -54,12 +54,12 @@ export tag AccordionItem
 				# accordion's size, but leaves the drawing to whoever builds it. The turn is
 				# on this span, not on the svg: a transform set on the svg never lands, not
 				# even inline and !important (see accordion.styles.imba).
-				<span.isn-AccordionItem-chevron>
+				<span.spectrum-Accordion-itemChevron>
 					# Spectrum's own chevron, from the UI icon set: `.spectrum-UIIcon` gives it
 					# the text's colour, `.spectrum-UIIcon-ChevronRight100` its size from the
 					# chevron token, and the drawing holds both scales
 					# (lib/ui-icons.generated.ts).
-					<svg.spectrum-Accordion-itemIndicator.spectrum-UIIcon.spectrum-UIIcon-ChevronRight100.isn-AccordionItem-chevronMark
+					<svg.spectrum-Accordion-itemIndicator.spectrum-UIIcon.spectrum-UIIcon-ChevronRight100.spectrum-Accordion-itemChevronMark
 						focusable='false'
 						aria-hidden='true'
 					>
@@ -73,7 +73,7 @@ export tag AccordionItem
 		# knows in advance. `hidden` cannot be used for that — a display of none has nothing to
 		# animate from — so a shut section is `visibility: hidden` instead, which keeps it out
 		# of the tab order and out of a screen reader just the same (accordion.styles.imba).
-		<div.isn-AccordionItem-content .is-open=expanded>
+		<div.spectrum-Accordion-itemContentHost .is-open=expanded>
 			<div.spectrum-Accordion-itemContent
 				id="{#id}-content"
 				role='region'
@@ -96,7 +96,7 @@ export tag AccordionItem
 # knows whether it is open.
 export tag Accordion
 	get sections
-		Array.from(self.querySelectorAll('.isn-AccordionItem'))
+		Array.from(self.querySelectorAll('.spectrum-Accordion-item'))
 
 	def ontoggle e
 		return unless store.single and e.detail
@@ -104,7 +104,7 @@ export tag Accordion
 			section.expanded = no
 		imba.commit!
 
-	<self.isn-Accordion.spectrum-Accordion.{store.sizeClass}.{store.densityClass}
+	<self.spectrum-Accordion.{store.sizeClass}.{store.densityClass}
 		.is-disabled=store.disabled
 		@toggle=ontoggle
 	>

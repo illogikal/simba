@@ -72,56 +72,56 @@ export tag VariablesPage
 		), 1200)
 		imba.commit!
 
-	<self.isn-Vars>
-		<div$probes.isn-Vars-probes aria-hidden='true'>
-		<h1.isn-H1> t("guides.variables")
-		<p.isn-DocPage-description>
+	<self.docs-Vars>
+		<div$probes.docs-Vars-probes aria-hidden='true'>
+		<h1.docs-H1> t("guides.variables")
+		<p.docs-DocPage-description>
 			t("variables.description")
-		<p.isn-Help> t("usedBy.help")
+		<p.docs-Help> t("usedBy.help")
 
-		<div.isn-Vars-filters>
-			<input.isn-Input.isn-Vars-search
+		<div.docs-Vars-filters>
+			<input.docs-Input.docs-Vars-search
 				type='search'
 				placeholder=t('variables.search')
 				aria-label=t('variables.searchLabel')
 				value=store.search
 				@input=store.setSearch(e.target.value)
 			>
-			<label.isn-Field.isn-Field--inline>
-				<span.isn-Field-label> t("variables.definedIn")
-				<select.isn-Select @change=store.set('group', e.target.value)>
+			<label.docs-Field.docs-Field--inline>
+				<span.docs-Field-label> t("variables.definedIn")
+				<select.docs-Select @change=store.set('group', e.target.value)>
 					<option value='all' selected=(store.group == 'all')> t("variables.all")
 					for g in GROUPS
 						<option value=g.value selected=(store.group == g.value)> t("variables.groups.{g.value}")
-			<div.isn-Chips role='group' aria-label=t('variables.kindsLabel')>
+			<div.docs-Chips role='group' aria-label=t('variables.kindsLabel')>
 				for k in KINDS
-					<button.isn-Chip
+					<button.docs-Chip
 						type='button'
 						aria-pressed=(store.kindSelected(k.value) ? 'true' : 'false')
 						.is-selected=store.kindSelected(k.value)
 						@click=store.toggleKind(k.value)
 					> t("variables.kinds.{k.value}")
-			<label.isn-Check>
+			<label.docs-Check>
 				<input type='checkbox' checked=store.onlyReferences @change=store.set('onlyReferences', e.target.checked)>
 				<span> t("variables.onlyReferences")
-			<label.isn-Check>
+			<label.docs-Check>
 				<input type='checkbox' checked=store.showChain @change=store.set('showChain', e.target.checked)>
 				<span> t("variables.showChain")
 
-		<p.isn-Help aria-live='polite'>
+		<p.docs-Help aria-live='polite'>
 			t("variables.count", count: store.filtered.length, total: store.total)
 			if store.search or store.kinds.length or store.group != 'all' or store.onlyReferences
 				" · "
 				<a href='#' @click.prevent=store.clearFilters!> t("variables.clear")
 
 		for [group, items] in store.sections
-			<section.isn-Vars-section>
-				<h2.isn-H2> t("variables.section", name: t("variables.groups.{group}"), count: items.length)
-				<ul.isn-VarList>
+			<section.docs-Vars-section>
+				<h2.docs-H2> t("variables.section", name: t("variables.groups.{group}"), count: items.length)
+				<ul.docs-VarList>
 					for v in items
 						const referenced = referenceOf(v.raw)
 						const scopes = themeOverrides.scopesFor(v.name)
-						<li.isn-VarRow key="{v.group}{v.name}" .is-overridden=(scopes.length > 0)>
+						<li.docs-VarRow key="{v.group}{v.name}" .is-overridden=(scopes.length > 0)>
 							<VariableRow
 								name=v.name
 								kind=v.kind

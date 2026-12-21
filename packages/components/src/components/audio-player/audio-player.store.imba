@@ -38,7 +38,7 @@ export const AudioPlayerStore = types.model('AudioPlayerStore', {
 }).views(do(store)
 	{
 		get sizeClass
-			"isn-AudioPlayer--size{store.size}"
+			"spectrum-AudioPlayer--size{store.size}"
 
 		# S and L players take the button size either side of the middle one.
 		get buttonSize

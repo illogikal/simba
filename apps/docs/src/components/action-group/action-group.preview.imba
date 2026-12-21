@@ -41,7 +41,7 @@ export tag ActionGroupPreview
 				size: store.size
 				treatment: store.quiet ? 'quiet' : 'standard'
 			})
-		<self.isn-ActionGroupDemo>
+		<self.docs-ActionGroupDemo>
 			<ActionGroup store=store style=styleText>
 				for item, index in stores
 					<ActionButton store=item key=ICONS[index]>

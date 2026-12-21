@@ -31,7 +31,7 @@ export tag SideNavPreview
 		if changed
 			#applied = { ...values }
 			store.update(changed)
-		<self.isn-SideNavDemo>
+		<self.docs-SideNavDemo>
 			<SideNav store=store style=styleText @select=chose>
 				if store.multiLevel
 					<SideNavItem heading=t('components.side-nav.demo.recent')>
@@ -44,5 +44,5 @@ export tag SideNavPreview
 					<SideNavItem label=t('components.side-nav.demo.reports') value='reports' icon=(store.hasIcon ? REPORTS_ICON : '')>
 					<SideNavItem label=t('components.side-nav.demo.settings') value='settings' icon=(store.hasIcon ? SETTINGS_ICON : '')>
 
-global css .isn-SideNavDemo
+global css .docs-SideNavDemo
 	inline-size: min(220px, 100%)

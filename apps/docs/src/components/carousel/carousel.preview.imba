@@ -27,22 +27,22 @@ export tag CarouselPreview
 		# A carousel takes the width the page gives it, and the stage centres whatever it is
 		# handed — so without a width of its own here it would shrink to its slides and show
 		# a 120px-wide picture. A page would give it a column; the preview gives it one too.
-		<self.isn-CarouselDemo>
+		<self.docs-CarouselDemo>
 			<Carousel store=store style=styleText>
 				for n in [1, 2, 3, 4, 5]
-					<div.isn-CarouselDemo-slide
+					<div.docs-CarouselDemo-slide
 						role='group'
 						ariaRoleDescription=t('components.carousel.demo.slide')
 						ariaLabel="{n}"
 					> n
 
-	# `css self`, not `css .isn-CarouselDemo`: a scoped rule in a tag matches what the tag
+	# `css self`, not `css .docs-CarouselDemo`: a scoped rule in a tag matches what the tag
 	# renders, and the tag's own root element is not one of those.
 	css self
 		display: block
 		inline-size: min(560px, 100%)
 
-	css .isn-CarouselDemo-slide
+	css .docs-CarouselDemo-slide
 		display: grid
 		place-items: center
 		block-size: 160px

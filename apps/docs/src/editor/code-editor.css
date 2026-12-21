@@ -1,4 +1,4 @@
-.isn-CodeEditor {
+.docs-CodeEditor {
 	position: relative;
 	display: block;
 	min-block-size: 220px;
@@ -7,12 +7,12 @@
 	overflow: hidden;
 }
 
-.isn-CodeEditor-host {
+.docs-CodeEditor-host {
 	position: absolute;
 	inset: 0;
 }
 
-.isn-CodeEditor-message {
+.docs-CodeEditor-message {
 	position: absolute;
 	inset: 0;
 	display: flex;

@@ -10,7 +10,7 @@ export * from './avatar.store'
 tag AvatarFace
 	prop store
 
-	<self.isn-Avatar-face>
+	<self.spectrum-Avatar-face>
 		if store.hasImage
 			<img.spectrum-Avatar-image src=store.src alt=''>
 		else
@@ -21,7 +21,7 @@ tag AvatarFace
 			# hidden from readers: the initials are a drawing of the name, which the avatar
 			# already carries as its accessible name. Left visible to them, a link reads as
 			# "AL" against a name of "Ada Lovelace", which axe reports as a mismatch.
-			<span.spectrum-Avatar-image.isn-Avatar-initials
+			<span.spectrum-Avatar-image.spectrum-Avatar-initials
 				style="--isn-avatar-initials-light: var(--spectrum-{store.initialsColor}-900); --isn-avatar-initials-dark: var(--spectrum-{store.initialsColor}-800)"
 			> store.initials
 
@@ -40,7 +40,7 @@ export tag Avatar
 	# The name goes on whichever element is the thing: the link when it is a link, otherwise
 	# the avatar itself as an image. aria-label on a plain element with no role is ignored,
 	# which left the link with no name at all.
-	<self.isn-Avatar.spectrum-Avatar.{store.sizeClass}.{store.statusClass}
+	<self.spectrum-Avatar.{store.sizeClass}.{store.statusClass}
 		.is-disabled=store.disabled
 		role=(store.accessibleLabel and not store.isLink ? 'img' : null)
 		ariaLabel=(store.isLink ? null : (store.accessibleLabel or null))
@@ -52,10 +52,10 @@ export tag Avatar
 			<a.spectrum-Avatar-link href=store.href>
 				<AvatarFace store=store>
 				if store.accessibleLabel
-					<span.isn-Avatar-name> store.accessibleLabel
+					<span.spectrum-Avatar-name> store.accessibleLabel
 		else
 			<AvatarFace store=store>
 		if store.showStatus
-			<span.isn-Avatar-status aria-hidden='true'>
+			<span.spectrum-Avatar-status aria-hidden='true'>
 
 connectStore(Avatar, AvatarStore)

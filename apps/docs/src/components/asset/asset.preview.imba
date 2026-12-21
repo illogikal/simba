@@ -13,5 +13,5 @@ export tag AssetPreview
 
 	def render
 		store.update(values)
-		<self.isn-AssetDemo>
+		<self.docs-AssetDemo>
 			<Asset store=store style=styleText>

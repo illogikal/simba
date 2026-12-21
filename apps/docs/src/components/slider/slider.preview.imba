@@ -27,8 +27,8 @@ export tag SliderPreview
 		if changed
 			#applied = { ...values }
 			store.update(changed)
-		<self.isn-SliderDemo>
+		<self.docs-SliderDemo>
 			<Slider store=store style=styleText @change=moved>
 
-global css .isn-SliderDemo
+global css .docs-SliderDemo
 	inline-size: min(320px, 100%)

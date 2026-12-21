@@ -27,7 +27,7 @@ const HARMONIES = [
 tag SwatchRow
 	prop colors = []
 	prop studio
-	<self.isn-Swatches>
+	<self.docs-Swatches>
 		for color in colors
 			<button.isn-Swatch
 				type='button'
@@ -140,24 +140,24 @@ export tag ColorStudioPage
 		draggingFile = no
 		readImage(e.dataTransfer.files[0])
 
-	<self.isn-Studio>
-		<h1.isn-H1> t("guides.colors")
-		<p.isn-DocPage-description>
+	<self.docs-Studio>
+		<h1.docs-H1> t("guides.colors")
+		<p.docs-DocPage-description>
 			t("colorStudio.description")
 
-		<div.isn-Studio-grid>
-			<section.isn-Panel-card aria-label=t('colorStudio.picker')>
-				<h2.isn-H2> t("colorStudio.pick")
-				<div.isn-Studio-area>
+		<div.docs-Studio-grid>
+			<section.docs-Panel-card aria-label=t('colorStudio.picker')>
+				<h2.docs-H2> t("colorStudio.pick")
+				<div.docs-Studio-area>
 					<ColorArea store=area @input=pickFromArea @change=pickFromArea>
-				<div.isn-Field>
-					<span.isn-Field-label> t("colorStudio.hue", value: studio.hue)
+				<div.docs-Field>
+					<span.docs-Field-label> t("colorStudio.hue", value: studio.hue)
 					<ColorSlider store=hueTrack @input=pickHue @change=pickHue>
-				<div.isn-Field>
-					<span.isn-Field-label> t("colorStudio.opacity", value: Math.round(studio.alpha * 100))
+				<div.docs-Field>
+					<span.docs-Field-label> t("colorStudio.opacity", value: Math.round(studio.alpha * 100))
 					<ColorSlider store=alphaTrack @input=pickAlpha @change=pickAlpha>
-				<div.isn-Studio-current style="background: {studio.color}; color: {readableOn(studio.color)}">
-					<input.isn-Studio-text
+				<div.docs-Studio-current style="background: {studio.color}; color: {readableOn(studio.color)}">
+					<input.docs-Studio-text
 						.is-invalid=studio.draftInvalid
 						aria-label=t('colorStudio.value')
 						ariaInvalid=(studio.draftInvalid ? 'true' : null)
@@ -167,64 +167,64 @@ export tag ColorStudioPage
 						@keydown.enter=studio.finishTyping!
 					>
 					if studio.draftInvalid
-						<span.isn-Studio-invalid> t("colorStudio.invalid")
-				<div.isn-Segmented role='group' aria-label=t('colorStudio.format')>
+						<span.docs-Studio-invalid> t("colorStudio.invalid")
+				<div.docs-Segmented role='group' aria-label=t('colorStudio.format')>
 					for f in FORMATS
-						<button.isn-Segmented-item
+						<button.docs-Segmented-item
 							type='button'
 							aria-pressed=(studio.format == f ? 'true' : 'false')
 							.is-selected=(studio.format == f)
 							@click=studio.setFormat(f)
 						> f
-				<div.isn-Studio-actions>
+				<div.docs-Studio-actions>
 					<Button size='S' icon='Add' @click=studio.add(studio.color)> t("colorStudio.add")
 					<Button size='S' variant='secondary' treatment='outline' icon='Copy' @click=copy(studio.formatted, 'color')>
 						copied == 'color' ? t('colorStudio.copied') : t('colorStudio.copy')
 
-			<section.isn-Panel-card aria-label=t('colorStudio.harmoniesTitle')>
-				<h2.isn-H2> t("colorStudio.harmoniesTitle")
+			<section.docs-Panel-card aria-label=t('colorStudio.harmoniesTitle')>
+				<h2.docs-H2> t("colorStudio.harmoniesTitle")
 				for h in HARMONIES
-					<div.isn-Studio-harmony>
-						<div.isn-Studio-harmonyHead>
-							<h3.isn-H4> t("colorStudio.harmonies.{h.key}")
+					<div.docs-Studio-harmony>
+						<div.docs-Studio-harmonyHead>
+							<h3.docs-H4> t("colorStudio.harmonies.{h.key}")
 							for key in h.counts
-								<label.isn-Field.isn-Field--inline>
-									<span.isn-Field-label> t("colorStudio.counts.{key}")
-									<input.isn-Input.isn-Input--number
+								<label.docs-Field.docs-Field--inline>
+									<span.docs-Field-label> t("colorStudio.counts.{key}")
+									<input.docs-Input.docs-Input--number
 										type='number' min=1 max=60
 										value=studio[key]
 										@change=studio.setCount(key, e.target.valueAsNumber)
 									>
 						<SwatchRow colors=studio.harmonies[h.key] studio=studio>
 
-			<section.isn-Panel-card aria-label=t('colorStudio.tokensAndImage')>
-				<h2.isn-H2> t("colorStudio.nearest")
-				<p.isn-Help> t("colorStudio.nearestHelp")
-				<ul.isn-Studio-tokens>
+			<section.docs-Panel-card aria-label=t('colorStudio.tokensAndImage')>
+				<h2.docs-H2> t("colorStudio.nearest")
+				<p.docs-Help> t("colorStudio.nearestHelp")
+				<ul.docs-Studio-tokens>
 					for token in nearest
 						# the two buttons are siblings: one inside the other would be invalid markup
-						<li.isn-Studio-tokenRow>
-							<button.isn-Studio-token type='button' @click=copy("var({token.name})", token.name)>
+						<li.docs-Studio-tokenRow>
+							<button.docs-Studio-token type='button' @click=copy("var({token.name})", token.name)>
 								<span.isn-Swatch.isn-Swatch--static> <span style="background: {token.color}">
-								<span.isn-Studio-tokenName>
+								<span.docs-Studio-tokenName>
 									copied == token.name ? t('colorStudio.copiedVar') : token.name
 									<UsedBy name=token.name compact>
-							<button.isn-Studio-tokenSet
+							<button.docs-Studio-tokenSet
 								type='button'
 								aria-label=t("themeStudio.setToken", name: token.name)
 								title=t("themeStudio.setToken", name: token.name)
 								@click=themeOverrides.set(token.name, studio.formatted)
 							> <Icon name='ColorFill' size='S'>
-				<h2.isn-H2> t("colorStudio.fromImage")
-				<label.isn-Drop
+				<h2.docs-H2> t("colorStudio.fromImage")
+				<label.docs-Drop
 					.is-dragging=draggingFile
 					@dragover.prevent=(draggingFile = yes)
 					@dragleave=(draggingFile = no)
 					@drop.prevent=drop
 				>
-					<input.isn-Drop-input type='file' accept='image/*' @change=readImage(e.target.files[0])>
+					<input.docs-Drop-input type='file' accept='image/*' @change=readImage(e.target.files[0])>
 					if studio.imageUrl
-						<img.isn-Drop-image src=studio.imageUrl alt=t('colorStudio.imageAlt')>
+						<img.docs-Drop-image src=studio.imageUrl alt=t('colorStudio.imageAlt')>
 					else
 						<Icon name='Image' size='L'>
 						<span> t("colorStudio.drop")
@@ -233,9 +233,9 @@ export tag ColorStudioPage
 					<Button size='S' variant='secondary' treatment='outline' icon='Close' @click=studio.clearImage!> t("colorStudio.removeImage")
 
 
-		<section.isn-Panel-card.isn-Studio-palette aria-label=t('colorStudio.paletteTitle')>
-			<div.isn-Studio-paletteHead>
-				<h2.isn-H2> t("colorStudio.palette", count: studio.palette.length)
+		<section.docs-Panel-card.docs-Studio-palette aria-label=t('colorStudio.paletteTitle')>
+			<div.docs-Studio-paletteHead>
+				<h2.docs-H2> t("colorStudio.palette", count: studio.palette.length)
 				if studio.palette.length
 					<Button size='S' variant='secondary' treatment='outline' icon='Copy' @click=copy(studio.paletteText, 'palette')>
 						copied == 'palette' ? t('colorStudio.copied') : t('colorStudio.copyList')
@@ -243,15 +243,15 @@ export tag ColorStudioPage
 						copied == 'css' ? t('colorStudio.copied') : t('colorStudio.copyCss')
 					<Button size='S' variant='danger' treatment='outline' icon='Delete' @click=studio.clearPalette!> t("colorStudio.clear")
 			if studio.palette.length
-				<ul.isn-Studio-paletteList>
+				<ul.docs-Studio-paletteList>
 					for color in studio.palette
-						<li.isn-Studio-paletteItem>
+						<li.docs-Studio-paletteItem>
 							<button.isn-Swatch.isn-Swatch--large type='button' title=t("colorStudio.editTitle") aria-label=t("colorStudio.edit", color: studio.formatOf(color)) @click=studio.setColor(color)>
 								<span style="background: {color}">
 							<code> studio.formatOf(color)
-							<button.isn-IconButton type='button' aria-label=t("colorStudio.remove", color: studio.formatOf(color)) @click=studio.remove(color)>
+							<button.spectrum-IconButton type='button' aria-label=t("colorStudio.remove", color: studio.formatOf(color)) @click=studio.remove(color)>
 								<Icon name='Close' size='S'>
 			else
-				<p.isn-Help> t("colorStudio.empty")
+				<p.docs-Help> t("colorStudio.empty")
 
 		<ThemePanel studio=studio names=tokenNames>

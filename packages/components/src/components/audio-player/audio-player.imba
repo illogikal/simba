@@ -142,14 +142,14 @@ export tag AudioPlayer
 			audio.pause!
 
 	def render
-		<self.isn-AudioPlayer.{store.sizeClass}
+		<self.spectrum-AudioPlayer.{store.sizeClass}
 			.is-disabled=idle
 			role='group'
 			ariaLabel=(store.label or 'Audio player')
 		>
 			# `auto`, not `metadata`: a player whose scrubber can be dragged has to be able to
 			# seek, and a browser will not seek into a stretch it has not fetched
-			<audio$audio.isn-AudioPlayer-audio
+			<audio$audio.spectrum-AudioPlayer-audio
 				preload='auto'
 				autoplay=store.autoplay
 				@play=handlePlay
@@ -160,8 +160,8 @@ export tag AudioPlayer
 				@error=handleError
 			>
 			if store.label
-				<div.isn-AudioPlayer-label> store.label
-			<div.isn-AudioPlayer-controls>
+				<div.spectrum-AudioPlayer-label> store.label
+			<div.spectrum-AudioPlayer-controls>
 				<ActionButton
 					icon=store.playIcon
 					label=(store.playing ? 'Pause' : 'Play')
@@ -172,9 +172,9 @@ export tag AudioPlayer
 					disabled=idle
 					@click=playPause
 				>
-				<div.isn-AudioPlayer-scrubber>
+				<div.spectrum-AudioPlayer-scrubber>
 					# `aria-valuetext` so a screen reader says "1:12 of 3:40", not "33"
-					<input.isn-AudioPlayer-range
+					<input.spectrum-AudioPlayer-range
 						type='range'
 						min=0
 						max=100
@@ -186,7 +186,7 @@ export tag AudioPlayer
 						style="--isn-audio-progress: {progress}%"
 						@input=scrub
 					>
-				<div.isn-AudioPlayer-time> timeLabel
+				<div.spectrum-AudioPlayer-time> timeLabel
 				<ActionButton
 					icon=store.volumeIcon
 					label=(store.muted ? 'Unmute' : 'Mute')
@@ -197,7 +197,7 @@ export tag AudioPlayer
 					disabled=idle
 					@click=toggleMute
 				>
-				<input.isn-AudioPlayer-range.isn-AudioPlayer-volume
+				<input.spectrum-AudioPlayer-range.spectrum-AudioPlayer-volume
 					type='range'
 					min=0
 					max=100
@@ -209,7 +209,7 @@ export tag AudioPlayer
 					style="--isn-audio-progress: {(store.muted ? 0 : store.volume) * 100}%"
 					@input=setVolume
 				>
-				<button.isn-AudioPlayer-rate.isn-Pressable
+				<button.spectrum-AudioPlayer-rate.spectrum-Pressable
 					type='button'
 					disabled=idle
 					ariaLabel="Playback speed, {store.rateLabel}"
@@ -218,7 +218,7 @@ export tag AudioPlayer
 				if store.download
 					# a download is a link, not a button: it is the one control here that goes
 					# somewhere, and a person may well want it in a new tab
-					<a.isn-AudioPlayer-download
+					<a.spectrum-AudioPlayer-download
 						href=store.src
 						download=''
 						ariaLabel='Download'
@@ -226,6 +226,6 @@ export tag AudioPlayer
 					>
 						<Icon name='Download' size='S' decorative=yes>
 			if failed
-				<div.isn-AudioPlayer-failed role='status'> 'This sound could not be loaded.'
+				<div.spectrum-AudioPlayer-failed role='status'> 'This sound could not be loaded.'
 
 connectStore(AudioPlayer, AudioPlayerStore)

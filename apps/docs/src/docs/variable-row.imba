@@ -18,17 +18,17 @@ export tag VariablePreview
 	prop name = ''
 
 	def render
-		<self.isn-VarRow-preview.isn-VarRow-preview--{kind}>
+		<self.docs-VarRow-preview.docs-VarRow-preview--{kind}>
 			if kind == 'color'
-				<span.isn-VarRow-swatch> <span style="background: {value}">
+				<span.docs-VarRow-swatch> <span style="background: {value}">
 			elif kind == 'size'
-				<span.isn-VarRow-bar style="inline-size: min({value}, 100%)">
+				<span.docs-VarRow-bar style="inline-size: min({value}, 100%)">
 			elif kind == 'opacity'
-				<span.isn-VarRow-swatch> <span style="background: var(--spectrum-gray-900); opacity: {value}">
+				<span.docs-VarRow-swatch> <span style="background: var(--spectrum-gray-900); opacity: {value}">
 			elif kind == 'font'
-				<span.isn-VarRow-font style=(name.includes('family') ? "font-family: {value}" : "font-weight: {value}")> "Aa"
+				<span.docs-VarRow-font style=(name.includes('family') ? "font-family: {value}" : "font-weight: {value}")> "Aa"
 			elif kind == 'duration'
-				<span.isn-VarRow-kind> "⏱"
+				<span.docs-VarRow-kind> "⏱"
 
 export tag VariableRow
 	prop name = ''
@@ -51,26 +51,26 @@ export tag VariableRow
 		if expanded then 'ChevronUp' else 'ChevronDown'
 
 	def render
-		<self.isn-VarRow-head>
+		<self.docs-VarRow-head>
 			<VariablePreview kind=kind value=value name=name>
 			if onCopy
-				<button.isn-VarRow-name type='button' title=t('variables.copyTitle') @click=onCopy(name)>
+				<button.docs-VarRow-name type='button' title=t('variables.copyTitle') @click=onCopy(name)>
 					copied ? t('variables.copied') : name
 			else
-				<code.isn-VarRow-name> name
+				<code.docs-VarRow-name> name
 			if label
-				<span.isn-VarRow-group> label
-			<span.isn-VarRow-value> value
+				<span.docs-VarRow-group> label
+			<span.docs-VarRow-value> value
 			if chain and chain.length > 1
-				<span.isn-VarRow-chain title=t('variables.showChain')>
+				<span.docs-VarRow-chain title=t('variables.showChain')>
 					for link, at in chain when at > 0
-						<span.isn-VarRow-arrow> "→"
+						<span.docs-VarRow-arrow> "→"
 						<code> link
 			<UsedBy name=name compact>
 			if badge
-				<span.isn-VarRow-badge> badge
+				<span.docs-VarRow-badge> badge
 			if onToggle
-				<button.isn-VarRow-toggle
+				<button.docs-VarRow-toggle
 					type='button'
 					aria-expanded=(expanded ? 'true' : 'false')
 					aria-controls=detailId
@@ -78,7 +78,7 @@ export tag VariableRow
 					@click=onToggle(name)
 				> <Icon name=toggleIcon size='S'>
 			if onRemove
-				<button.isn-VarRow-remove
+				<button.docs-VarRow-remove
 					type='button'
 					aria-label=t("themeStudio.remove", name: name)
 					@click=onRemove!

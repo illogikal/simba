@@ -24,10 +24,10 @@ export tag SteplistPreview
 		if changed
 			#applied = { ...values }
 			store.update(changed)
-		<self.isn-SteplistDemo>
+		<self.docs-SteplistDemo>
 			<Steplist store=store style=styleText @change=moved>
 
-global css .isn-SteplistDemo
+global css .docs-SteplistDemo
 	display: flex
 	justify-content: center
 	min-inline-size: 320px

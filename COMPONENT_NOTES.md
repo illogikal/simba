@@ -1510,3 +1510,127 @@ picker lost its border again. The rule now names both of the input's classes, so
 Spectrum's rather than tying with it. Worth remembering for every other place where a local
 rule overrides a Spectrum one at equal weight: a tie is not a win, it is a coin that has not
 been flipped yet.
+
+## Still to do: one CSS convention, and cutting loose from @spectrum-css
+
+Every tag currently carries two sets of classes — Spectrum's own (`spectrum-Accordion-item`)
+and ours (`isn-Accordion-item`) — and every styles file is in two halves, a generated one from
+the npm package and a local one below the `# ==== Local styles ====` marker. Both are on their
+way out: the classes unify under `spectrum-`, the halves merge into one file per component, and
+each component is then cut loose from its `@spectrum-css` package. The sweep runs alphabetically
+in batches, each taken all the way through — rename, merge, disconnect — before the next starts.
+
+Four things are deliberately left for later, so they are not lost:
+
+**Spectrum's own class names and its unused rules stay as they are, for now.** Once a file is
+ours there is a second pass worth doing: prune the rules we never use, which is a good deal of
+what the packages ship, and simplify names like `spectrum-Textfield-characterCount`. Not while
+the converter still regenerates them — it would undo the lot on the next `bun run styles`.
+
+**The tokens stay generated.** `theme/tokens.styles.imba` comes from `@spectrum-css/tokens`, and
+every component rule is a `var(--spectrum-*)` reference into it, so it is the floor the whole
+library stands on. It disconnects after the components do, not before.
+
+**The `--isn-*` custom properties are still to be renamed.** `--isn-avatar-initials-dark`,
+`--isn-loading-scrim-color`, `--isn-miller-column-width`, `--isn-carousel-per-view` and a dozen
+more: variables of our own that components declare and read. They are a separate namespace from
+classes, so the class sweep left them exactly as they are, on purpose — but they should not stay
+`isn-` once the classes have all moved. Two candidates when the time comes: `--spectrum-*`, which
+puts them beside the tokens they sit among, or `--mod-*`, which is Spectrum's name for an
+override hook and carries a promise we may not want to make about every one of them. The choice
+is worth making in one go, for all of them, rather than batch by batch.
+
+**The icon and illustration data stays connected to Adobe's packages**: `ui-icons.generated.ts`,
+`illustrations.generated.ts`, and the 396 workflow SVGs the package ships. That is data rather
+than CSS, and it is out of scope for this sweep.
+
+One thing to watch when the renaming starts, which is not theoretical: our local rules outweigh
+Spectrum's base rules only because they nest under the component's own class, so
+`.isn-Button .spectrum-Button--success` beats `.spectrum-Button--success`. Rename both to
+`spectrum-` and collapse them onto one element and the selector drops to a single class, which
+hands the win back to Spectrum in whichever file happens to load last. That is why a host element
+keeps a class of its own — `spectrum-Button-host` — rather than sharing the child's name. The
+date-picker's read-only border, further up this file, is the same mistake found the hard way.
+
+## Sweep batch 1: Accordion to Card, under one name and off the packages
+
+The first slice of the sweep described above. Sixteen components — Accordion, Action bar, Action
+button, Action group, Action menu, Asset, Asset card, Asset list, Audio player, Avatar, Badge,
+Breadcrumbs, Button, Button group, Calendar, Card — plus three things they all lean on: the Icon,
+and the `Pressable` and `Alarmed` classes in `lib/press.styles.imba`. Icon was not on the list,
+but half the library draws one, so leaving it behind would have left `isn-Icon` sitting inside
+every page in the batch.
+
+**How the names landed.** A host that already carried its own Spectrum class simply dropped the
+old one — `spectrum-Accordion`, `spectrum-ActionBar`, `spectrum-Asset`, `spectrum-AssetCard`,
+`spectrum-Avatar`, `spectrum-Badge`, `spectrum-Icon`. A host that wraps a Spectrum element kept a
+class of its own with `-host` on the end: `spectrum-Button-host` around `<a.spectrum-Button>`, and
+the same for the Action button, Action group, Action menu, Asset list, Breadcrumbs, Button group,
+Calendar and Card. Parts we invented folded into the component's namespace in Spectrum's camelCase
+— `spectrum-Accordion-itemChevron`, `spectrum-AssetList-itemThumbnailIcon`,
+`spectrum-AudioPlayer-scrubber`. Modifiers follow whichever class they sit on, so the host's are
+`spectrum-Button-host--fullWidth` and `spectrum-Breadcrumbs-host--sizeS`.
+
+**Why the host keeps a name.** Our rules outrank Spectrum's base rules by nesting under the
+component's own class: `.spectrum-Button-host .spectrum-Button--success` still carries two classes
+where a single merged name would carry one, and the winner of a tie is decided by whichever file
+loads last. The date-picker note above is what that looks like when it goes wrong.
+
+**A substitution keeps the weight.** Renaming is safe because every old name maps to exactly one
+new name — one class becomes one class, so no selector gets lighter. The trap is a *merge* of two
+different elements' names, which is why only the host-and-its-own-Spectrum-class cases merged.
+
+**What the rename turned up.** The docs home page styles its own cards with `.isn-Card` — the
+very class the Card component's host carried. The docs' `padding: 16px; border: 1px` had been
+quietly squeezing the real component inside its own documentation, which measured 220×324 instead
+of 254×347. Splitting the namespaces fixed it. That is the whole of the snapshot change for the
+card and card-container layouts; everything else came out identical.
+
+**How "identical" was checked.** The layout snapshots record each part's class name, so renaming
+necessarily rewrites them and a plain pass/fail says nothing. The old snapshots were kept, their
+names mapped through the same table, and compared with the new ones: 148 of 174 byte-identical, 24
+only gained entries (a renamed part now counts as a Spectrum part, so the test records it), and 2
+changed for the reason above. Worth repeating for every batch — it is the only way to tell a
+rename from a regression.
+
+**Then the batch left the packages.** Each of the sixteen styles files is now one body with no
+`# ==== Local styles` marker, under a header saying the package is no longer read, and the
+sixteen entries are out of `SOURCES`. Two things in `tools/spectrum-to-imba.ts` needed teaching:
+`tokensInUse` read only the local section of a styles file, since the generated half came from
+`generate()` — a file that has left SOURCES is its own from top to bottom, and reading only its
+(now absent) local section dropped every token its rules referred to, which `bun run styles
+--check` caught at once. And `component-css.test.ts` lost its per-file compile check along with
+the SOURCES entries, so every `*.styles.imba` is now compiled by a suite of its own, asserting
+that each class it writes a rule for comes out the other side.
+
+Seven packages had nothing else using them and are out of `packages/components/package.json`:
+accordion, actionbar, asset, assetcard, assetlist, breadcrumb, calendar. Eight stayed —
+actionbutton, avatar, badge, button, buttongroup, card, icon are also listed by the docs app, and
+menu is still generated for the components that have not been swept yet. They come out as the
+sweep reaches the rest.
+
+Two pages in the batch still show `isn-` classes that belong to components further down the
+alphabet: the Action bar draws a CloseButton and a FieldLabel, and the Action menu draws the
+Popover, Popup, Menu and MenuItem family. They clear when those batches land.
+
+**And the docs site took a prefix of its own.** Everything that belongs to the documentation
+rather than to the library — the stage, the guide, the variables table, the preview grid, the
+per-component demos — is `docs-` now: `docs-Stage-canvas`, `docs-Field`, `docs-VarRow`,
+`docs-CardDemo`. 285 names in all, across `docs/docs.css`, the pages and every test selector.
+
+Two traps in that pass, both worth knowing before the next batch:
+
+- **A tag class is not always a folder name.** The split between "library" and "docs chrome" was
+  made by matching each name against the folders under `src/components`, which quietly classed
+  `isn-MenuItem` and `isn-SideNavItem-link` as docs chrome: both are sub-tags living inside
+  another component's folder. The e2e suite found it the blunt way — one test waited 30 seconds
+  for `.docs-MenuItem` and the rest of the file failed behind it in under a millisecond each. A
+  cascade of instant failures after one timeout is one broken selector, not a hundred.
+- **`isn-` names that are not classes**: `@keyframes isn-shake` in `lib/press.styles.imba` is the
+  library's, so it became `spectrum-shake` with the rest of this batch. The `--isn-*` custom
+  properties (`--isn-avatar-initials-dark`, `--isn-loading-scrim-color`, and a dozen more) are a
+  separate namespace and are still `isn-`: they are variables, not classes, and nothing has been
+  decided about them yet.
+
+`tools/new-component.ts` scaffolds the new convention, so a component made today starts with
+`spectrum-<Tag>` rather than the old prefix.

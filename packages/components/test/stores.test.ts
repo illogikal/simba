@@ -462,7 +462,7 @@ describe("AvatarStore", () => {
 		store.set("status", "online");
 		expect(store.hasImage).toBe(true);
 		expect(store.showStatus).toBe(true);
-		expect(store.statusClass).toBe("isn-Avatar--online");
+		expect(store.statusClass).toBe("spectrum-Avatar--online");
 		expect(store.accessibleLabel).toBe("Ada Lovelace (online)");
 	});
 
@@ -558,8 +558,8 @@ describe("ActionButtonStore", () => {
 
 	test("variant and look become the classes the local styles key on", () => {
 		const store = createActionButtonStore({ variant: "danger", look: "outline" });
-		expect(store.variantClass).toBe("isn-ActionButton--danger");
-		expect(store.lookClass).toBe("isn-ActionButton--outline");
+		expect(store.variantClass).toBe("spectrum-ActionButton--danger");
+		expect(store.lookClass).toBe("spectrum-ActionButton--outline");
 
 		store.set("variant", "neutral"); // Spectrum's own look sets nothing
 		store.set("look", "fill");
@@ -911,12 +911,12 @@ describe("BreadcrumbsStore", () => {
 
 	test("the size and separator classes are simba's own, since Spectrum has neither", () => {
 		const store = createBreadcrumbsStore({});
-		expect(store.sizeClass).toBe("isn-Breadcrumbs--sizeM");
-		expect(store.separatorClass).toBe("isn-Breadcrumbs--separatorChevron");
+		expect(store.sizeClass).toBe("spectrum-Breadcrumbs-host--sizeM");
+		expect(store.separatorClass).toBe("spectrum-Breadcrumbs-host--separatorChevron");
 		store.set("size", "XL");
 		store.set("separator", "slash");
-		expect(store.sizeClass).toBe("isn-Breadcrumbs--sizeXL");
-		expect(store.separatorClass).toBe("isn-Breadcrumbs--separatorSlash");
+		expect(store.sizeClass).toBe("spectrum-Breadcrumbs-host--sizeXL");
+		expect(store.separatorClass).toBe("spectrum-Breadcrumbs-host--separatorSlash");
 	});
 
 	test("the looks combine, and neither is on by default", () => {

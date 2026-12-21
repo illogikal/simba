@@ -59,39 +59,9 @@ export const SOURCES: StyleSource[] = [
 		tokens: true,
 	},
 	{
-		out: "src/components/button/button.styles.imba",
-		title: "Spectrum button (base + Spectrum theme, then the Express theme)",
-		package: "@spectrum-css/button",
-		files: ["dist/index.css", "dist/themes/express.css"],
-	},
-	{
-		out: "src/components/icon/icon.styles.imba",
-		title: "Spectrum icon (sizes and fill)",
-		package: "@spectrum-css/icon",
-		files: ["dist/index.css"],
-	},
-	{
 		out: "src/components/progress-circle/progress-circle.styles.imba",
 		title: "Spectrum progress circle (base + Spectrum theme, then the Express theme)",
 		package: "@spectrum-css/progresscircle",
-		files: ["dist/index.css", "dist/themes/express.css"],
-	},
-	{
-		out: "src/components/badge/badge.styles.imba",
-		title: "Spectrum badge",
-		package: "@spectrum-css/badge",
-		files: ["dist/index.css"],
-	},
-	{
-		out: "src/components/avatar/avatar.styles.imba",
-		title: "Spectrum avatar",
-		package: "@spectrum-css/avatar",
-		files: ["dist/index.css"],
-	},
-	{
-		out: "src/components/action-button/action-button.styles.imba",
-		title: "Spectrum action button",
-		package: "@spectrum-css/actionbutton",
 		files: ["dist/index.css", "dist/themes/express.css"],
 	},
 	{
@@ -105,66 +75,6 @@ export const SOURCES: StyleSource[] = [
 		title: "Spectrum field label",
 		package: "@spectrum-css/fieldlabel",
 		files: ["dist/index.css"],
-	},
-	{
-		out: "src/components/action-group/action-group.styles.imba",
-		title: "Spectrum action group",
-		package: "@spectrum-css/actiongroup",
-		files: ["dist/index.css", "dist/themes/express.css"],
-	},
-	{
-		out: "src/components/breadcrumbs/breadcrumbs.styles.imba",
-		title: "Spectrum breadcrumbs",
-		package: "@spectrum-css/breadcrumb",
-		files: ["dist/index.css"],
-	},
-	{
-		out: "src/components/action-bar/action-bar.styles.imba",
-		title: "Spectrum action bar",
-		package: "@spectrum-css/actionbar",
-		files: ["dist/index.css", "dist/themes/express.css"],
-	},
-	{
-		out: "src/components/asset/asset.styles.imba",
-		title: "Spectrum asset",
-		package: "@spectrum-css/asset",
-		files: ["dist/index.css", "dist/themes/express.css"],
-	},
-	{
-		out: "src/components/asset-card/asset-card.styles.imba",
-		title: "Spectrum asset card",
-		package: "@spectrum-css/assetcard",
-		files: ["dist/index.css", "dist/themes/express.css"],
-	},
-	{
-		out: "src/components/asset-list/asset-list.styles.imba",
-		title: "Spectrum asset list",
-		package: "@spectrum-css/assetlist",
-		files: ["dist/index.css", "dist/themes/express.css"],
-	},
-	{
-		out: "src/components/accordion/accordion.styles.imba",
-		title: "Spectrum accordion",
-		package: "@spectrum-css/accordion",
-		files: ["dist/index.css", "dist/themes/express.css"],
-	},
-	{
-		out: "src/components/action-menu/action-menu.styles.imba",
-		title: "Spectrum action menu",
-		package: "@spectrum-css/menu",
-		files: ["dist/index.css", "dist/themes/express.css"],
-	},
-	{
-		out: "src/components/button-group/button-group.styles.imba",
-		title: "Spectrum button group",
-		package: "@spectrum-css/buttongroup",
-		files: ["dist/index.css"],
-	},
-	{
-		out: "src/components/card/card.styles.imba",
-		title: "Spectrum card",
-		package: "@spectrum-css/card",
-		files: ["dist/index.css", "dist/themes/express.css"],
 	},
 	{
 		out: "src/components/checkbox/checkbox.styles.imba",
@@ -296,12 +206,6 @@ export const SOURCES: StyleSource[] = [
 		out: "src/components/tabs/tabs.styles.imba",
 		title: "Spectrum tabs",
 		package: "@spectrum-css/tabs",
-		files: ["dist/index.css", "dist/themes/express.css"],
-	},
-	{
-		out: "src/components/calendar/calendar.styles.imba",
-		title: "Spectrum calendar",
-		package: "@spectrum-css/calendar",
 		files: ["dist/index.css", "dist/themes/express.css"],
 	},
 	{
@@ -1157,11 +1061,14 @@ function tokensInUse(tokensOut: string): Set<string> {
 		for (const [, name] of text.matchAll(TOKEN_REF)) used.add(name!);
 	};
 	for (const source of SOURCES) if (!source.tokens) add(generate(source));
+	const generatedFiles = new Set(SOURCES.map((source) => join(root, source.out)));
 	for (const file of filesUnder(join(root, "src"))) {
 		if (file === join(root, tokensOut) || !/\.(imba|ts|css)$/.test(file)) continue;
 		const text = readFileSync(file, "utf8");
-		// a style file's Spectrum part comes from generate() above, so it's counted as regenerated
-		add(file.endsWith(".styles.imba") ? splitLocal(text).local : text);
+		// A generated style file's Spectrum part comes from generate() above, so only its local
+		// section is read here. A file that has left SOURCES is the component's own from top to
+		// bottom — the whole of it counts, or the tokens its rules read would be dropped.
+		add(file.endsWith(".styles.imba") && generatedFiles.has(file) ? splitLocal(text).local : text);
 	}
 	return used;
 }

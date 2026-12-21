@@ -36,7 +36,7 @@ export tag ColorWheelPreview
 			store.update(changed)
 		# the wheel hands its hue to whatever is nested in it, so only the rest is set here
 		area.update({ colorSpace: store.colorSpace, format: store.format, disabled: store.disabled })
-		<self.isn-ColorPreview>
+		<self.docs-ColorPreview>
 			<ColorWheel store=store style=styleText @input=turned @change=turned>
 				if nested
 					<ColorArea store=area @input=imba.commit! @change=imba.commit!>

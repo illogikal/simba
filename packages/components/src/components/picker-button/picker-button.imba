@@ -36,7 +36,7 @@ export tag PickerButton
 
 	def render
 		<self.isn-PickerButton>
-			<button$button.spectrum-PickerButton.isn-Pressable.{store.sizeClass} .{store.positionClass}=store.positionClass .{store.contentClass} .{store.roundedClass}=store.roundedClass .{buttonClass}=buttonClass
+			<button$button.spectrum-PickerButton.spectrum-Pressable.{store.sizeClass} .{store.positionClass}=store.positionClass .{store.contentClass} .{store.roundedClass}=store.roundedClass .{buttonClass}=buttonClass
 				.spectrum-PickerButton--quiet=store.quiet
 				.is-open=store.open
 				.is-invalid=store.invalid

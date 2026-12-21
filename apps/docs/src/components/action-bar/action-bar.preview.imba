@@ -52,7 +52,7 @@ export tag ActionBarPreview
 				label: names[index]
 				static: store.emphasized ? 'white' : 'none'
 			})
-		<self.isn-ActionBarDemo>
+		<self.docs-ActionBarDemo>
 			<ActionBar store=store style=styleText @close=closed>
 				<ActionGroup store=group>
 					for item, index in stores

@@ -45,7 +45,7 @@ export const LOCALES: Record<string, Locale> = {
 };
 
 export const DEFAULT_LOCALE = "en";
-const STORAGE_KEY = "isn-docs-locale";
+const STORAGE_KEY = "docs-docs-locale";
 
 export const i18n = new I18n({ en });
 i18n.defaultLocale = DEFAULT_LOCALE;

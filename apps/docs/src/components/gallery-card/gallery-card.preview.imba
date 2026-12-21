@@ -17,5 +17,5 @@ export tag GalleryCardPreview
 		if next != #applied
 			#applied = next
 			store.update({ ...values, coverPhoto: values.coverPhoto or CARD_EXAMPLE })
-		<self.isn-GalleryCardDemo>
+		<self.docs-GalleryCardDemo>
 			<GalleryCard store=store style=styleText>

@@ -33,7 +33,7 @@ export tag Swatch
 
 	def render
 		<self.isn-Swatch>
-			<button.spectrum-Swatch.isn-Swatch-button.isn-Pressable.{store.sizeClass}.{store.shapeClass}.{store.roundingClass}.{store.borderClass}
+			<button.spectrum-Swatch.isn-Swatch-button.spectrum-Pressable.{store.sizeClass}.{store.shapeClass}.{store.roundingClass}.{store.borderClass}
 				.is-selected=store.selected
 				.is-nothing=store.nothing
 				.is-mixedValue=store.mixed

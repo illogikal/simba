@@ -1,9 +1,8 @@
 # Spectrum action button
 #
-# Copied from @spectrum-css/actionbutton@7.2.0 (dist/index.css, dist/themes/express.css) and converted
-# to Imba css by tools/spectrum-to-imba.ts. Regenerate with `bun run styles` after
-# updating the package instead of editing this part. A component's own rules go in the
-# "# ==== Local styles" section at the end, if the file has one: regenerating keeps it.
+# Every rule this component is drawn with. It started as @spectrum-css/actionbutton, converted to
+# Imba css by tools/spectrum-to-imba.ts, and is now the component's own: the package is no
+# longer read and `bun run styles` no longer rewrites this file. Edit it here.
 #
 # Copyright Adobe. Licensed under the Apache License, Version 2.0
 # <http://www.apache.org/licenses/LICENSE-2.0>. Distributed on an "AS IS" BASIS,
@@ -436,20 +435,20 @@ global css .spectrum.spectrum--express
 	--system-action-button-static-white-quiet-background-color-disabled: rgb(0 0 0 / 0%)
 	--system-action-button-background-color-selected-disabled: var(--spectrum-disabled-background-color)
 
-# ==== Local styles of the ActionButton tag (kept by `bun run styles`) ====
+# ---- What the ActionButton tag adds to the rules above ----
 #
 # Everything the ActionButton adds to Spectrum. Spectrum's own rules are above.
 
-global css .isn-ActionButton
+global css .spectrum-ActionButton-host
 	display: inline-block
 
 # the tag is an inline wrapper around the native <button>
-global css .isn-ActionButton
+global css .spectrum-ActionButton-host
 	display: inline-flex
 	vertical-align: middle
 
 # the live region for screen readers (action-button.imba): in the page, but not seen
-global css .isn-ActionButton-status
+global css .spectrum-ActionButton-status
 	position: absolute
 	inline-size: 1px
 	block-size: 1px
@@ -462,12 +461,12 @@ global css .isn-ActionButton-status
 
 # Pending keeps the button's own colours, a little faded, rather than Spectrum's disabled
 # grey: it is busy, not unavailable. As on Button.
-global css .isn-ActionButton .spectrum-ActionButton.is-pending
+global css .spectrum-ActionButton-host .spectrum-ActionButton.is-pending
 	cursor: default
 	opacity: 0.7
 
 # the pending spinner takes the button's text colour, so it shows on every variant
-global css .isn-ActionButton .spectrum-ActionButton .spectrum-ProgressCircle
+global css .spectrum-ActionButton-host .spectrum-ActionButton .spectrum-ProgressCircle
 	--mod-progress-circle-fill-border-color: currentColor
 	--mod-progress-circle-track-border-color: color-mix(in srgb, currentColor 30%, transparent)
 
@@ -477,7 +476,7 @@ global css .isn-ActionButton .spectrum-ActionButton .spectrum-ProgressCircle
 # theme (--isn-button-warning-fill*), because the yellow scale runs the other way in dark
 # themes; both components read the same three variables.
 
-global css .isn-ActionButton .spectrum-ActionButton.isn-ActionButton--accent
+global css .spectrum-ActionButton-host .spectrum-ActionButton.spectrum-ActionButton--accent
 	--spectrum-actionbutton-background-color-default: var(--spectrum-accent-background-color-default)
 	--spectrum-actionbutton-background-color-hover: var(--spectrum-accent-background-color-hover)
 	--spectrum-actionbutton-background-color-down: var(--spectrum-accent-background-color-down)
@@ -498,7 +497,7 @@ global css .isn-ActionButton .spectrum-ActionButton.isn-ActionButton--accent
 	--spectrum-actionbutton-background-color-selected: var(--spectrum-accent-background-color-down)
 	--spectrum-actionbutton-background-color-selected-hover: var(--spectrum-accent-background-color-down)
 
-global css .isn-ActionButton .spectrum-ActionButton.isn-ActionButton--accent.isn-ActionButton--outline
+global css .spectrum-ActionButton-host .spectrum-ActionButton.spectrum-ActionButton--accent.spectrum-ActionButton--outline
 	--spectrum-actionbutton-background-color-default: rgb(0 0 0 / 0%)
 	--spectrum-actionbutton-background-color-hover: var(--spectrum-accent-color-200)
 	--spectrum-actionbutton-background-color-down: var(--spectrum-accent-color-300)
@@ -517,7 +516,7 @@ global css .isn-ActionButton .spectrum-ActionButton.isn-ActionButton--accent.isn
 	--mod-actionbutton-content-color-focus: var(--spectrum-accent-color-1000)
 	--spectrum-actionbutton-content-color-selected: var(--spectrum-accent-color-1100)
 
-global css .isn-ActionButton .spectrum-ActionButton.isn-ActionButton--primary
+global css .spectrum-ActionButton-host .spectrum-ActionButton.spectrum-ActionButton--primary
 	--spectrum-actionbutton-background-color-default: var(--spectrum-neutral-background-color-default)
 	--spectrum-actionbutton-background-color-hover: var(--spectrum-neutral-background-color-hover)
 	--spectrum-actionbutton-background-color-down: var(--spectrum-neutral-background-color-down)
@@ -538,7 +537,7 @@ global css .isn-ActionButton .spectrum-ActionButton.isn-ActionButton--primary
 	--spectrum-actionbutton-background-color-selected: var(--spectrum-neutral-background-color-down)
 	--spectrum-actionbutton-background-color-selected-hover: var(--spectrum-neutral-background-color-down)
 
-global css .isn-ActionButton .spectrum-ActionButton.isn-ActionButton--primary.isn-ActionButton--outline
+global css .spectrum-ActionButton-host .spectrum-ActionButton.spectrum-ActionButton--primary.spectrum-ActionButton--outline
 	--spectrum-actionbutton-background-color-default: rgb(0 0 0 / 0%)
 	--spectrum-actionbutton-background-color-hover: var(--spectrum-neutral-color-200)
 	--spectrum-actionbutton-background-color-down: var(--spectrum-neutral-color-300)
@@ -557,7 +556,7 @@ global css .isn-ActionButton .spectrum-ActionButton.isn-ActionButton--primary.is
 	--mod-actionbutton-content-color-focus: var(--spectrum-neutral-color-1000)
 	--spectrum-actionbutton-content-color-selected: var(--spectrum-neutral-color-1100)
 
-global css .isn-ActionButton .spectrum-ActionButton.isn-ActionButton--success
+global css .spectrum-ActionButton-host .spectrum-ActionButton.spectrum-ActionButton--success
 	--spectrum-actionbutton-background-color-default: var(--spectrum-positive-background-color-default)
 	--spectrum-actionbutton-background-color-hover: var(--spectrum-positive-background-color-hover)
 	--spectrum-actionbutton-background-color-down: var(--spectrum-positive-background-color-down)
@@ -578,7 +577,7 @@ global css .isn-ActionButton .spectrum-ActionButton.isn-ActionButton--success
 	--spectrum-actionbutton-background-color-selected: var(--spectrum-positive-background-color-down)
 	--spectrum-actionbutton-background-color-selected-hover: var(--spectrum-positive-background-color-down)
 
-global css .isn-ActionButton .spectrum-ActionButton.isn-ActionButton--success.isn-ActionButton--outline
+global css .spectrum-ActionButton-host .spectrum-ActionButton.spectrum-ActionButton--success.spectrum-ActionButton--outline
 	--spectrum-actionbutton-background-color-default: rgb(0 0 0 / 0%)
 	--spectrum-actionbutton-background-color-hover: var(--spectrum-positive-color-200)
 	--spectrum-actionbutton-background-color-down: var(--spectrum-positive-color-300)
@@ -597,7 +596,7 @@ global css .isn-ActionButton .spectrum-ActionButton.isn-ActionButton--success.is
 	--mod-actionbutton-content-color-focus: var(--spectrum-positive-color-1000)
 	--spectrum-actionbutton-content-color-selected: var(--spectrum-positive-color-1100)
 
-global css .isn-ActionButton .spectrum-ActionButton.isn-ActionButton--danger
+global css .spectrum-ActionButton-host .spectrum-ActionButton.spectrum-ActionButton--danger
 	--spectrum-actionbutton-background-color-default: var(--spectrum-negative-background-color-default)
 	--spectrum-actionbutton-background-color-hover: var(--spectrum-negative-background-color-hover)
 	--spectrum-actionbutton-background-color-down: var(--spectrum-negative-background-color-down)
@@ -618,7 +617,7 @@ global css .isn-ActionButton .spectrum-ActionButton.isn-ActionButton--danger
 	--spectrum-actionbutton-background-color-selected: var(--spectrum-negative-background-color-down)
 	--spectrum-actionbutton-background-color-selected-hover: var(--spectrum-negative-background-color-down)
 
-global css .isn-ActionButton .spectrum-ActionButton.isn-ActionButton--danger.isn-ActionButton--outline
+global css .spectrum-ActionButton-host .spectrum-ActionButton.spectrum-ActionButton--danger.spectrum-ActionButton--outline
 	--spectrum-actionbutton-background-color-default: rgb(0 0 0 / 0%)
 	--spectrum-actionbutton-background-color-hover: var(--spectrum-negative-color-200)
 	--spectrum-actionbutton-background-color-down: var(--spectrum-negative-color-300)
@@ -637,7 +636,7 @@ global css .isn-ActionButton .spectrum-ActionButton.isn-ActionButton--danger.isn
 	--mod-actionbutton-content-color-focus: var(--spectrum-negative-color-1000)
 	--spectrum-actionbutton-content-color-selected: var(--spectrum-negative-color-1100)
 
-global css .isn-ActionButton .spectrum-ActionButton.isn-ActionButton--info
+global css .spectrum-ActionButton-host .spectrum-ActionButton.spectrum-ActionButton--info
 	--spectrum-actionbutton-background-color-default: var(--spectrum-informative-background-color-default)
 	--spectrum-actionbutton-background-color-hover: var(--spectrum-informative-background-color-hover)
 	--spectrum-actionbutton-background-color-down: var(--spectrum-informative-background-color-down)
@@ -658,7 +657,7 @@ global css .isn-ActionButton .spectrum-ActionButton.isn-ActionButton--info
 	--spectrum-actionbutton-background-color-selected: var(--spectrum-informative-background-color-down)
 	--spectrum-actionbutton-background-color-selected-hover: var(--spectrum-informative-background-color-down)
 
-global css .isn-ActionButton .spectrum-ActionButton.isn-ActionButton--info.isn-ActionButton--outline
+global css .spectrum-ActionButton-host .spectrum-ActionButton.spectrum-ActionButton--info.spectrum-ActionButton--outline
 	--spectrum-actionbutton-background-color-default: rgb(0 0 0 / 0%)
 	--spectrum-actionbutton-background-color-hover: var(--spectrum-informative-color-200)
 	--spectrum-actionbutton-background-color-down: var(--spectrum-informative-color-300)
@@ -677,7 +676,7 @@ global css .isn-ActionButton .spectrum-ActionButton.isn-ActionButton--info.isn-A
 	--mod-actionbutton-content-color-focus: var(--spectrum-informative-color-1000)
 	--spectrum-actionbutton-content-color-selected: var(--spectrum-informative-color-1100)
 
-global css .isn-ActionButton .spectrum-ActionButton.isn-ActionButton--secondary
+global css .spectrum-ActionButton-host .spectrum-ActionButton.spectrum-ActionButton--secondary
 	--spectrum-actionbutton-background-color-default: var(--spectrum-gray-100)
 	--spectrum-actionbutton-background-color-hover: var(--spectrum-gray-200)
 	--spectrum-actionbutton-background-color-down: var(--spectrum-gray-300)
@@ -698,7 +697,7 @@ global css .isn-ActionButton .spectrum-ActionButton.isn-ActionButton--secondary
 	--spectrum-actionbutton-background-color-selected: var(--spectrum-gray-300)
 	--spectrum-actionbutton-background-color-selected-hover: var(--spectrum-gray-300)
 
-global css .isn-ActionButton .spectrum-ActionButton.isn-ActionButton--secondary.isn-ActionButton--outline
+global css .spectrum-ActionButton-host .spectrum-ActionButton.spectrum-ActionButton--secondary.spectrum-ActionButton--outline
 	--spectrum-actionbutton-background-color-default: rgb(0 0 0 / 0%)
 	--spectrum-actionbutton-background-color-hover: var(--spectrum-gray-200)
 	--spectrum-actionbutton-background-color-down: var(--spectrum-gray-300)
@@ -717,7 +716,7 @@ global css .isn-ActionButton .spectrum-ActionButton.isn-ActionButton--secondary.
 	--mod-actionbutton-content-color-focus: var(--spectrum-gray-900)
 	--spectrum-actionbutton-content-color-selected: var(--spectrum-gray-900)
 
-global css .isn-ActionButton .spectrum-ActionButton.isn-ActionButton--warning
+global css .spectrum-ActionButton-host .spectrum-ActionButton.spectrum-ActionButton--warning
 	--spectrum-actionbutton-background-color-default: var(--isn-button-warning-fill)
 	--spectrum-actionbutton-background-color-hover: var(--isn-button-warning-fill-hover)
 	--spectrum-actionbutton-background-color-down: var(--isn-button-warning-fill-down)
@@ -738,7 +737,7 @@ global css .isn-ActionButton .spectrum-ActionButton.isn-ActionButton--warning
 	--spectrum-actionbutton-background-color-selected: var(--isn-button-warning-fill-down)
 	--spectrum-actionbutton-background-color-selected-hover: var(--isn-button-warning-fill-down)
 
-global css .isn-ActionButton .spectrum-ActionButton.isn-ActionButton--warning.isn-ActionButton--outline
+global css .spectrum-ActionButton-host .spectrum-ActionButton.spectrum-ActionButton--warning.spectrum-ActionButton--outline
 	--spectrum-actionbutton-background-color-default: rgb(0 0 0 / 0%)
 	--spectrum-actionbutton-background-color-hover: var(--spectrum-yellow-200)
 	--spectrum-actionbutton-background-color-down: var(--spectrum-yellow-300)
@@ -757,7 +756,7 @@ global css .isn-ActionButton .spectrum-ActionButton.isn-ActionButton--warning.is
 	--mod-actionbutton-content-color-focus: var(--spectrum-yellow-1200)
 	--spectrum-actionbutton-content-color-selected: var(--spectrum-yellow-1200)
 
-global css .isn-ActionButton .spectrum-ActionButton.isn-ActionButton--light
+global css .spectrum-ActionButton-host .spectrum-ActionButton.spectrum-ActionButton--light
 	--spectrum-actionbutton-background-color-default: var(--spectrum-transparent-white-800)
 	--spectrum-actionbutton-background-color-hover: var(--spectrum-transparent-white-900)
 	--spectrum-actionbutton-background-color-down: var(--spectrum-transparent-white-900)
@@ -778,7 +777,7 @@ global css .isn-ActionButton .spectrum-ActionButton.isn-ActionButton--light
 	--spectrum-actionbutton-background-color-selected: var(--spectrum-transparent-white-900)
 	--spectrum-actionbutton-background-color-selected-hover: var(--spectrum-transparent-white-900)
 
-global css .isn-ActionButton .spectrum-ActionButton.isn-ActionButton--light.isn-ActionButton--outline
+global css .spectrum-ActionButton-host .spectrum-ActionButton.spectrum-ActionButton--light.spectrum-ActionButton--outline
 	--spectrum-actionbutton-background-color-default: rgb(0 0 0 / 0%)
 	--spectrum-actionbutton-background-color-hover: var(--spectrum-transparent-white-200)
 	--spectrum-actionbutton-background-color-down: var(--spectrum-transparent-white-300)
@@ -797,7 +796,7 @@ global css .isn-ActionButton .spectrum-ActionButton.isn-ActionButton--light.isn-
 	--mod-actionbutton-content-color-focus: var(--spectrum-white)
 	--spectrum-actionbutton-content-color-selected: var(--spectrum-white)
 
-global css .isn-ActionButton .spectrum-ActionButton.isn-ActionButton--dark
+global css .spectrum-ActionButton-host .spectrum-ActionButton.spectrum-ActionButton--dark
 	--spectrum-actionbutton-background-color-default: var(--spectrum-transparent-black-800)
 	--spectrum-actionbutton-background-color-hover: var(--spectrum-transparent-black-900)
 	--spectrum-actionbutton-background-color-down: var(--spectrum-transparent-black-900)
@@ -818,7 +817,7 @@ global css .isn-ActionButton .spectrum-ActionButton.isn-ActionButton--dark
 	--spectrum-actionbutton-background-color-selected: var(--spectrum-transparent-black-900)
 	--spectrum-actionbutton-background-color-selected-hover: var(--spectrum-transparent-black-900)
 
-global css .isn-ActionButton .spectrum-ActionButton.isn-ActionButton--dark.isn-ActionButton--outline
+global css .spectrum-ActionButton-host .spectrum-ActionButton.spectrum-ActionButton--dark.spectrum-ActionButton--outline
 	--spectrum-actionbutton-background-color-default: rgb(0 0 0 / 0%)
 	--spectrum-actionbutton-background-color-hover: var(--spectrum-transparent-black-200)
 	--spectrum-actionbutton-background-color-down: var(--spectrum-transparent-black-300)
@@ -846,7 +845,7 @@ global css .isn-ActionButton .spectrum-ActionButton.isn-ActionButton--dark.isn-A
 # These sit after the variant rules on purpose: they share their specificity, so it is the
 # order that decides, and they come last so a button that is both quiet and outlined is quiet.
 
-global css .isn-ActionButton .spectrum-ActionButton.isn-ActionButton--accent.spectrum-ActionButton--quiet
+global css .spectrum-ActionButton-host .spectrum-ActionButton.spectrum-ActionButton--accent.spectrum-ActionButton--quiet
 	--spectrum-actionbutton-background-color-default: rgb(0 0 0 / 0%)
 	--spectrum-actionbutton-background-color-hover: var(--spectrum-accent-color-200)
 	--spectrum-actionbutton-background-color-down: var(--spectrum-accent-color-300)
@@ -867,7 +866,7 @@ global css .isn-ActionButton .spectrum-ActionButton.isn-ActionButton--accent.spe
 	--spectrum-actionbutton-background-color-selected: var(--spectrum-accent-color-300)
 	--spectrum-actionbutton-background-color-selected-hover: var(--spectrum-accent-color-400)
 
-global css .isn-ActionButton .spectrum-ActionButton.isn-ActionButton--success.spectrum-ActionButton--quiet
+global css .spectrum-ActionButton-host .spectrum-ActionButton.spectrum-ActionButton--success.spectrum-ActionButton--quiet
 	--spectrum-actionbutton-background-color-default: rgb(0 0 0 / 0%)
 	--spectrum-actionbutton-background-color-hover: var(--spectrum-positive-color-200)
 	--spectrum-actionbutton-background-color-down: var(--spectrum-positive-color-300)
@@ -888,7 +887,7 @@ global css .isn-ActionButton .spectrum-ActionButton.isn-ActionButton--success.sp
 	--spectrum-actionbutton-background-color-selected: var(--spectrum-positive-color-300)
 	--spectrum-actionbutton-background-color-selected-hover: var(--spectrum-positive-color-400)
 
-global css .isn-ActionButton .spectrum-ActionButton.isn-ActionButton--danger.spectrum-ActionButton--quiet
+global css .spectrum-ActionButton-host .spectrum-ActionButton.spectrum-ActionButton--danger.spectrum-ActionButton--quiet
 	--spectrum-actionbutton-background-color-default: rgb(0 0 0 / 0%)
 	--spectrum-actionbutton-background-color-hover: var(--spectrum-negative-color-200)
 	--spectrum-actionbutton-background-color-down: var(--spectrum-negative-color-300)
@@ -909,7 +908,7 @@ global css .isn-ActionButton .spectrum-ActionButton.isn-ActionButton--danger.spe
 	--spectrum-actionbutton-background-color-selected: var(--spectrum-negative-color-300)
 	--spectrum-actionbutton-background-color-selected-hover: var(--spectrum-negative-color-400)
 
-global css .isn-ActionButton .spectrum-ActionButton.isn-ActionButton--warning.spectrum-ActionButton--quiet
+global css .spectrum-ActionButton-host .spectrum-ActionButton.spectrum-ActionButton--warning.spectrum-ActionButton--quiet
 	--spectrum-actionbutton-background-color-default: rgb(0 0 0 / 0%)
 	--spectrum-actionbutton-background-color-hover: var(--spectrum-notice-color-200)
 	--spectrum-actionbutton-background-color-down: var(--spectrum-notice-color-300)
@@ -930,7 +929,7 @@ global css .isn-ActionButton .spectrum-ActionButton.isn-ActionButton--warning.sp
 	--spectrum-actionbutton-background-color-selected: var(--spectrum-notice-color-300)
 	--spectrum-actionbutton-background-color-selected-hover: var(--spectrum-notice-color-400)
 
-global css .isn-ActionButton .spectrum-ActionButton.isn-ActionButton--info.spectrum-ActionButton--quiet
+global css .spectrum-ActionButton-host .spectrum-ActionButton.spectrum-ActionButton--info.spectrum-ActionButton--quiet
 	--spectrum-actionbutton-background-color-default: rgb(0 0 0 / 0%)
 	--spectrum-actionbutton-background-color-hover: var(--spectrum-informative-color-200)
 	--spectrum-actionbutton-background-color-down: var(--spectrum-informative-color-300)

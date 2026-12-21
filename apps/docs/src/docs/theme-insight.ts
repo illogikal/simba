@@ -11,13 +11,16 @@
 
 import { parseRgb, type RuleLike } from "./css-vars";
 
-/** component id → the classes its rules use (`button` → .spectrum-Button, .isn-Button) */
+/** component id → the classes its rules use (`button` → .spectrum-Button, .spectrum-Button-host) */
 export function classesFor(id: string): string[] {
 	const pascal = id
 		.split("-")
 		.map((part) => part.charAt(0).toUpperCase() + part.slice(1))
 		.join("");
-	return [`.spectrum-${pascal}`, `.isn-${pascal}`];
+	// A probe element carries every class a component's rules might be written against: the
+	// Spectrum class, the host class a component keeps when it wraps a Spectrum element, and —
+	// until the renaming sweep reaches it — the old `isn-` one.
+	return [`.spectrum-${pascal}`, `.spectrum-${pascal}-host`, `.isn-${pascal}`];
 }
 
 /** Which variables each variable is defined in terms of, as the stylesheets declare them. */

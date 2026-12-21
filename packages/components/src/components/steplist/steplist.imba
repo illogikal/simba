@@ -70,7 +70,7 @@ export tag Steplist
 					# The marker is a button only where the steps can be jumped to; everywhere
 					# else it is a mark, and a button nobody can press is a button that lies.
 					if store.interactive
-						<button.spectrum-Steplist-markerContainer.isn-Steplist-marker.isn-Pressable
+						<button.spectrum-Steplist-markerContainer.isn-Steplist-marker.spectrum-Pressable
 							type='button'
 							disabled=item.disabled
 							tabIndex=(item.at == store.boundedAt ? '0' : '-1')

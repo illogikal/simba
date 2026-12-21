@@ -40,8 +40,8 @@ export tag CoachMarkPreview
 		toggleStore.update({ label: t(store.open ? 'components.coach-mark.demo.hide' : 'components.coach-mark.demo.show') })
 		previousStore.update({ label: t('components.coach-mark.demo.previous') })
 		nextStore.update({ label: t('components.coach-mark.demo.next') })
-		<self.isn-CoachMarkDemo>
-			<div.isn-CoachMarkDemo-controls>
+		<self.docs-CoachMarkDemo>
+			<div.docs-CoachMarkDemo-controls>
 				<Button store=toggleStore @click=store.toggle!>
 			<CoachMark store=store style=styleText>
 				t('components.coach-mark.demo.body')

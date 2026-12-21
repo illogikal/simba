@@ -181,7 +181,7 @@ export tag Table
 									if store.expandable
 										<div.spectrum-Table-cell.isn-Table-openCell role='gridcell'>
 											if row.detail
-												<button.isn-Table-open.isn-Pressable
+												<button.isn-Table-open.spectrum-Pressable
 													.is-open=store.isExpanded(row.key)
 													type='button'
 													ariaLabel="Show more about {row.key}"

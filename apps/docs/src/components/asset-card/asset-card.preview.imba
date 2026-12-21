@@ -21,5 +21,5 @@ export tag AssetCardPreview
 		if next != #applied
 			#applied = next
 			store.update(values)
-		<self.isn-AssetCardDemo>
+		<self.docs-AssetCardDemo>
 			<AssetCard store=store style=styleText @select=picked>

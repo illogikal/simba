@@ -28,7 +28,7 @@ export tag ThemePanel
 		#off = onSnapshot(themeOverrides) do imba.commit!
 		draftValue = studio ? studio.formatted : '#3b63fb'
 		# `list` is read-only on an input element, so Imba can't set it as a property
-		$variable.setAttribute('list', 'isn-theme-vars')
+		$variable.setAttribute('list', 'docs-theme-vars')
 
 	def unmount
 		#off..call!
@@ -78,41 +78,41 @@ export tag ThemePanel
 		globalThis.URL.revokeObjectURL(url)
 
 	def render
-		<self.isn-Panel-card.isn-Theme aria-label=t('themeStudio.title')>
-			<h2.isn-H2> t("themeStudio.title")
-			<p.isn-Help> t("themeStudio.help")
+		<self.docs-Panel-card.docs-Theme aria-label=t('themeStudio.title')>
+			<h2.docs-H2> t("themeStudio.title")
+			<p.docs-Help> t("themeStudio.help")
 
-			<div.isn-Theme-form>
-				<label.isn-Field>
-					<span.isn-Field-label> t("themeStudio.variable")
-					<input$variable.isn-Input
+			<div.docs-Theme-form>
+				<label.docs-Field>
+					<span.docs-Field-label> t("themeStudio.variable")
+					<input$variable.docs-Input
 						placeholder='--spectrum-accent-color-900'
 						value=draftName
 						@input=(self.draftName = e.target.value)
 						@keydown.enter=add!
 					>
-				<datalist id='isn-theme-vars'>
+				<datalist id='docs-theme-vars'>
 					for name in names
 						<option value=name>
-				<label.isn-Field>
-					<span.isn-Field-label> t("themeStudio.value")
-					<input.isn-Input value=draftValue @input=(self.draftValue = e.target.value) @keydown.enter=add!>
-				<label.isn-Field>
-					<span.isn-Field-label> t("themeStudio.scope")
-					<select.isn-Select value=draftScope @change=(self.draftScope = e.target.value)>
+				<label.docs-Field>
+					<span.docs-Field-label> t("themeStudio.value")
+					<input.docs-Input value=draftValue @input=(self.draftValue = e.target.value) @keydown.enter=add!>
+				<label.docs-Field>
+					<span.docs-Field-label> t("themeStudio.scope")
+					<select.docs-Select value=draftScope @change=(self.draftScope = e.target.value)>
 						for scope in OVERRIDE_SCOPES
 							<option value=scope> t("themeStudio.scopes.{scope}")
-				<div.isn-Theme-formActions>
+				<div.docs-Theme-formActions>
 					# only where there is a colour to take: the theme page has no colour picker
 					if studio
 						<Button size='S' variant='secondary' treatment='outline' @click=(self.draftValue = studio.formatted)> t("themeStudio.useCurrent")
 					<Button size='S' icon='Add' disabled=(not draftName.trim!) @click=add!> t("themeStudio.add")
 
 			if themeOverrides.count
-				<ul.isn-VarList>
+				<ul.docs-VarList>
 					for item, index in themeOverrides.list
 						const referenced = referenceOf(item.value)
-						<li.isn-VarRow.is-overridden key="{item.scope}-{item.name}">
+						<li.docs-VarRow.is-overridden key="{item.scope}-{item.name}">
 							<VariableRow
 								name=item.name
 								kind=kindOf(item.name, item.value)
@@ -122,21 +122,21 @@ export tag ThemePanel
 								onRemove=(do themeOverrides.removeAt(index))
 							>
 			else
-				<p.isn-Help> t("themeStudio.empty")
+				<p.docs-Help> t("themeStudio.empty")
 
-			<div.isn-Theme-export>
-				<label.isn-Field>
-					<span.isn-Field-label> t("themeStudio.name")
-					<input.isn-Input value=themeOverrides.name @change=themeOverrides.rename(e.target.value)>
-				<div.isn-Segmented role='group' aria-label=t('themeStudio.format')>
+			<div.docs-Theme-export>
+				<label.docs-Field>
+					<span.docs-Field-label> t("themeStudio.name")
+					<input.docs-Input value=themeOverrides.name @change=themeOverrides.rename(e.target.value)>
+				<div.docs-Segmented role='group' aria-label=t('themeStudio.format')>
 					for f in ['imba', 'css']
-						<button.isn-Segmented-item
+						<button.docs-Segmented-item
 							type='button'
 							aria-pressed=(format == f ? 'true' : 'false')
 							.is-selected=(format == f)
 							@click=(self.format = f)
 						> f == 'imba' ? t('themeStudio.formatImba') : t('themeStudio.formatCss')
-				<div.isn-Theme-exportActions>
+				<div.docs-Theme-exportActions>
 					<Button size='S' icon='Download' disabled=(not themeOverrides.count) @click=download!> t("themeStudio.download")
 					<Button size='S' variant='secondary' treatment='outline' icon='Copy' disabled=(not themeOverrides.count) @click=copy>
 						copied ? t('colorStudio.copied') : t('colorStudio.copy')

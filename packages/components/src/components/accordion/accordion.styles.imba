@@ -1,9 +1,8 @@
 # Spectrum accordion
 #
-# Copied from @spectrum-css/accordion@7.2.0 (dist/index.css, dist/themes/express.css) and converted
-# to Imba css by tools/spectrum-to-imba.ts. Regenerate with `bun run styles` after
-# updating the package instead of editing this part. A component's own rules go in the
-# "# ==== Local styles" section at the end, if the file has one: regenerating keeps it.
+# Every rule this component is drawn with. It started as @spectrum-css/accordion, converted to
+# Imba css by tools/spectrum-to-imba.ts, and is now the component's own: the package is no
+# longer read and `bun run styles` no longer rewrites this file. Edit it here.
 #
 # Copyright Adobe. Licensed under the Apache License, Version 2.0
 # <http://www.apache.org/licenses/LICENSE-2.0>. Distributed on an "AS IS" BASIS,
@@ -263,17 +262,17 @@ global css .spectrum.spectrum--express
 	--system-accordion-item-content-disabled-color: var(--spectrum-gray-400)
 	--system-accordion-item-content-color: var(--spectrum-gray-800)
 
-# ==== Local styles of the Accordion tag (kept by `bun run styles`) ====
+# ---- What the Accordion tag adds to the rules above ----
 #
 # Everything the Accordion adds to Spectrum. Spectrum's own rules are above.
 
 # Spectrum's accordion is a stack that fills what holds it; the tag is that stack.
-global css .isn-Accordion
+global css .spectrum-Accordion
 	display: block
 
 # A section is a tag of its own, so the item Spectrum lays out is the tag itself: it carries
 # the item class, and the heading and content inside it are Spectrum's own.
-global css .isn-AccordionItem
+global css .spectrum-Accordion-item
 	display: block
 
 # Spectrum turns the indicator when a section opens, and gives it a height but never a width
@@ -284,7 +283,7 @@ global css .isn-AccordionItem
 # !important — while a clone of it in the same parent turns fine, and Imba compiles a `rotate:`
 # of its own into a `--t_rotate` custom property that nothing consumes. So the svg sits in a
 # span of ours, and the span is what turns.
-global css .isn-AccordionItem-chevron
+global css .spectrum-Accordion-itemChevron
 	display: flex
 	align-items: center
 	justify-content: center
@@ -293,7 +292,7 @@ global css .isn-AccordionItem-chevron
 # The mark takes its size from Spectrum's chevron token, through the UI icon class it carries,
 # so it grows with the page's scale rather than sitting at a fixed 10px.
 
-global css .isn-AccordionItem.is-open .isn-AccordionItem-chevron
+global css .spectrum-Accordion-item.is-open .spectrum-Accordion-itemChevron
 	transform: rotate(90deg)
 
 # A section slides open and shut. The wrapper is a one-row grid going from 0fr to 1fr: a
@@ -303,7 +302,7 @@ global css .isn-AccordionItem.is-open .isn-AccordionItem-chevron
 # What a shut section hides stays out of everyone's way: `visibility: hidden` takes it out of
 # the tab order and out of a screen reader, as `display: none` did, but it can be waited for —
 # it is held back until the slide has finished, so the words do not vanish halfway down.
-global css .isn-AccordionItem-content
+global css .spectrum-Accordion-itemContentHost
 	display: grid
 	grid-template-rows: 0fr
 	visibility: hidden
@@ -312,7 +311,7 @@ global css .isn-AccordionItem-content
 	transition-timing-function: cubic-bezier(0.45, 0, 0.4, 1), linear
 	transition-delay: 0s, var(--spectrum-animation-duration-300)
 
-global css .isn-AccordionItem-content.is-open
+global css .spectrum-Accordion-itemContentHost.is-open
 	grid-template-rows: 1fr
 	visibility: visible
 	transition-delay: 0s, 0s
@@ -321,7 +320,7 @@ global css .isn-AccordionItem-content.is-open
 # its own content while the slide is running. Its padding slides with it: padding is outside
 # the row's height, so a shut section kept Spectrum's padding and stood 24px tall with nothing
 # in it.
-global css .isn-AccordionItem-content > .spectrum-Accordion-itemContent
+global css .spectrum-Accordion-itemContentHost > .spectrum-Accordion-itemContent
 	overflow: hidden
 	min-block-size: 0
 	padding-block: 0
@@ -329,33 +328,33 @@ global css .isn-AccordionItem-content > .spectrum-Accordion-itemContent
 	transition-duration: var(--spectrum-animation-duration-300)
 	transition-timing-function: cubic-bezier(0.45, 0, 0.4, 1)
 
-global css .isn-AccordionItem-content.is-open > .spectrum-Accordion-itemContent
+global css .spectrum-Accordion-itemContentHost.is-open > .spectrum-Accordion-itemContent
 	padding-block: var(--mod-accordion-item-content-area-top-to-content, var(--spectrum-accordion-item-content-area-top-to-content)) var(--mod-accordion-item-content-area-bottom-to-content, var(--spectrum-accordion-item-content-area-bottom-to-content))
 
 # Spectrum draws the content only when the section is open; with the slide, the wrapper is
 # what says so, and the content inside is always drawn.
-global css .isn-AccordionItem-content > .spectrum-Accordion-itemContent
+global css .spectrum-Accordion-itemContentHost > .spectrum-Accordion-itemContent
 	display: block
 
 # For anyone who asked for less movement, a section still opens and shuts — it just does it at
 # once, with no slide to follow.
 global css @media(prefers-reduced-motion: reduce)
-	.isn-AccordionItem-content
+	.spectrum-Accordion-itemContentHost
 		transition-duration: 0s, 0s
 		transition-delay: 0s, 0s
 
-	.isn-AccordionItem-content > .spectrum-Accordion-itemContent
+	.spectrum-Accordion-itemContentHost > .spectrum-Accordion-itemContent
 		transition-duration: 0s
 
 # The whole accordion can be taken out of use at once, section by section.
-global css .isn-Accordion.is-disabled .spectrum-Accordion-itemHeader
+global css .spectrum-Accordion.is-disabled .spectrum-Accordion-itemHeader
 	pointer-events: none
 	opacity: 0.4
 
 # Spectrum greys a disabled section's words to gray-400, which reads at about 2:1 against the
 # page — under the 4.5:1 a person needs to make it out. gray-600 is the same grey family at a
 # contrast that passes, and is what the field label uses when it is turned off.
-global css .isn-Accordion.is-disabled .spectrum-Accordion-itemContent
+global css .spectrum-Accordion.is-disabled .spectrum-Accordion-itemContent
 	color: var(--spectrum-gray-600)
 
 # ==== Mod hooks read by this file (generated by `bun run styles`) ====

@@ -1,9 +1,8 @@
 # Spectrum button (base + Spectrum theme, then the Express theme)
 #
-# Copied from @spectrum-css/button@14.2.0 (dist/index.css, dist/themes/express.css) and converted
-# to Imba css by tools/spectrum-to-imba.ts. Regenerate with `bun run styles` after
-# updating the package instead of editing this part. A component's own rules go in the
-# "# ==== Local styles" section at the end, if the file has one: regenerating keeps it.
+# Every rule this component is drawn with. It started as @spectrum-css/button, converted to
+# Imba css by tools/spectrum-to-imba.ts, and is now the component's own: the package is no
+# longer read and `bun run styles` no longer rewrites this file. Edit it here.
 #
 # Copyright Adobe. Licensed under the Apache License, Version 2.0
 # <http://www.apache.org/licenses/LICENSE-2.0>. Distributed on an "AS IS" BASIS,
@@ -759,34 +758,34 @@ global css .spectrum.spectrum--express
 	--system-button-static-black-secondary-outline-background-color-down: var(--spectrum-transparent-black-400)
 	--system-button-static-black-secondary-outline-background-color-focus: var(--spectrum-transparent-black-300)
 
-# ==== Local styles of the Button tag (kept by `bun run styles`) ====
+# ---- What the Button tag adds to the rules above ----
 #
 # Everything the Button adds to Spectrum. Spectrum's own rules are above. Restyle a button
 # through Spectrum's --mod-button-* custom properties (listed on the docs page), e.g.
 # <Button [--mod-button-border-radius:4px]>, rather than by adding rules here.
-# Every selector starts with .isn-Button (the tag), so these only reach Buttons and take
+# Every selector starts with .spectrum-Button-host (the tag), so these only reach Buttons and take
 # precedence over the Spectrum rules they refine.
 
 # the tag is an inline wrapper around the native <button>/<a>
-global css .isn-Button
+global css .spectrum-Button-host
 	display: inline-flex
 	vertical-align: middle
 	max-inline-size: 100%
 
-global css .isn-Button a.spectrum-Button
+global css .spectrum-Button-host a.spectrum-Button
 	text-decoration: none
 
 # fullWidth: the wrapper and the real button fill the container
-global css .isn-Button.isn-Button--fullWidth
+global css .spectrum-Button-host.spectrum-Button-host--fullWidth
 	display: flex
 	inline-size: 100%
 
-global css .isn-Button.isn-Button--fullWidth .spectrum-Button
+global css .spectrum-Button-host.spectrum-Button-host--fullWidth .spectrum-Button
 	inline-size: 100%
 	max-inline-size: none
 
 # the live region for screen readers (button.imba): in the page, but not seen
-global css .isn-Button-status
+global css .spectrum-Button-status
 	position: absolute
 	inline-size: 1px
 	block-size: 1px
@@ -802,7 +801,7 @@ global css .isn-Button-status
 # clickable, and hover/press don't change it.
 # The high-contrast variables come first, as in Spectrum's own rules, so forced-colors
 # mode keeps its system colors.
-global css .isn-Button .spectrum-Button.is-pending
+global css .spectrum-Button-host .spectrum-Button.is-pending
 	cursor: default
 	opacity: 0.7
 	background-color: var(--highcontrast-button-background-color-default, var(--mod-button-background-color-default, var(--spectrum-button-background-color-default)))
@@ -810,12 +809,12 @@ global css .isn-Button .spectrum-Button.is-pending
 	color: var(--highcontrast-button-content-color-default, var(--mod-button-content-color-default, var(--spectrum-button-content-color-default)))
 
 # the pending spinner takes the button's text color, so it shows on every variant
-global css .isn-Button .spectrum-Button .spectrum-ProgressCircle
+global css .spectrum-Button-host .spectrum-Button .spectrum-ProgressCircle
 	--mod-progress-circle-fill-border-color: currentColor
 	--mod-progress-circle-track-border-color: color-mix(in srgb, currentColor 30%, transparent)
 
 # disabled links have no href; keep them consistent with disabled buttons
-global css .isn-Button a.spectrum-Button.is-disabled
+global css .spectrum-Button-host a.spectrum-Button.is-disabled
 	cursor: default
 	pointer-events: none
 
@@ -835,7 +834,7 @@ global css .spectrum--dark
 	--isn-button-warning-fill-hover: var(--spectrum-yellow-1200)
 	--isn-button-warning-fill-down: var(--spectrum-yellow-1100)
 
-global css .isn-Button .spectrum-Button.spectrum-Button--success
+global css .spectrum-Button-host .spectrum-Button.spectrum-Button--success
 	--spectrum-button-background-color-default: var(--spectrum-positive-background-color-default)
 	--spectrum-button-background-color-hover: var(--spectrum-positive-background-color-hover)
 	--spectrum-button-background-color-down: var(--spectrum-positive-background-color-down)
@@ -852,7 +851,7 @@ global css .isn-Button .spectrum-Button.spectrum-Button--success
 	--spectrum-button-border-color-disabled: rgb(0 0 0 / 0%)
 	--spectrum-button-content-color-disabled: var(--spectrum-disabled-content-color)
 
-global css .isn-Button .spectrum-Button.spectrum-Button--success.spectrum-Button--outline
+global css .spectrum-Button-host .spectrum-Button.spectrum-Button--success.spectrum-Button--outline
 	--spectrum-button-background-color-default: rgb(0 0 0 / 0%)
 	--spectrum-button-background-color-hover: var(--spectrum-positive-color-200)
 	--spectrum-button-background-color-down: var(--spectrum-positive-color-300)
@@ -869,7 +868,7 @@ global css .isn-Button .spectrum-Button.spectrum-Button--success.spectrum-Button
 	--spectrum-button-border-color-disabled: var(--spectrum-disabled-border-color)
 	--spectrum-button-content-color-disabled: var(--spectrum-disabled-content-color)
 
-global css .isn-Button .spectrum-Button.spectrum-Button--danger
+global css .spectrum-Button-host .spectrum-Button.spectrum-Button--danger
 	--spectrum-button-background-color-default: var(--spectrum-negative-background-color-default)
 	--spectrum-button-background-color-hover: var(--spectrum-negative-background-color-hover)
 	--spectrum-button-background-color-down: var(--spectrum-negative-background-color-down)
@@ -886,7 +885,7 @@ global css .isn-Button .spectrum-Button.spectrum-Button--danger
 	--spectrum-button-border-color-disabled: rgb(0 0 0 / 0%)
 	--spectrum-button-content-color-disabled: var(--spectrum-disabled-content-color)
 
-global css .isn-Button .spectrum-Button.spectrum-Button--danger.spectrum-Button--outline
+global css .spectrum-Button-host .spectrum-Button.spectrum-Button--danger.spectrum-Button--outline
 	--spectrum-button-background-color-default: rgb(0 0 0 / 0%)
 	--spectrum-button-background-color-hover: var(--spectrum-negative-color-200)
 	--spectrum-button-background-color-down: var(--spectrum-negative-color-300)
@@ -903,7 +902,7 @@ global css .isn-Button .spectrum-Button.spectrum-Button--danger.spectrum-Button-
 	--spectrum-button-border-color-disabled: var(--spectrum-disabled-border-color)
 	--spectrum-button-content-color-disabled: var(--spectrum-disabled-content-color)
 
-global css .isn-Button .spectrum-Button.spectrum-Button--warning
+global css .spectrum-Button-host .spectrum-Button.spectrum-Button--warning
 	--spectrum-button-background-color-default: var(--isn-button-warning-fill)
 	--spectrum-button-background-color-hover: var(--isn-button-warning-fill-hover)
 	--spectrum-button-background-color-down: var(--isn-button-warning-fill-down)
@@ -920,7 +919,7 @@ global css .isn-Button .spectrum-Button.spectrum-Button--warning
 	--spectrum-button-border-color-disabled: rgb(0 0 0 / 0%)
 	--spectrum-button-content-color-disabled: var(--spectrum-disabled-content-color)
 
-global css .isn-Button .spectrum-Button.spectrum-Button--warning.spectrum-Button--outline
+global css .spectrum-Button-host .spectrum-Button.spectrum-Button--warning.spectrum-Button--outline
 	--spectrum-button-background-color-default: rgb(0 0 0 / 0%)
 	--spectrum-button-background-color-hover: var(--spectrum-yellow-200)
 	--spectrum-button-background-color-down: var(--spectrum-yellow-300)
@@ -937,7 +936,7 @@ global css .isn-Button .spectrum-Button.spectrum-Button--warning.spectrum-Button
 	--spectrum-button-border-color-disabled: var(--spectrum-disabled-border-color)
 	--spectrum-button-content-color-disabled: var(--spectrum-disabled-content-color)
 
-global css .isn-Button .spectrum-Button.spectrum-Button--info
+global css .spectrum-Button-host .spectrum-Button.spectrum-Button--info
 	--spectrum-button-background-color-default: var(--spectrum-informative-background-color-default)
 	--spectrum-button-background-color-hover: var(--spectrum-informative-background-color-hover)
 	--spectrum-button-background-color-down: var(--spectrum-informative-background-color-down)
@@ -954,7 +953,7 @@ global css .isn-Button .spectrum-Button.spectrum-Button--info
 	--spectrum-button-border-color-disabled: rgb(0 0 0 / 0%)
 	--spectrum-button-content-color-disabled: var(--spectrum-disabled-content-color)
 
-global css .isn-Button .spectrum-Button.spectrum-Button--info.spectrum-Button--outline
+global css .spectrum-Button-host .spectrum-Button.spectrum-Button--info.spectrum-Button--outline
 	--spectrum-button-background-color-default: rgb(0 0 0 / 0%)
 	--spectrum-button-background-color-hover: var(--spectrum-informative-color-200)
 	--spectrum-button-background-color-down: var(--spectrum-informative-color-300)
@@ -971,7 +970,7 @@ global css .isn-Button .spectrum-Button.spectrum-Button--info.spectrum-Button--o
 	--spectrum-button-border-color-disabled: var(--spectrum-disabled-border-color)
 	--spectrum-button-content-color-disabled: var(--spectrum-disabled-content-color)
 
-global css .isn-Button .spectrum-Button.spectrum-Button--light
+global css .spectrum-Button-host .spectrum-Button.spectrum-Button--light
 	--spectrum-button-background-color-default: var(--spectrum-transparent-white-800)
 	--spectrum-button-background-color-hover: var(--spectrum-transparent-white-900)
 	--spectrum-button-background-color-down: var(--spectrum-transparent-white-900)
@@ -989,7 +988,7 @@ global css .isn-Button .spectrum-Button.spectrum-Button--light
 	--spectrum-button-content-color-disabled: var(--spectrum-disabled-static-white-content-color)
 	--spectrum-button-focus-indicator-color: var(--spectrum-static-white-focus-indicator-color)
 
-global css .isn-Button .spectrum-Button.spectrum-Button--light.spectrum-Button--outline
+global css .spectrum-Button-host .spectrum-Button.spectrum-Button--light.spectrum-Button--outline
 	--spectrum-button-background-color-default: var(--spectrum-transparent-white-25)
 	--spectrum-button-background-color-hover: var(--spectrum-transparent-white-100)
 	--spectrum-button-background-color-down: var(--spectrum-transparent-white-100)
@@ -1006,7 +1005,7 @@ global css .isn-Button .spectrum-Button.spectrum-Button--light.spectrum-Button--
 	--spectrum-button-border-color-disabled: var(--spectrum-disabled-static-white-border-color)
 	--spectrum-button-content-color-disabled: var(--spectrum-disabled-static-white-content-color)
 
-global css .isn-Button .spectrum-Button.spectrum-Button--dark
+global css .spectrum-Button-host .spectrum-Button.spectrum-Button--dark
 	--spectrum-button-background-color-default: var(--spectrum-transparent-black-800)
 	--spectrum-button-background-color-hover: var(--spectrum-transparent-black-900)
 	--spectrum-button-background-color-down: var(--spectrum-transparent-black-900)
@@ -1024,7 +1023,7 @@ global css .isn-Button .spectrum-Button.spectrum-Button--dark
 	--spectrum-button-content-color-disabled: var(--spectrum-disabled-static-black-content-color)
 	--spectrum-button-focus-indicator-color: var(--spectrum-static-black-focus-indicator-color)
 
-global css .isn-Button .spectrum-Button.spectrum-Button--dark.spectrum-Button--outline
+global css .spectrum-Button-host .spectrum-Button.spectrum-Button--dark.spectrum-Button--outline
 	--spectrum-button-background-color-default: var(--spectrum-transparent-black-25)
 	--spectrum-button-background-color-hover: var(--spectrum-transparent-black-100)
 	--spectrum-button-background-color-down: var(--spectrum-transparent-black-100)
@@ -1042,27 +1041,27 @@ global css .isn-Button .spectrum-Button.spectrum-Button--dark.spectrum-Button--o
 	--spectrum-button-content-color-disabled: var(--spectrum-disabled-static-black-content-color)
 
 # the Button's content wrapper (ButtonContent in button.imba) takes no box of its own
-global css .isn-Button-content
+global css .spectrum-Button-content
 	display: contents
 
 # Pending shows the spinner in place of the icon, next to the label, rather than Spectrum's
 # spinner over a hidden label: the spinner joins the flow (Spectrum positions it absolutely),
 # the icon steps aside and the label stays visible, so the button reads "Save pending".
-global css .isn-Button .spectrum-Button
+global css .spectrum-Button-host .spectrum-Button
 	--mod-progress-circle-position: relative
 
-global css .isn-Button .spectrum-Button .spectrum-ProgressCircle
+global css .spectrum-Button-host .spectrum-Button .spectrum-ProgressCircle
 	flex-shrink: 0
 	align-self: center
 	margin-inline-start: calc(var(--spectrum-button-edge-to-visual) - var(--spectrum-button-edge-to-text))
 
-global css .isn-Button .spectrum-Button.spectrum-Button--iconOnly .spectrum-ProgressCircle
+global css .spectrum-Button-host .spectrum-Button.spectrum-Button--iconOnly .spectrum-ProgressCircle
 	margin-inline-start: 0
 
-global css .isn-Button .spectrum-Button.is-pending .spectrum-Icon
+global css .spectrum-Button-host .spectrum-Button.is-pending .spectrum-Icon
 	display: none
 
-global css .isn-Button .spectrum-Button.is-pending .spectrum-Button-label
+global css .spectrum-Button-host .spectrum-Button.is-pending .spectrum-Button-label
 	visibility: visible
 	opacity: 1
 

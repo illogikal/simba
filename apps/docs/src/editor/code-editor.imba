@@ -129,9 +129,9 @@ export tag CodeEditor
 		syncIssues!
 		editor..updateOptions(readOnly: readonly)
 
-	<self.isn-CodeEditor>
-		<div$host.isn-CodeEditor-host>
+	<self.docs-CodeEditor>
+		<div$host.docs-CodeEditor-host>
 		if failed
-			<p.isn-CodeEditor-message> t("editor.failed", error: failed)
+			<p.docs-CodeEditor-message> t("editor.failed", error: failed)
 		elif !editor
-			<p.isn-CodeEditor-message> t("editor.loading")
+			<p.docs-CodeEditor-message> t("editor.loading")

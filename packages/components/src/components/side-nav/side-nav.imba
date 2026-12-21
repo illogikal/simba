@@ -71,7 +71,7 @@ export tag SideNavItem
 				role='listitem'
 			>
 				if href
-					<a.spectrum-SideNav-itemLink.isn-SideNavItem-link.isn-Pressable
+					<a.spectrum-SideNav-itemLink.isn-SideNavItem-link.spectrum-Pressable
 						href=(disabled ? null : href)
 						ariaCurrent=(isCurrent ? 'page' : null)
 						ariaDisabled=(disabled ? 'true' : null)
@@ -81,7 +81,7 @@ export tag SideNavItem
 							<Icon.isn-SideNavItem-icon name=icon size='S'>
 						<span.spectrum-SideNav-link-text> label
 				else
-					<button.spectrum-SideNav-itemLink.isn-SideNavItem-link.isn-Pressable
+					<button.spectrum-SideNav-itemLink.isn-SideNavItem-link.spectrum-Pressable
 						type='button'
 						disabled=disabled
 						ariaCurrent=(isCurrent ? 'page' : null)

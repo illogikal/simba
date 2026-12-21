@@ -30,16 +30,16 @@ tag PresetGrid
 
 	def render
 		const Preview = preview
-		<self.isn-PresetGrid>
-			<h2.isn-H3> <a route-to="/components/{spec.id}"> spec.name
-			<p.isn-Help> spec.description
-			<div.isn-PresetGrid-items>
+		<self.docs-PresetGrid>
+			<h2.docs-H3> <a route-to="/components/{spec.id}"> spec.name
+			<p.docs-Help> spec.description
+			<div.docs-PresetGrid-items>
 				for preset in presets
-					<figure.isn-PresetCell key=preset.id>
-						<div.isn-Stage-canvas.isn-Stage-canvas--{preset.stage}.isn-PresetCell-stage>
+					<figure.docs-PresetCell key=preset.id>
+						<div.docs-Stage-canvas.docs-Stage-canvas--{preset.stage}.docs-PresetCell-stage>
 							if Preview
 								<{Preview} values=preset.values styleText=''>
-						<figcaption.isn-PresetCell-label> preset.name
+						<figcaption.docs-PresetCell-label> preset.name
 
 # One component: its preview, its presets as one-click chips, and its code.
 tag PreviewCard
@@ -63,23 +63,23 @@ tag PreviewCard
 	def render
 		initPlayground! unless playground
 		const Preview = preview
-		<self.isn-PreviewCard>
-			<header.isn-PreviewCard-head>
-				<h2.isn-H3> <a route-to="/components/{spec.id}"> spec.name
+		<self.docs-PreviewCard>
+			<header.docs-PreviewCard-head>
+				<h2.docs-H3> <a route-to="/components/{spec.id}"> spec.name
 				# a show/hide toggle: aria-expanded/-controls go to the real button
 				<Button size='S' variant='secondary' treatment=(showCode ? 'fill' : 'outline') icon='Code'
 					aria-expanded=(showCode ? 'true' : 'false')
 					aria-controls="preview-code-{spec.id}"
 					@click=(showCode = !showCode)
 				> showCode ? t('preview.hideCode') : t('preview.code')
-			<p.isn-Help> spec.description
-			<div.isn-Stage-canvas.isn-Stage-canvas--{playground.stage}.isn-PreviewCard-stage>
+			<p.docs-Help> spec.description
+			<div.docs-Stage-canvas.docs-Stage-canvas--{playground.stage}.docs-PreviewCard-stage>
 				if Preview
 					<{Preview} values=playground.valueMap styleText=''>
 			if spec.presets and spec.presets.length > 1
-				<div.isn-Chips role='group' aria-label=t("preview.presets", name: spec.name)>
+				<div.docs-Chips role='group' aria-label=t("preview.presets", name: spec.name)>
 					for p in spec.presets
-						<button.isn-Chip
+						<button.docs-Chip
 							type='button'
 							aria-pressed=(playground.preset == p.id ? 'true' : 'false')
 							.is-selected=(playground.preset == p.id)
@@ -117,13 +117,13 @@ export tag PreviewPage
 	def render
 		#loading ||= docIds.map do(id)
 			loadComponent(id).then((do imba.commit!), do imba.commit!)
-		<self.isn-PreviewPage>
-			<h1.isn-H1> t("guides.preview")
-			<p.isn-DocPage-description>
+		<self.docs-PreviewPage>
+			<h1.docs-H1> t("guides.preview")
+			<p.docs-DocPage-description>
 				t("preview.description")
-			<div.isn-Chips.isn-PreviewPage-views role='group' aria-label=t("preview.view")>
+			<div.docs-Chips.docs-PreviewPage-views role='group' aria-label=t("preview.view")>
 				for name in VIEWS
-					<button.isn-Chip
+					<button.docs-Chip
 						type='button'
 						aria-pressed=(view == name ? 'true' : 'false')
 						.is-selected=(view == name)
@@ -132,13 +132,13 @@ export tag PreviewPage
 			# the two views are separate branches, not one keyed loop: sharing the loop let Imba
 			# reuse a card's cached tag where a grid belonged
 			if view == 'presets'
-				<div.isn-PreviewGrid.isn-PreviewGrid--presets>
+				<div.docs-PreviewGrid.docs-PreviewGrid--presets>
 					for id in docIds
 						const loaded = loadedComponent(id)
 						if loaded
 							<PresetGrid key="presets-{id}" spec=loaded.spec preview=loaded.preview>
 			else
-				<div.isn-PreviewGrid>
+				<div.docs-PreviewGrid>
 					for id in docIds
 						const loaded = loadedComponent(id)
 						if loaded

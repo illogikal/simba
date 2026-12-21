@@ -20,9 +20,9 @@ export * from './action-menu.store'
 #   <ActionMenuItem label='Show grid' checkable>      # the same setting, currently off
 export tag ActionMenuItem < MenuItem
 	# The row is a MenuItem now, so its own class is `isn-MenuItem`; this keeps the old one on
-	# it as well, for a page that styled `.isn-ActionMenuItem` or looks for it.
+	# it as well, for a page that styled `.spectrum-ActionMenu-item` or looks for it.
 	def mount
-		self.classList.add('isn-ActionMenuItem')
+		self.classList.add('spectrum-ActionMenu-item')
 
 # Spectrum action menu: an action button that opens a menu of things to do. Its own data lives
 # in an ActionMenuStore (action-menu.store.imba); the rows are its children.
@@ -118,10 +118,10 @@ export tag ActionMenu
 			button.setAttribute('aria-expanded', store.open ? 'true' : 'false')
 
 	def render
-		<self.isn-ActionMenu @keydown=handleKeydown>
+		<self.spectrum-ActionMenu-host @keydown=handleKeydown>
 			# the click is taken on a wrapper of ours: @click written on the ActionButton itself
 			# would be setting the same handler slot the button already uses for its own
-			<span.isn-ActionMenu-trigger @click=toggleMenu>
+			<span.spectrum-ActionMenu-trigger @click=toggleMenu>
 				<ActionButton$trigger
 					icon=store.icon
 					label=store.label
@@ -136,7 +136,7 @@ export tag ActionMenu
 			# `card=no`: the menu paints its own, and a popover card around it would be a box
 			# inside a box. It is never narrower than the button it came from.
 			<Popover$popup
-				popupClass='isn-ActionMenu-popup'
+				popupClass='spectrum-ActionMenu-popup'
 				anchor=$trigger
 				gap=GAP
 				alignment=store.alignment

@@ -24,7 +24,7 @@ export tag CardContainerPreview
 
 	def render
 		store.update(values)
-		<self.isn-CardContainerDemo>
+		<self.docs-CardContainerDemo>
 			<CardContainer store=store style=styleText>
 				for title, index in titles
 					<Card key=index title=title coverPhoto=CARD_EXAMPLE>

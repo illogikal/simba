@@ -24,7 +24,7 @@ describe("server rendering (no DOM)", () => {
 		expect(html).toContain('aria-busy="true"');
 		expect(html).toContain('aria-label="Save pending"');
 		expect(html).toContain('aria-expanded="true"');
-		expect(html).toContain('<span class="isn-Button-status" role="status">');
+		expect(html).toContain('<span class="spectrum-Button-status" role="status">');
 		// its icon is decorative, the spinner and the ProgressCircle are progress bars
 		expect(html).toContain('aria-hidden="true"');
 		expect(html).toContain(
