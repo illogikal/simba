@@ -19,7 +19,7 @@ export * from './close-button.store'
 export tag CloseButton
 	def render
 		<self.isn-CloseButton>
-			<button.spectrum-CloseButton.isn-Pressable.{store.sizeClass}.{store.staticClass}
+			<button.spectrum-CloseButton.spectrum-Pressable.{store.sizeClass}.{store.staticClass}
 				type='button'
 				disabled=store.disabled
 				ariaLabel=store.label

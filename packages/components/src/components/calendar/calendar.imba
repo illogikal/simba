@@ -130,23 +130,23 @@ export tag Calendar
 		imba.commit!
 
 	def render
-		<self.isn-Calendar>
+		<self.spectrum-Calendar-host>
 			<div.spectrum-Calendar.{store.sizeClass}
-				.isn-Calendar--disabled=store.disabled
+				.spectrum-Calendar-host--disabled=store.disabled
 				role='group'
 				ariaLabel=(store.label or null)
 				ariaDisabled=(store.disabled ? 'true' : null)
 			>
 				<div.spectrum-Calendar-header>
 					if store.years
-						<button.spectrum-ActionButton.spectrum-ActionButton--quiet.isn-Pressable.isn-Calendar-step
+						<button.spectrum-ActionButton.spectrum-ActionButton--quiet.spectrum-Pressable.spectrum-Calendar-step
 							type='button'
 							disabled=(store.inert or !store.canGoBackYear)
 							ariaLabel=strings.previousYear
 							@click=(stepYear(-1))
 						>
 							<Icon store=storeChevronDoubleLeft>
-					<button.spectrum-ActionButton.spectrum-ActionButton--quiet.isn-Pressable.spectrum-Calendar-prevMonth.isn-Calendar-step
+					<button.spectrum-ActionButton.spectrum-ActionButton--quiet.spectrum-Pressable.spectrum-Calendar-prevMonth.spectrum-Calendar-step
 						type='button'
 						disabled=(store.inert or !store.canGoBack)
 						ariaLabel=strings.previousMonth
@@ -159,7 +159,7 @@ export tag Calendar
 					# them together ("March 2027", "März 2027", "2027年3月"). Adding the year
 					# again here read "März 2027 2027".
 					<div.spectrum-Calendar-title ariaLive='polite'> store.monthLabel
-					<button.spectrum-ActionButton.spectrum-ActionButton--quiet.isn-Pressable.spectrum-Calendar-nextMonth.isn-Calendar-step
+					<button.spectrum-ActionButton.spectrum-ActionButton--quiet.spectrum-Pressable.spectrum-Calendar-nextMonth.spectrum-Calendar-step
 						type='button'
 						disabled=(store.inert or !store.canGoForward)
 						ariaLabel=strings.nextMonth
@@ -167,7 +167,7 @@ export tag Calendar
 					>
 						<Icon store=storeChevronRight>
 					if store.years
-						<button.spectrum-ActionButton.spectrum-ActionButton--quiet.isn-Pressable.isn-Calendar-step
+						<button.spectrum-ActionButton.spectrum-ActionButton--quiet.spectrum-Pressable.spectrum-Calendar-step
 							type='button'
 							disabled=(store.inert or !store.canGoForwardYear)
 							ariaLabel=strings.nextYear
@@ -193,7 +193,7 @@ export tag Calendar
 											ariaSelected=(day.selected ? 'true' : null)
 											ariaDisabled=(day.disabled ? 'true' : null)
 										>
-											<span.spectrum-Calendar-date.isn-Calendar-day
+											<span.spectrum-Calendar-date.spectrum-Calendar-day
 												.is-today=day.today
 												.is-selected=day.selected
 												.is-disabled=day.disabled
@@ -213,20 +213,20 @@ export tag Calendar
 												@pointerenter=(store.hover(day.iso))
 											> day.date
 				if store.buttons
-					<div.isn-Calendar-buttons>
-						<button.spectrum-ActionButton.spectrum-ActionButton--quiet.isn-Pressable
+					<div.spectrum-Calendar-buttons>
+						<button.spectrum-ActionButton.spectrum-ActionButton--quiet.spectrum-Pressable
 							type='button'
 							disabled=store.inert
 							@click=goToToday
 						>
 							<span.spectrum-ActionButton-label> store.todayLabel
-						<button.spectrum-ActionButton.spectrum-ActionButton--quiet.isn-Pressable
+						<button.spectrum-ActionButton.spectrum-ActionButton--quiet.spectrum-Pressable
 							type='button'
 							disabled=(store.inert or !store.hasSelection)
 							@click=clearSelection
 						>
 							<span.spectrum-ActionButton-label> store.clearLabel
-						<button.spectrum-ActionButton.spectrum-ActionButton--quiet.isn-Pressable
+						<button.spectrum-ActionButton.spectrum-ActionButton--quiet.spectrum-Pressable
 							type='button'
 							disabled=(store.inert or !store.hasSelection)
 							@click=goToSelection

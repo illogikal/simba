@@ -33,6 +33,6 @@ export tag ColorSliderPreview
 		if changed
 			#applied = { ...values }
 			store.update(changed)
-		<self.isn-ColorPreview>
+		<self.docs-ColorPreview>
 			<ColorSlider store=store style=styleText @input=moved @change=moved>
 			<ColorReadout detail=store.detail>

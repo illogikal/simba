@@ -24,26 +24,26 @@ tag ThemeSamples
 	prop scheme = 'light'
 
 	def render
-		<self.isn-ThemeSample.spectrum.spectrum--{scheme}.spectrum--medium>
-			<div.isn-ThemeSample-head>
-				<h3.isn-H4> schemeLabel(scheme)
-			<div.isn-ThemeSample-toolbar>
+		<self.docs-ThemeSample.spectrum.spectrum--{scheme}.spectrum--medium>
+			<div.docs-ThemeSample-head>
+				<h3.docs-H4> schemeLabel(scheme)
+			<div.docs-ThemeSample-toolbar>
 				# icon-only buttons name themselves with label + hideLabel; aria-label would land
 				# on the wrapper, not on the real button inside
 				<Button size='S' icon='Edit' label=t('themePage.sample.edit') hideLabel>
 				<Button size='S' variant='secondary' treatment='outline' icon='Copy' label=t('themePage.sample.copy') hideLabel>
 				<Button size='S' variant='danger' treatment='outline' icon='Delete' label=t('themePage.sample.delete') hideLabel>
 				<ProgressCircle size='S' label=t('themePage.sample.working')>
-			<div.isn-ThemeSample-card>
-				<h4.isn-ThemeSample-title> t("themePage.sample.title")
-				<p.isn-ThemeSample-text> t("themePage.sample.text")
-				<label.isn-Field>
-					<span.isn-Field-label> t("themePage.sample.field")
-					<input.isn-Input value=t('themePage.sample.fieldValue') readonly>
-				<div.isn-ThemeSample-actions>
+			<div.docs-ThemeSample-card>
+				<h4.docs-ThemeSample-title> t("themePage.sample.title")
+				<p.docs-ThemeSample-text> t("themePage.sample.text")
+				<label.docs-Field>
+					<span.docs-Field-label> t("themePage.sample.field")
+					<input.docs-Input value=t('themePage.sample.fieldValue') readonly>
+				<div.docs-ThemeSample-actions>
 					<Button size='M'> t("themePage.sample.save")
 					<Button size='M' variant='secondary' treatment='outline'> t("themePage.sample.cancel")
-			<div.isn-ThemeSample-row>
+			<div.docs-ThemeSample-row>
 				<Button size='M' variant='primary'> t("themePage.sample.primary")
 				<Button size='M' variant='success' icon='Checkmark'> t("themePage.sample.done")
 				<Button size='M' variant='warning'> t("themePage.sample.careful")
@@ -172,78 +172,78 @@ export tag ThemePage
 		readFile(e.dataTransfer.files[0])
 
 	def render
-		<self.isn-ThemePage>
-			<h1.isn-H1> t("themePage.title")
-			<p.isn-DocPage-description> t("themePage.description")
+		<self.docs-ThemePage>
+			<h1.docs-H1> t("themePage.title")
+			<p.docs-DocPage-description> t("themePage.description")
 
-			<section.isn-Panel-card.isn-ThemeManager aria-label=t('themePage.themes')>
-				<div.isn-ThemeManager-row>
-					<label.isn-Field>
-						<span.isn-Field-label> t("themePage.themes")
-						<select.isn-Select value=themeOverrides.activeId @change=themeOverrides.select(e.target.value)>
+			<section.docs-Panel-card.docs-ThemeManager aria-label=t('themePage.themes')>
+				<div.docs-ThemeManager-row>
+					<label.docs-Field>
+						<span.docs-Field-label> t("themePage.themes")
+						<select.docs-Select value=themeOverrides.activeId @change=themeOverrides.select(e.target.value)>
 							for theme in themeOverrides.themes
 								<option value=theme.id> "{theme.name} ({theme.items.length})"
-					<div.isn-ThemeManager-actions>
+					<div.docs-ThemeManager-actions>
 						<Button size='S' icon='Add' variant='secondary' treatment='outline' @click=themeOverrides.add(t('themePage.newName'))>
 							t("themePage.newTheme")
 						<Button size='S' icon='Delete' variant='danger' treatment='outline'
 							disabled=(themeOverrides.themes.length < 2)
 							@click=themeOverrides.removeTheme(themeOverrides.activeId)
 						> t("themePage.deleteTheme")
-				<label.isn-Drop.isn-ThemeDrop
+				<label.docs-Drop.docs-ThemeDrop
 					.is-dragging=draggingFile
 					@dragover.prevent=(self.draggingFile = yes)
 					@dragleave=(self.draggingFile = no)
 					@drop.prevent=drop
 				>
-					<input.isn-Drop-input type='file' accept='.imba,.css,text/plain' @change=readFile(e.target.files[0])>
+					<input.docs-Drop-input type='file' accept='.imba,.css,text/plain' @change=readFile(e.target.files[0])>
 					<Icon name='Import' size='L'>
 					<span> t("themePage.drop")
 				if importMessage
-					<p.isn-Help role='status'> importMessage
+					<p.docs-Help role='status'> importMessage
 
 			<ThemePanel>
 
-			<section.isn-Panel-card aria-label=t('themePage.preview')>
-				<h2.isn-H2> t("themePage.preview")
-				<p.isn-Help> t("themePage.previewHelp")
-				<div.isn-ThemeSamples>
+			<section.docs-Panel-card aria-label=t('themePage.preview')>
+				<h2.docs-H2> t("themePage.preview")
+				<p.docs-Help> t("themePage.previewHelp")
+				<div.docs-ThemeSamples>
 					<ThemeSamples scheme='light'>
 					<ThemeSamples scheme='dark'>
 
-			<section.isn-Panel-card aria-label=t('themePage.variables')>
-				<h2.isn-H2> t("themePage.variables")
-				<p.isn-Help> t("themePage.variablesHelp")
-				<p.isn-Help> t("usedBy.help")
-				<div.isn-Vars-filters>
-					<label.isn-Field>
-						<span.isn-Field-label> t("variables.searchLabel")
-						<input.isn-Input type='search' placeholder=t('variables.search') value=search @input=setSearch(e.target.value)>
-					<label.isn-Field>
-						<span.isn-Field-label> t("variables.definedIn")
-						<select.isn-Select value=group @change=(self.group = e.target.value)>
+			<section.docs-Panel-card aria-label=t('themePage.variables')>
+				<h2.docs-H2> t("themePage.variables")
+				<p.docs-Help> t("themePage.variablesHelp")
+				<p.docs-Help> t("usedBy.help")
+				<div.docs-Vars-filters>
+					<label.docs-Field>
+						<span.docs-Field-label> t("variables.searchLabel")
+						<input.docs-Input type='search' placeholder=t('variables.search') value=search @input=setSearch(e.target.value)>
+					<label.docs-Field>
+						<span.docs-Field-label> t("variables.definedIn")
+						<select.docs-Select value=group @change=(self.group = e.target.value)>
 							<option value='all'> t("variables.all")
 							for g in GROUPS
 								<option value=g.value> t("variables.groups.{g.value}")
-					<div.isn-Chips role='group' aria-label=t('variables.kindsLabel')>
+					<div.docs-Chips role='group' aria-label=t('variables.kindsLabel')>
 						for k in KINDS
-							<button.isn-Chip
+							<button.docs-Chip
 								type='button'
 								aria-pressed=(kinds.indexOf(k.value) >= 0 ? 'true' : 'false')
 								.is-selected=(kinds.indexOf(k.value) >= 0)
 								@click=toggleKind(k.value)
 							> t("variables.kinds.{k.value}")
-					<label.isn-Field.isn-Field--inline>
+					<label.docs-Field.docs-Field--inline>
 						<input type='checkbox' checked=onlyOverridden @change=(self.onlyOverridden = e.target.checked)>
-						<span.isn-Field-label> t("themePage.onlyOverridden")
-				<p.isn-Help role='status'> t("themePage.found", count: filtered.length)
-				<ul.isn-VarList>
+						<span.docs-Field-label> t("themePage.onlyOverridden")
+				<p.docs-Help role='status'> t("themePage.found", count: filtered.length)
+				<ul.docs-VarList>
 					for item, index in filtered when index < shown
 						const scopes = themeOverrides.scopesFor(item.name)
 						const chain = referenceChain(item.name, mapFor(item.group))
 						const affected = componentsUsing(item.name)
 						const id = "{item.group}-{item.name}"
-						<li.isn-VarRow key=id .is-overridden=(scopes.length > 0)>
+						<li.docs-VarRow key=id .is-overridden=(scopes.length > 0)>
 							<VariableRow
 								name=item.name
 								kind=item.kind
@@ -256,13 +256,13 @@ export tag ThemePage
 								onToggle=(do self.expanded = expanded == id ? null : id)
 							>
 							if expanded == id
-								<div.isn-VarRow-detail id="detail-{id}">
-									<dl.isn-VarRow-facts>
+								<div.docs-VarRow-detail id="detail-{id}">
+									<dl.docs-VarRow-facts>
 										<dt> t("themePage.default")
 										<dd>
 											<code> item.resolved
 											if chain.length > 1
-												<span.isn-VarRow-chain>
+												<span.docs-VarRow-chain>
 													for link, at in chain when at > 0
 														<span> " → "
 														<code> link
@@ -278,14 +278,14 @@ export tag ThemePage
 												for scheme in ['light', 'dark']
 													const reading = contrastOn(item.resolved, scheme)
 													if reading
-														<span.isn-Contrast.isn-Contrast--{reading.level}>
+														<span.docs-Contrast.docs-Contrast--{reading.level}>
 															"{schemeLabel(scheme)}: {reading.ratio}:1 {reading.level}"
-									<div.isn-VarRow-set>
+									<div.docs-VarRow-set>
 										for scope in OVERRIDE_SCOPES
 											const current = themeOverrides.lookup(item.name, scope)
-											<label.isn-Field>
-												<span.isn-Field-label> t("themeStudio.scopes.{scope}")
-												<input.isn-Input
+											<label.docs-Field>
+												<span.docs-Field-label> t("themeStudio.scopes.{scope}")
+												<input.docs-Input
 													placeholder=item.resolved
 													value=(current or '')
 													@change=themeOverrides.set(item.name, e.target.value, scope)

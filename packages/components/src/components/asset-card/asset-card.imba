@@ -49,8 +49,8 @@ export tag AssetCard
 		#asset.update({ kind: store.kind, src: store.src })
 		#asset
 
-	<self.isn-AssetCard.spectrum-AssetCard.{store.selectionClass}
-		.isn-Pressable=store.selectable
+	<self.spectrum-AssetCard.{store.selectionClass}
+		.spectrum-Pressable=store.selectable
 		.is-selected=store.selected
 		.is-drop-target=store.dropTarget
 		role=(store.selectable ? 'checkbox' : null)

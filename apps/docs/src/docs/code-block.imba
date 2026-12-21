@@ -27,13 +27,13 @@ export tag CodeBlock
 		), 1500)
 		imba.commit!
 
-	<self.isn-CodeBlock>
-		<div.isn-CodeBlock-bar>
-			<span.isn-CodeBlock-title> title
+	<self.docs-CodeBlock>
+		<div.docs-CodeBlock-bar>
+			<span.docs-CodeBlock-title> title
 			<Button size='S' variant='secondary' treatment='outline' icon='Copy' @click=copy>
 				copied ? t('codeBlock.copied') : t('codeBlock.copy')
 		# the tokens join back into exactly `code`, so what is copied is what is shown;
 		# focusable, so long lines can be scrolled from the keyboard
-		<pre.isn-Pre tabindex='0'> <code.isn-Code>
+		<pre.docs-Pre tabindex='0'> <code.docs-Code>
 			for token in highlight(code, language or languageFor(title))
-				<span className=(token.kind ? "isn-Code-{token.kind}" : '')> token.text
+				<span className=(token.kind ? "docs-Code-{token.kind}" : '')> token.text

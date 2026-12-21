@@ -17,26 +17,26 @@ export tag DividerPreview
 		store.update(values)
 		<self>
 			if store.vertical
-				<div.isn-DividerPreview-row>
-					<div.isn-DividerPreview-side>
+				<div.docs-DividerPreview-row>
+					<div.docs-DividerPreview-side>
 					<Divider store=store style=styleText>
-					<div.isn-DividerPreview-side>
+					<div.docs-DividerPreview-side>
 			else
-				<div.isn-DividerPreview-block>
+				<div.docs-DividerPreview-block>
 					<Divider store=store style=styleText>
 
-global css .isn-DividerPreview-row
+global css .docs-DividerPreview-row
 	display: flex
 	align-items: center
 	gap: var(--spectrum-spacing-200)
 	block-size: 72px
 
-global css .isn-DividerPreview-side
+global css .docs-DividerPreview-side
 	inline-size: 96px
 	block-size: 48px
 	border-radius: var(--spectrum-corner-radius-100)
 	background: var(--spectrum-gray-200)
 
-global css .isn-DividerPreview-block
+global css .docs-DividerPreview-block
 	inline-size: 320px
 	max-inline-size: 100%

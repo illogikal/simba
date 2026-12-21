@@ -61,8 +61,8 @@ export tag ActionButton
 	def unmount
 		store.cancel! if #running
 
-	<self.isn-ActionButton.{store.itemClass} @click.capture=guard @click=runAction>
-		<button$button.spectrum-ActionButton.isn-Pressable.{store.sizeClass}.{store.staticClass}
+	<self.spectrum-ActionButton-host.{store.itemClass} @click.capture=guard @click=runAction>
+		<button$button.spectrum-ActionButton.spectrum-Pressable.{store.sizeClass}.{store.staticClass}
 			.{store.variantClass}
 			.{store.lookClass}
 			type='button'
@@ -71,7 +71,7 @@ export tag ActionButton
 			.is-selected=store.selected
 			.is-disabled=(store.disabled or store.waiting)
 			.is-pending=store.pending
-			.isn-Alarmed=(store.outcome == 'error' or store.outcome == 'warning')
+			.spectrum-Alarmed=(store.outcome == 'error' or store.outcome == 'warning')
 			disabled=store.disabled
 			ariaDisabled=(store.pending or store.waiting ? 'true' : null)
 			ariaBusy=(store.pending ? 'true' : null)
@@ -101,6 +101,6 @@ export tag ActionButton
 					if store.buttonLabel then store.buttonLabel else <slot>
 		# what a focused button's change of state sounds like: a reader is not told about text
 		# that changes under it, so the outcome is announced here instead
-		<span.isn-ActionButton-status role='status'> store.announcement
+		<span.spectrum-ActionButton-status role='status'> store.announcement
 
 connectStore(ActionButton, ActionButtonStore)

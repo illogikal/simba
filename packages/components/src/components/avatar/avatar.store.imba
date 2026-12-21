@@ -60,7 +60,7 @@ export const AvatarStore = types.model('AvatarStore', {
 			INITIAL_COLORS[sum % INITIAL_COLORS.length]
 
 		get statusClass
-			store.status == 'none' ? '' : "isn-Avatar--{store.status}"
+			store.status == 'none' ? '' : "spectrum-Avatar--{store.status}"
 
 		get showStatus
 			store.status != 'none'

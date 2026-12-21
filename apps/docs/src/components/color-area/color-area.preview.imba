@@ -31,6 +31,6 @@ export tag ColorAreaPreview
 		if changed
 			#applied = { ...values }
 			store.update(changed)
-		<self.isn-ColorPreview>
+		<self.docs-ColorPreview>
 			<ColorArea store=store style=styleText @input=moved @change=moved>
 			<ColorReadout detail=store.detail>

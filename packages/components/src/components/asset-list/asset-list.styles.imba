@@ -1,9 +1,8 @@
 # Spectrum asset list
 #
-# Copied from @spectrum-css/assetlist@8.3.0 (dist/index.css, dist/themes/express.css) and converted
-# to Imba css by tools/spectrum-to-imba.ts. Regenerate with `bun run styles` after
-# updating the package instead of editing this part. A component's own rules go in the
-# "# ==== Local styles" section at the end, if the file has one: regenerating keeps it.
+# Every rule this component is drawn with. It started as @spectrum-css/assetlist, converted to
+# Imba css by tools/spectrum-to-imba.ts, and is now the component's own: the package is no
+# longer read and `bun run styles` no longer rewrites this file. Edit it here.
 #
 # Copyright Adobe. Licensed under the Apache License, Version 2.0
 # <http://www.apache.org/licenses/LICENSE-2.0>. Distributed on an "AS IS" BASIS,
@@ -143,17 +142,17 @@ global css .spectrum.spectrum--express
 	--system-asset-list-item-background-color-down: var(--spectrum-gray-300)
 	--system-asset-list-item-background-color-hover: var(--spectrum-gray-200)
 
-# ==== Local styles of the AssetList tag (kept by `bun run styles`) ====
+# ---- What the AssetList tag adds to the rules above ----
 #
 # Everything the AssetList adds to Spectrum. Spectrum's own rules are above.
 
 # Spectrum's list is a column that fills what holds it; the tag is that column.
-global css .isn-AssetList
+global css .spectrum-AssetList-host
 	display: block
 
 # A row is a tag of its own, so the rows Spectrum lays out are one level in. The tag itself is
 # a block, or the rows would sit in a line of text.
-global css .isn-AssetListItem
+global css .spectrum-AssetList-itemHost
 	display: block
 
 # Spectrum draws the row's selected and hover states with an absolutely positioned `::before`
@@ -161,11 +160,11 @@ global css .isn-AssetListItem
 # that overlay sat on top of the checkbox and took every press meant for it: the row ticked
 # nothing and the box could not be reached by pointer at all. Positioning the tick puts it
 # back on top.
-global css .isn-AssetListItem-tick
+global css .spectrum-AssetList-itemTick
 	position: relative
 
 # A folder's children are indented under it, and gone when it is shut.
-global css .isn-AssetListItem-children
+global css .spectrum-AssetList-itemChildren
 	padding-inline-start: var(--spectrum-spacing-300)
 
 # A folder slides open and shut, the same way an accordion's sections do: a one-row grid whose
@@ -173,7 +172,7 @@ global css .isn-AssetListItem-children
 # other way. What a shut folder holds stays out of everyone's way — `visibility: hidden` takes
 # it out of the tab order and out of a screen reader, as `display: none` did, and it is held
 # back until the slide has finished so the rows do not vanish halfway up.
-global css .isn-AssetListItem-childrenWrap
+global css .spectrum-AssetList-itemChildrenWrap
 	display: grid
 	grid-template-rows: 0fr
 	visibility: hidden
@@ -182,37 +181,37 @@ global css .isn-AssetListItem-childrenWrap
 	transition-timing-function: cubic-bezier(0.45, 0, 0.4, 1), linear
 	transition-delay: 0s, var(--spectrum-animation-duration-300)
 
-global css .isn-AssetListItem-childrenWrap.is-open
+global css .spectrum-AssetList-itemChildrenWrap.is-open
 	grid-template-rows: 1fr
 	visibility: visible
 	transition-delay: 0s, 0s
 
 # The row is the thing with the height, so what is in it has to be allowed to be shorter than
 # its own content while the slide is running.
-global css .isn-AssetListItem-childrenWrap > .isn-AssetListItem-children
+global css .spectrum-AssetList-itemChildrenWrap > .spectrum-AssetList-itemChildren
 	overflow: hidden
 	min-block-size: 0
 
 # For anyone who asked for less movement, a folder still opens and shuts — it just does it at
 # once, with no slide to follow.
 global css @media(prefers-reduced-motion: reduce)
-	.isn-AssetListItem-childrenWrap
+	.spectrum-AssetList-itemChildrenWrap
 		transition-duration: 0s, 0s
 		transition-delay: 0s, 0s
 
 # The chevron Spectrum turns when a folder opens: it places and colours it but never sizes it.
-global css .isn-AssetListItem-chevron
+global css .spectrum-AssetList-itemChevron
 	inline-size: 10px
 	block-size: 10px
 
 # Spectrum hides the row's selector unless it is one of its own checkboxes; the row's tick is
 # the browser's, so it is shown here instead.
-global css .isn-AssetListItem .spectrum-AssetList-item.is-selectable .spectrum-AssetList-itemSelector
+global css .spectrum-AssetList-itemHost .spectrum-AssetList-item.is-selectable .spectrum-AssetList-itemSelector
 	display: inline-flex
 	align-items: center
 
 # The row's tick is the browser's checkbox, kept to the size of the mark it stands for.
-global css .isn-AssetListItem-tick input
+global css .spectrum-AssetList-itemTick input
 	inline-size: 14px
 	block-size: 14px
 	margin: 0
@@ -220,11 +219,11 @@ global css .isn-AssetListItem-tick input
 
 # Spectrum turns the chevron when a folder opens, but leaves the turn to whoever builds the
 # tree. A quarter turn down, from the same transition it already has.
-global css .isn-AssetListItem .spectrum-AssetList-item[aria-expanded="true"] .isn-AssetListItem-chevron
+global css .spectrum-AssetList-itemHost .spectrum-AssetList-item[aria-expanded="true"] .spectrum-AssetList-itemChevron
 	transform: rotate(90deg)
 
 # A row out of use takes neither pointer nor keyboard, and says so by fading.
-global css .isn-AssetListItem .spectrum-AssetList-item.is-disabled
+global css .spectrum-AssetList-itemHost .spectrum-AssetList-item.is-disabled
 	pointer-events: none
 	opacity: 0.4
 

@@ -29,7 +29,7 @@ export interface Override {
 	scope: OverrideScope;
 }
 
-export const STYLE_ELEMENT_ID = "isn-theme-overrides";
+export const STYLE_ELEMENT_ID = "docs-theme-overrides";
 
 /** The class each scope applies under. */
 export const SCOPE_CLASS: Record<OverrideScope, string> = {

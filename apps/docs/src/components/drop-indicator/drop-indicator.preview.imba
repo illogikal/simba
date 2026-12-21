@@ -14,26 +14,26 @@ export tag DropIndicatorPreview
 	def render
 		store.update(values)
 		<self>
-			<div.isn-DropIndicatorPreview
-				.isn-DropIndicatorPreview--row=store.vertical
+			<div.docs-DropIndicatorPreview
+				.docs-DropIndicatorPreview--row=store.vertical
 			>
-				<div.isn-DropIndicatorPreview-item>
+				<div.docs-DropIndicatorPreview-item>
 				<DropIndicator store=store style=styleText>
-				<div.isn-DropIndicatorPreview-item>
+				<div.docs-DropIndicatorPreview-item>
 
-global css .isn-DropIndicatorPreview
+global css .docs-DropIndicatorPreview
 	display: flex
 	flex-direction: column
 	gap: var(--spectrum-spacing-200)
 	inline-size: 320px
 	max-inline-size: 100%
 
-global css .isn-DropIndicatorPreview--row
+global css .docs-DropIndicatorPreview--row
 	flex-direction: row
 	align-items: stretch
 	block-size: 96px
 
-global css .isn-DropIndicatorPreview-item
+global css .docs-DropIndicatorPreview-item
 	flex: 1
 	min-block-size: 44px
 	border-radius: var(--spectrum-corner-radius-100)

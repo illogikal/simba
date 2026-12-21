@@ -46,7 +46,7 @@ export tag BreadcrumbItem
 		# cannot hand a slotted child a prop — so the chevron is drawn here and the trail's own
 		# rules swap it for a character or take it away.
 		<span.spectrum-Breadcrumbs-itemSeparator aria-hidden='true'>
-			<svg.isn-Breadcrumbs-chevron.spectrum-UIIcon.spectrum-UIIcon-ChevronRight100
+			<svg.spectrum-Breadcrumbs-chevron.spectrum-UIIcon.spectrum-UIIcon-ChevronRight100
 				focusable='false'
 				aria-hidden='true'
 			>
@@ -66,7 +66,7 @@ export tag BreadcrumbItem
 # you are on: mark it `current` so it is announced that way, and Spectrum will give it the
 # weight it gives the end of a trail.
 export tag Breadcrumbs
-	<self.isn-Breadcrumbs>
+	<self.spectrum-Breadcrumbs-host>
 		<nav ariaLabel=(store.label or null)>
 			<div.spectrum-Breadcrumbs.{store.trailClass}.{store.sizeClass}.{store.separatorClass} role='list'>
 				<slot>

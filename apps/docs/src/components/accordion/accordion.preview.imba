@@ -24,7 +24,7 @@ export tag AccordionPreview
 
 	def render
 		store.update(values)
-		<self.isn-AccordionDemo>
+		<self.docs-AccordionDemo>
 			<Accordion store=store style=styleText>
 				for section, index in sections
 					<AccordionItem key=index label=section.label headingLevel=2 expanded=(index == 0) disabled=store.disabled>

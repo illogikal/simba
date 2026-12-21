@@ -38,21 +38,21 @@ export tag SplitButtonPreview
 		if changed
 			#applied = { ...values }
 			store.update(changed)
-		<self.isn-SplitButtonDemo>
+		<self.docs-SplitButtonDemo>
 			<SplitButton store=store style=styleText @action=acted @select=chose @open=opened>
 				<Menu size=store.size>
 					<MenuItem label=t('components.split-button.demo.copy') value='copy'>
 					<MenuItem label=t('components.split-button.demo.template') value='template'>
 					<MenuItem label=t('components.split-button.demo.export') value='export'>
-			<span.isn-SplitButtonDemo-picked> picked
+			<span.docs-SplitButtonDemo-picked> picked
 
-global css .isn-SplitButtonDemo
+global css .docs-SplitButtonDemo
 	display: flex
 	flex-direction: column
 	align-items: center
 	gap: var(--spectrum-spacing-100)
 
-global css .isn-SplitButtonDemo-picked
+global css .docs-SplitButtonDemo-picked
 	min-block-size: 1.2em
 	font-family: var(--spectrum-sans-font-family-stack)
 	font-size: var(--spectrum-font-size-75)

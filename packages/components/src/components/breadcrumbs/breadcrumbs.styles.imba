@@ -1,9 +1,8 @@
 # Spectrum breadcrumbs
 #
-# Copied from @spectrum-css/breadcrumb@11.2.0 (dist/index.css) and converted
-# to Imba css by tools/spectrum-to-imba.ts. Regenerate with `bun run styles` after
-# updating the package instead of editing this part. A component's own rules go in the
-# "# ==== Local styles" section at the end, if the file has one: regenerating keeps it.
+# Every rule this component is drawn with. It started as @spectrum-css/breadcrumb, converted to
+# Imba css by tools/spectrum-to-imba.ts, and is now the component's own: the package is no
+# longer read and `bun run styles` no longer rewrites this file. Edit it here.
 #
 # Copyright Adobe. Licensed under the Apache License, Version 2.0
 # <http://www.apache.org/licenses/LICENSE-2.0>. Distributed on an "AS IS" BASIS,
@@ -237,20 +236,20 @@ global css .spectrum-Breadcrumbs-item.is-dragged .spectrum-Breadcrumbs-itemLink@
 	pointer-events: none
 	border-color: var(--highcontrast-breadcrumbs-focus-indicator-color, var(--mod-breadcrumbs-focus-indicator-color, var(--spectrum-breadcrumbs-focus-indicator-color)))
 
-# ==== Local styles of the Breadcrumbs tag (kept by `bun run styles`) ====
+# ---- What the Breadcrumbs tag adds to the rules above ----
 #
 # Everything the Breadcrumbs adds to Spectrum. Spectrum's own rules are above.
 
 # The trail is a navigation landmark, so the tag is a block: it sits above the page's content
 # rather than in a line of text.
-global css .isn-Breadcrumbs
+global css .spectrum-Breadcrumbs-host
 	display: block
 
 # ---- Sizes. Spectrum's breadcrumbs come in one size, with a separate set of type tokens for
 # the compact and multiline looks. Each size below moves all three sets one step along
 # Spectrum's own ladder, so compact stays a notch quieter than the plain trail at every size.
 
-global css .isn-Breadcrumbs--sizeS
+global css .spectrum-Breadcrumbs-host--sizeS
 	--spectrum-breadcrumbs-block-size: var(--spectrum-component-height-200)
 	--spectrum-breadcrumbs-font-size: var(--spectrum-font-size-100)
 	--spectrum-breadcrumbs-font-size-current: var(--spectrum-font-size-100)
@@ -259,7 +258,7 @@ global css .isn-Breadcrumbs--sizeS
 	--spectrum-breadcrumbs-font-size-multiline: var(--spectrum-font-size-50)
 	--spectrum-breadcrumbs-font-size-multiline-current: var(--spectrum-font-size-200)
 
-global css .isn-Breadcrumbs--sizeM
+global css .spectrum-Breadcrumbs-host--sizeM
 	--spectrum-breadcrumbs-block-size: var(--spectrum-component-height-300)
 	--spectrum-breadcrumbs-font-size: var(--spectrum-font-size-200)
 	--spectrum-breadcrumbs-font-size-current: var(--spectrum-font-size-200)
@@ -268,7 +267,7 @@ global css .isn-Breadcrumbs--sizeM
 	--spectrum-breadcrumbs-font-size-multiline: var(--spectrum-font-size-75)
 	--spectrum-breadcrumbs-font-size-multiline-current: var(--spectrum-font-size-300)
 
-global css .isn-Breadcrumbs--sizeL
+global css .spectrum-Breadcrumbs-host--sizeL
 	--spectrum-breadcrumbs-block-size: var(--spectrum-component-height-400)
 	--spectrum-breadcrumbs-font-size: var(--spectrum-font-size-300)
 	--spectrum-breadcrumbs-font-size-current: var(--spectrum-font-size-300)
@@ -277,7 +276,7 @@ global css .isn-Breadcrumbs--sizeL
 	--spectrum-breadcrumbs-font-size-multiline: var(--spectrum-font-size-100)
 	--spectrum-breadcrumbs-font-size-multiline-current: var(--spectrum-font-size-400)
 
-global css .isn-Breadcrumbs--sizeXL
+global css .spectrum-Breadcrumbs-host--sizeXL
 	--spectrum-breadcrumbs-block-size: var(--spectrum-component-height-500)
 	--spectrum-breadcrumbs-font-size: var(--spectrum-font-size-400)
 	--spectrum-breadcrumbs-font-size-current: var(--spectrum-font-size-400)
@@ -290,26 +289,26 @@ global css .isn-Breadcrumbs--sizeXL
 # what is seen, since a parent cannot hand a slotted child a prop. A character separator is
 # drawn by the span itself so it takes the separator's colour and spacing unchanged.
 
-global css .isn-Breadcrumbs .isn-Breadcrumbs-chevron
+global css .spectrum-Breadcrumbs-host .spectrum-Breadcrumbs-chevron
 	inline-size: 0.8em
 	block-size: 0.8em
 
-global css .isn-Breadcrumbs .spectrum-Breadcrumbs-itemSeparator
+global css .spectrum-Breadcrumbs-host .spectrum-Breadcrumbs-itemSeparator
 	display: inline-flex
 	align-items: center
 
-global css .isn-Breadcrumbs--separatorSlash .isn-Breadcrumbs-chevron, .isn-Breadcrumbs--separatorDot .isn-Breadcrumbs-chevron, .isn-Breadcrumbs--separatorNone .isn-Breadcrumbs-chevron
+global css .spectrum-Breadcrumbs-host--separatorSlash .spectrum-Breadcrumbs-chevron, .spectrum-Breadcrumbs-host--separatorDot .spectrum-Breadcrumbs-chevron, .spectrum-Breadcrumbs-host--separatorNone .spectrum-Breadcrumbs-chevron
 	display: none
 
-global css .isn-Breadcrumbs--separatorSlash .spectrum-Breadcrumbs-itemSeparator@after
+global css .spectrum-Breadcrumbs-host--separatorSlash .spectrum-Breadcrumbs-itemSeparator@after
 	content: "/"
 
-global css .isn-Breadcrumbs--separatorDot .spectrum-Breadcrumbs-itemSeparator@after
+global css .spectrum-Breadcrumbs-host--separatorDot .spectrum-Breadcrumbs-itemSeparator@after
 	content: "•"
 
 # Imba gives every tag a custom element of its own, and a custom element is display: inline
 # until something says otherwise — which left the crumbs' separators off the text's baseline.
-global css .isn-Breadcrumbs .spectrum-Breadcrumbs-item
+global css .spectrum-Breadcrumbs-host .spectrum-Breadcrumbs-item
 	display: flex
 	align-items: center
 

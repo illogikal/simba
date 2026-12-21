@@ -34,22 +34,22 @@ export tag PopoverPreview
 			#applied = { ...values }
 			store.update(changed)
 		buttonStore.update({ label: t('components.popover.demo.open') })
-		<self.isn-PopoverDemo>
+		<self.docs-PopoverDemo>
 			<Button$button store=buttonStore @click=store.toggle!>
 			<Popover store=store anchor=$button style=styleText @open=opened>
-				<div.isn-PopoverDemo-body>
-					<p.isn-PopoverDemo-text> t('components.popover.demo.text')
+				<div.docs-PopoverDemo-body>
+					<p.docs-PopoverDemo-text> t('components.popover.demo.text')
 
-global css .isn-PopoverDemo
+global css .docs-PopoverDemo
 	display: flex
 	justify-content: center
 	padding: var(--spectrum-spacing-300)
 
-global css .isn-PopoverDemo-body
+global css .docs-PopoverDemo-body
 	max-inline-size: 240px
 	padding: var(--spectrum-spacing-200)
 
-global css .isn-PopoverDemo-text
+global css .docs-PopoverDemo-text
 	margin: 0
 	font-family: var(--spectrum-sans-font-family-stack)
 	font-size: var(--spectrum-font-size-100)

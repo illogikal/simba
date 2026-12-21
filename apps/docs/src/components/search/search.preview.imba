@@ -43,8 +43,8 @@ export tag SearchPreview
 		if changed
 			#applied = { ...values }
 			store.update(changed)
-		<self.isn-SearchDemo>
+		<self.docs-SearchDemo>
 			<Search store=store style=styleText @input=typed @select=chose @clear=typed @tags=tagged @open=opened>
 
-global css .isn-SearchDemo
+global css .docs-SearchDemo
 	inline-size: min(340px, 100%)

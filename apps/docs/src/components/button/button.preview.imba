@@ -23,7 +23,7 @@ export tag ButtonPreview
 			#applied = next
 			store.update(values)
 		# full width: a form-sized container to fill, so the stage shows the difference
-		<self .isn-ButtonPreview--full=store.fullWidth>
+		<self .docs-ButtonPreview--full=store.fullWidth>
 			<Button
 				store=store
 				style=styleText

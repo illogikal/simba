@@ -34,7 +34,7 @@ export tag ButtonGroup
 		for item in items
 			item.classList.add('spectrum-ButtonGroup-item')
 
-	<self.isn-ButtonGroup>
+	<self.spectrum-ButtonGroup-host>
 		# the group is an element of its own rather than the tag's: on <self>, Imba sets `role`
 		# and `aria-label` as properties, which no attribute selector or test can see
 		<div$group.spectrum-ButtonGroup.{store.sizeClass}

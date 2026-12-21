@@ -52,7 +52,7 @@ export tag ActionGroup
 		elif e.key == 'Home' then focusEnd(e, 'first')
 		elif e.key == 'End' then focusEnd(e, 'last')
 
-	<self.isn-ActionGroup>
+	<self.spectrum-ActionGroup-host>
 		# the group is an element of its own rather than the tag's own: on <self>, Imba sets
 		# `role` as a property, which ARIA reflection exposes but no attribute selector or test
 		# can see

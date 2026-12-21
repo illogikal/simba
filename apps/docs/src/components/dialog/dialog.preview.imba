@@ -33,14 +33,14 @@ export tag DialogPreview
 		openStore.update({ label: t('components.dialog.demo.open') })
 		cancelStore.update({ label: t('components.dialog.demo.cancel') })
 		confirmStore.update({ label: t('components.dialog.demo.confirm') })
-		<self.isn-DialogDemo>
+		<self.docs-DialogDemo>
 			<Button store=openStore @click=store.show!>
 			<Dialog store=store style=styleText @close=(values.open = no)>
 				<ButtonGroup store=groupStore slot='buttons'>
 					<Button store=cancelStore @click=store.hide!>
 					<Button store=confirmStore @click=store.hide!>
 
-global css .isn-DialogDemo
+global css .docs-DialogDemo
 	display: flex
 	justify-content: center
 	padding: var(--spectrum-spacing-300)

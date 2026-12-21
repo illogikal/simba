@@ -6,7 +6,7 @@
 #
 # Everything the AudioPlayer is drawn with.
 
-global css .isn-AudioPlayer
+global css .spectrum-AudioPlayer
 	display: inline-flex
 	flex-direction: column
 	gap: var(--spectrum-spacing-75)
@@ -20,27 +20,27 @@ global css .isn-AudioPlayer
 	font-family: var(--spectrum-sans-font-family-stack)
 	font-size: var(--spectrum-font-size-100)
 
-global css .isn-AudioPlayer.is-disabled
+global css .spectrum-AudioPlayer.is-disabled
 	color: var(--spectrum-gray-600)
 
 # The sound itself is not seen: the controls above are what a person works with, and the
 # browser's own player would be a second set of them.
-global css .isn-AudioPlayer-audio
+global css .spectrum-AudioPlayer-audio
 	display: none
 
-global css .isn-AudioPlayer-label
+global css .spectrum-AudioPlayer-label
 	overflow: hidden
 	text-overflow: ellipsis
 	white-space: nowrap
 	font-weight: var(--spectrum-bold-font-weight)
 
-global css .isn-AudioPlayer-controls
+global css .spectrum-AudioPlayer-controls
 	display: flex
 	align-items: center
 	gap: var(--spectrum-spacing-100)
 
 # The scrubber takes whatever room the rest leaves.
-global css .isn-AudioPlayer-scrubber
+global css .spectrum-AudioPlayer-scrubber
 	flex: 1
 	min-inline-size: 4rem
 	display: flex
@@ -48,27 +48,27 @@ global css .isn-AudioPlayer-scrubber
 # One range input, drawn twice: a filled track behind the thumb, an empty one after it. The
 # fill is a gradient rather than a second element, because a range input has nowhere to put
 # one. `--isn-audio-progress` is how far along it is, set by the tag.
-global css .isn-AudioPlayer-range
+global css .spectrum-AudioPlayer-range
 	appearance: none
 	inline-size: 100%
 	margin: 0
 	background: transparent
 	cursor: pointer
 
-global css .isn-AudioPlayer-range@disabled
+global css .spectrum-AudioPlayer-range@disabled
 	cursor: default
 
-global css .isn-AudioPlayer-range::-webkit-slider-runnable-track
+global css .spectrum-AudioPlayer-range::-webkit-slider-runnable-track
 	block-size: var(--spectrum-border-width-200)
 	border-radius: var(--spectrum-corner-radius-100)
 	background: linear-gradient(to right, var(--spectrum-accent-color-900) var(--isn-audio-progress, 0%), var(--spectrum-gray-300) var(--isn-audio-progress, 0%))
 
-global css .isn-AudioPlayer-range::-moz-range-track
+global css .spectrum-AudioPlayer-range::-moz-range-track
 	block-size: var(--spectrum-border-width-200)
 	border-radius: var(--spectrum-corner-radius-100)
 	background: linear-gradient(to right, var(--spectrum-accent-color-900) var(--isn-audio-progress, 0%), var(--spectrum-gray-300) var(--isn-audio-progress, 0%))
 
-global css .isn-AudioPlayer-range::-webkit-slider-thumb
+global css .spectrum-AudioPlayer-range::-webkit-slider-thumb
 	appearance: none
 	inline-size: 12px
 	block-size: 12px
@@ -77,40 +77,40 @@ global css .isn-AudioPlayer-range::-webkit-slider-thumb
 	border-radius: 50%
 	background: var(--spectrum-accent-color-900)
 
-global css .isn-AudioPlayer-range::-moz-range-thumb
+global css .spectrum-AudioPlayer-range::-moz-range-thumb
 	inline-size: 12px
 	block-size: 12px
 	border: var(--spectrum-border-width-200) solid var(--spectrum-background-layer-2-color)
 	border-radius: 50%
 	background: var(--spectrum-accent-color-900)
 
-global css .isn-AudioPlayer-range@disabled::-webkit-slider-thumb
+global css .spectrum-AudioPlayer-range@disabled::-webkit-slider-thumb
 	background: var(--spectrum-gray-400)
 
-global css .isn-AudioPlayer-range@disabled::-moz-range-thumb
+global css .spectrum-AudioPlayer-range@disabled::-moz-range-thumb
 	background: var(--spectrum-gray-400)
 
-global css .isn-AudioPlayer-range@focus-visible
+global css .spectrum-AudioPlayer-range@focus-visible
 	outline: var(--spectrum-focus-indicator-thickness) solid var(--spectrum-focus-indicator-color)
 	outline-offset: var(--spectrum-focus-indicator-gap)
 
 # The volume is a short run of the same track, so the scrubber keeps the room.
-global css .isn-AudioPlayer-volume
+global css .spectrum-AudioPlayer-volume
 	flex: none
 	inline-size: 4rem
 
 # Tabular figures, so the clock does not jitter as the seconds tick over.
-global css .isn-AudioPlayer-time
+global css .spectrum-AudioPlayer-time
 	flex: none
 	font-variant-numeric: tabular-nums
 	font-size: var(--spectrum-font-size-75)
 	color: var(--spectrum-neutral-content-color-default)
 
-global css .isn-AudioPlayer.is-disabled .isn-AudioPlayer-time
+global css .spectrum-AudioPlayer.is-disabled .spectrum-AudioPlayer-time
 	color: var(--spectrum-gray-600)
 
 # The speed button says what it does in words rather than an icon, because no icon says 1.5×.
-global css .isn-AudioPlayer-rate
+global css .spectrum-AudioPlayer-rate
 	flex: none
 	min-inline-size: 3em
 	padding: var(--spectrum-spacing-50) var(--spectrum-spacing-75)
@@ -123,18 +123,18 @@ global css .isn-AudioPlayer-rate
 	font-variant-numeric: tabular-nums
 	cursor: pointer
 
-global css .isn-AudioPlayer-rate@hover
+global css .spectrum-AudioPlayer-rate@hover
 	background: var(--spectrum-gray-200)
 
-global css .isn-AudioPlayer-rate@disabled
+global css .spectrum-AudioPlayer-rate@disabled
 	color: var(--spectrum-gray-600)
 	cursor: default
 
-global css .isn-AudioPlayer-rate@focus-visible
+global css .spectrum-AudioPlayer-rate@focus-visible
 	outline: var(--spectrum-focus-indicator-thickness) solid var(--spectrum-focus-indicator-color)
 	outline-offset: var(--spectrum-focus-indicator-gap)
 
-global css .isn-AudioPlayer-download
+global css .spectrum-AudioPlayer-download
 	flex: none
 	display: flex
 	align-items: center
@@ -144,30 +144,30 @@ global css .isn-AudioPlayer-download
 	border-radius: var(--spectrum-corner-radius-100)
 	color: inherit
 
-global css .isn-AudioPlayer-download@hover
+global css .spectrum-AudioPlayer-download@hover
 	background: var(--spectrum-gray-200)
 
-global css .isn-AudioPlayer-download@focus-visible
+global css .spectrum-AudioPlayer-download@focus-visible
 	outline: var(--spectrum-focus-indicator-thickness) solid var(--spectrum-focus-indicator-color)
 	outline-offset: var(--spectrum-focus-indicator-gap)
 
-global css .isn-AudioPlayer-download svg
+global css .spectrum-AudioPlayer-download svg
 	inline-size: 12px
 	block-size: 12px
 
-global css .isn-AudioPlayer-failed
+global css .spectrum-AudioPlayer-failed
 	font-size: var(--spectrum-font-size-75)
 	color: var(--spectrum-negative-content-color-default)
 
 # The three sizes change the type and the room the row takes, not the controls themselves:
 # those are action buttons, which carry their own sizes.
-global css .isn-AudioPlayer--sizeS
+global css .spectrum-AudioPlayer--sizeS
 	min-inline-size: 15rem
 	font-size: var(--spectrum-font-size-75)
 
-global css .isn-AudioPlayer--sizeL
+global css .spectrum-AudioPlayer--sizeL
 	min-inline-size: 22rem
 	font-size: var(--spectrum-font-size-200)
 
-global css .isn-AudioPlayer--sizeL .isn-AudioPlayer-time
+global css .spectrum-AudioPlayer--sizeL .spectrum-AudioPlayer-time
 	font-size: var(--spectrum-font-size-100)

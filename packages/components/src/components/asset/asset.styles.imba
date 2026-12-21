@@ -1,9 +1,8 @@
 # Spectrum asset
 #
-# Copied from @spectrum-css/asset@7.2.0 (dist/index.css, dist/themes/express.css) and converted
-# to Imba css by tools/spectrum-to-imba.ts. Regenerate with `bun run styles` after
-# updating the package instead of editing this part. A component's own rules go in the
-# "# ==== Local styles" section at the end, if the file has one: regenerating keeps it.
+# Every rule this component is drawn with. It started as @spectrum-css/asset, converted to
+# Imba css by tools/spectrum-to-imba.ts, and is now the component's own: the package is no
+# longer read and `bun run styles` no longer rewrites this file. Edit it here.
 #
 # Copyright Adobe. Licensed under the Apache License, Version 2.0
 # <http://www.apache.org/licenses/LICENSE-2.0>. Distributed on an "AS IS" BASIS,
@@ -62,13 +61,13 @@ global css .spectrum.spectrum--express
 	--system-asset-file-background-color: var(--spectrum-gray-50)
 	--system-asset-icon-outline-color: var(--spectrum-gray-500)
 
-# ==== Local styles of the Asset tag (kept by `bun run styles`) ====
+# ---- What the Asset tag adds to the rules above ----
 #
 # Everything the Asset adds to Spectrum. Spectrum's own rules are above.
 
 # Spectrum's asset fills the box it is given, so the tag has to be a box rather than a word in
 # a line: on a card it takes the card's frame, and on its own it takes whatever size it is set.
-global css .isn-Asset
+global css .spectrum-Asset
 	display: flex
 	align-items: center
 	justify-content: center

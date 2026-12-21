@@ -10,8 +10,8 @@ export tag LanguageSwitcher
 
 	<self>
 		if Object.keys(LOCALES).length > 1
-			<label.isn-Field.isn-Field--inline>
-				<span.isn-Field-label> t("theme.language")
-				<select.isn-Select value=i18n.locale @change=change(e.target.value)>
+			<label.docs-Field.docs-Field--inline>
+				<span.docs-Field-label> t("theme.language")
+				<select.docs-Select value=i18n.locale @change=change(e.target.value)>
 					for own code, locale of LOCALES
 						<option value=code lang=code selected=(i18n.locale == code)> locale.name

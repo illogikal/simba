@@ -15,7 +15,7 @@ export tag ButtonGroupPreview
 
 	def render
 		store.update(values)
-		<self.isn-ButtonGroupDemo>
+		<self.docs-ButtonGroupDemo>
 			<ButtonGroup store=store style=styleText>
 				<Button variant='accent' label=t("components.button-group.demo.save")>
 				<Button treatment='outline' label=t("components.button-group.demo.cancel")>

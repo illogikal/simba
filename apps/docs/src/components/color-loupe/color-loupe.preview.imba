@@ -13,6 +13,6 @@ export tag ColorLoupePreview
 
 	def render
 		store.update(values)
-		<self.isn-ColorLoupeDemo>
-			<div.isn-ColorLoupeDemo-stage>
+		<self.docs-ColorLoupeDemo>
+			<div.docs-ColorLoupeDemo-stage>
 				<ColorLoupe store=store style=styleText>

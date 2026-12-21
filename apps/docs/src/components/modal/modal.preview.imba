@@ -37,20 +37,20 @@ export tag ModalPreview
 			store.update(changed)
 		openStore.update({ label: t('components.modal.demo.open') })
 		closeStore.update({ label: t('components.modal.demo.close') })
-		<self.isn-ModalDemo>
+		<self.docs-ModalDemo>
 			<Button store=openStore @click=store.show!>
 			<Modal store=store style=styleText @close=closed>
-				<div.isn-ModalDemo-body>
-					<h2.isn-ModalDemo-heading> t('components.modal.demo.heading')
-					<p.isn-ModalDemo-text> t('components.modal.demo.text')
+				<div.docs-ModalDemo-body>
+					<h2.docs-ModalDemo-heading> t('components.modal.demo.heading')
+					<p.docs-ModalDemo-text> t('components.modal.demo.text')
 					<Button store=closeStore @click=(do store.hide!; closed!)>
 
-global css .isn-ModalDemo
+global css .docs-ModalDemo
 	display: flex
 	justify-content: center
 	padding: var(--spectrum-spacing-300)
 
-global css .isn-ModalDemo-body
+global css .docs-ModalDemo-body
 	display: flex
 	flex-direction: column
 	gap: var(--spectrum-spacing-200)
@@ -59,10 +59,10 @@ global css .isn-ModalDemo-body
 	font-family: var(--spectrum-sans-font-family-stack)
 	color: var(--spectrum-neutral-content-color-default)
 
-global css .isn-ModalDemo-heading
+global css .docs-ModalDemo-heading
 	margin: 0
 	font-size: var(--spectrum-font-size-300)
 
-global css .isn-ModalDemo-text
+global css .docs-ModalDemo-text
 	margin: 0
 	font-size: var(--spectrum-font-size-100)

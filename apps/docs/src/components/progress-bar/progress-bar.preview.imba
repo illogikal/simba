@@ -10,10 +10,10 @@ export tag ProgressBarPreview
 
 	def render
 		store.update(values)
-		<self.isn-ProgressBarDemo>
+		<self.docs-ProgressBarDemo>
 			<ProgressBar store=store style=styleText>
 
-global css .isn-ProgressBarDemo
+global css .docs-ProgressBarDemo
 	display: flex
 	justify-content: center
 	min-inline-size: 240px

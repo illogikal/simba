@@ -15,11 +15,11 @@ export tag FloatingActionButtonPreview
 	def render
 		store.update(values)
 		<self>
-			<div.isn-FabPreview>
-				<div.isn-FabPreview-corner>
+			<div.docs-FabPreview>
+				<div.docs-FabPreview-corner>
 					<FloatingActionButton store=store style=styleText>
 
-global css .isn-FabPreview
+global css .docs-FabPreview
 	position: relative
 	inline-size: 320px
 	max-inline-size: 100%
@@ -27,7 +27,7 @@ global css .isn-FabPreview
 	border-radius: var(--spectrum-corner-radius-100)
 	background: var(--spectrum-gray-100)
 
-global css .isn-FabPreview-corner
+global css .docs-FabPreview-corner
 	position: absolute
 	inset-block-end: var(--spectrum-spacing-300)
 	inset-inline-end: var(--spectrum-spacing-300)

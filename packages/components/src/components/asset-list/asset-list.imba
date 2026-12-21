@@ -44,7 +44,7 @@ export tag AssetListItem
 			<img.spectrum-AssetList-itemThumbnail src=src alt=''>
 		else
 			# No picture of its own: Spectrum's workflow icon for what the row holds.
-			<Icon.spectrum-AssetList-itemThumbnail.isn-AssetListItem-thumbnailIcon
+			<Icon.spectrum-AssetList-itemThumbnail.spectrum-AssetList-itemThumbnailIcon
 				name=thumbnailIcon
 				size='M'
 				decorative=yes
@@ -68,7 +68,7 @@ export tag AssetListItem
 			e.preventDefault!
 			act!
 
-	<self.isn-AssetListItem>
+	<self.spectrum-AssetList-itemHost>
 		<div.spectrum-AssetList-item
 			.is-branch=isFolder
 			.is-selectable=selectable
@@ -85,14 +85,14 @@ export tag AssetListItem
 			if selectable
 				# Spectrum's own checkbox lives in a package simba doesn't carry, so the row uses
 				# the browser's, styled down to the mark itself.
-				<label.spectrum-AssetList-itemSelector.isn-AssetListItem-tick>
+				<label.spectrum-AssetList-itemSelector.spectrum-AssetList-itemTick>
 					# the tick is beside the row's own words, but a screen reader reads a checkbox on its
 					# own, so it says what it picks
 					<input type='checkbox' ariaLabel=label checked=selected disabled=disabled @click.stop @change=ticked>
 			thumbnail!
 			<span.spectrum-AssetList-itemLabel> label
 			if isFolder
-				<svg.spectrum-AssetList-itemChildIndicator.isn-AssetListItem-chevron.spectrum-UIIcon.spectrum-UIIcon-ChevronRight100
+				<svg.spectrum-AssetList-itemChildIndicator.spectrum-AssetList-itemChevron.spectrum-UIIcon.spectrum-UIIcon-ChevronRight100
 					focusable='false'
 					aria-hidden='true'
 				>
@@ -107,8 +107,8 @@ export tag AssetListItem
 			# wrapper is a one-row grid going from 0fr to 1fr, which is the one way to animate
 			# to a height nobody knows in advance. `hidden` cannot be used for that, so a shut
 			# folder is `visibility: hidden` instead (asset-list.styles.imba).
-			<div.isn-AssetListItem-childrenWrap .is-open=expanded>
-				<div.isn-AssetListItem-children role='group'>
+			<div.spectrum-AssetList-itemChildrenWrap .is-open=expanded>
+				<div.spectrum-AssetList-itemChildren role='group'>
 					<slot>
 
 # Spectrum asset list: a list of things — files, folders, sounds, pictures — each with its name
@@ -121,7 +121,7 @@ export tag AssetListItem
 #
 # It is a tree: a folder row holds the rows under it, and says whether it is open.
 export tag AssetList
-	<self.isn-AssetList>
+	<self.spectrum-AssetList-host>
 		<div.spectrum-AssetList role='tree' ariaLabel=store.accessibleLabel aria-multiselectable=(store.selectable ? 'true' : 'false')>
 			<slot>
 

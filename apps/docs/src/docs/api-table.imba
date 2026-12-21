@@ -6,8 +6,8 @@ import { t } from '../i18n/index'
 export tag ApiTable
 	prop spec
 
-	<self.isn-ApiTable>
-		<h2.isn-H3> t("api.props")
+	<self.docs-ApiTable>
+		<h2.docs-H3> t("api.props")
 		<table.isn-Table>
 			<thead> <tr>
 				<th> t("api.name")
@@ -22,7 +22,7 @@ export tag ApiTable
 						<td> <code> formatValue(p.default)
 						<td> p.description
 		if spec.slots and spec.slots.length
-			<h2.isn-H3> t("api.slots")
+			<h2.docs-H3> t("api.slots")
 			<table.isn-Table>
 				<thead> <tr>
 					<th> t("api.name")
@@ -33,7 +33,7 @@ export tag ApiTable
 							<td> <code> s.name
 							<td> s.description
 		if spec.events and spec.events.length
-			<h2.isn-H3> t("api.events")
+			<h2.docs-H3> t("api.events")
 			<table.isn-Table>
 				<thead> <tr>
 					<th> t("api.name")
@@ -44,7 +44,7 @@ export tag ApiTable
 							<td> <code> "@{ev.name}"
 							<td> ev.description
 		if spec.spectrum
-			<p.isn-Help>
+			<p.docs-Help>
 				t("api.styles")
 				<code> spec.spectrum.package
 				" · "

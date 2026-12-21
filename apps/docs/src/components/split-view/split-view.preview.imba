@@ -28,16 +28,16 @@ export tag SplitViewPreview
 		if changed
 			#applied = { ...values }
 			store.update(changed)
-		<self.isn-SplitViewDemo>
+		<self.docs-SplitViewDemo>
 			<SplitView store=store style=styleText @change=moved>
-				<div.isn-SplitViewDemo-pane slot='first'> t('components.split-view.demo.first')
-				<div.isn-SplitViewDemo-pane slot='second'> t('components.split-view.demo.second')
+				<div.docs-SplitViewDemo-pane slot='first'> t('components.split-view.demo.first')
+				<div.docs-SplitViewDemo-pane slot='second'> t('components.split-view.demo.second')
 
-global css .isn-SplitViewDemo
+global css .docs-SplitViewDemo
 	inline-size: min(420px, 100%)
 	block-size: 180px
 
-global css .isn-SplitViewDemo-pane
+global css .docs-SplitViewDemo-pane
 	padding: var(--spectrum-spacing-200)
 	font-family: var(--spectrum-sans-font-family-stack)
 	font-size: var(--spectrum-font-size-100)

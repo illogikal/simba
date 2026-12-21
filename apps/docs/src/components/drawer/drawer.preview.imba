@@ -26,17 +26,17 @@ export tag DrawerPreview
 			store.update(changed)
 		openStore.update({ label: t('components.drawer.demo.open') })
 		doneStore.update({ label: t('components.drawer.demo.done') })
-		<self.isn-DrawerDemo>
+		<self.docs-DrawerDemo>
 			<Button store=openStore @click=store.show!>
 			<Drawer store=store style=styleText>
-				<div.isn-DrawerDemo-footer slot='footer'>
+				<div.docs-DrawerDemo-footer slot='footer'>
 					<Button store=doneStore @click=store.hide!>
 
-global css .isn-DrawerDemo
+global css .docs-DrawerDemo
 	display: flex
 	justify-content: center
 	padding: var(--spectrum-spacing-300)
 
-global css .isn-DrawerDemo-footer
+global css .docs-DrawerDemo-footer
 	padding: var(--spectrum-spacing-300)
 	padding-block-start: 0

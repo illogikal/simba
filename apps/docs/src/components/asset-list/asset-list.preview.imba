@@ -26,7 +26,7 @@ export tag AssetListPreview
 	def render
 		store.update(values)
 		const names = rows
-		<self.isn-AssetListDemo>
+		<self.docs-AssetListDemo>
 			<AssetList store=store style=styleText>
 				<AssetListItem label=names[0] kind='file' selectable=store.selectable>
 				<AssetListItem label=names[1] kind='folder' expanded selectable=store.selectable>

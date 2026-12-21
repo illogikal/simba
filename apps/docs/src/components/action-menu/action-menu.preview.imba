@@ -48,7 +48,7 @@ export tag ActionMenuPreview
 		if next != #applied
 			#applied = next
 			store.update(values)
-		<self.isn-ActionMenuDemo>
+		<self.docs-ActionMenuDemo>
 			<ActionMenu store=store style=styleText @select=onselect @open=opened>
 				<ActionMenuItem label=t("components.action-menu.demo.rename")>
 				<ActionMenuItem label=t("components.action-menu.demo.duplicate") value='copy'>
@@ -57,4 +57,4 @@ export tag ActionMenuPreview
 				<ActionMenuItem label=t("components.action-menu.demo.rulers") value='rulers' checkable selected=rulers>
 				<ActionMenuItem label=t("components.action-menu.demo.delete") disabled>
 			if picked
-				<span.isn-ActionMenuDemo-picked> picked
+				<span.docs-ActionMenuDemo-picked> picked

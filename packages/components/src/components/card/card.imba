@@ -47,13 +47,13 @@ export tag Card
 		e.preventDefault!
 		pick(e)
 
-	<self.isn-Card>
+	<self.spectrum-Card-host>
 		<div$card.spectrum-Card
 			.{store.variantClass}
 			.{store.orientationClass}
 			.is-selected=store.selected
 			.is-drop-target=store.dropTarget
-			.isn-Card-pickable=store.selectable
+			.spectrum-Card-pickable=store.selectable
 			role=(store.selectable ? 'button' : null)
 			ariaPressed=(store.selectable ? (store.selected ? 'true' : 'false') : null)
 			@click=pick
@@ -61,7 +61,7 @@ export tag Card
 		>
 			# the preview takes the place of the cover photo: a card has one picture, however
 			# it is drawn
-			<div.spectrum-Card-preview.isn-Card-preview>
+			<div.spectrum-Card-preview>
 				<slot name='preview'>
 					if store.coverPhoto
 						<div.spectrum-Card-coverPhoto style=store.coverPhotoStyle role='presentation'>
@@ -70,7 +70,7 @@ export tag Card
 					<div.spectrum-Card-header>
 						if store.title
 							<div.spectrum-Card-title> store.title
-						<div.isn-Card-actionButton>
+						<div.spectrum-Card-actionButton>
 							<slot name='actions'>
 					if store.subtitle
 						<div.spectrum-Card-subtitle> store.subtitle

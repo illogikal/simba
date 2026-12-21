@@ -27,7 +27,7 @@ const sheets = [
 				selectorText: ".spectrum-Button--accent",
 				style: style({ "background-color": "var(--spectrum-accent-background-color-default)" }),
 			},
-			{ selectorText: ".isn-Button", style: style({ "border-radius": "var(--spectrum-corner-radius-100)" }) },
+			{ selectorText: ".spectrum-Button-host", style: style({ "border-radius": "var(--spectrum-corner-radius-100)" }) },
 			{
 				// nested in a media query, and touching two components at once
 				cssRules: [
@@ -51,8 +51,12 @@ const raw = new Map([
 
 describe("what an override reaches", () => {
 	test("a component id becomes the classes its rules use", () => {
-		expect(classesFor("button")).toEqual([".spectrum-Button", ".isn-Button"]);
-		expect(classesFor("progress-circle")).toEqual([".spectrum-ProgressCircle", ".isn-ProgressCircle"]);
+		expect(classesFor("button")).toEqual([".spectrum-Button", ".spectrum-Button-host", ".isn-Button"]);
+		expect(classesFor("progress-circle")).toEqual([
+			".spectrum-ProgressCircle",
+			".spectrum-ProgressCircle-host",
+			".isn-ProgressCircle",
+		]);
 	});
 
 	test("variables that resolve through a variable, however many steps away", () => {

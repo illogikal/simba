@@ -185,7 +185,7 @@ export tag Picker
 					@keydown=handleKeydown
 				>
 			else
-				<button$field.spectrum-Picker.isn-Pressable.{store.sizeClass}
+				<button$field.spectrum-Picker.spectrum-Pressable.{store.sizeClass}
 					.spectrum-Picker--quiet=store.quiet
 					.spectrum-Picker--sideLabel=store.sideLabel
 					.is-open=store.open

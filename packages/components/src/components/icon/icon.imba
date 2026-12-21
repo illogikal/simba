@@ -16,8 +16,8 @@ export tag Icon
 
 	def render
 		load! if store.needsLoad
-		<self.isn-Icon.spectrum-Icon.spectrum-Icon--size{store.size}
-			.isn-Icon--flipRtl=store.flipRtl
+		<self.spectrum-Icon.spectrum-Icon--size{store.size}
+			.spectrum-Icon--flipRtl=store.flipRtl
 			role=(store.decorative ? null : 'img')
 			ariaLabel=(store.label or null)
 			ariaHidden=(store.decorative ? 'true' : null)

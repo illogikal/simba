@@ -114,7 +114,7 @@ writeFileSync(
 #
 ${local ? `# Everything the ${Tag} is drawn with.` : `# Everything the ${Tag} adds to Spectrum. Spectrum's own rules are above.`}
 
-global css .isn-${Tag}
+global css .spectrum-${Tag}
 	display: inline-block
 `,
 );
@@ -159,7 +159,7 @@ export * from './${name}.store'
 # Spectrum ${title}. All of its data lives in a ${Tag}Store (${name}.store.imba):
 # <${Tag} size='L'> "Label"  or  <${Tag} store=myStore>
 export tag ${Tag}
-	<self.isn-${Tag}.spectrum-${Tag}.{store.sizeClass}>
+	<self.spectrum-${Tag}.{store.sizeClass}>
 		<slot> store.label
 
 connectStore(${Tag}, ${Tag}Store)

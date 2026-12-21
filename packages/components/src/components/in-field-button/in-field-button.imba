@@ -27,7 +27,7 @@ export tag InFieldButton
 		$button.focus!
 
 	<self.isn-InFieldButton>
-		<button$button.spectrum-InfieldButton.isn-Pressable
+		<button$button.spectrum-InfieldButton.spectrum-Pressable
 			.{store.sizeClass}
 			.{store.positionClass}
 			.spectrum-InfieldButton--quiet=store.quiet

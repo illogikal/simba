@@ -31,21 +31,21 @@ export tag GetStartedPage
 	get current
 		MANAGERS.find(do $1.id == manager) or MANAGERS[0]
 
-	<self.isn-Guide>
-		<h1.isn-H1> t("guides.getStarted")
-		<p.isn-DocPage-description>
+	<self.docs-Guide>
+		<h1.docs-H1> t("guides.getStarted")
+		<p.docs-DocPage-description>
 			t("getStarted.description")
 
-		<nav.isn-Guide-toc aria-label=t('getStarted.toc')>
+		<nav.docs-Guide-toc aria-label=t('getStarted.toc')>
 			for s in SECTIONS
 				<a href="#{s.id}"> t("getStarted.sections.{s.id}")
 
 		<section id='install'>
-			<h2.isn-H2> t("getStarted.sections.install")
+			<h2.docs-H2> t("getStarted.sections.install")
 			<p> <Rich text=t("getStarted.install.registry")>
-			<div.isn-DocTabs.isn-DocTabs--compact role='tablist' aria-label=t('getStarted.install.manager')>
+			<div.docs-DocTabs.docs-DocTabs--compact role='tablist' aria-label=t('getStarted.install.manager')>
 				for m in MANAGERS
-					<button.isn-DocTab
+					<button.docs-DocTab
 						type='button'
 						role='tab'
 						aria-selected=(manager == m.id ? 'true' : 'false')
@@ -57,7 +57,7 @@ export tag GetStartedPage
 			<CodeBlock title=t('getStarted.terminal') language='shell' code=current.install>
 
 		<section id='compile'>
-			<h2.isn-H2> t("getStarted.sections.compile")
+			<h2.docs-H2> t("getStarted.sections.compile")
 			<p> <Rich text=t("getStarted.compile.browser")>
 			<CodeBlock title='tools/build-client.ts' code="""
 import \{ imbaPlugin, collectedCss \} from 'simba/bun-plugin'
@@ -78,7 +78,7 @@ await Bun.write('public/assets/app.css', [...collectedCss.values()].join('\\n'))
 			<CodeBlock title='preload.ts' code="import \{ plugin \} from 'bun'\nimport \{ imbaPlugin \} from 'simba/bun-plugin'\n\nplugin(imbaPlugin('node'))">
 
 		<section id='theme'>
-			<h2.isn-H2> t("getStarted.sections.theme")
+			<h2.docs-H2> t("getStarted.sections.theme")
 			<p> <Rich text=t("getStarted.theme.apply")>
 			<CodeBlock title='src/main.imba' code="""
 import \{ theme \} from 'simba/theme'
@@ -102,7 +102,7 @@ setStrings(loading: 'Wird geladen …', pending: 'läuft')
 			>
 
 		<section id='icons'>
-			<h2.isn-H2> t("getStarted.sections.icons")
+			<h2.docs-H2> t("getStarted.sections.icons")
 			<p> <Rich text=t("getStarted.icons.serve")>
 			<CodeBlock title='server.ts' code="""
 // the package ships Spectrum's workflow icons under its own icons/ folder
@@ -133,7 +133,7 @@ setDefaultIconPack('acme')
 			<p> <Rich text=t("getStarted.icons.sprite")>
 
 		<section id='button'>
-			<h2.isn-H2> t("getStarted.sections.button")
+			<h2.docs-H2> t("getStarted.sections.button")
 			<p> t("getStarted.button.attributes")
 			<CodeBlock title='src/app.imba' code="""
 import \{ Button \} from 'simba/button'
@@ -148,7 +148,7 @@ tag app
 			<p> <Rich text=t("getStarted.button.next")>
 
 		<section id='store'>
-			<h2.isn-H2> t("getStarted.sections.store")
+			<h2.docs-H2> t("getStarted.sections.store")
 			<p> t("getStarted.store.intro")
 			<CodeBlock title='src/app.imba' code="""
 import \{ Button, createButtonStore \} from 'simba/button'
@@ -166,7 +166,7 @@ tag app
 			>
 
 		<section id='restyle'>
-			<h2.isn-H2> t("getStarted.sections.restyle")
+			<h2.docs-H2> t("getStarted.sections.restyle")
 			<p> <Rich text=t("getStarted.restyle.mods")>
 			<CodeBlock title='src/app.imba' code="""
 # one button

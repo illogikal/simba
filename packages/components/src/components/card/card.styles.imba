@@ -1,9 +1,8 @@
 # Spectrum card
 #
-# Copied from @spectrum-css/card@11.2.0 (dist/index.css, dist/themes/express.css) and converted
-# to Imba css by tools/spectrum-to-imba.ts. Regenerate with `bun run styles` after
-# updating the package instead of editing this part. A component's own rules go in the
-# "# ==== Local styles" section at the end, if the file has one: regenerating keeps it.
+# Every rule this component is drawn with. It started as @spectrum-css/card, converted to
+# Imba css by tools/spectrum-to-imba.ts, and is now the component's own: the package is no
+# longer read and `bun run styles` no longer rewrites this file. Edit it here.
 #
 # Copyright Adobe. Licensed under the Apache License, Version 2.0
 # <http://www.apache.org/licenses/LICENSE-2.0>. Distributed on an "AS IS" BASIS,
@@ -376,27 +375,27 @@ global css .spectrum.spectrum--express
 	--system-card-preview-background-color: var(--spectrum-background-base-color)
 	--system-card-preview-background-color-hover: var(--spectrum-gray-300)
 
-# ==== Local styles of the Card tag (kept by `bun run styles`) ====
+# ---- What the Card tag adds to the rules above ----
 #
 # Everything the Card adds to Spectrum. Spectrum's own rules are above.
 
-global css .isn-Card
+global css .spectrum-Card-host
 	display: block
 
 # Spectrum draws the card as an `inline-flex` that shrinks to fit its words, which leaves a
 # card adrift in whatever box it was given — a grid cell, a column. A card fills its box here,
 # and the box is what decides how wide a card is.
-global css .isn-Card .spectrum-Card
+global css .spectrum-Card-host .spectrum-Card
 	display: flex
 	inline-size: 100%
 	block-size: 100%
 
 # The picture is empty until a cover photo or a preview child fills it, and an empty box would
 # leave a grey band above the words.
-global css .isn-Card .spectrum-Card-preview@empty
+global css .spectrum-Card-host .spectrum-Card-preview@empty
 	display: none
 
-global css .isn-Card .spectrum-Card-coverPhoto
+global css .spectrum-Card-host .spectrum-Card-coverPhoto
 	background-position: center
 	background-size: cover
 	background-repeat: no-repeat
@@ -405,11 +404,11 @@ global css .isn-Card .spectrum-Card-coverPhoto
 
 # Spectrum sizes the cover photo from the card's own ratio; vertically it is a band across the
 # top, horizontally a column down the side.
-global css .isn-Card .spectrum-Card-preview
+global css .spectrum-Card-host .spectrum-Card-preview
 	aspect-ratio: 3 / 2
 	overflow: hidden
 
-global css .isn-Card .spectrum-Card--horizontal .spectrum-Card-preview
+global css .spectrum-Card-host .spectrum-Card--horizontal .spectrum-Card-preview
 	aspect-ratio: 1
 	flex: 0 0 5rem
 	align-self: start
@@ -417,31 +416,31 @@ global css .isn-Card .spectrum-Card--horizontal .spectrum-Card-preview
 # A flex item will not shrink below the width of its own content unless it is told it may, so
 # a long title pushed the body out past the card's own edge instead of wrapping. With this the
 # words wrap and the card grows downwards, which is what a card with a lot to say should do.
-global css .isn-Card .spectrum-Card-body
+global css .spectrum-Card-host .spectrum-Card-body
 	flex: 1 1 auto
 	min-inline-size: 0
 
-global css .isn-Card .spectrum-Card-title
+global css .spectrum-Card-host .spectrum-Card-title
 	overflow-wrap: anywhere
 
 # The title line holds the words and whatever buttons the page put beside them.
-global css .isn-Card .spectrum-Card-header
+global css .spectrum-Card-host .spectrum-Card-header
 	display: flex
 	align-items: start
 	gap: var(--spectrum-spacing-100)
 
-global css .isn-Card-actionButton
+global css .spectrum-Card-actionButton
 	margin-inline-start: auto
 
-global css .isn-Card-actionButton@empty
+global css .spectrum-Card-actionButton@empty
 	display: none
 
 # A card that can be picked behaves like a control, so it says so with the pointer and takes a
 # focus ring of its own — Spectrum styles the card's selection but not its focus.
-global css .isn-Card-pickable
+global css .spectrum-Card-pickable
 	cursor: pointer
 
-global css .isn-Card-pickable@focus-visible
+global css .spectrum-Card-pickable@focus-visible
 	outline: var(--spectrum-focus-indicator-thickness) solid var(--spectrum-focus-indicator-color)
 	outline-offset: var(--spectrum-focus-indicator-gap)
 

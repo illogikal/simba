@@ -35,19 +35,19 @@ export tag QuickActionsPreview
 			store.update(changed)
 		editStore.update({ icon: EDIT_ICON, label: t('components.quick-actions.demo.edit') })
 		deleteStore.update({ icon: DELETE_ICON, label: t('components.quick-actions.demo.delete') })
-		<self.isn-QuickActionsDemo>
-			<div.isn-QuickActionsDemo-thing tabIndex='0'>
-				<span.isn-QuickActionsDemo-words> t('components.quick-actions.demo.hover')
+		<self.docs-QuickActionsDemo>
+			<div.docs-QuickActionsDemo-thing tabIndex='0'>
+				<span.docs-QuickActionsDemo-words> t('components.quick-actions.demo.hover')
 				<QuickActions store=store style=styleText>
 					<ActionButton store=editStore>
 					<ActionButton store=deleteStore>
 
-global css .isn-QuickActionsDemo
+global css .docs-QuickActionsDemo
 	display: flex
 	justify-content: center
 	padding: var(--spectrum-spacing-300)
 
-global css .isn-QuickActionsDemo-thing
+global css .docs-QuickActionsDemo-thing
 	position: relative
 	display: flex
 	align-items: center
@@ -57,7 +57,7 @@ global css .isn-QuickActionsDemo-thing
 	border-radius: var(--spectrum-corner-radius-100)
 	background: linear-gradient(135deg, var(--spectrum-gray-200), var(--spectrum-gray-300))
 
-global css .isn-QuickActionsDemo-words
+global css .docs-QuickActionsDemo-words
 	font-family: var(--spectrum-sans-font-family-stack)
 	font-size: var(--spectrum-font-size-75)
 	color: var(--spectrum-neutral-content-color-default)

@@ -96,12 +96,12 @@ describe("docs site", () => {
 
 	test("every preset of every component is on the page at once, each with its label", async () => {
 		const { page, errors } = await open("/preview?view=presets");
-		const cells = page.locator(".isn-PresetCell");
-		const labels = await page.locator(".isn-PresetCell-label").allTextContents();
+		const cells = page.locator(".docs-PresetCell");
+		const labels = await page.locator(".docs-PresetCell-label").allTextContents();
 		expect(await cells.count()).toBeGreaterThanOrEqual(docs.length);
 		expect(labels.filter((l) => l.trim().length > 0).length).toBe(await cells.count());
 		// nothing is left empty: every stage drew its component
-		expect(await page.locator(".isn-PresetCell-stage:empty").count()).toBe(0);
+		expect(await page.locator(".docs-PresetCell-stage:empty").count()).toBe(0);
 		expect(errors).toEqual([]);
 		await page.close();
 	});
@@ -114,10 +114,10 @@ describe("docs site", () => {
 			);
 		const before = await accent();
 
-		await page.locator(".isn-Theme-form input").first().click();
+		await page.locator(".docs-Theme-form input").first().click();
 		// typed, not filled: Imba's handler runs on real input events
 		await page.keyboard.type("--spectrum-accent-color-900");
-		await page.locator(".isn-Theme-form input").nth(1).click();
+		await page.locator(".docs-Theme-form input").nth(1).click();
 		await page.keyboard.press("ControlOrMeta+a");
 		await page.keyboard.type("#c026d3");
 		await page.getByRole("button", { name: "Add to theme" }).click();
@@ -146,34 +146,34 @@ describe("docs site", () => {
 
 	test("the theme page: a scoped override reaches one scheme, and the variable list explains it", async () => {
 		const { page, errors } = await open("/theme");
-		await page.waitForSelector(".isn-VarRow");
+		await page.waitForSelector(".docs-VarRow");
 		const button = (scheme: string) =>
-			page.locator(`.isn-ThemeSample.spectrum--${scheme} .spectrum-Button--accent`).first();
+			page.locator(`.docs-ThemeSample.spectrum--${scheme} .spectrum-Button--accent`).first();
 		const colour = (scheme: string) => button(scheme).evaluate((el) => getComputedStyle(el).backgroundColor);
 		const [lightBefore, darkBefore] = [await colour("light"), await colour("dark")];
 
 		// set the accent for light only, through the variable list
 		await page.getByLabel("Search variables").fill("accent-background-color-default");
 		await page.waitForTimeout(200);
-		await page.locator(".isn-VarRow-toggle").first().click();
-		const lightOnly = page.locator(".isn-VarRow-detail .isn-Field", { hasText: "Light only" }).locator("input");
+		await page.locator(".docs-VarRow-toggle").first().click();
+		const lightOnly = page.locator(".docs-VarRow-detail .docs-Field", { hasText: "Light only" }).locator("input");
 		await lightOnly.fill("rgb(192, 38, 211)");
 		await lightOnly.press("Enter");
 		await page.waitForTimeout(400);
 
 		expect(await colour("light")).toBe("rgb(192, 38, 211)");
 		expect(await colour("dark")).toBe(darkBefore);
-		expect(await page.locator(".isn-VarRow.is-overridden").count()).toBeGreaterThan(0);
+		expect(await page.locator(".docs-VarRow.is-overridden").count()).toBeGreaterThan(0);
 
 		// the detail says what the variable is built from and which components it reaches
-		const detail = await page.locator(".isn-VarRow-detail").first().innerText();
+		const detail = await page.locator(".docs-VarRow-detail").first().innerText();
 		expect(detail).toContain("button");
 
 		// a second theme leaves the first alone, and switching back brings it back
 		await page.getByRole("button", { name: "New theme" }).click();
 		await page.waitForTimeout(300);
 		expect(await colour("light")).toBe(lightBefore);
-		await page.locator(".isn-ThemeManager select").selectOption({ index: 0 });
+		await page.locator(".docs-ThemeManager select").selectOption({ index: 0 });
 		await page.waitForTimeout(300);
 		expect(await colour("light")).toBe("rgb(192, 38, 211)");
 
@@ -188,7 +188,7 @@ describe("docs site", () => {
 			const { page, errors } = await open(path);
 			await page.getByLabel("Search variables").fill(variable);
 			await page.waitForTimeout(400);
-			const labels = await page.locator(".isn-UsedBy:not([hidden])").allInnerTexts();
+			const labels = await page.locator(".docs-UsedBy:not([hidden])").allInnerTexts();
 			expect(labels.length).toBeGreaterThan(0);
 			expect(labels.every((text) => text.includes("button"))).toBe(true);
 			expect(errors).toEqual([]);
@@ -196,9 +196,9 @@ describe("docs site", () => {
 		}
 
 		const { page, errors } = await open("/colors");
-		await page.waitForSelector(".isn-Studio-token");
+		await page.waitForSelector(".docs-Studio-token");
 		// a nearby token carries the same labels
-		expect((await page.locator(".isn-UsedBy:not([hidden])").count()) > 0).toBe(true);
+		expect((await page.locator(".docs-UsedBy:not([hidden])").count()) > 0).toBe(true);
 		expect(errors).toEqual([]);
 		await page.close();
 	});
@@ -206,34 +206,34 @@ describe("docs site", () => {
 	test("variables are listed the same way wherever they appear", async () => {
 		const variable = "--spectrum-accent-color-900";
 		const { page, errors } = await open("/theme");
-		await page.waitForSelector(".isn-VarRow");
+		await page.waitForSelector(".docs-VarRow");
 
 		// an override in the panel and a variable in the list are the same kind of row
-		await page.locator(".isn-Theme-form input").first().click();
+		await page.locator(".docs-Theme-form input").first().click();
 		await page.keyboard.type(variable);
 		await page.getByRole("button", { name: "Add to theme" }).click();
 		await page.waitForTimeout(300);
-		const panelRow = page.locator(".isn-Theme .isn-VarRow").first();
-		expect(await panelRow.locator(".isn-VarRow-preview").count()).toBe(1);
-		expect(await panelRow.locator(".isn-VarRow-name").innerText()).toBe(variable);
-		expect(await panelRow.locator(".isn-UsedBy:not([hidden])").count()).toBe(1);
+		const panelRow = page.locator(".docs-Theme .docs-VarRow").first();
+		expect(await panelRow.locator(".docs-VarRow-preview").count()).toBe(1);
+		expect(await panelRow.locator(".docs-VarRow-name").innerText()).toBe(variable);
+		expect(await panelRow.locator(".docs-UsedBy:not([hidden])").count()).toBe(1);
 
 		await page.getByLabel("Search variables").fill(variable);
 		await page.waitForTimeout(300);
 		// the search also matches rows that only inherit from it, so pick the row that *is* it
 		const rowNamed = async (where: typeof page, needsToggle: boolean) => {
-			for (const row of await where.locator(".isn-VarRow").all()) {
-				if ((await row.locator(".isn-VarRow-name").innerText()).trim() !== variable) continue;
-				if (needsToggle && !(await row.locator(".isn-VarRow-toggle").count())) continue;
+			for (const row of await where.locator(".docs-VarRow").all()) {
+				if ((await row.locator(".docs-VarRow-name").innerText()).trim() !== variable) continue;
+				if (needsToggle && !(await row.locator(".docs-VarRow-toggle").count())) continue;
 				return row;
 			}
 			throw new Error(`no row for ${variable}`);
 		};
 		const listRow = await rowNamed(page, true);
-		for (const part of [".isn-VarRow-preview", ".isn-VarRow-name", ".isn-VarRow-value", ".isn-VarRow-chain"]) {
+		for (const part of [".docs-VarRow-preview", ".docs-VarRow-name", ".docs-VarRow-value", ".docs-VarRow-chain"]) {
 			expect(await listRow.locator(part).count()).toBe(1);
 		}
-		expect(await listRow.locator(".isn-VarRow-badge").count()).toBe(1); // it is overridden
+		expect(await listRow.locator(".docs-VarRow-badge").count()).toBe(1); // it is overridden
 		await page.close();
 
 		// and so is a row on the variables page, inheritance included
@@ -241,9 +241,9 @@ describe("docs site", () => {
 		await variables.page.getByLabel("Search variables").fill(variable);
 		await variables.page.waitForTimeout(400);
 		const row = await rowNamed(variables.page, false);
-		expect(await row.locator(".isn-VarRow-name").innerText()).toBe(variable);
-		expect(await row.locator(".isn-VarRow-chain").innerText()).toContain("--spectrum-blue");
-		expect(await row.locator(".isn-UsedBy:not([hidden])").count()).toBe(1);
+		expect(await row.locator(".docs-VarRow-name").innerText()).toBe(variable);
+		expect(await row.locator(".docs-VarRow-chain").innerText()).toContain("--spectrum-blue");
+		expect(await row.locator(".docs-UsedBy:not([hidden])").count()).toBe(1);
 		// no "Changed" badge here: each page opens in its own context, so the theme set above
 		// belongs to that one
 		expect(errors.concat(variables.errors)).toEqual([]);
@@ -275,7 +275,7 @@ describe("docs site", () => {
 		expect(picker.colour).toBe("rgb(59, 99, 251)"); // the studio's starting colour
 
 		// and the swatch beside a nearby token carries that token's colour, not nothing
-		const token = await painted(page, ".isn-Studio-token .isn-Swatch > span");
+		const token = await painted(page, ".docs-Studio-token .isn-Swatch > span");
 		expect(token.width).toBeGreaterThan(8);
 		expect(token.colour).not.toBe("rgba(0, 0, 0, 0)");
 		await page.close();
@@ -284,7 +284,7 @@ describe("docs site", () => {
 		const vars = await open("/variables");
 		await vars.page.getByLabel("Search variables").fill("--spectrum-blue-900");
 		await vars.page.waitForTimeout(400);
-		const row = await painted(vars.page, ".isn-VarRow-swatch > span");
+		const row = await painted(vars.page, ".docs-VarRow-swatch > span");
 		expect(row.width).toBeGreaterThan(8);
 		expect(row.height).toBeGreaterThan(8);
 		expect(row.colour).not.toBe("rgba(0, 0, 0, 0)");
@@ -295,7 +295,7 @@ describe("docs site", () => {
 	test("the palette keeps the colours put in it, and hands them back", async () => {
 		const { page, errors } = await open("/colors");
 		await page.waitForSelector(".isn-Swatch");
-		const swatches = () => page.locator(".isn-Studio-paletteList .isn-Swatch").count();
+		const swatches = () => page.locator(".docs-Studio-paletteList .isn-Swatch").count();
 		expect(await swatches()).toBe(0);
 
 		await page.getByRole("button", { name: "Add to palette" }).click();
@@ -306,11 +306,11 @@ describe("docs site", () => {
 		// it survives a reload, which is the point of saving it
 		await page.reload();
 		await page.waitForLoadState("networkidle");
-		await page.waitForSelector(".isn-Studio-paletteList");
+		await page.waitForSelector(".docs-Studio-paletteList");
 		expect(await swatches()).toBe(1);
 		// and it is a visible colour, not an empty box
 		const saved = await page
-			.locator(".isn-Studio-paletteList .isn-Swatch > span")
+			.locator(".docs-Studio-paletteList .isn-Swatch > span")
 			.first()
 			.evaluate((el) => {
 				const box = el.getBoundingClientRect();
@@ -320,12 +320,12 @@ describe("docs site", () => {
 		expect(saved.colour).toBe("rgb(59, 99, 251)");
 
 		// clicking a saved colour takes the picker back to it
-		await page.locator(".isn-Studio-paletteList .isn-Swatch").first().click();
+		await page.locator(".docs-Studio-paletteList .isn-Swatch").first().click();
 		await page.waitForTimeout(200);
-		expect(await page.locator(".isn-Studio-text").inputValue()).toContain("3b63fb");
+		expect(await page.locator(".docs-Studio-text").inputValue()).toContain("3b63fb");
 
 		// and removing it empties the list again
-		await page.locator(".isn-Studio-paletteItem .isn-IconButton").first().click();
+		await page.locator(".docs-Studio-paletteItem .spectrum-IconButton").first().click();
 		await page.waitForTimeout(300);
 		expect(await swatches()).toBe(0);
 		expect(errors).toEqual([]);
@@ -415,7 +415,7 @@ describe("docs site", () => {
 					host.innerHTML = colours
 						.map(
 							(c) =>
-								`<span class="isn-Avatar spectrum-Avatar spectrum-Avatar--size300"><span class="spectrum-Avatar-image isn-Avatar-initials" data-c="${c}" style="--isn-avatar-initials-light: var(--spectrum-${c}-900); --isn-avatar-initials-dark: var(--spectrum-${c}-800)">AL</span></span>`,
+								`<span class="spectrum-Avatar spectrum-Avatar spectrum-Avatar--size300"><span class="spectrum-Avatar-image spectrum-Avatar-initials" data-c="${c}" style="--isn-avatar-initials-light: var(--spectrum-${c}-900); --isn-avatar-initials-dark: var(--spectrum-${c}-800)">AL</span></span>`,
 						)
 						.join("");
 					document.body.append(host);
@@ -452,7 +452,7 @@ describe("docs site", () => {
 	test("a button shrinks while it is held, and springs back", async () => {
 		const { page, errors } = await open("/components/button");
 		// the stage, not the page's own toolbar buttons
-		const button = page.locator(".isn-Stage-canvas .spectrum-Button").first();
+		const button = page.locator(".docs-Stage-canvas .spectrum-Button").first();
 		const scale = () =>
 			button.evaluate((el) => {
 				const t = getComputedStyle(el).transform;
@@ -474,7 +474,7 @@ describe("docs site", () => {
 		// the same on an action button, which is a different component
 		await page.goto(`${base}/components/action-button`);
 		await page.waitForLoadState("networkidle");
-		const action = page.locator(".isn-Stage-canvas .spectrum-ActionButton").first();
+		const action = page.locator(".docs-Stage-canvas .spectrum-ActionButton").first();
 		const actionBox = (await action.boundingBox())!;
 		await page.mouse.move(actionBox.x + actionBox.width / 2, actionBox.y + actionBox.height / 2);
 		await page.mouse.down();
@@ -490,7 +490,7 @@ describe("docs site", () => {
 
 	test("a button that cannot be pressed does not move, and neither does one for someone who asked for less motion", async () => {
 		const { page, errors } = await open("/components/button?disabled=true");
-		const disabled = page.locator(".isn-Stage-canvas .spectrum-Button").first();
+		const disabled = page.locator(".docs-Stage-canvas .spectrum-Button").first();
 		const box = (await disabled.boundingBox())!;
 		await page.mouse.move(box.x + box.width / 2, box.y + box.height / 2);
 		await page.mouse.down();
@@ -502,7 +502,7 @@ describe("docs site", () => {
 		const reduced = await browser.newPage({ reducedMotion: "reduce" });
 		await reduced.goto(`${base}/components/button`);
 		await reduced.waitForLoadState("networkidle");
-		const button = reduced.locator(".isn-Stage-canvas .spectrum-Button").first();
+		const button = reduced.locator(".docs-Stage-canvas .spectrum-Button").first();
 		const b2 = (await button.boundingBox())!;
 		await reduced.mouse.move(b2.x + b2.width / 2, b2.y + b2.height / 2);
 		await reduced.mouse.down();
@@ -517,8 +517,8 @@ describe("docs site", () => {
 		// a toolbar is one set of controls, so the arrows move inside it; Tab still reaches every
 		// button, which is why the group never takes a button out of the tab order
 		return open("/components/action-group").then(async ({ page, errors }) => {
-			await page.waitForSelector(".isn-Stage-canvas .spectrum-ActionGroup");
-			const group = page.locator(".isn-Stage-canvas .spectrum-ActionGroup");
+			await page.waitForSelector(".docs-Stage-canvas .spectrum-ActionGroup");
+			const group = page.locator(".docs-Stage-canvas .spectrum-ActionGroup");
 			const focused = () => page.evaluate(() => document.activeElement?.getAttribute("aria-label") ?? "");
 			expect(await group.getAttribute("role")).toBe("toolbar");
 			expect(await group.getAttribute("aria-orientation")).toBe("horizontal");
@@ -546,9 +546,9 @@ describe("docs site", () => {
 		// the buttons are each wrapped in their own element, so Spectrum's :first-child and +
 		// rules land on the wrapper and the button takes its shape from it
 		return open("/components/action-group").then(async ({ page, errors }) => {
-			await page.locator(".isn-Field", { hasText: "Preset" }).locator("select").selectOption({ label: "Compact" });
+			await page.locator(".docs-Field", { hasText: "Preset" }).locator("select").selectOption({ label: "Compact" });
 			await page.waitForTimeout(250);
-			const radii = await page.locator(".isn-Stage-canvas .spectrum-ActionGroup").evaluate((el) =>
+			const radii = await page.locator(".docs-Stage-canvas .spectrum-ActionGroup").evaluate((el) =>
 				[...el.querySelectorAll(".spectrum-ActionButton")].map((button) => {
 					const style = getComputedStyle(button);
 					return `${style.borderStartStartRadius}/${style.borderStartEndRadius}`;
@@ -569,8 +569,8 @@ describe("docs site", () => {
 		// the list roles carry the semantics a <ul> would have given, and Spectrum hides the
 		// final separator with :last-of-type, which only sees real siblings
 		return open("/components/breadcrumbs").then(async ({ page, errors }) => {
-			await page.waitForSelector(".isn-Stage-canvas .spectrum-Breadcrumbs");
-			const trail = await page.locator(".isn-Stage-canvas .spectrum-Breadcrumbs").evaluate((el) => {
+			await page.waitForSelector(".docs-Stage-canvas .spectrum-Breadcrumbs");
+			const trail = await page.locator(".docs-Stage-canvas .spectrum-Breadcrumbs").evaluate((el) => {
 				const items = [...el.children] as HTMLElement[];
 				return {
 					role: el.getAttribute("role"),
@@ -597,9 +597,9 @@ describe("docs site", () => {
 
 	test("a closed action bar is out of everyone's way, and the close button closes it", () => {
 		return open("/components/action-bar").then(async ({ page, errors }) => {
-			await page.waitForSelector(".isn-Stage-canvas .spectrum-ActionBar");
-			const bar = page.locator(".isn-Stage-canvas .spectrum-ActionBar");
-			const popover = page.locator(".isn-Stage-canvas .spectrum-ActionBar-popover");
+			await page.waitForSelector(".docs-Stage-canvas .spectrum-ActionBar");
+			const bar = page.locator(".docs-Stage-canvas .spectrum-ActionBar");
+			const popover = page.locator(".docs-Stage-canvas .spectrum-ActionBar-popover");
 			expect(await popover.getAttribute("role")).toBe("group");
 			expect(await popover.getAttribute("aria-label")).toBeTruthy();
 
@@ -615,7 +615,7 @@ describe("docs site", () => {
 			expect(places.close).toBeLessThan(places.count);
 			expect(places.count).toBeLessThan(places.group);
 
-			await page.locator(".isn-Stage-canvas .spectrum-CloseButton").click();
+			await page.locator(".docs-Stage-canvas .spectrum-CloseButton").click();
 			await page.waitForTimeout(400);
 			expect((await bar.boundingBox())?.height).toBe(0);
 			expect(await bar.evaluate((el) => el.hasAttribute("inert"))).toBe(true);
@@ -641,13 +641,13 @@ describe("docs site", () => {
 		// the wrapper's height squashed a medium button from 32px to 24px, which left its 20px
 		// icon looking far too big for it.
 		return open("/components/action-button").then(async ({ page, errors }) => {
-			await page.waitForSelector(".isn-Stage-canvas .spectrum-ActionButton");
-			const alone = (await page.locator(".isn-Stage-canvas .spectrum-ActionButton").boundingBox())!.height;
+			await page.waitForSelector(".docs-Stage-canvas .spectrum-ActionButton");
+			const alone = (await page.locator(".docs-Stage-canvas .spectrum-ActionButton").boundingBox())!.height;
 
 			await page.goto(`${base}/components/action-group`);
-			await page.waitForSelector(".isn-Stage-canvas .spectrum-ActionGroup .spectrum-ActionButton");
+			await page.waitForSelector(".docs-Stage-canvas .spectrum-ActionGroup .spectrum-ActionButton");
 			const inGroup = await page
-				.locator(".isn-Stage-canvas .spectrum-ActionGroup")
+				.locator(".docs-Stage-canvas .spectrum-ActionGroup")
 				.evaluate((el) =>
 					[...el.querySelectorAll(".spectrum-ActionButton")].map((n) => n.getBoundingClientRect().height),
 				);
@@ -656,13 +656,13 @@ describe("docs site", () => {
 
 			// and in a bar, which holds a group of its own
 			await page.goto(`${base}/components/action-bar`);
-			await page.waitForSelector(".isn-Stage-canvas .spectrum-ActionBar .spectrum-ActionButton");
+			await page.waitForSelector(".docs-Stage-canvas .spectrum-ActionBar .spectrum-ActionButton");
 			const inBar = (
-				await page.locator(".isn-Stage-canvas .spectrum-ActionBar .spectrum-ActionButton").first().boundingBox()
+				await page.locator(".docs-Stage-canvas .spectrum-ActionBar .spectrum-ActionButton").first().boundingBox()
 			)?.height;
 			expect(inBar).toBe(alone);
 			// the close button is one of the row, not a smaller thing beside it
-			const close = (await page.locator(".isn-Stage-canvas .spectrum-CloseButton").boundingBox())!.height;
+			const close = (await page.locator(".docs-Stage-canvas .spectrum-CloseButton").boundingBox())!.height;
 			expect(close).toBe(alone);
 			expect(errors).toEqual([]);
 			await page.close();
@@ -674,20 +674,20 @@ describe("docs site", () => {
 		// above the component sets one. Declaring them in the styles files would shadow exactly
 		// this, which is why those files list the hooks instead of declaring them.
 		return open("/components/avatar").then(async ({ page, errors }) => {
-			await page.locator(".isn-Field", { hasText: "Preset" }).locator("select").selectOption({ label: "Online" });
-			await page.waitForSelector(".isn-Stage-canvas .isn-Avatar-status");
+			await page.locator(".docs-Field", { hasText: "Preset" }).locator("select").selectOption({ label: "Online" });
+			await page.waitForSelector(".docs-Stage-canvas .spectrum-Avatar-status");
 			const duration = () =>
 				page
-					.locator(".isn-Stage-canvas .isn-Avatar-status")
+					.locator(".docs-Stage-canvas .spectrum-Avatar-status")
 					.evaluate((el) => getComputedStyle(el).transitionDuration.split(",")[0]!.trim());
 			expect(await duration()).toBe("0.13s"); // --spectrum-animation-duration-100
 
-			await page.locator(".isn-Stage-canvas").evaluate((el) => {
+			await page.locator(".docs-Stage-canvas").evaluate((el) => {
 				(el as HTMLElement).style.setProperty("--mod-avatar-animation-duration", "400ms");
 			});
 			expect(await duration()).toBe("0.4s");
 
-			await page.locator(".isn-Stage-canvas").evaluate((el) => {
+			await page.locator(".docs-Stage-canvas").evaluate((el) => {
 				(el as HTMLElement).style.removeProperty("--mod-avatar-animation-duration");
 				(el as HTMLElement).style.setProperty("--mod-animation-duration-100", "500ms");
 			});
@@ -709,11 +709,11 @@ describe("docs site", () => {
 			const failures = await page.evaluate(
 				({ variants, scheme }) => {
 					const host = document.createElement("div");
-					host.className = `spectrum spectrum--${scheme} spectrum--medium isn-ActionButton`;
+					host.className = `spectrum spectrum--${scheme} spectrum--medium spectrum-ActionButton-host`;
 					host.innerHTML = variants
 						.map(
 							(v) =>
-								`<button class="spectrum-ActionButton spectrum-ActionButton--sizeM isn-ActionButton--${v}" data-v="${v}"><span class="spectrum-ActionButton-label">Label</span></button>`,
+								`<button class="spectrum-ActionButton spectrum-ActionButton--sizeM spectrum-ActionButton--${v}" data-v="${v}"><span class="spectrum-ActionButton-label">Label</span></button>`,
 						)
 						.join("");
 					document.body.append(host);
@@ -752,17 +752,17 @@ describe("docs site", () => {
 		// already say, so it has to run when they change and stop when they do
 		const { page, errors } = await open("/components/action-button");
 		await page
-			.locator(".isn-Field", { hasText: "Preset" })
+			.locator(".docs-Field", { hasText: "Preset" })
 			.locator("select")
 			.selectOption({ label: "Saving, with an error" });
 		await page.waitForTimeout(300);
-		const button = page.locator(".isn-Stage-canvas .spectrum-ActionButton");
+		const button = page.locator(".docs-Stage-canvas .spectrum-ActionButton");
 		const animation = () => button.evaluate((el) => getComputedStyle(el).animationName);
 		expect(await animation()).toBe("none");
 
 		await button.click();
 		await page.waitForTimeout(1900); // the demo save fails after 1.5s
-		expect(await animation()).toBe("isn-shake");
+		expect(await animation()).toBe("spectrum-shake");
 		expect(await button.innerText()).toContain("Failed");
 		// it is a one-off, not a loop
 		expect(await button.evaluate((el) => getComputedStyle(el).animationIterationCount)).toBe("1");
@@ -776,21 +776,21 @@ describe("docs site", () => {
 
 	test("an action button runs the same click → pending → saved flow as a button", async () => {
 		const { page, errors } = await open("/components/action-button");
-		await page.locator(".isn-Field", { hasText: "Preset" }).locator("select").selectOption({ label: "Saving" });
+		await page.locator(".docs-Field", { hasText: "Preset" }).locator("select").selectOption({ label: "Saving" });
 		await page.waitForTimeout(300);
-		const button = page.locator(".isn-Stage-canvas .spectrum-ActionButton");
-		expect(await page.locator(".isn-Stage-canvas .spectrum-ProgressCircle").count()).toBe(0);
+		const button = page.locator(".docs-Stage-canvas .spectrum-ActionButton");
+		expect(await page.locator(".docs-Stage-canvas .spectrum-ProgressCircle").count()).toBe(0);
 
 		await button.click();
 		await page.waitForTimeout(300);
-		expect(await page.locator(".isn-Stage-canvas .spectrum-ProgressCircle").count()).toBe(1);
+		expect(await page.locator(".docs-Stage-canvas .spectrum-ProgressCircle").count()).toBe(1);
 		expect(await button.getAttribute("aria-busy")).toBe("true");
 
 		await page.waitForTimeout(1500);
 		expect(await button.innerText()).toContain("Saved");
-		expect(await button.getAttribute("class")).toContain("isn-ActionButton--success");
+		expect(await button.getAttribute("class")).toContain("spectrum-ActionButton--success");
 		// the outcome is spoken, since a reader hears nothing when text changes under it
-		expect(await page.locator(".isn-ActionButton-status").innerText()).toContain("Saved");
+		expect(await page.locator(".spectrum-ActionButton-status").innerText()).toContain("Saved");
 		expect(errors).toEqual([]);
 		await page.close();
 	});
@@ -800,7 +800,7 @@ describe("docs site", () => {
 		await page.evaluate(() => {
 			(window as any).__sameDocument = true;
 		});
-		await page.locator(".isn-Button a.spectrum-Button").first().click();
+		await page.locator(".spectrum-Button-host a.spectrum-Button").first().click();
 		await page.waitForURL(`${base}/get-started`);
 		expect(await page.evaluate(() => (window as any).__sameDocument)).toBe(true);
 		expect(errors).toEqual([]);
@@ -852,10 +852,10 @@ describe("docs site", () => {
 
 	test("a tag re-renders when its store changes from outside, and stops after unmount", async () => {
 		const { page, errors } = await open("/get-started");
-		const button = page.locator(".isn-CodeBlock .isn-Button").first();
+		const button = page.locator(".docs-CodeBlock .spectrum-Button-host").first();
 		// `pending` isn't set by the CodeBlock, so only the store change can turn it on
 		await button.evaluate((el: any) => el.store.set("pending", true));
-		await page.locator(".isn-CodeBlock .isn-Button .is-pending").first().waitFor({ timeout: 3000 });
+		await page.locator(".docs-CodeBlock .spectrum-Button-host .is-pending").first().waitFor({ timeout: 3000 });
 		const detached = await button.evaluate((el: any) => {
 			(window as any).__detachedStore = el.store;
 			return true;
@@ -890,7 +890,7 @@ describe("docs site", () => {
 		const field = page.getByRole("combobox", { name: "icon" });
 		await field.click();
 		await field.fill("ad");
-		const options = page.locator(".isn-IconPicker").getByRole("option");
+		const options = page.locator(".spectrum-IconPicker").getByRole("option");
 		await options.first().waitFor();
 		expect(await options.first().innerText()).toContain("Add"); // names starting with "ad" come first
 		expect(await field.getAttribute("aria-expanded")).toBe("true");
@@ -910,7 +910,7 @@ describe("docs site", () => {
 			() => document.querySelector("[role=combobox]")?.getAttribute("aria-expanded") === "false",
 		);
 		// the preview's Button shows the picked icon
-		const icon = page.locator(".isn-Stage-canvas .spectrum-Button .isn-Icon svg");
+		const icon = page.locator(".docs-Stage-canvas .spectrum-Button .spectrum-Icon svg");
 		await icon.waitFor({ timeout: 3000 });
 		expect(page.url()).toContain(`icon=${second}`);
 		expect(errors).toEqual([]);
@@ -920,9 +920,9 @@ describe("docs site", () => {
 	test("code samples are highlighted, and show (and copy) exactly their code", async () => {
 		const { page, errors } = await open("/get-started");
 		const blocks = await page.evaluate(() =>
-			[...document.querySelectorAll(".isn-CodeBlock")].map((block: any) => ({
+			[...document.querySelectorAll(".docs-CodeBlock")].map((block: any) => ({
 				exact: block.querySelector("pre").textContent === block.code,
-				colored: block.querySelectorAll("[class^='isn-Code-']").length,
+				colored: block.querySelectorAll("[class^='docs-Code-']").length,
 			})),
 		);
 		expect(blocks.length).toBeGreaterThan(5);
@@ -936,7 +936,7 @@ describe("docs site", () => {
 		const { page } = await open("/components/button");
 		const field = page.getByRole("combobox", { name: "icon" });
 		await field.click();
-		const list = page.locator(".isn-IconPicker-list");
+		const list = page.locator(".spectrum-IconPicker-list");
 		await list.getByRole("option").first().waitFor();
 		const box = (await list.boundingBox())!;
 		await page.mouse.click(box.x + box.width / 2, box.y + 2); // the list's own padding, not an option
@@ -948,7 +948,7 @@ describe("docs site", () => {
 	test("external and mailto: Buttons keep their href", async () => {
 		for (const href of ["https://example.com/", "mailto:a@b.test"]) {
 			const { page } = await open(`/components/button?href=${encodeURIComponent(href)}`);
-			const link = page.locator(".isn-Button a.spectrum-Button").first();
+			const link = page.locator(".spectrum-Button-host a.spectrum-Button").first();
 			expect(await link.getAttribute("href")).toBe(href);
 			expect(await link.getAttribute("class")).toContain("external");
 			await page.close();
@@ -983,7 +983,7 @@ describe("Button layout", () => {
 			await page.goto(`${base}/components/button?${query}`);
 			await page.waitForLoadState("networkidle");
 			layout[query || "default"] = await page.evaluate(() => {
-				const button = document.querySelector(".isn-Stage-canvas .spectrum-Button")!;
+				const button = document.querySelector(".docs-Stage-canvas .spectrum-Button")!;
 				const b = button.getBoundingClientRect();
 				// parts that take space (a pending button hides its icon with display: none)
 				const parts = [
@@ -1060,7 +1060,7 @@ describe("accessibility (axe-core)", () => {
 				// the docs page's own section tabs (Options / Code / API / Mods), not any tabs a
 				// component on the page happens to draw: those belong to the preview, one of
 				// them is disabled on purpose, and clicking it would wait for ever
-				for (const tab of await page.locator('.isn-DocTabs [role="tab"]').all()) {
+				for (const tab of await page.locator('.docs-DocTabs [role="tab"]').all()) {
 					if ((await tab.getAttribute("aria-selected")) === "true") continue;
 					await tab.click();
 					// the tab's panel is there once the tab is selected; its code (the editor) once the network is quiet
@@ -1083,7 +1083,7 @@ describe("accessibility (axe-core)", () => {
 			for (const preset of spec.presets ?? []) {
 				await page.goto(`${base}/components/${spec.id}?${presetQuery(preset.values)}`);
 				await page.waitForLoadState("networkidle");
-				for (const v of await axeViolations(page, ".isn-Stage-canvas")) found.push(`"${preset.name}" ${v}`);
+				for (const v of await axeViolations(page, ".docs-Stage-canvas")) found.push(`"${preset.name}" ${v}`);
 			}
 			expect(found).toEqual([]);
 			await page.close();
@@ -1097,7 +1097,7 @@ describe("accessibility (axe-core)", () => {
 			["label=Save&icon=Edit&hideLabel=true&pending=true", "Save pending"],
 		]) {
 			await page.goto(`${base}/components/button?${query}`);
-			await page.locator(".isn-Stage-canvas").getByRole("button", { name, exact: true }).waitFor({ timeout: 3000 });
+			await page.locator(".docs-Stage-canvas").getByRole("button", { name, exact: true }).waitFor({ timeout: 3000 });
 		}
 		await page.close();
 	});
@@ -1123,10 +1123,12 @@ describe("component layout", () => {
 				});
 				layout[preset.name] = await page.evaluate((tag) => {
 					// Spectrum's own class where there is one; the tag's where Spectrum ships no CSS
-					// for that component (the audio player) or where its root is ours (the action
-					// menu, whose Spectrum part is the menu inside the popup)
-					const root = (document.querySelector(`.isn-Stage-canvas .spectrum-${tag}`) ??
-						document.querySelector(`.isn-Stage-canvas .isn-${tag}`))!;
+					// for that component (the audio player); and the host class last, for a
+					// component whose root wraps a Spectrum element rather than being one (the
+					// action menu, whose Spectrum part is the menu inside the popup)
+					const root = (document.querySelector(`.docs-Stage-canvas .spectrum-${tag}`) ??
+						document.querySelector(`.docs-Stage-canvas .isn-${tag}`) ??
+						document.querySelector(`.docs-Stage-canvas .spectrum-${tag}-host`))!;
 					const r = root.getBoundingClientRect();
 					const box = (el: Element) => {
 						const b = el.getBoundingClientRect();
@@ -1168,10 +1170,12 @@ describe("component colors", () => {
 				colors[preset.name] = await page.evaluate((tag) => {
 					const html = document.documentElement;
 					// Spectrum's own class where there is one; the tag's where Spectrum ships no CSS
-					// for that component (the audio player) or where its root is ours (the action
-					// menu, whose Spectrum part is the menu inside the popup)
-					const root = (document.querySelector(`.isn-Stage-canvas .spectrum-${tag}`) ??
-						document.querySelector(`.isn-Stage-canvas .isn-${tag}`))!;
+					// for that component (the audio player); and the host class last, for a
+					// component whose root wraps a Spectrum element rather than being one (the
+					// action menu, whose Spectrum part is the menu inside the popup)
+					const root = (document.querySelector(`.docs-Stage-canvas .spectrum-${tag}`) ??
+						document.querySelector(`.docs-Stage-canvas .isn-${tag}`) ??
+						document.querySelector(`.docs-Stage-canvas .spectrum-${tag}-host`))!;
 					const parts = [root, ...root.querySelectorAll("[class*='spectrum-']")];
 					const out: Record<string, string[]> = {};
 					const themes: [string, string[]][] = [
@@ -1223,7 +1227,7 @@ describe("Button colors", () => {
 					for (const variant of variants)
 						for (const treatment of ["fill", "outline"])
 							for (const state of ["default", "pending", "disabled"]) {
-								host.innerHTML = `<span class="isn-Button"><button class="spectrum-Button spectrum-Button--${variant} spectrum-Button--${treatment} spectrum-Button--sizeM${state === "pending" ? " is-pending" : ""}"${state === "disabled" ? " disabled" : ""}><span class="spectrum-Button-label">x</span></button></span>`;
+								host.innerHTML = `<span class="spectrum-Button-host"><button class="spectrum-Button spectrum-Button--${variant} spectrum-Button--${treatment} spectrum-Button--sizeM${state === "pending" ? " is-pending" : ""}"${state === "disabled" ? " disabled" : ""}><span class="spectrum-Button-label">x</span></button></span>`;
 								const s = getComputedStyle(host.querySelector("button")!);
 								out[`${theme} ${variant} ${treatment} ${state}`] =
 									`${s.backgroundColor} | ${s.borderTopColor} | ${s.color}${state === "pending" ? ` | ${s.opacity}` : ""}`;
@@ -1243,7 +1247,7 @@ describe("Button colors", () => {
 describe("Button behaviour in the page", () => {
 	test("aria attributes reach the real button, not the wrapper", async () => {
 		const { page, errors } = await open("/preview");
-		const toggle = page.locator(".isn-PreviewCard .isn-Button").first();
+		const toggle = page.locator(".docs-PreviewCard .spectrum-Button-host").first();
 		const real = toggle.locator("button.spectrum-Button");
 		expect(await real.getAttribute("aria-expanded")).toBe("false");
 		expect(await real.getAttribute("aria-controls")).toMatch(/^preview-code-/);
@@ -1259,14 +1263,14 @@ describe("Button behaviour in the page", () => {
 		const { page, errors } = await open("/form-submit");
 		await page.fill("#fs-name", "Ada");
 		await page.fill("#fs-email", "ada@example.com");
-		await page.click(".isn-FormDemo-actions .spectrum-Button");
+		await page.click(".docs-FormDemo-actions .spectrum-Button");
 		await page.waitForTimeout(1900);
-		const status = page.locator(".isn-FormDemo-actions .isn-Button-status").first();
+		const status = page.locator(".docs-FormDemo-actions .spectrum-Button-status").first();
 		expect(await status.innerText()).toBe("Sent");
 		// the live region is not part of the button's name
-		expect(await page.locator(".isn-FormDemo-actions button.spectrum-Button").first().innerText()).toBe("Sent");
+		expect(await page.locator(".docs-FormDemo-actions button.spectrum-Button").first().innerText()).toBe("Sent");
 		const focused = await page.evaluate(() => {
-			const tag = document.querySelector(".isn-FormDemo-actions .isn-Button") as HTMLElement;
+			const tag = document.querySelector(".docs-FormDemo-actions .spectrum-Button-host") as HTMLElement;
 			tag.focus();
 			return document.activeElement?.classList.contains("spectrum-Button");
 		});
@@ -1277,14 +1281,14 @@ describe("Button behaviour in the page", () => {
 
 	test("/why: the demo button goes pending → Sent, or Failed when the server fails", async () => {
 		const { page, errors } = await open("/why");
-		const button = page.locator(".isn-Why-stage button.spectrum-Button");
+		const button = page.locator(".docs-Why-stage button.spectrum-Button");
 		await button.click();
 		await page.waitForTimeout(300);
 		expect(await button.getAttribute("class")).toContain("is-pending");
 		await page.waitForTimeout(1300);
 		expect(await button.innerText()).toBe("Sent");
 		await page.waitForTimeout(2200);
-		await page.selectOption(".isn-Why-demoControls select >> nth=0", "error");
+		await page.selectOption(".docs-Why-demoControls select >> nth=0", "error");
 		await button.click();
 		await page.waitForTimeout(1600);
 		expect(await button.innerText()).toBe("Failed");
@@ -1295,9 +1299,9 @@ describe("Button behaviour in the page", () => {
 
 	test("/why: the home page's call to action leads there", async () => {
 		const { page, errors } = await open("/");
-		await page.click(".isn-Why-ctas a.spectrum-Button >> nth=0");
+		await page.click(".docs-Why-ctas a.spectrum-Button >> nth=0");
 		await page.waitForURL(`${base}/why`);
-		await page.locator(".isn-Why-title").waitFor();
+		await page.locator(".docs-Why-title").waitFor();
 		expect(errors).toEqual([]);
 		await page.close();
 	});
@@ -1305,8 +1309,10 @@ describe("Button behaviour in the page", () => {
 	test("fullWidth fills the container", async () => {
 		const { page } = await open("/components/button?fullWidth=true");
 		const [button, canvas] = await page.evaluate(() => {
-			const b = document.querySelector(".isn-Stage-canvas .spectrum-Button")!.getBoundingClientRect().width;
-			const c = document.querySelector(".isn-Stage-canvas .isn-Button")!.parentElement!.getBoundingClientRect().width;
+			const b = document.querySelector(".docs-Stage-canvas .spectrum-Button")!.getBoundingClientRect().width;
+			const c = document
+				.querySelector(".docs-Stage-canvas .spectrum-Button-host")!
+				.parentElement!.getBoundingClientRect().width;
 			return [b, c];
 		});
 		expect(button).toBeGreaterThan(300); // the preview's form-sized container
@@ -1323,13 +1329,15 @@ describe("Button behaviour in the page", () => {
 describe("Accordion behaviour in the page", () => {
 	test("a heading opens its section and turns the chevron", async () => {
 		const { page, errors } = await open("/components/accordion");
-		const item = page.locator(".isn-Stage-canvas .isn-AccordionItem").nth(1);
+		const item = page.locator(".docs-Stage-canvas .spectrum-Accordion-item").nth(1);
 		expect(await item.evaluate((el) => el.classList.contains("is-open"))).toBe(false);
 		await item.locator("button").click();
 		await page.waitForTimeout(200);
 		expect(await item.evaluate((el) => el.classList.contains("is-open"))).toBe(true);
 		// the turn is on a span of ours: a transform on the svg itself never lands
-		const turned = await item.locator(".isn-AccordionItem-chevron").evaluate((el) => getComputedStyle(el).transform);
+		const turned = await item
+			.locator(".spectrum-Accordion-itemChevron")
+			.evaluate((el) => getComputedStyle(el).transform);
 		expect(turned).toBe("matrix(0, 1, -1, 0, 0, 0)");
 		expect(await item.locator("button").getAttribute("aria-expanded")).toBe("true");
 		expect(errors).toEqual([]);
@@ -1338,7 +1346,7 @@ describe("Accordion behaviour in the page", () => {
 
 	test("with `single`, opening one section shuts the others", async () => {
 		const { page, errors } = await open("/components/accordion?single=true");
-		const items = page.locator(".isn-Stage-canvas .isn-AccordionItem");
+		const items = page.locator(".docs-Stage-canvas .spectrum-Accordion-item");
 		await items.nth(0).locator("button").click();
 		await page.waitForTimeout(150);
 		await items.nth(2).locator("button").click();
@@ -1356,7 +1364,7 @@ describe("Picker behaviour in the page", () => {
 		const { page, errors } = await open(
 			"/components/picker?label=Country&options=gb%3DUnited+Kingdom%2Cfr%3DFrance%2Cde%3DGermany",
 		);
-		const button = page.locator(".isn-Stage-canvas .spectrum-Picker");
+		const button = page.locator(".docs-Stage-canvas .spectrum-Picker");
 		expect((await button.innerText()).trim()).toBe("Select an option");
 		await button.click();
 		await page.waitForTimeout(250);
@@ -1390,7 +1398,7 @@ describe("Picker behaviour in the page", () => {
 		const { page, errors } = await open(
 			"/components/picker?label=Food&multiple=true&options=a%3DApple%2Cb%3DBanana%2Cc%3DCherry",
 		);
-		const button = page.locator(".isn-Stage-canvas .spectrum-Picker");
+		const button = page.locator(".docs-Stage-canvas .spectrum-Picker");
 		const rows = page.locator(".isn-Picker-popup [role=option]");
 		await button.click();
 		await page.waitForTimeout(250);
@@ -1424,7 +1432,7 @@ describe("Picker behaviour in the page", () => {
 		const { page, errors } = await open(
 			"/components/picker?label=Food&multiple=true&allSelector=true&allSelectorText=Everything&options=a%3DApple%2Cb%3DBanana",
 		);
-		const button = page.locator(".isn-Stage-canvas .spectrum-Picker");
+		const button = page.locator(".docs-Stage-canvas .spectrum-Picker");
 		const rows = page.locator(".isn-Picker-popup [role=option]");
 		expect((await button.innerText()).trim()).toBe("Everything");
 		await button.click();
@@ -1447,7 +1455,7 @@ describe("Picker behaviour in the page", () => {
 
 	test("the button form, and the one with nothing but a mark", async () => {
 		const { page, errors } = await open("/components/picker?asButton=true&value=b&options=a%3DApple%2Cb%3DBanana");
-		const button = page.locator(".isn-Stage-canvas .spectrum-PickerButton");
+		const button = page.locator(".docs-Stage-canvas .spectrum-PickerButton");
 		expect((await button.innerText()).trim()).toBe("Banana");
 		// a mark with nothing but a viewBox has no size of its own, and the fill is a flex row:
 		// it grew to the height of the button and pushed the words out of it (batch 12)
@@ -1481,9 +1489,9 @@ describe("Picker behaviour in the page", () => {
 
 	test("the rows are on their way: no list until they are here", async () => {
 		const { page, errors } = await open("/components/picker?label=Food&loading=true&options=a%3DApple");
-		const button = page.locator(".isn-Stage-canvas .spectrum-Picker");
-		expect(await page.locator(".isn-Stage-canvas .spectrum-ProgressCircle").count()).toBe(1);
-		expect(await page.locator(".isn-Stage-canvas .isn-Picker-chevron").count()).toBe(0);
+		const button = page.locator(".docs-Stage-canvas .spectrum-Picker");
+		expect(await page.locator(".docs-Stage-canvas .spectrum-ProgressCircle").count()).toBe(1);
+		expect(await page.locator(".docs-Stage-canvas .isn-Picker-chevron").count()).toBe(0);
 		await button.click();
 		await page.waitForTimeout(250);
 		expect(
@@ -1500,7 +1508,7 @@ describe("Picker behaviour in the page", () => {
 		const { page, errors } = await open(
 			"/components/picker?label=Country&options=gb%3DUnited+Kingdom%2Cfr%3DFrance%2Cde%3DGermany&value=fr",
 		);
-		const button = page.locator(".isn-Stage-canvas .spectrum-Picker");
+		const button = page.locator(".docs-Stage-canvas .spectrum-Picker");
 		await button.focus();
 		await page.keyboard.press("ArrowDown");
 		await page.waitForTimeout(300);
@@ -1532,11 +1540,11 @@ describe("Picker behaviour in the page", () => {
 
 	test("the chevron turns over while the list is up", async () => {
 		const { page, errors } = await open("/components/picker?label=Food&options=a%3DApple%2Cb%3DBanana");
-		const chevron = page.locator(".isn-Stage-canvas .isn-Picker-chevron");
+		const chevron = page.locator(".docs-Stage-canvas .isn-Picker-chevron");
 		// Spectrum's own chevron points right and its ChevronDown class turns it a quarter, so
 		// a shut picker is that quarter turn
 		expect(await chevron.evaluate((el) => getComputedStyle(el).transform)).toBe("matrix(0, 1, -1, 0, 0, 0)");
-		await page.locator(".isn-Stage-canvas .spectrum-Picker").click();
+		await page.locator(".docs-Stage-canvas .spectrum-Picker").click();
 		await page.waitForTimeout(350);
 		// three quarters, which points it up. `transform`, not `rotate`: Imba reads `rotate` as
 		// its own transform sugar and writes it out as a variable nothing composes into a
@@ -1550,8 +1558,8 @@ describe("Picker behaviour in the page", () => {
 describe("Popover behaviour in the page", () => {
 	test("it opens on its anchor, Escape and a press outside put it away", async () => {
 		const { page, errors } = await open("/components/popover");
-		const popup = page.locator(".isn-Stage-canvas .isn-Popover").first();
-		const button = page.locator(".isn-Stage-canvas .spectrum-Button").first();
+		const popup = page.locator(".docs-Stage-canvas .isn-Popover").first();
+		const button = page.locator(".docs-Stage-canvas .spectrum-Button").first();
 		expect(await popup.evaluate((el) => el.matches(":popover-open"))).toBe(false);
 		await button.click();
 		await page.waitForTimeout(300);
@@ -1578,7 +1586,7 @@ describe("Popover behaviour in the page", () => {
 describe("Radio group behaviour in the page", () => {
 	test("picking one button unpicks the rest, and the group reports the value", async () => {
 		const { page, errors } = await open("/components/radio?label=Notify+me&value=email");
-		const inputs = page.locator(".isn-Stage-canvas .spectrum-Radio-input");
+		const inputs = page.locator(".docs-Stage-canvas .spectrum-Radio-input");
 		expect(await inputs.count()).toBe(3);
 		expect(await inputs.evaluateAll((els) => els.map((el) => (el as HTMLInputElement).checked))).toEqual([
 			true,
@@ -1589,7 +1597,7 @@ describe("Radio group behaviour in the page", () => {
 		const names = await inputs.evaluateAll((els) => els.map((el) => (el as HTMLInputElement).name));
 		expect(new Set(names).size).toBe(1);
 		expect(names[0]).toBeTruthy();
-		await page.locator(".isn-Stage-canvas .spectrum-Radio", { hasText: "By text" }).click();
+		await page.locator(".docs-Stage-canvas .spectrum-Radio", { hasText: "By text" }).click();
 		await page.waitForTimeout(250);
 		expect(await inputs.evaluateAll((els) => els.map((el) => (el as HTMLInputElement).checked))).toEqual([
 			false,
@@ -1602,8 +1610,8 @@ describe("Radio group behaviour in the page", () => {
 
 	test("read-only puts a press back", async () => {
 		const { page, errors } = await open("/components/radio?label=Notify+me&value=email&readOnly=true");
-		const inputs = page.locator(".isn-Stage-canvas .spectrum-Radio-input");
-		await page.locator(".isn-Stage-canvas .spectrum-Radio", { hasText: "By text" }).click();
+		const inputs = page.locator(".docs-Stage-canvas .spectrum-Radio-input");
+		await page.locator(".docs-Stage-canvas .spectrum-Radio", { hasText: "By text" }).click();
 		await page.waitForTimeout(250);
 		expect(await inputs.evaluateAll((els) => els.map((el) => (el as HTMLInputElement).checked))).toEqual([
 			true,
@@ -1618,8 +1626,8 @@ describe("Radio group behaviour in the page", () => {
 describe("Rating behaviour in the page", () => {
 	test("a press rates, pressing the last star again clears it, and the arrows step", async () => {
 		const { page, errors } = await open("/components/rating?label=Rate+this+film&value=2");
-		const rating = page.locator(".isn-Stage-canvas .spectrum-Rating");
-		const stars = page.locator(".isn-Stage-canvas .spectrum-Rating-icon");
+		const rating = page.locator(".docs-Stage-canvas .spectrum-Rating");
+		const stars = page.locator(".docs-Stage-canvas .spectrum-Rating-icon");
 		expect(await rating.getAttribute("aria-valuenow")).toBe("2");
 		expect(await rating.getAttribute("aria-valuetext")).toBe("2 of 5");
 		await stars.nth(3).click();
@@ -1646,11 +1654,11 @@ describe("Rating behaviour in the page", () => {
 describe("Quick actions behaviour in the page", () => {
 	test("the bar comes up on hover and on focus, and is out of reach while it is down", async () => {
 		const { page, errors } = await open("/components/quick-actions");
-		const bar = page.locator(".isn-Stage-canvas .isn-QuickActions");
+		const bar = page.locator(".docs-Stage-canvas .isn-QuickActions");
 		expect(await bar.evaluate((el) => getComputedStyle(el).opacity)).toBe("0");
 		// down means out of reach, not merely invisible
 		expect(await bar.getAttribute("aria-hidden")).toBe("true");
-		await page.locator(".isn-QuickActionsDemo-thing").hover();
+		await page.locator(".docs-QuickActionsDemo-thing").hover();
 		await page.waitForTimeout(350);
 		expect(await bar.evaluate((el) => getComputedStyle(el).opacity)).toBe("1");
 		expect(await bar.getAttribute("aria-hidden")).toBe(null);
@@ -1658,7 +1666,7 @@ describe("Quick actions behaviour in the page", () => {
 		await page.waitForTimeout(350);
 		expect(await bar.evaluate((el) => getComputedStyle(el).opacity)).toBe("0");
 		// the half that is usually left out: the keyboard brings it up too
-		await page.locator(".isn-QuickActionsDemo-thing").focus();
+		await page.locator(".docs-QuickActionsDemo-thing").focus();
 		await page.waitForTimeout(350);
 		expect(await bar.evaluate((el) => getComputedStyle(el).opacity)).toBe("1");
 		expect(errors).toEqual([]);
@@ -1669,7 +1677,7 @@ describe("Quick actions behaviour in the page", () => {
 describe("Menu behaviour in the page", () => {
 	test("a menu you can pick from does the picking: one row, or several", async () => {
 		const { page, errors } = await open("/components/menu?selection=multiple");
-		const rows = page.locator(".isn-Stage-canvas .isn-MenuItem");
+		const rows = page.locator(".docs-Stage-canvas .isn-MenuItem");
 		// the demo starts with the first row ticked, so the tick's column is already there
 		expect(await rows.nth(0).getAttribute("aria-checked")).toBe("true");
 		await rows.nth(1).click();
@@ -1687,7 +1695,7 @@ describe("Menu behaviour in the page", () => {
 
 	test("with one at a time, picking a row unpicks the one before it", async () => {
 		const { page, errors } = await open("/components/menu?selection=single");
-		const rows = page.locator(".isn-Stage-canvas .isn-MenuItem");
+		const rows = page.locator(".docs-Stage-canvas .isn-MenuItem");
 		await rows.nth(1).click();
 		await page.waitForTimeout(150);
 		expect(await rows.nth(1).getAttribute("aria-checked")).toBe("true");
@@ -1698,7 +1706,7 @@ describe("Menu behaviour in the page", () => {
 
 	test("a menu of actions leaves its rows as it found them", async () => {
 		const { page, errors } = await open("/components/menu");
-		const rows = page.locator(".isn-Stage-canvas .isn-MenuItem");
+		const rows = page.locator(".docs-Stage-canvas .isn-MenuItem");
 		await rows.nth(1).click();
 		await page.waitForTimeout(150);
 		// nothing to stay picked: the row is a thing to do, not a setting
@@ -1711,7 +1719,7 @@ describe("Menu behaviour in the page", () => {
 describe("Pagination behaviour in the page", () => {
 	test("typing a page number goes to that page, and the field's own change stays inside", async () => {
 		const { page, errors } = await open("/components/pagination?variant=explicit&total=20&page=4");
-		const field = page.locator(".isn-Stage-canvas .isn-Pagination-field");
+		const field = page.locator(".docs-Stage-canvas .isn-Pagination-field");
 		await field.fill("7");
 		await field.press("Enter");
 		await page.waitForTimeout(250);
@@ -1724,7 +1732,7 @@ describe("Pagination behaviour in the page", () => {
 
 	test("a page number past the end lands on the last page", async () => {
 		const { page, errors } = await open("/components/pagination?variant=explicit&total=20&page=4");
-		const field = page.locator(".isn-Stage-canvas .isn-Pagination-field");
+		const field = page.locator(".docs-Stage-canvas .isn-Pagination-field");
 		await field.fill("99");
 		await field.press("Enter");
 		await page.waitForTimeout(250);
@@ -1737,7 +1745,7 @@ describe("Pagination behaviour in the page", () => {
 describe("Miller columns behaviour in the page", () => {
 	test("a row opens the next column, and a tick can be reached", async () => {
 		const { page, errors } = await open("/components/miller-columns?selectable=true");
-		const ticks = page.locator(".isn-Stage-canvas input[type=checkbox]");
+		const ticks = page.locator(".docs-Stage-canvas input[type=checkbox]");
 		expect(await ticks.count()).toBeGreaterThan(0);
 		// Spectrum draws the row's states with an overlay that used to sit on top of the box
 		await ticks.first().click();
@@ -1751,14 +1759,14 @@ describe("Miller columns behaviour in the page", () => {
 describe("Progress circle behaviour in the page", () => {
 	test("a circle with a value sweeps to a new one, the spinner is left alone", async () => {
 		const { page, errors } = await open("/components/progress-circle");
-		const mask = page.locator(".isn-Stage-canvas .isn-ProgressCircle .spectrum-ProgressCircle-fillSubMask1");
+		const mask = page.locator(".docs-Stage-canvas .isn-ProgressCircle .spectrum-ProgressCircle-fillSubMask1");
 		// the two half-circle masks are turned by transform, so a value that changes has to be
 		// eased or it jumps; the indeterminate spinner animates the same property and must not
 		// be given a transition on top of its keyframes
 		const withValue = await mask.evaluate((el) => getComputedStyle(el).transitionProperty);
 		expect(withValue).toBe("transform");
 		const spinning = await page.evaluate(() => {
-			const circle = document.querySelector(".isn-Stage-canvas .isn-ProgressCircle")!;
+			const circle = document.querySelector(".docs-Stage-canvas .isn-ProgressCircle")!;
 			circle.classList.add("spectrum-ProgressCircle--indeterminate");
 			const read = getComputedStyle(circle.querySelector(".spectrum-ProgressCircle-fillSubMask1")!).transitionProperty;
 			circle.classList.remove("spectrum-ProgressCircle--indeterminate");
@@ -1773,16 +1781,16 @@ describe("Progress circle behaviour in the page", () => {
 describe("Action menu behaviour in the page", () => {
 	test("the button opens the menu, a row picks and shuts it", async () => {
 		const { page, errors } = await open("/components/action-menu");
-		const popup = page.locator(".isn-Stage-canvas .isn-ActionMenu-popup");
-		const button = page.locator(".isn-Stage-canvas .isn-ActionMenu button").first();
+		const popup = page.locator(".docs-Stage-canvas .spectrum-ActionMenu-popup");
+		const button = page.locator(".docs-Stage-canvas .spectrum-ActionMenu-host button").first();
 		expect(await popup.evaluate((el) => el.matches(":popover-open"))).toBe(false);
 		await button.click();
 		await page.waitForTimeout(200);
 		expect(await popup.evaluate((el) => el.matches(":popover-open"))).toBe(true);
 		// the menu hangs below its button, lined up with the start edge
 		const [menu, trigger] = await page.evaluate(() => {
-			const p = document.querySelector(".isn-ActionMenu-popup")!.getBoundingClientRect();
-			const b = document.querySelector(".isn-ActionMenu button")!.getBoundingClientRect();
+			const p = document.querySelector(".spectrum-ActionMenu-popup")!.getBoundingClientRect();
+			const b = document.querySelector(".spectrum-ActionMenu-host button")!.getBoundingClientRect();
 			return [
 				{ top: Math.round(p.top), left: Math.round(p.left) },
 				{ bottom: Math.round(b.bottom), left: Math.round(b.left) },
@@ -1790,17 +1798,17 @@ describe("Action menu behaviour in the page", () => {
 		});
 		expect(menu.top).toBeGreaterThan(trigger.bottom);
 		expect(Math.abs(menu.left - trigger.left)).toBeLessThan(2);
-		await page.locator(".isn-ActionMenuItem", { hasText: "Rename" }).click();
+		await page.locator(".spectrum-ActionMenu-item", { hasText: "Rename" }).click();
 		await page.waitForTimeout(200);
 		expect(await popup.evaluate((el) => el.matches(":popover-open"))).toBe(false);
-		expect(await page.locator(".isn-ActionMenuDemo-picked").innerText()).toBe("Rename");
+		expect(await page.locator(".docs-ActionMenuDemo-picked").innerText()).toBe("Rename");
 		expect(errors).toEqual([]);
 		await page.close();
 	});
 
 	test("the arrow keys walk the rows, Escape shuts the menu and gives the button back", async () => {
 		const { page, errors } = await open("/components/action-menu");
-		await page.locator(".isn-Stage-canvas .isn-ActionMenu button").first().focus();
+		await page.locator(".docs-Stage-canvas .spectrum-ActionMenu-host button").first().focus();
 		await page.keyboard.press("ArrowDown");
 		await page.waitForTimeout(250);
 		expect(await page.evaluate(() => document.activeElement?.textContent?.trim())).toBe("Rename");
@@ -1813,7 +1821,7 @@ describe("Action menu behaviour in the page", () => {
 		await page.keyboard.press("Escape");
 		await page.waitForTimeout(200);
 		expect(await page.evaluate(() => document.activeElement?.tagName)).toBe("BUTTON");
-		expect(await page.locator(".isn-ActionMenu-popup").evaluate((el) => el.matches(":popover-open"))).toBe(false);
+		expect(await page.locator(".spectrum-ActionMenu-popup").evaluate((el) => el.matches(":popover-open"))).toBe(false);
 		expect(errors).toEqual([]);
 		await page.close();
 	});
@@ -1821,20 +1829,20 @@ describe("Action menu behaviour in the page", () => {
 	test("a pick is one event, and the demo moves its own ticks", async () => {
 		const { page, errors } = await open("/components/action-menu");
 		const open_ = async () => {
-			await page.locator(".isn-Stage-canvas .isn-ActionMenu button").first().click();
+			await page.locator(".docs-Stage-canvas .spectrum-ActionMenu-host button").first().click();
 			await page.waitForTimeout(200);
 		};
 		// a row's select, the menu's and the action menu's used to reach a page as four events
 		// for one press, so anything a page toggled on a pick toggled back again
 		await page.evaluate(() => {
 			(window as unknown as { picks: string[] }).picks = [];
-			document.querySelector(".isn-Stage-canvas .isn-ActionMenu")!.addEventListener("select", (e) => {
+			document.querySelector(".docs-Stage-canvas .spectrum-ActionMenu-host")!.addEventListener("select", (e) => {
 				(window as unknown as { picks: string[] }).picks.push((e as CustomEvent).detail.value);
 			});
 		});
 		const ticks = async () =>
 			await page
-				.locator(".isn-ActionMenu-popup .isn-MenuItem")
+				.locator(".spectrum-ActionMenu-popup .isn-MenuItem")
 				.evaluateAll((els) => els.map((el) => `${el.textContent?.trim()}:${el.getAttribute("aria-checked") ?? "-"}`));
 		await open_();
 		expect(await ticks()).toEqual([
@@ -1846,7 +1854,7 @@ describe("Action menu behaviour in the page", () => {
 			"Delete:-",
 		]);
 		// one of two rows of a single choice: the tick moves to the row that was picked
-		await page.locator(".isn-ActionMenu-popup .isn-MenuItem", { hasText: "Sort by date" }).click();
+		await page.locator(".spectrum-ActionMenu-popup .isn-MenuItem", { hasText: "Sort by date" }).click();
 		await page.waitForTimeout(200);
 		await open_();
 		expect(await ticks()).toEqual([
@@ -1858,7 +1866,7 @@ describe("Action menu behaviour in the page", () => {
 			"Delete:-",
 		]);
 		// a setting: its own tick goes off, which only works if the pick arrives once
-		await page.locator(".isn-ActionMenu-popup .isn-MenuItem", { hasText: "Show rulers" }).click();
+		await page.locator(".spectrum-ActionMenu-popup .isn-MenuItem", { hasText: "Show rulers" }).click();
 		await page.waitForTimeout(200);
 		await open_();
 		expect(await ticks()).toEqual([
@@ -1876,12 +1884,12 @@ describe("Action menu behaviour in the page", () => {
 
 	test("a press outside shuts the menu", async () => {
 		const { page, errors } = await open("/components/action-menu");
-		await page.locator(".isn-Stage-canvas .isn-ActionMenu button").first().click();
+		await page.locator(".docs-Stage-canvas .spectrum-ActionMenu-host button").first().click();
 		await page.waitForTimeout(200);
-		const canvas = (await page.locator(".isn-Stage-canvas").boundingBox())!;
+		const canvas = (await page.locator(".docs-Stage-canvas").boundingBox())!;
 		await page.mouse.click(canvas.x + 20, canvas.y + 20);
 		await page.waitForTimeout(200);
-		expect(await page.locator(".isn-ActionMenu-popup").evaluate((el) => el.matches(":popover-open"))).toBe(false);
+		expect(await page.locator(".spectrum-ActionMenu-popup").evaluate((el) => el.matches(":popover-open"))).toBe(false);
 		expect(errors).toEqual([]);
 		await page.close();
 	});
@@ -1890,17 +1898,21 @@ describe("Action menu behaviour in the page", () => {
 describe("Audio player behaviour in the page", () => {
 	test("the controls wake up once the sound's length is known", async () => {
 		const { page, errors } = await open("/components/audio-player");
-		const player = page.locator(".isn-Stage-canvas .isn-AudioPlayer");
-		await page.waitForFunction(() => !document.querySelector(".isn-AudioPlayer")!.classList.contains("is-disabled"));
-		expect(await player.locator(".isn-AudioPlayer-time").innerText()).toBe("0:00 / 0:03");
+		const player = page.locator(".docs-Stage-canvas .spectrum-AudioPlayer");
+		await page.waitForFunction(
+			() => !document.querySelector(".spectrum-AudioPlayer")!.classList.contains("is-disabled"),
+		);
+		expect(await player.locator(".spectrum-AudioPlayer-time").innerText()).toBe("0:00 / 0:03");
 		expect(errors).toEqual([]);
 		await page.close();
 	});
 
 	test("play and pause, mute, and the speed button step through what they offer", async () => {
 		const { page, errors } = await open("/components/audio-player");
-		await page.waitForFunction(() => !document.querySelector(".isn-AudioPlayer")!.classList.contains("is-disabled"));
-		const play = page.locator(".isn-AudioPlayer button").first();
+		await page.waitForFunction(
+			() => !document.querySelector(".spectrum-AudioPlayer")!.classList.contains("is-disabled"),
+		);
+		const play = page.locator(".spectrum-AudioPlayer button").first();
 		expect(await play.getAttribute("aria-label")).toBe("Play");
 		await play.click();
 		await page.waitForTimeout(250);
@@ -1909,22 +1921,24 @@ describe("Audio player behaviour in the page", () => {
 		await page.waitForTimeout(250);
 		expect(await play.getAttribute("aria-label")).toBe("Play");
 
-		const mute = page.locator(".isn-AudioPlayer button").nth(1);
+		const mute = page.locator(".spectrum-AudioPlayer button").nth(1);
 		expect(await mute.getAttribute("aria-label")).toBe("Mute");
 		await mute.click();
 		await page.waitForTimeout(200);
 		expect(await mute.getAttribute("aria-label")).toBe("Unmute");
 		expect(
-			await page.evaluate(() => (document.querySelector(".isn-AudioPlayer audio") as HTMLAudioElement).muted),
+			await page.evaluate(() => (document.querySelector(".spectrum-AudioPlayer audio") as HTMLAudioElement).muted),
 		).toBe(true);
 
-		const rate = page.locator(".isn-AudioPlayer-rate");
+		const rate = page.locator(".spectrum-AudioPlayer-rate");
 		expect(await rate.innerText()).toBe("1×");
 		await rate.click();
 		await page.waitForTimeout(150);
 		expect(await rate.innerText()).toBe("1.5×");
 		expect(
-			await page.evaluate(() => (document.querySelector(".isn-AudioPlayer audio") as HTMLAudioElement).playbackRate),
+			await page.evaluate(
+				() => (document.querySelector(".spectrum-AudioPlayer audio") as HTMLAudioElement).playbackRate,
+			),
 		).toBe(1.5);
 		expect(errors).toEqual([]);
 		await page.close();
@@ -1932,19 +1946,21 @@ describe("Audio player behaviour in the page", () => {
 
 	test("the scrubber seeks the sound", async () => {
 		const { page, errors } = await open("/components/audio-player");
-		await page.waitForFunction(() => !document.querySelector(".isn-AudioPlayer")!.classList.contains("is-disabled"));
+		await page.waitForFunction(
+			() => !document.querySelector(".spectrum-AudioPlayer")!.classList.contains("is-disabled"),
+		);
 		await page.evaluate(() => {
-			const range = document.querySelector(".isn-AudioPlayer-scrubber input") as HTMLInputElement;
+			const range = document.querySelector(".spectrum-AudioPlayer-scrubber input") as HTMLInputElement;
 			range.value = "50";
 			range.dispatchEvent(new Event("input", { bubbles: true }));
 		});
 		await page.waitForTimeout(250);
 		const at = await page.evaluate(
-			() => (document.querySelector(".isn-AudioPlayer audio") as HTMLAudioElement).currentTime,
+			() => (document.querySelector(".spectrum-AudioPlayer audio") as HTMLAudioElement).currentTime,
 		);
 		expect(at).toBeGreaterThan(1.2);
 		expect(at).toBeLessThan(1.8);
-		expect(await page.locator(".isn-AudioPlayer-time").innerText()).toBe("0:01 / 0:03");
+		expect(await page.locator(".spectrum-AudioPlayer-time").innerText()).toBe("0:01 / 0:03");
 		expect(errors).toEqual([]);
 		await page.close();
 	});
@@ -1954,7 +1970,7 @@ describe("Asset list behaviour in the page", () => {
 	test("a folder opens and shuts, and says so", async () => {
 		const { page, errors } = await open("/components/asset-list");
 		// only a folder opens; the files beside it carry no aria-expanded at all
-		const row = page.locator(".isn-Stage-canvas [role='treeitem'][aria-expanded]").first();
+		const row = page.locator(".docs-Stage-canvas [role='treeitem'][aria-expanded]").first();
 		const open_ = await row.getAttribute("aria-expanded");
 		await row.click();
 		await page.waitForTimeout(200);
@@ -1965,11 +1981,11 @@ describe("Asset list behaviour in the page", () => {
 
 	test("what a folder holds slides in and out, as an accordion's sections do", async () => {
 		const { page, errors } = await open("/components/asset-list");
-		const children = page.locator(".isn-Stage-canvas .isn-AssetListItem-childrenWrap").first();
+		const children = page.locator(".docs-Stage-canvas .spectrum-AssetList-itemChildrenWrap").first();
 		const rows = async () => await children.evaluate((el) => Number.parseFloat(getComputedStyle(el).gridTemplateRows));
 		const open_ = await rows();
 		expect(open_).toBeGreaterThan(0);
-		await page.locator(".isn-Stage-canvas [role='treeitem'][aria-expanded]").first().click();
+		await page.locator(".docs-Stage-canvas [role='treeitem'][aria-expanded]").first().click();
 		await page.waitForTimeout(70);
 		const midway = await rows();
 		await page.waitForTimeout(600);
@@ -1987,7 +2003,7 @@ describe("Asset list behaviour in the page", () => {
 		await quiet.waitForLoadState("networkidle");
 		expect(
 			await quiet
-				.locator(".isn-AssetListItem-childrenWrap")
+				.locator(".spectrum-AssetList-itemChildrenWrap")
 				.first()
 				.evaluate((el) => getComputedStyle(el).transitionDuration),
 		).toBe("0s, 0s");
@@ -2002,12 +2018,12 @@ describe("Asset list behaviour in the page", () => {
 describe("Checkbox behaviour in the page", () => {
 	test("the words beside the box tick it, and the tick is reported", async () => {
 		const { page, errors } = await open("/components/checkbox");
-		const input = page.locator(".isn-Stage-canvas .spectrum-Checkbox-input");
+		const input = page.locator(".docs-Stage-canvas .spectrum-Checkbox-input");
 		expect(await input.isChecked()).toBe(false);
 		// forced: Spectrum lays the input across the whole control, the words included, so
 		// Playwright sees the span as covered. A press there does land on the input, which is
 		// the point — the words are part of the control
-		await page.locator(".isn-Stage-canvas .spectrum-Checkbox-label").click({ force: true });
+		await page.locator(".docs-Stage-canvas .spectrum-Checkbox-label").click({ force: true });
 		await page.waitForTimeout(200);
 		expect(await input.isChecked()).toBe(true);
 		expect(errors).toEqual([]);
@@ -2016,7 +2032,7 @@ describe("Checkbox behaviour in the page", () => {
 
 	test("a half-ticked box settles to ticked, not back to empty", async () => {
 		const { page, errors } = await open("/components/checkbox?indeterminate=true");
-		const input = page.locator(".isn-Stage-canvas .spectrum-Checkbox-input");
+		const input = page.locator(".docs-Stage-canvas .spectrum-Checkbox-input");
 		await page.waitForFunction(
 			() => (document.querySelector(".spectrum-Checkbox-input") as HTMLInputElement).indeterminate,
 		);
@@ -2030,7 +2046,7 @@ describe("Checkbox behaviour in the page", () => {
 
 	test("a read-only box can be reached and read, and does not change", async () => {
 		const { page, errors } = await open("/components/checkbox?readOnly=true&checked=true");
-		const input = page.locator(".isn-Stage-canvas .spectrum-Checkbox-input");
+		const input = page.locator(".docs-Stage-canvas .spectrum-Checkbox-input");
 		await page.waitForTimeout(200);
 		expect(await input.getAttribute("aria-readonly")).toBe("true");
 		// not disabled: it is still reachable, which is the whole difference
@@ -2046,7 +2062,7 @@ describe("Checkbox behaviour in the page", () => {
 describe("Card behaviour in the page", () => {
 	test("a selectable card answers a click and the Enter key, and says it is pressed", async () => {
 		const { page, errors } = await open("/components/card?selectable=true");
-		const card = page.locator(".isn-Stage-canvas .spectrum-Card");
+		const card = page.locator(".docs-Stage-canvas .spectrum-Card");
 		expect(await card.getAttribute("role")).toBe("button");
 		expect(await card.getAttribute("aria-pressed")).toBe("false");
 		await card.click();
@@ -2061,7 +2077,7 @@ describe("Card behaviour in the page", () => {
 
 	test("a card that cannot be picked is a panel, not a control", async () => {
 		const { page, errors } = await open("/components/card");
-		const card = page.locator(".isn-Stage-canvas .spectrum-Card");
+		const card = page.locator(".docs-Stage-canvas .spectrum-Card");
 		expect(await card.getAttribute("role")).toBe(null);
 		expect(await card.getAttribute("tabindex")).toBe(null);
 		expect(errors).toEqual([]);
@@ -2074,7 +2090,7 @@ describe("Card container behaviour in the page", () => {
 		const { page, errors } = await open("/components/card-container?minCardWidth=240");
 		await page.waitForTimeout(300);
 		const widths = await page
-			.locator(".isn-Stage-canvas .isn-Card")
+			.locator(".docs-Stage-canvas .spectrum-Card-host")
 			.evaluateAll((els) => els.map((el) => Math.round(el.getBoundingClientRect().width)));
 		expect(widths.length).toBe(4);
 		for (const width of widths) expect(width).toBeGreaterThanOrEqual(240);
@@ -2088,7 +2104,7 @@ describe("Card container behaviour in the page", () => {
 		const { page, errors } = await open("/components/card-container?scrolls=true");
 		await page.waitForTimeout(300);
 		const tops = await page
-			.locator(".isn-Stage-canvas .isn-Card")
+			.locator(".docs-Stage-canvas .spectrum-Card-host")
 			.evaluateAll((els) => els.map((el) => Math.round(el.getBoundingClientRect().top)));
 		expect(new Set(tops).size).toBe(1);
 		expect(errors).toEqual([]);
@@ -2101,7 +2117,7 @@ describe("Button group behaviour in the page", () => {
 		const { page, errors } = await open("/components/button-group");
 		await page.waitForTimeout(300);
 		const marked = await page
-			.locator(".isn-Stage-canvas .spectrum-ButtonGroup > *")
+			.locator(".docs-Stage-canvas .spectrum-ButtonGroup > *")
 			.evaluateAll((els) => els.map((el) => el.classList.contains("spectrum-ButtonGroup-item")));
 		expect(marked.length).toBe(2);
 		expect(marked.every(Boolean)).toBe(true);
@@ -2112,7 +2128,7 @@ describe("Button group behaviour in the page", () => {
 	test("vertical stacks them in a column, each as wide as the widest", async () => {
 		const { page, errors } = await open("/components/button-group?vertical=true");
 		await page.waitForTimeout(300);
-		const boxes = await page.locator(".isn-Stage-canvas .spectrum-ButtonGroup > *").evaluateAll((els) =>
+		const boxes = await page.locator(".docs-Stage-canvas .spectrum-ButtonGroup > *").evaluateAll((els) =>
 			els.map((el) => {
 				const b = el.getBoundingClientRect();
 				return { top: Math.round(b.top), width: Math.round(b.width) };
@@ -2128,12 +2144,12 @@ describe("Button group behaviour in the page", () => {
 describe("Clickout behaviour in the page", () => {
 	test("a press inside and a press outside are told apart", async () => {
 		const { page, errors } = await open("/components/clickout");
-		const panel = page.locator(".isn-Stage-canvas .isn-ClickoutDemo-panel");
-		const last = page.locator(".isn-Stage-canvas .isn-ClickoutDemo-last");
+		const panel = page.locator(".docs-Stage-canvas .docs-ClickoutDemo-panel");
+		const last = page.locator(".docs-Stage-canvas .docs-ClickoutDemo-last");
 		await panel.click();
 		await page.waitForTimeout(200);
 		expect(await last.innerText()).toContain("inside");
-		const canvas = (await page.locator(".isn-Stage-canvas").boundingBox())!;
+		const canvas = (await page.locator(".docs-Stage-canvas").boundingBox())!;
 		await page.mouse.click(canvas.x + canvas.width - 20, canvas.y + 20);
 		await page.waitForTimeout(200);
 		expect(await last.innerText()).toContain("outside");
@@ -2143,9 +2159,9 @@ describe("Clickout behaviour in the page", () => {
 
 	test("switched off, it reports nothing at all", async () => {
 		const { page, errors } = await open("/components/clickout?enabled=false");
-		const last = page.locator(".isn-Stage-canvas .isn-ClickoutDemo-last");
+		const last = page.locator(".docs-Stage-canvas .docs-ClickoutDemo-last");
 		const before = await last.innerText();
-		await page.locator(".isn-Stage-canvas .isn-ClickoutDemo-panel").click();
+		await page.locator(".docs-Stage-canvas .docs-ClickoutDemo-panel").click();
 		await page.waitForTimeout(200);
 		expect(await last.innerText()).toBe(before);
 		expect(errors).toEqual([]);
@@ -2156,13 +2172,13 @@ describe("Clickout behaviour in the page", () => {
 describe("Coach indicator and clear button in the page", () => {
 	test("three rings pulse, and a quiet one is a single still ring", async () => {
 		const { page, errors } = await open("/components/coach-indicator");
-		expect(await page.locator(".isn-Stage-canvas .spectrum-CoachIndicator-ring").count()).toBe(3);
+		expect(await page.locator(".docs-Stage-canvas .spectrum-CoachIndicator-ring").count()).toBe(3);
 		await page.close();
 		const quiet = await open("/components/coach-indicator?quiet=true");
-		expect(await quiet.page.locator(".isn-Stage-canvas .spectrum-CoachIndicator-ring").count()).toBe(1);
+		expect(await quiet.page.locator(".docs-Stage-canvas .spectrum-CoachIndicator-ring").count()).toBe(1);
 		expect(
 			await quiet.page
-				.locator(".isn-Stage-canvas .spectrum-CoachIndicator-ring")
+				.locator(".docs-Stage-canvas .spectrum-CoachIndicator-ring")
 				.evaluate((el) => getComputedStyle(el).animationName),
 		).toBe("none");
 		expect(errors).toEqual([]);
@@ -2172,12 +2188,12 @@ describe("Coach indicator and clear button in the page", () => {
 
 	test("the clear button carries a name, and a disabled one cannot be pressed", async () => {
 		const { page, errors } = await open("/components/clear-button?label=Clear%20search");
-		const button = page.locator(".isn-Stage-canvas .spectrum-ClearButton");
+		const button = page.locator(".docs-Stage-canvas .spectrum-ClearButton");
 		expect(await button.getAttribute("aria-label")).toBe("Clear search");
 		expect(await button.isDisabled()).toBe(false);
 		await page.close();
 		const off = await open("/components/clear-button?disabled=true");
-		expect(await off.page.locator(".isn-Stage-canvas .spectrum-ClearButton").isDisabled()).toBe(true);
+		expect(await off.page.locator(".docs-Stage-canvas .spectrum-ClearButton").isDisabled()).toBe(true);
 		expect(errors).toEqual([]);
 		expect(off.errors).toEqual([]);
 		await off.page.close();
@@ -2194,7 +2210,7 @@ describe("Second-pass fixes in the page", () => {
 		const title = encodeURIComponent("A really rather long title that has to wrap somewhere");
 		const { page, errors } = await open(`/components/card?orientation=horizontal&title=${title}`);
 		await page.waitForTimeout(300);
-		const fits = await page.locator(".isn-Stage-canvas .spectrum-Card").evaluate((card) => {
+		const fits = await page.locator(".docs-Stage-canvas .spectrum-Card").evaluate((card) => {
 			const body = card.querySelector(".spectrum-Card-body")!;
 			return body.getBoundingClientRect().right <= card.getBoundingClientRect().right + 1;
 		});
@@ -2209,7 +2225,7 @@ describe("Second-pass fixes in the page", () => {
 			const { page } = await open(`/components/clear-button?size=${size}`);
 			sizes.push(
 				await page
-					.locator(".isn-Stage-canvas .spectrum-ClearButton-icon")
+					.locator(".docs-Stage-canvas .spectrum-ClearButton-icon")
 					.evaluate((el) => Math.round(el.getBoundingClientRect().width)),
 			);
 			await page.close();
@@ -2222,12 +2238,12 @@ describe("Second-pass fixes in the page", () => {
 	test("a coach indicator takes the Button's colours", async () => {
 		const { page, errors } = await open("/components/coach-indicator?variant=danger");
 		const ring = await page
-			.locator(".isn-Stage-canvas .spectrum-CoachIndicator-ring")
+			.locator(".docs-Stage-canvas .spectrum-CoachIndicator-ring")
 			.first()
 			.evaluate((el) => getComputedStyle(el).borderTopColor);
 		const button = await open("/components/button?variant=danger");
 		const fill = await button.page
-			.locator(".isn-Stage-canvas .spectrum-Button")
+			.locator(".docs-Stage-canvas .spectrum-Button")
 			.evaluate((el) => getComputedStyle(el).backgroundColor);
 		expect(ring).toBe(fill);
 		expect(errors).toEqual([]);
@@ -2237,7 +2253,7 @@ describe("Second-pass fixes in the page", () => {
 
 	test("a gallery card is picked the way an asset card is", async () => {
 		const { page, errors } = await open("/components/gallery-card?selection=ordered&selected=true&order=2");
-		const card = page.locator(".isn-Stage-canvas .spectrum-Card--gallery");
+		const card = page.locator(".docs-Stage-canvas .spectrum-Card--gallery");
 		expect(await card.getAttribute("role")).toBe("checkbox");
 		expect(await card.getAttribute("aria-checked")).toBe("true");
 		expect(await page.locator(".isn-GalleryCard-selectionOrder").innerText()).toBe("2");
@@ -2250,7 +2266,10 @@ describe("Second-pass fixes in the page", () => {
 
 	test("a section slides open, and opens at once for anyone who asked for less motion", async () => {
 		const { page, errors } = await open("/components/accordion");
-		const content = page.locator(".isn-Stage-canvas .isn-AccordionItem").nth(1).locator(".isn-AccordionItem-content");
+		const content = page
+			.locator(".docs-Stage-canvas .spectrum-Accordion-item")
+			.nth(1)
+			.locator(".spectrum-Accordion-itemContentHost");
 		const shut = await content.evaluate((el) => ({
 			rows: getComputedStyle(el).gridTemplateRows,
 			visibility: getComputedStyle(el).visibility,
@@ -2258,7 +2277,7 @@ describe("Second-pass fixes in the page", () => {
 		expect(shut.rows).toBe("0px");
 		// out of the tab order and out of a screen reader while it is shut
 		expect(shut.visibility).toBe("hidden");
-		await page.locator(".isn-Stage-canvas .isn-AccordionItem").nth(1).locator("button").click();
+		await page.locator(".docs-Stage-canvas .spectrum-Accordion-item").nth(1).locator("button").click();
 		await page.waitForTimeout(60);
 		const midway = await content.evaluate((el) => Number.parseFloat(getComputedStyle(el).gridTemplateRows));
 		await page.waitForTimeout(600);
@@ -2274,7 +2293,7 @@ describe("Second-pass fixes in the page", () => {
 		await quiet.waitForLoadState("networkidle");
 		expect(
 			await quiet
-				.locator(".isn-Stage-canvas .isn-AccordionItem-content")
+				.locator(".docs-Stage-canvas .spectrum-Accordion-itemContentHost")
 				.first()
 				.evaluate((el) => getComputedStyle(el).transitionDuration),
 		).toBe("0s, 0s");
@@ -2284,10 +2303,10 @@ describe("Second-pass fixes in the page", () => {
 	test("the clickout demo says it is not watching when it is switched off", async () => {
 		const { page, errors } = await open("/components/clickout?enabled=false");
 		await page.waitForTimeout(300);
-		const canvas = (await page.locator(".isn-Stage-canvas").boundingBox())!;
+		const canvas = (await page.locator(".docs-Stage-canvas").boundingBox())!;
 		await page.mouse.click(canvas.x + canvas.width - 20, canvas.y + 20);
 		await page.waitForTimeout(200);
-		expect(await page.locator(".isn-ClickoutDemo-last").innerText()).toBe("Not watching");
+		expect(await page.locator(".docs-ClickoutDemo-last").innerText()).toBe("Not watching");
 		expect(errors).toEqual([]);
 		await page.close();
 	});
@@ -2301,7 +2320,7 @@ describe("Second-pass fixes in the page", () => {
 			}
 		}
 		await page.waitForTimeout(1500);
-		const code = (await page.locator(".isn-CodeEditor").innerText()).replace(/\s+/g, " ");
+		const code = (await page.locator(".docs-CodeEditor").innerText()).replace(/\s+/g, " ");
 		expect(code).toContain("def remember checked");
 		expect(code).toContain("@change=(do remember($1.detail.checked))");
 		expect(errors).toEqual([]);
@@ -2309,10 +2328,10 @@ describe("Second-pass fixes in the page", () => {
 	});
 	test("dragging the colour area picks a colour, and the loupe comes up while the pointer is down", async () => {
 		const { page, errors } = await open("/components/color-area");
-		const area = page.locator(".isn-Stage-canvas .spectrum-ColorArea");
-		const across = page.locator(".isn-Stage-canvas .spectrum-ColorArea-slider").first();
+		const area = page.locator(".docs-Stage-canvas .spectrum-ColorArea");
+		const across = page.locator(".docs-Stage-canvas .spectrum-ColorArea-slider").first();
 		const box = (await area.boundingBox())!;
-		const loupe = page.locator(".isn-Stage-canvas .spectrum-ColorLoupe");
+		const loupe = page.locator(".docs-Stage-canvas .spectrum-ColorLoupe");
 		expect(await loupe.evaluate((el) => getComputedStyle(el).opacity)).toBe("0");
 		// press in the middle and drag towards the bottom left: less colour, less light
 		await page.mouse.move(box.x + box.width / 2, box.y + box.height / 2);
@@ -2335,15 +2354,15 @@ describe("Second-pass fixes in the page", () => {
 
 	test("the handle and the loupe are painted with the colour under them", async () => {
 		const { page, errors } = await open("/components/color-area?hue=0&x=1&y=1");
-		const inner = page.locator(".isn-Stage-canvas .spectrum-ColorHandle-inner");
+		const inner = page.locator(".docs-Stage-canvas .spectrum-ColorHandle-inner");
 		expect(await inner.evaluate((el) => getComputedStyle(el).backgroundColor)).toBe("rgb(255, 0, 0)");
 		// the handle has a box of its own: Spectrum's size, not a collapsed one
-		const handle = page.locator(".isn-Stage-canvas .spectrum-ColorArea-handle");
+		const handle = page.locator(".docs-Stage-canvas .spectrum-ColorArea-handle");
 		const box = (await handle.boundingBox())!;
 		expect(box.width).toBeGreaterThan(8);
 		expect(box.height).toBe(box.width);
 		// and the loupe's bubble takes the same colour, through Spectrum's own variable
-		const bubble = page.locator(".isn-Stage-canvas .spectrum-ColorLoupe-inner-border");
+		const bubble = page.locator(".docs-Stage-canvas .spectrum-ColorLoupe-inner-border");
 		expect(await bubble.evaluate((el) => getComputedStyle(el).fill)).toBe("rgb(255, 0, 0)");
 		expect(errors).toEqual([]);
 		await page.close();
@@ -2351,13 +2370,13 @@ describe("Second-pass fixes in the page", () => {
 
 	test("the colour area is two real sliders, one per axis, and they answer the arrow keys", async () => {
 		const { page, errors } = await open("/components/color-area?x=0.5&y=0.5");
-		const inputs = page.locator(".isn-Stage-canvas .spectrum-ColorArea-slider");
+		const inputs = page.locator(".docs-Stage-canvas .spectrum-ColorArea-slider");
 		// a square has no role of its own in ARIA, so what the keyboard reaches is a slider each
 		expect(await inputs.count()).toBe(2);
 		expect(await inputs.first().getAttribute("aria-label")).toBe("Saturation");
 		expect(await inputs.nth(1).getAttribute("aria-label")).toBe("Brightness");
-		expect(await page.locator(".isn-Stage-canvas .spectrum-ColorArea").getAttribute("role")).toBe("group");
-		const handle = page.locator(".isn-Stage-canvas .spectrum-ColorArea-handle");
+		expect(await page.locator(".docs-Stage-canvas .spectrum-ColorArea").getAttribute("role")).toBe("group");
+		const handle = page.locator(".docs-Stage-canvas .spectrum-ColorArea-handle");
 		const before = await handle.evaluate((el) => (el as HTMLElement).style.left);
 		await inputs.first().focus();
 		await page.keyboard.press("ArrowRight");
@@ -2384,15 +2403,15 @@ describe("Second-pass fixes in the page", () => {
 
 	test("an OKLCH square is painted rather than drawn, and names its axes for that space", async () => {
 		const { page, errors } = await open("/components/color-area?colorSpace=oklch&x=0.5&y=0.7");
-		const inputs = page.locator(".isn-Stage-canvas .spectrum-ColorArea-slider");
+		const inputs = page.locator(".docs-Stage-canvas .spectrum-ColorArea-slider");
 		expect(await inputs.first().getAttribute("aria-label")).toBe("Chroma");
 		expect(await inputs.nth(1).getAttribute("aria-label")).toBe("Lightness");
-		const canvas = page.locator(".isn-Stage-canvas .isn-ColorArea-canvas");
+		const canvas = page.locator(".docs-Stage-canvas .isn-ColorArea-canvas");
 		expect(await canvas.count()).toBe(1);
 		// the gradients are gone: the canvas is the square
 		expect(
 			await page
-				.locator(".isn-Stage-canvas .spectrum-ColorArea-gradient")
+				.locator(".docs-Stage-canvas .spectrum-ColorArea-gradient")
 				.evaluate((el) => (el as HTMLElement).style.background),
 		).toBe("");
 		// painted, not blank: the middle of the square has a colour in it
@@ -2408,11 +2427,11 @@ describe("Second-pass fixes in the page", () => {
 
 	test("a disabled colour area is skipped by the keyboard and ignores a drag", async () => {
 		const { page, errors } = await open("/components/color-area?disabled=true");
-		const area = page.locator(".isn-Stage-canvas .spectrum-ColorArea");
-		const inputs = page.locator(".isn-Stage-canvas .spectrum-ColorArea-slider");
+		const area = page.locator(".docs-Stage-canvas .spectrum-ColorArea");
+		const inputs = page.locator(".docs-Stage-canvas .spectrum-ColorArea-slider");
 		// a disabled range is out of the tab order on its own; nothing has to manage tabindex
 		expect(await inputs.first().isDisabled()).toBe(true);
-		const handle = page.locator(".isn-Stage-canvas .spectrum-ColorArea-handle");
+		const handle = page.locator(".docs-Stage-canvas .spectrum-ColorArea-handle");
 		const before = await handle.evaluate((el) => (el as HTMLElement).style.left);
 		const box = (await area.boundingBox())!;
 		await page.mouse.click(box.x + box.width * 0.2, box.y + box.height * 0.8);
@@ -2424,8 +2443,8 @@ describe("Second-pass fixes in the page", () => {
 
 	test("the colour slider reports a hue in words, and an upright one runs the other way", async () => {
 		const { page, errors } = await open("/components/color-slider");
-		const track = page.locator(".isn-Stage-canvas .spectrum-ColorSlider");
-		const input = page.locator(".isn-Stage-canvas .spectrum-ColorSlider-slider");
+		const track = page.locator(".docs-Stage-canvas .spectrum-ColorSlider");
+		const input = page.locator(".docs-Stage-canvas .spectrum-ColorSlider-slider");
 		expect(await input.getAttribute("aria-label")).toBe("Hue");
 		expect(await input.getAttribute("aria-orientation")).toBe("horizontal");
 		expect(await input.getAttribute("aria-valuetext")).toContain("degrees");
@@ -2438,8 +2457,8 @@ describe("Second-pass fixes in the page", () => {
 		await page.close();
 
 		const upright = await open("/components/color-slider?vertical=true");
-		const column = upright.page.locator(".isn-Stage-canvas .spectrum-ColorSlider");
-		const uprightInput = upright.page.locator(".isn-Stage-canvas .spectrum-ColorSlider-slider");
+		const column = upright.page.locator(".docs-Stage-canvas .spectrum-ColorSlider");
+		const uprightInput = upright.page.locator(".docs-Stage-canvas .spectrum-ColorSlider-slider");
 		expect(await uprightInput.getAttribute("aria-orientation")).toBe("vertical");
 		const columnBox = (await column.boundingBox())!;
 		// the top of an upright track is the far end, not the near one
@@ -2452,12 +2471,12 @@ describe("Second-pass fixes in the page", () => {
 
 	test("each channel draws its own track, and an alpha one sits over a chequerboard", async () => {
 		const { page, errors } = await open("/components/color-slider?channel=alpha&alpha=0.5&hue=0");
-		const gradient = page.locator(".isn-Stage-canvas .spectrum-ColorSlider-gradient");
+		const gradient = page.locator(".docs-Stage-canvas .spectrum-ColorSlider-gradient");
 		// clear to solid, in the colour it was given
 		const background = await gradient.evaluate((el) => (el as HTMLElement).style.background);
 		expect(background).toContain("linear-gradient");
-		expect(await page.locator(".isn-Stage-canvas .spectrum-ColorSlider-checkerboard").count()).toBe(1);
-		expect(await page.locator(".isn-Stage-canvas .spectrum-ColorSlider-slider").getAttribute("aria-label")).toBe(
+		expect(await page.locator(".docs-Stage-canvas .spectrum-ColorSlider-checkerboard").count()).toBe(1);
+		expect(await page.locator(".docs-Stage-canvas .spectrum-ColorSlider-slider").getAttribute("aria-label")).toBe(
 			"Opacity",
 		);
 		expect(errors).toEqual([]);
@@ -2465,7 +2484,7 @@ describe("Second-pass fixes in the page", () => {
 
 		// an OKLCH lightness track is named for that space
 		const oklch = await open("/components/color-slider?colorSpace=oklch&channel=y&y=0.7");
-		expect(await oklch.page.locator(".isn-Stage-canvas .spectrum-ColorSlider-slider").getAttribute("aria-label")).toBe(
+		expect(await oklch.page.locator(".docs-Stage-canvas .spectrum-ColorSlider-slider").getAttribute("aria-label")).toBe(
 			"Lightness",
 		);
 		expect(oklch.errors).toEqual([]);
@@ -2474,21 +2493,21 @@ describe("Second-pass fixes in the page", () => {
 
 	test("the colour wheel places its handle on the ring, and leaves the middle to what is nested there", async () => {
 		const { page, errors } = await open("/components/color-wheel?withArea=true&hue=90");
-		const wheel = page.locator(".isn-Stage-canvas .spectrum-ColorWheel");
-		const input = page.locator(".isn-Stage-canvas .spectrum-ColorWheel-slider");
+		const wheel = page.locator(".docs-Stage-canvas .spectrum-ColorWheel");
+		const input = page.locator(".docs-Stage-canvas .spectrum-ColorWheel-slider");
 		// the ring carries no role of its own: it holds the nested area's sliders
 		expect(await wheel.getAttribute("role")).toBeNull();
 		expect(await input.getAttribute("aria-label")).toBe("Hue");
 		expect(await input.getAttribute("aria-valuetext")).toContain("90 degrees");
 		// 90 degrees is straight down, and the handle is placed rather than rotated into place
 		const handleStyle = await page
-			.locator(".isn-Stage-canvas .spectrum-ColorWheel-handle")
+			.locator(".docs-Stage-canvas .spectrum-ColorWheel-handle")
 			.evaluate((el) => (el as HTMLElement).getAttribute("style"));
 		expect(handleStyle).toContain("transform: none");
 		const box = (await wheel.boundingBox())!;
-		const handleBox = (await page.locator(".isn-Stage-canvas .spectrum-ColorWheel-handle").boundingBox())!;
+		const handleBox = (await page.locator(".docs-Stage-canvas .spectrum-ColorWheel-handle").boundingBox())!;
 		expect(handleBox.y).toBeGreaterThan(box.y + box.height * 0.7);
-		const area = page.locator(".isn-Stage-canvas .spectrum-ColorArea");
+		const area = page.locator(".docs-Stage-canvas .spectrum-ColorArea");
 		expect(await area.count()).toBe(1);
 		// the square sits in the hole, well inside the ring
 		expect((await area.boundingBox())!.width).toBeLessThan(box.width * 0.8);
@@ -2507,8 +2526,8 @@ describe("Second-pass fixes in the page", () => {
 
 	test("a wheel drag keeps the loupe upright and leaves the nested square alone", async () => {
 		const { page, errors } = await open("/components/color-wheel?withArea=true");
-		const input = page.locator(".isn-Stage-canvas .spectrum-ColorWheel-slider");
-		const box = (await page.locator(".isn-Stage-canvas .spectrum-ColorWheel").boundingBox())!;
+		const input = page.locator(".docs-Stage-canvas .spectrum-ColorWheel-slider");
+		const box = (await page.locator(".docs-Stage-canvas .spectrum-ColorWheel").boundingBox())!;
 		const centreX = box.x + box.width / 2;
 		const centreY = box.y + box.height / 2;
 		const reach = box.width / 2 - 8;
@@ -2519,7 +2538,7 @@ describe("Second-pass fixes in the page", () => {
 		// the loupe hangs above the handle wherever on the ring the handle is: a handle swung
 		// into place by a rotation would carry the loupe round the circle with it
 		const loupe = await page
-			.locator(".isn-Stage-canvas .spectrum-ColorWheel-handle .spectrum-ColorLoupe")
+			.locator(".docs-Stage-canvas .spectrum-ColorWheel-handle .spectrum-ColorLoupe")
 			.evaluate((el) => {
 				const handle = (el.closest(".spectrum-ColorWheel-handle") as HTMLElement).getBoundingClientRect();
 				const bubble = el.getBoundingClientRect();
@@ -2535,7 +2554,7 @@ describe("Second-pass fixes in the page", () => {
 		const held = await input.inputValue();
 		// a press that starts on the nested square is the square's, even at a corner that
 		// pokes past the hole
-		const areaBox = (await page.locator(".isn-Stage-canvas .spectrum-ColorArea").boundingBox())!;
+		const areaBox = (await page.locator(".docs-Stage-canvas .spectrum-ColorArea").boundingBox())!;
 		await page.mouse.move(areaBox.x + 3, areaBox.y + 3);
 		await page.mouse.down();
 		await page.mouse.move(areaBox.x + areaBox.width * 0.7, areaBox.y + areaBox.height * 0.6);
@@ -2546,7 +2565,7 @@ describe("Second-pass fixes in the page", () => {
 		expect(
 			Number.parseFloat(
 				await page
-					.locator(".isn-Stage-canvas .spectrum-ColorArea-handle")
+					.locator(".docs-Stage-canvas .spectrum-ColorArea-handle")
 					.evaluate((el) => (el as HTMLElement).style.left),
 			),
 		).toBeGreaterThan(50);
@@ -2558,12 +2577,12 @@ describe("Second-pass fixes in the page", () => {
 		// a hue handle shows what its own track paints: in OKLCH a lightness of 1 is white at
 		// every hue, so a hue slider there used to show white
 		const { page, errors } = await open("/components/color-slider?colorSpace=oklch&channel=hue&hue=140");
-		const readout = page.locator(".isn-Stage-canvas .isn-ColorReadout-text");
+		const readout = page.locator(".docs-Stage-canvas .docs-ColorReadout-text");
 		expect(await readout.innerText()).toMatch(/^#[0-9a-f]{6}$/);
 		expect(await readout.innerText()).not.toBe("#ffffff");
 		expect(
 			await page
-				.locator(".isn-Stage-canvas .spectrum-ColorHandle-inner")
+				.locator(".docs-Stage-canvas .spectrum-ColorHandle-inner")
 				.evaluate((el) => getComputedStyle(el).backgroundColor),
 		).not.toBe("rgb(255, 255, 255)");
 		expect(errors).toEqual([]);
@@ -2571,15 +2590,15 @@ describe("Second-pass fixes in the page", () => {
 
 		// the format decides how it is written, and the readout says so
 		const written = await open("/components/color-area?format=oklch&hue=0");
-		expect(await written.page.locator(".isn-Stage-canvas .isn-ColorReadout-text").innerText()).toStartWith("oklch(");
+		expect(await written.page.locator(".docs-Stage-canvas .docs-ColorReadout-text").innerText()).toStartWith("oklch(");
 		expect(written.errors).toEqual([]);
 		await written.page.close();
 	});
 
 	test("turning a colour area off leaves its handle where the drag left it", async () => {
 		const { page, errors } = await open("/components/color-area");
-		const handle = page.locator(".isn-Stage-canvas .spectrum-ColorArea-handle");
-		const box = (await page.locator(".isn-Stage-canvas .spectrum-ColorArea").boundingBox())!;
+		const handle = page.locator(".docs-Stage-canvas .spectrum-ColorArea-handle");
+		const box = (await page.locator(".docs-Stage-canvas .spectrum-ColorArea").boundingBox())!;
 		await page.mouse.click(box.x + box.width * 0.35, box.y + box.height * 0.65);
 		await page.waitForTimeout(200);
 		const dragged = await handle.evaluate((el) => (el as HTMLElement).style.left);
@@ -2597,34 +2616,34 @@ describe("Second-pass fixes in the page", () => {
 
 	test("the colour studio picks with the library's own controls", async () => {
 		const { page, errors } = await open("/colors");
-		const area = page.locator(".isn-Studio-area .spectrum-ColorArea");
+		const area = page.locator(".docs-Studio-area .spectrum-ColorArea");
 		const box = (await area.boundingBox())!;
 		await page.mouse.click(box.x + box.width * 0.3, box.y + box.height * 0.3);
 		await page.waitForTimeout(250);
-		const picked = await page.locator(".isn-Studio-text").inputValue();
+		const picked = await page.locator(".docs-Studio-text").inputValue();
 		expect(picked).toMatch(/^#[0-9a-f]{6}$/);
 		// the hue track moves the same colour, and the studio's own field follows it
-		const hue = (await page.locator(".isn-Field .spectrum-ColorSlider").first().boundingBox())!;
+		const hue = (await page.locator(".docs-Field .spectrum-ColorSlider").first().boundingBox())!;
 		await page.mouse.click(hue.x + hue.width * 0.8, hue.y + hue.height / 2);
 		await page.waitForTimeout(250);
-		expect(await page.locator(".isn-Studio-text").inputValue()).not.toBe(picked);
+		expect(await page.locator(".docs-Studio-text").inputValue()).not.toBe(picked);
 		expect(errors).toEqual([]);
 		await page.close();
 	});
 
 	test("a coach mark is a dialog named by its own heading, and says which stop it is", async () => {
 		const { page, errors } = await open("/components/coach-mark");
-		const popover = page.locator(".isn-Stage-canvas .isn-CoachMark-popover");
+		const popover = page.locator(".docs-Stage-canvas .isn-CoachMark-popover");
 		expect(await popover.getAttribute("role")).toBe("dialog");
 		expect(await popover.getAttribute("aria-label")).toBe("Filters");
-		expect(await page.locator(".isn-Stage-canvas .spectrum-CoachMark-step").innerText()).toBe("2 of 5");
-		expect(await page.locator(".isn-Stage-canvas .spectrum-CoachMark-footer button").count()).toBe(2);
+		expect(await page.locator(".docs-Stage-canvas .spectrum-CoachMark-step").innerText()).toBe("2 of 5");
+		expect(await page.locator(".docs-Stage-canvas .spectrum-CoachMark-footer button").count()).toBe(2);
 		expect(errors).toEqual([]);
 		await page.close();
 
 		// the picture is a file the docs server keeps, not a word the preview knows
 		const withImage = await open("/components/coach-mark?image=%2Fimages%2Fcoach-mark.svg");
-		const picture = withImage.page.locator(".isn-Stage-canvas .spectrum-CoachMark-image");
+		const picture = withImage.page.locator(".docs-Stage-canvas .spectrum-CoachMark-image");
 		expect(await picture.getAttribute("src")).toBe("/images/coach-mark.svg");
 		expect(await picture.evaluate((el) => (el as HTMLImageElement).naturalWidth)).toBeGreaterThan(0);
 		expect(withImage.errors).toEqual([]);
@@ -2632,15 +2651,15 @@ describe("Second-pass fixes in the page", () => {
 
 		// a step without the total it is out of says nothing at all
 		const alone = await open("/components/coach-mark?step=0&steps=0");
-		expect(await alone.page.locator(".isn-Stage-canvas .spectrum-CoachMark-step").count()).toBe(0);
+		expect(await alone.page.locator(".docs-Stage-canvas .spectrum-CoachMark-step").count()).toBe(0);
 		expect(alone.errors).toEqual([]);
 		await alone.page.close();
 	});
 
 	test("a shut coach mark is out of the page, and the button beside it puts it up", async () => {
 		const { page, errors } = await open("/components/coach-mark?open=false");
-		const popover = page.locator(".isn-Stage-canvas .isn-CoachMark-popover");
-		const toggle = page.locator(".isn-CoachMarkDemo-controls button");
+		const popover = page.locator(".docs-Stage-canvas .isn-CoachMark-popover");
+		const toggle = page.locator(".docs-CoachMarkDemo-controls button");
 		expect(await popover.evaluate((el) => getComputedStyle(el).visibility)).toBe("hidden");
 		// out of the page means out of the tab order too: a tour's buttons are not reachable
 		// before the tour has got to them
@@ -2659,11 +2678,11 @@ describe("Second-pass fixes in the page", () => {
 
 	test("a rainbow area picks the hue across it, and says so", async () => {
 		const { page, errors } = await open("/components/color-area?mode=hue-lightness");
-		const inputs = page.locator(".isn-Stage-canvas .spectrum-ColorArea-slider");
+		const inputs = page.locator(".docs-Stage-canvas .spectrum-ColorArea-slider");
 		expect(await inputs.first().getAttribute("aria-label")).toBe("Hue");
 		expect(await inputs.nth(1).getAttribute("aria-label")).toBe("Brightness");
 		// the square is painted, and it really is a rainbow: red at both ends, cyan in the middle
-		const canvas = page.locator(".isn-Stage-canvas .isn-ColorArea-canvas");
+		const canvas = page.locator(".docs-Stage-canvas .isn-ColorArea-canvas");
 		const colours = await canvas.evaluate((el) => {
 			const context = (el as HTMLCanvasElement).getContext("2d")!;
 			const at = (x: number) => Array.from(context.getImageData(x, 10, 1, 1).data).slice(0, 3);
@@ -2674,7 +2693,7 @@ describe("Second-pass fixes in the page", () => {
 		expect(colours.middle[0]).toBeLessThan(60);
 		expect(colours.middle[2]).toBeGreaterThan(200);
 		// dragging across it moves the hue, which the plain square's across does not
-		const box = (await page.locator(".isn-Stage-canvas .spectrum-ColorArea").boundingBox())!;
+		const box = (await page.locator(".docs-Stage-canvas .spectrum-ColorArea").boundingBox())!;
 		await page.mouse.click(box.x + box.width * 0.75, box.y + box.height * 0.2);
 		await page.waitForTimeout(200);
 		expect(Number.parseFloat(await inputs.first().inputValue())).toBeCloseTo(75, -1);
@@ -2684,10 +2703,10 @@ describe("Second-pass fixes in the page", () => {
 
 	test("a drag grows the handle, and letting go shrinks it again", async () => {
 		const { page, errors } = await open("/components/color-slider");
-		const handle = page.locator(".isn-Stage-canvas .spectrum-ColorSlider-handle");
+		const handle = page.locator(".docs-Stage-canvas .spectrum-ColorSlider-handle");
 		const width = async () => Math.round((await handle.boundingBox())!.width);
 		const resting = await width();
-		const track = (await page.locator(".isn-Stage-canvas .spectrum-ColorSlider").boundingBox())!;
+		const track = (await page.locator(".docs-Stage-canvas .spectrum-ColorSlider").boundingBox())!;
 		await page.mouse.move(track.x + track.width * 0.4, track.y + track.height / 2);
 		await page.mouse.down();
 		await page.waitForTimeout(250);
@@ -2707,15 +2726,15 @@ describe("Second-pass fixes in the page", () => {
 
 	test("a colour area nested in a wheel takes the ring's hue with no wiring", async () => {
 		const { page, errors } = await open("/components/color-wheel?withArea=true&hue=20");
-		const readout = page.locator(".isn-Stage-canvas .isn-ColorReadout-text");
+		const readout = page.locator(".docs-Stage-canvas .docs-ColorReadout-text");
 		// the square starts on the ring's hue rather than its own default
 		const started = await readout.innerText();
 		expect(started).toMatch(/^#[0-9a-f]{6}$/);
-		const box = (await page.locator(".isn-Stage-canvas .spectrum-ColorWheel").boundingBox())!;
+		const box = (await page.locator(".docs-Stage-canvas .spectrum-ColorWheel").boundingBox())!;
 		// the bottom of the ring is 90 degrees, and the square follows it there
 		await page.mouse.click(box.x + box.width / 2, box.y + box.height - 6);
 		await page.waitForTimeout(250);
-		expect(await page.locator(".isn-Stage-canvas .spectrum-ColorWheel-slider").inputValue()).toBe("90");
+		expect(await page.locator(".docs-Stage-canvas .spectrum-ColorWheel-slider").inputValue()).toBe("90");
 		expect(await readout.innerText()).not.toBe(started);
 		expect(errors).toEqual([]);
 		await page.close();
@@ -2725,8 +2744,8 @@ describe("Second-pass fixes in the page", () => {
 		for (const size of ["192px", "320px"]) {
 			const { page, errors } = await open(`/components/color-wheel?size=${size}&hue=30`);
 			const geometry = await page.evaluate(() => {
-				const wheel = document.querySelector(".isn-Stage-canvas .spectrum-ColorWheel") as HTMLElement;
-				const handle = document.querySelector(".isn-Stage-canvas .spectrum-ColorWheel-handle") as HTMLElement;
+				const wheel = document.querySelector(".docs-Stage-canvas .spectrum-ColorWheel") as HTMLElement;
+				const handle = document.querySelector(".docs-Stage-canvas .spectrum-ColorWheel-handle") as HTMLElement;
 				const wheelBox = wheel.getBoundingClientRect();
 				const handleBox = handle.getBoundingClientRect();
 				const track = Number.parseFloat(getComputedStyle(wheel).getPropertyValue("--spectrum-colorwheel-track-width"));
@@ -2748,11 +2767,11 @@ describe("Second-pass fixes in the page", () => {
 		const { page, errors } = await open(
 			"/components/color-slider?colors=%23fee8d2%2C%20%23cfa87a%2C%20%23658bb2&position=0.35",
 		);
-		const input = page.locator(".isn-Stage-canvas .spectrum-ColorSlider-slider");
+		const input = page.locator(".docs-Stage-canvas .spectrum-ColorSlider-slider");
 		// the channel is gone: this is a track of the page's own colours
 		expect(await input.getAttribute("aria-label")).toBe("Colour");
 		expect(await input.getAttribute("aria-valuetext")).toContain("35%");
-		const readout = page.locator(".isn-Stage-canvas .isn-ColorReadout-text");
+		const readout = page.locator(".docs-Stage-canvas .docs-ColorReadout-text");
 		const landed = await readout.innerText();
 		expect(landed).toMatch(/^#[0-9a-f]{6}$/);
 		// mixed between the stops rather than snapped to one
@@ -2761,17 +2780,17 @@ describe("Second-pass fixes in the page", () => {
 		// the handle is painted with it, and the track is drawn from the list
 		expect(
 			await page
-				.locator(".isn-Stage-canvas .spectrum-ColorHandle-inner")
+				.locator(".docs-Stage-canvas .spectrum-ColorHandle-inner")
 				.evaluate((el) => getComputedStyle(el).backgroundColor),
 		).toBe("rgb(221, 187, 148)");
 		// the browser gives the computed gradient back in rgb(), stop for stop
 		const gradient = await page
-			.locator(".isn-Stage-canvas .spectrum-ColorSlider-gradient")
+			.locator(".docs-Stage-canvas .spectrum-ColorSlider-gradient")
 			.evaluate((el) => (el as HTMLElement).style.background);
 		expect(gradient).toContain("rgb(254, 232, 210)");
 		expect(gradient).toContain("rgb(101, 139, 178)");
 		// and dragging it moves along the range: the far end is the last colour in the list
-		const track = (await page.locator(".isn-Stage-canvas .spectrum-ColorSlider").boundingBox())!;
+		const track = (await page.locator(".docs-Stage-canvas .spectrum-ColorSlider").boundingBox())!;
 		await page.mouse.click(track.x + track.width - 2, track.y + track.height / 2);
 		await page.waitForTimeout(200);
 		const far = await readout.innerText();
@@ -2784,20 +2803,20 @@ describe("Second-pass fixes in the page", () => {
 
 	test("the loupe sits close to its handle, and turns over near the top of the window", async () => {
 		const { page, errors } = await open("/components/color-area");
-		const box = (await page.locator(".isn-Stage-canvas .spectrum-ColorArea").boundingBox())!;
+		const box = (await page.locator(".docs-Stage-canvas .spectrum-ColorArea").boundingBox())!;
 		await page.mouse.move(box.x + box.width / 2, box.y + box.height / 2);
 		await page.mouse.down();
 		await page.waitForTimeout(250);
 		const gap = await page.evaluate(() => {
-			const handle = document.querySelector(".isn-Stage-canvas .spectrum-ColorArea-handle")!.getBoundingClientRect();
-			const loupe = document.querySelector(".isn-Stage-canvas .spectrum-ColorLoupe")!.getBoundingClientRect();
+			const handle = document.querySelector(".docs-Stage-canvas .spectrum-ColorArea-handle")!.getBoundingClientRect();
+			const loupe = document.querySelector(".docs-Stage-canvas .spectrum-ColorLoupe")!.getBoundingClientRect();
 			return handle.top - loupe.bottom;
 		});
 		// touching it, near enough to read as one thing
 		expect(gap).toBeLessThan(8);
 		expect(
 			await page
-				.locator(".isn-Stage-canvas .spectrum-ColorLoupe")
+				.locator(".docs-Stage-canvas .spectrum-ColorLoupe")
 				.evaluate((el) => el.classList.contains("is-flipped")),
 		).toBe(false);
 		await page.mouse.up();
@@ -2805,18 +2824,18 @@ describe("Second-pass fixes in the page", () => {
 		// handle would be drawn off the edge (clear of the page's own sticky header, which
 		// would otherwise take the press)
 		await page.evaluate(() => {
-			const square = document.querySelector(".isn-Stage-canvas .spectrum-ColorArea") as HTMLElement;
+			const square = document.querySelector(".docs-Stage-canvas .spectrum-ColorArea") as HTMLElement;
 			globalThis.scrollBy(0, square.getBoundingClientRect().top - 70);
 		});
 		await page.waitForTimeout(250);
-		const high = (await page.locator(".isn-Stage-canvas .spectrum-ColorArea").boundingBox())!;
+		const high = (await page.locator(".docs-Stage-canvas .spectrum-ColorArea").boundingBox())!;
 		await page.mouse.move(high.x + high.width / 2, high.y + 4);
 		await page.mouse.down();
 		await page.mouse.move(high.x + high.width / 2 + 3, high.y + 2);
 		await page.waitForTimeout(250);
 		expect(
 			await page
-				.locator(".isn-Stage-canvas .spectrum-ColorLoupe")
+				.locator(".docs-Stage-canvas .spectrum-ColorLoupe")
 				.evaluate((el) => el.classList.contains("is-flipped")),
 		).toBe(true);
 		await page.mouse.up();
@@ -2826,8 +2845,8 @@ describe("Second-pass fixes in the page", () => {
 
 	test("a wheel drag is pulled onto the ring, wherever the pointer is", async () => {
 		const { page, errors } = await open("/components/color-wheel");
-		const input = page.locator(".isn-Stage-canvas .spectrum-ColorWheel-slider");
-		const box = (await page.locator(".isn-Stage-canvas .spectrum-ColorWheel").boundingBox())!;
+		const input = page.locator(".docs-Stage-canvas .spectrum-ColorWheel-slider");
+		const box = (await page.locator(".docs-Stage-canvas .spectrum-ColorWheel").boundingBox())!;
 		const centreX = box.x + box.width / 2;
 		const centreY = box.y + box.height / 2;
 		// start in the hole and drag far outside the wheel: the handle stays on the ring at
@@ -2857,7 +2876,7 @@ describe("Combo box behaviour in the page", () => {
 		const { page, errors } = await open(
 			"/components/combo-box?label=Country&options=gb%3DUnited+Kingdom%2Cfr%3DFrance%2Cde%3DGermany%2Ces%3DSpain%2Cit%3DItaly",
 		);
-		const field = page.locator(".isn-Stage-canvas .spectrum-Combobox-input");
+		const field = page.locator(".docs-Stage-canvas .spectrum-Combobox-input");
 		await field.click();
 		await field.type("fra");
 		await page.waitForTimeout(250);
@@ -2876,7 +2895,7 @@ describe("Combo box behaviour in the page", () => {
 
 	test("typing points the keyboard at the first row, so Enter takes it", async () => {
 		const { page, errors } = await open("/components/combo-box?options=one!%2Ctwo%2Cthree");
-		const field = page.locator(".isn-Stage-canvas .spectrum-Combobox-input");
+		const field = page.locator(".docs-Stage-canvas .spectrum-Combobox-input");
 		await field.click();
 		await field.type("e");
 		await page.waitForTimeout(250);
@@ -2892,8 +2911,8 @@ describe("Combo box behaviour in the page", () => {
 
 	test("the spinner sits inside the field, where Spectrum puts it", async () => {
 		const { page, errors } = await open("/components/combo-box?label=Country&options=gb%3DUnited+Kingdom&loading=true");
-		const field = (await page.locator(".isn-Stage-canvas .spectrum-Combobox").boundingBox())!;
-		const spinner = (await page.locator(".isn-Stage-canvas .spectrum-ProgressCircle").boundingBox())!;
+		const field = (await page.locator(".docs-Stage-canvas .spectrum-Combobox").boundingBox())!;
+		const spinner = (await page.locator(".docs-Stage-canvas .spectrum-ProgressCircle").boundingBox())!;
 		expect(spinner.x).toBeGreaterThan(field.x);
 		expect(spinner.x + spinner.width).toBeLessThan(field.x + field.width);
 		expect(spinner.y).toBeGreaterThan(field.y);
@@ -2905,14 +2924,14 @@ describe("Combo box behaviour in the page", () => {
 		const { page, errors } = await open(
 			"/components/combo-box?label=Country&options=gb%3DUnited+Kingdom%2Cfr%3DFrance%2Cde%3DGermany%2Ces%3DSpain%2Cit%3DItaly",
 		);
-		await page.locator(".isn-Stage-canvas .spectrum-Combobox-button").click();
+		await page.locator(".docs-Stage-canvas .spectrum-Combobox-button").click();
 		await page.waitForTimeout(250);
 		expect(await page.locator("[role=option]").count()).toBeGreaterThan(3);
 		await page.keyboard.press("Escape");
 		await page.waitForTimeout(200);
 		expect(await page.locator("[role=listbox]:visible").count()).toBe(0);
 		expect(
-			await page.locator(".isn-Stage-canvas .spectrum-Combobox-input").evaluate((el) => document.activeElement === el),
+			await page.locator(".docs-Stage-canvas .spectrum-Combobox-input").evaluate((el) => document.activeElement === el),
 		).toBe(true);
 		expect(errors).toEqual([]);
 		await page.close();
@@ -2920,7 +2939,7 @@ describe("Combo box behaviour in the page", () => {
 
 	test("a row that cannot be picked is passed over by the arrows", async () => {
 		const { page, errors } = await open("/components/combo-box?options=one,two!,three");
-		const field = page.locator(".isn-Stage-canvas .spectrum-Combobox-input");
+		const field = page.locator(".docs-Stage-canvas .spectrum-Combobox-input");
 		await field.click();
 		await page.waitForTimeout(250);
 		await page.keyboard.press("ArrowDown");
@@ -2938,22 +2957,22 @@ describe("Combo box behaviour in the page", () => {
 describe("Date picker behaviour in the page", () => {
 	test("the calendar opens on the field, and a day can be pressed", async () => {
 		const { page, errors } = await open("/components/date-picker?label=Starts&value=2027-03-10");
-		await page.locator(".isn-Stage-canvas .spectrum-DatePicker-input").click();
+		await page.locator(".docs-Stage-canvas .spectrum-DatePicker-input").click();
 		await page.waitForTimeout(300);
-		expect(await page.locator(".isn-Calendar-day").count()).toBe(42);
+		expect(await page.locator(".spectrum-Calendar-day").count()).toBe(42);
 		expect(await page.locator(".spectrum-Calendar-title").innerText()).toBe("March 2027");
 		await page.locator("[data-day='2027-03-18']").click();
 		await page.waitForTimeout(250);
-		expect(await page.locator(".isn-Stage-canvas .spectrum-DatePicker-input").inputValue()).toContain("18");
+		expect(await page.locator(".docs-Stage-canvas .spectrum-DatePicker-input").inputValue()).toContain("18");
 		// a single day is all the calendar was open for
-		expect(await page.locator(".isn-Calendar-day:visible").count()).toBe(0);
+		expect(await page.locator(".spectrum-Calendar-day:visible").count()).toBe(0);
 		expect(errors).toEqual([]);
 		await page.close();
 	});
 
 	test("the arrows walk the grid and the page turns at the edges of the month", async () => {
 		const { page, errors } = await open("/components/date-picker?label=Starts&value=2027-03-10");
-		await page.locator(".isn-Stage-canvas .spectrum-DatePicker-input").click();
+		await page.locator(".docs-Stage-canvas .spectrum-DatePicker-input").click();
 		await page.waitForTimeout(300);
 		const focused = () => page.evaluate(() => document.activeElement?.getAttribute("data-day"));
 		expect(await focused()).toBe("2027-03-10");
@@ -2966,28 +2985,28 @@ describe("Date picker behaviour in the page", () => {
 		expect(await page.locator(".spectrum-Calendar-title").innerText()).toBe("February 2027");
 		await page.keyboard.press("Escape");
 		await page.waitForTimeout(200);
-		expect(await page.locator(".isn-Calendar-day:visible").count()).toBe(0);
+		expect(await page.locator(".spectrum-Calendar-day:visible").count()).toBe(0);
 		expect(errors).toEqual([]);
 		await page.close();
 	});
 
 	test("a range takes two presses and stays open in between", async () => {
 		const { page, errors } = await open("/components/date-picker?range=true&label=Stay&value=&end=");
-		const fields = page.locator(".isn-Stage-canvas .spectrum-DatePicker-input");
+		const fields = page.locator(".docs-Stage-canvas .spectrum-DatePicker-input");
 		await fields.first().click();
 		await page.waitForTimeout(300);
-		const day = (n: number) => page.locator(".isn-Calendar-day").nth(n);
+		const day = (n: number) => page.locator(".spectrum-Calendar-day").nth(n);
 		await day(10).click();
 		await page.waitForTimeout(200);
 		// still open, waiting for the far end (the days of the month on show are the visible ones)
-		expect(await page.locator(".isn-Calendar-day:visible").count()).toBeGreaterThan(27);
+		expect(await page.locator(".spectrum-Calendar-day:visible").count()).toBeGreaterThan(27);
 		expect(await fields.last().inputValue()).toBe("");
 		await day(14).click();
 		await page.waitForTimeout(250);
 		// both ends are held now, each in its own field
 		expect(await fields.first().inputValue()).not.toBe("");
 		expect(await fields.last().inputValue()).not.toBe("");
-		expect(await page.locator(".isn-Calendar-day:visible").count()).toBe(0);
+		expect(await page.locator(".spectrum-Calendar-day:visible").count()).toBe(0);
 		expect(errors).toEqual([]);
 		await page.close();
 	});
@@ -2996,7 +3015,7 @@ describe("Date picker behaviour in the page", () => {
 		const { page, errors } = await open(
 			"/components/date-picker?label=Starts&value=2027-03-10&min=2027-03-01&max=2027-03-31",
 		);
-		await page.locator(".isn-Stage-canvas .spectrum-DatePicker-input").click();
+		await page.locator(".docs-Stage-canvas .spectrum-DatePicker-input").click();
 		await page.waitForTimeout(300);
 		expect(await page.locator("[data-day='2027-02-28']").getAttribute("class")).toContain("is-disabled");
 		expect(await page.locator(".spectrum-Calendar-prevMonth").isDisabled()).toBe(true);
@@ -3009,9 +3028,9 @@ describe("Date picker behaviour in the page", () => {
 describe("Dial, counter, countdown and cycle button in the page", () => {
 	test("the dial turns to where it is dragged, and the ends are the ends", async () => {
 		const { page, errors } = await open("/components/dial?label=Volume&value=40");
-		const knob = (await page.locator(".isn-Stage-canvas .spectrum-Dial-controls").boundingBox())!;
+		const knob = (await page.locator(".docs-Stage-canvas .spectrum-Dial-controls").boundingBox())!;
 		const middle = { x: knob.x + knob.width / 2, y: knob.y + knob.height / 2 };
-		const value = () => page.locator(".isn-Stage-canvas .spectrum-Dial-input").inputValue();
+		const value = () => page.locator(".docs-Stage-canvas .spectrum-Dial-input").inputValue();
 		const drag = async (dx: number, dy: number) => {
 			await page.mouse.move(middle.x, middle.y);
 			await page.mouse.down();
@@ -3035,9 +3054,9 @@ describe("Dial, counter, countdown and cycle button in the page", () => {
 	test("the counter ends on its value, and says so where a screen reader can read it", async () => {
 		const { page, errors } = await open("/components/counter?value=1200&decimals=0&duration=200");
 		await page.waitForTimeout(600);
-		expect(await page.locator(".isn-Stage-canvas .isn-Counter-value").innerText()).toBe("1,200");
-		expect(await page.locator(".isn-Stage-canvas .isn-Counter-final").innerText()).toBe("1,200");
-		expect(await page.locator(".isn-Stage-canvas .isn-Counter-value").getAttribute("aria-hidden")).toBe("true");
+		expect(await page.locator(".docs-Stage-canvas .isn-Counter-value").innerText()).toBe("1,200");
+		expect(await page.locator(".docs-Stage-canvas .isn-Counter-final").innerText()).toBe("1,200");
+		expect(await page.locator(".docs-Stage-canvas .isn-Counter-value").getAttribute("aria-hidden")).toBe("true");
 		expect(errors).toEqual([]);
 		await page.close();
 	});
@@ -3045,11 +3064,11 @@ describe("Dial, counter, countdown and cycle button in the page", () => {
 	test("the countdown counts in the units it was given, and names them for a screen reader", async () => {
 		const { page, errors } = await open("/components/countdown?to=2099-01-01T00:00:00Z&units=days,hours");
 		await page.waitForTimeout(400);
-		const parts = await page.locator(".isn-Stage-canvas .isn-Countdown-part").count();
+		const parts = await page.locator(".docs-Stage-canvas .isn-Countdown-part").count();
 		expect(parts).toBe(2);
-		const label = await page.locator(".isn-Stage-canvas .isn-Countdown").getAttribute("aria-label");
+		const label = await page.locator(".docs-Stage-canvas .isn-Countdown").getAttribute("aria-label");
 		expect(label).toContain("days");
-		expect(await page.locator(".isn-Stage-canvas .isn-Countdown").getAttribute("role")).toBe("timer");
+		expect(await page.locator(".docs-Stage-canvas .isn-Countdown").getAttribute("role")).toBe("timer");
 		expect(errors).toEqual([]);
 		await page.close();
 	});
@@ -3058,7 +3077,7 @@ describe("Dial, counter, countdown and cycle button in the page", () => {
 		const { page, errors } = await open(
 			"/components/cycle-button?states=play%2Cpause&icons=Play%2CPause&labels=Play%2CPause",
 		);
-		const button = page.locator(".isn-Stage-canvas .isn-CycleButton button");
+		const button = page.locator(".docs-Stage-canvas .isn-CycleButton button");
 		expect(await button.getAttribute("aria-label")).toBe("Play");
 		// it moves on rather than staying pressed, so it is not a toggle
 		expect(await button.getAttribute("aria-pressed")).toBe(null);
@@ -3076,10 +3095,10 @@ describe("Dial, counter, countdown and cycle button in the page", () => {
 		const { page, errors } = await open(
 			"/components/device-mockup?kind=both&url=simba.dev&screen=%2Fimages%2Fscreen.svg",
 		);
-		expect(await page.locator(".isn-Stage-canvas .isn-DeviceMockup-browser").count()).toBe(1);
-		expect(await page.locator(".isn-Stage-canvas .isn-DeviceMockup-phone").count()).toBe(1);
-		expect(await page.locator(".isn-Stage-canvas .isn-DeviceMockup-url").innerText()).toBe("simba.dev");
-		expect(await page.locator(".isn-Stage-canvas .isn-DeviceMockup-image").first().getAttribute("aria-hidden")).toBe(
+		expect(await page.locator(".docs-Stage-canvas .isn-DeviceMockup-browser").count()).toBe(1);
+		expect(await page.locator(".docs-Stage-canvas .isn-DeviceMockup-phone").count()).toBe(1);
+		expect(await page.locator(".docs-Stage-canvas .isn-DeviceMockup-url").innerText()).toBe("simba.dev");
+		expect(await page.locator(".docs-Stage-canvas .isn-DeviceMockup-image").first().getAttribute("aria-hidden")).toBe(
 			"true",
 		);
 		expect(errors).toEqual([]);
@@ -3092,34 +3111,36 @@ describe("Fields say whether what they hold is right", () => {
 		const { page, errors } = await open(
 			"/components/combo-box?label=Country&options=gb%3DUnited+Kingdom&value=gb&validation=valid",
 		);
-		const mark = page.locator(".isn-Stage-canvas .spectrum-Textfield-validationIcon");
+		const mark = page.locator(".docs-Stage-canvas .spectrum-Textfield-validationIcon");
 		expect(await mark.count()).toBe(1);
-		const field = (await page.locator(".isn-Stage-canvas .spectrum-Combobox").boundingBox())!;
+		const field = (await page.locator(".docs-Stage-canvas .spectrum-Combobox").boundingBox())!;
 		const box = (await mark.boundingBox())!;
 		expect(box.x).toBeGreaterThan(field.x);
 		// clear of the button at the end of the field
 		expect(box.x + box.width).toBeLessThan(field.x + field.width - 20);
-		expect(await page.locator(".isn-Stage-canvas .spectrum-Combobox-input").getAttribute("aria-invalid")).toBe("false");
+		expect(await page.locator(".docs-Stage-canvas .spectrum-Combobox-input").getAttribute("aria-invalid")).toBe(
+			"false",
+		);
 		expect(errors).toEqual([]);
 		await page.close();
 	});
 
 	test("a dial has no field to colour, so it wears the ring the controls share", async () => {
 		const { page, errors } = await open("/components/dial?label=Volume&value=95&validation=invalid");
-		const dial = page.locator(".isn-Stage-canvas .spectrum-Dial");
+		const dial = page.locator(".docs-Stage-canvas .spectrum-Dial");
 		expect(await dial.getAttribute("class")).toContain("isn-Validated");
 		expect(await dial.getAttribute("class")).toContain("is-invalid");
 		const outline = await dial.evaluate((el) => getComputedStyle(el).outlineColor);
 		expect(outline).not.toBe("rgba(0, 0, 0, 0)");
-		expect(await page.locator(".isn-Stage-canvas .spectrum-Dial-input").getAttribute("aria-invalid")).toBe("true");
+		expect(await page.locator(".docs-Stage-canvas .spectrum-Dial-input").getAttribute("aria-invalid")).toBe("true");
 		expect(errors).toEqual([]);
 		await page.close();
 	});
 
 	test("a field told to fill its column does", async () => {
 		const { page, errors } = await open("/components/combo-box?label=Country&options=gb%3DUK&fullWidth=true");
-		const stage = (await page.locator(".isn-Stage-canvas").boundingBox())!;
-		const field = (await page.locator(".isn-Stage-canvas .spectrum-Combobox").boundingBox())!;
+		const stage = (await page.locator(".docs-Stage-canvas").boundingBox())!;
+		const field = (await page.locator(".docs-Stage-canvas .spectrum-Combobox").boundingBox())!;
 		// Spectrum's own width is 192px; filling the column is wider than that
 		expect(field.width).toBeGreaterThan(192);
 		expect(field.width).toBeLessThanOrEqual(stage.width);
@@ -3134,7 +3155,7 @@ describe("A combo box that takes several", () => {
 
 	test("rows tick, the list stays open, and the field counts what is picked", async () => {
 		const { page, errors } = await open(MANY);
-		await page.locator(".isn-Stage-canvas .spectrum-Combobox-button").click();
+		await page.locator(".docs-Stage-canvas .spectrum-Combobox-button").click();
 		await page.waitForTimeout(300);
 		expect(await page.locator("[role=listbox]").getAttribute("aria-multiselectable")).toBe("true");
 		await page.locator("[role=option]").nth(1).click();
@@ -3144,7 +3165,7 @@ describe("A combo box that takes several", () => {
 		await page.locator("[role=option]").nth(2).click();
 		await page.waitForTimeout(250);
 		expect(await page.locator("[role=option][aria-selected=true]").count()).toBe(2);
-		expect(await page.locator(".isn-Stage-canvas .spectrum-Combobox-input").inputValue()).toBe("2 selected");
+		expect(await page.locator(".docs-Stage-canvas .spectrum-Combobox-input").inputValue()).toBe("2 selected");
 		// and the ticks are drawn on the rows that were picked
 		expect(await page.locator("[role=option] .spectrum-Menu-checkmark").count()).toBe(2);
 		expect(errors).toEqual([]);
@@ -3153,12 +3174,12 @@ describe("A combo box that takes several", () => {
 
 	test("picking again unticks, and the field goes back to naming the one left", async () => {
 		const { page, errors } = await open(`${MANY}&values=fr,jp`);
-		expect(await page.locator(".isn-Stage-canvas .spectrum-Combobox-input").inputValue()).toBe("2 selected");
-		await page.locator(".isn-Stage-canvas .spectrum-Combobox-button").click();
+		expect(await page.locator(".docs-Stage-canvas .spectrum-Combobox-input").inputValue()).toBe("2 selected");
+		await page.locator(".docs-Stage-canvas .spectrum-Combobox-button").click();
 		await page.waitForTimeout(300);
 		await page.locator("[role=option]").nth(2).click();
 		await page.waitForTimeout(250);
-		expect(await page.locator(".isn-Stage-canvas .spectrum-Combobox-input").inputValue()).toBe("France");
+		expect(await page.locator(".docs-Stage-canvas .spectrum-Combobox-input").inputValue()).toBe("France");
 		expect(errors).toEqual([]);
 		await page.close();
 	});
@@ -3169,11 +3190,11 @@ describe("The date picker's range, as it is drawn", () => {
 
 	test("two fields with a dash between them, each holding one end", async () => {
 		const { page, errors } = await open(RANGE);
-		const fields = page.locator(".isn-Stage-canvas .spectrum-DatePicker-input");
+		const fields = page.locator(".docs-Stage-canvas .spectrum-DatePicker-input");
 		expect(await fields.count()).toBe(2);
 		expect(await fields.first().inputValue()).toContain("10");
 		expect(await fields.last().inputValue()).toContain("17");
-		expect(await page.locator(".isn-Stage-canvas .spectrum-DatePicker-rangeDash").count()).toBe(1);
+		expect(await page.locator(".docs-Stage-canvas .spectrum-DatePicker-rangeDash").count()).toBe(1);
 		// the field is a field: Spectrum hides a read-only one's border, and ours brings it back
 		const border = await fields.first().evaluate((el) => getComputedStyle(el).borderColor);
 		expect(border).not.toBe("rgba(0, 0, 0, 0)");
@@ -3183,7 +3204,7 @@ describe("The date picker's range, as it is drawn", () => {
 
 	test("the strip runs from one end to the other, with a cap at each end", async () => {
 		const { page, errors } = await open(RANGE);
-		await page.locator(".isn-Stage-canvas .spectrum-DatePicker-input").first().click();
+		await page.locator(".docs-Stage-canvas .spectrum-DatePicker-input").first().click();
 		await page.waitForTimeout(350);
 		const painted = await page.evaluate(() => {
 			const read = (iso: string) => {
@@ -3221,7 +3242,7 @@ describe("The date picker's range, as it is drawn", () => {
 
 	test("two presses always make a new range, and the end field changes only the end", async () => {
 		const { page, errors } = await open(RANGE);
-		const fields = page.locator(".isn-Stage-canvas .spectrum-DatePicker-input");
+		const fields = page.locator(".docs-Stage-canvas .spectrum-DatePicker-input");
 		await fields.first().click();
 		await page.waitForTimeout(300);
 		await page.locator("[data-day='2027-03-03']").click();
@@ -3246,16 +3267,16 @@ describe("The date picker's range, as it is drawn", () => {
 describe("What a control reports reaches the page around it", () => {
 	test("turning the dial writes the value into the playground and the link", async () => {
 		const { page, errors } = await open("/components/dial?label=Volume&value=40&showValue=true");
-		const knob = (await page.locator(".isn-Stage-canvas .spectrum-Dial-controls").boundingBox())!;
+		const knob = (await page.locator(".docs-Stage-canvas .spectrum-Dial-controls").boundingBox())!;
 		const middle = { x: knob.x + knob.width / 2, y: knob.y + knob.height / 2 };
 		await page.mouse.move(middle.x, middle.y);
 		await page.mouse.down();
 		await page.mouse.move(middle.x + 40, middle.y + 40, { steps: 4 });
 		await page.mouse.up();
 		await page.waitForTimeout(300);
-		expect((await page.locator(".isn-Stage-canvas .spectrum-Dial-value").innerText()).trim()).toBe("100");
+		expect((await page.locator(".docs-Stage-canvas .spectrum-Dial-value").innerText()).trim()).toBe("100");
 		// the options form and the shareable link follow the control, not the other way round
-		expect(await page.locator(".isn-Panel input[type=number]").first().inputValue()).toBe("100");
+		expect(await page.locator(".docs-Panel input[type=number]").first().inputValue()).toBe("100");
 		expect(page.url()).toContain("value=100");
 		expect(errors).toEqual([]);
 		await page.close();
@@ -3263,11 +3284,11 @@ describe("What a control reports reaches the page around it", () => {
 
 	test("a half-on cycle button settles on the next press, and says which state it is in", async () => {
 		const { page, errors } = await open("/components/cycle-button?states=on,off&labels=On,Off&indeterminate=true");
-		const button = page.locator(".isn-Stage-canvas .isn-CycleButton button");
-		expect(await page.locator(".isn-Stage-canvas .isn-CycleButton-dash").count()).toBe(1);
+		const button = page.locator(".docs-Stage-canvas .isn-CycleButton button");
+		expect(await page.locator(".docs-Stage-canvas .isn-CycleButton-dash").count()).toBe(1);
 		await button.click();
 		await page.waitForTimeout(250);
-		expect(await page.locator(".isn-Stage-canvas .isn-CycleButton-dash").count()).toBe(0);
+		expect(await page.locator(".docs-Stage-canvas .isn-CycleButton-dash").count()).toBe(0);
 		expect(await button.getAttribute("aria-label")).toBe("On");
 		await button.click();
 		await page.waitForTimeout(250);
@@ -3279,9 +3300,9 @@ describe("What a control reports reaches the page around it", () => {
 	test("a countdown past its moment says so in words", async () => {
 		const { page, errors } = await open("/components/countdown?to=2020-01-01T00:00:00Z&countUp=true&units=days");
 		await page.waitForTimeout(400);
-		const ago = await page.locator(".isn-Stage-canvas .isn-Countdown-ago").innerText();
+		const ago = await page.locator(".docs-Stage-canvas .isn-Countdown-ago").innerText();
 		expect(ago).toContain("ago");
-		expect(await page.locator(".isn-Stage-canvas .isn-Countdown").getAttribute("aria-label")).toContain("ago");
+		expect(await page.locator(".docs-Stage-canvas .isn-Countdown").getAttribute("aria-label")).toContain("ago");
 		expect(errors).toEqual([]);
 		await page.close();
 	});
@@ -3290,7 +3311,7 @@ describe("What a control reports reaches the page around it", () => {
 describe("Batch 13 behaviour in the page", () => {
 	test("a status light says what it is for, and a live one announces changes", async () => {
 		const { page, errors } = await open("/components/status-light?label=Deploying&variant=positive&live=true");
-		const light = page.locator(".isn-Stage-canvas .isn-StatusLight");
+		const light = page.locator(".docs-Stage-canvas .isn-StatusLight");
 		expect((await light.innerText()).trim()).toBe("Deploying");
 		expect(await light.getAttribute("aria-live")).toBe("polite");
 		expect(errors).toEqual([]);
@@ -3299,7 +3320,7 @@ describe("Batch 13 behaviour in the page", () => {
 
 	test("a steplist marks what is done, what is current and what is still to come", async () => {
 		const { page, errors } = await open("/components/steplist?steps=Cart%2CDelivery%2CPayment%2CDone&at=1");
-		const items = page.locator(".isn-Stage-canvas .isn-Steplist-item");
+		const items = page.locator(".docs-Stage-canvas .isn-Steplist-item");
 		expect(await items.count()).toBe(4);
 		expect(await items.nth(0).evaluate((el) => el.className)).toContain("is-complete");
 		expect(await items.nth(1).getAttribute("aria-current")).toBe("step");
@@ -3311,7 +3332,7 @@ describe("Batch 13 behaviour in the page", () => {
 		const { page, errors } = await open(
 			"/components/steplist?steps=Cart%2CDelivery%2CPayment&at=0&interactive=true&showLabels=true",
 		);
-		await page.locator(".isn-Stage-canvas .isn-Steplist-marker").nth(2).click();
+		await page.locator(".docs-Stage-canvas .isn-Steplist-marker").nth(2).click();
 		await page.waitForTimeout(250);
 		expect(page.url()).toContain("at=2");
 		expect(errors).toEqual([]);
@@ -3320,7 +3341,7 @@ describe("Batch 13 behaviour in the page", () => {
 
 	test("a split button acts on its main half and opens its list on the chevron", async () => {
 		const { page, errors } = await open("/components/split-button?label=Save");
-		const halves = page.locator(".isn-Stage-canvas .isn-SplitButton button");
+		const halves = page.locator(".docs-Stage-canvas .isn-SplitButton button");
 		expect(await halves.count()).toBe(2);
 		await halves.nth(1).click();
 		await page.waitForTimeout(300);
@@ -3336,8 +3357,8 @@ describe("Batch 13 behaviour in the page", () => {
 
 	test("a stepper steps its number, keeps it on a step, and stops at its bounds", async () => {
 		const { page, errors } = await open("/components/stepper?label=Copies&value=1&min=1&max=3&step=1");
-		const input = page.locator(".isn-Stage-canvas .isn-Stepper-input");
-		const up = page.locator(".isn-Stage-canvas .spectrum-Stepper-button--stepUp");
+		const input = page.locator(".docs-Stage-canvas .isn-Stepper-input");
+		const up = page.locator(".docs-Stage-canvas .spectrum-Stepper-button--stepUp");
 		await up.click();
 		await page.waitForTimeout(250);
 		expect(await input.inputValue()).toBe("2");
@@ -3356,7 +3377,7 @@ describe("Batch 13 behaviour in the page", () => {
 
 	test("a stepper counting in quarters lands on quarters, with no float noise", async () => {
 		const { page, errors } = await open("/components/stepper?label=Zoom&value=1&min=0.5&max=4&step=0.25");
-		const input = page.locator(".isn-Stage-canvas .isn-Stepper-input");
+		const input = page.locator(".docs-Stage-canvas .isn-Stepper-input");
 		await input.press("ArrowUp");
 		await page.waitForTimeout(250);
 		expect(await input.inputValue()).toBe("1.25");
@@ -3370,7 +3391,7 @@ describe("Batch 13 behaviour in the page", () => {
 
 	test("a slider is dragged along its track and the number follows", async () => {
 		const { page, errors } = await open("/components/slider?label=Volume&value=50&min=0&max=100&step=1");
-		const handle = page.locator(".isn-Stage-canvas .spectrum-Slider-handle").first();
+		const handle = page.locator(".docs-Stage-canvas .spectrum-Slider-handle").first();
 		await handle.scrollIntoViewIfNeeded();
 		const box = await handle.boundingBox();
 		if (!box) throw new Error("no handle");
@@ -3379,7 +3400,7 @@ describe("Batch 13 behaviour in the page", () => {
 		await page.mouse.move(box.x + box.width / 2 + 60, box.y + box.height / 2, { steps: 8 });
 		await page.mouse.up();
 		await page.waitForTimeout(300);
-		const shown = Number((await page.locator(".isn-Stage-canvas .spectrum-Slider-value").innerText()).trim());
+		const shown = Number((await page.locator(".docs-Stage-canvas .spectrum-Slider-value").innerText()).trim());
 		expect(shown).toBeGreaterThan(50);
 		expect(errors).toEqual([]);
 		await page.close();
@@ -3389,20 +3410,20 @@ describe("Batch 13 behaviour in the page", () => {
 		const { page, errors } = await open(
 			"/components/slider?label=Price&range=true&value=20&secondValue=80&min=0&max=100&step=5",
 		);
-		expect(await page.locator(".isn-Stage-canvas .spectrum-Slider-handle").count()).toBe(2);
-		expect((await page.locator(".isn-Stage-canvas .spectrum-Slider-value").innerText()).trim()).toContain("20");
-		const first = page.locator(".isn-Stage-canvas .spectrum-Slider-input").first();
+		expect(await page.locator(".docs-Stage-canvas .spectrum-Slider-handle").count()).toBe(2);
+		expect((await page.locator(".docs-Stage-canvas .spectrum-Slider-value").innerText()).trim()).toContain("20");
+		const first = page.locator(".docs-Stage-canvas .spectrum-Slider-input").first();
 		await first.focus();
 		await first.press("ArrowRight");
 		await page.waitForTimeout(300);
-		expect((await page.locator(".isn-Stage-canvas .spectrum-Slider-value").innerText()).trim()).toContain("25");
+		expect((await page.locator(".docs-Stage-canvas .spectrum-Slider-value").innerText()).trim()).toContain("25");
 		expect(errors).toEqual([]);
 		await page.close();
 	});
 
 	test("a split view's bar is dragged, and the arrows move it too", async () => {
 		const { page, errors } = await open("/components/split-view?label=Panes&split=50&min=10&max=90&step=5");
-		const bar = page.locator(".isn-Stage-canvas .isn-SplitView-splitter");
+		const bar = page.locator(".docs-Stage-canvas .isn-SplitView-splitter");
 		await bar.scrollIntoViewIfNeeded();
 		const box = await bar.boundingBox();
 		if (!box) throw new Error("no splitter");
@@ -3423,9 +3444,9 @@ describe("Batch 13 behaviour in the page", () => {
 
 	test("a side nav marks the page the reader is on, and pressing a row moves it", async () => {
 		const { page, errors } = await open("/components/side-nav?label=Sections&value=reports");
-		const current = page.locator(".isn-Stage-canvas [aria-current=page]");
+		const current = page.locator(".docs-Stage-canvas [aria-current=page]");
 		expect((await current.innerText()).trim()).toBe("Reports");
-		await page.locator(".isn-Stage-canvas .isn-SideNavItem-link").nth(2).click();
+		await page.locator(".docs-Stage-canvas .isn-SideNavItem-link").nth(2).click();
 		await page.waitForTimeout(300);
 		expect(page.url()).toContain("value=settings");
 		expect(errors).toEqual([]);
@@ -3436,7 +3457,7 @@ describe("Batch 13 behaviour in the page", () => {
 		const { page, errors } = await open(
 			"/components/search?label=Find&suggestions=Apple%2CApricot%2CGrape%2CPineapple%2CPear",
 		);
-		const input = page.locator(".isn-Stage-canvas .isn-Search-input");
+		const input = page.locator(".docs-Stage-canvas .isn-Search-input");
 		await input.click({ position: { x: 20, y: 10 } });
 		await input.type("ap", { delay: 40 });
 		await page.waitForTimeout(350);
@@ -3459,21 +3480,21 @@ describe("Batch 13 behaviour in the page", () => {
 		const { page, errors } = await open(
 			"/components/search?label=Find&collects=true&suggestions=Apple%2CApricot%2CGrape&tags=Pear",
 		);
-		const input = page.locator(".isn-Stage-canvas .isn-Search-input");
+		const input = page.locator(".docs-Stage-canvas .isn-Search-input");
 		await input.click({ position: { x: 20, y: 10 } });
 		await input.type("gra", { delay: 40 });
 		await page.waitForTimeout(350);
 		await page.locator(".isn-Search-card [role=option]", { hasText: "Grape" }).click();
 		await page.waitForTimeout(350);
-		expect(await page.locator(".isn-Stage-canvas .spectrum-Tag-itemLabel").allTextContents()).toEqual([
+		expect(await page.locator(".docs-Stage-canvas .spectrum-Tag-itemLabel").allTextContents()).toEqual([
 			"Pear",
 			"Grape",
 		]);
 		// the field is emptied once the pick has become a chip
 		expect(await input.inputValue()).toBe("");
-		await page.locator(".isn-Stage-canvas .isn-Search-tag .spectrum-ClearButton").first().click();
+		await page.locator(".docs-Stage-canvas .isn-Search-tag .spectrum-ClearButton").first().click();
 		await page.waitForTimeout(350);
-		expect(await page.locator(".isn-Stage-canvas .spectrum-Tag-itemLabel").allTextContents()).toEqual(["Grape"]);
+		expect(await page.locator(".docs-Stage-canvas .spectrum-Tag-itemLabel").allTextContents()).toEqual(["Grape"]);
 		expect(errors).toEqual([]);
 		await page.close();
 	});
@@ -3489,14 +3510,14 @@ describe("Batch 13 behaviour in the page", () => {
 	});
 	test("a switch is a real switch, and a read-only one flicks back", async () => {
 		const { page, errors } = await open("/components/switch?label=Wi-Fi");
-		const input = page.locator(".isn-Stage-canvas .isn-Switch-input");
+		const input = page.locator(".docs-Stage-canvas .isn-Switch-input");
 		expect(await input.getAttribute("role")).toBe("switch");
 		await input.click();
 		await page.waitForTimeout(250);
 		expect(await input.isChecked()).toBe(true);
 
 		const held = await open("/components/switch?label=Managed&checked=true&readOnly=true");
-		const locked = held.page.locator(".isn-Stage-canvas .isn-Switch-input");
+		const locked = held.page.locator(".docs-Stage-canvas .isn-Switch-input");
 		expect(await locked.getAttribute("aria-readonly")).toBe("true");
 		await locked.click();
 		await held.page.waitForTimeout(250);
@@ -3512,8 +3533,8 @@ describe("Batch 13 behaviour in the page", () => {
 		const { page, errors } = await open(
 			"/components/text-field?label=Nickname&maxLength=8&showCount=true&helpText=Up+to+8+letters",
 		);
-		const input = page.locator(".isn-Stage-canvas .isn-TextField-input");
-		const count = page.locator(".isn-Stage-canvas .isn-TextField-count");
+		const input = page.locator(".docs-Stage-canvas .isn-TextField-input");
+		const count = page.locator(".docs-Stage-canvas .isn-TextField-count");
 		expect((await count.innerText()).trim()).toBe("8");
 		await input.click();
 		await input.type("Ada", { delay: 30 });
@@ -3531,14 +3552,16 @@ describe("Batch 13 behaviour in the page", () => {
 		const { page, errors } = await open(
 			"/components/text-field?label=Email&value=nope&validation=invalid&errorText=Enter+an+email+address",
 		);
-		const input = page.locator(".isn-Stage-canvas .isn-TextField-input");
+		const input = page.locator(".docs-Stage-canvas .isn-TextField-input");
 		expect(await input.getAttribute("aria-invalid")).toBe("true");
 		// the error replaces the help text rather than stacking under it
-		expect(await page.locator(".isn-Stage-canvas .isn-TextField-help").innerText()).toContain("Enter an email address");
-		expect(await page.locator(".isn-Stage-canvas .isn-TextField-validationIcon").count()).toBe(1);
+		expect(await page.locator(".docs-Stage-canvas .isn-TextField-help").innerText()).toContain(
+			"Enter an email address",
+		);
+		expect(await page.locator(".docs-Stage-canvas .isn-TextField-validationIcon").count()).toBe(1);
 
 		const good = await open("/components/text-field?label=Email&value=ada%40example.com&validation=valid");
-		expect(await good.page.locator(".isn-Stage-canvas .isn-TextField-input").getAttribute("aria-invalid")).toBe(
+		expect(await good.page.locator(".docs-Stage-canvas .isn-TextField-input").getAttribute("aria-invalid")).toBe(
 			"false",
 		);
 		expect(errors).toEqual([]);
@@ -3549,13 +3572,13 @@ describe("Batch 13 behaviour in the page", () => {
 
 	test("a text area is as tall as the rows it was asked for, and a growing one follows the writing", async () => {
 		const { page, errors } = await open("/components/text-area?label=Notes&rows=4");
-		const four = await page.locator(".isn-Stage-canvas .isn-TextArea-input").boundingBox();
+		const four = await page.locator(".docs-Stage-canvas .isn-TextArea-input").boundingBox();
 		const small = await open("/components/text-area?label=Notes&rows=2");
-		const two = await small.page.locator(".isn-Stage-canvas .isn-TextArea-input").boundingBox();
+		const two = await small.page.locator(".docs-Stage-canvas .isn-TextArea-input").boundingBox();
 		expect(four!.height).toBeGreaterThan(two!.height);
 
 		const grows = await open("/components/text-area?label=Message&grows=true&value=one+line");
-		const area = grows.page.locator(".isn-Stage-canvas .isn-TextArea-input");
+		const area = grows.page.locator(".docs-Stage-canvas .isn-TextArea-input");
 		const before = (await area.boundingBox())!.height;
 		await area.click();
 		await area.press("End");
@@ -3571,14 +3594,14 @@ describe("Batch 13 behaviour in the page", () => {
 
 	test("a tag's cross reports what it stands for, and a plain tag has none", async () => {
 		const { page, errors } = await open("/components/tag?label=Oranges&removable=true");
-		expect(await page.locator(".isn-Stage-canvas .isn-Tag-label").innerText()).toBe("Oranges");
-		expect(await page.locator(".isn-Stage-canvas .isn-Tag-clear").count()).toBe(1);
+		expect(await page.locator(".docs-Stage-canvas .isn-Tag-label").innerText()).toBe("Oranges");
+		expect(await page.locator(".docs-Stage-canvas .isn-Tag-clear").count()).toBe(1);
 
 		const plain = await open("/components/tag?label=Oranges");
-		expect(await plain.page.locator(".isn-Stage-canvas .isn-Tag-clear").count()).toBe(0);
+		expect(await plain.page.locator(".docs-Stage-canvas .isn-Tag-clear").count()).toBe(0);
 		// a disabled tag's cross goes: there is nothing to be done with it
 		const off = await open("/components/tag?label=Oranges&removable=true&disabled=true");
-		expect(await off.page.locator(".isn-Stage-canvas .isn-Tag-clear").count()).toBe(0);
+		expect(await off.page.locator(".docs-Stage-canvas .isn-Tag-clear").count()).toBe(0);
 		expect(errors).toEqual([]);
 		expect(plain.errors).toEqual([]);
 		expect(off.errors).toEqual([]);
@@ -3591,7 +3614,7 @@ describe("Batch 13 behaviour in the page", () => {
 		const { page, errors } = await open(
 			"/components/tag-group?label=Fruit&tags=Oranges%2C+Apples%2C+Pears&removable=true",
 		);
-		const tags = page.locator(".isn-Stage-canvas .isn-TagGroup .isn-Tag");
+		const tags = page.locator(".docs-Stage-canvas .isn-TagGroup .isn-Tag");
 		expect(await tags.count()).toBe(3);
 		await tags.first().focus();
 		await page.keyboard.press("ArrowRight");
@@ -3599,7 +3622,7 @@ describe("Batch 13 behaviour in the page", () => {
 		expect(await page.evaluate(() => document.activeElement?.textContent?.trim())).toBe("Apples");
 		await page.keyboard.press("Backspace");
 		await page.waitForTimeout(300);
-		expect(await page.locator(".isn-Stage-canvas .isn-Tag-label").allTextContents()).toEqual(["Oranges", "Pears"]);
+		expect(await page.locator(".docs-Stage-canvas .isn-Tag-label").allTextContents()).toEqual(["Oranges", "Pears"]);
 		expect(errors).toEqual([]);
 		await page.close();
 	});
@@ -3608,14 +3631,14 @@ describe("Batch 13 behaviour in the page", () => {
 		const { page, errors } = await open(
 			"/components/tag-group?label=Fruit&tags=Oranges%2C+Apples%2C+Pears&selection=multiple",
 		);
-		const tags = page.locator(".isn-Stage-canvas .isn-TagGroup .isn-Tag");
+		const tags = page.locator(".docs-Stage-canvas .isn-TagGroup .isn-Tag");
 		await tags.nth(0).click();
 		await page.waitForTimeout(200);
 		await tags.nth(2).click();
 		await page.waitForTimeout(250);
 		expect(
 			await page
-				.locator(".isn-Stage-canvas .isn-TagGroup .isn-Tag")
+				.locator(".docs-Stage-canvas .isn-TagGroup .isn-Tag")
 				.evaluateAll((els) => els.map((el) => el.getAttribute("aria-selected"))),
 		).toEqual(["true", "false", "true"]);
 		expect(errors).toEqual([]);
@@ -3624,18 +3647,18 @@ describe("Batch 13 behaviour in the page", () => {
 
 	test("a swatch paints what it stands for and says what it is called", async () => {
 		const { page, errors } = await open("/components/swatch?color=%234bcf7f&label=Celery");
-		const button = page.locator(".isn-Stage-canvas .isn-Swatch-button");
+		const button = page.locator(".docs-Stage-canvas .isn-Swatch-button");
 		expect(await button.getAttribute("aria-label")).toBe("Celery");
 		expect(
 			await page
-				.locator(".isn-Stage-canvas .isn-Swatch-fill")
+				.locator(".docs-Stage-canvas .isn-Swatch-fill")
 				.evaluate((el) => getComputedStyle(el, "::before").backgroundColor),
 		).toBe("rgb(75, 207, 127)");
 		// a swatch for nothing, and one for several colours at once, are not colours of their own
 		const none = await open("/components/swatch?nothing=true&label=No+fill");
-		expect(await none.page.locator(".isn-Stage-canvas .isn-Swatch-button").getAttribute("aria-label")).toBe("None");
+		expect(await none.page.locator(".docs-Stage-canvas .isn-Swatch-button").getAttribute("aria-label")).toBe("None");
 		const mixed = await open("/components/swatch?mixed=true");
-		expect(await mixed.page.locator(".isn-Stage-canvas .isn-Swatch-mixed").count()).toBe(1);
+		expect(await mixed.page.locator(".docs-Stage-canvas .isn-Swatch-mixed").count()).toBe(1);
 		expect(errors).toEqual([]);
 		expect(none.errors).toEqual([]);
 		expect(mixed.errors).toEqual([]);
@@ -3648,7 +3671,7 @@ describe("Batch 13 behaviour in the page", () => {
 		const { page, errors } = await open(
 			"/components/swatch-group?label=Brand&colors=%234bcf7f%2C+%230af%2C+%23f50&selected=%230af",
 		);
-		const swatches = page.locator(".isn-Stage-canvas .isn-SwatchGroup .isn-Swatch-button");
+		const swatches = page.locator(".docs-Stage-canvas .isn-SwatchGroup .isn-Swatch-button");
 		expect(await swatches.evaluateAll((els) => els.map((el) => el.getAttribute("aria-pressed")))).toEqual([
 			"false",
 			"true",
@@ -3673,7 +3696,7 @@ describe("Batch 13 behaviour in the page", () => {
 		const { page, errors } = await open(
 			"/components/table?label=Files&columns=name%3DName%2C+size%3DSize&rows=readme.md+%7C+2+KB%0Apackage.json+%7C+1+KB%0Aindex.imba+%7C+14+KB&sortable=true",
 		);
-		const heads = page.locator(".isn-Stage-canvas .isn-Table-headCell");
+		const heads = page.locator(".docs-Stage-canvas .isn-Table-headCell");
 		await heads.nth(0).click();
 		await page.waitForTimeout(350);
 		expect(await heads.evaluateAll((els) => els.map((el) => el.getAttribute("aria-sort")))).toEqual([
@@ -3682,7 +3705,7 @@ describe("Batch 13 behaviour in the page", () => {
 		]);
 		expect(
 			await page
-				.locator(".isn-Stage-canvas .spectrum-Table-body .isn-Table-row .isn-Table-cell")
+				.locator(".docs-Stage-canvas .spectrum-Table-body .isn-Table-row .isn-Table-cell")
 				.evaluateAll((els) => els.filter((_, i) => i % 2 === 0).map((el) => el.textContent?.trim())),
 		).toEqual(["index.imba", "package.json", "readme.md"]);
 		// a second press on the same column turns it around
@@ -3698,21 +3721,21 @@ describe("Batch 13 behaviour in the page", () => {
 		const { page, errors } = await open(
 			`/components/table?label=Files&columns=name%3DName%2C+size%3DSize&rows=${rows}&selection=multiple`,
 		);
-		await page.locator(".isn-Stage-canvas .isn-Table-head .isn-Table-check input").click();
+		await page.locator(".docs-Stage-canvas .isn-Table-head .isn-Table-check input").click();
 		await page.waitForTimeout(350);
 		expect(
 			await page
-				.locator(".isn-Stage-canvas .spectrum-Table-body .isn-Table-row")
+				.locator(".docs-Stage-canvas .spectrum-Table-body .isn-Table-row")
 				.evaluateAll((els) => els.map((el) => el.getAttribute("aria-selected"))),
 		).toEqual(["true", "true"]);
 
 		const open2 = await open(
 			`/components/table?label=Files&columns=name%3DName%2C+size%3DSize&rows=${rows}&expandable=true`,
 		);
-		expect(await open2.page.locator(".isn-Stage-canvas .isn-Table-detail").count()).toBe(0);
-		await open2.page.locator(".isn-Stage-canvas .isn-Table-open").first().click();
+		expect(await open2.page.locator(".docs-Stage-canvas .isn-Table-detail").count()).toBe(0);
+		await open2.page.locator(".docs-Stage-canvas .isn-Table-open").first().click();
 		await open2.page.waitForTimeout(350);
-		expect(await open2.page.locator(".isn-Stage-canvas .isn-Table-detail").innerText()).toContain(
+		expect(await open2.page.locator(".docs-Stage-canvas .isn-Table-detail").innerText()).toContain(
 			"Written at the top.",
 		);
 		expect(errors).toEqual([]);
@@ -3726,10 +3749,10 @@ describe("Batch 13 behaviour in the page", () => {
 		const { page, errors } = await open(
 			`/components/table?label=Files&columns=name%3DName%2C+size%3DSize&rows=${rows}&stickyHeader=true&maxHeight=120`,
 		);
-		const head = page.locator(".isn-Stage-canvas .isn-Table-head");
+		const head = page.locator(".docs-Stage-canvas .isn-Table-head");
 		expect(await head.evaluate((el) => getComputedStyle(el).position)).toBe("sticky");
 		const before = (await head.boundingBox())!.y;
-		await page.locator(".isn-Stage-canvas .spectrum-Table-scroller").evaluate((el) => {
+		await page.locator(".docs-Stage-canvas .spectrum-Table-scroller").evaluate((el) => {
 			el.scrollTop = 80;
 		});
 		await page.waitForTimeout(250);

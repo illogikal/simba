@@ -1,9 +1,8 @@
 # Spectrum calendar
 #
-# Copied from @spectrum-css/calendar@7.2.0 (dist/index.css, dist/themes/express.css) and converted
-# to Imba css by tools/spectrum-to-imba.ts. Regenerate with `bun run styles` after
-# updating the package instead of editing this part. A component's own rules go in the
-# "# ==== Local styles" section at the end, if the file has one: regenerating keeps it.
+# Every rule this component is drawn with. It started as @spectrum-css/calendar, converted to
+# Imba css by tools/spectrum-to-imba.ts, and is now the component's own: the package is no
+# longer read and `bun run styles` no longer rewrites this file. Edit it here.
 #
 # Copyright Adobe. Licensed under the Apache License, Version 2.0
 # <http://www.apache.org/licenses/LICENSE-2.0>. Distributed on an "AS IS" BASIS,
@@ -331,17 +330,17 @@ global css .spectrum-Calendar-date.is-disabled.is-selected
 global css .spectrum.spectrum--express
 	--system-calendar-day-background-color-selected-disabled: rgb(var(--spectrum-gray-200-rgb), 0.4)
 
-# ==== Local styles of the Calendar tag (kept by `bun run styles`) ====
+# ---- What the Calendar tag adds to the rules above ----
 #
 # Everything the Calendar adds to Spectrum. Spectrum's own rules are above.
 
-global css .isn-Calendar
+global css .spectrum-Calendar-host
 	display: inline-block
 
 # Spectrum lays each weekday heading out as a flex column, which takes the `th` out of the
 # table: the headings then stack down the left instead of running across the week. They are
 # table cells here, bottom-aligned as Spectrum wants them.
-global css .isn-Calendar .spectrum-Calendar-dayOfWeek
+global css .spectrum-Calendar-host .spectrum-Calendar-dayOfWeek
 	display: table-cell
 	vertical-align: bottom
 	text-align: center
@@ -351,18 +350,18 @@ global css .isn-Calendar .spectrum-Calendar-dayOfWeek
 # `--mod-calendar-day-background-color`, and sets both on `.is-selected` — which, applied to
 # every day of a range, draws a circle on each one. The days between the ends get the bar
 # alone, so a range reads as one stretch with a cap at each end.
-global css .isn-Calendar .spectrum-Calendar-date.is-range-selection@not(.is-selection-start)@not(.is-selection-end)
+global css .spectrum-Calendar-host .spectrum-Calendar-date.is-range-selection@not(.is-selection-start)@not(.is-selection-end)
 	--mod-calendar-day-background-layer-color: var(--spectrum-calendar-day-background-selected)
 	--mod-calendar-day-text-color: var(--spectrum-calendar-day-text-color-selected)
 
 # A day is a button inside its cell: it takes the keyboard, so it shows where the keyboard is.
-global css .isn-Calendar-day
+global css .spectrum-Calendar-day
 	cursor: pointer
 
-global css .isn-Calendar-day.is-disabled
+global css .spectrum-Calendar-day.is-disabled
 	cursor: default
 
-global css .isn-Calendar-day@focus-visible
+global css .spectrum-Calendar-day@focus-visible
 	outline: var(--spectrum-focus-indicator-thickness) solid var(--mod-calendar-focus-color, var(--spectrum-focus-indicator-color))
 	outline-offset: var(--spectrum-focus-indicator-gap)
 
@@ -371,15 +370,15 @@ global css .isn-Calendar-day@focus-visible
 # order and the title takes what is left. Spectrum's own `order` rules are undone here rather
 # than commented out of the generated part of this file, which `bun run styles` would write
 # straight back.
-global css .isn-Calendar .spectrum-Calendar-header
+global css .spectrum-Calendar-host .spectrum-Calendar-header
 	display: flex
 	align-items: center
 	gap: var(--spectrum-spacing-75)
 
-global css .isn-Calendar .spectrum-Calendar-title, .isn-Calendar .spectrum-Calendar-prevMonth, .isn-Calendar .spectrum-Calendar-nextMonth
+global css .spectrum-Calendar-host .spectrum-Calendar-title, .spectrum-Calendar-host .spectrum-Calendar-prevMonth, .spectrum-Calendar-host .spectrum-Calendar-nextMonth
 	order: unset
 
-global css .isn-Calendar .spectrum-Calendar-title
+global css .spectrum-Calendar-host .spectrum-Calendar-title
 	flex: 1
 	text-align: center
 	# order: unset
@@ -387,7 +386,7 @@ global css .isn-Calendar .spectrum-Calendar-title
 # Spectrum's action button keeps a minimum width that suits a button with a word in it. Four
 # chevrons of that width leave the month with nothing: with the year steps on, the title came
 # out as "Marc…". They are sized to their chevrons instead.
-global css .isn-Calendar-step
+global css .spectrum-Calendar-step
 	# order: unset
 	flex: none
 	display: inline-flex
@@ -397,19 +396,19 @@ global css .isn-Calendar-step
 	padding-inline: var(--spectrum-spacing-50)
 
 # and the title takes what is left, rather than its own content width
-global css .isn-Calendar .spectrum-Calendar-title
+global css .spectrum-Calendar-host .spectrum-Calendar-title
 	min-inline-size: 0
 
 # The two chevrons of a year step sit together, so it reads as one control that moves further
 # rather than two that each move a month.
-global css .isn-Calendar-step .isn-Calendar-chevron + .isn-Calendar-chevron
+global css .spectrum-Calendar-step .spectrum-Calendar-chevron + .spectrum-Calendar-chevron
 	margin-inline-start: -4px
 
-global css .isn-Calendar-chevron
+global css .spectrum-Calendar-chevron
 	inline-size: var(--spectrum-workflow-icon-size-75)
 	block-size: var(--spectrum-workflow-icon-size-75)
 
-global css .isn-Calendar-buttons
+global css .spectrum-Calendar-buttons
 	display: flex
 	justify-content: center
 	flex-wrap: wrap
@@ -418,10 +417,10 @@ global css .isn-Calendar-buttons
 
 # A calendar out of use is read, not answered: it keeps its month and its marks, and says so
 # rather than only looking it (`aria-disabled` on the group).
-global css .isn-Calendar--disabled
+global css .spectrum-Calendar-host--disabled
 	opacity: var(--mod-calendar-disabled-opacity, 0.4)
 
-global css .isn-Calendar--disabled .isn-Calendar-day
+global css .spectrum-Calendar-host--disabled .spectrum-Calendar-day
 	cursor: default
 	pointer-events: none
 

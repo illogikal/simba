@@ -22,5 +22,5 @@ export tag CardPreview
 		if next != #applied
 			#applied = next
 			store.update({ ...values, coverPhoto: values.coverPhoto or CARD_EXAMPLE })
-		<self.isn-CardDemo .isn-CardDemo--horizontal=(store.orientation == 'horizontal')>
+		<self.docs-CardDemo .docs-CardDemo--horizontal=(store.orientation == 'horizontal')>
 			<Card store=store style=styleText>

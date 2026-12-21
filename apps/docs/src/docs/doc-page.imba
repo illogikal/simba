@@ -114,48 +114,48 @@ export tag DocPage
 	def render
 		setupPlayground!
 		const Preview = preview
-		<self.isn-DocPage>
+		<self.docs-DocPage>
 			<VisionFilters>
-			<header.isn-DocPage-header>
-				<h1.isn-H1> spec.name
-				<p.isn-DocPage-description> spec.description
+			<header.docs-DocPage-header>
+				<h1.docs-H1> spec.name
+				<p.docs-DocPage-description> spec.description
 
-			<section.isn-Stage aria-label=t("docPage.previewRegion", name: spec.name)>
-				<div.isn-Stage-toolbar>
-					<label.isn-Field.isn-Field--inline>
-						<span.isn-Field-label> t("docPage.preset")
-						<select.isn-Select
+			<section.docs-Stage aria-label=t("docPage.previewRegion", name: spec.name)>
+				<div.docs-Stage-toolbar>
+					<label.docs-Field.docs-Field--inline>
+						<span.docs-Field-label> t("docPage.preset")
+						<select.docs-Select
 							value=(playground.preset or '')
 							@change=(playground.applyPreset(e.target.value) if e.target.value)
 						>
 							<option value='' selected=!playground.preset> t("docPage.custom")
 							for p in (spec.presets or [])
 								<option value=p.id selected=(playground.preset == p.id)> p.name
-					<label.isn-Field.isn-Field--inline>
-						<span.isn-Field-label> t("docPage.background")
-						<select.isn-Select value=background @change=(background = e.target.value)>
+					<label.docs-Field.docs-Field--inline>
+						<span.docs-Field-label> t("docPage.background")
+						<select.docs-Select value=background @change=(background = e.target.value)>
 							for b in BACKGROUNDS
 								<option value=b.value selected=(background == b.value)> t("docPage.backgrounds.{b.value}")
-					<label.isn-Field.isn-Field--inline>
-						<span.isn-Field-label> t("docPage.vision")
-						<select.isn-Select value=vision @change=(vision = e.target.value)>
+					<label.docs-Field.docs-Field--inline>
+						<span.docs-Field-label> t("docPage.vision")
+						<select.docs-Select value=vision @change=(vision = e.target.value)>
 							for m in VISION_MODES
 								<option value=m.value selected=(vision == m.value)> t("vision.{m.value}")
-					<span.isn-Stage-spacer>
+					<span.docs-Stage-spacer>
 					<Button size='S' variant='secondary' treatment='outline' icon='Link' @click=copy(globalThis.location.href, 'link')>
 						copied == 'link' ? t('docPage.linkCopied') : t('docPage.copyLink')
 					<Button size='S' variant='secondary' treatment='outline' @click=playground.reset!> t('docPage.reset')
-				<div$stage.isn-Stage-canvas.isn-Stage-canvas--{stageBackground}
-					style=(vision == 'none' ? '' : "filter: url(#isn-vision-{vision})")
+				<div$stage.docs-Stage-canvas.docs-Stage-canvas--{stageBackground}
+					style=(vision == 'none' ? '' : "filter: url(#docs-vision-{vision})")
 				>
 					if Preview
 						<{Preview} values=playground.valueMap styleText=styleText change=(do(key, value) changeValue(key, value))>
 					else
-						<p.isn-Help> t("docPage.noPreview", id: spec.id)
+						<p.docs-Help> t("docPage.noPreview", id: spec.id)
 
-			<div.isn-DocTabs role='tablist' aria-label=t('docPage.sections') @keydown=tabKeydown>
+			<div.docs-DocTabs role='tablist' aria-label=t('docPage.sections') @keydown=tabKeydown>
 				for item in TABS
-					<button.isn-DocTab
+					<button.docs-DocTab
 						id="tab-{item.id}"
 						role='tab'
 						type='button'
@@ -166,13 +166,13 @@ export tag DocPage
 						@click=selectTab(item.id)
 					> t("docPage.tabs.{item.id}")
 
-			<section.isn-Panel id="panel-{tab}" role='tabpanel' aria-labelledby="tab-{tab}">
+			<section.docs-Panel id="panel-{tab}" role='tabpanel' aria-labelledby="tab-{tab}">
 				if tab == 'options'
 					<PropsForm playground=playground>
 				elif tab == 'code'
-					<div.isn-CodePanel>
-						<div.isn-CodePanel-bar>
-							<span.isn-CodePanel-status .is-error=(playground.errors.length > 0)>
+					<div.docs-CodePanel>
+						<div.docs-CodePanel-bar>
+							<span.docs-CodePanel-status .is-error=(playground.errors.length > 0)>
 								if playground.errors.length
 									t("docPage.code.problems", count: playground.errors.length)
 								elif playground.warnings.length
@@ -181,9 +181,9 @@ export tag DocPage
 									t("docPage.code.hint")
 							<Button size='S' variant='secondary' treatment='outline' icon='Copy' @click=copy(playground.code, 'code')>
 								copied == 'code' ? t('docPage.code.copied') : t('docPage.code.copy')
-						<CodeEditor.isn-CodePanel-editor value=playground.code issues=issues @change=applyCode(e.detail)>
+						<CodeEditor.docs-CodePanel-editor value=playground.code issues=issues @change=applyCode(e.detail)>
 						if playground.errors.length
-							<ul.isn-Issues>
+							<ul.docs-Issues>
 								for issue in playground.errors
 									<li> t("docPage.code.issue", line: issue.line, message: issue.message)
 				elif tab == 'api'

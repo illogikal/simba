@@ -83,13 +83,13 @@ export const ActionButtonStore = types.compose('ActionButtonStore', ActionRunner
 			OUTCOME_ICONS[store.outcome] or store.icon
 
 		get variantClass
-			store.shownVariant == 'neutral' ? '' : "isn-ActionButton--{store.shownVariant}"
+			store.shownVariant == 'neutral' ? '' : "spectrum-ActionButton--{store.shownVariant}"
 
 		get itemClass
 			store.item ? 'spectrum-ActionGroup-item' : ''
 
 		get lookClass
-			store.look == 'outline' ? 'isn-ActionButton--outline' : ''
+			store.look == 'outline' ? 'spectrum-ActionButton--outline' : ''
 
 		get iconOnly
 			store.shownIcon.length > 0 and (store.hideLabel or store.label.length == 0)

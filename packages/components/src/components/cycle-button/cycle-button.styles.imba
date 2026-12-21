@@ -46,7 +46,7 @@ global css .isn-CycleButton.is-colored.is-quiet .isn-CycleButton-dash
 
 # The state's icon stays in the layout while the button is half on — hidden, not dropped — so
 # the dash lands exactly where it was and nothing else moves.
-global css .isn-CycleButton .isn-ActionButton.is-indeterminate .spectrum-ActionButton-icon
+global css .isn-CycleButton .spectrum-ActionButton-host.is-indeterminate .spectrum-ActionButton-icon
 	visibility: hidden
 
 # The icon of the new state turns in from a quarter turn away and fades up, so a press reads

@@ -16,5 +16,5 @@ export tag ClearButtonPreview
 
 	def render
 		store.update(values)
-		<self.isn-ClearButtonDemo .isn-ClearButtonDemo--backdrop=needsBackdrop>
+		<self.docs-ClearButtonDemo .docs-ClearButtonDemo--backdrop=needsBackdrop>
 			<ClearButton store=store style=styleText>

@@ -26,7 +26,7 @@ export * from './floating-action-button.store'
 export tag FloatingActionButton
 	def render
 		<self.isn-FloatingActionButton>
-			<button.spectrum-FloatingActionButton.isn-Pressable.{store.variantClass}.{store.sizeClass}
+			<button.spectrum-FloatingActionButton.spectrum-Pressable.{store.variantClass}.{store.sizeClass}
 				type='button'
 				disabled=store.disabled
 				ariaLabel=(store.label or null)

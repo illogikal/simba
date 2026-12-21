@@ -1,5 +1,5 @@
 # Color-vision simulation for the preview (carried over from imba-spectrum's VisionProblemColors).
-# The stage applies `filter: url(#isn-vision-<mode>)`.
+# The stage applies `filter: url(#docs-vision-<mode>)`.
 # labels: t("vision.<value>")
 export const VISION_MODES = [
 	{ value: 'none' }
@@ -23,9 +23,9 @@ const MATRICES = {
 }
 
 export tag VisionFilters
-	<self.isn-VisionFilters aria-hidden='true'>
+	<self.docs-VisionFilters aria-hidden='true'>
 		<svg width=0 height=0>
 			<defs>
 				for own name, values of MATRICES
-					<filter id="isn-vision-{name}">
+					<filter id="docs-vision-{name}">
 						<feColorMatrix in='SourceGraphic' type='matrix' values=values>

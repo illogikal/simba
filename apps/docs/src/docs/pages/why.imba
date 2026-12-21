@@ -114,106 +114,106 @@ export tag WhyPage
 			successLabel: t("why.demo.sent")
 			errorLabel: t("why.demo.failed")
 		)
-		<self.isn-Guide.isn-Why>
-			<header.isn-Why-hero>
-				<p.isn-Why-eyebrow> t("why.hero.eyebrow")
-				<h1.isn-Why-title> t("why.hero.title")
-				<p.isn-Why-sub> t("why.hero.sub")
-				<div.isn-Why-ctas>
+		<self.docs-Guide.docs-Why>
+			<header.docs-Why-hero>
+				<p.docs-Why-eyebrow> t("why.hero.eyebrow")
+				<h1.docs-Why-title> t("why.hero.title")
+				<p.docs-Why-sub> t("why.hero.sub")
+				<div.docs-Why-ctas>
 					<Button variant='accent' size='L' href='/get-started'> t("why.hero.start")
 					<Button variant='secondary' treatment='outline' size='L' href='/preview'> t("why.hero.components")
-				<p.isn-Why-note> <Rich text=t("why.hero.note", date: NUMBERS.measured)>
+				<p.docs-Why-note> <Rich text=t("why.hero.note", date: NUMBERS.measured)>
 
-			<nav.isn-Guide-toc aria-label=t('why.toc')>
+			<nav.docs-Guide-toc aria-label=t('why.toc')>
 				for id in SECTIONS
 					<a href="#{id}"> t("why.sections.{id}")
 
 			<section id='reasons'>
-				<h2.isn-H2> t("why.sections.reasons")
-				<div.isn-Why-reasons>
+				<h2.docs-H2> t("why.sections.reasons")
+				<div.docs-Why-reasons>
 					for id in REASONS
-						<article.isn-Why-reason>
-							<h3.isn-Why-reasonTitle> t("why.reasons.{id}.title")
+						<article.docs-Why-reason>
+							<h3.docs-Why-reasonTitle> t("why.reasons.{id}.title")
 							<p> <Rich text=t("why.reasons.{id}.body")>
-							<p.isn-Why-proof> t("why.reasons.{id}.proof", proofNumbers)
+							<p.docs-Why-proof> t("why.reasons.{id}.proof", proofNumbers)
 
 			<section id='compare'>
-				<h2.isn-H2> t("why.sections.compare")
+				<h2.docs-H2> t("why.sections.compare")
 				<p> t("why.compare.intro", seconds: TIMEOUT / 1000)
-				<div.isn-Why-sideBySide>
-					<figure.isn-Why-code>
-						<figcaption.isn-Why-codeCaption>
+				<div.docs-Why-sideBySide>
+					<figure.docs-Why-code>
+						<figcaption.docs-Why-codeCaption>
 							<span> t("why.compare.simba")
-							<strong.isn-Why-count> t("why.compare.lines", count: lines.simba)
+							<strong.docs-Why-count> t("why.compare.lines", count: lines.simba)
 						<CodeBlock title='send-button.imba' code=NUMBERS.code.simba>
-					<figure.isn-Why-code>
-						<figcaption.isn-Why-codeCaption>
+					<figure.docs-Why-code>
+						<figcaption.docs-Why-codeCaption>
 							<span> t("why.compare.react")
-							<strong.isn-Why-count> t("why.compare.lines", count: lines.react)
+							<strong.docs-Why-count> t("why.compare.lines", count: lines.react)
 						<CodeBlock title='send-button.jsx' code=NUMBERS.code.react>
 				<p> t("why.compare.note")
 
 			<section id='setup'>
-				<h2.isn-H2> t("why.sections.setup")
+				<h2.docs-H2> t("why.sections.setup")
 				<p> t("why.setup.intro")
-				<div.isn-Field role='group' aria-labelledby='why-compare-with'>
-					<span#why-compare-with.isn-Field-label> t("why.setup.compareWith")
-					<div.isn-Why-themeButtons>
+				<div.docs-Field role='group' aria-labelledby='why-compare-with'>
+					<span#why-compare-with.docs-Field-label> t("why.setup.compareWith")
+					<div.docs-Why-themeButtons>
 						for f in OTHERS
 							<Button size='S' variant=(other == f ? 'accent' : 'secondary') treatment=(other == f ? 'fill' : 'outline') aria-pressed=(other == f ? 'true' : 'false') @click=(other = f)> t("why.table.frameworks.{f}")
-				<div.isn-Why-sideBySide>
+				<div.docs-Why-sideBySide>
 					for f in ['imba', other]
-						<figure.isn-Why-code>
-							<figcaption.isn-Why-codeCaption>
+						<figure.docs-Why-code>
+							<figcaption.docs-Why-codeCaption>
 								<span> t("why.table.frameworks.{f}")
-								<strong.isn-Why-count> t("why.setup.summary", files: NUMBERS.setups[f].files.length, lines: NUMBERS.setups[f].lines, size: kb(NUMBERS.setups[f].js))
-							<div.isn-Why-files>
+								<strong.docs-Why-count> t("why.setup.summary", files: NUMBERS.setups[f].files.length, lines: NUMBERS.setups[f].lines, size: kb(NUMBERS.setups[f].js))
+							<div.docs-Why-files>
 								for file in NUMBERS.setups[f].files
 									<CodeBlock title=file.path code=file.code>
 				<p> <Rich text=t("why.setup.dev")>
 
 			<section id='demo'>
-				<h2.isn-H2> t("why.sections.demo")
+				<h2.docs-H2> t("why.sections.demo")
 				<p> t("why.demo.intro")
-				<div.isn-Why-demo>
-					<div.isn-Why-demoControls>
-						<label.isn-Field>
-							<span.isn-Field-label> t("why.demo.outcome")
-							<select.isn-Select value=outcome @change=(outcome = e.target.value) disabled=demo.pending>
+				<div.docs-Why-demo>
+					<div.docs-Why-demoControls>
+						<label.docs-Field>
+							<span.docs-Field-label> t("why.demo.outcome")
+							<select.docs-Select value=outcome @change=(outcome = e.target.value) disabled=demo.pending>
 								for id in OUTCOMES
 									<option value=id selected=(outcome == id)> t("why.demo.outcomes.{id}", seconds: TIMEOUT / 1000)
-						<label.isn-Field>
-							<span.isn-Field-label> t("why.demo.variant")
-							<select.isn-Select value=demo.variant @change=demo.set('variant', e.target.value)>
+						<label.docs-Field>
+							<span.docs-Field-label> t("why.demo.variant")
+							<select.docs-Select value=demo.variant @change=demo.set('variant', e.target.value)>
 								for v in BUTTON_VARIANTS
 									<option value=v selected=(demo.variant == v)> v
-						<label.isn-Field>
-							<span.isn-Field-label> t("why.demo.treatment")
-							<select.isn-Select value=demo.treatment @change=demo.set('treatment', e.target.value)>
+						<label.docs-Field>
+							<span.docs-Field-label> t("why.demo.treatment")
+							<select.docs-Select value=demo.treatment @change=demo.set('treatment', e.target.value)>
 								for v in BUTTON_TREATMENTS
 									<option value=v selected=(demo.treatment == v)> v
-						<div.isn-Field role='group' aria-labelledby='why-theme'>
-							<span#why-theme.isn-Field-label> t("why.demo.theme")
-							<div.isn-Why-themeButtons>
+						<div.docs-Field role='group' aria-labelledby='why-theme'>
+							<span#why-theme.docs-Field-label> t("why.demo.theme")
+							<div.docs-Why-themeButtons>
 								for color in ['light', 'dark']
 									<Button size='S' variant=(theme.state.color == color ? 'accent' : 'secondary') treatment=(theme.state.color == color ? 'fill' : 'outline') aria-pressed=(theme.state.color == color ? 'true' : 'false') @click=theme.set('color', color)> t("theme.color.{color}")
-					<div.isn-Why-stage>
+					<div.docs-Why-stage>
 						<Button store=demo action=send.bind(self)>
 					<CodeBlock title=t('why.demo.code') language='imba' code=demoCode>
 
 			<section id='included'>
-				<h2.isn-H2> t("why.sections.included")
-				<ul.isn-Why-included>
+				<h2.docs-H2> t("why.sections.included")
+				<ul.docs-Why-included>
 					for id in INCLUDED
-						<li.isn-Why-item>
-							<h3.isn-Why-itemTitle> t("why.included.{id}.title")
+						<li.docs-Why-item>
+							<h3.docs-Why-itemTitle> t("why.included.{id}.title")
 							<p> <Rich text=t("why.included.{id}.body")>
 
 			<section id='table'>
-				<h2.isn-H2> t("why.sections.table")
-				<div.isn-Why-tableWrap tabindex='0' role='region' aria-labelledby='why-table-caption'>
-					<table.isn-Table.isn-Why-table>
-						<caption#why-table-caption.isn-Why-caption> <Rich text=t("why.table.caption")>
+				<h2.docs-H2> t("why.sections.table")
+				<div.docs-Why-tableWrap tabindex='0' role='region' aria-labelledby='why-table-caption'>
+					<table.isn-Table.docs-Why-table>
+						<caption#why-table-caption.docs-Why-caption> <Rich text=t("why.table.caption")>
 						<thead>
 							<tr>
 								<th scope='col'> t("why.table.what")
@@ -235,30 +235,30 @@ export tag WhyPage
 												<Rich text=t("why.table.cells.{f}.{row}")>
 
 			<section id='tradeoffs'>
-				<h2.isn-H2> t("why.sections.tradeoffs")
+				<h2.docs-H2> t("why.sections.tradeoffs")
 				<p> t("why.tradeoffs.intro")
-				<dl.isn-Why-tradeoffs>
+				<dl.docs-Why-tradeoffs>
 					for id in TRADEOFFS
-						<div.isn-Why-tradeoff>
-							<dt.isn-Why-itemTitle> t("why.tradeoffs.{id}.title")
+						<div.docs-Why-tradeoff>
+							<dt.docs-Why-itemTitle> t("why.tradeoffs.{id}.title")
 							<dd>
 								<p> <Rich text=t("why.tradeoffs.{id}.body", version: IMBA_VERSION, count: COMPONENT_COUNT)>
 								if id != 'react'
-									<p.isn-Why-fix> <Rich text=t("why.tradeoffs.{id}.fix")>
+									<p.docs-Why-fix> <Rich text=t("why.tradeoffs.{id}.fix")>
 
 			<section id='start'>
-				<h2.isn-H2> t("why.sections.start")
+				<h2.docs-H2> t("why.sections.start")
 				<p> t("why.start.intro")
 				<CodeBlock title=t('getStarted.terminal') language='shell' code=INSTALL>
 				<CodeBlock title='main.imba' code=FIRST_BUTTON>
 				<p> <Rich text=t("why.start.more")>
-				<div.isn-Why-ctas>
+				<div.docs-Why-ctas>
 					<Button variant='accent' size='L' href='/get-started'> t("why.hero.start")
 
 			<section id='sources'>
-				<h2.isn-H2> t("why.sections.sources")
+				<h2.docs-H2> t("why.sections.sources")
 				<p> <Rich text=t("why.sources.measured", date: NUMBERS.measured)>
 				<p> t("why.sources.docs", js: kb(NUMBERS.docs.js), css: kb(NUMBERS.docs.css))
-				<ul.isn-Why-sources>
+				<ul.docs-Why-sources>
 					for s in SOURCES
 						<li> <a href=s.url target='_blank' rel='noopener'> t("why.sources.links.{s.key}")
