@@ -157,21 +157,21 @@ export tag Picker
 			button.setAttribute('aria-label', store.label)
 
 	def render
-		<self.isn-Picker
-			.isn-Picker--button=store.asButton
-			.isn-Picker--fullWidth=store.fullWidth
+		<self.spectrum-Picker-host
+			.spectrum-Picker-host--button=store.asButton
+			.spectrum-Picker-host--fullWidth=store.fullWidth
 			.is-side-label=store.sideLabel
 			.is-open=store.open
 		>
 			# The button form is named by its own label or by the page around it; the field form
 			# draws the label itself, above the button or beside it.
 			if store.label and !store.asButton
-				<label.spectrum-FieldLabel.isn-Picker-label
+				<label.spectrum-FieldLabel.spectrum-Picker-fieldLabel
 					.spectrum-FieldLabel--left=store.sideLabel
 					.{"spectrum-FieldLabel--size{store.size}"}
 				> store.label
 			if store.asButton
-				<PickerButton$pickerButton.isn-Picker-pickerButton
+				<PickerButton$pickerButton.spectrum-Picker-pickerButton
 					size=store.size
 					position=(store.buttonRounded ? 'standalone' : store.direction)
 					rounded=store.buttonRounded
@@ -200,12 +200,12 @@ export tag Picker
 					@click=handleClick
 					@keydown=handleKeydown
 				>
-					<span.spectrum-Picker-label.isn-Picker-value .is-placeholder=store.isPlaceholder> store.shownLabel
+					<span.spectrum-Picker-label.spectrum-Picker-value .is-placeholder=store.isPlaceholder> store.shownLabel
 					# The marks the field draws on itself: Spectrum's own alert icon while what
 					# is picked is wrong, its spinner while the rows are on their way, and its
 					# chevron the rest of the time. None of them is drawn by hand.
 					if store.isInvalid
-						<Icon.spectrum-Picker-validationIcon.isn-Picker-validationIcon
+						<Icon.spectrum-Picker-validationIcon
 							name='AlertTriangle'
 							size='S'
 							decorative=yes
@@ -213,9 +213,9 @@ export tag Picker
 					elif store.loading
 						# Spectrum's field spacing is drawn around its small circle; a medium one
 						# is taller than the field it sits in.
-						<Loading.isn-Picker-loading placement='inline' size='S'>
+						<Loading.spectrum-Picker-loading placement='inline' size='S'>
 					if !store.loading
-						<svg.spectrum-Picker-menuIcon.isn-Picker-chevron.spectrum-UIIcon.spectrum-UIIcon-ChevronDown100
+						<svg.spectrum-Picker-menuIcon.spectrum-Picker-chevron.spectrum-UIIcon.spectrum-UIIcon-ChevronDown100
 							focusable='false'
 							aria-hidden='true'
 						>
@@ -229,7 +229,7 @@ export tag Picker
 			# border and the shadow. The list is never narrower than the button it came from,
 			# and a long one scrolls rather than running off the page.
 			<Popover$popup
-				popupClass='isn-Picker-popup'
+				popupClass='spectrum-Picker-popup'
 				anchor=trigger
 				gap=Picker.GAP
 				minWidth=yes
@@ -237,7 +237,7 @@ export tag Picker
 				@open=handlePopover
 				@dismiss=handleDismiss
 			>
-				<Menu$list.isn-Picker-menu
+				<Menu$list.spectrum-Picker-menu
 					role='listbox'
 					selection=(store.multiple ? 'multiple' : 'single')
 					size=store.size
@@ -253,7 +253,7 @@ export tag Picker
 							disabled=item.disabled
 						>
 			if store.shownHelp and !store.asButton
-				<HelpText.isn-Picker-help
+				<HelpText.spectrum-Picker-help
 					label=store.shownHelp
 					size=store.size
 					variant=(store.isInvalid ? 'negative' : 'neutral')

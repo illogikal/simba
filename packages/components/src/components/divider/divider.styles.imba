@@ -1,9 +1,8 @@
 # Spectrum divider
 #
-# Copied from @spectrum-css/divider@5.2.0 (dist/index.css, dist/themes/express.css) and converted
-# to Imba css by tools/spectrum-to-imba.ts. Regenerate with `bun run styles` after
-# updating the package instead of editing this part. A component's own rules go in the
-# "# ==== Local styles" section at the end, if the file has one: regenerating keeps it.
+# Every rule this component is drawn with. It started as @spectrum-css/divider, converted to
+# Imba css by tools/spectrum-to-imba.ts, and is now the component's own: the package is no
+# longer read and `bun run styles` no longer rewrites this file. Edit it here.
 #
 # Copyright Adobe. Licensed under the Apache License, Version 2.0
 # <http://www.apache.org/licenses/LICENSE-2.0>. Distributed on an "AS IS" BASIS,
@@ -70,20 +69,19 @@ global css .spectrum.spectrum--express
 	--system-divider-background-color-static-white: var(--spectrum-transparent-white-300)
 	--system-divider-background-color-static-black: var(--spectrum-transparent-black-300)
 
-# ==== Local styles of the Divider tag (kept by `bun run styles`) ====
 
 # A labelled divider is a row: rule, words, rule. The two rules share what is left after the
 # words, so the label sits in the middle whatever its length, and centring on the cross axis
 # puts the rules on the text's centre line rather than its baseline.
-global css .isn-Divider--labelled
+global css .spectrum-Divider-host--labelled
 	display: flex
 	align-items: center
 	gap: var(--mod-divider-label-gap, var(--spectrum-spacing-200))
 
-global css .isn-Divider--labelled .isn-Divider-rule
+global css .spectrum-Divider-host--labelled .spectrum-Divider-rule
 	flex: 1
 
-global css .isn-Divider-label
+global css .spectrum-Divider-label
 	color: var(--mod-divider-label-color, var(--spectrum-neutral-content-color-default))
 	font-size: var(--mod-divider-label-font-size, var(--spectrum-font-size-75))
 	white-space: nowrap
@@ -91,7 +89,7 @@ global css .isn-Divider-label
 # A vertical divider has no height of its own — it takes the row's, which is what Spectrum's
 # own `align-self: stretch` asks for. The wrapper needs the same, or a `<Divider vertical>`
 # dropped into a flex row is the height of nothing at all.
-global css .isn-Divider--vertical
+global css .spectrum-Divider-host--vertical
 	align-self: stretch
 	display: flex
 

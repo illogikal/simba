@@ -24,7 +24,7 @@ export * from './steplist.store'
 export tag Steplist
 	get markers
 		return [] unless self.querySelectorAll
-		Array.from(self.querySelectorAll('.isn-Steplist-marker'))
+		Array.from(self.querySelectorAll('.spectrum-Steplist-markerTarget'))
 
 	def goTo at
 		const was = store.boundedAt
@@ -46,7 +46,7 @@ export tag Steplist
 		marker and marker.focus!
 
 	def render
-		<self.isn-Steplist.spectrum-Steplist
+		<self.spectrum-Steplist
 			.spectrum-Steplist--small=store.small
 			.spectrum-Steplist--interactive=store.interactive
 			role='list'
@@ -55,7 +55,7 @@ export tag Steplist
 		>
 			for item in store.items
 				const state = store.stateOf(item.at)
-				<div.spectrum-Steplist-item.isn-Steplist-item
+				<div.spectrum-Steplist-item
 					.is-complete=(state == 'complete')
 					.is-selected=(state == 'current')
 					.is-disabled=item.disabled
@@ -70,7 +70,7 @@ export tag Steplist
 					# The marker is a button only where the steps can be jumped to; everywhere
 					# else it is a mark, and a button nobody can press is a button that lies.
 					if store.interactive
-						<button.spectrum-Steplist-markerContainer.isn-Steplist-marker.spectrum-Pressable
+						<button.spectrum-Steplist-markerContainer.spectrum-Steplist-markerTarget.spectrum-Pressable
 							type='button'
 							disabled=item.disabled
 							tabIndex=(item.at == store.boundedAt ? '0' : '-1')
@@ -78,14 +78,14 @@ export tag Steplist
 							@click=(goTo(item.at))
 						>
 							if store.tooltip
-								<span.spectrum-Tooltip.spectrum-Tooltip--top.isn-Steplist-tooltip>
+								<span.spectrum-Tooltip.spectrum-Tooltip--top.spectrum-Steplist-tooltip>
 									<span.spectrum-Tooltip-label> item.label
 									<span.spectrum-Tooltip-tip>
 							<span.spectrum-Steplist-marker>
 					else
-						<span.spectrum-Steplist-markerContainer.isn-Steplist-marker>
+						<span.spectrum-Steplist-markerContainer.spectrum-Steplist-markerTarget>
 							if store.tooltip
-								<span.spectrum-Tooltip.spectrum-Tooltip--top.isn-Steplist-tooltip>
+								<span.spectrum-Tooltip.spectrum-Tooltip--top.spectrum-Steplist-tooltip>
 									<span.spectrum-Tooltip-label> item.label
 									<span.spectrum-Tooltip-tip>
 							<span.spectrum-Steplist-marker>

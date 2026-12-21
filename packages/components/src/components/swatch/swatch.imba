@@ -32,8 +32,8 @@ export tag Swatch
 		emit('click', { value: store.key, color: store.color })
 
 	def render
-		<self.isn-Swatch>
-			<button.spectrum-Swatch.isn-Swatch-button.spectrum-Pressable.{store.sizeClass}.{store.shapeClass}.{store.roundingClass}.{store.borderClass}
+		<self.spectrum-Swatch-host>
+			<button.spectrum-Swatch.spectrum-Swatch-button.spectrum-Pressable.{store.sizeClass}.{store.shapeClass}.{store.roundingClass}.{store.borderClass}
 				.is-selected=store.selected
 				.is-nothing=store.nothing
 				.is-mixedValue=store.mixed
@@ -45,11 +45,11 @@ export tag Swatch
 				ariaPressed=(store.selected ? 'true' : 'false')
 				@click=handleClick
 			>
-				<span.spectrum-Swatch-fill.isn-Swatch-fill style=store.fillStyle>
+				<span.spectrum-Swatch-fill style=store.fillStyle>
 					if store.showsImage
 						# Spectrum paints an image as a real one inside the fill rather than as a
 						# background, so it is sized and cropped like any other picture.
-						<img.spectrum-Swatch-image.isn-Swatch-image
+						<img.spectrum-Swatch-image
 							src=store.image
 							alt=''
 							aria-hidden='true'
@@ -57,7 +57,7 @@ export tag Swatch
 				if store.mixed
 					# Spectrum's own dash, by name from the UI icon set: "it depends which one",
 					# rather than a colour of its own.
-					<svg.spectrum-Swatch-mixedValueIcon.isn-Swatch-mixed.spectrum-UIIcon.spectrum-UIIcon-Dash100
+					<svg.spectrum-Swatch-mixedValueIcon.spectrum-Swatch-mixed.spectrum-UIIcon.spectrum-UIIcon-Dash100
 						focusable='false'
 						aria-hidden='true'
 					>
@@ -69,7 +69,7 @@ export tag Swatch
 				elif store.disabled
 					# Spectrum's own crossed-out mark comes from the workflow set rather than the
 					# UI one: the UI icons have no such mark, and nothing here is drawn by hand.
-					<Icon.spectrum-Swatch-disabledIcon.isn-Swatch-disabled
+					<Icon.spectrum-Swatch-disabledIcon.spectrum-Swatch-disabled
 						name='Cancel'
 						size='S'
 						decorative=yes

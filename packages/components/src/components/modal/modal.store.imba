@@ -31,7 +31,7 @@ export const ModalStore = types.model('ModalStore', {
 
 		# the box's own width, for the three that are a box rather than the whole window
 		get widthClass
-			store.fillsWindow ? '' : "isn-Modal--size{store.size}"
+			store.fillsWindow ? '' : "spectrum-Modal-host--size{store.size}"
 	}
 ).actions(do(store)
 	{

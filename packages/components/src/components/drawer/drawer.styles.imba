@@ -8,13 +8,13 @@
 
 # The tag holds a dialog element, which lives in the top layer rather than in the flow, so the
 # tag takes up no room on the page.
-global css .isn-Drawer
+global css .spectrum-Drawer
 	display: contents
 
 # The dialog element is stretched over the whole window and the panel is placed inside it, so
 # the panel can sit against any edge without four sets of positioning rules. The browser's own
 # border, background and size are taken off first.
-global css .isn-Drawer-element
+global css .spectrum-Drawer-element
 	position: fixed
 	inset: 0
 	inline-size: 100%
@@ -29,16 +29,16 @@ global css .isn-Drawer-element
 	color: inherit
 	display: flex
 
-global css .isn-Drawer-element@backdrop
+global css .spectrum-Drawer-element@backdrop
 	background: var(--mod-drawer-backdrop-color, rgb(0 0 0 / 40%))
 
 # A drawer that is not modal is shown with `show()` rather than `showModal()`, which leaves it
 # in the top layer but lets the page behind stay live. Stretching it over the window would
 # then swallow every press meant for the page, so it only covers what the panel covers.
-global css .isn-Drawer-element@not([open])
+global css .spectrum-Drawer-element@not([open])
 	display: none
 
-global css .isn-Drawer-panel
+global css .spectrum-Drawer-panel
 	display: flex
 	flex-direction: column
 	background: var(--mod-drawer-background-color, var(--spectrum-background-layer-2-color))
@@ -51,57 +51,57 @@ global css .isn-Drawer-panel
 # Which edge it sits against, and which way it arrives. `start` and `end` are written with
 # `margin-inline-*: auto`, so they follow the reading direction rather than naming left or
 # right, and an Arabic page gets the mirror of an English one for free.
-global css .isn-Drawer-panel--start
+global css .spectrum-Drawer-panel--start
 	block-size: 100%
 	margin-inline-end: auto
 
-global css .isn-Drawer-panel--end
+global css .spectrum-Drawer-panel--end
 	block-size: 100%
 	margin-inline-start: auto
 
-global css .isn-Drawer-panel--top
+global css .spectrum-Drawer-panel--top
 	inline-size: 100%
 	margin-block-end: auto
 
-global css .isn-Drawer-panel--bottom
+global css .spectrum-Drawer-panel--bottom
 	inline-size: 100%
 	margin-block-start: auto
 
 # The sizes are the measurement across the panel — its width at the sides, its height at the
 # top and bottom — and each is capped so a drawer never covers the whole window on a phone.
-global css .isn-Drawer-panel--start.isn-Drawer-panel--sizeS, .isn-Drawer-panel--end.isn-Drawer-panel--sizeS
+global css .spectrum-Drawer-panel--start.spectrum-Drawer-panel--sizeS, .spectrum-Drawer-panel--end.spectrum-Drawer-panel--sizeS
 	inline-size: var(--mod-drawer-size-s, 256px)
 
-global css .isn-Drawer-panel--start.isn-Drawer-panel--sizeM, .isn-Drawer-panel--end.isn-Drawer-panel--sizeM
+global css .spectrum-Drawer-panel--start.spectrum-Drawer-panel--sizeM, .spectrum-Drawer-panel--end.spectrum-Drawer-panel--sizeM
 	inline-size: var(--mod-drawer-size-m, 360px)
 
-global css .isn-Drawer-panel--start.isn-Drawer-panel--sizeL, .isn-Drawer-panel--end.isn-Drawer-panel--sizeL
+global css .spectrum-Drawer-panel--start.spectrum-Drawer-panel--sizeL, .spectrum-Drawer-panel--end.spectrum-Drawer-panel--sizeL
 	inline-size: var(--mod-drawer-size-l, 480px)
 
-global css .isn-Drawer-panel--top.isn-Drawer-panel--sizeS, .isn-Drawer-panel--bottom.isn-Drawer-panel--sizeS
+global css .spectrum-Drawer-panel--top.spectrum-Drawer-panel--sizeS, .spectrum-Drawer-panel--bottom.spectrum-Drawer-panel--sizeS
 	block-size: var(--mod-drawer-size-s, 200px)
 
-global css .isn-Drawer-panel--top.isn-Drawer-panel--sizeM, .isn-Drawer-panel--bottom.isn-Drawer-panel--sizeM
+global css .spectrum-Drawer-panel--top.spectrum-Drawer-panel--sizeM, .spectrum-Drawer-panel--bottom.spectrum-Drawer-panel--sizeM
 	block-size: var(--mod-drawer-size-m, 320px)
 
-global css .isn-Drawer-panel--top.isn-Drawer-panel--sizeL, .isn-Drawer-panel--bottom.isn-Drawer-panel--sizeL
+global css .spectrum-Drawer-panel--top.spectrum-Drawer-panel--sizeL, .spectrum-Drawer-panel--bottom.spectrum-Drawer-panel--sizeL
 	block-size: var(--mod-drawer-size-l, 60vh)
 
-global css .isn-Drawer-header
+global css .spectrum-Drawer-header
 	display: flex
 	align-items: center
 	gap: var(--spectrum-spacing-200)
 	padding: var(--mod-drawer-padding, var(--spectrum-spacing-300))
 	padding-block-end: var(--spectrum-spacing-200)
 
-global css .isn-Drawer-heading
+global css .spectrum-Drawer-heading
 	flex: 1
 	margin: 0
 	font-size: var(--spectrum-font-size-200)
 	font-weight: var(--spectrum-heading-sans-serif-font-weight)
 	line-height: var(--spectrum-line-height-100)
 
-global css .isn-Drawer-content
+global css .spectrum-Drawer-content
 	flex: 1
 	padding: var(--mod-drawer-padding, var(--spectrum-spacing-300))
 	padding-block-start: 0
@@ -110,21 +110,21 @@ global css .isn-Drawer-content
 # It slides in from the edge it belongs to, over the same duration the overlays use, and it
 # slides out again — `openDrawer` adds the class after the element is shown, and `closeDrawer`
 # waits out the duration before hiding it, the same dance lib/popover.ts does.
-global css .isn-Drawer-panel
+global css .spectrum-Drawer-panel
 	transition-property: translate
 	transition-duration: var(--mod-overlay-animation-duration, var(--spectrum-animation-duration-100, 130ms))
 	transition-timing-function: ease-out
 
-global css .isn-Drawer-element@not(.is-open) .isn-Drawer-panel--start
+global css .spectrum-Drawer-element@not(.is-open) .spectrum-Drawer-panel--start
 	translate: -100% 0
 
-global css .isn-Drawer-element@not(.is-open) .isn-Drawer-panel--end
+global css .spectrum-Drawer-element@not(.is-open) .spectrum-Drawer-panel--end
 	translate: 100% 0
 
-global css .isn-Drawer-element@not(.is-open) .isn-Drawer-panel--top
+global css .spectrum-Drawer-element@not(.is-open) .spectrum-Drawer-panel--top
 	translate: 0 -100%
 
-global css .isn-Drawer-element@not(.is-open) .isn-Drawer-panel--bottom
+global css .spectrum-Drawer-element@not(.is-open) .spectrum-Drawer-panel--bottom
 	translate: 0 100%
 
 # Reduced motion keeps the arrival but takes the travel out of it: a duration under a frame
@@ -132,7 +132,7 @@ global css .isn-Drawer-element@not(.is-open) .isn-Drawer-panel--bottom
 # written at three classes, so overriding them here would take more specificity than it is
 # worth, and at 1ms there is nothing to see anyway.
 global css @media(prefers-reduced-motion: reduce)
-	.isn-Drawer-panel
+	.spectrum-Drawer-panel
 		transition-duration: 1ms
 
 # ==== Mod hooks read by this file (generated by `bun run styles`) ====

@@ -1,12 +1,8 @@
 # Spectrum date picker
 #
-# Copied from @spectrum-css/datepicker@4.2.0 (dist/index.css, dist/themes/express.css),
-# @spectrum-css/textfield@8.2.0 (dist/index.css, dist/themes/express.css),
-# @spectrum-css/pickerbutton@6.2.0 (dist/index.css, dist/themes/express.css),
-# @spectrum-css/popover@8.3.0 (dist/index.css, dist/themes/express.css) and converted
-# to Imba css by tools/spectrum-to-imba.ts. Regenerate with `bun run styles` after
-# updating the package instead of editing this part. A component's own rules go in the
-# "# ==== Local styles" section at the end, if the file has one: regenerating keeps it.
+# Every rule this component is drawn with. It started as @spectrum-css/datepicker, converted to
+# Imba css by tools/spectrum-to-imba.ts, and is now the component's own: the package is no
+# longer read and `bun run styles` no longer rewrites this file. Edit it here.
 #
 # Copyright Adobe. Licensed under the Apache License, Version 2.0
 # <http://www.apache.org/licenses/LICENSE-2.0>. Distributed on an "AS IS" BASIS,
@@ -1067,7 +1063,6 @@ global css .spectrum-Popover--withTip.spectrum-Popover--end .spectrum-Popover-ti
 global css .spectrum.spectrum--express
 	--system-popover-border-width: 0
 
-# ==== Local styles of the DatePicker tag (kept by `bun run styles`) ====
 #
 # Everything the DatePicker adds to Spectrum. Spectrum's own rules are above.
 #
@@ -1075,33 +1070,33 @@ global css .spectrum.spectrum--express
 # headings, the range strip, the day's cursor and focus ring — live in calendar.styles.imba
 # and are not repeated here.
 
-global css .isn-DatePicker
+global css .spectrum-DatePicker-host
 	display: inline-flex
 	flex-direction: column
 	gap: var(--spectrum-spacing-75)
 
-global css .isn-DatePicker-label
+global css .spectrum-DatePicker-label
 	display: block
 
 # The calendar is a native popover. Everything that makes the popup element itself invisible
 # is shared, on `.spectrum-Popup` in lib/popover.styles.imba, which this carries as well; what is
 # left here is the calendar's own.
 
-global css .isn-DatePicker-card
+global css .spectrum-DatePicker-card
 	position: static
 
 # The month's two steps are Spectrum action buttons with a drawn chevron rather than an icon
 # font, so they take their size from the button around them.
-global css .isn-DatePicker-step
+global css .spectrum-DatePicker-step
 	display: inline-flex
 	align-items: center
 	justify-content: center
 
-global css .isn-DatePicker-stepMark
+global css .spectrum-DatePicker-stepMark
 	inline-size: var(--mod-date-picker-step-size, var(--spectrum-workflow-icon-size-100))
 	block-size: var(--mod-date-picker-step-size, var(--spectrum-workflow-icon-size-100))
 
-global css .isn-DatePicker-calendarMark
+global css .spectrum-DatePicker-calendarMark
 	inline-size: var(--mod-date-picker-icon-size, var(--spectrum-workflow-icon-size-100))
 	block-size: var(--mod-date-picker-icon-size, var(--spectrum-workflow-icon-size-100))
 
@@ -1114,34 +1109,34 @@ global css .isn-DatePicker-calendarMark
 # Spectrum's own `.spectrum-Textfield-input:read-only` rather than tying with it. The tie used
 # to fall this way by the order the files happened to load in, and adding another component
 # that carries the same Spectrum CSS — the TextField — turned the border off again.
-global css .isn-DatePicker .spectrum-DatePicker-input.spectrum-Textfield-input
+global css .spectrum-DatePicker-host .spectrum-DatePicker-input.spectrum-Textfield-input
 	border-color: var(--highcontrast-textfield-border-color, var(--mod-textfield-border-color, var(--spectrum-textfield-border-color)))
 
-global css .isn-DatePicker.is-read-only .spectrum-DatePicker-input.spectrum-Textfield-input
+global css .spectrum-DatePicker-host.is-read-only .spectrum-DatePicker-input.spectrum-Textfield-input
 	border-color: rgb(0 0 0 / 0%)
 
 # A field asked to fill its column takes the width it is given, rather than Spectrum's own.
-global css .isn-DatePicker.is-full-width
+global css .spectrum-DatePicker-host.is-full-width
 	display: flex
 	inline-size: 100%
 
-global css .isn-DatePicker.is-full-width .spectrum-DatePicker
+global css .spectrum-DatePicker-host.is-full-width .spectrum-DatePicker
 	inline-size: 100%
 	max-inline-size: none
 
 # A range is two fields and a dash. Spectrum gives each a width of its own; a picker told to
 # fill its column shares what it is given between them instead.
-global css .isn-DatePicker.is-full-width.is-range .spectrum-DatePicker-textfield
+global css .spectrum-DatePicker-host.is-full-width.is-range .spectrum-DatePicker-textfield
 	flex: 1
 	inline-size: auto
 	min-inline-size: 0
 
 # The field is read by the calendar rather than typed in, so it keeps a pointer cursor: it is
 # a thing to press, not a thing to write in.
-global css .isn-DatePicker .spectrum-DatePicker-input
+global css .spectrum-DatePicker-host .spectrum-DatePicker-input
 	cursor: pointer
 
-global css .isn-DatePicker .spectrum-DatePicker-input@disabled
+global css .spectrum-DatePicker-host .spectrum-DatePicker-input@disabled
 	cursor: default
 
 # A range's two values need room either side of the dash between them, and a quiet picker had
@@ -1152,10 +1147,10 @@ global css .isn-DatePicker .spectrum-DatePicker-input@disabled
 # overhangs the boundary between the fields, so with the padding gone the end value starts
 # directly underneath it. These put the same room back for a quiet range, at a higher
 # specificity so the shorthand no longer wins.
-global css .isn-DatePicker .spectrum-DatePicker--quiet .spectrum-DatePicker-input.spectrum-DatePicker-startField
+global css .spectrum-DatePicker-host .spectrum-DatePicker--quiet .spectrum-DatePicker-input.spectrum-DatePicker-startField
 	padding-inline-end: var(--mod-datepicker-range-dash-spacing, var(--spectrum-datepicker-generic-padding))
 
-global css .isn-DatePicker .spectrum-DatePicker--quiet .spectrum-DatePicker-input.spectrum-DatePicker-endField
+global css .spectrum-DatePicker-host .spectrum-DatePicker--quiet .spectrum-DatePicker-input.spectrum-DatePicker-endField
 	padding-inline-start: var(--mod-datepicker-range-dash-spacing, var(--spectrum-datepicker-generic-padding))
 
 # ==== Mod hooks read by this file (generated by `bun run styles`) ====

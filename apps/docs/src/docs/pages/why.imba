@@ -212,7 +212,7 @@ export tag WhyPage
 			<section id='table'>
 				<h2.docs-H2> t("why.sections.table")
 				<div.docs-Why-tableWrap tabindex='0' role='region' aria-labelledby='why-table-caption'>
-					<table.isn-Table.docs-Why-table>
+					<table.docs-Table.docs-Why-table>
 						<caption#why-table-caption.docs-Why-caption> <Rich text=t("why.table.caption")>
 						<thead>
 							<tr>

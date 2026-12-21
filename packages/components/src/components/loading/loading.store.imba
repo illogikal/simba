@@ -43,7 +43,7 @@ export const LoadingStore = types.model('LoadingStore', {
 			store.placement != 'inline'
 
 		get placementClass
-			"isn-Loading--{store.placement}"
+			"spectrum-Loading--{store.placement}"
 
 		get circleColor
 			store.current ? 'current' : 'default'

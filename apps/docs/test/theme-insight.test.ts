@@ -51,12 +51,8 @@ const raw = new Map([
 
 describe("what an override reaches", () => {
 	test("a component id becomes the classes its rules use", () => {
-		expect(classesFor("button")).toEqual([".spectrum-Button", ".spectrum-Button-host", ".isn-Button"]);
-		expect(classesFor("progress-circle")).toEqual([
-			".spectrum-ProgressCircle",
-			".spectrum-ProgressCircle-host",
-			".isn-ProgressCircle",
-		]);
+		expect(classesFor("button")).toEqual([".spectrum-Button", ".spectrum-Button-host"]);
+		expect(classesFor("progress-circle")).toEqual([".spectrum-ProgressCircle", ".spectrum-ProgressCircle-host"]);
 	});
 
 	test("variables that resolve through a variable, however many steps away", () => {

@@ -2138,13 +2138,13 @@ describe("FloatingActionButtonStore's variants and sizes", () => {
 		store.set("variant", "secondary");
 		expect(store.variantClass).toBe("spectrum-FloatingActionButton--secondary");
 		store.set("variant", "danger");
-		expect(store.variantClass).toBe("isn-FloatingActionButton--danger");
+		expect(store.variantClass).toBe("spectrum-FloatingActionButton-host--danger");
 	});
 
 	test("the icon is sized with the button", () => {
 		const store = createFloatingActionButtonStore({ size: "L" });
 		expect(store.iconSize).toBe("L");
-		expect(store.sizeClass).toBe("isn-FloatingActionButton--sizeL");
+		expect(store.sizeClass).toBe("spectrum-FloatingActionButton-host--sizeL");
 	});
 
 	test("a variant that is not one is dropped rather than drawn", () => {
@@ -2225,7 +2225,7 @@ describe("DialogStore and DrawerStore, the two that open", () => {
 		expect(store.isHorizontal).toBe(true);
 		store.set("side", "bottom");
 		expect(store.isHorizontal).toBe(false);
-		expect(store.sideClass).toBe("isn-Drawer-panel--bottom");
+		expect(store.sideClass).toBe("spectrum-Drawer-panel--bottom");
 	});
 
 	test("a size that is not a size is dropped rather than drawn", () => {
@@ -2659,7 +2659,7 @@ describe("ModalStore", () => {
 	test("only the two that fill the window carry a Spectrum size class", () => {
 		expect(createModalStore({ size: "M" }).sizeClass).toBe("");
 		expect(createModalStore({ size: "fullscreen" }).sizeClass).toBe("spectrum-Modal--fullscreen");
-		expect(createModalStore({ size: "L" }).widthClass).toBe("isn-Modal--sizeL");
+		expect(createModalStore({ size: "L" }).widthClass).toBe("spectrum-Modal-host--sizeL");
 		expect(createModalStore({ size: "fullscreen" }).widthClass).toBe("");
 	});
 });

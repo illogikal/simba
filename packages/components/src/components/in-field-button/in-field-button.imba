@@ -26,7 +26,7 @@ export tag InFieldButton
 	def focus
 		$button.focus!
 
-	<self.isn-InFieldButton>
+	<self.spectrum-InFieldButton>
 		<button$button.spectrum-InfieldButton.spectrum-Pressable
 			.{store.sizeClass}
 			.{store.positionClass}

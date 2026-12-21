@@ -67,16 +67,14 @@ export tag TextArea
 			fit!
 
 	def render
-		<self.isn-TextArea.spectrum-Validated
+		<self.spectrum-TextArea.spectrum-Validated
 			.is-full-width=store.fullWidth
-			.isn-TextArea--sideLabel=store.sideLabel
-			.is-valid=store.isValid
-			.is-invalid=store.isInvalid
+			.spectrum-TextArea--sideLabel=store.sideLabel
 		>
 			if store.label or store.countsDown
-				<div.isn-TextArea-labelRow>
+				<div.spectrum-TextArea-labelRow>
 					if store.label
-						<FieldLabel.isn-TextArea-label
+						<FieldLabel.spectrum-TextArea-label
 							label=store.label
 							size=store.size
 							side=(store.sideLabel ? 'left' : 'top')
@@ -88,11 +86,11 @@ export tag TextArea
 						# what is left of the limit, not read out: the area carries `maxlength`,
 						# which a screen reader announces, and a number that changes on every
 						# keystroke would talk over the writing
-						<div.spectrum-Textfield-characterCount.isn-TextArea-count
+						<div.spectrum-Textfield-characterCount.spectrum-TextArea-count
 							.is-over=store.isOverLimit
 							aria-hidden='true'
 						> store.countLabel
-			<div.spectrum-Textfield.spectrum-Textfield--multiline.isn-TextArea-field.{store.sizeClass}
+			<div.spectrum-Textfield.spectrum-Textfield--multiline.spectrum-TextArea-field.{store.sizeClass}
 				.spectrum-Textfield--quiet=store.quiet
 				.spectrum-Textfield--grows=store.grows
 				.is-disabled=store.disabled
@@ -100,13 +98,13 @@ export tag TextArea
 				.is-valid=store.isValid
 			>
 				if store.isInvalid
-					<Icon.spectrum-Textfield-validationIcon.isn-TextArea-validationIcon
+					<Icon.spectrum-Textfield-validationIcon.spectrum-TextArea-validationIcon
 						name='AlertTriangle'
 						size='S'
 						decorative=yes
 					>
 				elif store.isValid
-					<svg.spectrum-Textfield-validationIcon.isn-TextArea-validationIcon.spectrum-UIIcon.spectrum-UIIcon-Checkmark100
+					<svg.spectrum-Textfield-validationIcon.spectrum-TextArea-validationIcon.spectrum-UIIcon.spectrum-UIIcon-Checkmark100
 						focusable='false'
 						aria-hidden='true'
 					>
@@ -115,7 +113,7 @@ export tag TextArea
 								.spectrum-UIIcon--medium=(part.scale == 'medium')
 								.spectrum-UIIcon--large=(part.scale == 'large')
 							>
-				<textarea$input.spectrum-Textfield-input.isn-TextArea-input
+				<textarea$input.spectrum-Textfield-input.spectrum-TextArea-input
 					id=(self.id ? "{self.id}-input" : null)
 					name=(store.name or null)
 					rows=store.rowsAttribute
@@ -130,7 +128,7 @@ export tag TextArea
 					@change=handleChange
 				>
 			if store.shownHelp
-				<HelpText.isn-TextArea-help
+				<HelpText.spectrum-TextArea-help
 					label=store.shownHelp
 					size=store.size
 					variant=(store.isInvalid ? 'negative' : 'neutral')

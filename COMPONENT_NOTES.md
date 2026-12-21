@@ -1756,3 +1756,98 @@ the other way:
   list that moved picked rows to the top, or dropped them, is a different reading of the same
   thing.
 
+
+## Sweep batch 3: the last fifty, and off the packages for good
+
+The rest of the library, renamed in one pass. 279 class names across 118 files, and with it the
+end of the `isn-` prefix: no CSS class in the repo carries it now, and the three places that
+still looked for one as a fallback — `classesFor` in the docs' theme insight, the layout test's
+root selector, the per-component CSS test's root invariant — have had that candidate removed.
+
+What the fifty did with their names:
+
+- **Twenty-three hosts took `-host`**, the shape a component uses when its root wraps a Spectrum
+  element rather than being one: DatePicker, Dial, Dialog, Divider, DropZone, FieldGroup,
+  FieldLabel, FloatingActionButton, InLineAlert, Link, LogicButton, Modal, Picker, PickerButton,
+  ProgressBar, Radio, Rating, Search, SideNav, Stepper, Swatch, Switch, Table. Modifiers follow
+  the host (`spectrum-Divider-host--vertical`); parts do not (`spectrum-Divider-rule`).
+- **Twelve merged**, their hosts having carried the Spectrum class all along: DropIndicator,
+  HelpText, Meter, Pagination, Slider, SplitView, StatusLight, Steplist, SwatchGroup, Tag,
+  TagGroup, and the IllustratedMessage.
+- **Fourteen are simply `spectrum-<Tag>`**, Spectrum having no CSS of that name to collide with:
+  CycleButton, DeviceMockup, Drawer, GalleryCard, HighlightText, InFieldButton, Loading,
+  MillerColumns, QuickActions, RadioGroup, ScrollMenu, SplitButton, TextArea, TextField, Tour.
+- **Sub-tags folded into the parent's namespace**, as the Menu's did in batch 2: `isn-SideNavItem`
+  onto `spectrum-SideNav-item`, its parts to `spectrum-SideNav-itemLink` / `-itemIcon` /
+  `-itemList` / `-itemHeading`, and the Tab's host to `spectrum-Tabs-itemHost`. The Illustration
+  kept a name of its own, `spectrum-Illustration`: Spectrum's
+  `.spectrum-IllustratedMessage-illustration` is already on another element.
+
+### Six names Spectrum had already taken
+
+The obvious target was a class Spectrum defines on a *different* element, so the rename would
+have applied its rules to ours. Each took a name of its own instead:
+
+| ours | would have become | what already has it |
+| --- | --- | --- |
+| `isn-Steplist-marker` | `spectrum-Steplist-marker` | the mark inside the container |
+| `isn-DatePicker-button` | `spectrum-DatePicker-button` | the button inside the PickerButton |
+| `isn-Picker-label` | `spectrum-Picker-label` | Spectrum's own picker label |
+| `isn-Table-main` | `spectrum-Table-main` | applied only while the table scrolls |
+| `isn-Tab` | `spectrum-Tabs-item` | the item inside the Tab |
+| `isn-Illustration` | `spectrum-IllustratedMessage-illustration` | the figure inside the message |
+
+They became `-markerTarget`, `-pickerButton`, `-fieldLabel`, `-element`, `-itemHost` and
+`spectrum-Illustration`. A conflict check over the whole inventory found them before the rename
+ran; it is worth keeping for any future renaming.
+
+### A shared Spectrum class is not a safe merge
+
+**The Meter grew 30px taller and nothing in its files had changed.** The ProgressBar's one local
+rule was `.isn-ProgressBar { display: inline-block }`. Merged to `.spectrum-ProgressBar`, it
+reached the Meter too — the Meter is drawn with the progress bar's CSS and carries that class —
+and a `display` there stacks its label, value and track instead of leaving them on one row. The
+Meter's own file had the warning written in it: "a `display` here would quietly win over it and
+stack the three."
+
+So a host that carries a Spectrum class **another component also carries** is not a merge: the
+ProgressBar took `spectrum-ProgressBar-host` and its rule with it. Of the classes on two or more
+hosts, only `spectrum-ProgressBar` and `spectrum-Validated` qualify, and the shared helper is
+meant to be shared.
+
+### The docs site was drawing the library's Swatch
+
+Batch 1 had `.isn-Card`; this batch had `.isn-Swatch` and `.isn-Table`. `docs.css` defined its
+own swatch — `inline-size: 32px; block-size: 32px; border: 1px solid; display: inline-block` —
+and the Swatch component's host carried the same class, so on every docs page the component was
+drawn by the docs site rather than by its own CSS: 34px boxes in a 38px row instead of Spectrum's
+32 in 33. Those five names went to `docs-Swatch*` / `docs-Table*`, and the component now renders
+at its own size. **This is the one visual change in the batch, and it is a fix.**
+
+Worth remembering: the collision is invisible while both names are the same string, and a passing
+test suite says nothing about it. What found it was comparing the layout snapshots numerically
+across the rename.
+
+### What is left
+
+- The `--isn-*` custom properties, still deliberately untouched — eight components use them.
+- Three generated element-id prefixes (`isn-radio-`, `isn-field-group-help-`, `isn-colorloupe-`)
+  and four temp-directory names in the tools. Not CSS classes, not user-visible; renaming them
+  would change nothing but the grep.
+- `tools/spectrum-to-imba.ts` keeps exactly one `SOURCES` entry: `src/theme/tokens.styles.imba`.
+  Every component is now its own.
+- `packages/components/package.json` has no `@spectrum-css` dependency left at all. The docs app
+  still lists 31 in `devDependencies` that nothing imports; pruning them wants an install and a
+  look at the build.
+
+### A class written twice is not always redundant
+
+Merging a host's `isn-` class into the Spectrum one it sat beside leaves the same name written
+twice on the element. In markup that is noise and nothing else — a class list is a set, so the
+duplicate was collapsed in the twelve components where it happened.
+
+In a *selector* it is not noise. `table.styles.imba` has eleven rules that read
+`.spectrum-Table-disclosureIcon.spectrum-Table-disclosureIcon`: before the rename those were two
+different classes, specificity (0,2,0), and collapsing them to one would drop it to (0,1,0) and
+hand the argument to whichever Spectrum rule they were written to beat. They are left doubled on
+purpose. Anything that tidies CSS by hand should know the difference.

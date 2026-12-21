@@ -456,13 +456,13 @@ body {
 }
 
 /* ---------- tables ---------- */
-.isn-Table {
+.docs-Table {
 	inline-size: 100%;
 	border-collapse: collapse;
 	font-size: var(--spectrum-font-size-75);
 }
 
-.isn-Table th {
+.docs-Table th {
 	text-align: start;
 	font-weight: var(--spectrum-bold-font-weight);
 	color: var(--spectrum-gray-700);
@@ -470,13 +470,13 @@ body {
 	padding: 8px;
 }
 
-.isn-Table td {
+.docs-Table td {
 	border-block-end: 1px solid var(--spectrum-gray-200);
 	padding: 8px;
 	vertical-align: top;
 }
 
-.isn-Table-muted {
+.docs-Table-muted {
 	color: var(--spectrum-gray-700);
 }
 
@@ -777,7 +777,7 @@ body {
 
 .docs-Chip:focus-visible,
 .docs-Segmented-item:focus-visible,
-.isn-Swatch:focus-visible,
+.docs-Swatch:focus-visible,
 .docs-Var-name:focus-visible,
 .spectrum-IconButton:focus-visible,
 .docs-Studio-token:focus-visible {
@@ -1326,7 +1326,7 @@ button.docs-VarRow-name:hover {
 	gap: 6px;
 }
 
-.isn-Swatch {
+.docs-Swatch {
 	appearance: none;
 	display: inline-block;
 	position: relative;
@@ -1350,21 +1350,21 @@ button.docs-VarRow-name:hover {
 	flex-shrink: 0;
 }
 
-.isn-Swatch > span,
+.docs-Swatch > span,
 .docs-VarRow-swatch > span {
 	position: absolute;
 	inset: 0;
 }
 
-.isn-Swatch.is-saved {
+.docs-Swatch.is-saved {
 	box-shadow: 0 0 0 2px var(--spectrum-gray-900);
 }
 
-.isn-Swatch--static {
+.docs-Swatch--static {
 	cursor: inherit;
 }
 
-.isn-Swatch--large {
+.docs-Swatch--large {
 	inline-size: 56px;
 	block-size: 56px;
 }

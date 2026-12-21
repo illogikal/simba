@@ -47,14 +47,14 @@ export const FloatingActionButtonStore = types.model('FloatingActionButtonStore'
 		get variantClass
 			return '' if store.variant == 'primary' or store.variant == 'accent'
 			return 'spectrum-FloatingActionButton--secondary' if store.variant == 'secondary'
-			"isn-FloatingActionButton--{store.variant}"
+			"spectrum-FloatingActionButton-host--{store.variant}"
 
 		# the icon size that goes with the button's size, in the Icon tag's own names
 		get iconSize
 			store.size
 
 		get sizeClass
-			"isn-FloatingActionButton--size{store.size}"
+			"spectrum-FloatingActionButton-host--size{store.size}"
 	}
 ).actions(do(store)
 	{

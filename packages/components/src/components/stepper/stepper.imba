@@ -93,16 +93,16 @@ export tag Stepper
 		$input.value = store.shownValue
 
 	def render
-		<self.isn-Stepper>
+		<self.spectrum-Stepper-host>
 			if store.label
-				<FieldLabel.isn-Stepper-label label=store.label size=store.size disabled=store.disabled>
-			<div.spectrum-Stepper.isn-Stepper-field.{store.sizeClass}
+				<FieldLabel.spectrum-Stepper-label label=store.label size=store.size disabled=store.disabled>
+			<div.spectrum-Stepper.spectrum-Stepper-field.{store.sizeClass}
 				.spectrum-Stepper--quiet=store.quiet
 				.is-invalid=store.isInvalid
 				.is-disabled=store.disabled
 				style=store.autoWidthStyle
 			>
-				<input$input.spectrum-Stepper-input.isn-Stepper-input
+				<input$input.spectrum-Stepper-input
 					type='text'
 					inputMode='decimal'
 					role='spinbutton'
@@ -124,7 +124,7 @@ export tag Stepper
 				# not in the tab order: the field has the keyboard and the arrow keys do what
 				# they do, so a reader tabbing through a form does not meet three stops where
 				# there is one control.
-				<span.spectrum-Stepper-buttons.isn-Stepper-buttons>
+				<span.spectrum-Stepper-buttons>
 					<button.spectrum-Stepper-button.spectrum-Stepper-button--stepUp.spectrum-Pressable
 						type='button'
 						tabIndex='-1'
@@ -132,7 +132,7 @@ export tag Stepper
 						disabled=(store.inert or store.atMax)
 						@click=(nudge(1))
 					>
-						<svg.isn-Stepper-mark.spectrum-UIIcon.spectrum-UIIcon-ChevronUp75
+						<svg.spectrum-Stepper-mark.spectrum-UIIcon.spectrum-UIIcon-ChevronUp75
 							focusable='false'
 							aria-hidden='true'
 						>
@@ -148,7 +148,7 @@ export tag Stepper
 						disabled=(store.inert or store.atMin)
 						@click=(nudge(-1))
 					>
-						<svg.isn-Stepper-mark.spectrum-UIIcon.spectrum-UIIcon-ChevronDown75
+						<svg.spectrum-Stepper-mark.spectrum-UIIcon.spectrum-UIIcon-ChevronDown75
 							focusable='false'
 							aria-hidden='true'
 						>
@@ -158,7 +158,7 @@ export tag Stepper
 									.spectrum-UIIcon--large=(part.scale == 'large')
 								>
 			if store.shownHelp
-				<HelpText.isn-Stepper-help
+				<HelpText.spectrum-Stepper-help
 					label=store.shownHelp
 					size=store.size
 					variant=(store.isInvalid ? 'negative' : 'neutral')

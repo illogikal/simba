@@ -93,7 +93,7 @@ export tag Slider
 		$second.value = String(store.steppedSecondValue) if $second
 
 	def render
-		<self.isn-Slider.spectrum-Slider.{store.sizeClass}
+		<self.spectrum-Slider.{store.sizeClass}
 			.spectrum-Slider--range=store.range
 			.spectrum-Slider--ramp=store.ramp
 			.spectrum-Slider--filled=store.fillsFromStart
@@ -136,12 +136,12 @@ export tag Slider
 						>
 					<div.spectrum-Slider-track style="inline-size: {100 - store.highPercent}%">
 				if store.ticks > 0
-					<div.spectrum-Slider-ticks.isn-Slider-ticks>
+					<div.spectrum-Slider-ticks>
 						for tick, index in store.tickItems
 							<div.spectrum-Slider-tick style="inset-inline-start: {tick.percent}%">
 								if store.hasTickLabels
 									<div.spectrum-Slider-tickLabel> tick.label
-				<div.spectrum-Slider-handle.isn-Slider-handle
+				<div.spectrum-Slider-handle
 					.is-focused=(focusedHandle == 0)
 					style="inset-inline-start: {store.valuePercent}%"
 					@touch.pin(0.5, 0.5).fit($controls, 0, 100, 0.01)=handleDrag(0, e)
@@ -160,7 +160,7 @@ export tag Slider
 						@change=handleChange(0, e)
 					>
 				if store.range
-					<div.spectrum-Slider-handle.isn-Slider-handle
+					<div.spectrum-Slider-handle
 						.is-focused=(focusedHandle == 1)
 						style="inset-inline-start: {store.secondPercent}%"
 						@touch.pin(0.5, 0.5).fit($controls, 0, 100, 0.01)=handleDrag(1, e)

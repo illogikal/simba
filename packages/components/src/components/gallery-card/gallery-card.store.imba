@@ -23,7 +23,7 @@ export const GalleryCardStore = types.model('GalleryCardStore', {
 }).views(do(store)
 	{
 		get selectionClass
-			store.selection == 'none' ? '' : "isn-GalleryCard--{store.selection}Selection"
+			store.selection == 'none' ? '' : "spectrum-GalleryCard--{store.selection}Selection"
 
 		get selectable
 			store.selection != 'none'

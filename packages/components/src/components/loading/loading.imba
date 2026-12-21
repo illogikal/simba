@@ -66,14 +66,14 @@ export tag Loading
 		if #armedFor != "{store.active}:{store.delay}"
 			#armedFor = "{store.active}:{store.delay}"
 			arm!
-		<self.isn-Loading.{store.placementClass}
-			.isn-Loading--on=shown
+		<self.spectrum-Loading.{store.placementClass}
+			.spectrum-Loading--on=shown
 			aria-busy=(shown ? store.ariaBusy : '')
 		>
 			if shown
-				<div.isn-Loading-box>
+				<div.spectrum-Loading-box>
 					if store.usesIcon
-						<Icon.isn-Loading-icon
+						<Icon.spectrum-Loading-icon
 							name=store.icon
 							size=store.size
 							label=store.label
@@ -87,6 +87,6 @@ export tag Loading
 							indeterminate=store.isIndeterminate
 						>
 					if store.showLabel and store.label
-						<div.isn-Loading-label ariaHidden='true'> store.label
+						<div.spectrum-Loading-label ariaHidden='true'> store.label
 
 connectStore(Loading, LoadingStore)

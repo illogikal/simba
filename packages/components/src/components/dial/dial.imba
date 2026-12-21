@@ -63,7 +63,7 @@ export tag Dial
 		e.stopPropagation!
 		emit('change', store.detail)
 
-	<self.isn-Dial>
+	<self.spectrum-Dial-host>
 		<div.spectrum-Dial.spectrum-Validated
 			.spectrum-Dial--small=(store.size == 'S')
 			.is-disabled=store.disabled
@@ -97,6 +97,6 @@ export tag Dial
 			# knob, and a knob is a round thing with its reading below it. It is `aria-hidden`
 			# because the range input already says the value.
 			if store.showValue
-				<div.spectrum-Dial-value.isn-Dial-value ariaHidden='true'> store.valueText
+				<div.spectrum-Dial-value ariaHidden='true'> store.valueText
 
 connectStore(Dial, DialStore)

@@ -24,14 +24,14 @@ export tag Divider
 	get classes
 		"{store.sizeClass} {store.staticClass}".trim!
 
-	<self.isn-Divider
-		.isn-Divider--labelled=store.hasLabel
-		.isn-Divider--vertical=store.vertical
+	<self.spectrum-Divider-host
+		.spectrum-Divider-host--labelled=store.hasLabel
+		.spectrum-Divider-host--vertical=store.vertical
 	>
 		if store.hasLabel
-			<hr.spectrum-Divider.{classes}.isn-Divider-rule aria-hidden='true'>
-			<span.isn-Divider-label> (<slot> store.label)
-			<hr.spectrum-Divider.{classes}.isn-Divider-rule aria-hidden='true'>
+			<hr.spectrum-Divider.{classes}.spectrum-Divider-rule aria-hidden='true'>
+			<span.spectrum-Divider-label> (<slot> store.label)
+			<hr.spectrum-Divider.{classes}.spectrum-Divider-rule aria-hidden='true'>
 		else
 			<hr.spectrum-Divider.{classes}
 				.spectrum-Divider--vertical=store.vertical

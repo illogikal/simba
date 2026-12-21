@@ -45,7 +45,7 @@ export tag ModsPanel
 			value=filter
 			@input=(filter = e.target.value)
 		>
-		<table.isn-Table>
+		<table.docs-Table>
 			<thead> <tr>
 				<th> t("mods.property")
 				<th> t("mods.current")
@@ -54,7 +54,7 @@ export tag ModsPanel
 				for name in names
 					<tr .is-set=playground.mods.has(name)>
 						<td> <code> name
-						<td.isn-Table-muted> <code> resolved[name] or '—'
+						<td.docs-Table-muted> <code> resolved[name] or '—'
 						<td>
 							<input.docs-Input
 								value=(playground.mods.get(name) or '')

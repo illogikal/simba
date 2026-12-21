@@ -1,9 +1,8 @@
 # Spectrum tabs
 #
-# Copied from @spectrum-css/tabs@6.2.0 (dist/index.css, dist/themes/express.css) and converted
-# to Imba css by tools/spectrum-to-imba.ts. Regenerate with `bun run styles` after
-# updating the package instead of editing this part. A component's own rules go in the
-# "# ==== Local styles" section at the end, if the file has one: regenerating keeps it.
+# Every rule this component is drawn with. It started as @spectrum-css/tabs, converted to
+# Imba css by tools/spectrum-to-imba.ts, and is now the component's own: the package is no
+# longer read and `bun run styles` no longer rewrites this file. Edit it here.
 #
 # Copyright Adobe. Licensed under the Apache License, Version 2.0
 # <http://www.apache.org/licenses/LICENSE-2.0>. Distributed on an "AS IS" BASIS,
@@ -307,11 +306,10 @@ global css .spectrum.spectrum--express
 	--system-tabs-font-weight: var(--spectrum-bold-font-weight)
 	--system-tabs-divider-background-color: var(--spectrum-gray-300)
 
-# ==== Local styles of the Tabs tag (kept by `bun run styles`) ====
 #
 # Everything the Tabs adds to Spectrum. Spectrum's own rules are above.
 
-global css .isn-Tabs
+global css .spectrum-Tabs
 	display: flex
 	position: relative
 
@@ -319,7 +317,7 @@ global css .isn-Tabs
 # the tab is a <button>, so that it can be pressed and reached by keyboard, and a button brings
 # its own padding, background, border and font which would all have to be undone. So the button
 # is made transparent here and the item inside it is what Spectrum draws.
-global css .isn-Tab
+global css .spectrum-Tabs-itemHost
 	appearance: none
 	margin: 0
 	padding: 0
@@ -330,25 +328,25 @@ global css .isn-Tab
 	cursor: pointer
 	display: flex
 
-global css .isn-Tab@disabled
+global css .spectrum-Tabs-itemHost@disabled
 	cursor: default
 
 # Spectrum spaces the tabs with `.spectrum-Tabs-item + :not(.selectionIndicator)`, which only
 # sees real siblings — and here the items are each inside a button, so the buttons are the
 # siblings and that rule never matches. The same spacing, by the same tokens, applied to the
 # buttons.
-global css .spectrum-Tabs--horizontal .isn-Tab + .isn-Tab
+global css .spectrum-Tabs--horizontal .spectrum-Tabs-itemHost + .spectrum-Tabs-itemHost
 	margin-inline-start: var(--mod-tabs-item-horizontal-spacing, var(--spectrum-tabs-item-horizontal-spacing))
 
-global css .spectrum-Tabs--vertical .isn-Tab + .isn-Tab, .spectrum-Tabs--vertical-right .isn-Tab + .isn-Tab
+global css .spectrum-Tabs--vertical .spectrum-Tabs-itemHost + .spectrum-Tabs-itemHost, .spectrum-Tabs--vertical-right .spectrum-Tabs-itemHost + .spectrum-Tabs-itemHost
 	margin-block-start: var(--mod-tabs-item-vertical-spacing, var(--spectrum-tabs-item-vertical-spacing))
 
 # The focus ring belongs on the thing that is focused — the button — rather than on the item,
 # which is where Spectrum would draw it for a tab that was an anchor.
-global css .isn-Tab@focus-visible
+global css .spectrum-Tabs-itemHost@focus-visible
 	outline: none
 
-global css .isn-Tab@focus-visible .spectrum-Tabs-item
+global css .spectrum-Tabs-itemHost@focus-visible .spectrum-Tabs-item
 	outline: var(--spectrum-focus-indicator-thickness) solid var(--spectrum-focus-indicator-color)
 	outline-offset: var(--spectrum-focus-indicator-gap)
 	border-radius: var(--spectrum-corner-radius-100)

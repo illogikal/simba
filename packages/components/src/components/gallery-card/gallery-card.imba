@@ -47,28 +47,28 @@ export tag GalleryCard
 		e.preventDefault!
 		pick(e)
 
-	<self.isn-GalleryCard>
+	<self.spectrum-GalleryCard>
 		<div$card.spectrum-Card.spectrum-Card--gallery
 			.is-selected=store.selected
-			.isn-GalleryCard-pickable=store.selectable
+			.spectrum-GalleryCard-pickable=store.selectable
 			role=(store.selectable ? 'checkbox' : null)
 			ariaChecked=(store.selectable ? (store.selected ? 'true' : 'false') : null)
 			ariaLabel=(store.selectable ? (store.title or 'Picture') : null)
 			@click=pick
 			@keydown=handleKeydown
 		>
-			<div.spectrum-Card-preview.isn-GalleryCard-preview style=store.coverPhotoStyle>
+			<div.spectrum-Card-preview.spectrum-GalleryCard-preview style=store.coverPhotoStyle>
 				<slot name='preview'>
 				if store.selectable
 					# the wash that says a card is picked sits over the picture, not under the
 					# words, so a picked card reads as picked at a glance across a wall of them
-					<div.isn-GalleryCard-selectionOverlay>
+					<div.spectrum-GalleryCard-selectionOverlay>
 				if store.showsIndicator
-					<div.isn-GalleryCard-selectionIndicator>
+					<div.spectrum-GalleryCard-selectionIndicator>
 						if store.selection == 'ordered'
-							<span.isn-GalleryCard-selectionOrder> store.shownOrder
+							<span.spectrum-GalleryCard-selectionOrder> store.shownOrder
 						else
-							<svg.isn-GalleryCard-checkmark.spectrum-UIIcon.spectrum-UIIcon-Checkmark100
+							<svg.spectrum-GalleryCard-checkmark.spectrum-UIIcon.spectrum-UIIcon-Checkmark100
 								focusable='false'
 								aria-hidden='true'
 							>
@@ -78,11 +78,11 @@ export tag GalleryCard
 										.spectrum-UIIcon--large=(part.scale == 'large')
 									>
 			if store.hasBody
-				<div.spectrum-Card-body.isn-GalleryCard-body>
+				<div.spectrum-Card-body.spectrum-GalleryCard-body>
 					<div.spectrum-Card-header>
 						if store.title
 							<div.spectrum-Card-title> store.title
-						<div.isn-GalleryCard-actions>
+						<div.spectrum-GalleryCard-actions>
 							<slot name='actions'>
 					if store.subtitle
 						<div.spectrum-Card-subtitle> store.subtitle

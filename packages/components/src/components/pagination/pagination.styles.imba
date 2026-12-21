@@ -1,9 +1,8 @@
 # Spectrum pagination
 #
-# Copied from @spectrum-css/pagination@10.2.0 (dist/index.css) and converted
-# to Imba css by tools/spectrum-to-imba.ts. Regenerate with `bun run styles` after
-# updating the package instead of editing this part. A component's own rules go in the
-# "# ==== Local styles" section at the end, if the file has one: regenerating keeps it.
+# Every rule this component is drawn with. It started as @spectrum-css/pagination, converted to
+# Imba css by tools/spectrum-to-imba.ts, and is now the component's own: the package is no
+# longer read and `bun run styles` no longer rewrites this file. Edit it here.
 #
 # Copyright Adobe. Licensed under the Apache License, Version 2.0
 # <http://www.apache.org/licenses/LICENSE-2.0>. Distributed on an "AS IS" BASIS,
@@ -46,20 +45,19 @@ global css .spectrum-Pagination-nextButton .spectrum-Icon
 global css .spectrum-Pagination-prevButton .spectrum-Icon
 	transform: var(--spectrum-logical-rotation, initial) rotate(180deg)
 
-# ==== Local styles of the Pagination tag (kept by `bun run styles`) ====
 #
 # Everything the Pagination adds to Spectrum. Spectrum's own rules are above.
 
-global css .isn-Pagination
+global css .spectrum-Pagination
 	display: flex
 	align-items: center
 
 # The numbered row: the buttons sit together with a hair of space, so the row reads as one
 # control rather than a scattering of buttons.
-global css .isn-Pagination.spectrum-Pagination--page
+global css .spectrum-Pagination.spectrum-Pagination--page
 	gap: var(--spectrum-spacing-50)
 
-global css .isn-Pagination-gap
+global css .spectrum-Pagination-gap
 	color: var(--spectrum-neutral-subdued-content-color-default)
 	font-family: var(--spectrum-sans-font-family-stack)
 	font-size: var(--spectrum-font-size-100)
@@ -69,7 +67,7 @@ global css .isn-Pagination-gap
 # The page field. Spectrum sizes this through --mod-textfield-*, which belongs to a text field
 # component simba does not have yet, so the field itself is drawn here from the same tokens a
 # text field would use. When a TextField lands, this is the one place to replace.
-global css .isn-Pagination-field
+global css .spectrum-Pagination-field
 	inline-size: var(--mod-pagination-textfield-width, var(--spectrum-pagination-textfield-width))
 	box-sizing: border-box
 	min-inline-size: 0
@@ -83,15 +81,15 @@ global css .isn-Pagination-field
 	font-size: var(--spectrum-font-size-100)
 	text-align: center
 
-global css .isn-Pagination-field@hover
+global css .spectrum-Pagination-field@hover
 	border-color: var(--spectrum-gray-600)
 
-global css .isn-Pagination-field@focus-visible
+global css .spectrum-Pagination-field@focus-visible
 	border-color: var(--spectrum-accent-color-900)
 	outline: var(--spectrum-focus-indicator-thickness) solid var(--spectrum-focus-indicator-color)
 	outline-offset: var(--spectrum-focus-indicator-gap)
 
-global css .isn-Pagination-field@disabled
+global css .spectrum-Pagination-field@disabled
 	border-color: var(--spectrum-disabled-border-color)
 	background: var(--spectrum-disabled-background-color)
 	color: var(--spectrum-disabled-content-color)

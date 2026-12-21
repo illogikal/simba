@@ -117,13 +117,13 @@ export tag DatePicker
 	def mount
 		store.setToday(todayDay()) unless store.today
 
-	<self.isn-DatePicker
+	<self.spectrum-DatePicker-host
 		.is-full-width=store.fullWidth
 		.is-range=store.range
 		.is-read-only=store.readOnly
 	>
 		if store.label
-			<label.spectrum-FieldLabel.isn-DatePicker-label for=(self.id or null)> store.label
+			<label.spectrum-FieldLabel.spectrum-DatePicker-label for=(self.id or null)> store.label
 		<div$wrapper.spectrum-DatePicker.{store.sizeClass}
 			.spectrum-DatePicker--quiet=store.quiet
 			.spectrum-DatePicker--range=store.range
@@ -187,7 +187,7 @@ export tag DatePicker
 						@click=(store.inert ? null : openFrom(yes))
 						@keydown=handleFieldKeydown
 					>
-			<PickerButton$button.isn-DatePicker-button
+			<PickerButton$button.spectrum-DatePicker-pickerButton
 				buttonClass='spectrum-DatePicker-button'
 				size=store.size
 				position='right'
@@ -203,14 +203,14 @@ export tag DatePicker
 		# a box inside a box. The calendar hangs off the whole field — both ends of a range, not
 		# just the one that was pressed — so it stays put as the reader moves between them.
 		<Popover$popup
-				popupClass='isn-DatePicker-popup'
+				popupClass='spectrum-DatePicker-popup'
 			anchor=$wrapper
 			card=no
 			open=store.open
 			@open=handlePopover
 			@dismiss=handleDismiss
 		>
-			<div.spectrum-Popover.is-open.isn-DatePicker-card
+			<div.spectrum-Popover.is-open.spectrum-DatePicker-card
 				role='dialog'
 				ariaLabel=(store.accessibleValue or store.label or 'Calendar')
 			>

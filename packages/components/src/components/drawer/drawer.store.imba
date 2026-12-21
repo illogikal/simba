@@ -32,10 +32,10 @@ export const DrawerStore = types.model('DrawerStore', {
 }).views(do(store)
 	{
 		get sideClass
-			"isn-Drawer-panel--{store.side}"
+			"spectrum-Drawer-panel--{store.side}"
 
 		get sizeClass
-			"isn-Drawer-panel--size{store.size}"
+			"spectrum-Drawer-panel--size{store.size}"
 
 		# across the window or down it: which measurement the size means, and which way the
 		# panel slides

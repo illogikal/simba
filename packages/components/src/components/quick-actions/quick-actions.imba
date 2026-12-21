@@ -63,16 +63,16 @@ export tag QuickActions
 		host.removeEventListener('focusout', #focusOut)
 
 	def render
-		<self.isn-QuickActions.{store.placementClass}
+		<self.spectrum-QuickActions.{store.placementClass}
 			.is-open=store.shown
-			.isn-QuickActions--overlay=store.overlay
+			.spectrum-QuickActions--overlay=store.overlay
 			role='group'
 			ariaLabel=(store.label or null)
 			# Hidden from readers and from the keyboard while it is down, rather than merely
 			# transparent: a button nobody can see is not a button anybody should reach.
 			ariaHidden=(store.shown ? null : 'true')
 		>
-			<div.isn-QuickActions-bar>
+			<div.spectrum-QuickActions-bar>
 				<slot>
 
 connectStore(QuickActions, QuickActionsStore)

@@ -60,16 +60,14 @@ export tag TextField
 		$input.value = store.value unless document.activeElement == $input
 
 	def render
-		<self.isn-TextField.spectrum-Validated
+		<self.spectrum-TextField.spectrum-Validated
 			.is-full-width=store.fullWidth
-			.isn-TextField--sideLabel=store.sideLabel
-			.is-valid=store.isValid
-			.is-invalid=store.isInvalid
+			.spectrum-TextField--sideLabel=store.sideLabel
 		>
 			if store.label or store.countsDown
-				<div.isn-TextField-labelRow>
+				<div.spectrum-TextField-labelRow>
 					if store.label
-						<FieldLabel.isn-TextField-label
+						<FieldLabel.spectrum-TextField-label
 							label=store.label
 							size=store.size
 							side=(store.sideLabel ? 'left' : 'top')
@@ -82,11 +80,11 @@ export tag TextField
 						# It is not read out: the field already carries `maxlength`, which a
 						# screen reader announces, and a number that changes on every keystroke
 						# would talk over the writing.
-						<div.spectrum-Textfield-characterCount.isn-TextField-count
+						<div.spectrum-Textfield-characterCount.spectrum-TextField-count
 							.is-over=store.isOverLimit
 							aria-hidden='true'
 						> store.countLabel
-			<div.spectrum-Textfield.isn-TextField-field.{store.sizeClass}
+			<div.spectrum-Textfield.spectrum-TextField-field.{store.sizeClass}
 				.spectrum-Textfield--quiet=store.quiet
 				.is-disabled=store.disabled
 				.is-invalid=store.isInvalid
@@ -95,13 +93,13 @@ export tag TextField
 				# Spectrum's own field marks: its workflow alert when the writing is wrong, its
 				# Checkmark UI icon when it is good.
 				if store.isInvalid
-					<Icon.spectrum-Textfield-validationIcon.isn-TextField-validationIcon
+					<Icon.spectrum-Textfield-validationIcon.spectrum-TextField-validationIcon
 						name='AlertTriangle'
 						size='S'
 						decorative=yes
 					>
 				elif store.isValid
-					<svg.spectrum-Textfield-validationIcon.isn-TextField-validationIcon.spectrum-UIIcon.spectrum-UIIcon-Checkmark100
+					<svg.spectrum-Textfield-validationIcon.spectrum-TextField-validationIcon.spectrum-UIIcon.spectrum-UIIcon-Checkmark100
 						focusable='false'
 						aria-hidden='true'
 					>
@@ -110,7 +108,7 @@ export tag TextField
 								.spectrum-UIIcon--medium=(part.scale == 'medium')
 								.spectrum-UIIcon--large=(part.scale == 'large')
 							>
-				<input$input.spectrum-Textfield-input.isn-TextField-input
+				<input$input.spectrum-Textfield-input.spectrum-TextField-input
 					id=(self.id ? "{self.id}-input" : null)
 					type=store.type
 					value=store.value
@@ -127,7 +125,7 @@ export tag TextField
 					@change=handleChange
 				>
 			if store.shownHelp
-				<HelpText.isn-TextField-help
+				<HelpText.spectrum-TextField-help
 					label=store.shownHelp
 					size=store.size
 					variant=(store.isInvalid ? 'negative' : 'neutral')

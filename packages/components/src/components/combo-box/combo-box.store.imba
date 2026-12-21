@@ -198,8 +198,7 @@ export const ComboBoxStore = types.model('ComboBoxStore', {
 				store.values = store.items.filter(do(entry) next.includes(entry.value)).map(do(entry) entry.value).join(',')
 				store.value = item.value
 				store.text = ''
-				window.store = store
-			else 
+			else
 				store.value = item.value
 				store.text = item.label
 				store.open = no

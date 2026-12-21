@@ -67,8 +67,8 @@ export tag SplitButton
 		closeMenu!
 
 	def render
-		<self.isn-SplitButton.{store.sideClass} @select=handleSelect>
-			<Button$action.isn-SplitButton-action
+		<self.spectrum-SplitButton.{store.sideClass} @select=handleSelect>
+			<Button$action.spectrum-SplitButton-action
 				label=store.label
 				icon=store.icon
 				variant=store.variant
@@ -77,7 +77,7 @@ export tag SplitButton
 				disabled=store.isActionDisabled
 				@click=handleAction
 			>
-			<Button$trigger.isn-SplitButton-trigger
+			<Button$trigger.spectrum-SplitButton-trigger
 				label=store.menuLabel
 				hideLabel=yes
 				variant=store.variant
@@ -88,7 +88,7 @@ export tag SplitButton
 				ariaExpanded=(store.open ? 'true' : 'false')
 				@click=toggleMenu
 			>
-				<svg.isn-SplitButton-chevron.spectrum-UIIcon.spectrum-UIIcon-ChevronDown100
+				<svg.spectrum-SplitButton-chevron.spectrum-UIIcon.spectrum-UIIcon-ChevronDown100
 					focusable='false'
 					aria-hidden='true'
 				>
@@ -100,7 +100,7 @@ export tag SplitButton
 			# `card=no`: a menu paints its own card, and the page may put something else in
 			# here that paints its own too. The list is never narrower than the button.
 			<Popover$popup
-				popupClass='isn-SplitButton-popup'
+				popupClass='spectrum-SplitButton-popup'
 				anchor=self
 				gap=SplitButton.GAP
 				alignment=(store.side == 'left' ? 'end' : 'start')

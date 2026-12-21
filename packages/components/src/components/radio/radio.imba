@@ -43,7 +43,7 @@ export tag Radio
 	def rendered
 		$input.checked = store.checked
 
-	<self.isn-Radio
+	<self.spectrum-Radio-host
 		.is-valid=store.isValid
 	>
 		<label.spectrum-Radio.{store.sizeClass}
@@ -92,7 +92,7 @@ export tag RadioGroup
 
 	get buttons
 		return [] unless self.querySelectorAll
-		Array.from(self.querySelectorAll('.isn-Radio'))
+		Array.from(self.querySelectorAll('.spectrum-Radio-host'))
 
 	def handleChange e
 		# a button's own event, on its way out of the group: the group's value follows it and
@@ -126,7 +126,7 @@ export tag RadioGroup
 		sync!
 
 	def render
-		<self.isn-RadioGroup @change=handleChange>
+		<self.spectrum-RadioGroup @change=handleChange>
 			<FieldGroup
 				label=store.label
 				size=store.size

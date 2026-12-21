@@ -25,7 +25,7 @@ export * from './floating-action-button.store'
 # positions it. The docs page shows one way of doing that.
 export tag FloatingActionButton
 	def render
-		<self.isn-FloatingActionButton>
+		<self.spectrum-FloatingActionButton-host>
 			<button.spectrum-FloatingActionButton.spectrum-Pressable.{store.variantClass}.{store.sizeClass}
 				type='button'
 				disabled=store.disabled

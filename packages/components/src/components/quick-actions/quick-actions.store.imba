@@ -23,7 +23,7 @@ export const QuickActionsStore = types.model('QuickActionsStore', {
 }).views(do(store)
 	{
 		get placementClass
-			"isn-QuickActions--{store.placement}"
+			"spectrum-QuickActions--{store.placement}"
 
 		# whether anything is drawn at all: a disabled bar is not a dimmed bar, it is no bar
 		get shown

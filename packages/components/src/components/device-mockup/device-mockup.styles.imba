@@ -6,17 +6,17 @@
 #
 # Everything the DeviceMockup is drawn with.
 
-global css .isn-DeviceMockup
+global css .spectrum-DeviceMockup
 	display: block
 	position: relative
 	max-inline-size: 100%
 
 # The two together: the window takes the room, and the phone is laid over its bottom corner.
-global css .isn-DeviceMockup.is-scene
+global css .spectrum-DeviceMockup.is-scene
 	padding-block-end: var(--mod-device-mockup-scene-padding, var(--spectrum-spacing-800))
 	padding-inline-start: var(--mod-device-mockup-scene-padding, var(--spectrum-spacing-800))
 
-global css .isn-DeviceMockup-browser
+global css .spectrum-DeviceMockup-browser
 	margin: 0
 	inline-size: var(--mod-device-mockup-browser-width, 50rem)
 	max-inline-size: 100%
@@ -25,32 +25,32 @@ global css .isn-DeviceMockup-browser
 	background-color: var(--highcontrast-device-mockup-background-color, var(--mod-device-mockup-background-color, var(--spectrum-background-layer-2-color)))
 	box-shadow: var(--mod-device-mockup-shadow, var(--spectrum-drop-shadow-emphasized-default))
 
-global css .isn-DeviceMockup.is-wide .isn-DeviceMockup-browser
+global css .spectrum-DeviceMockup.is-wide .spectrum-DeviceMockup-browser
 	inline-size: var(--mod-device-mockup-browser-width-wide, 60rem)
 
-global css .isn-DeviceMockup.is-flat .isn-DeviceMockup-browser, .isn-DeviceMockup.is-flat .isn-DeviceMockup-phoneFrame
+global css .spectrum-DeviceMockup.is-flat .spectrum-DeviceMockup-browser, .spectrum-DeviceMockup.is-flat .spectrum-DeviceMockup-phoneFrame
 	box-shadow: none
 
 # The window's own chrome: three dots on the left, the address in the middle.
-global css .isn-DeviceMockup-browserBar
+global css .spectrum-DeviceMockup-browserBar
 	display: flex
 	align-items: center
 	gap: var(--spectrum-spacing-100)
 	padding: var(--mod-device-mockup-bar-padding, var(--spectrum-spacing-100)) var(--spectrum-spacing-200)
 	border-block-end: var(--spectrum-border-width-100) solid var(--highcontrast-device-mockup-border-color, var(--mod-device-mockup-border-color, var(--spectrum-gray-300)))
 
-global css .isn-DeviceMockup-dots
+global css .spectrum-DeviceMockup-dots
 	display: flex
 	gap: var(--spectrum-spacing-75)
 	flex: none
 
-global css .isn-DeviceMockup-dot
+global css .spectrum-DeviceMockup-dot
 	inline-size: var(--mod-device-mockup-dot-size, 8px)
 	block-size: var(--mod-device-mockup-dot-size, 8px)
 	border-radius: 50%
 	background-color: var(--highcontrast-device-mockup-dot-color, var(--mod-device-mockup-dot-color, var(--spectrum-gray-400)))
 
-global css .isn-DeviceMockup-url
+global css .spectrum-DeviceMockup-url
 	flex: 1
 	text-align: center
 	font-size: var(--spectrum-font-size-50)
@@ -63,23 +63,23 @@ global css .isn-DeviceMockup-url
 	overflow: hidden
 	text-overflow: ellipsis
 
-global css .isn-DeviceMockup-browserScreen
+global css .spectrum-DeviceMockup-browserScreen
 	display: block
 	background-color: var(--highcontrast-device-mockup-screen-color, var(--mod-device-mockup-screen-color, var(--spectrum-background-layer-1-color)))
 	min-block-size: var(--mod-device-mockup-screen-min-height, 120px)
 
 # The phone: a rounded frame with a thin bezel, as wide as a phone next to a window.
-global css .isn-DeviceMockup-phone
+global css .spectrum-DeviceMockup-phone
 	margin: 0
 	inline-size: var(--mod-device-mockup-phone-width, 15rem)
 	max-inline-size: 100%
 
-global css .isn-DeviceMockup.is-scene .isn-DeviceMockup-phone
+global css .spectrum-DeviceMockup.is-scene .spectrum-DeviceMockup-phone
 	position: absolute
 	inset-block-end: 0
 	inset-inline-start: 0
 
-global css .isn-DeviceMockup-phoneFrame
+global css .spectrum-DeviceMockup-phoneFrame
 	border-radius: var(--mod-device-mockup-phone-radius, 2rem)
 	padding: var(--mod-device-mockup-phone-bezel, 5px)
 	overflow: hidden
@@ -87,10 +87,10 @@ global css .isn-DeviceMockup-phoneFrame
 	box-shadow: var(--mod-device-mockup-shadow, var(--spectrum-drop-shadow-emphasized-default))
 	min-block-size: var(--mod-device-mockup-phone-min-height, 160px)
 
-global css .isn-DeviceMockup-phoneFrame > .isn-DeviceMockup-image
+global css .spectrum-DeviceMockup-phoneFrame > .spectrum-DeviceMockup-image
 	border-radius: var(--mod-device-mockup-phone-screen-radius, 1.6rem)
 
-global css .isn-DeviceMockup-image
+global css .spectrum-DeviceMockup-image
 	display: block
 	inline-size: 100%
 	block-size: auto

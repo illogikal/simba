@@ -44,7 +44,7 @@ export tag Tab
 	# everything that is its own — its key, its icon, whether it is disabled — and the strip
 	# writes `aria-selected`, the tab order and the selected class onto it afterwards, in one
 	# place, where the answer is known (see `markTabs` in Tabs).
-	<self.isn-Tab
+	<self.spectrum-Tabs-itemHost
 		role='tab'
 		ariaDisabled=(disabled ? 'true' : null)
 		# dashed: `ariaControls` is not a reflected DOM property (test/aria-names.test.ts), so
@@ -204,7 +204,7 @@ export tag Tabs
 		next.focus()
 		open(next) if store.followFocus
 
-	<self.isn-Tabs.spectrum-Tabs.{store.orientationClass}.{store.sizeClass}.{store.modifierClass}
+	<self.spectrum-Tabs.{store.orientationClass}.{store.sizeClass}.{store.modifierClass}
 		@click=handleClick
 		@keydown=handleKeydown
 	>

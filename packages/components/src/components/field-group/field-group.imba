@@ -39,9 +39,9 @@ export tag FieldGroup
 		#helpId ||= "isn-field-group-help-{Math.random!.toString(36).slice(2, 9)}"
 
 	def render
-		<self.isn-FieldGroup>
+		<self.spectrum-FieldGroup-host>
 			<div.spectrum-FieldGroup.{store.layoutClass}.{store.labelClass}
-				.isn-FieldGroup--disabled=store.disabled
+				.spectrum-FieldGroup-host--disabled=store.disabled
 				role='group'
 				ariaInvalid=store.ariaInvalid
 				# dashed, not `ariaDescribedBy`: that property name does not reflect, so the
@@ -56,10 +56,10 @@ export tag FieldGroup
 						disabled=store.disabled
 						side=(store.sideLabel ? 'start' : 'none')
 					>
-				<div.spectrum-FieldGroupInputLayout.isn-FieldGroup-items>
+				<div.spectrum-FieldGroupInputLayout.spectrum-FieldGroup-items>
 					<slot>
 				if store.showsHelp
-					<HelpText.isn-FieldGroup-help
+					<HelpText.spectrum-FieldGroup-help
 						id=helpId
 						size=store.size
 						variant=store.helpVariant

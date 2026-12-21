@@ -10,7 +10,7 @@
 # background image rather than a background colour: an image can be given a size and a place
 # in the line, which is what makes it a stripe across the words instead of a filled box.
 # Both come from the tag, which sets --isn-highlight-* from the store.
-global css .isn-HighlightText
+global css .spectrum-HighlightText
 	display: inline
 	background-image: linear-gradient(var(--isn-highlight-color), var(--isn-highlight-color))
 	background-size: 100% var(--isn-highlight-size)
@@ -22,7 +22,7 @@ global css .isn-HighlightText
 
 # A highlight is a colour, and colour alone is not something everyone can see. In forced
 # colours there are no background images at all, so the words are underlined instead.
-global css .isn-HighlightText@media(forced-colors: active)
+global css .spectrum-HighlightText@media(forced-colors: active)
 	background-image: none
 	text-decoration: underline
 	text-decoration-thickness: 2px

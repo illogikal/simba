@@ -38,7 +38,7 @@ const FULL_WIDTH: Record<string, string> = {
 
 const ROUNDS: Record<string, Round> = {
 	en: {
-		values: { valid: "Checked and right", invalid: "Checked and wrong", none: "Not checked" },
+		values: { valid: "Valid", invalid: "Invalid", none: "Not checked" },
 		props: {
 			checkbox: { validation: VALIDATION.en as string, fullWidth: FULL_WIDTH.en as string },
 			"color-area": { validation: VALIDATION.en as string },
@@ -64,10 +64,10 @@ const ROUNDS: Record<string, Round> = {
 			},
 		},
 		presets: {
-			checkbox: { valid: "Checked and right", invalid: "Checked and wrong" },
-			"combo-box": { multiple: "Several at once", valid: "Checked and right" },
-			"date-picker": { invalid: "Checked and wrong" },
-			dial: { invalid: "Checked and wrong" },
+			checkbox: { valid: "Valid", invalid: "Invalid" },
+			"combo-box": { multiple: "Several at once", valid: "Valid" },
+			"date-picker": { invalid: "Invalid" },
+			dial: { invalid: "Invalid" },
 			"cycle-button": { success: "In the success colour", mixed: "Half on" },
 		},
 		stale: { checkbox: ["invalid"], "combo-box": ["invalid"], "date-picker": ["invalid"] },

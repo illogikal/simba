@@ -171,15 +171,15 @@ I checked the result in Chrome against Spectrum's own CSS: the same markup gives
 # … generated Spectrum rules …
 
 # ==== Local styles of the Button tag (kept by `bun run styles`) ====
-global css .isn-Button
+global css .spectrum-Button-host
 	display: inline-flex
 	vertical-align: middle
 
-global css .isn-Button .spectrum-Button.is-pending
+global css .spectrum-Button-host .spectrum-Button.is-pending
 	cursor: default
 ```
 
-Start every local selector with the tag's class (`.isn-Button`): that keeps the rules on that component and lets them override the Spectrum rules they refine.
+Start every local selector with the tag's own class — `.spectrum-Button` where the host carries the Spectrum class itself, `.spectrum-Button-host` where it wraps a Spectrum element: that keeps the rules on that component and lets them override the Spectrum rules they refine.
 
 Restyle through Spectrum's `--mod-*` custom properties (the docs page lists them) rather than by overriding `.spectrum-*` selectors.
 

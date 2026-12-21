@@ -29,7 +29,7 @@ tag SwatchRow
 	prop studio
 	<self.docs-Swatches>
 		for color in colors
-			<button.isn-Swatch
+			<button.docs-Swatch
 				type='button'
 				title=t("colorStudio.addColor", color: studio.formatOf(color))
 				aria-label=t("colorStudio.addColor", color: studio.formatOf(color))
@@ -205,7 +205,7 @@ export tag ColorStudioPage
 						# the two buttons are siblings: one inside the other would be invalid markup
 						<li.docs-Studio-tokenRow>
 							<button.docs-Studio-token type='button' @click=copy("var({token.name})", token.name)>
-								<span.isn-Swatch.isn-Swatch--static> <span style="background: {token.color}">
+								<span.docs-Swatch.docs-Swatch--static> <span style="background: {token.color}">
 								<span.docs-Studio-tokenName>
 									copied == token.name ? t('colorStudio.copiedVar') : token.name
 									<UsedBy name=token.name compact>
@@ -246,7 +246,7 @@ export tag ColorStudioPage
 				<ul.docs-Studio-paletteList>
 					for color in studio.palette
 						<li.docs-Studio-paletteItem>
-							<button.isn-Swatch.isn-Swatch--large type='button' title=t("colorStudio.editTitle") aria-label=t("colorStudio.edit", color: studio.formatOf(color)) @click=studio.setColor(color)>
+							<button.docs-Swatch.docs-Swatch--large type='button' title=t("colorStudio.editTitle") aria-label=t("colorStudio.edit", color: studio.formatOf(color)) @click=studio.setColor(color)>
 								<span style="background: {color}">
 							<code> studio.formatOf(color)
 							<button.spectrum-IconButton type='button' aria-label=t("colorStudio.remove", color: studio.formatOf(color)) @click=studio.remove(color)>

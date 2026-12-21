@@ -25,7 +25,7 @@ export tag InLineAlert
 		emit('dismiss')
 
 	def render
-		<self.isn-InLineAlert>
+		<self.spectrum-InLineAlert-host>
 			if store.isOpen
 				<div.spectrum-InLineAlert.{store.variantClass}
 					role=store.role

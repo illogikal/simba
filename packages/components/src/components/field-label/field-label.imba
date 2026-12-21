@@ -13,7 +13,7 @@ tag RequiredMark
 	prop name = 'Asterisk75'
 	prop markClass = 'spectrum-UIIcon-Asterisk75'
 
-	<self.isn-FieldLabel-required>
+	<self.spectrum-FieldLabel-required>
 		<svg.spectrum-FieldLabel-requiredIcon.spectrum-UIIcon.{markClass}
 			aria-hidden='true'
 			focusable='false'
@@ -33,7 +33,7 @@ tag RequiredMark
 #
 # Children replace the label text, for a label that needs more than a string.
 export tag FieldLabel
-	<self.isn-FieldLabel>
+	<self.spectrum-FieldLabel-host>
 		if store.labelsAControl
 			<label.spectrum-FieldLabel.{store.sizeClass}.{store.sideClass}
 				.is-disabled=store.disabled

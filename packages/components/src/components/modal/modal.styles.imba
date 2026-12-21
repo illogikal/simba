@@ -1,9 +1,8 @@
 # Spectrum modal
 #
-# Copied from @spectrum-css/modal@7.2.0 (dist/index.css, dist/themes/express.css) and converted
-# to Imba css by tools/spectrum-to-imba.ts. Regenerate with `bun run styles` after
-# updating the package instead of editing this part. A component's own rules go in the
-# "# ==== Local styles" section at the end, if the file has one: regenerating keeps it.
+# Every rule this component is drawn with. It started as @spectrum-css/modal, converted to
+# Imba css by tools/spectrum-to-imba.ts, and is now the component's own: the package is no
+# longer read and `bun run styles` no longer rewrites this file. Edit it here.
 #
 # Copyright Adobe. Licensed under the Apache License, Version 2.0
 # <http://www.apache.org/licenses/LICENSE-2.0>. Distributed on an "AS IS" BASIS,
@@ -115,19 +114,18 @@ global css .spectrum-Modal--fullscreenTakeover, .spectrum-Modal--fullscreenTakeo
 global css .spectrum.spectrum--express
 	--system-modal-background-color: var(--spectrum-gray-100)
 
-# ==== Local styles of the Modal tag (kept by `bun run styles`) ====
 #
 # Everything the Modal adds to Spectrum. Spectrum's own rules are above.
 
 # The tag holds the dialog element, which lives in the top layer rather than in the flow, so
 # the tag itself takes up no room on the page.
-global css .isn-Modal
+global css .spectrum-Modal-host
 	display: contents
 
 # The dialog element itself: the browser draws it with a border, a background and a width of
 # its own, all of which Spectrum's box inside it already has. What is left to say is where it
 # sits and what is behind it.
-global css .isn-Modal-element
+global css .spectrum-Modal-element
 	padding: 0
 	border: 0
 	background: none
@@ -137,11 +135,11 @@ global css .isn-Modal-element
 	color: inherit
 
 # The dimmed page behind, which only a real dialog element is given.
-global css .isn-Modal-element@backdrop
+global css .spectrum-Modal-element@backdrop
 	background: var(--mod-modal-backdrop-color, rgb(0 0 0 / 40%))
 
 # A takeover fills the window to the edges; everything else is a box in the middle of it.
-global css .isn-Modal-element--takeover
+global css .spectrum-Modal-element--takeover
 	inline-size: 100%
 	block-size: 100%
 	max-inline-size: 100%
@@ -151,7 +149,7 @@ global css .isn-Modal-element--takeover
 # Spectrum's modal package draws the animation and the sizes that fill the window, and leaves
 # the look of the box to whatever is put in it. A Modal holds content of its own rather than a
 # Dialog, so the background, the corners and the shadow are here.
-global css .isn-Modal-panel
+global css .spectrum-Modal-panel
 	background: var(--mod-modal-background-color, var(--spectrum-background-layer-2-color))
 	border-radius: var(--mod-modal-corner-radius, var(--spectrum-corner-radius-large-default))
 	box-shadow: 0 var(--spectrum-drop-shadow-y) var(--spectrum-drop-shadow-blur) var(--spectrum-drop-shadow-color)
@@ -159,21 +157,21 @@ global css .isn-Modal-panel
 	overflow: auto
 
 # A box in the middle of the page is as wide as its size says and no wider than the window.
-global css .isn-Modal--sizeS
+global css .spectrum-Modal-host--sizeS
 	inline-size: 400px
 
-global css .isn-Modal--sizeM
+global css .spectrum-Modal-host--sizeM
 	inline-size: 480px
 
-global css .isn-Modal--sizeL
+global css .spectrum-Modal-host--sizeL
 	inline-size: 640px
 
-global css .isn-Modal-panel@not(.spectrum-Modal--fullscreen)@not(.spectrum-Modal--fullscreenTakeover)
+global css .spectrum-Modal-panel@not(.spectrum-Modal--fullscreen)@not(.spectrum-Modal--fullscreenTakeover)
 	max-inline-size: calc(100vw - var(--spectrum-spacing-800))
 	max-block-size: calc(100vh - var(--spectrum-spacing-800))
 
 # One that fills the window has nothing to sit on, so it drops the corners and the shadow.
-global css .isn-Modal-element--takeover .isn-Modal-panel
+global css .spectrum-Modal-element--takeover .spectrum-Modal-panel
 	border-radius: 0
 	box-shadow: none
 

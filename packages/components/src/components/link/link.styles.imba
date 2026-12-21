@@ -1,9 +1,8 @@
 # Spectrum link
 #
-# Copied from @spectrum-css/link@7.2.0 (dist/index.css) and converted
-# to Imba css by tools/spectrum-to-imba.ts. Regenerate with `bun run styles` after
-# updating the package instead of editing this part. A component's own rules go in the
-# "# ==== Local styles" section at the end, if the file has one: regenerating keeps it.
+# Every rule this component is drawn with. It started as @spectrum-css/link, converted to
+# Imba css by tools/spectrum-to-imba.ts, and is now the component's own: the package is no
+# longer read and `bun run styles` no longer rewrites this file. Edit it here.
 #
 # Copyright Adobe. Licensed under the Apache License, Version 2.0
 # <http://www.apache.org/licenses/LICENSE-2.0>. Distributed on an "AS IS" BASIS,
@@ -68,13 +67,12 @@ global css .spectrum-Link--staticBlack
 	--mod-link-text-color-active: var(--mod-link-text-color-black, var(--spectrum-black))
 	--mod-link-text-color-focus: var(--mod-link-text-color-black, var(--spectrum-black))
 
-# ==== Local styles of the Link tag (kept by `bun run styles`) ====
 #
 # Everything the Link adds to Spectrum. Spectrum's own rules are above.
 
 # A link sits in a line of words, so the tag has to behave like one of them: inline, and
 # wrapping with the rest of the sentence rather than as a block of its own.
-global css .isn-Link
+global css .spectrum-Link-host
 	display: inline
 
 # Spectrum has no rules for either of these two states, so they are ours.
@@ -82,14 +80,14 @@ global css .isn-Link
 # The page the person is already on. It is still a link — pressing it does nothing but stay —
 # so it reads as the text around it rather than as somewhere to go, and the underline is left
 # on so it is not colour alone that marks it.
-global css .isn-Link .spectrum-Link.is-active
+global css .spectrum-Link-host .spectrum-Link.is-active
 	color: var(--mod-link-text-color-active-page, var(--spectrum-neutral-content-color-default))
 	font-weight: var(--spectrum-bold-font-weight)
 	cursor: default
 
 # Switched off, or with nowhere to go: dimmed, not underlined, and nothing happens on it. It
 # has no href either, which is what keeps it out of the tab order.
-global css .isn-Link .spectrum-Link.is-disabled
+global css .spectrum-Link-host .spectrum-Link.is-disabled
 	color: var(--mod-link-text-color-disabled, var(--spectrum-disabled-content-color))
 	text-decoration: none
 	cursor: default

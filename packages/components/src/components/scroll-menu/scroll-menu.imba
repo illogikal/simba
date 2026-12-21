@@ -62,7 +62,7 @@ export tag ScrollMenu
 		#observer = new globalThis.IntersectionObserver(handleIntersect.bind(self), {
 			root: $content
 			rootMargin: margin
-			threshold: 0
+			threshold: 0.3
 		})
 		for element in sectionElements
 			#observer.observe(element)
@@ -114,13 +114,13 @@ export tag ScrollMenu
 		goTo(e.detail.key)
 
 	def render
-		<self.isn-ScrollMenu.{store.sideClass}>
-			<div.isn-ScrollMenu-menu style="--isn-scroll-menu-width: {store.menuWidth}">
+		<self.spectrum-ScrollMenu.{store.sideClass}>
+			<div.spectrum-ScrollMenu-menu style="--isn-scroll-menu-width: {store.menuWidth}">
 				<Tabs store=#tabsStore @change=handleTabChange>
 					for section in store.sections
 						<Tab value=section.key disabled=section.disabled panel=section.key>
 							section.label or section.key
-			<div$content.isn-ScrollMenu-content
+			<div$content.spectrum-ScrollMenu-content
 				tabIndex='0'
 				@scroll.passive.debounce(80ms)=updateCurrent
 				role='region'

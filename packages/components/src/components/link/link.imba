@@ -46,7 +46,7 @@ export tag Link
 	def focus
 		anchor..focus!
 
-	<self.isn-Link>
+	<self.spectrum-Link-host>
 		if store.isRoute
 			<a$route.spectrum-Link
 				.{store.variantClass}

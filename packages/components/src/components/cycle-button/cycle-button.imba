@@ -50,14 +50,14 @@ export tag CycleButton
 		store.advance!
 		emit('change', store.detail)
 
-	<self.isn-CycleButton
+	<self.spectrum-CycleButton
 		.has-label=(!store.hideLabel)
 		# the dash is drawn beside the button rather than inside it, so it cannot inherit the
 		# button's content colour: these say which colour that is (see cycle-button.styles.imba)
 		.is-colored=(store.variant == 'colored')
 		.is-quiet=(store.treatment == 'quiet')
 	>
-		<ActionButton$button.isn-CycleButton-button
+		<ActionButton$button.spectrum-CycleButton-button
 			.is-indeterminate=store.indeterminate
 			icon=store.currentIcon
 			label=store.currentLabel
@@ -74,7 +74,7 @@ export tag CycleButton
 		# state's own icon — which is hidden rather than dropped, so the button keeps the shape
 		# and the spacing it has in either state.
 		if store.indeterminate
-			<svg.isn-CycleButton-dash.spectrum-UIIcon.spectrum-UIIcon-Dash100
+			<svg.spectrum-CycleButton-dash.spectrum-UIIcon.spectrum-UIIcon-Dash100
 				focusable='false'
 				aria-hidden='true'
 			>

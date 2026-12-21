@@ -27,7 +27,7 @@ export tag TagGroup
 	# The tags this group drew itself, so the keyboard can reach them. A group given children
 	# leaves them to the page and moves between whatever is in the list.
 	get tagElements
-		Array.from(self.querySelectorAll('.isn-Tag'))
+		Array.from(self.querySelectorAll('.spectrum-Tag'))
 
 	def handleKeydown e
 		const items = tagElements
@@ -67,7 +67,7 @@ export tag TagGroup
 		emit('change', { value: name, selected: store.selectedItems })
 
 	def render
-		<self.isn-TagGroup.spectrum-TagGroup.{store.sizeClass}
+		<self.spectrum-TagGroup.{store.sizeClass}
 			.is-disabled=store.disabled
 			role=store.listRole
 			tabIndex=(store.count > 0 ? 0 : null)
@@ -77,7 +77,7 @@ export tag TagGroup
 		>
 			<slot>
 				for name, index in store.items
-					<Tag.spectrum-TagGroup-item.isn-TagGroup-item
+					<Tag.spectrum-TagGroup-item
 						label=name
 						value=name
 						size=store.size

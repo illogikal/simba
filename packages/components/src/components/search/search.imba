@@ -133,7 +133,7 @@ export tag Search
 	# text, which is what a field full of chips has to do: the chips cover part of it.
 	def handleFieldPress e
 		return if store.inert
-		return if e.target != $field and e.target != $input and !e.target.classList.contains('isn-Search-textfield')
+		return if e.target != $field and e.target != $input and !e.target.classList.contains('spectrum-Search-textfield')
 		$input and $input.focus!
 
 	def handleClear
@@ -191,26 +191,24 @@ export tag Search
 			$input.removeAttribute('aria-controls')
 
 	def render
-		<self.isn-Search.spectrum-Validated
+		<self.spectrum-Search-host.spectrum-Validated
 			.is-full-width=store.fullWidth
-			.is-valid=store.isValid
-			.is-invalid=store.isInvalid
 		>
 			if store.label
-				<label.spectrum-FieldLabel.isn-Search-label> store.label
-			<div$field.spectrum-Search.isn-Search-field.{store.sizeClass}
+				<label.spectrum-FieldLabel.spectrum-Search-label> store.label
+			<div$field.spectrum-Search.spectrum-Search-field.{store.sizeClass}
 				.spectrum-Search--quiet=store.quiet
-				.isn-Search--fullHeight=store.fullHeight
+				.spectrum-Search-host--fullHeight=store.fullHeight
 				.is-disabled=store.disabled
 				@pointerdown=handleFieldPress
 			>
-				<div.spectrum-Textfield.spectrum-Search-textfield.isn-Search-textfield
+				<div.spectrum-Textfield.spectrum-Search-textfield
 					.spectrum-Textfield--quiet=store.quiet
 					.is-disabled=store.disabled
 				>
 					# Spectrum's own magnifier, by name from the icon set.
-					<Icon.spectrum-Search-icon.isn-Search-icon name='Search' size='S' decorative=yes>
-					<input$input.spectrum-Textfield-input.spectrum-Search-input.isn-Search-input
+					<Icon.spectrum-Search-icon name='Search' size='S' decorative=yes>
+					<input$input.spectrum-Textfield-input.spectrum-Search-input
 						.has-tags=(store.tagItems.length > 0)
 						type=store.inputType
 						role='combobox'
@@ -232,10 +230,10 @@ export tag Search
 					# where they are out of the way of what is being typed. The field keeps
 					# room for them, so the text never runs under them.
 					if store.tagItems.length > 0
-						<div.isn-Search-tags.spectrum-TagGroup role='list'>
+						<div.spectrum-Search-tags.spectrum-TagGroup role='list'>
 							for word, index in store.tagItems
-								<Tag.isn-Search-tag
-									.isn-Search-tag--draggable=store.tagsReorderable
+								<Tag.spectrum-Search-tag
+									.spectrum-Search-tag--draggable=store.tagsReorderable
 									label=word
 									value=word
 									listRole='listitem'
@@ -251,9 +249,9 @@ export tag Search
 								>
 				# While a search is running the cross is a spinner: there is nothing to empty
 				# until it comes back. An empty field shows neither.
-				<span.spectrum-Search-clearButton.isn-Search-clear>
+				<span.spectrum-Search-clearButton.spectrum-Search-clear>
 					if store.loading
-						<ProgressCircle.isn-Search-spinner size='S' indeterminate=yes>
+						<ProgressCircle.spectrum-Search-spinner size='S' indeterminate=yes>
 					elif store.value.length > 0
 						<ClearButton
 							size=store.size
@@ -263,7 +261,7 @@ export tag Search
 						>
 			# The list is a <Popover> with `card=no`: the card below is the search's own.
 			<Popover$popup
-				popupClass='isn-Search-popup'
+				popupClass='spectrum-Search-popup'
 				anchor=$field
 				matchWidth=yes
 				card=no
@@ -271,7 +269,7 @@ export tag Search
 				@open=handlePopover
 				@dismiss=handleDismiss
 			>
-				<div.spectrum-Popover.is-open.isn-Search-card>
+				<div.spectrum-Popover.is-open.spectrum-Search-card>
 					<Menu$list
 						role='listbox'
 						id=listId
@@ -291,7 +289,7 @@ export tag Search
 						else
 							<MenuItem label=emptyRow itemRole='option' disabled>
 			if store.shownHelp
-				<HelpText.isn-Search-help
+				<HelpText.spectrum-Search-help
 					label=store.shownHelp
 					size=store.size
 					variant=(store.isInvalid ? 'negative' : 'neutral')

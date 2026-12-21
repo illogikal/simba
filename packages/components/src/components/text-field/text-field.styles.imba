@@ -1,9 +1,8 @@
 # Spectrum text field
 #
-# Copied from @spectrum-css/textfield@8.2.0 (dist/index.css, dist/themes/express.css) and converted
-# to Imba css by tools/spectrum-to-imba.ts. Regenerate with `bun run styles` after
-# updating the package instead of editing this part. A component's own rules go in the
-# "# ==== Local styles" section at the end, if the file has one: regenerating keeps it.
+# Every rule this component is drawn with. It started as @spectrum-css/textfield, converted to
+# Imba css by tools/spectrum-to-imba.ts, and is now the component's own: the package is no
+# longer read and `bun run styles` no longer rewrites this file. Edit it here.
 #
 # Copyright Adobe. Licensed under the Apache License, Version 2.0
 # <http://www.apache.org/licenses/LICENSE-2.0>. Distributed on an "AS IS" BASIS,
@@ -491,56 +490,55 @@ global css .spectrum.spectrum--express
 	--system-textfield-size-xl-icon-spacing-block-invalid: var(--spectrum-field-top-to-alert-icon-extra-large)
 	--system-textfield-quiet-border-color-disabled: var(--spectrum-gray-300)
 
-# ==== Local styles of the TextField tag (kept by `bun run styles`) ====
 #
 # Everything the TextField adds to Spectrum. Spectrum's own rules are above.
 
 # The label row, the field and the help text sit one under the other; the field takes the
 # width it is given.
-global css .isn-TextField
+global css .spectrum-TextField
 	display: inline-flex
 	flex-direction: column
 	gap: var(--spectrum-spacing-75)
 
-global css .isn-TextField.is-full-width
+global css .spectrum-TextField.is-full-width
 	display: flex
 	inline-size: 100%
 
 # The name and what is left of the character limit share a row, the limit at the end.
-global css .isn-TextField-labelRow
+global css .spectrum-TextField-labelRow
 	display: flex
 	align-items: flex-end
 	justify-content: space-between
 	gap: var(--spectrum-spacing-100)
 
-global css .isn-TextField-field
+global css .spectrum-TextField-field
 	inline-size: 100%
 
-global css .isn-TextField-input
+global css .spectrum-TextField-input
 	inline-size: 100%
 
 # Past the limit the count says so in the colour an error is written in. The field itself
 # stops the writing, so this only shows where a page set a longer value than it allows.
-global css .isn-TextField-count.is-over
+global css .spectrum-TextField-count.is-over
 	color: var(--spectrum-negative-content-color-default)
 
 # With the label beside the field, the row is the label, then the field and its help.
-global css .isn-TextField--sideLabel
+global css .spectrum-TextField--sideLabel
 	display: grid
 	grid-template-columns: auto 1fr
 	align-items: start
 	gap: var(--spectrum-spacing-100)
 
-global css .isn-TextField--sideLabel .isn-TextField-labelRow
+global css .spectrum-TextField--sideLabel .spectrum-TextField-labelRow
 	grid-column: 1
 	grid-row: 1
 	padding-block-start: var(--spectrum-spacing-75)
 
-global css .isn-TextField--sideLabel .isn-TextField-field
+global css .spectrum-TextField--sideLabel .spectrum-TextField-field
 	grid-column: 2
 	grid-row: 1
 
-global css .isn-TextField--sideLabel .isn-TextField-help
+global css .spectrum-TextField--sideLabel .spectrum-TextField-help
 	grid-column: 2
 	grid-row: 2
 

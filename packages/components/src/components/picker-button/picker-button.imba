@@ -35,7 +35,7 @@ export tag PickerButton
 		$button and $button.focus!
 
 	def render
-		<self.isn-PickerButton>
+		<self.spectrum-PickerButton-host>
 			<button$button.spectrum-PickerButton.spectrum-Pressable.{store.sizeClass} .{store.positionClass}=store.positionClass .{store.contentClass} .{store.roundedClass}=store.roundedClass .{buttonClass}=buttonClass
 				.spectrum-PickerButton--quiet=store.quiet
 				.is-open=store.open
@@ -54,7 +54,7 @@ export tag PickerButton
 					# field's arrow arriving a moment after the field does not read as one
 					# control. Any other name is a workflow icon, which the Icon fetches.
 					if store.drawnIcon == 'chevron'
-						<svg.spectrum-PickerButton-icon.isn-PickerButton-mark.spectrum-UIIcon.spectrum-UIIcon-ChevronDown100
+						<svg.spectrum-PickerButton-icon.spectrum-PickerButton-mark.spectrum-UIIcon.spectrum-UIIcon-ChevronDown100
 							focusable='false'
 							aria-hidden='true'
 						>
@@ -64,7 +64,7 @@ export tag PickerButton
 									.spectrum-UIIcon--large=(part.scale == 'large')
 								>
 					elif store.drawnIcon == 'calendar'
-						<Icon.spectrum-PickerButton-icon.isn-PickerButton-mark
+						<Icon.spectrum-PickerButton-icon.spectrum-PickerButton-mark
 							name='Calendar'
 							size=store.size
 							decorative=yes

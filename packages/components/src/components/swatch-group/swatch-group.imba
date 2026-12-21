@@ -24,7 +24,7 @@ export * from './swatch-group.store'
 # how a grid of colour is got through with a keyboard.
 export tag SwatchGroup
 	get swatchElements
-		Array.from(self.querySelectorAll('.isn-Swatch-button'))
+		Array.from(self.querySelectorAll('.spectrum-Swatch-button'))
 
 	def handleKeydown e
 		const by = switch e.key
@@ -46,7 +46,7 @@ export tag SwatchGroup
 		emit('change', { value: name, selected: store.selectedItems })
 
 	def render
-		<self.isn-SwatchGroup.spectrum-SwatchGroup.{store.densityClass}
+		<self.spectrum-SwatchGroup.{store.densityClass}
 			.is-disabled=store.disabled
 			role='group'
 			ariaLabel=(store.label or null)
@@ -54,7 +54,7 @@ export tag SwatchGroup
 		>
 			<slot>
 				for color, index in store.items
-					<Swatch.isn-SwatchGroup-item
+					<Swatch.spectrum-SwatchGroup-item
 						color=color
 						value=color
 						size=store.size

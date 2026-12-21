@@ -33,7 +33,7 @@ export tag Tag
 		emit('remove', { value: store.key, label: store.label })
 
 	def render
-		<self.isn-Tag.spectrum-Tag.{store.sizeClass}
+		<self.spectrum-Tag.{store.sizeClass}
 			.is-selected=store.selected
 			.is-emphasized=store.emphasized
 			.is-invalid=store.invalid
@@ -43,21 +43,21 @@ export tag Tag
 			ariaDisabled=(store.disabled ? 'true' : null)
 		>
 			if store.showsAvatar
-				<Avatar.spectrum-Tag-itemIcon.isn-Tag-avatar
+				<Avatar.spectrum-Tag-itemIcon.spectrum-Tag-avatar
 					src=store.avatar
 					label=store.label
 					size='XXXS'
 					disabled=store.disabled
 				>
 			elif store.showsIcon
-				<Icon.spectrum-Tag-itemIcon.isn-Tag-icon
+				<Icon.spectrum-Tag-itemIcon.spectrum-Tag-icon
 					name=store.icon
 					size=(store.size == 'L' ? 'M' : 'S')
 					decorative=yes
 				>
-			<span.spectrum-Tag-itemLabel.isn-Tag-label> <slot> store.label
+			<span.spectrum-Tag-itemLabel.spectrum-Tag-label> <slot> store.label
 			if store.showsClear
-				<ClearButton$clear.spectrum-Tag-clearButton.isn-Tag-clear
+				<ClearButton$clear.spectrum-Tag-clearButton.spectrum-Tag-clear
 					size=store.size
 					label="Remove {store.label}"
 					disabled=store.disabled

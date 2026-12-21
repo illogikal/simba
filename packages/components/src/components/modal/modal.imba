@@ -84,15 +84,15 @@ export tag Modal
 		emit('close')
 
 	def render
-		<self.isn-Modal>
-			<dialog$dialog.isn-Modal-element
-				.isn-Modal-element--takeover=(store.size == 'fullscreenTakeover')
+		<self.spectrum-Modal-host>
+			<dialog$dialog.spectrum-Modal-element
+				.spectrum-Modal-element--takeover=(store.size == 'fullscreenTakeover')
 				ariaLabel=(store.label or null)
 				@close=handleClose
 				@cancel=handleCancel
 				@pointerdown=handlePointerdown
 			>
-				<div.spectrum-Modal.isn-Modal-panel
+				<div.spectrum-Modal.spectrum-Modal-panel
 					.{store.sizeClass}
 					.{store.widthClass}
 					.spectrum-Modal--responsive=store.responsive

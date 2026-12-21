@@ -8,7 +8,7 @@ export tag ApiTable
 
 	<self.docs-ApiTable>
 		<h2.docs-H3> t("api.props")
-		<table.isn-Table>
+		<table.docs-Table>
 			<thead> <tr>
 				<th> t("api.name")
 				<th> t("api.type")
@@ -23,7 +23,7 @@ export tag ApiTable
 						<td> p.description
 		if spec.slots and spec.slots.length
 			<h2.docs-H3> t("api.slots")
-			<table.isn-Table>
+			<table.docs-Table>
 				<thead> <tr>
 					<th> t("api.name")
 					<th> t("api.description")
@@ -34,7 +34,7 @@ export tag ApiTable
 							<td> s.description
 		if spec.events and spec.events.length
 			<h2.docs-H3> t("api.events")
-			<table.isn-Table>
+			<table.docs-Table>
 				<thead> <tr>
 					<th> t("api.name")
 					<th> t("api.description")
