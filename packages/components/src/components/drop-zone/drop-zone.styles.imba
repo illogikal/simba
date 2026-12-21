@@ -1,9 +1,8 @@
 # Spectrum drop zone
 #
-# Copied from @spectrum-css/dropzone@8.2.0 (dist/index.css, dist/themes/express.css) and converted
-# to Imba css by tools/spectrum-to-imba.ts. Regenerate with `bun run styles` after
-# updating the package instead of editing this part. A component's own rules go in the
-# "# ==== Local styles" section at the end, if the file has one: regenerating keeps it.
+# Every rule this component is drawn with. It started as @spectrum-css/dropzone, converted to
+# Imba css by tools/spectrum-to-imba.ts, and is now the component's own: the package is no
+# longer read and `bun run styles` no longer rewrites this file. Edit it here.
 #
 # Copyright Adobe. Licensed under the Apache License, Version 2.0
 # <http://www.apache.org/licenses/LICENSE-2.0>. Distributed on an "AS IS" BASIS,
@@ -110,17 +109,16 @@ global css @media(forced-colors: active)
 global css .spectrum.spectrum--express
 	--system-drop-zone-border-color: var(--spectrum-gray-300)
 
-# ==== Local styles of the DropZone tag (kept by `bun run styles`) ====
 #
 # Everything the DropZone adds to Spectrum. Spectrum's own rules are above.
 
-global css .isn-DropZone
+global css .spectrum-DropZone-host
 	display: block
 
 # Spectrum draws the dashed border and the states; what it leaves out is the size, since a
 # drop zone is as big as the page gives it. This is a sensible floor so one dropped into a
 # page with nothing around it is still something you can aim at.
-global css .isn-DropZone-area
+global css .spectrum-DropZone-area
 	min-block-size: var(--mod-drop-zone-min-height, 220px)
 	display: grid
 	place-items: center
@@ -128,7 +126,7 @@ global css .isn-DropZone-area
 # The file input is the keyboard's way in, so it is not `display: none` — that would take it
 # out of the tab order along with the picture. It is the size of nothing instead, inside the
 # label that does the talking.
-global css .isn-DropZone-pick
+global css .spectrum-DropZone-pick
 	cursor: pointer
 	color: var(--mod-drop-zone-link-color, var(--spectrum-accent-content-color-default))
 	text-decoration: underline
@@ -136,10 +134,10 @@ global css .isn-DropZone-pick
 # A zone with something over it tints its background with the accent colour, which the accent
 # text colour then sits on at about 3:1 — axe fails it, and so does anyone reading it in
 # daylight. The darker step of the same colour clears 4.5:1 on the tint.
-global css .spectrum-DropZone.is-dragged .isn-DropZone-pick
+global css .spectrum-DropZone.is-dragged .spectrum-DropZone-pick
 	color: var(--mod-drop-zone-link-color-dragged, var(--spectrum-accent-content-color-down))
 
-global css .isn-DropZone-input
+global css .spectrum-DropZone-input
 	position: absolute
 	inline-size: 1px
 	block-size: 1px
@@ -150,22 +148,22 @@ global css .isn-DropZone-input
 	white-space: nowrap
 
 # A disabled zone takes no drops, so it says so rather than only looking it.
-global css .isn-DropZone--disabled
+global css .spectrum-DropZone-host--disabled
 	opacity: var(--mod-drop-zone-disabled-opacity, 0.4)
 
-global css .isn-DropZone--disabled .isn-DropZone-pick
+global css .spectrum-DropZone-host--disabled .spectrum-DropZone-pick
 	cursor: default
 	pointer-events: none
 
 # What a filled zone shows in place of the message Spectrum hides: the picture, if what came
 # was one, and the file's name under it.
-global css .isn-DropZone-taken
+global css .spectrum-DropZone-taken
 	display: flex
 	flex-direction: column
 	align-items: center
 	gap: var(--spectrum-spacing-100)
 
-global css .isn-DropZone-filled
+global css .spectrum-DropZone-filled
 	margin: 0
 	font-weight: var(--spectrum-bold-font-weight)
 	color: var(--spectrum-neutral-content-color-default)
@@ -175,18 +173,18 @@ global css .isn-DropZone-filled
 # and a wide one leave the layout where it was.
 # The clear button sits with the file's name rather than in a corner of the zone: it belongs
 # to what was taken, and a zone with nothing in it does not draw one at all.
-global css .isn-DropZone-clear
+global css .spectrum-DropZone-clear
 	margin-block-start: var(--spectrum-spacing-75)
 
 # What was turned away. Said in the notice colour rather than the negative one — nothing has
 # gone wrong, the zone simply does not take that kind of file.
-global css .isn-DropZone-refused
+global css .spectrum-DropZone-refused
 	margin: var(--spectrum-spacing-100) 0 0
 	color: var(--mod-drop-zone-refused-color, var(--spectrum-notice-color-900))
 	font-size: var(--spectrum-font-size-75)
 	text-align: center
 
-global css .isn-DropZone-thumb
+global css .spectrum-DropZone-thumb
 	max-inline-size: var(--mod-drop-zone-thumbnail-size, 120px)
 	max-block-size: var(--mod-drop-zone-thumbnail-size, 120px)
 	object-fit: contain

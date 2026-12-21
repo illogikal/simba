@@ -57,7 +57,7 @@ export tag Rating
 		#focused = no
 
 	def render
-		<self.isn-Rating>
+		<self.spectrum-Rating-host>
 			<div.spectrum-Rating
 				.spectrum-Rating--emphasized=store.emphasized
 				.is-disabled=store.disabled

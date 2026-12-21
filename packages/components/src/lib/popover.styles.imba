@@ -65,7 +65,7 @@ global css .spectrum-Popup--bare
 # declared once, so the open rule never has to out-specify a direction.
 #
 # A keyframe animation would be the shorter way to write the entry, and that is what three
-# components had: `.isn-X-popup@popover-open { animation: … }`. None of them ever ran. Imba
+# components had: `.spectrum-X-popup@popover-open { animation: … }`. None of them ever ran. Imba
 # compiles `@popover-open` to a *class* selector, `.\@popover-open` — not the pseudo-class —
 # and nothing ever carries a class by that name. See COMPONENT_NOTES.md.
 # ---------------------------------------------------------------------------------------------

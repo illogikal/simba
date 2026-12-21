@@ -19,7 +19,7 @@ export * from './meter.store'
 # Spectrum draws it with the progress bar's own CSS and a layer of colour over it, which is why
 # the classes below say ProgressBar.
 export tag Meter
-	<self.isn-Meter.spectrum-ProgressBar.spectrum-Meter
+	<self.spectrum-Meter.spectrum-ProgressBar.spectrum-Meter
 		.{store.sizeClass}
 		.{store.meterSizeClass}
 		.{store.variantClass}

@@ -14,7 +14,7 @@ export * from './help-text.store'
 # A field that owns one points at it with aria-describedby, so give it an id:
 # <HelpText id='email-help' variant='negative' icon> "That address has no @ in it"
 export tag HelpText
-	<self.isn-HelpText.spectrum-HelpText.{store.sizeClass}.{store.variantClass}
+	<self.spectrum-HelpText.{store.sizeClass}.{store.variantClass}
 		.is-disabled=store.disabled
 		# the dimmed colour is Spectrum's, and it is below the contrast floor on purpose: this
 		# says the words belong to something switched off, so a checker skips them rather than

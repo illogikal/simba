@@ -1,9 +1,8 @@
 # Spectrum floating action button
 #
-# Copied from @spectrum-css/floatingactionbutton@4.2.0 (dist/index.css) and converted
-# to Imba css by tools/spectrum-to-imba.ts. Regenerate with `bun run styles` after
-# updating the package instead of editing this part. A component's own rules go in the
-# "# ==== Local styles" section at the end, if the file has one: regenerating keeps it.
+# Every rule this component is drawn with. It started as @spectrum-css/floatingactionbutton, converted to
+# Imba css by tools/spectrum-to-imba.ts, and is now the component's own: the package is no
+# longer read and `bun run styles` no longer rewrites this file. Edit it here.
 #
 # Copyright Adobe. Licensed under the Apache License, Version 2.0
 # <http://www.apache.org/licenses/LICENSE-2.0>. Distributed on an "AS IS" BASIS,
@@ -96,35 +95,34 @@ global css .spectrum-Icon.spectrum-FloatingActionButton-icon
 	inline-size: var(--mod-floating-action-button-icon-size, var(--spectrum-floating-action-button-icon-size))
 	fill: var(--highcontrast-floating-action-button-icon-color, var(--mod-floating-action-button-icon-color, var(--spectrum-floating-action-button-icon-color)))
 
-# ==== Local styles of the FloatingActionButton tag (kept by `bun run styles`) ====
 #
 # Everything the FloatingActionButton adds to Spectrum. Spectrum's own rules are above.
 
-global css .isn-FloatingActionButton
+global css .spectrum-FloatingActionButton-host
 	display: inline-block
 
 # The variants Spectrum does not draw. Each one sets the eight custom properties its own rules
 # read — four backgrounds and four icon colours — rather than writing `background-color`
 # anywhere, so hover, press and keyboard focus keep working as Spectrum wrote them.
-global css .isn-FloatingActionButton--success
+global css .spectrum-FloatingActionButton-host--success
 	--spectrum-floating-action-button-background-color: var(--spectrum-positive-background-color-default)
 	--spectrum-floating-action-button-background-color-hover: var(--spectrum-positive-background-color-hover)
 	--spectrum-floating-action-button-background-color-down: var(--spectrum-positive-background-color-down)
 	--spectrum-floating-action-button-background-color-key-focus: var(--spectrum-positive-background-color-key-focus)
 
-global css .isn-FloatingActionButton--danger
+global css .spectrum-FloatingActionButton-host--danger
 	--spectrum-floating-action-button-background-color: var(--spectrum-negative-background-color-default)
 	--spectrum-floating-action-button-background-color-hover: var(--spectrum-negative-background-color-hover)
 	--spectrum-floating-action-button-background-color-down: var(--spectrum-negative-background-color-down)
 	--spectrum-floating-action-button-background-color-key-focus: var(--spectrum-negative-background-color-key-focus)
 
-global css .isn-FloatingActionButton--warning
+global css .spectrum-FloatingActionButton-host--warning
 	--spectrum-floating-action-button-background-color: var(--spectrum-notice-background-color-default)
 	--spectrum-floating-action-button-background-color-hover: var(--spectrum-notice-background-color-hover)
 	--spectrum-floating-action-button-background-color-down: var(--spectrum-notice-background-color-down)
 	--spectrum-floating-action-button-background-color-key-focus: var(--spectrum-notice-background-color-key-focus)
 
-global css .isn-FloatingActionButton--info
+global css .spectrum-FloatingActionButton-host--info
 	--spectrum-floating-action-button-background-color: var(--spectrum-informative-background-color-default)
 	--spectrum-floating-action-button-background-color-hover: var(--spectrum-informative-background-color-hover)
 	--spectrum-floating-action-button-background-color-down: var(--spectrum-informative-background-color-down)
@@ -133,7 +131,7 @@ global css .isn-FloatingActionButton--info
 # The two static ones, for a button over a photograph or a block of colour where the page's own
 # colours would be lost. They are the only pair whose icon colour has to move with the
 # background, since a white button with a white icon is a white circle.
-global css .isn-FloatingActionButton--light
+global css .spectrum-FloatingActionButton-host--light
 	--spectrum-floating-action-button-background-color: var(--spectrum-white)
 	--spectrum-floating-action-button-background-color-hover: var(--spectrum-gray-100)
 	--spectrum-floating-action-button-background-color-down: var(--spectrum-gray-200)
@@ -143,7 +141,7 @@ global css .isn-FloatingActionButton--light
 	--spectrum-floating-action-button-icon-color-down: var(--spectrum-black)
 	--spectrum-floating-action-button-icon-color-key-focus: var(--spectrum-black)
 
-global css .isn-FloatingActionButton--dark
+global css .spectrum-FloatingActionButton-host--dark
 	--spectrum-floating-action-button-background-color: var(--spectrum-black)
 	--spectrum-floating-action-button-background-color-hover: var(--spectrum-gray-800)
 	--spectrum-floating-action-button-background-color-down: var(--spectrum-gray-700)
@@ -166,12 +164,12 @@ global css .spectrum-FloatingActionButton
 # it. All three numbers move together — circle, icon and the padding between them — because
 # that padding is the hit area around the icon, and a size that changed two of the three
 # would be the off-centre button again in a different place.
-global css .isn-FloatingActionButton--sizeS
+global css .spectrum-FloatingActionButton-host--sizeS
 	--spectrum-floating-action-button-size: var(--spectrum-component-height-100)
 	--spectrum-floating-action-button-icon-size: var(--spectrum-workflow-icon-size-100)
 	--spectrum-floating-action-button-padding: var(--spectrum-component-pill-edge-to-visual-only-100)
 
-global css .isn-FloatingActionButton--sizeL
+global css .spectrum-FloatingActionButton-host--sizeL
 	--spectrum-floating-action-button-size: var(--spectrum-component-height-300)
 	--spectrum-floating-action-button-icon-size: var(--spectrum-workflow-icon-size-300)
 	--spectrum-floating-action-button-padding: var(--spectrum-component-pill-edge-to-visual-only-300)

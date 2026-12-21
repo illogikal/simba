@@ -22,7 +22,7 @@ export * from './miller-columns.store'
 # so Tab moves between columns rather than through every row.
 export tag MillerColumns
 	get columnElements
-		Array.from(self.querySelectorAll('.isn-MillerColumns-column'))
+		Array.from(self.querySelectorAll('.spectrum-MillerColumns-column'))
 
 	def rowsIn level
 		const column = columnElements[level]
@@ -81,7 +81,7 @@ export tag MillerColumns
 		# A group, not a tree: each column is an AssetList, which is a tree of its own, and a
 		# tree may hold only rows and groups of rows — not more trees (axe:
 		# aria-required-children).
-		<self.isn-MillerColumns
+		<self.spectrum-MillerColumns
 			role='group'
 			ariaLabel=(store.label or null)
 			[--isn-miller-column-width: {store.columnWidth}px]
@@ -89,7 +89,7 @@ export tag MillerColumns
 			@keydown=handleKeydown
 		>
 			for rows, level in store.columns
-				<div.isn-MillerColumns-column>
+				<div.spectrum-MillerColumns-column>
 					# each column says which row it came from, so a reader moving between them
 					# knows what it is looking at
 					<AssetList

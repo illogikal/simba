@@ -35,7 +35,7 @@ export const SplitButtonStore = types.model('SplitButtonStore', {
 			{ variant: store.variant, treatment: store.treatment, size: store.size }
 
 		get sideClass
-			"isn-SplitButton--{store.side}"
+			"spectrum-SplitButton--{store.side}"
 
 		# the main half cannot be pressed, by its own flag or because the whole thing is off
 		get isActionDisabled

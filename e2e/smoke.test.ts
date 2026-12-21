@@ -268,14 +268,14 @@ describe("docs site", () => {
 				});
 
 		const { page, errors } = await open("/colors");
-		await page.waitForSelector(".isn-Swatch");
-		const picker = await painted(page, ".isn-Swatch > span");
+		await page.waitForSelector(".docs-Swatch");
+		const picker = await painted(page, ".docs-Swatch > span");
 		expect(picker.width).toBeGreaterThan(8);
 		expect(picker.height).toBeGreaterThan(8);
 		expect(picker.colour).toBe("rgb(59, 99, 251)"); // the studio's starting colour
 
 		// and the swatch beside a nearby token carries that token's colour, not nothing
-		const token = await painted(page, ".docs-Studio-token .isn-Swatch > span");
+		const token = await painted(page, ".docs-Studio-token .docs-Swatch > span");
 		expect(token.width).toBeGreaterThan(8);
 		expect(token.colour).not.toBe("rgba(0, 0, 0, 0)");
 		await page.close();
@@ -294,8 +294,8 @@ describe("docs site", () => {
 
 	test("the palette keeps the colours put in it, and hands them back", async () => {
 		const { page, errors } = await open("/colors");
-		await page.waitForSelector(".isn-Swatch");
-		const swatches = () => page.locator(".docs-Studio-paletteList .isn-Swatch").count();
+		await page.waitForSelector(".docs-Swatch");
+		const swatches = () => page.locator(".docs-Studio-paletteList .docs-Swatch").count();
 		expect(await swatches()).toBe(0);
 
 		await page.getByRole("button", { name: "Add to palette" }).click();
@@ -310,7 +310,7 @@ describe("docs site", () => {
 		expect(await swatches()).toBe(1);
 		// and it is a visible colour, not an empty box
 		const saved = await page
-			.locator(".docs-Studio-paletteList .isn-Swatch > span")
+			.locator(".docs-Studio-paletteList .docs-Swatch > span")
 			.first()
 			.evaluate((el) => {
 				const box = el.getBoundingClientRect();
@@ -320,7 +320,7 @@ describe("docs site", () => {
 		expect(saved.colour).toBe("rgb(59, 99, 251)");
 
 		// clicking a saved colour takes the picker back to it
-		await page.locator(".docs-Studio-paletteList .isn-Swatch").first().click();
+		await page.locator(".docs-Studio-paletteList .docs-Swatch").first().click();
 		await page.waitForTimeout(200);
 		expect(await page.locator(".docs-Studio-text").inputValue()).toContain("3b63fb");
 
@@ -1127,7 +1127,6 @@ describe("component layout", () => {
 					// component whose root wraps a Spectrum element rather than being one (the
 					// action menu, whose Spectrum part is the menu inside the popup)
 					const root = (document.querySelector(`.docs-Stage-canvas .spectrum-${tag}`) ??
-						document.querySelector(`.docs-Stage-canvas .isn-${tag}`) ??
 						document.querySelector(`.docs-Stage-canvas .spectrum-${tag}-host`))!;
 					const r = root.getBoundingClientRect();
 					const box = (el: Element) => {
@@ -1174,7 +1173,6 @@ describe("component colors", () => {
 					// component whose root wraps a Spectrum element rather than being one (the
 					// action menu, whose Spectrum part is the menu inside the popup)
 					const root = (document.querySelector(`.docs-Stage-canvas .spectrum-${tag}`) ??
-						document.querySelector(`.docs-Stage-canvas .isn-${tag}`) ??
 						document.querySelector(`.docs-Stage-canvas .spectrum-${tag}-host`))!;
 					const parts = [root, ...root.querySelectorAll("[class*='spectrum-']")];
 					const out: Record<string, string[]> = {};
@@ -1370,24 +1368,24 @@ describe("Picker behaviour in the page", () => {
 		await page.waitForTimeout(250);
 		expect(
 			await page
-				.locator(".isn-Picker-popup")
+				.locator(".spectrum-Picker-popup")
 				.first()
 				.evaluate((el) => el.matches(":popover-open")),
 		).toBe(true);
-		expect(await page.locator(".isn-Picker-popup [role=option]").count()).toBe(3);
-		await page.locator(".isn-Picker-popup [role=option]", { hasText: "France" }).click();
+		expect(await page.locator(".spectrum-Picker-popup [role=option]").count()).toBe(3);
+		await page.locator(".spectrum-Picker-popup [role=option]", { hasText: "France" }).click();
 		await page.waitForTimeout(250);
 		expect((await button.innerText()).trim()).toBe("France");
 		// the list shuts behind the pick, and the row that was picked is the ticked one
 		expect(
 			await page
-				.locator(".isn-Picker-popup")
+				.locator(".spectrum-Picker-popup")
 				.first()
 				.evaluate((el) => el.matches(":popover-open")),
 		).toBe(false);
 		await button.click();
 		await page.waitForTimeout(250);
-		expect(await page.locator(".isn-Picker-popup [role=option][aria-selected=true]").allTextContents()).toEqual([
+		expect(await page.locator(".spectrum-Picker-popup [role=option][aria-selected=true]").allTextContents()).toEqual([
 			"France",
 		]);
 		expect(errors).toEqual([]);
@@ -1399,7 +1397,7 @@ describe("Picker behaviour in the page", () => {
 			"/components/picker?label=Food&multiple=true&options=a%3DApple%2Cb%3DBanana%2Cc%3DCherry",
 		);
 		const button = page.locator(".docs-Stage-canvas .spectrum-Picker");
-		const rows = page.locator(".isn-Picker-popup [role=option]");
+		const rows = page.locator(".spectrum-Picker-popup [role=option]");
 		await button.click();
 		await page.waitForTimeout(250);
 		await rows.filter({ hasText: "Cherry" }).click();
@@ -1408,7 +1406,7 @@ describe("Picker behaviour in the page", () => {
 		// five times
 		expect(
 			await page
-				.locator(".isn-Picker-popup")
+				.locator(".spectrum-Picker-popup")
 				.first()
 				.evaluate((el) => el.matches(":popover-open")),
 		).toBe(true);
@@ -1417,7 +1415,7 @@ describe("Picker behaviour in the page", () => {
 		await page.waitForTimeout(200);
 		expect((await button.innerText()).trim()).toBe("2 selected");
 		// ticked in the order the options are written, whatever order they were pressed in
-		expect(await page.locator(".isn-Picker-popup [role=option][aria-selected=true]").allTextContents()).toEqual([
+		expect(await page.locator(".spectrum-Picker-popup [role=option][aria-selected=true]").allTextContents()).toEqual([
 			"Apple",
 			"Cherry",
 		]);
@@ -1433,7 +1431,7 @@ describe("Picker behaviour in the page", () => {
 			"/components/picker?label=Food&multiple=true&allSelector=true&allSelectorText=Everything&options=a%3DApple%2Cb%3DBanana",
 		);
 		const button = page.locator(".docs-Stage-canvas .spectrum-Picker");
-		const rows = page.locator(".isn-Picker-popup [role=option]");
+		const rows = page.locator(".spectrum-Picker-popup [role=option]");
 		expect((await button.innerText()).trim()).toBe("Everything");
 		await button.click();
 		await page.waitForTimeout(250);
@@ -1469,7 +1467,7 @@ describe("Picker behaviour in the page", () => {
 		await page.waitForTimeout(250);
 		expect(
 			await page
-				.locator(".isn-Picker-popup")
+				.locator(".spectrum-Picker-popup")
 				.first()
 				.evaluate((el) => el.matches(":popover-open")),
 		).toBe(true);
@@ -1491,12 +1489,12 @@ describe("Picker behaviour in the page", () => {
 		const { page, errors } = await open("/components/picker?label=Food&loading=true&options=a%3DApple");
 		const button = page.locator(".docs-Stage-canvas .spectrum-Picker");
 		expect(await page.locator(".docs-Stage-canvas .spectrum-ProgressCircle").count()).toBe(1);
-		expect(await page.locator(".docs-Stage-canvas .isn-Picker-chevron").count()).toBe(0);
+		expect(await page.locator(".docs-Stage-canvas .spectrum-Picker-chevron").count()).toBe(0);
 		await button.click();
 		await page.waitForTimeout(250);
 		expect(
 			await page
-				.locator(".isn-Picker-popup")
+				.locator(".spectrum-Picker-popup")
 				.first()
 				.evaluate((el) => el.matches(":popover-open")),
 		).toBe(false);
@@ -1525,7 +1523,7 @@ describe("Picker behaviour in the page", () => {
 		await page.waitForTimeout(250);
 		expect(
 			await page
-				.locator(".isn-Picker-popup")
+				.locator(".spectrum-Picker-popup")
 				.first()
 				.evaluate((el) => el.matches(":popover-open")),
 		).toBe(false);
@@ -1540,7 +1538,7 @@ describe("Picker behaviour in the page", () => {
 
 	test("the chevron turns over while the list is up", async () => {
 		const { page, errors } = await open("/components/picker?label=Food&options=a%3DApple%2Cb%3DBanana");
-		const chevron = page.locator(".docs-Stage-canvas .isn-Picker-chevron");
+		const chevron = page.locator(".docs-Stage-canvas .spectrum-Picker-chevron");
 		// Spectrum's own chevron points right and its ChevronDown class turns it a quarter, so
 		// a shut picker is that quarter turn
 		expect(await chevron.evaluate((el) => getComputedStyle(el).transform)).toBe("matrix(0, 1, -1, 0, 0, 0)");
@@ -1654,7 +1652,7 @@ describe("Rating behaviour in the page", () => {
 describe("Quick actions behaviour in the page", () => {
 	test("the bar comes up on hover and on focus, and is out of reach while it is down", async () => {
 		const { page, errors } = await open("/components/quick-actions");
-		const bar = page.locator(".docs-Stage-canvas .isn-QuickActions");
+		const bar = page.locator(".docs-Stage-canvas .spectrum-QuickActions");
 		expect(await bar.evaluate((el) => getComputedStyle(el).opacity)).toBe("0");
 		// down means out of reach, not merely invisible
 		expect(await bar.getAttribute("aria-hidden")).toBe("true");
@@ -1719,7 +1717,7 @@ describe("Menu behaviour in the page", () => {
 describe("Pagination behaviour in the page", () => {
 	test("typing a page number goes to that page, and the field's own change stays inside", async () => {
 		const { page, errors } = await open("/components/pagination?variant=explicit&total=20&page=4");
-		const field = page.locator(".docs-Stage-canvas .isn-Pagination-field");
+		const field = page.locator(".docs-Stage-canvas .spectrum-Pagination-field");
 		await field.fill("7");
 		await field.press("Enter");
 		await page.waitForTimeout(250);
@@ -1732,7 +1730,7 @@ describe("Pagination behaviour in the page", () => {
 
 	test("a page number past the end lands on the last page", async () => {
 		const { page, errors } = await open("/components/pagination?variant=explicit&total=20&page=4");
-		const field = page.locator(".docs-Stage-canvas .isn-Pagination-field");
+		const field = page.locator(".docs-Stage-canvas .spectrum-Pagination-field");
 		await field.fill("99");
 		await field.press("Enter");
 		await page.waitForTimeout(250);
@@ -2256,7 +2254,7 @@ describe("Second-pass fixes in the page", () => {
 		const card = page.locator(".docs-Stage-canvas .spectrum-Card--gallery");
 		expect(await card.getAttribute("role")).toBe("checkbox");
 		expect(await card.getAttribute("aria-checked")).toBe("true");
-		expect(await page.locator(".isn-GalleryCard-selectionOrder").innerText()).toBe("2");
+		expect(await page.locator(".spectrum-GalleryCard-selectionOrder").innerText()).toBe("2");
 		await card.click();
 		await page.waitForTimeout(200);
 		expect(await card.getAttribute("aria-checked")).toBe("false");
@@ -3077,7 +3075,7 @@ describe("Dial, counter, countdown and cycle button in the page", () => {
 		const { page, errors } = await open(
 			"/components/cycle-button?states=play%2Cpause&icons=Play%2CPause&labels=Play%2CPause",
 		);
-		const button = page.locator(".docs-Stage-canvas .isn-CycleButton button");
+		const button = page.locator(".docs-Stage-canvas .spectrum-CycleButton button");
 		expect(await button.getAttribute("aria-label")).toBe("Play");
 		// it moves on rather than staying pressed, so it is not a toggle
 		expect(await button.getAttribute("aria-pressed")).toBe(null);
@@ -3095,12 +3093,12 @@ describe("Dial, counter, countdown and cycle button in the page", () => {
 		const { page, errors } = await open(
 			"/components/device-mockup?kind=both&url=simba.dev&screen=%2Fimages%2Fscreen.svg",
 		);
-		expect(await page.locator(".docs-Stage-canvas .isn-DeviceMockup-browser").count()).toBe(1);
-		expect(await page.locator(".docs-Stage-canvas .isn-DeviceMockup-phone").count()).toBe(1);
-		expect(await page.locator(".docs-Stage-canvas .isn-DeviceMockup-url").innerText()).toBe("simba.dev");
-		expect(await page.locator(".docs-Stage-canvas .isn-DeviceMockup-image").first().getAttribute("aria-hidden")).toBe(
-			"true",
-		);
+		expect(await page.locator(".docs-Stage-canvas .spectrum-DeviceMockup-browser").count()).toBe(1);
+		expect(await page.locator(".docs-Stage-canvas .spectrum-DeviceMockup-phone").count()).toBe(1);
+		expect(await page.locator(".docs-Stage-canvas .spectrum-DeviceMockup-url").innerText()).toBe("simba.dev");
+		expect(
+			await page.locator(".docs-Stage-canvas .spectrum-DeviceMockup-image").first().getAttribute("aria-hidden"),
+		).toBe("true");
 		expect(errors).toEqual([]);
 		await page.close();
 	});
@@ -3284,11 +3282,11 @@ describe("What a control reports reaches the page around it", () => {
 
 	test("a half-on cycle button settles on the next press, and says which state it is in", async () => {
 		const { page, errors } = await open("/components/cycle-button?states=on,off&labels=On,Off&indeterminate=true");
-		const button = page.locator(".docs-Stage-canvas .isn-CycleButton button");
-		expect(await page.locator(".docs-Stage-canvas .isn-CycleButton-dash").count()).toBe(1);
+		const button = page.locator(".docs-Stage-canvas .spectrum-CycleButton button");
+		expect(await page.locator(".docs-Stage-canvas .spectrum-CycleButton-dash").count()).toBe(1);
 		await button.click();
 		await page.waitForTimeout(250);
-		expect(await page.locator(".docs-Stage-canvas .isn-CycleButton-dash").count()).toBe(0);
+		expect(await page.locator(".docs-Stage-canvas .spectrum-CycleButton-dash").count()).toBe(0);
 		expect(await button.getAttribute("aria-label")).toBe("On");
 		await button.click();
 		await page.waitForTimeout(250);
@@ -3311,7 +3309,7 @@ describe("What a control reports reaches the page around it", () => {
 describe("Batch 13 behaviour in the page", () => {
 	test("a status light says what it is for, and a live one announces changes", async () => {
 		const { page, errors } = await open("/components/status-light?label=Deploying&variant=positive&live=true");
-		const light = page.locator(".docs-Stage-canvas .isn-StatusLight");
+		const light = page.locator(".docs-Stage-canvas .spectrum-StatusLight");
 		expect((await light.innerText()).trim()).toBe("Deploying");
 		expect(await light.getAttribute("aria-live")).toBe("polite");
 		expect(errors).toEqual([]);
@@ -3320,7 +3318,7 @@ describe("Batch 13 behaviour in the page", () => {
 
 	test("a steplist marks what is done, what is current and what is still to come", async () => {
 		const { page, errors } = await open("/components/steplist?steps=Cart%2CDelivery%2CPayment%2CDone&at=1");
-		const items = page.locator(".docs-Stage-canvas .isn-Steplist-item");
+		const items = page.locator(".docs-Stage-canvas .spectrum-Steplist-item");
 		expect(await items.count()).toBe(4);
 		expect(await items.nth(0).evaluate((el) => el.className)).toContain("is-complete");
 		expect(await items.nth(1).getAttribute("aria-current")).toBe("step");
@@ -3332,7 +3330,7 @@ describe("Batch 13 behaviour in the page", () => {
 		const { page, errors } = await open(
 			"/components/steplist?steps=Cart%2CDelivery%2CPayment&at=0&interactive=true&showLabels=true",
 		);
-		await page.locator(".docs-Stage-canvas .isn-Steplist-marker").nth(2).click();
+		await page.locator(".docs-Stage-canvas .spectrum-Steplist-markerTarget").nth(2).click();
 		await page.waitForTimeout(250);
 		expect(page.url()).toContain("at=2");
 		expect(errors).toEqual([]);
@@ -3341,13 +3339,13 @@ describe("Batch 13 behaviour in the page", () => {
 
 	test("a split button acts on its main half and opens its list on the chevron", async () => {
 		const { page, errors } = await open("/components/split-button?label=Save");
-		const halves = page.locator(".docs-Stage-canvas .isn-SplitButton button");
+		const halves = page.locator(".docs-Stage-canvas .spectrum-SplitButton button");
 		expect(await halves.count()).toBe(2);
 		await halves.nth(1).click();
 		await page.waitForTimeout(300);
 		expect(
 			await page
-				.locator(".isn-SplitButton-popup")
+				.locator(".spectrum-SplitButton-popup")
 				.first()
 				.evaluate((el) => el.matches(":popover-open")),
 		).toBe(true);
@@ -3357,7 +3355,7 @@ describe("Batch 13 behaviour in the page", () => {
 
 	test("a stepper steps its number, keeps it on a step, and stops at its bounds", async () => {
 		const { page, errors } = await open("/components/stepper?label=Copies&value=1&min=1&max=3&step=1");
-		const input = page.locator(".docs-Stage-canvas .isn-Stepper-input");
+		const input = page.locator(".docs-Stage-canvas .spectrum-Stepper-input");
 		const up = page.locator(".docs-Stage-canvas .spectrum-Stepper-button--stepUp");
 		await up.click();
 		await page.waitForTimeout(250);
@@ -3377,7 +3375,7 @@ describe("Batch 13 behaviour in the page", () => {
 
 	test("a stepper counting in quarters lands on quarters, with no float noise", async () => {
 		const { page, errors } = await open("/components/stepper?label=Zoom&value=1&min=0.5&max=4&step=0.25");
-		const input = page.locator(".docs-Stage-canvas .isn-Stepper-input");
+		const input = page.locator(".docs-Stage-canvas .spectrum-Stepper-input");
 		await input.press("ArrowUp");
 		await page.waitForTimeout(250);
 		expect(await input.inputValue()).toBe("1.25");
@@ -3423,7 +3421,7 @@ describe("Batch 13 behaviour in the page", () => {
 
 	test("a split view's bar is dragged, and the arrows move it too", async () => {
 		const { page, errors } = await open("/components/split-view?label=Panes&split=50&min=10&max=90&step=5");
-		const bar = page.locator(".docs-Stage-canvas .isn-SplitView-splitter");
+		const bar = page.locator(".docs-Stage-canvas .spectrum-SplitView-splitter");
 		await bar.scrollIntoViewIfNeeded();
 		const box = await bar.boundingBox();
 		if (!box) throw new Error("no splitter");
@@ -3446,7 +3444,7 @@ describe("Batch 13 behaviour in the page", () => {
 		const { page, errors } = await open("/components/side-nav?label=Sections&value=reports");
 		const current = page.locator(".docs-Stage-canvas [aria-current=page]");
 		expect((await current.innerText()).trim()).toBe("Reports");
-		await page.locator(".docs-Stage-canvas .isn-SideNavItem-link").nth(2).click();
+		await page.locator(".docs-Stage-canvas .spectrum-SideNav-itemLink").nth(2).click();
 		await page.waitForTimeout(300);
 		expect(page.url()).toContain("value=settings");
 		expect(errors).toEqual([]);
@@ -3457,12 +3455,12 @@ describe("Batch 13 behaviour in the page", () => {
 		const { page, errors } = await open(
 			"/components/search?label=Find&suggestions=Apple%2CApricot%2CGrape%2CPineapple%2CPear",
 		);
-		const input = page.locator(".docs-Stage-canvas .isn-Search-input");
+		const input = page.locator(".docs-Stage-canvas .spectrum-Search-input");
 		await input.click({ position: { x: 20, y: 10 } });
 		await input.type("ap", { delay: 40 });
 		await page.waitForTimeout(350);
 		// matched anywhere in the word, not only at its start
-		expect(await page.locator(".isn-Search-card [role=option]").allTextContents()).toEqual([
+		expect(await page.locator(".spectrum-Search-card [role=option]").allTextContents()).toEqual([
 			"Apple",
 			"Apricot",
 			"Grape",
@@ -3480,11 +3478,11 @@ describe("Batch 13 behaviour in the page", () => {
 		const { page, errors } = await open(
 			"/components/search?label=Find&collects=true&suggestions=Apple%2CApricot%2CGrape&tags=Pear",
 		);
-		const input = page.locator(".docs-Stage-canvas .isn-Search-input");
+		const input = page.locator(".docs-Stage-canvas .spectrum-Search-input");
 		await input.click({ position: { x: 20, y: 10 } });
 		await input.type("gra", { delay: 40 });
 		await page.waitForTimeout(350);
-		await page.locator(".isn-Search-card [role=option]", { hasText: "Grape" }).click();
+		await page.locator(".spectrum-Search-card [role=option]", { hasText: "Grape" }).click();
 		await page.waitForTimeout(350);
 		expect(await page.locator(".docs-Stage-canvas .spectrum-Tag-itemLabel").allTextContents()).toEqual([
 			"Pear",
@@ -3492,7 +3490,7 @@ describe("Batch 13 behaviour in the page", () => {
 		]);
 		// the field is emptied once the pick has become a chip
 		expect(await input.inputValue()).toBe("");
-		await page.locator(".docs-Stage-canvas .isn-Search-tag .spectrum-ClearButton").first().click();
+		await page.locator(".docs-Stage-canvas .spectrum-Search-tag .spectrum-ClearButton").first().click();
 		await page.waitForTimeout(350);
 		expect(await page.locator(".docs-Stage-canvas .spectrum-Tag-itemLabel").allTextContents()).toEqual(["Grape"]);
 		expect(errors).toEqual([]);
@@ -3504,20 +3502,20 @@ describe("Batch 13 behaviour in the page", () => {
 			"/components/search?label=Find&external=true&suggestionsLoading=true&open=true",
 		);
 		await page.waitForTimeout(400);
-		expect((await page.locator(".isn-Search-card [role=option]").first().innerText()).trim()).toContain("Loading");
+		expect((await page.locator(".spectrum-Search-card [role=option]").first().innerText()).trim()).toContain("Loading");
 		expect(errors).toEqual([]);
 		await page.close();
 	});
 	test("a switch is a real switch, and a read-only one flicks back", async () => {
 		const { page, errors } = await open("/components/switch?label=Wi-Fi");
-		const input = page.locator(".docs-Stage-canvas .isn-Switch-input");
+		const input = page.locator(".docs-Stage-canvas .spectrum-Switch-input");
 		expect(await input.getAttribute("role")).toBe("switch");
 		await input.click();
 		await page.waitForTimeout(250);
 		expect(await input.isChecked()).toBe(true);
 
 		const held = await open("/components/switch?label=Managed&checked=true&readOnly=true");
-		const locked = held.page.locator(".docs-Stage-canvas .isn-Switch-input");
+		const locked = held.page.locator(".docs-Stage-canvas .spectrum-Switch-input");
 		expect(await locked.getAttribute("aria-readonly")).toBe("true");
 		await locked.click();
 		await held.page.waitForTimeout(250);
@@ -3533,8 +3531,8 @@ describe("Batch 13 behaviour in the page", () => {
 		const { page, errors } = await open(
 			"/components/text-field?label=Nickname&maxLength=8&showCount=true&helpText=Up+to+8+letters",
 		);
-		const input = page.locator(".docs-Stage-canvas .isn-TextField-input");
-		const count = page.locator(".docs-Stage-canvas .isn-TextField-count");
+		const input = page.locator(".docs-Stage-canvas .spectrum-TextField-input");
+		const count = page.locator(".docs-Stage-canvas .spectrum-TextField-count");
 		expect((await count.innerText()).trim()).toBe("8");
 		await input.click();
 		await input.type("Ada", { delay: 30 });
@@ -3552,16 +3550,16 @@ describe("Batch 13 behaviour in the page", () => {
 		const { page, errors } = await open(
 			"/components/text-field?label=Email&value=nope&validation=invalid&errorText=Enter+an+email+address",
 		);
-		const input = page.locator(".docs-Stage-canvas .isn-TextField-input");
+		const input = page.locator(".docs-Stage-canvas .spectrum-TextField-input");
 		expect(await input.getAttribute("aria-invalid")).toBe("true");
 		// the error replaces the help text rather than stacking under it
-		expect(await page.locator(".docs-Stage-canvas .isn-TextField-help").innerText()).toContain(
+		expect(await page.locator(".docs-Stage-canvas .spectrum-TextField-help").innerText()).toContain(
 			"Enter an email address",
 		);
-		expect(await page.locator(".docs-Stage-canvas .isn-TextField-validationIcon").count()).toBe(1);
+		expect(await page.locator(".docs-Stage-canvas .spectrum-TextField-validationIcon").count()).toBe(1);
 
 		const good = await open("/components/text-field?label=Email&value=ada%40example.com&validation=valid");
-		expect(await good.page.locator(".docs-Stage-canvas .isn-TextField-input").getAttribute("aria-invalid")).toBe(
+		expect(await good.page.locator(".docs-Stage-canvas .spectrum-TextField-input").getAttribute("aria-invalid")).toBe(
 			"false",
 		);
 		expect(errors).toEqual([]);
@@ -3572,13 +3570,13 @@ describe("Batch 13 behaviour in the page", () => {
 
 	test("a text area is as tall as the rows it was asked for, and a growing one follows the writing", async () => {
 		const { page, errors } = await open("/components/text-area?label=Notes&rows=4");
-		const four = await page.locator(".docs-Stage-canvas .isn-TextArea-input").boundingBox();
+		const four = await page.locator(".docs-Stage-canvas .spectrum-TextArea-input").boundingBox();
 		const small = await open("/components/text-area?label=Notes&rows=2");
-		const two = await small.page.locator(".docs-Stage-canvas .isn-TextArea-input").boundingBox();
+		const two = await small.page.locator(".docs-Stage-canvas .spectrum-TextArea-input").boundingBox();
 		expect(four!.height).toBeGreaterThan(two!.height);
 
 		const grows = await open("/components/text-area?label=Message&grows=true&value=one+line");
-		const area = grows.page.locator(".docs-Stage-canvas .isn-TextArea-input");
+		const area = grows.page.locator(".docs-Stage-canvas .spectrum-TextArea-input");
 		const before = (await area.boundingBox())!.height;
 		await area.click();
 		await area.press("End");
@@ -3594,14 +3592,14 @@ describe("Batch 13 behaviour in the page", () => {
 
 	test("a tag's cross reports what it stands for, and a plain tag has none", async () => {
 		const { page, errors } = await open("/components/tag?label=Oranges&removable=true");
-		expect(await page.locator(".docs-Stage-canvas .isn-Tag-label").innerText()).toBe("Oranges");
-		expect(await page.locator(".docs-Stage-canvas .isn-Tag-clear").count()).toBe(1);
+		expect(await page.locator(".docs-Stage-canvas .spectrum-Tag-label").innerText()).toBe("Oranges");
+		expect(await page.locator(".docs-Stage-canvas .spectrum-Tag-clear").count()).toBe(1);
 
 		const plain = await open("/components/tag?label=Oranges");
-		expect(await plain.page.locator(".docs-Stage-canvas .isn-Tag-clear").count()).toBe(0);
+		expect(await plain.page.locator(".docs-Stage-canvas .spectrum-Tag-clear").count()).toBe(0);
 		// a disabled tag's cross goes: there is nothing to be done with it
 		const off = await open("/components/tag?label=Oranges&removable=true&disabled=true");
-		expect(await off.page.locator(".docs-Stage-canvas .isn-Tag-clear").count()).toBe(0);
+		expect(await off.page.locator(".docs-Stage-canvas .spectrum-Tag-clear").count()).toBe(0);
 		expect(errors).toEqual([]);
 		expect(plain.errors).toEqual([]);
 		expect(off.errors).toEqual([]);
@@ -3614,7 +3612,7 @@ describe("Batch 13 behaviour in the page", () => {
 		const { page, errors } = await open(
 			"/components/tag-group?label=Fruit&tags=Oranges%2C+Apples%2C+Pears&removable=true",
 		);
-		const tags = page.locator(".docs-Stage-canvas .isn-TagGroup .isn-Tag");
+		const tags = page.locator(".docs-Stage-canvas .spectrum-TagGroup .spectrum-Tag");
 		expect(await tags.count()).toBe(3);
 		await tags.first().focus();
 		await page.keyboard.press("ArrowRight");
@@ -3622,7 +3620,10 @@ describe("Batch 13 behaviour in the page", () => {
 		expect(await page.evaluate(() => document.activeElement?.textContent?.trim())).toBe("Apples");
 		await page.keyboard.press("Backspace");
 		await page.waitForTimeout(300);
-		expect(await page.locator(".docs-Stage-canvas .isn-Tag-label").allTextContents()).toEqual(["Oranges", "Pears"]);
+		expect(await page.locator(".docs-Stage-canvas .spectrum-Tag-label").allTextContents()).toEqual([
+			"Oranges",
+			"Pears",
+		]);
 		expect(errors).toEqual([]);
 		await page.close();
 	});
@@ -3631,14 +3632,14 @@ describe("Batch 13 behaviour in the page", () => {
 		const { page, errors } = await open(
 			"/components/tag-group?label=Fruit&tags=Oranges%2C+Apples%2C+Pears&selection=multiple",
 		);
-		const tags = page.locator(".docs-Stage-canvas .isn-TagGroup .isn-Tag");
+		const tags = page.locator(".docs-Stage-canvas .spectrum-TagGroup .spectrum-Tag");
 		await tags.nth(0).click();
 		await page.waitForTimeout(200);
 		await tags.nth(2).click();
 		await page.waitForTimeout(250);
 		expect(
 			await page
-				.locator(".docs-Stage-canvas .isn-TagGroup .isn-Tag")
+				.locator(".docs-Stage-canvas .spectrum-TagGroup .spectrum-Tag")
 				.evaluateAll((els) => els.map((el) => el.getAttribute("aria-selected"))),
 		).toEqual(["true", "false", "true"]);
 		expect(errors).toEqual([]);
@@ -3647,18 +3648,20 @@ describe("Batch 13 behaviour in the page", () => {
 
 	test("a swatch paints what it stands for and says what it is called", async () => {
 		const { page, errors } = await open("/components/swatch?color=%234bcf7f&label=Celery");
-		const button = page.locator(".docs-Stage-canvas .isn-Swatch-button");
+		const button = page.locator(".docs-Stage-canvas .spectrum-Swatch-button");
 		expect(await button.getAttribute("aria-label")).toBe("Celery");
 		expect(
 			await page
-				.locator(".docs-Stage-canvas .isn-Swatch-fill")
+				.locator(".docs-Stage-canvas .spectrum-Swatch-fill")
 				.evaluate((el) => getComputedStyle(el, "::before").backgroundColor),
 		).toBe("rgb(75, 207, 127)");
 		// a swatch for nothing, and one for several colours at once, are not colours of their own
 		const none = await open("/components/swatch?nothing=true&label=No+fill");
-		expect(await none.page.locator(".docs-Stage-canvas .isn-Swatch-button").getAttribute("aria-label")).toBe("None");
+		expect(await none.page.locator(".docs-Stage-canvas .spectrum-Swatch-button").getAttribute("aria-label")).toBe(
+			"None",
+		);
 		const mixed = await open("/components/swatch?mixed=true");
-		expect(await mixed.page.locator(".docs-Stage-canvas .isn-Swatch-mixed").count()).toBe(1);
+		expect(await mixed.page.locator(".docs-Stage-canvas .spectrum-Swatch-mixed").count()).toBe(1);
 		expect(errors).toEqual([]);
 		expect(none.errors).toEqual([]);
 		expect(mixed.errors).toEqual([]);
@@ -3671,7 +3674,7 @@ describe("Batch 13 behaviour in the page", () => {
 		const { page, errors } = await open(
 			"/components/swatch-group?label=Brand&colors=%234bcf7f%2C+%230af%2C+%23f50&selected=%230af",
 		);
-		const swatches = page.locator(".docs-Stage-canvas .isn-SwatchGroup .isn-Swatch-button");
+		const swatches = page.locator(".docs-Stage-canvas .spectrum-SwatchGroup .spectrum-Swatch-button");
 		expect(await swatches.evaluateAll((els) => els.map((el) => el.getAttribute("aria-pressed")))).toEqual([
 			"false",
 			"true",
@@ -3696,7 +3699,7 @@ describe("Batch 13 behaviour in the page", () => {
 		const { page, errors } = await open(
 			"/components/table?label=Files&columns=name%3DName%2C+size%3DSize&rows=readme.md+%7C+2+KB%0Apackage.json+%7C+1+KB%0Aindex.imba+%7C+14+KB&sortable=true",
 		);
-		const heads = page.locator(".docs-Stage-canvas .isn-Table-headCell");
+		const heads = page.locator(".docs-Stage-canvas .spectrum-Table-headCell");
 		await heads.nth(0).click();
 		await page.waitForTimeout(350);
 		expect(await heads.evaluateAll((els) => els.map((el) => el.getAttribute("aria-sort")))).toEqual([
@@ -3705,7 +3708,7 @@ describe("Batch 13 behaviour in the page", () => {
 		]);
 		expect(
 			await page
-				.locator(".docs-Stage-canvas .spectrum-Table-body .isn-Table-row .isn-Table-cell")
+				.locator(".docs-Stage-canvas .spectrum-Table-body .spectrum-Table-row .spectrum-Table-cell")
 				.evaluateAll((els) => els.filter((_, i) => i % 2 === 0).map((el) => el.textContent?.trim())),
 		).toEqual(["index.imba", "package.json", "readme.md"]);
 		// a second press on the same column turns it around
@@ -3721,21 +3724,21 @@ describe("Batch 13 behaviour in the page", () => {
 		const { page, errors } = await open(
 			`/components/table?label=Files&columns=name%3DName%2C+size%3DSize&rows=${rows}&selection=multiple`,
 		);
-		await page.locator(".docs-Stage-canvas .isn-Table-head .isn-Table-check input").click();
+		await page.locator(".docs-Stage-canvas .spectrum-Table-head .spectrum-Table-check input").click();
 		await page.waitForTimeout(350);
 		expect(
 			await page
-				.locator(".docs-Stage-canvas .spectrum-Table-body .isn-Table-row")
+				.locator(".docs-Stage-canvas .spectrum-Table-body .spectrum-Table-row")
 				.evaluateAll((els) => els.map((el) => el.getAttribute("aria-selected"))),
 		).toEqual(["true", "true"]);
 
 		const open2 = await open(
 			`/components/table?label=Files&columns=name%3DName%2C+size%3DSize&rows=${rows}&expandable=true`,
 		);
-		expect(await open2.page.locator(".docs-Stage-canvas .isn-Table-detail").count()).toBe(0);
-		await open2.page.locator(".docs-Stage-canvas .isn-Table-open").first().click();
+		expect(await open2.page.locator(".docs-Stage-canvas .spectrum-Table-detail").count()).toBe(0);
+		await open2.page.locator(".docs-Stage-canvas .spectrum-Table-open").first().click();
 		await open2.page.waitForTimeout(350);
-		expect(await open2.page.locator(".docs-Stage-canvas .isn-Table-detail").innerText()).toContain(
+		expect(await open2.page.locator(".docs-Stage-canvas .spectrum-Table-detail").innerText()).toContain(
 			"Written at the top.",
 		);
 		expect(errors).toEqual([]);
@@ -3749,7 +3752,7 @@ describe("Batch 13 behaviour in the page", () => {
 		const { page, errors } = await open(
 			`/components/table?label=Files&columns=name%3DName%2C+size%3DSize&rows=${rows}&stickyHeader=true&maxHeight=120`,
 		);
-		const head = page.locator(".docs-Stage-canvas .isn-Table-head");
+		const head = page.locator(".docs-Stage-canvas .spectrum-Table-head");
 		expect(await head.evaluate((el) => getComputedStyle(el).position)).toBe("sticky");
 		const before = (await head.boundingBox())!.y;
 		await page.locator(".docs-Stage-canvas .spectrum-Table-scroller").evaluate((el) => {

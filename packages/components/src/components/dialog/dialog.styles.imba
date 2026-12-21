@@ -1,9 +1,8 @@
 # Spectrum dialog
 #
-# Copied from @spectrum-css/dialog@12.2.0 (dist/index.css) and converted
-# to Imba css by tools/spectrum-to-imba.ts. Regenerate with `bun run styles` after
-# updating the package instead of editing this part. A component's own rules go in the
-# "# ==== Local styles" section at the end, if the file has one: regenerating keeps it.
+# Every rule this component is drawn with. It started as @spectrum-css/dialog, converted to
+# Imba css by tools/spectrum-to-imba.ts, and is now the component's own: the package is no
+# longer read and `bun run styles` no longer rewrites this file. Edit it here.
 #
 # Copyright Adobe. Licensed under the Apache License, Version 2.0
 # <http://www.apache.org/licenses/LICENSE-2.0>. Distributed on an "AS IS" BASIS,
@@ -199,20 +198,19 @@ global css @media(forced-colors: active)
 	.spectrum-Dialog
 		border: solid
 
-# ==== Local styles of the Dialog tag (kept by `bun run styles`) ====
 #
 # Everything the Dialog adds to Spectrum. Spectrum's own rules are above.
 
 # The tag holds the dialog element, which lives in the top layer rather than in the flow, so
 # the tag itself takes up no room on the page.
-global css .isn-Dialog
+global css .spectrum-Dialog-host
 	display: contents
 
 # Spectrum's dialog package draws the grid inside the panel and nothing of the panel itself:
 # the background, the corners and the shadow live in its Modal package, which a native
 # `<dialog>` makes unnecessary — except for those three declarations. They are here rather
 # than a package away.
-global css .isn-Dialog-panel
+global css .spectrum-Dialog-panel
 	background: var(--mod-dialog-background-color, var(--spectrum-background-layer-2-color))
 	border-radius: var(--mod-dialog-corner-radius, var(--spectrum-corner-radius-large-default))
 	box-shadow: 0 var(--spectrum-drop-shadow-y) var(--spectrum-drop-shadow-blur) var(--spectrum-drop-shadow-color)
@@ -220,14 +218,14 @@ global css .isn-Dialog-panel
 	overflow: hidden
 
 # A dialog filling the window has nothing to sit on, so it drops the corners and the shadow.
-global css .isn-Dialog-element--takeover .isn-Dialog-panel
+global css .spectrum-Dialog-element--takeover .spectrum-Dialog-panel
 	border-radius: 0
 	box-shadow: none
 
 # The dialog element itself: the browser draws it with a border, a background and a width of
 # its own, all of which Spectrum's box inside it already has. What is left to say is where it
 # sits and what is behind it.
-global css .isn-Dialog-element
+global css .spectrum-Dialog-element
 	padding: 0
 	border: 0
 	background: none
@@ -237,11 +235,11 @@ global css .isn-Dialog-element
 	color: inherit
 
 # The dimmed page behind a modal dialog, which only a real dialog element is given.
-global css .isn-Dialog-element@backdrop
+global css .spectrum-Dialog-element@backdrop
 	background: var(--mod-dialog-backdrop-color, rgb(0 0 0 / 40%))
 
 # A takeover fills the window to the edges; everything else is a box in the middle of it.
-global css .isn-Dialog-element--takeover
+global css .spectrum-Dialog-element--takeover
 	inline-size: 100%
 	block-size: 100%
 	max-inline-size: 100%
@@ -250,7 +248,7 @@ global css .isn-Dialog-element--takeover
 
 # The cross goes in the grid area Spectrum keeps for it. It is a CloseButton rather than the
 # bare button Spectrum expects to find there, so the area is named on the tag instead.
-global css .isn-Dialog .spectrum-Dialog-closeButton
+global css .spectrum-Dialog-host .spectrum-Dialog-closeButton
 	grid-area: closeButton
 	justify-self: end
 	align-self: start

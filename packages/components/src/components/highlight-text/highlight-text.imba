@@ -18,7 +18,7 @@ export * from './highlight-text.store'
 # here is announced. Where the highlight is the meaning — a search hit, say — put the words
 # in a <mark> of your own.
 export tag HighlightText
-	<self.isn-HighlightText
+	<self.spectrum-HighlightText
 		[--isn-highlight-color: {store.shownColor}]
 		[--isn-highlight-size: {store.bandSize}]
 		[--isn-highlight-position: {store.bandPosition}]

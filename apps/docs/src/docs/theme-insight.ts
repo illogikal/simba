@@ -18,9 +18,8 @@ export function classesFor(id: string): string[] {
 		.map((part) => part.charAt(0).toUpperCase() + part.slice(1))
 		.join("");
 	// A probe element carries every class a component's rules might be written against: the
-	// Spectrum class, the host class a component keeps when it wraps a Spectrum element, and —
-	// until the renaming sweep reaches it — the old `isn-` one.
-	return [`.spectrum-${pascal}`, `.spectrum-${pascal}-host`, `.isn-${pascal}`];
+	// Spectrum class, and the host class a component keeps when it wraps a Spectrum element.
+	return [`.spectrum-${pascal}`, `.spectrum-${pascal}-host`];
 }
 
 /** Which variables each variable is defined in terms of, as the stylesheets declare them. */

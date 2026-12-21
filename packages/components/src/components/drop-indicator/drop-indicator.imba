@@ -23,9 +23,7 @@ export * from './drop-indicator.store'
 # out a line in the middle of it is noise. Give it a `label` where the drop target is not
 # otherwise announced, and it becomes something a reader is told about.
 export tag DropIndicator
-	<self.isn-DropIndicator.spectrum-DropIndicator.{store.directionClass}
-		.isn-DropIndicator--vertical=store.vertical
-		.isn-DropIndicator--horizontal=(!store.vertical)
+	<self.spectrum-DropIndicator.{store.directionClass}
 		role=(store.label ? 'separator' : null)
 		ariaLabel=(store.label or null)
 		ariaHidden=(store.label ? null : 'true')

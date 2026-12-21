@@ -84,15 +84,15 @@ export tag Dialog
 		emit('close')
 
 	def render
-		<self.isn-Dialog>
-			<dialog$dialog.isn-Dialog-element
-				.isn-Dialog-element--takeover=(store.size == 'fullscreenTakeover')
+		<self.spectrum-Dialog-host>
+			<dialog$dialog.spectrum-Dialog-element
+				.spectrum-Dialog-element--takeover=(store.size == 'fullscreenTakeover')
 				ariaLabel=(store.accessibleLabel or null)
 				@close=handleClose
 				@cancel=handleCancel
 				@pointerdown=handlePointerdown
 			>
-				<div.spectrum-Dialog.isn-Dialog-panel.{store.sizeClass}
+				<div.spectrum-Dialog.spectrum-Dialog-panel.{store.sizeClass}
 					.spectrum-Dialog--dismissable=store.dismissable
 					.spectrum-Dialog--noDivider=(!store.showsDivider)
 				>

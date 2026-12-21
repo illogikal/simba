@@ -19,7 +19,7 @@ export * from './status-light.store'
 # tell green from red would otherwise be told nothing at all.
 export tag StatusLight
 	def render
-		<self.isn-StatusLight.spectrum-StatusLight.{store.sizeClass}.{store.variantClass}
+		<self.spectrum-StatusLight.{store.sizeClass}.{store.variantClass}
 			.is-disabled=store.disabled
 			aria-live=(store.ariaLive or 'off')
 		>

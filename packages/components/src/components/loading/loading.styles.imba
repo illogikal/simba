@@ -6,24 +6,24 @@
 #
 # Everything the Loading is drawn with.
 
-global css .isn-Loading
+global css .spectrum-Loading
 	--isn-loading-scrim-color: rgb(var(--spectrum-gray-50-rgb), 0.75)
 
 # In the line: the spinner sits where it is written, with nothing around it.
-global css .isn-Loading--inline
+global css .spectrum-Loading--inline
 	display: inline-flex
 	vertical-align: middle
 
 # The middle of whatever contains it. The parent keeps whatever height it had: this does not
 # give it one, so a panel that is empty while it loads wants a height of its own.
-global css .isn-Loading--center
+global css .spectrum-Loading--center
 	display: flex
 	align-items: center
 	justify-content: center
 	inline-size: 100%
 
 # Over the panel it is in, which needs a position of its own for this to land on it.
-global css .isn-Loading--fill
+global css .spectrum-Loading--fill
 	position: absolute
 	inset: 0
 	display: flex
@@ -33,7 +33,7 @@ global css .isn-Loading--fill
 	z-index: 1
 
 # Over the whole window, wherever the page is scrolled to.
-global css .isn-Loading--screen
+global css .spectrum-Loading--screen
 	position: fixed
 	inset: 0
 	display: flex
@@ -44,31 +44,31 @@ global css .isn-Loading--screen
 
 # Nothing is drawn before the delay is up, and an empty box should take no room and catch no
 # pointer while it waits.
-global css .isn-Loading@not(.isn-Loading--on)
+global css .spectrum-Loading@not(.spectrum-Loading--on)
 	background-color: transparent
 	pointer-events: none
 
-global css .isn-Loading-box
+global css .spectrum-Loading-box
 	display: flex
 	flex-direction: column
 	align-items: center
 	gap: var(--spectrum-spacing-200)
 
-global css .isn-Loading-label
+global css .spectrum-Loading-label
 	color: var(--spectrum-neutral-content-color-default)
 	font-family: var(--spectrum-sans-font-family-stack)
 	font-size: var(--spectrum-font-size-100)
 	text-align: center
 
 # An icon in place of the progress circle turns the way the circle does.
-global css .isn-Loading-icon
-	animation: isn-loading-turn 1s linear infinite
+global css .spectrum-Loading-icon
+	animation: spectrum-loading-turn 1s linear infinite
 	color: var(--spectrum-neutral-content-color-default)
 
-global css .isn-Loading-icon@media(prefers-reduced-motion: reduce)
+global css .spectrum-Loading-icon@media(prefers-reduced-motion: reduce)
 	animation-duration: 3s
 
-global css @keyframes isn-loading-turn
+global css @keyframes spectrum-loading-turn
 	from
 		transform: rotate(0deg)
 	to

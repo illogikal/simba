@@ -175,7 +175,7 @@ describe("spectrum → imba conversion", () => {
 
 describe("local section of a .styles.imba file", () => {
 	test("is split off the generated part and kept on regeneration", () => {
-		const file = `# generated\nglobal css .a\n\tcolor: red\n\n${LOCAL_MARKER} of X ====\nglobal css .isn-X\n\tgap: 1px\n`;
+		const file = `# generated\nglobal css .a\n\tcolor: red\n\n${LOCAL_MARKER} of X ====\nglobal css .spectrum-X\n\tgap: 1px\n`;
 		const { generated, local } = splitLocal(file);
 		expect(generated).toBe("# generated\nglobal css .a\n\tcolor: red\n");
 		expect(local).toStartWith(LOCAL_MARKER);
@@ -193,18 +193,13 @@ describe("local section of a .styles.imba file", () => {
 			const styles = readFileSync(join(root, `src/components/${name}/${name}.styles.imba`), "utf8");
 			// The component's own rules are written against its root class: `.spectrum-<Tag>` where
 			// the host carries the Spectrum class itself, `.spectrum-<Tag>-host` where it wraps a
-			// Spectrum element, or `.isn-<Tag>` for a component the renaming sweep has not reached
-			// yet. The last of those goes when the sweep finishes.
+			// Spectrum element.
 			//
 			// A component that has left SOURCES owns its whole file, so there is no local section
 			// to look in: the rules are the file.
 			const split = splitLocal(styles);
 			const local = split.local || split.generated;
-			const roots = [
-				`global css .spectrum-${tagClass}`,
-				`global css .spectrum-${tagClass}-host`,
-				`global css .isn-${tagClass}`,
-			];
+			const roots = [`global css .spectrum-${tagClass}`, `global css .spectrum-${tagClass}-host`];
 			expect(roots.some((root) => local.includes(root))).toBe(true);
 			const tag = readFileSync(join(root, `src/components/${name}/${name}.imba`), "utf8");
 			expect(tag).not.toMatch(/^\s*(global )?css\b/m);
@@ -361,13 +356,13 @@ describe("the --mod-* hooks a styles file reads", () => {
 			"",
 			`${LOCAL_MARKER} of the Thing tag (kept by \`bun run styles\`) ====`,
 			"",
-			"global css .isn-Thing",
+			"global css .spectrum-Thing",
 			"\tdisplay: inline-flex",
 			"",
 		].join("\n");
 		const stripped = stripMods(file);
 		expect(stripped).not.toContain(MOD_MARKER);
-		expect(splitLocal(stripped).local).toContain("global css .isn-Thing");
+		expect(splitLocal(stripped).local).toContain("global css .spectrum-Thing");
 		// and the hooks are still found, block or no block
 		expect(modHooks(stripped)).toEqual(["--mod-thing-color"]);
 	});

@@ -124,11 +124,11 @@ export tag DropZone
 		dropPicture!
 
 	def render
-		<self.isn-DropZone>
-			<div.spectrum-DropZone.isn-DropZone-area
+		<self.spectrum-DropZone-host>
+			<div.spectrum-DropZone.spectrum-DropZone-area
 				.is-dragged=store.dragged
 				.is-filled=store.filled
-				.isn-DropZone--disabled=store.disabled
+				.spectrum-DropZone-host--disabled=store.disabled
 				role='region'
 				ariaDisabled=store.ariaDisabled
 				ariaLabel=(store.heading or null)
@@ -141,7 +141,7 @@ export tag DropZone
 				# so this is an <IllustratedMessage>, which brings that CSS with it.
 				# `.spectrum-DropZone-content` is something else — the "drop to replace" overlay
 				# the zone shows only once it is filled and a second file is dragged over it.
-				<IllustratedMessage.isn-DropZone-message
+				<IllustratedMessage.spectrum-DropZone-message
 					heading=store.heading
 					illustration=store.illustration
 				>
@@ -149,9 +149,9 @@ export tag DropZone
 					# The link is a <label> around a real file input: pressing it opens the
 					# file picker, and the input stays in the page for the keyboard rather
 					# than being replaced by a click handler that only a pointer can reach.
-					<label.isn-DropZone-pick>
+					<label.spectrum-DropZone-pick>
 						<slot> store.description
-						<input.isn-DropZone-input
+						<input.spectrum-DropZone-input
 							type='file'
 							accept=(store.accept or null)
 							multiple=store.multiple
@@ -162,18 +162,18 @@ export tag DropZone
 				# this is what stands in its place: the picture if there is one, and what came,
 				# in the reader's own words rather than a tick that says nothing.
 				if store.filled or store.showsPreview
-					<div.isn-DropZone-taken>
+					<div.spectrum-DropZone-taken>
 						if store.showsPreview
-							<img.isn-DropZone-thumb
+							<img.spectrum-DropZone-thumb
 								src=store.preview
 								alt=store.previewLabel
 								ariaHidden=(store.previewLabel ? null : 'true')
 							>
 						if store.filled
-							<p.isn-DropZone-filled>
+							<p.spectrum-DropZone-filled>
 								store.fileCount > 1 ? "{store.fileName} +{store.fileCount - 1}" : store.fileName
 						if store.showsClear
-							<CloseButton.isn-DropZone-clear
+							<CloseButton.spectrum-DropZone-clear
 								size='M'
 								label=store.clearLabel
 								@click.stop=handleClear
@@ -183,6 +183,6 @@ export tag DropZone
 				# `status` rather than `alert`, since nothing has gone wrong that they need to
 				# stop for.
 				if store.showsRefused
-					<p.isn-DropZone-refused role='status'> store.refusedText
+					<p.spectrum-DropZone-refused role='status'> store.refusedText
 
 connectStore(DropZone, DropZoneStore)

@@ -1,9 +1,8 @@
 # Spectrum search
 #
-# Copied from @spectrum-css/search@8.2.0 (dist/index.css, dist/themes/express.css) and converted
-# to Imba css by tools/spectrum-to-imba.ts. Regenerate with `bun run styles` after
-# updating the package instead of editing this part. A component's own rules go in the
-# "# ==== Local styles" section at the end, if the file has one: regenerating keeps it.
+# Every rule this component is drawn with. It started as @spectrum-css/search, converted to
+# Imba css by tools/spectrum-to-imba.ts, and is now the component's own: the package is no
+# longer read and `bun run styles` no longer rewrites this file. Edit it here.
 #
 # Copyright Adobe. Licensed under the Apache License, Version 2.0
 # <http://www.apache.org/licenses/LICENSE-2.0>. Distributed on an "AS IS" BASIS,
@@ -207,40 +206,39 @@ global css .spectrum.spectrum--express
 	--system-search-quiet-background-color-disabled: rgb(0 0 0 / 0%)
 	--system-search-quiet-border-color-disabled: var(--spectrum-disabled-border-color)
 
-# ==== Local styles of the Search tag (kept by `bun run styles`) ====
 #
 # Everything the Search adds to Spectrum. Spectrum's own rules are above.
 
 # The label, the field and the help text sit one under the other; the field takes the width it
 # is given.
-global css .isn-Search
+global css .spectrum-Search-host
 	display: inline-flex
 	flex-direction: column
 	gap: var(--spectrum-spacing-75)
 
-global css .isn-Search.is-full-width
+global css .spectrum-Search-host.is-full-width
 	display: flex
 	inline-size: 100%
 
-global css .isn-Search-field
+global css .spectrum-Search-field
 	position: relative
 	inline-size: 100%
 
 # Spectrum draws the input itself as the box, with the magnifier placed over it; the chips are
 # placed the same way, at the end of the field, and the input is given room so what is typed
 # never runs under them.
-global css .isn-Search-textfield
+global css .spectrum-Search-textfield
 	inline-size: 100%
 
-global css .isn-Search-input
+global css .spectrum-Search-input
 	inline-size: 100%
 
-global css .isn-Search-input.has-tags
+global css .spectrum-Search-input.has-tags
 	padding-inline-end: 55%
 
 # The chips keep to one line and scroll sideways rather than growing the field downwards: a
 # field that changes height as it is typed into moves everything under it.
-global css .isn-Search-tags
+global css .spectrum-Search-tags
 	position: absolute
 	# clear of the cross, which sits at the very end of the field
 	inset-inline-end: 2.4em
@@ -255,18 +253,18 @@ global css .isn-Search-tags
 
 # The chips in the field are Tag components (tag/), so everything but their place in the row
 # comes from there.
-global css .isn-Search-tag
+global css .spectrum-Search-tag
 	flex: 0 0 auto
 
-global css .isn-Search-tag--draggable
+global css .spectrum-Search-tag--draggable
 	cursor: grab
 
-global css .isn-Search-tag--draggable@active
+global css .spectrum-Search-tag--draggable@active
 	cursor: grabbing
 
 # The cross, or the spinner that stands in for it while a search is running, sits at the end of
 # the field whatever is in it.
-global css .isn-Search-clear
+global css .spectrum-Search-clear
 	position: absolute
 	inset-inline-end: var(--spectrum-spacing-75)
 	inset-block-start: 50%
@@ -274,10 +272,10 @@ global css .isn-Search-clear
 	display: flex
 	align-items: center
 
-global css .isn-Search--fullHeight .isn-Search-textfield
+global css .spectrum-Search-host--fullHeight .spectrum-Search-textfield
 	min-block-size: var(--spectrum-component-height-300)
 
-global css .isn-Search--fullHeight .isn-Search-icon
+global css .spectrum-Search-host--fullHeight .spectrum-Search-icon
 	inline-size: 24px
 	block-size: 24px
 

@@ -129,7 +129,7 @@ global css .spectrum-ActionBar
 # those is a simba tag, so the flex child would be the tag's own element rather than the
 # element Spectrum is placing. display: contents takes the tag's element out of the box tree,
 # which puts the real ones back in the row.
-global css .spectrum-ActionBar .spectrum-CloseButton-host, .spectrum-ActionBar .isn-FieldLabel, .spectrum-ActionBar .spectrum-ActionGroup-host
+global css .spectrum-ActionBar .spectrum-CloseButton-host, .spectrum-ActionBar .spectrum-FieldLabel-host, .spectrum-ActionBar .spectrum-ActionGroup-host
 	display: contents
 
 # Spectrum lines the bar's parts up by giving each a margin-block-start of its own — 8px for

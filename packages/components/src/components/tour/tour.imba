@@ -189,20 +189,20 @@ export tag Tour
 			goBack!
 
 	def render
-		<self.isn-Tour>
+		<self.spectrum-Tour>
 			# The overlay is one element that dims everything and a second that cuts the hole.
 			# Both are out of the page for a screen reader: what they do is visual, and the card
 			# already says what the step is about.
 			if store.overlay and store.open
-				<div.isn-Tour-overlay aria-hidden='true'>
-				<div$spotlight.isn-Tour-spotlight aria-hidden='true'>
-			<div$popup.spectrum-Popup.spectrum-Popup--bare.isn-Tour-popup @keydown=handleKeydown>
+				<div.spectrum-Tour-overlay aria-hidden='true'>
+				<div$spotlight.spectrum-Tour-spotlight aria-hidden='true'>
+			<div$popup.spectrum-Popup.spectrum-Popup--bare.spectrum-Tour-popup @keydown=handleKeydown>
 				<CoachMark store=#markStore>
 					if step and step.content
 						step.content
 					else
 						<slot>
-					<div.isn-Tour-buttons slot='footer'>
+					<div.spectrum-Tour-buttons slot='footer'>
 						if store.showsSkip
 							<Button variant='secondary' treatment='outline' size='S' @click=skip>
 								store.skipLabel

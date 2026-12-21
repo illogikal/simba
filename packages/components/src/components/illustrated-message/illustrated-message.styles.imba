@@ -1,9 +1,8 @@
 # Spectrum illustrated message
 #
-# Copied from @spectrum-css/illustratedmessage@9.2.0 (dist/index.css) and converted
-# to Imba css by tools/spectrum-to-imba.ts. Regenerate with `bun run styles` after
-# updating the package instead of editing this part. A component's own rules go in the
-# "# ==== Local styles" section at the end, if the file has one: regenerating keeps it.
+# Every rule this component is drawn with. It started as @spectrum-css/illustratedmessage, converted to
+# Imba css by tools/spectrum-to-imba.ts, and is now the component's own: the package is no
+# longer read and `bun run styles` no longer rewrites this file. Edit it here.
 #
 # Copyright Adobe. Licensed under the Apache License, Version 2.0
 # <http://www.apache.org/licenses/LICENSE-2.0>. Distributed on an "AS IS" BASIS,
@@ -83,7 +82,6 @@ global css .spectrum-IllustratedMessage-description
 	margin-block-start: var(--mod-illustrated-message-heading-to-description, var(--spectrum-illustrated-message-heading-to-description))
 	margin-block-end: 0
 
-# ==== Local styles of the IllustratedMessage tag (kept by `bun run styles`) ====
 #
 # Everything the IllustratedMessage adds to Spectrum. Spectrum's own rules are above.
 
@@ -91,19 +89,19 @@ global css .spectrum-IllustratedMessage-description
 # of its own. `display` is left to Spectrum's rule above, which reads
 # --mod-illustrated-message-display: a drop zone with a file on it hides its message that way,
 # and a rule here would quietly win over it.
-global css .isn-IllustratedMessage
+global css .spectrum-IllustratedMessage
 	max-inline-size: 100%
 
 # The drawing is the <svg> inside this, which carries Spectrum's illustration class itself, so
 # the wrapper is not a box in the middle of the message's layout.
-global css .isn-Illustration
+global css .spectrum-Illustration
 	display: contents
 
 # A drawing of ours is 200 by 100 and shrinks with the message rather than pushing it wider.
 # Spectrum fills whatever carries its illustration class, which is this <svg> — and a fill on
 # the svg itself beats the `fill='none'` written on it, so every closed shape in a line
 # drawing comes out as a solid block. The lines are strokes; nothing in them is filled.
-global css .isn-IllustratedMessage .spectrum-IllustratedMessage-illustration
+global css .spectrum-IllustratedMessage .spectrum-IllustratedMessage-illustration
 	max-inline-size: 100%
 	block-size: auto
 	fill: none

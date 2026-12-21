@@ -47,7 +47,7 @@ export tag SideNavItem
 		!!(nav and nav.store and nav.store.isCurrent(pickedValue))
 
 	def mount
-		#nav = self.closest('.isn-SideNav')
+		#nav = self.closest('.spectrum-SideNav-host')
 		imba.commit! if #nav
 
 	def handleClick e
@@ -60,38 +60,38 @@ export tag SideNavItem
 		if heading
 			# still a row of the list around it, or the list would hold something that is not
 			# a listitem (axe: aria-required-children)
-			<self.isn-SideNavItem.isn-SideNavItem--heading.spectrum-SideNav-item role='listitem'>
+			<self.spectrum-SideNav-item.spectrum-SideNav-itemHeading.spectrum-SideNav-item role='listitem'>
 				<h2.spectrum-SideNav-heading> heading
-				<ul.spectrum-SideNav.isn-SideNavItem-list role='list'>
+				<ul.spectrum-SideNav.spectrum-SideNav-itemList role='list'>
 					<slot>
 		else
-			<self.isn-SideNavItem.spectrum-SideNav-item
+			<self.spectrum-SideNav-item
 				.is-selected=isCurrent
 				.is-disabled=disabled
 				role='listitem'
 			>
 				if href
-					<a.spectrum-SideNav-itemLink.isn-SideNavItem-link.spectrum-Pressable
+					<a.spectrum-SideNav-itemLink.spectrum-Pressable
 						href=(disabled ? null : href)
 						ariaCurrent=(isCurrent ? 'page' : null)
 						ariaDisabled=(disabled ? 'true' : null)
 						@click=handleClick
 					>
 						if icon
-							<Icon.isn-SideNavItem-icon name=icon size='S'>
+							<Icon.spectrum-SideNav-itemIcon name=icon size='S'>
 						<span.spectrum-SideNav-link-text> label
 				else
-					<button.spectrum-SideNav-itemLink.isn-SideNavItem-link.spectrum-Pressable
+					<button.spectrum-SideNav-itemLink.spectrum-Pressable
 						type='button'
 						disabled=disabled
 						ariaCurrent=(isCurrent ? 'page' : null)
 						@click=handleClick
 					>
 						if icon
-							<Icon.isn-SideNavItem-icon name=icon size='S'>
+							<Icon.spectrum-SideNav-itemIcon name=icon size='S'>
 						<span.spectrum-SideNav-link-text> label
 				# rows written inside this one, drawn indented under it
-				<ul.spectrum-SideNav.isn-SideNavItem-list role='list'>
+				<ul.spectrum-SideNav.spectrum-SideNav-itemList role='list'>
 					<slot>
 
 # Spectrum side navigation: the list of pages down the side of an app. Its own data lives in a
@@ -114,12 +114,12 @@ export tag SideNav
 		store.select(e.detail and e.detail.value)
 
 	def render
-		<self.isn-SideNav
+		<self.spectrum-SideNav-host
 			.is-disabled=store.disabled
 			role='navigation'
 			ariaLabel=(store.label or null)
 		>
-			<ul$list.spectrum-SideNav.isn-SideNav-list.{store.navClass}
+			<ul$list.spectrum-SideNav.spectrum-SideNav-list.{store.navClass}
 				role='list'
 				@select=handleSelect
 			>

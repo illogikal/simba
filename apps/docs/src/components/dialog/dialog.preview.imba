@@ -35,7 +35,7 @@ export tag DialogPreview
 		confirmStore.update({ label: t('components.dialog.demo.confirm') })
 		<self.docs-DialogDemo>
 			<Button store=openStore @click=store.show!>
-			<Dialog store=store style=styleText @close=(values.open = no)>
+			<Dialog store=store style=styleText @close=store.hide!>
 				<ButtonGroup store=groupStore slot='buttons'>
 					<Button store=cancelStore @click=store.hide!>
 					<Button store=confirmStore @click=store.hide!>

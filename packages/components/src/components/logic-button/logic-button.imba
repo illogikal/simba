@@ -34,11 +34,11 @@ export tag LogicButton
 		toggle!
 
 	def render
-		<self.isn-LogicButton>
+		<self.spectrum-LogicButton-host>
 			if store.readOnly
 				<span.spectrum-LogicButton.{store.operatorClass}
 					.is-disabled=store.disabled
-					.isn-LogicButton--readOnly
+					.spectrum-LogicButton-host--readOnly
 				> shownLabel
 			else
 				<button.spectrum-LogicButton.spectrum-Pressable.{store.operatorClass}

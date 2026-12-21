@@ -62,7 +62,7 @@ export tag Drawer
 	# How long the panel says it takes to go, from whatever the CSS and its `--mod-` hooks
 	# say, so reduced motion and a retuned duration both reach this without being repeated.
 	def exitMs
-		const panel = $drawer.querySelector('.isn-Drawer-panel')
+		const panel = $drawer.querySelector('.spectrum-Drawer-panel')
 		return 0 unless panel
 		const declared = window.getComputedStyle(panel).transitionDuration or ''
 		let longest = 0
@@ -94,24 +94,24 @@ export tag Drawer
 		emit('close')
 
 	def render
-		<self.isn-Drawer>
-			<dialog$drawer.isn-Drawer-element
+		<self.spectrum-Drawer>
+			<dialog$drawer.spectrum-Drawer-element
 				ariaLabel=(store.accessibleLabel or null)
 				@close=handleClose
 				@cancel=handleCancel
 				@pointerdown=handlePointerdown
 			>
-				<div.isn-Drawer-panel.{store.sideClass}.{store.sizeClass}>
+				<div.spectrum-Drawer-panel.{store.sideClass}.{store.sizeClass}>
 					if store.heading or store.dismissable
-						<header.isn-Drawer-header>
-							<h2.isn-Drawer-heading> store.heading
+						<header.spectrum-Drawer-header>
+							<h2.spectrum-Drawer-heading> store.heading
 							if store.dismissable
-								<CloseButton.isn-Drawer-close
+								<CloseButton.spectrum-Drawer-close
 									size='M'
 									label=store.closeLabel
 									@click=close
 								>
-					<div.isn-Drawer-content>
+					<div.spectrum-Drawer-content>
 						<slot> store.content
 					<slot name='footer'>
 

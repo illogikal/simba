@@ -43,12 +43,12 @@ describe("a slot passed on to a component inside another one", () => {
 		const message = html.slice(html.indexOf("spectrum-IllustratedMessage"));
 		expect(message.slice(0, message.indexOf("spectrum-IllustratedMessage-heading"))).toContain("app-drawing");
 		// and the built-in upload drawing is not drawn as well
-		expect(html.split("isn-Illustration").length - 1).toBe(1);
+		expect(html.split("spectrum-Illustration").length - 1).toBe(1);
 	});
 
 	test("a message left to itself draws the built-in illustration", () => {
 		const html = renderSlotted();
-		expect(html).toContain("isn-Illustration");
+		expect(html).toContain("spectrum-Illustration");
 		// the Spectrum class is on the <svg> itself, which is what carries the drawing's size:
 		// on the wrapper instead, the svg has a viewBox and no size at all and comes out 0x0
 		expect(html).toMatch(/<svg[^>]*class="[^"]*spectrum-IllustratedMessage-illustration/);

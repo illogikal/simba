@@ -28,7 +28,7 @@ export tag Illustration
 		#
 		# The shapes are drawn as real elements rather than set as markup: markup handed to
 		# `innerHTML` never reaches a page rendered on a server.
-		<self.isn-Illustration role='presentation' ariaHidden='true'>
+		<self.spectrum-Illustration role='presentation' ariaHidden='true'>
 			<svg.spectrum-IllustratedMessage-illustration
 				viewBox="0 0 {art.width} {art.height}"
 				width=art.width
@@ -74,7 +74,7 @@ export tag Illustration
 #     <svg slot='illustration'>…                  # a drawing of your own
 #   <IllustratedMessage store=myStore>
 export tag IllustratedMessage
-	<self.isn-IllustratedMessage.spectrum-IllustratedMessage
+	<self.spectrum-IllustratedMessage
 		.spectrum-IllustratedMessage--cta=store.cta
 	>
 		<slot name='illustration'>

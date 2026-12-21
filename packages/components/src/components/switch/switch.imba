@@ -42,16 +42,16 @@ export tag Switch
 		# the input follows the store, whoever moved it
 		$input.checked = store.checked if $input
 
-	<self.isn-Switch
+	<self.spectrum-Switch-host
 		.is-full-width=store.fullWidth
-		.isn-Switch--labelFirst=store.labelFirst
+		.spectrum-Switch-host--labelFirst=store.labelFirst
 	>
 		<label.spectrum-Switch.{store.sizeClass}
 			.spectrum-Switch--emphasized=store.emphasized
 			.is-readOnly=store.readOnly
 			.is-disabled=store.disabled
 		>
-			<input$input.spectrum-Switch-input.isn-Switch-input
+			<input$input.spectrum-Switch-input
 				type='checkbox'
 				role='switch'
 				name=(store.name or null)

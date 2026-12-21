@@ -38,7 +38,7 @@ export tag Pagination
 		e.target.value = String(store.currentPage)
 
 	def render
-		<self.isn-Pagination.spectrum-Pagination.{store.variantClass}
+		<self.spectrum-Pagination.{store.variantClass}
 			role='navigation'
 			ariaLabel=(store.label or null)
 		>
@@ -54,9 +54,9 @@ export tag Pagination
 				>
 				for page, at in store.pages
 					if page == 0
-						<span.isn-Pagination-gap ariaHidden='true'> "…"
+						<span.spectrum-Pagination-gap ariaHidden='true'> "…"
 					else
-						<ActionButton.isn-Pagination-page
+						<ActionButton.spectrum-Pagination-page
 							label=String(page)
 							quiet=(page != store.currentPage)
 							selected=(page == store.currentPage)
@@ -86,7 +86,7 @@ export tag Pagination
 				>
 				# a number field rather than a label: the whole point of this shape is jumping
 				# to a page without pressing Next twelve times
-				<input.isn-Pagination-field.spectrum-Pagination-textfield
+				<input.spectrum-Pagination-field.spectrum-Pagination-textfield
 					type='number'
 					inputMode='numeric'
 					min=1

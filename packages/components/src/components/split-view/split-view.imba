@@ -70,20 +70,19 @@ export tag SplitView
 			report(yes)
 
 	def render
-		<self.isn-SplitView.spectrum-SplitView.{store.splitterClass}
-			.isn-SplitView--vertical=store.vertical
+		<self.spectrum-SplitView.{store.splitterClass}
 			.is-disabled=store.disabled
 			.is-collapsed=store.collapsed
 		>
 			# A pane scrolls when what is in it does not fit, and a region that scrolls has to
 			# be reachable by keyboard or there is no way to read the rest of it (axe:
 			# scrollable-region-focusable).
-			<div.spectrum-SplitView-pane.isn-SplitView-pane.isn-SplitView-pane--first
+			<div.spectrum-SplitView-pane.spectrum-SplitView-pane--first
 				tabIndex='0'
 				style="flex-basis: {store.firstSize}"
 			>
 				<slot name='first'>
-			<div$splitter.spectrum-SplitView-splitter.isn-SplitView-splitter
+			<div$splitter.spectrum-SplitView-splitter
 				.is-draggable=store.canDrag
 				.is-collapsed=store.collapsed
 				.is-dragged=dragging
@@ -100,7 +99,7 @@ export tag SplitView
 			>
 				if store.gripper
 					<div.spectrum-SplitView-gripper>
-			<div.spectrum-SplitView-pane.isn-SplitView-pane.isn-SplitView-pane--second
+			<div.spectrum-SplitView-pane.spectrum-SplitView-pane--second
 				tabIndex='0'
 				style="flex-basis: {store.secondSize}"
 			>

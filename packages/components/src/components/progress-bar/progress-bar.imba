@@ -17,7 +17,7 @@ export * from './progress-bar.store'
 # A progress bar is not a meter: it says how far through a job is, not how full something is.
 # Both are drawn with this CSS, which is why a Meter's classes also say ProgressBar.
 export tag ProgressBar
-	<self.isn-ProgressBar.spectrum-ProgressBar
+	<self.spectrum-ProgressBar.spectrum-ProgressBar-host
 		.{store.sizeClass}
 		.spectrum-ProgressBar--indeterminate=store.isIndeterminate
 		.spectrum-ProgressBar--sideLabel=store.sideLabel

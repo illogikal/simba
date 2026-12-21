@@ -45,7 +45,7 @@ export const ScrollMenuStore = types.model('ScrollMenuStore', {
 			store.sections.findIndex(do(section) section.key == store.currentKey)
 
 		get sideClass
-			"isn-ScrollMenu--{store.side}"
+			"spectrum-ScrollMenu--{store.side}"
 
 		# what a page is handed when the menu moves
 		get detail # type: { key: string, index: number }
