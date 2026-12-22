@@ -5,7 +5,7 @@ import '../../lib/press.styles'
 import { AssetCardStore } from './asset-card.store'
 import { Asset, createAssetStore } from '../asset/asset'
 import { connectStore } from '../../lib/store-tag'
-import { uiIcon } from '../../lib/ui-icons.generated'
+import { uiIcon, uiIconBox } from '../../lib/ui-icons.generated'
 
 export * from './asset-card.store'
 
@@ -24,11 +24,12 @@ export tag AssetCard
 	# rather than a whole control: the indicator is a box with a checkmark drawn in it.
 	def checkmark
 		<svg.spectrum-UIIcon.spectrum-UIIcon-Checkmark75
+			viewBox=uiIconBox('Checkmark75')
 			aria-hidden='true'
 			focusable='false'
 		>
 			for part in uiIcon('Checkmark75')
-				<path d=part.d
+				<path d=part.d transform=part.transform
 					.spectrum-UIIcon--medium=(part.scale == 'medium')
 					.spectrum-UIIcon--large=(part.scale == 'large')
 				>

@@ -4,7 +4,7 @@ import './carousel.styles'
 import '../../lib/press.styles'
 import { CarouselStore } from './carousel.store'
 import { connectStore } from '../../lib/store-tag'
-import { uiIcon } from '../../lib/ui-icons.generated'
+import { uiIcon, uiIconBox } from '../../lib/ui-icons.generated'
 
 export * from './carousel.store'
 
@@ -295,11 +295,12 @@ export tag Carousel
 						@click=previous
 					>
 						<svg.spectrum-Carousel-chevron.spectrum-UIIcon.spectrum-UIIcon-ChevronLeft100
+							viewBox=uiIconBox('ChevronLeft100')
 							focusable='false'
 							aria-hidden='true'
 						>
 							for part in uiIcon('ChevronLeft100')
-								<path d=part.d
+								<path d=part.d transform=part.transform
 									.spectrum-UIIcon--medium=(part.scale == 'medium')
 									.spectrum-UIIcon--large=(part.scale == 'large')
 								>
@@ -322,11 +323,12 @@ export tag Carousel
 						@click=next
 					>
 						<svg.spectrum-Carousel-chevron.spectrum-UIIcon.spectrum-UIIcon-ChevronRight100
+							viewBox=uiIconBox('ChevronRight100')
 							focusable='false'
 							aria-hidden='true'
 						>
 							for part in uiIcon('ChevronRight100')
-								<path d=part.d
+								<path d=part.d transform=part.transform
 									.spectrum-UIIcon--medium=(part.scale == 'medium')
 									.spectrum-UIIcon--large=(part.scale == 'large')
 								>

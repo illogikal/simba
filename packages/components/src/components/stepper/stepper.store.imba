@@ -42,6 +42,10 @@ export const StepperStore = types.model('StepperStore', {
 		get sizeClass
 			"spectrum-Stepper--size{store.size}"
 
+		# the field inside is a Textfield and takes that package's own size class
+		get textfieldSizeClass
+			"spectrum-Textfield--size{store.size}"
+
 		# the value pulled onto a step and inside its bounds — what the field actually shows
 		get steppedValue
 			toStep(store.value, store.min, store.max, store.step)

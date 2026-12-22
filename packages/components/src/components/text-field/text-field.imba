@@ -7,7 +7,7 @@ import { connectStore } from '../../lib/store-tag'
 import { FieldLabel } from '../field-label/field-label'
 import { HelpText } from '../help-text/help-text'
 import { Icon } from '../icon/icon'
-import { uiIcon } from '../../lib/ui-icons.generated'
+import { uiIcon, uiIconBox } from '../../lib/ui-icons.generated'
 
 export * from './text-field.store'
 
@@ -70,7 +70,7 @@ export tag TextField
 						<FieldLabel.spectrum-TextField-label
 							label=store.label
 							size=store.size
-							side=(store.sideLabel ? 'left' : 'top')
+							side=(store.sideLabel ? 'left' : 'none')
 							required=store.required
 							disabled=store.disabled
 							forId=(self.id ? "{self.id}-input" : '')
@@ -100,11 +100,12 @@ export tag TextField
 					>
 				elif store.isValid
 					<svg.spectrum-Textfield-validationIcon.spectrum-TextField-validationIcon.spectrum-UIIcon.spectrum-UIIcon-Checkmark100
+						viewBox=uiIconBox('Checkmark100')
 						focusable='false'
 						aria-hidden='true'
 					>
 						for part in uiIcon('Checkmark100')
-							<path d=part.d
+							<path d=part.d transform=part.transform
 								.spectrum-UIIcon--medium=(part.scale == 'medium')
 								.spectrum-UIIcon--large=(part.scale == 'large')
 							>

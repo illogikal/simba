@@ -8,6 +8,7 @@ import '../../lib/popover.styles'
 import '../calendar/calendar.styles'
 import { DatePickerStore } from './date-picker.store'
 import { connectStore } from '../../lib/store-tag'
+import { HelpText } from '../help-text/help-text'
 import { todayDay } from '../../lib/calendar'
 import { Calendar } from '../calendar/calendar'
 import { Popover } from '../popover/popover'
@@ -219,5 +220,14 @@ export tag DatePicker
 				# keyboard rules and one place where a range is worked out — not two that have
 				# to be kept in step.
 				<Calendar$calendar store=store @change=handleCalendarChange>
+		if store.shownHelp
+			<HelpText.spectrum-DatePicker-help
+				label=store.shownHelp
+				size=store.size
+				variant=(store.isInvalid ? 'negative' : 'neutral')
+				# nothing inside these draws the alert, so the words carry it
+				icon=store.isInvalid
+				disabled=store.disabled
+			>
 
 connectStore(DatePicker, DatePickerStore)

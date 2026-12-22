@@ -1,7 +1,7 @@
 # All of the ClearButton's styles: Spectrum's clear button CSS, copied into Imba by
 # `bun run styles`, and the tag's own rules in the file's "Local styles" section.
 import './clear-button.styles'
-import { uiIcon } from '../../lib/ui-icons.generated'
+import { uiIcon, uiIconBox } from '../../lib/ui-icons.generated'
 # a clear button presses like every other button of ours
 import '../../lib/press.styles'
 import { ClearButtonStore } from './clear-button.store'
@@ -40,11 +40,12 @@ export tag ClearButton
 			<span.spectrum-ClearButton-fill>
 				# Spectrum's own cross, from the UI icon set.
 				<svg.spectrum-ClearButton-icon.spectrum-UIIcon.{store.crossClass}
+					viewBox=uiIconBox(store.crossName)
 					focusable='false'
 					aria-hidden='true'
 				>
 					for part in uiIcon(store.crossName)
-						<path d=part.d
+						<path d=part.d transform=part.transform
 							.spectrum-UIIcon--medium=(part.scale == 'medium')
 							.spectrum-UIIcon--large=(part.scale == 'large')
 						>

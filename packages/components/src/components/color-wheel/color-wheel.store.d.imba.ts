@@ -10,12 +10,15 @@ export interface ColorWheelProps {
 	size: string;
 	thickness: string;
 	validation: "valid" | "invalid" | "neutral";
+	helpText: string;
+	errorText: string;
 	disabled: boolean;
 }
 
 export interface ColorWheelInstance extends ColorWheelProps, StoreActions<ColorWheelProps>, IStateTreeNode {
 	readonly isValid: boolean;
 	readonly isInvalid: boolean;
+	readonly shownHelp: string;
 	readonly ariaInvalid: unknown;
 	readonly picked: unknown;
 	readonly color: string;

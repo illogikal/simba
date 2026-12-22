@@ -1851,3 +1851,256 @@ In a *selector* it is not noise. `table.styles.imba` has eleven rules that read
 different classes, specificity (0,2,0), and collapsing them to one would drop it to (0,1,0) and
 hand the argument to whichever Spectrum rule they were written to beat. They are left doubled on
 purpose. Anything that tidies CSS by hand should know the difference.
+
+## Run 1 of the fix list: seven alignment faults, four of them the same mistake
+
+### `display` written over Spectrum's
+
+Three components had one local rule, `display: inline-block`, on the element Spectrum writes its
+own layout against:
+
+| | Spectrum's rule | what ours did |
+| --- | --- | --- |
+| HelpText | `display: flex` | stacked the alert icon above the message |
+| Tag | `display: inline-flex; align-items: center` | dropped the label 9px and stretched the clear button |
+| ProgressBar (last batch) | `display: inline-flex` | stacked the Meter's label, value and track |
+
+All three were written to keep a custom element from being plain `inline` with no box. **That is
+what `inline-flex` is for.** `inline-block` buys the box and throws away the row, and because the
+component still *looks* like a component, the fault reads as "the icon is in the wrong place"
+rather than "the display is wrong".
+
+Worth a check of its own: any rule in a component's own section that sets `display` on the same
+selector Spectrum sets it on is almost certainly a bug. There are none left today.
+
+### A side the FieldLabel does not have
+
+`FIELD_LABEL_SIDES` is `none | left | right`, and Spectrum's margin rule is written against
+`.spectrum-FieldLabel--left, .spectrum-FieldLabel--right`. The FieldGroup asked for
+`side='start'`, so the class came out `.spectrum-FieldLabel--start`, which matches nothing: no
+margin beside the group, and no `inline-block`, so as a flex child the label stretched down the
+group's whole height. The RadioGroup draws through the FieldGroup, so it had it too — one word
+fixed both. TextField and TextArea asked for `'top'`, which is equally not a side; it means the
+same as `'none'` and matched nothing, so nothing moved when it was corrected.
+
+A side label beside a group now gets Spectrum's generic `--spectrum-field-label-side-padding-right`,
+12px. **A TextField's side label gets 20px**, from a token of its own,
+`--spectrum-textfield-label-spacing-inline-side-label`. Both are Spectrum's numbers and they do
+not agree with each other; left as found rather than picking one.
+
+### Two measurements that were nobody's fault but ours
+
+- **The Meter's row.** Spectrum gives the label and the value a 4px top margin for the stacked
+  layout, where they sit above the track. `align-items: center` counts margins, so in a row the
+  words sat two pixels below the line they label. Zeroed for the side-label row only.
+- **The vertical drop indicator.** Spectrum hangs a circle off each end with `margin-block` of
+  one circle, and our own rule asked for `min-block-size: 100%`. Height plus margins came to two
+  circles more than the holder, and the overflow went out of the bottom, so the line sat half a
+  circle low. The minimum now takes the margins off.
+
+### Where the validation state belongs
+
+On Spectrum's field wrapper — `.spectrum-Textfield` — not on the host and not on the input.
+Spectrum's rules read `.spectrum-Textfield.is-invalid …`, and the border colour comes from a token
+the wrapper sets. The Search had lost the class entirely and drew a grey border where it should
+have been red; TextField and TextArea already carry it in the right place.
+
+### A component that builds on another has to outrank it
+
+The Search draws with the Textfield's CSS: its input carries both `.spectrum-Textfield-input` and
+`.spectrum-Search-input`. Both selectors are one class, so neither outranks the other and the
+winner is whichever the built stylesheet happens to put last. Writing the Search's rules as
+`.spectrum-Textfield-input.spectrum-Search-input` settles it: two classes beat one, whatever the
+order.
+
+Every element in the library that carries one component's part beside another's, and the rules
+that had to be qualified:
+
+| component | its part | sits on |
+| --- | --- | --- |
+| Search | `-input` | `.spectrum-Textfield-input` |
+| DatePicker | `-input` | `.spectrum-Textfield-input` |
+| TextField | `-input`, `-count` | `.spectrum-Textfield-input`, `-characterCount` |
+| TextArea | `-input`, `-count` | `.spectrum-Textfield-input`, `-characterCount` |
+| GalleryCard | `-preview`, `-body` | `.spectrum-Card-preview`, `-body` |
+
+Eighteen selectors in all. Seventeen changed nothing, because our rules already sat later in the
+file than the ones they were competing with — the order was doing the work that specificity should
+have been doing, which is the part worth noticing: those rules were one file reshuffle away from
+breaking.
+
+**The eighteenth was already broken.** The GalleryCard declares `aspect-ratio: 3 / 2` and a
+`gray-200` background for its preview, and the Card's rules were winning, so neither applied. The
+preview is now 3:2 and grey as written. Nothing in the test suite had anything to say about it;
+the snapshot comparison is what found it.
+
+Two near-misses while scanning for these: `.spectrum-TextField` and Spectrum's own
+`.spectrum-Textfield` differ only in the case of one letter, as do `.spectrum-ComboBox` and
+`.spectrum-Combobox`. A search for one of them does not find the other.
+
+### The group's help text was beside the group, not under it
+
+A side-labelled group put its help and error text to the *right* of the fields, level with their
+top, instead of underneath them. The rule meant to place it —
+`.spectrum-FieldGroup--sidelabel .spectrum-FieldGroup-help { grid-column: 2 }` — had been dead for
+as long as it had existed, because the side-label layout was `flex-direction: row` and
+`grid-column` means nothing in a flex container. The help text was simply the third item in the
+row.
+
+It is a two-column grid now, which is the shape the help rule was written for and the shape a
+side-labelled TextField already had: label in the first column, fields and their help stacked in
+the second. Auto-placement does the rest — naming the column is enough to drop the help into the
+second row, because the fields hold the first. The spacing under the group is now 8px, the same
+as the stacked layout.
+
+The RadioGroup draws through the FieldGroup, so this fixed it too, and those two are the only
+groups in the library.
+
+One thing left as found: the comment above the help rule says the words "sit under everything
+rather than under the fields' own column", while the rule puts them under the fields. Neither had
+been in effect, so there was nothing to preserve either way; the rule won because it matches the
+TextField. Worth a decision if the comment was the intent.
+
+### A width that has nothing to fill
+
+`fullWidth` on the Meter meant nothing on the docs stage, and the first attempt at it made the bar
+*disappear*. A bar has no width of its own to ask for, so `inline-size: 100%` in a holder that
+sizes itself to its contents is circular: the holder asks the contents how wide they are, the bar
+says "as wide as you are", and both settle on the width of the words. `flex: 1` on the track then
+divided up no free space at all and gave it zero.
+
+Two things fix it. The variant carries a floor of Spectrum's own meter width, so it is never
+narrower than an ordinary meter and grows from there. And the docs preview puts a full-width meter
+in a 420px holder, because the stage is `display: flex; justify-content: center` — it gives every
+preview exactly its own width, so **no component can show a full-width variant on the stage
+without a holder of its own**. Worth knowing before adding `fullWidth` to anything else.
+
+## The icons had no canvas, and eight fields had nowhere to say what was wrong
+
+### Every UI icon was drawn in the corner of its box
+
+Spectrum's UI icons are shipped as bare paths with no viewBox, on the understanding that the
+stylesheet sizes the `<svg>` to exactly the space the drawing was made for. That stylesheet was
+never generated into this repo, so each component sized its own icon by hand — and the moment a
+box is bigger than the drawing, a drawing with no viewBox sits in the top-left of it with the
+slack hanging off the right and the bottom. **All 59 icons in the library were like this**, the
+checkbox's tick worst of all: a 10-unit mark in a 14px box, 4px out of true.
+
+The canvases are written down, just not where the paths are. The package ships a sprite per
+scale, and each `<symbol>` in it carries the viewBox the loose files leave out:
+
+    <symbol id="Checkmark100" viewBox="0 0 10 10">
+
+So `bun run ui-icons` now reads the sprites as well, records each icon's canvas, and every
+component sets `viewBox=uiIconBox(name)`. One `<svg>` holds both scales and can carry only one
+viewBox, so the medium canvas — the one Spectrum shows unless the page is at the large scale —
+is the space for both, and the large drawing is scaled into it by a transform the generator
+works out. Which of the two is painted stays the stylesheet's business, as before.
+
+Chevron50 is the one icon the sprites give no viewBox. Its family runs 8, 10, 10, 12, 14, 16, 18
+at medium, and the drawing's own coordinates reach 6.3 across, so it is written down as 8×8 with
+a note. Anything else turning up without a canvas throws rather than guessing.
+
+**The marks are bigger now, and that is the fix, not a side effect.** A drawing that was sitting
+at 1:1 in a corner now fills the box its component asked for — the crosses go 8px to 10, the
+checkmark 9 to 13 — because that box is the size Spectrum's own token specifies, and upstream
+pairs that token with the sprite's viewBox to get exactly this. Twelve components' snapshots
+moved, all of them icons growing into their boxes.
+
+### Help and error text for the fields that validate
+
+Eight had a validation state and nowhere to say what was wrong: checkbox, dial, combo box, date
+picker, colour slider, colour area, colour wheel — and the switch, which has help text but no
+error text, because its store says plainly why it has no validation at all ("it takes effect as
+soon as it is flicked... there is nothing to be wrong about either"). Each one takes `helpText`
+and `errorText`, shows the error in place of the help while it is invalid, and carries the words
+in all five languages.
+
+The alert icon goes in the words for everything except the combo box, which draws its own mark
+inside the field, as the text field does. The rule is one mark per field, not two.
+
+### A colour that emphasis cannot throw away
+
+Spectrum gives the Tag sizes and nothing else, so its colours are built the way the Badge's are,
+from the palette's own tokens: twenty of them, each with a soft form that puts a tint of the hue
+behind the words and the hue's dark step in them.
+
+The catch was `emphasized`. Spectrum sets the emphasized background as a property rather than
+through the token the rest of the file reads, so a colour that set only the ordinary token was
+thrown away the moment a tag was emphasized — a red tag came out accent blue. Each colour sets
+the emphasized tokens too, one step stronger, so emphasis still says this tag matters, in the
+colour it was given.
+
+A colour of the page's own arrives either as the `ownColor` prop or as `--mod-tag-*` in a
+stylesheet, and **the prop writes those same hooks inline**, which is the only way to make a prop
+beat a stylesheet without guessing at specificity.
+
+### The stepper was drawing half a field
+
+Its CSS is Spectrum's own, and Spectrum's stepper CSS draws the frame and the button column and
+nothing else: the field inside is a Textfield and the two buttons are InfieldButtons, each styled
+by its own package. The old implementation had that markup; this one had an unstyled `<input>`
+and two hand-rolled buttons, so the field showed the browser's own border and the buttons stood
+off the end of it. The giveaway was in the stepper's own CSS all along —
+`--mod-infield-button-stacked-bottom-border-radius-end-end` is not a hook you write unless there
+is an InfieldButton to aim it at.
+
+Rebuilt on the old structure, with the chevrons from the generated paths rather than the sprite
+references the old repo used. Three things came with it:
+
+- The input carries `.spectrum-Textfield-input` as well as its own class, so every stepper rule
+  on it is written `.spectrum-Textfield-input.spectrum-Stepper-input` — the same qualifying the
+  Search needed, for the same reason.
+- The host is a column. `inline-block` was enough while HelpText was a block; now that it is an
+  inline flex row, the help text sat beside the field instead of under it.
+- The buttons are out of the tab order but no longer `aria-hidden`, which is what put *"Blocked
+  aria-hidden on an element because its descendant retained focus"* in the console.
+
+### Two ways a test run lied
+
+`bun test … | tail -4` reports the exit code of `tail`, which is always 0, and four lines was not
+enough to reach the pass and fail counts. A run with a real failure in it looked clean twice over.
+Redirect to a file and read the counts out of it: `bun test … > log 2>&1; echo $?`.
+
+The failure itself was honest — the rebuilt stepper no longer has `.spectrum-Stepper-button--stepUp`
+for the behaviour test to click, and the test was updated with the markup.
+
+## The split view could only ever hold two panes
+
+### Panes are the children now, and a slot puts them all in one place
+
+The view had two named slots and one bar. Panes are the children in order now, and a bar appears
+between each pair of them, up to four panes. That changes where the bars can be: a slot puts
+everything that came with the tag in one position, so the bars are rendered after the panes and
+`order` puts them back between them. The panes keep their own identity — the view gives each one a
+share as a flex basis and a place in the row, and nothing else.
+
+Two things follow from the panes being the page's own elements rather than boxes this tag wraps
+around them. They need `box-sizing: border-box`, because Spectrum's `block-size: 100%` on top of a
+pane with padding of its own made the panes 204px tall in a 180px view. And the count is only known
+once the children are there, so the render that draws the right number of bars has to be the tick
+after the first one — a render cannot ask for another one while it is still going on, so
+`imba.commit!` called straight from `rendered` does nothing at all.
+
+### A range in a store file throws where nothing can see it
+
+`[1 .. n].map(…)` compiles to a `range` helper that the store bundle does not carry. `sizesFor`
+threw for anything but two panes, inside a promise, silently: the three panes rendered and the
+second bar never did, and the panes kept none of the classes the same pass would have given them.
+`new Array(n).fill(…)` instead. Exclusive ranges in a tag file (`[0 ... count]`) compile to an
+inline loop and are fine — it is the inclusive form in a store that is not.
+
+### The stylesheet had its local section twice
+
+An orphan copy of the local styles sat above the `# ==== Local styles` marker, left behind by the
+sweep that cut these files loose from `@spectrum-css`. Both copies were live, the later one won,
+and the first fix to the folding rules went into the one that lost. Worth knowing because nothing
+checks it: `styles --check` only compares what the generator produces, and split-view is no longer
+in `SOURCES`, so its whole file is unchecked. A scan found no other component with one.
+
+### Spectrum was already ready to fold both ways
+
+`collapsible` folded the first pane only. Spectrum's own stylesheet has had
+`.is-collapsed-start` and `.is-collapsed-end` rules for the gripper all along — this repo set a
+plain `is-collapsed` that matched none of them, so a folded pane never turned its grip towards the
+room it would come back into. Folding either way came with the names Spectrum already uses.

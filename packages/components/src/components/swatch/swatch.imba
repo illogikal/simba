@@ -5,7 +5,7 @@ import '../../lib/press.styles'
 import { SwatchStore } from './swatch.store'
 import { connectStore } from '../../lib/store-tag'
 import { Icon } from '../icon/icon'
-import { uiIcon } from '../../lib/ui-icons.generated'
+import { uiIcon, uiIconBox } from '../../lib/ui-icons.generated'
 
 export * from './swatch.store'
 
@@ -58,11 +58,12 @@ export tag Swatch
 					# Spectrum's own dash, by name from the UI icon set: "it depends which one",
 					# rather than a colour of its own.
 					<svg.spectrum-Swatch-mixedValueIcon.spectrum-Swatch-mixed.spectrum-UIIcon.spectrum-UIIcon-Dash100
+						viewBox=uiIconBox('Dash100')
 						focusable='false'
 						aria-hidden='true'
 					>
 						for part in uiIcon('Dash100')
-							<path d=part.d
+							<path d=part.d transform=part.transform
 								.spectrum-UIIcon--medium=(part.scale == 'medium')
 								.spectrum-UIIcon--large=(part.scale == 'large')
 							>

@@ -27,7 +27,7 @@ let nextId = 0
 #
 # The colour components raise their own while a drag is in progress, and place it inside the
 # handle, which is the box Spectrum positions it against. They also turn it over — `flipped` —
-# when the handle is near the top of the window, where an upright bubble would be drawn off the
+# when the handle is near the top of the window, where an vertical bubble would be drawn off the
 # edge and show nothing.
 export tag ColorLoupe
 	#id = "isn-colorloupe-{nextId++}"

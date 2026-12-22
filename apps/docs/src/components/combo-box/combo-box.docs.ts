@@ -27,6 +27,8 @@ export const comboBoxDocs = defineDocs({
 		readOnly: { type: "boolean", default: false, group: "state" },
 		open: { type: "boolean", default: false, group: "state" },
 		active: { type: "number", default: -1, min: -1, max: 50, step: 1, group: "state", hidden: true },
+		helpText: { type: "string", default: "", group: "content" },
+		errorText: { type: "string", default: "", group: "content" },
 	},
 	events: ["input", "change", "open"],
 	presets: [

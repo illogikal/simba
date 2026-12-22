@@ -1832,7 +1832,7 @@ global css .spectrum-ComboBox-host .spectrum-Combobox-textfield.is-valid .spectr
 
 # The valid and invalid marks, drawn rather than fetched: Spectrum positions the box they sit
 # in, and they take their colour from the state it sets.
-global css .spectrum-ComboBox-validationIcon
+global css .spectrum-Textfield-validationIcon.spectrum-ComboBox-validationIcon
 	inline-size: var(--mod-combo-box-validation-icon-size, var(--spectrum-workflow-icon-size-100))
 	block-size: var(--mod-combo-box-validation-icon-size, var(--spectrum-workflow-icon-size-100))
 

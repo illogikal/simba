@@ -27,6 +27,8 @@ export const colorSliderDocs = defineDocs({
 		validation: { type: "enum", default: "neutral", group: "state", options: enumOptions(VALIDATION_STATES) },
 		fullWidth: { type: "boolean", default: false, group: "appearance" },
 		disabled: { type: "boolean", default: false, group: "state" },
+		helpText: { type: "string", default: "", group: "content" },
+		errorText: { type: "string", default: "", group: "content" },
 	},
 	presets: [
 		{ id: "default", values: {} },

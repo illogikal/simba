@@ -1,6 +1,30 @@
 import { types } from 'mobx-state-tree'
 import { storeActions, storeFactory } from '../../lib/store-tag'
 
+# The colours a Tag can take, which are the Badge's: the six that mean something, then the hues
+# that mean whatever a page decides. Each one has a soft form as well, set by `soft`.
+export const TAG_SEMANTIC_COLORS = ['accent', 'informative', 'neutral', 'positive', 'notice', 'negative']
+
+export const TAG_HUE_COLORS = [
+	'gray'
+	'red'
+	'orange'
+	'yellow'
+	'chartreuse'
+	'celery'
+	'green'
+	'seafoam'
+	'cyan'
+	'blue'
+	'indigo'
+	'purple'
+	'fuchsia'
+	'magenta'
+]
+
+# `none` first: a tag without a colour is the ordinary grey one, which is most of them.
+export const TAG_COLORS = ['none'].concat(TAG_SEMANTIC_COLORS).concat(TAG_HUE_COLORS)
+
 export const TAG_SIZES = ['S', 'M', 'L']
 
 # Everything a Tag shows: one thing that has been chosen or applied, drawn as a chip, with an
@@ -19,6 +43,15 @@ export const TagStore = types.model('TagStore', {
 	removable: types.optional(types.boolean, no)
 	selected: types.optional(types.boolean, no)
 	emphasized: types.optional(types.boolean, no)
+
+	# One of TAG_COLORS. `emphasized` still does what it did: a colour says which tag this is,
+	# emphasis says it matters.
+	color: types.optional(types.enumeration('TagColor', TAG_COLORS), 'none')
+	# The same colour held back: a tint behind the words rather than under them.
+	soft: types.optional(types.boolean, no)
+	# A colour of the page's own, as any CSS colour. It beats `color`, and it beats
+	# `--mod-tag-color` set in a stylesheet, because a prop written beside the tag should.
+	ownColor: types.optional(types.string, '')
 	# Something is wrong with this one — too many, not allowed, not found. Spectrum draws it in
 	# the negative colour, and it is still read out as a tag.
 	invalid: types.optional(types.boolean, no)
@@ -36,6 +69,23 @@ export const TagStore = types.model('TagStore', {
 	listRole: types.optional(types.string, '')
 }).views(do(store)
 	{
+		# the colour class: the page's own colour, or one of the named ones, each with a soft form
+		get colorClass
+			let name = store.ownColor ? 'own' : (store.color == 'none' ? '' : store.color)
+			name ? "spectrum-Tag--{name}{store.soft ? '-soft' : ''}" : ''
+
+		# The page's own colour, written as an inline style so that it beats a stylesheet: a prop
+		# set beside the tag should outrank `--mod-tag-*` set somewhere else, and inline is the
+		# only way to say that without guessing at specificity. Soft holds the hue behind the
+		# words instead of under them.
+		get ownColorStyle
+			return '' unless store.ownColor
+			let own = store.ownColor
+			if store.soft
+				"--mod-tag-background-color: color-mix(in srgb, {own} 20%, transparent); --mod-tag-border-color: color-mix(in srgb, {own} 45%, transparent); --mod-tag-content-color: {own}"
+			else
+				"--mod-tag-background-color: {own}; --mod-tag-border-color: {own}; --mod-tag-content-color: var(--spectrum-white)"
+
 		get sizeClass
 			"spectrum-Tag--size{store.size}"
 

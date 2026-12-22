@@ -27,6 +27,10 @@ export const DatePickerStore = types.compose(
 		quiet: types.optional(types.boolean, no)
 		# Whether the day the field holds has been checked, and how it came out (see lib/field.ts).
 		validation: types.optional(types.enumeration('DatePickerValidation', VALIDATION_STATES), 'neutral')
+		# The words underneath: what is expected, and what went wrong. The error is shown in
+		# place of the help text while the field is invalid.
+		helpText: types.optional(types.string, '')
+		errorText: types.optional(types.string, '')
 		# Fill the column the field is in, rather than Spectrum's own fixed width.
 		fullWidth: types.optional(types.boolean, no)
 		disabled: types.optional(types.boolean, no)
@@ -56,6 +60,10 @@ export const DatePickerStore = types.compose(
 
 		get isInvalid
 			store.validation == 'invalid'
+
+		# the words underneath: the error while it is invalid, the help text otherwise
+		get shownHelp
+			store.isInvalid and store.errorText ? store.errorText : store.helpText
 
 		get ariaInvalid
 			ariaInvalidFor(store.validation)

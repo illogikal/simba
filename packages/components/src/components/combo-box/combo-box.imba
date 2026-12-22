@@ -7,12 +7,13 @@ import '../../lib/validation.styles'
 import '../../lib/popover.styles'
 import { ComboBoxStore } from './combo-box.store'
 import { connectStore } from '../../lib/store-tag'
+import { HelpText } from '../help-text/help-text'
 import { Menu, MenuItem } from '../menu/menu'
 import { Popover } from '../popover/popover'
 import { PickerButton } from '../picker-button/picker-button'
 import { ProgressCircle } from '../progress-circle/progress-circle'
 import { Icon } from '../icon/icon'
-import { uiIcon } from '../../lib/ui-icons.generated'
+import { uiIcon, uiIconBox } from '../../lib/ui-icons.generated'
 
 export * from './combo-box.store'
 
@@ -176,11 +177,12 @@ export tag ComboBox
 				# is good, its workflow alert when it says it isn't.
 				if store.isValid
 					<svg.spectrum-Textfield-validationIcon.spectrum-ComboBox-validationIcon.spectrum-UIIcon.spectrum-UIIcon-Checkmark100
+						viewBox=uiIconBox('Checkmark100')
 						focusable='false'
 						aria-hidden='true'
 					>
 						for part in uiIcon('Checkmark100')
-							<path d=part.d
+							<path d=part.d transform=part.transform
 								.spectrum-UIIcon--medium=(part.scale == 'medium')
 								.spectrum-UIIcon--large=(part.scale == 'large')
 							>
@@ -253,5 +255,12 @@ export tag ComboBox
 							id="{self.id or 'combobox'}-row-{index}"
 							@pointerdown.prevent=(pick(item))
 						>
+		if store.shownHelp
+			<HelpText.spectrum-ComboBox-help
+				label=store.shownHelp
+				size=store.size
+				variant=(store.isInvalid ? 'negative' : 'neutral')
+				disabled=store.disabled
+			>
 
 connectStore(ComboBox, ComboBoxStore)

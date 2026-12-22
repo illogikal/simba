@@ -5,7 +5,7 @@ import '../../lib/press.styles'
 import { TableStore } from './table.store'
 import { connectStore } from '../../lib/store-tag'
 import { Checkbox } from '../checkbox/checkbox'
-import { uiIcon } from '../../lib/ui-icons.generated'
+import { uiIcon, uiIconBox } from '../../lib/ui-icons.generated'
 
 export * from './table.store'
 
@@ -16,6 +16,7 @@ export tag TableArrow
 
 	<self>
 		<svg.spectrum-UIIcon.spectrum-UIIcon-ChevronDown100
+			viewBox=uiIconBox('ChevronDown100')
 			.spectrum-Table-sortedIcon=(mark == 'sorted')
 			.spectrum-Table-disclosureIcon=(mark == 'disclosure')
 			.spectrum-Table-arrow
@@ -23,7 +24,7 @@ export tag TableArrow
 			aria-hidden='true'
 		>
 			for part in uiIcon('ChevronDown100')
-				<path d=part.d
+				<path d=part.d transform=part.transform
 					.spectrum-UIIcon--medium=(part.scale == 'medium')
 					.spectrum-UIIcon--large=(part.scale == 'large')
 				>

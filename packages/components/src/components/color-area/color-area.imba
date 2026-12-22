@@ -4,6 +4,7 @@ import './color-area.styles'
 import '../../lib/validation.styles'
 import { ColorAreaStore } from './color-area.store'
 import { connectStore } from '../../lib/store-tag'
+import { HelpText } from '../help-text/help-text'
 import { paintArea } from '../../lib/paint-area'
 import { ColorHandle } from '../color-handle/color-handle'
 import { loupeRoom, loupeWouldOverflow } from '../../lib/loupe-room'
@@ -162,6 +163,15 @@ export tag ColorArea
 				@blur=handleBlur
 				@input=handleInput
 				@change=handleChange
+			>
+		if store.shownHelp
+			<HelpText.spectrum-ColorArea-help
+				label=store.shownHelp
+				size=store.size
+				variant=(store.isInvalid ? 'negative' : 'neutral')
+				# nothing inside these draws the alert, so the words carry it
+				icon=store.isInvalid
+				disabled=store.disabled
 			>
 
 connectStore(ColorArea, ColorAreaStore)

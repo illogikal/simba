@@ -4,6 +4,7 @@ import './dial.styles'
 import '../../lib/validation.styles'
 import { DIAL_START, DIAL_SWEEP, DialStore } from './dial.store'
 import { connectStore } from '../../lib/store-tag'
+import { HelpText } from '../help-text/help-text'
 
 export * from './dial.store'
 
@@ -98,5 +99,14 @@ export tag Dial
 			# because the range input already says the value.
 			if store.showValue
 				<div.spectrum-Dial-value ariaHidden='true'> store.valueText
+		if store.shownHelp
+			<HelpText.spectrum-Dial-help
+				label=store.shownHelp
+				size=store.size
+				variant=(store.isInvalid ? 'negative' : 'neutral')
+				# nothing inside these draws the alert, so the words carry it
+				icon=store.isInvalid
+				disabled=store.disabled
+			>
 
 connectStore(Dial, DialStore)

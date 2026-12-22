@@ -1,13 +1,18 @@
 # All of the Stepper's styles: Spectrum's stepper CSS, copied into Imba by `bun run styles`,
 # and the tag's own rules in the file's "Local styles" section.
 import './stepper.styles'
+# Spectrum's stepper CSS draws the frame and the button column, and nothing else: the field
+# inside it is a Textfield and the two buttons are InfieldButtons, each styled by its own
+# package. Without these the input keeps the browser's own border and the buttons stand off
+# the end of the field instead of joining it.
+import '../text-field/text-field.styles'
 import '../../lib/press.styles'
 import '../../lib/validation.styles'
 import { StepperStore } from './stepper.store'
 import { connectStore } from '../../lib/store-tag'
 import { FieldLabel } from '../field-label/field-label'
 import { HelpText } from '../help-text/help-text'
-import { uiIcon } from '../../lib/ui-icons.generated'
+import { InFieldButton } from '../in-field-button/in-field-button'
 
 export * from './stepper.store'
 
@@ -85,6 +90,10 @@ export tag Stepper
 			report!
 
 	def rendered
+		# The buttons do with a press what the arrow keys already do from the field, so they stay
+		# out of the tab order rather than giving a form three stops where it has one control.
+		for button in [$up, $down] when button and button.button
+			button.button.tabIndex = -1
 		return unless $input
 		# The field follows the store, except while it is being typed into: pulling "1" onto a
 		# step as the reader reaches for "12" would fight them. A press or an arrow key is not
@@ -102,61 +111,53 @@ export tag Stepper
 				.is-disabled=store.disabled
 				style=store.autoWidthStyle
 			>
-				<input$input.spectrum-Stepper-input
-					type='text'
-					inputMode='decimal'
-					role='spinbutton'
-					name=(store.name or null)
-					disabled=store.disabled
-					readOnly=(store.readOnly or !store.typable)
-					ariaValueNow=String(store.steppedValue)
-					ariaValueMin=String(store.min)
-					ariaValueMax=String(store.max)
-					# the written label is not tied to the field by `for`, so the field carries
-					# the name itself (axe: label)
-					ariaLabel=(store.label or 'Stepper')
-					ariaInvalid=store.ariaInvalid
-					@input=handleInput
-					@blur=handleBlur
-					@keydown=handleKeydown
+				<div.spectrum-Stepper-textfield.spectrum-Textfield.{store.textfieldSizeClass}
+					.spectrum-Textfield--quiet=store.quiet
+					.is-invalid=store.isInvalid
+					.is-disabled=store.disabled
 				>
+					<input$input.spectrum-Stepper-input.spectrum-Textfield-input
+						type='text'
+						inputMode='decimal'
+						role='spinbutton'
+						name=(store.name or null)
+						disabled=store.disabled
+						readOnly=(store.readOnly or !store.typable)
+						ariaValueNow=String(store.steppedValue)
+						ariaValueMin=String(store.min)
+						ariaValueMax=String(store.max)
+						# the written label is not tied to the field by `for`, so the field carries
+						# the name itself (axe: label)
+						ariaLabel=(store.label or 'Stepper')
+						ariaInvalid=store.ariaInvalid
+						@input=handleInput
+						@blur=handleBlur
+						@keydown=handleKeydown
+					>
 				# Spectrum draws the two buttons as one block at the end of the field. They are
-				# not in the tab order: the field has the keyboard and the arrow keys do what
-				# they do, so a reader tabbing through a form does not meet three stops where
-				# there is one control.
+				# kept out of the tab order in `rendered`: the field has the keyboard and its
+				# arrow keys do the stepping, so a form has one stop here rather than three.
+				# They are not hidden from a reader, though — a button that holds focus must not
+				# be, and one that was is what put a warning in the console.
 				<span.spectrum-Stepper-buttons>
-					<button.spectrum-Stepper-button.spectrum-Stepper-button--stepUp.spectrum-Pressable
-						type='button'
-						tabIndex='-1'
-						ariaHidden='true'
+					<InFieldButton$up
+						position='top'
+						icon='ChevronUp'
+						size=store.size
+						quiet=store.quiet
+						label='Step up'
 						disabled=(store.inert or store.atMax)
 						@click=(nudge(1))
 					>
-						<svg.spectrum-Stepper-mark.spectrum-UIIcon.spectrum-UIIcon-ChevronUp75
-							focusable='false'
-							aria-hidden='true'
-						>
-							for part in uiIcon('ChevronUp75')
-								<path d=part.d
-									.spectrum-UIIcon--medium=(part.scale == 'medium')
-									.spectrum-UIIcon--large=(part.scale == 'large')
-								>
-					<button.spectrum-Stepper-button.spectrum-Stepper-button--stepDown.spectrum-Pressable
-						type='button'
-						tabIndex='-1'
-						ariaHidden='true'
+					<InFieldButton$down
+						position='bottom'
+						icon='ChevronDown'
+						size=store.size
+						quiet=store.quiet
+						label='Step down'
 						disabled=(store.inert or store.atMin)
 						@click=(nudge(-1))
 					>
-						<svg.spectrum-Stepper-mark.spectrum-UIIcon.spectrum-UIIcon-ChevronDown75
-							focusable='false'
-							aria-hidden='true'
-						>
-							for part in uiIcon('ChevronDown75')
-								<path d=part.d
-									.spectrum-UIIcon--medium=(part.scale == 'medium')
-									.spectrum-UIIcon--large=(part.scale == 'large')
-								>
 			if store.shownHelp
 				<HelpText.spectrum-Stepper-help
 					label=store.shownHelp

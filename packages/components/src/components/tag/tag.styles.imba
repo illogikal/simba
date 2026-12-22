@@ -406,8 +406,445 @@ global css .spectrum.spectrum--express
 #
 # Everything the Tag adds to Spectrum. Spectrum's own rules are above.
 
+# Inline so a row of tags flows, but a flex row: Spectrum's own rule above is
+# `display: inline-flex; align-items: center`, and the label and clear button are placed against
+# it — `inline-block` here dropped the label below the middle and stretched the clear button.
 global css .spectrum-Tag
-	display: inline-block
+	display: inline-flex
+
+# The clear button is as tall as the tag. Its own height token is a component height, which at
+# every size is taller than a tag, so without this it stood 11px proud at the top and bottom —
+# catching presses above and below the tag it belongs to.
+global css .spectrum-Tag .spectrum-Tag-clearButton
+	--mod-clear-button-height: var(--mod-tag-height, var(--spectrum-tag-height))
+	padding-block: 0
+
+# ---- Colours, the set the Badge offers
+#
+# Spectrum gives the Tag sizes and nothing else, so these are built the way the Badge's are:
+# from the palette's own background tokens, and set through the Tag's colour tokens rather
+# than as plain properties, so that the border, the clear button and the hover and focus
+# states follow the colour instead of arguing with it.
+#
+# A soft tag is the same hue held back: a tint of it behind the words, and the words in the
+# hue's own dark step. Both ramps turn over with the theme, so one pair of steps serves
+# light and dark.
+#
+# `emphasized` keeps its meaning on top of a colour rather than losing to it. Spectrum sets
+# the emphasized background as a property, not through the token the rest of the file
+# reads, so a colour that set only the ordinary token would be thrown away the moment a tag
+# was emphasized. Each colour sets the emphasized tokens too, one step stronger: emphasis
+# still says this tag matters, in the colour it was given.
+
+global css .spectrum-Tag--accent
+	--spectrum-tag-background-color: var(--spectrum-accent-background-color-default)
+	--spectrum-tag-border-color: var(--spectrum-accent-background-color-default)
+	--spectrum-tag-content-color: var(--spectrum-white)
+	--spectrum-tag-background-color-emphasized: var(--spectrum-accent-color-900)
+	--spectrum-tag-border-color-emphasized: var(--spectrum-accent-color-900)
+	--spectrum-tag-content-color-emphasized: var(--spectrum-white)
+	--spectrum-tag-background-color-emphasized-hover: var(--spectrum-accent-color-900)
+	--spectrum-tag-border-color-emphasized-hover: var(--spectrum-accent-color-900)
+
+global css .spectrum-Tag--informative
+	--spectrum-tag-background-color: var(--spectrum-informative-background-color-default)
+	--spectrum-tag-border-color: var(--spectrum-informative-background-color-default)
+	--spectrum-tag-content-color: var(--spectrum-white)
+	--spectrum-tag-background-color-emphasized: var(--spectrum-blue-900)
+	--spectrum-tag-border-color-emphasized: var(--spectrum-blue-900)
+	--spectrum-tag-content-color-emphasized: var(--spectrum-white)
+	--spectrum-tag-background-color-emphasized-hover: var(--spectrum-blue-900)
+	--spectrum-tag-border-color-emphasized-hover: var(--spectrum-blue-900)
+
+global css .spectrum-Tag--neutral
+	--spectrum-tag-background-color: var(--spectrum-neutral-background-color-default)
+	--spectrum-tag-border-color: var(--spectrum-neutral-background-color-default)
+	--spectrum-tag-content-color: var(--spectrum-white)
+	--spectrum-tag-background-color-emphasized: var(--spectrum-gray-900)
+	--spectrum-tag-border-color-emphasized: var(--spectrum-gray-900)
+	--spectrum-tag-content-color-emphasized: var(--spectrum-white)
+	--spectrum-tag-background-color-emphasized-hover: var(--spectrum-gray-900)
+	--spectrum-tag-border-color-emphasized-hover: var(--spectrum-gray-900)
+
+global css .spectrum-Tag--positive
+	--spectrum-tag-background-color: var(--spectrum-positive-background-color-default)
+	--spectrum-tag-border-color: var(--spectrum-positive-background-color-default)
+	--spectrum-tag-content-color: var(--spectrum-white)
+	--spectrum-tag-background-color-emphasized: var(--spectrum-green-900)
+	--spectrum-tag-border-color-emphasized: var(--spectrum-green-900)
+	--spectrum-tag-content-color-emphasized: var(--spectrum-white)
+	--spectrum-tag-background-color-emphasized-hover: var(--spectrum-green-900)
+	--spectrum-tag-border-color-emphasized-hover: var(--spectrum-green-900)
+
+global css .spectrum-Tag--notice
+	--spectrum-tag-background-color: var(--spectrum-notice-background-color-default)
+	--spectrum-tag-border-color: var(--spectrum-notice-background-color-default)
+	--spectrum-tag-content-color: var(--spectrum-white)
+	--spectrum-tag-background-color-emphasized: var(--spectrum-orange-900)
+	--spectrum-tag-border-color-emphasized: var(--spectrum-orange-900)
+	--spectrum-tag-content-color-emphasized: var(--spectrum-white)
+	--spectrum-tag-background-color-emphasized-hover: var(--spectrum-orange-900)
+	--spectrum-tag-border-color-emphasized-hover: var(--spectrum-orange-900)
+
+global css .spectrum-Tag--negative
+	--spectrum-tag-background-color: var(--spectrum-negative-background-color-default)
+	--spectrum-tag-border-color: var(--spectrum-negative-background-color-default)
+	--spectrum-tag-content-color: var(--spectrum-white)
+	--spectrum-tag-background-color-emphasized: var(--spectrum-red-900)
+	--spectrum-tag-border-color-emphasized: var(--spectrum-red-900)
+	--spectrum-tag-content-color-emphasized: var(--spectrum-white)
+	--spectrum-tag-background-color-emphasized-hover: var(--spectrum-red-900)
+	--spectrum-tag-border-color-emphasized-hover: var(--spectrum-red-900)
+
+global css .spectrum-Tag--gray
+	--spectrum-tag-background-color: var(--spectrum-gray-background-color-default)
+	--spectrum-tag-border-color: var(--spectrum-gray-background-color-default)
+	--spectrum-tag-content-color: var(--spectrum-white)
+	--spectrum-tag-background-color-emphasized: var(--spectrum-gray-900)
+	--spectrum-tag-border-color-emphasized: var(--spectrum-gray-900)
+	--spectrum-tag-content-color-emphasized: var(--spectrum-white)
+	--spectrum-tag-background-color-emphasized-hover: var(--spectrum-gray-900)
+	--spectrum-tag-border-color-emphasized-hover: var(--spectrum-gray-900)
+
+global css .spectrum-Tag--red
+	--spectrum-tag-background-color: var(--spectrum-red-background-color-default)
+	--spectrum-tag-border-color: var(--spectrum-red-background-color-default)
+	--spectrum-tag-content-color: var(--spectrum-white)
+	--spectrum-tag-background-color-emphasized: var(--spectrum-red-900)
+	--spectrum-tag-border-color-emphasized: var(--spectrum-red-900)
+	--spectrum-tag-content-color-emphasized: var(--spectrum-white)
+	--spectrum-tag-background-color-emphasized-hover: var(--spectrum-red-900)
+	--spectrum-tag-border-color-emphasized-hover: var(--spectrum-red-900)
+
+global css .spectrum-Tag--orange
+	--spectrum-tag-background-color: var(--spectrum-orange-background-color-default)
+	--spectrum-tag-border-color: var(--spectrum-orange-background-color-default)
+	--spectrum-tag-content-color: var(--spectrum-white)
+	--spectrum-tag-background-color-emphasized: var(--spectrum-orange-900)
+	--spectrum-tag-border-color-emphasized: var(--spectrum-orange-900)
+	--spectrum-tag-content-color-emphasized: var(--spectrum-white)
+	--spectrum-tag-background-color-emphasized-hover: var(--spectrum-orange-900)
+	--spectrum-tag-border-color-emphasized-hover: var(--spectrum-orange-900)
+
+global css .spectrum-Tag--yellow
+	--spectrum-tag-background-color: var(--spectrum-yellow-background-color-default)
+	--spectrum-tag-border-color: var(--spectrum-yellow-background-color-default)
+	--spectrum-tag-content-color: var(--spectrum-white)
+	--spectrum-tag-background-color-emphasized: var(--spectrum-yellow-900)
+	--spectrum-tag-border-color-emphasized: var(--spectrum-yellow-900)
+	--spectrum-tag-content-color-emphasized: var(--spectrum-white)
+	--spectrum-tag-background-color-emphasized-hover: var(--spectrum-yellow-900)
+	--spectrum-tag-border-color-emphasized-hover: var(--spectrum-yellow-900)
+
+global css .spectrum-Tag--chartreuse
+	--spectrum-tag-background-color: var(--spectrum-chartreuse-background-color-default)
+	--spectrum-tag-border-color: var(--spectrum-chartreuse-background-color-default)
+	--spectrum-tag-content-color: var(--spectrum-white)
+	--spectrum-tag-background-color-emphasized: var(--spectrum-chartreuse-900)
+	--spectrum-tag-border-color-emphasized: var(--spectrum-chartreuse-900)
+	--spectrum-tag-content-color-emphasized: var(--spectrum-white)
+	--spectrum-tag-background-color-emphasized-hover: var(--spectrum-chartreuse-900)
+	--spectrum-tag-border-color-emphasized-hover: var(--spectrum-chartreuse-900)
+
+global css .spectrum-Tag--celery
+	--spectrum-tag-background-color: var(--spectrum-celery-background-color-default)
+	--spectrum-tag-border-color: var(--spectrum-celery-background-color-default)
+	--spectrum-tag-content-color: var(--spectrum-white)
+	--spectrum-tag-background-color-emphasized: var(--spectrum-celery-900)
+	--spectrum-tag-border-color-emphasized: var(--spectrum-celery-900)
+	--spectrum-tag-content-color-emphasized: var(--spectrum-white)
+	--spectrum-tag-background-color-emphasized-hover: var(--spectrum-celery-900)
+	--spectrum-tag-border-color-emphasized-hover: var(--spectrum-celery-900)
+
+global css .spectrum-Tag--green
+	--spectrum-tag-background-color: var(--spectrum-green-background-color-default)
+	--spectrum-tag-border-color: var(--spectrum-green-background-color-default)
+	--spectrum-tag-content-color: var(--spectrum-white)
+	--spectrum-tag-background-color-emphasized: var(--spectrum-green-900)
+	--spectrum-tag-border-color-emphasized: var(--spectrum-green-900)
+	--spectrum-tag-content-color-emphasized: var(--spectrum-white)
+	--spectrum-tag-background-color-emphasized-hover: var(--spectrum-green-900)
+	--spectrum-tag-border-color-emphasized-hover: var(--spectrum-green-900)
+
+global css .spectrum-Tag--seafoam
+	--spectrum-tag-background-color: var(--spectrum-seafoam-background-color-default)
+	--spectrum-tag-border-color: var(--spectrum-seafoam-background-color-default)
+	--spectrum-tag-content-color: var(--spectrum-white)
+	--spectrum-tag-background-color-emphasized: var(--spectrum-seafoam-900)
+	--spectrum-tag-border-color-emphasized: var(--spectrum-seafoam-900)
+	--spectrum-tag-content-color-emphasized: var(--spectrum-white)
+	--spectrum-tag-background-color-emphasized-hover: var(--spectrum-seafoam-900)
+	--spectrum-tag-border-color-emphasized-hover: var(--spectrum-seafoam-900)
+
+global css .spectrum-Tag--cyan
+	--spectrum-tag-background-color: var(--spectrum-cyan-background-color-default)
+	--spectrum-tag-border-color: var(--spectrum-cyan-background-color-default)
+	--spectrum-tag-content-color: var(--spectrum-white)
+	--spectrum-tag-background-color-emphasized: var(--spectrum-cyan-900)
+	--spectrum-tag-border-color-emphasized: var(--spectrum-cyan-900)
+	--spectrum-tag-content-color-emphasized: var(--spectrum-white)
+	--spectrum-tag-background-color-emphasized-hover: var(--spectrum-cyan-900)
+	--spectrum-tag-border-color-emphasized-hover: var(--spectrum-cyan-900)
+
+global css .spectrum-Tag--blue
+	--spectrum-tag-background-color: var(--spectrum-blue-background-color-default)
+	--spectrum-tag-border-color: var(--spectrum-blue-background-color-default)
+	--spectrum-tag-content-color: var(--spectrum-white)
+	--spectrum-tag-background-color-emphasized: var(--spectrum-blue-900)
+	--spectrum-tag-border-color-emphasized: var(--spectrum-blue-900)
+	--spectrum-tag-content-color-emphasized: var(--spectrum-white)
+	--spectrum-tag-background-color-emphasized-hover: var(--spectrum-blue-900)
+	--spectrum-tag-border-color-emphasized-hover: var(--spectrum-blue-900)
+
+global css .spectrum-Tag--indigo
+	--spectrum-tag-background-color: var(--spectrum-indigo-background-color-default)
+	--spectrum-tag-border-color: var(--spectrum-indigo-background-color-default)
+	--spectrum-tag-content-color: var(--spectrum-white)
+	--spectrum-tag-background-color-emphasized: var(--spectrum-indigo-900)
+	--spectrum-tag-border-color-emphasized: var(--spectrum-indigo-900)
+	--spectrum-tag-content-color-emphasized: var(--spectrum-white)
+	--spectrum-tag-background-color-emphasized-hover: var(--spectrum-indigo-900)
+	--spectrum-tag-border-color-emphasized-hover: var(--spectrum-indigo-900)
+
+global css .spectrum-Tag--purple
+	--spectrum-tag-background-color: var(--spectrum-purple-background-color-default)
+	--spectrum-tag-border-color: var(--spectrum-purple-background-color-default)
+	--spectrum-tag-content-color: var(--spectrum-white)
+	--spectrum-tag-background-color-emphasized: var(--spectrum-purple-900)
+	--spectrum-tag-border-color-emphasized: var(--spectrum-purple-900)
+	--spectrum-tag-content-color-emphasized: var(--spectrum-white)
+	--spectrum-tag-background-color-emphasized-hover: var(--spectrum-purple-900)
+	--spectrum-tag-border-color-emphasized-hover: var(--spectrum-purple-900)
+
+global css .spectrum-Tag--fuchsia
+	--spectrum-tag-background-color: var(--spectrum-fuchsia-background-color-default)
+	--spectrum-tag-border-color: var(--spectrum-fuchsia-background-color-default)
+	--spectrum-tag-content-color: var(--spectrum-white)
+	--spectrum-tag-background-color-emphasized: var(--spectrum-fuchsia-900)
+	--spectrum-tag-border-color-emphasized: var(--spectrum-fuchsia-900)
+	--spectrum-tag-content-color-emphasized: var(--spectrum-white)
+	--spectrum-tag-background-color-emphasized-hover: var(--spectrum-fuchsia-900)
+	--spectrum-tag-border-color-emphasized-hover: var(--spectrum-fuchsia-900)
+
+global css .spectrum-Tag--magenta
+	--spectrum-tag-background-color: var(--spectrum-magenta-background-color-default)
+	--spectrum-tag-border-color: var(--spectrum-magenta-background-color-default)
+	--spectrum-tag-content-color: var(--spectrum-white)
+	--spectrum-tag-background-color-emphasized: var(--spectrum-magenta-900)
+	--spectrum-tag-border-color-emphasized: var(--spectrum-magenta-900)
+	--spectrum-tag-content-color-emphasized: var(--spectrum-white)
+	--spectrum-tag-background-color-emphasized-hover: var(--spectrum-magenta-900)
+	--spectrum-tag-border-color-emphasized-hover: var(--spectrum-magenta-900)
+
+global css .spectrum-Tag--accent-soft
+	--spectrum-tag-background-color: var(--spectrum-accent-color-200)
+	--spectrum-tag-border-color: var(--spectrum-accent-color-400)
+	--spectrum-tag-content-color: var(--spectrum-accent-color-1200)
+	--spectrum-tag-background-color-emphasized: var(--spectrum-accent-color-300)
+	--spectrum-tag-border-color-emphasized: var(--spectrum-accent-color-600)
+	--spectrum-tag-content-color-emphasized: var(--spectrum-accent-color-1200)
+	--spectrum-tag-background-color-emphasized-hover: var(--spectrum-accent-color-400)
+	--spectrum-tag-border-color-emphasized-hover: var(--spectrum-accent-color-600)
+
+global css .spectrum-Tag--informative-soft
+	--spectrum-tag-background-color: var(--spectrum-blue-200)
+	--spectrum-tag-border-color: var(--spectrum-blue-400)
+	--spectrum-tag-content-color: var(--spectrum-blue-1200)
+	--spectrum-tag-background-color-emphasized: var(--spectrum-blue-300)
+	--spectrum-tag-border-color-emphasized: var(--spectrum-blue-600)
+	--spectrum-tag-content-color-emphasized: var(--spectrum-blue-1200)
+	--spectrum-tag-background-color-emphasized-hover: var(--spectrum-blue-400)
+	--spectrum-tag-border-color-emphasized-hover: var(--spectrum-blue-600)
+
+global css .spectrum-Tag--neutral-soft
+	--spectrum-tag-background-color: var(--spectrum-gray-200)
+	--spectrum-tag-border-color: var(--spectrum-gray-400)
+	--spectrum-tag-content-color: var(--spectrum-gray-900)
+	--spectrum-tag-background-color-emphasized: var(--spectrum-gray-300)
+	--spectrum-tag-border-color-emphasized: var(--spectrum-gray-600)
+	--spectrum-tag-content-color-emphasized: var(--spectrum-gray-900)
+	--spectrum-tag-background-color-emphasized-hover: var(--spectrum-gray-400)
+	--spectrum-tag-border-color-emphasized-hover: var(--spectrum-gray-600)
+
+global css .spectrum-Tag--positive-soft
+	--spectrum-tag-background-color: var(--spectrum-green-200)
+	--spectrum-tag-border-color: var(--spectrum-green-400)
+	--spectrum-tag-content-color: var(--spectrum-green-1200)
+	--spectrum-tag-background-color-emphasized: var(--spectrum-green-300)
+	--spectrum-tag-border-color-emphasized: var(--spectrum-green-600)
+	--spectrum-tag-content-color-emphasized: var(--spectrum-green-1200)
+	--spectrum-tag-background-color-emphasized-hover: var(--spectrum-green-400)
+	--spectrum-tag-border-color-emphasized-hover: var(--spectrum-green-600)
+
+global css .spectrum-Tag--notice-soft
+	--spectrum-tag-background-color: var(--spectrum-orange-200)
+	--spectrum-tag-border-color: var(--spectrum-orange-400)
+	--spectrum-tag-content-color: var(--spectrum-orange-1200)
+	--spectrum-tag-background-color-emphasized: var(--spectrum-orange-300)
+	--spectrum-tag-border-color-emphasized: var(--spectrum-orange-600)
+	--spectrum-tag-content-color-emphasized: var(--spectrum-orange-1200)
+	--spectrum-tag-background-color-emphasized-hover: var(--spectrum-orange-400)
+	--spectrum-tag-border-color-emphasized-hover: var(--spectrum-orange-600)
+
+global css .spectrum-Tag--negative-soft
+	--spectrum-tag-background-color: var(--spectrum-red-200)
+	--spectrum-tag-border-color: var(--spectrum-red-400)
+	--spectrum-tag-content-color: var(--spectrum-red-1200)
+	--spectrum-tag-background-color-emphasized: var(--spectrum-red-300)
+	--spectrum-tag-border-color-emphasized: var(--spectrum-red-600)
+	--spectrum-tag-content-color-emphasized: var(--spectrum-red-1200)
+	--spectrum-tag-background-color-emphasized-hover: var(--spectrum-red-400)
+	--spectrum-tag-border-color-emphasized-hover: var(--spectrum-red-600)
+
+global css .spectrum-Tag--gray-soft
+	--spectrum-tag-background-color: var(--spectrum-gray-200)
+	--spectrum-tag-border-color: var(--spectrum-gray-400)
+	--spectrum-tag-content-color: var(--spectrum-gray-900)
+	--spectrum-tag-background-color-emphasized: var(--spectrum-gray-300)
+	--spectrum-tag-border-color-emphasized: var(--spectrum-gray-600)
+	--spectrum-tag-content-color-emphasized: var(--spectrum-gray-900)
+	--spectrum-tag-background-color-emphasized-hover: var(--spectrum-gray-400)
+	--spectrum-tag-border-color-emphasized-hover: var(--spectrum-gray-600)
+
+global css .spectrum-Tag--red-soft
+	--spectrum-tag-background-color: var(--spectrum-red-200)
+	--spectrum-tag-border-color: var(--spectrum-red-400)
+	--spectrum-tag-content-color: var(--spectrum-red-1200)
+	--spectrum-tag-background-color-emphasized: var(--spectrum-red-300)
+	--spectrum-tag-border-color-emphasized: var(--spectrum-red-600)
+	--spectrum-tag-content-color-emphasized: var(--spectrum-red-1200)
+	--spectrum-tag-background-color-emphasized-hover: var(--spectrum-red-400)
+	--spectrum-tag-border-color-emphasized-hover: var(--spectrum-red-600)
+
+global css .spectrum-Tag--orange-soft
+	--spectrum-tag-background-color: var(--spectrum-orange-200)
+	--spectrum-tag-border-color: var(--spectrum-orange-400)
+	--spectrum-tag-content-color: var(--spectrum-orange-1200)
+	--spectrum-tag-background-color-emphasized: var(--spectrum-orange-300)
+	--spectrum-tag-border-color-emphasized: var(--spectrum-orange-600)
+	--spectrum-tag-content-color-emphasized: var(--spectrum-orange-1200)
+	--spectrum-tag-background-color-emphasized-hover: var(--spectrum-orange-400)
+	--spectrum-tag-border-color-emphasized-hover: var(--spectrum-orange-600)
+
+global css .spectrum-Tag--yellow-soft
+	--spectrum-tag-background-color: var(--spectrum-yellow-200)
+	--spectrum-tag-border-color: var(--spectrum-yellow-400)
+	--spectrum-tag-content-color: var(--spectrum-yellow-1200)
+	--spectrum-tag-background-color-emphasized: var(--spectrum-yellow-300)
+	--spectrum-tag-border-color-emphasized: var(--spectrum-yellow-600)
+	--spectrum-tag-content-color-emphasized: var(--spectrum-yellow-1200)
+	--spectrum-tag-background-color-emphasized-hover: var(--spectrum-yellow-400)
+	--spectrum-tag-border-color-emphasized-hover: var(--spectrum-yellow-600)
+
+global css .spectrum-Tag--chartreuse-soft
+	--spectrum-tag-background-color: var(--spectrum-chartreuse-200)
+	--spectrum-tag-border-color: var(--spectrum-chartreuse-400)
+	--spectrum-tag-content-color: var(--spectrum-chartreuse-1200)
+	--spectrum-tag-background-color-emphasized: var(--spectrum-chartreuse-300)
+	--spectrum-tag-border-color-emphasized: var(--spectrum-chartreuse-600)
+	--spectrum-tag-content-color-emphasized: var(--spectrum-chartreuse-1200)
+	--spectrum-tag-background-color-emphasized-hover: var(--spectrum-chartreuse-400)
+	--spectrum-tag-border-color-emphasized-hover: var(--spectrum-chartreuse-600)
+
+global css .spectrum-Tag--celery-soft
+	--spectrum-tag-background-color: var(--spectrum-celery-200)
+	--spectrum-tag-border-color: var(--spectrum-celery-400)
+	--spectrum-tag-content-color: var(--spectrum-celery-1200)
+	--spectrum-tag-background-color-emphasized: var(--spectrum-celery-300)
+	--spectrum-tag-border-color-emphasized: var(--spectrum-celery-600)
+	--spectrum-tag-content-color-emphasized: var(--spectrum-celery-1200)
+	--spectrum-tag-background-color-emphasized-hover: var(--spectrum-celery-400)
+	--spectrum-tag-border-color-emphasized-hover: var(--spectrum-celery-600)
+
+global css .spectrum-Tag--green-soft
+	--spectrum-tag-background-color: var(--spectrum-green-200)
+	--spectrum-tag-border-color: var(--spectrum-green-400)
+	--spectrum-tag-content-color: var(--spectrum-green-1200)
+	--spectrum-tag-background-color-emphasized: var(--spectrum-green-300)
+	--spectrum-tag-border-color-emphasized: var(--spectrum-green-600)
+	--spectrum-tag-content-color-emphasized: var(--spectrum-green-1200)
+	--spectrum-tag-background-color-emphasized-hover: var(--spectrum-green-400)
+	--spectrum-tag-border-color-emphasized-hover: var(--spectrum-green-600)
+
+global css .spectrum-Tag--seafoam-soft
+	--spectrum-tag-background-color: var(--spectrum-seafoam-200)
+	--spectrum-tag-border-color: var(--spectrum-seafoam-400)
+	--spectrum-tag-content-color: var(--spectrum-seafoam-1200)
+	--spectrum-tag-background-color-emphasized: var(--spectrum-seafoam-300)
+	--spectrum-tag-border-color-emphasized: var(--spectrum-seafoam-600)
+	--spectrum-tag-content-color-emphasized: var(--spectrum-seafoam-1200)
+	--spectrum-tag-background-color-emphasized-hover: var(--spectrum-seafoam-400)
+	--spectrum-tag-border-color-emphasized-hover: var(--spectrum-seafoam-600)
+
+global css .spectrum-Tag--cyan-soft
+	--spectrum-tag-background-color: var(--spectrum-cyan-200)
+	--spectrum-tag-border-color: var(--spectrum-cyan-400)
+	--spectrum-tag-content-color: var(--spectrum-cyan-1200)
+	--spectrum-tag-background-color-emphasized: var(--spectrum-cyan-300)
+	--spectrum-tag-border-color-emphasized: var(--spectrum-cyan-600)
+	--spectrum-tag-content-color-emphasized: var(--spectrum-cyan-1200)
+	--spectrum-tag-background-color-emphasized-hover: var(--spectrum-cyan-400)
+	--spectrum-tag-border-color-emphasized-hover: var(--spectrum-cyan-600)
+
+global css .spectrum-Tag--blue-soft
+	--spectrum-tag-background-color: var(--spectrum-blue-200)
+	--spectrum-tag-border-color: var(--spectrum-blue-400)
+	--spectrum-tag-content-color: var(--spectrum-blue-1200)
+	--spectrum-tag-background-color-emphasized: var(--spectrum-blue-300)
+	--spectrum-tag-border-color-emphasized: var(--spectrum-blue-600)
+	--spectrum-tag-content-color-emphasized: var(--spectrum-blue-1200)
+	--spectrum-tag-background-color-emphasized-hover: var(--spectrum-blue-400)
+	--spectrum-tag-border-color-emphasized-hover: var(--spectrum-blue-600)
+
+global css .spectrum-Tag--indigo-soft
+	--spectrum-tag-background-color: var(--spectrum-indigo-200)
+	--spectrum-tag-border-color: var(--spectrum-indigo-400)
+	--spectrum-tag-content-color: var(--spectrum-indigo-1200)
+	--spectrum-tag-background-color-emphasized: var(--spectrum-indigo-300)
+	--spectrum-tag-border-color-emphasized: var(--spectrum-indigo-600)
+	--spectrum-tag-content-color-emphasized: var(--spectrum-indigo-1200)
+	--spectrum-tag-background-color-emphasized-hover: var(--spectrum-indigo-400)
+	--spectrum-tag-border-color-emphasized-hover: var(--spectrum-indigo-600)
+
+global css .spectrum-Tag--purple-soft
+	--spectrum-tag-background-color: var(--spectrum-purple-200)
+	--spectrum-tag-border-color: var(--spectrum-purple-400)
+	--spectrum-tag-content-color: var(--spectrum-purple-1200)
+	--spectrum-tag-background-color-emphasized: var(--spectrum-purple-300)
+	--spectrum-tag-border-color-emphasized: var(--spectrum-purple-600)
+	--spectrum-tag-content-color-emphasized: var(--spectrum-purple-1200)
+	--spectrum-tag-background-color-emphasized-hover: var(--spectrum-purple-400)
+	--spectrum-tag-border-color-emphasized-hover: var(--spectrum-purple-600)
+
+global css .spectrum-Tag--fuchsia-soft
+	--spectrum-tag-background-color: var(--spectrum-fuchsia-200)
+	--spectrum-tag-border-color: var(--spectrum-fuchsia-400)
+	--spectrum-tag-content-color: var(--spectrum-fuchsia-1200)
+	--spectrum-tag-background-color-emphasized: var(--spectrum-fuchsia-300)
+	--spectrum-tag-border-color-emphasized: var(--spectrum-fuchsia-600)
+	--spectrum-tag-content-color-emphasized: var(--spectrum-fuchsia-1200)
+	--spectrum-tag-background-color-emphasized-hover: var(--spectrum-fuchsia-400)
+	--spectrum-tag-border-color-emphasized-hover: var(--spectrum-fuchsia-600)
+
+global css .spectrum-Tag--magenta-soft
+	--spectrum-tag-background-color: var(--spectrum-magenta-200)
+	--spectrum-tag-border-color: var(--spectrum-magenta-400)
+	--spectrum-tag-content-color: var(--spectrum-magenta-1200)
+	--spectrum-tag-background-color-emphasized: var(--spectrum-magenta-300)
+	--spectrum-tag-border-color-emphasized: var(--spectrum-magenta-600)
+	--spectrum-tag-content-color-emphasized: var(--spectrum-magenta-1200)
+	--spectrum-tag-background-color-emphasized-hover: var(--spectrum-magenta-400)
+	--spectrum-tag-border-color-emphasized-hover: var(--spectrum-magenta-600)
+
+# A colour of the page's own. The `ownColor` prop writes `--mod-tag-background-color` and
+# its companions straight onto the element, which beats any stylesheet — a prop set beside
+# the tag should outrank one set elsewhere, and inline is the only way to say so without
+# guessing at specificity. A page with no prop to set reaches the same hooks from CSS
+# instead. These two classes carry what cannot be said inline, and are there to target.
+global css .spectrum-Tag--own, .spectrum-Tag--own-soft
+	--spectrum-tag-background-color-emphasized: var(--mod-tag-background-color)
+	--spectrum-tag-border-color-emphasized: var(--mod-tag-border-color)
+	--spectrum-tag-content-color-emphasized: var(--mod-tag-content-color)
 
 # ==== Mod hooks read by this file (generated by `bun run styles`) ====
 #

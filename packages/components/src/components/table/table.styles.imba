@@ -706,7 +706,7 @@ global css .spectrum-Table-headRow
 
 # The arrow that opens a row: a plain button holding Spectrum's chevron, turned a quarter as
 # the row opens. The chevron already points the way a shut row's does, so the open state turns
-# it from there rather than from upright.
+# it from there rather than from vertical.
 # Spectrum sizes its own marks from a token; these two are drawn as real elements, so they are
 # sized here rather than by a rule that only applies to Spectrum's collapsible rows.
 global css .spectrum-Table-arrow

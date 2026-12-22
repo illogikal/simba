@@ -24,6 +24,10 @@ export const CheckboxStore = types.model('CheckboxStore', {
 	# two booleans, so "valid and invalid at once" cannot be said (see lib/field.ts). Spectrum
 	# draws the invalid box; the valid one is ours, in validation.styles.imba.
 	validation: types.optional(types.enumeration('CheckboxValidation', VALIDATION_STATES), 'neutral')
+	# The words underneath: what is expected, and what went wrong. The error is shown in
+	# place of the help text while the field is invalid.
+	helpText: types.optional(types.string, '')
+	errorText: types.optional(types.string, '')
 	# Shown, read out, and not to be changed. Unlike `disabled` it stays in the tab order,
 	# because a value worth reading is worth reaching.
 	readOnly: types.optional(types.boolean, no)
@@ -51,6 +55,10 @@ export const CheckboxStore = types.model('CheckboxStore', {
 
 		get isInvalid
 			store.validation == 'invalid'
+
+		# the words underneath: the error while it is invalid, the help text otherwise
+		get shownHelp
+			store.isInvalid and store.errorText ? store.errorText : store.helpText
 
 		get ariaInvalid
 			ariaInvalidFor(store.validation)

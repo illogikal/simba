@@ -4,7 +4,7 @@ import './close-button.styles'
 import '../../lib/press.styles'
 import { CloseButtonStore } from './close-button.store'
 import { connectStore } from '../../lib/store-tag'
-import { uiIcon } from '../../lib/ui-icons.generated'
+import { uiIcon, uiIconBox } from '../../lib/ui-icons.generated'
 
 export * from './close-button.store'
 
@@ -29,11 +29,12 @@ export tag CloseButton
 				# Spectrum's own cross, from the UI icon set: the class it carries sizes it from the
 				# cross token for this button's size, and the drawing holds both scales.
 				<svg.spectrum-CloseButton-UIIcon.spectrum-UIIcon.{store.crossClass}
+					viewBox=uiIconBox(store.crossName)
 					focusable='false'
 					aria-hidden='true'
 				>
 					for part in uiIcon(store.crossName)
-						<path d=part.d
+						<path d=part.d transform=part.transform
 							.spectrum-UIIcon--medium=(part.scale == 'medium')
 							.spectrum-UIIcon--large=(part.scale == 'large')
 						>

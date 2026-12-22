@@ -17,6 +17,8 @@ export interface DialProps {
 	showValue: boolean;
 	size: "M" | "S";
 	validation: "valid" | "invalid" | "neutral";
+	helpText: string;
+	errorText: string;
 	disabled: boolean;
 }
 
@@ -34,6 +36,7 @@ export interface DialInstance extends DialProps, StoreActions<DialProps>, IState
 	readonly accessibleLabel: string;
 	readonly isValid: boolean;
 	readonly isInvalid: boolean;
+	readonly shownHelp: string;
 	readonly ariaInvalid: unknown;
 	readonly detail: { value: number, fraction: number, min: number, max: number };
 	snap: (...args: any[]) => any;

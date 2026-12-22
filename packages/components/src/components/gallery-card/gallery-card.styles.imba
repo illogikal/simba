@@ -20,7 +20,7 @@ global css .spectrum-GalleryCard .spectrum-Card
 # The picture keeps its shape whatever the card is given, so a row of these lines up. The
 # ratio comes from the store, since a wall of album covers and a wall of screenshots are not
 # the same shape.
-global css .spectrum-GalleryCard-preview
+global css .spectrum-Card-preview.spectrum-GalleryCard-preview
 	aspect-ratio: var(--isn-gallery-card-ratio, 3 / 2)
 	background-position: center
 	background-size: cover
@@ -28,7 +28,7 @@ global css .spectrum-GalleryCard-preview
 	background-color: var(--spectrum-gray-200)
 	overflow: hidden
 
-global css .spectrum-GalleryCard-preview > *
+global css .spectrum-Card-preview.spectrum-GalleryCard-preview > *
 	inline-size: 100%
 	block-size: 100%
 	object-fit: cover
@@ -36,7 +36,7 @@ global css .spectrum-GalleryCard-preview > *
 # Spectrum lays the gallery card's words over the foot of the picture. Keeping them in a band
 # under it instead means a long title cannot cover the picture it names, and the row of cards
 # still lines up because the picture's shape is fixed above.
-global css .spectrum-GalleryCard-body
+global css .spectrum-Card-body.spectrum-GalleryCard-body
 	display: flex
 	flex-direction: column
 	gap: var(--spectrum-spacing-75)
@@ -50,7 +50,7 @@ global css .spectrum-GalleryCard-pickable
 
 # Picking, drawn the way the asset card draws it, from the same tokens: a wash over the
 # picture, and a mark or a number in the corner.
-global css .spectrum-GalleryCard-preview
+global css .spectrum-Card-preview.spectrum-GalleryCard-preview
 	position: relative
 
 global css .spectrum-GalleryCard-selectionOverlay

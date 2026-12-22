@@ -14,12 +14,15 @@ export interface ColorAreaProps {
 	format: "hex" | "rgb" | "hsl" | "oklch";
 	size: string;
 	validation: "valid" | "invalid" | "neutral";
+	helpText: string;
+	errorText: string;
 	disabled: boolean;
 }
 
 export interface ColorAreaInstance extends ColorAreaProps, StoreActions<ColorAreaProps>, IStateTreeNode {
 	readonly isValid: boolean;
 	readonly isInvalid: boolean;
+	readonly shownHelp: string;
 	readonly ariaInvalid: unknown;
 	readonly picked: unknown;
 	readonly isRainbow: boolean;

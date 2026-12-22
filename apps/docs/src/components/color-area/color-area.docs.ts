@@ -21,6 +21,8 @@ export const colorAreaDocs = defineDocs({
 		size: { type: "string", default: "192px", example: "240px", group: "appearance" },
 		validation: { type: "enum", default: "neutral", group: "state", options: enumOptions(VALIDATION_STATES) },
 		disabled: { type: "boolean", default: false, group: "state" },
+		helpText: { type: "string", default: "", group: "content" },
+		errorText: { type: "string", default: "", group: "content" },
 	},
 	presets: [
 		{ id: "default", values: {} },

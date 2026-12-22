@@ -33,7 +33,8 @@ export tag Tag
 		emit('remove', { value: store.key, label: store.label })
 
 	def render
-		<self.spectrum-Tag.{store.sizeClass}
+		<self.spectrum-Tag.{store.sizeClass}.{store.colorClass}
+			style=store.ownColorStyle
 			.is-selected=store.selected
 			.is-emphasized=store.emphasized
 			.is-invalid=store.invalid

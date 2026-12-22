@@ -17,8 +17,14 @@ global css .spectrum-FieldGroup
 global css .spectrum-FieldGroup--toplabel
 	flex-direction: column
 
-global css .spectrum-FieldGroup--sidelabel
-	flex-direction: row
+# Two columns: the label, then the fields with their help text stacked under them — the shape a
+# side-labelled text field already has. It was a flex row before, which left the help text beside
+# the group as a third item in the row instead of under it, and stretched the label down the
+# group's whole height. Qualified with the base class so it outranks it whatever the order.
+global css .spectrum-FieldGroup.spectrum-FieldGroup--sidelabel
+	display: grid
+	grid-template-columns: auto 1fr
+	align-items: start
 
 global css .spectrum-FieldGroupInputLayout
 	display: flex
@@ -56,11 +62,12 @@ global css .spectrum-FieldGroup--horizontal .spectrum-FieldGroup-items
 	flex-wrap: wrap
 	gap: var(--mod-field-group-gap-horizontal, var(--spectrum-spacing-300))
 
-# The words underneath belong to the whole group, so they sit under everything rather than
-# under the fields' own column when the label is beside them.
 global css .spectrum-FieldGroup-help
 	margin-block-start: var(--spectrum-spacing-100)
 
+# Under the fields rather than under the label, the second row of the two-column grid above.
+# Auto-placement puts it there once the column is named, because the first row of that column is
+# taken by the fields.
 global css .spectrum-FieldGroup--sidelabel .spectrum-FieldGroup-help
 	grid-column: 2
 

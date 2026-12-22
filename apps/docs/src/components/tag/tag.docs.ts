@@ -1,4 +1,4 @@
-import { TAG_SIZES } from "simba/tag";
+import { TAG_COLORS, TAG_SIZES } from "simba/tag";
 import { defineDocs, enumOptions } from "../../docs/spec";
 
 export const tagDocs = defineDocs({
@@ -17,6 +17,14 @@ export const tagDocs = defineDocs({
 		removable: { type: "boolean", default: false, group: "behaviour" },
 		selected: { type: "boolean", default: false, group: "state" },
 		emphasized: { type: "boolean", default: false, group: "appearance" },
+		color: {
+			type: "enum",
+			default: "none",
+			group: "appearance",
+			options: enumOptions(TAG_COLORS),
+		},
+		soft: { type: "boolean", default: false, group: "appearance" },
+		ownColor: { type: "string", default: "", group: "appearance" },
 		invalid: { type: "boolean", default: false, group: "state" },
 		disabled: { type: "boolean", default: false, group: "state" },
 		value: { type: "string", default: "", group: "content" },

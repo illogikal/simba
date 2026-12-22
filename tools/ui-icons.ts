@@ -22,7 +22,30 @@ import { readdirSync, readFileSync, writeFileSync } from "node:fs";
 import { join, resolve } from "node:path";
 
 const root = resolve(import.meta.dir, "..");
-const source = join(root, "packages/components/node_modules/@spectrum-css/ui-icons/dist/combined");
+const dist = join(root, "packages/components/node_modules/@spectrum-css/ui-icons/dist");
+const source = join(dist, "combined");
+
+/**
+ * The canvas each drawing was made in, read from the sprites the package ships alongside the
+ * bare paths. A `<symbol>` carries the viewBox that the loose files leave out, and it is the
+ * only place the nominal size is written down — measuring the ink gets a different answer,
+ * because a mark does not reach the edges of its canvas.
+ */
+function canvases(scale: "medium" | "large"): Record<string, string> {
+	const text = readFileSync(join(dist, `spectrum-css-icons-${scale}.svg`), "utf8");
+	const out: Record<string, string> = {};
+	for (const m of text.matchAll(/<symbol\b([^>]*)>/g)) {
+		const attrs = m[1] ?? "";
+		const id = /\bid="([^"]+)"/.exec(attrs)?.[1];
+		const box = /\bviewBox="([^"]+)"/.exec(attrs)?.[1];
+		if (id && box) out[id] = box;
+	}
+	// The sprites give Chevron50 no viewBox, alone among the forty-nine. Its family goes 8, 10,
+	// 10, 12, 14, 16, 18 at medium and 10, 12, 14, 16, 16, 20, 24 at large, and the smallest
+	// chevron's own coordinates reach 6.3 across an 8 unit space, so these are its canvases.
+	out.Chevron50 ??= scale === "medium" ? "0 0 8 8" : "0 0 10 10";
+	return out;
+}
 const out = join(root, "packages/components/src/lib/ui-icons.generated.ts");
 
 interface Part {
@@ -62,8 +85,13 @@ function render() {
 	lines.push("//");
 	lines.push("// Spectrum's own UI icons: the marks a component draws on itself — chevron, cross,");
 	lines.push("// checkmark, dash, asterisk, corner triangle, gripper. Each one holds a path per scale,");
-	lines.push("// and Spectrum's CSS (.spectrum-UIIcon--medium / --large) shows the one the page is at");
-	lines.push("// and sizes it from a token, so these carry no viewBox of their own.");
+	lines.push("// and Spectrum's CSS (.spectrum-UIIcon--medium / --large) shows the one the page is at.");
+	lines.push("//");
+	lines.push("// Upstream the drawings carry no viewBox: the stylesheet sizes the <svg> from a token and");
+	lines.push("// the mark lands at 1:1 inside it. That only holds while the box is exactly the size the");
+	lines.push("// drawing was made for, so every box here is the canvas the sprites record for that mark,");
+	lines.push("// and both scales are drawn in one of them \u2014 the medium one, which shows by default. A");
+	lines.push("// component sets `viewBox=uiIconBox(name)` and may then size the box however it likes.");
 	lines.push("//");
 	lines.push("// A mark a component draws is never hand-drawn: it comes from here, or from an icon");
 	lines.push("// pack (lib/icon-packs.ts) when it is a picture the page chose.");
@@ -72,13 +100,33 @@ function render() {
 	lines.push("export interface UIIconPath {");
 	lines.push('\tscale: "medium" | "large";');
 	lines.push("\td: string;");
+	lines.push("\t/** Maps this drawing onto the icon's box, where it was drawn in a space of its own. */");
+	lines.push("\ttransform?: string;");
 	lines.push("}");
 	lines.push("");
 	lines.push("/** The paths of each UI icon: a component draws them as real elements. */");
 	lines.push("export const UI_ICONS = {");
+	const medium = canvases("medium");
+	const large = canvases("large");
+	const boxes: Record<string, string> = {};
 	for (const name of names) {
 		const drawn = icons[name] ?? [];
-		const parts = drawn.map((part) => `{ scale: ${JSON.stringify(part.scale)}, d: ${JSON.stringify(part.d)} }`);
+		// One `<svg>` holds both scales and carries one viewBox, so the medium canvas — the one
+		// Spectrum shows unless the page is at the large scale — is the space for both, and the
+		// large drawing is scaled into it. Which one is painted stays the stylesheet's business.
+		const box = medium[name];
+		if (!box) throw new Error(`${name} has no canvas in the medium sprite`);
+		boxes[name] = box;
+		const side = (v: string) => Number(v.split(/\s+/)[2] ?? 0);
+		const parts = drawn.map((part) => {
+			const fields = [`scale: ${JSON.stringify(part.scale)}`, `d: ${JSON.stringify(part.d)}`];
+			const own = part.scale === "medium" ? box : large[name];
+			if (own && own !== box) {
+				const k = side(own) === 0 ? 1 : side(box) / side(own);
+				if (k !== 1) fields.push(`transform: ${JSON.stringify(`scale(${Math.round(k * 10000) / 10000})`)}`);
+			}
+			return `{ ${fields.join(", ")} }`;
+		});
 		lines.push(`\t${name}: [${parts.join(", ")}],`);
 	}
 	lines.push("} as const satisfies Record<string, readonly UIIconPath[]>;");
@@ -101,6 +149,22 @@ function render() {
 	lines.push("export function uiIcon(name: string): readonly UIIconPath[] {");
 	lines.push("\tconst icons: Record<string, readonly UIIconPath[] | undefined> = UI_ICONS;");
 	lines.push('\treturn icons[name] ?? icons[name.replace(TURNED, "")] ?? [];');
+	lines.push("}");
+	lines.push("");
+	lines.push("/** The space each icon's drawings are in, as a viewBox. */");
+	lines.push(
+		`export const UI_ICON_BOXES = ${JSON.stringify(boxes, null, 1).replace(/\n/g, "\n")} as Record<UIIconName, string>;`,
+	);
+	lines.push("");
+	lines.push("/**");
+	lines.push(" * The viewBox of a UI icon: the space its drawings are in.");
+	lines.push(" *");
+	lines.push(" * With it on the `<svg>`, the mark fills whatever box the component gives it, at any");
+	lines.push(" * size. Without it the drawing sits in the corner of anything bigger.");
+	lines.push(" */");
+	lines.push("export function uiIconBox(name: string): string {");
+	lines.push("\tconst boxes: Record<string, string | undefined> = UI_ICON_BOXES;");
+	lines.push('\treturn boxes[name] ?? boxes[name.replace(TURNED, "")] ?? "0 0 24 24";');
 	lines.push("}");
 	lines.push("");
 	return lines.join("\n");

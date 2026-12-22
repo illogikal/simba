@@ -25,6 +25,10 @@ export const DialStore = types.model('DialStore', {
 	# Whether what the dial holds has been checked, and how it came out (see lib/field.ts).
 	# Spectrum draws neither state on a dial, so the ring in validation.styles.imba does.
 	validation: types.optional(types.enumeration('DialValidation', VALIDATION_STATES), 'neutral')
+	# The words underneath: what is expected, and what went wrong. The error is shown in
+	# place of the help text while the field is invalid.
+	helpText: types.optional(types.string, '')
+	errorText: types.optional(types.string, '')
 	disabled: types.optional(types.boolean, no)
 }).views(do(store)
 	{
@@ -80,6 +84,10 @@ export const DialStore = types.model('DialStore', {
 
 		get isInvalid
 			store.validation == 'invalid'
+
+		# the words underneath: the error while it is invalid, the help text otherwise
+		get shownHelp
+			store.isInvalid and store.errorText ? store.errorText : store.helpText
 
 		get ariaInvalid
 			ariaInvalidFor(store.validation)

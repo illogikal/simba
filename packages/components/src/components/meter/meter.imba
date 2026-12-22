@@ -19,11 +19,12 @@ export * from './meter.store'
 # Spectrum draws it with the progress bar's own CSS and a layer of colour over it, which is why
 # the classes below say ProgressBar.
 export tag Meter
-	<self.spectrum-Meter.spectrum-ProgressBar.spectrum-Meter
+	<self.spectrum-Meter.spectrum-ProgressBar
 		.{store.sizeClass}
 		.{store.meterSizeClass}
 		.{store.variantClass}
 		.spectrum-ProgressBar--sideLabel=store.sideLabel
+		.spectrum-Meter--fullWidth=store.fullWidth
 		.spectrum-ProgressBar--staticWhite=store.staticWhite
 		role='meter progressbar'
 		ariaValueNow=String(store.boundedValue)

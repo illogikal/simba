@@ -24,6 +24,10 @@ export const MeterStore = types.model('MeterStore', {
 	valueLabel: types.optional(types.string, '')
 	# the label beside the bar rather than above it
 	sideLabel: types.optional(types.boolean, no)
+
+	# Fill the width it is given rather than Spectrum's fixed one. With the label beside it, the
+	# bar takes whatever the words leave.
+	fullWidth: types.optional(types.boolean, no)
 	# white whatever the theme says, for a meter on a picture or a coloured panel
 	staticWhite: types.optional(types.boolean, no)
 }).views(do(store)
