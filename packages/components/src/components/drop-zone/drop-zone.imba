@@ -6,6 +6,7 @@ import { connectStore } from '../../lib/store-tag'
 import { IllustratedMessage } from '../illustrated-message/illustrated-message'
 import { dragAllowed, partitionFiles } from '../../lib/accept'
 import { CloseButton } from '../close-button/close-button'
+import { Swatch } from '../swatch/swatch'
 
 export * from './drop-zone.store'
 
@@ -17,9 +18,17 @@ export * from './drop-zone.store'
 #
 # All of its data lives in a DropZoneStore (drop-zone.store.imba).
 #
-# `change` carries `{ files, name, count }` — `files` being the browser's own `FileList`,
-# because a page taking an upload wants the real thing. The store keeps only what is drawn:
-# how many arrived and what the first is called.
+# `change` carries `{ files, name, count, added, removed }`: `files` is everything the zone is
+# holding afterwards, `added` the ones that just arrived, and `removed` the one that just went.
+# The store holds the real `File` objects, so a page can read them from it rather than keeping
+# its own copy in step with the events.
+#
+# **One file is shown big; several are shown as what they are.** A zone taking a single file
+# draws its picture across the zone, as Spectrum does. A zone taking several draws each picture
+# as a swatch with a remove button on it, and lists everything that is not a picture underneath,
+# in a box that scrolls once there are more than a few. `maxFiles` puts a ceiling on how many it
+# will hold: past it the link for adding more stops working and further files are turned away
+# with the ones that did not match `accept`.
 #
 # **`accept` is applied to drops too.** The browser applies it to the file picker and to
 # nothing else: anything at all can be dragged onto a page, so a zone that says "images only"
@@ -80,23 +89,51 @@ export tag DropZone
 		return unless files and files.length
 		# `multiple` is applied here as well as on the input, because a drop ignores it too
 		const split = partitionFiles(files, store.accept, store.multiple)
-		if split.taken.length == 0
-			store.refused(split.refused.length)
-			emit('refuse', { files: split.refused, count: split.refused.length })
+		# A zone that takes several files keeps what it already has: the second lot is added to
+		# the first rather than standing in for it, which is what "more than one" has to mean
+		# once the zone is filled.
+		const adding = store.multiple and store.filled
+		# What it has room for. A file that does not fit is turned away exactly as one that does
+		# not match `accept` is, so a reader hears one answer however the files failed to land.
+		const room = adding ? store.roomFor(split.taken.length) : Math.min(split.taken.length, store.hasMax ? store.maxFiles : split.taken.length)
+		const taken = split.taken.slice(0, room)
+		const refused = [...split.refused, ...split.taken.slice(room)]
+		# Whether they were turned away for being the wrong kind or because there was no room
+		# for them decides what the zone says: "no more fit" is not "not that kind".
+		const onlyFull = split.refused.length == 0
+		if taken.length == 0
+			store.refused(refused.length, onlyFull)
+			emit('refuse', { files: refused, count: refused.length, full: onlyFull })
 			return
-		store.took(split.taken)
-		showPicture(split.taken[0])
-		emit('change', { files: split.taken, name: store.fileName, count: store.fileCount })
+		if adding
+			store.addedTo(taken)
+		else
+			store.took(taken)
+			showPicture(taken[0])
+		sweepPictures!
+		emit('change', { files: store.fileList, added: taken, removed: null, name: store.fileName, count: store.fileCount })
 		# a drop of six pictures and a zip file is both things at once: six taken, one turned
 		# away, and the page hears about each
-		if split.refused.length
-			emit('refuse', { files: split.refused, count: split.refused.length })
+		if refused.length
+			store.refused(refused.length, onlyFull)
+			emit('refuse', { files: refused, count: refused.length, full: onlyFull })
+
+	# Takes one file back out. The picture made for it goes at the same time.
+	def removeFile file
+		const index = store.fileList.indexOf(file)
+		return if index < 0
+		store.removeAt(index)
+		# the big picture belongs to the first file, so it goes when that one does
+		dropPicture! if index == 0
+		sweepPictures!
+		emit('change', { files: store.fileList, added: [], removed: file, name: store.fileName, count: store.fileCount })
 
 	# Takes back out what was put in. The object URL goes with it, so the picture is not still
 	# pinned in memory after it has left the screen.
 	def handleClear
 		dropPicture!
 		store.clear!
+		dropPictures!
 		emit('clear')
 
 	# A dropped photo is worth seeing, so an image file is drawn rather than named. The URL
@@ -120,8 +157,46 @@ export tag DropZone
 		store.show('') if store.preview == #objectUrl
 		#objectUrl = null
 
+	# One picture per image in the zone, for the swatches. They are made as they are drawn and
+	# kept by the file they belong to, so the same file is never given two; `sweepPictures`
+	# revokes the ones whose file has gone, because an object URL pins the whole file in memory
+	# until it is revoked and a zone used all morning would be holding every photo of the day.
+	def pictureFor file
+		return '' unless globalThis.URL and globalThis.URL.createObjectURL
+		#pictures ||= new Map
+		unless #pictures.has(file)
+			#pictures.set(file, globalThis.URL.createObjectURL(file))
+		#pictures.get(file)
+
+	def sweepPictures
+		return unless #pictures
+		const held = store.fileList
+		for file of Array.from(#pictures.keys!)
+			unless held.indexOf(file) >= 0
+				globalThis.URL.revokeObjectURL(#pictures.get(file))
+				#pictures.delete(file)
+
+	def dropPictures
+		return unless #pictures
+		for url of Array.from(#pictures.values!)
+			globalThis.URL.revokeObjectURL(url)
+		#pictures.clear!
+
+	# The picture for a zone showing one file: whatever the first file is, if it is an image.
+	# `preview` wins over it, because that one was set by the page.
+	get bigPicture
+		const first = store.fileList[0]
+		return '' unless first and typeof first.type == 'string' and first.type.indexOf('image/') == 0
+		pictureFor(first)
+
+	# A page may set `files` itself, which no handler here hears about, so the pictures are put
+	# right after every render as well.
+	def rendered
+		sweepPictures!
+
 	def unmount
 		dropPicture!
+		dropPictures!
 
 	def render
 		<self.spectrum-DropZone-host>
@@ -163,15 +238,63 @@ export tag DropZone
 				# in the reader's own words rather than a tick that says nothing.
 				if store.filled or store.showsPreview
 					<div.spectrum-DropZone-taken>
-						if store.showsPreview
+						# One file is shown big. A zone holding several does not: they are all
+						# below, each one its own size. The picture is the one a page set if it
+						# set one, and otherwise the first file's, which is what keeps a zone
+						# turned from several files back to one from showing nothing at all.
+						if !store.multiple and (store.showsPreview or bigPicture)
 							<img.spectrum-DropZone-thumb
-								src=store.preview
+								src=(store.preview or bigPicture)
 								alt=store.previewLabel
 								ariaHidden=(store.previewLabel ? null : 'true')
 							>
-						if store.filled
+						if store.filled and !store.showsGallery
 							<p.spectrum-DropZone-filled>
 								store.fileCount > 1 ? "{store.fileName} +{store.fileCount - 1}" : store.fileName
+						if store.showsGallery
+							if store.images.length
+								<div.spectrum-DropZone-gallery>
+									for file of store.images
+										<div.spectrum-DropZone-shot>
+											<Swatch.spectrum-DropZone-swatch
+												image=pictureFor(file)
+												label=(file.name or '')
+												size='L'
+											>
+											<CloseButton.spectrum-DropZone-drop
+												size='S'
+												label="{store.clearLabel} {file.name}"
+												@click.stop=removeFile(file)
+											>
+							if store.others.length
+								# Everything that is not a picture, by name. The box scrolls
+								# rather than growing, so thirty files do not push the zone
+								# off the page.
+								<ul.spectrum-DropZone-files>
+									for file of store.others
+										<li.spectrum-DropZone-file>
+											<span.spectrum-DropZone-fileName> file.name
+											<CloseButton.spectrum-DropZone-drop
+												size='S'
+												label="{store.clearLabel} {file.name}"
+												@click.stop=removeFile(file)
+											>
+						if store.showsMore
+							# The message holding the browse link is hidden once the zone is
+							# filled, so this stands in for it: the same <label> around a real
+							# file input, which the keyboard reaches like any other link.
+							<label.spectrum-DropZone-pick.spectrum-DropZone-more
+								.is-disabled=store.moreDisabled
+								ariaDisabled=(store.moreDisabled ? 'true' : null)
+							>
+								store.moreLabel
+								<input.spectrum-DropZone-input
+									type='file'
+									accept=(store.accept or null)
+									multiple=store.multiple
+									disabled=store.moreDisabled
+									@input=handleInput
+								>
 						if store.showsClear
 							<CloseButton.spectrum-DropZone-clear
 								size='M'
@@ -183,6 +306,6 @@ export tag DropZone
 				# `status` rather than `alert`, since nothing has gone wrong that they need to
 				# stop for.
 				if store.showsRefused
-					<p.spectrum-DropZone-refused role='status'> store.refusedText
+					<p.spectrum-DropZone-refused role='status'> store.refusedMessage
 
 connectStore(DropZone, DropZoneStore)

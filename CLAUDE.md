@@ -20,10 +20,45 @@ theme overrides, and the pitfalls hit there.
 - `bun run icons:split <sprite> <out>`: turns an SVG sprite into one file per icon, to host.
 - `bun run check`: lint + typecheck + unit tests.
 - `bun run build && bun run e2e`: browser tests against the built site. Always rebuild first.
+- `bun run e2e:focus <component…>` / `--changed`: the browser tests for a few components and
+  whatever imports them, which is a minute or two rather than twenty. `--update` writes their
+  snapshots back into the full file; `--full` runs the whole suite twice, updating and then
+  verifying. See the testing rules below.
 - `bun run test:package`: packs the library and builds a fresh app with it.
 - `bun run test:scaffold`: scaffolds a component in a copy of the repo and runs check, build
   and its browser tests.
 - `bunx biome format --write apps packages e2e`: fixes formatting failures.
+
+## Working with the user
+
+- **A batch is agreed before it is built.** Ask whatever questions the work turns on — how
+  something should behave, which of two readings is meant, what a new prop is called — and wait
+  for the answers before starting. Scoping questions are cheaper than a rebuilt batch.
+- **Never commit or stage anything.** Finished files are written to the user's Mac and left
+  uncommitted and unstaged, with a note of what changed; the user commits.
+- When a batch is done, write the pull request description to `pr-body.md` and add what was
+  learnt to `COMPONENT_NOTES.md` (or `doc-site-notes.md` for the docs site) — the pitfalls and
+  the reasons, not a list of the changes.
+
+## Testing a change
+
+- **While working, run only what the change can reach**: `bun run e2e:focus --changed`, or name
+  the components. It pulls in whatever imports them, so a change to the swatch brings the swatch
+  group and the drop zone with it. A change to a component's docs page focuses on that component
+  too; a change to anything shared — `lib/`, the theme, the docs harness, the locales, `e2e/`,
+  `tools/` — can land anywhere, so it refuses to focus and asks for the whole suite.
+- **End the batch with the whole suite**: `bun run e2e:focus --full`. A focused run only sees the
+  tests that name the components it was given, so it cannot see a new test that covers one
+  without naming it. One full run before syncing is what covers that.
+- **Never filter a snapshot update.** `bun test e2e -t <pattern> --update-snapshots` rewrites the
+  snapshot file with only the tests that ran — 174 entries become 10, and the rest are gone.
+  `e2e:focus --update` exists because of this: it runs the filtered update against a copy and
+  splices the new entries back into the full file. Take a copy of the snapshot file before any
+  run that writes it; a run killed halfway (the kernel killed one for memory) truncates it the
+  same way.
+- `bun run check` is eight seconds for 824 tests — there is nothing to gain by narrowing it.
+- Read the pass and fail counts from a file, not through `tail`: a pipeline reports the exit code
+  of the last command in it, so `bun test … | tail` says 0 while tests are failing.
 
 ## Rules
 

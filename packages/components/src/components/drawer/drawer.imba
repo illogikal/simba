@@ -38,6 +38,13 @@ export tag Drawer
 	def reconcile
 		return unless $drawer
 		const wanted = store.open
+		# The class is what the panel slides on, so it has to be put right even when the element
+		# is already in the state that is wanted. The browser closes the dialog itself on Escape
+		# and on its own close button, which leaves `open` already false by the time this runs —
+		# the check below then returns, `is-open` stays on a closed drawer, and the next opening
+		# has no class change to animate: the panel simply appeared.
+		if !wanted and !$drawer.open
+			$drawer.classList.remove('is-open')
 		if wanted == $drawer.open then return
 		if wanted
 			store.modal ? $drawer.showModal() : $drawer.show()

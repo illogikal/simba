@@ -10,26 +10,43 @@ export interface DropZoneProps {
 	multiple: boolean;
 	disabled: boolean;
 	dragged: boolean;
-	fileCount: number;
-	fileName: string;
+	files: File[];
+	maxFiles: number;
 	preview: string;
 	previewLabel: string;
 	clearable: boolean;
 	clearLabel: string;
+	moreLabel: string;
 	refusedCount: number;
 	refusedText: string;
+	refusedFull: boolean;
+	fullText: string;
 }
 
 export interface DropZoneInstance extends DropZoneProps, StoreActions<DropZoneProps>, IStateTreeNode {
+	readonly fileList: File[];
+	readonly fileCount: number;
+	readonly fileName: string;
 	readonly filled: boolean;
+	readonly images: File[];
+	readonly others: File[];
+	readonly showsGallery: boolean;
+	readonly hasMax: boolean;
+	readonly atMax: boolean;
 	readonly showsPreview: boolean;
 	readonly acceptRules: unknown[];
 	readonly filters: boolean;
 	readonly showsRefused: boolean;
+	readonly refusedMessage: string;
 	readonly showsClear: boolean;
+	readonly showsMore: boolean;
+	readonly moreDisabled: boolean;
 	readonly ariaDisabled: unknown;
+	roomFor: (...args: any[]) => any;
 	setDragged: (...args: any[]) => any;
+	addedTo: (...args: any[]) => any;
 	took: (...args: any[]) => any;
+	removeAt: (...args: any[]) => any;
 	refused: (...args: any[]) => any;
 	show: (...args: any[]) => any;
 	clear: (...args: any[]) => any;

@@ -20,7 +20,10 @@ export tag SliderPreview
 		const detail = e.detail or {}
 		#applied = { ...#applied, value: detail.value, secondValue: detail.secondValue ?? #applied.secondValue }
 		change('value', detail.value)
-		change('secondValue', detail.secondValue) if detail.secondValue?
+		# `detail.secondValue?` reads as the predicate method `secondValue?` on the detail, which a
+		# plain object does not have, so this never ran and the second handle's number never
+		# reached the playground: it wrote the old one straight back over it.
+		change('secondValue', detail.secondValue) if detail.secondValue != null
 
 	def render
 		const changed = changedValues(#applied, values)

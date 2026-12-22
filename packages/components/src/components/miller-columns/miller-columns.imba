@@ -103,6 +103,7 @@ export tag MillerColumns
 								disabled=node.disabled
 								selectable=store.selectable
 								selected=(store.selectable ? store.isPicked(node.key) : store.pickedAt(level) == node.key)
+								indeterminate=(store.selectable and store.isIndeterminate(node.key))
 								.is-current=(store.pickedAt(level) == node.key)
 								@click=(pick(level, node))
 								@select=(do(e) tick(level, node, e))

@@ -33,8 +33,24 @@ export const dropZoneDocs = defineDocs({
 		multiple: { type: "boolean", default: false, group: "form" },
 		disabled: { type: "boolean", default: false, group: "state" },
 		dragged: { type: "boolean", default: false, group: "state" },
-		fileCount: { type: "number", default: 0, group: "state", hidden: true },
-		fileName: { type: "string", default: "", group: "state", hidden: true },
+		// the real File objects the zone is holding; the playground cannot edit a list of them,
+		// so the presets ask the preview for a set and it makes them
+		files: { type: "list", default: [], group: "state", hidden: true },
+		maxFiles: { type: "number", default: 0, min: 0, max: 12, step: 1, group: "behaviour" },
+		// a control for the demo rather than a prop of the component: which files to put in it
+		demo: {
+			type: "enum",
+			default: "none",
+			preview: true,
+			options: [
+				{ value: "none", label: "Empty" },
+				{ value: "photo", label: "One picture" },
+				{ value: "photos", label: "Several pictures" },
+				{ value: "papers", label: "Documents" },
+				{ value: "mixed", label: "Pictures and documents" },
+			],
+			group: "behaviour",
+		},
 		// no `example`: a prop's example is where the playground starts, and a picture on every
 		// preset would hide the message each one is there to show. The "picture" preset below
 		// is what turns it on.
@@ -42,10 +58,17 @@ export const dropZoneDocs = defineDocs({
 		previewLabel: { type: "string", default: "", group: "content" },
 		clearable: { type: "boolean", default: true, group: "appearance" },
 		clearLabel: { type: "string", default: "Remove", group: "content" },
+		moreLabel: { type: "string", default: "Add more", group: "content" },
 		refusedCount: { type: "number", default: 0, group: "state" },
 		refusedText: {
 			type: "string",
 			default: "That kind of file can't go here",
+			group: "content",
+		},
+		refusedFull: { type: "boolean", default: false, group: "state", hidden: true },
+		fullText: {
+			type: "string",
+			default: "That's as many files as this takes",
 			group: "content",
 		},
 	},
@@ -80,8 +103,7 @@ export const dropZoneDocs = defineDocs({
 				heading: "Drag and drop your photos",
 				description: "Select photos from your computer",
 				accept: "image/*",
-				fileCount: 1,
-				fileName: "headland.jpg",
+				demo: "photo",
 				preview: "/images/photo.svg",
 				previewLabel: "A headland at sunset",
 			},
@@ -91,8 +113,28 @@ export const dropZoneDocs = defineDocs({
 			values: {
 				heading: "Drag and drop your file",
 				description: "Select a file from your computer",
-				fileCount: 3,
-				fileName: "report.pdf",
+				demo: "papers",
+				multiple: true,
+			},
+		},
+		{
+			id: "gallery",
+			values: {
+				heading: "Drag and drop your photos",
+				description: "Select photos from your computer",
+				accept: "image/*",
+				multiple: true,
+				demo: "photos",
+			},
+		},
+		{
+			id: "mixed",
+			values: {
+				heading: "Drag and drop your files",
+				description: "Select files from your computer",
+				multiple: true,
+				demo: "mixed",
+				maxFiles: 6,
 			},
 		},
 		{

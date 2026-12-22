@@ -3648,7 +3648,7 @@ describe("Batch 13 behaviour in the page", () => {
 
 	test("a swatch paints what it stands for and says what it is called", async () => {
 		const { page, errors } = await open("/components/swatch?color=%234bcf7f&label=Celery");
-		const button = page.locator(".docs-Stage-canvas .spectrum-Swatch-button");
+		const button = page.locator(".docs-Stage-canvas .spectrum-Swatch");
 		expect(await button.getAttribute("aria-label")).toBe("Celery");
 		expect(
 			await page
@@ -3657,9 +3657,7 @@ describe("Batch 13 behaviour in the page", () => {
 		).toBe("rgb(75, 207, 127)");
 		// a swatch for nothing, and one for several colours at once, are not colours of their own
 		const none = await open("/components/swatch?nothing=true&label=No+fill");
-		expect(await none.page.locator(".docs-Stage-canvas .spectrum-Swatch-button").getAttribute("aria-label")).toBe(
-			"None",
-		);
+		expect(await none.page.locator(".docs-Stage-canvas .spectrum-Swatch").getAttribute("aria-label")).toBe("None");
 		const mixed = await open("/components/swatch?mixed=true");
 		expect(await mixed.page.locator(".docs-Stage-canvas .spectrum-Swatch-mixed").count()).toBe(1);
 		expect(errors).toEqual([]);
@@ -3674,7 +3672,7 @@ describe("Batch 13 behaviour in the page", () => {
 		const { page, errors } = await open(
 			"/components/swatch-group?label=Brand&colors=%234bcf7f%2C+%230af%2C+%23f50&selected=%230af",
 		);
-		const swatches = page.locator(".docs-Stage-canvas .spectrum-SwatchGroup .spectrum-Swatch-button");
+		const swatches = page.locator(".docs-Stage-canvas .spectrum-SwatchGroup .spectrum-Swatch");
 		expect(await swatches.evaluateAll((els) => els.map((el) => el.getAttribute("aria-pressed")))).toEqual([
 			"false",
 			"true",

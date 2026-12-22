@@ -134,7 +134,17 @@ export tag Slider
 							.spectrum-Slider-fill--right=store.fillsBackwards
 							style=store.fillStyle
 						>
-					<div.spectrum-Slider-track style="inline-size: {100 - store.highPercent}%">
+					# The last piece needs to be told where it starts. Spectrum pins it to the far
+					# end with `inset-inline-end`, but the range rules set `inset-inline: auto` on
+					# every track after the first, which leaves this one with nothing to go on and
+					# it lands back at the start of the row on top of the first piece.
+					#
+					# `--end` is on it because the rounding rule for the outer end is written as
+					# `:last-of-type`, which picks the last element of that *tag* among the
+					# siblings — and the handles are `div`s too, so it never reaches this.
+					<div.spectrum-Slider-track.spectrum-Slider-track--end
+						style=(store.range ? "inset-inline-start: {store.highPercent}%; inset-inline-end: var(--mod-slider-track-margin-offset, var(--spectrum-slider-track-margin-offset))" : "inline-size: {100 - store.highPercent}%")
+					>
 				if store.ticks > 0
 					<div.spectrum-Slider-ticks>
 						for tick, index in store.tickItems
@@ -144,7 +154,7 @@ export tag Slider
 				<div.spectrum-Slider-handle
 					.is-focused=(focusedHandle == 0)
 					style="inset-inline-start: {store.valuePercent}%"
-					@touch.pin(0.5, 0.5).fit($controls, 0, 100, 0.01)=handleDrag(0, e)
+					@touch.fit($controls, 0, 100, 0.01)=handleDrag(0, e)
 				>
 					<input$first.spectrum-Slider-input
 						type='range'
@@ -163,7 +173,7 @@ export tag Slider
 					<div.spectrum-Slider-handle
 						.is-focused=(focusedHandle == 1)
 						style="inset-inline-start: {store.secondPercent}%"
-						@touch.pin(0.5, 0.5).fit($controls, 0, 100, 0.01)=handleDrag(1, e)
+						@touch.fit($controls, 0, 100, 0.01)=handleDrag(1, e)
 					>
 						<input$second.spectrum-Slider-input
 							type='range'

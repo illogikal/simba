@@ -2104,3 +2104,94 @@ in `SOURCES`, so its whole file is unchecked. A scan found no other component wi
 `.is-collapsed-start` and `.is-collapsed-end` rules for the gripper all along — this repo set a
 plain `is-collapsed` that matched none of them, so a folded pane never turned its grip towards the
 room it would come back into. Folding either way came with the names Spectrum already uses.
+
+## The slider's handle was centred twice, and a drawer opened once never slid again
+
+### Two centrings make half a handle of error
+
+Spectrum centres the slider's handle on its number with `margin-inline: calc(handle-size / -2) 0`.
+A local rule here added `translateX(-50%)` as well, so the circle sat half a handle left of the
+number it stood for. That is not only a look: the drag gesture maps the pointer across the
+controls, so the handle lagged the pointer by 8px everywhere, and the gaps either side of it came
+out unequal. When a component already positions something, check what the stylesheet above it is
+doing before adding a transform of your own.
+
+### `:first-of-type` and `:last-of-type` go by tag name
+
+Spectrum's slider rounds the outer ends of its track with `.spectrum-Slider-track:last-of-type`.
+Those pseudo-classes pick the last element *of that tag name* among the siblings — and the track
+pieces, the handles and the ticks are all `div`s, so the rule lands on a handle and the track keeps
+a square end. Anywhere the markup interleaves elements of one tag, a piece has to say which it is
+with a class of its own. Worth looking for elsewhere: the same pattern is all over Spectrum's CSS.
+
+### A dialog closes itself, so "they already agree" is not "nothing to do"
+
+The drawer's `reconcile` returned early when the store and the element agreed about being open.
+The browser closes a `<dialog>` itself on Escape, which makes them agree before the component runs
+— so `is-open` stayed on a closed drawer, and the next opening had no class change left to
+animate. The first open slid, every one after it appeared. State kept in a class has to be put
+right even on the path where nothing else needs doing.
+
+### `obj.prop?` on a plain object is not an existential check
+
+`detail.secondValue?` compiles to a lookup for a predicate method named `secondValue?` on the
+detail. A plain object has no such method, so the branch never runs — silently. The slider's
+second handle moved on screen and the playground wrote the old number straight back over it. Use
+`!= null` for a property that may be missing; keep `?` for the methods Imba really does define,
+like a touch event's `ended?`.
+
+### A tag that emits its own `click` cannot listen for one on itself
+
+The swatch sends a `click` of its own, dispatched on the swatch, carrying what it stands for. While
+the press was taken on an inner `<button>` that was fine. With the swatch as the tag itself, the
+handler heard the event it had just sent and sent another: one press became dozens. The press is
+taken on the fill now — it covers the whole swatch — so the emitted event goes up past the handler
+rather than back into it.
+
+### `indeterminate` is a property, not an attribute
+
+There is nowhere in markup to put it. A row that wants a part-picked tick sets it on the input once
+it has been drawn.
+
+### A wrapper can hold a layout up by accident
+
+The swatch group carried a `display: inline-block` of its own, which defeated Spectrum's
+`display: inline-flex; flex-flow: row wrap` and the gap token with it. It stood up for as long as
+each swatch sat in a wrapper of its own, because inline-block boxes sit side by side anyway — the
+row looked right for the wrong reason, and the gap came from whitespace rather than from the
+token, so the density presets did nothing. The moment the swatch became its own element the group
+put one per line. When a local rule overrides a layout Spectrum already declares, it is worth
+asking what is holding the result up.
+
+The same change showed the swatch's fill had been 16×26 inside a 32×32 swatch: the browser's own
+`<button>` padding. Nobody had noticed, because a colour patch at the wrong size still looks like
+a colour patch. The snapshot diff is what found it, which is the argument for snapshots that
+record sizes rather than pictures.
+
+### A store can hold a `File` after all
+
+`types.frozen()` is mobx-state-tree for "keep this exactly as it was handed over", and a `File`
+survives it: the object comes back out as the same `File`, `instanceof` and all, and an object URL
+made from it works. `types.array(types.frozen())` is the better spelling of a list of them, because
+its `describe()` ends in `[]` and the docs test that matches a `list` prop to a store field goes by
+that. The generated types have no idea what is in there, so the field says for itself with a
+`# type: File[]` comment, which the type generator prefers over the model's own description.
+
+Once the files are in the store, everything about them is read from that one list — how many, what
+the first is called, which are pictures — rather than kept beside it. Three fields that can
+disagree is three chances to be wrong.
+
+### An object URL per file needs an owner
+
+One URL per picture, kept in a `Map` keyed by the file itself, made as the picture is drawn and
+revoked when its file leaves or the tag is unmounted. A URL pins the whole file in memory until it
+is revoked, so a zone used all morning would be holding every photo of the day. The sweep runs
+after every render as well as on every change, because a page may set `files` itself and no handler
+hears about that.
+
+### The preview's own action matters
+
+The docs preview filled the zone by calling `took`, the action for a real drop — which clears the
+"turned away" notice as part of doing its job. That quietly wiped out the one preset whose whole
+purpose is showing that notice. Putting the files in place directly left it alone. When a demo
+stands in for a user action, it is worth asking what else that action does.

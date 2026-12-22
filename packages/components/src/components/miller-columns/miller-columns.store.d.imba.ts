@@ -16,10 +16,14 @@ export interface MillerColumnsProps {
 
 export interface MillerColumnsInstance extends MillerColumnsProps, StoreActions<MillerColumnsProps>, IStateTreeNode {
 	readonly columns: unknown[];
+	readonly parentOf: unknown;
 	readonly current: any;
 	readonly trail: unknown[];
 	pickedAt: (...args: any[]) => any;
 	isPicked: (...args: any[]) => any;
+	nodeFor: (...args: any[]) => any;
+	keysUnder: (...args: any[]) => any;
+	isIndeterminate: (...args: any[]) => any;
 	choose: (...args: any[]) => any;
 	clearFrom: (...args: any[]) => any;
 	toggleSelected: (...args: any[]) => any;

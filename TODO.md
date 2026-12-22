@@ -160,9 +160,8 @@ add the example to its page at the same time.
   and the variables page (`/variables`) are what to re-run afterwards.
 
 add extra icons from imba-spectrum and loading indicators for loading indicator too
-slider range does't work properly, also doens't look right
+
 steplist interactive doesn't look right
-swatch doesn't work properly
 table sortable doesn't work
 expandable button icon doesn't look right 
 color values should have color fields

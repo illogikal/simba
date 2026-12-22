@@ -24,7 +24,7 @@ export * from './swatch-group.store'
 # how a grid of colour is got through with a keyboard.
 export tag SwatchGroup
 	get swatchElements
-		Array.from(self.querySelectorAll('.spectrum-Swatch-button'))
+		Array.from(self.querySelectorAll('.spectrum-Swatch'))
 
 	def handleKeydown e
 		const by = switch e.key
