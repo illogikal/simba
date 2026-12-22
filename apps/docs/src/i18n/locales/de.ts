@@ -132,6 +132,10 @@ const de: Messages = {
 			progress: "Fortschritt",
 		},
 		values: {
+			photo: "Ein Bild",
+			photos: "Mehrere Bilder",
+			papers: "Dokumente",
+			mixed: "Bilder und Dokumente",
 			asc: "Kleinste zuerst",
 			desc: "Größte zuerst",
 			rectangle: "Rechteck",
@@ -559,7 +563,8 @@ const de: Messages = {
 				},
 				grows: { description: "Er wächst mit dem Text, statt in fester Höhe zu scrollen." },
 				resize: {
-					description: "In welche Richtung er größer gezogen werden darf. Ein mitwachsender Bereich wird nie gezogen.",
+					description:
+						"In welche Richtung er größer gezogen werden darf. Ein mitwachsender und ein leiser Bereich werden nie gezogen.",
 				},
 				quiet: { description: "Zeichnet ihn als einzelne Linie statt als Kasten." },
 				sideLabel: { description: "Setzt den Namen neben den Bereich statt darüber." },
@@ -1270,7 +1275,8 @@ const de: Messages = {
 					description: "Welche Zeile in jeder Spalte gewählt ist, von links. Wird beim Gehen geschrieben.",
 				},
 				selected: {
-					description: "Die angekreuzten Zeilen, wenn ankreuzbar.",
+					description:
+						"Die angehakten Zeilen, wenn auswählbar. Ein Ordner hakt alles an, was er enthält, und ist selbst nur angehakt, wenn alles darin es ist.",
 				},
 				label: {
 					description: "Wie das Ganze heißt, für Screenreader.",
@@ -2098,8 +2104,9 @@ const de: Messages = {
 				multiple: { description: "Mehr als eine Datei kann abgelegt oder ausgesucht werden." },
 				disabled: { description: "Das Feld nimmt nichts an und wird von der Tastatur übersprungen." },
 				dragged: { description: "Etwas ist über dem Feld. Das Tag setzt dies, wenn ein Zug ankommt und geht." },
-				fileCount: { description: "Wie viele Dateien angekommen sind." },
-				fileName: { description: "Wie die erste davon heißt." },
+				files: { description: "Die Dateien im Bereich. Eine Seite kann ihn damit schon gefüllt starten lassen." },
+				maxFiles: { description: "Wie viele Dateien er gleichzeitig hält, wenn er mehrere nimmt. 0 heißt unbegrenzt." },
+				demo: { description: "Welche Dateien diese Vorschau hineinlegt. Der Bereich selbst hält das Abgelegte." },
 				preview: {
 					description:
 						"Ein Bild, das statt der Meldung erscheint: ein gerade abgelegtes Foto oder eines, das die Seite schon hat.",
@@ -2110,11 +2117,16 @@ const de: Messages = {
 				},
 				clearable: { description: "Zeigt eine Schaltfläche, mit der die abgelegte Datei wieder herauskommt." },
 				clearLabel: { description: "Wie diese Schaltfläche heißt, für wen sie nicht sehen kann." },
+				moreLabel: {
+					description: "Wie der Link zum Hinzufügen weiterer Dateien heißt, bei einem Bereich für mehrere.",
+				},
 				refusedCount: {
 					description:
 						"Wie viele des letzten Ablegens abgewiesen wurden, weil sie nicht zu den erlaubten Arten passten.",
 				},
 				refusedText: { description: "Was das Feld sagt, wenn etwas abgelegt wurde, das es nicht nimmt." },
+				refusedFull: { description: "Das Abgewiesene wurde nur abgewiesen, weil der Bereich voll ist." },
+				fullText: { description: "Was er sagt, wenn er voll ist, statt dass die Datei die falsche Art hat." },
 			},
 			presets: {
 				default: "Standard",
@@ -2123,6 +2135,8 @@ const de: Messages = {
 				disabled: "Deaktiviert",
 				picture: "Ein abgelegtes Foto",
 				filled: "Dateien angenommen",
+				gallery: "Mehrere Bilder",
+				mixed: "Bilder und Dokumente",
 				refused: "Etwas, das es nicht nimmt",
 			},
 			slots: {

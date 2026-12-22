@@ -130,6 +130,10 @@ export default {
 			progress: "Progress",
 		},
 		values: {
+			photo: "One picture",
+			photos: "Several pictures",
+			papers: "Documents",
+			mixed: "Pictures and documents",
 			asc: "Smallest first",
 			desc: "Largest first",
 			rectangle: "Rectangle",
@@ -552,7 +556,10 @@ export default {
 						"How many lines it is drawn at before it is written in. 0 leaves it to Spectrum's smallest height.",
 				},
 				grows: { description: "It grows as the writing does, rather than scrolling inside a fixed height." },
-				resize: { description: "Which way the reader may drag it bigger. A growing area is never dragged." },
+				resize: {
+					description:
+						"Which way the reader may drag it bigger. An area that grows, and a quiet one, are never dragged.",
+				},
 				quiet: { description: "Draws it as a single underline rather than a box." },
 				sideLabel: { description: "Puts the name beside the area rather than above it." },
 				fullWidth: { description: "Takes the whole width it is given." },
@@ -1250,7 +1257,8 @@ export default {
 					description: "Which row is picked in each column, from the left. Written as the reader walks it.",
 				},
 				selected: {
-					description: "The rows ticked, when it is selectable.",
+					description:
+						"The rows ticked, when it is selectable. Ticking a folder ticks everything it holds, and a folder is ticked itself only when all of it is.",
 				},
 				label: {
 					description: "What the whole thing is called, for a screen reader.",
@@ -2068,8 +2076,11 @@ export default {
 				multiple: { description: "More than one file can be dropped or picked." },
 				disabled: { description: "The zone takes nothing and is skipped by the keyboard." },
 				dragged: { description: "Something is over the zone. The tag sets this as a drag arrives and leaves." },
-				fileCount: { description: "How many files have arrived." },
-				fileName: { description: "What the first of them is called." },
+				files: {
+					description: "The files the zone is holding. A page can set this to start it off with files already in.",
+				},
+				maxFiles: { description: "How many files it will hold at once, when it takes several. 0 is no limit." },
+				demo: { description: "Which files this demo puts in the zone. The zone itself holds whatever was dropped." },
 				preview: {
 					description:
 						"A picture to show in place of the message: a photo that has just been dropped, or one the page already has.",
@@ -2080,8 +2091,11 @@ export default {
 				},
 				clearable: { description: "Draws a button for taking the dropped file back out again." },
 				clearLabel: { description: "What that button is called, for a reader who cannot see it." },
+				moreLabel: { description: "What the link for adding more files is called, on a zone that takes several." },
 				refusedCount: { description: "How many of the last drop were turned away for not matching the allowed types." },
 				refusedText: { description: "What the zone says when something was dropped that it does not take." },
+				refusedFull: { description: "What was turned away was turned away only because the zone is full." },
+				fullText: { description: "What it says when the zone is full, rather than that the file is the wrong kind." },
 			},
 			presets: {
 				default: "Default",
@@ -2090,6 +2104,8 @@ export default {
 				disabled: "Disabled",
 				picture: "A photo dropped on it",
 				filled: "Files taken",
+				gallery: "Several pictures",
+				mixed: "Pictures and documents",
 				refused: "Something it does not take",
 			},
 			slots: {

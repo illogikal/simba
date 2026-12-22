@@ -132,6 +132,10 @@ const es: Messages = {
 			progress: "Progreso",
 		},
 		values: {
+			photo: "Una foto",
+			photos: "Varias fotos",
+			papers: "Documentos",
+			mixed: "Fotos y documentos",
 			asc: "De menor a mayor",
 			desc: "De mayor a menor",
 			rectangle: "Rectángulo",
@@ -557,7 +561,10 @@ const es: Messages = {
 						"Con cuántas líneas se dibuja antes de escribir en ella. 0 lo deja a la altura mínima de Spectrum.",
 				},
 				grows: { description: "Crece con la escritura en vez de desplazarse dentro de una altura fija." },
-				resize: { description: "Hacia dónde puede arrastrarse para agrandarla. Un área que crece nunca se arrastra." },
+				resize: {
+					description:
+						"Hacia dónde puede arrastrarse para agrandarla. Un área que crece, y una discreta, nunca se arrastran.",
+				},
 				quiet: { description: "La dibuja como una sola línea en vez de una caja." },
 				sideLabel: { description: "Pone el nombre al lado del área en vez de encima." },
 				fullWidth: { description: "Ocupa todo el ancho disponible." },
@@ -1265,7 +1272,8 @@ const es: Messages = {
 					description: "Qué fila está elegida en cada columna, desde la izquierda. Se escribe según se camina.",
 				},
 				selected: {
-					description: "Las filas marcadas, cuando se pueden marcar.",
+					description:
+						"Las filas marcadas, cuando es seleccionable. Marcar una carpeta marca todo lo que contiene, y la carpeta solo queda marcada cuando lo está todo.",
 				},
 				label: {
 					description: "Cómo se llama el conjunto, para el lector de pantalla.",
@@ -2079,8 +2087,11 @@ const es: Messages = {
 				multiple: { description: "Se puede soltar o elegir más de un archivo." },
 				disabled: { description: "La zona no acepta nada y el teclado la salta." },
 				dragged: { description: "Algo está encima de la zona. La etiqueta lo marca cuando un arrastre llega y se va." },
-				fileCount: { description: "Cuántos archivos han llegado." },
-				fileName: { description: "Cómo se llama el primero." },
+				files: {
+					description: "Los archivos que tiene la zona. Una página puede ponerlos para que empiece ya con archivos.",
+				},
+				maxFiles: { description: "Cuántos archivos admite a la vez, cuando admite varios. 0 es sin límite." },
+				demo: { description: "Qué archivos pone esta demo en la zona. La zona guarda lo que se le suelte." },
 				preview: {
 					description:
 						"Una imagen que se muestra en lugar del mensaje: una foto recién soltada, o una que la página ya tiene.",
@@ -2091,10 +2102,13 @@ const es: Messages = {
 				},
 				clearable: { description: "Dibuja un botón para volver a sacar el archivo soltado." },
 				clearLabel: { description: "Cómo se llama ese botón, para quien no pueda verlo." },
+				moreLabel: { description: "Cómo se llama el enlace para añadir más archivos, en una zona que admite varios." },
 				refusedCount: {
 					description: "Cuántos del último envío se rechazaron por no coincidir con los tipos permitidos.",
 				},
 				refusedText: { description: "Qué dice la zona cuando se suelta algo que no admite." },
+				refusedFull: { description: "Lo rechazado se rechazó solo porque la zona está llena." },
+				fullText: { description: "Lo que dice cuando está llena, en vez de que el archivo no sea del tipo admitido." },
 			},
 			presets: {
 				default: "Por defecto",
@@ -2103,6 +2117,8 @@ const es: Messages = {
 				disabled: "Desactivada",
 				picture: "Una foto soltada encima",
 				filled: "Archivos recibidos",
+				gallery: "Varias fotos",
+				mixed: "Fotos y documentos",
 				refused: "Algo que no admite",
 			},
 			slots: {

@@ -29,11 +29,25 @@ export const sideNavDocs = defineDocs({
 	events: ["select"],
 	sample: {
 		imports: ["import { SideNavItem } from 'simba/side-nav'"],
-		children: [
-			"<SideNavItem label='Overview' value='overview'>",
-			"<SideNavItem label='Reports' value='reports'>",
-			"<SideNavItem label='Settings' value='settings'>",
-		],
+		// the sample follows the demo: a multi-level nav shows headings with items under them,
+		// which is a different set of items from the flat one, and the icons come and go with
+		// `hasIcon`. Written out flat, the code said one thing while the preview showed another.
+		children: (values) => {
+			const icon = (name: string) => (values.hasIcon ? ` icon='${name}'` : "");
+			return values.multiLevel
+				? [
+						"<SideNavItem heading='Recent'>",
+						`\t<SideNavItem label='Daily' value='daily'${icon("ChartBarVert")}>`,
+						`\t<SideNavItem label='Weekly' value='weekly'${icon("ChartBarVert")}>`,
+						"<SideNavItem heading='Everything'>",
+						`\t<SideNavItem label='Settings' value='settings'${icon("Settings")}>`,
+					]
+				: [
+						`<SideNavItem label='Overview' value='overview'${icon("Home")}>`,
+						`<SideNavItem label='Reports' value='reports'${icon("ChartBarVert")}>`,
+						`<SideNavItem label='Settings' value='settings'${icon("Settings")}>`,
+					];
+		},
 	},
 	mods: ["--mod-sidenav-item-background-color-selected", "--mod-sidenav-item-text-color"],
 });

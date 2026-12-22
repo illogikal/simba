@@ -27,10 +27,17 @@ export const strings = {
 	/** what a DropZone's button for taking the dropped file back out again is called */
 	clear: "Remove",
 	/**
+	 * what a DropZone that takes several files calls the link for adding more of them. The
+	 * message with its browse link is hidden once the zone is filled, so this stands in for it.
+	 */
+	addMore: "Add more",
+	/**
 	 * what a DropZone says when something was dropped on it that its `accept` list does not
 	 * allow. It names no file type, because the zone already says which ones it takes.
 	 */
 	rejected: "That kind of file can't go here",
+	/** what a DropZone says when what was dropped was turned away only because it is full */
+	full: "That's as many files as this takes",
 	/** the Calendar's button for putting the month back where today is */
 	today: "Today",
 	/** the Calendar's button for putting the month back where the picked day is */

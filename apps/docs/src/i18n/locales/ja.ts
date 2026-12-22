@@ -132,6 +132,10 @@ const ja: Messages = {
 			progress: "進行状況",
 		},
 		values: {
+			photo: "写真 1 枚",
+			photos: "写真を何枚か",
+			papers: "書類",
+			mixed: "写真と書類",
 			asc: "小さい順",
 			desc: "大きい順",
 			rectangle: "長方形",
@@ -529,7 +533,9 @@ const ja: Messages = {
 				size: { description: "エリアの大きさ。" },
 				rows: { description: "書き込む前に何行で描くか。0 は Spectrum の最小の高さに任せます。" },
 				grows: { description: "決まった高さの中でスクロールせず、文章とともに伸びます。" },
-				resize: { description: "どの向きにドラッグして大きくできるか。伸びるエリアはドラッグしません。" },
+				resize: {
+					description: "どの向きにドラッグして大きくできるか。伸びるエリアと控えめなエリアはドラッグしません。",
+				},
 				quiet: { description: "枠ではなく 1 本の下線として描きます。" },
 				sideLabel: { description: "名前を上ではなく横に置きます。" },
 				fullWidth: { description: "与えられた幅いっぱいに広がります。" },
@@ -1167,7 +1173,8 @@ const ja: Messages = {
 					description: "各列でどの行が選ばれているか、左から。歩くにつれて書かれる。",
 				},
 				selected: {
-					description: "印を付けた行。印を付けられるときだけ。",
+					description:
+						"選択できるときに、チェックされた行。フォルダーをチェックすると中身すべてがチェックされ、フォルダー自体は中身がすべてチェックされたときだけチェックされます。",
 				},
 				label: {
 					description: "全体の呼び名。読み上げのために。",
@@ -1957,8 +1964,11 @@ const ja: Messages = {
 				multiple: { description: "二つ以上のファイルを落とす、または選べる。" },
 				disabled: { description: "何も受け取らず、キーボードからも飛ばされる。" },
 				dragged: { description: "枠の上に何かがある。ドラッグの出入りに合わせてタグが設定する。" },
-				fileCount: { description: "届いたファイルの数。" },
-				fileName: { description: "その一つ目の名前。" },
+				files: {
+					description: "ゾーンが持っているファイル。ページから入れておけば、最初からファイル入りで始まります。",
+				},
+				maxFiles: { description: "複数を受け取るとき、同時に持てる数。0 は無制限。" },
+				demo: { description: "このデモがゾーンに入れるファイル。ゾーン自体は落とされたものを持ちます。" },
 				preview: {
 					description: "文言の代わりに見せる画像。落とされたばかりの写真でも、ページが既に持っている画像でもよい。",
 				},
@@ -1967,8 +1977,11 @@ const ja: Messages = {
 				},
 				clearable: { description: "落としたファイルを取り出すためのボタンを出す。" },
 				clearLabel: { description: "そのボタンの名前。見えない読者に向けたもの。" },
+				moreLabel: { description: "複数を受け取るゾーンで、ファイルを追加するリンクの名前。" },
 				refusedCount: { description: "直前の受け取りのうち、許す種類に合わず断った数。" },
 				refusedText: { description: "受け取らない種類のものが落とされたときに出す文。" },
+				refusedFull: { description: "受け取らなかったのは、いっぱいだったからだけ。" },
+				fullText: { description: "いっぱいのときに言うこと。種類が違うという言い方の代わりに使います。" },
 			},
 			presets: {
 				default: "既定",
@@ -1977,6 +1990,8 @@ const ja: Messages = {
 				disabled: "無効",
 				picture: "写真を落としたところ",
 				filled: "ファイルを受け取った状態",
+				gallery: "写真を何枚か",
+				mixed: "写真と書類",
 				refused: "受け取らない種類のもの",
 			},
 			slots: {

@@ -23,6 +23,8 @@ export tag AssetListItem
 	prop src = ''
 	prop selectable = no
 	prop selected = no
+	# neither ticked nor clear: some of what this row holds is picked and some is not
+	prop indeterminate = no
 	prop disabled = no
 	# not `open`: on a custom element that name is taken by the HTML attribute. Note that a bare
 	# attribute in Imba — `<AssetListItem expanded>` — sets the string "expanded" rather than
@@ -50,6 +52,11 @@ export tag AssetListItem
 				decorative=yes
 			>
 
+	# `indeterminate` is a property of the input rather than an attribute of it, so there is
+	# nowhere in the markup to put it and it is set once the row is drawn.
+	def rendered
+		$tick.indeterminate = !!indeterminate if $tick
+
 	def ticked e
 		e.stopPropagation!
 		selected = e.target.checked
@@ -73,6 +80,7 @@ export tag AssetListItem
 			.is-branch=isFolder
 			.is-selectable=selectable
 			.is-selected=selected
+			.is-indeterminate=indeterminate
 			.is-disabled=disabled
 			role='treeitem'
 			ariaExpanded=(isFolder ? (expanded ? 'true' : 'false') : null)
@@ -88,7 +96,7 @@ export tag AssetListItem
 				<label.spectrum-AssetList-itemSelector.spectrum-AssetList-itemTick>
 					# the tick is beside the row's own words, but a screen reader reads a checkbox on its
 					# own, so it says what it picks
-					<input type='checkbox' ariaLabel=label checked=selected disabled=disabled @click.stop @change=ticked>
+					<input$tick type='checkbox' ariaLabel=label checked=selected disabled=disabled @click.stop @change=ticked>
 			thumbnail!
 			<span.spectrum-AssetList-itemLabel> label
 			if isFolder

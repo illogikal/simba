@@ -69,6 +69,7 @@
 		"types": "bun run tools/store-types.ts",
 		"test": "bun test packages apps",
 		"e2e": "bun test e2e --timeout 30000 --max-concurrency=6",
+		"e2e:focus": "bun run tools/e2e-focus.ts",
 		"lint": "biome check . && bun run tools/check-imba-globals.ts && bun run styles --check && bun run ui-icons --check && bun run illustrations --check && bun run types --check && bun run registry --check",
 		"format": "biome format --write .",
 		"typecheck": "tsc --noEmit",

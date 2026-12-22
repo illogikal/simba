@@ -67,6 +67,54 @@ export const MillerColumnsStore = types.model('MillerColumnsStore', {
 		def isPicked key
 			store.selected.indexOf(key) >= 0
 
+		# The row with this key, wherever it is in the tree.
+		def nodeFor key
+			const waiting = store.items.slice!
+			while waiting.length
+				const row = waiting.shift!
+				return row if row.key == key
+				for child in row.children
+					waiting.push(child)
+			null
+		# type: (key: string) => any
+
+		# Every key from this row down, the row itself first.
+		def keysUnder key
+			const node = store.nodeFor(key)
+			return [key] unless node
+			const out = []
+			const waiting = [node]
+			while waiting.length
+				const row = waiting.shift!
+				out.push(row.key)
+				for child in row.children
+					waiting.push(child)
+			out
+		# type: (key: string) => string[]
+
+		# Which row each row hangs from, by key. A row with no entry is at the top of the tree.
+		get parentOf
+			const out = {}
+			const waiting = store.items.slice!
+			while waiting.length
+				const row = waiting.shift!
+				for child in row.children
+					out[child.key] = row.key
+					waiting.push(child)
+			out
+
+		# A folder is part-way picked when some of what it holds is picked and some is not. The
+		# tick in that state is neither on nor off, which is what tells a reader the folder is
+		# worth opening.
+		def isIndeterminate key
+			const kids = store.keysUnder(key).slice(1)
+			return no unless kids.length
+			let picked = 0
+			for one in kids
+				picked += 1 if store.isPicked(one)
+			picked > 0 and picked < kids.length
+		# type: (key: string) => boolean
+
 		# the row at the end of the trail: what the browser is pointed at
 		get current # type: any
 			let level = store.items
@@ -102,11 +150,25 @@ export const MillerColumnsStore = types.model('MillerColumnsStore', {
 		def clearFrom level
 			store.path = store.path.slice(0, level)
 
+		# Ticking a row ticks everything it holds, all the way down, and unticking it clears them
+		# the same way. A folder is only ticked itself when everything under it is, so every row
+		# above this one is put right afterwards — that is what leaves a part-picked folder
+		# showing a tick that is neither on nor off rather than a wrong one.
 		def toggleSelected key
-			if store.isPicked(key)
-				store.selected = store.selected.filter do(one) one != key
-			else
-				store.selected = [...store.selected, key]
+			const keys = store.keysUnder(key)
+			const without = store.selected.filter do(one) keys.indexOf(one) < 0
+			let next = store.isPicked(key) ? without : [...without, ...keys]
+			const parents = store.parentOf
+			let above = parents[key]
+			while above
+				const kids = store.keysUnder(above).slice(1)
+				let picked = 0
+				for one in kids
+					picked += 1 if next.indexOf(one) >= 0
+				next = next.filter do(one) one != above
+				next = [...next, above] if kids.length and picked == kids.length
+				above = parents[above]
+			store.selected = next
 	}
 )
 
