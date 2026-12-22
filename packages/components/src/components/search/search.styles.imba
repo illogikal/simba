@@ -103,7 +103,7 @@ global css .spectrum-Search--sizeXL
 	--spectrum-search-text-to-icon: var(--spectrum-text-to-visual-300)
 
 global css @media(forced-colors: active)
-	.spectrum-Search .spectrum-Search-textfield, .spectrum-Search .spectrum-Search-textfield .spectrum-Search-input
+	.spectrum-Search .spectrum-Search-textfield, .spectrum-Search .spectrum-Search-textfield .spectrum-Textfield-input.spectrum-Search-input
 		--highcontrast-search-color-default: CanvasText
 		--highcontrast-search-color-hover: CanvasText
 		--highcontrast-search-color-focus: CanvasText
@@ -151,7 +151,7 @@ global css @media(hover: hover)
 	.spectrum-Search-textfield.is-disabled@hover .spectrum-Search-icon
 		--spectrum-search-color: var(--highcontrast-search-color-disabled, var(--mod-search-color-disabled, var(--spectrum-search-color-disabled)))
 
-global css .spectrum-Search-input
+global css .spectrum-Textfield-input.spectrum-Search-input
 	appearance: none
 	block-size: var(--mod-search-block-size, var(--spectrum-search-block-size))
 	padding-block-start: calc(var(--mod-search-top-to-text, var(--spectrum-search-top-to-text)) - var(--mod-search-border-width, var(--spectrum-search-border-width)))
@@ -159,13 +159,13 @@ global css .spectrum-Search-input
 	font-style: var(--mod-search-font-style, var(--spectrum-search-font-style))
 	line-height: var(--mod-search-line-height, var(--spectrum-search-line-height))
 
-global css .spectrum-Search-input::-webkit-search-cancel-button, .spectrum-Search-input::-webkit-search-decoration
+global css .spectrum-Textfield-input.spectrum-Search-input::-webkit-search-cancel-button, .spectrum-Textfield-input.spectrum-Search-input::-webkit-search-decoration
 	appearance: none
 
 global css .spectrum-Search@not(.spectrum-Search--quiet) .spectrum-Search-icon
 	inset-inline-start: var(--mod-search-edge-to-visual, var(--spectrum-search-edge-to-visual))
 
-global css .spectrum-Search@not(.spectrum-Search--quiet) .spectrum-Search-input
+global css .spectrum-Search@not(.spectrum-Search--quiet) .spectrum-Textfield-input.spectrum-Search-input
 	padding-inline-start: calc(var(--mod-search-edge-to-visual, var(--spectrum-search-edge-to-visual)) - var(--mod-search-border-width, var(--spectrum-search-border-width)) + var(--mod-search-icon-size, var(--spectrum-search-icon-size)) + var(--mod-search-text-to-icon, var(--spectrum-search-text-to-icon)))
 	padding-inline-end: var(--mod-search-button-inline-size, var(--spectrum-search-button-inline-size))
 
@@ -176,9 +176,9 @@ global css .spectrum-Search--quiet
 	--mod-search-border-radius: 0
 	--mod-search-edge-to-visual: var(--spectrum-field-edge-to-visual-quiet)
 
-global css .spectrum-Search--quiet .spectrum-Search-input
+global css .spectrum-Search--quiet .spectrum-Textfield-input.spectrum-Search-input
 	border-radius: var(--mod-search-border-radius, var(--spectrum-search-border-radius))
-	padding-inline-start: calc(var(--mod-search-edge-to-visual, var(--spectrum-search-edge-to-visual)) + var(--mod-search-icon-size, var(--spectrum-search-icon-size)) + var(--mod-search-text-to-icon, var(--spectrum-search-text-to-icon)))
+	padding-inline-start: calc(var(--mod-search-edge-to-visual, var(--spectrum-search-edge-to-visual)) - var(--mod-search-border-width, var(--spectrum-search-border-width)) + var(--mod-search-icon-size, var(--spectrum-search-icon-size)) + var(--mod-search-text-to-icon, var(--spectrum-search-text-to-icon)))
 	padding-inline-end: var(--mod-search-button-inline-size, var(--spectrum-search-button-inline-size))
 	padding-block-start: var(--mod-search-top-to-text, var(--spectrum-search-top-to-text))
 
@@ -230,10 +230,10 @@ global css .spectrum-Search-field
 global css .spectrum-Search-textfield
 	inline-size: 100%
 
-global css .spectrum-Search-input
+global css .spectrum-Textfield-input.spectrum-Search-input
 	inline-size: 100%
 
-global css .spectrum-Search-input.has-tags
+global css .spectrum-Textfield-input.spectrum-Search-input.has-tags
 	padding-inline-end: 55%
 
 # The chips keep to one line and scroll sideways rather than growing the field downwards: a

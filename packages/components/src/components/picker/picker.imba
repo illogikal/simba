@@ -12,7 +12,7 @@ import { Loading } from '../loading/loading'
 import { Menu, MenuItem } from '../menu/menu'
 import { PickerButton } from '../picker-button/picker-button'
 import { Popover } from '../popover/popover'
-import { uiIcon } from '../../lib/ui-icons.generated'
+import { uiIcon, uiIconBox } from '../../lib/ui-icons.generated'
 
 export * from './picker.store'
 
@@ -216,11 +216,12 @@ export tag Picker
 						<Loading.spectrum-Picker-loading placement='inline' size='S'>
 					if !store.loading
 						<svg.spectrum-Picker-menuIcon.spectrum-Picker-chevron.spectrum-UIIcon.spectrum-UIIcon-ChevronDown100
+							viewBox=uiIconBox('ChevronDown100')
 							focusable='false'
 							aria-hidden='true'
 						>
 							for part in uiIcon('ChevronDown100')
-								<path d=part.d
+								<path d=part.d transform=part.transform
 									.spectrum-UIIcon--medium=(part.scale == 'medium')
 									.spectrum-UIIcon--large=(part.scale == 'large')
 								>

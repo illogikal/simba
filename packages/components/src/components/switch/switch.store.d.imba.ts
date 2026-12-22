@@ -6,6 +6,7 @@ export declare const SWITCH_SIZES: readonly ["S", "M", "L", "XL"];
 
 export interface SwitchProps {
 	label: string;
+	helpText: string;
 	size: "S" | "M" | "L" | "XL";
 	checked: boolean;
 	emphasized: boolean;

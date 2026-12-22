@@ -473,6 +473,16 @@ const es: Messages = {
 					description:
 						"Qué es esta etiqueta dentro de la lista que la rodea. Una etiqueta suelta no tiene ninguna: 'listitem' fuera de una lista es una mentira que un verificador detecta.",
 				},
+				color: {
+					description: "Cuál de los colores del Badge lleva esta etiqueta. `none` es la gris de siempre.",
+				},
+				soft: {
+					description: "El mismo color contenido: un tinte detrás de las palabras en vez de debajo.",
+				},
+				ownColor: {
+					description:
+						"Un color propio de la página, como cualquier color CSS. Gana a `color` y también a `--mod-tag-color` puesto en una hoja de estilos.",
+				},
 			},
 			presets: {
 				default: "Predeterminado",
@@ -594,6 +604,9 @@ const es: Messages = {
 				name: { description: "Con qué nombre lo enviaría un formulario." },
 				value: { description: "Lo que enviaría un formulario cuando está activado." },
 				fullWidth: { description: "Ocupa toda la columna en vez del ancho de sus palabras." },
+				helpText: {
+					description: "El texto de debajo, para lo que la etiqueta no dice por sí sola.",
+				},
 			},
 			presets: {
 				default: "Predeterminado",
@@ -709,12 +722,14 @@ const es: Messages = {
 		},
 		"split-view": {
 			demo: {
-				first: "Navegación",
-				second: "Contenido",
+				pane1: "Navegación",
+				pane2: "Contenido",
+				pane3: "Detalles",
+				pane4: "Notas",
 			},
 			name: "Vista dividida",
 			description:
-				"Dos paneles con una barra entre ellos que reparte el espacio. Se arrastra la barra para dar más ventana al lado en el que se está trabajando.",
+				"De dos a cuatro paneles con una barra entre cada par que reparte el espacio. Se arrastra una barra para dar más ventana al lado en el que se está trabajando.",
 			props: {
 				split: { description: "Cuánto espacio ocupa el primer panel, en porcentaje." },
 				min: { description: "Lo mínimo que se le puede dar al primer panel." },
@@ -723,28 +738,35 @@ const es: Messages = {
 				resizable: { description: "La barra se puede arrastrar. Desactivado, es solo una línea entre los paneles." },
 				collapsible: {
 					description:
-						"El primer panel se puede plegar del todo, arrastrando la barra más allá de su mínimo o pulsando Intro sobre ella.",
+						"El panel de cualquiera de los dos lados de la barra se puede plegar del todo, arrastrando la barra más allá de su mínimo o pulsando Intro sobre ella. Plegar es cosa de dos paneles: tres o cuatro cambian de tamaño pero ninguno se pliega.",
 				},
-				collapsed: { description: "El primer panel está plegado." },
+				collapsed: { description: "Hay un panel plegado." },
+				collapsedSide: { description: "Qué panel está plegado: el de antes de la barra o el de después." },
+				sizes: {
+					description:
+						"Un porcentaje por panel, para tres o cuatro de ellos. Vacío, se reparten el espacio por igual; con dos paneles vale la división.",
+				},
 				gripper: { description: "La barra se dibuja con un asidero, para que se lea como algo que agarrar." },
+				panes: { description: "Cuántos paneles muestra esta demo. La vista en sí cuenta los hijos que recibe." },
 				label: { description: "Cómo se llama la barra para un lector de pantalla." },
 				step: { description: "Cuánto mueve la barra una tecla de flecha." },
 				disabled: { description: "La barra no se puede mover." },
 			},
 			presets: {
 				default: "Predeterminado",
-				gripper: "Con asidero",
+				plain: "Solo una barra",
 				vertical: "Uno encima del otro",
 				collapsible: "Primer panel plegable",
 				fixed: "Fijo",
+				three: "Tres paneles",
+				four: "Cuatro paneles",
 			},
 			slots: {
-				first: "Lo que va en el primer panel: el de la izquierda o el de arriba.",
-				second: "Lo que va en el segundo panel.",
+				default: "Los paneles, en orden. Entre cada par aparece una barra, hasta cuatro paneles.",
 			},
 			events: {
 				input: "La barra se está moviendo, con su posición.",
-				change: "Se soltó la barra, con dónde quedó y si el primer panel está plegado.",
+				change: "Se soltó la barra, con dónde quedó y si hay un panel plegado.",
 			},
 		},
 		slider: {
@@ -1403,6 +1425,9 @@ const es: Messages = {
 				sideLabel: {
 					description: "Poner la etiqueta al lado de la barra en vez de encima.",
 				},
+				fullWidth: {
+					description: "Estirar la barra a todo el ancho disponible, en vez del ancho fijo de Spectrum.",
+				},
 				staticWhite: {
 					description: "Blanco diga lo que diga el tema, para imágenes o paneles de color.",
 				},
@@ -1413,6 +1438,7 @@ const es: Messages = {
 				full: "Se acabó",
 				plenty: "De sobra",
 				small: "Pequeño, etiqueta al lado",
+				acrossTheRow: "A todo lo ancho",
 			},
 			slots: {
 				default: "El texto de la etiqueta, cuando no se pasa como `label`.",
@@ -2222,6 +2248,12 @@ const es: Messages = {
 				disabledDays: { description: "Días dentro de los límites que aun así no se pueden elegir — los ya ocupados." },
 				multiple: { description: "No es para un campo: elegir varios días sueltos es cosa del calendario." },
 				values: { description: "Todos los días elegidos, que solo usa un calendario de varios días." },
+				helpText: {
+					description: "El texto de debajo, para lo que la etiqueta no dice por sí sola.",
+				},
+				errorText: {
+					description: "Lo que se pone ahí mientras el valor no es válido.",
+				},
 			},
 			presets: {
 				default: "Por defecto",
@@ -2268,6 +2300,12 @@ const es: Messages = {
 				selectedWord: {
 					description: "La palabra que sigue al número cuando hay varias filas elegidas («3 seleccionados»).",
 				},
+				helpText: {
+					description: "El texto de debajo, para lo que la etiqueta no dice por sí sola.",
+				},
+				errorText: {
+					description: "Lo que se pone ahí mientras el valor no es válido.",
+				},
 			},
 			presets: {
 				default: "Por defecto",
@@ -2298,6 +2336,12 @@ const es: Messages = {
 				size: { description: "Tamaño del mando." },
 				disabled: { description: "El mando no se puede girar y el teclado lo salta." },
 				validation: { description: "Si lo que hay en el campo se ha comprobado, y cómo salió." },
+				helpText: {
+					description: "El texto de debajo, para lo que la etiqueta no dice por sí sola.",
+				},
+				errorText: {
+					description: "Lo que se pone ahí mientras el valor no es válido.",
+				},
 			},
 			presets: {
 				default: "Por defecto",
@@ -2457,6 +2501,12 @@ const es: Messages = {
 				},
 				format: { description: "Cómo se escribe el color al salir: hex, rgb(), hsl() u oklch()." },
 				validation: { description: "Si lo que hay en el campo se ha comprobado, y cómo salió." },
+				helpText: {
+					description: "El texto de debajo, para lo que la etiqueta no dice por sí sola.",
+				},
+				errorText: {
+					description: "Lo que se pone ahí mientras el valor no es válido.",
+				},
 			},
 			presets: {
 				default: "Predeterminado",
@@ -2497,6 +2547,12 @@ const es: Messages = {
 				},
 				validation: { description: "Si lo que hay en el campo se ha comprobado, y cómo salió." },
 				fullWidth: { description: "Ocupa toda la columna en la que está el campo, en vez de su propio ancho." },
+				helpText: {
+					description: "El texto de debajo, para lo que la etiqueta no dice por sí sola.",
+				},
+				errorText: {
+					description: "Lo que se pone ahí mientras el valor no es válido.",
+				},
 			},
 			presets: {
 				default: "Tono",
@@ -2533,6 +2589,12 @@ const es: Messages = {
 						"Qué dos cosas elige el cuadrado. Los modos arcoíris recorren todos los tonos a lo ancho, así que elige el tono sin una rueda al lado.",
 				},
 				validation: { description: "Si lo que hay en el campo se ha comprobado, y cómo salió." },
+				helpText: {
+					description: "El texto de debajo, para lo que la etiqueta no dice por sí sola.",
+				},
+				errorText: {
+					description: "Lo que se pone ahí mientras el valor no es válido.",
+				},
 			},
 			presets: {
 				default: "Predeterminado",
@@ -2738,6 +2800,12 @@ const es: Messages = {
 				value: { description: "El valor que enviaría un formulario cuando está marcada." },
 				validation: { description: "Si lo que hay en el campo se ha comprobado, y cómo salió." },
 				fullWidth: { description: "Ocupa toda la columna en la que está el campo, en vez de su propio ancho." },
+				helpText: {
+					description: "El texto de debajo, para lo que la etiqueta no dice por sí sola.",
+				},
+				errorText: {
+					description: "Lo que se pone ahí mientras el valor no es válido.",
+				},
 			},
 			presets: {
 				default: "Predeterminado",

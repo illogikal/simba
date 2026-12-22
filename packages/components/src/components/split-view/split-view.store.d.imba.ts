@@ -10,6 +10,8 @@ export interface SplitViewProps {
 	resizable: boolean;
 	collapsible: boolean;
 	collapsed: boolean;
+	collapsedSide: "start" | "end";
+	sizes: number[];
 	gripper: boolean;
 	label: string;
 	step: number;
@@ -24,7 +26,10 @@ export interface SplitViewInstance extends SplitViewProps, StoreActions<SplitVie
 	readonly canDrag: boolean;
 	readonly orientation: string;
 	readonly ariaValueNow: number;
+	sizesFor: (...args: any[]) => any;
+	boundariesFor: (...args: any[]) => any;
 	setSplit: (...args: any[]) => any;
+	moveBoundary: (...args: any[]) => any;
 	nudge: (...args: any[]) => any;
 	toggleCollapsed: (...args: any[]) => any;
 }

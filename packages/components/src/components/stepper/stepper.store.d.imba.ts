@@ -24,6 +24,7 @@ export interface StepperProps {
 
 export interface StepperInstance extends StepperProps, StoreActions<StepperProps>, IStateTreeNode {
 	readonly sizeClass: string;
+	readonly textfieldSizeClass: string;
 	readonly steppedValue: number;
 	readonly shownValue: string;
 	readonly atMin: boolean;

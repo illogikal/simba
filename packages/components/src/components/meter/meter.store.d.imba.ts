@@ -16,6 +16,7 @@ export interface MeterProps {
 	showValue: boolean;
 	valueLabel: string;
 	sideLabel: boolean;
+	fullWidth: boolean;
 	staticWhite: boolean;
 }
 

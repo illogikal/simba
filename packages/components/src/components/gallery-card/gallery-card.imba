@@ -4,7 +4,7 @@ import '../card/card.styles'
 import './gallery-card.styles'
 import { GalleryCardStore } from './gallery-card.store'
 import { connectStore } from '../../lib/store-tag'
-import { uiIcon } from '../../lib/ui-icons.generated'
+import { uiIcon, uiIconBox } from '../../lib/ui-icons.generated'
 
 export * from './gallery-card.store'
 
@@ -69,11 +69,12 @@ export tag GalleryCard
 							<span.spectrum-GalleryCard-selectionOrder> store.shownOrder
 						else
 							<svg.spectrum-GalleryCard-checkmark.spectrum-UIIcon.spectrum-UIIcon-Checkmark100
+								viewBox=uiIconBox('Checkmark100')
 								focusable='false'
 								aria-hidden='true'
 							>
 								for part in uiIcon('Checkmark100')
-									<path d=part.d
+									<path d=part.d transform=part.transform
 										.spectrum-UIIcon--medium=(part.scale == 'medium')
 										.spectrum-UIIcon--large=(part.scale == 'large')
 									>

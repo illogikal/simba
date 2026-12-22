@@ -24,6 +24,8 @@ export interface DatePickerProps {
 	size: "S" | "M" | "L" | "XL";
 	quiet: boolean;
 	validation: "valid" | "invalid" | "neutral";
+	helpText: string;
+	errorText: string;
 	fullWidth: boolean;
 	disabled: boolean;
 	readOnly: boolean;
@@ -57,6 +59,7 @@ export interface DatePickerInstance extends DatePickerProps, StoreActions<DatePi
 	readonly accessibleValue: string;
 	readonly isValid: boolean;
 	readonly isInvalid: boolean;
+	readonly shownHelp: string;
 	readonly ariaInvalid: unknown;
 	readonly startText: string;
 	readonly endText: string;

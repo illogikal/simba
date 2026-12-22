@@ -19,6 +19,8 @@ export interface ComboBoxProps {
 	size: "S" | "M" | "L" | "XL";
 	quiet: boolean;
 	validation: "valid" | "invalid" | "neutral";
+	helpText: string;
+	errorText: string;
 	fullWidth: boolean;
 	loading: boolean;
 	disabled: boolean;
@@ -39,6 +41,7 @@ export interface ComboBoxInstance extends ComboBoxProps, StoreActions<ComboBoxPr
 	readonly isEmpty: boolean;
 	readonly isValid: boolean;
 	readonly isInvalid: boolean;
+	readonly shownHelp: string;
 	readonly ariaInvalid: unknown;
 	readonly activeAt: number;
 	readonly activeItem: { value: string, label: string, disabled: boolean } | null;

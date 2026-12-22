@@ -3,7 +3,7 @@
 import './field-label.styles'
 import { FieldLabelStore } from './field-label.store'
 import { connectStore } from '../../lib/store-tag'
-import { uiIcon } from '../../lib/ui-icons.generated'
+import { uiIcon, uiIconBox } from '../../lib/ui-icons.generated'
 
 export * from './field-label.store'
 
@@ -15,11 +15,12 @@ tag RequiredMark
 
 	<self.spectrum-FieldLabel-required>
 		<svg.spectrum-FieldLabel-requiredIcon.spectrum-UIIcon.{markClass}
+			viewBox=uiIconBox(name)
 			aria-hidden='true'
 			focusable='false'
 		>
 			for part in uiIcon(name)
-				<path d=part.d
+				<path d=part.d transform=part.transform
 					.spectrum-UIIcon--medium=(part.scale == 'medium')
 					.spectrum-UIIcon--large=(part.scale == 'large')
 				>

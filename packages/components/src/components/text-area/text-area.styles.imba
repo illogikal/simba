@@ -32,16 +32,16 @@ global css .spectrum-TextArea-field
 # Spectrum's input rule fixes the height to one line's worth, which is right for a field and
 # wrong here: an area is as tall as the `rows` it was asked for, and no shorter than Spectrum's
 # smallest multiline height.
-global css .spectrum-TextArea .spectrum-TextArea-input
+global css .spectrum-TextArea .spectrum-Textfield-input.spectrum-TextArea-input
 	inline-size: 100%
 	block-size: auto
 
 # Past the limit the count says so in the colour an error is written in.
-global css .spectrum-TextArea-count.is-over
+global css .spectrum-Textfield-characterCount.spectrum-TextArea-count.is-over
 	color: var(--spectrum-negative-content-color-default)
 
 # An area that grows has no scrollbar of its own: it is always the height of its writing.
-global css .spectrum-TextArea .spectrum-Textfield--grows .spectrum-TextArea-input
+global css .spectrum-TextArea .spectrum-Textfield--grows .spectrum-Textfield-input.spectrum-TextArea-input
 	overflow-y: hidden
 
 # With the label beside the area, the row is the label, then the area and its help.

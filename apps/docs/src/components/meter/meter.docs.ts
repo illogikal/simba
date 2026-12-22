@@ -19,6 +19,7 @@ export const meterDocs = defineDocs({
 		showValue: { type: "boolean", default: true, group: "appearance" },
 		valueLabel: { type: "string", default: "", group: "content" },
 		sideLabel: { type: "boolean", default: false, group: "appearance" },
+		fullWidth: { type: "boolean", default: false, group: "appearance" },
 		staticWhite: { type: "boolean", default: false, group: "appearance" },
 	},
 	presets: [
@@ -27,6 +28,7 @@ export const meterDocs = defineDocs({
 		{ id: "full", values: { value: 100, variant: "negative", label: "Seats used", valueLabel: "20 of 20" } },
 		{ id: "plenty", values: { value: 24, variant: "positive" } },
 		{ id: "small", values: { size: "S", sideLabel: true } },
+		{ id: "acrossTheRow", values: { label: "Storage", value: 72, sideLabel: true, fullWidth: true } },
 	],
 	slots: ["default"],
 	mods: [],

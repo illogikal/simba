@@ -20,6 +20,7 @@ export const switchDocs = defineDocs({
 		name: { type: "string", default: "", group: "content" },
 		value: { type: "string", default: "on", example: "on", group: "content" },
 		fullWidth: { type: "boolean", default: false, group: "appearance" },
+		helpText: { type: "string", default: "", group: "content" },
 	},
 	presets: [
 		{ id: "default", values: { label: "Wi-Fi" } },

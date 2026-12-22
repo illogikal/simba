@@ -514,12 +514,12 @@ global css .spectrum-TextField-labelRow
 global css .spectrum-TextField-field
 	inline-size: 100%
 
-global css .spectrum-TextField-input
+global css .spectrum-Textfield-input.spectrum-TextField-input
 	inline-size: 100%
 
 # Past the limit the count says so in the colour an error is written in. The field itself
 # stops the writing, so this only shows where a page set a longer value than it allows.
-global css .spectrum-TextField-count.is-over
+global css .spectrum-Textfield-characterCount.spectrum-TextField-count.is-over
 	color: var(--spectrum-negative-content-color-default)
 
 # With the label beside the field, the row is the label, then the field and its help.

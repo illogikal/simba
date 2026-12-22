@@ -241,8 +241,11 @@ global css .spectrum.spectrum--express
 #
 # Everything the Dial adds to Spectrum. Spectrum's own rules are above.
 
+# The knob, then anything underneath it. `inline-block` was enough while there was nothing but
+# the dial in here; a HelpText is an inline flex row, so it sat beside the knob instead of below.
 global css .spectrum-Dial-host
-	display: inline-block
+	display: inline-flex
+	flex-direction: column
 
 # The reading under the knob, centred on it.
 global css .spectrum-Dial-value

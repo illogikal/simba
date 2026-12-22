@@ -4,7 +4,8 @@ import './checkbox.styles'
 import '../../lib/validation.styles'
 import { CheckboxStore } from './checkbox.store'
 import { connectStore } from '../../lib/store-tag'
-import { uiIcon } from '../../lib/ui-icons.generated'
+import { HelpText } from '../help-text/help-text'
+import { uiIcon, uiIconBox } from '../../lib/ui-icons.generated'
 
 export * from './checkbox.store'
 
@@ -72,24 +73,35 @@ export tag Checkbox
 			<span.spectrum-Checkbox-box>
 				# Spectrum colours the tick and the dash; the drawings are its own UI icons.
 				<svg.spectrum-Checkbox-checkmark.spectrum-UIIcon.spectrum-UIIcon-Checkmark100
+					viewBox=uiIconBox('Checkmark100')
 					focusable='false'
 					aria-hidden='true'
 				>
 					for part in uiIcon('Checkmark100')
-						<path d=part.d
+						<path d=part.d transform=part.transform
 							.spectrum-UIIcon--medium=(part.scale == 'medium')
 							.spectrum-UIIcon--large=(part.scale == 'large')
 						>
 				<svg.spectrum-Checkbox-partialCheckmark.spectrum-UIIcon.spectrum-UIIcon-Dash100
+					viewBox=uiIconBox('Dash100')
 					focusable='false'
 					aria-hidden='true'
 				>
 					for part in uiIcon('Dash100')
-						<path d=part.d
+						<path d=part.d transform=part.transform
 							.spectrum-UIIcon--medium=(part.scale == 'medium')
 							.spectrum-UIIcon--large=(part.scale == 'large')
 						>
 			if store.showLabel
 				<span.spectrum-Checkbox-label> store.label
+		if store.shownHelp
+			<HelpText.spectrum-Checkbox-help
+				label=store.shownHelp
+				size=store.size
+				variant=(store.isInvalid ? 'negative' : 'neutral')
+				# nothing inside these draws the alert, so the words carry it
+				icon=store.isInvalid
+				disabled=store.disabled
+			>
 
 connectStore(Checkbox, CheckboxStore)

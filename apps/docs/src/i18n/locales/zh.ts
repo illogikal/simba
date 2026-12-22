@@ -441,6 +441,15 @@ const zh: Messages = {
 					description:
 						"这枚标签在其所在列表中的角色。独立的标签没有角色：列表之外的 'listitem' 是检查工具会识破的谎言。",
 				},
+				color: {
+					description: "这个标签用 Badge 里的哪种颜色。`none` 就是平常的灰色。",
+				},
+				soft: {
+					description: "同一种颜色但收着用：衬在文字后面，而不是铺在下面。",
+				},
+				ownColor: {
+					description: "页面自己的颜色，任何 CSS 颜色都行。它压过 `color`，也压过样式表里的 `--mod-tag-color`。",
+				},
 			},
 			presets: {
 				default: "默认",
@@ -552,6 +561,9 @@ const zh: Messages = {
 				name: { description: "表单提交时使用的名称。" },
 				value: { description: "打开时表单提交的值。" },
 				fullWidth: { description: "占满所在的列，而不只是文字的宽度。" },
+				helpText: {
+					description: "下方的说明文字，补充标签说不完的内容。",
+				},
 			},
 			presets: {
 				default: "默认",
@@ -651,38 +663,47 @@ const zh: Messages = {
 		},
 		"split-view": {
 			demo: {
-				first: "导航",
-				second: "内容",
+				pane1: "导航",
+				pane2: "内容",
+				pane3: "详情",
+				pane4: "备注",
 			},
 			name: "分割视图",
-			description: "两个窗格以及其间的分隔条来分配空间。读者拖动分隔条，把更多窗口留给正在使用的一侧。",
+			description: "两到四个窗格，以及每一对之间的分隔条来分配空间。读者拖动分隔条，把更多窗口留给正在使用的一侧。",
 			props: {
 				split: { description: "第一个窗格占用的空间比例（百分比）。" },
 				min: { description: "第一个窗格可分得的最小空间。" },
 				max: { description: "第一个窗格可分得的最大空间。" },
 				vertical: { description: "上下排列而非左右排列。" },
 				resizable: { description: "分隔条可拖动。关闭后，它只是两个窗格之间的一条线。" },
-				collapsible: { description: "第一个窗格可以完全折叠：把分隔条拖过其最小值，或在其上按下回车。" },
-				collapsed: { description: "第一个窗格已折叠。" },
+				collapsible: {
+					description:
+						"分隔条两侧的窗格都可以完全折叠：把分隔条拖过该窗格的最小值，或在其上按下回车。折叠适用于两个窗格；三个或四个时只改变大小，不会折叠。",
+				},
+				collapsed: { description: "有一个窗格已折叠。" },
+				collapsedSide: { description: "折叠的是哪个窗格：分隔条之前的，还是之后的。" },
+				sizes: { description: "三个或四个窗格时，每个窗格各占的百分比。留空则平均分配；两个窗格则使用分割位置。" },
 				gripper: { description: "在分隔条上绘制握柄，使它看起来可以抓取。" },
+				panes: { description: "此演示显示多少个窗格。视图本身会统计收到的子元素。" },
 				label: { description: "分隔条的名称，供屏幕阅读器读出。" },
 				step: { description: "按一次方向键分隔条移动的距离。" },
 				disabled: { description: "分隔条无法移动。" },
 			},
 			presets: {
 				default: "默认",
-				gripper: "带握柄",
+				plain: "仅一条分隔条",
 				vertical: "上下排列",
 				collapsible: "可折叠的首个窗格",
 				fixed: "固定",
+				three: "三个窗格",
+				four: "四个窗格",
 			},
 			slots: {
-				first: "第一个窗格的内容：左侧或上方的那个。",
-				second: "第二个窗格的内容。",
+				default: "按顺序排列的窗格。每一对之间会出现一条分隔条，最多四个窗格。",
 			},
 			events: {
 				input: "分隔条正在移动，并带有当前位置。",
-				change: "分隔条已松开，并带有最终位置以及第一个窗格是否已折叠。",
+				change: "分隔条已松开，并带有最终位置以及是否有窗格已折叠。",
 			},
 		},
 		slider: {
@@ -1235,6 +1256,9 @@ const zh: Messages = {
 				sideLabel: {
 					description: "把标签放在条旁边而不是上面。",
 				},
+				fullWidth: {
+					description: "把条拉到给定的宽度，而不是用 Spectrum 的固定宽度。",
+				},
 				staticWhite: {
 					description: "不论主题都用白色，用于图片或有色面板。",
 				},
@@ -1245,6 +1269,7 @@ const zh: Messages = {
 				full: "已用完",
 				plenty: "很充裕",
 				small: "小，标签在旁",
+				acrossTheRow: "占满整行",
 			},
 			slots: {
 				default: "不用 `label` 传入时的标签文字。",
@@ -1977,6 +2002,12 @@ const zh: Messages = {
 				disabledDays: { description: "在上下限之内却仍不能选的日子——已经排满的那几天。" },
 				multiple: { description: "不是给输入框用的：选分散的几天是日历的事。" },
 				values: { description: "选中的所有日子，只有可多选的日历会用到。" },
+				helpText: {
+					description: "下方的说明文字，补充标签说不完的内容。",
+				},
+				errorText: {
+					description: "值不合法时改为显示的文字。",
+				},
 			},
 			presets: {
 				default: "默认",
@@ -2016,6 +2047,12 @@ const zh: Messages = {
 				multiple: { description: "可以多选。勾选时列表保持打开，字段里显示已选了几项。" },
 				values: { placeholder: "fr,jp", description: "已选中的全部内容，用逗号分隔的值。" },
 				selectedWord: { description: "选中多项时跟在数字后面的词（“3 项已选”）。" },
+				helpText: {
+					description: "下方的说明文字，补充标签说不完的内容。",
+				},
+				errorText: {
+					description: "值不合法时改为显示的文字。",
+				},
 			},
 			presets: {
 				default: "默认",
@@ -2045,6 +2082,12 @@ const zh: Messages = {
 				size: { description: "旋钮大小。" },
 				disabled: { description: "转不动，键盘也会跳过。" },
 				validation: { description: "字段里的内容是否已检查过，以及结果如何。" },
+				helpText: {
+					description: "下方的说明文字，补充标签说不完的内容。",
+				},
+				errorText: {
+					description: "值不合法时改为显示的文字。",
+				},
 			},
 			presets: {
 				default: "默认",
@@ -2182,6 +2225,12 @@ const zh: Messages = {
 				colorSpace: { description: "环画在哪个色彩空间。两个知觉空间都把色相放在同一个亮度上。" },
 				format: { description: "交出去时怎么写：hex、rgb()、hsl() 或 oklch()。" },
 				validation: { description: "字段里的内容是否已检查过，以及结果如何。" },
+				helpText: {
+					description: "下方的说明文字，补充标签说不完的内容。",
+				},
+				errorText: {
+					description: "值不合法时改为显示的文字。",
+				},
 			},
 			presets: {
 				default: "默认",
@@ -2214,6 +2263,12 @@ const zh: Messages = {
 				position: { description: "手柄在自定义轨道上的位置，0 到 1。各通道的位置保存在颜色本身里。" },
 				validation: { description: "字段里的内容是否已检查过，以及结果如何。" },
 				fullWidth: { description: "占满所在的一列，而不是只用自身宽度。" },
+				helpText: {
+					description: "下方的说明文字，补充标签说不完的内容。",
+				},
+				errorText: {
+					description: "值不合法时改为显示的文字。",
+				},
 			},
 			presets: {
 				default: "色相",
@@ -2241,6 +2296,12 @@ const zh: Messages = {
 				format: { description: "交出去时怎么写：hex、rgb()、hsl() 或 oklch()。" },
 				mode: { description: "方块挑的是哪两样。彩虹模式把所有色相横着铺开，不用色轮也能挑色相。" },
 				validation: { description: "字段里的内容是否已检查过，以及结果如何。" },
+				helpText: {
+					description: "下方的说明文字，补充标签说不完的内容。",
+				},
+				errorText: {
+					description: "值不合法时改为显示的文字。",
+				},
 			},
 			presets: {
 				default: "默认",
@@ -2388,6 +2449,12 @@ const zh: Messages = {
 				value: { description: "勾选时表单提交的值。" },
 				validation: { description: "字段里的内容是否已检查过，以及结果如何。" },
 				fullWidth: { description: "占满所在的一列，而不是只用自身宽度。" },
+				helpText: {
+					description: "下方的说明文字，补充标签说不完的内容。",
+				},
+				errorText: {
+					description: "值不合法时改为显示的文字。",
+				},
 			},
 			presets: {
 				default: "默认",

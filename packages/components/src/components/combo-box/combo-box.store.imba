@@ -52,6 +52,10 @@ export const ComboBoxStore = types.model('ComboBoxStore', {
 	# Whether what the field holds has been checked, and how it came out (see lib/field.ts).
 	# Spectrum draws both states, with the checkmark or the alert icon in the field.
 	validation: types.optional(types.enumeration('ComboBoxValidation', VALIDATION_STATES), 'neutral')
+	# The words underneath: what is expected, and what went wrong. The error is shown in
+	# place of the help text while the field is invalid.
+	helpText: types.optional(types.string, '')
+	errorText: types.optional(types.string, '')
 	# Fill the column the field is in, rather than Spectrum's own fixed width.
 	fullWidth: types.optional(types.boolean, no)
 	loading: types.optional(types.boolean, no)
@@ -117,6 +121,10 @@ export const ComboBoxStore = types.model('ComboBoxStore', {
 
 		get isInvalid
 			store.validation == 'invalid'
+
+		# the words underneath: the error while it is invalid, the help text otherwise
+		get shownHelp
+			store.isInvalid and store.errorText ? store.errorText : store.helpText
 
 		get ariaInvalid
 			ariaInvalidFor(store.validation)

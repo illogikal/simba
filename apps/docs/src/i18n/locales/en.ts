@@ -198,8 +198,8 @@ export default {
 			alpha: "How opaque",
 			center: "Centre",
 			"space-between": "Spread out",
-			vertical: "Upright",
-			horizontal: "On its side",
+			vertical: "Vertical",
+			horizontal: "Horizontal",
 			overBackground: "Over a background",
 			staticWhite: "Static white",
 			pointerdown: "As the press begins",
@@ -242,7 +242,7 @@ export default {
 			fuchsia: "Fuchsia",
 			magenta: "Magenta",
 			blue: "Blue",
-			none: "Not pinned",
+			none: "None",
 			"block-start": "Top",
 			"block-end": "Bottom",
 			"inline-start": "Start",
@@ -468,6 +468,16 @@ export default {
 					description:
 						"What this tag is in the list around it. A tag on its own has none: 'listitem' outside a list is a lie a checker will catch.",
 				},
+				color: {
+					description: "Which of the Badge's colours this tag takes. `none` is the ordinary grey one.",
+				},
+				soft: {
+					description: "The same colour held back: a tint behind the words rather than under them.",
+				},
+				ownColor: {
+					description:
+						"A colour of the page's own, as any CSS colour. It beats `color`, and it beats `--mod-tag-color` set in a stylesheet.",
+				},
 			},
 			presets: {
 				default: "Default",
@@ -588,6 +598,9 @@ export default {
 				name: { description: "What a form would send it under." },
 				value: { description: "What a form would send when it is on." },
 				fullWidth: { description: "It fills the column it is in rather than the width of its own words." },
+				helpText: {
+					description: "The words underneath, for what the label cannot say on its own.",
+				},
 			},
 			presets: {
 				default: "Default",
@@ -710,12 +723,14 @@ export default {
 		},
 		"split-view": {
 			demo: {
-				first: "Navigation",
-				second: "Content",
+				pane1: "Navigation",
+				pane2: "Content",
+				pane3: "Details",
+				pane4: "Notes",
 			},
 			name: "Split view",
 			description:
-				"Two panes with a bar between them that shares the room out. The reader drags the bar to give more of the window to whichever side they are working in.",
+				"Two to four panes with a bar between each pair that shares the room out. The reader drags a bar to give more of the window to whichever side they are working in.",
 			props: {
 				split: { description: "How much of the room the first pane takes, as a percentage." },
 				min: { description: "The least the first pane can be given." },
@@ -724,28 +739,35 @@ export default {
 				resizable: { description: "The bar can be dragged. Off, it is only a line between the panes." },
 				collapsible: {
 					description:
-						"The first pane can be folded away entirely, by dragging the bar past its minimum or pressing Enter on it.",
+						"A pane either side of the bar can be folded away entirely, by dragging the bar past that pane's minimum or pressing Enter on it. Folding is for two panes: three or four resize but none folds away.",
 				},
-				collapsed: { description: "The first pane is folded away." },
+				collapsed: { description: "A pane is folded away." },
+				collapsedSide: { description: "Which pane is folded: the one before the bar or the one after it." },
+				sizes: {
+					description:
+						"One percentage per pane, for three or four of them. Empty, they share the room equally; two panes use the split instead.",
+				},
 				gripper: { description: "The bar is drawn with a grip, so it reads as something to take hold of." },
+				panes: { description: "How many panes this demo shows. The view itself counts the children it is given." },
 				label: { description: "What the bar is called, for a screen reader." },
 				step: { description: "How far one arrow key moves the bar." },
 				disabled: { description: "The bar cannot be moved." },
 			},
 			presets: {
 				default: "Default",
-				gripper: "With a grip",
+				plain: "A bare bar",
 				vertical: "One above the other",
 				collapsible: "Foldable first pane",
 				fixed: "Fixed",
+				three: "Three panes",
+				four: "Four panes",
 			},
 			slots: {
-				first: "What goes in the first pane — the left one, or the top one.",
-				second: "What goes in the second pane.",
+				default: "The panes, in order. A bar appears between each pair of them, up to four panes.",
 			},
 			events: {
 				input: "The bar is moving, with where it is.",
-				change: "The bar was let go, with where it landed and whether the first pane is folded away.",
+				change: "The bar was let go, with where it landed and whether a pane is folded away.",
 			},
 		},
 		slider: {
@@ -1388,6 +1410,9 @@ export default {
 				sideLabel: {
 					description: "Put the label beside the bar rather than above it.",
 				},
+				fullWidth: {
+					description: "Stretch the bar across whatever width it is given, instead of Spectrum's fixed one.",
+				},
 				staticWhite: {
 					description: "White whatever the theme says, for a meter on a picture or a coloured panel.",
 				},
@@ -1398,6 +1423,7 @@ export default {
 				full: "Run out",
 				plenty: "Plenty left",
 				small: "Small, label beside",
+				acrossTheRow: "Across the row",
 			},
 			slots: {
 				default: "The label's words, when they are not given as `label`.",
@@ -2142,13 +2168,13 @@ export default {
 			name: "Drop indicator",
 			description: "The line that shows where a dragged thing would land, between two rows or between two columns.",
 			props: {
-				vertical: { description: "Stands upright, for a drop between two columns." },
+				vertical: { description: "Stands vertical, for a drop between two columns." },
 				label: {
 					description:
 						"What the line means, for a reader who cannot see it. With no label it is hidden from them, because a line between two rows says nothing out loud.",
 				},
 			},
-			presets: { default: "Default", vertical: "Upright", labelled: "Named for a screen reader" },
+			presets: { default: "Default", vertical: "Vertical", labelled: "Named for a screen reader" },
 		},
 		divider: {
 			name: "Divider",
@@ -2156,7 +2182,7 @@ export default {
 				"The rule that separates one part of a page from the next, with words in the middle if it needs them.",
 			props: {
 				size: { description: "How heavy the rule is." },
-				vertical: { description: "Stands upright, between two things side by side." },
+				vertical: { description: "Stands vertical, between two things side by side." },
 				static: {
 					description: "Holds its colour over a picture or a block of colour, where the page's own would be lost.",
 				},
@@ -2170,7 +2196,7 @@ export default {
 				large: "Large",
 				small: "Small",
 				labelled: "With words in the middle",
-				vertical: "Upright",
+				vertical: "Vertical",
 			},
 		},
 		"date-picker": {
@@ -2207,6 +2233,12 @@ export default {
 				disabledDays: { description: "Days inside the bounds that still cannot be picked — the ones already booked." },
 				multiple: { description: "Not for a field: picking several separate days is what the Calendar is for." },
 				values: { description: "Every day picked, which only a calendar picking several uses." },
+				helpText: {
+					description: "The words underneath, for what the label cannot say on its own.",
+				},
+				errorText: {
+					description: "What to say there instead while it is invalid.",
+				},
 			},
 			presets: {
 				default: "Default",
@@ -2251,6 +2283,12 @@ export default {
 				},
 				values: { placeholder: "fr,jp", description: "Everything picked, as a comma-separated list of values." },
 				selectedWord: { description: 'The word after the count once several rows are picked ("3 selected").' },
+				helpText: {
+					description: "The words underneath, for what the label cannot say on its own.",
+				},
+				errorText: {
+					description: "What to say there instead while it is invalid.",
+				},
 			},
 			presets: {
 				default: "Default",
@@ -2281,6 +2319,12 @@ export default {
 				size: { description: "Size of the dial." },
 				disabled: { description: "The dial cannot be turned and is skipped by the keyboard." },
 				validation: { description: "Whether what the field holds has been checked, and how it came out." },
+				helpText: {
+					description: "The words underneath, for what the label cannot say on its own.",
+				},
+				errorText: {
+					description: "What to say there instead while it is invalid.",
+				},
 			},
 			presets: {
 				default: "Default",
@@ -2443,6 +2487,12 @@ export default {
 				},
 				format: { description: "How the picked colour is written when it leaves: hex, rgb(), hsl() or oklch()." },
 				validation: { description: "Whether what the field holds has been checked, and how it came out." },
+				helpText: {
+					description: "The words underneath, for what the label cannot say on its own.",
+				},
+				errorText: {
+					description: "What to say there instead while it is invalid.",
+				},
 			},
 			presets: {
 				default: "Default",
@@ -2483,6 +2533,12 @@ export default {
 				},
 				validation: { description: "Whether what the field holds has been checked, and how it came out." },
 				fullWidth: { description: "Fill the column the field is in, rather than its own width." },
+				helpText: {
+					description: "The words underneath, for what the label cannot say on its own.",
+				},
+				errorText: {
+					description: "What to say there instead while it is invalid.",
+				},
 			},
 			presets: {
 				default: "Hue",
@@ -2490,7 +2546,7 @@ export default {
 				alpha: "How opaque",
 				oklch: "OKLCH lightness",
 				okhsv: "OKHSV",
-				vertical: "Upright",
+				vertical: "Vertical",
 				disabled: "Disabled",
 				range: "A range of its own",
 				rangeOklch: "A range, mixed in OKLCH",
@@ -2517,6 +2573,12 @@ export default {
 						"Which two things the square picks. The rainbow modes run every hue across it, so it picks a hue without a wheel beside it.",
 				},
 				validation: { description: "Whether what the field holds has been checked, and how it came out." },
+				helpText: {
+					description: "The words underneath, for what the label cannot say on its own.",
+				},
+				errorText: {
+					description: "What to say there instead while it is invalid.",
+				},
 			},
 			presets: {
 				default: "Default",
@@ -2696,6 +2758,12 @@ export default {
 				value: { description: "The value a form would send when it is ticked." },
 				validation: { description: "Whether what the field holds has been checked, and how it came out." },
 				fullWidth: { description: "Fill the column the field is in, rather than its own width." },
+				helpText: {
+					description: "The words underneath, for what the label cannot say on its own.",
+				},
+				errorText: {
+					description: "What to say there instead while it is invalid.",
+				},
 			},
 			presets: {
 				default: "Default",
@@ -2714,19 +2782,19 @@ export default {
 				title: { description: "The card's name, the first line of words it carries." },
 				subtitle: { description: "A second line under the name: a kind, a size, a date." },
 				description: { description: "A line or two about the thing the card stands for." },
-				coverPhoto: { description: "The picture across the top, or down the side when the card lies on its side." },
+				coverPhoto: { description: "The picture across the top, or down the side when the card lies horizontal." },
 				footer: {
-					description: "The small print under the body. Left out on a card lying on its side, as Spectrum draws it.",
+					description: "The small print under the body. Left out on a card lying horizontal, as Spectrum draws it.",
 				},
 				variant: { description: "Standard draws the card as a panel with a border; quiet drops it." },
-				orientation: { description: "Upright, with the picture above the words, or on its side with it beside them." },
+				orientation: { description: "Vertical, with the picture above the words, or horizontal with it beside them." },
 				selectable: {
 					description: "The card can be picked: it answers a click and the Enter key, and says what it is.",
 				},
 				selected: { description: "The card is picked." },
 				dropTarget: { description: "Something is being dragged over the card." },
 			},
-			presets: { default: "Default", quiet: "Quiet", horizontal: "On its side", selectable: "Picked" },
+			presets: { default: "Default", quiet: "Quiet", horizontal: "Horizontal", selectable: "Picked" },
 			slots: {
 				preview: "The picture, in place of a cover photo.",
 				actions: "Buttons beside the title.",

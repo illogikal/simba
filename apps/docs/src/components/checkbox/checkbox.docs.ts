@@ -23,6 +23,8 @@ export const checkboxDocs = defineDocs({
 		name: { type: "string", default: "", example: "", group: "content" },
 		value: { type: "string", default: "on", example: "on", group: "content" },
 		fullWidth: { type: "boolean", default: false, group: "appearance" },
+		helpText: { type: "string", default: "", group: "content" },
+		errorText: { type: "string", default: "", group: "content" },
 	},
 	presets: [
 		{ id: "valid", values: { label: "Remember me", checked: true, validation: "valid" } },

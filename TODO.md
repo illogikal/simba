@@ -160,7 +160,12 @@ add the example to its page at the same time.
   and the variables page (`/variables`) are what to re-run afterwards.
 
 add extra icons from imba-spectrum and loading indicators for loading indicator too
+slider range does't work properly, also doens't look right
+steplist interactive doesn't look right
+swatch doesn't work properly
+table sortable doesn't work
+expandable button icon doesn't look right 
+color values should have color fields
 
-imba-spectrum/src/pages/color_area_page.imba#56 shows how to implement a "color field, which requires text field. please implement
+review all component preview page form components and use the ones that are defined in this components project as much as possible
 
-progress circle progress not indeterminate still wrong

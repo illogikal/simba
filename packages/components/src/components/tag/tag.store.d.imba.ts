@@ -2,6 +2,12 @@
 import type { IStateTreeNode } from "mobx-state-tree";
 import type { StoreActions, StoreModel } from "../../lib/store-tag";
 
+export declare const TAG_COLORS: readonly ["none", "accent", "informative", "neutral", "positive", "notice", "negative", "gray", "red", "orange", "yellow", "chartreuse", "celery", "green", "seafoam", "cyan", "blue", "indigo", "purple", "fuchsia", "magenta"];
+
+export declare const TAG_HUE_COLORS: readonly ["gray", "red", "orange", "yellow", "chartreuse", "celery", "green", "seafoam", "cyan", "blue", "indigo", "purple", "fuchsia", "magenta"];
+
+export declare const TAG_SEMANTIC_COLORS: readonly ["accent", "informative", "neutral", "positive", "notice", "negative"];
+
 export declare const TAG_SIZES: readonly ["S", "M", "L"];
 
 export interface TagProps {
@@ -12,6 +18,9 @@ export interface TagProps {
 	removable: boolean;
 	selected: boolean;
 	emphasized: boolean;
+	color: "none" | "accent" | "informative" | "neutral" | "positive" | "notice" | "negative" | "gray" | "red" | "orange" | "yellow" | "chartreuse" | "celery" | "green" | "seafoam" | "cyan" | "blue" | "indigo" | "purple" | "fuchsia" | "magenta";
+	soft: boolean;
+	ownColor: string;
 	invalid: boolean;
 	disabled: boolean;
 	value: string;
@@ -19,6 +28,8 @@ export interface TagProps {
 }
 
 export interface TagInstance extends TagProps, StoreActions<TagProps>, IStateTreeNode {
+	readonly colorClass: string;
+	readonly ownColorStyle: string;
 	readonly sizeClass: string;
 	readonly key: string;
 	readonly showsAvatar: boolean;

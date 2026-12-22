@@ -40,6 +40,10 @@ export const ColorAreaStore = types.model('ColorAreaStore', {
 	# lib/field.ts). Spectrum draws neither state on a colour control, so the ring in
 	# validation.styles.imba does.
 	validation: types.optional(types.enumeration('ColorAreaValidation', VALIDATION_STATES), 'neutral')
+	# The words underneath: what is expected, and what went wrong. The error is shown in
+	# place of the help text while the field is invalid.
+	helpText: types.optional(types.string, '')
+	errorText: types.optional(types.string, '')
 	disabled: types.optional(types.boolean, no)
 }).views(do(store)
 	{
@@ -48,6 +52,10 @@ export const ColorAreaStore = types.model('ColorAreaStore', {
 
 		get isInvalid
 			store.validation == 'invalid'
+
+		# the words underneath: the error while it is invalid, the help text otherwise
+		get shownHelp
+			store.isInvalid and store.errorText ? store.errorText : store.helpText
 
 		get ariaInvalid
 			ariaInvalidFor(store.validation)

@@ -449,6 +449,16 @@ const ja: Messages = {
 					description:
 						"周りのリストの中でこのタグが何であるか。単独のタグには役割がありません。リストの外の 'listitem' は検査で見破られる嘘です。",
 				},
+				color: {
+					description: "Badge と同じ色のどれを着せるか。`none` はいつもの灰色。",
+				},
+				soft: {
+					description: "同じ色を控えめに。文字の下ではなく後ろに薄く敷く。",
+				},
+				ownColor: {
+					description:
+						"ページ側の色。CSS の色ならなんでも。`color` にも、スタイルシートの `--mod-tag-color` にも勝つ。",
+				},
 			},
 			presets: {
 				default: "既定",
@@ -566,6 +576,9 @@ const ja: Messages = {
 				name: { description: "フォームが送信するときの名前。" },
 				value: { description: "オンのときにフォームが送る値。" },
 				fullWidth: { description: "文字の幅ではなく、列いっぱいに広がります。" },
+				helpText: {
+					description: "下に添える文言。ラベルだけでは足りないことを書く。",
+				},
 			},
 			presets: {
 				default: "デフォルト",
@@ -672,12 +685,14 @@ const ja: Messages = {
 		},
 		"split-view": {
 			demo: {
-				first: "ナビゲーション",
-				second: "コンテンツ",
+				pane1: "ナビゲーション",
+				pane2: "コンテンツ",
+				pane3: "詳細",
+				pane4: "メモ",
 			},
 			name: "分割ビュー",
 			description:
-				"2 つのペインとその間のバーで場所を分け合います。作業している側に窓を広く割り当てるため、読み手はバーをドラッグします。",
+				"2〜4 つのペインと、その各組の間のバーで場所を分け合います。作業している側に窓を広く割り当てるため、読み手はバーをドラッグします。",
 			props: {
 				split: { description: "1 つ目のペインが占める割合（パーセント）。" },
 				min: { description: "1 つ目のペインに与えられる最小量。" },
@@ -685,28 +700,36 @@ const ja: Messages = {
 				vertical: { description: "横並びではなく上下に並べます。" },
 				resizable: { description: "バーをドラッグできます。オフならペインの間の線にすぎません。" },
 				collapsible: {
-					description: "1 つ目のペインを完全にたためます。バーを最小量より先へドラッグするか、Enter を押します。",
+					description:
+						"バーのどちら側のペインも完全にたためます。バーをそのペインの最小量より先へドラッグするか、Enter を押します。たためるのは 2 つのときで、3 つや 4 つでは大きさは変わってもたたまれません。",
 				},
-				collapsed: { description: "1 つ目のペインがたたまれている。" },
+				collapsed: { description: "ペインがたたまれている。" },
+				collapsedSide: { description: "どちらのペインがたたまれているか（バーの手前か、その先か）。" },
+				sizes: {
+					description:
+						"ペインごとの割合（3 つまたは 4 つのとき）。空なら場所を等分し、2 つのときは代わりに分割位置を使います。",
+				},
 				gripper: { description: "バーにつまみを描き、つかめるものだと分かるようにします。" },
+				panes: { description: "このデモが見せるペインの数。ビュー自体は渡された子要素を数えます。" },
 				label: { description: "バーの名前（スクリーンリーダー用）。" },
 				step: { description: "矢印キー 1 回でバーが動く量。" },
 				disabled: { description: "バーを動かせません。" },
 			},
 			presets: {
 				default: "デフォルト",
-				gripper: "つまみ付き",
+				plain: "つまみなし",
 				vertical: "上下に並べる",
 				collapsible: "たためる 1 つ目のペイン",
 				fixed: "固定",
+				three: "3 つのペイン",
+				four: "4 つのペイン",
 			},
 			slots: {
-				first: "1 つ目のペイン（左または上）の中身。",
-				second: "2 つ目のペインの中身。",
+				default: "ペイン（順番どおり）。各組の間にバーが現れ、最大 4 つまで。",
 			},
 			events: {
 				input: "バーが動いている（現在位置つき）。",
-				change: "バーを離した（確定位置と、1 つ目のペインがたたまれているかどうかつき）。",
+				change: "バーを離した（確定位置と、ペインがたたまれているかどうかつき）。",
 			},
 		},
 		slider: {
@@ -1304,6 +1327,9 @@ const ja: Messages = {
 				sideLabel: {
 					description: "ラベルを棒の上ではなく横に置く。",
 				},
+				fullWidth: {
+					description: "Spectrum の決まった幅ではなく、与えられた幅いっぱいに棒を伸ばす。",
+				},
 				staticWhite: {
 					description: "テーマに関わらず白。画像や色のついた面のために。",
 				},
@@ -1314,6 +1340,7 @@ const ja: Messages = {
 				full: "尽きた",
 				plenty: "十分",
 				small: "小、ラベルは横",
+				acrossTheRow: "横幅いっぱい",
 			},
 			slots: {
 				default: "`label` で渡さないときのラベルの文言。",
@@ -2075,6 +2102,12 @@ const ja: Messages = {
 				disabledDays: { description: "範囲の内側でも選べない日。すでに埋まっている日。" },
 				multiple: { description: "欄向けではない。離れた何日かを選ぶのはカレンダーの役目。" },
 				values: { description: "選ばれているすべての日。複数選べるカレンダーだけが使う。" },
+				helpText: {
+					description: "下に添える文言。ラベルだけでは足りないことを書く。",
+				},
+				errorText: {
+					description: "不正なあいだ、その代わりに出す文言。",
+				},
 			},
 			presets: {
 				default: "既定",
@@ -2115,6 +2148,12 @@ const ja: Messages = {
 				multiple: { description: "複数選べます。チェックしてもリストは開いたままで、欄には選んだ数が出ます。" },
 				values: { placeholder: "fr,jp", description: "選ばれたものすべて。値をコンマ区切りで。" },
 				selectedWord: { description: "複数選んだときに数の後ろに付く語（「3 件選択」）。" },
+				helpText: {
+					description: "下に添える文言。ラベルだけでは足りないことを書く。",
+				},
+				errorText: {
+					description: "不正なあいだ、その代わりに出す文言。",
+				},
 			},
 			presets: {
 				default: "既定",
@@ -2144,6 +2183,12 @@ const ja: Messages = {
 				size: { description: "ダイヤルの大きさ。" },
 				disabled: { description: "回せなくなり、キーボードも飛ばします。" },
 				validation: { description: "入力内容を検査したかどうかと、その結果。" },
+				helpText: {
+					description: "下に添える文言。ラベルだけでは足りないことを書く。",
+				},
+				errorText: {
+					description: "不正なあいだ、その代わりに出す文言。",
+				},
 			},
 			presets: {
 				default: "既定",
@@ -2288,6 +2333,12 @@ const ja: Messages = {
 				colorSpace: { description: "輪を描く色空間。知覚的な二つの空間はどちらも色相を同じ明るさに揃えます。" },
 				format: { description: "外に出すときの書き方。hex、rgb()、hsl()、oklch()。" },
 				validation: { description: "入力内容を検査したかどうかと、その結果。" },
+				helpText: {
+					description: "下に添える文言。ラベルだけでは足りないことを書く。",
+				},
+				errorText: {
+					description: "不正なあいだ、その代わりに出す文言。",
+				},
 			},
 			presets: {
 				default: "既定",
@@ -2322,6 +2373,12 @@ const ja: Messages = {
 				position: { description: "独自の帯の上でのつまみの位置。0 から 1。各チャンネルは色そのものに位置を持ちます。" },
 				validation: { description: "入力内容を検査したかどうかと、その結果。" },
 				fullWidth: { description: "自分の幅ではなく、置かれた列いっぱいに広がります。" },
+				helpText: {
+					description: "下に添える文言。ラベルだけでは足りないことを書く。",
+				},
+				errorText: {
+					description: "不正なあいだ、その代わりに出す文言。",
+				},
 			},
 			presets: {
 				default: "色相",
@@ -2353,6 +2410,12 @@ const ja: Messages = {
 					description: "四角が何を二つ選ぶか。レインボーでは横方向に全色相が並ぶので、ホイールなしで色相も選べます。",
 				},
 				validation: { description: "入力内容を検査したかどうかと、その結果。" },
+				helpText: {
+					description: "下に添える文言。ラベルだけでは足りないことを書く。",
+				},
+				errorText: {
+					description: "不正なあいだ、その代わりに出す文言。",
+				},
 			},
 			presets: {
 				default: "既定",
@@ -2510,6 +2573,12 @@ const ja: Messages = {
 				value: { description: "チェックされているときにフォームが送る値。" },
 				validation: { description: "入力内容を検査したかどうかと、その結果。" },
 				fullWidth: { description: "自分の幅ではなく、置かれた列いっぱいに広がります。" },
+				helpText: {
+					description: "下に添える文言。ラベルだけでは足りないことを書く。",
+				},
+				errorText: {
+					description: "不正なあいだ、その代わりに出す文言。",
+				},
 			},
 			presets: {
 				default: "既定",

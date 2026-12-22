@@ -6,7 +6,7 @@ import './menu.styles'
 import '../divider/divider.styles'
 import { MenuStore } from './menu.store'
 import { connectStore } from '../../lib/store-tag'
-import { uiIcon } from '../../lib/ui-icons.generated'
+import { uiIcon, uiIconBox } from '../../lib/ui-icons.generated'
 
 export * from './menu.store'
 
@@ -128,21 +128,23 @@ export tag MenuItem
 			>
 				<span.spectrum-Checkbox-box>
 					<svg.spectrum-Checkbox-checkmark.spectrum-UIIcon.spectrum-UIIcon-Checkmark100
+						viewBox=uiIconBox('Checkmark100')
 						focusable='false'
 						aria-hidden='true'
 					>
 						for part in uiIcon('Checkmark100')
-							<path d=part.d
+							<path d=part.d transform=part.transform
 								.spectrum-UIIcon--medium=(part.scale == 'medium')
 								.spectrum-UIIcon--large=(part.scale == 'large')
 							>
 		if selected
 			<svg.spectrum-Menu-checkmark.spectrum-Menu-itemCheckmark.spectrum-UIIcon.spectrum-UIIcon-Checkmark100
+				viewBox=uiIconBox('Checkmark100')
 				focusable='false'
 				aria-hidden='true'
 			>
 				for part in uiIcon('Checkmark100')
-					<path d=part.d
+					<path d=part.d transform=part.transform
 						.spectrum-UIIcon--medium=(part.scale == 'medium')
 						.spectrum-UIIcon--large=(part.scale == 'large')
 					>

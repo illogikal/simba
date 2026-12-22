@@ -3,6 +3,7 @@
 import './switch.styles'
 import { SwitchStore } from './switch.store'
 import { connectStore } from '../../lib/store-tag'
+import { HelpText } from '../help-text/help-text'
 
 export * from './switch.store'
 
@@ -65,5 +66,11 @@ export tag Switch
 			<span.spectrum-Switch-switch>
 			if store.label
 				<span.spectrum-Switch-label> store.label
+		if store.helpText
+			<HelpText.spectrum-Switch-help
+				label=store.helpText
+				size=store.size
+				disabled=store.disabled
+			>
 
 connectStore(Switch, SwitchStore)

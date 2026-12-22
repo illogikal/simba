@@ -2204,7 +2204,7 @@ describe("Coach indicator and clear button in the page", () => {
  * way an asset card is, and a section that slides rather than appears.
  */
 describe("Second-pass fixes in the page", () => {
-	test("a card on its side wraps its words instead of pushing past its own edge", async () => {
+	test("a card horizontal wraps its words instead of pushing past its own edge", async () => {
 		const title = encodeURIComponent("A really rather long title that has to wrap somewhere");
 		const { page, errors } = await open(`/components/card?orientation=horizontal&title=${title}`);
 		await page.waitForTimeout(300);
@@ -2439,7 +2439,7 @@ describe("Second-pass fixes in the page", () => {
 		await page.close();
 	});
 
-	test("the colour slider reports a hue in words, and an upright one runs the other way", async () => {
+	test("the colour slider reports a hue in words, and an vertical one runs the other way", async () => {
 		const { page, errors } = await open("/components/color-slider");
 		const track = page.locator(".docs-Stage-canvas .spectrum-ColorSlider");
 		const input = page.locator(".docs-Stage-canvas .spectrum-ColorSlider-slider");
@@ -2454,17 +2454,17 @@ describe("Second-pass fixes in the page", () => {
 		expect(errors).toEqual([]);
 		await page.close();
 
-		const upright = await open("/components/color-slider?vertical=true");
-		const column = upright.page.locator(".docs-Stage-canvas .spectrum-ColorSlider");
-		const uprightInput = upright.page.locator(".docs-Stage-canvas .spectrum-ColorSlider-slider");
-		expect(await uprightInput.getAttribute("aria-orientation")).toBe("vertical");
+		const vertical = await open("/components/color-slider?vertical=true");
+		const column = vertical.page.locator(".docs-Stage-canvas .spectrum-ColorSlider");
+		const verticalInput = vertical.page.locator(".docs-Stage-canvas .spectrum-ColorSlider-slider");
+		expect(await verticalInput.getAttribute("aria-orientation")).toBe("vertical");
 		const columnBox = (await column.boundingBox())!;
-		// the top of an upright track is the far end, not the near one
-		await upright.page.mouse.click(columnBox.x + columnBox.width / 2, columnBox.y + columnBox.height * 0.1);
-		await upright.page.waitForTimeout(200);
-		expect(Number.parseFloat(await uprightInput.inputValue())).toBeGreaterThan(80);
-		expect(upright.errors).toEqual([]);
-		await upright.page.close();
+		// the top of an vertical track is the far end, not the near one
+		await vertical.page.mouse.click(columnBox.x + columnBox.width / 2, columnBox.y + columnBox.height * 0.1);
+		await vertical.page.waitForTimeout(200);
+		expect(Number.parseFloat(await verticalInput.inputValue())).toBeGreaterThan(80);
+		expect(vertical.errors).toEqual([]);
+		await vertical.page.close();
 	});
 
 	test("each channel draws its own track, and an alpha one sits over a chequerboard", async () => {
@@ -2522,7 +2522,7 @@ describe("Second-pass fixes in the page", () => {
 		await page.close();
 	});
 
-	test("a wheel drag keeps the loupe upright and leaves the nested square alone", async () => {
+	test("a wheel drag keeps the loupe vertical and leaves the nested square alone", async () => {
 		const { page, errors } = await open("/components/color-wheel?withArea=true");
 		const input = page.locator(".docs-Stage-canvas .spectrum-ColorWheel-slider");
 		const box = (await page.locator(".docs-Stage-canvas .spectrum-ColorWheel").boundingBox())!;
@@ -3356,7 +3356,7 @@ describe("Batch 13 behaviour in the page", () => {
 	test("a stepper steps its number, keeps it on a step, and stops at its bounds", async () => {
 		const { page, errors } = await open("/components/stepper?label=Copies&value=1&min=1&max=3&step=1");
 		const input = page.locator(".docs-Stage-canvas .spectrum-Stepper-input");
-		const up = page.locator(".docs-Stage-canvas .spectrum-Stepper-button--stepUp");
+		const up = page.locator(".docs-Stage-canvas .spectrum-InfieldButton--top");
 		await up.click();
 		await page.waitForTimeout(250);
 		expect(await input.inputValue()).toBe("2");

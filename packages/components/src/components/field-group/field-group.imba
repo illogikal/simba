@@ -54,7 +54,7 @@ export tag FieldGroup
 						label=store.label
 						required=store.required
 						disabled=store.disabled
-						side=(store.sideLabel ? 'start' : 'none')
+						side=(store.sideLabel ? 'left' : 'none')
 					>
 				<div.spectrum-FieldGroupInputLayout.spectrum-FieldGroup-items>
 					<slot>

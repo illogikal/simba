@@ -18,6 +18,8 @@ export interface ColorSliderProps {
 	vertical: boolean;
 	length: string;
 	validation: "valid" | "invalid" | "neutral";
+	helpText: string;
+	errorText: string;
 	fullWidth: boolean;
 	disabled: boolean;
 }
@@ -25,6 +27,7 @@ export interface ColorSliderProps {
 export interface ColorSliderInstance extends ColorSliderProps, StoreActions<ColorSliderProps>, IStateTreeNode {
 	readonly isValid: boolean;
 	readonly isInvalid: boolean;
+	readonly shownHelp: string;
 	readonly ariaInvalid: unknown;
 	readonly picked: unknown;
 	readonly shown: unknown;

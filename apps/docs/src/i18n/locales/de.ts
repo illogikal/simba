@@ -475,6 +475,16 @@ const de: Messages = {
 					description:
 						"Was dieses Tag in der Liste um es herum ist. Ein einzelnes Tag hat keine Rolle: 'listitem' außerhalb einer Liste ist eine Lüge, die ein Prüfer bemerkt.",
 				},
+				color: {
+					description: "Welche der Badge-Farben dieses Tag trägt. `none` ist das gewöhnliche graue.",
+				},
+				soft: {
+					description: "Dieselbe Farbe zurückgenommen: ein Hauch dahinter statt darunter.",
+				},
+				ownColor: {
+					description:
+						"Eine eigene Farbe der Seite, als beliebige CSS-Farbe. Sie schlägt `color` und auch `--mod-tag-color` aus einem Stylesheet.",
+				},
 			},
 			presets: {
 				default: "Standard",
@@ -596,6 +606,9 @@ const de: Messages = {
 				name: { description: "Unter welchem Namen ein Formular ihn sendet." },
 				value: { description: "Was ein Formular sendet, wenn er an ist." },
 				fullWidth: { description: "Er füllt seine Spalte statt nur die Breite seiner Worte." },
+				helpText: {
+					description: "Der Text darunter, für das, was die Beschriftung allein nicht sagt.",
+				},
 			},
 			presets: {
 				default: "Standard",
@@ -712,12 +725,14 @@ const de: Messages = {
 		},
 		"split-view": {
 			demo: {
-				first: "Navigation",
-				second: "Inhalt",
+				pane1: "Navigation",
+				pane2: "Inhalt",
+				pane3: "Details",
+				pane4: "Notizen",
 			},
 			name: "Geteilte Ansicht",
 			description:
-				"Zwei Bereiche mit einer Leiste dazwischen, die den Platz aufteilt. Die Leiste wird gezogen, um der Seite mehr Raum zu geben, an der gerade gearbeitet wird.",
+				"Zwei bis vier Bereiche mit einer Leiste zwischen je zweien, die den Platz aufteilt. Eine Leiste wird gezogen, um der Seite mehr Raum zu geben, an der gerade gearbeitet wird.",
 			props: {
 				split: { description: "Wie viel Platz der erste Bereich bekommt, in Prozent." },
 				min: { description: "Das Mindestmaß für den ersten Bereich." },
@@ -726,28 +741,37 @@ const de: Messages = {
 				resizable: { description: "Die Leiste lässt sich ziehen. Aus ist sie nur eine Linie zwischen den Bereichen." },
 				collapsible: {
 					description:
-						"Der erste Bereich lässt sich ganz einklappen — durch Ziehen über das Mindestmaß hinaus oder mit der Eingabetaste.",
+						"Der Bereich auf beiden Seiten der Leiste lässt sich ganz einklappen — durch Ziehen über sein Mindestmaß hinaus oder mit der Eingabetaste. Einklappen gilt für zwei Bereiche: drei oder vier ändern ihre Größe, klappen aber nicht ein.",
 				},
-				collapsed: { description: "Der erste Bereich ist eingeklappt." },
+				collapsed: { description: "Ein Bereich ist eingeklappt." },
+				collapsedSide: { description: "Welcher Bereich eingeklappt ist: der vor der Leiste oder der dahinter." },
+				sizes: {
+					description:
+						"Ein Prozentwert je Bereich, für drei oder vier davon. Leer teilen sie den Platz gleichmäßig; bei zwei Bereichen gilt stattdessen die Aufteilung.",
+				},
 				gripper: { description: "Die Leiste bekommt einen Griff, damit sie als greifbar erkennbar ist." },
+				panes: {
+					description: "Wie viele Bereiche diese Vorschau zeigt. Die Ansicht selbst zählt die Kinder, die sie bekommt.",
+				},
 				label: { description: "Wie die Leiste für Screenreader heißt." },
 				step: { description: "Wie weit eine Pfeiltaste die Leiste bewegt." },
 				disabled: { description: "Die Leiste lässt sich nicht bewegen." },
 			},
 			presets: {
 				default: "Standard",
-				gripper: "Mit Griff",
+				plain: "Nur eine Leiste",
 				vertical: "Übereinander",
 				collapsible: "Einklappbarer erster Bereich",
 				fixed: "Fest",
+				three: "Drei Bereiche",
+				four: "Vier Bereiche",
 			},
 			slots: {
-				first: "Was in den ersten Bereich kommt — links oder oben.",
-				second: "Was in den zweiten Bereich kommt.",
+				default: "Die Bereiche, der Reihe nach. Zwischen je zweien erscheint eine Leiste, bis zu vier Bereiche.",
 			},
 			events: {
 				input: "Die Leiste bewegt sich, mit ihrer Position.",
-				change: "Die Leiste wurde losgelassen — mit ihrer Position und ob der erste Bereich eingeklappt ist.",
+				change: "Die Leiste wurde losgelassen — mit ihrer Position und ob ein Bereich eingeklappt ist.",
 			},
 		},
 		slider: {
@@ -1407,6 +1431,9 @@ const de: Messages = {
 				sideLabel: {
 					description: "Die Beschriftung neben den Balken statt darüber.",
 				},
+				fullWidth: {
+					description: "Streckt den Balken über die gegebene Breite statt über Spectrums feste.",
+				},
 				staticWhite: {
 					description: "Weiß, unabhängig vom Thema — für Bilder oder farbige Flächen.",
 				},
@@ -1417,6 +1444,7 @@ const de: Messages = {
 				full: "Aufgebraucht",
 				plenty: "Reichlich",
 				small: "Klein, Text daneben",
+				acrossTheRow: "Über die ganze Breite",
 			},
 			slots: {
 				default: "Der Text der Beschriftung, wenn nicht als `label` übergeben.",
@@ -2240,6 +2268,12 @@ const de: Messages = {
 				},
 				multiple: { description: "Nichts für ein Feld: mehrere einzelne Tage zu wählen ist Sache des Kalenders." },
 				values: { description: "Alle gewählten Tage, was nur ein Kalender mit Mehrfachauswahl nutzt." },
+				helpText: {
+					description: "Der Text darunter, für das, was die Beschriftung allein nicht sagt.",
+				},
+				errorText: {
+					description: "Was dort stattdessen steht, solange der Wert ungültig ist.",
+				},
 			},
 			presets: {
 				default: "Standard",
@@ -2284,6 +2318,12 @@ const de: Messages = {
 				},
 				values: { placeholder: "fr,jp", description: "Alles Ausgewählte, als Liste von Werten mit Kommas." },
 				selectedWord: { description: "Das Wort hinter der Zahl, sobald mehrere Zeilen gewählt sind („3 ausgewählt“)." },
+				helpText: {
+					description: "Der Text darunter, für das, was die Beschriftung allein nicht sagt.",
+				},
+				errorText: {
+					description: "Was dort stattdessen steht, solange der Wert ungültig ist.",
+				},
 			},
 			presets: {
 				default: "Standard",
@@ -2314,6 +2354,12 @@ const de: Messages = {
 				size: { description: "Größe des Reglers." },
 				disabled: { description: "Der Regler lässt sich nicht drehen und wird von der Tastatur übersprungen." },
 				validation: { description: "Ob der Inhalt geprüft wurde – und wie es ausging." },
+				helpText: {
+					description: "Der Text darunter, für das, was die Beschriftung allein nicht sagt.",
+				},
+				errorText: {
+					description: "Was dort stattdessen steht, solange der Wert ungültig ist.",
+				},
 			},
 			presets: {
 				default: "Standard",
@@ -2479,6 +2525,12 @@ const de: Messages = {
 				},
 				format: { description: "Wie die gewählte Farbe geschrieben wird: hex, rgb(), hsl() oder oklch()." },
 				validation: { description: "Ob der Inhalt geprüft wurde – und wie es ausging." },
+				helpText: {
+					description: "Der Text darunter, für das, was die Beschriftung allein nicht sagt.",
+				},
+				errorText: {
+					description: "Was dort stattdessen steht, solange der Wert ungültig ist.",
+				},
 			},
 			presets: {
 				default: "Standard",
@@ -2519,6 +2571,12 @@ const de: Messages = {
 				},
 				validation: { description: "Ob der Inhalt geprüft wurde – und wie es ausging." },
 				fullWidth: { description: "Füllt die Spalte, in der das Feld steht, statt seiner eigenen Breite." },
+				helpText: {
+					description: "Der Text darunter, für das, was die Beschriftung allein nicht sagt.",
+				},
+				errorText: {
+					description: "Was dort stattdessen steht, solange der Wert ungültig ist.",
+				},
 			},
 			presets: {
 				default: "Farbton",
@@ -2555,6 +2613,12 @@ const de: Messages = {
 						"Welche zwei Dinge das Quadrat wählt. Die Regenbogen-Modi führen alle Farbtöne quer hindurch, sodass es den Farbton ohne Rad daneben wählt.",
 				},
 				validation: { description: "Ob der Inhalt geprüft wurde – und wie es ausging." },
+				helpText: {
+					description: "Der Text darunter, für das, was die Beschriftung allein nicht sagt.",
+				},
+				errorText: {
+					description: "Was dort stattdessen steht, solange der Wert ungültig ist.",
+				},
 			},
 			presets: {
 				default: "Standard",
@@ -2747,6 +2811,12 @@ const de: Messages = {
 				value: { description: "Der Wert, den ein Formular senden würde, wenn es angehakt ist." },
 				validation: { description: "Ob der Inhalt geprüft wurde – und wie es ausging." },
 				fullWidth: { description: "Füllt die Spalte, in der das Feld steht, statt seiner eigenen Breite." },
+				helpText: {
+					description: "Der Text darunter, für das, was die Beschriftung allein nicht sagt.",
+				},
+				errorText: {
+					description: "Was dort stattdessen steht, solange der Wert ungültig ist.",
+				},
 			},
 			presets: {
 				default: "Standard",

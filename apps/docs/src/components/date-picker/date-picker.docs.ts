@@ -35,6 +35,8 @@ export const datePickerDocs = defineDocs({
 		open: { type: "boolean", default: false, group: "state" },
 		pickingEnd: { type: "boolean", default: false, group: "state", hidden: true },
 		hovered: { type: "string", default: "", group: "state", hidden: true },
+		helpText: { type: "string", default: "", group: "content" },
+		errorText: { type: "string", default: "", group: "content" },
 	},
 	events: ["change", "open"],
 	presets: [

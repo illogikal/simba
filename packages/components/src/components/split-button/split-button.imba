@@ -8,7 +8,7 @@ import { SplitButtonStore } from './split-button.store'
 import { connectStore } from '../../lib/store-tag'
 import { Button } from '../button/button'
 import { Popover } from '../popover/popover'
-import { uiIcon } from '../../lib/ui-icons.generated'
+import { uiIcon, uiIconBox } from '../../lib/ui-icons.generated'
 
 export * from './split-button.store'
 
@@ -89,11 +89,12 @@ export tag SplitButton
 				@click=toggleMenu
 			>
 				<svg.spectrum-SplitButton-chevron.spectrum-UIIcon.spectrum-UIIcon-ChevronDown100
+					viewBox=uiIconBox('ChevronDown100')
 					focusable='false'
 					aria-hidden='true'
 				>
 					for part in uiIcon('ChevronDown100')
-						<path d=part.d
+						<path d=part.d transform=part.transform
 							.spectrum-UIIcon--medium=(part.scale == 'medium')
 							.spectrum-UIIcon--large=(part.scale == 'large')
 						>

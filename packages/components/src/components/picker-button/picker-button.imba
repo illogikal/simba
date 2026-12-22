@@ -5,7 +5,7 @@ import '../../lib/press.styles'
 import { PickerButtonStore } from './picker-button.store'
 import { connectStore } from '../../lib/store-tag'
 import { Icon } from '../icon/icon'
-import { uiIcon } from '../../lib/ui-icons.generated'
+import { uiIcon, uiIconBox } from '../../lib/ui-icons.generated'
 
 export * from './picker-button.store'
 
@@ -55,11 +55,12 @@ export tag PickerButton
 					# control. Any other name is a workflow icon, which the Icon fetches.
 					if store.drawnIcon == 'chevron'
 						<svg.spectrum-PickerButton-icon.spectrum-PickerButton-mark.spectrum-UIIcon.spectrum-UIIcon-ChevronDown100
+							viewBox=uiIconBox('ChevronDown100')
 							focusable='false'
 							aria-hidden='true'
 						>
 							for part in uiIcon('ChevronDown100')
-								<path d=part.d
+								<path d=part.d transform=part.transform
 									.spectrum-UIIcon--medium=(part.scale == 'medium')
 									.spectrum-UIIcon--large=(part.scale == 'large')
 								>

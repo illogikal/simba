@@ -4,6 +4,7 @@ import './color-wheel.styles'
 import '../../lib/validation.styles'
 import { ColorWheelStore } from './color-wheel.store'
 import { connectStore } from '../../lib/store-tag'
+import { HelpText } from '../help-text/help-text'
 import { ColorHandle } from '../color-handle/color-handle'
 import { loupeRoom, loupeWouldOverflow } from '../../lib/loupe-room'
 import { ColorLoupe } from '../color-loupe/color-loupe'
@@ -161,5 +162,14 @@ export tag ColorWheel
 				@change=handleChange
 			>
 			<div$inner.spectrum-ColorWheel-inner> <slot>
+		if store.shownHelp
+			<HelpText.spectrum-ColorWheel-help
+				label=store.shownHelp
+				size=store.size
+				variant=(store.isInvalid ? 'negative' : 'neutral')
+				# nothing inside these draws the alert, so the words carry it
+				icon=store.isInvalid
+				disabled=store.disabled
+			>
 
 connectStore(ColorWheel, ColorWheelStore)

@@ -202,9 +202,14 @@ export tag Search
 				.is-disabled=store.disabled
 				@pointerdown=handleFieldPress
 			>
+				# The state goes on Spectrum's field wrapper, not on the input and not on the host:
+				# its rules are written `.spectrum-Textfield.is-invalid …`, so this is the element
+				# that colours the border.
 				<div.spectrum-Textfield.spectrum-Search-textfield
 					.spectrum-Textfield--quiet=store.quiet
 					.is-disabled=store.disabled
+					.is-valid=store.isValid
+					.is-invalid=store.isInvalid
 				>
 					# Spectrum's own magnifier, by name from the icon set.
 					<Icon.spectrum-Search-icon name='Search' size='S' decorative=yes>

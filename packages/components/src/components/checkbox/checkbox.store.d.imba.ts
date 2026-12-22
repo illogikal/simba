@@ -12,6 +12,8 @@ export interface CheckboxProps {
 	indeterminate: boolean;
 	emphasized: boolean;
 	validation: "valid" | "invalid" | "neutral";
+	helpText: string;
+	errorText: string;
 	readOnly: boolean;
 	disabled: boolean;
 	name: string;
@@ -25,6 +27,7 @@ export interface CheckboxInstance extends CheckboxProps, StoreActions<CheckboxPr
 	readonly sizeClass: string;
 	readonly isValid: boolean;
 	readonly isInvalid: boolean;
+	readonly shownHelp: string;
 	readonly ariaInvalid: unknown;
 	readonly locked: boolean;
 	readonly ariaChecked: string;

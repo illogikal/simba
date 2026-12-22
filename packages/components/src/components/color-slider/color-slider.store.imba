@@ -39,6 +39,10 @@ export const ColorSliderStore = types.model('ColorSliderStore', {
 	# lib/field.ts). Spectrum draws neither state on a colour control, so the ring in
 	# validation.styles.imba does.
 	validation: types.optional(types.enumeration('ColorSliderValidation', VALIDATION_STATES), 'neutral')
+	# The words underneath: what is expected, and what went wrong. The error is shown in
+	# place of the help text while the field is invalid.
+	helpText: types.optional(types.string, '')
+	errorText: types.optional(types.string, '')
 	# Fill the column the slider is in, rather than its own `length`.
 	fullWidth: types.optional(types.boolean, no)
 	disabled: types.optional(types.boolean, no)
@@ -49,6 +53,10 @@ export const ColorSliderStore = types.model('ColorSliderStore', {
 
 		get isInvalid
 			store.validation == 'invalid'
+
+		# the words underneath: the error while it is invalid, the help text otherwise
+		get shownHelp
+			store.isInvalid and store.errorText ? store.errorText : store.helpText
 
 		get ariaInvalid
 			ariaInvalidFor(store.validation)

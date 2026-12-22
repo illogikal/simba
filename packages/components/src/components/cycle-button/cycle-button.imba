@@ -5,7 +5,7 @@ import { CycleButtonStore } from './cycle-button.store'
 import { connectStore } from '../../lib/store-tag'
 import { ActionButton } from '../action-button/action-button'
 import { preloadIcons } from '../icon/icon-loader'
-import { uiIcon } from '../../lib/ui-icons.generated'
+import { uiIcon, uiIconBox } from '../../lib/ui-icons.generated'
 
 export * from './cycle-button.store'
 
@@ -75,11 +75,12 @@ export tag CycleButton
 		# and the spacing it has in either state.
 		if store.indeterminate
 			<svg.spectrum-CycleButton-dash.spectrum-UIIcon.spectrum-UIIcon-Dash100
+				viewBox=uiIconBox('Dash100')
 				focusable='false'
 				aria-hidden='true'
 			>
 				for part in uiIcon('Dash100')
-					<path d=part.d
+					<path d=part.d transform=part.transform
 						.spectrum-UIIcon--medium=(part.scale == 'medium')
 						.spectrum-UIIcon--large=(part.scale == 'large')
 					>

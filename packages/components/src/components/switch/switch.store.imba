@@ -12,6 +12,9 @@ export const SwitchStore = types.model('SwitchStore', {
 	# The words beside the switch. A switch with no label says nothing about what it turns on,
 	# so give one here or an `aria-label` on the tag.
 	label: types.optional(types.string, '')
+	# The words underneath, for anything the label cannot say on its own. A switch has no
+	# error text because it has no validation: see the note above.
+	helpText: types.optional(types.string, '')
 	size: types.optional(types.enumeration('SwitchSize', SWITCH_SIZES), 'M')
 	checked: types.optional(types.boolean, no)
 	# The accented switch Spectrum uses where the choice carries weight.

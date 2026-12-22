@@ -6,7 +6,9 @@ import { t } from '../../i18n/index'
 # carried into the tag by one SplitViewStore.
 #
 # The view takes the room it is given, so the demo gives it a box with a size; the panes hold
-# a line of words each, which is enough to see where the bar has put them.
+# a line of words each, which is enough to see where the bars have put them. How many panes the
+# demo shows is its own control, `panes`, because the view counts the children it is given rather
+# than being told a number.
 export tag SplitViewPreview
 	prop values = {}
 	prop styleText = ''
@@ -19,19 +21,31 @@ export tag SplitViewPreview
 	def moved e
 		return unless change
 		const detail = e.detail or {}
-		#applied = { ...#applied, split: detail.split, collapsed: detail.collapsed }
+		#applied = { ...#applied, split: detail.split, collapsed: detail.collapsed, sizes: detail.sizes }
 		change('split', Math.round(detail.split))
 		change('collapsed', !!detail.collapsed)
+		change('sizes', (detail.sizes or []).map(do(share) Math.round(share)))
 
 	def render
-		const changed = changedValues(#applied, values)
+		# `panes` is a control for the demo rather than a field of the store, so it is taken out
+		# before the rest is handed over.
+		const { panes, ...rest } = values
+		const count = Math.min(4, Math.max(2, Number(panes) or 2))
+		const changed = changedValues(#applied, rest)
 		if changed
-			#applied = { ...values }
+			#applied = { ...rest }
 			store.update(changed)
+		# Written out one by one rather than built from the index, so the keys stay findable.
+		const words = [
+			t('components.split-view.demo.pane1')
+			t('components.split-view.demo.pane2')
+			t('components.split-view.demo.pane3')
+			t('components.split-view.demo.pane4')
+		]
 		<self.docs-SplitViewDemo>
 			<SplitView store=store style=styleText @change=moved>
-				<div.docs-SplitViewDemo-pane slot='first'> t('components.split-view.demo.first')
-				<div.docs-SplitViewDemo-pane slot='second'> t('components.split-view.demo.second')
+				for index in [0 ... count]
+					<div.docs-SplitViewDemo-pane> words[index]
 
 global css .docs-SplitViewDemo
 	inline-size: min(420px, 100%)

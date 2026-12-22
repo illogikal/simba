@@ -4,6 +4,7 @@ import './color-slider.styles'
 import '../../lib/validation.styles'
 import { ColorSliderStore } from './color-slider.store'
 import { connectStore } from '../../lib/store-tag'
+import { HelpText } from '../help-text/help-text'
 import { ColorHandle } from '../color-handle/color-handle'
 import { loupeRoom, loupeWouldOverflow } from '../../lib/loupe-room'
 import { ColorLoupe } from '../color-loupe/color-loupe'
@@ -125,6 +126,14 @@ export tag ColorSlider
 				@blur=handleBlur
 				@input=handleInput
 				@change=handleChange
+			>
+		if store.shownHelp
+			<HelpText.spectrum-ColorSlider-help
+				label=store.shownHelp
+				variant=(store.isInvalid ? 'negative' : 'neutral')
+				# nothing inside these draws the alert, so the words carry it
+				icon=store.isInvalid
+				disabled=store.disabled
 			>
 
 connectStore(ColorSlider, ColorSliderStore)
