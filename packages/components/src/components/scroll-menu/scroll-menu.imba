@@ -115,7 +115,7 @@ export tag ScrollMenu
 
 	def render
 		<self.spectrum-ScrollMenu.{store.sideClass}>
-			<div.spectrum-ScrollMenu-menu style="--mod-scroll-menu-width: {store.menuWidth}">
+			<div.spectrum-ScrollMenu-menu style="--spectrum-scroll-menu-width: {store.menuWidth}">
 				<Tabs store=#tabsStore @change=handleTabChange>
 					for section in store.sections
 						<Tab value=section.key disabled=section.disabled panel=section.key>

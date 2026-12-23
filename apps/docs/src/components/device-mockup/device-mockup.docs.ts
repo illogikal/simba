@@ -21,5 +21,4 @@ export const deviceMockupDocs = defineDocs({
 		{ id: "both", values: { kind: "both", url: "simba.dev" } },
 		{ id: "flat", values: { url: "simba.dev", shadow: false } },
 	],
-	mods: [],
 });

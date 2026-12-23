@@ -101,5 +101,4 @@ export const inLineAlertDocs = defineDocs({
 	},
 	events: ["dismiss"],
 	slots: ["default", "header", "footer"],
-	mods: [],
 });

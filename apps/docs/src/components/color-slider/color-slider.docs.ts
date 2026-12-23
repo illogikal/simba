@@ -57,5 +57,4 @@ export const colorSliderDocs = defineDocs({
 		],
 		attribute: "@change=(do pick($1.detail))",
 	},
-	mods: [],
 });

@@ -47,5 +47,4 @@ export const radioDocs = defineDocs({
 	},
 	events: ["change"],
 	slots: ["default"],
-	mods: ["--mod-radio-button-color", "--mod-radio-button-color-selected", "--mod-radio-label-color"],
 });

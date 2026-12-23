@@ -214,7 +214,7 @@ global css .spectrum-Picker@after
 
 global css .spectrum-Picker@active
 	background-color: var(--highcontrast-picker-background-color, var(--mod-picker-background-color-active, var(--spectrum-picker-background-color-active)))
-	border-color: var(--highcontrast-picker-border-color-default, var(--mod-picker-border-active, var(--spectrum-picker-border-color-active)))
+	border-color: var(--highcontrast-picker-border-color-default, var(--mod-picker-border-color-active, var(--spectrum-picker-border-color-active)))
 
 global css .spectrum-Picker@active@after
 	border-color: rgb(0 0 0 / 0%)
@@ -240,7 +240,7 @@ global css .spectrum-Picker.is-keyboardFocused .spectrum-Picker-menuIcon, .spect
 global css .spectrum-Picker.is-open@not(.spectrum-Picker--quiet)@not(@disabled)@not(.is-disabled)
 	color: var(--highcontrast-picker-content-color-default, var(--mod-picker-font-color-default-open, var(--spectrum-picker-font-color-default-open)))
 	background-color: var(--highcontrast-picker-background-color, var(--mod-picker-background-color-default-open, var(--spectrum-picker-background-color-default-open)))
-	border-color: var(--highcontrast-picker-border-color-default, var(--mod-picker-border-default-open, var(--spectrum-picker-border-color-default-open)))
+	border-color: var(--highcontrast-picker-border-color-default, var(--mod-picker-border-color-default-open, var(--spectrum-picker-border-color-default-open)))
 
 global css .spectrum-Picker.is-open@not(.spectrum-Picker--quiet)@not(@disabled)@not(.is-disabled) .spectrum-Picker-menuIcon
 	color: var(--highcontrast-picker-content-color-default, var(--mod-picker-icon-color-default-open, var(--spectrum-picker-icon-color-default-open)))
@@ -506,8 +506,9 @@ global css .spectrum-Picker-help
 #   --mod-picker-background-color-hover-open
 #   --mod-picker-background-color-key-focus
 #   --mod-picker-block-size
-#   --mod-picker-border-active
+#   --mod-picker-border-color-active
 #   --mod-picker-border-color-default
+#   --mod-picker-border-color-default-open
 #   --mod-picker-border-color-error-active
 #   --mod-picker-border-color-error-default
 #   --mod-picker-border-color-error-default-open
@@ -517,7 +518,6 @@ global css .spectrum-Picker-help
 #   --mod-picker-border-color-hover
 #   --mod-picker-border-color-hover-open
 #   --mod-picker-border-color-key-focus
-#   --mod-picker-border-default-open
 #   --mod-picker-border-radius
 #   --mod-picker-border-width
 #   --mod-picker-focus-indicator-color

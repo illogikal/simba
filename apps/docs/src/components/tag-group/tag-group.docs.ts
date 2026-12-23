@@ -58,5 +58,4 @@ export const tagGroupDocs = defineDocs({
 		attribute: "@change=(do apply($1.detail.selected))",
 	},
 	events: ["change", "remove"],
-	mods: ["--mod-tag-group-item-margin-block", "--mod-tag-group-item-margin-inline"],
 });

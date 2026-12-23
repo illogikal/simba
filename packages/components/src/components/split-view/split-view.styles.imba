@@ -17,7 +17,7 @@ global css .spectrum-SplitView
 	--spectrum-splitview-vertical-width: 100%
 	--spectrum-splitview-vertical-gripper-width: 50%
 	--spectrum-splitview-vertical-gripper-outer-width: 100%
-	--spectrum-splitview-vertical-gripper-reset: 0
+	--spectrum-splitview-vertical-gripper-inset: 0
 	--spectrum-splitview-content-color: var(--spectrum-body-color)
 	--spectrum-splitview-handle-background-color-hover: var(--spectrum-gray-400)
 	--spectrum-splitview-handle-background-color-down: var(--spectrum-gray-800)
@@ -143,16 +143,16 @@ global css .spectrum-SplitView--vertical .spectrum-SplitView-splitter.is-collaps
 
 global css .spectrum-SplitView--vertical .spectrum-SplitView-splitter.is-collapsed-end .spectrum-SplitView-gripper@before, .spectrum-SplitView--vertical .spectrum-SplitView-splitter.is-collapsed-start .spectrum-SplitView-gripper@before
 	inset-block-start: calc(var(--mod-splitview-vertical-gripper-width, var(--spectrum-splitview-vertical-gripper-width)) - var(--mod-splitview-handle-width, var(--spectrum-splitview-handle-width)) / 2)
-	inset-inline-start: var(--mod-splitview-vertical-gripper-reset, var(--spectrum-splitview-vertical-gripper-reset))
+	inset-inline-start: var(--mod-splitview-vertical-gripper-inset, var(--spectrum-splitview-vertical-gripper-inset))
 	inline-size: var(--mod-splitview-vertical-gripper-outer-width, var(--spectrum-splitview-vertical-gripper-outer-width))
 	block-size: var(--mod-splitview-handle-width, var(--spectrum-splitview-handle-width))
 
 global css .spectrum-SplitView--vertical .spectrum-SplitView-splitter.is-collapsed-start .spectrum-SplitView-gripper
-	inset-block-start: var(--mod-splitview-vertical-gripper-reset, var(--spectrum-splitview-vertical-gripper-reset))
+	inset-block-start: var(--mod-splitview-vertical-gripper-inset, var(--spectrum-splitview-vertical-gripper-inset))
 
 global css .spectrum-SplitView--vertical .spectrum-SplitView-splitter.is-collapsed-end .spectrum-SplitView-gripper
 	inset-block-start: auto
-	inset-block-end: var(--mod-splitview-vertical-gripper-reset, var(--spectrum-splitview-vertical-gripper-reset))
+	inset-block-end: var(--mod-splitview-vertical-gripper-inset, var(--spectrum-splitview-vertical-gripper-inset))
 
 global css @media(forced-colors: active)
 	.spectrum-SplitView
@@ -240,7 +240,7 @@ global css .spectrum-SplitView.is-collapsed-end .spectrum-SplitView-pane--second
 #   --mod-splitview-handle-background-color-focus
 #   --mod-splitview-handle-background-color-hover
 #   --mod-splitview-handle-width
+#   --mod-splitview-vertical-gripper-inset
 #   --mod-splitview-vertical-gripper-outer-width
-#   --mod-splitview-vertical-gripper-reset
 #   --mod-splitview-vertical-gripper-width
 #   --mod-splitview-vertical-width

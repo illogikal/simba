@@ -12,7 +12,7 @@ import { StepperStore } from './stepper.store'
 import { connectStore } from '../../lib/store-tag'
 import { FieldLabel } from '../field-label/field-label'
 import { HelpText } from '../help-text/help-text'
-import { InFieldButton } from '../in-field-button/in-field-button'
+import { InfieldButton } from '../infield-button/infield-button'
 
 export * from './stepper.store'
 
@@ -140,7 +140,7 @@ export tag Stepper
 				# They are not hidden from a reader, though — a button that holds focus must not
 				# be, and one that was is what put a warning in the console.
 				<span.spectrum-Stepper-buttons>
-					<InFieldButton$up
+					<InfieldButton$up
 						position='top'
 						icon='ChevronUp'
 						size=store.size
@@ -149,7 +149,7 @@ export tag Stepper
 						disabled=(store.inert or store.atMax)
 						@click=(nudge(1))
 					>
-					<InFieldButton$down
+					<InfieldButton$down
 						position='bottom'
 						icon='ChevronDown'
 						size=store.size

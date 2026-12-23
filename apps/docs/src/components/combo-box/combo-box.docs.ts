@@ -51,10 +51,4 @@ export const comboBoxDocs = defineDocs({
 		code: ["def pickCountry value", "\tform.country = value"],
 		attribute: "@change=(do pickCountry($1.detail.value))",
 	},
-	mods: [
-		"--mod-combo-box-popup-max-height",
-		"--mod-combo-box-chevron-size",
-		"--mod-combo-box-validation-icon-size",
-		"--mod-combo-box-tick-size",
-	],
 });

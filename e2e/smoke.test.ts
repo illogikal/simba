@@ -415,7 +415,7 @@ describe("docs site", () => {
 					host.innerHTML = colors
 						.map(
 							(c) =>
-								`<span class="spectrum-Avatar spectrum-Avatar spectrum-Avatar--size300"><span class="spectrum-Avatar-image spectrum-Avatar-initials" data-c="${c}" style="--mod-avatar-initials-light: var(--spectrum-${c}-900); --mod-avatar-initials-dark: var(--spectrum-${c}-800)">AL</span></span>`,
+								`<span class="spectrum-Avatar spectrum-Avatar spectrum-Avatar--size300"><span class="spectrum-Avatar-image spectrum-Avatar-initials" data-c="${c}" style="--mod-avatar-initials-background-color-light: var(--spectrum-${c}-900); --mod-avatar-initials-background-color-dark: var(--spectrum-${c}-800)">AL</span></span>`,
 						)
 						.join("");
 					document.body.append(host);

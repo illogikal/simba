@@ -77,5 +77,4 @@ export const assetCardDocs = defineDocs({
 	],
 	slots: ["default"],
 	events: ["select"],
-	mods: [],
 });

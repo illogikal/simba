@@ -73,5 +73,4 @@ export const colorFieldGroupDocs = defineDocs({
 			values: { label: "Brand palette", colors: "#663399, #2680eb", disabled: true },
 		},
 	],
-	mods: [],
 });

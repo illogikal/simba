@@ -57,5 +57,4 @@ export const splitButtonDocs = defineDocs({
 	},
 	events: ["action", "select", "open"],
 	slots: ["default"],
-	mods: ["--mod-button-background-color-default", "--mod-button-border-color-default"],
 });

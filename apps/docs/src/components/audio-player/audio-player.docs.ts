@@ -72,5 +72,4 @@ export const audioPlayerDocs = defineDocs({
 		},
 	},
 	slots: [],
-	mods: [],
 });

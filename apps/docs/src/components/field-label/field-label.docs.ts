@@ -54,5 +54,4 @@ export const fieldLabelDocs = defineDocs({
 		{ id: "disabled", values: { disabled: true } },
 	],
 	slots: ["default"],
-	mods: [],
 });

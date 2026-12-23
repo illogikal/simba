@@ -75,5 +75,4 @@ export const tableDocs = defineDocs({
 		attribute: "@sort=(do reorder($1.detail.column, $1.detail.direction))",
 	},
 	events: ["sort", "change", "expand"],
-	mods: ["--mod-table-header-background-color", "--mod-table-border-color"],
 });

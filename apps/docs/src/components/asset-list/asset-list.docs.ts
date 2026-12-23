@@ -35,5 +35,4 @@ export const assetListDocs = defineDocs({
 			"<AssetListItem label='Theme.wav' kind='sound'>",
 		],
 	},
-	mods: [],
 });

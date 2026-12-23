@@ -51,5 +51,4 @@ export const fieldGroupDocs = defineDocs({
 		imports: ["import { FieldGroup } from 'simba/field-group'", "import { Checkbox } from 'simba/checkbox'"],
 		children: ["<Checkbox label='By email'>", "<Checkbox label='By text'>"],
 	},
-	mods: ["--mod-field-group-gap", "--mod-field-group-gap-horizontal"],
 });

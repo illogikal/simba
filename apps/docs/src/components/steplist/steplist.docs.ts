@@ -30,5 +30,4 @@ export const steplistDocs = defineDocs({
 		attribute: "@change=moved",
 	},
 	events: ["change"],
-	mods: ["--mod-steplist-marker-color", "--mod-steplist-segment-color", "--mod-steplist-label-color"],
 });

@@ -43,5 +43,4 @@ export const cycleButtonDocs = defineDocs({
 		},
 		{ id: "mixed", values: { states: "on,off", indeterminate: true, variant: "colored", quiet: false } },
 	],
-	mods: ["--mod-cycle-button-animation-duration", "--mod-cycle-button-dash-size"],
 });

@@ -41,6 +41,5 @@ export const closeButtonDocs = defineDocs({
 		{ id: "disabled", values: { disabled: true } },
 	],
 	events: ["click"],
-	mods: [],
 	stage: (values) => (values.static === "white" ? "dark" : values.static === "black" ? "light" : "default"),
 });

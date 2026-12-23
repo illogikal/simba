@@ -157,10 +157,4 @@ export const dropZoneDocs = defineDocs({
 	],
 	events: ["change", "refuse", "clear"],
 	slots: ["default", "illustration"],
-	mods: [
-		"--mod-drop-zone-background-color",
-		"--mod-drop-zone-border-color",
-		"--mod-drop-zone-min-height",
-		"--mod-drop-zone-thumbnail-size",
-	],
 });

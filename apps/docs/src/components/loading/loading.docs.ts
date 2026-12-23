@@ -69,5 +69,4 @@ export const loadingDocs = defineDocs({
 		{ id: "anIcon", values: { icon: "Refresh", size: "L" } },
 		{ id: "delayed", values: { delay: 400 } },
 	],
-	mods: ["--mod-loading-scrim-color"],
 });

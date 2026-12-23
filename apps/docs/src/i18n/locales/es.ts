@@ -1813,7 +1813,7 @@ const es: Messages = {
 			},
 		},
 
-		"in-field-button": {
+		"infield-button": {
 			name: "Botón en el campo",
 			description:
 				"El botón pegado al extremo de un campo: la flecha que abre una lista, las dos mitades de un contador, el ojo que muestra una contraseña.",
@@ -3779,6 +3779,19 @@ const es: Messages = {
 		value: "valor",
 		overrideName: "Anular %{name}",
 		none: "Ninguna propiedad personalizada coincide.",
+		sectionOwn: "Propias",
+		sectionOther: "Leídas a través de este",
+		sectionGlobal: "Globales",
+		kindColor: "Color",
+		kindSize: "Tamaño",
+		kindSpacing: "Espaciado",
+		kindCorner: "Esquina",
+		kindType: "Tipografía",
+		kindMotion: "Movimiento",
+		kindLayout: "Disposición",
+		kindOther: "Sin categoría",
+		states: "%{count} estados",
+		collapse: "Ocultar estados",
 	},
 	iconPicker: {
 		none: "Ningún icono coincide",

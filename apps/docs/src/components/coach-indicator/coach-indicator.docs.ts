@@ -27,5 +27,4 @@ export const coachIndicatorDocs = defineDocs({
 		{ id: "light", values: { variant: "light" } },
 	],
 	slots: [],
-	mods: [],
 });

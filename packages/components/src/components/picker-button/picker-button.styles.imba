@@ -191,7 +191,7 @@ global css .spectrum.spectrum--express
 	--system-picker-button-border-radius-rounded-sided: var(--spectrum-corner-radius-200)
 	--system-picker-button-border-radius-sided: var(--spectrum-corner-radius-75)
 	--system-picker-button-border-width: 0px
-	--system-picker-button-padding: var(--spectrum-in-field-button-edge-to-fill)
+	--system-picker-button-padding: var(--spectrum-infield-button-edge-to-fill)
 
 #
 # Everything the PickerButton adds to Spectrum. Spectrum's own rules are above.

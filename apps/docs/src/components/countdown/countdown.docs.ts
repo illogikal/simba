@@ -23,5 +23,4 @@ export const countdownDocs = defineDocs({
 		{ id: "long", values: { to: "2029-06-01T00:00:00Z", units: "years,months,days" } },
 		{ id: "bare", values: { to: "2027-01-01T00:00:00Z", labels: false, pad: true, units: "hours,minutes,seconds" } },
 	],
-	mods: [],
 });

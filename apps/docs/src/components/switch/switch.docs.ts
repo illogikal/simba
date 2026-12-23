@@ -35,5 +35,4 @@ export const switchDocs = defineDocs({
 		attribute: "@change=(do flick($1.detail.checked))",
 	},
 	events: ["change"],
-	mods: ["--mod-switch-background-color-selected", "--mod-switch-handle-size"],
 });

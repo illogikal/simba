@@ -42,5 +42,4 @@ export const drawerDocs = defineDocs({
 	],
 	events: ["close"],
 	slots: ["default", "footer"],
-	mods: ["--mod-drawer-background-color", "--mod-drawer-backdrop-color", "--mod-drawer-padding"],
 });

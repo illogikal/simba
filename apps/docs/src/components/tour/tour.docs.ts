@@ -52,5 +52,4 @@ export const tourDocs = defineDocs({
 		],
 		attribute: "@step=(do moved($1.detail))",
 	},
-	mods: ["--mod-tour-overlay-color", "--mod-tour-overlay-z"],
 });

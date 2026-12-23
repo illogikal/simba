@@ -1800,8 +1800,8 @@ export default {
 			},
 		},
 
-		"in-field-button": {
-			name: "In-field button",
+		"infield-button": {
+			name: "Infield button",
 			description:
 				"The button joined to the end of a field: the chevron that opens a picker, the two halves of a stepper, the eye that shows a password.",
 			props: {
@@ -3714,6 +3714,19 @@ export default {
 		value: "value",
 		overrideName: "Override %{name}",
 		none: "No custom properties match.",
+		sectionOwn: "Its own",
+		sectionOther: "Read through this one",
+		sectionGlobal: "Global",
+		kindColor: "Color",
+		kindSize: "Size",
+		kindSpacing: "Spacing",
+		kindCorner: "Corner",
+		kindType: "Type",
+		kindMotion: "Motion",
+		kindLayout: "Layout",
+		kindOther: "Uncategorised",
+		states: "%{count} states",
+		collapse: "Hide states",
 	},
 	iconPicker: {
 		none: "No icon matches",

@@ -29,5 +29,4 @@ export const ratingDocs = defineDocs({
 		attribute: "@change=rated",
 	},
 	events: ["change"],
-	mods: ["--mod-rating-icon-color-default", "--mod-rating-emphasized-icon-color-default"],
 });

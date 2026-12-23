@@ -52,5 +52,4 @@ export const dialogDocs = defineDocs({
 	],
 	events: ["close"],
 	slots: ["default", "hero", "buttons"],
-	mods: ["--mod-dialog-confirm-background-color", "--mod-dialog-confirm-border-radius", "--mod-dialog-backdrop-color"],
 });

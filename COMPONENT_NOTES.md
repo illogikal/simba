@@ -2453,3 +2453,101 @@ right place for it: the stylesheet would need a rule per variant to say the same
 A preset's name is a claim. Status light had one called "A color of its own" that was really one
 of the fourteen built-in colours, which only became visibly wrong once a prop existed that did
 what the name said.
+
+## A list typed by hand drifts from the thing it describes
+
+The Mods panel listed 107 custom properties. Twenty-nine named nothing at all: they were
+plausible-sounding names — `--mod-picker-background-color` where every real one is
+state-suffixed, `--mod-steplist-marker-color` for `--mod-steplist-current-marker-color` — typed
+into a docs spec and never checked against the CSS they claimed to describe. Nothing failed.
+The panel drew a row, showed a dash, and the override did nothing, which is indistinguishable
+from a hook that exists and happens to be unset.
+
+**The information was already being computed.** `bun run styles` extracts every `--mod-*` each
+stylesheet reads and writes it as the comment block at the foot of the file. It was a comment
+when it could have been data. Writing it as data too made all 90 components correct by
+construction and deleted 87 hand-typed arrays, and the two components that looked like they
+worked — button and progress-circle, which read `@spectrum-css` metadata — turned out to be a
+subset of what our own CSS reads.
+
+**A `--mod-*` the component sets itself is not an override hook.** Nothing declares a mod: every
+read falls through to the `--spectrum-*` token behind it, and a page wins by setting it. Twelve
+properties were declared by the component or written onto its element inline, so a page setting
+them lost on the next render — and those twelve were exactly the ones renamed from `--isn-*` a
+batch earlier. The private prefix had been carrying real information: *this is ours, not yours*.
+Renaming it to the public one did not change the behaviour, only the promise. The fix is to let
+the component write `--spectrum-<name>` and read `var(--mod-<name>, var(--spectrum-<name>,
+<default>))`, so the three layers sit in the right order: the page's override, then the
+component's own value, then the static default.
+
+A corollary worth keeping: a hook read with no fallback at all is not necessarily broken. A
+declaration whose value is unset is invalid at computed-value time and the browser drops it,
+which is a legitimate way to say "do nothing unless an app sets this". Close button's margins,
+divider's vertical alignment and tabs' quiet spacing all work that way, and they show a dash in
+the panel for an honest reason.
+
+## Categories have to be derivable, or they drift like the lists did
+
+The Mods panel now groups by whose hook it is, then by what kind of value it takes, with each
+property's states folded under it. All three come from the name. That constraint is the whole
+design: the hook lists themselves drifted because a person maintained them, and a hand-kept
+category list would have drifted exactly the same way.
+
+**Ownership was already being computed and was the most useful cut available.** A combo box reads
+258 hooks and only 56 are its own — the other 199 belong to the text field, popover and menu
+inside it. The generator had been sorting hooks into own / another's / global to write a comment
+block, and the same three-way split turns the worst page in the set from a wall into something
+with a top.
+
+**"Border" cannot be a category.** A border color is a color and a border width is a size. Kind
+of value and part of the component are different questions, and only the first can be read off a
+name: `background`, `border`, `icon`, `text` overlap each other, so which group a hook lands in
+would depend on the order the patterns are tested in — an arbitrary decision for someone to keep
+maintaining. There is a test for it.
+
+**A name that cannot be read is worth saying out loud.** Forty hooks do not classify, and the
+report found six misspellings nothing else had: `texfield`, `assectcard` twice, `sectrum`,
+`afloating-action-button`, `thinkness`. Every one of them works, because each read falls through
+to a correctly spelled token behind it — and `--spectrum-assestcard-focus-indicator-color` is
+misspelled consistently in the tokens file, with `COMPONENT_TOKEN_PREFIXES` carrying both
+spellings so the match would succeed. Three spellings of "assetcard", each one internally
+consistent. That is the shape of this whole class of bug: nothing fails, so nothing is noticed,
+until something tries to read the names as data.
+
+The report prints in `--check` as well, but does not fail the build. A misspelled hook is a thing
+to rename when someone has decided what to rename it to, not a reason to stop a build that is
+otherwise correct.
+
+## A name corrected in a generated file is not corrected
+
+`assestcard` was corrected once and came straight back. Every styles file here is generated from
+its `@spectrum-css` package, so the file is an output: editing it is editing the log, not the
+program. Corrections belong in `tools/spectrum-to-imba.ts`, as maps applied while the CSS is
+read — `UPSTREAM_TYPOS` for misspellings, `NAME_FIXES` for agreed standardisations. Every prefix
+of a name has to move together (`--mod-`, `--spectrum-`, `--highcontrast-`, `--system-`), because
+a hook and the token it falls back to are one chain and renaming half of it breaks the link.
+
+**Order matters once there are two passes over the same text.** The token file is trimmed to the
+tokens the components actually use. Trim first and the trimmer is looking for the old names in a
+file that still has them, but the components now ask for the new ones — two colour-wheel tokens
+were judged unused and dropped. Correct the names, then trim.
+
+**Three spellings of one component had been hiding a real bug.** The infield button was
+`in-field-button` on disk, `InFieldButton` as a tag, and `spectrum-InfieldButton` in the CSS its
+own package ships. Settling on `infield` revived eighteen dead token reads: the
+`--spectrum-infield-button-width-stacked-*` family was *defined* under the hyphenated spelling and
+*read* under the squashed one, so every read fell through to its fallback and nobody noticed,
+because a fallback is a plausible number. A stepper's buttons are 28px now — Spectrum's own
+figure — and were not before.
+
+The host wrapper is the trap in a rename like that. It was `.spectrum-InFieldButton` against the
+button's `.spectrum-InfieldButton`, distinct by one capital letter. Spelling them the same would
+have put every one of the button's rules on the wrapper. The convention everywhere else here is
+`.spectrum-<Tag>-host`, and that is what it became.
+
+**A keyword hook deserves a Picker, not a text box.** The four `--mod-table-cursor-style-*` hooks
+take one of a dozen CSS keywords; anything else is dropped silently at computed-value time, so a
+free text box is a control that can only be used wrongly. Which rows get a Picker is read off the
+name, like the grouping: a hook naming `cursor-style` takes a cursor keyword and nothing else
+does. The same will be true of the spacing field when it exists — a length that can hold
+`var(--spectrum-spacing-200)` as written, the way the colour field holds a colour variable.

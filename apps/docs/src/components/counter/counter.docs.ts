@@ -25,5 +25,4 @@ export const counterDocs = defineDocs({
 		{ id: "compact", values: { value: 1284000, format: "compact", decimals: 1 } },
 		{ id: "slow", values: { value: 573, duration: 4000, suffix: " orders" } },
 	],
-	mods: [],
 });

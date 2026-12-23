@@ -61,12 +61,12 @@ global css .spectrum-AudioPlayer-range@disabled
 global css .spectrum-AudioPlayer-range::-webkit-slider-runnable-track
 	block-size: var(--spectrum-border-width-200)
 	border-radius: var(--spectrum-corner-radius-100)
-	background: linear-gradient(to right, var(--spectrum-accent-color-900) var(--mod-audio-player-progress, 0%), var(--spectrum-gray-300) var(--mod-audio-player-progress, 0%))
+	background: linear-gradient(to right, var(--spectrum-accent-color-900) var(--mod-audio-player-progress, var(--spectrum-audio-player-progress, 0%)), var(--spectrum-gray-300) var(--mod-audio-player-progress, var(--spectrum-audio-player-progress, 0%)))
 
 global css .spectrum-AudioPlayer-range::-moz-range-track
 	block-size: var(--spectrum-border-width-200)
 	border-radius: var(--spectrum-corner-radius-100)
-	background: linear-gradient(to right, var(--spectrum-accent-color-900) var(--mod-audio-player-progress, 0%), var(--spectrum-gray-300) var(--mod-audio-player-progress, 0%))
+	background: linear-gradient(to right, var(--spectrum-accent-color-900) var(--mod-audio-player-progress, var(--spectrum-audio-player-progress, 0%)), var(--spectrum-gray-300) var(--mod-audio-player-progress, var(--spectrum-audio-player-progress, 0%)))
 
 global css .spectrum-AudioPlayer-range::-webkit-slider-thumb
 	appearance: none

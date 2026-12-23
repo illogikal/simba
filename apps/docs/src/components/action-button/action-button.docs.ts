@@ -146,5 +146,4 @@ export const actionButtonDocs = defineDocs({
 		{ id: "saving", values: { label: "Save", icon: "SaveFloppy", successLabel: "Saved" } },
 		{ id: "failing", values: { label: "Save", icon: "SaveFloppy", successLabel: "Saved", errorLabel: "Failed" } },
 	],
-	mods: [],
 });

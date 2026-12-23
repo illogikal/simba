@@ -6,7 +6,7 @@ export declare const IN_FIELD_BUTTON_POSITIONS: readonly ["right", "left", "top"
 
 export declare const IN_FIELD_BUTTON_SIZES: readonly ["S", "M", "L", "XL"];
 
-export interface InFieldButtonProps {
+export interface InfieldButtonProps {
 	label: string;
 	icon: string;
 	size: "S" | "M" | "L" | "XL";
@@ -16,13 +16,13 @@ export interface InFieldButtonProps {
 	controls: string;
 }
 
-export interface InFieldButtonInstance extends InFieldButtonProps, StoreActions<InFieldButtonProps>, IStateTreeNode {
+export interface InfieldButtonInstance extends InfieldButtonProps, StoreActions<InfieldButtonProps>, IStateTreeNode {
 	readonly sizeClass: string;
 	readonly positionClass: string;
 	readonly isStacked: boolean;
 	readonly iconSize: string;
 }
 
-export declare const InFieldButtonStore: StoreModel<InFieldButtonProps, InFieldButtonInstance>;
+export declare const InfieldButtonStore: StoreModel<InfieldButtonProps, InfieldButtonInstance>;
 
-export declare function createInFieldButtonStore(values?: { [K in keyof InFieldButtonProps]?: unknown } & Record<string, unknown>): InFieldButtonInstance;
+export declare function createInfieldButtonStore(values?: { [K in keyof InfieldButtonProps]?: unknown } & Record<string, unknown>): InfieldButtonInstance;

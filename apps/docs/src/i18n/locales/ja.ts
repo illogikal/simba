@@ -1710,7 +1710,7 @@ const ja: Messages = {
 			},
 		},
 
-		"in-field-button": {
+		"infield-button": {
 			name: "入力欄内ボタン",
 			description: "入力欄の端につながったボタン。一覧を開く山形、数を上げ下げする二つ半分、伏せ字を見せる目。",
 			props: {
@@ -3492,6 +3492,19 @@ const ja: Messages = {
 		value: "値",
 		overrideName: "%{name} をオーバーライド",
 		none: "一致するカスタムプロパティはありません。",
+		sectionOwn: "自身のもの",
+		sectionOther: "これを通して読まれるもの",
+		sectionGlobal: "グローバル",
+		kindColor: "色",
+		kindSize: "サイズ",
+		kindSpacing: "余白",
+		kindCorner: "角",
+		kindType: "文字",
+		kindMotion: "モーション",
+		kindLayout: "レイアウト",
+		kindOther: "未分類",
+		states: "%{count} 個の状態",
+		collapse: "状態を隠す",
 	},
 	iconPicker: {
 		none: "一致するアイコンがありません",

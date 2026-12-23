@@ -239,7 +239,7 @@ global css .spectrum-Textfield
 	--spectrum-textfield-border-width: var(--spectrum-border-width-100)
 	--spectrum-textfield-icon-spacing-block-invalid: var(--spectrum-component-top-to-workflow-icon-100)
 	--spectrum-textfield-input-line-height: var(--spectrum-textfield-height)
-	--spectrum-texfield-animation-duration: var(--spectrum-animation-duration-100)
+	--spectrum-textfield-animation-duration: var(--spectrum-animation-duration-100)
 	--spectrum-textfield-width: 240px
 	--spectrum-textfield-min-width: var(--spectrum-text-field-minimum-width-multiplier)
 	--spectrum-textfield-corner-radius: var(--spectrum-corner-radius-100)
@@ -452,7 +452,7 @@ global css .spectrum-Textfield-input
 	border-color: var(--highcontrast-textfield-border-color, var(--mod-textfield-border-color, var(--spectrum-textfield-border-color)))
 	border-radius: var(--mod-textfield-corner-radius, var(--spectrum-textfield-corner-radius))
 	transition-property: border-color
-	transition-duration: var(--mod-texfield-animation-duration, var(--spectrum-texfield-animation-duration))
+	transition-duration: var(--mod-textfield-animation-duration, var(--spectrum-textfield-animation-duration))
 	transition-timing-function: ease-in-out
 	transition-delay: 0s
 	font-size: var(--mod-textfield-placeholder-font-size, var(--spectrum-textfield-placeholder-font-size))
@@ -479,7 +479,7 @@ global css .spectrum-Textfield-input@placeholder
 	font-weight: var(--mod-textfield-font-weight, var(--spectrum-textfield-font-weight))
 	color: var(--highcontrast-textfield-text-color-default, var(--mod-textfield-text-color-default, var(--spectrum-textfield-text-color-default)))
 	transition-property: color
-	transition-duration: var(--mod-texfield-animation-duration, var(--spectrum-texfield-animation-duration))
+	transition-duration: var(--mod-textfield-animation-duration, var(--spectrum-textfield-animation-duration))
 	transition-timing-function: ease-in-out
 	transition-delay: 0s
 
@@ -878,7 +878,7 @@ global css .spectrum.spectrum--express
 	--system-picker-button-border-radius-rounded-sided: var(--spectrum-corner-radius-200)
 	--system-picker-button-border-radius-sided: var(--spectrum-corner-radius-75)
 	--system-picker-button-border-width: 0px
-	--system-picker-button-padding: var(--spectrum-in-field-button-edge-to-fill)
+	--system-picker-button-padding: var(--spectrum-infield-button-edge-to-fill)
 
 # ---- @spectrum-css/popover/dist/index.css
 
@@ -1261,6 +1261,7 @@ global css .spectrum-DatePicker-host .spectrum-DatePicker--quiet .spectrum-Textf
 #   --mod-text-area-min-block-size
 #   --mod-text-area-min-block-size-quiet
 #   --mod-text-area-min-inline-size
+#   --mod-textfield-animation-duration
 #   --mod-textfield-background-color
 #   --mod-textfield-background-color-disabled
 #   --mod-textfield-border-color
@@ -1327,4 +1328,3 @@ global css .spectrum-DatePicker-host .spectrum-DatePicker--quiet .spectrum-Textf
 # Global, for a token of the same name (see theme/tokens.styles.imba):
 #   --mod-overlay-animation-duration
 #   --mod-overlay-animation-duration-opened
-#   --mod-texfield-animation-duration

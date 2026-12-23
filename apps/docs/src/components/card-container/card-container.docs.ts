@@ -23,5 +23,4 @@ export const cardContainerDocs = defineDocs({
 		imports: ["import { Card } from 'simba/card'"],
 		children: ["<Card title='One'>", "<Card title='Two'>", "<Card title='Three'>"],
 	},
-	mods: [],
 });

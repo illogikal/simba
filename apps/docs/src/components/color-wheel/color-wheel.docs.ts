@@ -50,5 +50,4 @@ export const colorWheelDocs = defineDocs({
 		],
 		attribute: "@change=(do pick($1.detail))",
 	},
-	mods: [],
 });

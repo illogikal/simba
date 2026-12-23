@@ -86,7 +86,7 @@ global css .spectrum-ProgressBar
 	--spectrum-progressbar-fill-color: var(--highcontrast-progressbar-fill-color, var(--mod-progressbar-fill-color, var(--spectrum-accent-color-900)))
 	--spectrum-progressbar-track-color-default: var(--highcontrast-progressbar-track-color, var(--mod-progressbar-track-color, var(--spectrum-progressbar-track-color)))
 	--spectrum-progressbar-text-color: var(--mod-progressbar-text-color, var(--spectrum-neutral-content-color-default))
-	--spectrum-progressbar-label-and-value-white: var(--mod-progressbar-label-and-value-white, var(--spectrum-white))
+	--spectrum-progressbar-label-and-value-color-white: var(--mod-progressbar-label-and-value-color-white, var(--spectrum-white))
 	--spectrum-progressbar-fill-color-white: var(--mod-progressbar-fill-color-white, var(--spectrum-white))
 	--spectrum-progressbar-static-white-track-color: var(--spectrum-progressbar-track-color-white)
 	--mod-fieldlabel-font-size: var(--spectrum-progressbar-font-size)
@@ -122,7 +122,7 @@ global css .spectrum-ProgressBar.spectrum-ProgressBar--sideLabel
 
 global css .spectrum-ProgressBar.spectrum-ProgressBar--staticWhite
 	--mod-progressbar-fill-color: var(--spectrum-progressbar-fill-color-white)
-	--mod-progressbar-text-color: var(--spectrum-progressbar-label-and-value-white)
+	--mod-progressbar-text-color: var(--spectrum-progressbar-label-and-value-color-white)
 	--mod-progressbar-track-color: var(--spectrum-progressbar-static-white-track-color)
 
 global css .spectrum-ProgressBar-label, .spectrum-ProgressBar-percentage
@@ -243,7 +243,7 @@ global css .spectrum-Meter--fullWidth.spectrum-ProgressBar--sideLabel .spectrum-
 #   --mod-progressbar-fill-color-white
 #   --mod-progressbar-fill-size-indeterminate
 #   --mod-progressbar-font-size
-#   --mod-progressbar-label-and-value-white
+#   --mod-progressbar-label-and-value-color-white
 #   --mod-progressbar-line-height
 #   --mod-progressbar-line-height-cjk
 #   --mod-progressbar-max-size

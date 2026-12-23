@@ -92,7 +92,7 @@ global css .spectrum-ColorWheel-border
 	background-color: var(--mod-colorwheel-border-color, var(--spectrum-colorwheel-border-color))
 	inline-size: var(--spectrum-colorwheel-width)
 	block-size: var(--spectrum-colorwheel-height)
-	clip-path: path(evenodd, var(--mod-colorwheel-path-borders, var(--spectrum-colorwheel-path-borders)))
+	clip-path: path(evenodd, var(--mod-colorwheel-borders-clip-path, var(--spectrum-colorwheel-borders-clip-path)))
 
 global css .spectrum-ColorWheel-border.is-disabled
 	background-color: var(--highcontrast-colorwheel-border-color-disabled, var(--spectrum-colorwheel-fill-color-disabled))
@@ -102,7 +102,7 @@ global css .spectrum-ColorWheel-wheel
 	background: conic-gradient(from 90deg, red, rgb(255 128 0), rgb(255 255 0), rgb(128 255 0), rgb(0 255 0), rgb(0 255 128), rgb(0 255 255), rgb(0 128 255), rgb(0 0 255), rgb(128 0 255), rgb(255 0 255), rgb(255 0 128), red)
 	inset-block: var(--spectrum-colorwheel-border-width)
 	inset-inline: var(--spectrum-colorwheel-border-width)
-	clip-path: path(evenodd, var(--mod-colorwheel-path, var(--spectrum-colorwheel-path)))
+	clip-path: path(evenodd, var(--mod-colorwheel-clip-path, var(--spectrum-colorwheel-clip-path)))
 
 global css .spectrum-ColorWheel-wheel.is-disabled
 	pointer-events: none
@@ -184,12 +184,12 @@ global css .spectrum-ColorWheel-host .spectrum-ColorWheel-inner > *
 # Its own:
 #   --mod-colorwheel-border-color
 #   --mod-colorwheel-border-width
+#   --mod-colorwheel-borders-clip-path
+#   --mod-colorwheel-clip-path
 #   --mod-colorwheel-colorarea-container-size
 #   --mod-colorwheel-colorarea-margin
 #   --mod-colorwheel-fill-color-disabled
 #   --mod-colorwheel-height
 #   --mod-colorwheel-min-width
-#   --mod-colorwheel-path
-#   --mod-colorwheel-path-borders
 #   --mod-colorwheel-track-width
 #   --mod-colorwheel-width

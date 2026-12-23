@@ -35,5 +35,4 @@ export const progressBarDocs = defineDocs({
 		{ id: "large", values: { label: "Uploading", value: 80, size: "L" } },
 	],
 	slots: ["default"],
-	mods: ["--mod-progress-bar-fill-color", "--mod-progress-bar-track-color", "--mod-progress-bar-corner-radius"],
 });

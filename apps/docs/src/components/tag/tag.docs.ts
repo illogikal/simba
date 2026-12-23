@@ -45,5 +45,4 @@ export const tagDocs = defineDocs({
 		attribute: "@remove=(do drop($1.detail.value))",
 	},
 	events: ["remove"],
-	mods: ["--mod-tag-background-color", "--mod-tag-border-color"],
 });

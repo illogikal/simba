@@ -20,5 +20,4 @@ export const colorLoupeDocs = defineDocs({
 		{ id: "flipped", values: { open: true, flipped: true } },
 	],
 	slots: [],
-	mods: [],
 });

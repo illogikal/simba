@@ -36,5 +36,4 @@ export const coachMarkDocs = defineDocs({
 			"\t<Button variant='accent'> \"Next\"",
 		],
 	},
-	mods: [],
 });

@@ -21212,17 +21212,11 @@ exports[`component layout illustrated-message presets match the snapshot 1`] = `
 }
 `;
 
-exports[`component layout in-field-button presets match the snapshot 1`] = `
+exports[`component layout infield-button presets match the snapshot 1`] = `
 {
   "Default": {
     "height": 32,
     "parts": [
-      {
-        "height": 32,
-        "part": "spectrum-InfieldButton",
-        "top": 0,
-        "width": 32,
-      },
       {
         "height": 34,
         "part": "spectrum-InfieldButton-fill",
@@ -21242,12 +21236,6 @@ exports[`component layout in-field-button presets match the snapshot 1`] = `
   "Disabled": {
     "height": 32,
     "parts": [
-      {
-        "height": 32,
-        "part": "spectrum-InfieldButton",
-        "top": 0,
-        "width": 32,
-      },
       {
         "height": 34,
         "part": "spectrum-InfieldButton-fill",
@@ -21269,12 +21257,6 @@ exports[`component layout in-field-button presets match the snapshot 1`] = `
     "parts": [
       {
         "height": 16,
-        "part": "spectrum-InfieldButton",
-        "top": 0,
-        "width": 28,
-      },
-      {
-        "height": 16,
         "part": "spectrum-InfieldButton-fill",
         "top": 0,
         "width": 28,
@@ -21282,7 +21264,7 @@ exports[`component layout in-field-button presets match the snapshot 1`] = `
       {
         "height": 16,
         "part": "spectrum-InfieldButton-icon",
-        "top": 0,
+        "top": -1,
         "width": 16,
       },
     ],
@@ -21292,12 +21274,6 @@ exports[`component layout in-field-button presets match the snapshot 1`] = `
   "Large": {
     "height": 40,
     "parts": [
-      {
-        "height": 40,
-        "part": "spectrum-InfieldButton",
-        "top": 0,
-        "width": 40,
-      },
       {
         "height": 42,
         "part": "spectrum-InfieldButton-fill",
@@ -21318,12 +21294,6 @@ exports[`component layout in-field-button presets match the snapshot 1`] = `
     "height": 32,
     "parts": [
       {
-        "height": 32,
-        "part": "spectrum-InfieldButton",
-        "top": 0,
-        "width": 32,
-      },
-      {
         "height": 34,
         "part": "spectrum-InfieldButton-fill",
         "top": -1,
@@ -21343,12 +21313,6 @@ exports[`component layout in-field-button presets match the snapshot 1`] = `
     "height": 32,
     "parts": [
       {
-        "height": 32,
-        "part": "spectrum-InfieldButton",
-        "top": 0,
-        "width": 32,
-      },
-      {
         "height": 34,
         "part": "spectrum-InfieldButton-fill",
         "top": -1,
@@ -21367,12 +21331,6 @@ exports[`component layout in-field-button presets match the snapshot 1`] = `
   "Quiet": {
     "height": 32,
     "parts": [
-      {
-        "height": 32,
-        "part": "spectrum-InfieldButton",
-        "top": 0,
-        "width": 32,
-      },
       {
         "height": 32,
         "part": "spectrum-InfieldButton-fill",
@@ -31156,7 +31114,7 @@ exports[`component layout stepper presets match the snapshot 1`] = `
       },
       {
         "height": 16,
-        "part": "spectrum-InFieldButton",
+        "part": "spectrum-InfieldButton-host",
         "top": 0,
         "width": 28,
       },
@@ -31175,12 +31133,12 @@ exports[`component layout stepper presets match the snapshot 1`] = `
       {
         "height": 16,
         "part": "spectrum-InfieldButton-icon",
-        "top": 0,
+        "top": -1,
         "width": 16,
       },
       {
         "height": 16,
-        "part": "spectrum-InFieldButton",
+        "part": "spectrum-InfieldButton-host",
         "top": 16,
         "width": 28,
       },
@@ -31199,7 +31157,7 @@ exports[`component layout stepper presets match the snapshot 1`] = `
       {
         "height": 16,
         "part": "spectrum-InfieldButton-icon",
-        "top": 16,
+        "top": 15,
         "width": 16,
       },
     ],
@@ -31229,7 +31187,7 @@ exports[`component layout stepper presets match the snapshot 1`] = `
       },
       {
         "height": 16,
-        "part": "spectrum-InFieldButton",
+        "part": "spectrum-InfieldButton-host",
         "top": 0,
         "width": 28,
       },
@@ -31248,12 +31206,12 @@ exports[`component layout stepper presets match the snapshot 1`] = `
       {
         "height": 16,
         "part": "spectrum-InfieldButton-icon",
-        "top": 0,
+        "top": -1,
         "width": 16,
       },
       {
         "height": 16,
-        "part": "spectrum-InFieldButton",
+        "part": "spectrum-InfieldButton-host",
         "top": 16,
         "width": 28,
       },
@@ -31272,7 +31230,7 @@ exports[`component layout stepper presets match the snapshot 1`] = `
       {
         "height": 16,
         "part": "spectrum-InfieldButton-icon",
-        "top": 16,
+        "top": 15,
         "width": 16,
       },
     ],
@@ -31302,7 +31260,7 @@ exports[`component layout stepper presets match the snapshot 1`] = `
       },
       {
         "height": 16,
-        "part": "spectrum-InFieldButton",
+        "part": "spectrum-InfieldButton-host",
         "top": 0,
         "width": 28,
       },
@@ -31321,12 +31279,12 @@ exports[`component layout stepper presets match the snapshot 1`] = `
       {
         "height": 16,
         "part": "spectrum-InfieldButton-icon",
-        "top": 0,
+        "top": -1,
         "width": 16,
       },
       {
         "height": 16,
-        "part": "spectrum-InFieldButton",
+        "part": "spectrum-InfieldButton-host",
         "top": 16,
         "width": 28,
       },
@@ -31345,7 +31303,7 @@ exports[`component layout stepper presets match the snapshot 1`] = `
       {
         "height": 16,
         "part": "spectrum-InfieldButton-icon",
-        "top": 16,
+        "top": 15,
         "width": 16,
       },
     ],
@@ -31375,7 +31333,7 @@ exports[`component layout stepper presets match the snapshot 1`] = `
       },
       {
         "height": 16,
-        "part": "spectrum-InFieldButton",
+        "part": "spectrum-InfieldButton-host",
         "top": 0,
         "width": 28,
       },
@@ -31394,12 +31352,12 @@ exports[`component layout stepper presets match the snapshot 1`] = `
       {
         "height": 16,
         "part": "spectrum-InfieldButton-icon",
-        "top": 0,
+        "top": -1,
         "width": 16,
       },
       {
         "height": 16,
-        "part": "spectrum-InFieldButton",
+        "part": "spectrum-InfieldButton-host",
         "top": 16,
         "width": 28,
       },
@@ -31418,7 +31376,7 @@ exports[`component layout stepper presets match the snapshot 1`] = `
       {
         "height": 16,
         "part": "spectrum-InfieldButton-icon",
-        "top": 16,
+        "top": 15,
         "width": 16,
       },
     ],
@@ -31448,7 +31406,7 @@ exports[`component layout stepper presets match the snapshot 1`] = `
       },
       {
         "height": 16,
-        "part": "spectrum-InFieldButton",
+        "part": "spectrum-InfieldButton-host",
         "top": 0,
         "width": 28,
       },
@@ -31467,12 +31425,12 @@ exports[`component layout stepper presets match the snapshot 1`] = `
       {
         "height": 16,
         "part": "spectrum-InfieldButton-icon",
-        "top": 0,
+        "top": -1,
         "width": 16,
       },
       {
         "height": 16,
-        "part": "spectrum-InFieldButton",
+        "part": "spectrum-InfieldButton-host",
         "top": 16,
         "width": 28,
       },
@@ -31491,7 +31449,7 @@ exports[`component layout stepper presets match the snapshot 1`] = `
       {
         "height": 16,
         "part": "spectrum-InfieldButton-icon",
-        "top": 16,
+        "top": 15,
         "width": 16,
       },
     ],
@@ -31521,7 +31479,7 @@ exports[`component layout stepper presets match the snapshot 1`] = `
       },
       {
         "height": 16,
-        "part": "spectrum-InFieldButton",
+        "part": "spectrum-InfieldButton-host",
         "top": 0,
         "width": 28,
       },
@@ -31545,7 +31503,7 @@ exports[`component layout stepper presets match the snapshot 1`] = `
       },
       {
         "height": 16,
-        "part": "spectrum-InFieldButton",
+        "part": "spectrum-InfieldButton-host",
         "top": 16,
         "width": 28,
       },
@@ -49458,23 +49416,20 @@ exports[`component colors illustrated-message presets match the snapshot in ligh
 }
 `;
 
-exports[`component colors in-field-button presets match the snapshot in light, dark and Express 1`] = `
+exports[`component colors infield-button presets match the snapshot in light, dark and Express 1`] = `
 {
   "Default": {
     "dark": [
-      "spectrum-InFieldButton: rgba(0, 0, 0, 0) | rgb(219, 219, 219) | rgb(219, 219, 219) | rgb(0, 0, 0)",
       "spectrum-InfieldButton: rgba(0, 0, 0, 0) | rgb(255, 255, 255) | rgb(255, 255, 255) | rgb(0, 0, 0)",
       "spectrum-InfieldButton-fill: rgb(44, 44, 44) | rgb(255, 255, 255) | rgb(255, 255, 255) | rgb(0, 0, 0)",
       "spectrum-InfieldButton-icon: rgba(0, 0, 0, 0) | rgb(219, 219, 219) | rgb(219, 219, 219) | rgb(219, 219, 219)",
     ],
     "express": [
-      "spectrum-InFieldButton: rgba(0, 0, 0, 0) | rgb(41, 41, 41) | rgb(41, 41, 41) | rgb(0, 0, 0)",
       "spectrum-InfieldButton: rgba(0, 0, 0, 0) | rgb(0, 0, 0) | rgb(0, 0, 0) | rgb(0, 0, 0)",
       "spectrum-InfieldButton-fill: rgb(233, 233, 233) | rgb(0, 0, 0) | rgb(0, 0, 0) | rgb(0, 0, 0)",
       "spectrum-InfieldButton-icon: rgba(0, 0, 0, 0) | rgb(41, 41, 41) | rgb(41, 41, 41) | rgb(41, 41, 41)",
     ],
     "light": [
-      "spectrum-InFieldButton: rgba(0, 0, 0, 0) | rgb(41, 41, 41) | rgb(41, 41, 41) | rgb(0, 0, 0)",
       "spectrum-InfieldButton: rgba(0, 0, 0, 0) | rgb(0, 0, 0) | rgb(0, 0, 0) | rgb(0, 0, 0)",
       "spectrum-InfieldButton-fill: rgb(233, 233, 233) | rgb(0, 0, 0) | rgb(0, 0, 0) | rgb(0, 0, 0)",
       "spectrum-InfieldButton-icon: rgba(0, 0, 0, 0) | rgb(41, 41, 41) | rgb(41, 41, 41) | rgb(41, 41, 41)",
@@ -49482,19 +49437,16 @@ exports[`component colors in-field-button presets match the snapshot in light, d
   },
   "Disabled": {
     "dark": [
-      "spectrum-InFieldButton: rgba(0, 0, 0, 0) | rgb(219, 219, 219) | rgb(219, 219, 219) | rgb(0, 0, 0)",
       "spectrum-InfieldButton: rgba(0, 0, 0, 0) | rgba(195, 195, 195, 0.3) | rgba(255, 255, 255, 0.3) | rgb(0, 0, 0)",
       "spectrum-InfieldButton-fill: rgb(44, 44, 44) | rgb(57, 57, 57) | rgba(255, 255, 255, 0.3) | rgb(0, 0, 0)",
       "spectrum-InfieldButton-icon: rgba(0, 0, 0, 0) | rgb(68, 68, 68) | rgb(68, 68, 68) | rgb(68, 68, 68)",
     ],
     "express": [
-      "spectrum-InFieldButton: rgba(0, 0, 0, 0) | rgb(41, 41, 41) | rgb(41, 41, 41) | rgb(0, 0, 0)",
       "spectrum-InfieldButton: rgba(0, 0, 0, 0) | rgba(118, 118, 118, 0.3) | rgba(16, 16, 16, 0.3) | rgb(0, 0, 0)",
       "spectrum-InfieldButton-fill: rgb(233, 233, 233) | rgb(218, 218, 218) | rgba(16, 16, 16, 0.3) | rgb(0, 0, 0)",
       "spectrum-InfieldButton-icon: rgba(0, 0, 0, 0) | rgb(198, 198, 198) | rgb(198, 198, 198) | rgb(198, 198, 198)",
     ],
     "light": [
-      "spectrum-InFieldButton: rgba(0, 0, 0, 0) | rgb(41, 41, 41) | rgb(41, 41, 41) | rgb(0, 0, 0)",
       "spectrum-InfieldButton: rgba(0, 0, 0, 0) | rgba(118, 118, 118, 0.3) | rgba(16, 16, 16, 0.3) | rgb(0, 0, 0)",
       "spectrum-InfieldButton-fill: rgb(233, 233, 233) | rgb(218, 218, 218) | rgba(16, 16, 16, 0.3) | rgb(0, 0, 0)",
       "spectrum-InfieldButton-icon: rgba(0, 0, 0, 0) | rgb(198, 198, 198) | rgb(198, 198, 198) | rgb(198, 198, 198)",
@@ -49502,19 +49454,16 @@ exports[`component colors in-field-button presets match the snapshot in light, d
   },
   "Half a stepper": {
     "dark": [
-      "spectrum-InFieldButton: rgba(0, 0, 0, 0) | rgb(219, 219, 219) | rgb(219, 219, 219) | rgb(0, 0, 0)",
       "spectrum-InfieldButton: rgba(0, 0, 0, 0) | rgb(255, 255, 255) | rgb(255, 255, 255) | rgb(0, 0, 0)",
       "spectrum-InfieldButton-fill: rgb(44, 44, 44) | rgb(255, 255, 255) | rgb(255, 255, 255) | rgb(0, 0, 0)",
       "spectrum-InfieldButton-icon: rgba(0, 0, 0, 0) | rgb(219, 219, 219) | rgb(219, 219, 219) | rgb(219, 219, 219)",
     ],
     "express": [
-      "spectrum-InFieldButton: rgba(0, 0, 0, 0) | rgb(41, 41, 41) | rgb(41, 41, 41) | rgb(0, 0, 0)",
       "spectrum-InfieldButton: rgba(0, 0, 0, 0) | rgb(0, 0, 0) | rgb(0, 0, 0) | rgb(0, 0, 0)",
       "spectrum-InfieldButton-fill: rgb(233, 233, 233) | rgb(0, 0, 0) | rgb(0, 0, 0) | rgb(0, 0, 0)",
       "spectrum-InfieldButton-icon: rgba(0, 0, 0, 0) | rgb(41, 41, 41) | rgb(41, 41, 41) | rgb(41, 41, 41)",
     ],
     "light": [
-      "spectrum-InFieldButton: rgba(0, 0, 0, 0) | rgb(41, 41, 41) | rgb(41, 41, 41) | rgb(0, 0, 0)",
       "spectrum-InfieldButton: rgba(0, 0, 0, 0) | rgb(0, 0, 0) | rgb(0, 0, 0) | rgb(0, 0, 0)",
       "spectrum-InfieldButton-fill: rgb(233, 233, 233) | rgb(0, 0, 0) | rgb(0, 0, 0) | rgb(0, 0, 0)",
       "spectrum-InfieldButton-icon: rgba(0, 0, 0, 0) | rgb(41, 41, 41) | rgb(41, 41, 41) | rgb(41, 41, 41)",
@@ -49522,19 +49471,16 @@ exports[`component colors in-field-button presets match the snapshot in light, d
   },
   "Large": {
     "dark": [
-      "spectrum-InFieldButton: rgba(0, 0, 0, 0) | rgb(219, 219, 219) | rgb(219, 219, 219) | rgb(0, 0, 0)",
       "spectrum-InfieldButton: rgba(0, 0, 0, 0) | rgb(255, 255, 255) | rgb(255, 255, 255) | rgb(0, 0, 0)",
       "spectrum-InfieldButton-fill: rgb(44, 44, 44) | rgb(255, 255, 255) | rgb(255, 255, 255) | rgb(0, 0, 0)",
       "spectrum-InfieldButton-icon: rgba(0, 0, 0, 0) | rgb(219, 219, 219) | rgb(219, 219, 219) | rgb(219, 219, 219)",
     ],
     "express": [
-      "spectrum-InFieldButton: rgba(0, 0, 0, 0) | rgb(41, 41, 41) | rgb(41, 41, 41) | rgb(0, 0, 0)",
       "spectrum-InfieldButton: rgba(0, 0, 0, 0) | rgb(0, 0, 0) | rgb(0, 0, 0) | rgb(0, 0, 0)",
       "spectrum-InfieldButton-fill: rgb(233, 233, 233) | rgb(0, 0, 0) | rgb(0, 0, 0) | rgb(0, 0, 0)",
       "spectrum-InfieldButton-icon: rgba(0, 0, 0, 0) | rgb(41, 41, 41) | rgb(41, 41, 41) | rgb(41, 41, 41)",
     ],
     "light": [
-      "spectrum-InFieldButton: rgba(0, 0, 0, 0) | rgb(41, 41, 41) | rgb(41, 41, 41) | rgb(0, 0, 0)",
       "spectrum-InfieldButton: rgba(0, 0, 0, 0) | rgb(0, 0, 0) | rgb(0, 0, 0) | rgb(0, 0, 0)",
       "spectrum-InfieldButton-fill: rgb(233, 233, 233) | rgb(0, 0, 0) | rgb(0, 0, 0) | rgb(0, 0, 0)",
       "spectrum-InfieldButton-icon: rgba(0, 0, 0, 0) | rgb(41, 41, 41) | rgb(41, 41, 41) | rgb(41, 41, 41)",
@@ -49542,19 +49488,16 @@ exports[`component colors in-field-button presets match the snapshot in light, d
   },
   "On its own": {
     "dark": [
-      "spectrum-InFieldButton: rgba(0, 0, 0, 0) | rgb(219, 219, 219) | rgb(219, 219, 219) | rgb(0, 0, 0)",
       "spectrum-InfieldButton: rgba(0, 0, 0, 0) | rgb(255, 255, 255) | rgb(255, 255, 255) | rgb(0, 0, 0)",
       "spectrum-InfieldButton-fill: rgb(44, 44, 44) | rgb(255, 255, 255) | rgb(255, 255, 255) | rgb(0, 0, 0)",
       "spectrum-InfieldButton-icon: rgba(0, 0, 0, 0) | rgb(219, 219, 219) | rgb(219, 219, 219) | rgb(219, 219, 219)",
     ],
     "express": [
-      "spectrum-InFieldButton: rgba(0, 0, 0, 0) | rgb(41, 41, 41) | rgb(41, 41, 41) | rgb(0, 0, 0)",
       "spectrum-InfieldButton: rgba(0, 0, 0, 0) | rgb(0, 0, 0) | rgb(0, 0, 0) | rgb(0, 0, 0)",
       "spectrum-InfieldButton-fill: rgb(233, 233, 233) | rgb(0, 0, 0) | rgb(0, 0, 0) | rgb(0, 0, 0)",
       "spectrum-InfieldButton-icon: rgba(0, 0, 0, 0) | rgb(41, 41, 41) | rgb(41, 41, 41) | rgb(41, 41, 41)",
     ],
     "light": [
-      "spectrum-InFieldButton: rgba(0, 0, 0, 0) | rgb(41, 41, 41) | rgb(41, 41, 41) | rgb(0, 0, 0)",
       "spectrum-InfieldButton: rgba(0, 0, 0, 0) | rgb(0, 0, 0) | rgb(0, 0, 0) | rgb(0, 0, 0)",
       "spectrum-InfieldButton-fill: rgb(233, 233, 233) | rgb(0, 0, 0) | rgb(0, 0, 0) | rgb(0, 0, 0)",
       "spectrum-InfieldButton-icon: rgba(0, 0, 0, 0) | rgb(41, 41, 41) | rgb(41, 41, 41) | rgb(41, 41, 41)",
@@ -49562,19 +49505,16 @@ exports[`component colors in-field-button presets match the snapshot in light, d
   },
   "On the left": {
     "dark": [
-      "spectrum-InFieldButton: rgba(0, 0, 0, 0) | rgb(219, 219, 219) | rgb(219, 219, 219) | rgb(0, 0, 0)",
       "spectrum-InfieldButton: rgba(0, 0, 0, 0) | rgb(255, 255, 255) | rgb(255, 255, 255) | rgb(0, 0, 0)",
       "spectrum-InfieldButton-fill: rgb(44, 44, 44) | rgb(255, 255, 255) | rgb(255, 255, 255) | rgb(0, 0, 0)",
       "spectrum-InfieldButton-icon: rgba(0, 0, 0, 0) | rgb(219, 219, 219) | rgb(219, 219, 219) | rgb(219, 219, 219)",
     ],
     "express": [
-      "spectrum-InFieldButton: rgba(0, 0, 0, 0) | rgb(41, 41, 41) | rgb(41, 41, 41) | rgb(0, 0, 0)",
       "spectrum-InfieldButton: rgba(0, 0, 0, 0) | rgb(0, 0, 0) | rgb(0, 0, 0) | rgb(0, 0, 0)",
       "spectrum-InfieldButton-fill: rgb(233, 233, 233) | rgb(0, 0, 0) | rgb(0, 0, 0) | rgb(0, 0, 0)",
       "spectrum-InfieldButton-icon: rgba(0, 0, 0, 0) | rgb(41, 41, 41) | rgb(41, 41, 41) | rgb(41, 41, 41)",
     ],
     "light": [
-      "spectrum-InFieldButton: rgba(0, 0, 0, 0) | rgb(41, 41, 41) | rgb(41, 41, 41) | rgb(0, 0, 0)",
       "spectrum-InfieldButton: rgba(0, 0, 0, 0) | rgb(0, 0, 0) | rgb(0, 0, 0) | rgb(0, 0, 0)",
       "spectrum-InfieldButton-fill: rgb(233, 233, 233) | rgb(0, 0, 0) | rgb(0, 0, 0) | rgb(0, 0, 0)",
       "spectrum-InfieldButton-icon: rgba(0, 0, 0, 0) | rgb(41, 41, 41) | rgb(41, 41, 41) | rgb(41, 41, 41)",
@@ -49582,19 +49522,16 @@ exports[`component colors in-field-button presets match the snapshot in light, d
   },
   "Quiet": {
     "dark": [
-      "spectrum-InFieldButton: rgba(0, 0, 0, 0) | rgb(219, 219, 219) | rgb(219, 219, 219) | rgb(0, 0, 0)",
       "spectrum-InfieldButton: rgba(0, 0, 0, 0) | rgb(255, 255, 255) | rgb(255, 255, 255) | rgb(0, 0, 0)",
       "spectrum-InfieldButton-fill: rgba(0, 0, 0, 0) | rgb(255, 255, 255) | rgb(255, 255, 255) | rgb(0, 0, 0)",
       "spectrum-InfieldButton-icon: rgba(0, 0, 0, 0) | rgb(219, 219, 219) | rgb(219, 219, 219) | rgb(219, 219, 219)",
     ],
     "express": [
-      "spectrum-InFieldButton: rgba(0, 0, 0, 0) | rgb(41, 41, 41) | rgb(41, 41, 41) | rgb(0, 0, 0)",
       "spectrum-InfieldButton: rgba(0, 0, 0, 0) | rgb(0, 0, 0) | rgb(0, 0, 0) | rgb(0, 0, 0)",
       "spectrum-InfieldButton-fill: rgba(0, 0, 0, 0) | rgb(0, 0, 0) | rgb(0, 0, 0) | rgb(0, 0, 0)",
       "spectrum-InfieldButton-icon: rgba(0, 0, 0, 0) | rgb(41, 41, 41) | rgb(41, 41, 41) | rgb(41, 41, 41)",
     ],
     "light": [
-      "spectrum-InFieldButton: rgba(0, 0, 0, 0) | rgb(41, 41, 41) | rgb(41, 41, 41) | rgb(0, 0, 0)",
       "spectrum-InfieldButton: rgba(0, 0, 0, 0) | rgb(0, 0, 0) | rgb(0, 0, 0) | rgb(0, 0, 0)",
       "spectrum-InfieldButton-fill: rgba(0, 0, 0, 0) | rgb(0, 0, 0) | rgb(0, 0, 0) | rgb(0, 0, 0)",
       "spectrum-InfieldButton-icon: rgba(0, 0, 0, 0) | rgb(41, 41, 41) | rgb(41, 41, 41) | rgb(41, 41, 41)",
@@ -55956,11 +55893,11 @@ exports[`component colors stepper presets match the snapshot in light, dark and 
       "spectrum-Stepper-textfield: rgba(0, 0, 0, 0) | rgb(219, 219, 219) | rgb(219, 219, 219) | rgb(0, 0, 0)",
       "spectrum-Stepper-input: rgba(0, 0, 0, 0) | rgba(0, 0, 0, 0) | rgb(219, 219, 219) | rgb(0, 0, 0)",
       "spectrum-Stepper-buttons: rgb(44, 44, 44) | rgb(109, 109, 109) | rgb(219, 219, 219) | rgb(0, 0, 0)",
-      "spectrum-InFieldButton: rgba(0, 0, 0, 0) | rgb(219, 219, 219) | rgb(219, 219, 219) | rgb(0, 0, 0)",
+      "spectrum-InfieldButton-host: rgba(0, 0, 0, 0) | rgb(219, 219, 219) | rgb(219, 219, 219) | rgb(0, 0, 0)",
       "spectrum-InfieldButton: rgba(0, 0, 0, 0) | rgb(255, 255, 255) | rgb(255, 255, 255) | rgb(0, 0, 0)",
       "spectrum-InfieldButton-fill: rgb(44, 44, 44) | rgb(109, 109, 109) | rgb(255, 255, 255) | rgb(0, 0, 0)",
       "spectrum-InfieldButton-icon: rgba(0, 0, 0, 0) | rgb(219, 219, 219) | rgb(219, 219, 219) | rgb(219, 219, 219)",
-      "spectrum-InFieldButton: rgba(0, 0, 0, 0) | rgb(219, 219, 219) | rgb(219, 219, 219) | rgb(0, 0, 0)",
+      "spectrum-InfieldButton-host: rgba(0, 0, 0, 0) | rgb(219, 219, 219) | rgb(219, 219, 219) | rgb(0, 0, 0)",
       "spectrum-InfieldButton: rgba(0, 0, 0, 0) | rgb(255, 255, 255) | rgb(255, 255, 255) | rgb(0, 0, 0)",
       "spectrum-InfieldButton-fill: rgb(44, 44, 44) | rgb(109, 109, 109) | rgb(255, 255, 255) | rgb(0, 0, 0)",
       "spectrum-InfieldButton-icon: rgba(0, 0, 0, 0) | rgb(219, 219, 219) | rgb(219, 219, 219) | rgb(219, 219, 219)",
@@ -55970,11 +55907,11 @@ exports[`component colors stepper presets match the snapshot in light, dark and 
       "spectrum-Stepper-textfield: rgba(0, 0, 0, 0) | rgb(41, 41, 41) | rgb(41, 41, 41) | rgb(0, 0, 0)",
       "spectrum-Stepper-input: rgba(0, 0, 0, 0) | rgba(0, 0, 0, 0) | rgb(41, 41, 41) | rgb(0, 0, 0)",
       "spectrum-Stepper-buttons: rgb(233, 233, 233) | rgb(143, 143, 143) | rgb(41, 41, 41) | rgb(0, 0, 0)",
-      "spectrum-InFieldButton: rgba(0, 0, 0, 0) | rgb(41, 41, 41) | rgb(41, 41, 41) | rgb(0, 0, 0)",
+      "spectrum-InfieldButton-host: rgba(0, 0, 0, 0) | rgb(41, 41, 41) | rgb(41, 41, 41) | rgb(0, 0, 0)",
       "spectrum-InfieldButton: rgba(0, 0, 0, 0) | rgb(0, 0, 0) | rgb(0, 0, 0) | rgb(0, 0, 0)",
       "spectrum-InfieldButton-fill: rgb(233, 233, 233) | rgb(143, 143, 143) | rgb(0, 0, 0) | rgb(0, 0, 0)",
       "spectrum-InfieldButton-icon: rgba(0, 0, 0, 0) | rgb(41, 41, 41) | rgb(41, 41, 41) | rgb(41, 41, 41)",
-      "spectrum-InFieldButton: rgba(0, 0, 0, 0) | rgb(41, 41, 41) | rgb(41, 41, 41) | rgb(0, 0, 0)",
+      "spectrum-InfieldButton-host: rgba(0, 0, 0, 0) | rgb(41, 41, 41) | rgb(41, 41, 41) | rgb(0, 0, 0)",
       "spectrum-InfieldButton: rgba(0, 0, 0, 0) | rgb(0, 0, 0) | rgb(0, 0, 0) | rgb(0, 0, 0)",
       "spectrum-InfieldButton-fill: rgb(233, 233, 233) | rgb(143, 143, 143) | rgb(0, 0, 0) | rgb(0, 0, 0)",
       "spectrum-InfieldButton-icon: rgba(0, 0, 0, 0) | rgb(41, 41, 41) | rgb(41, 41, 41) | rgb(41, 41, 41)",
@@ -55984,11 +55921,11 @@ exports[`component colors stepper presets match the snapshot in light, dark and 
       "spectrum-Stepper-textfield: rgba(0, 0, 0, 0) | rgb(41, 41, 41) | rgb(41, 41, 41) | rgb(0, 0, 0)",
       "spectrum-Stepper-input: rgba(0, 0, 0, 0) | rgba(0, 0, 0, 0) | rgb(41, 41, 41) | rgb(0, 0, 0)",
       "spectrum-Stepper-buttons: rgb(233, 233, 233) | rgb(143, 143, 143) | rgb(41, 41, 41) | rgb(0, 0, 0)",
-      "spectrum-InFieldButton: rgba(0, 0, 0, 0) | rgb(41, 41, 41) | rgb(41, 41, 41) | rgb(0, 0, 0)",
+      "spectrum-InfieldButton-host: rgba(0, 0, 0, 0) | rgb(41, 41, 41) | rgb(41, 41, 41) | rgb(0, 0, 0)",
       "spectrum-InfieldButton: rgba(0, 0, 0, 0) | rgb(0, 0, 0) | rgb(0, 0, 0) | rgb(0, 0, 0)",
       "spectrum-InfieldButton-fill: rgb(233, 233, 233) | rgb(143, 143, 143) | rgb(0, 0, 0) | rgb(0, 0, 0)",
       "spectrum-InfieldButton-icon: rgba(0, 0, 0, 0) | rgb(41, 41, 41) | rgb(41, 41, 41) | rgb(41, 41, 41)",
-      "spectrum-InFieldButton: rgba(0, 0, 0, 0) | rgb(41, 41, 41) | rgb(41, 41, 41) | rgb(0, 0, 0)",
+      "spectrum-InfieldButton-host: rgba(0, 0, 0, 0) | rgb(41, 41, 41) | rgb(41, 41, 41) | rgb(0, 0, 0)",
       "spectrum-InfieldButton: rgba(0, 0, 0, 0) | rgb(0, 0, 0) | rgb(0, 0, 0) | rgb(0, 0, 0)",
       "spectrum-InfieldButton-fill: rgb(233, 233, 233) | rgb(143, 143, 143) | rgb(0, 0, 0) | rgb(0, 0, 0)",
       "spectrum-InfieldButton-icon: rgba(0, 0, 0, 0) | rgb(41, 41, 41) | rgb(41, 41, 41) | rgb(41, 41, 41)",
@@ -56000,11 +55937,11 @@ exports[`component colors stepper presets match the snapshot in light, dark and 
       "spectrum-Stepper-textfield: rgba(0, 0, 0, 0) | rgb(219, 219, 219) | rgb(219, 219, 219) | rgb(0, 0, 0)",
       "spectrum-Stepper-input: rgb(17, 17, 17) | rgb(109, 109, 109) | rgb(219, 219, 219) | rgb(0, 0, 0)",
       "spectrum-Stepper-buttons: rgb(44, 44, 44) | rgb(109, 109, 109) | rgb(219, 219, 219) | rgb(0, 0, 0)",
-      "spectrum-InFieldButton: rgba(0, 0, 0, 0) | rgb(219, 219, 219) | rgb(219, 219, 219) | rgb(0, 0, 0)",
+      "spectrum-InfieldButton-host: rgba(0, 0, 0, 0) | rgb(219, 219, 219) | rgb(219, 219, 219) | rgb(0, 0, 0)",
       "spectrum-InfieldButton: rgba(0, 0, 0, 0) | rgb(255, 255, 255) | rgb(255, 255, 255) | rgb(0, 0, 0)",
       "spectrum-InfieldButton-fill: rgb(44, 44, 44) | rgb(109, 109, 109) | rgb(255, 255, 255) | rgb(0, 0, 0)",
       "spectrum-InfieldButton-icon: rgba(0, 0, 0, 0) | rgb(219, 219, 219) | rgb(219, 219, 219) | rgb(219, 219, 219)",
-      "spectrum-InFieldButton: rgba(0, 0, 0, 0) | rgb(219, 219, 219) | rgb(219, 219, 219) | rgb(0, 0, 0)",
+      "spectrum-InfieldButton-host: rgba(0, 0, 0, 0) | rgb(219, 219, 219) | rgb(219, 219, 219) | rgb(0, 0, 0)",
       "spectrum-InfieldButton: rgba(0, 0, 0, 0) | rgb(255, 255, 255) | rgb(255, 255, 255) | rgb(0, 0, 0)",
       "spectrum-InfieldButton-fill: rgb(44, 44, 44) | rgb(109, 109, 109) | rgb(255, 255, 255) | rgb(0, 0, 0)",
       "spectrum-InfieldButton-icon: rgba(0, 0, 0, 0) | rgb(219, 219, 219) | rgb(219, 219, 219) | rgb(219, 219, 219)",
@@ -56014,11 +55951,11 @@ exports[`component colors stepper presets match the snapshot in light, dark and 
       "spectrum-Stepper-textfield: rgba(0, 0, 0, 0) | rgb(41, 41, 41) | rgb(41, 41, 41) | rgb(0, 0, 0)",
       "spectrum-Stepper-input: rgb(255, 255, 255) | rgb(143, 143, 143) | rgb(41, 41, 41) | rgb(0, 0, 0)",
       "spectrum-Stepper-buttons: rgb(233, 233, 233) | rgb(143, 143, 143) | rgb(41, 41, 41) | rgb(0, 0, 0)",
-      "spectrum-InFieldButton: rgba(0, 0, 0, 0) | rgb(41, 41, 41) | rgb(41, 41, 41) | rgb(0, 0, 0)",
+      "spectrum-InfieldButton-host: rgba(0, 0, 0, 0) | rgb(41, 41, 41) | rgb(41, 41, 41) | rgb(0, 0, 0)",
       "spectrum-InfieldButton: rgba(0, 0, 0, 0) | rgb(0, 0, 0) | rgb(0, 0, 0) | rgb(0, 0, 0)",
       "spectrum-InfieldButton-fill: rgb(233, 233, 233) | rgb(143, 143, 143) | rgb(0, 0, 0) | rgb(0, 0, 0)",
       "spectrum-InfieldButton-icon: rgba(0, 0, 0, 0) | rgb(41, 41, 41) | rgb(41, 41, 41) | rgb(41, 41, 41)",
-      "spectrum-InFieldButton: rgba(0, 0, 0, 0) | rgb(41, 41, 41) | rgb(41, 41, 41) | rgb(0, 0, 0)",
+      "spectrum-InfieldButton-host: rgba(0, 0, 0, 0) | rgb(41, 41, 41) | rgb(41, 41, 41) | rgb(0, 0, 0)",
       "spectrum-InfieldButton: rgba(0, 0, 0, 0) | rgb(0, 0, 0) | rgb(0, 0, 0) | rgb(0, 0, 0)",
       "spectrum-InfieldButton-fill: rgb(233, 233, 233) | rgb(143, 143, 143) | rgb(0, 0, 0) | rgb(0, 0, 0)",
       "spectrum-InfieldButton-icon: rgba(0, 0, 0, 0) | rgb(41, 41, 41) | rgb(41, 41, 41) | rgb(41, 41, 41)",
@@ -56028,11 +55965,11 @@ exports[`component colors stepper presets match the snapshot in light, dark and 
       "spectrum-Stepper-textfield: rgba(0, 0, 0, 0) | rgb(41, 41, 41) | rgb(41, 41, 41) | rgb(0, 0, 0)",
       "spectrum-Stepper-input: rgb(255, 255, 255) | rgb(143, 143, 143) | rgb(41, 41, 41) | rgb(0, 0, 0)",
       "spectrum-Stepper-buttons: rgb(233, 233, 233) | rgb(143, 143, 143) | rgb(41, 41, 41) | rgb(0, 0, 0)",
-      "spectrum-InFieldButton: rgba(0, 0, 0, 0) | rgb(41, 41, 41) | rgb(41, 41, 41) | rgb(0, 0, 0)",
+      "spectrum-InfieldButton-host: rgba(0, 0, 0, 0) | rgb(41, 41, 41) | rgb(41, 41, 41) | rgb(0, 0, 0)",
       "spectrum-InfieldButton: rgba(0, 0, 0, 0) | rgb(0, 0, 0) | rgb(0, 0, 0) | rgb(0, 0, 0)",
       "spectrum-InfieldButton-fill: rgb(233, 233, 233) | rgb(143, 143, 143) | rgb(0, 0, 0) | rgb(0, 0, 0)",
       "spectrum-InfieldButton-icon: rgba(0, 0, 0, 0) | rgb(41, 41, 41) | rgb(41, 41, 41) | rgb(41, 41, 41)",
-      "spectrum-InFieldButton: rgba(0, 0, 0, 0) | rgb(41, 41, 41) | rgb(41, 41, 41) | rgb(0, 0, 0)",
+      "spectrum-InfieldButton-host: rgba(0, 0, 0, 0) | rgb(41, 41, 41) | rgb(41, 41, 41) | rgb(0, 0, 0)",
       "spectrum-InfieldButton: rgba(0, 0, 0, 0) | rgb(0, 0, 0) | rgb(0, 0, 0) | rgb(0, 0, 0)",
       "spectrum-InfieldButton-fill: rgb(233, 233, 233) | rgb(143, 143, 143) | rgb(0, 0, 0) | rgb(0, 0, 0)",
       "spectrum-InfieldButton-icon: rgba(0, 0, 0, 0) | rgb(41, 41, 41) | rgb(41, 41, 41) | rgb(41, 41, 41)",
@@ -56044,11 +55981,11 @@ exports[`component colors stepper presets match the snapshot in light, dark and 
       "spectrum-Stepper-textfield: rgba(0, 0, 0, 0) | rgb(219, 219, 219) | rgb(219, 219, 219) | rgb(0, 0, 0)",
       "spectrum-Stepper-input: rgb(17, 17, 17) | rgb(109, 109, 109) | rgb(219, 219, 219) | rgb(0, 0, 0)",
       "spectrum-Stepper-buttons: rgb(44, 44, 44) | rgb(109, 109, 109) | rgb(219, 219, 219) | rgb(0, 0, 0)",
-      "spectrum-InFieldButton: rgba(0, 0, 0, 0) | rgb(219, 219, 219) | rgb(219, 219, 219) | rgb(0, 0, 0)",
+      "spectrum-InfieldButton-host: rgba(0, 0, 0, 0) | rgb(219, 219, 219) | rgb(219, 219, 219) | rgb(0, 0, 0)",
       "spectrum-InfieldButton: rgba(0, 0, 0, 0) | rgb(255, 255, 255) | rgb(255, 255, 255) | rgb(0, 0, 0)",
       "spectrum-InfieldButton-fill: rgb(44, 44, 44) | rgb(109, 109, 109) | rgb(255, 255, 255) | rgb(0, 0, 0)",
       "spectrum-InfieldButton-icon: rgba(0, 0, 0, 0) | rgb(219, 219, 219) | rgb(219, 219, 219) | rgb(219, 219, 219)",
-      "spectrum-InFieldButton: rgba(0, 0, 0, 0) | rgb(219, 219, 219) | rgb(219, 219, 219) | rgb(0, 0, 0)",
+      "spectrum-InfieldButton-host: rgba(0, 0, 0, 0) | rgb(219, 219, 219) | rgb(219, 219, 219) | rgb(0, 0, 0)",
       "spectrum-InfieldButton: rgba(0, 0, 0, 0) | rgba(195, 195, 195, 0.3) | rgba(255, 255, 255, 0.3) | rgb(0, 0, 0)",
       "spectrum-InfieldButton-fill: rgb(44, 44, 44) | rgb(57, 57, 57) | rgba(255, 255, 255, 0.3) | rgb(0, 0, 0)",
       "spectrum-InfieldButton-icon: rgba(0, 0, 0, 0) | rgb(68, 68, 68) | rgb(68, 68, 68) | rgb(68, 68, 68)",
@@ -56058,11 +55995,11 @@ exports[`component colors stepper presets match the snapshot in light, dark and 
       "spectrum-Stepper-textfield: rgba(0, 0, 0, 0) | rgb(41, 41, 41) | rgb(41, 41, 41) | rgb(0, 0, 0)",
       "spectrum-Stepper-input: rgb(255, 255, 255) | rgb(143, 143, 143) | rgb(41, 41, 41) | rgb(0, 0, 0)",
       "spectrum-Stepper-buttons: rgb(233, 233, 233) | rgb(143, 143, 143) | rgb(41, 41, 41) | rgb(0, 0, 0)",
-      "spectrum-InFieldButton: rgba(0, 0, 0, 0) | rgb(41, 41, 41) | rgb(41, 41, 41) | rgb(0, 0, 0)",
+      "spectrum-InfieldButton-host: rgba(0, 0, 0, 0) | rgb(41, 41, 41) | rgb(41, 41, 41) | rgb(0, 0, 0)",
       "spectrum-InfieldButton: rgba(0, 0, 0, 0) | rgb(0, 0, 0) | rgb(0, 0, 0) | rgb(0, 0, 0)",
       "spectrum-InfieldButton-fill: rgb(233, 233, 233) | rgb(143, 143, 143) | rgb(0, 0, 0) | rgb(0, 0, 0)",
       "spectrum-InfieldButton-icon: rgba(0, 0, 0, 0) | rgb(41, 41, 41) | rgb(41, 41, 41) | rgb(41, 41, 41)",
-      "spectrum-InFieldButton: rgba(0, 0, 0, 0) | rgb(41, 41, 41) | rgb(41, 41, 41) | rgb(0, 0, 0)",
+      "spectrum-InfieldButton-host: rgba(0, 0, 0, 0) | rgb(41, 41, 41) | rgb(41, 41, 41) | rgb(0, 0, 0)",
       "spectrum-InfieldButton: rgba(0, 0, 0, 0) | rgba(118, 118, 118, 0.3) | rgba(16, 16, 16, 0.3) | rgb(0, 0, 0)",
       "spectrum-InfieldButton-fill: rgb(233, 233, 233) | rgb(218, 218, 218) | rgba(16, 16, 16, 0.3) | rgb(0, 0, 0)",
       "spectrum-InfieldButton-icon: rgba(0, 0, 0, 0) | rgb(198, 198, 198) | rgb(198, 198, 198) | rgb(198, 198, 198)",
@@ -56072,11 +56009,11 @@ exports[`component colors stepper presets match the snapshot in light, dark and 
       "spectrum-Stepper-textfield: rgba(0, 0, 0, 0) | rgb(41, 41, 41) | rgb(41, 41, 41) | rgb(0, 0, 0)",
       "spectrum-Stepper-input: rgb(255, 255, 255) | rgb(143, 143, 143) | rgb(41, 41, 41) | rgb(0, 0, 0)",
       "spectrum-Stepper-buttons: rgb(233, 233, 233) | rgb(143, 143, 143) | rgb(41, 41, 41) | rgb(0, 0, 0)",
-      "spectrum-InFieldButton: rgba(0, 0, 0, 0) | rgb(41, 41, 41) | rgb(41, 41, 41) | rgb(0, 0, 0)",
+      "spectrum-InfieldButton-host: rgba(0, 0, 0, 0) | rgb(41, 41, 41) | rgb(41, 41, 41) | rgb(0, 0, 0)",
       "spectrum-InfieldButton: rgba(0, 0, 0, 0) | rgb(0, 0, 0) | rgb(0, 0, 0) | rgb(0, 0, 0)",
       "spectrum-InfieldButton-fill: rgb(233, 233, 233) | rgb(143, 143, 143) | rgb(0, 0, 0) | rgb(0, 0, 0)",
       "spectrum-InfieldButton-icon: rgba(0, 0, 0, 0) | rgb(41, 41, 41) | rgb(41, 41, 41) | rgb(41, 41, 41)",
-      "spectrum-InFieldButton: rgba(0, 0, 0, 0) | rgb(41, 41, 41) | rgb(41, 41, 41) | rgb(0, 0, 0)",
+      "spectrum-InfieldButton-host: rgba(0, 0, 0, 0) | rgb(41, 41, 41) | rgb(41, 41, 41) | rgb(0, 0, 0)",
       "spectrum-InfieldButton: rgba(0, 0, 0, 0) | rgba(118, 118, 118, 0.3) | rgba(16, 16, 16, 0.3) | rgb(0, 0, 0)",
       "spectrum-InfieldButton-fill: rgb(233, 233, 233) | rgb(218, 218, 218) | rgba(16, 16, 16, 0.3) | rgb(0, 0, 0)",
       "spectrum-InfieldButton-icon: rgba(0, 0, 0, 0) | rgb(198, 198, 198) | rgb(198, 198, 198) | rgb(198, 198, 198)",
@@ -56088,11 +56025,11 @@ exports[`component colors stepper presets match the snapshot in light, dark and 
       "spectrum-Stepper-textfield: rgba(0, 0, 0, 0) | rgb(219, 219, 219) | rgb(219, 219, 219) | rgb(0, 0, 0)",
       "spectrum-Stepper-input: rgb(17, 17, 17) | rgb(57, 57, 57) | rgb(68, 68, 68) | rgb(0, 0, 0)",
       "spectrum-Stepper-buttons: rgb(27, 27, 27) | rgb(109, 109, 109) | rgb(219, 219, 219) | rgb(0, 0, 0)",
-      "spectrum-InFieldButton: rgba(0, 0, 0, 0) | rgb(219, 219, 219) | rgb(219, 219, 219) | rgb(0, 0, 0)",
+      "spectrum-InfieldButton-host: rgba(0, 0, 0, 0) | rgb(219, 219, 219) | rgb(219, 219, 219) | rgb(0, 0, 0)",
       "spectrum-InfieldButton: rgba(0, 0, 0, 0) | rgba(195, 195, 195, 0.3) | rgba(255, 255, 255, 0.3) | rgb(0, 0, 0)",
       "spectrum-InfieldButton-fill: rgb(44, 44, 44) | rgb(57, 57, 57) | rgba(255, 255, 255, 0.3) | rgb(0, 0, 0)",
       "spectrum-InfieldButton-icon: rgba(0, 0, 0, 0) | rgb(68, 68, 68) | rgb(68, 68, 68) | rgb(68, 68, 68)",
-      "spectrum-InFieldButton: rgba(0, 0, 0, 0) | rgb(219, 219, 219) | rgb(219, 219, 219) | rgb(0, 0, 0)",
+      "spectrum-InfieldButton-host: rgba(0, 0, 0, 0) | rgb(219, 219, 219) | rgb(219, 219, 219) | rgb(0, 0, 0)",
       "spectrum-InfieldButton: rgba(0, 0, 0, 0) | rgba(195, 195, 195, 0.3) | rgba(255, 255, 255, 0.3) | rgb(0, 0, 0)",
       "spectrum-InfieldButton-fill: rgb(44, 44, 44) | rgb(57, 57, 57) | rgba(255, 255, 255, 0.3) | rgb(0, 0, 0)",
       "spectrum-InfieldButton-icon: rgba(0, 0, 0, 0) | rgb(68, 68, 68) | rgb(68, 68, 68) | rgb(68, 68, 68)",
@@ -56102,11 +56039,11 @@ exports[`component colors stepper presets match the snapshot in light, dark and 
       "spectrum-Stepper-textfield: rgba(0, 0, 0, 0) | rgb(41, 41, 41) | rgb(41, 41, 41) | rgb(0, 0, 0)",
       "spectrum-Stepper-input: rgb(255, 255, 255) | rgb(218, 218, 218) | rgb(198, 198, 198) | rgb(0, 0, 0)",
       "spectrum-Stepper-buttons: rgb(248, 248, 248) | rgb(143, 143, 143) | rgb(41, 41, 41) | rgb(0, 0, 0)",
-      "spectrum-InFieldButton: rgba(0, 0, 0, 0) | rgb(41, 41, 41) | rgb(41, 41, 41) | rgb(0, 0, 0)",
+      "spectrum-InfieldButton-host: rgba(0, 0, 0, 0) | rgb(41, 41, 41) | rgb(41, 41, 41) | rgb(0, 0, 0)",
       "spectrum-InfieldButton: rgba(0, 0, 0, 0) | rgba(118, 118, 118, 0.3) | rgba(16, 16, 16, 0.3) | rgb(0, 0, 0)",
       "spectrum-InfieldButton-fill: rgb(233, 233, 233) | rgb(218, 218, 218) | rgba(16, 16, 16, 0.3) | rgb(0, 0, 0)",
       "spectrum-InfieldButton-icon: rgba(0, 0, 0, 0) | rgb(198, 198, 198) | rgb(198, 198, 198) | rgb(198, 198, 198)",
-      "spectrum-InFieldButton: rgba(0, 0, 0, 0) | rgb(41, 41, 41) | rgb(41, 41, 41) | rgb(0, 0, 0)",
+      "spectrum-InfieldButton-host: rgba(0, 0, 0, 0) | rgb(41, 41, 41) | rgb(41, 41, 41) | rgb(0, 0, 0)",
       "spectrum-InfieldButton: rgba(0, 0, 0, 0) | rgba(118, 118, 118, 0.3) | rgba(16, 16, 16, 0.3) | rgb(0, 0, 0)",
       "spectrum-InfieldButton-fill: rgb(233, 233, 233) | rgb(218, 218, 218) | rgba(16, 16, 16, 0.3) | rgb(0, 0, 0)",
       "spectrum-InfieldButton-icon: rgba(0, 0, 0, 0) | rgb(198, 198, 198) | rgb(198, 198, 198) | rgb(198, 198, 198)",
@@ -56116,11 +56053,11 @@ exports[`component colors stepper presets match the snapshot in light, dark and 
       "spectrum-Stepper-textfield: rgba(0, 0, 0, 0) | rgb(41, 41, 41) | rgb(41, 41, 41) | rgb(0, 0, 0)",
       "spectrum-Stepper-input: rgb(255, 255, 255) | rgb(218, 218, 218) | rgb(198, 198, 198) | rgb(0, 0, 0)",
       "spectrum-Stepper-buttons: rgb(248, 248, 248) | rgb(143, 143, 143) | rgb(41, 41, 41) | rgb(0, 0, 0)",
-      "spectrum-InFieldButton: rgba(0, 0, 0, 0) | rgb(41, 41, 41) | rgb(41, 41, 41) | rgb(0, 0, 0)",
+      "spectrum-InfieldButton-host: rgba(0, 0, 0, 0) | rgb(41, 41, 41) | rgb(41, 41, 41) | rgb(0, 0, 0)",
       "spectrum-InfieldButton: rgba(0, 0, 0, 0) | rgba(118, 118, 118, 0.3) | rgba(16, 16, 16, 0.3) | rgb(0, 0, 0)",
       "spectrum-InfieldButton-fill: rgb(233, 233, 233) | rgb(218, 218, 218) | rgba(16, 16, 16, 0.3) | rgb(0, 0, 0)",
       "spectrum-InfieldButton-icon: rgba(0, 0, 0, 0) | rgb(198, 198, 198) | rgb(198, 198, 198) | rgb(198, 198, 198)",
-      "spectrum-InFieldButton: rgba(0, 0, 0, 0) | rgb(41, 41, 41) | rgb(41, 41, 41) | rgb(0, 0, 0)",
+      "spectrum-InfieldButton-host: rgba(0, 0, 0, 0) | rgb(41, 41, 41) | rgb(41, 41, 41) | rgb(0, 0, 0)",
       "spectrum-InfieldButton: rgba(0, 0, 0, 0) | rgba(118, 118, 118, 0.3) | rgba(16, 16, 16, 0.3) | rgb(0, 0, 0)",
       "spectrum-InfieldButton-fill: rgb(233, 233, 233) | rgb(218, 218, 218) | rgba(16, 16, 16, 0.3) | rgb(0, 0, 0)",
       "spectrum-InfieldButton-icon: rgba(0, 0, 0, 0) | rgb(198, 198, 198) | rgb(198, 198, 198) | rgb(198, 198, 198)",
@@ -56132,11 +56069,11 @@ exports[`component colors stepper presets match the snapshot in light, dark and 
       "spectrum-Stepper-textfield: rgba(0, 0, 0, 0) | rgb(219, 219, 219) | rgb(219, 219, 219) | rgb(0, 0, 0)",
       "spectrum-Stepper-input: rgb(17, 17, 17) | rgb(252, 67, 46) | rgb(219, 219, 219) | rgb(0, 0, 0)",
       "spectrum-Stepper-buttons: rgb(44, 44, 44) | rgb(252, 67, 46) | rgb(219, 219, 219) | rgb(0, 0, 0)",
-      "spectrum-InFieldButton: rgba(0, 0, 0, 0) | rgb(219, 219, 219) | rgb(219, 219, 219) | rgb(0, 0, 0)",
+      "spectrum-InfieldButton-host: rgba(0, 0, 0, 0) | rgb(219, 219, 219) | rgb(219, 219, 219) | rgb(0, 0, 0)",
       "spectrum-InfieldButton: rgba(0, 0, 0, 0) | rgba(195, 195, 195, 0.3) | rgba(255, 255, 255, 0.3) | rgb(0, 0, 0)",
       "spectrum-InfieldButton-fill: rgb(44, 44, 44) | rgb(57, 57, 57) | rgba(255, 255, 255, 0.3) | rgb(0, 0, 0)",
       "spectrum-InfieldButton-icon: rgba(0, 0, 0, 0) | rgb(68, 68, 68) | rgb(68, 68, 68) | rgb(68, 68, 68)",
-      "spectrum-InFieldButton: rgba(0, 0, 0, 0) | rgb(219, 219, 219) | rgb(219, 219, 219) | rgb(0, 0, 0)",
+      "spectrum-InfieldButton-host: rgba(0, 0, 0, 0) | rgb(219, 219, 219) | rgb(219, 219, 219) | rgb(0, 0, 0)",
       "spectrum-InfieldButton: rgba(0, 0, 0, 0) | rgb(255, 255, 255) | rgb(255, 255, 255) | rgb(0, 0, 0)",
       "spectrum-InfieldButton-fill: rgb(44, 44, 44) | rgb(252, 67, 46) | rgb(255, 255, 255) | rgb(0, 0, 0)",
       "spectrum-InfieldButton-icon: rgba(0, 0, 0, 0) | rgb(219, 219, 219) | rgb(219, 219, 219) | rgb(219, 219, 219)",
@@ -56146,11 +56083,11 @@ exports[`component colors stepper presets match the snapshot in light, dark and 
       "spectrum-Stepper-textfield: rgba(0, 0, 0, 0) | rgb(41, 41, 41) | rgb(41, 41, 41) | rgb(0, 0, 0)",
       "spectrum-Stepper-input: rgb(255, 255, 255) | rgb(215, 50, 32) | rgb(41, 41, 41) | rgb(0, 0, 0)",
       "spectrum-Stepper-buttons: rgb(233, 233, 233) | rgb(215, 50, 32) | rgb(41, 41, 41) | rgb(0, 0, 0)",
-      "spectrum-InFieldButton: rgba(0, 0, 0, 0) | rgb(41, 41, 41) | rgb(41, 41, 41) | rgb(0, 0, 0)",
+      "spectrum-InfieldButton-host: rgba(0, 0, 0, 0) | rgb(41, 41, 41) | rgb(41, 41, 41) | rgb(0, 0, 0)",
       "spectrum-InfieldButton: rgba(0, 0, 0, 0) | rgba(118, 118, 118, 0.3) | rgba(16, 16, 16, 0.3) | rgb(0, 0, 0)",
       "spectrum-InfieldButton-fill: rgb(233, 233, 233) | rgb(218, 218, 218) | rgba(16, 16, 16, 0.3) | rgb(0, 0, 0)",
       "spectrum-InfieldButton-icon: rgba(0, 0, 0, 0) | rgb(198, 198, 198) | rgb(198, 198, 198) | rgb(198, 198, 198)",
-      "spectrum-InFieldButton: rgba(0, 0, 0, 0) | rgb(41, 41, 41) | rgb(41, 41, 41) | rgb(0, 0, 0)",
+      "spectrum-InfieldButton-host: rgba(0, 0, 0, 0) | rgb(41, 41, 41) | rgb(41, 41, 41) | rgb(0, 0, 0)",
       "spectrum-InfieldButton: rgba(0, 0, 0, 0) | rgb(0, 0, 0) | rgb(0, 0, 0) | rgb(0, 0, 0)",
       "spectrum-InfieldButton-fill: rgb(233, 233, 233) | rgb(215, 50, 32) | rgb(0, 0, 0) | rgb(0, 0, 0)",
       "spectrum-InfieldButton-icon: rgba(0, 0, 0, 0) | rgb(41, 41, 41) | rgb(41, 41, 41) | rgb(41, 41, 41)",
@@ -56160,11 +56097,11 @@ exports[`component colors stepper presets match the snapshot in light, dark and 
       "spectrum-Stepper-textfield: rgba(0, 0, 0, 0) | rgb(41, 41, 41) | rgb(41, 41, 41) | rgb(0, 0, 0)",
       "spectrum-Stepper-input: rgb(255, 255, 255) | rgb(215, 50, 32) | rgb(41, 41, 41) | rgb(0, 0, 0)",
       "spectrum-Stepper-buttons: rgb(233, 233, 233) | rgb(215, 50, 32) | rgb(41, 41, 41) | rgb(0, 0, 0)",
-      "spectrum-InFieldButton: rgba(0, 0, 0, 0) | rgb(41, 41, 41) | rgb(41, 41, 41) | rgb(0, 0, 0)",
+      "spectrum-InfieldButton-host: rgba(0, 0, 0, 0) | rgb(41, 41, 41) | rgb(41, 41, 41) | rgb(0, 0, 0)",
       "spectrum-InfieldButton: rgba(0, 0, 0, 0) | rgba(118, 118, 118, 0.3) | rgba(16, 16, 16, 0.3) | rgb(0, 0, 0)",
       "spectrum-InfieldButton-fill: rgb(233, 233, 233) | rgb(218, 218, 218) | rgba(16, 16, 16, 0.3) | rgb(0, 0, 0)",
       "spectrum-InfieldButton-icon: rgba(0, 0, 0, 0) | rgb(198, 198, 198) | rgb(198, 198, 198) | rgb(198, 198, 198)",
-      "spectrum-InFieldButton: rgba(0, 0, 0, 0) | rgb(41, 41, 41) | rgb(41, 41, 41) | rgb(0, 0, 0)",
+      "spectrum-InfieldButton-host: rgba(0, 0, 0, 0) | rgb(41, 41, 41) | rgb(41, 41, 41) | rgb(0, 0, 0)",
       "spectrum-InfieldButton: rgba(0, 0, 0, 0) | rgb(0, 0, 0) | rgb(0, 0, 0) | rgb(0, 0, 0)",
       "spectrum-InfieldButton-fill: rgb(233, 233, 233) | rgb(215, 50, 32) | rgb(0, 0, 0) | rgb(0, 0, 0)",
       "spectrum-InfieldButton-icon: rgba(0, 0, 0, 0) | rgb(41, 41, 41) | rgb(41, 41, 41) | rgb(41, 41, 41)",
@@ -56176,11 +56113,11 @@ exports[`component colors stepper presets match the snapshot in light, dark and 
       "spectrum-Stepper-textfield: rgba(0, 0, 0, 0) | rgb(219, 219, 219) | rgb(219, 219, 219) | rgb(0, 0, 0)",
       "spectrum-Stepper-input: rgba(0, 0, 0, 0) | rgb(109, 109, 109) | rgb(219, 219, 219) | rgb(0, 0, 0)",
       "spectrum-Stepper-buttons: rgba(0, 0, 0, 0) | rgb(109, 109, 109) | rgb(219, 219, 219) | rgb(0, 0, 0)",
-      "spectrum-InFieldButton: rgba(0, 0, 0, 0) | rgb(219, 219, 219) | rgb(219, 219, 219) | rgb(0, 0, 0)",
+      "spectrum-InfieldButton-host: rgba(0, 0, 0, 0) | rgb(219, 219, 219) | rgb(219, 219, 219) | rgb(0, 0, 0)",
       "spectrum-InfieldButton: rgba(0, 0, 0, 0) | rgb(255, 255, 255) | rgb(255, 255, 255) | rgb(0, 0, 0)",
       "spectrum-InfieldButton-fill: rgba(0, 0, 0, 0) | rgb(109, 109, 109) | rgb(255, 255, 255) | rgb(0, 0, 0)",
       "spectrum-InfieldButton-icon: rgba(0, 0, 0, 0) | rgb(219, 219, 219) | rgb(219, 219, 219) | rgb(219, 219, 219)",
-      "spectrum-InFieldButton: rgba(0, 0, 0, 0) | rgb(219, 219, 219) | rgb(219, 219, 219) | rgb(0, 0, 0)",
+      "spectrum-InfieldButton-host: rgba(0, 0, 0, 0) | rgb(219, 219, 219) | rgb(219, 219, 219) | rgb(0, 0, 0)",
       "spectrum-InfieldButton: rgba(0, 0, 0, 0) | rgb(255, 255, 255) | rgb(255, 255, 255) | rgb(0, 0, 0)",
       "spectrum-InfieldButton-fill: rgba(0, 0, 0, 0) | rgb(109, 109, 109) | rgb(255, 255, 255) | rgb(0, 0, 0)",
       "spectrum-InfieldButton-icon: rgba(0, 0, 0, 0) | rgb(219, 219, 219) | rgb(219, 219, 219) | rgb(219, 219, 219)",
@@ -56190,11 +56127,11 @@ exports[`component colors stepper presets match the snapshot in light, dark and 
       "spectrum-Stepper-textfield: rgba(0, 0, 0, 0) | rgb(41, 41, 41) | rgb(41, 41, 41) | rgb(0, 0, 0)",
       "spectrum-Stepper-input: rgba(0, 0, 0, 0) | rgb(143, 143, 143) | rgb(41, 41, 41) | rgb(0, 0, 0)",
       "spectrum-Stepper-buttons: rgba(0, 0, 0, 0) | rgb(143, 143, 143) | rgb(41, 41, 41) | rgb(0, 0, 0)",
-      "spectrum-InFieldButton: rgba(0, 0, 0, 0) | rgb(41, 41, 41) | rgb(41, 41, 41) | rgb(0, 0, 0)",
+      "spectrum-InfieldButton-host: rgba(0, 0, 0, 0) | rgb(41, 41, 41) | rgb(41, 41, 41) | rgb(0, 0, 0)",
       "spectrum-InfieldButton: rgba(0, 0, 0, 0) | rgb(0, 0, 0) | rgb(0, 0, 0) | rgb(0, 0, 0)",
       "spectrum-InfieldButton-fill: rgba(0, 0, 0, 0) | rgb(143, 143, 143) | rgb(0, 0, 0) | rgb(0, 0, 0)",
       "spectrum-InfieldButton-icon: rgba(0, 0, 0, 0) | rgb(41, 41, 41) | rgb(41, 41, 41) | rgb(41, 41, 41)",
-      "spectrum-InFieldButton: rgba(0, 0, 0, 0) | rgb(41, 41, 41) | rgb(41, 41, 41) | rgb(0, 0, 0)",
+      "spectrum-InfieldButton-host: rgba(0, 0, 0, 0) | rgb(41, 41, 41) | rgb(41, 41, 41) | rgb(0, 0, 0)",
       "spectrum-InfieldButton: rgba(0, 0, 0, 0) | rgb(0, 0, 0) | rgb(0, 0, 0) | rgb(0, 0, 0)",
       "spectrum-InfieldButton-fill: rgba(0, 0, 0, 0) | rgb(143, 143, 143) | rgb(0, 0, 0) | rgb(0, 0, 0)",
       "spectrum-InfieldButton-icon: rgba(0, 0, 0, 0) | rgb(41, 41, 41) | rgb(41, 41, 41) | rgb(41, 41, 41)",
@@ -56204,11 +56141,11 @@ exports[`component colors stepper presets match the snapshot in light, dark and 
       "spectrum-Stepper-textfield: rgba(0, 0, 0, 0) | rgb(41, 41, 41) | rgb(41, 41, 41) | rgb(0, 0, 0)",
       "spectrum-Stepper-input: rgba(0, 0, 0, 0) | rgb(143, 143, 143) | rgb(41, 41, 41) | rgb(0, 0, 0)",
       "spectrum-Stepper-buttons: rgba(0, 0, 0, 0) | rgb(143, 143, 143) | rgb(41, 41, 41) | rgb(0, 0, 0)",
-      "spectrum-InFieldButton: rgba(0, 0, 0, 0) | rgb(41, 41, 41) | rgb(41, 41, 41) | rgb(0, 0, 0)",
+      "spectrum-InfieldButton-host: rgba(0, 0, 0, 0) | rgb(41, 41, 41) | rgb(41, 41, 41) | rgb(0, 0, 0)",
       "spectrum-InfieldButton: rgba(0, 0, 0, 0) | rgb(0, 0, 0) | rgb(0, 0, 0) | rgb(0, 0, 0)",
       "spectrum-InfieldButton-fill: rgba(0, 0, 0, 0) | rgb(143, 143, 143) | rgb(0, 0, 0) | rgb(0, 0, 0)",
       "spectrum-InfieldButton-icon: rgba(0, 0, 0, 0) | rgb(41, 41, 41) | rgb(41, 41, 41) | rgb(41, 41, 41)",
-      "spectrum-InFieldButton: rgba(0, 0, 0, 0) | rgb(41, 41, 41) | rgb(41, 41, 41) | rgb(0, 0, 0)",
+      "spectrum-InfieldButton-host: rgba(0, 0, 0, 0) | rgb(41, 41, 41) | rgb(41, 41, 41) | rgb(0, 0, 0)",
       "spectrum-InfieldButton: rgba(0, 0, 0, 0) | rgb(0, 0, 0) | rgb(0, 0, 0) | rgb(0, 0, 0)",
       "spectrum-InfieldButton-fill: rgba(0, 0, 0, 0) | rgb(143, 143, 143) | rgb(0, 0, 0) | rgb(0, 0, 0)",
       "spectrum-InfieldButton-icon: rgba(0, 0, 0, 0) | rgb(41, 41, 41) | rgb(41, 41, 41) | rgb(41, 41, 41)",

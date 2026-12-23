@@ -70,5 +70,4 @@ export const linkDocs = defineDocs({
 		{ id: "disabled", values: { disabled: true } },
 	],
 	slots: ["default"],
-	mods: [],
 });

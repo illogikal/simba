@@ -1,13 +1,13 @@
-import { IN_FIELD_BUTTON_POSITIONS, IN_FIELD_BUTTON_SIZES } from "simba/in-field-button";
+import { IN_FIELD_BUTTON_POSITIONS, IN_FIELD_BUTTON_SIZES } from "simba/infield-button";
 import { defineDocs, enumOptions } from "../../docs/spec";
 
 export const inFieldButtonDocs = defineDocs({
-	id: "in-field-button",
-	tag: "InFieldButton",
-	importFrom: "simba/in-field-button",
+	id: "infield-button",
+	tag: "InfieldButton",
+	importFrom: "simba/infield-button",
 	spectrum: {
 		package: "@spectrum-css/infieldbutton",
-		docs: "https://opensource.adobe.com/spectrum-css/?path=/docs/components-in-field-button--docs",
+		docs: "https://opensource.adobe.com/spectrum-css/?path=/docs/components-infield-button--docs",
 	},
 	props: {
 		icon: {
@@ -60,5 +60,4 @@ export const inFieldButtonDocs = defineDocs({
 		{ id: "disabled", values: { disabled: true } },
 	],
 	events: ["click"],
-	mods: [],
 });

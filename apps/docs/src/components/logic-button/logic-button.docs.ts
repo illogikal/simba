@@ -22,5 +22,4 @@ export const logicButtonDocs = defineDocs({
 		{ id: "disabled", values: { disabled: true } },
 	],
 	events: ["change"],
-	mods: [],
 });

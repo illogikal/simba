@@ -63,5 +63,4 @@ export const badgeDocs = defineDocs({
 			values: { label: "Needs attention", icon: "AlertTriangle", hideLabel: true, variant: "negative" },
 		},
 	],
-	mods: [],
 });

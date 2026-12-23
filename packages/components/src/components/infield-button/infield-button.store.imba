@@ -9,16 +9,16 @@ export const IN_FIELD_BUTTON_SIZES = ['S', 'M', 'L', 'XL']
 # all four corners rounded.
 export const IN_FIELD_BUTTON_POSITIONS = ['right', 'left', 'top', 'bottom', 'standalone']
 
-# Everything an InFieldButton shows. Add a field per attribute;
-# `<InFieldButton size='L'>` sets it.
-export const InFieldButtonStore = types.model('InFieldButtonStore', {
+# Everything an InfieldButton shows. Add a field per attribute;
+# `<InfieldButton size='L'>` sets it.
+export const InfieldButtonStore = types.model('InfieldButtonStore', {
 	# What it does. The button is an icon and no words, so without this a screen reader is
 	# left with "button" and nothing else.
 	label: types.optional(types.string, '')
 	# a workflow icon's name, as the Icon component takes it
 	icon: types.optional(types.string, 'ChevronDown')
-	size: types.optional(types.enumeration('InFieldButtonSize', IN_FIELD_BUTTON_SIZES), 'M')
-	position: types.optional(types.enumeration('InFieldButtonPosition', IN_FIELD_BUTTON_POSITIONS), 'right')
+	size: types.optional(types.enumeration('InfieldButtonSize', IN_FIELD_BUTTON_SIZES), 'M')
+	position: types.optional(types.enumeration('InfieldButtonPosition', IN_FIELD_BUTTON_POSITIONS), 'right')
 	# drops the background and the join, leaving the icon alone on the field
 	quiet: types.optional(types.boolean, no)
 	disabled: types.optional(types.boolean, no)
@@ -50,5 +50,5 @@ export const InFieldButtonStore = types.model('InFieldButtonStore', {
 	}
 )
 
-# An InFieldButtonStore from loose values (invalid ones are dropped instead of throwing).
-export const createInFieldButtonStore = storeFactory(InFieldButtonStore)
+# An InfieldButtonStore from loose values (invalid ones are dropped instead of throwing).
+export const createInfieldButtonStore = storeFactory(InfieldButtonStore)

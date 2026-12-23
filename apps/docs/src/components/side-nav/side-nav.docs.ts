@@ -49,5 +49,4 @@ export const sideNavDocs = defineDocs({
 					];
 		},
 	},
-	mods: ["--mod-sidenav-item-background-color-selected", "--mod-sidenav-item-text-color"],
 });

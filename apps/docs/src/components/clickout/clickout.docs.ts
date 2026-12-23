@@ -21,5 +21,4 @@ export const clickoutDocs = defineDocs({
 		imports: [],
 		children: ["<div.panel> 'Press outside me'"],
 	},
-	mods: [],
 });

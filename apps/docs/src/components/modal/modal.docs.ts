@@ -32,5 +32,4 @@ export const modalDocs = defineDocs({
 	},
 	events: ["close"],
 	slots: ["default"],
-	mods: ["--mod-modal-backdrop-color", "--mod-modal-background-color", "--mod-modal-corner-radius"],
 });

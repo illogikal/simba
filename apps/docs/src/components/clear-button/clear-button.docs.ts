@@ -28,5 +28,4 @@ export const clearButtonDocs = defineDocs({
 		{ id: "disabled", values: { disabled: true } },
 	],
 	slots: [],
-	mods: [],
 });

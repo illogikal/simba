@@ -48,7 +48,7 @@ global css .spectrum-Slider
 	--spectrum-slider-handle-margin-left: calc(var(--spectrum-slider-handle-size) / -2)
 	--spectrum-slider-controls-margin: calc(var(--spectrum-slider-handle-size) / 2)
 	--spectrum-slider-track-margin-offset: calc(var(--spectrum-slider-controls-margin) * -1)
-	--spectrum-slider-track-middle-handleoffset: calc(var(--spectrum-slider-handle-gap) + var(--spectrum-slider-handle-size) / 2)
+	--spectrum-slider-track-middle-handle-offset: calc(var(--spectrum-slider-handle-gap) + var(--spectrum-slider-handle-size) / 2)
 	--spectrum-slider-input-top-size: calc(var(--spectrum-slider-handle-size) / -2 / 4)
 	--spectrum-slider-track-fill-thickness: var(--spectrum-slider-track-thickness)
 	--spectrum-slider-tick-mark-width: var(--spectrum-border-width-200)
@@ -63,8 +63,8 @@ global css .spectrum-Slider
 	--spectrum-slider-tick-mark-color-disabled: var(--spectrum-disabled-background-color)
 	--spectrum-slider-ramp-handle-border-color-active: var(--spectrum-gray-100)
 	--spectrum-slider-input-left: calc(var(--spectrum-slider-handle-margin-left) / 4)
-	--spectrum-slider-track-handleoffset: var(--spectrum-slider-handle-gap)
-	--spectrum-slider-range-track-reset: 0
+	--spectrum-slider-track-handle-offset: var(--spectrum-slider-handle-gap)
+	--spectrum-slider-range-track-inset: 0
 	position: relative
 	z-index: 0
 	display: block
@@ -182,17 +182,17 @@ global css .spectrum-Slider-track@last-of-type@before
 
 global css .spectrum-Slider-track ~ .spectrum-Slider-track
 	inset-inline-start: auto
-	inset-inline-end: var(--mod-slider-range-track-reset, var(--spectrum-slider-range-track-reset))
+	inset-inline-end: var(--mod-slider-range-track-inset, var(--spectrum-slider-range-track-inset))
 	padding-block: 0
-	padding-inline-start: var(--mod-slider-track-handleoffset, var(--spectrum-slider-track-handleoffset))
+	padding-inline-start: var(--mod-slider-track-handle-offset, var(--spectrum-slider-track-handle-offset))
 	padding-inline-end: 0
-	margin-inline-start: var(--mod-slider-range-track-reset, var(--spectrum-slider-range-track-reset))
+	margin-inline-start: var(--mod-slider-range-track-inset, var(--spectrum-slider-range-track-inset))
 	margin-inline-end: var(--mod-slider-track-margin-offset, var(--spectrum-slider-track-margin-offset))
 
 global css .spectrum-Slider--range .spectrum-Slider-track ~ .spectrum-Slider-track
-	padding-inline: var(--mod-slider-track-middle-handleoffset, var(--spectrum-slider-track-middle-handleoffset)) var(--mod-slider-track-middle-handleoffset, var(--spectrum-slider-track-middle-handleoffset))
+	padding-inline: var(--mod-slider-track-middle-handle-offset, var(--spectrum-slider-track-middle-handle-offset)) var(--mod-slider-track-middle-handle-offset, var(--spectrum-slider-track-middle-handle-offset))
 	inset-inline: auto
-	margin-inline: var(--mod-slider-range-track-reset, var(--spectrum-slider-range-track-reset))
+	margin-inline: var(--mod-slider-range-track-inset, var(--spectrum-slider-range-track-inset))
 
 global css .spectrum-Slider-fill
 	margin-inline-start: 0
@@ -211,8 +211,8 @@ global css .spectrum-Slider--range .spectrum-Slider-value
 
 global css .spectrum-Slider--range .spectrum-Slider-track@first-of-type
 	padding-inline-start: 0
-	padding-inline-end: var(--mod-slider-track-handleoffset, var(--spectrum-slider-track-handleoffset))
-	inset-inline-start: var(--mod-slider-range-track-reset, var(--spectrum-slider-range-track-reset))
+	padding-inline-end: var(--mod-slider-track-handle-offset, var(--spectrum-slider-track-handle-offset))
+	inset-inline-start: var(--mod-slider-range-track-inset, var(--spectrum-slider-range-track-inset))
 	inset-inline-end: auto
 	margin-inline-start: var(--mod-slider-track-margin-offset, var(--spectrum-slider-track-margin-offset))
 
@@ -221,10 +221,10 @@ global css .spectrum-Slider--range .spectrum-Slider-track@first-of-type@before
 	border-end-start-radius: var(--mod-slider-track-corner-radius, var(--spectrum-slider-track-corner-radius))
 
 global css .spectrum-Slider--range .spectrum-Slider-track@last-of-type
-	padding-inline-start: var(--spectrum-slider-track-handleoffset)
+	padding-inline-start: var(--spectrum-slider-track-handle-offset)
 	padding-inline-end: 0
 	inset-inline-start: auto
-	inset-inline-end: var(--mod-slider-range-track-reset, var(--spectrum-slider-range-track-reset))
+	inset-inline-end: var(--mod-slider-range-track-inset, var(--spectrum-slider-range-track-inset))
 	margin-inline-end: var(--mod-slider-track-margin-offset, var(--spectrum-slider-track-margin-offset))
 
 global css .spectrum-Slider--range .spectrum-Slider-track@last-of-type@before
@@ -435,7 +435,7 @@ global css .spectrum-Slider-handle.is-dragged, .spectrum-Slider-handle@active
 	border-color: var(--highcontrast-slider-handle-border-color-down, var(--mod-slider-handle-border-color-down, var(--spectrum-slider-handle-border-color-down)))
 
 global css .spectrum-Slider--ramp .spectrum-Slider-handle
-	box-shadow: 0 0 0 var(--spectrum-slider-handle-gap) var(--highcontrast-slider-ramp-handle-border-color-active, var(--mod-sectrum-slider-ramp-handle-border-color-active, var(--spectrum-slider-ramp-handle-border-color-active)))
+	box-shadow: 0 0 0 var(--spectrum-slider-handle-gap) var(--highcontrast-slider-ramp-handle-border-color-active, var(--mod-slider-ramp-handle-border-color-active, var(--spectrum-slider-ramp-handle-border-color-active)))
 	background: var(--mod-slider-ramp-handle-background-color, var(--highcontrast-slider-ramp-handle-background-color, var(--spectrum-slider-ramp-handle-background-color)))
 
 global css .spectrum-Slider-input
@@ -655,10 +655,11 @@ global css .spectrum-Slider-track--end@before
 #   --mod-slider-label-top-to-text
 #   --mod-slider-min-size
 #   --mod-slider-ramp-handle-background-color
+#   --mod-slider-ramp-handle-border-color-active
 #   --mod-slider-ramp-track-color
 #   --mod-slider-ramp-track-color-disabled
 #   --mod-slider-ramp-track-height
-#   --mod-slider-range-track-reset
+#   --mod-slider-range-track-inset
 #   --mod-slider-tick-handle-background-color
 #   --mod-slider-tick-label-color
 #   --mod-slider-tick-mark-border-radius
@@ -673,9 +674,9 @@ global css .spectrum-Slider-track--end@before
 #   --mod-slider-track-fill-color
 #   --mod-slider-track-fill-color-disabled
 #   --mod-slider-track-fill-thickness
-#   --mod-slider-track-handleoffset
+#   --mod-slider-track-handle-offset
 #   --mod-slider-track-margin-offset
-#   --mod-slider-track-middle-handleoffset
+#   --mod-slider-track-middle-handle-offset
 #   --mod-slider-track-thickness
 #   --mod-slider-value-inline-size
 #   --mod-slider-value-side-padding-inline
@@ -686,4 +687,3 @@ global css .spectrum-Slider-track--end@before
 #   --mod-focus-indicator-gap
 #   --mod-font-size-75
 #   --mod-line-height-100
-#   --mod-sectrum-slider-ramp-handle-border-color-active

@@ -57,7 +57,7 @@ global css @media(forced-colors: active)
 		outline: var(--highcontrast-table-selected-row-text-color) 1px solid
 
 global css .spectrum-Table
-	--spectrum-table-cell-inline-space: var(--spectrum-table-edge-to-content)
+	--spectrum-table-cell-inline-spacing: var(--spectrum-table-edge-to-content)
 	--spectrum-table-border-radius: var(--spectrum-corner-radius-100)
 	--spectrum-table-border-width: var(--spectrum-table-border-divider-width)
 	--spectrum-table-outer-border-inline-width: var(--spectrum-table-border-divider-width)
@@ -287,7 +287,7 @@ global css .spectrum-Table-headCell
 	text-transform: var(--mod-table-header-text-transform, none)
 	block-size: var(--mod-table-min-header-height, var(--spectrum-table-min-header-height))
 	padding-block: var(--mod-table-header-top-to-text, var(--spectrum-table-header-top-to-text)) var(--mod-table-header-bottom-to-text, var(--spectrum-table-header-bottom-to-text))
-	padding-inline: var(--mod-table-cell-inline-space, var(--spectrum-table-cell-inline-space))
+	padding-inline: var(--mod-table-cell-inline-spacing, var(--spectrum-table-cell-inline-spacing))
 	color: var(--mod-table-header-text-color, var(--spectrum-table-header-text-color))
 	background-color: var(--mod-table-header-background-color, var(--spectrum-table-header-background-color))
 	border-radius: 0
@@ -295,14 +295,14 @@ global css .spectrum-Table-headCell
 	transition-duration: var(--highcontrast-table-transition-duration, var(--mod-table-transition-duration, var(--spectrum-table-transition-duration)))
 	transition-timing-function: ease-in-out
 	transition-delay: 0s
-	cursor: var(--mod-table-cursor-header-default, initial)
+	cursor: var(--mod-table-cursor-style-header-default, initial)
 	outline: 0
 
 global css .spectrum-Table-headCell .spectrum-Table-menuIcon, .spectrum-Table-headCell .spectrum-Table-sortedIcon
 	color: var(--spectrum-table-icon-color)
 
 global css .spectrum-Table-headCell.is-sortable
-	cursor: var(--mod-table-cursor-header-sortable, pointer)
+	cursor: var(--mod-table-cursor-style-header-sortable, pointer)
 
 global css .spectrum-Table-headCell.is-sortable@active
 	--spectrum-table-icon-color: var(--highcontrast-table-icon-color-focus, var(--mod-table-icon-color-active, var(--spectrum-table-icon-color-active)))
@@ -372,7 +372,7 @@ global css .spectrum-Table-row
 	transition-duration: var(--highcontrast-table-transition-duration, var(--mod-table-transition-duration, var(--spectrum-table-transition-duration)))
 	transition-timing-function: ease-in-out
 	transition-delay: 0s
-	cursor: var(--mod-table-cursor-row-default, pointer)
+	cursor: var(--mod-table-cursor-style-row-default, pointer)
 	border-block-start: none
 
 global css .spectrum-Table-row@first-child .spectrum-Table-cell@first-child
@@ -459,7 +459,7 @@ global css .spectrum-Table-row--summary .spectrum-Table-cell
 
 global css .spectrum-Table-row--sectionHeader
 	--spectrum-table-cell-background-color: var(--highcontrast-table-section-header-background-color, var(--mod-table-section-header-background-color, var(--spectrum-table-section-header-background-color)))
-	cursor: var(--mod-table-cursor-section-header, initial)
+	cursor: var(--mod-table-cursor-style-section-header, initial)
 
 global css .spectrum-Table-row--sectionHeader .spectrum-Table-cell
 	font-weight: var(--mod-table-section-header-font-weight, var(--spectrum-table-section-header-font-weight))
@@ -781,15 +781,15 @@ global css .spectrum-Table-detailInner
 #   --mod-table-border-radius
 #   --mod-table-border-radius--quiet
 #   --mod-table-border-width
-#   --mod-table-cell-inline-space
+#   --mod-table-cell-inline-spacing
 #   --mod-table-checkbox-to-text
 #   --mod-table-collapsible-disclosure-inline-spacing
 #   --mod-table-collapsible-icon-animation-duration
 #   --mod-table-current-header-height
-#   --mod-table-cursor-header-default
-#   --mod-table-cursor-header-sortable
-#   --mod-table-cursor-row-default
-#   --mod-table-cursor-section-header
+#   --mod-table-cursor-style-header-default
+#   --mod-table-cursor-style-header-sortable
+#   --mod-table-cursor-style-row-default
+#   --mod-table-cursor-style-section-header
 #   --mod-table-default-vertical-align
 #   --mod-table-disclosure-icon-size
 #   --mod-table-divider-color

@@ -30,5 +30,4 @@ export const paginationDocs = defineDocs({
 		{ id: "disabled", values: { disabled: true } },
 	],
 	events: ["change"],
-	mods: [],
 });

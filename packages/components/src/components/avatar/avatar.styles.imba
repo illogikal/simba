@@ -111,7 +111,7 @@ global css .spectrum-Avatar
 
 # the size comes from .spectrum-Avatar-image, which this span also carries
 global css .spectrum-Avatar-initials
-	background: var(--mod-avatar-initials-light)
+	background: var(--mod-avatar-initials-background-color-light, var(--spectrum-avatar-initials-background-color-light, var(--spectrum-gray-900)))
 	display: flex
 	align-items: center
 	justify-content: center
@@ -125,7 +125,7 @@ global css .spectrum-Avatar-initials
 
 # the dark theme's colors are brighter, so white sits on a step darker there
 global css .spectrum--dark .spectrum-Avatar-initials
-	background: var(--mod-avatar-initials-dark)
+	background: var(--mod-avatar-initials-background-color-dark, var(--spectrum-avatar-initials-background-color-dark, var(--spectrum-gray-800)))
 
 # the person's name inside the link: there for readers and for voice control, not on screen
 global css .spectrum-Avatar-name
@@ -203,8 +203,8 @@ global css .spectrum-Avatar--offline .spectrum-Avatar-status
 #   --mod-avatar-focus-indicator-color
 #   --mod-avatar-focus-indicator-gap
 #   --mod-avatar-focus-indicator-thickness
-#   --mod-avatar-initials-dark
-#   --mod-avatar-initials-light
+#   --mod-avatar-initials-background-color-dark
+#   --mod-avatar-initials-background-color-light
 #   --mod-avatar-inline-size
 #   --mod-avatar-opacity-disabled
 #

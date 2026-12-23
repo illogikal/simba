@@ -37,5 +37,4 @@ export const meterDocs = defineDocs({
 		{ id: "acrossTheRow", values: { label: "Storage", value: 72, sideLabel: true, fullWidth: true } },
 	],
 	slots: ["default"],
-	mods: [],
 });

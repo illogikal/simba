@@ -20,6 +20,8 @@ import {
 	generate,
 	globalModBlock,
 	groupHooks,
+	hookBase,
+	hookKind,
 	LOCAL_MARKER,
 	MOD_MARKER,
 	modBlock,
@@ -573,5 +575,57 @@ describe("an app gets the CSS of the components it imports, and no other", () =>
 			"src/components/progress-circle/progress-circle.styles.imba",
 			"src/lib/press.styles.imba",
 		]);
+	});
+});
+
+/**
+ * The Mods panel groups hooks by what kind of value they take and gathers each property's states
+ * under it, both read off the name — the lists themselves are generated for the same reason, and
+ * a category someone maintains by hand drifts from the CSS exactly as the old lists did.
+ */
+describe("a hook's group is read off its name", () => {
+	test("the kind of value", () => {
+		expect(hookKind("--mod-badge-background-color-accent")).toBe("color");
+		expect(hookKind("--mod-statuslight-dot-size")).toBe("size");
+		expect(hookKind("--mod-accordion-item-edge-to-text")).toBe("spacing");
+		expect(hookKind("--mod-badge-corner-radius")).toBe("corner");
+		expect(hookKind("--mod-card-title-font-weight")).toBe("type");
+		expect(hookKind("--mod-actionbutton-animation-duration")).toBe("motion");
+		expect(hookKind("--mod-buttongroup-justify-content")).toBe("layout");
+	});
+
+	test("a border is not a kind of its own", () => {
+		// anatomy and kind of value are different questions: a border color is a color and a
+		// border width is a size, so a "border" group would hold the same hook twice.
+		expect(hookKind("--mod-button-border-color-default")).toBe("color");
+		expect(hookKind("--mod-button-border-width")).toBe("size");
+	});
+
+	test("motion wins over the words inside it", () => {
+		// `animation-duration` carries no color or size word, but `transition-ease-in-out` does
+		// not either and `slide-distance` reads as a size unless motion is tested first.
+		expect(hookKind("--mod-popover-animation-distance")).toBe("motion");
+	});
+
+	test("a name that says nothing gets no group", () => {
+		expect(hookKind("--mod-colorwheel-path")).toBe("");
+		expect(hookKind("--mod-avatar-initials-dark")).toBe("");
+	});
+
+	test("states are gathered under the property they belong to", () => {
+		expect(hookBase("--mod-button-background-color-hover")).toEqual({
+			base: "--mod-button-background-color",
+			state: "hover",
+		});
+		expect(hookBase("--mod-button-background-color-key-focus")).toEqual({
+			base: "--mod-button-background-color",
+			state: "key-focus",
+		});
+		// longest first, or `key-focus` would be filed as `focus` under a base ending in `-key`
+		expect(hookBase("--mod-button-background-color-key-focus").base).not.toContain("key");
+		expect(hookBase("--mod-badge-corner-radius")).toEqual({
+			base: "--mod-badge-corner-radius",
+			state: "",
+		});
 	});
 });

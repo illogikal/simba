@@ -1,4 +1,6 @@
 import { describe, expect, test } from "bun:test";
+import { existsSync, readFileSync } from "node:fs";
+import { join } from "node:path";
 import { compile } from "imba/compiler";
 import { buttonDocs } from "../src/components/button/button.docs";
 import { generateCode, sampleChildren } from "../src/docs/codegen";
@@ -6,6 +8,8 @@ import { parseCode, parseStyle } from "../src/docs/parse";
 import { createPlayground } from "../src/docs/playground";
 import { docIdForPath, loadAllDocs, loadDoc } from "../src/docs/registry";
 import { coerce, contentProp, defaults } from "../src/docs/spec";
+
+const LIB = new URL("../../../packages/components/src/components/", import.meta.url).pathname;
 
 const docs = await loadAllDocs();
 
@@ -183,9 +187,9 @@ describe("registry", () => {
 		expect(docIdForPath("/")).toBeUndefined();
 	});
 
-	test("button mods come from @spectrum-css/button metadata", () => {
+	test("button's mods are the hooks its styles file reads", () => {
 		expect(spec.mods).toContain("--mod-button-border-radius");
-		expect(spec.mods!.every((m) => m.startsWith("--mod-button-"))).toBe(true);
+		expect(spec.mods!.length).toBeGreaterThan(40);
 	});
 });
 
@@ -265,6 +269,31 @@ describe("generated code parses back to the same values", () => {
 				for (const key of keys)
 					expect(`${key}=${JSON.stringify(parsed.values[key])}`).toBe(`${key}=${JSON.stringify(values[key])}`);
 			}
+		});
+	}
+});
+
+/**
+ * A `--mod-*` hook only does anything if the component's CSS reads it: a custom property no
+ * `var()` names is inert, and the Mods panel offering one is a control that cannot work. The
+ * lists used to be typed by hand and 29 names across 16 components named nothing at all, so
+ * they are generated from the styles files now — and this holds the two in step, in both
+ * directions, whichever a change touches.
+ */
+describe("every mod hook a spec offers is read by its styles file", () => {
+	const hooksOf = (id: string): Set<string> | null => {
+		const path = join(LIB, id, `${id}.styles.imba`);
+		if (!existsSync(path)) return null;
+		const body = readFileSync(path, "utf8").split("# ==== Mod hooks")[0]!;
+		return new Set([...body.matchAll(/var\(\s*(--mod-[a-zA-Z0-9-]+)/g)].map((m) => m[1]!));
+	};
+	for (const doc of docs) {
+		const mods = doc.mods ?? [];
+		if (!mods.length) continue;
+		test(doc.id, () => {
+			const read = hooksOf(doc.id);
+			expect(read, `no styles file for ${doc.id}`).not.toBeNull();
+			expect([...mods].sort()).toEqual([...read!].sort());
 		});
 	}
 });

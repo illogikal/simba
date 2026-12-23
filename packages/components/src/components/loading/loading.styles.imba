@@ -7,7 +7,7 @@
 # Everything the Loading is drawn with.
 
 global css .spectrum-Loading
-	--mod-loading-scrim-color: rgb(var(--spectrum-gray-50-rgb), 0.75)
+	--spectrum-loading-scrim-color: rgb(var(--spectrum-gray-50-rgb), 0.75)
 
 # In the line: the spinner sits where it is written, with nothing around it.
 global css .spectrum-Loading--inline
@@ -29,7 +29,7 @@ global css .spectrum-Loading--fill
 	display: flex
 	align-items: center
 	justify-content: center
-	background-color: var(--mod-loading-scrim-color)
+	background-color: var(--mod-loading-scrim-color, var(--spectrum-loading-scrim-color))
 	z-index: 1
 
 # Over the whole window, wherever the page is scrolled to.
@@ -39,7 +39,7 @@ global css .spectrum-Loading--screen
 	display: flex
 	align-items: center
 	justify-content: center
-	background-color: var(--mod-loading-scrim-color)
+	background-color: var(--mod-loading-scrim-color, var(--spectrum-loading-scrim-color))
 	z-index: 1000
 
 # Nothing is drawn before the delay is up, and an empty box should take no room and catch no

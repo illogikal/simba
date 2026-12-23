@@ -1626,7 +1626,7 @@ const zh: Messages = {
 			},
 		},
 
-		"in-field-button": {
+		"infield-button": {
 			name: "字段内按钮",
 			description: "贴在字段末端的按钮：打开列表的尖角、加减数值的上下两半、显示密码的眼睛。",
 			props: {
@@ -3299,6 +3299,19 @@ const zh: Messages = {
 		value: "值",
 		overrideName: "覆盖 %{name}",
 		none: "没有匹配的自定义属性。",
+		sectionOwn: "自身的",
+		sectionOther: "经由此组件读取",
+		sectionGlobal: "全局",
+		kindColor: "颜色",
+		kindSize: "尺寸",
+		kindSpacing: "间距",
+		kindCorner: "圆角",
+		kindType: "文字",
+		kindMotion: "动效",
+		kindLayout: "布局",
+		kindOther: "未分类",
+		states: "%{count} 个状态",
+		collapse: "隐藏状态",
 	},
 	iconPicker: {
 		none: "没有匹配的图标",

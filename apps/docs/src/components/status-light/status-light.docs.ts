@@ -36,5 +36,4 @@ export const statusLightDocs = defineDocs({
 		{ id: "disabled", values: { label: "Archived", disabled: true } },
 	],
 	slots: ["default"],
-	mods: ["--mod-status-light-dot-color", "--mod-status-light-font-color", "--mod-status-light-dot-size"],
 });

@@ -78,5 +78,4 @@ export const actionGroupDocs = defineDocs({
 					`<ActionButton item icon='${icon}' label='${label}'${values.showLabels ? "" : " hideLabel"}>`,
 			),
 	},
-	mods: [],
 });

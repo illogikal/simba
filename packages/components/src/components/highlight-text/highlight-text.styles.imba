@@ -12,9 +12,9 @@
 # Both come from the tag, which sets --mod-highlight-text-* from the store.
 global css .spectrum-HighlightText
 	display: inline
-	background-image: linear-gradient(var(--mod-highlight-text-color), var(--mod-highlight-text-color))
-	background-size: 100% var(--mod-highlight-text-size)
-	background-position: var(--mod-highlight-text-position)
+	background-image: linear-gradient(var(--mod-highlight-text-color, var(--spectrum-highlight-text-color)), var(--mod-highlight-text-color, var(--spectrum-highlight-text-color)))
+	background-size: 100% var(--mod-highlight-text-size, var(--spectrum-highlight-text-size))
+	background-position: var(--mod-highlight-text-position, var(--spectrum-highlight-text-position))
 	background-repeat: no-repeat
 	# the stripe is drawn behind every line the words run onto, not just the first
 	box-decoration-break: clone

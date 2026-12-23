@@ -284,7 +284,7 @@ export tag ColorField
 								@click.stop=handleClear
 							>
 						# A swatch of what is in the field, which is also the way to the picker. A
-						# bare Swatch rather than one of Spectrum's in-field buttons, because what
+						# bare Swatch rather than one of Spectrum's infield buttons, because what
 						# it has to show is a color.
 						<Swatch$swatch.spectrum-ColorField-swatch
 							color=store.swatchColor

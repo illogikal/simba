@@ -14,7 +14,7 @@ global css .spectrum-MillerColumns
 	align-items: stretch
 	overflow-x: auto
 	overflow-y: hidden
-	block-size: var(--mod-miller-columns-height)
+	block-size: var(--mod-miller-columns-height, var(--spectrum-miller-columns-height))
 	border: 1px solid var(--spectrum-gray-300)
 	border-radius: var(--spectrum-corner-radius-100)
 	background: var(--spectrum-background-layer-2-color)
@@ -22,8 +22,8 @@ global css .spectrum-MillerColumns
 # Each column is as wide as it is told, scrolls on its own, and is marked off from the next
 # one by a line rather than a gap, so the columns read as one surface.
 global css .spectrum-MillerColumns-column
-	flex: 0 0 var(--mod-miller-columns-column-width)
-	inline-size: var(--mod-miller-columns-column-width)
+	flex: 0 0 var(--mod-miller-columns-column-width, var(--spectrum-miller-columns-column-width))
+	inline-size: var(--mod-miller-columns-column-width, var(--spectrum-miller-columns-column-width))
 	overflow-y: auto
 	padding: var(--spectrum-spacing-75)
 	border-inline-end: 1px solid var(--spectrum-gray-300)
