@@ -74,5 +74,4 @@ export const colorFieldDocs = defineDocs({
 		{ id: "disabled", values: { label: "Brand color", value: "#663399", disabled: true } },
 	],
 	events: ["change", "input", "open"],
-	mods: ["--mod-color-field-swatch-size"],
 });

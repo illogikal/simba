@@ -70,5 +70,4 @@ export const actionBarDocs = defineDocs({
 		],
 	},
 	events: ["close"],
-	mods: [],
 });

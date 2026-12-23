@@ -41,5 +41,4 @@ export const checkboxDocs = defineDocs({
 		code: ["def remember checked", "\tsettings.remember = checked"],
 		attribute: "@change=(do remember($1.detail.checked))",
 	},
-	mods: [],
 });

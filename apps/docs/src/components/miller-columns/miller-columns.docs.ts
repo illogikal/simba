@@ -25,5 +25,4 @@ export const millerColumnsDocs = defineDocs({
 		{ id: "tall", values: { height: 400 } },
 	],
 	events: ["choose", "select"],
-	mods: [],
 });

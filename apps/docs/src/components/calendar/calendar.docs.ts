@@ -77,5 +77,4 @@ export const calendarDocs = defineDocs({
 		{ id: "disabled", values: { label: "Arrival", disabled: true, today: "2027-03-12", month: "2027-03-01" } },
 	],
 	events: ["change", "month"],
-	mods: ["--mod-calendar-day-background-selected", "--mod-calendar-focus-color", "--mod-calendar-disabled-opacity"],
 });

@@ -77,19 +77,19 @@ global css .spectrum-Stepper
 	--spectrum-stepper-animation-duration: var(--mod-stepper-animation-duration, var(--spectrum-animation-duration-100))
 
 global css .spectrum-Stepper, .spectrum-Stepper.spectrum-Stepper--sizeM
-	--spectrum-stepper-button-width: var(--mod-stepper-button-width, var(--spectrum-in-field-button-width-stacked-medium))
+	--spectrum-stepper-button-width: var(--mod-stepper-button-width, var(--spectrum-infield-button-width-stacked-medium))
 	--spectrum-stepper-height: var(--mod-stepper-height, var(--spectrum-component-height-100))
 
 global css .spectrum-Stepper.spectrum-Stepper--sizeS
-	--spectrum-stepper-button-width: var(--mod-stepper-button-width, var(--spectrum-in-field-button-width-stacked-small))
+	--spectrum-stepper-button-width: var(--mod-stepper-button-width, var(--spectrum-infield-button-width-stacked-small))
 	--spectrum-stepper-height: var(--mod-stepper-height, var(--spectrum-component-height-75))
 
 global css .spectrum-Stepper.spectrum-Stepper--sizeL
-	--spectrum-stepper-button-width: var(--mod-stepper-button-width, var(--spectrum-in-field-button-width-stacked-large))
+	--spectrum-stepper-button-width: var(--mod-stepper-button-width, var(--spectrum-infield-button-width-stacked-large))
 	--spectrum-stepper-height: var(--mod-stepper-height, var(--spectrum-component-height-200))
 
 global css .spectrum-Stepper.spectrum-Stepper--sizeXL
-	--spectrum-stepper-button-width: var(--mod-stepper-button-width, var(--spectrum-in-field-button-width-stacked-extra-large))
+	--spectrum-stepper-button-width: var(--mod-stepper-button-width, var(--spectrum-infield-button-width-stacked-extra-large))
 	--spectrum-stepper-height: var(--mod-stepper-height, var(--spectrum-component-height-300))
 
 global css .spectrum-Stepper.is-disabled

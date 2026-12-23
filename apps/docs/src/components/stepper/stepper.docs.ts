@@ -40,5 +40,4 @@ export const stepperDocs = defineDocs({
 		attribute: "@change=changed",
 	},
 	events: ["change"],
-	mods: ["--mod-stepper-border-color-default", "--mod-stepper-button-background-color-hover"],
 });

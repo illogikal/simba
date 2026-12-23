@@ -85,5 +85,4 @@ export const actionMenuDocs = defineDocs({
 		],
 		attribute: "@select=pickRow",
 	},
-	mods: [],
 });

@@ -32,10 +32,4 @@ export const dividerDocs = defineDocs({
 		{ id: "labelled", values: { label: "or" } },
 		{ id: "vertical", values: { vertical: true } },
 	],
-	mods: [
-		"--mod-divider-thickness",
-		"--mod-divider-background-color",
-		"--mod-divider-label-gap",
-		"--mod-divider-label-color",
-	],
 });

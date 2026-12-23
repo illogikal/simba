@@ -22,7 +22,7 @@ global css .spectrum-ClearButton
 	--spectrum-clear-button-background-color-key-focus: rgb(0 0 0 / 0%)
 	--spectrum-clear-button-height: var(--spectrum-component-height-100)
 	--spectrum-clear-button-width: var(--spectrum-component-height-100)
-	--spectrum-clear-button-padding: var(--spectrum-in-field-button-edge-to-fill)
+	--spectrum-clear-button-padding: var(--spectrum-infield-button-edge-to-fill)
 	--spectrum-clear-button-icon-color: var(--spectrum-neutral-content-color-default)
 	--spectrum-clear-button-icon-color-hover: var(--spectrum-neutral-content-color-hover)
 	--spectrum-clear-button-icon-color-down: var(--spectrum-neutral-content-color-down)

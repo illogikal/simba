@@ -63,5 +63,4 @@ export const avatarDocs = defineDocs({
 		{ id: "small", values: { name: "Katherine Johnson", size: "XS" } },
 		{ id: "disabled", values: { name: "Ada Lovelace", disabled: true } },
 	],
-	mods: [],
 });

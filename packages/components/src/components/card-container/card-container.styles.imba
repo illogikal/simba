@@ -12,14 +12,14 @@
 # like. The gap and the smallest card come from the store, as two custom properties.
 global css .spectrum-CardContainer
 	display: grid
-	grid-template-columns: repeat(auto-fill, minmax(var(--mod-card-container-min, 240px), 1fr))
-	gap: var(--mod-card-container-gap, var(--spectrum-spacing-300))
+	grid-template-columns: repeat(auto-fill, minmax(var(--mod-card-container-min, var(--spectrum-card-container-min, 240px)), 1fr))
+	gap: var(--mod-card-container-gap, var(--spectrum-card-container-gap, var(--spectrum-spacing-300)))
 	# stretched, not start-aligned: cards in a row that end at the same line read as a set,
 	# and each card fills the height its row was given
 	align-items: stretch
 
 global css .spectrum-CardContainer--padded
-	padding: var(--mod-card-container-gap, var(--spectrum-spacing-300))
+	padding: var(--mod-card-container-gap, var(--spectrum-card-container-gap, var(--spectrum-spacing-300)))
 
 # One row that scrolls sideways, for a shelf under a heading. The cards hold their width
 # rather than squeezing, and the row keeps a little room under it for the scrollbar.
@@ -32,7 +32,7 @@ global css .spectrum-CardContainer--scrolls
 	scroll-snap-type: x proximity
 
 global css .spectrum-CardContainer--scrolls > *
-	flex: 0 0 var(--mod-card-container-min, 240px)
+	flex: 0 0 var(--mod-card-container-min, var(--spectrum-card-container-min, 240px))
 	scroll-snap-align: start
 
 # The scrolling row takes focus, so it shows that it has it.

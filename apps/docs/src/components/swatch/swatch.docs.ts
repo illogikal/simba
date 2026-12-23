@@ -44,5 +44,4 @@ export const swatchDocs = defineDocs({
 		attribute: "@click=(do pick($1.detail.value))",
 	},
 	events: ["click"],
-	mods: ["--mod-swatch-border-color", "--mod-swatch-border-radius"],
 });

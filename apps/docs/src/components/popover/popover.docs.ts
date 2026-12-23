@@ -58,5 +58,4 @@ export const popoverDocs = defineDocs({
 	},
 	events: ["open", "dismiss"],
 	slots: ["default"],
-	mods: ["--mod-popover-background-color", "--mod-popover-border-color", "--mod-popover-corner-radius"],
 });

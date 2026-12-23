@@ -36,10 +36,4 @@ export const floatingActionButtonDocs = defineDocs({
 		{ id: "disabled", values: { disabled: true, label: "New message" } },
 	],
 	events: ["click"],
-	mods: [
-		"--mod-floating-action-button-background-color",
-		"--mod-floating-action-button-icon-color",
-		"--mod-floating-action-button-size",
-		"--mod-floating-action-button-icon-size",
-	],
 });

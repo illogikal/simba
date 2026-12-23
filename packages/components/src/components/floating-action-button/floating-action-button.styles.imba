@@ -85,7 +85,7 @@ global css .spectrum-FloatingActionButton@focus-visible@after
 	inset-block: 0
 	inset-inline: 0
 	margin: calc(var(--mod-floating-action-button-focus-ring-gap, var(--spectrum-focus-indicator-gap)) * -1)
-	box-shadow: 0 0 0 var(--mod-floating-action-button-focus-ring-width, var(--spectrum-focus-indicator-thickness)) var(--mod-afloating-action-button-focus-ring-color, var(--spectrum-focus-indicator-color))
+	box-shadow: 0 0 0 var(--mod-floating-action-button-focus-ring-width, var(--spectrum-focus-indicator-thickness)) var(--mod-floating-action-button-focus-ring-color, var(--spectrum-focus-indicator-color))
 	border-radius: var(--mod-floating-action-button-border-radius, 50%)
 	pointer-events: none
 	content: ""
@@ -204,6 +204,7 @@ global css .spectrum-FloatingActionButton@disabled .spectrum-FloatingActionButto
 #   --mod-floating-action-button-drop-shadow-color
 #   --mod-floating-action-button-drop-shadow-x
 #   --mod-floating-action-button-drop-shadow-y
+#   --mod-floating-action-button-focus-ring-color
 #   --mod-floating-action-button-focus-ring-gap
 #   --mod-floating-action-button-focus-ring-width
 #   --mod-floating-action-button-icon-color
@@ -214,6 +215,3 @@ global css .spectrum-FloatingActionButton@disabled .spectrum-FloatingActionButto
 #   --mod-floating-action-button-margin
 #   --mod-floating-action-button-padding
 #   --mod-floating-action-button-size
-#
-# Global, for a token of the same name (see theme/tokens.styles.imba):
-#   --mod-afloating-action-button-focus-ring-color

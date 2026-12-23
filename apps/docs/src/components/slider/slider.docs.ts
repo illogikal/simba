@@ -43,5 +43,4 @@ export const sliderDocs = defineDocs({
 		attribute: "@change=changed",
 	},
 	events: ["input", "change"],
-	mods: ["--mod-slider-handle-background-color", "--mod-slider-track-fill-thickness"],
 });

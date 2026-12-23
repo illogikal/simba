@@ -22,7 +22,7 @@ global css .spectrum-ScrollMenu--end .spectrum-ScrollMenu-menu
 # is a line of CSS where the old implementation had a scroll handler on every ancestor and a
 # `fixed` element positioned by hand on every frame.
 global css .spectrum-ScrollMenu-menu
-	inline-size: var(--mod-scroll-menu-width, 220px)
+	inline-size: var(--mod-scroll-menu-width, var(--spectrum-scroll-menu-width, 220px))
 	position: sticky
 	inset-block-start: 0
 	align-self: start

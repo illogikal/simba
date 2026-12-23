@@ -93,5 +93,4 @@ export const pickerDocs = defineDocs({
 		attribute: "@change=chose",
 	},
 	events: ["change", "open"],
-	mods: ["--mod-picker-background-color", "--mod-picker-border-color", "--mod-picker-font-color"],
 });

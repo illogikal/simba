@@ -1,4 +1,3 @@
-import metadata from "@spectrum-css/progresscircle/metadata.json";
 import { PROGRESS_CIRCLE_COLORS, PROGRESS_CIRCLE_SIZES } from "simba/progress-circle";
 import { defineDocs, enumOptions } from "../../docs/spec";
 
@@ -52,7 +51,6 @@ export const progressCircleDocs = defineDocs({
 		{ id: "almostDone", values: { value: 90, size: "L" } },
 		{ id: "overAnImage", values: { color: "current", indeterminate: true } },
 	],
-	mods: (metadata as { modifiers: string[] }).modifiers,
 	// on the dark stage the text, and so a `current` circle, is white
 	stage: (values) => (values.color === "current" ? "dark" : "default"),
 });

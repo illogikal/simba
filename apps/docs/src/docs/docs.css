@@ -496,6 +496,55 @@ body {
 	font-size: var(--spectrum-font-size-75);
 }
 
+/* Sections and groups. A section says whose hook it is, a group says what kind of value it
+   takes; both come from the name, so neither needs a list anyone maintains. */
+.docs-ModsPanel-sectionRow th {
+	padding-block: 16px 4px;
+	font-size: var(--spectrum-font-size-100);
+	font-weight: var(--spectrum-bold-font-weight);
+	text-align: start;
+}
+
+.docs-ModsPanel-section:first-of-type .docs-ModsPanel-sectionRow th {
+	padding-block-start: 0;
+}
+
+.docs-ModsPanel-groupRow th {
+	padding-block: 10px 2px;
+	font-size: var(--spectrum-font-size-75);
+	font-weight: var(--spectrum-medium-font-weight, 500);
+	color: var(--spectrum-gray-700);
+	text-align: start;
+	text-transform: uppercase;
+	letter-spacing: 0.06em;
+}
+
+/* The states of one property, under the property itself. Indented rather than headed, because
+   a state is the same property in another mood and not a thing of its own. */
+.docs-ModsPanel-state td:first-child {
+	padding-inline-start: 28px;
+}
+
+.docs-ModsPanel-state td:first-child code {
+	color: var(--spectrum-gray-700);
+}
+
+.docs-ModsPanel-states {
+	margin-inline-start: 8px;
+	padding: 1px 6px;
+	border: 1px solid var(--spectrum-gray-300);
+	border-radius: var(--spectrum-corner-radius-75, 4px);
+	background: none;
+	color: var(--spectrum-gray-700);
+	font-size: var(--spectrum-font-size-50);
+	cursor: pointer;
+}
+
+.docs-ModsPanel-states:hover {
+	border-color: var(--spectrum-gray-400);
+	color: var(--spectrum-gray-900);
+}
+
 /* ---------- home ---------- */
 .docs-Cards {
 	display: grid;

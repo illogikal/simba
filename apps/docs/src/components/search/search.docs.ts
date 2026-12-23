@@ -70,5 +70,4 @@ export const searchDocs = defineDocs({
 		attribute: "@search=changed",
 	},
 	events: ["input", "search", "select", "clear", "tags", "open"],
-	mods: ["--mod-search-border-color-default", "--mod-search-spacing-inline-start"],
 });

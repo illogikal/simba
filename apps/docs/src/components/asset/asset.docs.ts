@@ -39,5 +39,4 @@ export const assetDocs = defineDocs({
 		// an image with nothing to show falls back to the file drawing
 		{ id: "empty", values: { src: "" } },
 	],
-	mods: [],
 });

@@ -104,7 +104,7 @@ global css .spectrum-AssetCard-assetContainer@before
 	position: absolute
 	inset-block: calc(var(--mod-assetcard-focus-ring-gap, var(--spectrum-assetcard-focus-ring-gap)) * -1)
 	inset-inline: calc(var(--mod-assetcard-focus-ring-gap, var(--spectrum-assetcard-focus-ring-gap)) * -1)
-	border: var(--mod-assetcard-focus-indicator-thickness, var(--spectrum-assetcard-focus-indicator-thickness)) solid var(--mod-assectcard-focus-indicator-color, var(--spectrum-assestcard-focus-indicator-color))
+	border: var(--mod-assetcard-focus-indicator-thickness, var(--spectrum-assetcard-focus-indicator-thickness)) solid var(--mod-assetcard-focus-indicator-color, var(--spectrum-assetcard-focus-indicator-color))
 	border-radius: var(--mod-assetcard-focus-ring-border-radius, var(--spectrum-assetcard-focus-ring-border-radius))
 	opacity: 0
 	pointer-events: none
@@ -213,7 +213,7 @@ global css .spectrum-AssetCard.is-drop-target .spectrum-AssetCard-selectionOverl
 	background-color: var(--mod-assetcard-overlay-background-color, var(--spectrum-assetcard-overlay-background-color))
 
 global css .spectrum-AssetCard.is-drop-target@active .spectrum-AssetCard-assetContainer@after, .spectrum-AssetCard.is-selected@active .spectrum-AssetCard-assetContainer@after
-	border-color: var(--highcontrast-assectcard-border-color-selected-down, var(--mod-assectcard-border-color-selected-down, var(--spectrum-assetcard-border-color-selected-down)))
+	border-color: var(--highcontrast-assetcard-border-color-selected-down, var(--mod-assetcard-border-color-selected-down, var(--spectrum-assetcard-border-color-selected-down)))
 
 global css .spectrum-AssetCard--highlightSelection.is-selected .spectrum-AssetCard-asset
 	inline-size: 90%
@@ -254,7 +254,7 @@ global css @media(forced-colors: active)
 		--highcontrast-assetcard-border-color-hover: Highlight
 		--highcontrast-assetcard-border-color-selected: Highlight
 		--highcontrast-assetcard-border-color-selected-hover: Highlight
-		--highcontrast-assectcard-border-color-selected-down: Highlight
+		--highcontrast-assetcard-border-color-selected-down: Highlight
 		--highcontrast-assetcard-selectionindicator-background-color-ordered: Highlight
 		--highcontrast-assetcard-selectionindicator-color: SelectedItemText
 	.spectrum-AssetCard .spectrum-AssetCard-selectionOrder
@@ -311,6 +311,7 @@ global css .spectrum-AssetCard .spectrum-AssetCard--checkboxSelection .spectrum-
 #   --mod-assetcard-border-color-down
 #   --mod-assetcard-border-color-hover
 #   --mod-assetcard-border-color-selected
+#   --mod-assetcard-border-color-selected-down
 #   --mod-assetcard-border-color-selected-hover
 #   --mod-assetcard-border-radius
 #   --mod-assetcard-content-font-family
@@ -321,6 +322,7 @@ global css .spectrum-AssetCard .spectrum-AssetCard--checkboxSelection .spectrum-
 #   --mod-assetcard-content-line-height
 #   --mod-assetcard-content-margin-block-start
 #   --mod-assetcard-content-text-color
+#   --mod-assetcard-focus-indicator-color
 #   --mod-assetcard-focus-indicator-thickness
 #   --mod-assetcard-focus-ring-border-radius
 #   --mod-assetcard-focus-ring-gap
@@ -348,7 +350,3 @@ global css .spectrum-AssetCard .spectrum-AssetCard--checkboxSelection .spectrum-
 #   --mod-assetcard-title-letter-spacing
 #   --mod-assetcard-title-line-height
 #   --mod-assetcard-title-text-color
-#
-# Global, for a token of the same name (see theme/tokens.styles.imba):
-#   --mod-assectcard-border-color-selected-down
-#   --mod-assectcard-focus-indicator-color

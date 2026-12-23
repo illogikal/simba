@@ -53,5 +53,4 @@ export const textAreaDocs = defineDocs({
 		attribute: "@input=(do save($1.detail.value))",
 	},
 	events: ["input", "change"],
-	mods: ["--mod-text-area-min-block-size", "--mod-textfield-border-color"],
 });

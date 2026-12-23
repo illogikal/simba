@@ -36,5 +36,4 @@ export const menuDocs = defineDocs({
 	},
 	events: ["select"],
 	slots: ["default"],
-	mods: [],
 });

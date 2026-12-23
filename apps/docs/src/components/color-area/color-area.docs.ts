@@ -51,5 +51,4 @@ export const colorAreaDocs = defineDocs({
 		],
 		attribute: "@change=(do pick($1.detail))",
 	},
-	mods: [],
 });

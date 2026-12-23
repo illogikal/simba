@@ -50,5 +50,4 @@ export const helpTextDocs = defineDocs({
 		{ id: "disabled", values: { disabled: true } },
 	],
 	slots: ["default"],
-	mods: [],
 });

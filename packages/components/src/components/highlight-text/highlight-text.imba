@@ -19,9 +19,9 @@ export * from './highlight-text.store'
 # in a <mark> of your own.
 export tag HighlightText
 	<self.spectrum-HighlightText
-		[--mod-highlight-text-color: {store.shownColor}]
-		[--mod-highlight-text-size: {store.bandSize}]
-		[--mod-highlight-text-position: {store.bandPosition}]
+		[--spectrum-highlight-text-color: {store.shownColor}]
+		[--spectrum-highlight-text-size: {store.bandSize}]
+		[--spectrum-highlight-text-position: {store.bandPosition}]
 	>
 		<slot> store.label
 

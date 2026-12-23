@@ -21,7 +21,7 @@ global css .spectrum-GalleryCard .spectrum-Card
 # ratio comes from the store, since a wall of album covers and a wall of screenshots are not
 # the same shape.
 global css .spectrum-Card-preview.spectrum-GalleryCard-preview
-	aspect-ratio: var(--mod-gallery-card-ratio, 3 / 2)
+	aspect-ratio: var(--mod-gallery-card-ratio, var(--spectrum-gallery-card-ratio, 3 / 2))
 	background-position: center
 	background-size: cover
 	background-repeat: no-repeat

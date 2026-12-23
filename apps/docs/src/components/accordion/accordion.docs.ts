@@ -49,5 +49,4 @@ export const accordionDocs = defineDocs({
 			"<AccordionItem label='Warranty'> 'Two years from the day it ships.'",
 		],
 	},
-	mods: [],
 });

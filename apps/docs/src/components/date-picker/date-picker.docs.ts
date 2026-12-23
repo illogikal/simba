@@ -55,5 +55,4 @@ export const datePickerDocs = defineDocs({
 		code: ["def setStart day", "\tbooking.start = day"],
 		attribute: "@change=(do setStart($1.detail.value))",
 	},
-	mods: ["--mod-date-picker-step-size", "--mod-date-picker-icon-size", "--mod-date-picker-focus-color"],
 });

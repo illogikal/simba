@@ -32,5 +32,4 @@ export const scrollMenuDocs = defineDocs({
 		imports: ["import { ScrollMenu } from 'simba/scroll-menu'"],
 		children: ["<section id='intro'> \"…\"", "<section id='terms'> \"…\""],
 	},
-	mods: ["--mod-scroll-menu-gap", "--mod-scroll-menu-height"],
 });

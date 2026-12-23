@@ -54,5 +54,4 @@ export const splitViewDocs = defineDocs({
 		attribute: "@change=changed",
 	},
 	events: ["input", "change"],
-	mods: ["--mod-splitview-handle-background-color", "--mod-splitview-handle-width"],
 });

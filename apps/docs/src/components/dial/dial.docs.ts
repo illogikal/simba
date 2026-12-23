@@ -36,5 +36,4 @@ export const dialDocs = defineDocs({
 		code: ["def setVolume value", "\tsettings.volume = value"],
 		attribute: "@input=(do setVolume($1.detail.value))",
 	},
-	mods: ["--mod-dial-value-spacing"],
 });

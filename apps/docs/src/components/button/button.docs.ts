@@ -1,4 +1,3 @@
-import metadata from "@spectrum-css/button/metadata.json";
 import { BUTTON_SIZES, BUTTON_TREATMENTS, BUTTON_TYPES, BUTTON_VARIANTS } from "simba/button";
 import { defineDocs, enumOptions } from "../../docs/spec";
 
@@ -198,6 +197,5 @@ export const buttonDocs = defineDocs({
 			},
 		},
 	],
-	mods: (metadata as { modifiers: string[] }).modifiers.filter((name) => name.startsWith("--mod-button-")),
 	stage: (values) => (values.variant === "light" ? "dark" : values.variant === "dark" ? "light" : "default"),
 });

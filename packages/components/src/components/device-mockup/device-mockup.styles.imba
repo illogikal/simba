@@ -81,7 +81,7 @@ global css .spectrum-DeviceMockup.is-scene .spectrum-DeviceMockup-phone
 
 global css .spectrum-DeviceMockup-phoneFrame
 	border-radius: var(--mod-device-mockup-phone-radius, 2rem)
-	padding: var(--mod-device-mockup-phone-bezel, 5px)
+	padding: var(--mod-device-mockup-phone-bezel-width, 5px)
 	overflow: hidden
 	background-color: var(--highcontrast-device-mockup-phone-color, var(--mod-device-mockup-phone-color, var(--spectrum-gray-200)))
 	box-shadow: var(--mod-device-mockup-shadow, var(--spectrum-drop-shadow-emphasized-default))
@@ -111,7 +111,7 @@ global css .spectrum-DeviceMockup-image
 #   --mod-device-mockup-browser-width-wide
 #   --mod-device-mockup-dot-color
 #   --mod-device-mockup-dot-size
-#   --mod-device-mockup-phone-bezel
+#   --mod-device-mockup-phone-bezel-width
 #   --mod-device-mockup-phone-color
 #   --mod-device-mockup-phone-min-height
 #   --mod-device-mockup-phone-radius

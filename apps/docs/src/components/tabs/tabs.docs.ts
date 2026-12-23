@@ -48,10 +48,4 @@ export const tabsDocs = defineDocs({
 			"<Tab value='billing' disabled> \"Billing\"",
 		],
 	},
-	mods: [
-		"--mod-tabs-selection-indicator-color",
-		"--mod-tabs-divider-size",
-		"--mod-tabs-item-horizontal-spacing",
-		"--mod-tabs-animation-duration",
-	],
 });

@@ -47,5 +47,4 @@ export const highlightTextDocs = defineDocs({
 		{ id: "aColorOfYourOwn", values: { ownColor: "rgb(0 0 0 / 0.12)" } },
 	],
 	slots: ["default"],
-	mods: [],
 });

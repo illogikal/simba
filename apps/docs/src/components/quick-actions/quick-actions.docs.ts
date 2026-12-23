@@ -35,5 +35,4 @@ export const quickActionsDocs = defineDocs({
 	},
 	events: [],
 	slots: ["default"],
-	mods: ["--mod-quick-actions-background-color", "--mod-quick-actions-overlay-color"],
 });

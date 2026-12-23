@@ -59,5 +59,4 @@ export const textFieldDocs = defineDocs({
 		attribute: "@input=(do save($1.detail.value))",
 	},
 	events: ["input", "change"],
-	mods: ["--mod-textfield-border-color", "--mod-textfield-corner-radius"],
 });

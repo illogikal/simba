@@ -26,5 +26,4 @@ export const buttonGroupDocs = defineDocs({
 		imports: ["import { Button } from 'simba/button'"],
 		children: ["<Button variant='accent' label='Save'>", "<Button treatment='outline' label='Cancel'>"],
 	},
-	mods: [],
 });

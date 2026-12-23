@@ -11,13 +11,13 @@
 # ---- @spectrum-css/sidenav/dist/index.css
 
 global css .spectrum-SideNav
-	--spectrum-sidenav-background-hover: var(--spectrum-gray-100)
-	--spectrum-sidenav-item-background-down: var(--spectrum-gray-200)
-	--spectrum-sidenav-background-key-focus: var(--spectrum-gray-100)
-	--spectrum-sidenav-item-background-default-selected: var(--spectrum-gray-100)
-	--spectrum-sidenav-background-hover-selected: var(--spectrum-gray-200)
-	--spectrum-sidenav-item-background-down-selected: var(--spectrum-gray-200)
-	--spectrum-sidenav-background-key-focus-selected: var(--spectrum-gray-100)
+	--spectrum-sidenav-background-color-hover: var(--spectrum-gray-100)
+	--spectrum-sidenav-item-background-color-down: var(--spectrum-gray-200)
+	--spectrum-sidenav-background-color-key-focus: var(--spectrum-gray-100)
+	--spectrum-sidenav-item-background-color-default-selected: var(--spectrum-gray-100)
+	--spectrum-sidenav-background-color-hover-selected: var(--spectrum-gray-200)
+	--spectrum-sidenav-item-background-color-down-selected: var(--spectrum-gray-200)
+	--spectrum-sidenav-background-color-key-focus-selected: var(--spectrum-gray-100)
 
 global css @media(forced-colors: active)
 	.spectrum-SideNav .spectrum-Icon
@@ -26,14 +26,14 @@ global css @media(forced-colors: active)
 		--highcontrast-sidenav-content-disabled-color: GrayText
 		--highcontrast-sidenav-focus-ring-color: Highlight
 		--highcontrast-sidenav-content-color-default-selected: SelectedItemText
-		--highcontrast-sidenav-item-background-default-selected: SelectedItem
-		--highcontrast-sidenav-background-key-focus-selected: Highlight
-		--highcontrast-sidenav-background-hover-selected: Highlight
-		--highcontrast-sidenav-item-background-down-selected: Highlight
-		--highcontrast-sidenav-item-background-down: Highlight
-		--highcontrast-sidenav-background-hover: Highlight
+		--highcontrast-sidenav-item-background-color-default-selected: SelectedItem
+		--highcontrast-sidenav-background-color-key-focus-selected: Highlight
+		--highcontrast-sidenav-background-color-hover-selected: Highlight
+		--highcontrast-sidenav-item-background-color-down-selected: Highlight
+		--highcontrast-sidenav-item-background-color-down: Highlight
+		--highcontrast-sidenav-background-color-hover: Highlight
 		--highcontrast-sidenav-content-color-hover: HighlightText
-		--highcontrast-sidenav-background-key-focus: Highlight
+		--highcontrast-sidenav-background-color-key-focus: Highlight
 		--highcontrast-sidenav-top-level-font-color: ButtonText
 		--highcontrast-sidenav-content-color-default: ButtonText
 		--highcontrast-sidenav-content-color-down: HighlightText
@@ -61,8 +61,8 @@ global css .spectrum-SideNav
 	--spectrum-sidenav-start-to-content-with-icon-third-level: var(--spectrum-side-navigation-with-icon-third-level-edge-to-text)
 	--spectrum-sidenav-heading-top-margin: var(--spectrum-side-navigation-item-to-header)
 	--spectrum-sidenav-heading-bottom-margin: var(--spectrum-side-navigation-header-to-item)
-	--spectrum-sidenav-background-disabled: rgb(0 0 0 / 0%)
-	--spectrum-sidenav-background-default: rgb(0 0 0 / 0%)
+	--spectrum-sidenav-background-color-disabled: rgb(0 0 0 / 0%)
+	--spectrum-sidenav-background-color-default: rgb(0 0 0 / 0%)
 	--spectrum-sidenav-header-color: var(--spectrum-gray-600)
 	--spectrum-sidenav-content-disabled-color: var(--spectrum-disabled-content-color)
 	--spectrum-sidenav-content-color-default: var(--spectrum-neutral-content-color-default)
@@ -104,21 +104,21 @@ global css .spectrum-SideNav-item
 	margin-inline: 0
 
 global css .spectrum-SideNav-item.is-disabled .spectrum-SideNav-itemLink
-	background-color: var(--mod-sidenav-background-disabled, var(--spectrum-sidenav-background-disabled))
+	background-color: var(--mod-sidenav-background-color-disabled, var(--spectrum-sidenav-background-color-disabled))
 	color: var(--highcontrast-sidenav-content-disabled-color, var(--mod-sidenav-content-disabled-color, var(--spectrum-sidenav-content-disabled-color)))
 	cursor: default
 	pointer-events: none
 
 global css .spectrum-SideNav-item.is-selected .spectrum-SideNav-itemLink
-	background-color: var(--highcontrast-sidenav-item-background-default-selected, var(--mod-sidenav-item-background-default-selected, var(--spectrum-sidenav-item-background-default-selected)))
+	background-color: var(--highcontrast-sidenav-item-background-color-default-selected, var(--mod-sidenav-item-background-color-default-selected, var(--spectrum-sidenav-item-background-color-default-selected)))
 	color: var(--highcontrast-sidenav-content-color-default-selected, var(--mod-sidenav-content-color-default-selected, var(--spectrum-sidenav-content-color-default-selected)))
 
 global css .spectrum-SideNav-item.is-selected .spectrum-SideNav-itemLink@active
-	background-color: var(--highcontrast-sidenav-item-background-down-selected, var(--mod-sidenav-item-background-down-selected, var(--spectrum-sidenav-item-background-down-selected)))
+	background-color: var(--highcontrast-sidenav-item-background-color-down-selected, var(--mod-sidenav-item-background-color-down-selected, var(--spectrum-sidenav-item-background-color-down-selected)))
 	color: var(--mod-sidenav-content-color-down-selected, var(--spectrum-sidenav-content-color-down-selected))
 
 global css .spectrum-SideNav-item.is-selected .spectrum-SideNav-itemLink.is-keyboardFocused, .spectrum-SideNav-item.is-selected .spectrum-SideNav-itemLink@focus-visible
-	background-color: var(--highcontrast-sidenav-background-key-focus-selected, var(--mod-sidenav-background-key-focus-selected, var(--spectrum-sidenav-background-key-focus-selected)))
+	background-color: var(--highcontrast-sidenav-background-color-key-focus-selected, var(--mod-sidenav-background-color-key-focus-selected, var(--spectrum-sidenav-background-color-key-focus-selected)))
 	color: var(--mod-sidenav-content-color-key-focus-selected, var(--spectrum-sidenav-content-color-key-focus-selected))
 
 global css .spectrum-SideNav-itemLink
@@ -136,7 +136,7 @@ global css .spectrum-SideNav-itemLink
 	transition-timing-function: ease-out, ease-out
 	transition-delay: 0s, 0s
 	border-radius: var(--mod-sidenav-border-radius, var(--spectrum-sidenav-border-radius))
-	background-color: var(--mod-sidenav-background-default, var(--spectrum-sidenav-background-default))
+	background-color: var(--mod-sidenav-background-color-default, var(--spectrum-sidenav-background-color-default))
 	color: var(--highcontrast-sidenav-content-color-default, var(--mod-sidenav-content-color-default, var(--spectrum-sidenav-content-color-default)))
 	inline-size: var(--mod-sidenav-width, var(--spectrum-sidenav-width))
 	min-inline-size: var(--mod-sidenav-min-width, var(--spectrum-sidenav-min-width))
@@ -163,20 +163,20 @@ global css .spectrum-SideNav-itemLink .spectrum-Icon
 
 global css @media(hover: hover)
 	.spectrum-SideNav-item.is-selected .spectrum-SideNav-itemLink@hover
-		background-color: var(--highcontrast-sidenav-background-hover-selected, var(--mod-sidenav-background-hover-selected, var(--spectrum-sidenav-background-hover-selected)))
+		background-color: var(--highcontrast-sidenav-background-color-hover-selected, var(--mod-sidenav-background-color-hover-selected, var(--spectrum-sidenav-background-color-hover-selected)))
 		color: var(--mod-sidenav-content-color-hover-selected, var(--spectrum-sidenav-content-color-hover-selected))
 	.spectrum-SideNav-itemLink@hover
-		background-color: var(--highcontrast-sidenav-background-hover, var(--mod-sidenav-background-hover, var(--spectrum-sidenav-background-hover)))
+		background-color: var(--highcontrast-sidenav-background-color-hover, var(--mod-sidenav-background-color-hover, var(--spectrum-sidenav-background-color-hover)))
 		color: var(--highcontrast-sidenav-content-color-hover, var(--mod-sidenav-content-color-hover, var(--spectrum-sidenav-content-color-hover)))
 
 global css .spectrum-SideNav-itemLink@active
-	background-color: var(--highcontrast-sidenav-item-background-down, var(--mod-sidenav-item-background-down, var(--spectrum-sidenav-item-background-down)))
+	background-color: var(--highcontrast-sidenav-item-background-color-down, var(--mod-sidenav-item-background-color-down, var(--spectrum-sidenav-item-background-color-down)))
 	color: var(--highcontrast-sidenav-content-color-down, var(--mod-sidenav-content-color-down, var(--spectrum-sidenav-content-color-down)))
 
 global css .spectrum-SideNav-itemLink.is-keyboardFocused, .spectrum-SideNav-itemLink@focus-visible
 	outline: var(--highcontrast-sidenav-focus-ring-color, var(--mod-sidenav-focus-ring-color, var(--spectrum-sidenav-focus-ring-color))) solid var(--mod-sidenav-focus-ring-size, var(--spectrum-sidenav-focus-ring-size))
 	outline-offset: var(--mod-sidenav-focus-ring-gap, var(--spectrum-sidenav-focus-ring-gap))
-	background-color: var(--highcontrast-sidenav-background-key-focus, var(--mod-sidenav-background-key-focus, var(--spectrum-sidenav-background-key-focus)))
+	background-color: var(--highcontrast-sidenav-background-color-key-focus, var(--mod-sidenav-background-color-key-focus, var(--spectrum-sidenav-background-color-key-focus)))
 	color: var(--mod-sidenav-content-color-key-focus, var(--spectrum-sidenav-content-color-key-focus))
 
 global css .spectrum-SideNav-heading
@@ -261,12 +261,12 @@ global css .spectrum-SideNav-itemHeading .spectrum-SideNav-itemList
 # list of what the file reads, not a declaration of it.
 #
 # Its own:
-#   --mod-sidenav-background-default
-#   --mod-sidenav-background-disabled
-#   --mod-sidenav-background-hover
-#   --mod-sidenav-background-hover-selected
-#   --mod-sidenav-background-key-focus
-#   --mod-sidenav-background-key-focus-selected
+#   --mod-sidenav-background-color-default
+#   --mod-sidenav-background-color-disabled
+#   --mod-sidenav-background-color-hover
+#   --mod-sidenav-background-color-hover-selected
+#   --mod-sidenav-background-color-key-focus
+#   --mod-sidenav-background-color-key-focus-selected
 #   --mod-sidenav-border-radius
 #   --mod-sidenav-bottom-to-label
 #   --mod-sidenav-content-color-default
@@ -292,9 +292,9 @@ global css .spectrum-SideNav-itemHeading .spectrum-SideNav-itemList
 #   --mod-sidenav-icon-size
 #   --mod-sidenav-icon-spacing
 #   --mod-sidenav-inline-padding
-#   --mod-sidenav-item-background-default-selected
-#   --mod-sidenav-item-background-down
-#   --mod-sidenav-item-background-down-selected
+#   --mod-sidenav-item-background-color-default-selected
+#   --mod-sidenav-item-background-color-down
+#   --mod-sidenav-item-background-color-down-selected
 #   --mod-sidenav-max-width
 #   --mod-sidenav-min-height
 #   --mod-sidenav-min-width

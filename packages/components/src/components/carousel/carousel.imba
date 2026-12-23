@@ -310,7 +310,7 @@ export tag Carousel
 				<div$track.spectrum-Carousel-track
 					.spectrum-Carousel-track--drifting=(store.isContinuous and store.autoplay)
 					tabIndex='0'
-					style="--mod-carousel-per-view: {Math.max(1, Math.round(store.perView))}"
+					style="--spectrum-carousel-per-view: {Math.max(1, Math.round(store.perView))}"
 					@scroll.passive.debounce(120ms)=handleScroll
 					@keydown=handleKeydown
 				>

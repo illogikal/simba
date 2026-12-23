@@ -40,10 +40,4 @@ export const carouselDocs = defineDocs({
 		imports: ["import { Carousel } from 'simba/carousel'"],
 		children: ["<img src='/images/photo.svg' alt=''>", "<img src='/images/photo.svg' alt=''>"],
 	},
-	mods: [
-		"--mod-carousel-gap",
-		"--mod-carousel-dot-size",
-		"--mod-carousel-dot-color",
-		"--mod-carousel-dot-color-current",
-	],
 });

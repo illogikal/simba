@@ -17,10 +17,4 @@ export const dropIndicatorDocs = defineDocs({
 		{ id: "vertical", values: { vertical: true } },
 		{ id: "labelled", values: { label: "Drop here" } },
 	],
-	mods: [
-		"--mod-dropindicator-border-color",
-		"--mod-dropindicator-border-size",
-		"--mod-dropindicator-circle-color",
-		"--mod-dropindicator-circle-size",
-	],
 });

@@ -35,5 +35,4 @@ export const pickerButtonDocs = defineDocs({
 		{ id: "quietOpen", values: { quiet: true, open: true } },
 	],
 	events: ["click"],
-	mods: ["--mod-picker-button-background-color", "--mod-picker-button-border-color", "--mod-picker-button-icon-color"],
 });

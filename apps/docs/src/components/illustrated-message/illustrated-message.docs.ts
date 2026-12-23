@@ -57,5 +57,4 @@ export const illustratedMessageDocs = defineDocs({
 		{ id: "wordsOnly", values: { illustration: "none" } },
 	],
 	slots: ["default", "illustration", "heading", "cta"],
-	mods: [],
 });

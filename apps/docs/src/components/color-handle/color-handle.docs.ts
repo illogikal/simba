@@ -20,5 +20,4 @@ export const colorHandleDocs = defineDocs({
 		{ id: "disabled", values: { disabled: true } },
 	],
 	slots: [],
-	mods: [],
 });

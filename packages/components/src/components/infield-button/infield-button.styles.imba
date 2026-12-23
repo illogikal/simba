@@ -26,13 +26,13 @@ global css .spectrum-InfieldButton
 	--spectrum-infield-button-background-color-key-focus: var(--spectrum-gray-200)
 	--spectrum-infield-button-height: var(--spectrum-component-height-100)
 	--spectrum-infield-button-width: var(--spectrum-component-height-100)
-	--spectrum-infield-button-stacked-border-radius-reset: var(--spectrum-in-field-button-fill-stacked-inner-border-rounding)
-	--spectrum-infield-button-edge-to-fill: var(--spectrum-in-field-button-edge-to-fill)
-	--spectrum-infield-button-inner-edge-to-fill: var(--spectrum-in-field-button-stacked-inner-edge-to-fill)
+	--spectrum-infield-button-stacked-border-radius-reset: var(--spectrum-infield-button-fill-stacked-inner-border-rounding)
+	--spectrum-infield-button-edge-to-fill: var(--spectrum-infield-button-edge-to-fill)
+	--spectrum-infield-button-inner-edge-to-fill: var(--spectrum-infield-button-stacked-inner-edge-to-fill)
 	--spectrum-infield-button-fill-padding: 0px
-	--spectrum-infield-button-stacked-fill-padding-inline: var(--spectrum-in-field-button-edge-to-disclosure-icon-stacked-medium)
-	--spectrum-infield-button-stacked-fill-padding-outer: var(--spectrum-in-field-button-outer-edge-to-disclosure-icon-stacked-medium)
-	--spectrum-infield-button-stacked-fill-padding-inner: var(--spectrum-in-field-button-inner-edge-to-disclosure-icon-stacked-medium)
+	--spectrum-infield-button-stacked-fill-padding-inline: var(--spectrum-infield-button-edge-to-disclosure-icon-stacked-medium)
+	--spectrum-infield-button-stacked-fill-padding-outer: var(--spectrum-infield-button-outer-edge-to-disclosure-icon-stacked-medium)
+	--spectrum-infield-button-stacked-fill-padding-inner: var(--spectrum-infield-button-inner-edge-to-disclosure-icon-stacked-medium)
 	--spectrum-infield-button-icon-color: var(--spectrum-neutral-content-color-default)
 	--spectrum-infield-button-icon-color-hover: var(--spectrum-neutral-content-color-hover)
 	--spectrum-infield-button-icon-color-down: var(--spectrum-neutral-content-color-down)
@@ -52,35 +52,35 @@ global css .spectrum-InfieldButton@disabled
 global css .spectrum-InfieldButton.spectrum-InfieldButton--sizeS
 	--spectrum-infield-button-height: var(--spectrum-component-height-75)
 	--spectrum-infield-button-width: var(--spectrum-component-height-75)
-	--spectrum-infield-button-stacked-fill-padding-inline: var(--spectrum-in-field-button-edge-to-disclosure-icon-stacked-small)
-	--spectrum-infield-button-stacked-fill-padding-outer: var(--spectrum-in-field-button-outer-edge-to-disclosure-icon-stacked-small)
-	--spectrum-infield-button-stacked-fill-padding-inner: var(--spectrum-in-field-button-inner-edge-to-disclosure-icon-stacked-small)
+	--spectrum-infield-button-stacked-fill-padding-inline: var(--spectrum-infield-button-edge-to-disclosure-icon-stacked-small)
+	--spectrum-infield-button-stacked-fill-padding-outer: var(--spectrum-infield-button-outer-edge-to-disclosure-icon-stacked-small)
+	--spectrum-infield-button-stacked-fill-padding-inner: var(--spectrum-infield-button-inner-edge-to-disclosure-icon-stacked-small)
 
 global css .spectrum-InfieldButton.spectrum-InfieldButton--sizeL
 	--spectrum-infield-button-height: var(--spectrum-component-height-200)
 	--spectrum-infield-button-width: var(--spectrum-component-height-200)
-	--spectrum-infield-button-stacked-fill-padding-inline: var(--spectrum-in-field-button-edge-to-disclosure-icon-stacked-large)
-	--spectrum-infield-button-stacked-fill-padding-outer: var(--spectrum-in-field-button-outer-edge-to-disclosure-icon-stacked-large)
-	--spectrum-infield-button-stacked-fill-padding-inner: var(--spectrum-in-field-button-inner-edge-to-disclosure-icon-stacked-large)
+	--spectrum-infield-button-stacked-fill-padding-inline: var(--spectrum-infield-button-edge-to-disclosure-icon-stacked-large)
+	--spectrum-infield-button-stacked-fill-padding-outer: var(--spectrum-infield-button-outer-edge-to-disclosure-icon-stacked-large)
+	--spectrum-infield-button-stacked-fill-padding-inner: var(--spectrum-infield-button-inner-edge-to-disclosure-icon-stacked-large)
 
 global css .spectrum-InfieldButton.spectrum-InfieldButton--sizeXL
 	--spectrum-infield-button-height: var(--spectrum-component-height-300)
 	--spectrum-infield-button-width: var(--spectrum-component-height-300)
-	--spectrum-infield-button-stacked-fill-padding-inline: var(--spectrum-in-field-button-edge-to-disclosure-icon-stacked-extra-large)
-	--spectrum-infield-button-stacked-fill-padding-outer: var(--spectrum-in-field-button-outer-edge-to-disclosure-icon-stacked-extra-large)
-	--spectrum-infield-button-stacked-fill-padding-inner: var(--spectrum-in-field-button-inner-edge-to-disclosure-icon-stacked-extra-large)
+	--spectrum-infield-button-stacked-fill-padding-inline: var(--spectrum-infield-button-edge-to-disclosure-icon-stacked-extra-large)
+	--spectrum-infield-button-stacked-fill-padding-outer: var(--spectrum-infield-button-outer-edge-to-disclosure-icon-stacked-extra-large)
+	--spectrum-infield-button-stacked-fill-padding-inner: var(--spectrum-infield-button-inner-edge-to-disclosure-icon-stacked-extra-large)
 
 global css .spectrum-InfieldButton.spectrum-InfieldButton--bottom, .spectrum-InfieldButton.spectrum-InfieldButton--top
-	--mod-infield-button-width: var(--mod-infield-button-width-stacked, var(--spectrum-in-field-button-width-stacked-medium))
+	--mod-infield-button-width: var(--mod-infield-button-width-stacked, var(--spectrum-infield-button-width-stacked-medium))
 
 global css .spectrum-InfieldButton.spectrum-InfieldButton--bottom.spectrum-InfieldButton--sizeS, .spectrum-InfieldButton.spectrum-InfieldButton--top.spectrum-InfieldButton--sizeS
-	--mod-infield-button-width: var(--mod-infield-button-width-stacked, var(--spectrum-in-field-button-width-stacked-small))
+	--mod-infield-button-width: var(--mod-infield-button-width-stacked, var(--spectrum-infield-button-width-stacked-small))
 
 global css .spectrum-InfieldButton.spectrum-InfieldButton--bottom.spectrum-InfieldButton--sizeL, .spectrum-InfieldButton.spectrum-InfieldButton--top.spectrum-InfieldButton--sizeL
-	--mod-infield-button-width: var(--mod-infield-button-width-stacked, var(--spectrum-in-field-button-width-stacked-large))
+	--mod-infield-button-width: var(--mod-infield-button-width-stacked, var(--spectrum-infield-button-width-stacked-large))
 
 global css .spectrum-InfieldButton.spectrum-InfieldButton--bottom.spectrum-InfieldButton--sizeXL, .spectrum-InfieldButton.spectrum-InfieldButton--top.spectrum-InfieldButton--sizeXL
-	--mod-infield-button-width: var(--mod-infield-button-width-stacked, var(--spectrum-in-field-button-width-stacked-extra-large))
+	--mod-infield-button-width: var(--mod-infield-button-width-stacked, var(--spectrum-infield-button-width-stacked-extra-large))
 
 global css .spectrum-InfieldButton.spectrum-InfieldButton--quiet
 	--mod-infield-button-background-color: var(--mod-infield-button-background-color-quiet, rgb(0 0 0 / 0%))
@@ -216,9 +216,9 @@ global css .spectrum.spectrum--express
 	--system-infield-button-disabled-border-color: var(--spectrum-gray-200)
 
 #
-# Everything the InFieldButton adds to Spectrum. Spectrum's own rules are above.
+# Everything the InfieldButton adds to Spectrum. Spectrum's own rules are above.
 
-global css .spectrum-InFieldButton
+global css .spectrum-InfieldButton-host
 	display: inline-block
 
 # ==== Mod hooks read by this file (generated by `bun run styles`) ====

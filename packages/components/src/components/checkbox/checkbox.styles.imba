@@ -212,7 +212,7 @@ global css .spectrum-Checkbox-input@focus-visible + .spectrum-Checkbox-box@befor
 
 global css .spectrum-Checkbox-input@focus-visible + .spectrum-Checkbox-box@after
 	forced-color-adjust: none
-	box-shadow: 0 0 0 var(--mod-checkbox-focus-indicator-thinkness, var(--spectrum-checkbox-focus-indicator-thickness)) var(--highcontrast-checkbox-focus-indicator-color, var(--mod-checkbox-focus-indicator-color, var(--spectrum-checkbox-focus-indicator-color)))
+	box-shadow: 0 0 0 var(--mod-checkbox-focus-indicator-thickness, var(--spectrum-checkbox-focus-indicator-thickness)) var(--highcontrast-checkbox-focus-indicator-color, var(--mod-checkbox-focus-indicator-color, var(--spectrum-checkbox-focus-indicator-color)))
 	margin: calc(var(--mod-checkbox-focus-indicator-gap, var(--spectrum-checkbox-focus-indicator-gap)) * -1)
 
 global css .spectrum-Checkbox-input@focus-visible + .spectrum-Checkbox-label
@@ -389,7 +389,7 @@ global css .spectrum-Checkbox-host .spectrum-Checkbox.is-readOnly .spectrum-Chec
 #   --mod-checkbox-emphasized-color-hover
 #   --mod-checkbox-focus-indicator-color
 #   --mod-checkbox-focus-indicator-gap
-#   --mod-checkbox-focus-indicator-thinkness
+#   --mod-checkbox-focus-indicator-thickness
 #   --mod-checkbox-font-size
 #   --mod-checkbox-height
 #   --mod-checkbox-invalid-color-default

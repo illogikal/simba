@@ -825,14 +825,14 @@ global css .spectrum-Button-host a.spectrum-Button.is-disabled
 # white and black colors Spectrum uses for static buttons, so they look the same in every
 # theme (light for dark backgrounds, dark for light ones). Each has a fill and an outline.
 global css .spectrum--light
-	--mod-button-warning-fill: var(--spectrum-yellow-400)
-	--mod-button-warning-fill-hover: var(--spectrum-yellow-500)
-	--mod-button-warning-fill-down: var(--spectrum-yellow-600)
+	--spectrum-button-warning-fill: var(--spectrum-yellow-400)
+	--spectrum-button-warning-fill-hover: var(--spectrum-yellow-500)
+	--spectrum-button-warning-fill-down: var(--spectrum-yellow-600)
 
 global css .spectrum--dark
-	--mod-button-warning-fill: var(--spectrum-yellow-1300)
-	--mod-button-warning-fill-hover: var(--spectrum-yellow-1200)
-	--mod-button-warning-fill-down: var(--spectrum-yellow-1100)
+	--spectrum-button-warning-fill: var(--spectrum-yellow-1300)
+	--spectrum-button-warning-fill-hover: var(--spectrum-yellow-1200)
+	--spectrum-button-warning-fill-down: var(--spectrum-yellow-1100)
 
 global css .spectrum-Button-host .spectrum-Button.spectrum-Button--success
 	--spectrum-button-background-color-default: var(--spectrum-positive-background-color-default)
@@ -903,10 +903,10 @@ global css .spectrum-Button-host .spectrum-Button.spectrum-Button--danger.spectr
 	--spectrum-button-content-color-disabled: var(--spectrum-disabled-content-color)
 
 global css .spectrum-Button-host .spectrum-Button.spectrum-Button--warning
-	--spectrum-button-background-color-default: var(--mod-button-warning-fill)
-	--spectrum-button-background-color-hover: var(--mod-button-warning-fill-hover)
-	--spectrum-button-background-color-down: var(--mod-button-warning-fill-down)
-	--spectrum-button-background-color-focus: var(--mod-button-warning-fill-hover)
+	--spectrum-button-background-color-default: var(--mod-button-warning-fill, var(--spectrum-button-warning-fill))
+	--spectrum-button-background-color-hover: var(--mod-button-warning-fill-hover, var(--spectrum-button-warning-fill-hover))
+	--spectrum-button-background-color-down: var(--mod-button-warning-fill-down, var(--spectrum-button-warning-fill-down))
+	--spectrum-button-background-color-focus: var(--mod-button-warning-fill-hover, var(--spectrum-button-warning-fill-hover))
 	--spectrum-button-border-color-default: rgb(0 0 0 / 0%)
 	--spectrum-button-border-color-hover: rgb(0 0 0 / 0%)
 	--spectrum-button-border-color-down: rgb(0 0 0 / 0%)

@@ -807,7 +807,7 @@ global css .spectrum--dark
 	--spectrum-assetcard-border-color-selected-hover: var(--spectrum-blue-800)
 	--spectrum-assetcard-border-color-selected-down: var(--spectrum-blue-900)
 	--spectrum-assetcard-selectionindicator-background-color-ordered: var(--spectrum-blue-800)
-	--spectrum-assestcard-focus-indicator-color: var(--spectrum-blue-700)
+	--spectrum-assetcard-focus-indicator-color: var(--spectrum-blue-700)
 	--spectrum-assetlist-item-background-color-selected-hover: rgb(var(--spectrum-blue-800-rgb), 0.25)
 	--spectrum-assetlist-item-background-color-selected: rgb(var(--spectrum-blue-800-rgb), 0.15)
 	--spectrum-assetlist-border-color-key-focus: var(--spectrum-blue-700)
@@ -1072,25 +1072,25 @@ global css .spectrum
 	--spectrum-tab-item-compact-height-medium: var(--spectrum-component-height-100)
 	--spectrum-tab-item-compact-height-large: var(--spectrum-component-height-200)
 	--spectrum-tab-item-compact-height-extra-large: var(--spectrum-component-height-300)
-	--spectrum-in-field-button-width-stacked-small: 20px
-	--spectrum-in-field-button-width-stacked-medium: 28px
-	--spectrum-in-field-button-width-stacked-large: 36px
-	--spectrum-in-field-button-width-stacked-extra-large: 44px
-	--spectrum-in-field-button-fill-stacked-inner-border-rounding: 0px
-	--spectrum-in-field-button-edge-to-fill: 0px
-	--spectrum-in-field-button-stacked-inner-edge-to-fill: 0px
-	--spectrum-in-field-button-edge-to-disclosure-icon-stacked-small: 7px
-	--spectrum-in-field-button-edge-to-disclosure-icon-stacked-medium: 9px
-	--spectrum-in-field-button-edge-to-disclosure-icon-stacked-large: 13px
-	--spectrum-in-field-button-edge-to-disclosure-icon-stacked-extra-large: 16px
-	--spectrum-in-field-button-outer-edge-to-disclosure-icon-stacked-small: 3px
-	--spectrum-in-field-button-outer-edge-to-disclosure-icon-stacked-medium: 3px
-	--spectrum-in-field-button-outer-edge-to-disclosure-icon-stacked-large: 4px
-	--spectrum-in-field-button-outer-edge-to-disclosure-icon-stacked-extra-large: 5px
-	--spectrum-in-field-button-inner-edge-to-disclosure-icon-stacked-small: var(--spectrum-in-field-button-outer-edge-to-disclosure-icon-stacked-small)
-	--spectrum-in-field-button-inner-edge-to-disclosure-icon-stacked-medium: var(--spectrum-in-field-button-outer-edge-to-disclosure-icon-stacked-medium)
-	--spectrum-in-field-button-inner-edge-to-disclosure-icon-stacked-large: var(--spectrum-in-field-button-outer-edge-to-disclosure-icon-stacked-large)
-	--spectrum-in-field-button-inner-edge-to-disclosure-icon-stacked-extra-large: var(--spectrum-in-field-button-outer-edge-to-disclosure-icon-stacked-extra-large)
+	--spectrum-infield-button-width-stacked-small: 20px
+	--spectrum-infield-button-width-stacked-medium: 28px
+	--spectrum-infield-button-width-stacked-large: 36px
+	--spectrum-infield-button-width-stacked-extra-large: 44px
+	--spectrum-infield-button-fill-stacked-inner-border-rounding: 0px
+	--spectrum-infield-button-edge-to-fill: 0px
+	--spectrum-infield-button-stacked-inner-edge-to-fill: 0px
+	--spectrum-infield-button-edge-to-disclosure-icon-stacked-small: 7px
+	--spectrum-infield-button-edge-to-disclosure-icon-stacked-medium: 9px
+	--spectrum-infield-button-edge-to-disclosure-icon-stacked-large: 13px
+	--spectrum-infield-button-edge-to-disclosure-icon-stacked-extra-large: 16px
+	--spectrum-infield-button-outer-edge-to-disclosure-icon-stacked-small: 3px
+	--spectrum-infield-button-outer-edge-to-disclosure-icon-stacked-medium: 3px
+	--spectrum-infield-button-outer-edge-to-disclosure-icon-stacked-large: 4px
+	--spectrum-infield-button-outer-edge-to-disclosure-icon-stacked-extra-large: 5px
+	--spectrum-infield-button-inner-edge-to-disclosure-icon-stacked-small: var(--spectrum-infield-button-outer-edge-to-disclosure-icon-stacked-small)
+	--spectrum-infield-button-inner-edge-to-disclosure-icon-stacked-medium: var(--spectrum-infield-button-outer-edge-to-disclosure-icon-stacked-medium)
+	--spectrum-infield-button-inner-edge-to-disclosure-icon-stacked-large: var(--spectrum-infield-button-outer-edge-to-disclosure-icon-stacked-large)
+	--spectrum-infield-button-inner-edge-to-disclosure-icon-stacked-extra-large: var(--spectrum-infield-button-outer-edge-to-disclosure-icon-stacked-extra-large)
 	--spectrum-corner-radius-0: 0px
 	--spectrum-corner-radius-75: 4px
 	--spectrum-corner-radius-100: 8px
@@ -2008,8 +2008,8 @@ global css .spectrum--large
 	--spectrum-coachmark-buttongroup-mobile-display: flex
 	--spectrum-coachmark-menu-display: none
 	--spectrum-coachmark-menu-mobile-display: inline-flex
-	--spectrum-colorwheel-path: "M 119 119 m -119 0 a 119 119 0 1 0 238 0 a 119 119 0 1 0 -238 0.2 M 119 119 m -91 0 a 91 91 0 1 0 182 0 a 91 91 0 1 0 -182 0"
-	--spectrum-colorwheel-path-borders: "M 120 120 m -120 0 a 120 120 0 1 0 240 0 a 120 120 0 1 0 -240 0.2 M 120 120 m -90 0 a 90 90 0 1 0 180 0 a 90 90 0 1 0 -180 0"
+	--spectrum-colorwheel-clip-path: "M 119 119 m -119 0 a 119 119 0 1 0 238 0 a 119 119 0 1 0 -238 0.2 M 119 119 m -91 0 a 91 91 0 1 0 182 0 a 91 91 0 1 0 -182 0"
+	--spectrum-colorwheel-borders-clip-path: "M 120 120 m -120 0 a 120 120 0 1 0 240 0 a 120 120 0 1 0 -240 0.2 M 120 120 m -90 0 a 90 90 0 1 0 180 0 a 90 90 0 1 0 -180 0"
 	--spectrum-colorwheel-colorarea-container-size: 182px
 	--spectrum-colorloupe-checkerboard-fill: url(#checkerboard-secondary)
 	--spectrum-datepicker-initial-width: 160px
@@ -2849,7 +2849,7 @@ global css .spectrum--light
 	--spectrum-assetcard-border-color-selected-hover: var(--spectrum-blue-900)
 	--spectrum-assetcard-border-color-selected-down: var(--spectrum-blue-1000)
 	--spectrum-assetcard-selectionindicator-background-color-ordered: var(--spectrum-blue-900)
-	--spectrum-assestcard-focus-indicator-color: var(--spectrum-blue-800)
+	--spectrum-assetcard-focus-indicator-color: var(--spectrum-blue-800)
 	--spectrum-assetlist-item-background-color-selected-hover: rgb(var(--spectrum-blue-900-rgb), 0.2)
 	--spectrum-assetlist-item-background-color-selected: rgb(var(--spectrum-blue-900-rgb), 0.1)
 	--spectrum-assetlist-border-color-key-focus: var(--spectrum-blue-800)
@@ -3392,8 +3392,8 @@ global css .spectrum--medium
 	--spectrum-coachmark-menu-mobile-display: none
 	--spectrum-colorloupe-checkerboard-fill: url(#checkerboard-primary)
 	--spectrum-colorwheel-colorarea-container-size: 144px
-	--spectrum-colorwheel-path: "M 95 95 m -95 0 a 95 95 0 1 0 190 0 a 95 95 0 1 0 -190 0.2 M 95 95 m -73 0 a 73 73 0 1 0 146 0 a 73 73 0 1 0 -146 0"
-	--spectrum-colorwheel-path-borders: "M 96 96 m -96 0 a 96 96 0 1 0 192 0 a 96 96 0 1 0 -192 0.2 M 96 96 m -72 0 a 72 72 0 1 0 144 0 a 72 72 0 1 0 -144 0"
+	--spectrum-colorwheel-clip-path: "M 95 95 m -95 0 a 95 95 0 1 0 190 0 a 95 95 0 1 0 -190 0.2 M 95 95 m -73 0 a 73 73 0 1 0 146 0 a 73 73 0 1 0 -146 0"
+	--spectrum-colorwheel-borders-clip-path: "M 96 96 m -96 0 a 96 96 0 1 0 192 0 a 96 96 0 1 0 -192 0.2 M 96 96 m -72 0 a 72 72 0 1 0 144 0 a 72 72 0 1 0 -144 0"
 	--spectrum-datepicker-dash-line-height: 24px
 	--spectrum-datepicker-datetime-width-first: 36px
 	--spectrum-datepicker-generic-padding: var(--spectrum-spacing-200)
@@ -3446,11 +3446,8 @@ global css .spectrum--medium
 # declares them — see a component's own block for why — so this is the list of the global
 # hooks the library honours.
 #
-#   --mod-afloating-action-button-focus-ring-color
 #   --mod-animation-duration-100
 #   --mod-animation-duration-200
-#   --mod-assectcard-border-color-selected-down
-#   --mod-assectcard-focus-indicator-color
 #   --mod-bold-font-weight
 #   --mod-border-width-200
 #   --mod-coach-animation-indicator-ring-center-delay-multiple
@@ -3466,9 +3463,7 @@ global css .spectrum--medium
 #   --mod-overlay-animation-duration
 #   --mod-overlay-animation-duration-opened
 #   --mod-sans-font-family-stack
-#   --mod-sectrum-slider-ramp-handle-border-color-active
 #   --mod-static-black-focus-indicator-color
-#   --mod-texfield-animation-duration
 #   --mod-ui-icon-large-display
 #   --mod-ui-icon-medium-display
 #   --mod-validation-invalid-color

@@ -15,12 +15,12 @@ global css .spectrum-Steplist
 	--spectrum-steplist-incomplete-segment-border-block-end-color: var(--spectrum-gray-200)
 	--spectrum-steplist-step-width: 80px
 	--spectrum-steplist-marker-diameter: 8px
-	--spectrum-steplist-marker-hitArea: 20px
+	--spectrum-steplist-marker-hit-area-size: 20px
 	--spectrum-steplist-segment-height: 2px
-	--spectrum-steplist-topPadding: 22px
-	--spectrum-steplist-small-topPadding: 11px
-	--spectrum-steplist-sidePadding: 60px
-	--spectrum-steplist-label-labelOffset: 10px
+	--spectrum-steplist-top-spacing: 22px
+	--spectrum-steplist-small-top-spacing: 11px
+	--spectrum-steplist-side-spacing: 60px
+	--spectrum-steplist-label-offset: 10px
 	--spectrum-steplist-label-text-size: 12px
 	--spectrum-steplist-current-label-text-color: var(--spectrum-gray-800)
 	--spectrum-steplist-current-marker-color: var(--spectrum-gray-800)
@@ -32,9 +32,9 @@ global css .spectrum-Steplist
 	position: relative
 	display: block
 	margin: 0
-	padding-block-start: var(--mod-steplist-topPadding, var(--spectrum-steplist-topPadding))
-	padding-inline-start: var(--mod-steplist-sidePadding, var(--spectrum-steplist-sidePadding))
-	padding-inline-end: var(--mod-steplist-sidePadding, var(--spectrum-steplist-sidePadding))
+	padding-block-start: var(--mod-steplist-top-spacing, var(--spectrum-steplist-top-spacing))
+	padding-inline-start: var(--mod-steplist-side-spacing, var(--spectrum-steplist-side-spacing))
+	padding-inline-end: var(--mod-steplist-side-spacing, var(--spectrum-steplist-side-spacing))
 	text-align: center
 	white-space: nowrap
 	font-size: 0
@@ -47,7 +47,7 @@ global css .spectrum-Steplist--interactive .spectrum-Steplist-item @focus .spect
 	background-color: var(--highcontrast-steplist-current-marker-color-key-focus, var(--mod-steplist-current-marker-color-key-focus, var(--spectrum-steplist-current-marker-color-key-focus)))
 
 global css .spectrum-Steplist--small
-	padding-block: var(--mod-steplist-small-topPadding, var(--spectrum-steplist-small-topPadding))
+	padding-block: var(--mod-steplist-small-top-spacing, var(--spectrum-steplist-small-top-spacing))
 	padding-inline: 0
 
 global css .spectrum-Steplist--small .spectrum-Steplist-item
@@ -105,7 +105,7 @@ global css .spectrum-Steplist-item.is-complete .spectrum-Steplist-segment, .spec
 global css .spectrum-Steplist-label
 	position: absolute
 	inset-inline-start: 50%
-	inset-block-end: var(--mod-steplist-label-labelOffset, var(--spectrum-steplist-label-labelOffset))
+	inset-block-end: var(--mod-steplist-label-offset, var(--spectrum-steplist-label-offset))
 	display: block
 	inline-size: calc(var(--mod-steplist-step-width, var(--spectrum-steplist-step-width)) * 1.5)
 	font-size: var(--mod-steplist-label-text-size, var(--spectrum-steplist-label-text-size))
@@ -122,9 +122,9 @@ global css .spectrum-Steplist-markerContainer
 	position: absolute
 	inset-block-end: -10px
 	inset-inline-start: 50%
-	inline-size: var(--mod-steplist-marker-hitArea, var(--spectrum-steplist-marker-hitArea))
-	block-size: var(--mod-steplist-marker-hitArea, var(--spectrum-steplist-marker-hitArea))
-	margin-inline-start: calc(var(--mod-steplist-marker-hitArea, var(--spectrum-steplist-marker-hitArea)) / 2 * -1)
+	inline-size: var(--mod-steplist-marker-hit-area-size, var(--spectrum-steplist-marker-hit-area-size))
+	block-size: var(--mod-steplist-marker-hit-area-size, var(--spectrum-steplist-marker-hit-area-size))
+	margin-inline-start: calc(var(--mod-steplist-marker-hit-area-size, var(--spectrum-steplist-marker-hit-area-size)) / 2 * -1)
 
 global css .spectrum-Steplist-marker
 	box-sizing: border-box
@@ -171,7 +171,7 @@ global css .spectrum-Steplist-item@last-child .spectrum-Steplist-markerContainer
 	inset-inline-start: auto
 	inset-inline-end: 0
 	margin-inline-start: 0
-	margin-inline-end: calc(var(--mod-steplist-marker-hitArea, var(--spectrum-steplist-marker-hitArea)) / 2 * -1)
+	margin-inline-end: calc(var(--mod-steplist-marker-hit-area-size, var(--spectrum-steplist-marker-hit-area-size)) / 2 * -1)
 
 global css .spectrum-Steplist-item@last-child .spectrum-Steplist-segment
 	inset-inline-end: var(--mod-steplist-marker-diameter, var(--spectrum-steplist-marker-diameter))
@@ -190,7 +190,7 @@ global css .spectrum-Steplist-item@only-child .spectrum-Steplist-label@dir(rtl),
 global css .spectrum-Steplist-item@only-child .spectrum-Steplist-markerContainer
 	inset-inline-start: 50%
 	margin-inline-end: 0
-	margin-inline-start: calc(var(--mod-steplist-marker-hitArea, var(--spectrum-steplist-marker-hitArea)) / 2 * -1)
+	margin-inline-start: calc(var(--mod-steplist-marker-hit-area-size, var(--spectrum-steplist-marker-hit-area-size)) / 2 * -1)
 
 global css @media(forced-colors: active)
 	.spectrum-Steplist
@@ -230,12 +230,12 @@ global css .spectrum-Steplist
 #   --mod-steplist-incomplete-label-color
 #   --mod-steplist-incomplete-marker-border-color
 #   --mod-steplist-incomplete-segment-border-block-end-color
-#   --mod-steplist-label-labelOffset
+#   --mod-steplist-label-offset
 #   --mod-steplist-label-text-size
 #   --mod-steplist-marker-diameter
-#   --mod-steplist-marker-hitArea
+#   --mod-steplist-marker-hit-area-size
 #   --mod-steplist-segment-height
-#   --mod-steplist-sidePadding
-#   --mod-steplist-small-topPadding
+#   --mod-steplist-side-spacing
+#   --mod-steplist-small-top-spacing
 #   --mod-steplist-step-width
-#   --mod-steplist-topPadding
+#   --mod-steplist-top-spacing

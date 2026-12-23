@@ -74,5 +74,4 @@ export const swatchGroupDocs = defineDocs({
 		attribute: "@change=(do pick($1.detail.value))",
 	},
 	events: ["change"],
-	mods: ["--mod-swatchgroup-spacing-regular", "--mod-swatchgroup-spacing-compact"],
 });

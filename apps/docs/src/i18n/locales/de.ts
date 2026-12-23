@@ -1828,7 +1828,7 @@ const de: Messages = {
 			},
 		},
 
-		"in-field-button": {
+		"infield-button": {
 			name: "Feldschaltfläche",
 			description:
 				"Die Schaltfläche am Ende eines Feldes: der Pfeil, der eine Liste öffnet, die beiden Hälften eines Zählers, das Auge, das ein Passwort zeigt.",
@@ -3806,6 +3806,19 @@ const de: Messages = {
 		value: "Wert",
 		overrideName: "%{name} überschreiben",
 		none: "Keine benutzerdefinierten Eigenschaften stimmen überein.",
+		sectionOwn: "Eigene",
+		sectionOther: "Über diese gelesen",
+		sectionGlobal: "Global",
+		kindColor: "Farbe",
+		kindSize: "Größe",
+		kindSpacing: "Abstand",
+		kindCorner: "Ecke",
+		kindType: "Schrift",
+		kindMotion: "Bewegung",
+		kindLayout: "Layout",
+		kindOther: "Ohne Kategorie",
+		states: "%{count} Zustände",
+		collapse: "Zustände ausblenden",
 	},
 	iconPicker: {
 		none: "Keine Symbole gefunden",

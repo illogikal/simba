@@ -39,8 +39,8 @@ import { createHelpTextStore } from "../src/components/help-text/help-text.imba"
 import { createHighlightTextStore } from "../src/components/highlight-text/highlight-text.imba";
 import { createIconStore, setIconBaseUrl } from "../src/components/icon/icon.imba";
 import { createIllustratedMessageStore } from "../src/components/illustrated-message/illustrated-message.imba";
-import { createInFieldButtonStore } from "../src/components/in-field-button/in-field-button.imba";
 import { createInLineAlertStore } from "../src/components/in-line-alert/in-line-alert.imba";
+import { createInfieldButtonStore } from "../src/components/infield-button/infield-button.imba";
 import { createLinkStore } from "../src/components/link/link.imba";
 import { createLoadingStore } from "../src/components/loading/loading.imba";
 import { createLogicButtonStore } from "../src/components/logic-button/logic-button.imba";
@@ -2423,23 +2423,23 @@ describe("HelpTextStore", () => {
 	});
 });
 
-describe("InFieldButtonStore", () => {
+describe("InfieldButtonStore", () => {
 	test("the default size carries no class, but every join carries one", () => {
-		const store = createInFieldButtonStore({});
+		const store = createInfieldButtonStore({});
 		expect(store.sizeClass).toBe("");
 		// joined to the end of a field: Spectrum flattens the corners on that side, and
 		// without the class the button is drawn as if it were joined to nothing
 		expect(store.positionClass).toBe("spectrum-InfieldButton--right");
-		expect(createInFieldButtonStore({ position: "left" }).positionClass).toBe("spectrum-InfieldButton--left");
+		expect(createInfieldButtonStore({ position: "left" }).positionClass).toBe("spectrum-InfieldButton--left");
 		// the one that is joined to nothing is the bare class: all four corners rounded
-		expect(createInFieldButtonStore({ position: "standalone" }).positionClass).toBe("");
+		expect(createInfieldButtonStore({ position: "standalone" }).positionClass).toBe("");
 	});
 
 	test("a stepper half is half the height, so it takes the smaller chevron", () => {
-		const half = createInFieldButtonStore({ position: "top", size: "L" });
+		const half = createInfieldButtonStore({ position: "top", size: "L" });
 		expect(half.isStacked).toBe(true);
 		expect(half.iconSize).toBe("S");
-		const whole = createInFieldButtonStore({ position: "right", size: "L" });
+		const whole = createInfieldButtonStore({ position: "right", size: "L" });
 		expect(whole.isStacked).toBe(false);
 		expect(whole.iconSize).toBe("L");
 	});
@@ -2515,7 +2515,7 @@ describe("HighlightTextStore", () => {
 	});
 
 	test("a color of your own wins over the named one", () => {
-		const store = createHighlightTextStore({ color: "green", customColor: "rgb(0 0 0 / 0.1)" });
+		const store = createHighlightTextStore({ color: "green", ownColor: "rgb(0 0 0 / 0.1)" });
 		expect(store.shownColor).toBe("rgb(0 0 0 / 0.1)");
 	});
 

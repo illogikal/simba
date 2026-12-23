@@ -37,5 +37,4 @@ export const cardDocs = defineDocs({
 		imports: ["import { Button } from 'simba/button'"],
 		children: ["<Button treatment='outline' label='Open'>"],
 	},
-	mods: [],
 });

@@ -568,6 +568,16 @@ const squash = (name: string) => name.replace(/-/g, "");
  * the directories under src/components, since a component simba has written itself — icon —
  * is not in Spectrum's list.
  */
+function componentDirs(): string[] {
+	try {
+		return readdirSync(join(root, "src/components"), { withFileTypes: true })
+			.filter((entry) => entry.isDirectory())
+			.map((entry) => entry.name);
+	} catch {
+		return [];
+	}
+}
+
 function componentNames(): string[] {
 	let dirs: string[] = [];
 	try {
@@ -594,6 +604,103 @@ export function groupHooks(names: string[], component: string): Record<"own" | "
 		else out.global.push(name);
 	}
 	return out;
+}
+
+/**
+ * What kind of value a hook takes, read off the words in its name. The order matters: a border
+ * *color* is a color and a border *width* is a size, so "border" is not one of these groups —
+ * anatomy and kind of value are different questions and a group that mixes them cannot be
+ * derived from a name at all.
+ */
+const HOOK_KINDS: [string, RegExp][] = [
+	["motion", /(^|-)(animation|duration|delay|ease|transition|slide|timing)(-|$)/],
+	["color", /(^|-)(color|colour|fill|scrim|shadow|gradient|opacity|alpha)(-|$)/],
+	["corner", /(^|-)(radius|rounding|corner)(-|$)/],
+	[
+		"spacing",
+		/(^|-)(spacing|gap|padding|margin|inset|offset)(-|$)|-to-|(^|-)(inline|block)-(start|end)(-|$)|(^|-)(left|right|top|bottom)(-|$)/,
+	],
+	["size", /(^|-)(size|width|height|thickness|diameter|length|min|max|area)(-|$)/],
+	["type", /(^|-)(font|weight|family|line-height|letter-spacing|text-transform|cjk)(-|$)/],
+	[
+		"layout",
+		/(^|-)(position|display|align|justify|flow|order|direction|visibility|overflow|ratio|per-view|z-index|z|content|columns?|rows?|pointer-events|style)(-|$)/,
+	],
+];
+
+/** Levenshtein distance, capped: only used to ask "is this a typo of that". */
+function distance(a: string, b: string): number {
+	const rows = Array.from({ length: a.length + 1 }, (_, i) => [i, ...Array(b.length).fill(0)]);
+	for (let j = 0; j <= b.length; j++) rows[0]![j] = j;
+	for (let i = 1; i <= a.length; i++)
+		for (let j = 1; j <= b.length; j++)
+			rows[i]![j] = Math.min(
+				rows[i - 1]![j]! + 1,
+				rows[i]![j - 1]! + 1,
+				rows[i - 1]![j - 1]! + (a[i - 1] === b[j - 1] ? 0 : 1),
+			);
+	return rows[a.length]![b.length]!;
+}
+
+/**
+ * The component a hook's name was probably meant to start with. A hook two letters away from
+ * letters away from asset-card and nothing else, which is worth saying out loud: a hook named
+ * for a component that does not exist reads as a global, and a global is never grouped with the
+ * component whose CSS actually uses it.
+ */
+function nearestComponent(name: string): string {
+	const rest = squash(name.replace(/^--mod-/, ""));
+	// longest first: a name like `assectcard…` is one letter from `asset` and two from
+	// `assetcard`, and the
+	// longer match is the one that was meant.
+	const byLength = componentDirs().sort((a, b) => squash(b).length - squash(a).length);
+	if (byLength.some((component) => rest.startsWith(squash(component)))) return "";
+	for (const component of byLength) {
+		const head = squash(component);
+		if (head.length < 6) continue;
+		if (distance(rest.slice(0, head.length), head) <= 2) return component;
+	}
+	return "";
+}
+
+/** The group a hook's value belongs to, or "" when its name does not say. */
+export function hookKind(name: string): string {
+	const rest = name.replace(/^--mod-/, "");
+	for (const [kind, pattern] of HOOK_KINDS) if (pattern.test(rest)) return kind;
+	return "";
+}
+
+/** The states a hook name can end in, longest first so `key-focus` wins over `focus`. */
+const HOOK_STATES = [
+	"key-focus",
+	"read-only",
+	"over-background",
+	"static-white",
+	"static-black",
+	"disabled",
+	"selected",
+	"dragged",
+	"visited",
+	"invalid",
+	"active",
+	"hover",
+	"focus",
+	"valid",
+	"down",
+	"open",
+];
+
+/**
+ * A hook's base name and the state it is for: `--mod-button-background-color-hover` is the
+ * `hover` of `--mod-button-background-color`. A page sets one state at a time, so the states of
+ * one property belong together rather than scattered through an alphabetical list.
+ */
+export function hookBase(name: string): { base: string; state: string } {
+	for (const state of HOOK_STATES) {
+		const suffix = new RegExp(`-${state}$`);
+		if (suffix.test(name)) return { base: name.replace(suffix, ""), state };
+	}
+	return { base: name, state: "" };
 }
 
 const WHY = [
@@ -656,7 +763,6 @@ export const COMPONENT_TOKEN_PREFIXES = [
 	"action-group",
 	"alert-banner",
 	"alert-dialog",
-	"assestcard",
 	"assetcard",
 	"assetlist",
 	"avatar",
@@ -772,6 +878,83 @@ function trimTokens(imba: string, tokensOut: string): string {
 }
 
 /** The generated Spectrum part of a .styles.imba file. */
+/**
+ * Misspellings in Spectrum's own custom-property names, corrected on the way in. A name is the
+ * thing an app types, so a typo upstream is a typo every consumer has to reproduce exactly —
+ * and these are regenerated from the packages on every run, so correcting the file by hand does
+ * not hold. Both sides of a pair are corrected together: the token and every `--mod-` hook that
+ * reads it, so the chain still resolves.
+ */
+/**
+ * Names standardised so the kind of value can be read off them, agreed name by name. Spectrum's
+ * own CSS is the source of these files, so a rename made in a styles file is undone by the next
+ * `bun run styles` — the rename has to live here. Every prefix of a name moves together
+ * (`--mod-`, `--spectrum-`, `--highcontrast-`, `--system-`) so each chain still resolves.
+ *
+ * What each correction is for: a color that did not say `color`; camelCase in a file that is
+ * kebab-case throughout; a length or spacing that read as neither; a keyword list that read as a
+ * measurement. None of them changes a value.
+ */
+export const NAME_FIXES: [string, string][] = [
+	["sidenav-background-hover-selected", "sidenav-background-color-hover-selected"],
+	["sidenav-background-key-focus-selected", "sidenav-background-color-key-focus-selected"],
+	["sidenav-background-key-focus", "sidenav-background-color-key-focus"],
+	["sidenav-background-default", "sidenav-background-color-default"],
+	["sidenav-background-hover", "sidenav-background-color-hover"],
+	["sidenav-background-disabled", "sidenav-background-color-disabled"],
+	["sidenav-item-background-down-selected", "sidenav-item-background-color-down-selected"],
+	["sidenav-item-background-down", "sidenav-item-background-color-down"],
+	["sidenav-item-background-default-selected", "sidenav-item-background-color-default-selected"],
+	["picker-border-active", "picker-border-color-active"],
+	["picker-border-default-open", "picker-border-color-default-open"],
+	["avatar-initials-light", "avatar-initials-background-color-light"],
+	["avatar-initials-dark", "avatar-initials-background-color-dark"],
+	["progressbar-label-and-value-white", "progressbar-label-and-value-color-white"],
+	["steplist-small-topPadding", "steplist-small-top-spacing"],
+	["steplist-sidePadding", "steplist-side-spacing"],
+	["steplist-topPadding", "steplist-top-spacing"],
+	["steplist-label-labelOffset", "steplist-label-offset"],
+	["steplist-marker-hitArea", "steplist-marker-hit-area-size"],
+	["slider-track-middle-handleoffset", "slider-track-middle-handle-offset"],
+	["slider-track-handleoffset", "slider-track-handle-offset"],
+	["table-cell-inline-space", "table-cell-inline-spacing"],
+	["device-mockup-phone-bezel", "device-mockup-phone-bezel-width"],
+	["slider-range-track-reset", "slider-range-track-inset"],
+	["splitview-vertical-gripper-reset", "splitview-vertical-gripper-inset"],
+	["table-cursor-header-default", "table-cursor-style-header-default"],
+	["table-cursor-header-sortable", "table-cursor-style-header-sortable"],
+	["table-cursor-section-header", "table-cursor-style-section-header"],
+	["table-cursor-row-default", "table-cursor-style-row-default"],
+	["colorwheel-path-borders", "colorwheel-borders-clip-path"],
+	["colorwheel-path", "colorwheel-clip-path"],
+];
+
+/** The text with those renames applied, under every prefix a name is used with. */
+export function fixNames(text: string): string {
+	let out = text;
+	for (const [from, to] of NAME_FIXES)
+		out = out.replace(new RegExp(`--(mod|spectrum|highcontrast|system)-${from}(?![A-Za-z0-9-])`, "g"), `--$1-${to}`);
+	return out;
+}
+
+export const UPSTREAM_TYPOS: [RegExp, string][] = [
+	[/in-field-button/g, "infield-button"],
+	[/InFieldButton/g, "InfieldButton"],
+	[/assectcard/g, "assetcard"],
+	[/assestcard/g, "assetcard"],
+	[/texfield/g, "textfield"],
+	[/thinkness/g, "thickness"],
+	[/--mod-sectrum-slider-/g, "--mod-slider-"],
+	[/--mod-afloating-action-button-/g, "--mod-floating-action-button-"],
+];
+
+/** The text with those corrections applied. */
+export function fixUpstreamTypos(text: string): string {
+	let out = text;
+	for (const [pattern, correct] of UPSTREAM_TYPOS) out = out.replace(pattern, correct);
+	return fixNames(out);
+}
+
 export function generate(source: StyleSource): string {
 	const used = [{ package: source.package, files: source.files }, ...(source.with ?? [])];
 	const parts: string[] = [];
@@ -782,7 +965,10 @@ export function generate(source: StyleSource): string {
 		credits.push(`${entry.package}@${version} (${entry.files.join(", ")})`);
 		for (const file of entry.files) {
 			const css = readFileSync(join(dir, file), "utf8");
-			const imba = source.tokens ? trimTokens(cssToImba(css), source.out) : cssToImba(css);
+			// Names are corrected before the token file is trimmed, not after: trimming keeps the
+			// tokens the components actually use, and the components use the corrected names.
+			const fixed = fixUpstreamTypos(cssToImba(css));
+			const imba = source.tokens ? trimTokens(fixed, source.out) : fixed;
 			parts.push(`# ---- ${entry.package}/${file}\n\n${imba}`);
 		}
 	}
@@ -848,6 +1034,87 @@ if (import.meta.main) {
 			writeFileSync(file.path, next);
 			console.log(`wrote mod hooks in ${relative(root, file.path)}`);
 		}
+	}
+	// The docs site needs the same lists as data, not as a comment: every --mod-* a component's
+	// CSS reads is a hook a page may set, and hand-typed lists drifted from the CSS they claimed
+	// to describe. Generated here because this is where the reading already happens.
+	const hooksPath = resolve(import.meta.dir, "../apps/docs/src/docs/mod-hooks.generated.ts");
+	const entries: string[] = [];
+	const offConvention: string[] = [];
+	for (const file of styleFiles) {
+		if (file.path === tokensPath) continue;
+		const component = /src\/components\/([^/]+)\//.exec(file.path)?.[1] ?? "";
+		if (!component) continue;
+		const groups = groupHooks(modHooks(file.text), component);
+		const all = [
+			...groups.own.map((name) => [name, "own"] as const),
+			...groups.other.map((name) => [name, "other"] as const),
+			...groups.global.map((name) => [name, "global"] as const),
+		];
+		if (!all.length) continue;
+		const rows = all.map(([name, section]) => {
+			const { base, state } = hookBase(name);
+			const kind = hookKind(name);
+			// A hook nothing can place is a hook nobody can find: either its name does not say what
+			// kind of value it takes, or it claims a component that does not exist. Both are worth
+			// renaming, so they are reported rather than quietly filed under "other".
+			const why: string[] = [];
+			if (!kind) why.push("name does not say what kind of value it takes");
+			if (section === "global") {
+				const near = nearestComponent(name);
+				if (near) why.push(`looks like a misspelling of ${near}`);
+				else if (!/^--mod-(animation|spacing|border|corner|font|line|focus|overlay|disabled|bold|ui-icon)/.test(name))
+					why.push("names no component this library has");
+			}
+			if (why.length) offConvention.push(`${name}\n      read by ${component}: ${why.join("; ")}`);
+			return `\t\t{ name: "${name}", section: "${section}", kind: "${kind}", base: "${base}", state: "${state}" },`;
+		});
+		entries.push(`\t"${component}": [\n${rows.join("\n")}\n\t],`);
+	}
+	const hooksFile = [
+		"// Generated by `bun run styles` from what each component's styles file reads. Do not edit.",
+		"//",
+		"// section: whose hook it is — the component's own, another component's read through this",
+		"//   one, or a global that stands for a token of the same name.",
+		"// kind:    what sort of value it takes, from the words in its name. Empty when the name",
+		"//   does not say; `bun run styles` lists those so they can be renamed.",
+		"// base/state: `…-color-hover` is the `hover` of `…-color`, so the states of one property",
+		"//   sit together rather than scattered through an alphabetical list.",
+		"",
+		"export interface ModHook {",
+		"\tname: string;",
+		'\tsection: "own" | "other" | "global";',
+		"\tkind: string;",
+		"\tbase: string;",
+		"\tstate: string;",
+		"}",
+		"",
+		"export const MOD_HOOKS: Record<string, ModHook[]> = {",
+		...entries,
+		"};",
+		"",
+		"/** Just the names, in the same order: what a docs spec's `mods` defaults to. */",
+		"export const MOD_HOOK_NAMES: Record<string, string[]> = Object.fromEntries(",
+		"\tObject.entries(MOD_HOOKS).map(([component, hooks]) => [component, hooks.map((hook) => hook.name)]),",
+		");",
+		"",
+	].join("\n");
+	if (readFileSync(hooksPath, "utf8").trim() !== hooksFile.trim()) {
+		if (check) {
+			stale++;
+			console.error(`${relative(root, hooksPath)} is out of date — run \`bun run styles\``);
+		} else {
+			writeFileSync(hooksPath, hooksFile);
+			console.log(`wrote ${entries.length} components' mod hooks to mod-hooks.generated.ts`);
+		}
+	}
+	// Printed in --check too: a name nobody can place is worth seeing in CI, but it is a thing to
+	// rename rather than a reason to fail a build that is otherwise correct.
+	if (offConvention.length) {
+		const unique = [...new Set(offConvention)].sort();
+		console.log(`\n${unique.length} mod hooks do not fit the naming convention:`);
+		for (const line of unique) console.log(`  ${line}`);
+		console.log("");
 	}
 	if (stale) process.exit(1);
 	if (check) console.log("spectrum styles: up to date");

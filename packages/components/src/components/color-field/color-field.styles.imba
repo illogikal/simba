@@ -17,11 +17,11 @@ global css .spectrum-ColorField
 # it. `--mod-color-field-swatch-size` is the room it takes; the padding is that plus the gap
 # either side, so a long color name runs under nothing.
 global css .spectrum-ColorField .spectrum-TextField-input.spectrum-Textfield-input
-	padding-inline-end: calc(var(--mod-color-field-swatch-size, var(--spectrum-in-field-button-width-stacked-medium, 28px)) + var(--spectrum-spacing-200))
+	padding-inline-end: calc(var(--mod-color-field-swatch-size, var(--spectrum-infield-button-width-stacked-medium, 28px)) + var(--spectrum-spacing-200))
 
 # With a clear button beside the swatch there is a second control to keep the writing clear of.
 global css .spectrum-ColorField.has-clear .spectrum-TextField-input.spectrum-Textfield-input
-	padding-inline-end: calc(var(--mod-color-field-swatch-size, var(--spectrum-in-field-button-width-stacked-medium, 28px)) * 2 + var(--spectrum-spacing-300))
+	padding-inline-end: calc(var(--mod-color-field-swatch-size, var(--spectrum-infield-button-width-stacked-medium, 28px)) * 2 + var(--spectrum-spacing-300))
 
 global css .spectrum-ColorField .spectrum-Textfield.is-invalid .spectrum-Textfield-validationIcon
 	display: none

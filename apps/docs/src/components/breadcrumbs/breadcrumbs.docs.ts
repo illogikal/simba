@@ -55,5 +55,4 @@ export const breadcrumbsDocs = defineDocs({
 			"<BreadcrumbItem current> 'Q3'",
 		],
 	},
-	mods: [],
 });

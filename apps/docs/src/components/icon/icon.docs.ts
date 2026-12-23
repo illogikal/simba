@@ -1,4 +1,3 @@
-import metadata from "@spectrum-css/icon/metadata.json";
 import { ICON_SIZES } from "simba/icon";
 import { defineDocs, enumOptions } from "../../docs/spec";
 
@@ -40,5 +39,4 @@ export const iconDocs = defineDocs({
 		{ id: "directionAware", values: { name: "ChevronRight", size: "L", flipRtl: true } },
 		{ id: "small", values: { name: "Checkmark", size: "S" } },
 	],
-	mods: (metadata as { modifiers: string[] }).modifiers,
 });
