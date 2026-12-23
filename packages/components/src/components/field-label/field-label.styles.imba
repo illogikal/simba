@@ -103,7 +103,7 @@ global css .spectrum-FieldLabel-required
 # Spectrum dims a disabled label to gray-400, which is 2.5:1 on the page and fails WCAG's
 # contrast rule. The rule exempts text that belongs to an inactive control, but a label is not
 # itself a control — a screen reader and a checker both see ordinary text — so the dimming here
-# stops one step earlier, at a colour that can still be read.
+# stops one step earlier, at a color that can still be read.
 global css .spectrum-FieldLabel-host .spectrum-FieldLabel.is-disabled
 	--mod-fieldlabel-color: var(--spectrum-gray-600)
 

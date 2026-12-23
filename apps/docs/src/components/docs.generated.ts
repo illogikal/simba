@@ -2,7 +2,7 @@
 import type { DocSpec } from "../docs/spec";
 
 /** Every documented component, in folder order. */
-export const docIds: string[] = ["accordion", "action-bar", "action-button", "action-group", "action-menu", "asset", "asset-card", "asset-list", "audio-player", "avatar", "badge", "breadcrumbs", "button", "button-group", "calendar", "card", "card-container", "carousel", "checkbox", "clear-button", "clickout", "close-button", "coach-indicator", "coach-mark", "color-area", "color-handle", "color-loupe", "color-slider", "color-wheel", "combo-box", "countdown", "counter", "cycle-button", "date-picker", "device-mockup", "dial", "dialog", "divider", "drawer", "drop-indicator", "drop-zone", "field-group", "field-label", "floating-action-button", "gallery-card", "help-text", "highlight-text", "icon", "illustrated-message", "in-field-button", "in-line-alert", "link", "loading", "logic-button", "menu", "meter", "miller-columns", "modal", "pagination", "picker", "picker-button", "popover", "progress-bar", "progress-circle", "quick-actions", "radio", "rating", "scroll-menu", "search", "side-nav", "slider", "split-button", "split-view", "status-light", "steplist", "stepper", "swatch", "swatch-group", "switch", "table", "tabs", "tag", "tag-group", "text-area", "text-field", "tour"];
+export const docIds: string[] = ["accordion", "action-bar", "action-button", "action-group", "action-menu", "asset", "asset-card", "asset-list", "audio-player", "avatar", "badge", "breadcrumbs", "button", "button-group", "calendar", "card", "card-container", "carousel", "checkbox", "clear-button", "clickout", "close-button", "coach-indicator", "coach-mark", "color-area", "color-field", "color-field-group", "color-handle", "color-loupe", "color-slider", "color-wheel", "combo-box", "countdown", "counter", "cycle-button", "date-picker", "device-mockup", "dial", "dialog", "divider", "drawer", "drop-indicator", "drop-zone", "field-group", "field-label", "floating-action-button", "gallery-card", "help-text", "highlight-text", "icon", "illustrated-message", "in-field-button", "in-line-alert", "link", "loading", "logic-button", "menu", "meter", "miller-columns", "modal", "pagination", "picker", "picker-button", "popover", "progress-bar", "progress-circle", "quick-actions", "radio", "rating", "scroll-menu", "search", "side-nav", "slider", "split-button", "split-view", "status-light", "steplist", "stepper", "swatch", "swatch-group", "switch", "table", "tabs", "tag", "tag-group", "text-area", "text-field", "tour"];
 
 /** Each component's spec, loaded with its page (src/docs/registry.ts caches them). */
 export const docLoaders: Record<string, () => Promise<DocSpec>> = {
@@ -31,6 +31,8 @@ export const docLoaders: Record<string, () => Promise<DocSpec>> = {
 	"coach-indicator": () => import("./coach-indicator/coach-indicator.docs").then((m) => m.coachIndicatorDocs),
 	"coach-mark": () => import("./coach-mark/coach-mark.docs").then((m) => m.coachMarkDocs),
 	"color-area": () => import("./color-area/color-area.docs").then((m) => m.colorAreaDocs),
+	"color-field": () => import("./color-field/color-field.docs").then((m) => m.colorFieldDocs),
+	"color-field-group": () => import("./color-field-group/color-field-group.docs").then((m) => m.colorFieldGroupDocs),
 	"color-handle": () => import("./color-handle/color-handle.docs").then((m) => m.colorHandleDocs),
 	"color-loupe": () => import("./color-loupe/color-loupe.docs").then((m) => m.colorLoupeDocs),
 	"color-slider": () => import("./color-slider/color-slider.docs").then((m) => m.colorSliderDocs),

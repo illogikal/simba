@@ -19,12 +19,15 @@ export tag ColorAreaPreview
 	#applied = {}
 
 	# Dragging the handle in the page is the same as moving it in the playground: where it was
-	# put goes back, so the Options tab and the code window show the colour that was picked.
+	# put goes back, so the Options tab and the code window show the color that was picked.
 	def moved e
 		return unless change
 		change('hue', e.detail.hue)
 		change('x', e.detail.x)
 		change('y', e.detail.y)
+		# `color` works both ways, so it follows the handle rather than sitting on the color
+		# the area used to be showing.
+		change('color', e.detail.color) if e.detail.color
 
 	def render
 		const changed = changedValues(#applied, values)

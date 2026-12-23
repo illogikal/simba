@@ -6,7 +6,7 @@ export const BADGE_SIZES = ['S', 'M', 'L', 'XL']
 # The six that carry meaning: a reader is meant to take "negative" as bad news, not as red.
 export const BADGE_SEMANTIC_VARIANTS = ['accent', 'informative', 'neutral', 'positive', 'notice', 'negative']
 
-# The rest are colours and mean nothing on their own: use them to tell categories apart.
+# The rest are colors and mean nothing on their own: use them to tell categories apart.
 export const BADGE_COLOR_VARIANTS = [
 	'gray'
 	'red'
@@ -62,7 +62,7 @@ export const BadgeStore = types.model('BadgeStore', {
 		get showLabel
 			not store.iconOnly
 
-		# whether this variant means something or is only a colour
+		# whether this variant means something or is only a color
 		get semantic
 			BADGE_SEMANTIC_VARIANTS.indexOf(store.variant) >= 0
 	}

@@ -166,7 +166,7 @@ export tag AudioPlayer
 					icon=store.playIcon
 					label=(store.playing ? 'Pause' : 'Play')
 					hideLabel=yes
-					treatment='quiet'
+					quiet=yes
 					size=store.buttonSize
 					toggles=no
 					disabled=idle
@@ -191,7 +191,7 @@ export tag AudioPlayer
 					icon=store.volumeIcon
 					label=(store.muted ? 'Unmute' : 'Mute')
 					hideLabel=yes
-					treatment='quiet'
+					quiet=yes
 					size=store.buttonSize
 					toggles=no
 					disabled=idle

@@ -10,6 +10,7 @@ export interface ColorAreaProps {
 	y: number;
 	alpha: number;
 	mode: "square" | "hue-lightness" | "hue-saturation";
+	color: string;
 	colorSpace: "hsv" | "oklch" | "okhsv";
 	format: "hex" | "rgb" | "hsl" | "oklch";
 	size: string;
@@ -28,7 +29,7 @@ export interface ColorAreaInstance extends ColorAreaProps, StoreActions<ColorAre
 	readonly isRainbow: boolean;
 	readonly across: number;
 	readonly up: number;
-	readonly color: string;
+	readonly derivedColor: string;
 	readonly detail: unknown;
 	readonly swatch: string;
 	readonly isOklch: boolean;

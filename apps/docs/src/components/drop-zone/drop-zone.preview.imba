@@ -20,10 +20,10 @@ export tag DropZonePreview
 	#applied = {}
 	#demo = ''
 
-	# A small square of colour, as an SVG file. Real bytes, so the object URL the zone makes for
+	# A small square of color, as an SVG file. Real bytes, so the object URL the zone makes for
 	# it draws something.
-	def picture name, colour
-		const svg = "<svg xmlns='http://www.w3.org/2000/svg' width='80' height='80'><rect width='80' height='80' fill='{colour}'/></svg>"
+	def picture name, color
+		const svg = "<svg xmlns='http://www.w3.org/2000/svg' width='80' height='80'><rect width='80' height='80' fill='{color}'/></svg>"
 		new File([svg], name, { type: 'image/svg+xml' })
 
 	def paper name, type

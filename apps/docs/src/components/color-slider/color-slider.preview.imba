@@ -27,6 +27,8 @@ export tag ColorSliderPreview
 		elif channel == 'alpha' then change('alpha', e.detail.alpha)
 		elif channel == 'x' then change('x', e.detail.x)
 		elif channel == 'y' then change('y', e.detail.y)
+		# `color` works both ways, so it follows the handle whichever axis moved.
+		change('color', e.detail.color) if e.detail.color
 
 	def render
 		const changed = changedValues(#applied, values)

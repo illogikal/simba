@@ -1,4 +1,4 @@
-import { CARD_ORIENTATIONS, CARD_VARIANTS } from "simba/card";
+import { CARD_ORIENTATIONS } from "simba/card";
 import { defineDocs, enumOptions } from "../../docs/spec";
 
 export const cardDocs = defineDocs({
@@ -20,7 +20,7 @@ export const cardDocs = defineDocs({
 		},
 		coverPhoto: { type: "string", default: "", example: "", group: "content" },
 		footer: { type: "string", default: "", example: "Updated yesterday", group: "content" },
-		variant: { type: "enum", default: "standard", group: "appearance", options: enumOptions(CARD_VARIANTS) },
+		quiet: { type: "boolean", default: false, group: "appearance" },
 		orientation: { type: "enum", default: "vertical", group: "appearance", options: enumOptions(CARD_ORIENTATIONS) },
 		selectable: { type: "boolean", default: false, group: "state" },
 		selected: { type: "boolean", default: false, group: "state" },
@@ -28,7 +28,7 @@ export const cardDocs = defineDocs({
 	},
 	presets: [
 		{ id: "default", values: {} },
-		{ id: "quiet", values: { variant: "quiet" } },
+		{ id: "quiet", values: { quiet: true } },
 		{ id: "horizontal", values: { orientation: "horizontal" } },
 		{ id: "selectable", values: { selectable: true, selected: true } },
 	],

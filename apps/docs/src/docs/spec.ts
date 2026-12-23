@@ -12,7 +12,22 @@ import { i18n, t } from "../i18n/index";
 /** `list` is a field holding several strings (`values`, `disabledDays`): the playground
  * cannot edit one, so a `list` prop is always `hidden`, but it is still part of the API and
  * still documented. */
-export type PropType = "boolean" | "enum" | "string" | "number" | "icon" | "list";
+// `color` and `colorList` are strings like any other prop as far as the code window and the URL
+// are concerned — a color and a comma-separated list of them. They differ only in what the
+// Options panel puts in front of you: a color field rather than a box to type a hex into.
+// `hue` and `opacity` are numbers, like `number`. They differ only in the control: a color
+// field in its hue or opacity mode, so the number can be dragged against the color it means.
+export type PropType =
+	| "boolean"
+	| "enum"
+	| "string"
+	| "number"
+	| "icon"
+	| "list"
+	| "color"
+	| "colorList"
+	| "hue"
+	| "opacity";
 export type PropValue = boolean | string | number | null | readonly string[];
 
 export interface EnumOption {
@@ -186,12 +201,24 @@ export function contentProp(spec: DocSpec): string | null {
  * a value the store doesn't have. Labels come from `docs.values.<value>` in the locale files
  * (test/i18n.test.ts checks each exists); `"raw"` shows the values as they are (HTML button types).
  */
-export function enumOptions(values: readonly string[], labels: "raw" | "auto" = "auto"): EnumOption[] {
-	return values.map((value) =>
-		labels === "raw"
-			? { value, label: value }
-			: Object.defineProperty({ value }, "label", { get: () => t(`docs.values.${value}`), enumerable: true }),
-	) as EnumOption[];
+/**
+ * The words for a set of option values. "auto" looks each value up in the shared list, which is
+ * what most props want: `start` means the same thing wherever it appears.
+ *
+ * Some do not. The swatch's rounding and the highlight's treatment both offer `full`, and it
+ * means "circular" in one and "the whole line" in the other. Passing a map sends those values to
+ * a different word without giving them a different value, which the component would then have to
+ * live with.
+ */
+export function enumOptions(
+	values: readonly string[],
+	labels: "raw" | "auto" | Record<string, string> = "auto",
+): EnumOption[] {
+	return values.map((value) => {
+		if (labels === "raw") return { value, label: value };
+		const key = typeof labels === "object" ? (labels[value] ?? value) : value;
+		return Object.defineProperty({ value }, "label", { get: () => t(`docs.values.${key}`), enumerable: true });
+	}) as EnumOption[];
 }
 
 export function enumValues(prop: PropSpec): string[] {
@@ -204,6 +231,9 @@ export function typeLabel(prop: PropSpec): string {
 			.map((v) => `'${v}'`)
 			.join(" | ");
 	if (prop.type === "icon") return `string (${t("api.iconType")})`;
+	if (prop.type === "color") return `string (${t("api.colorType")})`;
+	if (prop.type === "colorList") return `string (${t("api.colorListType")})`;
+	if (prop.type === "hue" || prop.type === "opacity") return "number";
 	return prop.type;
 }
 
@@ -219,6 +249,8 @@ export function coerce(prop: PropSpec, raw: unknown): { ok: true; value: PropVal
 			if (raw === "no" || raw === "false" || raw === "off" || raw === "0") return { ok: true, value: false };
 			return { ok: false, reason: t("docs.coerce.boolean") };
 		}
+		case "hue":
+		case "opacity":
 		case "number": {
 			// a nullable number (default null) is cleared by an empty field or `null`
 			if (prop.default === null && (raw === null || raw === "" || raw === "null")) return { ok: true, value: null };

@@ -8,7 +8,7 @@
  * file into an app restyles every simba component in it.
  *
  * A variable can be set for both color schemes ("all" → `.spectrum`) or for one of them
- * ("light"/"dark" → `.spectrum--light` / `.spectrum--dark`), because a colour that works on
+ * ("light"/"dark" → `.spectrum--light` / `.spectrum--dark`), because a color that works on
  * white rarely works on black.
  *
  * The selectors repeat the class (`.spectrum--light.spectrum--light`). Imba compiles every

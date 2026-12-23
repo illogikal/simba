@@ -5,7 +5,7 @@ import { ColorHandle, ColorHandleStore } from 'simba/color-handle'
 #
 # A handle places itself against the point it is given, half its own size up and to the start,
 # so on its own it would hang off the top-left corner of the page. The stage gives it a point
-# to sit on — which is all a colour area, a slider or a wheel does for it.
+# to sit on — which is all a color area, a slider or a wheel does for it.
 export tag ColorHandlePreview
 	prop values = {}
 	prop styleText = ''

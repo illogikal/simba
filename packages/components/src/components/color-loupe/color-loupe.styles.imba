@@ -82,8 +82,8 @@ global css .spectrum-ColorLoupe.is-flipped
 	transform-origin: center
 	transform: rotate(180deg)
 
-# The bubble is drawn as one path, used three times over: a chequerboard under the colour, the
-# colour itself, and a white outline over the top.
+# The bubble is drawn as one path, used three times over: a chequerboard under the color, the
+# color itself, and a white outline over the top.
 global css .spectrum-ColorLoupe-shape
 	display: block
 	inline-size: 100%

@@ -12,6 +12,7 @@ export interface ColorSliderProps {
 	y: number;
 	alpha: number;
 	position: number;
+	color: string;
 	colorSpace: "hsv" | "oklch" | "okhsv";
 	format: "hex" | "rgb" | "hsl" | "oklch";
 	colors: string;
@@ -35,7 +36,7 @@ export interface ColorSliderInstance extends ColorSliderProps, StoreActions<Colo
 	readonly isRange: boolean;
 	readonly isHue: boolean;
 	readonly fraction: number;
-	readonly color: string;
+	readonly derivedColor: string;
 	readonly rangePick: string;
 	readonly swatch: string;
 	readonly detail: unknown;

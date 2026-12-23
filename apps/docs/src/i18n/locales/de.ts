@@ -111,6 +111,8 @@ const de: Messages = {
 		styles: "Stile: ",
 		spectrumDocs: "Spectrum-CSS-Dokumentation",
 		iconType: "Name eines Workflow-Symbols",
+		colorType: "CSS-Farbe",
+		colorListType: "CSS-Farben, durch Kommas getrennt",
 	},
 	docs: {
 		coerce: {
@@ -132,6 +134,11 @@ const de: Messages = {
 			progress: "Fortschritt",
 		},
 		values: {
+			corners: "Ecken",
+			circular: "Rund",
+			color: "Farbe",
+			hue: "Farbton",
+			opacity: "Deckkraft",
 			photo: "Ein Bild",
 			photos: "Mehrere Bilder",
 			papers: "Dokumente",
@@ -187,7 +194,7 @@ const de: Messages = {
 			browser: "Browserfenster",
 			phone: "Telefon",
 			both: "Beides",
-			square: "Das übliche Quadrat",
+			square: "Quadrat",
 			"hue-lightness": "Regenbogen: Farbton und Helligkeit",
 			"hue-saturation": "Regenbogen: Farbton und Stärke",
 			hsv: "HSV",
@@ -198,7 +205,6 @@ const de: Messages = {
 			hsl: "hsl()",
 			x: "Wie viel Farbe",
 			y: "Wie hell",
-			hue: "Farbton",
 			saturation: "Wie viel Farbe",
 			value: "Wie hell",
 			alpha: "Wie deckend",
@@ -293,6 +299,105 @@ const de: Messages = {
 		},
 	},
 	components: {
+		"color-field-group": {
+			name: "Farbfeldgruppe",
+			description:
+				"Eine Liste von Farben, je ein Feld pro Zeile, die ergänzt, gekürzt und umsortiert werden kann. Der Wert ist dieselbe kommagetrennte Liste, die auch eine Farbfeldergruppe nimmt.",
+			props: {
+				colors: { description: "Die Farben, eine pro Zeile oder durch Kommas getrennt." },
+				label: { description: "Die Worte über der ganzen Gruppe." },
+				addLabel: { description: "Was auf der Schaltfläche am Ende steht." },
+				helpText: { description: "Was die Seite darunter sagt." },
+				size: { description: "Wie groß die Zeilen sind." },
+				compact: { description: "Eine Zeile mit nur Farbfleck und Text, für lange Listen." },
+				colorSpace: { description: "Der Farbraum, in dem die Zeilen arbeiten." },
+				format: { description: "Wie jede Farbe zurückgeschrieben wird." },
+				alpha: { description: "Lässt die Farben durchscheinend sein." },
+				spacePicker: { description: "Lässt den Farbraum in jedem Wähler ändern." },
+				variables: { description: "Lässt eine Zeile eine CSS-Variable statt einer eigenen Farbe halten." },
+				maxColors: { description: "Wie viele Zeilen es geben darf. Null heißt unbegrenzt." },
+				disabled: { description: "Legt die ganze Gruppe still." },
+				readOnly: { description: "Zeigt die Farben, ohne Änderungen zuzulassen." },
+				dragging: { description: "Welche Zeile gezogen wird. Wird ermittelt, nicht gesetzt." },
+				dropAt: { description: "Wo diese Zeile landen würde. Wird ermittelt, nicht gesetzt." },
+			},
+			events: {
+				change:
+					"Eine Farbe hat sich geändert, eine Zeile kam hinzu oder fiel weg, oder die Reihenfolge hat sich geändert.",
+			},
+			presets: {
+				default: "Standard",
+				compact: "Kompakt",
+				empty: "Leer",
+				max: "Bis zu einem Limit",
+				variables: "Aus dem Thema",
+				helpText: "Mit Hilfetext",
+				readOnly: "Nur lesen",
+				disabled: "Deaktiviert",
+			},
+		},
+		"color-field": {
+			name: "Farbfeld",
+			description:
+				"Ein Textfeld mit einer Farbe darin und einem Farbfeld am Ende, das einen Wähler öffnet. Alles, was der Browser liest, wird angenommen — Hex, Name, rgb — und einheitlich zurückgegeben.",
+			props: {
+				value: {
+					description:
+						"Die Farbe. Wird im gewählten Format geschrieben, sobald sie als Farbe gelesen wird und das Feld verlassen ist.",
+				},
+				label: { description: "Die Worte über dem Feld." },
+				placeholder: { description: "Der Platzhalter im Feld, bevor etwas getippt wurde." },
+				size: { description: "Wie groß das Feld ist." },
+				quiet: { description: "Zeichnet es mit einer Linie darunter statt mit einem Rahmen." },
+				sideLabel: { description: "Stellt die Beschriftung neben das Feld statt darüber." },
+				fullWidth: { description: "Lässt das Feld die ganze verfügbare Breite nehmen." },
+				disabled: { description: "Das Feld nimmt nichts an und wird von der Tastatur übersprungen." },
+				readOnly: { description: "Die Farbe lässt sich lesen und kopieren, aber nicht ändern." },
+				required: { description: "Muss ausgefüllt sein, bevor ein Formular gesendet wird." },
+				validation: { description: "Was die Seite zur Farbe sagt. Was keine Farbe ist, ist ohnehin falsch." },
+				helpText: { description: "Die Zeile unter dem Feld." },
+				errorText: { description: "Die Zeile unter dem Feld, wenn die Farbe falsch ist — anstelle der Hilfe." },
+				name: { description: "Wie das Feld heißt, wenn es mit einem Formular gesendet wird." },
+				colorSpace: { description: "In welchem Raum der Wähler arbeitet und der Wert geschrieben wird." },
+				format: { description: "Die Schreibweise der Farbe: hex, rgb, hsl oder oklch." },
+				alpha: { description: "Lässt die Farbe durchscheinend sein und gibt dem Wähler einen Alpha-Regler." },
+				spacePicker: { description: "Lässt den Farbraum im Wähler ändern." },
+				mode: { description: "Wofür das Feld da ist: eine ganze Farbe, nur ein Farbton oder nur eine Deckkraft." },
+				variables: {
+					description:
+						"Lässt eine CSS-Variable als Farbe zu: so belassen, wie sie geschrieben ist, und so gezeigt, wie sie sich auflöst.",
+				},
+				placeholderColor: {
+					description: "Eine Farbe, die im Farbfleck erscheint, solange das Feld leer ist. Wird nie zurückgeschrieben.",
+				},
+				resolved: { description: "Was die Variable im Feld auf dieser Seite ergibt. Wird ermittelt, nicht gesetzt." },
+				chain: {
+					description:
+						"Die Variablen, über die die Variable im Feld aufgelöst wird, der Reihe nach. Wird ermittelt, nicht gesetzt.",
+				},
+				palette: {
+					description: "Farben, die vor der Fläche angeboten werden — eine pro Zeile oder durch Kommas getrennt.",
+				},
+				open: { description: "Ob der Wähler offen ist." },
+			},
+			events: {
+				change: "Die Farbe steht fest: fertig getippt oder ausgewählt.",
+				input: "Die Farbe, während ein Regler noch bewegt oder noch getippt wird.",
+				open: "Der Wähler ging auf oder zu.",
+			},
+			presets: {
+				hue: "Nur Farbton",
+				opacity: "Nur Deckkraft",
+				default: "Standard",
+				named: "Farbe als Name",
+				palette: "Mit Farben zur Hand",
+				alpha: "Durchscheinend",
+				oklch: "In OKLCH",
+				invalid: "Keine Farbe",
+				sideLabel: "Beschriftung daneben",
+				disabled: "Deaktiviert",
+			},
+		},
 		table: {
 			name: "Tabelle",
 			description:
@@ -958,7 +1063,7 @@ const de: Messages = {
 				positive: "Positiv",
 				notice: "Hinweis",
 				negative: "Negativ",
-				colour: "Eigene Farbe",
+				color: "Eigene Farbe",
 				disabled: "Deaktiviert",
 			},
 			slots: {
@@ -1600,7 +1705,7 @@ const de: Messages = {
 				underline: "Unterstrichen",
 				full: "Ganze Zeile",
 				thin: "Schmaler Streifen",
-				aColourOfYourOwn: "Eigene Farbe",
+				aColorOfYourOwn: "Eigene Farbe",
 			},
 			demo: { fromTheSlot: "aus dem Slot", fromTheStore: "aus dem Store" },
 			slots: {
@@ -2428,7 +2533,7 @@ const de: Messages = {
 				},
 				index: { description: "In welchem Zustand er gerade ist." },
 				size: { description: "Größe des Knopfs." },
-				treatment: { description: "Leise lässt den Hintergrund weg, bis der Zeiger darüber steht." },
+				quiet: { description: "Lässt den Hintergrund weg, bis die Schaltfläche überfahren wird. Standardmäßig an." },
 				emphasized: { description: "Zeichnet ihn in der Akzentfarbe statt in Grau." },
 				hideLabel: { description: "Nur das Symbol zeigen; der Name bleibt für Screenreader." },
 				disabled: { description: "Der Knopf lässt sich nicht drücken und wird von der Tastatur übersprungen." },
@@ -2525,6 +2630,10 @@ const de: Messages = {
 			description:
 				"Der Ring, der einen Farbton wählt, mit Platz in der Mitte für eine Farbfläche, die den Rest wählt. Zusammen ergeben sie eine ganze Farbauswahl.",
 			props: {
+				color: {
+					description:
+						"Die Farbe, in beide Richtungen: Gesetzt bewegt sie das Element; wird das Element bewegt, wird sie neu geschrieben.",
+				},
 				hue: { description: "Wo der Griff auf dem Ring sitzt, 0 bis 360." },
 				size: { description: "Wie breit das ganze Rad gezeichnet wird, wie CSS es schreibt." },
 				thickness: { description: "Wie dick der Ring ist. Was in der Mitte bleibt, ist für eine Farbfläche." },
@@ -2562,6 +2671,10 @@ const de: Messages = {
 				"Ein Teil einer Farbe auf einer Bahn: der Farbton, in dem eine Farbfläche gezeichnet wird, oder wie viel Farbe, wie hell oder wie deckend sie ist.",
 			props: {
 				channel: { description: "Welchen Teil der Farbe die Bahn durchläuft." },
+				color: {
+					description:
+						"Die Farbe, in beide Richtungen: Gesetzt bewegt sie das Element; wird das Element bewegt, wird sie neu geschrieben.",
+				},
 				hue: { description: "Der Farbton, auf dem die anderen Kanäle stehen. Die Farbtonbahn beachtet ihn nicht." },
 				vertical: { description: "Eine Spalte statt einer Zeile, wie ein Regler neben einer Farbfläche steht." },
 				length: { description: "Wie lang die Bahn gezeichnet wird, wie CSS es schreibt." },
@@ -2609,6 +2722,10 @@ const de: Messages = {
 			description:
 				"Das Quadrat, das wählt, wie viel Farbe da ist und wie hell sie ist; der Farbton kommt von einem Regler oder einem Rad daneben.",
 			props: {
+				color: {
+					description:
+						"Die Farbe, in beide Richtungen: Gesetzt bewegt sie das Element; wird das Element bewegt, wird sie neu geschrieben.",
+				},
 				hue: {
 					description: "Der Farbton, in dem das Quadrat gezeichnet wird, 0 bis 360. Ein Regler oder Rad setzt ihn.",
 				},
@@ -2851,7 +2968,7 @@ const de: Messages = {
 				description: { description: "Ein, zwei Zeilen über die Sache, für die die Karte steht." },
 				coverPhoto: { description: "Das Bild oben quer, oder seitlich, wenn die Karte liegt." },
 				footer: { description: "Das Kleingedruckte unter dem Inhalt. Bei liegender Karte lässt Spectrum es weg." },
-				variant: { description: "Standard zeichnet die Karte als Fläche mit Rand; leise lässt ihn weg." },
+				quiet: { description: "Ohne Rahmen, für ein Raster von Karten auf einer Seite, die schon eine Fläche ist." },
 				orientation: { description: "Stehend mit dem Bild über den Worten, oder liegend mit dem Bild daneben." },
 				selectable: {
 					description: "Die Karte lässt sich auswählen: sie reagiert auf Klick und Eingabetaste und sagt, was sie ist.",
@@ -3185,9 +3302,7 @@ const de: Messages = {
 				size: {
 					description: "Größe der Schaltfläche.",
 				},
-				treatment: {
-					description: "Gefüllt oder leise – ohne Hintergrund, bis man darüberfährt.",
-				},
+				quiet: { description: "Lässt den Hintergrund weg, bis die Schaltfläche überfahren wird." },
 				emphasized: {
 					description: "Färbt den ausgewählten Zustand in der Akzentfarbe statt in Grau.",
 				},

@@ -1,7 +1,7 @@
 import { types } from 'mobx-state-tree'
 import { storeActions, storeFactory } from '../../lib/store-tag'
 
-# The colours a Tag can take, which are the Badge's: the six that mean something, then the hues
+# The colors a Tag can take, which are the Badge's: the six that mean something, then the hues
 # that mean whatever a page decides. Each one has a soft form as well, set by `soft`.
 export const TAG_SEMANTIC_COLORS = ['accent', 'informative', 'neutral', 'positive', 'notice', 'negative']
 
@@ -22,7 +22,7 @@ export const TAG_HUE_COLORS = [
 	'magenta'
 ]
 
-# `none` first: a tag without a colour is the ordinary grey one, which is most of them.
+# `none` first: a tag without a color is the ordinary grey one, which is most of them.
 export const TAG_COLORS = ['none'].concat(TAG_SEMANTIC_COLORS).concat(TAG_HUE_COLORS)
 
 export const TAG_SIZES = ['S', 'M', 'L']
@@ -44,16 +44,16 @@ export const TagStore = types.model('TagStore', {
 	selected: types.optional(types.boolean, no)
 	emphasized: types.optional(types.boolean, no)
 
-	# One of TAG_COLORS. `emphasized` still does what it did: a colour says which tag this is,
+	# One of TAG_COLORS. `emphasized` still does what it did: a color says which tag this is,
 	# emphasis says it matters.
 	color: types.optional(types.enumeration('TagColor', TAG_COLORS), 'none')
-	# The same colour held back: a tint behind the words rather than under them.
+	# The same color held back: a tint behind the words rather than under them.
 	soft: types.optional(types.boolean, no)
-	# A colour of the page's own, as any CSS colour. It beats `color`, and it beats
+	# A color of the page's own, as any CSS color. It beats `color`, and it beats
 	# `--mod-tag-color` set in a stylesheet, because a prop written beside the tag should.
 	ownColor: types.optional(types.string, '')
 	# Something is wrong with this one — too many, not allowed, not found. Spectrum draws it in
-	# the negative colour, and it is still read out as a tag.
+	# the negative color, and it is still read out as a tag.
 	invalid: types.optional(types.boolean, no)
 	disabled: types.optional(types.boolean, no)
 	# What it stands for, where the words shown are not the thing itself (an id, a code). It is
@@ -69,12 +69,12 @@ export const TagStore = types.model('TagStore', {
 	listRole: types.optional(types.string, '')
 }).views(do(store)
 	{
-		# the colour class: the page's own colour, or one of the named ones, each with a soft form
+		# the color class: the page's own color, or one of the named ones, each with a soft form
 		get colorClass
 			let name = store.ownColor ? 'own' : (store.color == 'none' ? '' : store.color)
 			name ? "spectrum-Tag--{name}{store.soft ? '-soft' : ''}" : ''
 
-		# The page's own colour, written as an inline style so that it beats a stylesheet: a prop
+		# The page's own color, written as an inline style so that it beats a stylesheet: a prop
 		# set beside the tag should outrank `--mod-tag-*` set somewhere else, and inline is the
 		# only way to say that without guessing at specificity. Soft holds the hue behind the
 		# words instead of under them.

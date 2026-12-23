@@ -18,6 +18,9 @@ function propType(spec: DocSpec, key: string): IAnyType {
 	switch (prop.type) {
 		case "boolean":
 			return types.optional(types.boolean, start as boolean);
+		// a hue and an opacity are numbers that happen to be edited with a color field
+		case "hue":
+		case "opacity":
 		case "number":
 			return prop.default === null
 				? types.optional(types.maybeNull(types.number), start as number | null)

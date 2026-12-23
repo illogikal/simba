@@ -1,4 +1,7 @@
 import { t } from '../i18n/index'
+import { ColorField } from 'simba/color-field'
+import { parseColor } from 'simba/color'
+import { variableNameIn } from 'simba/css-vars'
 
 # The "Mods" tab: every --mod-* custom property the component's Spectrum CSS reads,
 # with the value it currently resolves to in the preview and a field to override it.
@@ -12,6 +15,19 @@ export tag ModsPanel
 	get names
 		const q = filter.trim!.toLowerCase!
 		(playground.spec.mods or []).filter do(name) !q or name.includes(q)
+
+	# Whether this one is a color, decided by what it currently comes out as rather than by
+	# its name: `--mod-button-border-color` is a color and `--mod-button-height` is not, and
+	# names do not always say so as plainly as those two do.
+	def isColor name
+		const override = playground.mods.get(name) or ''
+		# A reference is a color here even though it does not read as one: the whole point of
+		# the field is that it keeps `var(--spectrum-red-900)` as written, and judging the row
+		# by that text alone would turn the color field back into a text box the moment one
+		# was typed into it.
+		return yes if variableNameIn(override)
+		return yes if parseColor(override, 'hsv')
+		!!parseColor(resolved[name] or '', 'hsv')
 
 	# The Spectrum variable a mod overrides: --mod-button-height → --spectrum-button-height
 	def spectrumName name
@@ -56,11 +72,29 @@ export tag ModsPanel
 						<td> <code> name
 						<td.docs-Table-muted> <code> resolved[name] or '—'
 						<td>
-							<input.docs-Input
-								value=(playground.mods.get(name) or '')
-								placeholder=(resolved[name] or t('mods.value'))
-								aria-label=t("mods.overrideName", name: name)
-								@change=playground.setMod(name, e.target.value)
-							>
+							# A color mod gets the color field, with variables on: an override is very often
+							# another of the theme's own variables rather than a color picked out of the air, and
+							# the field keeps `var(--spectrum-blue-900)` as written rather than flattening it to
+							# whatever it comes out as today. Everything else stays a text box, because a mod can
+							# be a length, a duration, or anything else CSS takes.
+							if isColor(name)
+								<ColorField
+									value=(playground.mods.get(name) or '')
+									size='S'
+									variables=yes
+									placeholder=(resolved[name] or t('mods.value'))
+									# What it is now, so the swatch shows the color about to be changed rather
+									# than an empty square. It is never written back.
+									placeholderColor=(resolved[name] or '')
+									ariaLabel=t("mods.overrideName", name: name)
+									@change=playground.setMod(name, e.detail.value)
+								>
+							else
+								<input.docs-Input
+									value=(playground.mods.get(name) or '')
+									placeholder=(resolved[name] or t('mods.value'))
+									aria-label=t("mods.overrideName", name: name)
+									@change=playground.setMod(name, e.target.value)
+								>
 				if names.length == 0
 					<tr> <td colSpan=3> t("mods.none")

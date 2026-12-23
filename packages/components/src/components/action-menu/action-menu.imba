@@ -129,7 +129,7 @@ export tag ActionMenu
 					hold=yes
 					toggles=no
 					size=store.buttonSize
-					treatment=(store.quiet ? 'quiet' : 'standard')
+					quiet=store.quiet
 					disabled=store.disabled
 					selected=store.open
 				>

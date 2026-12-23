@@ -111,7 +111,7 @@ export tag MenuItem
 		@click=handleClick
 		@keydown=handleKeydown
 	>
-		# A row of a menu that takes several at once shows a box rather than a tick, as Spectrum
+		# A row of a menu that takes multiple shows a box rather than a tick, as Spectrum
 		# does: a tick says "this one", and a reader picking three of seven needs to see the four
 		# they have not picked as well. The box is drawn on every row of such a menu, ticked or
 		# not, so the labels keep their place instead of shuffling along as rows are picked.

@@ -318,7 +318,7 @@ describe("the --mod-* hooks a styles file reads", () => {
 		expect(() => flattenMedia(nested("(min-width: 600px)"))).toThrow(/cannot be written in Imba/);
 	});
 
-	test("a colour's alpha survives the slash", () => {
+	test("a color's alpha survives the slash", () => {
 		// Imba reads the slash as division when nothing separates it and drops the alpha, so a
 		// 10% wash came out as solid blue over an asset card's picture
 		expect(spaceColorAlpha("rgb(27 127 245/10%)")).toBe("rgb(27 127 245 / 10%)");

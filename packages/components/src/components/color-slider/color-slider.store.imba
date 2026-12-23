@@ -3,40 +3,44 @@ import { COLOR_FORMATS, COLOR_SPACES, axisNames, axisStops, clamp, colorDetail, 
 import { ariaInvalidFor, VALIDATION_STATES } from '../../lib/field'
 import { storeActions, storeFactory } from '../../lib/store-tag'
 
-# The spaces a picker can work in and the ways a colour can be written, re-exported so a page
+# The spaces a picker can work in and the ways a color can be written, re-exported so a page
 # importing this component has them to hand (`<ColorArea colorSpace='oklch' format='oklch'>`).
 export { COLOR_FORMATS, COLOR_SPACES } from '../../lib/color'
 
-# What the track runs through. `hue` is the rainbow a colour area takes its hue from; `x` and
+# What the track runs through. `hue` is the rainbow a color area takes its hue from; `x` and
 # `y` are the space's other two axes — saturation and brightness in HSV, chroma and lightness
-# in OKLCH — and `alpha` is how opaque the colour is.
+# in OKLCH — and `alpha` is how opaque the color is.
 export const COLOR_SLIDER_CHANNELS = ['hue', 'x', 'y', 'alpha']
 
 # Everything a ColorSlider shows. Add a field per attribute; `<ColorSlider vertical>`.
 export const ColorSliderStore = types.model('ColorSliderStore', {
 	channel: types.optional(types.enumeration('ColorSliderChannel', COLOR_SLIDER_CHANNELS), 'hue')
-	# The colour the other channels are held at while this one runs, and which the track is
+	# The color the other channels are held at while this one runs, and which the track is
 	# drawn from. A hue track ignores everything but its own axis.
 	hue: types.optional(types.number, 210)
 	x: types.optional(types.number, 1)
 	y: types.optional(types.number, 1)
 	alpha: types.optional(types.number, 1)
 	# Where the handle sits along a custom range, 0 to 1. The channels keep their own position
-	# in the colour itself; a range of the page's own colours has nowhere else to put it.
+	# in the color itself; a range of the page's own colors has nowhere else to put it.
 	position: types.optional(types.number, 0)
+	# The color, as a page would write one. It works both ways: set it and the control
+	# moves to that color; move the control and it is rewritten, in this component's own
+	# format. A page holding a color has no way in through a hue and two positions.
+	color: types.optional(types.string, '')
 	colorSpace: types.optional(types.enumeration('ColorSpace', COLOR_SPACES), 'hsv')
 	format: types.optional(types.enumeration('ColorFormat', COLOR_FORMATS), 'hex')
-	# A track of the page's own colours instead of one of a colour's own axes: a list of CSS
-	# colours, written one per line or separated by commas, run through in order. A palette's
+	# A track of the page's own colors instead of one of a color's own axes: a list of CSS
+	# colors, written one per line or separated by commas, run through in order. A palette's
 	# own ramp, a brand's spectrum, a heat scale — anything the page wants picked from. With
-	# fewer than two readable colours in it, the slider stays on its `channel`.
+	# fewer than two readable colors in it, the slider stays on its `channel`.
 	colors: types.optional(types.string, '')
-	# A column rather than a row: how a slider sits beside a colour area.
+	# A column rather than a row: how a slider sits beside a color area.
 	vertical: types.optional(types.boolean, no)
 	# How long the track is drawn, as CSS writes it.
 	length: types.optional(types.string, '192px')
-	# Whether the colour this control holds has been checked, and how it came out (see
-	# lib/field.ts). Spectrum draws neither state on a colour control, so the ring in
+	# Whether the color this control holds has been checked, and how it came out (see
+	# lib/field.ts). Spectrum draws neither state on a color control, so the ring in
 	# validation.styles.imba does.
 	validation: types.optional(types.enumeration('ColorSliderValidation', VALIDATION_STATES), 'neutral')
 	# The words underneath: what is expected, and what went wrong. The error is shown in
@@ -67,18 +71,18 @@ export const ColorSliderStore = types.model('ColorSliderStore', {
 		# What the handle sits on, which has to be what the track paints under it. A hue track
 		# runs the hues at their own strength — full in HSV, and in OKLCH at the one lightness
 		# that keeps every hue inside the gamut — so a hue slider's handle shows that, not the
-		# colour the other two axes happen to be holding. (In OKLCH a lightness of 1 is white
+		# color the other two axes happen to be holding. (In OKLCH a lightness of 1 is white
 		# whatever the hue, which is what a hue handle used to show.)
 		get shown
 			return store.picked unless store.isHue
 			{ hue: store.hue, x: 1, y: store.colorSpace == 'oklch' ? 0.7 : 1, alpha: store.alpha }
 
-		# The colours a custom range holds, in order. Written one per line or comma-separated.
+		# The colors a custom range holds, in order. Written one per line or comma-separated.
 		get rangeColors
 			rangeStops(store.colors.split(/[,\n]/).filter(do $1.trim!))
 
 		# A range of its own replaces the channel: there is no hue or alpha to run through,
-		# only the page's own colours.
+		# only the page's own colors.
 		get isRange
 			store.rangeColors.length > 1
 
@@ -94,27 +98,29 @@ export const ColorSliderStore = types.model('ColorSliderStore', {
 			elif store.channel == 'y' then clamp(store.y, 0, 1)
 			else clamp(store.x, 0, 1)
 
-		# The colour the slider is picking, written the way `format` asks for.
-		get color
+		# The color the slider is picking, written the way `format` asks for.
+		# What the control's own numbers come out as. `color` is the field beside it, which a
+		# page may also write; lib/color-sync keeps the two in step.
+		get derivedColor
 			formatColor(store.shown, store.colorSpace, store.format)
 
-		# Where the handle is along a custom range, as a colour. The range is the thing being
+		# Where the handle is along a custom range, as a color. The range is the thing being
 		# picked from, so this is what the handle, the loupe and the events show.
 		get rangePick
 			rangeColor(store.rangeColors, store.fraction, store.colorSpace) or '#000000'
 
-		# The same colour as a plain hex, for the handle and the loupe.
+		# The same color as a plain hex, for the handle and the loupe.
 		get swatch
 			store.isRange ? store.rangePick : toHex(store.shown, store.colorSpace)
 
-		# Everything a page might want from the pick: the colour in all four notations, the
+		# Everything a page might want from the pick: the color in all four notations, the
 		# numbers behind it, and how far along its own track this slider is. On a custom range
-		# the numbers are those of the colour it landed on, since that is what was picked.
+		# the numbers are those of the color it landed on, since that is what was picked.
 		get detail
 			const picked = store.isRange ? (parseColor(store.rangePick, store.colorSpace) or store.shown) : store.shown
 			{ ...colorDetail(picked, store.colorSpace, store.format), value: store.fraction, channel: store.isRange ? 'range' : store.channel }
 
-		# The track: every hue for a hue slider, and for the rest the colour it is given with
+		# The track: every hue for a hue slider, and for the rest the color it is given with
 		# that one axis run from end to end. The stops are worked out rather than left to the
 		# browser, because a straight line through sRGB is not the path the axis takes.
 		get gradientStyle
@@ -124,7 +130,7 @@ export const ColorSliderStore = types.model('ColorSliderStore', {
 				stops = store.rangeColors
 			elif store.isHue
 				# a hue ramp shows the hues themselves, at full strength, rather than the
-				# current colour's own muted version of each
+				# current color's own muted version of each
 				stops = hueStops(store.colorSpace, 12)
 			elif store.channel == 'alpha'
 				const solid = store.swatch
@@ -143,7 +149,7 @@ export const ColorSliderStore = types.model('ColorSliderStore', {
 		# What the slider is called, which depends on the space: HSV picks saturation and
 		# brightness, OKLCH chroma and lightness.
 		get accessibleLabel
-			if store.isRange then 'Colour'
+			if store.isRange then 'Color'
 			elif store.isHue then 'Hue'
 			elif store.channel == 'alpha' then 'Opacity'
 			elif store.channel == 'y' then axisNames(store.colorSpace).y
@@ -163,7 +169,7 @@ export const ColorSliderStore = types.model('ColorSliderStore', {
 	{
 		...base
 
-		# Changing the space on its own keeps the colour and changes only the axes it is
+		# Changing the space on its own keeps the color and changes only the axes it is
 		# described by: hsv(210, 1, 1) and the OKLCH that matches it are the same blue, and a
 		# picker that jumped to white on the way across would be losing the user's work. A
 		# caller that sets the axes in the same breath means those, so they win.
@@ -182,7 +188,7 @@ export const ColorSliderStore = types.model('ColorSliderStore', {
 			elif store.channel == 'y' then store.y = within
 			else store.x = within
 
-		# A colour from anywhere, in any CSS syntax: it sets the channels this slider is
+		# A color from anywhere, in any CSS syntax: it sets the channels this slider is
 		# holding steady as well as its own.
 		setColor: do(text)
 			const parsed = parseColor(text, store.colorSpace)

@@ -219,7 +219,7 @@ function readSymbols(text: string, prefix: string): Record<string, IconData> {
 	for (const match of text.matchAll(/<symbol\b([^>]*)>([\s\S]*?)<\/symbol>/gi)) {
 		const attrs = match[1] ?? "";
 		const id = /\bid\s*=\s*["']([^"']+)["']/i.exec(attrs)?.[1];
-		if (!id || !id.startsWith(prefix)) continue;
+		if (!id?.startsWith(prefix)) continue;
 		const data = parseSvg(`<svg ${attrs}>${match[2] ?? ""}</svg>`);
 		if (data) icons[id.slice(prefix.length)] = data;
 	}

@@ -1831,7 +1831,7 @@ global css .spectrum-ComboBox-host .spectrum-Combobox-textfield.is-valid .spectr
 	padding-inline-end: calc(var(--mod-combobox-icon-size, var(--spectrum-combobox-icon-size)) + var(--mod-combobox-spacing-inline-icon-to-button, var(--spectrum-combobox-spacing-inline-icon-to-button)) + var(--mod-combobox-button-width, var(--spectrum-combobox-button-width)))
 
 # The valid and invalid marks, drawn rather than fetched: Spectrum positions the box they sit
-# in, and they take their colour from the state it sets.
+# in, and they take their color from the state it sets.
 global css .spectrum-Textfield-validationIcon.spectrum-ComboBox-validationIcon
 	inline-size: var(--mod-combo-box-validation-icon-size, var(--spectrum-workflow-icon-size-100))
 	block-size: var(--mod-combo-box-validation-icon-size, var(--spectrum-workflow-icon-size-100))

@@ -96,11 +96,11 @@ describe("parseCode", () => {
 	test("reports invalid values with their line, and unknown attributes as warnings", () => {
 		const result = parseCode(
 			spec,
-			`import x\n\nconst button = createButtonStore({\n\tsize: 'XXL'\n\tcolour: 'red'\n})\n<Button store=button>`,
+			`import x\n\nconst button = createButtonStore({\n\tsize: 'XXL'\n\tcolor: 'red'\n})\n<Button store=button>`,
 		);
 		expect(result.ok).toBe(false);
 		expect(result.errors).toEqual([{ line: 4, message: "size: expected one of 'S', 'M', 'L', 'XL'" }]);
-		expect(result.warnings[0]).toEqual({ line: 5, message: 'Unknown value "colour" is ignored' });
+		expect(result.warnings[0]).toEqual({ line: 5, message: 'Unknown value "color" is ignored' });
 	});
 
 	test("expressions are refused, not evaluated", () => {
@@ -251,7 +251,8 @@ describe("generated code parses back to the same values", () => {
 							? n % 2 === 0
 							: prop.type === "enum"
 								? prop.options![n % prop.options!.length]!.value
-								: prop.type === "number"
+								: // a hue and an opacity are numbers too, whatever control edits them
+									prop.type === "number" || prop.type === "hue" || prop.type === "opacity"
 									? (n * 7) % 101
 									: // a `list` is never typed into the playground, so what goes round the
 										// loop is the list the prop already had

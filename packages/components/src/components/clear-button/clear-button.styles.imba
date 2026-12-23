@@ -130,7 +130,7 @@ global css .spectrum.spectrum--express
 global css .spectrum-ClearButton-host
 	display: inline-block
 
-# Spectrum colours the cross and leaves its drawing to whoever builds it, as it does for the
+# Spectrum colors the cross and leaves its drawing to whoever builds it, as it does for the
 # close button — including its size, so a button that grew with `size` kept a cross that did
 # not, and the four sizes looked like one. The cross follows the button, at the sizes
 # Spectrum's own UI icons come in.

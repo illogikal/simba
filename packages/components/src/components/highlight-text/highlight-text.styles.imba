@@ -6,8 +6,8 @@
 #
 # Everything the HighlightText is drawn with.
 
-# Inline, so it marks words in the middle of a sentence and wraps with them. The colour is a
-# background image rather than a background colour: an image can be given a size and a place
+# Inline, so it marks words in the middle of a sentence and wraps with them. The color is a
+# background image rather than a background color: an image can be given a size and a place
 # in the line, which is what makes it a stripe across the words instead of a filled box.
 # Both come from the tag, which sets --isn-highlight-* from the store.
 global css .spectrum-HighlightText
@@ -20,8 +20,8 @@ global css .spectrum-HighlightText
 	box-decoration-break: clone
 	-webkit-box-decoration-break: clone
 
-# A highlight is a colour, and colour alone is not something everyone can see. In forced
-# colours there are no background images at all, so the words are underlined instead.
+# A highlight is a color, and color alone is not something everyone can see. In forced
+# colors there are no background images at all, so the words are underlined instead.
 global css .spectrum-HighlightText@media(forced-colors: active)
 	background-image: none
 	text-decoration: underline

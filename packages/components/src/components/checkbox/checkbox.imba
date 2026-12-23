@@ -71,7 +71,7 @@ export tag Checkbox
 				@change=handleChange
 			>
 			<span.spectrum-Checkbox-box>
-				# Spectrum colours the tick and the dash; the drawings are its own UI icons.
+				# Spectrum colors the tick and the dash; the drawings are its own UI icons.
 				<svg.spectrum-Checkbox-checkmark.spectrum-UIIcon.spectrum-UIIcon-Checkmark100
 					viewBox=uiIconBox('Checkmark100')
 					focusable='false'

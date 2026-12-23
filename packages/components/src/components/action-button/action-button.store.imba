@@ -23,14 +23,10 @@ export const ACTION_BUTTON_VARIANTS = [
 	'dark'
 ]
 
-# fill or outline, as on Button; `quiet` (below) drops the background until it is hovered
+# fill or outline, as on Button; `quiet` (a field below) drops the background until hovered
 export const ACTION_BUTTON_LOOKS = ['fill', 'outline']
 
-# 'standard' is the filled button; 'quiet' drops the background until it is hovered;
-# 'emphasized' turns the selected state accent-coloured.
-export const ACTION_BUTTON_TREATMENTS = ['standard', 'quiet']
-
-# On a photo or a coloured banner, where the theme's own colours would disappear.
+# On a photo or a colored banner, where the theme's own colors would disappear.
 export const ACTION_BUTTON_STATIC = ['none', 'white', 'black']
 
 # Everything an ActionButton shows. An action button is the small, square-ish button that
@@ -40,15 +36,18 @@ export const ActionButtonStore = types.compose('ActionButtonStore', ActionRunner
 	label: types.optional(types.string, '')
 	# a workflow icon name, as the Icon component takes it
 	icon: types.optional(types.string, '')
-	# colour and meaning, the same set the Button has
+	# color and meaning, the same set the Button has
 	variant: types.optional(types.enumeration('ActionButtonVariant', ACTION_BUTTON_VARIANTS), 'neutral')
 	# filled or outlined, as on Button
 	look: types.optional(types.enumeration('ActionButtonLook', ACTION_BUTTON_LOOKS), 'fill')
 	# icon-only: the label stays as the accessible name
 	hideLabel: types.optional(types.boolean, no)
 	size: types.optional(types.enumeration('ActionButtonSize', ACTION_BUTTON_SIZES), 'M')
-	treatment: types.optional(types.enumeration('ActionButtonTreatment', ACTION_BUTTON_TREATMENTS), 'standard')
-	# accent colours the selected state instead of greying it
+	# Drops the background until the button is hovered. It was an enum of two — 'standard' and
+	# 'quiet' — which is a yes-or-no question wearing a dropdown, and every other component in
+	# here asks it as one.
+	quiet: types.optional(types.boolean, no)
+	# accent colors the selected state instead of greying it
 	emphasized: types.optional(types.boolean, no)
 	selected: types.optional(types.boolean, no)
 	# shows the corner mark that says "hold me for more", for a button that opens a menu
@@ -66,9 +65,6 @@ export const ActionButtonStore = types.compose('ActionButtonStore', ActionRunner
 	{
 		get sizeClass
 			"spectrum-ActionButton--size{store.size}"
-
-		get quiet
-			store.treatment == 'quiet'
 
 		get staticClass
 			if store.static == 'white' then 'spectrum-ActionButton--staticWhite'

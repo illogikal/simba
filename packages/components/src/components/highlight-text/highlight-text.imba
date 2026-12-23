@@ -6,7 +6,7 @@ import { connectStore } from '../../lib/store-tag'
 
 export * from './highlight-text.store'
 
-# A marker pen: words with a stripe of colour behind them. Its own data lives in a
+# A marker pen: words with a stripe of color behind them. Its own data lives in a
 # HighlightTextStore (highlight-text.store.imba).
 #
 #   <HighlightText> "the part that matters"
@@ -14,7 +14,7 @@ export * from './highlight-text.store'
 #   <HighlightText color='rgb(0 0 0 / 0.08)' treatment='full'> "the whole line"
 #   <HighlightText store=myStore>
 #
-# The colour is decoration: it carries no meaning a screen reader could pass on, so nothing
+# The color is decoration: it carries no meaning a screen reader could pass on, so nothing
 # here is announced. Where the highlight is the meaning — a search hit, say — put the words
 # in a <mark> of your own.
 export tag HighlightText

@@ -14,16 +14,16 @@ export * from './cycle-button.store'
 #
 #   <CycleButton states='play,pause' icons='Play,Pause' @change=toggle>
 #   <CycleButton states='grid,list,cards' icons='ViewGrid,ViewList,ViewCard' hideLabel=no>
-#   <CycleButton store=view size='L' treatment='standard' variant='colored'>
+#   <CycleButton store=view size='L' quiet=no variant='colored'>
 #   <CycleButton states='on,off' indeterminate @change=settle>
 #
-# It is built from an ActionButton, so the press, the sizes, the colours, the quiet and
+# It is built from an ActionButton, so the press, the sizes, the colors, the quiet and
 # emphasized looks and the focus ring are that component's, and only the stepping is here.
 #
 # `variant='colored'` says the states mean something: the button is green in the first one,
 # red in the last, and yellow while it is half on. That is how a cycle button says the thing
-# it switches is the thing that went right or wrong, without a page working out a colour on
-# every change. A quiet button has no fill to colour, so the colour goes on the icon and the
+# it switches is the thing that went right or wrong, without a page working out a color on
+# every change. A quiet button has no fill to color, so the color goes on the icon and the
 # label instead.
 #
 # `indeterminate` is the state between the states — some of a selection on, some off. It is
@@ -53,9 +53,9 @@ export tag CycleButton
 	<self.spectrum-CycleButton
 		.has-label=(!store.hideLabel)
 		# the dash is drawn beside the button rather than inside it, so it cannot inherit the
-		# button's content colour: these say which colour that is (see cycle-button.styles.imba)
+		# button's content color: these say which color that is (see cycle-button.styles.imba)
 		.is-colored=(store.variant == 'colored')
-		.is-quiet=(store.treatment == 'quiet')
+		.is-quiet=store.quiet
 	>
 		<ActionButton$button.spectrum-CycleButton-button
 			.is-indeterminate=store.indeterminate
@@ -64,7 +64,7 @@ export tag CycleButton
 			hideLabel=store.hideLabel
 			size=store.size
 			variant=store.shownVariant
-			treatment=store.treatment
+			quiet=store.quiet
 			emphasized=store.emphasized
 			disabled=store.disabled
 			toggles=no

@@ -1,12 +1,11 @@
 import { types } from 'mobx-state-tree'
 import { storeActions, storeFactory } from '../../lib/store-tag'
-import { ACTION_BUTTON_SIZES, ACTION_BUTTON_TREATMENTS } from '../action-button/action-button.store'
+import { ACTION_BUTTON_SIZES } from '../action-button/action-button.store'
 
 export const CYCLE_BUTTON_SIZES = ACTION_BUTTON_SIZES
-export const CYCLE_BUTTON_TREATMENTS = ACTION_BUTTON_TREATMENTS
-# A cycle button's colour is not one colour: it is the state it is in. `colored` says that the
+# A cycle button's color is not one color: it is the state it is in. `colored` says that the
 # states themselves mean something — the first one is the good one, the last one is the bad
-# one, and a half-on button is neither yet — and the button is drawn in the colour that says
+# one, and a half-on button is neither yet — and the button is drawn in the color that says
 # so. `neutral` is the grey button, for a cycle that is only a choice (grid, list, cards).
 export const CYCLE_BUTTON_VARIANTS = ['neutral', 'colored']
 
@@ -24,10 +23,12 @@ export const CycleButtonStore = types.model('CycleButtonStore', {
 	# rows picked, a setting that differs across a selection. It outranks the index in what is
 	# drawn, and the next press settles it to the state the index names.
 	indeterminate: types.optional(types.boolean, no)
-	# `colored` or `neutral`: whether the states carry a meaning worth a colour (see above)
+	# `colored` or `neutral`: whether the states carry a meaning worth a color (see above)
 	variant: types.optional(types.enumeration('CycleButtonVariant', CYCLE_BUTTON_VARIANTS), 'neutral')
 	size: types.optional(types.enumeration('CycleButtonSize', CYCLE_BUTTON_SIZES), 'M')
-	treatment: types.optional(types.enumeration('CycleButtonTreatment', CYCLE_BUTTON_TREATMENTS), 'quiet')
+	# A cycle button is quiet by default: it usually sits in a row of other controls rather
+	# than asking to be pressed.
+	quiet: types.optional(types.boolean, yes)
 	emphasized: types.optional(types.boolean, no)
 	hideLabel: types.optional(types.boolean, yes)
 	disabled: types.optional(types.boolean, no)
@@ -68,10 +69,10 @@ export const CycleButtonStore = types.model('CycleButtonStore', {
 		get nextAt
 			store.items.length ? (store.at + 1) % store.items.length : 0
 
-		# Which of the ActionButton's own colours the button is drawn in. A `colored` cycle
+		# Which of the ActionButton's own colors the button is drawn in. A `colored` cycle
 		# reads its states as an opinion: the first is what went right, the last is what went
 		# wrong, and anything in between is just another state, so it stays grey. Half on is
-		# neither of them yet and takes the warning colour, outranking the state as the dash
+		# neither of them yet and takes the warning color, outranking the state as the dash
 		# outranks the index. A two-state cycle — the usual one — is simply green then red.
 		get shownVariant
 			return 'neutral' unless store.variant == 'colored'

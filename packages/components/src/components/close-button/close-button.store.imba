@@ -3,7 +3,7 @@ import { storeActions, storeFactory } from '../../lib/store-tag'
 
 export const CLOSE_BUTTON_SIZES = ['S', 'M', 'L', 'XL']
 
-# On a coloured or photographic background, where the theme's own colours would be unreadable.
+# On a colored or photographic background, where the theme's own colors would be unreadable.
 export const CLOSE_BUTTON_STATICS = ['none', 'white', 'black']
 
 # Everything a CloseButton shows. Add a field per attribute; `<CloseButton size='L'>` sets it.

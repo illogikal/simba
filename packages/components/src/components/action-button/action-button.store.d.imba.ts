@@ -9,8 +9,6 @@ export declare const ACTION_BUTTON_SIZES: readonly ["XS", "S", "M", "L", "XL"];
 
 export declare const ACTION_BUTTON_STATIC: readonly ["none", "white", "black"];
 
-export declare const ACTION_BUTTON_TREATMENTS: readonly ["standard", "quiet"];
-
 export declare const ACTION_BUTTON_VARIANTS: readonly ["neutral", "accent", "primary", "secondary", "success", "danger", "warning", "info", "light", "dark"];
 
 export interface ActionButtonProps {
@@ -39,7 +37,7 @@ export interface ActionButtonProps {
 	look: "fill" | "outline";
 	hideLabel: boolean;
 	size: "XS" | "S" | "M" | "L" | "XL";
-	treatment: "standard" | "quiet";
+	quiet: boolean;
 	emphasized: boolean;
 	selected: boolean;
 	hold: boolean;
@@ -62,7 +60,6 @@ export interface ActionButtonInstance extends ActionButtonProps, StoreActions<Ac
 	readonly outcome: 'success' | 'warning' | 'error' | null;
 	readonly shownLabel: string;
 	readonly sizeClass: string;
-	readonly quiet: boolean;
 	readonly staticClass: string;
 	readonly shownVariant: string;
 	readonly shownIcon: string;

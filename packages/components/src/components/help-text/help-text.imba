@@ -16,7 +16,7 @@ export * from './help-text.store'
 export tag HelpText
 	<self.spectrum-HelpText.{store.sizeClass}.{store.variantClass}
 		.is-disabled=store.disabled
-		# the dimmed colour is Spectrum's, and it is below the contrast floor on purpose: this
+		# the dimmed color is Spectrum's, and it is below the contrast floor on purpose: this
 		# says the words belong to something switched off, so a checker skips them rather than
 		# reporting a fault that is the design
 		ariaDisabled=(store.disabled ? 'true' : null)

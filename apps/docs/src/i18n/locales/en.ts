@@ -109,6 +109,8 @@ export default {
 		styles: "Styles: ",
 		spectrumDocs: "Spectrum CSS docs",
 		iconType: "workflow icon name",
+		colorType: "CSS color",
+		colorListType: "CSS colors, comma separated",
 	},
 	docs: {
 		coerce: {
@@ -130,6 +132,11 @@ export default {
 			progress: "Progress",
 		},
 		values: {
+			corners: "Corners",
+			circular: "Circular",
+			color: "Color",
+			hue: "Hue",
+			opacity: "Opacity",
 			photo: "One picture",
 			photos: "Several pictures",
 			papers: "Documents",
@@ -159,7 +166,7 @@ export default {
 			or: "Any of them",
 			menu: "Things to do",
 			listbox: "Things to choose from",
-			single: "One at a time",
+			single: "Single",
 			multiple: "Several",
 			explicit: "Type a page number",
 			button: "Previous and Next",
@@ -185,7 +192,7 @@ export default {
 			browser: "Browser window",
 			phone: "Phone",
 			both: "Both",
-			square: "The usual square",
+			square: "Square",
 			"hue-lightness": "Rainbow: hue and lightness",
 			"hue-saturation": "Rainbow: hue and strength",
 			hsv: "HSV",
@@ -194,10 +201,9 @@ export default {
 			hex: "Hex",
 			rgb: "rgb()",
 			hsl: "hsl()",
-			x: "How much colour",
+			x: "How much color",
 			y: "How light",
-			hue: "Hue",
-			saturation: "How much colour",
+			saturation: "How much color",
 			value: "How light",
 			alpha: "How opaque",
 			center: "Centre",
@@ -228,7 +234,7 @@ export default {
 			right: "Right of the field",
 			informative: "Informative",
 			neutral: "Neutral",
-			colored: "Coloured by state",
+			colored: "Colored by state",
 			positive: "Positive",
 			notice: "Notice",
 			negative: "Negative",
@@ -291,6 +297,97 @@ export default {
 		},
 	},
 	components: {
+		"color-field-group": {
+			name: "Color field group",
+			description:
+				"A list of colors, one field to a row, that can be added to, taken from and put in another order. The value is the same comma-separated list a swatch group takes.",
+			props: {
+				colors: { description: "The colors, one per line or separated by commas." },
+				label: { description: "The words above the whole group." },
+				addLabel: { description: "What the button at the end says." },
+				helpText: { description: "What the page says underneath." },
+				size: { description: "How big the rows are." },
+				compact: { description: "A row with nothing but a swatch and the writing, for a long list." },
+				colorSpace: { description: "The space the rows work in." },
+				format: { description: "How each color is written back." },
+				alpha: { description: "Lets the colors be see-through." },
+				spacePicker: { description: "Lets the reader change the space from inside each picker." },
+				variables: { description: "Lets a row hold a CSS variable rather than a color of its own." },
+				maxColors: { description: "How many rows there may be. Zero is no limit." },
+				disabled: { description: "Greys the whole group and takes it out of reach." },
+				readOnly: { description: "Shows the colors without letting anyone change them." },
+				dragging: { description: "Which row is being dragged. Worked out, not set." },
+				dropAt: { description: "Where that row would land. Worked out, not set." },
+			},
+			events: {
+				change: "A color changed, a row was added or removed, or the order changed.",
+			},
+			presets: {
+				default: "Default",
+				compact: "Compact",
+				empty: "Empty",
+				max: "Up to a limit",
+				variables: "From the theme",
+				helpText: "With help text",
+				readOnly: "Read only",
+				disabled: "Disabled",
+			},
+		},
+		"color-field": {
+			name: "Color field",
+			description:
+				"A text field holding a color, with a swatch at the end that opens a picker. Anything the browser reads is accepted — a hex, a name, an rgb — and what comes back out is written one way.",
+			props: {
+				value: {
+					description: "The color. Written in the chosen format once it reads as a color and the field is left.",
+				},
+				label: { description: "The words above the field." },
+				placeholder: { description: "The ghost inside the field, before anything is typed." },
+				size: { description: "How big the field is." },
+				quiet: { description: "Draws it with a line under it rather than a box." },
+				sideLabel: { description: "Puts the label beside the field rather than above it." },
+				fullWidth: { description: "Lets the field take the whole width it is given." },
+				disabled: { description: "The field takes nothing and is skipped by the keyboard." },
+				readOnly: { description: "The color can be read and copied but not changed." },
+				required: { description: "It has to be filled in before a form is sent." },
+				validation: {
+					description: "What the page says about the color. One that is not a color is wrong whatever this says.",
+				},
+				helpText: { description: "The line under the field." },
+				errorText: { description: "The line under the field when the color is wrong, in place of the help." },
+				name: { description: "What the field is called when it is sent with a form." },
+				colorSpace: { description: "Which space the picker works in and the value is written in." },
+				format: { description: "The shape the color is written in: hex, rgb, hsl or oklch." },
+				alpha: { description: "Lets the color be see-through, and gives the picker an alpha slider." },
+				spacePicker: { description: "Lets the reader change the color space from inside the picker." },
+				mode: { description: "What the field is for: a whole color, a hue on its own, or an opacity on its own." },
+				variables: {
+					description: "Lets a CSS variable stand in for a color, kept as written and shown as it resolves.",
+				},
+				placeholderColor: { description: "A color shown in the swatch while the field is empty. Never written back." },
+				resolved: { description: "What the variable in the field comes out as on this page. Worked out, not set." },
+				chain: { description: "The variables the one in the field resolves through, in order. Worked out, not set." },
+				palette: { description: "Colors offered before the area, one per line or separated by commas." },
+				open: { description: "Whether the picker is up." },
+			},
+			events: {
+				change: "The color settled: typed and finished with, or picked.",
+				input: "The color while a slider is still moving, or while it is still being typed.",
+				open: "The picker went up or came down.",
+			},
+			presets: {
+				hue: "Hue only",
+				opacity: "Opacity only",
+				default: "Default",
+				named: "A color by name",
+				palette: "With colors to hand",
+				alpha: "See-through",
+				oklch: "In OKLCH",
+				invalid: "Not a color",
+				sideLabel: "Label beside it",
+				disabled: "Disabled",
+			},
+		},
 		table: {
 			name: "Table",
 			description:
@@ -307,7 +404,7 @@ export default {
 					description: "How tall the rows are. Compact fits more on a screen; spacious is easier to read across.",
 				},
 				quiet: { description: "No outline around the whole table, for one that sits inside a panel of its own." },
-				emphasized: { description: "Draws ticked rows in the accent colour rather than grey." },
+				emphasized: { description: "Draws ticked rows in the accent color rather than grey." },
 				sortable: {
 					description:
 						"Lets the columns be sorted. The table says which column and which way; it does not reorder the rows.",
@@ -346,15 +443,15 @@ export default {
 			description:
 				"Several swatches laid out in a grid, wrapping onto the next line as they run out of room. The group is one tab stop, and the arrow keys move between the swatches inside it.",
 			props: {
-				colors: { description: "The colours, one per line or separated by commas, in any form CSS takes." },
+				colors: { description: "The colors, one per line or separated by commas, in any form CSS takes." },
 				label: { description: "What the group is of, read out with it." },
 				size: { description: "Size of every swatch in the group." },
 				density: {
 					description:
-						"How much room there is between them. A tight grid reads as one surface of colour; a loose one as separate things to choose from.",
+						"How much room there is between them. A tight grid reads as one surface of color; a loose one as separate things to choose from.",
 				},
-				selection: { description: "Whether colours can be picked, and how many at once." },
-				selected: { description: "Which colours are picked, by the same names as the colours." },
+				selection: { description: "Whether colors can be picked, and how many at once." },
+				selected: { description: "Which colors are picked, by the same names as the colors." },
 				border: { description: "The outline every swatch in the group is drawn with." },
 				rounding: { description: "How round the corners of every swatch are." },
 				disabled: { description: "Greys the whole group out." },
@@ -369,22 +466,22 @@ export default {
 				disabled: "Disabled",
 			},
 			slots: {
-				default: "`<Swatch>` children, in place of the colours in colors.",
+				default: "`<Swatch>` children, in place of the colors in colors.",
 			},
 			events: {
-				change: "When a colour is picked or unpicked, with everything now picked.",
+				change: "When a color is picked or unpicked, with everything now picked.",
 			},
 		},
 		swatch: {
 			name: "Swatch",
 			description:
-				"One colour, or one image, as a small block the reader can pick. It is a button, because picking a colour is doing something, and it says what the colour is called rather than leaving a screen reader with an unnamed square.",
+				"One color, or one image, as a small block the reader can pick. It is a button, because picking a color is doing something, and it says what the color is called rather than leaving a screen reader with an unnamed square.",
 			props: {
-				color: { description: "The colour it shows, in any form CSS takes." },
+				color: { description: "The color it shows, in any form CSS takes." },
 				image: {
-					description: "An image in place of a colour, for a pattern or a photo. A swatch shows one or the other.",
+					description: "An image in place of a color, for a pattern or a photo. A swatch shows one or the other.",
 				},
-				label: { description: "What the colour is called, read out in place of the value." },
+				label: { description: "What the color is called, read out in place of the value." },
 				size: { description: "Size of the swatch." },
 				shape: { description: "A square, or a rectangle where it stands beside a name as a row in a list." },
 				rounding: { description: "How round its corners are." },
@@ -393,12 +490,12 @@ export default {
 						"The outline around it. A light one is for a dark background; none at all is for a grid where every edge is another swatch.",
 				},
 				selected: { description: "Draws it as picked." },
-				nothing: { description: "No colour at all, which is drawn as a slash." },
+				nothing: { description: "No color at all, which is drawn as a slash." },
 				mixed: {
-					description: "Several things are picked and they are not all the same colour, which is drawn as a dash.",
+					description: "Several things are picked and they are not all the same color, which is drawn as a dash.",
 				},
 				disabled: { description: "Greys it out and does nothing when pressed." },
-				value: { description: "What it stands for, where the colour shown is not the thing itself." },
+				value: { description: "What it stands for, where the color shown is not the thing itself." },
 			},
 			presets: {
 				default: "Default",
@@ -406,8 +503,8 @@ export default {
 				rectangle: "A rectangle",
 				round: "Fully round",
 				lightBorder: "Light outline",
-				nothing: "No colour",
-				mixed: "Several colours",
+				nothing: "No color",
+				mixed: "Several colors",
 				disabled: "Disabled",
 			},
 			events: {
@@ -425,7 +522,7 @@ export default {
 				removable: { description: "Gives every tag a cross." },
 				selection: { description: "Whether tags can be picked, and how many at once." },
 				selected: { description: "Which tags are picked, by the same names as the tags." },
-				emphasized: { description: "Draws picked tags in the accent colour rather than grey." },
+				emphasized: { description: "Draws picked tags in the accent color rather than grey." },
 				disabled: { description: "Greys the whole group out." },
 				active: { description: "Which tag the arrow keys are on." },
 			},
@@ -433,7 +530,7 @@ export default {
 				default: "Default",
 				removable: "With crosses",
 				picking: "Several at a time",
-				oneAtATime: "One at a time",
+				oneAtATime: "Single",
 				small: "Small",
 				disabled: "Disabled",
 			},
@@ -461,7 +558,7 @@ export default {
 					description: "Puts a cross at the end. It reports that the tag should go and takes nothing away by itself.",
 				},
 				selected: { description: "Draws it as picked." },
-				emphasized: { description: "Draws a picked tag in the accent colour rather than grey." },
+				emphasized: { description: "Draws a picked tag in the accent color rather than grey." },
 				invalid: { description: "Something is wrong with this one — too many, not allowed, not found." },
 				disabled: { description: "Greys it out and does nothing when pressed." },
 				value: {
@@ -473,14 +570,14 @@ export default {
 						"What this tag is in the list around it. A tag on its own has none: 'listitem' outside a list is a lie a checker will catch.",
 				},
 				color: {
-					description: "Which of the Badge's colours this tag takes. `none` is the ordinary grey one.",
+					description: "Which of the Badge's colors this tag takes. `none` is the ordinary grey one.",
 				},
 				soft: {
-					description: "The same colour held back: a tint behind the words rather than under them.",
+					description: "The same color held back: a tint behind the words rather than under them.",
 				},
 				ownColor: {
 					description:
-						"A colour of the page's own, as any CSS colour. It beats `color`, and it beats `--mod-tag-color` set in a stylesheet.",
+						"A color of the page's own, as any CSS color. It beats `color`, and it beats `--mod-tag-color` set in a stylesheet.",
 				},
 			},
 			presets: {
@@ -795,7 +892,7 @@ export default {
 					description:
 						"The track is drawn as a wedge, growing from nothing to its full thickness — for something with no natural units.",
 				},
-				filled: { description: "The track is coloured from one end up to the handle." },
+				filled: { description: "The track is colored from one end up to the handle." },
 				fillFrom: {
 					description: "Where the fill starts, for a slider that runs either side of a middle, like a balance control.",
 				},
@@ -839,7 +936,7 @@ export default {
 			props: {
 				label: { description: "What the main half says, and what it does." },
 				icon: { description: "A workflow icon's name, drawn before the words on the main half." },
-				variant: { description: "Colour and meaning, the same set the Button has." },
+				variant: { description: "Color and meaning, the same set the Button has." },
 				treatment: { description: "Filled or outlined, as on the Button." },
 				size: { description: "Size of both halves." },
 				side: { description: "Which end the chevron sits on." },
@@ -936,7 +1033,7 @@ export default {
 		"status-light": {
 			name: "Status light",
 			description:
-				"A coloured dot with words beside it, for the state of something — a build, a service, a document. The words are the status; the colour repeats them.",
+				"A colored dot with words beside it, for the state of something — a build, a service, a document. The words are the status; the color repeats them.",
 			props: {
 				label: {
 					description:
@@ -944,7 +1041,7 @@ export default {
 				},
 				variant: {
 					description:
-						"Colour and meaning. The first six are read as meaning; the rest are colours for telling one kind of thing from another.",
+						"Color and meaning. The first six are read as meaning; the rest are colors for telling one kind of thing from another.",
 				},
 				size: { description: "Size of the dot and its words." },
 				disabled: { description: "The thing it describes is not in play." },
@@ -958,7 +1055,7 @@ export default {
 				positive: "Positive",
 				notice: "Notice",
 				negative: "Negative",
-				colour: "A colour of its own",
+				color: "A color of its own",
 				disabled: "Disabled",
 			},
 			slots: {
@@ -1078,7 +1175,7 @@ export default {
 				showValue: { description: "Draws how far along it is at the end of the label line." },
 				valueLabel: { description: "The words for the value, when a percentage is not what the number means." },
 				sideLabel: { description: "The label beside the bar rather than above it." },
-				staticWhite: { description: "White whatever the theme says, for a bar on a picture or a coloured panel." },
+				staticWhite: { description: "White whatever the theme says, for a bar on a picture or a colored panel." },
 			},
 			presets: {
 				default: "Default",
@@ -1149,7 +1246,7 @@ export default {
 			presets: {
 				default: "Default",
 				picked: "Something picked",
-				multiple: "Several at once",
+				multiple: "Multiple",
 				allSelector: "With an all-row",
 				asButton: "As a picker button",
 				iconOnly: "Just the mark",
@@ -1389,7 +1486,7 @@ export default {
 		meter: {
 			name: "Meter",
 			description:
-				"A bar showing how much of something is left or used up — storage, a quota, a battery — in a colour that says whether that is fine or not.",
+				"A bar showing how much of something is left or used up — storage, a quota, a battery — in a color that says whether that is fine or not.",
 			props: {
 				label: {
 					description: "What is being measured. A meter without one is a bar nobody can read.",
@@ -1422,7 +1519,7 @@ export default {
 					description: "Stretch the bar across whatever width it is given, instead of Spectrum's fixed one.",
 				},
 				staticWhite: {
-					description: "White whatever the theme says, for a meter on a picture or a coloured panel.",
+					description: "White whatever the theme says, for a meter on a picture or a colored panel.",
 				},
 			},
 			presets: {
@@ -1542,7 +1639,7 @@ export default {
 					description: "How far through it is, 0 to 100. Leave it empty for a wait of unknown length.",
 				},
 				current: {
-					description: "Draw it in the colour of the text around it, for a picture or a coloured panel.",
+					description: "Draw it in the color of the text around it, for a picture or a colored panel.",
 				},
 			},
 			presets: {
@@ -1560,16 +1657,16 @@ export default {
 		"highlight-text": {
 			name: "Highlight text",
 			description:
-				"A marker pen: words with a stripe of colour behind them. The colour is decoration, so nothing about it is read out.",
+				"A marker pen: words with a stripe of color behind them. The color is decoration, so nothing about it is read out.",
 			props: {
 				label: {
 					description: "The words to mark.",
 				},
 				color: {
-					description: "Which Spectrum colour the marker is.",
+					description: "Which Spectrum color the marker is.",
 				},
 				customColor: {
-					description: "Any CSS colour, which wins over the one above.",
+					description: "Any CSS color, which wins over the one above.",
 				},
 				treatment: {
 					description: "A stripe across the words, the whole line filled, or a thick line under them.",
@@ -1583,7 +1680,7 @@ export default {
 				underline: "Underline",
 				full: "The whole line",
 				thin: "A thin stripe",
-				aColourOfYourOwn: "A colour of your own",
+				aColorOfYourOwn: "A color of your own",
 			},
 			demo: { fromTheSlot: "in the slot", fromTheStore: "from the store" },
 			slots: {
@@ -1609,7 +1706,7 @@ export default {
 					description: "Save the file instead of opening it, under this name.",
 				},
 				variant: {
-					description: "Blue, or the colour of the text around it.",
+					description: "Blue, or the color of the text around it.",
 				},
 				treatment: {
 					description: "White or black whatever the theme says, for a link on a picture.",
@@ -1979,7 +2076,7 @@ export default {
 				quiet: { description: "No background and no divider, for tabs inside something that already has edges." },
 				compact: { description: "Tighter, for a strip in a panel or a toolbar." },
 				emphasized: {
-					description: "The accent colour on the line and the open tab, for the main navigation of a page.",
+					description: "The accent color on the line and the open tab, for the main navigation of a page.",
 				},
 				label: { description: "What the strip is for, for a reader meeting it on its own." },
 				followFocus: {
@@ -2200,7 +2297,7 @@ export default {
 				size: { description: "How heavy the rule is." },
 				vertical: { description: "Stands vertical, between two things side by side." },
 				static: {
-					description: "Holds its colour over a picture or a block of colour, where the page's own would be lost.",
+					description: "Holds its color over a picture or a block of color, where the page's own would be lost.",
 				},
 				label: {
 					description:
@@ -2313,7 +2410,7 @@ export default {
 				loading: "Loading",
 				invalid: "Wrong",
 				valid: "Valid",
-				multiple: "Several at once",
+				multiple: "Multiple",
 			},
 			events: {
 				input: "The field was typed in. The detail carries the text.",
@@ -2396,8 +2493,8 @@ export default {
 				},
 				index: { description: "Which state it is in now." },
 				size: { description: "Size of the button." },
-				treatment: { description: "Quiet drops the button's own background until it is hovered." },
-				emphasized: { description: "Draws it in the accent colour rather than in grey." },
+				quiet: { description: "Drops the background until the button is hovered. On by default." },
+				emphasized: { description: "Draws it in the accent color rather than in grey." },
 				hideLabel: { description: "Show the icon alone, with the state's name left for screen readers." },
 				disabled: { description: "The button cannot be pressed and is skipped by the keyboard." },
 				indeterminate: {
@@ -2406,7 +2503,7 @@ export default {
 				},
 				variant: {
 					description:
-						"Coloured reads the states as an opinion: green in the first, red in the last, yellow while half on. A quiet button wears it on the icon and label.",
+						"Colored reads the states as an opinion: green in the first, red in the last, yellow while half on. A quiet button wears it on the icon and label.",
 				},
 			},
 			presets: {
@@ -2414,8 +2511,8 @@ export default {
 				play: "Play and pause",
 				views: "Three views",
 				emphasized: "Emphasized",
-				colored: "Coloured by state",
-				coloredQuiet: "Coloured, quiet, with labels",
+				colored: "Colored by state",
+				coloredQuiet: "Colored, quiet, with labels",
 				mixed: "Half on",
 			},
 			events: {
@@ -2488,20 +2585,24 @@ export default {
 		"color-wheel": {
 			name: "Color wheel",
 			description:
-				"The ring that picks a hue, with room in the middle for a colour area to pick the rest. The two together are a whole colour picker.",
+				"The ring that picks a hue, with room in the middle for a color area to pick the rest. The two together are a whole color picker.",
 			props: {
+				color: {
+					description:
+						"The color, both ways: set it and the control moves there; move the control and it is rewritten.",
+				},
 				hue: { description: "Where the handle sits on the ring, 0 to 360." },
 				size: { description: "How wide the whole wheel is drawn, as CSS writes it." },
-				thickness: { description: "How thick the ring is. What is left in the middle is for a colour area." },
+				thickness: { description: "How thick the ring is. What is left in the middle is for a color area." },
 				disabled: { description: "The ring cannot be dragged and is skipped by the keyboard." },
 				withArea: {
 					description:
-						"Puts a colour area in the hole in the middle. A control for this demo, not a prop of the wheel: an app nests one itself.",
+						"Puts a color area in the hole in the middle. A control for this demo, not a prop of the wheel: an app nests one itself.",
 				},
 				colorSpace: {
 					description: "Which space the ring is drawn in. Either perceptual space holds its hues at one lightness.",
 				},
-				format: { description: "How the picked colour is written when it leaves: hex, rgb(), hsl() or oklch()." },
+				format: { description: "How the picked color is written when it leaves: hex, rgb(), hsl() or oklch()." },
 				validation: { description: "Whether what the field holds has been checked, and how it came out." },
 				helpText: {
 					description: "The words underneath, for what the label cannot say on its own.",
@@ -2512,40 +2613,44 @@ export default {
 			},
 			presets: {
 				default: "Default",
-				withArea: "With a colour area",
+				withArea: "With a color area",
 				oklch: "OKLCH",
 				okhsv: "OKHSV",
 				thick: "A thicker ring",
 				disabled: "Disabled",
 			},
-			slots: { default: "What sits in the hole in the middle, usually a colour area." },
+			slots: { default: "What sits in the hole in the middle, usually a color area." },
 		},
 		"color-slider": {
 			name: "Color slider",
 			description:
-				"One part of a colour along a track: the hue a colour area is drawn in, or how much colour, how light, or how opaque it is.",
+				"One part of a color along a track: the hue a color area is drawn in, or how much color, how light, or how opaque it is.",
 			props: {
-				channel: { description: "Which part of the colour the track runs through." },
+				channel: { description: "Which part of the color the track runs through." },
+				color: {
+					description:
+						"The color, both ways: set it and the control moves there; move the control and it is rewritten.",
+				},
 				hue: { description: "The hue the other channels are held at while this one runs. The hue track ignores it." },
-				vertical: { description: "A column rather than a row, as a slider sits beside a colour area." },
+				vertical: { description: "A column rather than a row, as a slider sits beside a color area." },
 				length: { description: "How long the track is drawn, as CSS writes it." },
 				disabled: { description: "The track cannot be dragged and is skipped by the keyboard." },
-				x: { description: "The first axis the colour is held at: saturation in HSV, chroma in OKLCH." },
+				x: { description: "The first axis the color is held at: saturation in HSV, chroma in OKLCH." },
 				y: { description: "The second axis: brightness in HSV, lightness in OKLCH." },
-				alpha: { description: "How opaque the colour is. The alpha track runs this one from clear to solid." },
+				alpha: { description: "How opaque the color is. The alpha track runs this one from clear to solid." },
 				colorSpace: {
 					description:
 						"Which space the track works in. Either perceptual space keeps one row at one perceived lightness; OKHSV stays inside the gamut.",
 				},
-				format: { description: "How the picked colour is written when it leaves: hex, rgb(), hsl() or oklch()." },
+				format: { description: "How the picked color is written when it leaves: hex, rgb(), hsl() or oklch()." },
 				colors: {
 					placeholder: "#fee8d2, #cfa87a, #658bb2",
 					description:
-						"A track of the page's own colours instead of one of a colour's own axes: CSS colours separated by commas, run through in order.",
+						"A track of the page's own colors instead of one of a color's own axes: CSS colors separated by commas, run through in order.",
 				},
 				position: {
 					description:
-						"Where the handle sits along a custom range, 0 to 1. The channels keep their own position in the colour itself.",
+						"Where the handle sits along a custom range, 0 to 1. The channels keep their own position in the color itself.",
 				},
 				validation: { description: "Whether what the field holds has been checked, and how it came out." },
 				fullWidth: { description: "Fill the column the field is in, rather than its own width." },
@@ -2558,7 +2663,7 @@ export default {
 			},
 			presets: {
 				default: "Hue",
-				saturation: "How much colour",
+				saturation: "How much color",
 				alpha: "How opaque",
 				oklch: "OKLCH lightness",
 				okhsv: "OKHSV",
@@ -2571,19 +2676,23 @@ export default {
 		"color-area": {
 			name: "Color area",
 			description:
-				"The square that picks how much colour there is and how light it is, with the hue coming from a slider or a wheel beside it.",
+				"The square that picks how much color there is and how light it is, with the hue coming from a slider or a wheel beside it.",
 			props: {
+				color: {
+					description:
+						"The color, both ways: set it and the control moves there; move the control and it is rewritten.",
+				},
 				hue: { description: "The hue the square is drawn in, 0 to 360. A slider or a wheel sets it." },
 				size: { description: "How wide and tall the square is drawn, as CSS writes it." },
 				disabled: { description: "The square cannot be dragged and is skipped by the keyboard." },
-				x: { description: "Across the square: how much colour. Saturation in HSV, chroma in OKLCH." },
+				x: { description: "Across the square: how much color. Saturation in HSV, chroma in OKLCH." },
 				y: { description: "Up the square: how light. Value in HSV, lightness in OKLCH." },
-				alpha: { description: "How opaque the picked colour is. It shows through the handle's chequerboard." },
+				alpha: { description: "How opaque the picked color is. It shows through the handle's chequerboard." },
 				colorSpace: {
 					description:
 						"Which space the square works in. OKLCH keeps one row at one perceived lightness; OKHSV does too and has no out-of-gamut corner.",
 				},
-				format: { description: "How the picked colour is written when it leaves: hex, rgb(), hsl() or oklch()." },
+				format: { description: "How the picked color is written when it leaves: hex, rgb(), hsl() or oklch()." },
 				mode: {
 					description:
 						"Which two things the square picks. The rainbow modes run every hue across it, so it picks a hue without a wheel beside it.",
@@ -2600,7 +2709,7 @@ export default {
 				default: "Default",
 				oklch: "OKLCH",
 				okhsv: "OKHSV",
-				muted: "A muted colour",
+				muted: "A muted color",
 				disabled: "Disabled",
 				rainbow: "Rainbow",
 				rainbowSaturation: "Rainbow by strength",
@@ -2610,10 +2719,10 @@ export default {
 		"color-loupe": {
 			name: "Color loupe",
 			description:
-				"The bubble that rises above a dragged handle to show the colour under a finger, which would otherwise be covering the very thing being picked.",
+				"The bubble that rises above a dragged handle to show the color under a finger, which would otherwise be covering the very thing being picked.",
 			props: {
-				color: { description: "The colour the bubble is filled with." },
-				open: { description: "The bubble is up. The colour components raise it while a drag is in progress." },
+				color: { description: "The color the bubble is filled with." },
+				open: { description: "The bubble is up. The color components raise it while a drag is in progress." },
 				disabled: { description: "The control it belongs to cannot be used." },
 				flipped: {
 					description:
@@ -2625,9 +2734,9 @@ export default {
 		"color-handle": {
 			name: "Color handle",
 			description:
-				"The ring that marks the picked colour on an area, a slider or a wheel. The colour components place their own, so there is rarely a reason to write one.",
+				"The ring that marks the picked color on an area, a slider or a wheel. The color components place their own, so there is rarely a reason to write one.",
 			props: {
-				color: { description: "The colour inside the ring: whatever the handle is sitting on." },
+				color: { description: "The color inside the ring: whatever the handle is sitting on." },
 				focused: { description: "The control it belongs to has the keyboard's attention." },
 				disabled: { description: "The control it belongs to cannot be used." },
 			},
@@ -2727,7 +2836,7 @@ export default {
 			description: "The pulsing rings that point at the thing a coach mark is talking about.",
 			props: {
 				variant: {
-					description: "Coloured with the theme, or fixed light or dark for a surface that does not follow it.",
+					description: "Colored with the theme, or fixed light or dark for a surface that does not follow it.",
 				},
 				quiet: { description: "A single still ring rather than three that pulse." },
 				label: { description: "What the rings are pointing at. Left empty they are treated as decoration." },
@@ -2743,7 +2852,7 @@ export default {
 				size: { description: "Size of the button and its cross." },
 				treatment: {
 					description:
-						"Standard for the page, over background for a colour or picture, static white for a dark surface.",
+						"Standard for the page, over background for a color or picture, static white for a dark surface.",
 				},
 				quiet: { description: "Drops the round background until the pointer is on it." },
 				disabled: { description: "The button cannot be pressed." },
@@ -2802,7 +2911,7 @@ export default {
 				footer: {
 					description: "The small print under the body. Left out on a card lying horizontal, as Spectrum draws it.",
 				},
-				variant: { description: "Standard draws the card as a panel with a border; quiet drops it." },
+				quiet: { description: "No border, for a grid of cards on a page that is already a surface." },
 				orientation: { description: "Vertical, with the picture above the words, or horizontal with it beside them." },
 				selectable: {
 					description: "The card can be picked: it answers a click and the Enter key, and says what it is.",
@@ -2888,7 +2997,7 @@ export default {
 			},
 			presets: {
 				default: "Default",
-				single: "One at a time",
+				single: "Single",
 				compact: "Compact",
 				spacious: "Spacious",
 				disabled: "Disabled",
@@ -3075,7 +3184,7 @@ export default {
 				size: { description: "Size of the button, matched to what it sits in." },
 				static: {
 					description:
-						"Fixes the colours for a coloured or photographic background, where the theme's own would be unreadable.",
+						"Fixes the colors for a colored or photographic background, where the theme's own would be unreadable.",
 				},
 				disabled: { description: "Takes the button out of use, for both pointer and keyboard." },
 				label: { description: "The accessible name. The button shows no text, so this is all a screen reader has." },
@@ -3107,19 +3216,17 @@ export default {
 				size: {
 					description: "Size of the button.",
 				},
-				treatment: {
-					description: "Filled, or quiet — no background until it is hovered.",
-				},
+				quiet: { description: "Drops the background until the button is hovered." },
 				emphasized: {
-					description: "Colours the selected state with the accent colour instead of grey.",
+					description: "Colors the selected state with the accent color instead of grey.",
 				},
 				static: {
 					description:
-						"Fixes the colours to white or black, for a button over a photo or a coloured banner where the theme's own colours would disappear.",
+						"Fixes the colors to white or black, for a button over a photo or a colored banner where the theme's own colors would disappear.",
 				},
 				variant: {
 					description:
-						"Colour and meaning, the same set the Button has. `neutral` is Spectrum's own action button, which is what one looks like in a toolbar.",
+						"Color and meaning, the same set the Button has. `neutral` is Spectrum's own action button, which is what one looks like in a toolbar.",
 				},
 				look: {
 					description: "Filled or outlined, as on the Button. Separate from `treatment`, which makes the button quiet.",
@@ -3229,7 +3336,7 @@ export default {
 				},
 				src: {
 					description:
-						"The picture. With none, the initials of `name` are drawn in a colour taken from the name, so one person keeps the same colour everywhere.",
+						"The picture. With none, the initials of `name` are drawn in a color taken from the name, so one person keeps the same color everywhere.",
 					placeholder: "e.g. /people/ada.jpg",
 				},
 				size: {
@@ -3237,7 +3344,7 @@ export default {
 				},
 				status: {
 					description:
-						"A presence dot. It is added to the accessible name too, since a coloured dot alone says nothing to someone who cannot see it.",
+						"A presence dot. It is added to the accessible name too, since a colored dot alone says nothing to someone who cannot see it.",
 				},
 				href: {
 					description: "Makes the avatar a link to this address.",
@@ -3261,7 +3368,7 @@ export default {
 		badge: {
 			name: "Badge",
 			description:
-				"Badges label a state or a category in a compact way — a status beside a title, a count on a card. The six semantic variants carry meaning; the colours do not, so never let colour alone say what happened.",
+				"Badges label a state or a category in a compact way — a status beside a title, a count on a card. The six semantic variants carry meaning; the colors do not, so never let color alone say what happened.",
 			props: {
 				label: {
 					description:
@@ -3269,7 +3376,7 @@ export default {
 				},
 				variant: {
 					description:
-						"Meaning or colour. `accent`, `informative`, `neutral`, `positive`, `notice` and `negative` are read as meaning; the rest are colours for telling categories apart.",
+						"Meaning or color. `accent`, `informative`, `neutral`, `positive`, `notice` and `negative` are read as meaning; the rest are colors for telling categories apart.",
 				},
 				size: {
 					description: "Size of the badge.",
@@ -3485,7 +3592,7 @@ export default {
 	themePage: {
 		title: "Theme studio",
 		description:
-			"Build a theme for your app: override any Spectrum variable, watch it on real components in both colour schemes, and take the whole set away as one file.",
+			"Build a theme for your app: override any Spectrum variable, watch it on real components in both color schemes, and take the whole set away as one file.",
 		themes: "Themes",
 		newTheme: "New theme",
 		newName: "New theme",
@@ -3494,7 +3601,7 @@ export default {
 		imported: "Read %{count} overrides into “%{name}”.",
 		importEmpty: "No overrides found in that file.",
 		preview: "How it looks",
-		previewHelp: "The same components in both colour schemes. A scoped override shows in one pane only.",
+		previewHelp: "The same components in both color schemes. A scoped override shows in one pane only.",
 		variables: "Every variable",
 		variablesHelp:
 			"Everything this page declares. Open one to see what it is built from, which components it reaches, and to set it for either scheme.",

@@ -351,7 +351,7 @@ global css .spectrum-Switch-host--labelFirst .spectrum-Switch
 global css .spectrum-Switch-host--labelFirst.is-full-width .spectrum-Switch-label
 	flex: 1 1 auto
 
-# A read-only switch is not disabled: it keeps its colour and stays in the tab order, and only
+# A read-only switch is not disabled: it keeps its color and stays in the tab order, and only
 # the pointer says that nothing will happen.
 global css .spectrum-Switch-host .spectrum-Switch.is-readOnly
 	cursor: default

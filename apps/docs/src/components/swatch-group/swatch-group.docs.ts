@@ -11,8 +11,8 @@ export const swatchGroupDocs = defineDocs({
 		docs: "https://opensource.adobe.com/spectrum-css/?path=/docs/components-swatch-group--docs",
 	},
 	props: {
-		colors: { type: "string", default: "", example: "#4bcf7f, #0af, #f50, #1b1b1b", group: "content" },
-		label: { type: "string", default: "", example: "Brand colours", group: "content" },
+		colors: { type: "colorList", default: "", example: "#4bcf7f, #0af, #f50, #1b1b1b", group: "content" },
+		label: { type: "string", default: "", example: "Brand colors", group: "content" },
 		size: { type: "enum", default: "M", group: "appearance", options: enumOptions(SWATCH_GROUP_SIZES) },
 		density: {
 			type: "enum",
@@ -26,17 +26,22 @@ export const swatchGroupDocs = defineDocs({
 			group: "behaviour",
 			options: enumOptions(SWATCH_GROUP_SELECTION),
 		},
-		selected: { type: "string", default: "", group: "state" },
+		selected: { type: "colorList", default: "", group: "state" },
 		border: { type: "enum", default: "default", group: "appearance", options: enumOptions(SWATCH_BORDERS) },
-		rounding: { type: "enum", default: "default", group: "appearance", options: enumOptions(SWATCH_ROUNDING) },
+		rounding: {
+			type: "enum",
+			default: "default",
+			group: "appearance",
+			options: enumOptions(SWATCH_ROUNDING, { default: "corners", full: "circular" }),
+		},
 		disabled: { type: "boolean", default: false, group: "state" },
 		active: { type: "number", default: 0, min: 0, max: 20, step: 1, group: "state", hidden: true },
 	},
 	presets: [
-		{ id: "default", values: { label: "Brand colours", colors: "#4bcf7f, #0af, #f50, #1b1b1b" } },
+		{ id: "default", values: { label: "Brand colors", colors: "#4bcf7f, #0af, #f50, #1b1b1b" } },
 		{
 			id: "picked",
-			values: { label: "Brand colours", colors: "#4bcf7f, #0af, #f50, #1b1b1b", selected: "#0af" },
+			values: { label: "Brand colors", colors: "#4bcf7f, #0af, #f50, #1b1b1b", selected: "#0af" },
 		},
 		{
 			id: "compact",
@@ -50,7 +55,7 @@ export const swatchGroupDocs = defineDocs({
 		{
 			id: "several",
 			values: {
-				label: "Brand colours",
+				label: "Brand colors",
 				colors: "#4bcf7f, #0af, #f50, #1b1b1b",
 				selection: "multiple",
 				selected: "#4bcf7f,#f50",

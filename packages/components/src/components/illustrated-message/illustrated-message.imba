@@ -22,7 +22,7 @@ export tag Illustration
 
 	def render
 		# The class goes on the <svg> itself, not on this wrapper: Spectrum's rules for an
-		# illustration set its colour and the space under it, and it carries its own size the
+		# illustration set its color and the space under it, and it carries its own size the
 		# way Spectrum's own illustrations do — an <svg> with a viewBox and nothing else is
 		# drawn at nothing by nothing inside a flex column.
 		#

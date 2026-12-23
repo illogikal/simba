@@ -4,8 +4,6 @@ import type { StoreActions, StoreModel } from "../../lib/store-tag";
 
 export declare const CYCLE_BUTTON_SIZES: readonly ["XS", "S", "M", "L", "XL"];
 
-export declare const CYCLE_BUTTON_TREATMENTS: readonly ["standard", "quiet"];
-
 export declare const CYCLE_BUTTON_VARIANTS: readonly ["neutral", "colored"];
 
 export interface CycleButtonProps {
@@ -16,7 +14,7 @@ export interface CycleButtonProps {
 	indeterminate: boolean;
 	variant: "neutral" | "colored";
 	size: "XS" | "S" | "M" | "L" | "XL";
-	treatment: "standard" | "quiet";
+	quiet: boolean;
 	emphasized: boolean;
 	hideLabel: boolean;
 	disabled: boolean;

@@ -16,8 +16,8 @@ tag AvatarFace
 		else
 			# Two levels, because no single one is readable in both schemes: white on the 900
 			# shade is 4.8:1 at worst in the light theme but only 3.5:1 in the dark one, where
-			# the same colours are brighter. avatar.styles.imba picks between them, and an e2e
-			# test checks every colour in both schemes.
+			# the same colors are brighter. avatar.styles.imba picks between them, and an e2e
+			# test checks every color in both schemes.
 			# hidden from readers: the initials are a drawing of the name, which the avatar
 			# already carries as its accessible name. Left visible to them, a link reads as
 			# "AL" against a name of "Ada Lovelace", which axe reports as a mismatch.
@@ -29,12 +29,12 @@ tag AvatarFace
 # AvatarStore (avatar.store.imba).
 #
 #   <Avatar src='/ada.jpg' name='Ada Lovelace'>
-#   <Avatar name='Ada Lovelace'>                    # no picture: her initials, in her own colour
+#   <Avatar name='Ada Lovelace'>                    # no picture: her initials, in her own color
 #   <Avatar name='Ada Lovelace' status='online'>    # a presence dot, named in the label too
 #   <Avatar src='/ada.jpg' href='/people/ada' size='L'>
 #
 # The picture is decorative: the name is the accessible name of the whole avatar, so a reader
-# hears the person once, not twice. A status is spoken as well as shown, because a coloured
+# hears the person once, not twice. A status is spoken as well as shown, because a colored
 # dot on its own says nothing to someone who can't see it.
 export tag Avatar
 	# The name goes on whichever element is the thing: the link when it is a link, otherwise

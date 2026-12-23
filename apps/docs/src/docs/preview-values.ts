@@ -1,7 +1,7 @@
 /**
  * What the playground changed since the last render.
  *
- * A preview that pushes every value on every render fights the component: the axes a colour
+ * A preview that pushes every value on every render fights the component: the axes a color
  * control writes as it is dragged are fields of the playground's too, so the next render would
  * put the handle back where the preset left it — and turning something unrelated on, `disabled`
  * say, would drag the handle back with it. Pushing only what moved leaves the rest alone.

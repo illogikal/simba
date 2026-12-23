@@ -5,7 +5,7 @@ import { storeActions, storeFactory } from '../../lib/store-tag'
 # button `danger` can call the floating one the same thing. Spectrum draws two of them —
 # `primary` is its plain accent button and `secondary` its quiet grey one — and the rest are
 # drawn in the local section of the styles by overriding the four background and four icon
-# colours Spectrum reads, which is how the action button's extra variants are drawn too.
+# colors Spectrum reads, which is how the action button's extra variants are drawn too.
 export const FLOATING_ACTION_BUTTON_VARIANTS = [
 	'accent'
 	'primary'
@@ -43,7 +43,7 @@ export const FloatingActionButtonStore = types.model('FloatingActionButtonStore'
 	{
 		# `primary` and `accent` are both Spectrum's plain button: a page coming from Button
 		# writes `accent`, a page coming from Spectrum writes `primary`, and they mean the
-		# same colour. `secondary` is Spectrum's own class; the rest are ours.
+		# same color. `secondary` is Spectrum's own class; the rest are ours.
 		get variantClass
 			return '' if store.variant == 'primary' or store.variant == 'accent'
 			return 'spectrum-FloatingActionButton--secondary' if store.variant == 'secondary'

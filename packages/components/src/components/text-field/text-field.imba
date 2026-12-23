@@ -125,6 +125,10 @@ export tag TextField
 					@input=handleInput
 					@change=handleChange
 				>
+				# Room inside the field, after the input, for whatever a component built on this
+				# one puts there — the ColorField's swatch, say. Empty it renders nothing at all,
+				# so a plain text field is the same markup it always was.
+				<slot name='end'>
 			if store.shownHelp
 				<HelpText.spectrum-TextField-help
 					label=store.shownHelp

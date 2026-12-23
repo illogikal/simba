@@ -55,7 +55,7 @@ describe("an inline pack", () => {
 		registerIconPack(inlineIconPack({ name: "brand", icons: { Logo: SVG } }));
 		const icon = await loadIcon("brand:Logo");
 		expect(icon?.viewBox).toBe("0 0 10 10");
-		// the colour is dropped, so the icon follows the text it sits in
+		// the color is dropped, so the icon follows the text it sits in
 		expect(icon?.body).toBe('<path d="M1 1L9 9"/>');
 		expect(asked).toEqual([]);
 		expect(await loadIconNames("brand")).toEqual(["Logo"]);

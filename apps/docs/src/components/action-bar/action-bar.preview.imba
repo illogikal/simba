@@ -45,8 +45,8 @@ export tag ActionBarPreview
 		group.update({ label: store.label })
 		const names = labels
 		for item, index in stores
-			# an emphasized bar is a colour of its own, so its buttons are static white: the
-			# theme's own content colour would be unreadable on it
+			# an emphasized bar is a color of its own, so its buttons are static white: the
+			# theme's own content color would be unreadable on it
 			item.update({
 				icon: ICONS[index]
 				label: names[index]

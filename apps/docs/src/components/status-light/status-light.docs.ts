@@ -26,7 +26,7 @@ export const statusLightDocs = defineDocs({
 		{ id: "positive", values: { label: "Deployed", variant: "positive" } },
 		{ id: "notice", values: { label: "Needs review", variant: "notice" } },
 		{ id: "negative", values: { label: "Failed", variant: "negative" } },
-		{ id: "colour", values: { label: "Design", variant: "magenta" } },
+		{ id: "color", values: { label: "Design", variant: "magenta" } },
 		{ id: "disabled", values: { label: "Archived", disabled: true } },
 	],
 	slots: ["default"],

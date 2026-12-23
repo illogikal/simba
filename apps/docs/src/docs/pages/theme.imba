@@ -18,7 +18,7 @@ const PAGE_SIZE = 40
 export def schemeLabel scheme
 	scheme == 'dark' ? t('themePage.scheme.dark') : t('themePage.scheme.light')
 
-# A page's worth of components in one colour scheme, laid out the way an app would use them,
+# A page's worth of components in one color scheme, laid out the way an app would use them,
 # so a theme can be judged on something that looks like a screen rather than on swatches.
 tag ThemeSamples
 	prop scheme = 'light'
@@ -51,8 +51,8 @@ tag ThemeSamples
 				<ProgressCircle size='M' value=66 label=t('themePage.sample.progress')>
 
 # The whole theme in one place: the panel from the color studio, what it looks like in both
-# colour schemes at once, and every variable the page declares — with what it is built from,
-# which components it reaches, and whether the colour can be read.
+# color schemes at once, and every variable the page declares — with what it is built from,
+# which components it reaches, and whether the color can be read.
 export tag ThemePage
 	vars = []
 	rawByName = new Map
@@ -82,7 +82,7 @@ export tag ThemePage
 		const collected = collectVariables(sheets)
 		# global values, then one map per group over the top of them: the same name has a
 		# different value in light and in dark, and resolving without the group would show one
-		# scheme's colour for both.
+		# scheme's color for both.
 		const global = new Map
 		for item in collected when item.group == 'global'
 			global.set(item.name, item.raw) unless global.has(item.name)
@@ -107,12 +107,12 @@ export tag ThemePage
 	# the default was.
 	#
 	# A plain alias is followed with referenceChain; a value that only contains a reference —
-	# Spectrum writes colours as `rgb(var(--spectrum-blue-800-rgb))` — is expanded in place, or
-	# the row would show an expression where a colour belongs and the contrast reading would
+	# Spectrum writes colors as `rgb(var(--spectrum-blue-800-rgb))` — is expanded in place, or
+	# the row would show an expression where a color belongs and the contrast reading would
 	# have nothing to measure.
 	def resolveIn name, group = 'global'
 		const resolved = through(name, mapFor(group))
-		# a global variable can point at a colour that only the schemes declare
+		# a global variable can point at a color that only the schemes declare
 		# (--spectrum-focus-indicator-color: var(--spectrum-blue-800)); show what it comes out
 		# as in the light scheme rather than leaving a var() on screen
 		if resolved.indexOf('var(--') >= 0 and group == 'global'
@@ -146,17 +146,17 @@ export tag ThemePage
 		self.search = value
 		self.shown = PAGE_SIZE
 
-	# The page background of a scheme, which is what a colour has to be read against.
+	# The page background of a scheme, which is what a color has to be read against.
 	def surface scheme
 		const resolved = resolveIn('--spectrum-gray-100', scheme)
 		resolved or (scheme == 'dark' ? '#1d1d1d' : '#ffffff')
 
-	# How a colour reads on each scheme's background: "4.7 AA" / "2.9 fail".
+	# How a color reads on each scheme's background: "4.7 AA" / "2.9 fail".
 	def contrastOn value, scheme
-		const colour = tinycolor(value)
+		const color = tinycolor(value)
 		const against = tinycolor(surface(scheme))
-		return null unless colour.isValid! and against.isValid!
-		const ratio = contrastRatio(colour.toRgbString!, against.toRgbString!)
+		return null unless color.isValid! and against.isValid!
+		const ratio = contrastRatio(color.toRgbString!, against.toRgbString!)
 		ratio ? { ratio: Math.round(ratio * 10) / 10, level: contrastLevel(ratio), scheme: scheme } : null
 
 	def readFile file

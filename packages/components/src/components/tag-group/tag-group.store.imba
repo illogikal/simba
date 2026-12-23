@@ -74,7 +74,7 @@ export const TagGroupStore = types.model('TagGroupStore', {
 	{
 		...storeActions(store)
 
-		# Picks a tag, or unpicks it where it was already picked. One at a time replaces what
+		# Picks a tag, or unpicks it where it was already picked. Single replaces what
 		# was picked; several at a time add to it.
 		select: do(name)
 			return unless store.picks and name

@@ -357,7 +357,7 @@ export function fillEmptyFallbacks(value: string): string {
 
 /**
  * `rgb(27 127 245/10%)` becomes `rgb(27 127 245 / 10%)`. Imba's css parser reads the slash in
- * a colour function as division when nothing separates it, and drops the alpha: a 10% wash
+ * a color function as division when nothing separates it, and drops the alpha: a 10% wash
  * came out as solid blue over an asset card's picture. With spaces around it the alpha
  * survives, and CSS reads both the same way.
  */
@@ -433,7 +433,7 @@ export function convertDecl([property, rawValue]: Decl): Decl[] {
  * `:hover` in its own selector: on a device that cannot hover, nothing matches either way.
  *
  * A nested `@supports (property: value)` is hoisted too — Spectrum uses it inside
- * `@media (forced-colors: active)` to prefer a system colour such as `SelectedItem`. The test
+ * `@media (forced-colors: active)` to prefer a system color such as `SelectedItem`. The test
  * and the declaration say the same thing there: a browser that does not know the value drops
  * the declaration anyway and keeps whatever the unconditional rule gave it, which is the
  * fallback the query was guarding. A negated or compound condition is not safe that way, so it

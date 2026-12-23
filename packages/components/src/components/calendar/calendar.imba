@@ -7,6 +7,8 @@ import { parseDay, addDays, toDay, todayDay } from '../../lib/calendar'
 import '../../lib/press.styles'
 import { strings } from '../../lib/strings'
 import { Icon, createIconStore } from '../icon/icon'
+import { ActionButton } from '../action-button/action-button'
+import '../action-button/action-button.styles'
 
 
 export * from './calendar.store'
@@ -213,24 +215,22 @@ export tag Calendar
 												@pointerenter=(store.hover(day.iso))
 											> day.date
 				if store.buttons
+					# Real quiet action buttons rather than the same markup written out by hand three
+					# times: the press, the sizes and the disabled state come from the one place that
+					# owns them.
 					<div.spectrum-Calendar-buttons>
-						<button.spectrum-ActionButton.spectrum-ActionButton--quiet.spectrum-Pressable
-							type='button'
-							disabled=store.inert
-							@click=goToToday
-						>
-							<span.spectrum-ActionButton-label> store.todayLabel
-						<button.spectrum-ActionButton.spectrum-ActionButton--quiet.spectrum-Pressable
-							type='button'
+						<ActionButton quiet=yes label=store.todayLabel disabled=store.inert @click=goToToday>
+						<ActionButton
+							quiet=yes
+							label=store.clearLabel
 							disabled=(store.inert or !store.hasSelection)
 							@click=clearSelection
 						>
-							<span.spectrum-ActionButton-label> store.clearLabel
-						<button.spectrum-ActionButton.spectrum-ActionButton--quiet.spectrum-Pressable
-							type='button'
+						<ActionButton
+							quiet=yes
+							label=store.selectionLabel
 							disabled=(store.inert or !store.hasSelection)
 							@click=goToSelection
 						>
-							<span.spectrum-ActionButton-label> store.selectionLabel
 
 connectStore(Calendar, CalendarStore)

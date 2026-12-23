@@ -19,7 +19,7 @@ export * from './clear-button.store'
 #   <ClearButton store=myStore>
 #
 # It is a real `<button>`, so Enter and Space work without anything being rebuilt here, and the
-# cross is drawn rather than taken from an icon set: Spectrum colours it but ships no drawing.
+# cross is drawn rather than taken from an icon set: Spectrum colors it but ships no drawing.
 export tag ClearButton
 	get button
 		$button

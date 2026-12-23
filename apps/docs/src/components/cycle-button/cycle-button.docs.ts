@@ -1,4 +1,4 @@
-import { CYCLE_BUTTON_SIZES, CYCLE_BUTTON_TREATMENTS, CYCLE_BUTTON_VARIANTS } from "simba/cycle-button";
+import { CYCLE_BUTTON_SIZES, CYCLE_BUTTON_VARIANTS } from "simba/cycle-button";
 import { defineDocs, enumOptions } from "../../docs/spec";
 
 export const cycleButtonDocs = defineDocs({
@@ -13,12 +13,7 @@ export const cycleButtonDocs = defineDocs({
 		indeterminate: { type: "boolean", default: false, group: "state" },
 		variant: { type: "enum", default: "neutral", group: "appearance", options: enumOptions(CYCLE_BUTTON_VARIANTS) },
 		size: { type: "enum", default: "M", group: "appearance", options: enumOptions(CYCLE_BUTTON_SIZES) },
-		treatment: {
-			type: "enum",
-			default: "quiet",
-			group: "appearance",
-			options: enumOptions(CYCLE_BUTTON_TREATMENTS),
-		},
+		quiet: { type: "boolean", default: true, group: "appearance" },
 		emphasized: { type: "boolean", default: false, group: "appearance" },
 		hideLabel: { type: "boolean", default: true, group: "appearance" },
 		disabled: { type: "boolean", default: false, group: "state" },
@@ -31,10 +26,10 @@ export const cycleButtonDocs = defineDocs({
 			id: "views",
 			values: { states: "grid,list,fluid", icons: "ViewGrid,ViewList,ViewGridFluid", hideLabel: false },
 		},
-		{ id: "emphasized", values: { treatment: "standard", emphasized: true } },
+		{ id: "emphasized", values: { quiet: false, emphasized: true } },
 		{
 			id: "colored",
-			values: { states: "done,todo", icons: "Checkmark,Close", variant: "colored", treatment: "standard" },
+			values: { states: "done,todo", icons: "Checkmark,Close", variant: "colored", quiet: false },
 		},
 		{
 			id: "coloredQuiet",
@@ -46,7 +41,7 @@ export const cycleButtonDocs = defineDocs({
 				hideLabel: false,
 			},
 		},
-		{ id: "mixed", values: { states: "on,off", indeterminate: true, variant: "colored", treatment: "standard" } },
+		{ id: "mixed", values: { states: "on,off", indeterminate: true, variant: "colored", quiet: false } },
 	],
 	mods: ["--mod-cycle-button-animation-duration", "--mod-cycle-button-dash-size"],
 });

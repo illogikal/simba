@@ -123,7 +123,7 @@ export const SliderStore = types.model('SliderStore', {
 		get fillsBackwards
 			!store.range and store.valuePercent < store.fillFromPercent
 
-		# Spectrum's `--filled` colours the track from its start, which is right for a slider
+		# Spectrum's `--filled` colors the track from its start, which is right for a slider
 		# that fills from its low end and wrong for one that fills from a middle: that one
 		# draws its own span instead.
 		get fillsFromStart

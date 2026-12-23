@@ -13,13 +13,13 @@ export * from './badge.store'
 #   <Badge> "Draft"
 #   <Badge variant='positive' icon='Checkmark'> "Shipped"
 #   <Badge variant='negative' size='L'> "Failed"
-#   <Badge variant='purple'> "Marketing"            # a colour means nothing on its own
+#   <Badge variant='purple'> "Marketing"            # a color means nothing on its own
 #   <Badge variant='informative' fixed='block-end'> "New"   # pinned over a card or image
 #   <Badge icon='Alert' label='Needs attention'>    # icon only: the label names it for readers
 #
 # The six semantic variants (accent, informative, neutral, positive, notice, negative) are
-# the ones a reader is meant to read as meaning; the fourteen colours tell categories apart
-# and carry no meaning of their own, so never rely on colour alone to say what happened.
+# the ones a reader is meant to read as meaning; the fourteen colors tell categories apart
+# and carry no meaning of their own, so never rely on color alone to say what happened.
 export tag Badge
 	<self.spectrum-Badge.{store.sizeClass}.{store.variantClass}.{store.fixedClass}>
 		if store.icon

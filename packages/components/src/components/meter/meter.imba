@@ -7,7 +7,7 @@ import { connectStore } from '../../lib/store-tag'
 export * from './meter.store'
 
 # Spectrum meter: a bar showing how much of something is left or used up — storage, a quota, a
-# battery — in a colour that says whether that is fine or not. Its own data lives in a
+# battery — in a color that says whether that is fine or not. Its own data lives in a
 # MeterStore (meter.store.imba).
 #
 #   <Meter label='Storage' value=72>
@@ -16,7 +16,7 @@ export * from './meter.store'
 #   <Meter store=myStore>
 #
 # A meter is not a progress bar: it says how full something is, not how far through a job is.
-# Spectrum draws it with the progress bar's own CSS and a layer of colour over it, which is why
+# Spectrum draws it with the progress bar's own CSS and a layer of color over it, which is why
 # the classes below say ProgressBar.
 export tag Meter
 	<self.spectrum-Meter.spectrum-ProgressBar

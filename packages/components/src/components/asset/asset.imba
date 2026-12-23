@@ -18,7 +18,7 @@ export * from './asset.store'
 # card's own; on its own, give it a size.
 export tag Asset
 	# The two drawings are Spectrum's own, in its proportions: a page corner for a file, a tab
-	# for a folder. Each is two paths, a fill and an outline, so a theme can colour them apart.
+	# for a folder. Each is two paths, a fill and an outline, so a theme can color them apart.
 	def fileDrawing
 		<svg.spectrum-Asset-file viewBox='0 0 128 128' aria-hidden=(store.accessibleLabel ? 'false' : 'true')>
 			<path.spectrum-Asset-fileBackground d='M24,126c-5.5,0-10-4.5-10-10V12c0-5.5,4.5-10,10-10h61.5c2.1,0,4.1,0.8,5.6,2.3l20.5,20.4c1.5,1.5,2.4,3.5,2.4,5.7V116c0,5.5-4.5,10-10,10H24z'>

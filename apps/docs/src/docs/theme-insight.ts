@@ -1,10 +1,10 @@
 /**
  * What a theme override actually does: which components it reaches, what a variable is built
- * from, and whether a colour you chose can be read.
+ * from, and whether a color you chose can be read.
  *
  * Overriding a variable rarely touches only the rules that name it. Spectrum's tokens are
  * layered — `--spectrum-accent-background-color-default: var(--spectrum-accent-color-900)` —
- * so changing one colour ripples through every variable that references it, and only then into
+ * so changing one color ripples through every variable that references it, and only then into
  * the component rules. The index below walks that graph: dependents first, component rules
  * second.
  */
@@ -100,7 +100,7 @@ function luminance([r, g, b]: [number, number, number]): number {
 	return 0.2126 * channel(r) + 0.7152 * channel(g) + 0.0722 * channel(b);
 }
 
-/** The WCAG contrast ratio between two resolved colours, 1–21; null if either can't be read. */
+/** The WCAG contrast ratio between two resolved colors, 1–21; null if either can't be read. */
 export function contrastRatio(a: string, b: string): number | null {
 	const first = parseRgb(a);
 	const second = parseRgb(b);

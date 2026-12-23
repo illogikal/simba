@@ -54,6 +54,7 @@ import { createProgressCircleStore } from "../src/components/progress-circle/pro
 import { createScrollMenuStore } from "../src/components/scroll-menu/scroll-menu.imba";
 import { createTabsStore } from "../src/components/tabs/tabs.imba";
 import { createTourStore } from "../src/components/tour/tour.imba";
+import { colorSyncBox, syncColor } from "../src/lib/color-sync";
 import { connectStore, storeWarnings, unwatchStore, watchStore } from "../src/lib/store-tag";
 import { setStrings, strings } from "../src/lib/strings";
 
@@ -419,7 +420,7 @@ describe("BadgeStore", () => {
 		expect(store.showLabel).toBe(false);
 	});
 
-	test("semantic variants are told apart from the colours", () => {
+	test("semantic variants are told apart from the colors", () => {
 		for (const variant of BADGE_SEMANTIC_VARIANTS) {
 			expect(createBadgeStore({ variant }).semantic).toBe(true);
 		}
@@ -446,7 +447,7 @@ describe("AvatarStore", () => {
 		expect(createAvatarStore({ name: "" }).initials).toBe("");
 	});
 
-	test("the initials colour comes from the name, so one person keeps theirs", () => {
+	test("the initials color comes from the name, so one person keeps theirs", () => {
 		const first = createAvatarStore({ name: "Ada Lovelace" }).initialsColor;
 		expect(createAvatarStore({ name: "Ada Lovelace" }).initialsColor).toBe(first);
 		expect(createAvatarStore({ name: "Grace Hopper" }).initialsColor).not.toBe(first);
@@ -567,8 +568,8 @@ describe("ActionButtonStore", () => {
 		expect(store.lookClass).toBe("");
 	});
 
-	test("treatment and static colours become the classes Spectrum expects", () => {
-		const store = createActionButtonStore({ treatment: "quiet", static: "white" });
+	test("quiet and the static colors become the classes Spectrum expects", () => {
+		const store = createActionButtonStore({ quiet: true, static: "white" });
 		expect(store.quiet).toBe(true);
 		expect(store.staticClass).toBe("spectrum-ActionButton--staticWhite");
 		store.set("static", "none");
@@ -1179,16 +1180,16 @@ describe("CoachMarkStore", () => {
 });
 
 describe("ColorAreaStore", () => {
-	test("the colour under the handle comes from the hue and the two axes", () => {
-		expect(createColorAreaStore({ hue: 0, x: 1, y: 1 }).color).toBe("#ff0000");
-		expect(createColorAreaStore({ hue: 0, x: 0, y: 1 }).color).toBe("#ffffff");
-		expect(createColorAreaStore({ hue: 0, x: 1, y: 0 }).color).toBe("#000000");
+	test("the color under the handle comes from the hue and the two axes", () => {
+		expect(createColorAreaStore({ hue: 0, x: 1, y: 1 }).derivedColor).toBe("#ff0000");
+		expect(createColorAreaStore({ hue: 0, x: 0, y: 1 }).derivedColor).toBe("#ffffff");
+		expect(createColorAreaStore({ hue: 0, x: 1, y: 0 }).derivedColor).toBe("#000000");
 	});
 
-	test("the format decides how the picked colour is written", () => {
-		expect(createColorAreaStore({ hue: 0, format: "rgb" }).color).toBe("rgb(255 0 0)");
-		expect(createColorAreaStore({ hue: 0, format: "hsl" }).color).toBe("hsl(0 100% 50%)");
-		expect(createColorAreaStore({ hue: 0, format: "oklch" }).color).toStartWith("oklch(");
+	test("the format decides how the picked color is written", () => {
+		expect(createColorAreaStore({ hue: 0, format: "rgb" }).derivedColor).toBe("rgb(255 0 0)");
+		expect(createColorAreaStore({ hue: 0, format: "hsl" }).derivedColor).toBe("hsl(0 100% 50%)");
+		expect(createColorAreaStore({ hue: 0, format: "oklch" }).derivedColor).toStartWith("oklch(");
 		// whatever the format, the things that paint get a plain hex
 		expect(createColorAreaStore({ hue: 0, format: "oklch" }).swatch).toBe("#ff0000");
 	});
@@ -1215,14 +1216,14 @@ describe("ColorAreaStore", () => {
 		expect(store.y).toBe(0);
 	});
 
-	test("a colour from elsewhere brings its hue with it, in any CSS syntax", () => {
+	test("a color from elsewhere brings its hue with it, in any CSS syntax", () => {
 		const store = createColorAreaStore({});
 		expect(store.setColor("#ff0000")).toBe(true);
 		expect(store.hue).toBeCloseTo(0, 5);
 		expect(store.x).toBeCloseTo(1, 5);
 		expect(store.setColor("oklch(70% 0.15 150)")).toBe(true);
 		expect(Math.round(store.hue)).toBe(137);
-		// a colour it cannot read changes nothing
+		// a color it cannot read changes nothing
 		const before = store.color;
 		expect(store.setColor("octarine")).toBe(false);
 		expect(store.color).toBe(before);
@@ -1233,7 +1234,7 @@ describe("ColorAreaStore", () => {
 		expect(createColorAreaStore({ colorSpace: "oklch" }).axisLabels).toEqual({ x: "Chroma", y: "Lightness" });
 	});
 
-	test("says the colour rather than its numbers", () => {
+	test("says the color rather than its numbers", () => {
 		expect(createColorAreaStore({ hue: 240, x: 1, y: 0.6 }).accessibleValue).toBe("vivid blue");
 	});
 });
@@ -1258,11 +1259,11 @@ describe("ColorSliderStore", () => {
 		expect(alpha.alpha).toBe(1);
 	});
 
-	test("the colour under the handle is the one the slider is picking", () => {
-		expect(createColorSliderStore({ channel: "hue", hue: 0 }).color).toBe("#ff0000");
-		expect(createColorSliderStore({ channel: "x", x: 0, hue: 0 }).color).toBe("#ffffff");
-		expect(createColorSliderStore({ channel: "y", y: 0, hue: 0 }).color).toBe("#000000");
-		expect(createColorSliderStore({ channel: "alpha", alpha: 0.5, hue: 0 }).color).toBe("#ff000080");
+	test("the color under the handle is the one the slider is picking", () => {
+		expect(createColorSliderStore({ channel: "hue", hue: 0 }).derivedColor).toBe("#ff0000");
+		expect(createColorSliderStore({ channel: "x", x: 0, hue: 0 }).derivedColor).toBe("#ffffff");
+		expect(createColorSliderStore({ channel: "y", y: 0, hue: 0 }).derivedColor).toBe("#000000");
+		expect(createColorSliderStore({ channel: "alpha", alpha: 0.5, hue: 0 }).derivedColor).toBe("#ff000080");
 	});
 
 	test("the track is a gradient of what it runs through, and turns with the slider", () => {
@@ -1309,11 +1310,11 @@ describe("ColorWheelStore", () => {
 	});
 
 	test("a hue handle shows what its own track paints under it", () => {
-		// in OKLCH a lightness of 1 is white at every hue, so the shown colour is the one the
+		// in OKLCH a lightness of 1 is white at every hue, so the shown color is the one the
 		// track runs its hues at
 		expect(createColorSliderStore({ channel: "hue", colorSpace: "oklch", hue: 140 }).swatch).not.toBe("#ffffff");
 		expect(createColorSliderStore({ channel: "hue", hue: 0 }).swatch).toBe("#ff0000");
-		// every other channel shows the colour it is actually holding
+		// every other channel shows the color it is actually holding
 		expect(createColorSliderStore({ channel: "y", y: 0, hue: 0 }).swatch).toBe("#000000");
 	});
 
@@ -1333,16 +1334,16 @@ describe("ColorWheelStore", () => {
 		expect(createColorWheelStore({ colorSpace: "oklch", hue: 0 }).swatch).not.toBe("#ff0000");
 	});
 
-	test("a colour from elsewhere gives the wheel its hue and nothing else", () => {
+	test("a color from elsewhere gives the wheel its hue and nothing else", () => {
 		const store = createColorWheelStore({});
 		expect(store.setColor("#00ff00")).toBe(true);
 		expect(store.hue).toBeCloseTo(120, 5);
-		expect(store.setColor("not a colour")).toBe(false);
+		expect(store.setColor("not a color")).toBe(false);
 	});
 });
 
 describe("ColorHandleStore and ColorLoupeStore", () => {
-	test("both hand their colour to Spectrum's own variable, which is what paints them", () => {
+	test("both hand their color to Spectrum's own variable, which is what paints them", () => {
 		expect(createColorHandleStore({ color: "#1473e6" }).pickedStyle).toBe("--spectrum-picked-color: #1473e6");
 		expect(createColorLoupeStore({ color: "#1473e6" }).pickedStyle).toBe("--spectrum-picked-color: #1473e6");
 	});
@@ -1351,7 +1352,7 @@ describe("ColorHandleStore and ColorLoupeStore", () => {
 describe("ColorSliderStore with a range of its own", () => {
 	const RANGE = "#fee8d2, #cfa87a, #658bb2";
 
-	test("a list of colours replaces the channel, and the ends are the ends", () => {
+	test("a list of colors replaces the channel, and the ends are the ends", () => {
 		const store = createColorSliderStore({ colors: RANGE });
 		expect(store.isRange).toBe(true);
 		expect(store.swatch).toBe("#fee8d2");
@@ -1363,13 +1364,13 @@ describe("ColorSliderStore with a range of its own", () => {
 		expect(store.swatch).not.toBe("#cfa87a");
 	});
 
-	test("the track is drawn from those colours", () => {
+	test("the track is drawn from those colors", () => {
 		const style = createColorSliderStore({ colors: RANGE }).gradientStyle;
 		expect(style).toContain("#fee8d2");
 		expect(style).toContain("#658bb2");
 	});
 
-	test("the colours can be written one per line as well as comma-separated, and junk is dropped", () => {
+	test("the colors can be written one per line as well as comma-separated, and junk is dropped", () => {
 		expect(createColorSliderStore({ colors: "#fee8d2\n#658bb2" }).rangeColors).toEqual(["#fee8d2", "#658bb2"]);
 		expect(createColorSliderStore({ colors: "#fee8d2, octarine, #658bb2" }).rangeColors).toEqual([
 			"#fee8d2",
@@ -1377,7 +1378,7 @@ describe("ColorSliderStore with a range of its own", () => {
 		]);
 	});
 
-	test("one colour, or none, leaves the slider on its channel", () => {
+	test("one color, or none, leaves the slider on its channel", () => {
 		expect(createColorSliderStore({ colors: "#fee8d2", channel: "hue", hue: 0 }).isRange).toBe(false);
 		expect(createColorSliderStore({ colors: "#fee8d2", channel: "hue", hue: 0 }).swatch).toBe("#ff0000");
 		expect(createColorSliderStore({ colors: "   ", channel: "hue" }).isRange).toBe(false);
@@ -1392,20 +1393,20 @@ describe("ColorSliderStore with a range of its own", () => {
 		expect(store.hue).toBe(210);
 	});
 
-	test("an OKLCH range mixes through the colours between, not through sRGB's grey", () => {
+	test("an OKLCH range mixes through the colors between, not through sRGB's grey", () => {
 		const srgb = createColorSliderStore({ colors: "#fee8d2, #2f4b6b", position: 0.5 }).swatch;
 		const oklch = createColorSliderStore({ colors: "#fee8d2, #2f4b6b", position: 0.5, colorSpace: "oklch" }).swatch;
 		expect(oklch).not.toBe(srgb);
 	});
 
-	test("what it hands over is the colour it landed on", () => {
+	test("what it hands over is the color it landed on", () => {
 		const store = createColorSliderStore({ colors: RANGE, position: 1 });
 		const detail = store.detail as { hex: string; channel: string; value: number };
 		expect(detail.hex).toBe("#658bb2");
 		expect(detail.channel).toBe("range");
 		expect(detail.value).toBe(1);
 		// and it says so in words
-		expect(store.accessibleLabel).toBe("Colour");
+		expect(store.accessibleLabel).toBe("Color");
 		expect(store.accessibleValue).toContain("100%");
 	});
 });
@@ -1842,7 +1843,7 @@ describe("CountdownStore past the moment", () => {
 	});
 });
 
-describe("CycleButtonStore's colour and its half-on state", () => {
+describe("CycleButtonStore's color and its half-on state", () => {
 	test("a half-on button settles rather than moving on", () => {
 		const store = createCycleButtonStore({ states: "on,off", indeterminate: true });
 		// the state's own icon stays — the tag hides it and draws the dash over it
@@ -1853,12 +1854,12 @@ describe("CycleButtonStore's colour and its half-on state", () => {
 		expect(store.currentState).toBe("off");
 	});
 
-	test("it reports whether it is half on, and the colour that goes with it", () => {
+	test("it reports whether it is half on, and the color that goes with it", () => {
 		const store = createCycleButtonStore({ states: "on,off", indeterminate: true, variant: "colored" });
 		expect(store.detail).toEqual({ index: 0, state: "on", label: "on", indeterminate: true, variant: "warning" });
 	});
 
-	test("a coloured cycle is green in the first state, red in the last, yellow while half on", () => {
+	test("a colored cycle is green in the first state, red in the last, yellow while half on", () => {
 		const store = createCycleButtonStore({ states: "done,todo", variant: "colored" });
 		expect(store.shownVariant).toBe("success");
 		store.advance();
@@ -1866,7 +1867,7 @@ describe("CycleButtonStore's colour and its half-on state", () => {
 		// half on outranks the state it is sitting on, as the dash outranks the index
 		store.setIndeterminate(true);
 		expect(store.shownVariant).toBe("warning");
-		// and the press that settles it puts the state's own colour back
+		// and the press that settles it puts the state's own color back
 		store.advance();
 		expect([store.indeterminate, store.shownVariant]).toEqual([false, "danger"]);
 	});
@@ -1894,7 +1895,7 @@ describe("CycleButtonStore's colour and its half-on state", () => {
 	test("it takes only the two variants it has", () => {
 		const store = createCycleButtonStore({ variant: "colored" });
 		expect(store.variant).toBe("colored");
-		// the nine button colours are not its own: a state decides which of them it wears
+		// the nine button colors are not its own: a state decides which of them it wears
 		store.update({ variant: "success" as "colored" });
 		expect(store.variant).toBe("colored");
 	});
@@ -2508,12 +2509,12 @@ describe("LinkStore", () => {
 });
 
 describe("HighlightTextStore", () => {
-	test("a named colour becomes a Spectrum token at marker-pen transparency", () => {
+	test("a named color becomes a Spectrum token at marker-pen transparency", () => {
 		expect(createHighlightTextStore({}).shownColor).toBe("rgb(var(--spectrum-yellow-400-rgb), 0.45)");
 		expect(createHighlightTextStore({ color: "none" }).shownColor).toBe("transparent");
 	});
 
-	test("a colour of your own wins over the named one", () => {
+	test("a color of your own wins over the named one", () => {
 		const store = createHighlightTextStore({ color: "green", customColor: "rgb(0 0 0 / 0.1)" });
 		expect(store.shownColor).toBe("rgb(0 0 0 / 0.1)");
 	});
@@ -2794,4 +2795,70 @@ describe("PickerStore", () => {
 			expect(one.inert, JSON.stringify(state)).toBe(true);
 		}
 	});
+});
+
+describe("syncColor", () => {
+	// A `color` prop that both the page and the reader can move needs a rule for which of them
+	// moved last, or the two ends overwrite each other on every render.
+	test("a color the page gave wins the first time, and the control moves to it", () => {
+		const store = createColorAreaStore({ hue: 0, x: 1, y: 1, color: "#2680eb" });
+		const box = colorSyncBox();
+		expect(syncColor(store, box)).toBe(true);
+		expect(Math.round(store.hue)).toBe(213);
+	});
+
+	test("with no color given, the numbers publish one", () => {
+		const store = createColorAreaStore({ hue: 0, x: 1, y: 1 });
+		const box = colorSyncBox();
+		expect(syncColor(store, box)).toBe(true);
+		expect(store.color).toBe("#ff0000");
+	});
+
+	test("afterwards, moving the control rewrites the color", () => {
+		const store = createColorAreaStore({ hue: 0, x: 1, y: 1 });
+		const box = colorSyncBox();
+		syncColor(store, box);
+		store.setHue(120);
+		expect(syncColor(store, box)).toBe(true);
+		expect(store.color).toBe("#00ff00");
+	});
+
+	test("and setting the color moves the control", () => {
+		const store = createColorAreaStore({ hue: 0, x: 1, y: 1 });
+		const box = colorSyncBox();
+		syncColor(store, box);
+		store.set("color", "#00ff00");
+		expect(syncColor(store, box)).toBe(true);
+		expect(Math.round(store.hue)).toBe(120);
+	});
+
+	test("a color the component writes differently is rewritten, not fought over", () => {
+		// 'rebeccapurple' is taken, then published as #663399; the next run settles rather than
+		// swinging back and forth between the two spellings
+		const store = createColorAreaStore({ color: "rebeccapurple" });
+		const box = colorSyncBox();
+		syncColor(store, box);
+		syncColor(store, box);
+		expect(store.color).toBe("#663399");
+		expect(syncColor(store, box)).toBe(false);
+	});
+
+	test("nothing is written when neither end has moved", () => {
+		const store = createColorAreaStore({ hue: 0, x: 1, y: 1 });
+		const box = colorSyncBox();
+		syncColor(store, box);
+		expect(syncColor(store, box)).toBe(false);
+	});
+});
+
+test("syncColor does not send the component's own color back through the parser", () => {
+	// a page that hears `change` and writes the color down hands back exactly what was
+	// published; re-applying it would cost precision, because hex holds eight bits a channel
+	const store = createColorAreaStore({ hue: 0, x: 0.51, y: 1 });
+	const box = colorSyncBox();
+	syncColor(store, box);
+	const published = store.color;
+	store.set("color", published);
+	syncColor(store, box);
+	expect(store.x).toBe(0.51);
 });

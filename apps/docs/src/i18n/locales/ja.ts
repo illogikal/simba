@@ -111,6 +111,8 @@ const ja: Messages = {
 		styles: "スタイル: ",
 		spectrumDocs: "Spectrum CSSのドキュメント",
 		iconType: "ワークフローアイコン名",
+		colorType: "CSS の色",
+		colorListType: "CSS の色、カンマ区切り",
 	},
 	docs: {
 		coerce: {
@@ -132,6 +134,11 @@ const ja: Messages = {
 			progress: "進行状況",
 		},
 		values: {
+			corners: "角",
+			circular: "円形",
+			color: "色",
+			hue: "色相",
+			opacity: "不透明度",
 			photo: "写真 1 枚",
 			photos: "写真を何枚か",
 			papers: "書類",
@@ -187,7 +194,7 @@ const ja: Messages = {
 			browser: "ブラウザーの窓",
 			phone: "スマートフォン",
 			both: "両方",
-			square: "通常の四角",
+			square: "四角",
 			"hue-lightness": "レインボー：色相と明るさ",
 			"hue-saturation": "レインボー：色相と濃さ",
 			hsv: "HSV",
@@ -198,7 +205,6 @@ const ja: Messages = {
 			hsl: "hsl()",
 			x: "色の濃さ",
 			y: "明るさ",
-			hue: "色相",
 			saturation: "色の濃さ",
 			value: "明るさ",
 			alpha: "不透明さ",
@@ -293,6 +299,97 @@ const ja: Messages = {
 		},
 	},
 	components: {
+		"color-field-group": {
+			name: "カラーフィールドグループ",
+			description:
+				"1 行に 1 つのフィールドで色を並べた一覧です。追加、削除、並べ替えができます。値はスウォッチグループと同じカンマ区切りの並びです。",
+			props: {
+				colors: { description: "色の一覧。1 行に 1 つ、またはカンマ区切りで指定します。" },
+				label: { description: "グループ全体の上に出る文字。" },
+				addLabel: { description: "末尾のボタンに出る文字。" },
+				helpText: { description: "下に出る説明。" },
+				size: { description: "各行の大きさ。" },
+				compact: { description: "スウォッチと文字だけの行。長い一覧向けです。" },
+				colorSpace: { description: "各行が扱う色空間。" },
+				format: { description: "各色の書き戻し方。" },
+				alpha: { description: "色を透過させられるようにします。" },
+				spacePicker: { description: "各ピッカーで色空間を変えられるようにします。" },
+				variables: { description: "行が独自の色ではなく CSS 変数を持てるようにします。" },
+				maxColors: { description: "行数の上限。0 は無制限です。" },
+				disabled: { description: "グループ全体を操作できなくします。" },
+				readOnly: { description: "変更させずに色を見せます。" },
+				dragging: { description: "ドラッグ中の行。設定ではなく算出されます。" },
+				dropAt: { description: "その行が落ちる位置。設定ではなく算出されます。" },
+			},
+			events: {
+				change: "色が変わった、行が増減した、または並び順が変わりました。",
+			},
+			presets: {
+				default: "既定",
+				compact: "コンパクト",
+				empty: "空",
+				max: "上限つき",
+				variables: "テーマから",
+				helpText: "説明つき",
+				readOnly: "読み取り専用",
+				disabled: "無効",
+			},
+		},
+		"color-field": {
+			name: "カラーフィールド",
+			description:
+				"色を入れるテキストフィールドで、末尾のスウォッチからピッカーが開きます。ブラウザーが読めるもの（16 進数、色名、rgb）は何でも受け取り、返すときは常に同じ書き方にそろえます。",
+			props: {
+				value: { description: "色。色として読めて、フィールドを離れたときに選んだ形式で書き直されます。" },
+				label: { description: "フィールドの上の言葉。" },
+				placeholder: { description: "何も打つ前にフィールドの中に見える文字。" },
+				size: { description: "フィールドの大きさ。" },
+				quiet: { description: "枠ではなく下線で描きます。" },
+				sideLabel: { description: "ラベルを上ではなく横に置きます。" },
+				fullWidth: { description: "与えられた幅いっぱいに広げます。" },
+				disabled: { description: "何も受け取らず、キーボードからも飛ばされます。" },
+				readOnly: { description: "色は読めてコピーもできますが、変えられません。" },
+				required: { description: "フォームを送る前に入力が必要です。" },
+				validation: { description: "ページが色について言うこと。色でないものはどちらにせよ誤りです。" },
+				helpText: { description: "フィールドの下の行。" },
+				errorText: { description: "色が誤っているときにヘルプの代わりに出る行。" },
+				name: { description: "フォームで送るときのフィールドの名前。" },
+				colorSpace: { description: "ピッカーが扱い、値を書くときの色空間。" },
+				format: { description: "色の書き方：hex、rgb、hsl、oklch。" },
+				alpha: { description: "色を透かせるようにし、ピッカーにアルファのスライダーを出します。" },
+				spacePicker: { description: "ピッカーの中で色空間を変えられるようにします。" },
+				mode: { description: "フィールドの用途。色全体か、色相だけか、不透明度だけか。" },
+				variables: {
+					description: "CSS 変数を色として使えるようにします。書かれたまま保たれ、解決された色が表示されます。",
+				},
+				placeholderColor: {
+					description: "フィールドが空のあいだスウォッチに表示される色。書き戻されることはありません。",
+				},
+				resolved: { description: "このページでフィールドの変数が示す色。設定ではなく、算出されます。" },
+				chain: {
+					description: "フィールドの変数が解決されるまでにたどる変数を順に示します。設定ではなく、算出されます。",
+				},
+				palette: { description: "エリアの前に並べる色。1 行に 1 つ、またはカンマ区切り。" },
+				open: { description: "ピッカーが開いているかどうか。" },
+			},
+			events: {
+				change: "色が決まった（入力し終えた、または選んだ）。",
+				input: "スライダーを動かしている途中、または入力している途中の色。",
+				open: "ピッカーが開いた、または閉じた。",
+			},
+			presets: {
+				hue: "色相のみ",
+				opacity: "不透明度のみ",
+				default: "既定",
+				named: "色名で",
+				palette: "よく使う色つき",
+				alpha: "透かし",
+				oklch: "OKLCH で",
+				invalid: "色ではないもの",
+				sideLabel: "ラベルを横に",
+				disabled: "無効",
+			},
+		},
 		table: {
 			name: "テーブル",
 			description:
@@ -896,7 +993,7 @@ const ja: Messages = {
 				positive: "ポジティブ",
 				notice: "注意",
 				negative: "ネガティブ",
-				colour: "独自の色",
+				color: "独自の色",
 				disabled: "無効",
 			},
 			slots: {
@@ -1495,7 +1592,7 @@ const ja: Messages = {
 				underline: "下線",
 				full: "行全体",
 				thin: "細い帯",
-				aColourOfYourOwn: "自前の色",
+				aColorOfYourOwn: "自前の色",
 			},
 			demo: { fromTheSlot: "スロットから", fromTheStore: "ストアから" },
 			slots: {
@@ -2252,7 +2349,7 @@ const ja: Messages = {
 				labels: { placeholder: "Play,Pause", description: "各状態の呼び名。なければ状態名を使います。" },
 				index: { description: "いまどの状態か。" },
 				size: { description: "ボタンの大きさ。" },
-				treatment: { description: "静かにすると、ポインターが乗るまで背景を描きません。" },
+				quiet: { description: "ホバーするまで背景を出しません。既定で有効です。" },
 				emphasized: { description: "灰色ではなくアクセント色で描きます。" },
 				hideLabel: { description: "アイコンだけを見せ、名前はスクリーンリーダーに残します。" },
 				disabled: { description: "押せなくなり、キーボードも飛ばします。" },
@@ -2337,6 +2434,10 @@ const ja: Messages = {
 			name: "カラーホイール",
 			description: "色相を選ぶ輪。真ん中はカラーエリアのために空いていて、二つ合わせて色選びが一式になります。",
 			props: {
+				color: {
+					description:
+						"色。双方向です。設定すればコントロールがその色へ移動し、コントロールを動かせば書き換えられます。",
+				},
 				hue: { description: "輪の上のつまみの位置。0 から 360。" },
 				size: { description: "ホイール全体の幅。CSS の書き方で。" },
 				thickness: { description: "輪の太さ。真ん中に残る部分はカラーエリア用です。" },
@@ -2370,6 +2471,10 @@ const ja: Messages = {
 			description: "色の一つの成分を一本の帯で選びます。カラーエリアを描く色相、あるいは色の濃さ、明るさ、不透明さ。",
 			props: {
 				channel: { description: "帯がどの成分を通るか。" },
+				color: {
+					description:
+						"色。双方向です。設定すればコントロールがその色へ移動し、コントロールを動かせば書き換えられます。",
+				},
 				hue: { description: "ほかの成分を保つ色相。色相の帯では使いません。" },
 				vertical: { description: "横一列ではなく縦一列。カラーエリアの横に置く形です。" },
 				length: { description: "帯の長さ。CSS の書き方で。" },
@@ -2411,6 +2516,10 @@ const ja: Messages = {
 			name: "カラーエリア",
 			description: "色の濃さと明るさを選ぶ四角。色相は隣のスライダーかホイールから来ます。",
 			props: {
+				color: {
+					description:
+						"色。双方向です。設定すればコントロールがその色へ移動し、コントロールを動かせば書き換えられます。",
+				},
 				hue: { description: "四角を描く色相。0 から 360。スライダーかホイールが決めます。" },
 				size: { description: "四角の幅と高さ。CSS の書き方で。" },
 				disabled: { description: "ドラッグできず、キーボードからも飛ばされます。" },
@@ -2613,7 +2722,7 @@ const ja: Messages = {
 				description: { description: "カードが表すものについての一言二言。" },
 				coverPhoto: { description: "上に渡す絵。横向きのカードでは脇に置かれます。" },
 				footer: { description: "本文の下の細かい表示。横向きのカードでは Spectrum が省きます。" },
-				variant: { description: "標準は枠のある面として描き、控えめは枠を外します。" },
+				quiet: { description: "枠線なし。すでに面になっているページにカードを並べるときに使います。" },
 				orientation: { description: "絵を上に置く縦向きか、絵を脇に置く横向きか。" },
 				selectable: { description: "カードを選べるようにします。クリックと Enter に応え、自分が何かを伝えます。" },
 				selected: { description: "カードが選ばれている。" },
@@ -2892,9 +3001,7 @@ const ja: Messages = {
 				size: {
 					description: "ボタンの大きさ。",
 				},
-				treatment: {
-					description: "塗りつぶし、またはクワイエット（ホバーするまで背景なし）。",
-				},
+				quiet: { description: "ホバーするまで背景を出しません。" },
 				emphasized: {
 					description: "選択状態をグレーではなくアクセントカラーで表します。",
 				},

@@ -236,7 +236,7 @@ global css .spectrum-Badge--notice
 
 # In the dark theme Spectrum paints every non-semantic badge's label black. On the gray badge
 # that lands at 4.1:1 — under AA for text this size — while white on the same background is
-# 5.2:1. The other colours are light enough for black to pass, so only gray changes.
+# 5.2:1. The other colors are light enough for black to pass, so only gray changes.
 global css .spectrum--dark .spectrum-Badge--gray
 	--spectrum-badge-label-icon-color: var(--spectrum-white)
 

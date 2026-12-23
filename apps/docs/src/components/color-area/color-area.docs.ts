@@ -11,10 +11,13 @@ export const colorAreaDocs = defineDocs({
 		docs: "https://opensource.adobe.com/spectrum-css/?path=/docs/components-color-area--docs",
 	},
 	props: {
-		hue: { type: "number", default: 210, min: 0, max: 360, step: 1, group: "content" },
+		// no example: the playground would start there, and a color that works both ways would
+		// then override the hue and the axes a page or a link had set
+		color: { type: "color", default: "", group: "content" },
+		hue: { type: "hue", default: 210, min: 0, max: 360, step: 1, group: "content" },
 		x: { type: "number", default: 1, min: 0, max: 1, step: 0.01, group: "content" },
 		y: { type: "number", default: 1, min: 0, max: 1, step: 0.01, group: "content" },
-		alpha: { type: "number", default: 1, min: 0, max: 1, step: 0.01, group: "content" },
+		alpha: { type: "opacity", default: 1, min: 0, max: 1, step: 0.01, group: "content" },
 		mode: { type: "enum", default: "square", group: "content", options: enumOptions(COLOR_AREA_MODES) },
 		colorSpace: { type: "enum", default: "hsv", group: "content", options: enumOptions(COLOR_SPACES) },
 		format: { type: "enum", default: "hex", group: "content", options: enumOptions(COLOR_FORMATS) },

@@ -6,15 +6,15 @@ import { connectStore } from '../../lib/store-tag'
 
 export * from './status-light.store'
 
-# Spectrum status light: a coloured dot with words beside it, for the state of something — a
+# Spectrum status light: a colored dot with words beside it, for the state of something — a
 # build, a service, a document. Its own data lives in a StatusLightStore
 # (status-light.store.imba).
 #
 #   <StatusLight label='Running' variant='info' live>
 #   <StatusLight label='Deployed' variant='positive'>
-#   <StatusLight label='Design' variant='magenta'>      # a colour that only tells things apart
+#   <StatusLight label='Design' variant='magenta'>      # a color that only tells things apart
 #
-# The words are the status; the dot's colour repeats them. That is why there is no icon-only
+# The words are the status; the dot's color repeats them. That is why there is no icon-only
 # form and why `label` is the one thing a status light cannot do without: a reader who cannot
 # tell green from red would otherwise be told nothing at all.
 export tag StatusLight

@@ -7,7 +7,7 @@ import { storeActions, storeFactory } from '../../lib/store-tag'
 export const DIVIDER_SIZES = ['S', 'M', 'L']
 
 # Over white or over black regardless of the theme, for a divider on a photograph or on a
-# coloured banner where the page's own colours would disappear.
+# colored banner where the page's own colors would disappear.
 export const DIVIDER_STATICS = ['none', 'white', 'black']
 
 # Everything a Divider shows.

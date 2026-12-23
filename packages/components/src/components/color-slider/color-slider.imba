@@ -1,9 +1,10 @@
-# All of the ColorSlider's styles: Spectrum's colour slider CSS, copied into Imba by
+# All of the ColorSlider's styles: Spectrum's color slider CSS, copied into Imba by
 # `bun run styles`, and the tag's own rules in the file's "Local styles" section.
 import './color-slider.styles'
 import '../../lib/validation.styles'
 import { ColorSliderStore } from './color-slider.store'
 import { connectStore } from '../../lib/store-tag'
+import { colorSyncBox, syncColor } from '../../lib/color-sync'
 import { HelpText } from '../help-text/help-text'
 import { ColorHandle } from '../color-handle/color-handle'
 import { loupeRoom, loupeWouldOverflow } from '../../lib/loupe-room'
@@ -11,17 +12,17 @@ import { ColorLoupe } from '../color-loupe/color-loupe'
 
 export * from './color-slider.store'
 
-# Spectrum colour slider: one part of a colour along a track — the hue a colour area is drawn
-# in, how much colour, how light, or how opaque. Its own data lives in a ColorSliderStore
+# Spectrum color slider: one part of a color along a track — the hue a color area is drawn
+# in, how much color, how light, or how opaque. Its own data lives in a ColorSliderStore
 # (color-slider.store.imba).
 #
 #   <ColorSlider channel='hue' @change=(do setHue($1.detail.hue))>
 #   <ColorSlider channel='alpha' hue=210 vertical>
 #   <ColorSlider colorSpace='oklch' channel='y' format='oklch'>
 #
-# The track is drawn from the colour it is given, so a chroma slider shows what each of its own
+# The track is drawn from the color it is given, so a chroma slider shows what each of its own
 # ends would look like rather than a generic ramp, and an alpha slider sits over a chequerboard,
-# which is what shows through where the colour is clear.
+# which is what shows through where the color is clear.
 #
 # Dragging is Imba's own touch gesture: `@touch.fit` hands the handler a point from 0 to 100
 # along the track whether it came from a mouse, a finger or a pen, keeps following the pointer
@@ -33,11 +34,19 @@ export * from './color-slider.store'
 # arrows, Home and End, PageUp and PageDown and its own reporting — so the tag writes no
 # keydown handler at all. It says its value in words: "210 degrees, blue".
 export tag ColorSlider
+	# What `color` last looked like here, so a page setting it and the reader moving the
+	# control can be told apart. See lib/color-sync.
+	#colorBox = colorSyncBox!
+
+	def rendered
+		# committing from inside a render does nothing, so it waits for the render to be over
+		Promise.resolve!.then(do imba.commit!) if syncColor(store, #colorBox)
+
 	get dragging
 		!!#dragging
 
 	# A loupe above a handle near the top of the window would be drawn off the edge, showing
-	# none of the colour it is there for, so it is turned over instead. Measured from the
+	# none of the color it is there for, so it is turned over instead. Measured from the
 	# pointer on every step of the drag, since the page can be scrolled under it — and since
 	# the handle has not moved to the new point yet when the question is asked.
 	get loupeFlipped
@@ -79,7 +88,7 @@ export tag ColorSlider
 	def handleInput e
 		return if store.disabled
 		# the range input's own `input` bubbles; the one a page listens for is ours, with the
-		# colour in its detail, so the native one stops here
+		# color in its detail, so the native one stops here
 		e.stopPropagation!
 		store.setFraction(Number(e.target.value) / 100)
 		emit('input', store.detail)

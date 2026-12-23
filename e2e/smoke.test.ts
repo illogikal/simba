@@ -149,8 +149,8 @@ describe("docs site", () => {
 		await page.waitForSelector(".docs-VarRow");
 		const button = (scheme: string) =>
 			page.locator(`.docs-ThemeSample.spectrum--${scheme} .spectrum-Button--accent`).first();
-		const colour = (scheme: string) => button(scheme).evaluate((el) => getComputedStyle(el).backgroundColor);
-		const [lightBefore, darkBefore] = [await colour("light"), await colour("dark")];
+		const color = (scheme: string) => button(scheme).evaluate((el) => getComputedStyle(el).backgroundColor);
+		const [lightBefore, darkBefore] = [await color("light"), await color("dark")];
 
 		// set the accent for light only, through the variable list
 		await page.getByLabel("Search variables").fill("accent-background-color-default");
@@ -161,8 +161,8 @@ describe("docs site", () => {
 		await lightOnly.press("Enter");
 		await page.waitForTimeout(400);
 
-		expect(await colour("light")).toBe("rgb(192, 38, 211)");
-		expect(await colour("dark")).toBe(darkBefore);
+		expect(await color("light")).toBe("rgb(192, 38, 211)");
+		expect(await color("dark")).toBe(darkBefore);
 		expect(await page.locator(".docs-VarRow.is-overridden").count()).toBeGreaterThan(0);
 
 		// the detail says what the variable is built from and which components it reaches
@@ -172,10 +172,10 @@ describe("docs site", () => {
 		// a second theme leaves the first alone, and switching back brings it back
 		await page.getByRole("button", { name: "New theme" }).click();
 		await page.waitForTimeout(300);
-		expect(await colour("light")).toBe(lightBefore);
+		expect(await color("light")).toBe(lightBefore);
 		await page.locator(".docs-ThemeManager select").selectOption({ index: 0 });
 		await page.waitForTimeout(300);
-		expect(await colour("light")).toBe("rgb(192, 38, 211)");
+		expect(await color("light")).toBe("rgb(192, 38, 211)");
 
 		expect(errors).toEqual([]);
 		await page.close();
@@ -250,9 +250,9 @@ describe("docs site", () => {
 		await variables.page.close();
 	});
 
-	test("a swatch paints the colour it stands for", async () => {
-		// a swatch is an empty box with its colour on an inner span, so it is only right when
-		// that span both fills the box and carries the colour. A deleted CSS rule once left
+	test("a swatch paints the color it stands for", async () => {
+		// a swatch is an empty box with its color on an inner span, so it is only right when
+		// that span both fills the box and carries the color. A deleted CSS rule once left
 		// every swatch on the site blank, with nothing failing anywhere.
 		const painted = async (page: Page, selector: string) =>
 			page
@@ -263,7 +263,7 @@ describe("docs site", () => {
 					return {
 						width: Math.round(box.width),
 						height: Math.round(box.height),
-						colour: getComputedStyle(el).backgroundColor,
+						color: getComputedStyle(el).backgroundColor,
 					};
 				});
 
@@ -272,12 +272,12 @@ describe("docs site", () => {
 		const picker = await painted(page, ".docs-Swatch > span");
 		expect(picker.width).toBeGreaterThan(8);
 		expect(picker.height).toBeGreaterThan(8);
-		expect(picker.colour).toBe("rgb(59, 99, 251)"); // the studio's starting colour
+		expect(picker.color).toBe("rgb(59, 99, 251)"); // the studio's starting color
 
-		// and the swatch beside a nearby token carries that token's colour, not nothing
+		// and the swatch beside a nearby token carries that token's color, not nothing
 		const token = await painted(page, ".docs-Studio-token .docs-Swatch > span");
 		expect(token.width).toBeGreaterThan(8);
-		expect(token.colour).not.toBe("rgba(0, 0, 0, 0)");
+		expect(token.color).not.toBe("rgba(0, 0, 0, 0)");
 		await page.close();
 
 		// the same holds for the row swatches on the variables page
@@ -287,12 +287,12 @@ describe("docs site", () => {
 		const row = await painted(vars.page, ".docs-VarRow-swatch > span");
 		expect(row.width).toBeGreaterThan(8);
 		expect(row.height).toBeGreaterThan(8);
-		expect(row.colour).not.toBe("rgba(0, 0, 0, 0)");
+		expect(row.color).not.toBe("rgba(0, 0, 0, 0)");
 		expect(errors.concat(vars.errors)).toEqual([]);
 		await vars.page.close();
 	});
 
-	test("the palette keeps the colours put in it, and hands them back", async () => {
+	test("the palette keeps the colors put in it, and hands them back", async () => {
 		const { page, errors } = await open("/colors");
 		await page.waitForSelector(".docs-Swatch");
 		const swatches = () => page.locator(".docs-Studio-paletteList .docs-Swatch").count();
@@ -308,18 +308,18 @@ describe("docs site", () => {
 		await page.waitForLoadState("networkidle");
 		await page.waitForSelector(".docs-Studio-paletteList");
 		expect(await swatches()).toBe(1);
-		// and it is a visible colour, not an empty box
+		// and it is a visible color, not an empty box
 		const saved = await page
 			.locator(".docs-Studio-paletteList .docs-Swatch > span")
 			.first()
 			.evaluate((el) => {
 				const box = el.getBoundingClientRect();
-				return { size: Math.round(box.width), colour: getComputedStyle(el).backgroundColor };
+				return { size: Math.round(box.width), color: getComputedStyle(el).backgroundColor };
 			});
 		expect(saved.size).toBeGreaterThan(8);
-		expect(saved.colour).toBe("rgb(59, 99, 251)");
+		expect(saved.color).toBe("rgb(59, 99, 251)");
 
-		// clicking a saved colour takes the picker back to it
+		// clicking a saved color takes the picker back to it
 		await page.locator(".docs-Studio-paletteList .docs-Swatch").first().click();
 		await page.waitForTimeout(200);
 		expect(await page.locator(".docs-Studio-text").inputValue()).toContain("3b63fb");
@@ -401,18 +401,18 @@ describe("docs site", () => {
 		await page.close();
 	});
 
-	test("initials can be read on the colour drawn behind them", async () => {
-		// the colour is picked from the person's name, so every one of them has to work
+	test("initials can be read on the color drawn behind them", async () => {
+		// the color is picked from the person's name, so every one of them has to work
 		const { page, errors } = await open("/components/avatar");
 		await page.waitForSelector(".spectrum-Avatar");
-		const colours = ["red", "orange", "yellow", "green", "seafoam", "cyan", "blue", "indigo", "purple", "magenta"];
+		const colors = ["red", "orange", "yellow", "green", "seafoam", "cyan", "blue", "indigo", "purple", "magenta"];
 		for (const scheme of ["light", "dark"]) {
 			const failures = await page.evaluate(
-				({ colours, scheme }) => {
+				({ colors, scheme }) => {
 					const host = document.createElement("div");
 					host.className = `spectrum spectrum--${scheme} spectrum--medium`;
 					// the same two variables avatar.imba sets on the element
-					host.innerHTML = colours
+					host.innerHTML = colors
 						.map(
 							(c) =>
 								`<span class="spectrum-Avatar spectrum-Avatar spectrum-Avatar--size300"><span class="spectrum-Avatar-image spectrum-Avatar-initials" data-c="${c}" style="--isn-avatar-initials-light: var(--spectrum-${c}-900); --isn-avatar-initials-dark: var(--spectrum-${c}-800)">AL</span></span>`,
@@ -441,7 +441,7 @@ describe("docs site", () => {
 					host.remove();
 					return bad;
 				},
-				{ colours, scheme },
+				{ colors, scheme },
 			);
 			expect(`${scheme}: ${failures.join(", ")}`).toBe(`${scheme}: `);
 		}
@@ -699,7 +699,7 @@ describe("docs site", () => {
 	});
 
 	test("every filled action button variant keeps its label readable", async () => {
-		// Spectrum resolves an action button's content colour from the mod variables but its
+		// Spectrum resolves an action button's content color from the mod variables but its
 		// background from the -default ones, so a variant that sets only the latter ends up
 		// with grey text on a saturated fill
 		const { page, errors } = await open("/components/action-button");
@@ -748,7 +748,7 @@ describe("docs site", () => {
 	});
 
 	test("a failed button shakes once, and only while the news is on it", async () => {
-		// the shake is a second channel for what the colour, the icon and the live region
+		// the shake is a second channel for what the color, the icon and the live region
 		// already say, so it has to run when they change and stop when they do
 		const { page, errors } = await open("/components/action-button");
 		await page
@@ -810,9 +810,9 @@ describe("docs site", () => {
 	test("the code editor highlights Imba (the grammar from the imba package)", async () => {
 		const { page, errors } = await open("/components/button?icon=Edit");
 		await page.getByRole("tab", { name: "Code" }).click();
-		// keywords, tags, strings and plain text each get a colour class (mtk<n>); Monaco
+		// keywords, tags, strings and plain text each get a color class (mtk<n>); Monaco
 		// tokenizes after it renders, so wait for at least 3 of them
-		const colours = await page.waitForFunction(
+		const colors = await page.waitForFunction(
 			() => {
 				const spans = document.querySelectorAll(".monaco-editor .view-lines span[class*='mtk']");
 				const found = new Set([...spans].flatMap((s) => s.className.match(/mtk\d+/g) ?? []));
@@ -821,7 +821,7 @@ describe("docs site", () => {
 			undefined,
 			{ timeout: 15000 },
 		);
-		expect(await colours.jsonValue()).toBeGreaterThanOrEqual(3);
+		expect(await colors.jsonValue()).toBeGreaterThanOrEqual(3);
 		expect(errors).toEqual([]);
 		await page.close();
 	});
@@ -1321,7 +1321,7 @@ describe("Button behaviour in the page", () => {
 
 /**
  * What the batch of components built on top of Spectrum's menu, accordion and asset CSS do
- * once they are in a page: open, turn, play and answer the keyboard. The layout and colour
+ * once they are in a page: open, turn, play and answer the keyboard. The layout and color
  * snapshots above say how they look; these say how they behave.
  */
 describe("Accordion behaviour in the page", () => {
@@ -1392,7 +1392,7 @@ describe("Picker behaviour in the page", () => {
 		await page.close();
 	});
 
-	test("several at once: the list stays open, and the button counts them", async () => {
+	test("multiple: the list stays open, and the button counts them", async () => {
 		const { page, errors } = await open(
 			"/components/picker?label=Food&multiple=true&options=a%3DApple%2Cb%3DBanana%2Cc%3DCherry",
 		);
@@ -1691,7 +1691,7 @@ describe("Menu behaviour in the page", () => {
 		await page.close();
 	});
 
-	test("with one at a time, picking a row unpicks the one before it", async () => {
+	test("with single, picking a row unpicks the one before it", async () => {
 		const { page, errors } = await open("/components/menu?selection=single");
 		const rows = page.locator(".docs-Stage-canvas .spectrum-Menu-item");
 		await rows.nth(1).click();
@@ -2200,7 +2200,7 @@ describe("Coach indicator and clear button in the page", () => {
 
 /**
  * What the second pass over this batch changed: a card that holds its words, a cross that
- * grows with its button, rings in the Button's own colours, a gallery card that is picked the
+ * grows with its button, rings in the Button's own colors, a gallery card that is picked the
  * way an asset card is, and a section that slides rather than appears.
  */
 describe("Second-pass fixes in the page", () => {
@@ -2233,7 +2233,7 @@ describe("Second-pass fixes in the page", () => {
 		expect(new Set(sizes).size).toBe(4);
 	});
 
-	test("a coach indicator takes the Button's colours", async () => {
+	test("a coach indicator takes the Button's colors", async () => {
 		const { page, errors } = await open("/components/coach-indicator?variant=danger");
 		const ring = await page
 			.locator(".docs-Stage-canvas .spectrum-CoachIndicator-ring")
@@ -2324,14 +2324,14 @@ describe("Second-pass fixes in the page", () => {
 		expect(errors).toEqual([]);
 		await page.close();
 	});
-	test("dragging the colour area picks a colour, and the loupe comes up while the pointer is down", async () => {
+	test("dragging the color area picks a color, and the loupe comes up while the pointer is down", async () => {
 		const { page, errors } = await open("/components/color-area");
 		const area = page.locator(".docs-Stage-canvas .spectrum-ColorArea");
 		const across = page.locator(".docs-Stage-canvas .spectrum-ColorArea-slider").first();
 		const box = (await area.boundingBox())!;
 		const loupe = page.locator(".docs-Stage-canvas .spectrum-ColorLoupe");
 		expect(await loupe.evaluate((el) => getComputedStyle(el).opacity)).toBe("0");
-		// press in the middle and drag towards the bottom left: less colour, less light
+		// press in the middle and drag towards the bottom left: less color, less light
 		await page.mouse.move(box.x + box.width / 2, box.y + box.height / 2);
 		await page.mouse.down();
 		await page.waitForTimeout(150);
@@ -2343,14 +2343,14 @@ describe("Second-pass fixes in the page", () => {
 		await page.mouse.up();
 		await page.waitForTimeout(250);
 		expect(corner).not.toBe(half);
-		// a colour nobody can picture from two numbers is said in words
+		// a color nobody can picture from two numbers is said in words
 		expect(corner).toContain("dark");
 		expect(await loupe.evaluate((el) => getComputedStyle(el).opacity)).toBe("0");
 		expect(errors).toEqual([]);
 		await page.close();
 	});
 
-	test("the handle and the loupe are painted with the colour under them", async () => {
+	test("the handle and the loupe are painted with the color under them", async () => {
 		const { page, errors } = await open("/components/color-area?hue=0&x=1&y=1");
 		const inner = page.locator(".docs-Stage-canvas .spectrum-ColorHandle-inner");
 		expect(await inner.evaluate((el) => getComputedStyle(el).backgroundColor)).toBe("rgb(255, 0, 0)");
@@ -2359,14 +2359,14 @@ describe("Second-pass fixes in the page", () => {
 		const box = (await handle.boundingBox())!;
 		expect(box.width).toBeGreaterThan(8);
 		expect(box.height).toBe(box.width);
-		// and the loupe's bubble takes the same colour, through Spectrum's own variable
+		// and the loupe's bubble takes the same color, through Spectrum's own variable
 		const bubble = page.locator(".docs-Stage-canvas .spectrum-ColorLoupe-inner-border");
 		expect(await bubble.evaluate((el) => getComputedStyle(el).fill)).toBe("rgb(255, 0, 0)");
 		expect(errors).toEqual([]);
 		await page.close();
 	});
 
-	test("the colour area is two real sliders, one per axis, and they answer the arrow keys", async () => {
+	test("the color area is two real sliders, one per axis, and they answer the arrow keys", async () => {
 		const { page, errors } = await open("/components/color-area?x=0.5&y=0.5");
 		const inputs = page.locator(".docs-Stage-canvas .spectrum-ColorArea-slider");
 		// a square has no role of its own in ARIA, so what the keyboard reaches is a slider each
@@ -2412,7 +2412,7 @@ describe("Second-pass fixes in the page", () => {
 				.locator(".docs-Stage-canvas .spectrum-ColorArea-gradient")
 				.evaluate((el) => (el as HTMLElement).style.background),
 		).toBe("");
-		// painted, not blank: the middle of the square has a colour in it
+		// painted, not blank: the middle of the square has a color in it
 		const pixel = await canvas.evaluate((el) => {
 			const context = (el as HTMLCanvasElement).getContext("2d")!;
 			return Array.from(context.getImageData(48, 48, 1, 1).data);
@@ -2423,7 +2423,7 @@ describe("Second-pass fixes in the page", () => {
 		await page.close();
 	});
 
-	test("a disabled colour area is skipped by the keyboard and ignores a drag", async () => {
+	test("a disabled color area is skipped by the keyboard and ignores a drag", async () => {
 		const { page, errors } = await open("/components/color-area?disabled=true");
 		const area = page.locator(".docs-Stage-canvas .spectrum-ColorArea");
 		const inputs = page.locator(".docs-Stage-canvas .spectrum-ColorArea-slider");
@@ -2439,7 +2439,7 @@ describe("Second-pass fixes in the page", () => {
 		await page.close();
 	});
 
-	test("the colour slider reports a hue in words, and an vertical one runs the other way", async () => {
+	test("the color slider reports a hue in words, and an vertical one runs the other way", async () => {
 		const { page, errors } = await open("/components/color-slider");
 		const track = page.locator(".docs-Stage-canvas .spectrum-ColorSlider");
 		const input = page.locator(".docs-Stage-canvas .spectrum-ColorSlider-slider");
@@ -2470,7 +2470,7 @@ describe("Second-pass fixes in the page", () => {
 	test("each channel draws its own track, and an alpha one sits over a chequerboard", async () => {
 		const { page, errors } = await open("/components/color-slider?channel=alpha&alpha=0.5&hue=0");
 		const gradient = page.locator(".docs-Stage-canvas .spectrum-ColorSlider-gradient");
-		// clear to solid, in the colour it was given
+		// clear to solid, in the color it was given
 		const background = await gradient.evaluate((el) => (el as HTMLElement).style.background);
 		expect(background).toContain("linear-gradient");
 		expect(await page.locator(".docs-Stage-canvas .spectrum-ColorSlider-checkerboard").count()).toBe(1);
@@ -2489,7 +2489,7 @@ describe("Second-pass fixes in the page", () => {
 		await oklch.page.close();
 	});
 
-	test("the colour wheel places its handle on the ring, and leaves the middle to what is nested there", async () => {
+	test("the color wheel places its handle on the ring, and leaves the middle to what is nested there", async () => {
 		const { page, errors } = await open("/components/color-wheel?withArea=true&hue=90");
 		const wheel = page.locator(".docs-Stage-canvas .spectrum-ColorWheel");
 		const input = page.locator(".docs-Stage-canvas .spectrum-ColorWheel-slider");
@@ -2571,7 +2571,7 @@ describe("Second-pass fixes in the page", () => {
 		await page.close();
 	});
 
-	test("each colour preview shows the colour it is picking, written the way its format asks", async () => {
+	test("each color preview shows the color it is picking, written the way its format asks", async () => {
 		// a hue handle shows what its own track paints: in OKLCH a lightness of 1 is white at
 		// every hue, so a hue slider there used to show white
 		const { page, errors } = await open("/components/color-slider?colorSpace=oklch&channel=hue&hue=140");
@@ -2593,7 +2593,7 @@ describe("Second-pass fixes in the page", () => {
 		await written.page.close();
 	});
 
-	test("turning a colour area off leaves its handle where the drag left it", async () => {
+	test("turning a color area off leaves its handle where the drag left it", async () => {
 		const { page, errors } = await open("/components/color-area");
 		const handle = page.locator(".docs-Stage-canvas .spectrum-ColorArea-handle");
 		const box = (await page.locator(".docs-Stage-canvas .spectrum-ColorArea").boundingBox())!;
@@ -2612,7 +2612,7 @@ describe("Second-pass fixes in the page", () => {
 		await page.close();
 	});
 
-	test("the colour studio picks with the library's own controls", async () => {
+	test("the color studio picks with the library's own controls", async () => {
 		const { page, errors } = await open("/colors");
 		const area = page.locator(".docs-Studio-area .spectrum-ColorArea");
 		const box = (await area.boundingBox())!;
@@ -2620,7 +2620,7 @@ describe("Second-pass fixes in the page", () => {
 		await page.waitForTimeout(250);
 		const picked = await page.locator(".docs-Studio-text").inputValue();
 		expect(picked).toMatch(/^#[0-9a-f]{6}$/);
-		// the hue track moves the same colour, and the studio's own field follows it
+		// the hue track moves the same color, and the studio's own field follows it
 		const hue = (await page.locator(".docs-Field .spectrum-ColorSlider").first().boundingBox())!;
 		await page.mouse.click(hue.x + hue.width * 0.8, hue.y + hue.height / 2);
 		await page.waitForTimeout(250);
@@ -2681,15 +2681,15 @@ describe("Second-pass fixes in the page", () => {
 		expect(await inputs.nth(1).getAttribute("aria-label")).toBe("Brightness");
 		// the square is painted, and it really is a rainbow: red at both ends, cyan in the middle
 		const canvas = page.locator(".docs-Stage-canvas .spectrum-ColorArea-canvas");
-		const colours = await canvas.evaluate((el) => {
+		const colors = await canvas.evaluate((el) => {
 			const context = (el as HTMLCanvasElement).getContext("2d")!;
 			const at = (x: number) => Array.from(context.getImageData(x, 10, 1, 1).data).slice(0, 3);
 			return { left: at(2), middle: at(48), right: at(93) };
 		});
-		expect(colours.left[0]).toBeGreaterThan(200);
-		expect(colours.left[2]).toBeLessThan(60);
-		expect(colours.middle[0]).toBeLessThan(60);
-		expect(colours.middle[2]).toBeGreaterThan(200);
+		expect(colors.left[0]).toBeGreaterThan(200);
+		expect(colors.left[2]).toBeLessThan(60);
+		expect(colors.middle[0]).toBeLessThan(60);
+		expect(colors.middle[2]).toBeGreaterThan(200);
 		// dragging across it moves the hue, which the plain square's across does not
 		const box = (await page.locator(".docs-Stage-canvas .spectrum-ColorArea").boundingBox())!;
 		await page.mouse.click(box.x + box.width * 0.75, box.y + box.height * 0.2);
@@ -2722,7 +2722,7 @@ describe("Second-pass fixes in the page", () => {
 		await page.close();
 	});
 
-	test("a colour area nested in a wheel takes the ring's hue with no wiring", async () => {
+	test("a color area nested in a wheel takes the ring's hue with no wiring", async () => {
 		const { page, errors } = await open("/components/color-wheel?withArea=true&hue=20");
 		const readout = page.locator(".docs-Stage-canvas .docs-ColorReadout-text");
 		// the square starts on the ring's hue rather than its own default
@@ -2761,13 +2761,13 @@ describe("Second-pass fixes in the page", () => {
 		}
 	});
 
-	test("a slider given colours of its own runs through them, and says what it landed on", async () => {
+	test("a slider given colors of its own runs through them, and says what it landed on", async () => {
 		const { page, errors } = await open(
 			"/components/color-slider?colors=%23fee8d2%2C%20%23cfa87a%2C%20%23658bb2&position=0.35",
 		);
 		const input = page.locator(".docs-Stage-canvas .spectrum-ColorSlider-slider");
-		// the channel is gone: this is a track of the page's own colours
-		expect(await input.getAttribute("aria-label")).toBe("Colour");
+		// the channel is gone: this is a track of the page's own colors
+		expect(await input.getAttribute("aria-label")).toBe("Color");
 		expect(await input.getAttribute("aria-valuetext")).toContain("35%");
 		const readout = page.locator(".docs-Stage-canvas .docs-ColorReadout-text");
 		const landed = await readout.innerText();
@@ -2787,7 +2787,7 @@ describe("Second-pass fixes in the page", () => {
 			.evaluate((el) => (el as HTMLElement).style.background);
 		expect(gradient).toContain("rgb(254, 232, 210)");
 		expect(gradient).toContain("rgb(101, 139, 178)");
-		// and dragging it moves along the range: the far end is the last colour in the list
+		// and dragging it moves along the range: the far end is the last color in the list
 		const track = (await page.locator(".docs-Stage-canvas .spectrum-ColorSlider").boundingBox())!;
 		await page.mouse.click(track.x + track.width - 2, track.y + track.height / 2);
 		await page.waitForTimeout(200);
@@ -2848,7 +2848,7 @@ describe("Second-pass fixes in the page", () => {
 		const centreX = box.x + box.width / 2;
 		const centreY = box.y + box.height / 2;
 		// start in the hole and drag far outside the wheel: the handle stays on the ring at
-		// the angle the pointer is at, which is how a colour wheel is expected to behave
+		// the angle the pointer is at, which is how a color wheel is expected to behave
 		await page.mouse.move(centreX + 10, centreY - 10);
 		await page.mouse.down();
 		await page.mouse.move(centreX + box.width, centreY);
@@ -2878,7 +2878,7 @@ describe("Combo box behaviour in the page", () => {
 		await field.click();
 		await field.type("fra");
 		await page.waitForTimeout(250);
-		expect(await page.locator("[role=option]").allTextContents()).toEqual(["France"]);
+		expect(await page.locator(".spectrum-ComboBox-popup [role=option]").allTextContents()).toEqual(["France"]);
 		// the arrows walk the rows without taking the focus out of the field
 		await page.keyboard.press("ArrowDown");
 		expect(await field.evaluate((el) => document.activeElement === el)).toBe(true);
@@ -2886,7 +2886,7 @@ describe("Combo box behaviour in the page", () => {
 		await page.keyboard.press("Enter");
 		await page.waitForTimeout(200);
 		expect(await field.inputValue()).toBe("France");
-		expect(await page.locator("[role=listbox]:visible").count()).toBe(0);
+		expect(await page.locator(".spectrum-ComboBox-popup [role=listbox]:visible").count()).toBe(0);
 		expect(errors).toEqual([]);
 		await page.close();
 	});
@@ -2898,8 +2898,10 @@ describe("Combo box behaviour in the page", () => {
 		await field.type("e");
 		await page.waitForTimeout(250);
 		// "one" matches too, but it cannot be picked, so the keyboard passes over it
-		expect(await page.locator("[role=option]").allTextContents()).toEqual(["one", "three"]);
-		expect(await page.locator("[role=option].is-focused").allTextContents()).toEqual(["three"]);
+		expect(await page.locator(".spectrum-ComboBox-popup [role=option]").allTextContents()).toEqual(["one", "three"]);
+		expect(await page.locator(".spectrum-ComboBox-popup [role=option].is-focused").allTextContents()).toEqual([
+			"three",
+		]);
 		await page.keyboard.press("Enter");
 		await page.waitForTimeout(200);
 		expect(await field.inputValue()).toBe("three");
@@ -2924,10 +2926,10 @@ describe("Combo box behaviour in the page", () => {
 		);
 		await page.locator(".docs-Stage-canvas .spectrum-Combobox-button").click();
 		await page.waitForTimeout(250);
-		expect(await page.locator("[role=option]").count()).toBeGreaterThan(3);
+		expect(await page.locator(".spectrum-ComboBox-popup [role=option]").count()).toBeGreaterThan(3);
 		await page.keyboard.press("Escape");
 		await page.waitForTimeout(200);
-		expect(await page.locator("[role=listbox]:visible").count()).toBe(0);
+		expect(await page.locator(".spectrum-ComboBox-popup [role=listbox]:visible").count()).toBe(0);
 		expect(
 			await page.locator(".docs-Stage-canvas .spectrum-Combobox-input").evaluate((el) => document.activeElement === el),
 		).toBe(true);
@@ -3123,7 +3125,7 @@ describe("Fields say whether what they hold is right", () => {
 		await page.close();
 	});
 
-	test("a dial has no field to colour, so it wears the ring the controls share", async () => {
+	test("a dial has no field to color, so it wears the ring the controls share", async () => {
 		const { page, errors } = await open("/components/dial?label=Volume&value=95&validation=invalid");
 		const dial = page.locator(".docs-Stage-canvas .spectrum-Dial");
 		expect(await dial.getAttribute("class")).toContain("spectrum-Validated");
@@ -3155,17 +3157,19 @@ describe("A combo box that takes several", () => {
 		const { page, errors } = await open(MANY);
 		await page.locator(".docs-Stage-canvas .spectrum-Combobox-button").click();
 		await page.waitForTimeout(300);
-		expect(await page.locator("[role=listbox]").getAttribute("aria-multiselectable")).toBe("true");
-		await page.locator("[role=option]").nth(1).click();
+		expect(await page.locator(".spectrum-ComboBox-popup [role=listbox]").getAttribute("aria-multiselectable")).toBe(
+			"true",
+		);
+		await page.locator(".spectrum-ComboBox-popup [role=option]").nth(1).click();
 		await page.waitForTimeout(200);
 		// still open, because picking several means picking again
-		expect(await page.locator("[role=option]:visible").count()).toBe(3);
-		await page.locator("[role=option]").nth(2).click();
+		expect(await page.locator(".spectrum-ComboBox-popup [role=option]:visible").count()).toBe(3);
+		await page.locator(".spectrum-ComboBox-popup [role=option]").nth(2).click();
 		await page.waitForTimeout(250);
-		expect(await page.locator("[role=option][aria-selected=true]").count()).toBe(2);
+		expect(await page.locator(".spectrum-ComboBox-popup [role=option][aria-selected=true]").count()).toBe(2);
 		expect(await page.locator(".docs-Stage-canvas .spectrum-Combobox-input").inputValue()).toBe("2 selected");
 		// and the ticks are drawn on the rows that were picked
-		expect(await page.locator("[role=option] .spectrum-Menu-checkmark").count()).toBe(2);
+		expect(await page.locator(".spectrum-ComboBox-popup [role=option] .spectrum-Menu-checkmark").count()).toBe(2);
 		expect(errors).toEqual([]);
 		await page.close();
 	});
@@ -3175,7 +3179,7 @@ describe("A combo box that takes several", () => {
 		expect(await page.locator(".docs-Stage-canvas .spectrum-Combobox-input").inputValue()).toBe("2 selected");
 		await page.locator(".docs-Stage-canvas .spectrum-Combobox-button").click();
 		await page.waitForTimeout(300);
-		await page.locator("[role=option]").nth(2).click();
+		await page.locator(".spectrum-ComboBox-popup [role=option]").nth(2).click();
 		await page.waitForTimeout(250);
 		expect(await page.locator(".docs-Stage-canvas .spectrum-Combobox-input").inputValue()).toBe("France");
 		expect(errors).toEqual([]);
@@ -3655,7 +3659,7 @@ describe("Batch 13 behaviour in the page", () => {
 				.locator(".docs-Stage-canvas .spectrum-Swatch-fill")
 				.evaluate((el) => getComputedStyle(el, "::before").backgroundColor),
 		).toBe("rgb(75, 207, 127)");
-		// a swatch for nothing, and one for several colours at once, are not colours of their own
+		// a swatch for nothing, and one for several colors at once, are not colors of their own
 		const none = await open("/components/swatch?nothing=true&label=No+fill");
 		expect(await none.page.locator(".docs-Stage-canvas .spectrum-Swatch").getAttribute("aria-label")).toBe("None");
 		const mixed = await open("/components/swatch?mixed=true");
@@ -3668,7 +3672,7 @@ describe("Batch 13 behaviour in the page", () => {
 		await mixed.page.close();
 	});
 
-	test("a swatch group picks one colour at a time, and the arrows walk it", async () => {
+	test("a swatch group picks one color at a time, and the arrows walk it", async () => {
 		const { page, errors } = await open(
 			"/components/swatch-group?label=Brand&colors=%234bcf7f%2C+%230af%2C+%23f50&selected=%230af",
 		);
@@ -3799,7 +3803,7 @@ describe("Batch 13 behaviour in the page", () => {
 		await page.close();
 	});
 
-	test("a menu that takes one at a time still ticks, with no box", async () => {
+	test("a menu that takes single still ticks, with no box", async () => {
 		const { page, errors } = await open("/components/combo-box?label=Country&value=fr");
 		await page.click(".docs-Stage-canvas .spectrum-ComboBox-button");
 		await page.waitForTimeout(350);

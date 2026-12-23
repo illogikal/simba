@@ -4,7 +4,7 @@ import { storeActions, storeFactory } from '../../lib/store-tag'
 export const HELP_TEXT_SIZES = ['S', 'M', 'L', 'XL']
 
 # Neutral is the hint under a field; negative is what went wrong with it. Spectrum has no
-# third colour here: a field that is valid says so with its own icon, not with help text.
+# third color here: a field that is valid says so with its own icon, not with help text.
 export const HELP_TEXT_VARIANTS = ['neutral', 'negative']
 
 # Everything a HelpText shows. Add a field per attribute; `<HelpText size='L'>` sets it.

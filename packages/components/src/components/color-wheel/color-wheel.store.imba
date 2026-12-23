@@ -3,7 +3,7 @@ import { COLOR_FORMATS, COLOR_SPACES, colorDetail, formatColor, hueName, hueStop
 import { ariaInvalidFor, VALIDATION_STATES } from '../../lib/field'
 import { storeActions, storeFactory } from '../../lib/store-tag'
 
-# The spaces a picker can work in and the ways a colour can be written, re-exported so a page
+# The spaces a picker can work in and the ways a color can be written, re-exported so a page
 # importing this component has them to hand (`<ColorArea colorSpace='oklch' format='oklch'>`).
 export { COLOR_FORMATS, COLOR_SPACES } from '../../lib/color'
 
@@ -14,14 +14,18 @@ export const ColorWheelStore = types.model('ColorWheelStore', {
 	hue: types.optional(types.number, 210)
 	# Which space the ring is drawn in. An OKLCH ring is the quieter one: its hues are held at
 	# one perceived lightness, so none of them shouts over the others.
+	# The color, as a page would write one. It works both ways: set it and the control
+	# moves to that color; move the control and it is rewritten, in this component's own
+	# format. A page holding a color has no way in through a hue and two positions.
+	color: types.optional(types.string, '')
 	colorSpace: types.optional(types.enumeration('ColorSpace', COLOR_SPACES), 'hsv')
 	format: types.optional(types.enumeration('ColorFormat', COLOR_FORMATS), 'hex')
 	# How wide the whole wheel is drawn, as CSS writes it.
 	size: types.optional(types.string, '192px')
-	# How thick the ring is. What is left in the middle is for a colour area.
+	# How thick the ring is. What is left in the middle is for a color area.
 	thickness: types.optional(types.string, '24px')
-	# Whether the colour this control holds has been checked, and how it came out (see
-	# lib/field.ts). Spectrum draws neither state on a colour control, so the ring in
+	# Whether the color this control holds has been checked, and how it came out (see
+	# lib/field.ts). Spectrum draws neither state on a color control, so the ring in
 	# validation.styles.imba does.
 	validation: types.optional(types.enumeration('ColorWheelValidation', VALIDATION_STATES), 'neutral')
 	# The words underneath: what is expected, and what went wrong. The error is shown in
@@ -47,13 +51,15 @@ export const ColorWheelStore = types.model('ColorWheelStore', {
 		get picked
 			{ hue: store.hue, x: 1, y: store.colorSpace == 'oklch' ? 0.7 : 1, alpha: 1 }
 
-		get color
+		# What the control's own numbers come out as. `color` is the field beside it, which a
+		# page may also write; lib/color-sync keeps the two in step.
+		get derivedColor
 			formatColor(store.picked, store.colorSpace, store.format)
 
 		get swatch
 			toHex(store.picked, store.colorSpace)
 
-		# Everything a page might want from the pick: the colour in all four notations and the
+		# Everything a page might want from the pick: the color in all four notations and the
 		# numbers behind it. A wheel picks a hue, so that is the one to read — `detail.hue`.
 		get detail
 			colorDetail(store.picked, store.colorSpace, store.format)
@@ -98,7 +104,7 @@ export const ColorWheelStore = types.model('ColorWheelStore', {
 	{
 		...base
 
-		# Changing the space on its own keeps the colour and changes only the axes it is
+		# Changing the space on its own keeps the color and changes only the axes it is
 		# described by: hsv(210, 1, 1) and the OKLCH that matches it are the same blue, and a
 		# picker that jumped to white on the way across would be losing the user's work. A
 		# caller that sets the axes in the same breath means those, so they win.
@@ -110,7 +116,7 @@ export const ColorWheelStore = types.model('ColorWheelStore', {
 
 		setHue: do(hue) store.hue = wrapDegrees(hue)
 
-		# A colour from anywhere, in any CSS syntax: the wheel takes its hue and leaves the
+		# A color from anywhere, in any CSS syntax: the wheel takes its hue and leaves the
 		# rest to whatever is picking it.
 		setColor: do(text)
 			const parsed = parseColor(text, store.colorSpace)

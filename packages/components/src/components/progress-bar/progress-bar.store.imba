@@ -22,7 +22,7 @@ export const ProgressBarStore = types.model('ProgressBarStore', {
 	valueLabel: types.optional(types.string, '')
 	# the label beside the bar rather than above it
 	sideLabel: types.optional(types.boolean, no)
-	# white whatever the theme says, for a bar on a picture or a coloured panel
+	# white whatever the theme says, for a bar on a picture or a colored panel
 	staticWhite: types.optional(types.boolean, no)
 }).views(do(store)
 	{

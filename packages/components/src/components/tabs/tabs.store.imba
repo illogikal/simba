@@ -19,7 +19,7 @@ export const TabsStore = types.model('TabsStore', {
 	quiet: types.optional(types.boolean, no)
 	# Tighter, for a strip in a panel or a toolbar.
 	compact: types.optional(types.boolean, no)
-	# The accent colour on the line and the open tab, for the main navigation of a page.
+	# The accent color on the line and the open tab, for the main navigation of a page.
 	emphasized: types.optional(types.boolean, no)
 	# What the strip is for, for a reader meeting it on its own. A page with two strips gives a
 	# screen reader nothing to tell them apart otherwise.

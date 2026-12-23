@@ -1,9 +1,9 @@
 import { types } from 'mobx-state-tree'
 import { storeActions, storeFactory } from '../../lib/store-tag'
 
-# How the rings are coloured. The same set the Button has, so "danger" is the same red on both
-# and a page can point at a thing in the colour of the thing. `standard` follows the theme;
-# `light` and `dark` are fixed, for a surface that does not follow it (a photograph, a coloured
+# How the rings are colored. The same set the Button has, so "danger" is the same red on both
+# and a page can point at a thing in the color of the thing. `standard` follows the theme;
+# `light` and `dark` are fixed, for a surface that does not follow it (a photograph, a colored
 # panel).
 export const COACH_INDICATOR_VARIANTS = [
 	'standard'
@@ -28,7 +28,7 @@ export const CoachIndicatorStore = types.model('CoachIndicatorStore', {
 	label: types.optional(types.string, '')
 }).views(do(store)
 	{
-		# Spectrum draws `light` and `dark` itself; the colours beyond those are ours, under a
+		# Spectrum draws `light` and `dark` itself; the colors beyond those are ours, under a
 		# class of our own.
 		get variantClass
 			return '' if store.variant == 'standard'

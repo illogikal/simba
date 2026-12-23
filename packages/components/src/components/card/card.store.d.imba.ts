@@ -4,15 +4,13 @@ import type { StoreActions, StoreModel } from "../../lib/store-tag";
 
 export declare const CARD_ORIENTATIONS: readonly ["vertical", "horizontal"];
 
-export declare const CARD_VARIANTS: readonly ["standard", "quiet"];
-
 export interface CardProps {
 	title: string;
 	subtitle: string;
 	description: string;
 	coverPhoto: string;
 	footer: string;
-	variant: "standard" | "quiet";
+	quiet: boolean;
 	orientation: "vertical" | "horizontal";
 	selectable: boolean;
 	selected: boolean;

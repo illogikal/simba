@@ -22,7 +22,7 @@ global css .spectrum-Countdown-part
 	gap: var(--mod-countdown-part-gap, var(--spectrum-spacing-50))
 
 # The number carries the component's own size; the label under it is the small print, in the
-# subdued colour Spectrum gives secondary text.
+# subdued color Spectrum gives secondary text.
 global css .spectrum-Countdown-value
 	font-size: var(--mod-countdown-value-font-size, var(--spectrum-heading-size-m))
 	font-weight: var(--mod-countdown-value-font-weight, var(--spectrum-heading-sans-serif-font-weight))

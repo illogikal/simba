@@ -12,7 +12,7 @@ export * from './close-button.store'
 # data lives in a CloseButtonStore (close-button.store.imba):
 #
 #   <CloseButton @click=dismiss>                           # labelled "Close"
-#   <CloseButton size='S' static='white' label='Dismiss'>  # on a coloured background
+#   <CloseButton size='S' static='white' label='Dismiss'>  # on a colored background
 #
 # It has no text of its own, so `label` is its accessible name. A click is an ordinary DOM
 # event — the button does not decide what closes.
@@ -24,7 +24,7 @@ export tag CloseButton
 				disabled=store.disabled
 				ariaLabel=store.label
 			>
-				# Spectrum's CSS gives the cross its colour but never its size, so both are here,
+				# Spectrum's CSS gives the cross its color but never its size, so both are here,
 				# and it is drawn with strokes so it stays even at every size.
 				# Spectrum's own cross, from the UI icon set: the class it carries sizes it from the
 				# cross token for this button's size, and the drawing holds both scales.

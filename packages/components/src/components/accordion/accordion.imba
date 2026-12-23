@@ -56,7 +56,7 @@ export tag AccordionItem
 				# even inline and !important (see accordion.styles.imba).
 				<span.spectrum-Accordion-itemChevron>
 					# Spectrum's own chevron, from the UI icon set: `.spectrum-UIIcon` gives it
-					# the text's colour, `.spectrum-UIIcon-ChevronRight100` its size from the
+					# the text's color, `.spectrum-UIIcon-ChevronRight100` its size from the
 					# chevron token, and the drawing holds both scales
 					# (lib/ui-icons.generated.ts).
 					<svg.spectrum-Accordion-itemIndicator.spectrum-UIIcon.spectrum-UIIcon-ChevronRight100.spectrum-Accordion-itemChevronMark

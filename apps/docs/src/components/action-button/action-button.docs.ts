@@ -2,7 +2,6 @@ import {
 	ACTION_BUTTON_LOOKS,
 	ACTION_BUTTON_SIZES,
 	ACTION_BUTTON_STATIC,
-	ACTION_BUTTON_TREATMENTS,
 	ACTION_BUTTON_VARIANTS,
 } from "simba/action-button";
 import { defineDocs, enumOptions } from "../../docs/spec";
@@ -27,12 +26,7 @@ export const actionButtonDocs = defineDocs({
 			options: enumOptions(ACTION_BUTTON_VARIANTS),
 		},
 		look: { type: "enum", default: "fill", group: "appearance", options: enumOptions(ACTION_BUTTON_LOOKS) },
-		treatment: {
-			type: "enum",
-			default: "standard",
-			group: "appearance",
-			options: enumOptions(ACTION_BUTTON_TREATMENTS),
-		},
+		quiet: { type: "boolean", default: false, group: "appearance" },
 		emphasized: { type: "boolean", default: false, group: "appearance" },
 		static: { type: "enum", default: "none", group: "appearance", options: enumOptions(ACTION_BUTTON_STATIC) },
 		selected: { type: "boolean", default: false, group: "state" },
@@ -144,7 +138,7 @@ export const actionButtonDocs = defineDocs({
 		{ id: "iconOnly", values: { label: "Edit", icon: "Edit", hideLabel: true } },
 		{ id: "selected", values: { label: "Favourite", icon: "Star", selected: true } },
 		{ id: "emphasized", values: { label: "Favourite", icon: "Star", selected: true, emphasized: true } },
-		{ id: "quiet", values: { label: "Delete", icon: "Delete", hideLabel: true, treatment: "quiet" } },
+		{ id: "quiet", values: { label: "Delete", icon: "Delete", hideLabel: true, quiet: true } },
 		{ id: "hold", values: { label: "Add", icon: "Add", hideLabel: true, hold: true } },
 		{ id: "disabled", values: { label: "Edit", icon: "Edit", disabled: true } },
 		{ id: "variants", values: { label: "Delete", icon: "Delete", variant: "danger" } },

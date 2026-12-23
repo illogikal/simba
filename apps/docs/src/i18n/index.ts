@@ -4,7 +4,7 @@
  *
  *   t("docPage.copyLink")                       → "Copy link"
  *   t("variables.more", { count: 12 })    → "Show more (12 left)"
- *   t("parse.unknown", { name: "colour" }) → 'Unknown value "colour" is ignored'
+ *   t("parse.unknown", { name: "color" }) → 'Unknown value "color" is ignored'
  *   plural texts are { one, other } and pick by `count`
  *
  * English is in the app's own bundle, because it is the fallback for every missing key. The

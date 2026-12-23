@@ -11,7 +11,7 @@ export * from './card.store'
 #
 #   <Card title='Quarterly report' subtitle='PDF · 2.4 MB'>
 #   <Card title='Lisbon' description='Two weeks in May' coverPhoto=url>
-#   <Card title='Draft' variant='quiet' orientation='horizontal'>
+#   <Card title='Draft' quiet orientation='horizontal'>
 #   <Card title='Pick me' selectable @select=(do console.log($1.detail.selected))>
 #
 # The words come from the store; anything richer goes in as children. A `preview` slot takes

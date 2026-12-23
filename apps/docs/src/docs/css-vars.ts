@@ -3,6 +3,12 @@
  * classifies them, and filters them for the CSS variables page.
  */
 
+// `referenceOf` and `referenceChain` live in the library: the color field needs them too, and
+// two copies of a var() parser is one more than anybody can keep correct.
+import { referenceChain, referenceOf } from "simba/css-vars";
+
+export { referenceChain, referenceOf };
+
 export type VarKind = "color" | "size" | "duration" | "opacity" | "font" | "other";
 
 export interface CssVar {
@@ -98,26 +104,6 @@ export function kindOf(name: string, resolved: string): VarKind {
 	return "other";
 }
 
-/** `var(--a)` → "--a"; `var(--a, 2px)` → "--a"; anything else → null */
-export function referenceOf(raw: string): string | null {
-	const match = /^var\(\s*(--[\w-]+)\s*(,.*)?\)$/.exec(raw.trim());
-	return match ? match[1]! : null;
-}
-
-/** Follows var() references: ["--a", "--b", "--c"] for --a: var(--b), --b: var(--c), --c: 4px */
-export function referenceChain(name: string, rawByName: Map<string, string>, limit = 12): string[] {
-	const chain = [name];
-	let current = name;
-	while (chain.length < limit) {
-		const raw = rawByName.get(current);
-		const next = raw && referenceOf(raw);
-		if (!next || chain.includes(next)) break;
-		chain.push(next);
-		current = next;
-	}
-	return chain;
-}
-
 export interface VarFilter {
 	search: string;
 	kinds: VarKind[];
@@ -142,7 +128,7 @@ export function filterVariables(vars: ResolvedVar[], filter: VarFilter): Resolve
 	});
 }
 
-/** Colour-scale tokens (`--spectrum-blue-900`, `--spectrum-accent-color-900`), not component aliases. */
+/** Color-scale tokens (`--spectrum-blue-900`, `--spectrum-accent-color-900`), not component aliases. */
 export function isScaleColorToken(name: string): boolean {
 	return /^--spectrum-[a-z]+(-color)?-\d{2,4}$/.test(name);
 }

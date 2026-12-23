@@ -199,7 +199,7 @@ global css @media(prefers-reduced-motion: reduce)
 		transition-duration: 0s, 0s
 		transition-delay: 0s, 0s
 
-# The chevron Spectrum turns when a folder opens: it places and colours it but never sizes it.
+# The chevron Spectrum turns when a folder opens: it places and colors it but never sizes it.
 global css .spectrum-AssetList-itemChevron
 	inline-size: 10px
 	block-size: 10px

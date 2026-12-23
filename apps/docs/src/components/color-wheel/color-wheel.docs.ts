@@ -11,7 +11,10 @@ export const colorWheelDocs = defineDocs({
 		docs: "https://opensource.adobe.com/spectrum-css/?path=/docs/components-color-wheel--docs",
 	},
 	props: {
-		hue: { type: "number", default: 210, min: 0, max: 360, step: 1, group: "content" },
+		// no example: the playground would start there, and a color that works both ways would
+		// then override the hue and the axes a page or a link had set
+		color: { type: "color", default: "", group: "content" },
+		hue: { type: "hue", default: 210, min: 0, max: 360, step: 1, group: "content" },
 		colorSpace: { type: "enum", default: "hsv", group: "content", options: enumOptions(COLOR_SPACES) },
 		format: { type: "enum", default: "hex", group: "content", options: enumOptions(COLOR_FORMATS) },
 		size: { type: "string", default: "192px", example: "240px", group: "appearance" },

@@ -3,7 +3,7 @@ import { storeActions, storeFactory } from '../../lib/store-tag'
 
 export const CLEAR_BUTTON_SIZES = ['S', 'M', 'L', 'XL']
 
-# Where the button sits: on the page, on a colour or picture of its own, or on a dark surface
+# Where the button sits: on the page, on a color or picture of its own, or on a dark surface
 # that wants a white cross whatever the theme says.
 export const CLEAR_BUTTON_TREATMENTS = ['standard', 'overBackground', 'staticWhite']
 

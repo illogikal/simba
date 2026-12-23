@@ -24,6 +24,8 @@ export * from "./components/close-button/close-button.imba";
 export * from "./components/coach-indicator/coach-indicator.imba";
 export * from "./components/coach-mark/coach-mark.imba";
 export * from "./components/color-area/color-area.imba";
+export * from "./components/color-field/color-field.imba";
+export * from "./components/color-field-group/color-field-group.imba";
 export * from "./components/color-handle/color-handle.imba";
 export * from "./components/color-loupe/color-loupe.imba";
 export * from "./components/color-slider/color-slider.imba";

@@ -8,7 +8,7 @@ import { uiIcon, uiIconBox } from '../../lib/ui-icons.generated'
 
 export * from './swatch.store'
 
-# Spectrum swatch: one colour, or one image, as a small block the reader can pick. Its own data
+# Spectrum swatch: one color, or one image, as a small block the reader can pick. Its own data
 # lives in a SwatchStore (swatch.store.imba).
 #
 #   <Swatch color='#4bcf7f' label='Celery'>
@@ -28,7 +28,7 @@ export tag Swatch
 		return if store.disabled
 		# The press is reported once, with what the swatch stands for. The press itself would
 		# carry on past the swatch as well, and a group listening for one would get two —
-		# picking the colour and then unpicking it.
+		# picking the color and then unpicking it.
 		e.stopPropagation!
 		emit('click', { value: store.key, color: store.color })
 
@@ -77,7 +77,7 @@ export tag Swatch
 					>
 			if store.mixed
 				# Spectrum's own dash, by name from the UI icon set: "it depends which one",
-				# rather than a colour of its own.
+				# rather than a color of its own.
 				<svg.spectrum-Swatch-mixedValueIcon.spectrum-Swatch-mixed.spectrum-UIIcon.spectrum-UIIcon-Dash100
 					viewBox=uiIconBox('Dash100')
 					focusable='false'
