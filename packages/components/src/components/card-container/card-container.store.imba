@@ -31,7 +31,7 @@ export const CardContainerStore = types.model('CardContainerStore', {
 		# The whole layout comes from two numbers, so it is one style rather than a class per
 		# combination.
 		get layoutStyle
-			"--isn-card-container-gap: {store.gapValue}; --isn-card-container-min: {store.minCardWidth}px"
+			"--mod-card-container-gap: {store.gapValue}; --mod-card-container-min: {store.minCardWidth}px"
 	}
 ).actions(do(store)
 	{

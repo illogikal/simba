@@ -24,8 +24,16 @@ export const ProgressBarStore = types.model('ProgressBarStore', {
 	sideLabel: types.optional(types.boolean, no)
 	# white whatever the theme says, for a bar on a picture or a colored panel
 	staticWhite: types.optional(types.boolean, no)
+	# A color of the page's own, in place of the variant's. It is written inline as the very
+	# mod hook the variant already reads, so it outranks the stylesheet without a class of its own.
+	ownColor: types.optional(types.string, '')
 }).views(do(store)
 	{
+		get ownColorStyle
+			return '' unless store.ownColor
+			const hook = store.staticWhite ? 'fill-color-white' : 'fill-color'
+			"--mod-progressbar-{hook}: {store.ownColor}"
+
 		get isIndeterminate
 			store.indeterminate or store.value == null
 

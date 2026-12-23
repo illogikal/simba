@@ -40,8 +40,16 @@ export const BadgeStore = types.model('BadgeStore', {
 	hideLabel: types.optional(types.boolean, no)
 	# where it is pinned, for a badge over a card or an image
 	fixed: types.optional(types.enumeration('BadgeFixed', BADGE_FIXED), 'none')
+	# A color of the page's own, in place of the variant's. It is written inline as the very
+	# mod hook the variant already reads, so it outranks the stylesheet without a class of its own.
+	ownColor: types.optional(types.string, '')
 }).views(do(store)
 	{
+		get ownColorStyle
+			return '' unless store.ownColor
+			const slot = store.variant == 'neutral' ? 'default' : store.variant
+			"--mod-badge-background-color-{slot}: {store.ownColor}"
+
 		get sizeClass
 			"spectrum-Badge--size{store.size}"
 

@@ -183,7 +183,7 @@ export tag AudioPlayer
 						disabled=idle
 						ariaLabel='Seek'
 						aria-valuetext="{elapsedLabel} of {durationLabel}"
-						style="--isn-audio-progress: {progress}%"
+						style="--mod-audio-player-progress: {progress}%"
 						@input=scrub
 					>
 				<div.spectrum-AudioPlayer-time> timeLabel
@@ -206,7 +206,7 @@ export tag AudioPlayer
 					disabled=idle
 					ariaLabel='Volume'
 					aria-valuetext="{Math.round((store.muted ? 0 : store.volume) * 100)}%"
-					style="--isn-audio-progress: {(store.muted ? 0 : store.volume) * 100}%"
+					style="--mod-audio-player-progress: {(store.muted ? 0 : store.volume) * 100}%"
 					@input=setVolume
 				>
 				<button.spectrum-AudioPlayer-rate.spectrum-Pressable

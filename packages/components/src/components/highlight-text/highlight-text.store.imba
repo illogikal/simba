@@ -6,7 +6,7 @@ import { storeActions, storeFactory } from '../../lib/store-tag'
 export const HIGHLIGHT_TEXT_TREATMENTS = ['marker', 'full', 'underline']
 
 # The colors a highlight can be: Spectrum's own, so they follow the theme. For anything else,
-# `customColor` takes any CSS color — `<HighlightText customColor='rgb(0 0 0 / 0.1)'>`.
+# `ownColor` takes any CSS color — `<HighlightText ownColor='rgb(0 0 0 / 0.1)'>`.
 export const HIGHLIGHT_TEXT_COLORS = ['yellow', 'green', 'blue', 'magenta', 'orange', 'none']
 
 # Everything a HighlightText shows. Add a field per attribute;
@@ -15,7 +15,7 @@ export const HighlightTextStore = types.model('HighlightTextStore', {
 	label: types.optional(types.string, '')
 	color: types.optional(types.enumeration('HighlightTextColor', HIGHLIGHT_TEXT_COLORS), 'yellow')
 	# any CSS color, which wins over `color` when it is set
-	customColor: types.optional(types.string, '')
+	ownColor: types.optional(types.string, '')
 	treatment: types.optional(types.enumeration('HighlightTextTreatment', HIGHLIGHT_TEXT_TREATMENTS), 'marker')
 	# how deep the marker stripe is, as a share of the line: 1 is the whole line
 	weight: types.optional(types.number, 0.5)
@@ -24,7 +24,7 @@ export const HighlightTextStore = types.model('HighlightTextStore', {
 		# a Spectrum color at the transparency a marker pen has, so the words stay readable
 		# and the color follows the theme — unless a color of your own says otherwise
 		get shownColor
-			return store.customColor if store.customColor
+			return store.ownColor if store.ownColor
 			return 'transparent' if store.color == 'none'
 			"rgb(var(--spectrum-{store.color}-400-rgb), 0.45)"
 

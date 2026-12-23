@@ -1036,6 +1036,10 @@ const es: Messages = {
 			description:
 				"Un punto de color con palabras al lado, para el estado de algo: una compilación, un servicio, un documento. Las palabras son el estado; el color las repite.",
 			props: {
+				ownColor: {
+					description:
+						"Un color propio de la página para el punto, en lugar del de la variante. El estado lo siguen diciendo las palabras.",
+				},
 				label: {
 					description: "El estado, en palabras. Sin ellas, a quien no distingue el verde del rojo no le dice nada.",
 				},
@@ -1051,11 +1055,12 @@ const es: Messages = {
 				},
 			},
 			presets: {
+				ownColor: "Un color propio",
 				default: "Predeterminado",
 				positive: "Positivo",
 				notice: "Aviso",
 				negative: "Negativo",
-				color: "Color propio",
+				color: "Uno de los colores",
 				disabled: "Deshabilitado",
 			},
 			slots: {
@@ -1174,6 +1179,9 @@ const es: Messages = {
 			description:
 				"Cuánto se ha avanzado en una tarea. Sin valor es la barra deslizante, para una tarea de duración aún desconocida.",
 			props: {
+				ownColor: {
+					description: "Un color propio de la página para el relleno, en lugar del azul predeterminado.",
+				},
 				value: {
 					description: "Cuánto se lleva hecho, entre min y max. Si se omite, la barra se desliza en vez de llenarse.",
 				},
@@ -1192,6 +1200,7 @@ const es: Messages = {
 				},
 			},
 			presets: {
+				ownColor: "Un color propio",
 				default: "Predeterminado",
 				indeterminate: "Aún sin valor",
 				sideLabel: "Etiqueta al lado",
@@ -1504,6 +1513,10 @@ const es: Messages = {
 			description:
 				"Una barra que muestra cuánto queda o cuánto se ha usado de algo —almacenamiento, una cuota, una batería— en un color que dice si eso está bien.",
 			props: {
+				ownColor: {
+					description:
+						"Un color propio de la página para el relleno, en lugar del de la variante. Si el color significa algo, usa una variante.",
+				},
 				label: {
 					description: "Qué se está midiendo. Sin eso es una barra ilegible.",
 				},
@@ -1539,6 +1552,7 @@ const es: Messages = {
 				},
 			},
 			presets: {
+				ownColor: "Un color propio",
 				default: "Por defecto",
 				gettingTight: "Va justo",
 				full: "Se acabó",
@@ -1678,7 +1692,7 @@ const es: Messages = {
 				color: {
 					description: "De qué color de Spectrum es el rotulador.",
 				},
-				customColor: {
+				ownColor: {
 					description: "Cualquier color CSS, que manda sobre el anterior.",
 				},
 				treatment: {
@@ -1752,6 +1766,9 @@ const es: Messages = {
 			description:
 				"Un mensaje enmarcado dentro de la propia página, donde está aquello de lo que habla: ni encima como un diálogo, ni en una esquina como un aviso emergente.",
 			props: {
+				ownColor: {
+					description: "Un color propio de la página para el borde y el icono, en lugar del de la variante.",
+				},
 				footerButtons: { description: "Poner dos botones propios bajo el texto, en lugar del botón de cerrar." },
 				header: {
 					description: "La línea de arriba, en negrita.",
@@ -1777,6 +1794,7 @@ const es: Messages = {
 				},
 			},
 			presets: {
+				ownColor: "Un color propio",
 				buttonsOfYourOwn: "Botones propios",
 				default: "Por defecto",
 				positive: "Ha ido bien",
@@ -2874,11 +2892,20 @@ const es: Messages = {
 			name: "Indicador de guía",
 			description: "Los anillos que laten señalando aquello de lo que habla un aviso guiado.",
 			props: {
+				ownColor: {
+					description: "Un color propio de la página para los anillos, en lugar del de la variante.",
+				},
 				variant: { description: "Con el color del tema, o fijo claro u oscuro para una superficie que no lo sigue." },
 				quiet: { description: "Un solo anillo quieto en vez de tres que laten." },
 				label: { description: "A qué apuntan los anillos. Si se deja vacío se tratan como decoración." },
 			},
-			presets: { default: "Predeterminado", quiet: "Discreto", danger: "Peligro", light: "Claro" },
+			presets: {
+				ownColor: "Un color propio",
+				default: "Predeterminado",
+				quiet: "Discreto",
+				danger: "Peligro",
+				light: "Claro",
+			},
 		},
 		"clear-button": {
 			name: "Botón de borrar",
@@ -3423,6 +3450,10 @@ const es: Messages = {
 			description:
 				"Las insignias etiquetan un estado o una categoría de forma compacta: un estado junto a un título, un recuento en una tarjeta. Las seis variantes semánticas tienen significado; los colores no, así que el color nunca debe ser lo único que lo diga.",
 			props: {
+				ownColor: {
+					description:
+						"Un color propio de la página, en lugar del de la variante. La etiqueta no cambia, así que elige uno sobre el que se lea una etiqueta blanca.",
+				},
 				label: {
 					description:
 						'Texto de la insignia. Como contenido de la etiqueta (`<Badge> "Borrador"`) o como `label=`. Con icono y sin texto, pasa a ser el nombre accesible.',
@@ -3448,6 +3479,7 @@ const es: Messages = {
 				},
 			},
 			presets: {
+				ownColor: "Un color propio",
 				default: "Predeterminado",
 				shipped: "Enviado",
 				failed: "Fallido",
@@ -3623,6 +3655,9 @@ const es: Messages = {
 			description:
 				"Muestra que algo se está cargando o cuánto ha avanzado una operación. Indeterminado cuando se desconoce la duración; con un valor (0–100) cuando se conoce.",
 			props: {
+				ownColor: {
+					description: "Un color propio de la página para la parte llena del anillo.",
+				},
 				size: {
 					description: "Tamaño del círculo.",
 				},
@@ -3641,6 +3676,7 @@ const es: Messages = {
 				},
 			},
 			presets: {
+				ownColor: "Un color propio",
 				default: "Predeterminado",
 				loadingIndeterminate: "Cargando (indeterminado)",
 				almostDone: "Casi listo",

@@ -19,9 +19,11 @@ export interface BadgeProps {
 	icon: string;
 	hideLabel: boolean;
 	fixed: "none" | "block-start" | "block-end" | "inline-start" | "inline-end";
+	ownColor: string;
 }
 
 export interface BadgeInstance extends BadgeProps, StoreActions<BadgeProps>, IStateTreeNode {
+	readonly ownColorStyle: string;
 	readonly sizeClass: string;
 	readonly variantClass: string;
 	readonly fixedClass: string;

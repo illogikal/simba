@@ -9,7 +9,7 @@ export declare const HIGHLIGHT_TEXT_TREATMENTS: readonly ["marker", "full", "und
 export interface HighlightTextProps {
 	label: string;
 	color: "yellow" | "green" | "blue" | "magenta" | "orange" | "none";
-	customColor: string;
+	ownColor: string;
 	treatment: "marker" | "full" | "underline";
 	weight: number;
 }

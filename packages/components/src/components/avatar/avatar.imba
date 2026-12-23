@@ -22,7 +22,7 @@ tag AvatarFace
 			# already carries as its accessible name. Left visible to them, a link reads as
 			# "AL" against a name of "Ada Lovelace", which axe reports as a mismatch.
 			<span.spectrum-Avatar-image.spectrum-Avatar-initials
-				style="--isn-avatar-initials-light: var(--spectrum-{store.initialsColor}-900); --isn-avatar-initials-dark: var(--spectrum-{store.initialsColor}-800)"
+				style="--mod-avatar-initials-light: var(--spectrum-{store.initialsColor}-900); --mod-avatar-initials-dark: var(--spectrum-{store.initialsColor}-800)"
 			> store.initials
 
 # Spectrum Avatar: a person, as a picture or as their initials. All of its data lives in an

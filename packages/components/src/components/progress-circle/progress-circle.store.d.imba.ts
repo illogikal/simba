@@ -12,9 +12,11 @@ export interface ProgressCircleProps {
 	indeterminate: boolean;
 	color: "default" | "current";
 	label: string;
+	ownColor: string;
 }
 
 export interface ProgressCircleInstance extends ProgressCircleProps, StoreActions<ProgressCircleProps>, IStateTreeNode {
+	readonly ownColorStyle: string;
 	readonly isIndeterminate: boolean;
 	readonly clamped: number;
 	readonly sizeClass: string;

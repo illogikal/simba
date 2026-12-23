@@ -42,7 +42,7 @@ sample still matches what the component renders.
 - [ ] **Breadcrumbs** overflow — the collapsed crumbs need **ActionMenu** (built) rather than
   being dropped; wire it once the above is done.
 - [ ] **ColorPicker**, **SwatchGroup** — the field and the swatches around ColorArea,
-  ColorSlider and ColorWheel. Until they exist, `/colors` (the colour studio page) is the only
+  ColorSlider and ColorWheel. Until they exist, `/colors` (the color studio page) is the only
   place the three are shown working together.
 - [ ] **ActionBar**, **ActionGroup** — the overflow and the tooltips on icon-only buttons wait
   on **Tooltip**; today an icon-only ActionButton carries `aria-label` and nothing visible.
@@ -105,7 +105,7 @@ add the example to its page at the same time.
 - [x] **Color slider** — `input` as the handle moves and `change` when it is let go, each with
   `{ value, hue, color }`. **Color area** and **Color wheel** the same, with `{ color, x, y }`
   and `{ hue, color }`. All three take `colorSpace` (hsv or oklch) and `format` (hex, rgb,
-  hsl, oklch), and `setColor(text)` takes a colour back in, in any CSS syntax. ColorSlider also
+  hsl, oklch), and `setColor(text)` takes a color back in, in any CSS syntax. ColorSlider also
   takes `colors` + `position` for a ramp of its own.
 - [ ] **Color picker**, **Swatch group** — the field and the swatches around the three above;
   also listed under "Swap in components as they land".
@@ -160,11 +160,8 @@ add the example to its page at the same time.
   and the variables page (`/variables`) are what to re-run afterwards.
 
 add extra icons from imba-spectrum and loading indicators for loading indicator too
-
 steplist interactive doesn't look right
 table sortable doesn't work
 expandable button icon doesn't look right 
-color values should have color fields
-
 review all component preview page form components and use the ones that are defined in this components project as much as possible
 

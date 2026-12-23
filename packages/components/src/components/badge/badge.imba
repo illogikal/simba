@@ -21,7 +21,9 @@ export * from './badge.store'
 # the ones a reader is meant to read as meaning; the fourteen colors tell categories apart
 # and carry no meaning of their own, so never rely on color alone to say what happened.
 export tag Badge
-	<self.spectrum-Badge.{store.sizeClass}.{store.variantClass}.{store.fixedClass}>
+	<self.spectrum-Badge.{store.sizeClass}.{store.variantClass}.{store.fixedClass}
+		style=store.ownColorStyle
+	>
 		if store.icon
 			# the classes go on the Icon's own element: Spectrum sizes the icon through them
 			<Icon.spectrum-Badge-icon

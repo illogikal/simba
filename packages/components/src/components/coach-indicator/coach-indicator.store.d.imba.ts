@@ -8,9 +8,11 @@ export interface CoachIndicatorProps {
 	variant: "standard" | "accent" | "primary" | "secondary" | "success" | "danger" | "warning" | "info" | "light" | "dark";
 	quiet: boolean;
 	label: string;
+	ownColor: string;
 }
 
 export interface CoachIndicatorInstance extends CoachIndicatorProps, StoreActions<CoachIndicatorProps>, IStateTreeNode {
+	readonly ownColorStyle: string;
 	readonly variantClass: string;
 	readonly rings: unknown[];
 }

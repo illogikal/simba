@@ -15,8 +15,16 @@ export const ProgressCircleStore = types.model('ProgressCircleStore', {
 	indeterminate: types.optional(types.boolean, no)
 	color: types.optional(types.enumeration('ProgressCircleColor', PROGRESS_CIRCLE_COLORS), 'default')
 	label: types.optional(types.string, do strings.loading)
+	# A color of the page's own, in place of the variant's. It is written inline as the very
+	# mod hook the variant already reads, so it outranks the stylesheet without a class of its own.
+	ownColor: types.optional(types.string, '')
 }).views(do(store)
 	{
+		get ownColorStyle
+			return '' unless store.ownColor
+			const over = store.staticWhite ? '-over-background' : ''
+			"--mod-progress-circle-fill-border-color{over}: {store.ownColor}"
+
 		get isIndeterminate
 			store.indeterminate or store.value == null
 

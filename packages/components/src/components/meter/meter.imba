@@ -30,6 +30,7 @@ export tag Meter
 		ariaValueNow=String(store.boundedValue)
 		ariaValueMin=String(store.min)
 		ariaValueMax=String(store.max)
+		style=store.ownColorStyle
 		ariaValueText=(store.showValue ? store.shownValue : null)
 		ariaLabel=(store.label or null)
 	>

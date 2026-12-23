@@ -23,7 +23,7 @@ global css .spectrum-Carousel-track
 	min-inline-size: 0
 	display: grid
 	grid-auto-flow: column
-	grid-auto-columns: calc((100% - (var(--isn-carousel-per-view, 1) - 1) * var(--mod-carousel-gap, var(--spectrum-spacing-200))) / var(--isn-carousel-per-view, 1))
+	grid-auto-columns: calc((100% - (var(--mod-carousel-per-view, 1) - 1) * var(--mod-carousel-gap, var(--spectrum-spacing-200))) / var(--mod-carousel-per-view, 1))
 	gap: var(--mod-carousel-gap, var(--spectrum-spacing-200))
 	overflow-x: auto
 	overscroll-behavior-x: contain
@@ -131,3 +131,4 @@ global css @media(prefers-reduced-motion: reduce)
 #   --mod-carousel-dot-color-current
 #   --mod-carousel-dot-size
 #   --mod-carousel-gap
+#   --mod-carousel-per-view

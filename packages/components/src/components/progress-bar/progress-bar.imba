@@ -28,6 +28,7 @@ export tag ProgressBar
 		ariaValueMax=String(store.max)
 		ariaValueText=store.ariaValueText
 		ariaLabel=(store.label or null)
+		style=store.ownColorStyle
 	>
 		if store.label
 			<div.spectrum-ProgressBar-label ariaHidden='true'>

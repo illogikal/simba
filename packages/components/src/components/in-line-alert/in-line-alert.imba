@@ -29,6 +29,7 @@ export tag InLineAlert
 			if store.isOpen
 				<div.spectrum-InLineAlert.{store.variantClass}
 					role=store.role
+					style=store.ownColorStyle
 				>
 					<div.spectrum-InLineAlert-header>
 						<slot name='header'> store.header

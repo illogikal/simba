@@ -10,6 +10,11 @@ export const inLineAlertDocs = defineDocs({
 		docs: "https://opensource.adobe.com/spectrum-css/?path=/docs/components-in-line-alert--docs",
 	},
 	props: {
+		ownColor: {
+			type: "color",
+			default: "",
+			group: "appearance",
+		},
 		header: {
 			type: "string",
 			default: "",
@@ -60,6 +65,7 @@ export const inLineAlertDocs = defineDocs({
 		},
 	},
 	presets: [
+		{ id: "ownColor", values: { ownColor: "rgb(109 70 255)" } },
 		{ id: "default", values: {} },
 		{ id: "positive", values: { variant: "positive" } },
 		{

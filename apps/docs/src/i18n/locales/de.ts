@@ -1044,6 +1044,10 @@ const de: Messages = {
 			description:
 				"Ein farbiger Punkt mit Worten daneben, für den Zustand von etwas — einem Build, einem Dienst, einem Dokument. Die Worte sind der Status; die Farbe wiederholt ihn.",
 			props: {
+				ownColor: {
+					description:
+						"Eine eigene Farbe der Seite für den Punkt statt der der Variante. Den Status tragen weiterhin die Worte.",
+				},
 				label: {
 					description:
 						"Der Status in Worten. Ohne sie sagt die Anzeige jemandem, der Grün nicht von Rot unterscheidet, gar nichts.",
@@ -1059,11 +1063,12 @@ const de: Messages = {
 				},
 			},
 			presets: {
+				ownColor: "Eine eigene Farbe",
 				default: "Standard",
 				positive: "Positiv",
 				notice: "Hinweis",
 				negative: "Negativ",
-				color: "Eigene Farbe",
+				color: "Eine der Farben",
 				disabled: "Deaktiviert",
 			},
 			slots: {
@@ -1184,6 +1189,9 @@ const de: Messages = {
 			description:
 				"Wie weit eine Aufgabe fortgeschritten ist. Ohne Wert ist es der gleitende Balken, für eine Aufgabe unbekannter Länge.",
 			props: {
+				ownColor: {
+					description: "Eine eigene Farbe der Seite für die Füllung statt des voreingestellten Blaus.",
+				},
 				value: {
 					description:
 						"Wie weit die Aufgabe ist, zwischen min und max. Ohne Angabe gleitet der Balken, statt sich zu füllen.",
@@ -1199,6 +1207,7 @@ const de: Messages = {
 				staticWhite: { description: "Weiß, was das Thema auch sagt — für einen Balken auf Bild oder farbiger Fläche." },
 			},
 			presets: {
+				ownColor: "Eine eigene Farbe",
 				default: "Standard",
 				indeterminate: "Noch kein Wert",
 				sideLabel: "Beschriftung daneben",
@@ -1515,6 +1524,10 @@ const de: Messages = {
 			description:
 				"Ein Balken, der zeigt, wie viel von etwas übrig oder verbraucht ist — Speicher, Kontingent, Akku — in einer Farbe, die sagt, ob das in Ordnung ist.",
 			props: {
+				ownColor: {
+					description:
+						"Eine eigene Farbe der Seite für die Füllung statt der der Variante. Sagt die Farbe etwas aus, nimm besser eine Variante.",
+				},
 				label: {
 					description: "Was gemessen wird. Ohne das ist es ein Balken, den niemand lesen kann.",
 				},
@@ -1550,6 +1563,7 @@ const de: Messages = {
 				},
 			},
 			presets: {
+				ownColor: "Eine eigene Farbe",
 				default: "Standard",
 				gettingTight: "Wird knapp",
 				full: "Aufgebraucht",
@@ -1690,7 +1704,7 @@ const de: Messages = {
 				color: {
 					description: "Welche Spectrum-Farbe der Marker hat.",
 				},
-				customColor: {
+				ownColor: {
 					description: "Eine beliebige CSS-Farbe, die Vorrang hat.",
 				},
 				treatment: {
@@ -1765,6 +1779,9 @@ const de: Messages = {
 			description:
 				"Eine umrandete Meldung in der Seite selbst, dort, wo es um sie geht — nicht über der Seite wie ein Dialog und nicht in einer Ecke wie ein Toast.",
 			props: {
+				ownColor: {
+					description: "Eine eigene Farbe der Seite für Rahmen und Symbol statt der der Variante.",
+				},
 				footerButtons: {
 					description: "Zwei eigene Schaltflächen unter den Text setzen, anstelle der Entfernen-Schaltfläche.",
 				},
@@ -1792,6 +1809,7 @@ const de: Messages = {
 				},
 			},
 			presets: {
+				ownColor: "Eine eigene Farbe",
 				buttonsOfYourOwn: "Eigene Schaltflächen",
 				default: "Standard",
 				positive: "Hat geklappt",
@@ -2892,13 +2910,16 @@ const de: Messages = {
 			name: "Hinweisring",
 			description: "Die pulsierenden Ringe, die auf das zeigen, wovon ein Hinweis spricht.",
 			props: {
+				ownColor: {
+					description: "Eine eigene Farbe der Seite für die Ringe statt der der Variante.",
+				},
 				variant: {
 					description: "Mit dem Thema gefärbt, oder fest hell bzw. dunkel für eine Fläche, die ihm nicht folgt.",
 				},
 				quiet: { description: "Ein einzelner ruhiger Ring statt dreier, die pulsieren." },
 				label: { description: "Worauf die Ringe zeigen. Leer gelassen gelten sie als Dekoration." },
 			},
-			presets: { default: "Standard", quiet: "Leise", danger: "Gefahr", light: "Hell" },
+			presets: { ownColor: "Eine eigene Farbe", default: "Standard", quiet: "Leise", danger: "Gefahr", light: "Hell" },
 		},
 		"clear-button": {
 			name: "Löschschaltfläche",
@@ -3457,6 +3478,10 @@ const de: Messages = {
 			description:
 				"Badges kennzeichnen kompakt einen Status oder eine Kategorie – ein Status neben einem Titel, eine Zahl auf einer Karte. Die sechs semantischen Varianten tragen Bedeutung, die Farben nicht: Farbe allein darf nie die Aussage sein.",
 			props: {
+				ownColor: {
+					description:
+						"Eine eigene Farbe der Seite statt der der Variante. Die Beschriftung bleibt, wie sie ist — wähle also etwas, auf dem eine weiße Beschriftung lesbar ist.",
+				},
 				label: {
 					description:
 						'Text des Badges. Als Inhalt des Tags (`<Badge> "Entwurf"`) oder als `label=`. Mit Icon und ohne Text wird er zum zugänglichen Namen.',
@@ -3479,6 +3504,7 @@ const de: Messages = {
 				},
 			},
 			presets: {
+				ownColor: "Eine eigene Farbe",
 				default: "Standard",
 				shipped: "Versendet",
 				failed: "Fehlgeschlagen",
@@ -3654,6 +3680,9 @@ const de: Messages = {
 			description:
 				"Zeigt an, dass etwas lädt oder wie weit ein Vorgang fortgeschritten ist. Unbestimmt, wenn die Dauer unbekannt ist; mit einem Wert (0–100), wenn sie es ist.",
 			props: {
+				ownColor: {
+					description: "Eine eigene Farbe der Seite für den gefüllten Teil des Rings.",
+				},
 				size: {
 					description: "Größe des Kreises.",
 				},
@@ -3673,6 +3702,7 @@ const de: Messages = {
 				},
 			},
 			presets: {
+				ownColor: "Eine eigene Farbe",
 				default: "Standard",
 				loadingIndeterminate: "Lädt (unbestimmt)",
 				almostDone: "Fast fertig",

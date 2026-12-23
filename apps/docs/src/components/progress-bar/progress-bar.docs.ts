@@ -10,6 +10,11 @@ export const progressBarDocs = defineDocs({
 		docs: "https://opensource.adobe.com/spectrum-css/?path=/docs/components-progress-bar--docs",
 	},
 	props: {
+		ownColor: {
+			type: "color",
+			default: "",
+			group: "appearance",
+		},
 		value: { type: "number", default: null, min: 0, max: 100, step: 1, group: "state" },
 		min: { type: "number", default: 0, min: 0, max: 1000, step: 1, group: "state" },
 		max: { type: "number", default: 100, min: 1, max: 1000, step: 1, group: "state" },
@@ -22,6 +27,7 @@ export const progressBarDocs = defineDocs({
 		staticWhite: { type: "boolean", default: false, group: "appearance" },
 	},
 	presets: [
+		{ id: "ownColor", values: { label: "Uploading", value: 40, ownColor: "rgb(109 70 255)" } },
 		{ id: "default", values: { label: "Uploading", value: 40 } },
 		{ id: "indeterminate", values: { label: "Preparing" } },
 		{ id: "sideLabel", values: { label: "Uploading", value: 65, sideLabel: true } },

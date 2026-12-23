@@ -1035,6 +1035,10 @@ export default {
 			description:
 				"A colored dot with words beside it, for the state of something — a build, a service, a document. The words are the status; the color repeats them.",
 			props: {
+				ownColor: {
+					description:
+						"A color of the page's own for the dot, in place of the variant's. The words still carry the status.",
+				},
 				label: {
 					description:
 						"The status, in words. A light without them tells a reader who cannot sort green from red nothing at all.",
@@ -1051,11 +1055,12 @@ export default {
 				},
 			},
 			presets: {
+				ownColor: "A color of its own",
 				default: "Default",
 				positive: "Positive",
 				notice: "Notice",
 				negative: "Negative",
-				color: "A color of its own",
+				color: "One of the colors",
 				disabled: "Disabled",
 			},
 			slots: {
@@ -1164,6 +1169,9 @@ export default {
 			description:
 				"How far through a job something is. With no value it is the sliding bar, for a job whose length is not known yet.",
 			props: {
+				ownColor: {
+					description: "A color of the page's own for the fill, in place of the default blue.",
+				},
 				value: {
 					description: "How far along the job is, between min and max. Left out, the bar slides instead of filling.",
 				},
@@ -1178,6 +1186,7 @@ export default {
 				staticWhite: { description: "White whatever the theme says, for a bar on a picture or a colored panel." },
 			},
 			presets: {
+				ownColor: "A color of its own",
 				default: "Default",
 				indeterminate: "No value yet",
 				sideLabel: "Label beside it",
@@ -1488,6 +1497,10 @@ export default {
 			description:
 				"A bar showing how much of something is left or used up — storage, a quota, a battery — in a color that says whether that is fine or not.",
 			props: {
+				ownColor: {
+					description:
+						"A color of the page's own for the fill, in place of the variant's. A meter whose color means something should use a variant instead.",
+				},
 				label: {
 					description: "What is being measured. A meter without one is a bar nobody can read.",
 				},
@@ -1523,6 +1536,7 @@ export default {
 				},
 			},
 			presets: {
+				ownColor: "A color of its own",
 				default: "Default",
 				gettingTight: "Getting tight",
 				full: "Run out",
@@ -1665,7 +1679,7 @@ export default {
 				color: {
 					description: "Which Spectrum color the marker is.",
 				},
-				customColor: {
+				ownColor: {
 					description: "Any CSS color, which wins over the one above.",
 				},
 				treatment: {
@@ -1739,6 +1753,9 @@ export default {
 			description:
 				"A boxed message in the page itself, where the thing it is about is — not over the page like a dialog, and not off in a corner like a toast.",
 			props: {
+				ownColor: {
+					description: "A color of the page's own for the border and the icon, in place of the variant's.",
+				},
 				footerButtons: { description: "Put two buttons of your own under the words, in place of the dismiss button." },
 				header: {
 					description: "The line at the top, in bold.",
@@ -1764,6 +1781,7 @@ export default {
 				},
 			},
 			presets: {
+				ownColor: "A color of its own",
 				buttonsOfYourOwn: "Buttons of your own",
 				default: "Default",
 				positive: "It went well",
@@ -2835,13 +2853,16 @@ export default {
 			name: "Coach indicator",
 			description: "The pulsing rings that point at the thing a coach mark is talking about.",
 			props: {
+				ownColor: {
+					description: "A color of the page's own for the rings, in place of the variant's.",
+				},
 				variant: {
 					description: "Colored with the theme, or fixed light or dark for a surface that does not follow it.",
 				},
 				quiet: { description: "A single still ring rather than three that pulse." },
 				label: { description: "What the rings are pointing at. Left empty they are treated as decoration." },
 			},
-			presets: { default: "Default", quiet: "Quiet", danger: "Danger", light: "Light" },
+			presets: { ownColor: "A color of its own", default: "Default", quiet: "Quiet", danger: "Danger", light: "Light" },
 		},
 		"clear-button": {
 			name: "Clear button",
@@ -3370,6 +3391,10 @@ export default {
 			description:
 				"Badges label a state or a category in a compact way — a status beside a title, a count on a card. The six semantic variants carry meaning; the colors do not, so never let color alone say what happened.",
 			props: {
+				ownColor: {
+					description:
+						"A color of the page's own, in place of the variant's. The label stays as it is, so pick something a white label can be read on.",
+				},
 				label: {
 					description:
 						'Text of the badge. Written as the tag\'s content (`<Badge> "Draft"`) or as `label=`. With an icon and no label, it becomes the accessible name.',
@@ -3392,6 +3417,7 @@ export default {
 				},
 			},
 			presets: {
+				ownColor: "A color of its own",
 				default: "Default",
 				shipped: "Shipped",
 				failed: "Failed",
@@ -3564,6 +3590,9 @@ export default {
 			description:
 				"Shows that something is loading or how far an operation has got. Indeterminate when the duration is unknown; with a value (0–100) when it is.",
 			props: {
+				ownColor: {
+					description: "A color of the page's own for the filled part of the ring.",
+				},
 				size: {
 					description: "Size of the circle.",
 				},
@@ -3582,6 +3611,7 @@ export default {
 				},
 			},
 			presets: {
+				ownColor: "A color of its own",
 				default: "Default",
 				loadingIndeterminate: "Loading (indeterminate)",
 				almostDone: "Almost done",

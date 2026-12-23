@@ -982,6 +982,9 @@ const ja: Messages = {
 			description:
 				"色付きの点と、その横の文字。ビルド、サービス、ドキュメントなどの状態を表します。状態を伝えるのは文字で、色はそれを繰り返すだけです。",
 			props: {
+				ownColor: {
+					description: "バリアントの色に代えて、ドットにページ独自の色。状態を伝えるのは引き続き文字です。",
+				},
 				label: { description: "状態を表す文字。これがないと、緑と赤を見分けられない人には何も伝わりません。" },
 				variant: { description: "色と意味。最初の 6 つは意味として読まれ、残りは種類を見分けるための色です。" },
 				size: { description: "点と文字の大きさ。" },
@@ -989,11 +992,12 @@ const ja: Messages = {
 				live: { description: "状態が変わったら読み上げます。ページの一部として置くだけの場合はオフにします。" },
 			},
 			presets: {
+				ownColor: "独自の色",
 				default: "デフォルト",
 				positive: "ポジティブ",
 				notice: "注意",
 				negative: "ネガティブ",
-				color: "独自の色",
+				color: "用意された色",
 				disabled: "無効",
 			},
 			slots: {
@@ -1097,6 +1101,9 @@ const ja: Messages = {
 			description:
 				"処理がどこまで進んだか。値がない場合は、長さがまだ分からない処理向けに、スライドするバーになります。",
 			props: {
+				ownColor: {
+					description: "既定の青に代えて、バーにページ独自の色。",
+				},
 				value: { description: "min と max の間での進み具合。省略するとバーは満ちずにスライドします。" },
 				min: { description: "トラックの始まりの数値。" },
 				max: { description: "トラックの終わりの数値。" },
@@ -1109,6 +1116,7 @@ const ja: Messages = {
 				staticWhite: { description: "テーマに関わらず白。画像や色付きの面の上のバー向け。" },
 			},
 			presets: {
+				ownColor: "独自の色",
 				default: "デフォルト",
 				indeterminate: "値なし",
 				sideLabel: "ラベルを横に",
@@ -1404,6 +1412,10 @@ const ja: Messages = {
 			description:
 				"容量・割当・電池などが、どれだけ残っているか使われているかを示す棒。色がその状態の良し悪しを伝える。",
 			props: {
+				ownColor: {
+					description:
+						"バリアントの色に代えて、バーにページ独自の色。色に意味を持たせるならバリアントを使ってください。",
+				},
 				label: {
 					description: "何を測っているか。これがないと読めない棒になる。",
 				},
@@ -1439,6 +1451,7 @@ const ja: Messages = {
 				},
 			},
 			presets: {
+				ownColor: "独自の色",
 				default: "既定",
 				gettingTight: "心もとない",
 				full: "尽きた",
@@ -1577,7 +1590,7 @@ const ja: Messages = {
 				color: {
 					description: "どの Spectrum の色で引くか。",
 				},
-				customColor: {
+				ownColor: {
 					description: "任意の CSS の色。上の指定より優先される。",
 				},
 				treatment: {
@@ -1651,6 +1664,9 @@ const ja: Messages = {
 			description:
 				"ページの中、関わりのある場所に置く囲み。ダイアログのように上に重ねず、トーストのように隅にも出さない。",
 			props: {
+				ownColor: {
+					description: "バリアントの色に代えて、枠線とアイコンにページ独自の色。",
+				},
 				footerButtons: { description: "消すボタンの代わりに、自前のボタンを二つ文言の下に置く。" },
 				header: {
 					description: "上に置く太字の一行。",
@@ -1675,6 +1691,7 @@ const ja: Messages = {
 				},
 			},
 			presets: {
+				ownColor: "独自の色",
 				buttonsOfYourOwn: "自前のボタン",
 				default: "既定",
 				positive: "うまくいった",
@@ -2660,11 +2677,14 @@ const ja: Messages = {
 			name: "コーチインジケーター",
 			description: "コーチマークが指している対象を示す、脈打つ輪。",
 			props: {
+				ownColor: {
+					description: "バリアントの色に代えて、リングにページ独自の色。",
+				},
 				variant: { description: "テーマに合わせた色か、テーマに従わない面のための固定の明暗か。" },
 				quiet: { description: "脈打つ三重の輪ではなく、静かな一重の輪。" },
 				label: { description: "輪が指しているもの。空ならば装飾として扱われます。" },
 			},
-			presets: { default: "既定", quiet: "控えめ", danger: "危険", light: "明るい" },
+			presets: { ownColor: "独自の色", default: "既定", quiet: "控えめ", danger: "危険", light: "明るい" },
 		},
 		"clear-button": {
 			name: "クリアボタン",
@@ -3150,6 +3170,10 @@ const ja: Messages = {
 			description:
 				"バッジは状態やカテゴリーを小さく示します。見出しの横の状態、カードの上の件数など。6 つのセマンティックなバリアントは意味を持ち、色そのものは意味を持ちません。色だけで内容を伝えないでください。",
 			props: {
+				ownColor: {
+					description:
+						"バリアントの色に代えて、ページ独自の色。ラベルはそのままなので、白い文字が読める色を選んでください。",
+				},
 				label: {
 					description:
 						'バッジのテキスト。タグの内容（`<Badge> "下書き"`）または `label=` で指定します。アイコンのみでテキストがない場合は、これがアクセシブルな名前になります。',
@@ -3172,6 +3196,7 @@ const ja: Messages = {
 				},
 			},
 			presets: {
+				ownColor: "独自の色",
 				default: "デフォルト",
 				shipped: "発送済み",
 				failed: "失敗",
@@ -3343,6 +3368,9 @@ const ja: Messages = {
 			description:
 				"何かが読み込み中であること、または操作がどこまで進んだかを示します。期間が不明な場合は不確定、値(0〜100)がある場合はそれを表示します。",
 			props: {
+				ownColor: {
+					description: "リングの満ちた部分にページ独自の色。",
+				},
 				size: {
 					description: "円のサイズ。",
 				},
@@ -3361,6 +3389,7 @@ const ja: Messages = {
 				},
 			},
 			presets: {
+				ownColor: "独自の色",
 				default: "デフォルト",
 				loadingIndeterminate: "読み込み中(不確定)",
 				almostDone: "ほぼ完了",
