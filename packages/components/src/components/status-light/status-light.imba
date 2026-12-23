@@ -22,6 +22,7 @@ export tag StatusLight
 		<self.spectrum-StatusLight.{store.sizeClass}.{store.variantClass}
 			.is-disabled=store.disabled
 			aria-live=(store.ariaLive or 'off')
+			style=store.ownColorStyle
 		>
 			<slot> store.label
 

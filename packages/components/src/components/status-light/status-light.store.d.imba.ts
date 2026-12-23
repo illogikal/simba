@@ -16,9 +16,11 @@ export interface StatusLightProps {
 	size: "S" | "M" | "L" | "XL";
 	disabled: boolean;
 	live: boolean;
+	ownColor: string;
 }
 
 export interface StatusLightInstance extends StatusLightProps, StoreActions<StatusLightProps>, IStateTreeNode {
+	readonly ownColorStyle: string;
 	readonly sizeClass: string;
 	readonly variantClass: string;
 	readonly isSemantic: boolean;

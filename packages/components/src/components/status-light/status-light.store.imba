@@ -38,8 +38,16 @@ export const StatusLightStore = types.model('StatusLightStore', {
 	# The status changes while the page is open — a build going from running to done — so a
 	# reader who is not looking at it is told. Off for a light that is simply part of the page.
 	live: types.optional(types.boolean, no)
+	# A color of the page's own, in place of the variant's. It is written inline as the very
+	# mod hook the variant already reads, so it outranks the stylesheet without a class of its own.
+	ownColor: types.optional(types.string, '')
 }).views(do(store)
 	{
+		get ownColorStyle
+			return '' unless store.ownColor
+			const family = store.isSemantic ? 'semantic' : 'nonsemantic'
+			"--mod-statuslight-{family}-{store.variant}-color: {store.ownColor}"
+
 		get sizeClass
 			"spectrum-StatusLight--size{store.size}"
 

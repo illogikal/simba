@@ -11,6 +11,11 @@ export const progressCircleDocs = defineDocs({
 		docs: "https://opensource.adobe.com/spectrum-css/?path=/docs/components-progress-circle--docs",
 	},
 	props: {
+		ownColor: {
+			type: "color",
+			default: "",
+			group: "appearance",
+		},
 		size: {
 			type: "enum",
 			default: "M",
@@ -41,6 +46,7 @@ export const progressCircleDocs = defineDocs({
 		},
 	},
 	presets: [
+		{ id: "ownColor", values: { value: 70, ownColor: "rgb(109 70 255)" } },
 		{ id: "default", values: {} },
 		{ id: "loadingIndeterminate", values: { indeterminate: true } },
 		{ id: "almostDone", values: { value: 90, size: "L" } },

@@ -934,6 +934,9 @@ const zh: Messages = {
 			name: "状态灯",
 			description: "一个彩色圆点加旁边的文字，用于表示构建、服务、文档等的状态。文字才是状态，颜色只是重复它。",
 			props: {
+				ownColor: {
+					description: "圆点用页面自定的颜色，代替变体的颜色。状态仍由文字表达。",
+				},
 				label: { description: "以文字表示的状态。没有它，无法分辨红绿的人将一无所知。" },
 				variant: { description: "颜色与含义。前六种按含义理解，其余只是用于区分类别的颜色。" },
 				size: { description: "圆点及其文字的尺寸。" },
@@ -941,11 +944,12 @@ const zh: Messages = {
 				live: { description: "状态变化时朗读出来。仅作为页面一部分的状态灯可关闭此项。" },
 			},
 			presets: {
+				ownColor: "自定颜色",
 				default: "默认",
 				positive: "正面",
 				notice: "提示",
 				negative: "负面",
-				color: "独立颜色",
+				color: "内置颜色之一",
 				disabled: "禁用",
 			},
 			slots: {
@@ -1043,6 +1047,9 @@ const zh: Messages = {
 			name: "进度条",
 			description: "任务完成到什么程度。没有值时显示滑动条，适用于长度尚不明确的任务。",
 			props: {
+				ownColor: {
+					description: "进度条用页面自定的颜色，代替默认的蓝色。",
+				},
 				value: { description: "任务在 min 与 max 之间的进度。省略时进度条滑动而非填充。" },
 				min: { description: "轨道的起始数值。" },
 				max: { description: "轨道的结束数值。" },
@@ -1055,6 +1062,7 @@ const zh: Messages = {
 				staticWhite: { description: "无论主题如何都为白色，适用于图片或彩色面板上的进度条。" },
 			},
 			presets: {
+				ownColor: "自定颜色",
 				default: "默认",
 				indeterminate: "暂无数值",
 				sideLabel: "标签在旁",
@@ -1324,6 +1332,9 @@ const zh: Messages = {
 			name: "计量条",
 			description: "一根显示某样东西还剩多少、用掉多少的条——存储、配额、电量——颜色说明这个状况要不要紧。",
 			props: {
+				ownColor: {
+					description: "填充部分用页面自定的颜色，代替变体的颜色。若颜色本身有含义，请改用变体。",
+				},
 				label: {
 					description: "在量什么。没有它就是一根看不懂的条。",
 				},
@@ -1359,6 +1370,7 @@ const zh: Messages = {
 				},
 			},
 			presets: {
+				ownColor: "自定颜色",
 				default: "默认",
 				gettingTight: "快不够了",
 				full: "已用完",
@@ -1496,7 +1508,7 @@ const zh: Messages = {
 				color: {
 					description: "荧光笔用哪种 Spectrum 颜色。",
 				},
-				customColor: {
+				ownColor: {
 					description: "任意 CSS 颜色，优先于上面的选择。",
 				},
 				treatment: {
@@ -1568,6 +1580,9 @@ const zh: Messages = {
 			name: "行内提示",
 			description: "画在页面之中、就在相关内容旁边的一个方框，不像对话框那样盖在页面上，也不像浮条那样待在角落。",
 			props: {
+				ownColor: {
+					description: "边框和图标用页面自定的颜色，代替变体的颜色。",
+				},
 				footerButtons: { description: "在文字下面放两个自备按钮，取代收起按钮。" },
 				header: {
 					description: "上面那行加粗的字。",
@@ -1592,6 +1607,7 @@ const zh: Messages = {
 				},
 			},
 			presets: {
+				ownColor: "自定颜色",
 				buttonsOfYourOwn: "自备按钮",
 				default: "默认",
 				positive: "办成了",
@@ -2517,11 +2533,14 @@ const zh: Messages = {
 			name: "引导指示环",
 			description: "引导提示所指之处上跳动的圆环。",
 			props: {
+				ownColor: {
+					description: "圆环用页面自定的颜色，代替变体的颜色。",
+				},
 				variant: { description: "随主题取色，或为不随主题的表面固定用浅色、深色。" },
 				quiet: { description: "只有一个静止的圆环，而不是三个跳动的。" },
 				label: { description: "圆环指向什么。留空则视作装饰。" },
 			},
-			presets: { default: "默认", quiet: "安静", danger: "危险", light: "浅色" },
+			presets: { ownColor: "自定颜色", default: "默认", quiet: "安静", danger: "危险", light: "浅色" },
 		},
 		"clear-button": {
 			name: "清除按钮",
@@ -2968,6 +2987,9 @@ const zh: Messages = {
 			description:
 				"徽章用很小的篇幅标出状态或类别：标题旁的状态、卡片上的计数。六种语义变体带有含义，颜色本身没有，因此不要只靠颜色传达信息。",
 			props: {
+				ownColor: {
+					description: "页面自定的颜色，代替变体的颜色。标签文字不变，所以请选一个白色文字能看清的颜色。",
+				},
 				label: {
 					description:
 						'徽章文字。写作标签内容（`<Badge> "草稿"`）或 `label=`。只有图标而没有文字时，它会成为无障碍名称。',
@@ -2989,6 +3011,7 @@ const zh: Messages = {
 				},
 			},
 			presets: {
+				ownColor: "自定颜色",
 				default: "默认",
 				shipped: "已发出",
 				failed: "失败",
@@ -3155,6 +3178,9 @@ const zh: Messages = {
 			description:
 				"显示某项内容正在加载,或操作已进行到什么程度。当持续时间未知时为不确定状态;当有值(0–100)时则显示该值。",
 			props: {
+				ownColor: {
+					description: "圆环已完成部分用页面自定的颜色。",
+				},
 				size: {
 					description: "圆环的大小。",
 				},
@@ -3172,6 +3198,7 @@ const zh: Messages = {
 				},
 			},
 			presets: {
+				ownColor: "自定颜色",
 				default: "默认",
 				loadingIndeterminate: "加载中(不确定)",
 				almostDone: "即将完成",

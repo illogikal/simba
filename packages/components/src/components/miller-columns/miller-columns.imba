@@ -84,8 +84,8 @@ export tag MillerColumns
 		<self.spectrum-MillerColumns
 			role='group'
 			ariaLabel=(store.label or null)
-			[--isn-miller-column-width: {store.columnWidth}px]
-			[--isn-miller-height: {store.height}px]
+			[--mod-miller-columns-column-width: {store.columnWidth}px]
+			[--mod-miller-columns-height: {store.height}px]
 			@keydown=handleKeydown
 		>
 			for rows, level in store.columns

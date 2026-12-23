@@ -24,6 +24,7 @@ export tag CoachIndicator
 		role=(store.label ? 'img' : null)
 		ariaLabel=(store.label or null)
 		ariaHidden=(store.label ? null : 'true')
+		style=store.ownColorStyle
 	>
 		for ring in store.rings
 			<div.spectrum-CoachIndicator-ring key=ring>

@@ -2427,3 +2427,29 @@ them.
 `<ActionButton quiet>` renders a button that is not quiet. The attribute has to carry a value —
 `quiet=yes` — for the field to be written. This is the third time it has bitten in this repo
 (`compact`, `variables`, now `quiet`), and it fails silently every time.
+
+## `--mod-*`, and a colour of the page's own
+
+The `--isn-*` prefix is gone; all eighteen properties read `--mod-*`. The payoff was larger than
+a rename: `bun run styles` only knows a property is a hook if it is spelled `--mod-`, so after the
+rename it generated mod-hook listings for all twelve stylesheets, and these properties are now
+documented rather than private names that happened to work.
+
+**A `--mod-` name is a promise the component may not be keeping.** Eleven of the eighteen are
+written by the component onto its own element as inline style, every render. A page that sets one
+of those from a stylesheet loses to the inline value, silently, on the next render. The naming
+convention cannot tell the two kinds apart, and neither can the generated listing at the foot of
+each stylesheet — the prefix says "you may override this", and for eleven of them that is false.
+
+`ownColor` reached seven more components without a class or a selector between them. The trick is
+that the variant rules already read mod hooks: `.spectrum-Badge--accent` reads
+`--mod-badge-background-color-accent`. So the store writes the hook *for the variant currently in
+play*, as inline style, and inline beats the stylesheet. No `--own` class, no specificity to
+weigh, and it works for all twenty of badge's variants and all twenty of status light's. Where
+the token's name and the variant's name differ — badge's `neutral` is the token's `default`,
+status light splits into `semantic` and `nonsemantic` — the store does the mapping, which is the
+right place for it: the stylesheet would need a rule per variant to say the same thing.
+
+A preset's name is a claim. Status light had one called "A color of its own" that was really one
+of the fourteen built-in colours, which only became visibly wrong once a prop existed that did
+what the name said.

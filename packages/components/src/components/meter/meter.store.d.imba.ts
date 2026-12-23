@@ -18,9 +18,11 @@ export interface MeterProps {
 	sideLabel: boolean;
 	fullWidth: boolean;
 	staticWhite: boolean;
+	ownColor: string;
 }
 
 export interface MeterInstance extends MeterProps, StoreActions<MeterProps>, IStateTreeNode {
+	readonly ownColorStyle: string;
 	readonly range: number;
 	readonly boundedValue: number;
 	readonly percent: number;

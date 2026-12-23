@@ -26,8 +26,16 @@ export const CoachIndicatorStore = types.model('CoachIndicatorStore', {
 	# What the rings are pointing at, for anyone who cannot see them. Left empty the indicator
 	# is treated as decoration, which is right when the thing it marks is described elsewhere.
 	label: types.optional(types.string, '')
+	# A color of the page's own, in place of the variant's. It is written inline as the very
+	# mod hook the variant already reads, so it outranks the stylesheet without a class of its own.
+	ownColor: types.optional(types.string, '')
 }).views(do(store)
 	{
+		get ownColorStyle
+			return '' unless store.ownColor
+			const own = store.ownColor
+			"--mod-coach-indicator-ring-default-color: {own}; --mod-coach-indicator-ring-light-color: {own}; --mod-coach-indicator-ring-dark-color: {own}"
+
 		# Spectrum draws `light` and `dark` itself; the colors beyond those are ours, under a
 		# class of our own.
 		get variantClass

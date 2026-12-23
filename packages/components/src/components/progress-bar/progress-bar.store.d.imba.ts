@@ -15,9 +15,11 @@ export interface ProgressBarProps {
 	valueLabel: string;
 	sideLabel: boolean;
 	staticWhite: boolean;
+	ownColor: string;
 }
 
 export interface ProgressBarInstance extends ProgressBarProps, StoreActions<ProgressBarProps>, IStateTreeNode {
+	readonly ownColorStyle: string;
 	readonly isIndeterminate: boolean;
 	readonly range: number;
 	readonly boundedValue: number;

@@ -38,7 +38,7 @@ export const GalleryCardStore = types.model('GalleryCardStore', {
 			!!(store.title or store.subtitle or store.description)
 
 		get coverPhotoStyle
-			const ratio = "--isn-gallery-card-ratio: {store.ratio}"
+			const ratio = "--mod-gallery-card-ratio: {store.ratio}"
 			store.coverPhoto ? "{ratio}; background-image: url('{store.coverPhoto}')" : ratio
 
 	}

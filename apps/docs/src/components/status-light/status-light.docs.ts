@@ -10,6 +10,11 @@ export const statusLightDocs = defineDocs({
 		docs: "https://opensource.adobe.com/spectrum-css/?path=/docs/components-status-light--docs",
 	},
 	props: {
+		ownColor: {
+			type: "color",
+			default: "",
+			group: "appearance",
+		},
 		label: { type: "string", default: "", example: "Running", content: true, group: "content" },
 		variant: {
 			type: "enum",
@@ -22,6 +27,7 @@ export const statusLightDocs = defineDocs({
 		live: { type: "boolean", default: false, group: "state" },
 	},
 	presets: [
+		{ id: "ownColor", values: { label: "Syncing", ownColor: "rgb(109 70 255)" } },
 		{ id: "default", values: { label: "Idle" } },
 		{ id: "positive", values: { label: "Deployed", variant: "positive" } },
 		{ id: "notice", values: { label: "Needs review", variant: "notice" } },

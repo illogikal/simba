@@ -31,8 +31,17 @@ export const InLineAlertStore = types.model('InLineAlertStore', {
 	dismissLabel: types.optional(types.string, do strings.dismiss)
 	# set by `dismiss`; the alert draws nothing while it is off
 	dismissed: types.optional(types.boolean, no)
+	# A color of the page's own, in place of the variant's. It is written inline as the very
+	# mod hook the variant already reads, so it outranks the stylesheet without a class of its own.
+	ownColor: types.optional(types.string, '')
 }).views(do(store)
 	{
+		get ownColorStyle
+			return '' unless store.ownColor
+			let out = "--mod-inlinealert-border-and-icon-color: {store.ownColor}"
+			out += "; --mod-inlinealert-border-and-icon-color-{store.variant}: {store.ownColor}" unless store.variant == 'neutral'
+			out
+
 		get variantClass
 			store.variant == 'neutral' ? '' : "spectrum-InLineAlert--{store.variant}"
 

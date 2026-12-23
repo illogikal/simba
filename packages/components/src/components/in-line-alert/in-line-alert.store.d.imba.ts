@@ -16,9 +16,11 @@ export interface InLineAlertProps {
 	dismissible: boolean;
 	dismissLabel: string;
 	dismissed: boolean;
+	ownColor: string;
 }
 
 export interface InLineAlertInstance extends InLineAlertProps, StoreActions<InLineAlertProps>, IStateTreeNode {
+	readonly ownColorStyle: string;
 	readonly variantClass: string;
 	readonly icon: string;
 	readonly showsIcon: boolean;

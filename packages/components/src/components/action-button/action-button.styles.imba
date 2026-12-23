@@ -473,7 +473,7 @@ global css .spectrum-ActionButton-host .spectrum-ActionButton .spectrum-Progress
 # The nine variants, generated from one table against the action button's own Spectrum
 # tokens so they match the Button's colors exactly. `neutral` is Spectrum's own look and
 # sets nothing. The yellow fills for `warning` are the ones button.styles.imba defines per
-# theme (--isn-button-warning-fill*), because the yellow scale runs the other way in dark
+# theme (--mod-button-warning-fill*), because the yellow scale runs the other way in dark
 # themes; both components read the same three variables.
 
 global css .spectrum-ActionButton-host .spectrum-ActionButton.spectrum-ActionButton--accent
@@ -717,10 +717,10 @@ global css .spectrum-ActionButton-host .spectrum-ActionButton.spectrum-ActionBut
 	--spectrum-actionbutton-content-color-selected: var(--spectrum-gray-900)
 
 global css .spectrum-ActionButton-host .spectrum-ActionButton.spectrum-ActionButton--warning
-	--spectrum-actionbutton-background-color-default: var(--isn-button-warning-fill)
-	--spectrum-actionbutton-background-color-hover: var(--isn-button-warning-fill-hover)
-	--spectrum-actionbutton-background-color-down: var(--isn-button-warning-fill-down)
-	--spectrum-actionbutton-background-color-focus: var(--isn-button-warning-fill-hover)
+	--spectrum-actionbutton-background-color-default: var(--mod-button-warning-fill)
+	--spectrum-actionbutton-background-color-hover: var(--mod-button-warning-fill-hover)
+	--spectrum-actionbutton-background-color-down: var(--mod-button-warning-fill-down)
+	--spectrum-actionbutton-background-color-focus: var(--mod-button-warning-fill-hover)
 	--spectrum-actionbutton-border-color-default: rgb(0 0 0 / 0%)
 	--spectrum-actionbutton-border-color-hover: rgb(0 0 0 / 0%)
 	--spectrum-actionbutton-border-color-down: rgb(0 0 0 / 0%)
@@ -734,18 +734,18 @@ global css .spectrum-ActionButton-host .spectrum-ActionButton.spectrum-ActionBut
 	--spectrum-actionbutton-content-color-focus: var(--spectrum-black)
 	--mod-actionbutton-content-color-focus: var(--spectrum-black)
 	--spectrum-actionbutton-content-color-selected: var(--spectrum-black)
-	--spectrum-actionbutton-background-color-selected: var(--isn-button-warning-fill-down)
-	--spectrum-actionbutton-background-color-selected-hover: var(--isn-button-warning-fill-down)
+	--spectrum-actionbutton-background-color-selected: var(--mod-button-warning-fill-down)
+	--spectrum-actionbutton-background-color-selected-hover: var(--mod-button-warning-fill-down)
 
 global css .spectrum-ActionButton-host .spectrum-ActionButton.spectrum-ActionButton--warning.spectrum-ActionButton--outline
 	--spectrum-actionbutton-background-color-default: rgb(0 0 0 / 0%)
 	--spectrum-actionbutton-background-color-hover: var(--spectrum-yellow-200)
 	--spectrum-actionbutton-background-color-down: var(--spectrum-yellow-300)
 	--spectrum-actionbutton-background-color-focus: var(--spectrum-yellow-200)
-	--spectrum-actionbutton-border-color-default: var(--isn-button-warning-fill)
-	--spectrum-actionbutton-border-color-hover: var(--isn-button-warning-fill-hover)
-	--spectrum-actionbutton-border-color-down: var(--isn-button-warning-fill-hover)
-	--spectrum-actionbutton-border-color-focus: var(--isn-button-warning-fill-hover)
+	--spectrum-actionbutton-border-color-default: var(--mod-button-warning-fill)
+	--spectrum-actionbutton-border-color-hover: var(--mod-button-warning-fill-hover)
+	--spectrum-actionbutton-border-color-down: var(--mod-button-warning-fill-hover)
+	--spectrum-actionbutton-border-color-focus: var(--mod-button-warning-fill-hover)
 	--spectrum-actionbutton-content-color-default: var(--spectrum-yellow-1200)
 	--mod-actionbutton-content-color-default: var(--spectrum-yellow-1200)
 	--spectrum-actionbutton-content-color-hover: var(--spectrum-yellow-1200)
@@ -1013,6 +1013,9 @@ global css .spectrum-ActionButton-host .spectrum-ActionButton.spectrum-ActionBut
 #   --mod-button-animation-duration
 #   --mod-button-font-family
 #   --mod-button-line-height
+#   --mod-button-warning-fill
+#   --mod-button-warning-fill-down
+#   --mod-button-warning-fill-hover
 #
 # Global, for a token of the same name (see theme/tokens.styles.imba):
 #   --mod-animation-duration-100

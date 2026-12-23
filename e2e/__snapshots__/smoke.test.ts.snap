@@ -4484,6 +4484,17 @@ exports[`component layout avatar presets match the snapshot 1`] = `
 
 exports[`component layout badge presets match the snapshot 1`] = `
 {
+  "A color of its own": {
+    "height": 35,
+    "parts": [
+      {
+        "height": 33,
+        "part": "spectrum-Badge-label",
+        "top": 1,
+      },
+    ],
+    "top": 0,
+  },
   "Category": {
     "height": 35,
     "parts": [
@@ -10926,6 +10937,31 @@ exports[`component layout close-button presets match the snapshot 1`] = `
 
 exports[`component layout coach-indicator presets match the snapshot 1`] = `
 {
+  "A color of its own": {
+    "height": 48,
+    "parts": [
+      {
+        "height": 20,
+        "part": "spectrum-CoachIndicator-ring",
+        "top": 14,
+        "width": 20,
+      },
+      {
+        "height": 20,
+        "part": "spectrum-CoachIndicator-ring",
+        "top": 14,
+        "width": 20,
+      },
+      {
+        "height": 20,
+        "part": "spectrum-CoachIndicator-ring",
+        "top": 14,
+        "width": 20,
+      },
+    ],
+    "top": 0,
+    "width": 48,
+  },
   "Danger": {
     "height": 48,
     "parts": [
@@ -21358,6 +21394,22 @@ exports[`component layout in-field-button presets match the snapshot 1`] = `
 
 exports[`component layout in-line-alert presets match the snapshot 1`] = `
 {
+  "A color of its own": {
+    "height": 109,
+    "parts": [
+      {
+        "height": 20,
+        "part": "spectrum-InLineAlert-header",
+        "top": 26,
+      },
+      {
+        "height": 21,
+        "part": "spectrum-InLineAlert-content",
+        "top": 62,
+      },
+    ],
+    "top": 0,
+  },
   "Buttons of your own": {
     "height": 120,
     "parts": [
@@ -22603,6 +22655,34 @@ exports[`component layout menu presets match the snapshot 1`] = `
 
 exports[`component layout meter presets match the snapshot 1`] = `
 {
+  "A color of its own": {
+    "height": 40,
+    "parts": [
+      {
+        "height": 21,
+        "part": "spectrum-ProgressBar-label",
+        "top": 9,
+      },
+      {
+        "height": 21,
+        "part": "spectrum-ProgressBar-percentage",
+        "top": 9,
+      },
+      {
+        "height": 6,
+        "part": "spectrum-ProgressBar-track",
+        "top": 34,
+        "width": 192,
+      },
+      {
+        "height": 6,
+        "part": "spectrum-ProgressBar-fill",
+        "top": 34,
+        "width": 123,
+      },
+    ],
+    "top": 0,
+  },
   "Across the row": {
     "height": 21,
     "parts": [
@@ -26241,6 +26321,34 @@ exports[`component layout popover presets match the snapshot 1`] = `
 
 exports[`component layout progress-bar presets match the snapshot 1`] = `
 {
+  "A color of its own": {
+    "height": 66,
+    "parts": [
+      {
+        "height": 21,
+        "part": "spectrum-ProgressBar-label",
+        "top": 6,
+      },
+      {
+        "height": 21,
+        "part": "spectrum-ProgressBar-percentage",
+        "top": 33,
+      },
+      {
+        "height": 8,
+        "part": "spectrum-ProgressBar-track",
+        "top": 58,
+        "width": 192,
+      },
+      {
+        "height": 8,
+        "part": "spectrum-ProgressBar-fill",
+        "top": 58,
+        "width": 77,
+      },
+    ],
+    "top": 0,
+  },
   "Default": {
     "height": 66,
     "parts": [
@@ -26381,6 +26489,61 @@ exports[`component layout progress-bar presets match the snapshot 1`] = `
 
 exports[`component layout progress-circle presets match the snapshot 1`] = `
 {
+  "A color of its own": {
+    "height": 32,
+    "parts": [
+      {
+        "height": 32,
+        "part": "spectrum-ProgressCircle-track",
+        "top": 0,
+        "width": 32,
+      },
+      {
+        "height": 32,
+        "part": "spectrum-ProgressCircle-fills",
+        "top": 0,
+        "width": 32,
+      },
+      {
+        "height": 32,
+        "part": "spectrum-ProgressCircle-fillMask1",
+        "top": 0,
+        "width": 16,
+      },
+      {
+        "height": 32,
+        "part": "spectrum-ProgressCircle-fillSubMask1",
+        "top": 0,
+        "width": 16,
+      },
+      {
+        "height": 32,
+        "part": "spectrum-ProgressCircle-fill",
+        "top": 0,
+        "width": 32,
+      },
+      {
+        "height": 32,
+        "part": "spectrum-ProgressCircle-fillMask2",
+        "top": 0,
+        "width": 16,
+      },
+      {
+        "height": 25,
+        "part": "spectrum-ProgressCircle-fillSubMask2",
+        "top": -4,
+        "width": 35,
+      },
+      {
+        "height": 40,
+        "part": "spectrum-ProgressCircle-fill",
+        "top": -4,
+        "width": 40,
+      },
+    ],
+    "top": 0,
+    "width": 32,
+  },
   "Almost done": {
     "height": 64,
     "parts": [
@@ -30473,6 +30636,11 @@ exports[`component layout status-light presets match the snapshot 1`] = `
     "top": 0,
   },
   "Notice": {
+    "height": 33,
+    "parts": [],
+    "top": 0,
+  },
+  "One of the colors": {
     "height": 33,
     "parts": [],
     "top": 0,
@@ -38531,6 +38699,20 @@ exports[`component colors avatar presets match the snapshot in light, dark and E
 
 exports[`component colors badge presets match the snapshot in light, dark and Express 1`] = `
 {
+  "A color of its own": {
+    "dark": [
+      "spectrum-Badge: rgb(109, 70, 255) | rgba(0, 0, 0, 0) | rgb(255, 255, 255) | rgb(0, 0, 0)",
+      "spectrum-Badge-label: rgba(0, 0, 0, 0) | rgb(255, 255, 255) | rgb(255, 255, 255) | rgb(0, 0, 0)",
+    ],
+    "express": [
+      "spectrum-Badge: rgb(109, 70, 255) | rgba(0, 0, 0, 0) | rgb(255, 255, 255) | rgb(0, 0, 0)",
+      "spectrum-Badge-label: rgba(0, 0, 0, 0) | rgb(255, 255, 255) | rgb(255, 255, 255) | rgb(0, 0, 0)",
+    ],
+    "light": [
+      "spectrum-Badge: rgb(109, 70, 255) | rgba(0, 0, 0, 0) | rgb(255, 255, 255) | rgb(0, 0, 0)",
+      "spectrum-Badge-label: rgba(0, 0, 0, 0) | rgb(255, 255, 255) | rgb(255, 255, 255) | rgb(0, 0, 0)",
+    ],
+  },
   "Category": {
     "dark": [
       "spectrum-Badge: rgb(157, 78, 228) | rgba(0, 0, 0, 0) | rgb(0, 0, 0) | rgb(0, 0, 0)",
@@ -42699,6 +42881,26 @@ exports[`component colors close-button presets match the snapshot in light, dark
 
 exports[`component colors coach-indicator presets match the snapshot in light, dark and Express 1`] = `
 {
+  "A color of its own": {
+    "dark": [
+      "spectrum-CoachIndicator: rgba(0, 0, 0, 0) | rgb(219, 219, 219) | rgb(219, 219, 219) | rgb(0, 0, 0)",
+      "spectrum-CoachIndicator-ring: rgba(0, 0, 0, 0) | rgb(109, 70, 255) | rgb(219, 219, 219) | rgb(0, 0, 0)",
+      "spectrum-CoachIndicator-ring: rgba(0, 0, 0, 0) | rgb(109, 70, 255) | rgb(219, 219, 219) | rgb(0, 0, 0)",
+      "spectrum-CoachIndicator-ring: rgba(0, 0, 0, 0) | rgb(109, 70, 255) | rgb(219, 219, 219) | rgb(0, 0, 0)",
+    ],
+    "express": [
+      "spectrum-CoachIndicator: rgba(0, 0, 0, 0) | rgb(41, 41, 41) | rgb(41, 41, 41) | rgb(0, 0, 0)",
+      "spectrum-CoachIndicator-ring: rgba(0, 0, 0, 0) | rgb(109, 70, 255) | rgb(41, 41, 41) | rgb(0, 0, 0)",
+      "spectrum-CoachIndicator-ring: rgba(0, 0, 0, 0) | rgb(109, 70, 255) | rgb(41, 41, 41) | rgb(0, 0, 0)",
+      "spectrum-CoachIndicator-ring: rgba(0, 0, 0, 0) | rgb(109, 70, 255) | rgb(41, 41, 41) | rgb(0, 0, 0)",
+    ],
+    "light": [
+      "spectrum-CoachIndicator: rgba(0, 0, 0, 0) | rgb(41, 41, 41) | rgb(41, 41, 41) | rgb(0, 0, 0)",
+      "spectrum-CoachIndicator-ring: rgba(0, 0, 0, 0) | rgb(109, 70, 255) | rgb(41, 41, 41) | rgb(0, 0, 0)",
+      "spectrum-CoachIndicator-ring: rgba(0, 0, 0, 0) | rgb(109, 70, 255) | rgb(41, 41, 41) | rgb(0, 0, 0)",
+      "spectrum-CoachIndicator-ring: rgba(0, 0, 0, 0) | rgb(109, 70, 255) | rgb(41, 41, 41) | rgb(0, 0, 0)",
+    ],
+  },
   "Danger": {
     "dark": [
       "spectrum-CoachIndicator: rgba(0, 0, 0, 0) | rgb(219, 219, 219) | rgb(219, 219, 219) | rgb(0, 0, 0)",
@@ -49403,6 +49605,23 @@ exports[`component colors in-field-button presets match the snapshot in light, d
 
 exports[`component colors in-line-alert presets match the snapshot in light, dark and Express 1`] = `
 {
+  "A color of its own": {
+    "dark": [
+      "spectrum-InLineAlert: rgb(34, 34, 34) | rgb(109, 70, 255) | rgb(219, 219, 219) | rgb(0, 0, 0)",
+      "spectrum-InLineAlert-header: rgba(0, 0, 0, 0) | rgb(242, 242, 242) | rgb(242, 242, 242) | rgb(0, 0, 0)",
+      "spectrum-InLineAlert-content: rgba(0, 0, 0, 0) | rgb(219, 219, 219) | rgb(219, 219, 219) | rgb(0, 0, 0)",
+    ],
+    "express": [
+      "spectrum-InLineAlert: rgb(255, 255, 255) | rgb(109, 70, 255) | rgb(41, 41, 41) | rgb(0, 0, 0)",
+      "spectrum-InLineAlert-header: rgba(0, 0, 0, 0) | rgb(19, 19, 19) | rgb(19, 19, 19) | rgb(0, 0, 0)",
+      "spectrum-InLineAlert-content: rgba(0, 0, 0, 0) | rgb(41, 41, 41) | rgb(41, 41, 41) | rgb(0, 0, 0)",
+    ],
+    "light": [
+      "spectrum-InLineAlert: rgb(255, 255, 255) | rgb(109, 70, 255) | rgb(41, 41, 41) | rgb(0, 0, 0)",
+      "spectrum-InLineAlert-header: rgba(0, 0, 0, 0) | rgb(19, 19, 19) | rgb(19, 19, 19) | rgb(0, 0, 0)",
+      "spectrum-InLineAlert-content: rgba(0, 0, 0, 0) | rgb(41, 41, 41) | rgb(41, 41, 41) | rgb(0, 0, 0)",
+    ],
+  },
   "Buttons of your own": {
     "dark": [
       "spectrum-InLineAlert: rgb(34, 34, 34) | rgb(224, 100, 0) | rgb(219, 219, 219) | rgb(0, 0, 0)",
@@ -50292,6 +50511,29 @@ exports[`component colors menu presets match the snapshot in light, dark and Exp
 
 exports[`component colors meter presets match the snapshot in light, dark and Express 1`] = `
 {
+  "A color of its own": {
+    "dark": [
+      "spectrum-Meter: rgba(0, 0, 0, 0) | rgb(219, 219, 219) | rgb(219, 219, 219) | rgb(0, 0, 0)",
+      "spectrum-ProgressBar-label: rgba(0, 0, 0, 0) | rgb(219, 219, 219) | rgb(219, 219, 219) | rgb(0, 0, 0)",
+      "spectrum-ProgressBar-percentage: rgba(0, 0, 0, 0) | rgb(219, 219, 219) | rgb(219, 219, 219) | rgb(0, 0, 0)",
+      "spectrum-ProgressBar-track: rgb(50, 50, 50) | rgb(219, 219, 219) | rgb(219, 219, 219) | rgb(0, 0, 0)",
+      "spectrum-ProgressBar-fill: rgb(109, 70, 255) | rgb(219, 219, 219) | rgb(219, 219, 219) | rgb(0, 0, 0)",
+    ],
+    "express": [
+      "spectrum-Meter: rgba(0, 0, 0, 0) | rgb(41, 41, 41) | rgb(41, 41, 41) | rgb(0, 0, 0)",
+      "spectrum-ProgressBar-label: rgba(0, 0, 0, 0) | rgb(41, 41, 41) | rgb(41, 41, 41) | rgb(0, 0, 0)",
+      "spectrum-ProgressBar-percentage: rgba(0, 0, 0, 0) | rgb(41, 41, 41) | rgb(41, 41, 41) | rgb(0, 0, 0)",
+      "spectrum-ProgressBar-track: rgb(225, 225, 225) | rgb(41, 41, 41) | rgb(41, 41, 41) | rgb(0, 0, 0)",
+      "spectrum-ProgressBar-fill: rgb(109, 70, 255) | rgb(41, 41, 41) | rgb(41, 41, 41) | rgb(0, 0, 0)",
+    ],
+    "light": [
+      "spectrum-Meter: rgba(0, 0, 0, 0) | rgb(41, 41, 41) | rgb(41, 41, 41) | rgb(0, 0, 0)",
+      "spectrum-ProgressBar-label: rgba(0, 0, 0, 0) | rgb(41, 41, 41) | rgb(41, 41, 41) | rgb(0, 0, 0)",
+      "spectrum-ProgressBar-percentage: rgba(0, 0, 0, 0) | rgb(41, 41, 41) | rgb(41, 41, 41) | rgb(0, 0, 0)",
+      "spectrum-ProgressBar-track: rgb(225, 225, 225) | rgb(41, 41, 41) | rgb(41, 41, 41) | rgb(0, 0, 0)",
+      "spectrum-ProgressBar-fill: rgb(109, 70, 255) | rgb(41, 41, 41) | rgb(41, 41, 41) | rgb(0, 0, 0)",
+    ],
+  },
   "Across the row": {
     "dark": [
       "spectrum-Meter: rgba(0, 0, 0, 0) | rgb(219, 219, 219) | rgb(219, 219, 219) | rgb(0, 0, 0)",
@@ -52538,6 +52780,29 @@ exports[`component colors popover presets match the snapshot in light, dark and 
 
 exports[`component colors progress-bar presets match the snapshot in light, dark and Express 1`] = `
 {
+  "A color of its own": {
+    "dark": [
+      "spectrum-ProgressBar: rgba(0, 0, 0, 0) | rgb(219, 219, 219) | rgb(219, 219, 219) | rgb(0, 0, 0)",
+      "spectrum-ProgressBar-label: rgba(0, 0, 0, 0) | rgb(219, 219, 219) | rgb(219, 219, 219) | rgb(0, 0, 0)",
+      "spectrum-ProgressBar-percentage: rgba(0, 0, 0, 0) | rgb(219, 219, 219) | rgb(219, 219, 219) | rgb(0, 0, 0)",
+      "spectrum-ProgressBar-track: rgb(50, 50, 50) | rgb(219, 219, 219) | rgb(219, 219, 219) | rgb(0, 0, 0)",
+      "spectrum-ProgressBar-fill: rgb(109, 70, 255) | rgb(219, 219, 219) | rgb(219, 219, 219) | rgb(0, 0, 0)",
+    ],
+    "express": [
+      "spectrum-ProgressBar: rgba(0, 0, 0, 0) | rgb(41, 41, 41) | rgb(41, 41, 41) | rgb(0, 0, 0)",
+      "spectrum-ProgressBar-label: rgba(0, 0, 0, 0) | rgb(41, 41, 41) | rgb(41, 41, 41) | rgb(0, 0, 0)",
+      "spectrum-ProgressBar-percentage: rgba(0, 0, 0, 0) | rgb(41, 41, 41) | rgb(41, 41, 41) | rgb(0, 0, 0)",
+      "spectrum-ProgressBar-track: rgb(225, 225, 225) | rgb(41, 41, 41) | rgb(41, 41, 41) | rgb(0, 0, 0)",
+      "spectrum-ProgressBar-fill: rgb(109, 70, 255) | rgb(41, 41, 41) | rgb(41, 41, 41) | rgb(0, 0, 0)",
+    ],
+    "light": [
+      "spectrum-ProgressBar: rgba(0, 0, 0, 0) | rgb(41, 41, 41) | rgb(41, 41, 41) | rgb(0, 0, 0)",
+      "spectrum-ProgressBar-label: rgba(0, 0, 0, 0) | rgb(41, 41, 41) | rgb(41, 41, 41) | rgb(0, 0, 0)",
+      "spectrum-ProgressBar-percentage: rgba(0, 0, 0, 0) | rgb(41, 41, 41) | rgb(41, 41, 41) | rgb(0, 0, 0)",
+      "spectrum-ProgressBar-track: rgb(225, 225, 225) | rgb(41, 41, 41) | rgb(41, 41, 41) | rgb(0, 0, 0)",
+      "spectrum-ProgressBar-fill: rgb(109, 70, 255) | rgb(41, 41, 41) | rgb(41, 41, 41) | rgb(0, 0, 0)",
+    ],
+  },
   "Default": {
     "dark": [
       "spectrum-ProgressBar: rgba(0, 0, 0, 0) | rgb(219, 219, 219) | rgb(219, 219, 219) | rgb(0, 0, 0)",
@@ -52655,6 +52920,41 @@ exports[`component colors progress-bar presets match the snapshot in light, dark
 
 exports[`component colors progress-circle presets match the snapshot in light, dark and Express 1`] = `
 {
+  "A color of its own": {
+    "dark": [
+      "spectrum-ProgressCircle: rgba(0, 0, 0, 0) | rgb(219, 219, 219) | rgb(219, 219, 219) | rgb(0, 0, 0)",
+      "spectrum-ProgressCircle-track: rgba(0, 0, 0, 0) | rgb(57, 57, 57) | rgb(219, 219, 219) | rgb(0, 0, 0)",
+      "spectrum-ProgressCircle-fills: rgba(0, 0, 0, 0) | rgb(219, 219, 219) | rgb(219, 219, 219) | rgb(0, 0, 0)",
+      "spectrum-ProgressCircle-fillMask1: rgba(0, 0, 0, 0) | rgb(219, 219, 219) | rgb(219, 219, 219) | rgb(0, 0, 0)",
+      "spectrum-ProgressCircle-fillSubMask1: rgba(0, 0, 0, 0) | rgb(219, 219, 219) | rgb(219, 219, 219) | rgb(0, 0, 0)",
+      "spectrum-ProgressCircle-fill: rgba(0, 0, 0, 0) | rgb(109, 70, 255) | rgb(219, 219, 219) | rgb(0, 0, 0)",
+      "spectrum-ProgressCircle-fillMask2: rgba(0, 0, 0, 0) | rgb(219, 219, 219) | rgb(219, 219, 219) | rgb(0, 0, 0)",
+      "spectrum-ProgressCircle-fillSubMask2: rgba(0, 0, 0, 0) | rgb(219, 219, 219) | rgb(219, 219, 219) | rgb(0, 0, 0)",
+      "spectrum-ProgressCircle-fill: rgba(0, 0, 0, 0) | rgb(109, 70, 255) | rgb(219, 219, 219) | rgb(0, 0, 0)",
+    ],
+    "express": [
+      "spectrum-ProgressCircle: rgba(0, 0, 0, 0) | rgb(41, 41, 41) | rgb(41, 41, 41) | rgb(0, 0, 0)",
+      "spectrum-ProgressCircle-track: rgba(0, 0, 0, 0) | rgb(218, 218, 218) | rgb(41, 41, 41) | rgb(0, 0, 0)",
+      "spectrum-ProgressCircle-fills: rgba(0, 0, 0, 0) | rgb(41, 41, 41) | rgb(41, 41, 41) | rgb(0, 0, 0)",
+      "spectrum-ProgressCircle-fillMask1: rgba(0, 0, 0, 0) | rgb(41, 41, 41) | rgb(41, 41, 41) | rgb(0, 0, 0)",
+      "spectrum-ProgressCircle-fillSubMask1: rgba(0, 0, 0, 0) | rgb(41, 41, 41) | rgb(41, 41, 41) | rgb(0, 0, 0)",
+      "spectrum-ProgressCircle-fill: rgba(0, 0, 0, 0) | rgb(109, 70, 255) | rgb(41, 41, 41) | rgb(0, 0, 0)",
+      "spectrum-ProgressCircle-fillMask2: rgba(0, 0, 0, 0) | rgb(41, 41, 41) | rgb(41, 41, 41) | rgb(0, 0, 0)",
+      "spectrum-ProgressCircle-fillSubMask2: rgba(0, 0, 0, 0) | rgb(41, 41, 41) | rgb(41, 41, 41) | rgb(0, 0, 0)",
+      "spectrum-ProgressCircle-fill: rgba(0, 0, 0, 0) | rgb(109, 70, 255) | rgb(41, 41, 41) | rgb(0, 0, 0)",
+    ],
+    "light": [
+      "spectrum-ProgressCircle: rgba(0, 0, 0, 0) | rgb(41, 41, 41) | rgb(41, 41, 41) | rgb(0, 0, 0)",
+      "spectrum-ProgressCircle-track: rgba(0, 0, 0, 0) | rgb(218, 218, 218) | rgb(41, 41, 41) | rgb(0, 0, 0)",
+      "spectrum-ProgressCircle-fills: rgba(0, 0, 0, 0) | rgb(41, 41, 41) | rgb(41, 41, 41) | rgb(0, 0, 0)",
+      "spectrum-ProgressCircle-fillMask1: rgba(0, 0, 0, 0) | rgb(41, 41, 41) | rgb(41, 41, 41) | rgb(0, 0, 0)",
+      "spectrum-ProgressCircle-fillSubMask1: rgba(0, 0, 0, 0) | rgb(41, 41, 41) | rgb(41, 41, 41) | rgb(0, 0, 0)",
+      "spectrum-ProgressCircle-fill: rgba(0, 0, 0, 0) | rgb(109, 70, 255) | rgb(41, 41, 41) | rgb(0, 0, 0)",
+      "spectrum-ProgressCircle-fillMask2: rgba(0, 0, 0, 0) | rgb(41, 41, 41) | rgb(41, 41, 41) | rgb(0, 0, 0)",
+      "spectrum-ProgressCircle-fillSubMask2: rgba(0, 0, 0, 0) | rgb(41, 41, 41) | rgb(41, 41, 41) | rgb(0, 0, 0)",
+      "spectrum-ProgressCircle-fill: rgba(0, 0, 0, 0) | rgb(109, 70, 255) | rgb(41, 41, 41) | rgb(0, 0, 0)",
+    ],
+  },
   "Almost done": {
     "dark": [
       "spectrum-ProgressCircle: rgba(0, 0, 0, 0) | rgb(219, 219, 219) | rgb(219, 219, 219) | rgb(0, 0, 0)",
@@ -55281,13 +55581,13 @@ exports[`component colors status-light presets match the snapshot in light, dark
 {
   "A color of its own": {
     "dark": [
-      "spectrum-StatusLight: rgba(0, 0, 0, 0) | rgb(219, 219, 219) | rgb(219, 219, 219) | rgb(0, 0, 0)",
+      "spectrum-StatusLight: rgba(0, 0, 0, 0) | rgb(175, 175, 175) | rgb(175, 175, 175) | rgb(0, 0, 0)",
     ],
     "express": [
-      "spectrum-StatusLight: rgba(0, 0, 0, 0) | rgb(41, 41, 41) | rgb(41, 41, 41) | rgb(0, 0, 0)",
+      "spectrum-StatusLight: rgba(0, 0, 0, 0) | rgb(80, 80, 80) | rgb(80, 80, 80) | rgb(0, 0, 0)",
     ],
     "light": [
-      "spectrum-StatusLight: rgba(0, 0, 0, 0) | rgb(41, 41, 41) | rgb(41, 41, 41) | rgb(0, 0, 0)",
+      "spectrum-StatusLight: rgba(0, 0, 0, 0) | rgb(80, 80, 80) | rgb(80, 80, 80) | rgb(0, 0, 0)",
     ],
   },
   "Default": {
@@ -55324,6 +55624,17 @@ exports[`component colors status-light presets match the snapshot in light, dark
     ],
   },
   "Notice": {
+    "dark": [
+      "spectrum-StatusLight: rgba(0, 0, 0, 0) | rgb(219, 219, 219) | rgb(219, 219, 219) | rgb(0, 0, 0)",
+    ],
+    "express": [
+      "spectrum-StatusLight: rgba(0, 0, 0, 0) | rgb(41, 41, 41) | rgb(41, 41, 41) | rgb(0, 0, 0)",
+    ],
+    "light": [
+      "spectrum-StatusLight: rgba(0, 0, 0, 0) | rgb(41, 41, 41) | rgb(41, 41, 41) | rgb(0, 0, 0)",
+    ],
+  },
+  "One of the colors": {
     "dark": [
       "spectrum-StatusLight: rgba(0, 0, 0, 0) | rgb(219, 219, 219) | rgb(219, 219, 219) | rgb(0, 0, 0)",
     ],
@@ -59521,10 +59832,10 @@ exports[`component layout color-field presets match the snapshot 1`] = `
         "width": 303,
       },
       {
-        "height": 20,
+        "height": 0,
         "part": "spectrum-Textfield-validationIcon",
-        "top": 35,
-        "width": 20,
+        "top": -350,
+        "width": 0,
       },
       {
         "height": 32,

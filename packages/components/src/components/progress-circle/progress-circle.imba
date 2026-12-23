@@ -19,6 +19,7 @@ export tag ProgressCircle
 		ariaValueMin=(store.isIndeterminate ? null : '0')
 		ariaValueMax=(store.isIndeterminate ? null : '100')
 		ariaValueNow=(store.isIndeterminate ? null : String(store.clamped))
+		style=store.ownColorStyle
 	>
 		<div.spectrum-ProgressCircle-track>
 		<div.spectrum-ProgressCircle-fills>

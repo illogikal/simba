@@ -10,6 +10,11 @@ export const badgeDocs = defineDocs({
 		docs: "https://opensource.adobe.com/spectrum-css/?path=/docs/components-badge--docs",
 	},
 	props: {
+		ownColor: {
+			type: "color",
+			default: "",
+			group: "appearance",
+		},
 		label: {
 			type: "string",
 			default: "",
@@ -46,6 +51,7 @@ export const badgeDocs = defineDocs({
 		},
 	},
 	presets: [
+		{ id: "ownColor", values: { label: "Marketing", ownColor: "rgb(109 70 255)" } },
 		{ id: "default", values: { label: "Draft" } },
 		{ id: "shipped", values: { label: "Shipped", variant: "positive", icon: "Checkmark" } },
 		{ id: "failed", values: { label: "Failed", variant: "negative", icon: "AlertTriangle" } },
