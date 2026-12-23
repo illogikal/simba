@@ -2,11 +2,11 @@ import { types } from 'mobx-state-tree'
 import { storeActions, storeFactory } from '../../lib/store-tag'
 import { internalPath } from '../../lib/links'
 
-# 'primary' is Spectrum's plain blue link; 'secondary' takes the colour of the text around it
+# 'primary' is Spectrum's plain blue link; 'secondary' takes the color of the text around it
 # and shows it is a link by the underline alone.
 export const LINK_VARIANTS = ['primary', 'secondary']
 
-# Where the link sits: on the page, or on a picture or colour that fixes the text colour
+# Where the link sits: on the page, or on a picture or color that fixes the text color
 # whatever the theme says.
 export const LINK_TREATMENTS = ['standard', 'staticWhite', 'staticBlack']
 

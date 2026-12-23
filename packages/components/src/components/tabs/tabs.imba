@@ -68,12 +68,12 @@ export tag Tab
 #       <Tab key='usage'> "Usage"
 #
 #   <Tabs orientation='vertical' quiet>…        # down the side of a panel
-#   <Tabs emphasized selected='usage'>…         # accent colour, and open on Usage
+#   <Tabs emphasized selected='usage'>…         # accent color, and open on Usage
 #
 # All of its own data lives in a TabsStore (tabs.store.imba); the tabs are its children.
 #
 # **The line under the open tab is measured, not drawn in CSS.** Spectrum gives
-# `.spectrum-Tabs-selectionIndicator` its colour, its thickness and its transition and nothing
+# `.spectrum-Tabs-selectionIndicator` its color, its thickness and its transition and nothing
 # else: where it is and how long it is have to be set from the open tab's own box. That is why
 # the strip watches itself with a ResizeObserver — a font finishing loading, a panel opening
 # beside it or a window being made narrower all move the tabs, and a line that was placed once
@@ -128,7 +128,7 @@ export tag Tabs
 			const item = tab.querySelector('.spectrum-Tabs-item')
 			item.classList.toggle('is-selected', isOpen) if item
 
-	# Spectrum supplies the line's colour and its transition; where it goes is this.
+	# Spectrum supplies the line's color and its transition; where it goes is this.
 	def placeIndicator
 		return unless $indicator
 		const open = selectedTab

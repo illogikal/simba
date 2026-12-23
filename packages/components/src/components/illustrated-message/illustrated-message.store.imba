@@ -4,7 +4,7 @@ import { storeActions, storeFactory } from '../../lib/store-tag'
 
 # The drawings the component carries. Spectrum ships none in CSS — its illustrations are a
 # separate library — so these are simba's own line drawings, in the same spirit: one weight
-# of stroke, no fill, and `currentColor`, so they follow the theme and the text colour.
+# of stroke, no fill, and `currentColor`, so they follow the theme and the text color.
 # 'none' leaves the picture to you: put one in the `illustration` slot.
 # Every drawing a message can show: Adobe's own illustrations, plus `none` for a message with
 # words only. The drawings themselves come from illustrations.generated.ts.

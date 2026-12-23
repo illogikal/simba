@@ -80,7 +80,7 @@ A preview tag gets two props and nothing else: `values` (the playground's snapsh
 
 The stage around it: `background` is `auto` by default, which asks the spec's
 `stage(values)` whether this state wants a light, dark or default canvas; `vision` applies one
-of the `VISION_MODES` SVG filters (`vision.imba`) over the canvas for a colour-vision check.
+of the `VISION_MODES` SVG filters (`vision.imba`) over the canvas for a color-vision check.
 
 ## Routing, chunks and titles
 
@@ -134,7 +134,7 @@ and share their machinery:
   → `--spectrum-accent-color-900`). Most of Spectrum's ~2600 variables reach nothing simba
   ships, so `UsedBy` renders nothing at all rather than an empty label.
 - **`theme-insight.ts`** answers "what does changing this actually do?": dependents first,
-  component rules second, plus whether a chosen colour can still be read.
+  component rules second, plus whether a chosen color can still be read.
 - **`variable-row.imba`** is the one row shape all of them use — preview, name, where it is
   defined, value, what it inherits from, which components read it, whether it is overridden,
   and the row's own control. It exists because these were three different shapes showing three
@@ -143,7 +143,7 @@ and share their machinery:
 ## A theme of your own
 
 `theme-overrides.ts` holds overrides as `{ name, value, scope }`, scoped to both schemes
-(`all` → `.spectrum`) or one of them, because a colour that works on white rarely works on
+(`all` → `.spectrum`) or one of them, because a color that works on white rarely works on
 black. Applying them puts **one `<style>` element after the bundled CSS**, so they win on order
 rather than specificity, and the selectors repeat the class
 (`.spectrum--light.spectrum--light`) to match the specificity Imba's `:not(._0)` gives simba's
@@ -172,7 +172,7 @@ it takes a few seconds, and nothing else does.
 
 Code *samples* go through `highlight.ts`: a small, dependency-free, lossless highlighter —
 joining the tokens' text back together returns the input exactly, so copying a sample stays
-exact. It colours what helps reading a snippet, not a full grammar, and an unknown language
+exact. It colors what helps reading a snippet, not a full grammar, and an unknown language
 falls back to no highlighting rather than guessing. The code *editor* is the other case: it
 uses Imba's own grammar through Monaco. Don't try to share them.
 

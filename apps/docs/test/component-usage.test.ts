@@ -17,7 +17,7 @@ const sheets = [
 				}),
 			},
 			{
-				// exactly how button.styles.imba claims the accent colour
+				// exactly how button.styles.imba claims the accent color
 				selectorText: ".spectrum-Button.spectrum-Button--accent",
 				style: style({
 					"--spectrum-button-background-color-default": "var(--spectrum-accent-background-color-default)",
@@ -36,7 +36,7 @@ describe("which components a variable reaches", () => {
 	beforeEach(forgetComponentUsage);
 
 	test("through the alias chain, not only where the variable is named", () => {
-		// no button rule mentions the accent colour; it arrives through the alias
+		// no button rule mentions the accent color; it arrives through the alias
 		expect(componentsUsing("--spectrum-accent-color-900", sheets, ["button", "progress-circle"])).toEqual(["button"]);
 		expect(componentsUsing("--spectrum-accent-background-color-default", sheets, ["button"])).toEqual(["button"]);
 	});

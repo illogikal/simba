@@ -5,6 +5,7 @@ export { COLOR_FORMATS, COLOR_SPACES } from "../../lib/color";
 
 export interface ColorWheelProps {
 	hue: number;
+	color: string;
 	colorSpace: "hsv" | "oklch" | "okhsv";
 	format: "hex" | "rgb" | "hsl" | "oklch";
 	size: string;
@@ -21,7 +22,7 @@ export interface ColorWheelInstance extends ColorWheelProps, StoreActions<ColorW
 	readonly shownHelp: string;
 	readonly ariaInvalid: unknown;
 	readonly picked: unknown;
-	readonly color: string;
+	readonly derivedColor: string;
 	readonly swatch: string;
 	readonly detail: unknown;
 	readonly wheelStyle: string;

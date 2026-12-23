@@ -1,7 +1,7 @@
 /**
  * Whether a loupe above a handle at this point would be drawn off the top of the window.
  *
- * The bubble is the whole point of the loupe — it shows the colour the handle is covering — so
+ * The bubble is the whole point of the loupe — it shows the color the handle is covering — so
  * one that goes off the edge shows nothing, and the controls turn it over instead.
  *
  * `needed` is how much room it wants above the handle: the bubble's own height, measured from

@@ -111,6 +111,8 @@ const es: Messages = {
 		styles: "Estilos: ",
 		spectrumDocs: "Documentación de Spectrum CSS",
 		iconType: "nombre de icono de flujo de trabajo",
+		colorType: "color CSS",
+		colorListType: "colores CSS separados por comas",
 	},
 	docs: {
 		coerce: {
@@ -132,6 +134,11 @@ const es: Messages = {
 			progress: "Progreso",
 		},
 		values: {
+			corners: "Esquinas",
+			circular: "Circular",
+			color: "Color",
+			hue: "Tono",
+			opacity: "Opacidad",
 			photo: "Una foto",
 			photos: "Varias fotos",
 			papers: "Documentos",
@@ -187,7 +194,7 @@ const es: Messages = {
 			browser: "Ventana de navegador",
 			phone: "Teléfono",
 			both: "Los dos",
-			square: "El cuadrado de siempre",
+			square: "Cuadrado",
 			"hue-lightness": "Arcoíris: tono y claridad",
 			"hue-saturation": "Arcoíris: tono e intensidad",
 			hsv: "HSV",
@@ -198,7 +205,6 @@ const es: Messages = {
 			hsl: "hsl()",
 			x: "Cuánto color",
 			y: "Qué tan claro",
-			hue: "Tono",
 			saturation: "Cuánto color",
 			value: "Qué tan claro",
 			alpha: "Qué tan opaco",
@@ -293,6 +299,98 @@ const es: Messages = {
 		},
 	},
 	components: {
+		"color-field-group": {
+			name: "Grupo de campos de color",
+			description:
+				"Una lista de colores, un campo por fila, que se puede ampliar, recortar y reordenar. El valor es la misma lista separada por comas que toma un grupo de muestras.",
+			props: {
+				colors: { description: "Los colores, uno por línea o separados por comas." },
+				label: { description: "Las palabras sobre todo el grupo." },
+				addLabel: { description: "Lo que dice el botón del final." },
+				helpText: { description: "Lo que la página dice debajo." },
+				size: { description: "El tamaño de las filas." },
+				compact: { description: "Una fila con solo la muestra y el texto, para listas largas." },
+				colorSpace: { description: "El espacio en el que trabajan las filas." },
+				format: { description: "Cómo se escribe cada color." },
+				alpha: { description: "Permite que los colores sean translúcidos." },
+				spacePicker: { description: "Permite cambiar el espacio desde cada selector." },
+				variables: { description: "Permite que una fila contenga una variable CSS en vez de un color propio." },
+				maxColors: { description: "Cuántas filas puede haber. Cero es sin límite." },
+				disabled: { description: "Desactiva todo el grupo." },
+				readOnly: { description: "Muestra los colores sin dejar cambiarlos." },
+				dragging: { description: "Qué fila se está arrastrando. Se calcula, no se establece." },
+				dropAt: { description: "Dónde caería esa fila. Se calcula, no se establece." },
+			},
+			events: {
+				change: "Cambió un color, se añadió o quitó una fila, o cambió el orden.",
+			},
+			presets: {
+				default: "Predeterminado",
+				compact: "Compacto",
+				empty: "Vacío",
+				max: "Hasta un límite",
+				variables: "Del tema",
+				helpText: "Con texto de ayuda",
+				readOnly: "Solo lectura",
+				disabled: "Desactivado",
+			},
+		},
+		"color-field": {
+			name: "Campo de color",
+			description:
+				"Un campo de texto con un color y una muestra al final que abre un selector. Se acepta todo lo que el navegador lee — hex, nombre, rgb — y se devuelve siempre de una forma.",
+			props: {
+				value: {
+					description: "El color. Se escribe en el formato elegido en cuanto se lee como color y se deja el campo.",
+				},
+				label: { description: "Las palabras sobre el campo." },
+				placeholder: { description: "El texto fantasma dentro del campo, antes de escribir nada." },
+				size: { description: "El tamaño del campo." },
+				quiet: { description: "Lo dibuja con una línea debajo en vez de un recuadro." },
+				sideLabel: { description: "Pone la etiqueta al lado del campo en vez de encima." },
+				fullWidth: { description: "Deja que el campo ocupe todo el ancho disponible." },
+				disabled: { description: "El campo no admite nada y el teclado lo salta." },
+				readOnly: { description: "El color se puede leer y copiar, pero no cambiar." },
+				required: { description: "Hay que rellenarlo antes de enviar un formulario." },
+				validation: { description: "Lo que la página dice del color. Lo que no es un color está mal de todos modos." },
+				helpText: { description: "La línea bajo el campo." },
+				errorText: { description: "La línea bajo el campo cuando el color está mal, en lugar de la ayuda." },
+				name: { description: "Cómo se llama el campo al enviarlo con un formulario." },
+				colorSpace: { description: "En qué espacio trabaja el selector y se escribe el valor." },
+				format: { description: "La forma en que se escribe el color: hex, rgb, hsl u oklch." },
+				alpha: { description: "Permite que el color sea translúcido y da al selector un control de alfa." },
+				spacePicker: { description: "Permite cambiar el espacio de color desde el selector." },
+				mode: { description: "Para qué sirve el campo: un color entero, solo un tono o solo una opacidad." },
+				variables: {
+					description:
+						"Permite que una variable CSS haga de color: se conserva tal como se escribió y se muestra como se resuelve.",
+				},
+				placeholderColor: {
+					description: "Un color que se muestra en la muestra mientras el campo está vacío. Nunca se escribe.",
+				},
+				resolved: { description: "El color que da la variable del campo en esta página. Se calcula, no se establece." },
+				chain: { description: "Las variables por las que pasa la del campo, en orden. Se calcula, no se establece." },
+				palette: { description: "Colores ofrecidos antes del área, uno por línea o separados por comas." },
+				open: { description: "Si el selector está abierto." },
+			},
+			events: {
+				change: "El color quedó fijado: escrito y terminado, o elegido.",
+				input: "El color mientras un control sigue moviéndose o aún se está escribiendo.",
+				open: "El selector se abrió o se cerró.",
+			},
+			presets: {
+				hue: "Solo tono",
+				opacity: "Solo opacidad",
+				default: "Por defecto",
+				named: "Un color por su nombre",
+				palette: "Con colores a mano",
+				alpha: "Translúcido",
+				oklch: "En OKLCH",
+				invalid: "No es un color",
+				sideLabel: "Etiqueta al lado",
+				disabled: "Desactivado",
+			},
+		},
 		table: {
 			name: "Tabla",
 			description:
@@ -957,7 +1055,7 @@ const es: Messages = {
 				positive: "Positivo",
 				notice: "Aviso",
 				negative: "Negativo",
-				colour: "Color propio",
+				color: "Color propio",
 				disabled: "Deshabilitado",
 			},
 			slots: {
@@ -1595,7 +1693,7 @@ const es: Messages = {
 				underline: "Subrayado",
 				full: "Línea entera",
 				thin: "Franja fina",
-				aColourOfYourOwn: "Color propio",
+				aColorOfYourOwn: "Color propio",
 			},
 			demo: { fromTheSlot: "desde el hueco", fromTheStore: "desde el store" },
 			slots: {
@@ -2413,7 +2511,7 @@ const es: Messages = {
 				},
 				index: { description: "En qué estado está ahora." },
 				size: { description: "Tamaño del botón." },
-				treatment: { description: "El discreto quita el fondo hasta que el puntero pasa por encima." },
+				quiet: { description: "Quita el fondo hasta que se pasa por encima del botón. Activado por defecto." },
 				emphasized: { description: "Lo dibuja en el color de acento en lugar de en gris." },
 				hideLabel: { description: "Mostrar solo el icono; el nombre queda para los lectores de pantalla." },
 				disabled: { description: "El botón no se puede pulsar y el teclado lo salta." },
@@ -2504,6 +2602,10 @@ const es: Messages = {
 			description:
 				"El anillo que elige un tono, con sitio en el centro para un área de color que elija el resto. Juntos son un selector de color completo.",
 			props: {
+				color: {
+					description:
+						"El color, en ambos sentidos: al establecerlo el control se mueve ahí; al mover el control se reescribe.",
+				},
 				hue: { description: "Dónde está el tirador en el anillo, de 0 a 360." },
 				size: { description: "Qué tan ancha se dibuja la rueda entera, como lo escribe CSS." },
 				thickness: { description: "Qué tan grueso es el anillo. Lo que queda en el centro es para un área de color." },
@@ -2540,6 +2642,10 @@ const es: Messages = {
 				"Una parte de un color a lo largo de una pista: el tono con el que se dibuja un área de color, o cuánto color, qué tan claro o qué tan opaco es.",
 			props: {
 				channel: { description: "Qué parte del color recorre la pista." },
+				color: {
+					description:
+						"El color, en ambos sentidos: al establecerlo el control se mueve ahí; al mover el control se reescribe.",
+				},
 				hue: { description: "El tono en el que se mantienen los demás canales. La pista de tono no lo usa." },
 				vertical: { description: "Una columna en vez de una fila, como va un deslizante junto a un área de color." },
 				length: { description: "Qué tan larga se dibuja la pista, como lo escribe CSS." },
@@ -2587,6 +2693,10 @@ const es: Messages = {
 			description:
 				"El cuadrado que elige cuánto color hay y qué tan claro es; el tono viene de un control deslizante o de una rueda al lado.",
 			props: {
+				color: {
+					description:
+						"El color, en ambos sentidos: al establecerlo el control se mueve ahí; al mover el control se reescribe.",
+				},
 				hue: {
 					description: "El tono con el que se dibuja el cuadrado, de 0 a 360. Lo fija un deslizante o una rueda.",
 				},
@@ -2842,7 +2952,7 @@ const es: Messages = {
 				description: { description: "Una línea o dos sobre lo que representa la tarjeta." },
 				coverPhoto: { description: "La imagen de arriba, o la del lado cuando la tarjeta está tumbada." },
 				footer: { description: "La letra pequeña bajo el cuerpo. Spectrum la omite en una tarjeta tumbada." },
-				variant: { description: "Estándar dibuja la tarjeta como un panel con borde; discreta lo quita." },
+				quiet: { description: "Sin borde, para una cuadrícula de tarjetas en una página que ya es una superficie." },
 				orientation: { description: "De pie, con la imagen sobre las palabras, o tumbada con la imagen al lado." },
 				selectable: { description: "La tarjeta se puede elegir: responde al clic y a Intro, y dice qué es." },
 				selected: { description: "La tarjeta está elegida." },
@@ -3159,9 +3269,7 @@ const es: Messages = {
 				size: {
 					description: "Tamaño del botón.",
 				},
-				treatment: {
-					description: "Relleno o discreto: sin fondo hasta que se pasa el cursor.",
-				},
+				quiet: { description: "Quita el fondo hasta que se pasa por encima del botón." },
 				emphasized: {
 					description: "Colorea el estado seleccionado con el color de acento en lugar de gris.",
 				},

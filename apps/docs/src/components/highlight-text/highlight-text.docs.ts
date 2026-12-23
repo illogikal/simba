@@ -20,7 +20,7 @@ export const highlightTextDocs = defineDocs({
 			options: enumOptions(HIGHLIGHT_TEXT_COLORS),
 		},
 		customColor: {
-			type: "string",
+			type: "color",
 			default: "",
 			group: "appearance",
 		},
@@ -44,7 +44,7 @@ export const highlightTextDocs = defineDocs({
 		{ id: "underline", values: { treatment: "underline", color: "blue" } },
 		{ id: "full", values: { treatment: "full", color: "green" } },
 		{ id: "thin", values: { weight: 0.25, color: "magenta" } },
-		{ id: "aColourOfYourOwn", values: { customColor: "rgb(0 0 0 / 0.12)" } },
+		{ id: "aColorOfYourOwn", values: { customColor: "rgb(0 0 0 / 0.12)" } },
 	],
 	slots: ["default"],
 	mods: [],

@@ -97,12 +97,12 @@ interface Drawing {
 }
 
 /**
- * Adobe's older drawings paint themselves with the global colour tokens of Spectrum 1
+ * Adobe's older drawings paint themselves with the global color tokens of Spectrum 1
  * (`--spectrum-global-color-gray-50`), which this library's token set does not carry. Those
  * names map one for one onto the ones it does, and the old name is left as the fallback so a
  * page that still defines it is not broken.
  */
-function colours(value: string): string {
+function colors(value: string): string {
 	return value.replace(
 		/var\(--spectrum-global-color-([a-z0-9-]+)\)/g,
 		"var(--spectrum-$1, var(--spectrum-global-color-$1))",
@@ -112,7 +112,7 @@ function colours(value: string): string {
 /** The attributes of one element, as written. */
 function attributesOf(markup: string): Record<string, string> {
 	const found: Record<string, string> = {};
-	for (const match of markup.matchAll(/([a-zA-Z-]+)="([^"]*)"/g)) found[match[1] ?? ""] = colours(match[2] ?? "");
+	for (const match of markup.matchAll(/([a-zA-Z-]+)="([^"]*)"/g)) found[match[1] ?? ""] = colors(match[2] ?? "");
 	return found;
 }
 

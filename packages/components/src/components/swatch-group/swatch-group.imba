@@ -16,12 +16,12 @@ export * from './swatch-group.store'
 #   	<Swatch color='#4bcf7f' label='Celery'>
 #   	<Swatch image='/linen.png' label='Linen'>
 #
-# The colours can come from the store, as `colors`, or the page can write `<Swatch>` children
-# itself. Children win: a page with its own names and images for each colour should not have to
+# The colors can come from the store, as `colors`, or the page can write `<Swatch>` children
+# itself. Children win: a page with its own names and images for each color should not have to
 # flatten them into a string first, and the group then only lays them out.
 #
 # The group is one tab stop, and the arrow keys move between the swatches inside it, which is
-# how a grid of colour is got through with a keyboard.
+# how a grid of color is got through with a keyboard.
 export tag SwatchGroup
 	get swatchElements
 		Array.from(self.querySelectorAll('.spectrum-Swatch'))

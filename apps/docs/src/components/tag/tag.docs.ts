@@ -24,7 +24,7 @@ export const tagDocs = defineDocs({
 			options: enumOptions(TAG_COLORS),
 		},
 		soft: { type: "boolean", default: false, group: "appearance" },
-		ownColor: { type: "string", default: "", group: "appearance" },
+		ownColor: { type: "color", default: "", group: "appearance" },
 		invalid: { type: "boolean", default: false, group: "state" },
 		disabled: { type: "boolean", default: false, group: "state" },
 		value: { type: "string", default: "", group: "content" },

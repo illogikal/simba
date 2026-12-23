@@ -3,9 +3,9 @@
 # Spectrum draws both states on the components that are text fields underneath — the combo box
 # and the date picker carry `.is-valid` and `.is-invalid`, with a checkmark or an alert icon in
 # the field — and `.is-invalid` alone on the checkbox. It draws neither on a dial or on the
-# colour controls, which have no field around them to colour.
+# color controls, which have no field around them to color.
 #
-# So those get the state the same way, in one place: a ring in the positive or negative colour
+# So those get the state the same way, in one place: a ring in the positive or negative color
 # around the control itself. Any component that uses it adds `spectrum-Validated` plus
 # `is-valid` / `is-invalid` to the element the ring belongs on, and imports this file.
 #

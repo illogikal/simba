@@ -335,7 +335,7 @@ global css .spectrum-Checkbox-host.is-full-width, .spectrum-Checkbox-host.is-ful
 	display: flex
 	inline-size: 100%
 
-# Spectrum colours `.spectrum-Checkbox-checkmark` and `-partialCheckmark` and animates them in,
+# Spectrum colors `.spectrum-Checkbox-checkmark` and `-partialCheckmark` and animates them in,
 # but never sizes them: the tick and the dash are Spectrum's own UI icons, and this is the room
 # the box leaves for them.
 global css .spectrum-Checkbox-host .spectrum-Checkbox-checkmark
@@ -346,7 +346,7 @@ global css .spectrum-Checkbox-host .spectrum-Checkbox-partialCheckmark
 	inline-size: 14px
 	block-size: 14px
 
-# A read-only checkbox is not disabled: it keeps its colour and stays in the tab order, and
+# A read-only checkbox is not disabled: it keeps its color and stays in the tab order, and
 # only the pointer says that nothing will happen.
 global css .spectrum-Checkbox-host .spectrum-Checkbox.is-readOnly
 	cursor: default

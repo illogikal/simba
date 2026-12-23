@@ -41,7 +41,7 @@ tag SwatchRow
 export tag ColorStudioPage
 	studio = createColorStudio!
 	# The library's own controls do the picking. The studio store stays the page's single
-	# source of truth — a colour can also arrive by typing, by a swatch or out of an image —
+	# source of truth — a color can also arrive by typing, by a swatch or out of an image —
 	# so these three follow it, and hand what they pick straight back.
 	area = createColorAreaStore({ size: '100%' })
 	hueTrack = createColorSliderStore({ channel: 'hue', length: '100%' })
@@ -54,7 +54,7 @@ export tag ColorStudioPage
 	#names = null
 
 	# studio → the three controls. Called on mount and from the snapshot listener below, so a
-	# colour typed into the field or lifted from an image moves them too.
+	# color typed into the field or lifted from an image moves them too.
 	def syncPickers
 		const { h, s, v } = studio.hsv
 		area.update({ hue: h, x: s, y: v, alpha: studio.alpha })

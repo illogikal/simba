@@ -154,7 +154,7 @@ global css .spectrum-ColorWheel-border
 	box-shadow: inset 0 0 0 var(--spectrum-colorwheel-border-width) var(--spectrum-colorwheel-border-color)
 	mask: radial-gradient(circle at center, rgb(0 0 0 / 0%) calc(50% - var(--spectrum-colorwheel-track-width)), #000 calc(50% - var(--spectrum-colorwheel-track-width)))
 
-# What is nested inside a wheel — a colour area, usually — sits in the hole, as the square that
+# What is nested inside a wheel — a color area, usually — sits in the hole, as the square that
 # fits inside the circle: the diameter less the ring, over the square root of two.
 global css .spectrum-ColorWheel-host .spectrum-ColorWheel-inner
 	position: absolute

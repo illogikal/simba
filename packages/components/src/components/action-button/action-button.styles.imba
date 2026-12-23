@@ -459,19 +459,19 @@ global css .spectrum-ActionButton-status
 	white-space: nowrap
 	border: 0
 
-# Pending keeps the button's own colours, a little faded, rather than Spectrum's disabled
+# Pending keeps the button's own colors, a little faded, rather than Spectrum's disabled
 # grey: it is busy, not unavailable. As on Button.
 global css .spectrum-ActionButton-host .spectrum-ActionButton.is-pending
 	cursor: default
 	opacity: 0.7
 
-# the pending spinner takes the button's text colour, so it shows on every variant
+# the pending spinner takes the button's text color, so it shows on every variant
 global css .spectrum-ActionButton-host .spectrum-ActionButton .spectrum-ProgressCircle
 	--mod-progress-circle-fill-border-color: currentColor
 	--mod-progress-circle-track-border-color: color-mix(in srgb, currentColor 30%, transparent)
 
 # The nine variants, generated from one table against the action button's own Spectrum
-# tokens so they match the Button's colours exactly. `neutral` is Spectrum's own look and
+# tokens so they match the Button's colors exactly. `neutral` is Spectrum's own look and
 # sets nothing. The yellow fills for `warning` are the ones button.styles.imba defines per
 # theme (--isn-button-warning-fill*), because the yellow scale runs the other way in dark
 # themes; both components read the same three variables.
@@ -836,8 +836,8 @@ global css .spectrum-ActionButton-host .spectrum-ActionButton.spectrum-ActionBut
 	--mod-actionbutton-content-color-focus: var(--spectrum-black)
 	--spectrum-actionbutton-content-color-selected: var(--spectrum-black)
 
-# A quiet button has no fill, so a quiet coloured one wears its colour on the icon and the
-# label instead of behind them — the same colours the outlined look uses for its content, with
+# A quiet button has no fill, so a quiet colored one wears its color on the icon and the
+# label instead of behind them — the same colors the outlined look uses for its content, with
 # no border, and the family's own tint under the pointer rather than Spectrum's grey. Without
 # these, the variant rules above put the fill back that `--quiet` had just taken away, and a
 # quiet success button came out as a solid green block.

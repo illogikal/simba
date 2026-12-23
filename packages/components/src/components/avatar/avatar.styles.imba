@@ -123,7 +123,7 @@ global css .spectrum-Avatar-initials
 	line-height: 1
 	user-select: none
 
-# the dark theme's colours are brighter, so white sits on a step darker there
+# the dark theme's colors are brighter, so white sits on a step darker there
 global css .spectrum--dark .spectrum-Avatar-initials
 	background: var(--isn-avatar-initials-dark)
 

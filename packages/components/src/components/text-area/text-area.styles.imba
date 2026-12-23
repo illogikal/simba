@@ -36,7 +36,7 @@ global css .spectrum-TextArea .spectrum-Textfield-input.spectrum-TextArea-input
 	inline-size: 100%
 	block-size: auto
 
-# Past the limit the count says so in the colour an error is written in.
+# Past the limit the count says so in the color an error is written in.
 global css .spectrum-Textfield-characterCount.spectrum-TextArea-count.is-over
 	color: var(--spectrum-negative-content-color-default)
 

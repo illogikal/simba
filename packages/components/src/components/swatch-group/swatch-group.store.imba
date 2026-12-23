@@ -6,35 +6,35 @@ export const SWATCH_GROUP_SIZES = ['XS', 'S', 'M', 'L']
 export const SWATCH_GROUP_DENSITY = ['compact', 'regular', 'spacious']
 export const SWATCH_GROUP_SELECTION = ['none', 'single', 'multiple']
 
-# A list written as one string: one per line, or separated by commas. The colours a page hands
+# A list written as one string: one per line, or separated by commas. The colors a page hands
 # over are usually already a list like that — '#f50, #0af, var(--brand)'.
 const asList = do(text)
 	return [] unless text and text.length > 0
 	text.split(/[\n,]/).map(do $1.trim!).filter(do $1.length > 0)
 
-# Everything a SwatchGroup shows: the colours it lays out, how tightly, and which of them are
+# Everything a SwatchGroup shows: the colors it lays out, how tightly, and which of them are
 # picked. Add a field per attribute; `<SwatchGroup density='compact'>` sets it.
 #
-# The colours can come from here, as `colors`, or the page can write `<Swatch>` children itself.
+# The colors can come from here, as `colors`, or the page can write `<Swatch>` children itself.
 # Given children, this store lays them out and leaves what they show to them: a page with its
-# own names and images for each colour should not have to flatten them into a string first.
+# own names and images for each color should not have to flatten them into a string first.
 export const SwatchGroupStore = types.model('SwatchGroupStore', {
-	# the colours, one per line or separated by commas, in any form CSS takes
+	# the colors, one per line or separated by commas, in any form CSS takes
 	colors: types.optional(types.string, '')
 	label: types.optional(types.string, '')
 	size: types.optional(types.enumeration('SwatchGroupSize', SWATCH_GROUP_SIZES), 'M')
-	# How much room there is between them. A tight grid reads as one surface of colour; a loose
+	# How much room there is between them. A tight grid reads as one surface of color; a loose
 	# one reads as separate things to choose from.
 	density: types.optional(types.enumeration('SwatchGroupDensity', SWATCH_GROUP_DENSITY), 'regular')
 	selection: types.optional(types.enumeration('SwatchGroupSelection', SWATCH_GROUP_SELECTION), 'single')
-	# which colours are picked, by the same names as `colors`
+	# which colors are picked, by the same names as `colors`
 	selected: types.optional(types.string, '')
 	# the outline every swatch in the group is drawn with (swatch.store.imba)
 	border: types.optional(types.enumeration('SwatchGroupBorder', SWATCH_BORDERS), 'default')
 	rounding: types.optional(types.enumeration('SwatchGroupRounding', SWATCH_ROUNDING), 'default')
 	disabled: types.optional(types.boolean, no)
 	# Which swatch the arrow keys are on. One tab stop for the group, then the arrow keys
-	# between the swatches, which is how a grid of colour is got through with a keyboard.
+	# between the swatches, which is how a grid of color is got through with a keyboard.
 	active: types.optional(types.number, 0)
 }).views(do(store)
 	{
@@ -68,7 +68,7 @@ export const SwatchGroupStore = types.model('SwatchGroupStore', {
 	{
 		...storeActions(store)
 
-		# Picks a colour, or unpicks it where it was already picked. One at a time replaces what
+		# Picks a color, or unpicks it where it was already picked. Single replaces what
 		# was picked; several at a time add to it.
 		select: do(name)
 			return unless store.picks and name

@@ -104,7 +104,7 @@ export tag Slider
 			if store.label or store.showValue
 				# The number is drawn for the eye only: the handle's own input already says it,
 				# and a `textbox` with no name of its own is a fault to a checker (axe:
-				# aria-input-field-name). The dimmed colour of a disabled slider is Spectrum's
+				# aria-input-field-name). The dimmed color of a disabled slider is Spectrum's
 				# and is below the contrast floor on purpose, so the row says it belongs to
 				# something switched off and a checker skips it rather than reporting the design.
 				<div.spectrum-Slider-labelContainer
@@ -120,7 +120,7 @@ export tag Slider
 						<svg viewBox='0 0 240 16' preserveAspectRatio='none' focusable='false' aria-hidden='true'>
 							<path d='M240,4v8c0,2.3-1.9,4.1-4.2,4L1,9C0.4,9,0,8.5,0,8c0-0.5,0.4-1,1-1l234.8-7C238.1-0.1,240,1.7,240,4z'>
 				else
-					# The track is drawn in pieces so each can be coloured on its own: before the
+					# The track is drawn in pieces so each can be colored on its own: before the
 					# handle, between two handles, and after. Spectrum's CSS picks them out by
 					# their order, which is why they are written as separate elements rather
 					# than one track with a fill over it.

@@ -288,8 +288,8 @@ global css .spectrum-AssetCard .spectrum-AssetCard-asset .spectrum-Asset-image, 
 global css .spectrum-AssetCard[role="checkbox"]
 	cursor: pointer
 
-# The checkmark drawn in the indicator, in place of Spectrum's own checkbox. Spectrum colours
-# the indicator's content white, which is right for the number on the accent-coloured badge of
+# The checkmark drawn in the indicator, in place of Spectrum's own checkbox. Spectrum colors
+# the indicator's content white, which is right for the number on the accent-colored badge of
 # an ordered card and invisible on the white badge of a ticked one.
 global css .spectrum-AssetCard .spectrum-AssetCard--checkboxSelection .spectrum-AssetCard-selectionIndicator svg, .spectrum-AssetCard.spectrum-AssetCard--checkboxSelection .spectrum-AssetCard-selectionIndicator svg
 	color: var(--spectrum-neutral-content-color-default)

@@ -131,9 +131,9 @@ global css .spectrum-DropZone-pick
 	color: var(--mod-drop-zone-link-color, var(--spectrum-accent-content-color-default))
 	text-decoration: underline
 
-# A zone with something over it tints its background with the accent colour, which the accent
-# text colour then sits on at about 3:1 — axe fails it, and so does anyone reading it in
-# daylight. The darker step of the same colour clears 4.5:1 on the tint.
+# A zone with something over it tints its background with the accent color, which the accent
+# text color then sits on at about 3:1 — axe fails it, and so does anyone reading it in
+# daylight. The darker step of the same color clears 4.5:1 on the tint.
 global css .spectrum-DropZone.is-dragged .spectrum-DropZone-pick
 	color: var(--mod-drop-zone-link-color-dragged, var(--spectrum-accent-content-color-down))
 
@@ -176,7 +176,7 @@ global css .spectrum-DropZone-filled
 global css .spectrum-DropZone-clear
 	margin-block-start: var(--spectrum-spacing-75)
 
-# What was turned away. Said in the notice colour rather than the negative one — nothing has
+# What was turned away. Said in the notice color rather than the negative one — nothing has
 # gone wrong, the zone simply does not take that kind of file.
 global css .spectrum-DropZone-refused
 	margin: var(--spectrum-spacing-100) 0 0
@@ -245,7 +245,7 @@ global css .spectrum-DropZone-fileName
 	color: var(--spectrum-neutral-content-color-default)
 
 # The link for adding more sits on a filled zone, and a filled zone is tinted with the accent
-# colour — the link colour the browse link uses is that same accent, which leaves about 3.2:1
+# color — the link color the browse link uses is that same accent, which leaves about 3.2:1
 # against it in both themes. This one is drawn in a deeper shade of the accent, which keeps it
 # reading as a link and clears 4.5:1 in light and dark alike.
 global css .spectrum-DropZone-more

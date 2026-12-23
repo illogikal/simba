@@ -1,7 +1,7 @@
 # The press animation every button shares.
 #
 # A button that moves under the finger feels like a button. Spectrum already changes a
-# button's colour while it is held, but on a phone the finger covers the colour it changes —
+# button's color while it is held, but on a phone the finger covers the color it changes —
 # a small scale is visible around the edges, where the finger isn't.
 #
 # `:active` is what both a mouse press and a touch press set, so there is no JavaScript here
@@ -26,7 +26,7 @@ global css .spectrum-Pressable@active@not(@disabled)@not(.is-disabled)
 global css .spectrum-Pressable@active@not(@disabled)@not(.is-disabled)@hover
 	transform: scale(0.96)
 
-# Some people get motion sick from movement, and some simply don't want it. The colour change
+# Some people get motion sick from movement, and some simply don't want it. The color change
 # Spectrum does by itself is still there.
 #
 # The selector repeats the @not()s above on purpose: each one adds specificity, so a shorter

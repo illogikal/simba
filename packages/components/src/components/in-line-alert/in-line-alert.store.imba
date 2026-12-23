@@ -2,7 +2,7 @@ import { types } from 'mobx-state-tree'
 import { storeActions, storeFactory } from '../../lib/store-tag'
 import { strings } from '../../lib/strings'
 
-# What the alert is about. 'neutral' is Spectrum's plain one, with no colour and no icon.
+# What the alert is about. 'neutral' is Spectrum's plain one, with no color and no icon.
 export const IN_LINE_ALERT_VARIANTS = ['neutral', 'info', 'positive', 'notice', 'negative']
 
 # How a screen reader is told about it. 'none' is right for an alert that is on the page from

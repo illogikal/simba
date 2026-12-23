@@ -108,7 +108,7 @@ const RULES: Record<Exclude<Language, "text">, Rule[]> = {
 	css: [
 		[/\/\*[\s\S]*?(?:\*\/|$)/y, "comment"],
 		...STRINGS.slice(1),
-		// a custom property is the thing to see in a theme file, so it gets its own colour
+		// a custom property is the thing to see in a theme file, so it gets its own color
 		[/--[\w-]+(?=\s*:)/y, "property"],
 		[/[a-z-]+(?=\s*:)/y, "property"],
 		[/@[a-z-]+/y, "keyword"],

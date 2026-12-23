@@ -419,22 +419,22 @@ global css .spectrum-Tag .spectrum-Tag-clearButton
 	--mod-clear-button-height: var(--mod-tag-height, var(--spectrum-tag-height))
 	padding-block: 0
 
-# ---- Colours, the set the Badge offers
+# ---- Colors, the set the Badge offers
 #
 # Spectrum gives the Tag sizes and nothing else, so these are built the way the Badge's are:
-# from the palette's own background tokens, and set through the Tag's colour tokens rather
+# from the palette's own background tokens, and set through the Tag's color tokens rather
 # than as plain properties, so that the border, the clear button and the hover and focus
-# states follow the colour instead of arguing with it.
+# states follow the color instead of arguing with it.
 #
 # A soft tag is the same hue held back: a tint of it behind the words, and the words in the
 # hue's own dark step. Both ramps turn over with the theme, so one pair of steps serves
 # light and dark.
 #
-# `emphasized` keeps its meaning on top of a colour rather than losing to it. Spectrum sets
+# `emphasized` keeps its meaning on top of a color rather than losing to it. Spectrum sets
 # the emphasized background as a property, not through the token the rest of the file
-# reads, so a colour that set only the ordinary token would be thrown away the moment a tag
-# was emphasized. Each colour sets the emphasized tokens too, one step stronger: emphasis
-# still says this tag matters, in the colour it was given.
+# reads, so a color that set only the ordinary token would be thrown away the moment a tag
+# was emphasized. Each color sets the emphasized tokens too, one step stronger: emphasis
+# still says this tag matters, in the color it was given.
 
 global css .spectrum-Tag--accent
 	--spectrum-tag-background-color: var(--spectrum-accent-background-color-default)
@@ -836,7 +836,7 @@ global css .spectrum-Tag--magenta-soft
 	--spectrum-tag-background-color-emphasized-hover: var(--spectrum-magenta-400)
 	--spectrum-tag-border-color-emphasized-hover: var(--spectrum-magenta-600)
 
-# A colour of the page's own. The `ownColor` prop writes `--mod-tag-background-color` and
+# A color of the page's own. The `ownColor` prop writes `--mod-tag-background-color` and
 # its companions straight onto the element, which beats any stylesheet — a prop set beside
 # the tag should outrank one set elsewhere, and inline is the only way to say so without
 # guessing at specificity. A page with no prop to set reaches the same hooks from CSS

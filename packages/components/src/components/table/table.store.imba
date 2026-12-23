@@ -58,7 +58,7 @@ export const TableStore = types.model('TableStore', {
 	density: types.optional(types.enumeration('TableDensity', TABLE_DENSITY), 'regular')
 	# No outline around the whole table, for one that sits inside a panel of its own.
 	quiet: types.optional(types.boolean, no)
-	# Picked rows in the accent colour rather than grey.
+	# Picked rows in the accent color rather than grey.
 	emphasized: types.optional(types.boolean, no)
 	# Whether the columns can be sorted. The table says which column and which way; it does not
 	# sort the rows itself, because the page knows what its values mean — a date column sorts by
@@ -171,7 +171,7 @@ export const TableStore = types.model('TableStore', {
 				store.set('sortDirection', 'asc')
 		# type: (key: string) => unknown
 
-		# Ticks a row, or unticks it where it was already ticked. One at a time replaces what
+		# Ticks a row, or unticks it where it was already ticked. Single replaces what
 		# was ticked; several at a time add to it.
 		select: do(key)
 			return unless store.picks and key

@@ -939,7 +939,7 @@ not a port. All of these are fixed in the new ones:
   appeared rather than fading in. It goes on in a `requestAnimationFrame` now.
 - **A menu you can pick from does its own picking.** `selection` was only deciding what the
   rows were called for a screen reader; pressing one did nothing until the page listened for
-  `select` and set `selected` back. The Menu ticks the row itself — one at a time, or several
+  `select` and set `selected` back. The Menu ticks the row itself — ingle, or several
   — and a menu of actions still leaves its rows alone.
 - **A local `display` rule beat Spectrum's layout for the third time** (illustrated message,
   then the drop zone's message, now the meter): the scaffold's `display: inline-block` on
@@ -2195,3 +2195,235 @@ The docs preview filled the zone by calling `took`, the action for a real drop �
 "turned away" notice as part of doing its job. That quietly wiped out the one preset whose whole
 purpose is showing that notice. Putting the files in place directly left it alone. When a demo
 stands in for a user action, it is worth asking what else that action does.
+
+## Colour field
+
+### A field that rewrites you while you type is unusable
+
+`#66` is on the way to `#663399`. A field that normalises on every keystroke turns it into
+something else before you arrive. So what is typed is stored letter for letter and parsed only on
+commit. The same split is worth making in any field that has an opinion about its own contents: one
+action for what the person is saying, another for what the field makes of it once they stop.
+
+### A wrapper owns the events that leave it
+
+`ColorField` holds a text field, a colour area, two sliders, a swatch group and a picker. Every one
+of them sends out events called `input` or `change`, and left alone they carry on past the wrapper
+and reach the page looking exactly like the wrapper's own. A drag in the colour area put `33.6` in
+the box this way — the area's number, read as the field's value. Anything a wrapper does not stop,
+it is implicitly claiming. Stop them all at the boundary and emit your own.
+
+### Same specificity means load order decides, and load order is not yours
+
+`.spectrum-ColorField-swatch` and the swatch package's rules weigh the same, and the swatch
+stylesheet loads later, so it won and the field grew to twice its height. Qualifying as
+`.spectrum-Swatch.spectrum-ColorField-swatch` wins by one class. Any component reaching into
+another's styles should assume it is the one that loads first.
+
+### A control inside a field needs room, not the field's height
+
+A swatch the full height of the field reads as a block stuck on the end. One size down reads as a
+colour sitting in a box. The rule now is one step below the field: M carries S, S carries XS.
+
+### An overlay inside an overlay is not inside it in the DOM
+
+The colour field's popover holds a picker, and the picker's menu is placed at the end of the page.
+A press on a menu option therefore reads to the popover as a press outside itself, and choosing a
+colour space shut the picker that was being used. The popover now stops dismissing while that menu
+is up. Any overlay that contains a control with a menu of its own has this problem, and it is the
+same root as the keydown note below: what is nested on the screen may not be nested in the tree.
+
+### A portalled popover is outside your keydown handler
+
+The card is placed at the end of the page, so Escape pressed inside it never reached the host.
+The handler has to be on both. And closing it has to put focus somewhere deliberate — the card it
+was in is gone, so without that focus falls to the body and the reader loses their place.
+
+### An import without `from` is still an import
+
+The focused test runner matched `from '../x/…'` and so never saw `import '../x/x.styles'`. Two
+components depended on the text field's stylesheet and were being skipped. A stylesheet moves
+things on a page as well as markup does; it counts.
+
+## Colour fields across the site
+
+### A slot takes elements, and a condition is not one
+
+A child carrying `slot='end'` is matched to its slot by the element. Wrap it in a bare `if` and
+nothing renders at all — no warning, no node, just a missing control. What carries the slot has
+to be the element, so the conditional goes inside it: one row at the end of the field, with the
+clear button appearing and disappearing within it.
+
+### A reference is worth keeping, so do not normalise it away
+
+A field that accepts `var(--spectrum-blue-900)` and writes back `#3b63fb` has quietly turned a
+page that follows the theme into one that does not. The reference is the value; what it comes out
+as is shown beside it. Only an explicit pick from the picker replaces it, because that is someone
+choosing a colour rather than a source for one.
+
+### `getComputedStyle` cannot show you a chain
+
+For `--a: var(--b)`, the computed value of `--a` is already `--b`'s value: the step through `--b`
+is gone before anyone can ask for it. The only place the reference survives is the stylesheet it
+was written in. Reading the sheets is the price of showing where a colour comes from, so it is
+cached until the page gains or loses one, and another origin's sheets are skipped because they
+throw rather than answer.
+
+### Offer only what can work
+
+A theme declares thousands of custom properties and plenty of them are not colours —
+`--spectrum-blue-900-rgb` is three numbers for someone else to assemble. Listing those in a colour
+field offers something that cannot be chosen. Each candidate is asked what it computes to and the
+ones that are not colours are left out, worked out once per filter rather than once per render.
+
+### Decide what a row is by what it holds, not by its name
+
+`--mod-button-border-color` is a colour and `--mod-button-height` is not, and the names only say
+so because those two are tidy. The panels test what the value currently comes out as. A var()
+reference has to count as a colour there too, or the colour field turns back into a text box the
+moment someone types one into it.
+
+### A parser that throws is a trap for every caller
+
+`parseColor` walked off the end of its token list on a function call it did not know and threw,
+rather than coming back empty-handed. Every caller passes text somebody typed, so every caller was
+one `var(--brand)` away from taking the page down. A parser whose whole job is to judge input
+answers "no"; it does not raise.
+
+### A placeholder can be a colour
+
+A field standing for something that already has a colour — a theme override, a mod — shows that
+colour in its swatch while it is empty, and never writes it back. The alternative is a blank
+square where the thing you are about to change used to be.
+
+### Reordering needs a keyboard path or it is not finished
+
+Dragging is the obvious half. Space to take a row, arrows to move it, escape to put it back is
+the other, and the focus has to follow the row rather than staying on a handle that has moved out
+from under it.
+
+### A prop that works both ways needs a rule for who moved last
+
+`color` on the wheel, the area and the slider is read and written at both ends: a page sets it,
+and the reader moves the control. Without a rule the two overwrite each other on every render.
+The rule is whoever moved since the last look — if `color` changed, the numbers follow it; if it
+did not but the numbers did, it follows them. A colour the component writes differently
+(`rebeccapurple` becomes `#663399`) settles on the second pass rather than swinging between the
+two spellings, which is the case worth having a test for.
+
+### A wheel cannot hold every colour you give it
+
+Set `color='#2680eb'` on the wheel and it comes back `#0074ff`: a ring holds a hue and nothing
+else, so it publishes the colour it is actually showing rather than the one it was handed. The
+area, which has two more axes, keeps the colour exactly. Both are right, and a two-way prop has
+to be honest about which one it is.
+
+### A field for a number is still a colour field
+
+A hue is `210` and an opacity is `0.5`; writing `hsl(210 100% 50%)` to say the first is not help.
+So the field holds the number, plainly, and everything around it does the colour work: the swatch
+shows the hue at full strength or the opacity over whatever is behind it, and the picker offers
+the one slider that moves that number and nothing else. Out of range is wrong rather than clamped
+— `400` is not a hue, and saying so beats quietly making it `360`.
+
+### `format` is the page saying how it wants the value written
+
+So changing it rewrites what the field is already holding. `colorSpace` deliberately does not:
+the space is how the picker works, not how the value reads, and rewriting on it would move a
+colour the reader chose by eye into a different notation behind their back.
+
+### A popover that stays in the page keeps building its contents
+
+The card is mounted whether or not it is open, so a colour field with the variable list on built
+sixty rows nobody could see — and an options panel now holds several colour fields. The list is
+built only while the picker is open. Anything expensive behind a closed overlay is worth the same
+look.
+
+### Three choices are better shown than hidden
+
+Every enum prop on a docs page used to be a dropdown, which hides two of three choices behind a
+press and tells you nothing about what the alternatives are. With three or fewer they are now a
+single-select tag group: all of them visible, one of them dark. Longer lists stay a select,
+because a row of nine tags is a wall rather than a choice. That is one branch in the props form,
+not eighty-five edits — 85 controls across 58 components changed from one condition.
+
+### A single-select group that can be emptied is wrong for a prop
+
+Pressing the chosen tag again unpicks it, which is right for a filter and wrong for `size`: the
+prop must hold one of its three values and has no state for none of them. The control puts itself
+back rather than letting the value go. Worth remembering that "single selection" in a component
+usually means "none or one", and a prop usually means "exactly one".
+
+### The round trip through a label needs the labels to be distinct
+
+The tags show the option labels, because that is what someone is choosing between, and the
+picked label is matched back to its value on the way out. That breaks on two options sharing a
+label, and on a label holding the separator the list is written with. Neither happens across the
+85 today — it was worth checking rather than assuming.
+
+### Three choices are better shown than hidden
+
+Every enum prop on a docs page used to be a dropdown, which hides two of three choices behind a
+press and tells you nothing about what the alternatives are. With three or fewer they are now a
+single-select tag group: all of them visible, one of them dark. Longer lists stay a select,
+because a row of nine tags is a wall rather than a choice. That is one branch in the props form,
+not eighty-five edits — 85 controls across 58 components changed from one condition.
+
+### A single-select group that can be emptied is wrong for a prop
+
+Pressing the chosen tag again unpicks it, which is right for a filter and wrong for `size`: the
+prop must hold one of its three values and has no state for none of them. The control puts itself
+back rather than letting the value go. Worth remembering that "single selection" in a component
+usually means "none or one", and a prop usually means "exactly one".
+
+### The round trip through a label needs the labels to be distinct
+
+The tags show the option labels, because that is what someone is choosing between, and the picked
+label is matched back to its value on the way out. That breaks on two options sharing a label, and
+on a label holding the separator the list is written with. Neither happens across the 85 today —
+it was worth checking rather than assuming.
+
+### One option value, two meanings
+
+`full` is an option on the swatch's rounding and on the highlight's treatment, and it means
+"circular" in one and "the whole line" in the other. The words come from one shared list keyed by
+the value, so there was nowhere to say that. `enumOptions` now takes a map from value to a
+different word — the value stays what the component wants, only the label moves. The alternative
+was renaming the component's own enum value to suit the docs, which is the tail wagging the dog.
+
+`default` is the same trap, worse: five props offer it and only two of them mean "rounded
+corners".
+
+### A yes-or-no question wearing a dropdown
+
+`treatment: 'standard' | 'quiet'` on the action button and the cycle button, and `variant:
+'standard' | 'quiet'` on the card, were all booleans with extra steps — and every other component
+in here asks the same question with a `quiet` checkbox. They are booleans now.
+
+The action button had both: a `treatment` field and a `quiet` **view** derived from it. That is
+how the bug below survived.
+
+### A view you can't set fails silently
+
+Pagination has always written `quiet=(page != store.currentPage)` on its page buttons, meaning
+only the current one should be filled. `quiet` was a view, so the write went nowhere and every
+page button drew filled. Making it a field fixed a bug nobody had reported, and a snapshot is how
+it was noticed. Setting a view from a tag is quiet in both senses: nothing happens and nothing
+complains.
+
+The same shape, one layer out: the docs previews passed `treatment: 'quiet'` into an
+`ActionButtonStore`, and `storeFactory` drops a value it does not recognise rather than throwing.
+Those buttons stopped being quiet the moment the field was renamed, and said nothing about it.
+
+### The same markup three times is a component waiting to happen
+
+The calendar drew its Today, Remove and Go-to-selection buttons as hand-written
+`<button class="spectrum-ActionButton spectrum-ActionButton--quiet …">`. They are `<ActionButton
+quiet=yes>` now, so the press, the sizes and the disabled state come from the one place that owns
+them.
+
+### A bare flag does not set a store field
+
+`<ActionButton quiet>` renders a button that is not quiet. The attribute has to carry a value —
+`quiet=yes` — for the field to be written. This is the third time it has bitten in this repo
+(`compact`, `variables`, now `quiet`), and it fails silently every time.

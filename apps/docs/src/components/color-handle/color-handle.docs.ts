@@ -9,7 +9,7 @@ export const colorHandleDocs = defineDocs({
 		docs: "https://opensource.adobe.com/spectrum-css/?path=/docs/components-color-handle--docs",
 	},
 	props: {
-		color: { type: "string", default: "#1473e6", example: "#e68a14", group: "content" },
+		color: { type: "color", default: "#1473e6", example: "#e68a14", group: "content" },
 		focused: { type: "boolean", default: false, group: "state" },
 		disabled: { type: "boolean", default: false, group: "state" },
 	},

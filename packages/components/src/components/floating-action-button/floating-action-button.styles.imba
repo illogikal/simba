@@ -102,7 +102,7 @@ global css .spectrum-FloatingActionButton-host
 	display: inline-block
 
 # The variants Spectrum does not draw. Each one sets the eight custom properties its own rules
-# read — four backgrounds and four icon colours — rather than writing `background-color`
+# read — four backgrounds and four icon colors — rather than writing `background-color`
 # anywhere, so hover, press and keyboard focus keep working as Spectrum wrote them.
 global css .spectrum-FloatingActionButton-host--success
 	--spectrum-floating-action-button-background-color: var(--spectrum-positive-background-color-default)
@@ -128,8 +128,8 @@ global css .spectrum-FloatingActionButton-host--info
 	--spectrum-floating-action-button-background-color-down: var(--spectrum-informative-background-color-down)
 	--spectrum-floating-action-button-background-color-key-focus: var(--spectrum-informative-background-color-key-focus)
 
-# The two static ones, for a button over a photograph or a block of colour where the page's own
-# colours would be lost. They are the only pair whose icon colour has to move with the
+# The two static ones, for a button over a photograph or a block of color where the page's own
+# colors would be lost. They are the only pair whose icon color has to move with the
 # background, since a white button with a white icon is a white circle.
 global css .spectrum-FloatingActionButton-host--light
 	--spectrum-floating-action-button-background-color: var(--spectrum-white)

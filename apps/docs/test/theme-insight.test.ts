@@ -84,7 +84,7 @@ describe("contrast", () => {
 	test("the WCAG ratio, and what it passes", () => {
 		expect(contrastRatio("rgb(0, 0, 0)", "rgb(255, 255, 255)")).toBeCloseTo(21, 5);
 		expect(contrastRatio("rgb(255, 255, 255)", "rgb(255, 255, 255)")).toBeCloseTo(1, 5);
-		expect(contrastRatio("not a colour", "rgb(0, 0, 0)")).toBeNull();
+		expect(contrastRatio("not a color", "rgb(0, 0, 0)")).toBeNull();
 
 		expect(contrastLevel(21)).toBe("AAA");
 		expect(contrastLevel(4.5)).toBe("AA");

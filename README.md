@@ -247,12 +247,12 @@ const off = theme.subscribe do(state) imba.commit!
 
 ## Your own theme (overriding the variables)
 
-Every colour, size and radius a component draws with is a `--spectrum-*` custom property, so a
+Every color, size and radius a component draws with is a `--spectrum-*` custom property, so a
 theme is a file that gives some of them new values. The docs build one for you: the **Theme
 studio** (`/theme`) lists every variable with what it is built from, which components read it and
-whether a colour you pick can be read on each background, shows your theme on real components in
-both colour schemes at once, and exports it. The **Color studio** (`/colors`) has the same editor
-with a colour picker beside it. Both edit the same themes, and you can keep several.
+whether a color you pick can be read on each background, shows your theme on real components in
+both color schemes at once, and exports it. The **Color studio** (`/colors`) has the same editor
+with a color picker beside it. Both edit the same themes, and you can keep several.
 
 ```imba
 # my-theme.styles.imba — made in the color studio

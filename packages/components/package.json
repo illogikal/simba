@@ -10,6 +10,8 @@
 		"./theme": "./src/theme/theme.imba",
 		"./store-tag": "./src/lib/store-tag.ts",
 		"./field": "./src/lib/field.ts",
+		"./css-vars": "./src/lib/css-vars.ts",
+		"./color": "./src/lib/color.ts",
 		"./bun-plugin": "./bun-plugin.ts",
 		"./icon-packs": "./src/lib/icon-packs.ts",
 		"./ui-icons": "./src/lib/ui-icons.generated.ts",

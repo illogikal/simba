@@ -114,7 +114,7 @@ global css .spectrum-ColorSlider-host.is-full-width .spectrum-ColorSlider
 global css .spectrum-ColorSlider-host
 	display: inline-block
 
-# What shows through a part-transparent colour on an alpha track. Spectrum names the squares
+# What shows through a part-transparent color on an alpha track. Spectrum names the squares
 # and leaves the drawing to the page.
 global css .spectrum-ColorSlider-checkerboard
 	position: absolute

@@ -605,12 +605,12 @@ global css .spectrum-Slider@dir(rtl) .spectrum-Slider-tick
 # landed on a handle instead. Two of them did:
 #
 #   - the rounding of its outer end, so the track kept a square corner there;
-#   - and, on a range, the filled colour. `:not(:first-of-type):not(:last-of-type)` is meant to
+#   - and, on a range, the filled color. `:not(:first-of-type):not(:last-of-type)` is meant to
 #     pick out the piece between the two handles; the piece after the second handle passed both
 #     of those tests as well and came out dark, so a range looked filled to the very end.
 #
 # The selector names the part twice over on purpose: it has to outrank the rule that sets the
-# filled colour, which carries two `:not()`s of its own.
+# filled color, which carries two `:not()`s of its own.
 global css .spectrum-Slider--range .spectrum-Slider-track.spectrum-Slider-track--end@not(@first-of-type)@before
 	background: var(--highcontrast-slider-track-color, var(--mod-slider-track-color, var(--spectrum-slider-track-color)))
 	border-start-end-radius: var(--mod-slider-track-corner-radius, var(--spectrum-slider-track-corner-radius))

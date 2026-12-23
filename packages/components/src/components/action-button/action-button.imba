@@ -17,7 +17,7 @@ export * from './action-button.store'
 #   <ActionButton icon='Edit' label='Edit' hideLabel>
 #   <ActionButton icon='Star' selected=yes> "Favourite"
 #   <ActionButton variant='danger' look='outline' icon='Delete'> "Delete"
-#   <ActionButton treatment='quiet' icon='Delete' label='Delete' hideLabel>
+#   <ActionButton quiet icon='Delete' label='Delete' hideLabel>
 #   <ActionButton hold icon='Add' label='Add' hideLabel>      # press and hold opens more
 #   <ActionButton toggles=no icon='Refresh' label='Refresh' hideLabel>   # not a toggle
 #
@@ -80,7 +80,7 @@ export tag ActionButton
 		>
 			if store.hold
 				# Spectrum's corner mark. Its CSS only places it, so the size is here, and the
-				# fill follows the button's own colour instead of defaulting to black.
+				# fill follows the button's own color instead of defaulting to black.
 				# Spectrum's corner mark: its own CornerTriangle75 UI icon, which the class sizes.
 				<svg.spectrum-ActionButton-hold.spectrum-UIIcon.spectrum-UIIcon-CornerTriangle75
 					viewBox=uiIconBox('CornerTriangle75')

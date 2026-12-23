@@ -19,7 +19,7 @@ const SPECTRUM_SIZE = {
 # A person's presence. 'none' is an avatar with no dot at all.
 export const AVATAR_STATUSES = ['none', 'online', 'idle', 'busy', 'offline']
 
-# The colours initials fall back to, in theme tokens so a theme can restyle them.
+# The colors initials fall back to, in theme tokens so a theme can restyle them.
 const INITIAL_COLORS = ['red', 'orange', 'yellow', 'green', 'seafoam', 'cyan', 'blue', 'indigo', 'purple', 'magenta']
 
 # Everything an Avatar shows: a picture if there is one, the person's initials if there isn't.
@@ -51,7 +51,7 @@ export const AvatarStore = types.model('AvatarStore', {
 			const last = words.length > 1 ? words[words.length - 1][0] : ''
 			"{first}{last}".toUpperCase!
 
-		# A colour picked from the name, so one person keeps the same one everywhere.
+		# A color picked from the name, so one person keeps the same one everywhere.
 		get initialsColor
 			return INITIAL_COLORS[0] unless store.name.length
 			let sum = 0
@@ -65,7 +65,7 @@ export const AvatarStore = types.model('AvatarStore', {
 		get showStatus
 			store.status != 'none'
 
-		# What a screen reader hears. The status is in the text because a coloured dot on
+		# What a screen reader hears. The status is in the text because a colored dot on
 		# its own says nothing to anyone who can't see it.
 		get accessibleLabel
 			const who = store.name or ''

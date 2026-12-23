@@ -9,7 +9,7 @@ export const colorLoupeDocs = defineDocs({
 		docs: "https://opensource.adobe.com/spectrum-css/?path=/docs/components-color-loupe--docs",
 	},
 	props: {
-		color: { type: "string", default: "#1473e6", example: "#e68a14", group: "content" },
+		color: { type: "color", default: "#1473e6", example: "#e68a14", group: "content" },
 		open: { type: "boolean", default: false, example: true, group: "state" },
 		flipped: { type: "boolean", default: false, group: "appearance" },
 		disabled: { type: "boolean", default: false, group: "state" },

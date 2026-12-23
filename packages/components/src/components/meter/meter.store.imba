@@ -3,7 +3,7 @@ import { storeActions, storeFactory } from '../../lib/store-tag'
 
 export const METER_SIZES = ['S', 'L']
 
-# What the number means, which is the only thing the colour says: a meter is read at a glance,
+# What the number means, which is the only thing the color says: a meter is read at a glance,
 # so 'positive' is "there is plenty", 'notice' is "it is getting tight" and 'negative' is
 # "it has run out". 'informative' is the plain blue one, for a number with no verdict on it.
 export const METER_VARIANTS = ['informative', 'positive', 'notice', 'negative']
@@ -28,7 +28,7 @@ export const MeterStore = types.model('MeterStore', {
 	# Fill the width it is given rather than Spectrum's fixed one. With the label beside it, the
 	# bar takes whatever the words leave.
 	fullWidth: types.optional(types.boolean, no)
-	# white whatever the theme says, for a meter on a picture or a coloured panel
+	# white whatever the theme says, for a meter on a picture or a colored panel
 	staticWhite: types.optional(types.boolean, no)
 }).views(do(store)
 	{

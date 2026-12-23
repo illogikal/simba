@@ -1,10 +1,7 @@
 import { types } from 'mobx-state-tree'
 import { storeActions, storeFactory } from '../../lib/store-tag'
 
-# standard: the card is a panel with a border. quiet: no border, for a grid of them on a page
 # that is already divided up.
-export const CARD_VARIANTS = ['standard', 'quiet']
-
 export const CARD_ORIENTATIONS = ['vertical', 'horizontal']
 
 # Everything a Card shows. Add a field per attribute; `<Card title='…'>` sets it.
@@ -18,7 +15,9 @@ export const CardStore = types.model('CardStore', {
 	coverPhoto: types.optional(types.string, '')
 	# The small print under the body: a date, a file size, who shared it.
 	footer: types.optional(types.string, '')
-	variant: types.optional(types.enumeration('CardVariant', CARD_VARIANTS), 'standard')
+	# No border, for a grid of cards on a page that is already a surface. It was an enum of
+	# two — 'standard' and 'quiet' — which is a yes-or-no question wearing a dropdown.
+	quiet: types.optional(types.boolean, no)
 	orientation: types.optional(types.enumeration('CardOrientation', CARD_ORIENTATIONS), 'vertical')
 	# The card can be picked. It then answers a click and the Enter key, and says what it is.
 	selectable: types.optional(types.boolean, no)
@@ -28,7 +27,7 @@ export const CardStore = types.model('CardStore', {
 }).views(do(store)
 	{
 		get variantClass
-			store.variant == 'quiet' ? 'spectrum-Card--quiet' : ''
+			store.quiet ? 'spectrum-Card--quiet' : ''
 
 		get orientationClass
 			store.orientation == 'horizontal' ? 'spectrum-Card--horizontal' : ''

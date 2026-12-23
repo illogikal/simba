@@ -27,6 +27,8 @@ export const previewLoaders = {
 	'coach-indicator': do import('./coach-indicator/coach-indicator.preview').then(do $1.CoachIndicatorPreview)
 	'coach-mark': do import('./coach-mark/coach-mark.preview').then(do $1.CoachMarkPreview)
 	'color-area': do import('./color-area/color-area.preview').then(do $1.ColorAreaPreview)
+	'color-field': do import('./color-field/color-field.preview').then(do $1.ColorFieldPreview)
+	'color-field-group': do import('./color-field-group/color-field-group.preview').then(do $1.ColorFieldGroupPreview)
 	'color-handle': do import('./color-handle/color-handle.preview').then(do $1.ColorHandlePreview)
 	'color-loupe': do import('./color-loupe/color-loupe.preview').then(do $1.ColorLoupePreview)
 	'color-slider': do import('./color-slider/color-slider.preview').then(do $1.ColorSliderPreview)

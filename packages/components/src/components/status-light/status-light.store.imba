@@ -7,7 +7,7 @@ export const STATUS_LIGHT_SIZES = ['S', 'M', 'L', 'XL']
 # `info` and `neutral` are Spectrum's own names for the quiet two.
 export const STATUS_LIGHT_SEMANTIC_VARIANTS = ['accent', 'info', 'neutral', 'positive', 'notice', 'negative']
 
-# The rest are colours and mean nothing on their own: use them to tell one kind of thing from
+# The rest are colors and mean nothing on their own: use them to tell one kind of thing from
 # another — a build queue's agents, a team's projects.
 export const STATUS_LIGHT_COLOR_VARIANTS = [
 	'gray'
@@ -29,7 +29,7 @@ export const STATUS_LIGHT_COLOR_VARIANTS = [
 export const STATUS_LIGHT_VARIANTS = STATUS_LIGHT_SEMANTIC_VARIANTS.concat(STATUS_LIGHT_COLOR_VARIANTS)
 
 # Everything a StatusLight shows: a dot and the words beside it. The words are the status —
-# the dot's colour only repeats them, which is why there is no form of this without a label.
+# the dot's color only repeats them, which is why there is no form of this without a label.
 export const StatusLightStore = types.model('StatusLightStore', {
 	label: types.optional(types.string, '')
 	variant: types.optional(types.enumeration('StatusLightVariant', STATUS_LIGHT_VARIANTS), 'neutral')
@@ -46,7 +46,7 @@ export const StatusLightStore = types.model('StatusLightStore', {
 		get variantClass
 			"spectrum-StatusLight--{store.variant}"
 
-		# whether the colour is one that means something, or one that only tells things apart
+		# whether the color is one that means something, or one that only tells things apart
 		get isSemantic
 			STATUS_LIGHT_SEMANTIC_VARIANTS.indexOf(store.variant) >= 0
 

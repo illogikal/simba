@@ -22,8 +22,8 @@ export tag QuickActionsPreview
 	#applied = {}
 	# The icons are named rather than written here: a workflow icon's name is not page text, and
 	# the test that keeps page text out of the code cannot tell the two apart.
-	editStore = createActionButtonStore({ hideLabel: yes, treatment: 'quiet' })
-	deleteStore = createActionButtonStore({ hideLabel: yes, treatment: 'quiet' })
+	editStore = createActionButtonStore({ hideLabel: yes, quiet: yes })
+	deleteStore = createActionButtonStore({ hideLabel: yes, quiet: yes })
 
 	def render
 		# Only what the playground actually changed is pushed into the store. Writing all of

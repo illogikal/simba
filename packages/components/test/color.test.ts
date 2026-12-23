@@ -14,10 +14,10 @@ import {
 	wrapDegrees,
 } from "../src/lib/color";
 
-// The colour maths behind the area, the slider and the wheel: culori underneath, with this
+// The color maths behind the area, the slider and the wheel: culori underneath, with this
 // file holding the shape a picker wants — a hue and two fractions — and the words a screen
 // reader says. It is worth testing on its own because all three components read it, and a
-// wrong round trip shows up as a colour that drifts further from the handle on every drag.
+// wrong round trip shows up as a color that drifts further from the handle on every drag.
 
 const BLUE = { hue: 213, x: 0.91, y: 0.9, alpha: 1 };
 
@@ -56,7 +56,7 @@ describe("toHex", () => {
 		expect(grey.slice(3, 5)).toBe(grey.slice(5, 7));
 	});
 
-	test("OKHSV reads its axes as HSV's, and every pair of them is a colour a screen can show", () => {
+	test("OKHSV reads its axes as HSV's, and every pair of them is a color a screen can show", () => {
 		// the corners behave as HSV's do: no saturation is a grey, no value is black
 		expect(toHex({ hue: 210, x: 0, y: 1, alpha: 1 }, "okhsv")).toBe("#ffffff");
 		expect(toHex({ hue: 210, x: 1, y: 0, alpha: 1 }, "okhsv")).toBe("#000000");
@@ -65,18 +65,18 @@ describe("toHex", () => {
 		expect(grey.slice(3, 5)).toBe(grey.slice(5, 7));
 	});
 
-	test("an OKHSV row is a different colour at every step, where an OKLCH row is not", () => {
+	test("an OKHSV row is a different color at every step, where an OKLCH row is not", () => {
 		// This is the whole reason okhsv is offered. A square's x axis is drawn across its
-		// width, so a pixel that picks the same colour as the one beside it is a pixel the
+		// width, so a pixel that picks the same color as the one beside it is a pixel the
 		// drag cannot reach: in OKLCH the chroma axis runs well past what sRGB holds at some
-		// hues, and everything past the edge is clamped back to the edge's own colour.
+		// hues, and everything past the edge is clamped back to the edge's own color.
 		const row = (space: "oklch" | "okhsv", hue: number, y: number) =>
 			Array.from({ length: 40 }, (_, i) => toHex({ hue, x: i / 39, y, alpha: 1 }, space));
 		const stuck = (space: "oklch" | "okhsv", hue: number, y: number) => {
 			const colors = row(space, hue, y);
 			return colors.length - new Set(colors).size;
 		};
-		// cyan is the worst of it: most of an OKLCH row there is one colour over and over
+		// cyan is the worst of it: most of an OKLCH row there is one color over and over
 		expect(stuck("oklch", 180, 0.5)).toBeGreaterThan(20);
 		// the same row in okhsv moves the whole way across (a step or two can round together)
 		for (const hue of [0, 60, 100, 180, 240, 300]) {
@@ -87,7 +87,7 @@ describe("toHex", () => {
 	});
 
 	test("chroma past what a screen can show is brought back in, not clipped to nonsense", () => {
-		// the far corner of an OKLCH square: dark and as colourful as the axis goes
+		// the far corner of an OKLCH square: dark and as colorful as the axis goes
 		const corner = toHex({ hue: 300, x: 1, y: 0.2, alpha: 1 }, "oklch");
 		expect(corner).toMatch(/^#[0-9a-f]{6}$/);
 		// it stays a dark magenta rather than turning into white or black
@@ -97,7 +97,7 @@ describe("toHex", () => {
 });
 
 describe("formatColor", () => {
-	test("writes the colour the way the format asks for", () => {
+	test("writes the color the way the format asks for", () => {
 		const red = { hue: 0, x: 1, y: 1, alpha: 1 };
 		expect(formatColor(red, "hsv", "hex")).toBe("#ff0000");
 		expect(formatColor(red, "hsv", "rgb")).toBe("rgb(255 0 0)");
@@ -121,7 +121,7 @@ describe("formatColor", () => {
 });
 
 describe("parseColor", () => {
-	test("reads every CSS syntax culori knows, and gives back a pickable colour", () => {
+	test("reads every CSS syntax culori knows, and gives back a pickable color", () => {
 		for (const text of ["#1473e6", "rgb(20 115 230)", "rgb(20, 115, 230)", "hsl(213 84% 49%)"]) {
 			const parsed = parseColor(text);
 			expect(parsed, text).not.toBeNull();
@@ -131,14 +131,14 @@ describe("parseColor", () => {
 		expect(parseColor("  #f00 ")).toEqual({ hue: 0, x: 1, y: 1, alpha: 1 });
 	});
 
-	test("reads an oklch() colour, which is the point of the library", () => {
+	test("reads an oklch() color, which is the point of the library", () => {
 		const parsed = parseColor("oklch(70% 0.15 150)", "oklch");
 		expect(parsed?.hue).toBeCloseTo(150, 5);
 		expect(parsed?.y).toBeCloseTo(0.7, 5);
 		expect(parsed?.x).toBeCloseTo(0.15 / MAX_CHROMA, 5);
 	});
 
-	test("a colour read into another space comes back as that space's axes", () => {
+	test("a color read into another space comes back as that space's axes", () => {
 		const hsv = parseColor("#ff0000", "hsv");
 		expect(hsv).toEqual({ hue: 0, x: 1, y: 1, alpha: 1 });
 		const oklch = parseColor("#ff0000", "oklch");
@@ -149,7 +149,7 @@ describe("parseColor", () => {
 		expect(okhsv?.y).toBeCloseTo(1, 2);
 	});
 
-	test("a colour survives a round trip through okhsv", () => {
+	test("a color survives a round trip through okhsv", () => {
 		for (const text of ["#ff0000", "#1473e6", "#7f7f7f", "#2f4b6b"]) {
 			const picked = parseColor(text, "okhsv");
 			expect(picked, text).not.toBeNull();
@@ -168,7 +168,7 @@ describe("parseColor", () => {
 		}
 	});
 
-	test("round trip: a colour written out and read back is the same colour", () => {
+	test("round trip: a color written out and read back is the same color", () => {
 		for (const space of ["hsv", "oklch"] as const) {
 			const text = formatColor(BLUE, space, "hex");
 			const back = parseColor(text, space);
@@ -186,7 +186,7 @@ describe("hueName and describeColor", () => {
 		expect(hueName(355)).toBe(hueName(5));
 	});
 
-	test("says what the colour is, not what its numbers are", () => {
+	test("says what the color is, not what its numbers are", () => {
 		expect(describeColor({ hue: 240, x: 1, y: 1, alpha: 1 })).toBe("light vivid blue");
 		expect(describeColor({ hue: 240, x: 1, y: 0.6, alpha: 1 })).toBe("vivid blue");
 		expect(describeColor({ hue: 240, x: 1, y: 0.2, alpha: 1 })).toBe("dark vivid blue");
@@ -195,7 +195,7 @@ describe("hueName and describeColor", () => {
 		expect(describeColor({ hue: 240, x: 0.02, y: 0.5, alpha: 1 })).toBe("grey");
 	});
 
-	test("an OKLCH pick is described by the colour it lands on, not by its own axes", () => {
+	test("an OKLCH pick is described by the color it lands on, not by its own axes", () => {
 		expect(describeColor({ hue: 240, x: 0, y: 0.5, alpha: 1 }, "oklch")).toBe("grey");
 		expect(describeColor({ hue: 29, x: 1, y: 0.63, alpha: 1 }, "oklch")).toContain("red");
 	});
@@ -230,4 +230,14 @@ describe("axisNames", () => {
 		expect(axisNames("hsv")).toEqual({ x: "Saturation", y: "Brightness" });
 		expect(axisNames("oklch")).toEqual({ x: "Chroma", y: "Lightness" });
 	});
+});
+
+test("text that is not a color comes back as nothing, however badly formed", () => {
+	// the underlying parser throws on a function call it does not know, rather than returning
+	// nothing, and every caller here passes text somebody typed
+	expect(parseColor("var(--spectrum-blue-900)")).toBe(null);
+	expect(parseColor("var(--a, red)")).toBe(null);
+	expect(parseColor("rgb(")).toBe(null);
+	expect(parseColor("nearly purple")).toBe(null);
+	expect(parseColor("calc(100% - 2px)")).toBe(null);
 });

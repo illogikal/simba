@@ -18,7 +18,7 @@ export * from './switch.store'
 # later. That difference is why this has no validation and no half-ticked state.
 #
 # It is a real checkbox input under Spectrum's drawing, so it is reached, flicked and read out
-# the way the browser does it. A read-only switch is not disabled: it keeps its colour and its
+# the way the browser does it. A read-only switch is not disabled: it keeps its color and its
 # place in the tab order, the flick is undone, and `aria-readonly` says why.
 export tag Switch
 	get input

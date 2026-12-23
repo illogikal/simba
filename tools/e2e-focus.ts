@@ -41,7 +41,13 @@ function allComponents(): string[] {
 		.sort();
 }
 
-/** Which components each one imports, read from the `from '../<name>/…'` lines in its own files. */
+/**
+ * Which components each one imports, read from the `../<name>/…` paths in its own files.
+ *
+ * Both spellings count. `import { Tag } from '../x/x'` brings in behaviour; a bare
+ * `import '../x/x.styles'` brings in only a stylesheet, but a stylesheet is just as able to
+ * move a component on the page, so a change to x has to retest both.
+ */
 function importGraph(components: string[]): Map<string, Set<string>> {
 	const known = new Set(components);
 	const uses = new Map<string, Set<string>>();
@@ -49,7 +55,7 @@ function importGraph(components: string[]): Map<string, Set<string>> {
 		const found = new Set<string>();
 		for (const file of new Bun.Glob("*.imba").scanSync({ cwd: join(componentsDir, name) })) {
 			const text = readFileSync(join(componentsDir, name, file), "utf8");
-			for (const match of text.matchAll(/from ['"]\.\.\/([a-z0-9-]+)\//g)) {
+			for (const match of text.matchAll(/(?:from|import) ['"]\.\.\/([a-z0-9-]+)\//g)) {
 				const used = match[1] as string;
 				if (used !== name && known.has(used)) found.add(used);
 			}

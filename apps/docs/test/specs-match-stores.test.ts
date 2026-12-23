@@ -33,6 +33,13 @@ const SPEC_KIND: Record<string, string> = {
 	number: "number",
 	string: "string",
 	icon: "string",
+	// a color and a comma-separated list of them are both strings in the store: the type says
+	// which control the Options panel puts in front of you, not what the field holds
+	color: "string",
+	colorList: "string",
+	// the color field in its number modes still stands for a plain number
+	hue: "number",
+	opacity: "number",
 	enum: "enum",
 	// a `list` is a field holding several of something: strings, or small models of their own
 	// (the scroll menu's sections)

@@ -5,6 +5,9 @@ import { CodeBlock } from './code-block'
 import { VariableRow } from './variable-row'
 import { kindOf, referenceOf } from './css-vars'
 import { Button } from 'simba/button'
+import { ColorField } from 'simba/color-field'
+import { resolve, variableNameIn } from 'simba/css-vars'
+import { parseColor } from 'simba/color'
 import { Icon } from 'simba/icon'
 import { t } from '../i18n/index'
 
@@ -23,6 +26,17 @@ export tag ThemePanel
 	format = 'imba'
 	#off = null
 	#timer = null
+
+	# Whether the variable being given a new value is a color one. Decided by what it comes
+	# out as on the page rather than by its name: a theme is mostly colors, but it carries
+	# sizes and durations too, and those want a plain box to type into.
+	get draftIsColor
+		const name = draftName.trim!
+		# A reference counts, for the same reason it does in the mods panel: the field keeps it
+		# as written, so judging by the text would swap the field away as soon as one is typed.
+		return yes if variableNameIn(draftValue)
+		return !!parseColor(draftValue, 'hsv') unless name.startsWith('--')
+		!!parseColor(resolve(self, name) or draftValue, 'hsv')
 
 	def mount
 		#off = onSnapshot(themeOverrides) do imba.commit!
@@ -96,14 +110,20 @@ export tag ThemePanel
 						<option value=name>
 				<label.docs-Field>
 					<span.docs-Field-label> t("themeStudio.value")
-					<input.docs-Input value=draftValue @input=(self.draftValue = e.target.value) @keydown.enter=add!>
+					# Overriding a color with another of the theme's own variables is the common case, so
+					# the field keeps `var(--spectrum-blue-900)` as written. A size or a duration gets the
+					# plain box it has always had.
+					if draftIsColor
+						<ColorField value=draftValue size='S' variables=yes @change=(self.draftValue = e.detail.value)>
+					else
+						<input.docs-Input value=draftValue @input=(self.draftValue = e.target.value) @keydown.enter=add!>
 				<label.docs-Field>
 					<span.docs-Field-label> t("themeStudio.scope")
 					<select.docs-Select value=draftScope @change=(self.draftScope = e.target.value)>
 						for scope in OVERRIDE_SCOPES
 							<option value=scope> t("themeStudio.scopes.{scope}")
 				<div.docs-Theme-formActions>
-					# only where there is a colour to take: the theme page has no colour picker
+					# only where there is a color to take: the theme page has no color picker
 					if studio
 						<Button size='S' variant='secondary' treatment='outline' @click=(self.draftValue = studio.formatted)> t("themeStudio.useCurrent")
 					<Button size='S' icon='Add' disabled=(not draftName.trim!) @click=add!> t("themeStudio.add")

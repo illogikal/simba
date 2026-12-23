@@ -1022,7 +1022,7 @@ body {
 	min-block-size: 96px;
 }
 
-/* the two colour schemes, side by side */
+/* the two color schemes, side by side */
 .docs-ThemeSamples {
 	display: grid;
 	grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
@@ -1858,14 +1858,14 @@ button.docs-VarRow-name:hover {
 	max-inline-size: 40rem;
 }
 
-/* `overBackground` and `staticWhite` are drawn for something coloured underneath. */
+/* `overBackground` and `staticWhite` are drawn for something colored underneath. */
 .docs-ClearButtonDemo--backdrop {
 	padding: var(--spectrum-spacing-200);
 	border-radius: var(--spectrum-corner-radius-100);
 	background: linear-gradient(135deg, #3b6ea5, #8b4a7d);
 }
 
-/* The rings are coloured for a surface that does not follow the theme, so the demo brings
+/* The rings are colored for a surface that does not follow the theme, so the demo brings
    that surface with it. */
 .docs-CoachIndicatorDemo--dark,
 .docs-CoachIndicatorDemo--light {
@@ -1940,7 +1940,7 @@ button.docs-VarRow-name:hover {
 
 /* The handle and the loupe hang from a point rather than filling a box: each pulls itself
    back by half its own size, so on its own it would sit off the corner of whatever holds it.
-   These stages give them a point in the middle of some room, which is all a colour area, a
+   These stages give them a point in the middle of some room, which is all a color area, a
    slider or a wheel does for them. */
 .docs-ColorHandleDemo-stage,
 .docs-ColorLoupeDemo-stage {
@@ -1965,8 +1965,8 @@ button.docs-VarRow-name:hover {
 	inset-inline-start: 50%;
 }
 
-/* The colour controls show what they are picking, written the way their `format` asks for:
-   a square or a ring says nothing about the colour it has landed on otherwise. */
+/* The color controls show what they are picking, written the way their `format` asks for:
+   a square or a ring says nothing about the color it has landed on otherwise. */
 .docs-ColorPreview {
 	display: flex;
 	flex-direction: column;
@@ -2009,7 +2009,7 @@ button.docs-VarRow-name:hover {
 	gap: 16px;
 }
 
-/* Under each colour control: what it is picking, as the component hands it over. */
+/* Under each color control: what it is picking, as the component hands it over. */
 .docs-ColorReadout {
 	display: flex;
 	flex-direction: column;
@@ -2018,7 +2018,7 @@ button.docs-VarRow-name:hover {
 	max-inline-size: 320px;
 }
 
-.docs-ColorReadout-colour {
+.docs-ColorReadout-color {
 	display: flex;
 	align-items: center;
 	gap: 8px;

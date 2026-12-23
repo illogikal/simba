@@ -83,9 +83,9 @@ global css .spectrum-ColorHandle
 	# element and left the handle with no box at all — 0 by 0, invisible.)
 	box-sizing: border-box
 
-# What shows through a part-transparent colour: the squares go on the handle itself, under the
-# element Spectrum paints the colour onto. (As a div of its own it would have to be positioned,
-# and a positioned box paints over its unpositioned siblings — which is the colour.)
+# What shows through a part-transparent color: the squares go on the handle itself, under the
+# element Spectrum paints the color onto. (As a div of its own it would have to be positioned,
+# and a positioned box paints over its unpositioned siblings — which is the color.)
 global css .spectrum-ColorHandle
 	background-image: linear-gradient(45deg, var(--spectrum-opacity-checkerboard-square-dark) 25%, rgb(0 0 0 / 0%) 25%), linear-gradient(-45deg, var(--spectrum-opacity-checkerboard-square-dark) 25%, rgb(0 0 0 / 0%) 25%), linear-gradient(45deg, rgb(0 0 0 / 0%) 75%, var(--spectrum-opacity-checkerboard-square-dark) 75%), linear-gradient(-45deg, rgb(0 0 0 / 0%) 75%, var(--spectrum-opacity-checkerboard-square-dark) 75%)
 	background-size: 8px 8px

@@ -1,6 +1,6 @@
 import { t } from '../i18n/index'
 
-# What a colour control is picking, shown under it on its docs page: the colour as the
+# What a color control is picking, shown under it on its docs page: the color as the
 # component would hand it over, and the numbers behind it.
 #
 # The point is not decoration — a square or a ring says nothing about where it has landed — and
@@ -11,7 +11,7 @@ export tag ColorReadout
 
 	get rows
 		# Each space's own two axes, in its own units: OKLCH's chroma and lightness as the
-		# numbers an `oklch()` colour is written with, and a saturation and a value as
+		# numbers an `oklch()` color is written with, and a saturation and a value as
 		# percentages for the other two. okhsv's are its own rather than HSV's — `detail.x` and
 		# `detail.y` are already exactly that — so the numbers always say where the handle is
 		# on the square above them rather than what another space would have called it.
@@ -25,7 +25,7 @@ export tag ColorReadout
 		[['hue', "{detail.hue}°"], ...axes, ['alpha', detail.alpha]]
 
 	<self.docs-ColorReadout>
-		<div.docs-ColorReadout-colour>
+		<div.docs-ColorReadout-color>
 			<span.docs-ColorReadout-swatch style="background-color: {detail.hex}">
 			<code.docs-ColorReadout-text> detail.color
 		<dl.docs-ColorReadout-numbers>

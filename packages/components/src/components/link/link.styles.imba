@@ -79,7 +79,7 @@ global css .spectrum-Link-host
 
 # The page the person is already on. It is still a link — pressing it does nothing but stay —
 # so it reads as the text around it rather than as somewhere to go, and the underline is left
-# on so it is not colour alone that marks it.
+# on so it is not color alone that marks it.
 global css .spectrum-Link-host .spectrum-Link.is-active
 	color: var(--mod-link-text-color-active-page, var(--spectrum-neutral-content-color-default))
 	font-weight: var(--spectrum-bold-font-weight)

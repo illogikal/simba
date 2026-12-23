@@ -1,12 +1,12 @@
 import { types } from 'mobx-state-tree'
 import { storeActions, storeFactory } from '../../lib/store-tag'
 
-# How the colour is laid on the words: a marker stripe across the lower half of them, the
+# How the color is laid on the words: a marker stripe across the lower half of them, the
 # whole line filled, or a thick line just under the text.
 export const HIGHLIGHT_TEXT_TREATMENTS = ['marker', 'full', 'underline']
 
-# The colours a highlight can be: Spectrum's own, so they follow the theme. For anything else,
-# `customColor` takes any CSS colour — `<HighlightText customColor='rgb(0 0 0 / 0.1)'>`.
+# The colors a highlight can be: Spectrum's own, so they follow the theme. For anything else,
+# `customColor` takes any CSS color — `<HighlightText customColor='rgb(0 0 0 / 0.1)'>`.
 export const HIGHLIGHT_TEXT_COLORS = ['yellow', 'green', 'blue', 'magenta', 'orange', 'none']
 
 # Everything a HighlightText shows. Add a field per attribute;
@@ -14,15 +14,15 @@ export const HIGHLIGHT_TEXT_COLORS = ['yellow', 'green', 'blue', 'magenta', 'ora
 export const HighlightTextStore = types.model('HighlightTextStore', {
 	label: types.optional(types.string, '')
 	color: types.optional(types.enumeration('HighlightTextColor', HIGHLIGHT_TEXT_COLORS), 'yellow')
-	# any CSS colour, which wins over `color` when it is set
+	# any CSS color, which wins over `color` when it is set
 	customColor: types.optional(types.string, '')
 	treatment: types.optional(types.enumeration('HighlightTextTreatment', HIGHLIGHT_TEXT_TREATMENTS), 'marker')
 	# how deep the marker stripe is, as a share of the line: 1 is the whole line
 	weight: types.optional(types.number, 0.5)
 }).views(do(store)
 	{
-		# a Spectrum colour at the transparency a marker pen has, so the words stay readable
-		# and the colour follows the theme — unless a colour of your own says otherwise
+		# a Spectrum color at the transparency a marker pen has, so the words stay readable
+		# and the color follows the theme — unless a color of your own says otherwise
 		get shownColor
 			return store.customColor if store.customColor
 			return 'transparent' if store.color == 'none'

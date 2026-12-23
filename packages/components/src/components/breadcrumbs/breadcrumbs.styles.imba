@@ -287,7 +287,7 @@ global css .spectrum-Breadcrumbs-host--sizeXL
 
 # ---- Separators. The chevron is Spectrum's own; a crumb always draws it and the trail decides
 # what is seen, since a parent cannot hand a slotted child a prop. A character separator is
-# drawn by the span itself so it takes the separator's colour and spacing unchanged.
+# drawn by the span itself so it takes the separator's color and spacing unchanged.
 
 global css .spectrum-Breadcrumbs-host .spectrum-Breadcrumbs-chevron
 	inline-size: 0.8em

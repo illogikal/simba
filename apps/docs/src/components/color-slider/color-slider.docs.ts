@@ -14,12 +14,15 @@ export const colorSliderDocs = defineDocs({
 		channel: { type: "enum", default: "hue", group: "content", options: enumOptions(COLOR_SLIDER_CHANNELS) },
 		// no `example`: the playground starts from the examples, and a slider that began with
 		// a range of its own would never show its channels. The hint comes from the locales.
-		colors: { type: "string", default: "", group: "content" },
+		colors: { type: "colorList", default: "", group: "content" },
 		position: { type: "number", default: 0, min: 0, max: 1, step: 0.01, group: "content" },
-		hue: { type: "number", default: 210, min: 0, max: 360, step: 1, group: "content" },
+		// no example: the playground would start there, and a color that works both ways would
+		// then override the hue and the axes a page or a link had set
+		color: { type: "color", default: "", group: "content" },
+		hue: { type: "hue", default: 210, min: 0, max: 360, step: 1, group: "content" },
 		x: { type: "number", default: 1, min: 0, max: 1, step: 0.01, group: "content" },
 		y: { type: "number", default: 1, min: 0, max: 1, step: 0.01, group: "content" },
-		alpha: { type: "number", default: 1, min: 0, max: 1, step: 0.01, group: "content" },
+		alpha: { type: "opacity", default: 1, min: 0, max: 1, step: 0.01, group: "content" },
 		colorSpace: { type: "enum", default: "hsv", group: "content", options: enumOptions(COLOR_SPACES) },
 		format: { type: "enum", default: "hex", group: "content", options: enumOptions(COLOR_FORMATS) },
 		vertical: { type: "boolean", default: false, group: "appearance" },

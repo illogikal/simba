@@ -1,6 +1,6 @@
 /**
  * One-off: writes this round's new words — the shared `validation` and `fullWidth` props, the
- * combo box's multiple selection, the cycle button's colour and indeterminate state, the date
+ * combo box's multiple selection, the cycle button's color and indeterminate state, the date
  * picker's picking flag — into all five locale files, plus the new enum labels.
  * Run with `bun run tools/round8-locales.ts`.
  */
@@ -60,15 +60,15 @@ const ROUNDS: Record<string, Round> = {
 			"cycle-button": {
 				indeterminate:
 					"Neither state: the dash a button wears when what it switches is half on. The next press settles it.",
-				variant: "The button's colour, for when what it switches is the thing that went right or wrong.",
+				variant: "The button's color, for when what it switches is the thing that went right or wrong.",
 			},
 		},
 		presets: {
 			checkbox: { valid: "Valid", invalid: "Invalid" },
-			"combo-box": { multiple: "Several at once", valid: "Valid" },
+			"combo-box": { multiple: "Multiple", valid: "Valid" },
 			"date-picker": { invalid: "Invalid" },
 			dial: { invalid: "Invalid" },
-			"cycle-button": { success: "In the success colour", mixed: "Half on" },
+			"cycle-button": { success: "In the success color", mixed: "Half on" },
 		},
 		stale: { checkbox: ["invalid"], "combo-box": ["invalid"], "date-picker": ["invalid"] },
 	},

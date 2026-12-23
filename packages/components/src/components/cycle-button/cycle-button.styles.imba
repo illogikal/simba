@@ -28,16 +28,16 @@ global css .spectrum-CycleButton.has-label .spectrum-CycleButton-dash
 	inset-inline-end: auto
 	inset-inline-start: var(--mod-cycle-button-dash-inset, var(--spectrum-component-edge-to-visual-100))
 
-# A half-on button is drawn in the warning colour when the cycle is coloured, and the dash has
-# to be the same colour as the icon it stands in for. It cannot inherit it: the dash is laid
+# A half-on button is drawn in the warning color when the cycle is colored, and the dash has
+# to be the same color as the icon it stands in for. It cannot inherit it: the dash is laid
 # over the button rather than put inside it, so `currentColor` here is the wrapper's text
-# colour, not the button's content colour. These two rules name the colour the ActionButton
+# color, not the button's content color. These two rules name the color the ActionButton
 # gives the warning variant — black on the filled one, because Spectrum's yellow carries dark
-# text rather than white, and the notice colour on the quiet one. A neutral cycle keeps the
-# wrapper's own colour, which is what its grey button uses too.
+# text rather than white, and the notice color on the quiet one. A neutral cycle keeps the
+# wrapper's own color, which is what its grey button uses too.
 #
 # Only these two cases need naming: the dash is shown while the button is half on, and half on
-# is always the warning colour.
+# is always the warning color.
 global css .spectrum-CycleButton.is-colored .spectrum-CycleButton-dash
 	color: var(--spectrum-black)
 

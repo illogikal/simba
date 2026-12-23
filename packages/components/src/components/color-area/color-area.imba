@@ -1,9 +1,10 @@
-# All of the ColorArea's styles: Spectrum's colour area CSS, copied into Imba by
+# All of the ColorArea's styles: Spectrum's color area CSS, copied into Imba by
 # `bun run styles`, and the tag's own rules in the file's "Local styles" section.
 import './color-area.styles'
 import '../../lib/validation.styles'
 import { ColorAreaStore } from './color-area.store'
 import { connectStore } from '../../lib/store-tag'
+import { colorSyncBox, syncColor } from '../../lib/color-sync'
 import { HelpText } from '../help-text/help-text'
 import { paintArea } from '../../lib/paint-area'
 import { ColorHandle } from '../color-handle/color-handle'
@@ -12,7 +13,7 @@ import { ColorLoupe } from '../color-loupe/color-loupe'
 
 export * from './color-area.store'
 
-# Spectrum colour area: the square that picks two parts of a colour at once. Its own data
+# Spectrum color area: the square that picks two parts of a color at once. Its own data
 # lives in a ColorAreaStore (color-area.store.imba).
 #
 #   <ColorArea hue=210 @change=(do pick($1.detail.color))>
@@ -20,14 +21,14 @@ export * from './color-area.store'
 #   <ColorArea colorSpace='oklch' format='oklch'>
 #   <ColorArea disabled>
 #
-# In the plain square it picks how much colour and how light, with the hue coming from a
+# In the plain square it picks how much color and how light, with the hue coming from a
 # slider or a wheel beside it. In the rainbow modes it picks the hue across as well, which is
 # a whole picker in one control when the third axis can be left where it is.
 #
-# The store holds a hue and two fractions rather than a colour, because that is what the
+# The store holds a hue and two fractions rather than a color, because that is what the
 # square is drawn from. A plain HSV square is two gradients over a flat hue, as Spectrum draws
-# it; OKLCH and the rainbows are painted pixel by pixel (lib/paint-area.ts), so the colour
-# under the handle is always the colour the square shows.
+# it; OKLCH and the rainbows are painted pixel by pixel (lib/paint-area.ts), so the color
+# under the handle is always the color the square shows.
 #
 # Dragging is Imba's own touch gesture: `@touch.fit` hands the handler a point from 0 to 100
 # across the square whether it came from a mouse, a finger or a pen, keeps following the
@@ -38,13 +39,17 @@ export * from './color-area.store'
 # Keyboard and screen readers come from two real range inputs, one per axis, laid over the
 # square and invisible: ARIA has no role for a square — `2d-slider` is not one, and axe fails
 # it — while a native range brings the arrows, Home and End, PageUp and PageDown and its own
-# reporting. Each says the colour it has landed on rather than a bare percentage.
+# reporting. Each says the color it has landed on rather than a bare percentage.
 export tag ColorArea
+	# What `color` last looked like here, so a page setting it and the reader moving the
+	# control can be told apart. See lib/color-sync.
+	#colorBox = colorSyncBox!
+
 	get dragging
 		!!#dragging
 
 	# A loupe above a handle near the top of the window would be drawn off the edge, showing
-	# none of the colour it is there for, so it is turned over instead. Measured from the
+	# none of the color it is there for, so it is turned over instead. Measured from the
 	# pointer on every step of the drag, since the page can be scrolled under it — and since
 	# the handle has not moved to the new point yet when the question is asked.
 	get loupeFlipped
@@ -91,7 +96,7 @@ export tag ColorArea
 	def handleInput e
 		return if store.disabled
 		# the range input's own `input` bubbles; the one a page listens for is ours, with the
-		# colour in its detail, so the native one stops here
+		# color in its detail, so the native one stops here
 		e.stopPropagation!
 		const fraction = Number(e.target.value) / 100
 		if e.target == $across
@@ -108,6 +113,8 @@ export tag ColorArea
 	# OKLCH and the rainbows are painted rather than drawn, and repainted whenever what they
 	# hold steady changes. `rendered` runs after every render, so the canvas follows the store.
 	def rendered
+		# before the painting, so a color the page just set is on the canvas this time round
+		Promise.resolve!.then(do imba.commit!) if syncColor(store, #colorBox)
 		return unless $canvas
 		paintArea($canvas, store.mode, store.colorSpace, store.picked)
 
@@ -120,7 +127,7 @@ export tag ColorArea
 			.spectrum-ColorArea--painted=store.isPainted
 			style=store.sizeStyle
 			role='group'
-			ariaLabel='Colour'
+			ariaLabel='Color'
 			@touch.fit($square, 0, 100, 0.1)=handleTouch
 		>
 			<div.spectrum-ColorArea-gradient style=store.gradientStyle>

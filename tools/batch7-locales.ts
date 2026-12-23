@@ -144,7 +144,7 @@ export const WORDS: Record<string, Record<string, Entry>> = {
 				index: "Which state it is in now.",
 				size: "Size of the button.",
 				treatment: "Quiet drops the button's own background until it is hovered.",
-				emphasized: "Draws it in the accent colour rather than in grey.",
+				emphasized: "Draws it in the accent color rather than in grey.",
 				hideLabel: "Show the icon alone, with the state's name left for screen readers.",
 				disabled: "The button cannot be pressed and is skipped by the keyboard.",
 			},

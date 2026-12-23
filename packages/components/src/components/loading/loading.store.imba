@@ -28,7 +28,7 @@ export const LoadingStore = types.model('LoadingStore', {
 	value: types.maybeNull(types.number)
 	# a workflow icon's name to turn in place of the progress circle
 	icon: types.optional(types.string, '')
-	# the spinner takes the colour of the text around it, for a photo or a coloured panel
+	# the spinner takes the color of the text around it, for a photo or a colored panel
 	current: types.optional(types.boolean, no)
 }).views(do(store)
 	{
