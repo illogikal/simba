@@ -14,15 +14,25 @@ global css .spectrum-SpacingField-host
 global css .spectrum-SpacingField
 	display: block
 
-global css .spectrum-SpacingField-host.spectrum-SpacingField--fullWidth
+global css .spectrum-SpacingField-host.is-full-width
 	display: block
 	inline-size: 100%
 
 # The row at the end of the field: the clear button, then the control that opens the list.
 global css .spectrum-SpacingField-end
-	display: flex
-	align-items: center
-	gap: var(--mod-spacing-field-end-gap, var(--spectrum-spacing-50))
+	position: absolute;
+	inset-inline-end: var(--spectrum-spacing-75);
+	inset-block-start: 50%;
+	translate: 0 -50%;
+	display: flex;
+	align-items: center;
+	gap: var(--spectrum-spacing-75);
+
+# The clear button sits *over* the input rather than beside it, so the room it needs has to be
+# kept by hand — out of flow, the field no longer reserves it. Only when there is something to
+# clear: an empty field has nothing at its end and should use its whole width.
+global css .spectrum-SpacingField.has-clear .spectrum-TextField-input.spectrum-Textfield-input
+	padding-inline-end: calc(var(--mod-spacing-field-clear-size, var(--spectrum-component-height-75)) + var(--spectrum-spacing-200))
 
 global css .spectrum-SpacingField-picker
 	display: flex
@@ -158,7 +168,7 @@ global css .spectrum-SpacingField-tokenValue, .spectrum-SpacingField-varValue
 #
 # Its own:
 #   --mod-spacing-field-bar-color
-#   --mod-spacing-field-end-gap
+#   --mod-spacing-field-clear-size
 #   --mod-spacing-field-picker-color
 #   --mod-spacing-field-picker-color-hover
 #   --mod-spacing-field-picker-corner-radius

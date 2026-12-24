@@ -17,7 +17,7 @@ global css .spectrum-FontField
 	flex-direction: column
 	gap: var(--mod-font-field-row-gap, var(--spectrum-spacing-100))
 
-global css .spectrum-FontField-host.spectrum-FontField--fullWidth
+global css .spectrum-FontField-host.is-full-width
 	display: block
 	inline-size: 100%
 

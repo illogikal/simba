@@ -38,11 +38,22 @@ export interface SpacingFieldInstance extends SpacingFieldProps, StoreActions<Sp
 	readonly pickable: boolean;
 	readonly showsClear: boolean;
 	readonly endSize: string;
+	readonly isEmpty: boolean;
+	readonly isValue: boolean;
 	readonly isInvalid: boolean;
+	readonly isValid: boolean;
 	setValue: (...args: any[]) => any;
 	clear: (...args: any[]) => any;
 }
 
 export declare const SpacingFieldStore: StoreModel<SpacingFieldProps, SpacingFieldInstance>;
 
+export declare function bracketsBalance(...args: any[]): any;
+
 export declare function createSpacingFieldStore(values?: { [K in keyof SpacingFieldProps]?: unknown } & Record<string, unknown>): SpacingFieldInstance;
+
+export declare function isLengthValue(...args: any[]): any;
+
+export declare function isSpacingValue(...args: any[]): any;
+
+export declare function splitValues(...args: any[]): any;

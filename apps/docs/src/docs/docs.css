@@ -336,6 +336,18 @@ body {
 	transition: background-color 0.2s;
 }
 
+/* A component that says it is full width fills the stage.
+ *
+ * Each preview sits in a wrapper that is a flex item of this canvas, and a flex item is sized by
+ * its content unless it is told to grow. So `inline-size: 100%` inside it resolved to the
+ * component's own natural width, and `fullWidth` changed the display to block and nothing else:
+ * text field, text area, color field and spacing field all looked like the prop did nothing.
+ * Only the wrappers holding a full-width component grow, so everything else still centres. */
+.docs-Stage-canvas > *:has(.is-full-width) {
+	flex: 1 1 auto;
+	min-inline-size: 0;
+}
+
 .docs-Stage-canvas--default {
 	background: var(--spectrum-background-layer-1-color);
 }

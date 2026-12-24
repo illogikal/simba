@@ -7,7 +7,7 @@ import { FONT_EXTRA_FACETS, FONT_FACET_MORE, FONT_FACET_NONE, FontFieldStore } f
 import { connectStore } from '../../lib/store-tag'
 import { TextField } from '../text-field/text-field'
 import { ClearButton } from '../clear-button/clear-button'
-import { Popover } from '../popover/popover'
+import { Popover, createPopoverStore } from '../popover/popover'
 import { declared, names, referenceChain, resolve, variableNameIn } from '../../lib/css-vars'
 import { ActionGroup, createActionGroupStore } from 'simba/action-group'
 import { ActionButton, createActionButtonStore } from 'simba/action-button'
@@ -188,9 +188,22 @@ export tag FontField
 		facetButtons[facet].update({ selected: store.openFacet == facet, size: store.size })
 		facetButtons[facet]
 
+	# Made once and kept. A getter that calls `createPopoverStore` hands back a new store on every
+	# read, which is a fresh store several times a second: whatever the popover works out for
+	# itself — where it fits, which way it flipped — is thrown away each render.
+	# `#popover`, not `popover`: a tag's `popover` is the DOM's own property of that name — the
+	# one the HTML Popover API reads — so a store assigned to it never becomes a field, and the
+	# first call on it fails with `update is not a function` from a line that looks right.
+	#popover = createPopoverStore({ alignment: 'start', matchWidth: yes, card: no })
+
+	get popoverStore
+		#popover.update({ open: store.open })
+		#popover
+
+
 	def render
 		<self.spectrum-FontField-host
-			.spectrum-FontField--fullWidth=store.fullWidth
+			.is-full-width=store.fullWidth
 			.spectrum-FontField--single=(!store.isComposite)
 			.is-open=store.open
 			.is-invalid=store.isInvalid
@@ -204,7 +217,7 @@ export tag FontField
 				# The buttons and the sample, in one box that reads as a field: the same border,
 				# radius and background a TextField has, so a row of these does not look like a
 				# toolbar that happens to sit above some text.
-				<div.spectrum-FontField-frame>
+				<div$frame.spectrum-FontField-frame>
 					<ActionGroup store=actionGroup>
 						for facet in store.facetList
 							# `item=yes`, not a class. The class it stands for lands on the button's
@@ -289,10 +302,13 @@ export tag FontField
 					<div.spectrum-FontField-error> store.errorText
 			if store.pickable
 				<Popover$popup
-					popupClass='spectrum-FontField-popup'
-					anchor=$wrapper
-					card=no
-					open=store.open
+					# The frame, not the sample: the sample is drawn only for a composite field with
+					# `showSample` on, and anchoring to an element that may not exist put the list
+					# in the top-left corner of the page, four pixels from each edge, with nothing
+					# to say it had gone wrong. The frame is always there and is the width the
+					# list is matching anyway.
+					anchor=$frame
+					store=popoverStore
 					@open=handlePopover
 					@dismiss=handleDismiss
 				>

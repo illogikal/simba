@@ -54,7 +54,8 @@ export const spacingFieldDocs = defineDocs({
 		{ id: "aPlainLength", values: { label: "Inset", value: "12px" } },
 		{ id: "pageVariables", values: { label: "Gap", value: "", variables: true } },
 		{ id: "sideLabel", values: { label: "Gap", value: "16px", sideLabel: true } },
-		{ id: "invalid", values: { label: "Gap", value: "nope", validation: "invalid", errorText: "Not a length" } },
+		// no `validation` here on purpose: the field works out for itself that `nope` is not a length
+		{ id: "invalid", values: { label: "Gap", value: "nope", errorText: "Not a length" } },
 		{ id: "disabled", values: { label: "Gap", value: "8px", disabled: true } },
 	],
 	events: ["change", "input", "open"],

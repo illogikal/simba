@@ -1930,7 +1930,7 @@ export const MOD_HOOKS: Record<string, ModHook[]> = {
 	],
 	"spacing-field": [
 		{ name: "--mod-spacing-field-bar-color", section: "own", kind: "color", base: "--mod-spacing-field-bar-color", state: "" },
-		{ name: "--mod-spacing-field-end-gap", section: "own", kind: "spacing", base: "--mod-spacing-field-end-gap", state: "" },
+		{ name: "--mod-spacing-field-clear-size", section: "own", kind: "spacing", base: "--mod-spacing-field-clear-size", state: "" },
 		{ name: "--mod-spacing-field-picker-color", section: "own", kind: "color", base: "--mod-spacing-field-picker-color", state: "" },
 		{ name: "--mod-spacing-field-picker-color-hover", section: "own", kind: "color", base: "--mod-spacing-field-picker-color", state: "hover" },
 		{ name: "--mod-spacing-field-picker-corner-radius", section: "own", kind: "corner", base: "--mod-spacing-field-picker-corner-radius", state: "" },
