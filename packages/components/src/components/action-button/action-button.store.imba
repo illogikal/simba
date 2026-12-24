@@ -62,7 +62,7 @@ export const ActionButtonStore = types.compose('ActionButtonStore', ActionRunner
 	# those only match real siblings.
 	item: types.optional(types.boolean, no)
 	static: types.optional(types.enumeration('ActionButtonStatic', ACTION_BUTTON_STATIC), 'none')
-	# what the selected state means to assistive tech: a toggle ('pressed'), one of several
+	# what the selected state means to assistive tech: a toggle ('pressed'), one of a set
 	# ('checked'), or a menu trigger ('expanded')
 	toggles: types.optional(types.boolean, yes)
 	# says the button opens something (aria-haspopup): a menu, a listbox, a dialog. It changes

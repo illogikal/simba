@@ -17,7 +17,7 @@ export * from './tag.store'
 #   <Tag label='Ada Lovelace' avatar='/ada.png' size='S'>
 #   <Tag label='Not found' invalid removable>
 #
-# Several of them go in a TagGroup (tag-group/), which lays them out, wraps them and moves
+# Multiple tags go in a TagGroup (tag-group/), which lays them out, wraps them and moves
 # between them with the arrow keys.
 #
 # A tag with a cross is a choice the reader can undo; one without is a label. The cross reports

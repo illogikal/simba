@@ -40,7 +40,7 @@ export const MillerColumnsStore = types.model('MillerColumnsStore', {
 	# a Miller columns browser remembers: the columns themselves are worked out from it.
 	path: types.optional(types.array(types.string), [])
 	label: types.optional(types.string, '')
-	# a tick on every row, for picking several things rather than walking to one
+	# a tick on every row, for picking multiple things rather than walking to one
 	selectable: types.optional(types.boolean, no)
 	# the values ticked, when it is selectable
 	selected: types.optional(types.array(types.string), [])

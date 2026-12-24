@@ -64,7 +64,7 @@ describe("the theme store", () => {
 		expect(store.lookup("--spectrum-gray-50", "dark")).toBe("#111");
 	});
 
-	test("several themes: adding, switching, and never ending up with none", () => {
+	test("multiple themes: adding, switching, and never ending up with none", () => {
 		const store = createThemeOverrides(null);
 		store.rename("First");
 		store.set("--spectrum-gray-50", "#111", "dark");

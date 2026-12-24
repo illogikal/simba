@@ -7,7 +7,7 @@ import { Tag } from '../tag/tag'
 
 export * from './tag-group.store'
 
-# Spectrum tag group: several tags laid out in a row, wrapping onto the next line as they run
+# Spectrum tag group: multiple tags laid out in a row, wrapping onto the next line as they run
 # out of room. Its own data lives in a TagGroupStore (tag-group.store.imba).
 #
 #   <TagGroup tags='Oranges, Apples, Pears' removable>

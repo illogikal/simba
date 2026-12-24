@@ -14,7 +14,7 @@ export const datePickerDocs = defineDocs({
 		// and max. The playground cannot edit a list, so it is hidden from the form.
 		disabledDays: { type: "list", default: [], group: "form", hidden: true },
 		// Both of these come with the shared calendar model the picker is built from
-		// (lib/calendar-model.imba). A field shows one day or a range, so picking several
+		// (lib/calendar-model.imba). A field shows one day or a range, so picking multiple
 		// separate days is the Calendar component's job, not this one's.
 		multiple: { type: "boolean", default: false, group: "form", hidden: true },
 		values: { type: "list", default: [], group: "state", hidden: true },

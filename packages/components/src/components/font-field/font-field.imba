@@ -45,7 +45,7 @@ export tag FontField
 	#lastLookedUp = null
 
 	# The variables on offer for the open part, narrowed by whatever is in its field. Capped: a
-	# themed page declares thousands — Spectrum's own type ramp is several hundred on its own —
+	# themed page declares thousands — Spectrum's own type ramp is a few hundred on its own —
 	# and nobody reads past the first screenful.
 	get variableMatches
 		# The popover's card stays in the page when it is shut, so without this every font field
@@ -150,6 +150,15 @@ export tag FontField
 
 	# Empties one part and leaves the list open, so a wrong pick can be undone and another made
 	# without opening it again.
+	# The box both sets the part and narrows what is under it. Two jobs, because they are the
+	# same gesture: what is typed is the value, and it is also what the reader is looking for.
+	def handleEntry facet, e
+		const input = e.target
+		return unless input
+		store.setFacet(facet, input.value)
+		store.setQuery(input.value)
+		emit('input', { facet: facet, value: input.value })
+
 	def clearFacet facet
 		store.clearFacet(facet)
 		#lastLookedUp = null
@@ -196,15 +205,14 @@ export tag FontField
 		# The part at fault says so on its own button. Through `icon`, which the ActionButton
 		# already has, rather than a class: a component sets its own classes on `<self>`, so one
 		# passed in from out here is replaced on the next render and never lands at all.
-		facetButtons[facet].update({
-			selected: store.openFacet == facet
-			size: store.size
-			icon: (store.facetInvalid(facet) ? 'AlertTriangle' : '')
-		})
+		# No `label` and no `icon` on the store: ActionButton draws `<slot>` inside its label span
+		# only when it has neither — with either one set it is an icon-only button and the slot
+		# never renders. The name, the value and the alert are all drawn as children instead.
+		facetButtons[facet].update({ selected: store.openFacet == facet, size: store.size })
 		facetButtons[facet]
 
 	# Made once and kept. A getter that calls `createPopoverStore` hands back a new store on every
-	# read, which is a fresh store several times a second: whatever the popover works out for
+	# read, which is a fresh store many times a second: whatever the popover works out for
 	# itself — where it fits, which way it flipped — is thrown away each render.
 	# `#popover`, not `popover`: a tag's `popover` is the DOM's own property of that name — the
 	# one the HTML Popover API reads — so a store assigned to it never becomes a field, and the
@@ -245,9 +253,18 @@ export tag FontField
 								store=buttonFor(facet)
 								key=facet
 								item=yes
-								label=store.labelOf(facet)
 								@click=toggleList(facet)
 							>
+								# No `label` on the store and none here: ActionButton draws `<slot>`
+								# inside its label span only when it has neither a label nor an
+								# icon — with either, it is an icon-only button and the slot never
+								# renders. The name, the value and the alert are children instead.
+								<span.spectrum-FontField-buttonName>
+									if store.facetInvalid(facet)
+										<Icon.spectrum-FontField-buttonAlert name='AlertTriangle' size='S'>
+									<span.spectrum-FontField-buttonLabel> store.labelOf(facet)
+								# What the part holds, under its name. A button that says only
+								# "Weight" is one you have to open to learn anything from.
 						# The last button of the group: the rest of typography, behind one press. It
 						# carries a count rather than a dot, because which of the ten are set is the
 						# thing worth knowing before opening it.
@@ -260,63 +277,17 @@ export tag FontField
 								label=(store.extraSet.length ? "More ({store.extraSet.length})" : 'More')
 								@click=toggleList(FONT_FACET_MORE)
 							>
-					# for facet in store.facetList
-					# 	<div.spectrum-FontField-row .is-open=(store.openFacet == facet)>
-					# 		<TextField.spectrum-FontField-field
-					# 			value=store.valueFor(facet)
-					# 			label=store.labelOf(facet)
-					# 			placeholder=store.propertyOf(facet)
-					# 			size=store.size
-					# 			quiet=store.quiet
-					# 			sideLabel=store.sideLabel
-					# 			fullWidth=yes
-					# 			disabled=store.disabled
-					# 			readOnly=store.readOnly
-					# 			required=store.required
-					# 			name=(store.name and "{store.name}-{facet}")
-					# 			validation=store.validation
-					# 			helpText=(store.isComposite ? '' : store.helpText)
-					# 			errorText=(store.isComposite ? '' : store.errorText)
-					# 			autoComplete='off'
-					# 			@input=handleInput(facet)
-					# 			@change=handleChange(facet)
-					# 		>
-					# 			# One row at the end of the field holding everything that lives inside
-					# 			# it. The slot takes elements, not conditions: a lone `if` around a
-					# 			# slotted child renders nothing at all.
-					# 			<div.spectrum-FontField-end slot='end'>
-					# 				if store.showsClear(facet)
-					# 					<ClearButton.spectrum-FontField-clear
-					# 						label="Clear the {store.propertyOf(facet)}"
-					# 						size=store.endSize
-					# 						@click.stop=handleClear(facet)
-					# 					>
-					# 				<button.spectrum-FontField-picker.spectrum-Pressable
-					# 					type='button'
-					# 					ariaLabel="Choose a {store.propertyOf(facet)} token"
-					# 					ariaExpanded=(store.openFacet == facet ? 'true' : 'false')
-					# 					ariaHasPopup='dialog'
-					# 					disabled=(!store.pickable)
-					# 					@click.stop=toggleList(facet)
-					# 				>
-					# 					# Two letters, one large and one small: the mark a type
-					# 					# control carries everywhere. Drawn here rather than taken
-					# 					# from an icon set because Spectrum has no UI icon for it.
-					# 					<span.spectrum-FontField-pickerMark aria-hidden='true'>
-					# 						<span.spectrum-FontField-markLarge> 'A'
-					# 						<span.spectrum-FontField-markSmall> 'a'
-					# 		# What the variable in this row comes out as, under it, where a help text
-					# 		# sits. A name says nothing about its value; this is where it says it.
-					# 		if store.isVariableFacet(facet) and store.resolvedOf(facet)
-					# 			<div.spectrum-FontField-resolved> store.resolvedOf(facet)
 					# The five parts are only worth setting together because of what they add up to,
 					# so what they add up to is drawn.
 					if store.isComposite and store.showsSample
 						<div.spectrum-FontField-sample style=store.sampleStyle> store.sample
-				if store.isComposite and store.helpText and !store.isInvalid
-					<div.spectrum-FontField-help> store.helpText
-				if store.isComposite and store.isInvalid and store.errorText
-					<div.spectrum-FontField-error> store.errorText
+			# Under the frame, which is where they go now that the rows are gone. The error names
+			# the part at fault and what is wrong with it, in the words `lib/strings` holds, so an
+			# app in another language changes them once rather than per field.
+			if store.showsHelp
+				<div.spectrum-FontField-help> store.helpText
+			if store.showsError
+				<div.spectrum-FontField-error> store.errorLine
 			if store.pickable
 				<Popover$popup
 					# The frame, not the sample: the sample is drawn only for a composite field with
@@ -371,20 +342,44 @@ export tag FontField
 											.spectrum-UIIcon--large=(part.scale == 'large')
 										>
 								<span.spectrum-FontField-backLabel> 'More typography'
-						if store.showsClear
-							# The only way to empty a part. With the text rows gone there is no
-							# field to select and delete in, so without this a part can be changed
-							# but never taken back out.
-							<button.spectrum-FontField-clearRow.spectrum-Pressable
-								type='button'
-								@click.stop=clearFacet(store.openFacet)
-							>
-								<span.spectrum-FontField-clearLabel>
-									"Clear the {store.propertyOf(store.openFacet)}"
-								<span.spectrum-FontField-clearValue> store.valueFor(store.openFacet)
+						unless store.isChoosing
+							# Type or pick, in one place. The field's thesis is that what is typed
+							# is kept, and a list of rows cannot hold `1.5rem`, `calc(…)`, a font
+							# stack or `oblique 14deg` — all of which belong in these parts.
+							<div.spectrum-FontField-entry>
+								<TextField$entry.spectrum-FontField-entryField
+									value=store.valueFor(store.openFacet)
+									label=''
+									placeholder=store.propertyOf(store.openFacet)
+									size='S'
+									fullWidth=yes
+									autoComplete='off'
+									# the list's own Clear row empties this part, so a cross in
+									# the box would be the same offer twice
+									clearable=yes
+									quiet=yes
+									ariaLabel="{store.labelOf(store.openFacet)}, type or choose"
+									@input=handleEntry(store.openFacet, e)
+									@change=handleEntry(store.openFacet, e)
+								>
+								# What a variable in the box comes out as here. A name says nothing
+								# about its value, which is the whole reason this line exists.
+								if store.isVariableFacet(store.openFacet) and store.resolvedOf(store.openFacet)
+									<div.spectrum-FontField-entryResolved> store.resolvedOf(store.openFacet)
+						# if store.showsClear
+						# 	# The only way to empty a part. With the text rows gone there is no
+						# 	# field to select and delete in, so without this a part can be changed
+						# 	# but never taken back out.
+						# 	<button.spectrum-FontField-clearRow.spectrum-Pressable
+						# 		type='button'
+						# 		@click.stop=clearFacet(store.openFacet)
+						# 	>
+						# 		<span.spectrum-FontField-clearLabel>
+						# 			"Clear the {store.propertyOf(store.openFacet)}"
+						# 		<span.spectrum-FontField-clearValue> store.valueFor(store.openFacet)
 						unless store.isChoosing
 							<div.spectrum-FontField-scale role='listbox' ariaLabel='Type scale'>
-								for name in store.scaleOf(store.openFacet)
+								for name in store.scaleMatching(store.openFacet)
 									<button.spectrum-FontField-token.spectrum-Pressable
 										type='button'
 										role='option'
@@ -401,11 +396,11 @@ export tag FontField
 										> 'Ag'
 										<span.spectrum-FontField-tokenName> name
 										<span.spectrum-FontField-tokenValue> valueOfVariable(name)
-							if store.keywordsOf(store.openFacet).length
+							if store.keywordsMatching(store.openFacet).length
 								# What CSS itself offers for this part, which is most of it: Spectrum
 								# has no oblique, no weight under 300 and no generic family at all.
 								<div.spectrum-FontField-keywords role='listbox' ariaLabel='CSS keywords'>
-									for word in store.keywordsOf(store.openFacet)
+									for word in store.keywordsMatching(store.openFacet)
 										<button.spectrum-FontField-keyword.spectrum-Pressable
 											type='button'
 											role='option'

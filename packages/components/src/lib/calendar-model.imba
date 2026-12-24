@@ -30,10 +30,10 @@ export const CalendarCore = types.model('CalendarCore', {
 	value: types.optional(types.string, '')
 	# the far end, when a range is being picked
 	end: types.optional(types.string, '')
-	# every day picked, when several can be
+	# every day picked, when multiple can be
 	values: types.optional(types.array(types.string), [])
 	range: types.optional(types.boolean, no)
-	# Several separate days rather than one or a stretch. Takes precedence over `range`: a
+	# Multiple separate days rather than one or a stretch. Takes precedence over `range`: a
 	# calendar cannot be both, and this way a page that sets both gets the one it set last.
 	multiple: types.optional(types.boolean, no)
 	# the month on show, as `YYYY-MM-DD`; empty follows the value, or today
@@ -142,7 +142,7 @@ export const CalendarCore = types.model('CalendarCore', {
 			return no unless date and from and to
 			!isBefore(date, from) and !isBefore(to, date)
 
-		# Is this one of the days picked? One day, either end of a range, or any of several.
+		# Is this one of the days picked? One day, either end of a range, or any of a set.
 		isPicked: do(iso)
 			return store.values.indexOf(iso) >= 0 if store.multiple
 			const shown = store.shownRange

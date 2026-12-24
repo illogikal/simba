@@ -143,7 +143,7 @@ export tag DatePicker
 		if store.label and store.required
 			<FieldLabel label=store.label size=store.size required=yes forId=(self.id or '')>
 		elif store.label
-			<label.spectrum-FieldLabel.spectrum-DatePicker-label for=(self.id or null)> store.label
+			<label.spectrum-FieldLabel.spectrum-DatePicker-label for=(self.id or '')> store.label
 		<div$wrapper.spectrum-DatePicker.{store.sizeClass}
 			.spectrum-DatePicker--quiet=store.quiet
 			.spectrum-DatePicker--range=store.range
@@ -180,7 +180,7 @@ export tag DatePicker
 					role='combobox'
 					readOnly=yes
 					value=(store.range ? store.startText : store.fieldText)
-					placeholder=(store.placeholder or null)
+					placeholder=(store.placeholder or '')
 					disabled=store.disabled
 					ariaLabel=(store.range ? startLabel : (store.label ? null : 'Date'))
 					ariaRequired=store.ariaRequired
@@ -203,7 +203,7 @@ export tag DatePicker
 						role='combobox'
 						readOnly=yes
 						value=store.endText
-						placeholder=(store.placeholder or null)
+						placeholder=(store.placeholder or '')
 						disabled=store.disabled
 						ariaLabel=endLabel
 						ariaRequired=store.ariaRequired

@@ -15,6 +15,7 @@ export const searchDocs = defineDocs({
 	},
 	props: {
 		value: { type: "string", default: "", group: "form" },
+		clearable: { type: "boolean", default: true, group: "behaviour" },
 		placeholder: { type: "string", default: "", example: "Search fruit", group: "content" },
 		defaultValue: { type: "string", default: "", group: "content" },
 		label: { type: "string", default: "", example: "Find", group: "content" },

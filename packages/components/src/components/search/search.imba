@@ -33,7 +33,7 @@ export * from './search.store'
 #   Escape shuts it. A page that filters for itself sets `external`, and its list is shown as
 #   it came; while it is on its way `suggestionsLoading` shows a waiting row rather than "no
 #   results", which is the difference between "there is nothing" and "we don't know yet".
-# - **Chips.** A search that collects several terms shows them in the field as chips rather
+# - **Chips.** A search that collects multiple terms shows them in the field as chips rather
 #   than running them together in the text. Each carries a cross, and with `tagsReorderable`
 #   they can be dragged into another order — which matters where the order is the query.
 # - **The spinner.** While `loading`, the cross is a spinner: the search is already running,
@@ -218,9 +218,9 @@ export tag Search
 						type=store.inputType
 						role='combobox'
 						autocomplete='off'
-						name=(store.name or null)
+						name=(store.name or '')
 						value=store.value
-						placeholder=(store.shownPlaceholder or null)
+						placeholder=(store.shownPlaceholder or '')
 						disabled=store.disabled
 						readOnly=store.readOnly
 						ariaLabel=(store.label ? null : 'Search')
@@ -257,7 +257,7 @@ export tag Search
 				<span.spectrum-Search-clearButton.spectrum-Search-clear>
 					if store.loading
 						<ProgressCircle.spectrum-Search-spinner size='S' indeterminate=yes>
-					elif store.value.length > 0
+					elif store.showsClear
 						<ClearButton
 							size=store.size
 							label=strings.clear

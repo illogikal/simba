@@ -24,6 +24,10 @@ export const COLOR_FIELD_MODES = ['color', 'hue', 'opacity']
 export const ColorFieldStore = types.model('ColorFieldStore', {
 	# What the field holds. Written back in `format` once it parses and the reader has finished.
 	value: types.optional(types.string, '')
+	# Whether the field offers to empty itself. On, as on the DropZone: a field that holds
+	# something the reader typed should let them take it back out. Off for a field that must
+	# always hold something, where a cross would offer a state the page cannot accept.
+	clearable: types.optional(types.boolean, yes)
 	# the words above the field, and the ghost inside it
 	label: types.optional(types.string, '')
 	placeholder: types.optional(types.string, '')
@@ -201,14 +205,14 @@ export const ColorFieldStore = types.model('ColorFieldStore', {
 		get pickable
 			!store.disabled and !store.readOnly
 
-		# A way back to nothing. Several of these fields treat an empty value as a state of its
+		# A way back to nothing. Some of these fields treat an empty value as a state of its
 		# own — a page that has not chosen a color yet — and without this the only way back to it
 		# is selecting the text and deleting it. It appears only when there is something to clear,
 		# so the field is not carrying a dead control around.
 		get showsClear
 			# Not in the number modes: those stand for a prop that always has a value, and an empty
 			# one is not a state they have.
-			!store.isEmpty and store.pickable and !store.isNumberMode
+			store.clearable and !store.isEmpty and store.pickable and !store.isNumberMode
 
 		get paletteColors # type: string[]
 			return [] unless store.palette and store.palette.length

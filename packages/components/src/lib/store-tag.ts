@@ -104,7 +104,7 @@ export function storeActions(store: IAnyStateTreeNode) {
 			if (self[key] !== next) self[key] = next;
 			return true;
 		},
-		/** Sets several fields; unknown keys and invalid values are skipped (and warned about in development). */
+		/** Sets multiple fields; unknown keys and invalid values are skipped (and warned about in development). */
 		update(values: Record<string, unknown> = {}) {
 			for (const [key, value] of Object.entries(values)) {
 				if (!fieldType(model(), key)) warn(`${model().name} has no "${key}"; it was ignored.`);

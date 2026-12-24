@@ -8,6 +8,7 @@ export declare const SPACING_SCALE: readonly ["--spectrum-spacing-50", "--spectr
 
 export interface SpacingFieldProps {
 	value: string;
+	clearable: boolean;
 	label: string;
 	placeholder: string;
 	size: "S" | "M" | "L" | "XL";

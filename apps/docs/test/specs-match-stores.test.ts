@@ -41,7 +41,7 @@ const SPEC_KIND: Record<string, string> = {
 	hue: "number",
 	opacity: "number",
 	enum: "enum",
-	// a `list` is a field holding several of something: strings, or small models of their own
+	// a `list` is a field holding multiple of something: strings, or small models of their own
 	// (the scroll menu's sections)
 	list: "string[]",
 };

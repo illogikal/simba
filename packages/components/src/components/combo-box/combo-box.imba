@@ -163,7 +163,7 @@ export tag ComboBox
 			<label$fieldLabel.spectrum-FieldLabel.spectrum-ComboBox-label
 				.spectrum-FieldLabel--left=store.sideLabel
 				.{"spectrum-FieldLabel--size{store.size}"}
-				for=(self.id or null)
+				for=(self.id or '')
 			> store.label
 		<div$field.spectrum-Combobox.{store.sizeClass}
 			.spectrum-Combobox--quiet=store.quiet
@@ -203,7 +203,7 @@ export tag ComboBox
 					role='combobox'
 					autocomplete='off'
 					value=(store.multiple ? (store.text or store.summary) : store.text)
-					placeholder=(store.placeholder or null)
+					placeholder=(store.placeholder or '')
 					disabled=store.disabled
 					readOnly=store.readOnly
 					ariaLabel=(store.label ? null : 'Combo box')

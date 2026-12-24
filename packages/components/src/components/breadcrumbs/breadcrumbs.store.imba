@@ -10,7 +10,7 @@ export const BREADCRUMBS_SEPARATORS = ['chevron', 'slash', 'dot', 'none']
 # Everything a Breadcrumbs trail shows. Add a field per attribute; `<Breadcrumbs compact>` sets
 # it. The crumbs themselves are its children — see breadcrumbs.imba.
 export const BreadcrumbsStore = types.model('BreadcrumbsStore', {
-	# The trail is a landmark of its own, so it is worth naming: a page with several navigations
+	# The trail is a landmark of its own, so it is worth naming: a page with multiple navigations
 	# gives a screen reader nothing to tell them apart otherwise.
 	label: types.optional(types.string, 'Breadcrumbs')
 	# Smaller type and tighter spacing, for a trail inside a panel rather than above a page.

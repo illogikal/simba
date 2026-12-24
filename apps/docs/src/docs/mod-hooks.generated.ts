@@ -375,6 +375,7 @@ export const MOD_HOOKS: Record<string, ModHook[]> = {
 	],
 	"color-field": [
 		{ name: "--mod-color-field-swatch-size", section: "own", kind: "color", base: "--mod-color-field-swatch-size", state: "" },
+		{ name: "--mod-textfield-end-offset", section: "other", kind: "spacing", base: "--mod-textfield-end-offset", state: "" },
 	],
 	"floating-action-button": [
 		{ name: "--mod-floating-action-button-background-color", section: "own", kind: "color", base: "--mod-floating-action-button-background-color", state: "" },
@@ -861,7 +862,9 @@ export const MOD_HOOKS: Record<string, ModHook[]> = {
 		{ name: "--mod-textfield-character-count-spacing-block-side", section: "own", kind: "spacing", base: "--mod-textfield-character-count-spacing-block-side", state: "" },
 		{ name: "--mod-textfield-character-count-spacing-inline", section: "own", kind: "spacing", base: "--mod-textfield-character-count-spacing-inline", state: "" },
 		{ name: "--mod-textfield-character-count-spacing-inline-side", section: "own", kind: "spacing", base: "--mod-textfield-character-count-spacing-inline-side", state: "" },
+		{ name: "--mod-textfield-clear-size", section: "own", kind: "size", base: "--mod-textfield-clear-size", state: "" },
 		{ name: "--mod-textfield-corner-radius", section: "own", kind: "corner", base: "--mod-textfield-corner-radius", state: "" },
+		{ name: "--mod-textfield-end-offset", section: "own", kind: "spacing", base: "--mod-textfield-end-offset", state: "" },
 		{ name: "--mod-textfield-focus-indicator-color", section: "own", kind: "color", base: "--mod-textfield-focus-indicator-color", state: "" },
 		{ name: "--mod-textfield-focus-indicator-gap", section: "own", kind: "spacing", base: "--mod-textfield-focus-indicator-gap", state: "" },
 		{ name: "--mod-textfield-focus-indicator-width", section: "own", kind: "size", base: "--mod-textfield-focus-indicator-width", state: "" },
@@ -1265,6 +1268,11 @@ export const MOD_HOOKS: Record<string, ModHook[]> = {
 		{ name: "--mod-font-field-border-color-hover", section: "own", kind: "color", base: "--mod-font-field-border-color", state: "hover" },
 		{ name: "--mod-font-field-border-color-invalid", section: "own", kind: "color", base: "--mod-font-field-border-color", state: "invalid" },
 		{ name: "--mod-font-field-border-width", section: "own", kind: "size", base: "--mod-font-field-border-width", state: "" },
+		{ name: "--mod-font-field-button-gap", section: "own", kind: "spacing", base: "--mod-font-field-button-gap", state: "" },
+		{ name: "--mod-font-field-button-value-color", section: "own", kind: "color", base: "--mod-font-field-button-value-color", state: "" },
+		{ name: "--mod-font-field-button-value-font-family", section: "own", kind: "type", base: "--mod-font-field-button-value-font-family", state: "" },
+		{ name: "--mod-font-field-button-value-font-size", section: "own", kind: "size", base: "--mod-font-field-button-value-font-size", state: "" },
+		{ name: "--mod-font-field-button-value-max-width", section: "own", kind: "size", base: "--mod-font-field-button-value-max-width", state: "" },
 		{ name: "--mod-font-field-card-gap", section: "own", kind: "spacing", base: "--mod-font-field-card-gap", state: "" },
 		{ name: "--mod-font-field-card-max-height", section: "own", kind: "size", base: "--mod-font-field-card-max-height", state: "" },
 		{ name: "--mod-font-field-card-min-width", section: "own", kind: "size", base: "--mod-font-field-card-min-width", state: "" },
@@ -1281,6 +1289,10 @@ export const MOD_HOOKS: Record<string, ModHook[]> = {
 		{ name: "--mod-font-field-divider-color", section: "own", kind: "color", base: "--mod-font-field-divider-color", state: "" },
 		{ name: "--mod-font-field-divider-width", section: "own", kind: "size", base: "--mod-font-field-divider-width", state: "" },
 		{ name: "--mod-font-field-end-gap", section: "own", kind: "spacing", base: "--mod-font-field-end-gap", state: "" },
+		{ name: "--mod-font-field-entry-border-color", section: "own", kind: "color", base: "--mod-font-field-entry-border-color", state: "" },
+		{ name: "--mod-font-field-entry-gap", section: "own", kind: "spacing", base: "--mod-font-field-entry-gap", state: "" },
+		{ name: "--mod-font-field-entry-resolved-color", section: "own", kind: "color", base: "--mod-font-field-entry-resolved-color", state: "" },
+		{ name: "--mod-font-field-entry-spacing", section: "own", kind: "spacing", base: "--mod-font-field-entry-spacing", state: "" },
 		{ name: "--mod-font-field-error-color", section: "own", kind: "color", base: "--mod-font-field-error-color", state: "" },
 		{ name: "--mod-font-field-extra-background-color-hover", section: "own", kind: "color", base: "--mod-font-field-extra-background-color", state: "hover" },
 		{ name: "--mod-font-field-extra-color", section: "own", kind: "color", base: "--mod-font-field-extra-color", state: "" },
@@ -1946,7 +1958,6 @@ export const MOD_HOOKS: Record<string, ModHook[]> = {
 	],
 	"spacing-field": [
 		{ name: "--mod-spacing-field-bar-color", section: "own", kind: "color", base: "--mod-spacing-field-bar-color", state: "" },
-		{ name: "--mod-spacing-field-clear-size", section: "own", kind: "spacing", base: "--mod-spacing-field-clear-size", state: "" },
 	],
 	"modal": [
 		{ name: "--mod-modal-backdrop-color", section: "own", kind: "color", base: "--mod-modal-backdrop-color", state: "" },
@@ -2668,6 +2679,10 @@ export const MOD_HOOKS: Record<string, ModHook[]> = {
 	],
 	"audio-player": [
 		{ name: "--mod-audio-player-progress", section: "own", kind: "", base: "--mod-audio-player-progress", state: "" },
+	],
+	"text-area": [
+		{ name: "--mod-text-area-clear-size", section: "own", kind: "size", base: "--mod-text-area-clear-size", state: "" },
+		{ name: "--mod-textfield-end-offset", section: "other", kind: "spacing", base: "--mod-textfield-end-offset", state: "" },
 	],
 	"progress-bar": [
 		{ name: "--mod-progressbar-animation-duration-indeterminate", section: "own", kind: "motion", base: "--mod-progressbar-animation-duration-indeterminate", state: "" },

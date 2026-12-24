@@ -1779,7 +1779,7 @@ describe("validation, the pattern every field shares", () => {
 	});
 });
 
-describe("ComboBoxStore picking several", () => {
+describe("ComboBoxStore picking multiple", () => {
 	const FRUIT = "a=Apple,b=Banana,c=Cherry,d=Date!";
 
 	test("rows tick and untick, and stay in the order the options are written", () => {
@@ -2320,7 +2320,7 @@ describe("CarouselStore", () => {
 		expect(store.index).toBe(3);
 	});
 
-	test("with several in view the strip stops when the last slide reaches the edge", () => {
+	test("with multiple in view the strip stops when the last slide reaches the edge", () => {
 		// scrolling the last slide to the left would leave two slide-widths of nothing
 		const store = createCarouselStore({ count: 5, perView: 3 });
 		expect(store.lastIndex).toBe(2);
@@ -2767,7 +2767,7 @@ describe("PickerStore", () => {
 		expect([store.value, store.shownLabel]).toEqual(["", "Select an option"]);
 	});
 
-	test("the multiple form keeps its answer in values, and names one or counts several", () => {
+	test("the multiple form keeps its answer in values, and names one or counts multiple", () => {
 		const store = createPickerStore({ options: FOOD, multiple: true });
 		store.select("donut");
 		expect([store.values, store.shownLabel]).toEqual(["donut", "Donut"]);

@@ -34,6 +34,10 @@ export const SpacingFieldStore = types.model('SpacingFieldStore', {
 	# `var(--spectrum-spacing-200)`. Never rewritten into what it comes out as — a page that asked
 	# for a token wants the token, not the eight pixels it happens to mean today.
 	value: types.optional(types.string, '')
+	# Whether the field offers to empty itself. On, as on the DropZone: a field that holds
+	# something the reader typed should let them take it back out. Off for a field that must
+	# always hold something, where a cross would offer a state the page cannot accept.
+	clearable: types.optional(types.boolean, yes)
 	label: types.optional(types.string, '')
 	placeholder: types.optional(types.string, '')
 	size: types.optional(types.enumeration('SpacingFieldSize', SPACING_FIELD_SIZES), 'M')
@@ -92,7 +96,7 @@ export const SpacingFieldStore = types.model('SpacingFieldStore', {
 			!store.disabled and !store.readOnly
 
 		get showsClear
-			!!store.value and store.pickable
+			store.clearable and !!store.value and store.pickable
 
 		# The smaller controls a small field carries, matching the text field's own sizes.
 		get endSize

@@ -214,7 +214,7 @@ export function isKeywordValue(text: string, words: readonly string[]): boolean 
 	if (isVariableValue(raw)) return true;
 	const lower = raw.toLowerCase();
 	if (["inherit", "initial", "unset", "revert", "revert-layer"].includes(lower)) return true;
-	// More than one word is how several of these are written — `all-small-caps slashed-zero` on
+	// More than one word is how some of these are written — `all-small-caps slashed-zero` on
 	// `font-variant-numeric`, `underline overline` on a decoration — so each word is asked
 	// separately and all of them have to be known.
 	return splitValues(lower).every((word) => words.includes(word));

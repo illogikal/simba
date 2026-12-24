@@ -14,6 +14,9 @@ const asList = do(text)
 # for, and the list of suggestions under it.
 export const SearchStore = types.model('SearchStore', {
 	value: types.optional(types.string, '')
+	# Whether the field offers to empty itself. On, as on the DropZone and the other fields: a
+	# search someone typed should let them take it back out.
+	clearable: types.optional(types.boolean, yes)
 	placeholder: types.optional(types.string, '')
 	# What the field shows when it has no placeholder of its own: the value a search falls
 	# back to, written where a placeholder would be so the reader can see what they will get
@@ -37,14 +40,14 @@ export const SearchStore = types.model('SearchStore', {
 	helpText: types.optional(types.string, '')
 	errorText: types.optional(types.string, '')
 	# What has already been searched for, as chips in the field: one per line or separated by
-	# commas. A search that collects several terms shows them here rather than in the field.
+	# commas. A search that collects multiple terms shows them here rather than in the field.
 	tags: types.optional(types.string, '')
 	# each chip carries a cross that takes it off
 	tagsRemovable: types.optional(types.boolean, yes)
 	# the chips can be dragged into another order
 	tagsReorderable: types.optional(types.boolean, no)
 	# A row picked from the list becomes a chip rather than filling the field, which is what a
-	# search that collects several terms wants.
+	# search that collects multiple terms wants.
 	collects: types.optional(types.boolean, no)
 	# What can be searched for, as a list: typing filters it, and what is left is offered under
 	# the field. Anything already a chip is left out.
@@ -63,6 +66,11 @@ export const SearchStore = types.model('SearchStore', {
 	limit: types.optional(types.number, 8)
 }).views(do(store)
 	{
+		# While a search is running the cross is a spinner instead, so there is nothing to empty
+		# until it comes back; an empty field shows neither.
+		get showsClear
+			store.clearable and !store.loading and store.value.length > 0
+
 		get sizeClass
 			"spectrum-Search--size{store.size}"
 

@@ -147,7 +147,7 @@ const es: Messages = {
 			caps: "Versalitas",
 			numeric: "Cifras",
 			features: "Funciones tipográficas",
-			more: "Más tipografía",
+			more: "Más",
 			all: "Las cinco partes",
 			weight: "Grosor",
 			size: "Tamaño",
@@ -160,9 +160,9 @@ const es: Messages = {
 			hue: "Tono",
 			opacity: "Opacidad",
 			photo: "Una foto",
-			photos: "Varias fotos",
+			photos: "Imágenes",
 			papers: "Documentos",
-			mixed: "Fotos y documentos",
+			mixed: "Imágenes y archivos",
 			asc: "De menor a mayor",
 			desc: "De mayor a menor",
 			rectangle: "Rectángulo",
@@ -183,22 +183,22 @@ const es: Messages = {
 			"top-end": "Arriba a la derecha",
 			"bottom-start": "Abajo a la izquierda",
 			"bottom-end": "Abajo a la derecha",
-			page: "Un botón por página",
+			page: "Botones de página",
 			and: "Todas",
 			or: "Cualquiera",
 			menu: "Cosas que hacer",
-			listbox: "Cosas para elegir",
+			listbox: "Opciones",
 			single: "De una en una",
 			multiple: "Varias",
-			explicit: "Escribir el número",
-			button: "Anterior y Siguiente",
+			explicit: "Escribir la página",
+			button: "Anterior y siguiente",
 			standalone: "Por su cuenta",
 			marker: "Franja de rotulador",
 			full: "Línea entera",
 			underline: "Subrayado",
 			upload: "Subir",
 			notFound: "Sin resultados",
-			error: "Algo ha fallado",
+			error: "Error",
 			polite: "Esperar un hueco",
 			assertive: "Interrumpir",
 			staticBlack: "Negro fijo",
@@ -206,8 +206,8 @@ const es: Messages = {
 			screen: "Sobre la página",
 			invalid: "Comprobado y erróneo",
 			valid: "Comprobado y correcto",
-			contains: "En cualquier parte de la fila",
-			starts: "Al principio de la fila",
+			contains: "En cualquier parte",
+			starts: "Al principio",
 			decimal: "Número llano",
 			currency: "Dinero",
 			percent: "Porcentaje",
@@ -232,9 +232,9 @@ const es: Messages = {
 			"space-between": "Repartidos",
 			vertical: "De pie",
 			horizontal: "Tumbada",
-			overBackground: "Sobre un fondo",
+			overBackground: "Sobre fondo",
 			staticWhite: "Blanco fijo",
-			pointerdown: "Al empezar la pulsación",
+			pointerdown: "Al pulsar",
 			click: "Al soltar",
 			start: "Borde inicial",
 			end: "Borde final",
@@ -252,11 +252,11 @@ const es: Messages = {
 			dot: "Punto",
 			toolbar: "Barra de herramientas",
 			group: "Grupo",
-			left: "A la izquierda del campo",
-			right: "A la derecha del campo",
+			left: "Izquierda",
+			right: "Derecha",
 			informative: "Informativo",
 			neutral: "Neutro",
-			colored: "Según el estado",
+			colored: "Por estado",
 			positive: "Positivo",
 			notice: "Aviso",
 			negative: "Negativo",
@@ -290,7 +290,7 @@ const es: Messages = {
 			white: "Blanco estático",
 			black: "Negro estático",
 			default: "Predeterminado",
-			current: "Color del texto actual",
+			current: "Color del texto",
 			XXS: "Extra extra pequeño",
 			XS: "Extra pequeño",
 			S: "Pequeño",
@@ -311,10 +311,10 @@ const es: Messages = {
 			outline: "Contorno",
 			top: "Arriba",
 			bottom: "Abajo",
-			fullscreen: "Llenando la ventana",
-			fullscreenTakeover: "Llenando la ventana, de borde a borde",
-			verticalRight: "Al lado derecho",
-			step: "Una a una",
+			fullscreen: "Pantalla completa",
+			fullscreenTakeover: "De borde a borde",
+			verticalRight: "Lado derecho",
+			step: "De uno en uno",
 			continuous: "No se detiene",
 		},
 	},
@@ -374,6 +374,7 @@ const es: Messages = {
 			description:
 				"Una longitud que puede contener una variable. Un stepper solo admite un número, y la mayoría de las longitudes de una página con tema no son números sino nombres — así que esto es un campo de texto con la escala de espaciado detrás, y lo que se escribe se conserva.",
 			props: {
+				clearable: { description: "Dibuja la cruz que vacía el campo." },
 				value: {
 					description:
 						"La longitud, tal como se escribió o se eligió: `12px`, `0`, `auto`, `var(--spectrum-spacing-200)`. Nunca se reescribe por su valor resultante.",
@@ -458,6 +459,7 @@ const es: Messages = {
 			description:
 				"Un campo de texto con un color y una muestra al final que abre un selector. Se acepta todo lo que el navegador lee — hex, nombre, rgb — y se devuelve siempre de una forma.",
 			props: {
+				clearable: { description: "Dibuja la cruz que vacía el campo." },
 				value: {
 					description: "El color. Se escribe en el formato elegido en cuanto se lee como color y se deja el campo.",
 				},
@@ -586,7 +588,7 @@ const es: Messages = {
 				default: "Predeterminado",
 				picked: "Una elegida",
 				compact: "Muy juntas",
-				several: "Varias a la vez",
+				multiple: "Varios",
 				round: "Totalmente redondas",
 				disabled: "Desactivado",
 			},
@@ -658,7 +660,7 @@ const es: Messages = {
 				invalid: "No válido",
 				default: "Predeterminado",
 				removable: "Con cruces",
-				picking: "Varias a la vez",
+				picking: "Varios",
 				oneAtATime: "Una a la vez",
 				small: "Pequeñas",
 				disabled: "Desactivado",
@@ -730,6 +732,10 @@ const es: Messages = {
 			description:
 				"Una línea de escritura, con su nombre encima o al lado y la ayuda debajo. El campo dice qué clase de escritura admite, y eso decide el teclado que ofrece un móvil y lo que el navegador puede rellenar.",
 			props: {
+				clearable: { description: "Dibuja al final del campo una cruz que lo vacía." },
+				clearLabel: {
+					description: 'Cómo se llama esa cruz para quien no puede verla. Vacío, se llama "Clear the writing".',
+				},
 				label: { description: "El nombre del campo, que se lee junto a él." },
 				placeholder: {
 					description:
@@ -773,6 +779,9 @@ const es: Messages = {
 			description:
 				"Varias líneas de escritura, con su nombre encima o al lado y la ayuda debajo. Se puede arrastrar para agrandarla, o puede crecer con la escritura, midiéndose a sí misma tras cada pulsación.",
 			props: {
+				clearable: {
+					description: "Dibuja en la esquina superior una cruz que vacía el área. Desactivado por omisión.",
+				},
 				label: { description: "El nombre del área, que se lee junto a ella." },
 				placeholder: { description: "Palabras grises en el área vacía. Desaparecen al escribir." },
 				value: { description: "Lo que contiene el área." },
@@ -852,6 +861,7 @@ const es: Messages = {
 			description:
 				"Un campo con una lupa y una cruz para vaciarlo. Puede ofrecer sugerencias mientras se escribe y guardar lo ya buscado como fichas.",
 			props: {
+				clearable: { description: "Dibuja la cruz que vacía la búsqueda." },
 				value: { description: "Lo que hay en el campo." },
 				placeholder: { description: "Las palabras grises del campo vacío." },
 				defaultValue: {
@@ -2422,6 +2432,7 @@ const es: Messages = {
 			description:
 				"Una tipografía, puesta entera o por partes. Familia, grosor, tamaño, estilo y altura de línea solo tienen sentido juntos, así que se dibujan las cinco con una muestra debajo; `facet` deja una sola parte, para una fila que solo da una.",
 			props: {
+				clearable: { description: "Ofrece, al principio de la lista de cada parte, una fila que la vacía." },
 				family: {
 					description:
 						"La familia tipográfica, tal como se escribió o eligió: una pila, o `var(--spectrum-serif-font-family-stack)`.",
@@ -2496,6 +2507,10 @@ const es: Messages = {
 				disabled: { description: "El campo no se puede usar." },
 				name: { description: "El nombre con el que un formulario enviaría las partes; cada fila añade el suyo." },
 				resolved: { description: "En qué queda aquí cada parte, como pares `facet=valor`. Lo escribe el componente." },
+				query: {
+					description:
+						"Lo que se ha escrito en el cuadro de la lista abierta, que reduce las filas de debajo. Lo escribe el componente.",
+				},
 				openFacet: { description: "Qué lista está abierta, si hay alguna." },
 			},
 			presets: {

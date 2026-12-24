@@ -14,6 +14,7 @@ export const spacingFieldDocs = defineDocs({
 			group: "content",
 			content: true,
 		},
+		clearable: { type: "boolean", default: true, group: "behaviour" },
 		label: {
 			type: "string",
 			default: "",

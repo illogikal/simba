@@ -30,7 +30,7 @@ export const DropZoneStore = types.model('DropZoneStore', {
 	# What the zone is holding. A page may set this to start a zone off with files already in
 	# it; the tag writes it on every drop, pick and removal.
 	files: types.optional(types.array(types.frozen()), []) # type: File[]
-	# How many files a zone that takes several will hold at once. 0 is no limit. Anything over
+	# How many files a zone that takes multiple will hold at once. 0 is no limit. Anything over
 	# the limit is turned away the same way a file that does not match `accept` is.
 	maxFiles: types.optional(types.number, 0)
 	# A picture's URL, so a dropped photo is shown rather than named. It is usually an object
@@ -45,7 +45,7 @@ export const DropZoneStore = types.model('DropZoneStore', {
 	# something into and not take out leaves the reader reloading the page.
 	clearable: types.optional(types.boolean, yes)
 	clearLabel: types.optional(types.string, do strings.clear)
-	# What the link for adding more files is called, on a zone that takes several of them.
+	# What the link for adding more files is called, on a zone that takes multiple of them.
 	moreLabel: types.optional(types.string, do strings.addMore)
 	# How many of the last drop were turned away for not matching `accept`, and what the zone
 	# says about it. The count is cleared by the next drop that is taken, so the warning does
@@ -84,7 +84,7 @@ export const DropZoneStore = types.model('DropZoneStore', {
 			store.fileList.filter do(file)
 				!(typeof file.type == 'string' and file.type.indexOf('image/') == 0)
 
-		# A zone that takes several files shows them all; one that takes a single file shows
+		# A zone that takes multiple files shows them all; one that takes a single file shows
 		# that one big, which is what `preview` is for.
 		get showsGallery
 			store.multiple and store.filled
@@ -124,7 +124,7 @@ export const DropZoneStore = types.model('DropZoneStore', {
 			store.clearable and !store.disabled and (store.filled or store.showsPreview)
 
 		# A filled zone has hidden the message its browse link lives in, so a zone that takes
-		# several files shows a link of its own for the ones after the first.
+		# multiple files shows a link of its own for the ones after the first.
 		get showsMore
 			store.multiple and !store.disabled and store.filled
 
@@ -149,7 +149,7 @@ export const DropZoneStore = types.model('DropZoneStore', {
 		# picture itself is the tag's business — it is the one that can make and revoke an
 		# object URL — so `preview` is set separately, by `show`.
 		# Adds to what is already there rather than standing in for it, which is what a zone that
-		# takes several files does with the second drop and every one after it.
+		# takes multiple files does with the second drop and every one after it.
 		addedTo: do(files)
 			return unless files and files.length
 			store.files = [...store.fileList, ...Array.from(files)]

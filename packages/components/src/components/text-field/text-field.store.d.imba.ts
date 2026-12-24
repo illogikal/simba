@@ -8,6 +8,8 @@ export declare const TEXT_FIELD_TYPES: readonly ["text", "email", "password", "t
 
 export interface TextFieldProps {
 	value: string;
+	clearable: boolean;
+	clearLabel: string;
 	placeholder: string;
 	label: string;
 	type: "text" | "email" | "password" | "tel" | "url" | "number" | "date" | "time";
@@ -32,6 +34,9 @@ export interface TextFieldInstance extends TextFieldProps, StoreActions<TextFiel
 	readonly sizeClass: string;
 	readonly isValid: boolean;
 	readonly isInvalid: boolean;
+	readonly showsClear: boolean;
+	readonly clearSize: string;
+	readonly clearName: string;
 	readonly ariaInvalid: unknown;
 	readonly inert: boolean;
 	readonly shownHelp: string;

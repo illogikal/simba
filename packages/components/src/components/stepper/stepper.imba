@@ -120,7 +120,7 @@ export tag Stepper
 						type='text'
 						inputMode='decimal'
 						role='spinbutton'
-						name=(store.name or null)
+						name=(store.name or '')
 						disabled=store.disabled
 						readOnly=(store.readOnly or !store.typable)
 						ariaValueNow=String(store.steppedValue)

@@ -15,6 +15,7 @@ export const colorFieldDocs = defineDocs({
 	},
 	props: {
 		value: { type: "string", default: "", group: "content" },
+		clearable: { type: "boolean", default: true, group: "behaviour" },
 		label: { type: "string", default: "", example: "Brand color", group: "content" },
 		placeholder: { type: "string", default: "", group: "content" },
 		size: { type: "enum", default: "M", group: "appearance", options: enumOptions(COLOR_FIELD_SIZES) },

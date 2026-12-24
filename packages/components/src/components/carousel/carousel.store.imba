@@ -47,7 +47,7 @@ export const CarouselStore = types.model('CarouselStore', {
 	nextLabel: types.optional(types.string, 'Next')
 }).views(do(store)
 	{
-		# The last index a slide can sit at. With several in view the strip stops when the last
+		# The last index a slide can sit at. With multiple in view the strip stops when the last
 		# slide reaches the right-hand edge, rather than scrolling it to the left-hand one and
 		# leaving a gap.
 		get lastIndex
@@ -65,7 +65,7 @@ export const CarouselStore = types.model('CarouselStore', {
 		get canGoForward
 			store.loop ? store.count > 1 : !store.atEnd
 
-		# one dot per place the strip can stop, which with several in view is fewer than slides
+		# one dot per place the strip can stop, which with multiple in view is fewer than slides
 		get dotCount
 			store.count ? store.lastIndex + 1 : 0
 

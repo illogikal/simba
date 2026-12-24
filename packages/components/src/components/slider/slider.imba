@@ -161,7 +161,7 @@ export tag Slider
 				>
 					<input$first.spectrum-Slider-input
 						type='range'
-						name=(store.name or null)
+						name=(store.name or '')
 						min=store.min
 						max=store.max
 						step=(store.step > 0 ? store.step : 'any')
@@ -180,7 +180,7 @@ export tag Slider
 					>
 						<input$second.spectrum-Slider-input
 							type='range'
-							name=(store.name or null)
+							name=(store.name or '')
 							min=store.min
 							max=store.max
 							step=(store.step > 0 ? store.step : 'any')

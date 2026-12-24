@@ -8,6 +8,7 @@ export declare const SEARCH_SIZES: readonly ["S", "M", "L", "XL"];
 
 export interface SearchProps {
 	value: string;
+	clearable: boolean;
 	placeholder: string;
 	defaultValue: string;
 	label: string;
@@ -36,6 +37,7 @@ export interface SearchProps {
 }
 
 export interface SearchInstance extends SearchProps, StoreActions<SearchProps>, IStateTreeNode {
+	readonly showsClear: boolean;
 	readonly sizeClass: string;
 	readonly tagItems: string[];
 	readonly suggestionItems: string[];

@@ -159,15 +159,6 @@ export tag TimeField
 					@change=handleChange
 					@click.if(store.pickable)=togglePicker
 				>
-					# One row at the end of the field, as on the spacing field. The slot takes
-					# elements, not conditions, so the row is always there and the cross is in it.
-					<div.spectrum-TimeField-end slot='end'>
-						if store.showsClear
-							<ClearButton$clear.spectrum-TimeField-clear
-								label='Clear the time'
-								size=store.endSize
-								@click.stop=handleClear
-							>
 				# The form gets `HH:MM` whatever the reader sees: the text box holds their writing,
 				# so the value goes in a hidden input of its own under the field's name.
 				if store.name

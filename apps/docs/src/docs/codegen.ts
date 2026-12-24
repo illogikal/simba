@@ -38,7 +38,7 @@ export function storeEntries(spec: DocSpec, values: Record<string, PropValue>): 
 		// a control for the demo is not a store field, so it never belongs in the sample
 		if (prop.preview) continue;
 		const value = values[key] ?? prop.default;
-		// A `list` prop (the calendar's `values`, the tour's `steps`) holds several of
+		// A `list` prop (the calendar's `values`, the tour's `steps`) holds more than one of
 		// something, which the playground cannot edit: it carries an empty string where the
 		// store has an empty array, and `[] !== []` anyway. Either way, nothing to write.
 		if (prop.type === "list" && (!value || (Array.isArray(value) && value.length === 0))) continue;

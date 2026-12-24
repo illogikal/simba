@@ -7,7 +7,6 @@ import { ColorFieldStore } from './color-field.store'
 import { connectStore } from '../../lib/store-tag'
 import { TextField } from '../text-field/text-field'
 import { Swatch } from '../swatch/swatch'
-import { ClearButton } from '../clear-button/clear-button'
 import { SwatchGroup } from '../swatch-group/swatch-group'
 import { ColorArea } from '../color-area/color-area'
 import { ColorSlider } from '../color-slider/color-slider'
@@ -67,7 +66,7 @@ export tag ColorField
 	get variableMatches
 		# The popover's card stays in the page when it is shut, so without this every color field
 		# on a page builds and keeps sixty rows nobody is looking at — and a docs page now has
-		# several of them.
+		# multiple of them.
 		return [] unless store.variables and store.open
 		const typed = store.value.trim!
 		const looking = typed.startsWith('--') or typed.startsWith('var(')
@@ -268,6 +267,8 @@ export tag ColorField
 					helpText=store.helpText
 					errorText=store.errorText
 					autoComplete='off'
+					clearable=store.clearable
+					clearLabel='Clear the color'
 					@input=handleInput
 					@change=handleChange
 				>
@@ -275,14 +276,6 @@ export tag ColorField
 					# slot takes elements, not conditions: a lone `if` around a slotted child
 					# renders nothing at all, because what carries `slot` has to be the element.
 					<div.spectrum-ColorField-end slot='end'>
-						# Only while there is something to clear, so the field is not carrying a
-						# dead control around.
-						if store.showsClear
-							<ClearButton$clear.spectrum-ColorField-clear
-								label='Clear the color'
-								size=store.clearSize
-								@click.stop=handleClear
-							>
 						# A swatch of what is in the field, which is also the way to the picker. A
 						# bare Swatch rather than one of Spectrum's infield buttons, because what
 						# it has to show is a color.

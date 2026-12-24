@@ -49,7 +49,7 @@ const ROUNDS: Record<string, Round> = {
 				fullWidth: FULL_WIDTH.en as string,
 				multiple: "Pick more than one. The list stays open as rows are ticked, and the field says how many are picked.",
 				values: { placeholder: "fr,jp", description: "Everything picked, as a comma-separated list of values." },
-				selectedWord: 'The word after the count once several rows are picked ("3 selected").',
+				selectedWord: 'The word after the count once multiple rows are picked ("3 selected").',
 			},
 			"date-picker": {
 				validation: VALIDATION.en as string,
