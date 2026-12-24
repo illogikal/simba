@@ -481,7 +481,7 @@ body {
 }
 
 .docs-ModsPanel-filter {
-	margin-block-end: 12px;
+	/* The margin moved to the row that holds it, or the button beside it sat 12px high. */
 	inline-size: min(320px, 100%);
 }
 
@@ -2118,4 +2118,81 @@ button.docs-VarRow-name:hover {
 
 .docs-ColorReadout-formatName {
 	color: var(--spectrum-gray-600);
+}
+
+/* The Mods panel's filter and its open-everything control, on one line. */
+.docs-ModsPanel-tools {
+	display: flex;
+	align-items: center;
+	gap: var(--spectrum-spacing-100);
+	margin-block-end: 12px;
+}
+
+.docs-ModsPanel-all {
+	flex: 0 0 auto;
+	padding: var(--spectrum-spacing-75) var(--spectrum-spacing-200);
+	border: 1px solid var(--spectrum-gray-400);
+	border-radius: var(--spectrum-corner-radius-100, 4px);
+	background: none;
+	color: var(--spectrum-gray-800);
+	font-family: var(--spectrum-sans-font-family-stack);
+	font-size: var(--spectrum-font-size-75);
+	cursor: pointer;
+}
+
+.docs-ModsPanel-all:hover:not(:disabled) {
+	border-color: var(--spectrum-gray-500);
+	color: var(--spectrum-gray-900);
+}
+
+/* While a filter is on, every group with rows is open, so there is nothing for it to do. */
+.docs-ModsPanel-all:disabled {
+	opacity: 0.4;
+	cursor: default;
+}
+
+/* The group header is the control now, so the whole row is pressable. */
+.docs-ModsPanel-groupToggle {
+	display: flex;
+	align-items: center;
+	gap: var(--spectrum-spacing-100);
+	inline-size: 100%;
+	padding: 0;
+	border: none;
+	background: none;
+	color: inherit;
+	font: inherit;
+	text-align: start;
+	cursor: pointer;
+}
+
+.docs-ModsPanel-groupToggle::before {
+	content: "›";
+	display: inline-block;
+	flex: 0 0 auto;
+	inline-size: 1em;
+	color: var(--spectrum-gray-700);
+	transition: rotate var(--spectrum-animation-duration-100, 130ms) ease;
+}
+
+.docs-ModsPanel-groupRow.is-open .docs-ModsPanel-groupToggle::before {
+	rotate: 90deg;
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.docs-ModsPanel-groupToggle::before {
+		transition: none;
+	}
+}
+
+.docs-ModsPanel-groupName {
+	flex: 0 0 auto;
+}
+
+/* The count carries the weight when the group is shut, so it is quiet but never hidden. */
+.docs-ModsPanel-groupCount {
+	flex: 0 0 auto;
+	font-family: var(--spectrum-code-font-family-stack);
+	font-size: var(--spectrum-font-size-50);
+	color: var(--spectrum-gray-700);
 }

@@ -3935,6 +3935,9 @@ const es: Messages = {
 		copy: "Copiar",
 	},
 	mods: {
+		expandAll: "Abrir todo",
+		collapseAll: "Cerrar todo",
+		groupCount: "%{rows} de %{hooks}",
 		help: "Spectrum lee estas propiedades personalizadas antes de sus propios tokens. Establézcalas en la etiqueta (como abajo) o en cualquier antecesor para re-estilizar sin anular los selectores de Spectrum.",
 		filter: "Filtrar, p. ej. radius",
 		property: "Propiedad personalizada",

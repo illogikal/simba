@@ -3871,6 +3871,9 @@ export default {
 		copy: "Copy",
 	},
 	mods: {
+		expandAll: "Expand all",
+		collapseAll: "Collapse all",
+		groupCount: "%{rows} of %{hooks}",
 		help: "Spectrum reads these custom properties before its own tokens. Set them on the tag (as below) or on any ancestor to restyle without overriding Spectrum's selectors.",
 		filter: "Filter, e.g. radius",
 		property: "Custom property",
