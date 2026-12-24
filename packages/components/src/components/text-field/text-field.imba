@@ -7,6 +7,7 @@ import { connectStore } from '../../lib/store-tag'
 import { FieldLabel } from '../field-label/field-label'
 import { HelpText } from '../help-text/help-text'
 import { Icon } from '../icon/icon'
+import { ClearButton } from '../clear-button/clear-button'
 import { uiIcon, uiIconBox } from '../../lib/ui-icons.generated'
 
 export * from './text-field.store'
@@ -46,6 +47,18 @@ export tag TextField
 		e.stopPropagation!
 		return if store.inert
 		emit('change', { value: store.value })
+
+	# Emptying the field is both an input and a change — the writing is gone and the field has
+	# settled on nothing — so a page listening for either hears about it. A field built on this
+	# one hears it the same way, which is how the colour and spacing fields learn their value
+	# went without wiring anything of their own.
+	def handleClear e
+		e.stopPropagation!
+		return if store.inert
+		store.clear!
+		$input.focus! if $input
+		emit('input', { value: '' })
+		emit('change', { value: '' })
 
 	def rendered
 		return unless $input
@@ -89,6 +102,7 @@ export tag TextField
 				.is-disabled=store.disabled
 				.is-invalid=store.isInvalid
 				.is-valid=store.isValid
+				.has-clear=store.showsClear
 			>
 				# Spectrum's own field marks: its workflow alert when the writing is wrong, its
 				# Checkmark UI icon when it is good.
@@ -125,10 +139,18 @@ export tag TextField
 					@input=handleInput
 					@change=handleChange
 				>
-				# Room inside the field, after the input, for whatever a component built on this
-				# one puts there — the ColorField's swatch, say. Empty it renders nothing at all,
-				# so a plain text field is the same markup it always was.
-				<slot name='end'>
+				# One row at the end of the field, holding the cross and whatever a component built
+				# on this one puts there — the ColorField's swatch, say. The row is what is
+				# positioned; what is in it just sits side by side, so a component slots a
+				# control in rather than placing one.
+				<div.spectrum-TextField-end>
+					if store.showsClear
+						<ClearButton$clear.spectrum-TextField-clear
+							size=store.clearSize
+							label=store.clearName
+							@click=handleClear
+						>
+					<slot name='end'>
 			if store.shownHelp
 				<HelpText.spectrum-TextField-help
 					label=store.shownHelp

@@ -856,7 +856,9 @@ export const MOD_HOOKS: Record<string, ModHook[]> = {
 		{ name: "--mod-textfield-character-count-spacing-block-side", section: "own", kind: "spacing", base: "--mod-textfield-character-count-spacing-block-side", state: "" },
 		{ name: "--mod-textfield-character-count-spacing-inline", section: "own", kind: "spacing", base: "--mod-textfield-character-count-spacing-inline", state: "" },
 		{ name: "--mod-textfield-character-count-spacing-inline-side", section: "own", kind: "spacing", base: "--mod-textfield-character-count-spacing-inline-side", state: "" },
+		{ name: "--mod-textfield-clear-size", section: "own", kind: "size", base: "--mod-textfield-clear-size", state: "" },
 		{ name: "--mod-textfield-corner-radius", section: "own", kind: "corner", base: "--mod-textfield-corner-radius", state: "" },
+		{ name: "--mod-textfield-end-offset", section: "own", kind: "spacing", base: "--mod-textfield-end-offset", state: "" },
 		{ name: "--mod-textfield-focus-indicator-color", section: "own", kind: "color", base: "--mod-textfield-focus-indicator-color", state: "" },
 		{ name: "--mod-textfield-focus-indicator-gap", section: "own", kind: "spacing", base: "--mod-textfield-focus-indicator-gap", state: "" },
 		{ name: "--mod-textfield-focus-indicator-width", section: "own", kind: "size", base: "--mod-textfield-focus-indicator-width", state: "" },
@@ -1950,8 +1952,6 @@ export const MOD_HOOKS: Record<string, ModHook[]> = {
 	],
 	"spacing-field": [
 		{ name: "--mod-spacing-field-bar-color", section: "own", kind: "color", base: "--mod-spacing-field-bar-color", state: "" },
-		{ name: "--mod-spacing-field-clear-size", section: "own", kind: "spacing", base: "--mod-spacing-field-clear-size", state: "" },
-		{ name: "--mod-textfield-end-offset", section: "other", kind: "spacing", base: "--mod-textfield-end-offset", state: "" },
 	],
 	"modal": [
 		{ name: "--mod-modal-backdrop-color", section: "own", kind: "color", base: "--mod-modal-backdrop-color", state: "" },

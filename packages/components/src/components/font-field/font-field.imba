@@ -217,7 +217,7 @@ export tag FontField
 	# `#popover`, not `popover`: a tag's `popover` is the DOM's own property of that name — the
 	# one the HTML Popover API reads — so a store assigned to it never becomes a field, and the
 	# first call on it fails with `update is not a function` from a line that looks right.
-	#popover = createPopoverStore({ alignment: 'start', matchWidth: no, card: no })
+	#popover = createPopoverStore({ alignment: 'start', matchWidth: yes, card: no })
 
 	get popoverStore
 		#popover.update({ open: store.open })
@@ -352,6 +352,10 @@ export tag FontField
 									size='S'
 									fullWidth=yes
 									autoComplete='off'
+									# the list's own Clear row empties this part, so a cross in
+									# the box would be the same offer twice
+									clearable=yes
+									quiet=yes
 									ariaLabel="{store.labelOf(store.openFacet)}, type or choose"
 									@input=handleEntry(store.openFacet, e)
 									@change=handleEntry(store.openFacet, e)
@@ -360,17 +364,17 @@ export tag FontField
 								# about its value, which is the whole reason this line exists.
 								if store.isVariableFacet(store.openFacet) and store.resolvedOf(store.openFacet)
 									<div.spectrum-FontField-entryResolved> store.resolvedOf(store.openFacet)
-						if store.showsClear
-							# The only way to empty a part. With the text rows gone there is no
-							# field to select and delete in, so without this a part can be changed
-							# but never taken back out.
-							<button.spectrum-FontField-clearRow.spectrum-Pressable
-								type='button'
-								@click.stop=clearFacet(store.openFacet)
-							>
-								<span.spectrum-FontField-clearLabel>
-									"Clear the {store.propertyOf(store.openFacet)}"
-								<span.spectrum-FontField-clearValue> store.valueFor(store.openFacet)
+						# if store.showsClear
+						# 	# The only way to empty a part. With the text rows gone there is no
+						# 	# field to select and delete in, so without this a part can be changed
+						# 	# but never taken back out.
+						# 	<button.spectrum-FontField-clearRow.spectrum-Pressable
+						# 		type='button'
+						# 		@click.stop=clearFacet(store.openFacet)
+						# 	>
+						# 		<span.spectrum-FontField-clearLabel>
+						# 			"Clear the {store.propertyOf(store.openFacet)}"
+						# 		<span.spectrum-FontField-clearValue> store.valueFor(store.openFacet)
 						unless store.isChoosing
 							<div.spectrum-FontField-scale role='listbox' ariaLabel='Type scale'>
 								for name in store.scaleMatching(store.openFacet)

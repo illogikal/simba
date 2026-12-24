@@ -668,6 +668,11 @@ export default {
 			description:
 				"One line of writing, with its name above or beside it and its help underneath. It says what kind of writing it takes, which decides the keyboard a phone offers and what a browser will fill in.",
 			props: {
+				clearable: { description: "Draws a cross at the end of the field that empties it." },
+				clearLabel: {
+					description:
+						'What that cross is called, for a reader who cannot see it. Empty, it is called "Clear the writing".',
+				},
 				label: { description: "The name of the field, read out with it." },
 				placeholder: {
 					description:

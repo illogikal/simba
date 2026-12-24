@@ -645,6 +645,11 @@ const ja: Messages = {
 			description:
 				"1 行の入力欄で、名前は上か横に、説明は下に置かれます。受け取る文字の種類を示すため、スマートフォンのキーボードやブラウザーの自動入力もそれに従います。",
 			props: {
+				clearable: { description: "フィールドの末尾に、内容を空にする×印を描きます。" },
+				clearLabel: {
+					description:
+						'その×印の名前です。目で見られない人のために使われます。空のときは "Clear the writing" になります。',
+				},
 				label: { description: "フィールドの名前。読み上げにも使われます。" },
 				placeholder: {
 					description: "空のときに灰色で出る文字。入力を始めると消えるため、その後も必要なことは名前か説明に書きます。",

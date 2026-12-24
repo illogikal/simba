@@ -21,7 +21,7 @@ export const spacingFieldDocs = defineDocs({
 			example: "Gap",
 			group: "content",
 		},
-		placeholder: { type: "string", default: "", group: "content" },
+		placeholder: { type: "string", default: " ", group: "content" },
 		scale: { type: "string", default: "", group: "content" },
 		variables: { type: "boolean", default: false, group: "behaviour" },
 		size: {

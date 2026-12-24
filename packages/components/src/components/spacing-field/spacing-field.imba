@@ -6,7 +6,6 @@ import '../text-field/text-field.styles'
 import { SpacingFieldStore, bracketsBalance } from './spacing-field.store'
 import { connectStore } from '../../lib/store-tag'
 import { TextField } from '../text-field/text-field'
-import { ClearButton } from '../clear-button/clear-button'
 import { Popover, createPopoverStore } from '../popover/popover'
 import { declared, names, referenceChain, resolve, variableNameIn } from '../../lib/css-vars'
 
@@ -167,7 +166,7 @@ export tag SpacingField
 	# Made once and kept. A getter that calls `createPopoverStore` hands back a new store on every
 	# read, so whatever the popover works out for itself is thrown away each render. `#popover`
 	# rather than `popover`, because a tag's `popover` is the DOM's own property of that name.
-	#popover = createPopoverStore({ alignment: 'start', matchWidth: no, card: no })
+	#popover = createPopoverStore({ alignment: 'start', matchWidth: yes, card: no })
 
 	get popoverStore
 		#popover.update({ open: store.open })
@@ -179,7 +178,7 @@ export tag SpacingField
 			.is-open=store.open
 			@keydown=handleKeydown
 		>
-			<div$wrapper.spectrum-SpacingField.{store.sizeClass} .has-clear=store.showsClear>
+			<div$wrapper.spectrum-SpacingField.{store.sizeClass}>
 				<TextField$field.spectrum-SpacingField-field
 					value=store.value
 					label=store.label
@@ -199,20 +198,12 @@ export tag SpacingField
 					helpText=store.helpText
 					errorText=store.errorText
 					autoComplete='off'
+					clearable=store.clearable
+					clearLabel='Clear the length'
 					@input=handleInput
 					@change=handleChange
 					@click.if(store.pickable)=togglePicker
 				>
-					# One row at the end of the field holding everything that lives inside it. The
-					# slot takes elements, not conditions: a lone `if` around a slotted child
-					# renders nothing at all, because what carries `slot` has to be the element.
-					<div.spectrum-SpacingField-end slot='end'>
-						if store.showsClear
-							<ClearButton$clear.spectrum-SpacingField-clear
-								label='Clear the length'
-								size=store.endSize
-								@click.stop=handleClear
-							>
 				# What the variable in the field comes out as, under the field where a help text
 				# sits. A name says nothing about its length; the chain says where the name went.
 				if store.isVariable and store.resolved

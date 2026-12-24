@@ -2892,3 +2892,38 @@ The lesson for the next override: when a rule replaces a Spectrum declaration ra
 to it, check what the original was carrying. `padding-inline-end` on a field input is not one
 value, it is a sum, and overriding it drops every term you did not write.
 
+## `:has()` reaches all the way down
+
+A rule meant to ask "is this preview showing a full-width component?" was written
+
+```
+.docs-Stage-canvas > *:has(.is-full-width) { flex: 1 1 auto }
+```
+
+and it worked, until a component turned out to contain a full-width control of its own. The font
+field's entry box is a full-width text field inside its popover, so opening any list made the rule
+true and closing one made it false — and because the wrapper is a centred flex item, it stopped
+filling the stage and the whole field slid 275px sideways. The button that was pressed appeared to
+run away from the pointer.
+
+`:has()` has no depth limit, so a class that is meaningful on one element becomes a wildcard
+anywhere beneath it. When the question is about *this* element, say so: `:has(> .is-full-width)`.
+Worth checking any `:has()` written against a class that a nested component might also use.
+
+## Give the shared part the shared job
+
+Four components each drew their own clear button into a slot at the end of a text field, each with
+its own row, its own absolute positioning and its own padding rule to keep the writing clear. Every
+one of them was a chance to get the position slightly different, and when the validation mark
+arrived, two of them had.
+
+The cross and the row now belong to the text field, which is the thing that knows where the end of
+a field is. What a component wants to add — a swatch, a control that opens a list — it slots into
+that row, and the row places it. The fields built on it kept their `clearable` prop and pass it
+down; what they lost is the drawing of it.
+
+The event wiring came free. A field built on the text field already listens for `input` and
+`change`, so emptying it is heard without anything new: the clear is just another way the value
+changed. The only thing worth passing down is what to call it, because "Clear the color" is
+something only the colour field knows.
+

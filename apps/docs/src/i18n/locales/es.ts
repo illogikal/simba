@@ -674,6 +674,10 @@ const es: Messages = {
 			description:
 				"Una línea de escritura, con su nombre encima o al lado y la ayuda debajo. El campo dice qué clase de escritura admite, y eso decide el teclado que ofrece un móvil y lo que el navegador puede rellenar.",
 			props: {
+				clearable: { description: "Dibuja al final del campo una cruz que lo vacía." },
+				clearLabel: {
+					description: 'Cómo se llama esa cruz para quien no puede verla. Vacío, se llama "Clear the writing".',
+				},
 				label: { description: "El nombre del campo, que se lee junto a él." },
 				placeholder: {
 					description:

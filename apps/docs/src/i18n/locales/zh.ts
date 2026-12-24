@@ -627,6 +627,8 @@ const zh: Messages = {
 			description:
 				"一行输入，名称在上方或旁边，说明在下方。它会标明所接受的内容类型，手机键盘和浏览器自动填充都依此而定。",
 			props: {
+				clearable: { description: "在字段末尾画出清空内容的叉号。" },
+				clearLabel: { description: '该叉号的名称，供看不见它的读者使用。留空时为 "Clear the writing"。' },
 				label: { description: "该字段的名称，朗读时一并读出。" },
 				placeholder: { description: "空白时显示的灰色文字。开始输入后便消失，之后仍需提示的内容应写在名称或说明里。" },
 				value: { description: "字段中的内容。" },

@@ -478,6 +478,7 @@ global css .spectrum-FontField-entry
 	gap: var(--mod-font-field-entry-gap, var(--spectrum-spacing-50))
 	padding-block-end: var(--mod-font-field-entry-spacing, var(--spectrum-spacing-100))
 	border-block-end: 1px solid var(--mod-font-field-entry-border-color, var(--spectrum-gray-300))
+	px:var(--spectrum-spacing-75)
 
 global css .spectrum-FontField-entryResolved
 	font-family: var(--spectrum-code-font-family-stack)

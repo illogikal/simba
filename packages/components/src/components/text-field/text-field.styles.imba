@@ -196,6 +196,26 @@ global css .spectrum-Textfield--quiet.is-valid .spectrum-Textfield-validationIco
 global css .spectrum-Textfield--quiet.is-invalid .spectrum-Textfield-validationIcon
 	inset-inline-end: var(--mod-textfield-icon-spacing-inline-end-quiet-invalid, var(--spectrum-textfield-icon-spacing-inline-end-quiet-invalid))
 
+# The row at the end of the field: the cross that empties it, then whatever a component built on
+# this one slots in. It steps inward by the room a validation mark takes, so the two sit side by
+# side rather than one under the other; with no mark the offset is 0px and the row sits at the
+# field's own edge gap. Empty — no cross, nothing slotted — it is a zero-sized box that draws
+# nothing, so a plain field is laid out exactly as it was.
+global css .spectrum-TextField-end
+	position: absolute
+	inset-block-start: 50%
+	inset-inline-end: calc(var(--spectrum-spacing-75) + var(--mod-textfield-end-offset, var(--spectrum-textfield-end-offset, 0px)))
+	translate: 0 -50%
+	display: flex
+	align-items: center
+	gap: var(--spectrum-spacing-75)
+
+# The writing is kept clear of the cross — out of flow, the field reserves it no room — and only
+# while there is a cross to keep clear of. A component that slots its own controls in works out
+# its own padding, which replaces this one.
+global css .spectrum-Textfield.has-clear .spectrum-Textfield-input.spectrum-TextField-input
+	padding-inline-end: calc(var(--mod-textfield-clear-size, var(--spectrum-component-height-75)) + var(--spectrum-spacing-100) + var(--mod-textfield-end-offset, var(--spectrum-textfield-end-offset, 0px)))
+
 # A field can hold two things at its inline end: Spectrum's own validation mark, and whatever a
 # component built on this one puts in the `end` slot — a clear button, a swatch, a control that
 # opens a list. Both are taken out of flow, so left alone they come to rest on the same spot and
@@ -597,7 +617,9 @@ global css .spectrum-TextField--sideLabel .spectrum-TextField-help
 #   --mod-textfield-character-count-spacing-block-side
 #   --mod-textfield-character-count-spacing-inline
 #   --mod-textfield-character-count-spacing-inline-side
+#   --mod-textfield-clear-size
 #   --mod-textfield-corner-radius
+#   --mod-textfield-end-offset
 #   --mod-textfield-focus-indicator-color
 #   --mod-textfield-focus-indicator-gap
 #   --mod-textfield-focus-indicator-width

@@ -23,15 +23,9 @@ global css .spectrum-ColorField .spectrum-TextField-input.spectrum-Textfield-inp
 global css .spectrum-ColorField.has-clear .spectrum-TextField-input.spectrum-Textfield-input
 	padding-inline-end: calc(var(--mod-color-field-swatch-size, var(--spectrum-infield-button-width-stacked-medium, 28px)) * 2 + var(--spectrum-spacing-300) + var(--mod-textfield-end-offset, var(--spectrum-textfield-end-offset, 0px)))
 
-# Everything that lives inside the field, in one row at the end of it. The row is what is
-# positioned; the controls in it just sit side by side. When the field is also carrying a
-# validation mark the row steps inward by the room the mark takes — see `--spectrum-textfield-end-offset`
-# where the text field declares it — so the two sit side by side instead of on top of each other.
+# The swatch, in the row the text field keeps at the end of itself. That row is what is placed —
+# and what steps aside for a validation mark; this is just what sits in it.
 global css .spectrum-ColorField-end
-	position: absolute
-	inset-inline-end: calc(var(--spectrum-spacing-75) + var(--mod-textfield-end-offset, var(--spectrum-textfield-end-offset, 0px)))
-	inset-block-start: 50%
-	translate: 0 -50%
 	display: flex
 	align-items: center
 	gap: var(--spectrum-spacing-75)

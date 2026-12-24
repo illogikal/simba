@@ -1,6 +1,7 @@
 import { ariaInvalidFor, VALIDATION_STATES } from '../../lib/field'
 import { types } from 'mobx-state-tree'
 import { storeActions, storeFactory } from '../../lib/store-tag'
+import { strings } from '../../lib/strings'
 
 export const TEXT_FIELD_SIZES = ['S', 'M', 'L', 'XL']
 export const TEXT_FIELD_TYPES = ['text', 'email', 'password', 'tel', 'url', 'number', 'date', 'time']
@@ -14,6 +15,13 @@ export const TEXT_FIELD_TYPES = ['text', 'email', 'password', 'tel', 'url', 'num
 # area takes prose, with a height of its own.
 export const TextFieldStore = types.model('TextFieldStore', {
 	value: types.optional(types.string, '')
+	# Draws a cross at the end of the field that empties it. On by default: a field someone has
+	# typed into should let them take it back out. Off for a field that must always hold
+	# something, where a cross would offer a state the page cannot accept.
+	clearable: types.optional(types.boolean, yes)
+	# What that cross is called, for a reader who cannot see it. A field built on this one names
+	# what it holds — "Clear the color" — rather than leaving the general word.
+	clearLabel: types.optional(types.string, '')
 	# The grey words in an empty field. They are not a label: they go when writing starts, so
 	# anything the reader still needs then belongs in the label or the help text.
 	placeholder: types.optional(types.string, '')
@@ -55,6 +63,18 @@ export const TextFieldStore = types.model('TextFieldStore', {
 
 		get isInvalid
 			store.validation == 'invalid'
+
+		# Only while there is writing to take back, and only while the field will accept the
+		# change: a cross on a disabled or read-only field offers something it cannot do.
+		get showsClear
+			store.clearable and !!store.value and !store.disabled and !store.readOnly
+
+		# The smaller cross a small field carries, matching the field's own sizes.
+		get clearSize
+			store.size == 'S' ? 'S' : store.size == 'XL' ? 'L' : 'M'
+
+		get clearName
+			store.clearLabel or strings.clearWriting
 
 		get ariaInvalid
 			ariaInvalidFor(store.validation)

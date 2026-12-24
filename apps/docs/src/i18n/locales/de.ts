@@ -684,6 +684,10 @@ const de: Messages = {
 			description:
 				"Eine Zeile Text, mit dem Namen darüber oder daneben und der Hilfe darunter. Das Feld sagt, welche Art von Text es annimmt, und das bestimmt die Tastatur auf dem Handy und was der Browser ausfüllen darf.",
 			props: {
+				clearable: { description: "Zeichnet am Ende des Feldes ein Kreuz, das es leert." },
+				clearLabel: {
+					description: 'Wie dieses Kreuz heißt, für Lesende, die es nicht sehen. Leer heißt es "Clear the writing".',
+				},
 				label: { description: "Der Name des Feldes, der mit vorgelesen wird." },
 				placeholder: {
 					description:

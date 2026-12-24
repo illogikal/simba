@@ -11,6 +11,8 @@ export const textFieldDocs = defineDocs({
 		docs: "https://opensource.adobe.com/spectrum-css/?path=/docs/components-text-field--docs",
 	},
 	props: {
+		clearable: { type: "boolean", default: true, group: "behaviour" },
+		clearLabel: { type: "string", default: "", group: "accessibility" },
 		label: { type: "string", default: "", example: "Email", group: "content" },
 		placeholder: { type: "string", default: "", example: "name@example.com", group: "content" },
 		value: { type: "string", default: "", group: "content" },
