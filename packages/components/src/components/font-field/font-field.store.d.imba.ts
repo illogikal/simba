@@ -88,8 +88,11 @@ export interface FontFieldInstance extends FontFieldProps, StoreActions<FontFiel
 	readonly extraSet: unknown[];
 	readonly showsExtra: boolean;
 	readonly isChoosing: boolean;
+	readonly showsClear: boolean;
 	readonly endSize: string;
+	readonly invalidFacets: unknown[];
 	readonly isInvalid: boolean;
+	readonly isValid: boolean;
 	fieldOf: (...args: any[]) => any;
 	valueFor: (...args: any[]) => any;
 	scaleOf: (...args: any[]) => any;
@@ -103,7 +106,7 @@ export interface FontFieldInstance extends FontFieldProps, StoreActions<FontFiel
 	variableOf: (...args: any[]) => any;
 	isVariableFacet: (...args: any[]) => any;
 	resolvedOf: (...args: any[]) => any;
-	showsClear: (...args: any[]) => any;
+	facetInvalid: (...args: any[]) => any;
 	setFacet: (...args: any[]) => any;
 	clearFacet: (...args: any[]) => any;
 	openList: (...args: any[]) => any;
@@ -117,3 +120,5 @@ export declare const FontFieldStore: StoreModel<FontFieldProps, FontFieldInstanc
 export declare const LINE_HEIGHT_SCALE: readonly ["--spectrum-body-line-height", "--spectrum-heading-line-height", "--spectrum-detail-line-height", "--spectrum-code-line-height", "--spectrum-body-cjk-line-height", "--spectrum-heading-cjk-line-height", "--spectrum-detail-cjk-line-height", "--spectrum-code-cjk-line-height"];
 
 export declare function createFontFieldStore(values?: { [K in keyof FontFieldProps]?: unknown } & Record<string, unknown>): FontFieldInstance;
+
+export declare function isFacetValue(...args: any[]): any;

@@ -2178,23 +2178,11 @@ button.docs-VarRow-name:hover {
 	cursor: pointer;
 }
 
-.docs-ModsPanel-groupToggle::before {
-	content: "›";
-	display: inline-block;
+.docs-ModsPanel-groupChevron {
 	flex: 0 0 auto;
-	inline-size: 1em;
+	inline-size: 10px;
+	block-size: 10px;
 	color: var(--spectrum-gray-700);
-	transition: rotate var(--spectrum-animation-duration-100, 130ms) ease;
-}
-
-.docs-ModsPanel-groupRow.is-open .docs-ModsPanel-groupToggle::before {
-	rotate: 90deg;
-}
-
-@media (prefers-reduced-motion: reduce) {
-	.docs-ModsPanel-groupToggle::before {
-		transition: none;
-	}
 }
 
 .docs-ModsPanel-groupName {
@@ -2207,4 +2195,16 @@ button.docs-VarRow-name:hover {
 	font-family: var(--spectrum-code-font-family-stack);
 	font-size: var(--spectrum-font-size-50);
 	color: var(--spectrum-gray-700);
+}
+
+/* The Mods panel's measuring copy: laid out so its values can be read, but out of sight and out
+ * of the way. Not `display: none` — an element that is not laid out resolves nothing, which is
+ * the whole problem this copy exists to solve. */
+.docs-Stage-measure {
+	position: absolute;
+	inset-inline-start: -10000px;
+	inset-block-start: 0;
+	inline-size: 1200px;
+	pointer-events: none;
+	visibility: hidden;
 }

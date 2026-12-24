@@ -220,7 +220,12 @@ export function placePopover(options: PlacePopoverOptions): void {
 		const below = window.innerHeight - trigger.bottom - gap;
 		const above = trigger.top - gap;
 		const drop = wantsDown ? below >= box.height || below >= above : !(above >= box.height || above >= below);
-		top = drop ? trigger.bottom + gap : Math.max(gap, trigger.top - gap - box.height);
+		// Clamped on this axis too, not just across it. When the popup is taller than the room on
+		// either side — a 355px color card in a 420px window — flipping cannot help, and without
+		// this the card simply hung 165px off the bottom of the screen. Sliding it up until it
+		// fits means it overlaps its trigger, which is the trade this function already states it
+		// makes: half a menu off the edge is worse than a menu slightly out of line.
+		top = clamp(drop ? trigger.bottom + gap : trigger.top - gap - box.height, box.height, window.innerHeight);
 		const edge = centered
 			? trigger.left + (trigger.width - box.width) / 2
 			: align === "end"

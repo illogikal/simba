@@ -1,6 +1,7 @@
 import { types } from 'mobx-state-tree'
 import { storeActions, storeFactory } from '../../lib/store-tag'
 import { VALIDATION_STATES } from '../../lib/field'
+import { bracketsBalance, isKeywordValue, isLengthValue, isVariableValue } from '../../lib/css-values'
 
 export const FONT_FIELD_SIZES = ['S', 'M', 'L', 'XL']
 
@@ -267,6 +268,52 @@ const FACET_LABELS = {
 	lineHeight: 'Line height'
 }
 
+# Whether what a facet holds is something CSS could use for *that* property. Fifteen properties
+# fail in fifteen ways: a weight is a number or one of four words, a family is anything that is
+# not plainly a measurement, a size is a length. One rule for all of them would either pass a
+# colour in a weight or reject a font stack.
+#
+# A variable always passes, whatever the facet. What it resolves to is the page's business, and
+# a field that rejected `var(--brand-weight)` would be refusing the point of a token.
+export def isFacetValue facet, text
+	const raw = String(text or '').trim!
+	return no unless raw
+	return no unless bracketsBalance(raw)
+	return yes if isVariableValue(raw)
+	const lower = raw.toLowerCase!
+	return yes if GLOBAL_WORDS.indexOf(lower) >= 0
+	if facet == 'weight'
+		return yes if /^[1-9]00$/.test(raw)
+		return ['normal', 'bold', 'lighter', 'bolder'].indexOf(lower) >= 0
+	if facet == 'style'
+		# `oblique` takes an angle after it, which is the one place a second word is a value
+		# rather than a list: `oblique 14deg`.
+		return yes if /^oblique(\s+-?[\d.]+(deg|grad|rad|turn))?$/.test(lower)
+		return ['normal', 'italic'].indexOf(lower) >= 0
+	if facet == 'lineHeight'
+		# A bare number is the right answer here, unlike everywhere else: it multiplies the font
+		# size, so it survives a change of size in a way a length does not.
+		return yes if /^[\d.]+$/.test(raw)
+		return isLengthValue(raw)
+	if facet == 'family'
+		# A stack is a list of names, so the only thing to rule out is something that is plainly
+		# not a name: a measurement, a colour, a function that cannot name a font.
+		return no if /^-?[\d.]+(px|rem|em|%|s|ms|deg)?$/.test(raw)
+		return no if /^#[0-9a-f]{3,8}$/i.test(raw)
+		const call = raw.match(/^([a-zA-Z-]+)\(/)
+		return no if call and ['rgb', 'rgba', 'hsl', 'hsla', 'oklch', 'lab', 'url', 'calc'].indexOf(call[1].toLowerCase!) >= 0
+		return yes
+	if facet == 'features'
+		# `font-feature-settings` is tags and numbers in quotes; anything else is for the browser
+		# to drop, and a field that tried to police it would be guessing at the tag list.
+		return yes
+	return isLengthValue(raw) if FONT_FACET_LENGTHS.indexOf(facet) >= 0
+	const words = FONT_FACET_KEYWORDS[facet] or FONT_EXTRA_KEYWORDS[facet]
+	return isKeywordValue(raw, words) if words
+	yes
+
+const GLOBAL_WORDS = ['inherit', 'initial', 'unset', 'revert', 'revert-layer']
+
 # A typeface, set either whole or one part at a time.
 #
 #   <FontField label='Heading' family='var(--spectrum-serif-font-family-stack)'>
@@ -450,8 +497,27 @@ export const FontFieldStore = types.model('FontFieldStore', {
 		get endSize
 			store.size == 'S' ? 'S' : 'M'
 
+		# Which parts hold something that cannot work. Empty is not invalid: nothing has been
+		# typed there yet.
+		facetInvalid: do(facet)
+			const held = store.valueFor(facet)
+			!!held and !isFacetValue(facet, held)
+
+		get invalidFacets
+			const all = [...FONT_FACETS, ...FONT_EXTRA_FACETS]
+			all.filter(do(facet) store.facetInvalid(facet))
+
+		# A value that is not usable is invalid whatever the page says, as on the color and
+		# spacing fields.
 		get isInvalid
-			store.validation == 'invalid'
+			store.validation == 'invalid' or store.invalidFacets.length > 0
+
+		get isValid
+			store.validation == 'valid' and !store.isInvalid
+
+		# Whether the open facet has anything to clear, for the row at the top of its list.
+		get showsClear
+			!!store.valueFor(store.openFacet) and store.pickable
 	}
 ).actions(do(store)
 	const actions = storeActions(store)

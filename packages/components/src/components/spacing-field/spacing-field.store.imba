@@ -22,101 +22,11 @@ export const SPACING_SCALE = [
 	'--spectrum-spacing-1000'
 ]
 
-# Every unit CSS has for a length, longest first so `rem` is not read as `em` and `svmin` not as
-# `sv`. Percentages are a unit here too: a spacing hook takes one as readily as a pixel.
-const LENGTH_UNITS = [
-	'svmin', 'svmax', 'lvmin', 'lvmax', 'dvmin', 'dvmax', 'vmin', 'vmax'
-	'svw', 'svh', 'svi', 'svb', 'lvw', 'lvh', 'lvi', 'lvb', 'dvw', 'dvh', 'dvi', 'dvb'
-	'rlh', 'rem', 'rex', 'rch', 'ric', 'rcap'
-	'cap', 'cqw', 'cqh', 'cqi', 'cqb', 'cqmin', 'cqmax'
-	'px', 'em', 'ex', 'ch', 'ic', 'lh', 'vw', 'vh', 'vi', 'vb', 'cm', 'mm', 'in', 'pt', 'pc', 'q'
-	'%'
-]
-
-# The words a length hook can hold that are not lengths. `auto` and the sizing keywords are
-# answers to "how much space"; the last five are what CSS lets any property be given.
-const LENGTH_WORDS = [
-	'auto', 'none', 'normal', 'fit-content', 'min-content', 'max-content', 'available', 'stretch'
-	'inherit', 'initial', 'unset', 'revert', 'revert-layer'
-]
-
-# Functions whose result can stand where a length can. What is inside them is not checked beyond
-# its brackets balancing: `calc()` is a small language of its own, and a field that tried to parse
-# it would reject arithmetic that works long before it rejected anything that does not.
-const LENGTH_FUNCTIONS = [
-	'var', 'calc', 'min', 'max', 'clamp', 'env', 'round', 'mod', 'rem', 'abs', 'sign'
-	'fit-content', 'minmax', 'anchor-size', 'attr'
-]
-
-const NUMBER = /^[+-]?(\d+\.?\d*|\.\d+)(e[+-]?\d+)?$/i
-
-# Splits on the spaces between values, leaving the ones inside brackets alone: `8px 12px` is two
-# values and `calc(1px + 2px)` is one.
-export def splitValues text
-	const parts = []
-	let depth = 0
-	let current = ''
-	for char in String(text or '')
-		if char == '('
-			depth += 1
-		elif char == ')'
-			depth -= 1
-		if depth == 0 and /\s/.test(char)
-			parts.push(current) if current
-			current = ''
-		else
-			current += char
-	parts.push(current) if current
-	parts
-
-# Whether brackets open and close in order and in pairs. An unbalanced one is the single most
-# common thing to type into a field like this — `var(--spectrum-spacing-200` — and it is the one
-# a regex alone will wave through.
-export def bracketsBalance text
-	let depth = 0
-	for char in String(text or '')
-		if char == '('
-			depth += 1
-		elif char == ')'
-			depth -= 1
-			return no if depth < 0
-	depth == 0
-
-# One value, as CSS would take it where a length belongs.
-export def isLengthValue text
-	const raw = String(text or '').trim!
-	return no unless raw
-	const lower = raw.toLowerCase!
-	return yes if LENGTH_WORDS.indexOf(lower) >= 0
-	# A bare number is a length only when it is zero. Everywhere else CSS wants the unit, and a
-	# field that accepted `12` would be promising something the browser then drops.
-	if NUMBER.test(raw)
-		return parseFloat(raw) == 0
-	# A function: the name has to be one that can stand here, and its brackets have to balance.
-	const call = raw.match(/^([a-zA-Z-]+)\(/)
-	if call
-		return no unless bracketsBalance(raw) and raw[raw.length - 1] == ')'
-		return LENGTH_FUNCTIONS.indexOf(call[1].toLowerCase!) >= 0
-	# A custom property on its own, which is what the list writes when `variables` is off.
-	return yes if /^--[A-Za-z0-9_-]+$/.test(raw)
-	for unit in LENGTH_UNITS
-		if lower.slice(-unit.length) == unit
-			const number = raw.slice(0, raw.length - unit.length)
-			return NUMBER.test(number)
-	no
-
-# Everything in the field, which may be more than one value: a hook feeding `padding` or `inset`
-# takes two or four, and rejecting those would make the field wrong for a third of what the Mods
-# panel points it at.
-export def isSpacingValue text
-	const raw = String(text or '').trim!
-	return no unless raw
-	return no unless bracketsBalance(raw)
-	const parts = splitValues(raw)
-	return no unless parts.length
-	for part in parts
-		return no unless isLengthValue(part)
-	yes
+# The rules themselves live in `lib/css-values`, because the font field asks the same questions
+# of its own facets and two copies of a validator drift. Re-exported here so a page that reaches
+# for `isSpacingValue` beside the store it belongs to still finds it.
+import { bracketsBalance, isLengthValue, isSpacingValue, splitValues } from '../../lib/css-values'
+export { bracketsBalance, isLengthValue, isSpacingValue, splitValues }
 
 # A length that can hold a variable. `<SpacingField label='Gap' value='var(--spectrum-spacing-200)'>`
 export const SpacingFieldStore = types.model('SpacingFieldStore', {
