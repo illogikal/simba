@@ -1,6 +1,9 @@
 import { t } from '../i18n/index'
 import { ColorField } from 'simba/color-field'
 import { FontField } from 'simba/font-field'
+import { uiIcon, uiIconBox } from 'simba/ui-icons'
+# the shared quarter-turn the table, accordion and asset list use
+import 'simba/chevron-styles'
 import { SpacingField } from 'simba/spacing-field'
 import { Picker } from 'simba/picker'
 import { parseColor } from 'simba/color'
@@ -171,14 +174,44 @@ export tag ModsPanel
 
 	# The component's own Spectrum element (`.spectrum-<Tag>`, e.g. .spectrum-ProgressCircle), where
 	# its --mod-* properties apply; the first Spectrum element as a fallback.
+	# The copy doc-page renders off-screen with everything open, which sits inside the stage; the
+	# stage itself when there is no copy. Found rather than passed: a `$ref` declared in one
+	# branch of that page's render and read from another does not come back as an element.
+	def measureRootNow
+		return previewRoot unless previewRoot
+		previewRoot.querySelector('.docs-Stage-measure') or previewRoot
+
+	# Every Spectrum element in the tree, the component's own first.
+	#
+	# A hook belongs to the element whose name it carries — `--mod-menu-item-height` is the
+	# menu's, not the combo box's — and reading them all off one root is why the Current column
+	# was empty for three rows in four. Rather than keeping a table of which prefix means which
+	# class, each hook is read from the first element that resolves it to anything: the element
+	# that answers is the element it belongs to, and nothing has to be kept in step as hooks are
+	# added.
+	def measurable root
+		const own = root.querySelector(".spectrum-{playground.spec.tag}")
+		const all = [...root.querySelectorAll('[class*="spectrum-"]')]
+		const ordered = own ? [own, ...all.filter(do(el) el != own)] : all
+		ordered.slice(0, 400)
+
 	def measure
-		return unless previewRoot
-		const root = previewRoot.querySelector(".spectrum-{playground.spec.tag}") or previewRoot.querySelector('[class*="spectrum-"]')
+		const root = measureRootNow!
 		return unless root
-		const styles = globalThis.getComputedStyle(root)
+		const elements = measurable(root)
+		return unless elements.length
+		# One `getComputedStyle` per element, then every hook read against each in turn. The
+		# other way round — a style object per hook — is the same answer at four hundred times
+		# the cost.
+		const styles = elements.map(do(el) globalThis.getComputedStyle(el))
 		const next = {}
 		for name in (playground.spec.mods or [])
-			next[name] = styles.getPropertyValue(name).trim! or styles.getPropertyValue(spectrumName(name)).trim!
+			const spectrum = spectrumName(name)
+			let found = ''
+			for style in styles
+				found = style.getPropertyValue(name).trim! or style.getPropertyValue(spectrum).trim!
+				break if found
+			next[name] = found
 		resolved = next
 
 	# A color mod gets the color field, with variables on: an override is very often another of
@@ -289,6 +322,19 @@ export tag ModsPanel
 									aria-expanded=(kindOpen(group, kind) ? 'true' : 'false')
 									@click=toggleKind(group, kind)
 								>
+									# Spectrum's own chevron, turned a quarter by the shared
+									# `spectrum-Chevron--turns` off the `aria-expanded` already on
+									# this button — not a `›` typed into `content`.
+									<svg.docs-ModsPanel-groupChevron.spectrum-UIIcon.spectrum-UIIcon-ChevronRight100.spectrum-Chevron.spectrum-Chevron--turns
+										viewBox=uiIconBox('ChevronRight100')
+										focusable='false'
+										aria-hidden='true'
+									>
+										for part in uiIcon('ChevronRight100')
+											<path d=part.d transform=part.transform
+												.spectrum-UIIcon--medium=(part.scale == 'medium')
+												.spectrum-UIIcon--large=(part.scale == 'large')
+											>
 									<span.docs-ModsPanel-groupName> kindLabel(kind.kind)
 									<span.docs-ModsPanel-groupCount>
 										t('mods.groupCount', rows: kindCount(kind).rows, hooks: kindCount(kind).hooks)

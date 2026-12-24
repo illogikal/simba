@@ -34,51 +34,6 @@ global css .spectrum-SpacingField-end
 global css .spectrum-SpacingField.has-clear .spectrum-TextField-input.spectrum-Textfield-input
 	padding-inline-end: calc(var(--mod-spacing-field-clear-size, var(--spectrum-component-height-75)) + var(--spectrum-spacing-200))
 
-global css .spectrum-SpacingField-picker
-	display: flex
-	align-items: center
-	justify-content: center
-	padding: 0
-	border: none
-	background: none
-	color: var(--mod-spacing-field-picker-color, var(--spectrum-gray-700))
-	cursor: pointer
-	inline-size: var(--mod-spacing-field-picker-size, var(--spectrum-component-height-75))
-	block-size: var(--mod-spacing-field-picker-size, var(--spectrum-component-height-75))
-	border-radius: var(--mod-spacing-field-picker-corner-radius, var(--spectrum-corner-radius-75, 4px))
-
-global css .spectrum-SpacingField-picker@hover
-	color: var(--mod-spacing-field-picker-color-hover, var(--spectrum-gray-900))
-
-global css .spectrum-SpacingField-picker@disabled
-	color: var(--spectrum-disabled-content-color)
-	cursor: default
-
-# Three bars, widest at the bottom. A chevron would say "there is a list"; this says what the
-# list holds, which is the thing a reader is looking for when the field is a length.
-global css .spectrum-SpacingField-pickerMark
-	display: flex
-	flex-direction: column
-	align-items: start
-	justify-content: center
-	gap: 2px
-	inline-size: 10px
-
-global css .spectrum-SpacingField-bar
-	display: block
-	block-size: 2px
-	background: currentColor
-	border-radius: 1px
-
-global css .spectrum-SpacingField-bar@first-child
-	inline-size: 4px
-
-global css .spectrum-SpacingField-bar@nth-child(2)
-	inline-size: 7px
-
-global css .spectrum-SpacingField-bar@last-child
-	inline-size: 10px
-
 # What a variable in the field comes out as, and the names it passed through. Under the field,
 # where a help text sits, and in the same small grey the help text uses.
 global css .spectrum-SpacingField-resolved
@@ -169,7 +124,3 @@ global css .spectrum-SpacingField-tokenValue, .spectrum-SpacingField-varValue
 # Its own:
 #   --mod-spacing-field-bar-color
 #   --mod-spacing-field-clear-size
-#   --mod-spacing-field-picker-color
-#   --mod-spacing-field-picker-color-hover
-#   --mod-spacing-field-picker-corner-radius
-#   --mod-spacing-field-picker-size

@@ -27,6 +27,8 @@ const BACKGROUNDS = [
 
 # Documentation page for one component, driven entirely by its doc spec:
 # live preview, presets, options form, two-way code editor, API tables and --mod-* overrides.
+const MODAL_COMPONENTS = ['dialog', 'drawer', 'modal']
+
 export tag DocPage
 	prop spec
 	# its preview tag (see component-loader.imba)
@@ -111,9 +113,34 @@ export tag DocPage
 			imba.commit!
 			self.querySelector("#tab-{next}")..focus!
 
+	# Which props mean "showing the part that is normally hidden". A component names its own:
+	# `open` on a popover or menu, `expanded` on a disclosure, `openFacet` on the font field,
+	# which takes a facet name rather than a flag.
+	def openValuesFor spec, values
+		const next = { ...values }
+		const props = spec and spec.props or {}
+		# Three components open by calling `showModal()` on a real `<dialog>`, and a dialog that
+		# is not yet in the document throws when told to — which it is here, because this copy is
+		# built in one go and attached after. The throw takes the whole render with it, so the
+		# page never finished switching tabs.
+		#
+		# They are left shut. A modal fills the screen whether or not anyone wanted to look at
+		# it, so a hidden copy of one is the wrong thing to open anyway; their hooks are read
+		# from the preview in whatever state the reader has put it in.
+		return next if MODAL_COMPONENTS.indexOf(spec and spec.id) >= 0
+		next.open = yes if props.open and props.open.type == 'boolean'
+		next.expanded = yes if props.expanded and props.expanded.type == 'boolean'
+		next.showMenu = yes if props.showMenu and props.showMenu.type == 'boolean'
+		next
+
 	def render
 		setupPlayground!
 		const Preview = preview
+		# The playground's values with every "open" turned on, so the copy above draws the parts
+		# a shut component keeps out of the page. Only props the component actually declares are
+		# touched — `storeFactory` drops what it does not recognise, so a blanket `open: yes`
+		# would be silently ignored by some components and misleading in the panel.
+		const openedValues = openValuesFor(spec, playground.valueMap)
 		<self.docs-DocPage>
 			<VisionFilters>
 			<header.docs-DocPage-header>
@@ -152,6 +179,20 @@ export tag DocPage
 						<{Preview} values=playground.valueMap styleText=styleText change=(do(key, value) changeValue(key, value))>
 					else
 						<p.docs-Help> t("docPage.noPreview", id: spec.id)
+					# A second copy of the preview with everything open, off to the side where
+					# nobody sees it, for the Mods panel to measure against.
+					#
+					# Most of a component's hooks belong to parts that are only drawn while open:
+					# a combo box's menu and popover are 202 of its rows, and with them shut there
+					# is nothing in the page to read them from — which is why the Current column
+					# was blank for all 202. Opening the real preview to measure it would mean
+					# flickering the thing the reader is looking at, so a copy is opened instead.
+					#
+					# Only while the Mods tab is showing: it is a second render tree of the whole
+					# component, and no other tab asks anything of it.
+					if Preview and tab == 'mods'
+						<div.docs-Stage-measure aria-hidden='true' inert=yes>
+							<{Preview} values=openedValues styleText=styleText change=(do(key, value) yes)>
 
 			<div.docs-DocTabs role='tablist' aria-label=t('docPage.sections') @keydown=tabKeydown>
 				for item in TABS

@@ -2740,3 +2740,53 @@ Anchor to something that always exists. And **a control taken out of flow takes 
 it**: moving the field's end row to `position: absolute` meant the input no longer reserved space
 for it, so the writing ran under the picker — the padding has to be put back by hand, for the one
 control that is always there as well as the second one that comes with a value.
+
+## An element with no height measures nothing, and says nothing
+
+The popover's flip from below to above had been right all along. What was wrong was what it
+measured: three fields write their own card rather than taking the Popover's, Spectrum draws
+`.spectrum-Popover` as `position: absolute`, and an absolutely positioned only child leaves its
+parent **no height at all**. So the code asking "is there room below for this?" was asking about a
+box of zero height, got "yes" or flipped on the anchor's position alone, and then placed the
+card's top where its bottom belonged.
+
+The fix was already in the file. It had been written for this exact bug months earlier and scoped
+to `.spectrum-Popover-card`, the class the Popover adds when it supplies the card itself — so a
+component that supplied its own was never covered. **When a rule exists for a case, check what its
+selector actually reaches before writing a second one.**
+
+**Clamp the axis the thing travels on, not only the one across it.** The same function promised in
+its own docstring to keep a popup inside the viewport, and did it for `left` and never for `top`.
+A card taller than the room on either side then hung off the bottom, which no flip can fix.
+
+## A component sets its own classes, so a parent's do not survive
+
+`<ActionButton .is-invalid=…>` puts nothing anywhere. The tag's own render is
+`<self.spectrum-ActionButton-host.{store.itemClass}>`, and that replaces the class list each time,
+so anything set from outside lasts until the next render. `class=(… ? 'is-invalid' : '')` fares no
+better.
+
+What works is the component's own API — here `icon`, which the button already draws from its
+store. **If a component has a prop for the thing you want to say, say it with the prop**; a class
+from outside is a message the component never agreed to carry.
+
+## `showModal()` on a detached node throws, and takes the render with it
+
+The Mods panel measures a copy of the preview rendered off-screen with everything open. Dialog,
+drawer and modal open by calling `showModal()` on a real `<dialog>`, and a dialog that is not yet
+in the document throws — which it is here, because the copy is built in one go and attached
+afterwards. The throw aborted the whole render, so the *page* never finished switching tabs, and
+the symptom was a tab that stayed unselected for thirty seconds with nothing in the console about
+dialogs.
+
+Those three are left shut. A hidden copy of a modal is the wrong thing to open anyway.
+
+Two smaller ones from the same work. **A `$ref` declared in one branch of a render and read from
+another does not come back as an element** — passing `measureRoot=$measureStage` across the tree
+gave something whose `querySelector` is not a function. Find the node instead. And **a bare method
+name in Imba is the method, not its result**: `const root = measureRootNow` handed back the
+function, and the same `querySelector is not a function` with a quite different cause.
+
+**`display: none` resolves nothing.** A copy rendered to be measured has to be laid out — off to
+the side at -10000px and `visibility: hidden`, never `display: none`, or every value comes back
+empty and the exercise is pointless.

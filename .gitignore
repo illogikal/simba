@@ -4,5 +4,6 @@ apps/*/public/assets/
 *.log
 
 # Description of the next pull request (read by scripts/pr.zsh)
-pr-body.md
+PR-BODY.md
+NEXT-BATCH.md
 dist/

@@ -216,7 +216,14 @@ global css .spectrum-Popover-host
 # only child gives its parent no size at all: the popover opened as an empty 8px square with
 # the card hanging out of it. `relative` puts it back in the flow — and keeps the tip, which
 # Spectrum positions against the card, anchored to it.
-global css .spectrum-Popover-card
+#
+# The second selector is for a component that writes its own card instead of taking this one
+# (`card: no` — the color, spacing and font fields all do). Without it the wrapper still
+# collapsed for those three, and the damage is quieter than an 8px square: `placePopover`
+# measures the wrapper to decide whether the list fits below, so with no height to measure it
+# flipped on the anchor's position alone and then placed the card's *top* where its bottom
+# belonged. On a 420px-tall viewport that left 2 of 12 rows on screen.
+global css .spectrum-Popover-card, .spectrum-Popup > .spectrum-Popover
 	position: relative
 	max-inline-size: 100%
 

@@ -12,6 +12,7 @@ import { declared, names, referenceChain, resolve, variableNameIn } from '../../
 import { ActionGroup, createActionGroupStore } from 'simba/action-group'
 import { ActionButton, createActionButtonStore } from 'simba/action-button'
 import { Icon } from '../icon/icon'
+import { uiIcon, uiIconBox } from '../../lib/ui-icons.generated'
 
 export * from './font-field.store'
 
@@ -147,6 +148,13 @@ export tag FontField
 		store.chooseAgain!
 		emit('open', { facet: FONT_FACET_MORE, open: yes })
 
+	# Empties one part and leaves the list open, so a wrong pick can be undone and another made
+	# without opening it again.
+	def clearFacet facet
+		store.clearFacet(facet)
+		#lastLookedUp = null
+		emit('change', { facet: facet, value: '' })
+
 	def pickKeyword facet, word
 		store.setFacet(facet, word)
 		store.closeList!
@@ -185,7 +193,14 @@ export tag FontField
 	# The button for a facet, made once and kept, so pressing one does not rebuild the row.
 	def buttonFor facet
 		facetButtons[facet] ||= createActionButtonStore({ item: yes, quiet: yes })
-		facetButtons[facet].update({ selected: store.openFacet == facet, size: store.size })
+		# The part at fault says so on its own button. Through `icon`, which the ActionButton
+		# already has, rather than a class: a component sets its own classes on `<self>`, so one
+		# passed in from out here is replaced on the next render and never lands at all.
+		facetButtons[facet].update({
+			selected: store.openFacet == facet
+			size: store.size
+			icon: (store.facetInvalid(facet) ? 'AlertTriangle' : '')
+		})
 		facetButtons[facet]
 
 	# Made once and kept. A getter that calls `createPopoverStore` hands back a new store on every
@@ -339,7 +354,32 @@ export tag FontField
 						if store.isExtraFacet(store.openFacet)
 							# Back to the ten, so one press into a property is one press out of it.
 							<button.spectrum-FontField-back.spectrum-Pressable type='button' @click.stop=chooseAgain>
+								# The real chevron, turned left by Spectrum's own class rather than
+								# drawn as a `‹` in CSS: the mark is the same one the table, the
+								# accordion and the breadcrumbs use, so it matches them at every
+								# size and in every theme.
+								<svg.spectrum-FontField-backIcon.spectrum-UIIcon.spectrum-UIIcon-ChevronLeft100
+									viewBox=uiIconBox('ChevronLeft100')
+									focusable='false'
+									aria-hidden='true'
+								>
+									for part in uiIcon('ChevronLeft100')
+										<path d=part.d transform=part.transform
+											.spectrum-UIIcon--medium=(part.scale == 'medium')
+											.spectrum-UIIcon--large=(part.scale == 'large')
+										>
 								<span.spectrum-FontField-backLabel> 'More typography'
+						if store.showsClear
+							# The only way to empty a part. With the text rows gone there is no
+							# field to select and delete in, so without this a part can be changed
+							# but never taken back out.
+							<button.spectrum-FontField-clearRow.spectrum-Pressable
+								type='button'
+								@click.stop=clearFacet(store.openFacet)
+							>
+								<span.spectrum-FontField-clearLabel>
+									"Clear the {store.propertyOf(store.openFacet)}"
+								<span.spectrum-FontField-clearValue> store.valueFor(store.openFacet)
 						unless store.isChoosing
 							<div.spectrum-FontField-scale role='listbox' ariaLabel='Type scale'>
 								for name in store.scaleOf(store.openFacet)
