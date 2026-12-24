@@ -196,6 +196,29 @@ global css .spectrum-Textfield--quiet.is-valid .spectrum-Textfield-validationIco
 global css .spectrum-Textfield--quiet.is-invalid .spectrum-Textfield-validationIcon
 	inset-inline-end: var(--mod-textfield-icon-spacing-inline-end-quiet-invalid, var(--spectrum-textfield-icon-spacing-inline-end-quiet-invalid))
 
+# A field can hold two things at its inline end: Spectrum's own validation mark, and whatever a
+# component built on this one puts in the `end` slot — a clear button, a swatch, a control that
+# opens a list. Both are taken out of flow, so left alone they come to rest on the same spot and
+# the mark ends up under the button.
+#
+# The mark keeps the place Spectrum gives it, and the row steps inward by the room the mark takes:
+# its own width, plus the gap it keeps from the field's edge. A component reads that distance from
+# here rather than working it out again, so the two stay in step at every size and in both states.
+# Undeclared it is 0px, which is what a field with no mark wants, so the row needs no condition of
+# its own.
+global css .spectrum-Textfield.is-invalid
+	--spectrum-textfield-end-offset: calc(var(--mod-textfield-icon-size-invalid, var(--spectrum-textfield-icon-size-invalid)) + var(--mod-textfield-icon-spacing-inline-end-invalid, var(--spectrum-textfield-icon-spacing-inline-end-invalid)))
+
+global css .spectrum-Textfield.is-valid
+	--spectrum-textfield-end-offset: calc(var(--mod-textfield-icon-size-valid, var(--spectrum-textfield-icon-size-valid)) + var(--mod-textfield-icon-spacing-inline-end-valid, var(--spectrum-textfield-icon-spacing-inline-end-valid)))
+
+# Quiet fields hold their mark at a gap of their own, so the distance is worked out from that one.
+global css .spectrum-Textfield--quiet.is-invalid
+	--spectrum-textfield-end-offset: calc(var(--mod-textfield-icon-size-invalid, var(--spectrum-textfield-icon-size-invalid)) + var(--mod-textfield-icon-spacing-inline-end-quiet-invalid, var(--spectrum-textfield-icon-spacing-inline-end-quiet-invalid)))
+
+global css .spectrum-Textfield--quiet.is-valid
+	--spectrum-textfield-end-offset: calc(var(--mod-textfield-icon-size-valid, var(--spectrum-textfield-icon-size-valid)) + var(--mod-textfield-icon-spacing-inline-end-quiet-valid, var(--spectrum-textfield-icon-spacing-inline-end-quiet-valid)))
+
 global css .spectrum-Textfield .spectrum-FieldLabel
 	margin-block-end: var(--mod-textfield-label-spacing-block, var(--spectrum-textfield-label-spacing-block))
 	grid-row: 1

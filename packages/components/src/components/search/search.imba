@@ -257,7 +257,7 @@ export tag Search
 				<span.spectrum-Search-clearButton.spectrum-Search-clear>
 					if store.loading
 						<ProgressCircle.spectrum-Search-spinner size='S' indeterminate=yes>
-					elif store.value.length > 0
+					elif store.showsClear
 						<ClearButton
 							size=store.size
 							label=strings.clear

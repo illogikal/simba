@@ -167,7 +167,7 @@ export tag SpacingField
 	# Made once and kept. A getter that calls `createPopoverStore` hands back a new store on every
 	# read, so whatever the popover works out for itself is thrown away each render. `#popover`
 	# rather than `popover`, because a tag's `popover` is the DOM's own property of that name.
-	#popover = createPopoverStore({ alignment: 'start', matchWidth: yes, card: no })
+	#popover = createPopoverStore({ alignment: 'start', matchWidth: no, card: no })
 
 	get popoverStore
 		#popover.update({ open: store.open })

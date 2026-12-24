@@ -17,20 +17,19 @@ global css .spectrum-ColorField
 # it. `--mod-color-field-swatch-size` is the room it takes; the padding is that plus the gap
 # either side, so a long color name runs under nothing.
 global css .spectrum-ColorField .spectrum-TextField-input.spectrum-Textfield-input
-	padding-inline-end: calc(var(--mod-color-field-swatch-size, var(--spectrum-infield-button-width-stacked-medium, 28px)) + var(--spectrum-spacing-200))
+	padding-inline-end: calc(var(--mod-color-field-swatch-size, var(--spectrum-infield-button-width-stacked-medium, 28px)) + var(--spectrum-spacing-200) + var(--mod-textfield-end-offset, var(--spectrum-textfield-end-offset, 0px)))
 
 # With a clear button beside the swatch there is a second control to keep the writing clear of.
 global css .spectrum-ColorField.has-clear .spectrum-TextField-input.spectrum-Textfield-input
-	padding-inline-end: calc(var(--mod-color-field-swatch-size, var(--spectrum-infield-button-width-stacked-medium, 28px)) * 2 + var(--spectrum-spacing-300))
-
-global css .spectrum-ColorField .spectrum-Textfield.is-invalid .spectrum-Textfield-validationIcon
-	display: none
+	padding-inline-end: calc(var(--mod-color-field-swatch-size, var(--spectrum-infield-button-width-stacked-medium, 28px)) * 2 + var(--spectrum-spacing-300) + var(--mod-textfield-end-offset, var(--spectrum-textfield-end-offset, 0px)))
 
 # Everything that lives inside the field, in one row at the end of it. The row is what is
-# positioned; the controls in it just sit side by side.
+# positioned; the controls in it just sit side by side. When the field is also carrying a
+# validation mark the row steps inward by the room the mark takes — see `--spectrum-textfield-end-offset`
+# where the text field declares it — so the two sit side by side instead of on top of each other.
 global css .spectrum-ColorField-end
 	position: absolute
-	inset-inline-end: var(--spectrum-spacing-75)
+	inset-inline-end: calc(var(--spectrum-spacing-75) + var(--mod-textfield-end-offset, var(--spectrum-textfield-end-offset, 0px)))
 	inset-block-start: 50%
 	translate: 0 -50%
 	display: flex
@@ -148,3 +147,6 @@ global css .spectrum-ColorField-chainArrow
 #
 # Its own:
 #   --mod-color-field-swatch-size
+#
+# Another component's, read through this one:
+#   --mod-textfield-end-offset

@@ -18,10 +18,12 @@ global css .spectrum-SpacingField-host.is-full-width
 	display: block
 	inline-size: 100%
 
-# The row at the end of the field: the clear button, then the control that opens the list.
+# The row at the end of the field: the clear button, then the control that opens the list. When
+# the field is also carrying a validation mark the row steps inward by the room the mark takes, so
+# the alert no longer sits under the cross.
 global css .spectrum-SpacingField-end
 	position: absolute;
-	inset-inline-end: var(--spectrum-spacing-75);
+	inset-inline-end: calc(var(--spectrum-spacing-75) + var(--mod-textfield-end-offset, var(--spectrum-textfield-end-offset, 0px)));
 	inset-block-start: 50%;
 	translate: 0 -50%;
 	display: flex;
@@ -32,7 +34,7 @@ global css .spectrum-SpacingField-end
 # kept by hand — out of flow, the field no longer reserves it. Only when there is something to
 # clear: an empty field has nothing at its end and should use its whole width.
 global css .spectrum-SpacingField.has-clear .spectrum-TextField-input.spectrum-Textfield-input
-	padding-inline-end: calc(var(--mod-spacing-field-clear-size, var(--spectrum-component-height-75)) + var(--spectrum-spacing-200))
+	padding-inline-end: calc(var(--mod-spacing-field-clear-size, var(--spectrum-component-height-75)) + var(--spectrum-spacing-200) + var(--mod-textfield-end-offset, var(--spectrum-textfield-end-offset, 0px)))
 
 # What a variable in the field comes out as, and the names it passed through. Under the field,
 # where a help text sits, and in the same small grey the help text uses.
@@ -124,3 +126,6 @@ global css .spectrum-SpacingField-tokenValue, .spectrum-SpacingField-varValue
 # Its own:
 #   --mod-spacing-field-bar-color
 #   --mod-spacing-field-clear-size
+#
+# Another component's, read through this one:
+#   --mod-textfield-end-offset

@@ -2,6 +2,7 @@ import { types } from 'mobx-state-tree'
 import { storeActions, storeFactory } from '../../lib/store-tag'
 import { VALIDATION_STATES } from '../../lib/field'
 import { bracketsBalance, isKeywordValue, isLengthValue, isVariableValue } from '../../lib/css-values'
+import { strings } from '../../lib/strings'
 
 export const FONT_FIELD_SIZES = ['S', 'M', 'L', 'XL']
 
@@ -364,6 +365,11 @@ export const FontFieldStore = types.model('FontFieldStore', {
 	# tokens. On by default: Spectrum's scales do not cover any of these properties, so a list
 	# without them is a list that cannot say `oblique`.
 	keywords: types.optional(types.boolean, yes)
+	# Whether the field offers to empty itself. On, as on the DropZone: a field that holds
+	# something the reader typed should let them take it back out. Off for a field that must
+	# always hold something, where a cross would offer a state the page cannot accept.
+	clearable: types.optional(types.boolean, yes)
+
 	# Draw the last button of the group, which opens the rest of typography. Off for a field
 	# narrowed to one part, where there is no group to put it in.
 	extras: types.optional(types.boolean, yes)
@@ -372,6 +378,10 @@ export const FontFieldStore = types.model('FontFieldStore', {
 	resolved: types.optional(types.string, '')
 	# Which part's list is showing, `none` when none is. One list is open at a time: five popovers stacked on
 	# five rows is five ways to lose track of which one is being edited.
+	# What has been typed into the open list's box, which narrows the rows under it. Its own
+	# field rather than the part's value: once a row is picked the value is `var(--…)`, and
+	# filtering by that would leave the list showing the one row that was just chosen.
+	query: types.optional(types.string, '')
 	openFacet: types.optional(types.enumeration('FontFieldOpenFacet', [FONT_FACET_NONE, FONT_FACET_MORE, ...FONT_FACETS, ...FONT_EXTRA_FACETS]), FONT_FACET_NONE)
 }).views(do(store)
 	{
@@ -387,8 +397,12 @@ export const FontFieldStore = types.model('FontFieldStore', {
 
 		# A single row has its own label, so the field's label is the row's; the whole set has a
 		# label of its own above the five.
+		# The field's label is a heading above the frame whenever there is one — for a single part
+		# as much as for all five. It used to be put on the button instead, which meant a field
+		# narrowed to the weight read "Heading" where it should read "Weight": the label of the
+		# field standing where the name of the part belongs.
 		get showsGroupLabel
-			store.isComposite and !!store.label
+			!!store.label
 
 		get open
 			store.openFacet != FONT_FACET_NONE
@@ -450,8 +464,9 @@ export const FontFieldStore = types.model('FontFieldStore', {
 		propertyOf: do(facet)
 			FONT_FACET_PROPERTIES[facet] or FONT_EXTRA_PROPERTIES[facet] or ''
 
+		# What a part is called. Always the part's own name: the field's label is drawn above the
+		# frame rather than standing in for it here.
 		labelOf: do(facet)
-			return store.label if !store.isComposite and store.label
 			FACET_LABELS[facet] or EXTRA_LABELS[facet] or facet
 
 		iconOf: do(facet)
@@ -469,6 +484,46 @@ export const FontFieldStore = types.model('FontFieldStore', {
 		# property's values.
 		get isChoosing
 			store.openFacet == FONT_FACET_MORE
+
+		# What is wrong with a part, in the words an app can replace. The part's own name goes in
+		# front of it where it is drawn.
+		problemOf: do(facet)
+			return '' unless store.facetInvalid(facet)
+			return strings.notAWeight if facet == 'weight'
+			return strings.notAFamily if facet == 'family'
+			return strings.notAFontStyle if facet == 'style'
+			return strings.notALineHeight if facet == 'lineHeight'
+			return strings.notALength if FONT_FACET_LENGTHS.indexOf(facet) >= 0
+			strings.notAChoice
+
+		# The line under the frame: the first part at fault, named, or whatever the page set.
+		get problemLine
+			const facet = store.invalidFacets[0]
+			return '' unless facet
+			"{store.labelOf(facet)}: {store.problemOf(facet)}"
+
+		get showsHelp
+			!store.isInvalid and !!store.helpText
+
+		get showsError
+			store.isInvalid and (!!store.problemLine or !!store.errorText)
+
+		get errorLine
+			store.problemLine or store.errorText
+
+		# The rows left after what is in the box, which is how fifteen weights and several
+		# hundred page variables become findable. Matching is on the name, loosely: a reader
+		# typing "bold" means the word wherever it falls in the token.
+		matches: do(name)
+			const query = store.query.trim!.toLowerCase!
+			return yes unless query
+			String(name).toLowerCase!.indexOf(query) >= 0
+
+		scaleMatching: do(facet)
+			store.scaleOf(facet).filter(do(name) store.matches(name))
+
+		keywordsMatching: do(facet)
+			store.keywordsOf(facet).filter(do(word) store.matches(word))
 
 		isExtraFacet: do(facet)
 			FONT_EXTRA_FACETS.indexOf(facet) >= 0
@@ -517,7 +572,7 @@ export const FontFieldStore = types.model('FontFieldStore', {
 
 		# Whether the open facet has anything to clear, for the row at the top of its list.
 		get showsClear
-			!!store.valueFor(store.openFacet) and store.pickable
+			store.clearable and !!store.valueFor(store.openFacet) and store.pickable
 	}
 ).actions(do(store)
 	const actions = storeActions(store)
@@ -527,12 +582,16 @@ export const FontFieldStore = types.model('FontFieldStore', {
 		setFacet: do(facet, value)
 			store[store.fieldOf(facet)] = value
 
+		setQuery: do(text)
+			store.query = text
+
 		clearFacet: do(facet)
 			store[store.fieldOf(facet)] = ''
 
 		# One list at a time: opening a second shuts the first.
 		openList: do(facet)
 			store.openFacet = facet
+			store.query = ''
 
 		# Back to the list of extra properties, from one property's values.
 		chooseAgain: do
@@ -540,6 +599,7 @@ export const FontFieldStore = types.model('FontFieldStore', {
 
 		closeList: do
 			store.openFacet = FONT_FACET_NONE
+			store.query = ''
 
 		# Written whole, because a part that no longer resolves has to lose its old answer rather
 		# than keep it.

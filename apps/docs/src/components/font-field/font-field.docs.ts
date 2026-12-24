@@ -14,6 +14,7 @@ export const fontFieldDocs = defineDocs({
 	tag: "FontField",
 	importFrom: "simba/font-field",
 	props: {
+		clearable: { type: "boolean", default: true, group: "behaviour" },
 		family: {
 			type: "string",
 			default: "",
@@ -72,6 +73,8 @@ export const fontFieldDocs = defineDocs({
 		name: { type: "string", default: "", group: "content" },
 		// written by the tag, which is the only part with an element to resolve a variable against
 		resolved: { type: "string", default: "", group: "state", hidden: true },
+		// what has been typed into the open list's box, which narrows the rows under it
+		query: { type: "string", default: "", group: "state", hidden: true },
 		openFacet: {
 			type: "enum",
 			default: FONT_FACET_NONE,

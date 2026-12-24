@@ -2790,3 +2790,105 @@ function, and the same `querySelector is not a function` with a quite different 
 **`display: none` resolves nothing.** A copy rendered to be measured has to be laid out — off to
 the side at -10000px and `visibility: hidden`, never `display: none`, or every value comes back
 empty and the exercise is pointless.
+
+## A component's slot renders only where the component leaves room for it
+
+ActionButton draws `<slot>` inside its label span, and only `if store.buttonLabel then
+store.buttonLabel else <slot>` — so a `label` on the store means the children never appear. It is
+stricter than that, too: `iconOnly` is true when there is an icon and no label, and `showLabel` is
+`not iconOnly`, so setting `icon` *also* throws the slot away. Passing both a label and children
+is silently the label; passing an icon and children is silently the icon.
+
+A button that wants to draw its own content therefore takes **neither**. The font field's facet
+buttons set no label and no icon, and put the name, the value and the invalid alert in the slot.
+Worth knowing before reaching for `label` out of habit, because nothing warns.
+
+## An Imba handler called with arguments does not also get the event
+
+`@input=handleEntry(store.openFacet)` calls `handleEntry` with one argument, and a `def
+handleEntry facet, e` then reads `e.target` off `undefined`. The event is in scope in the
+attribute as `e`, so it has to be handed over: `@input=handleEntry(store.openFacet, e)`.
+
+The failure is quiet in the way that costs time — the list simply did not filter, and the three
+`Cannot read properties of undefined` in the console looked like a rendering problem rather than a
+call with a missing argument.
+
+## Deleting a commented-out block, carefully
+
+Removing the font field's 51 commented lines took the comment off the *next* block with them: the
+loop that found the end of the block ran on through every line that began with `#`, and the
+sample's own explanation began with one too. Nothing failed — a comment is not a test — and it was
+only caught by reading the diff. **When the thing being deleted is delimited by nothing but its
+own syntax, print the first and last line before cutting**, and read them.
+
+## A prop that decides inside the render
+
+The search box drew its cross from a condition written where it was needed:
+`elif store.value.length > 0`. That reads well until a second thing has a say in it. Adding
+`clearable` to a render like that means adding it to the condition, and the next prop means adding
+it again, in a place no test and no docs page can see.
+
+The store is where the question gets answered, as one named view:
+
+```
+	get showsClear
+		store.clearable and !store.loading and store.value.length > 0
+```
+
+The render then asks `elif store.showsClear` and stops caring why. Drop zone had done it this way
+already, which is how the four fields ended up spelling the prop the same.
+
+## The docs form reads the built bundle
+
+`clearable` was in the store, in the spec, and the whole suite passed — but no checkbox appeared on
+the page. The props form is built from the spec at build time, so editing a `.docs.ts` and reloading
+shows the previous build. `bun run build`, and it was there. A prop that is missing from the Options
+tab but passes `bun run check` has almost certainly just not been built yet.
+
+## Two things cannot both sit against the same edge
+
+Spectrum's validation mark is `position: absolute; inset-inline-end: <gap>`. Any row a component
+adds at the end of a field is positioned the same way. Left alone they come to rest on the same
+spot, and the one drawn first ends up underneath — which is how the spacing field's alert triangle
+disappeared behind its clear button, and why the colour field had quietly hidden its own mark.
+
+Neither moving the mark nor hiding it is the fix. What the row needs is the distance to step
+inward by, and that distance is already spelled out in Spectrum's own tokens — the same ones its
+input-padding rule is built from:
+
+```
+global css .spectrum-Textfield.is-invalid
+	--spectrum-textfield-end-offset: calc(var(--mod-textfield-icon-size-invalid, …) + var(--mod-textfield-icon-spacing-inline-end-invalid, …))
+```
+
+A custom property rather than a rule on the row itself, for a reason worth remembering: the row's
+class belongs to the component, whose stylesheet loads after the text field's, so a rule here with
+the same specificity would lose the tie. A property does not compete — it inherits to the row and
+the row consumes it:
+
+```
+	inset-inline-end: calc(var(--spectrum-spacing-75) + var(--mod-textfield-end-offset, var(--spectrum-textfield-end-offset, 0px)))
+```
+
+Undeclared it is `0px`, so a field with no mark needs no condition of its own.
+
+Two cautions. Declare it for quiet fields too, which hold their mark at a gap of their own. And
+check that the component actually *draws* a mark before reading the offset: search writes
+`.spectrum-Textfield.is-invalid` on its field but renders no icon, so the property is declared
+there and reading it would have shifted its cross 32px for nothing.
+
+## An override that swallowed Spectrum's padding
+
+The widening that came with that fix looked like a regression and was not. Spectrum pads the input
+when a mark appears, which on a field whose `inline-size` acts as a minimum makes the whole field
+32px wider: a plain text field has always gone 242 → 274 when it becomes invalid.
+
+The colour and spacing fields were not doing that — not because they were better behaved, but
+because their own `.has-clear` padding rule is more specific and replaced Spectrum's invalid
+padding outright, mark allowance and all. That is the same omission that left no room for the mark
+in the first place. Adding the offset to those padding rules restored both at once.
+
+The lesson for the next override: when a rule replaces a Spectrum declaration rather than adding
+to it, check what the original was carrying. `padding-inline-end` on a field input is not one
+value, it is a sum, and overriding it drops every term you did not write.
+

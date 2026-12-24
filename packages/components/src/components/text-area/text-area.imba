@@ -8,6 +8,8 @@ import { connectStore } from '../../lib/store-tag'
 import { FieldLabel } from '../field-label/field-label'
 import { HelpText } from '../help-text/help-text'
 import { Icon } from '../icon/icon'
+import { ClearButton } from '../clear-button/clear-button'
+import { strings } from '../../lib/strings'
 import { uiIcon, uiIconBox } from '../../lib/ui-icons.generated'
 
 export * from './text-area.store'
@@ -52,6 +54,17 @@ export tag TextArea
 		return if store.inert
 		emit('change', { value: store.value })
 
+	# Emptying the area leaves the reader where they were working, so focus goes back to the
+	# writing rather than staying on a button that has just taken itself away.
+	def handleClear e
+		e.stopPropagation!
+		return if store.inert
+		store.clear!
+		fit!
+		$input.focus! if $input
+		emit('input', { value: '' })
+		emit('change', { value: '' })
+
 	def rendered
 		return unless $input
 		# A limit of 0 means none at all, and `maxlength="0"` would mean a field that takes
@@ -91,6 +104,7 @@ export tag TextArea
 							aria-hidden='true'
 						> store.countLabel
 			<div.spectrum-Textfield.spectrum-Textfield--multiline.spectrum-TextArea-field.{store.sizeClass}
+				.has-clear=store.showsClear
 				.spectrum-Textfield--quiet=store.quiet
 				.spectrum-Textfield--grows=store.grows
 				.is-disabled=store.disabled
@@ -128,6 +142,15 @@ export tag TextArea
 					@input=handleInput
 					@change=handleChange
 				>
+				# In the top corner, beside the first line of writing: the bottom corner is the
+				# resize grabber's, and the counter's. It steps inward by the room a validation
+				# mark takes, so the two never land on the same spot.
+				if store.showsClear
+					<ClearButton$clear.spectrum-TextArea-clear
+						size=store.clearSize
+						label=strings.clearWriting
+						@click=handleClear
+					>
 			if store.shownHelp
 				<HelpText.spectrum-TextArea-help
 					label=store.shownHelp

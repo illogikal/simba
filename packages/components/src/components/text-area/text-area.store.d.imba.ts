@@ -8,6 +8,7 @@ export declare const TEXT_AREA_SIZES: readonly ["S", "M", "L", "XL"];
 
 export interface TextAreaProps {
 	value: string;
+	clearable: boolean;
 	placeholder: string;
 	label: string;
 	size: "S" | "M" | "L" | "XL";
@@ -42,6 +43,8 @@ export interface TextAreaInstance extends TextAreaProps, StoreActions<TextAreaPr
 	readonly isOverLimit: boolean;
 	readonly resizeStyle: string;
 	readonly rowsAttribute: unknown;
+	readonly showsClear: boolean;
+	readonly clearSize: string;
 	setValue: (...args: any[]) => any;
 	clear: (...args: any[]) => any;
 }

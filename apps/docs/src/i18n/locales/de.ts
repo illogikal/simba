@@ -144,7 +144,7 @@ const de: Messages = {
 			caps: "Kapitälchen",
 			numeric: "Ziffern",
 			features: "Schriftfunktionen",
-			more: "Mehr Typografie",
+			more: "Mehr",
 			all: "Alle fünf Teile",
 			weight: "Schriftstärke",
 			size: "Größe",
@@ -157,9 +157,9 @@ const de: Messages = {
 			hue: "Farbton",
 			opacity: "Deckkraft",
 			photo: "Ein Bild",
-			photos: "Mehrere Bilder",
+			photos: "Bilder",
 			papers: "Dokumente",
-			mixed: "Bilder und Dokumente",
+			mixed: "Bilder und Dateien",
 			asc: "Kleinste zuerst",
 			desc: "Größte zuerst",
 			rectangle: "Rechteck",
@@ -180,14 +180,14 @@ const de: Messages = {
 			"top-end": "Oben rechts",
 			"bottom-start": "Unten links",
 			"bottom-end": "Unten rechts",
-			page: "Eine Schaltfläche je Seite",
+			page: "Seitenschaltflächen",
 			and: "Alle davon",
 			or: "Eine davon",
 			menu: "Dinge zum Tun",
-			listbox: "Dinge zur Auswahl",
+			listbox: "Auswahl",
 			single: "Eins nach dem anderen",
 			multiple: "Mehrere",
-			explicit: "Seitenzahl eingeben",
+			explicit: "Seite eingeben",
 			button: "Zurück und Weiter",
 			standalone: "Allein stehend",
 			marker: "Markerstreifen",
@@ -203,8 +203,8 @@ const de: Messages = {
 			screen: "Über der Seite",
 			invalid: "Geprüft und falsch",
 			valid: "Geprüft und richtig",
-			contains: "Irgendwo in der Zeile",
-			starts: "Am Anfang der Zeile",
+			contains: "Überall",
+			starts: "Am Anfang",
 			decimal: "Schlichte Zahl",
 			currency: "Geld",
 			percent: "Prozent",
@@ -238,7 +238,7 @@ const de: Messages = {
 			compact: "Kompakt",
 			regular: "Normal",
 			spacious: "Großzügig",
-			checkbox: "Marke in der Ecke",
+			checkbox: "Eckmarke",
 			ordered: "Nummeriert",
 			highlight: "Nur hervorheben",
 			image: "Bild",
@@ -249,11 +249,11 @@ const de: Messages = {
 			dot: "Punkt",
 			toolbar: "Symbolleiste",
 			group: "Gruppe",
-			left: "Links vom Feld",
-			right: "Rechts vom Feld",
+			left: "Links",
+			right: "Rechts",
 			informative: "Informativ",
 			neutral: "Neutral",
-			colored: "Nach Zustand gefärbt",
+			colored: "Nach Status",
 			positive: "Positiv",
 			notice: "Hinweis",
 			negative: "Negativ",
@@ -287,7 +287,7 @@ const de: Messages = {
 			white: "Statisch weiß",
 			black: "Statisch schwarz",
 			default: "Standard",
-			current: "Aktuelle Textfarbe",
+			current: "Textfarbe",
 			XXS: "Extra extra klein",
 			XS: "Extra klein",
 			S: "Klein",
@@ -308,10 +308,10 @@ const de: Messages = {
 			outline: "Umriss",
 			top: "Oben",
 			bottom: "Unten",
-			fullscreen: "Füllt das Fenster",
-			fullscreenTakeover: "Füllt das Fenster, randlos",
-			verticalRight: "An der rechten Seite",
-			step: "Folie für Folie",
+			fullscreen: "Vollbild",
+			fullscreenTakeover: "Randlos",
+			verticalRight: "Rechte Seite",
+			step: "Einzeln",
 			continuous: "Hört nie auf",
 		},
 	},
@@ -321,6 +321,7 @@ const de: Messages = {
 			description:
 				"Eine Länge, die eine Variable enthalten kann. Ein Stepper kann nur eine Zahl halten, und die meisten Längen einer thematisierten Seite sind keine Zahlen, sondern Namen — also ein Textfeld mit der Abstandsskala dahinter, und was getippt wird, bleibt erhalten.",
 			props: {
+				clearable: { description: "Zeichnet das Kreuz, das das Feld leert." },
 				value: {
 					description:
 						"Die Länge, genau wie getippt oder gewählt: `12px`, `0`, `auto`, `var(--spectrum-spacing-200)`. Wird nie in ihren Ergebniswert umgeschrieben.",
@@ -407,6 +408,7 @@ const de: Messages = {
 			description:
 				"Ein Textfeld mit einer Farbe darin und einem Farbfeld am Ende, das einen Wähler öffnet. Alles, was der Browser liest, wird angenommen — Hex, Name, rgb — und einheitlich zurückgegeben.",
 			props: {
+				clearable: { description: "Zeichnet das Kreuz, das das Feld leert." },
 				value: {
 					description:
 						"Die Farbe. Wird im gewählten Format geschrieben, sobald sie als Farbe gelesen wird und das Feld verlassen ist.",
@@ -540,7 +542,7 @@ const de: Messages = {
 				default: "Standard",
 				picked: "Eine ausgewählt",
 				compact: "Eng gepackt",
-				several: "Mehrere auf einmal",
+				several: "Mehrere",
 				round: "Ganz rund",
 				disabled: "Deaktiviert",
 			},
@@ -610,7 +612,7 @@ const de: Messages = {
 			presets: {
 				default: "Standard",
 				removable: "Mit Kreuzen",
-				picking: "Mehrere auf einmal",
+				picking: "Mehrere",
 				oneAtATime: "Eines auf einmal",
 				small: "Klein",
 				disabled: "Deaktiviert",
@@ -725,6 +727,7 @@ const de: Messages = {
 			description:
 				"Mehrere Zeilen Text, mit dem Namen darüber oder daneben und der Hilfe darunter. Er lässt sich größer ziehen oder wächst mit dem Text mit, wobei er sich nach jedem Tastendruck selbst vermisst.",
 			props: {
+				clearable: { description: "Zeichnet in der oberen Ecke ein Kreuz, das das Feld leert. Standardmäßig aus." },
 				label: { description: "Der Name des Bereichs, der mit vorgelesen wird." },
 				placeholder: { description: "Graue Wörter im leeren Bereich. Sie verschwinden, sobald getippt wird." },
 				value: { description: "Was im Bereich steht." },
@@ -802,6 +805,7 @@ const de: Messages = {
 			description:
 				"Ein Feld mit Lupe und einem Kreuz zum Leeren. Es kann beim Tippen Vorschläge anbieten und bereits Gesuchtes als Chips behalten.",
 			props: {
+				clearable: { description: "Zeichnet das Kreuz, das die Suche leert." },
 				value: { description: "Was im Feld steht." },
 				placeholder: { description: "Die grauen Worte im leeren Feld." },
 				defaultValue: {
@@ -2380,6 +2384,7 @@ const de: Messages = {
 			description:
 				"Eine Schrift, ganz oder in einzelnen Teilen gesetzt. Familie, Stärke, Größe, Schnitt und Zeilenhöhe ergeben nur zusammen einen Sinn, deshalb werden alle fünf mit einer Schriftprobe darunter gezeigt; mit `facet` bleibt nur ein Teil übrig, für eine Zeile, die nur einen hergibt.",
 			props: {
+				clearable: { description: "Bietet oben in der Liste jedes Teils eine Zeile an, die es leert." },
 				family: {
 					description:
 						"Die Schriftfamilie, genau wie eingegeben oder gewählt — ein Stapel oder `var(--spectrum-serif-font-family-stack)`.",
@@ -2454,6 +2459,10 @@ const de: Messages = {
 				name: { description: "Der Name, unter dem ein Formular die Teile sendet; jede Zeile hängt ihren eigenen an." },
 				resolved: {
 					description: "Was jeder Teil hier ergibt, als `facet=wert`-Paare. Wird von der Komponente geschrieben.",
+				},
+				query: {
+					description:
+						"Was in das Feld der offenen Liste getippt wurde und die Zeilen darunter einschränkt. Wird von der Komponente geschrieben.",
 				},
 				openFacet: { description: "Welche Liste gerade offen ist, falls eine." },
 			},

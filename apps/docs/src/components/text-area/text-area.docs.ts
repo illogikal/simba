@@ -11,6 +11,7 @@ export const textAreaDocs = defineDocs({
 		docs: "https://opensource.adobe.com/spectrum-css/?path=/docs/components-text-area--docs",
 	},
 	props: {
+		clearable: { type: "boolean", default: false, group: "behaviour" },
 		label: { type: "string", default: "", example: "Notes", group: "content" },
 		placeholder: { type: "string", default: "", example: "Anything worth knowing", group: "content" },
 		value: { type: "string", default: "", group: "content" },

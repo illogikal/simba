@@ -14,6 +14,9 @@ const asList = do(text)
 # for, and the list of suggestions under it.
 export const SearchStore = types.model('SearchStore', {
 	value: types.optional(types.string, '')
+	# Whether the field offers to empty itself. On, as on the DropZone and the other fields: a
+	# search someone typed should let them take it back out.
+	clearable: types.optional(types.boolean, yes)
 	placeholder: types.optional(types.string, '')
 	# What the field shows when it has no placeholder of its own: the value a search falls
 	# back to, written where a placeholder would be so the reader can see what they will get
@@ -63,6 +66,11 @@ export const SearchStore = types.model('SearchStore', {
 	limit: types.optional(types.number, 8)
 }).views(do(store)
 	{
+		# While a search is running the cross is a spinner instead, so there is nothing to empty
+		# until it comes back; an empty field shows neither.
+		get showsClear
+			store.clearable and !store.loading and store.value.length > 0
+
 		get sizeClass
 			"spectrum-Search--size{store.size}"
 

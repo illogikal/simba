@@ -112,6 +112,8 @@ global css @media(forced-colors: active)
 		forced-color-adjust: none
 		background-color: initial
 
+# Search marks itself invalid on the field's border alone — it draws no validation mark of its
+# own — so the cross stays flush with the end of the field in every state.
 global css .spectrum-Search-clearButton
 	position: absolute
 	inset-inline-end: 0
