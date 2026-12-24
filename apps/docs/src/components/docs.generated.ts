@@ -2,7 +2,7 @@
 import type { DocSpec } from "../docs/spec";
 
 /** Every documented component, in folder order. */
-export const docIds: string[] = ["accordion", "action-bar", "action-button", "action-group", "action-menu", "asset", "asset-card", "asset-list", "audio-player", "avatar", "badge", "breadcrumbs", "button", "button-group", "calendar", "card", "card-container", "carousel", "checkbox", "clear-button", "clickout", "close-button", "coach-indicator", "coach-mark", "color-area", "color-field", "color-field-group", "color-handle", "color-loupe", "color-slider", "color-wheel", "combo-box", "countdown", "counter", "cycle-button", "date-picker", "device-mockup", "dial", "dialog", "divider", "drawer", "drop-indicator", "drop-zone", "field-group", "field-label", "floating-action-button", "gallery-card", "help-text", "highlight-text", "icon", "illustrated-message", "in-line-alert", "infield-button", "link", "loading", "logic-button", "menu", "meter", "miller-columns", "modal", "pagination", "picker", "picker-button", "popover", "progress-bar", "progress-circle", "quick-actions", "radio", "rating", "scroll-menu", "search", "side-nav", "slider", "split-button", "split-view", "status-light", "steplist", "stepper", "swatch", "swatch-group", "switch", "table", "tabs", "tag", "tag-group", "text-area", "text-field", "tour"];
+export const docIds: string[] = ["accordion", "action-bar", "action-button", "action-group", "action-menu", "asset", "asset-card", "asset-list", "audio-player", "avatar", "badge", "breadcrumbs", "button", "button-group", "calendar", "card", "card-container", "carousel", "checkbox", "clear-button", "clickout", "close-button", "coach-indicator", "coach-mark", "color-area", "color-field", "color-field-group", "color-handle", "color-loupe", "color-slider", "color-wheel", "combo-box", "countdown", "counter", "cycle-button", "date-picker", "device-mockup", "dial", "dialog", "divider", "drawer", "drop-indicator", "drop-zone", "field-group", "field-label", "floating-action-button", "font-field", "gallery-card", "help-text", "highlight-text", "icon", "illustrated-message", "in-line-alert", "infield-button", "link", "loading", "logic-button", "menu", "meter", "miller-columns", "modal", "pagination", "picker", "picker-button", "popover", "progress-bar", "progress-circle", "quick-actions", "radio", "rating", "scroll-menu", "search", "side-nav", "slider", "spacing-field", "split-button", "split-view", "status-light", "steplist", "stepper", "swatch", "swatch-group", "switch", "table", "tabs", "tag", "tag-group", "text-area", "text-field", "tour"];
 
 /** Each component's spec, loaded with its page (src/docs/registry.ts caches them). */
 export const docLoaders: Record<string, () => Promise<DocSpec>> = {
@@ -52,6 +52,7 @@ export const docLoaders: Record<string, () => Promise<DocSpec>> = {
 	"field-group": () => import("./field-group/field-group.docs").then((m) => m.fieldGroupDocs),
 	"field-label": () => import("./field-label/field-label.docs").then((m) => m.fieldLabelDocs),
 	"floating-action-button": () => import("./floating-action-button/floating-action-button.docs").then((m) => m.floatingActionButtonDocs),
+	"font-field": () => import("./font-field/font-field.docs").then((m) => m.fontFieldDocs),
 	"gallery-card": () => import("./gallery-card/gallery-card.docs").then((m) => m.galleryCardDocs),
 	"help-text": () => import("./help-text/help-text.docs").then((m) => m.helpTextDocs),
 	"highlight-text": () => import("./highlight-text/highlight-text.docs").then((m) => m.highlightTextDocs),
@@ -79,6 +80,7 @@ export const docLoaders: Record<string, () => Promise<DocSpec>> = {
 	search: () => import("./search/search.docs").then((m) => m.searchDocs),
 	"side-nav": () => import("./side-nav/side-nav.docs").then((m) => m.sideNavDocs),
 	slider: () => import("./slider/slider.docs").then((m) => m.sliderDocs),
+	"spacing-field": () => import("./spacing-field/spacing-field.docs").then((m) => m.spacingFieldDocs),
 	"split-button": () => import("./split-button/split-button.docs").then((m) => m.splitButtonDocs),
 	"split-view": () => import("./split-view/split-view.docs").then((m) => m.splitViewDocs),
 	"status-light": () => import("./status-light/status-light.docs").then((m) => m.statusLightDocs),

@@ -6,6 +6,7 @@ import { TableStore } from './table.store'
 import { connectStore } from '../../lib/store-tag'
 import { Checkbox } from '../checkbox/checkbox'
 import { uiIcon, uiIconBox } from '../../lib/ui-icons.generated'
+import '../../lib/chevron.styles'
 
 export * from './table.store'
 
@@ -14,7 +15,10 @@ export * from './table.store'
 export tag TableArrow
 	prop mark = 'sorted'
 
-	<self>
+	# `display: contents` (table.styles.imba): the host is a tag element, which lays out as a
+	# block by default and put the chevron on its own line above the column's words. Taken out of
+	# the layout, the svg sits in the same line box as the text and can line up with it.
+	<self.spectrum-Table-arrowHost>
 		<svg.spectrum-UIIcon.spectrum-UIIcon-ChevronDown100
 			viewBox=uiIconBox('ChevronDown100')
 			.spectrum-Table-sortedIcon=(mark == 'sorted')
@@ -182,7 +186,7 @@ export tag Table
 									if store.expandable
 										<div.spectrum-Table-cell.spectrum-Table-openCell role='gridcell'>
 											if row.detail
-												<button.spectrum-Table-open.spectrum-Pressable
+												<button.spectrum-Table-open.spectrum-Pressable.spectrum-Chevron.spectrum-Chevron--turns
 													.is-open=store.isExpanded(row.key)
 													type='button'
 													ariaLabel="Show more about {row.key}"

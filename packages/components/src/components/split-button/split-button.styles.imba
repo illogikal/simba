@@ -57,8 +57,12 @@ global css .spectrum-SplitButton-chevron
 	transition-duration: var(--mod-animation-duration-100, var(--spectrum-animation-duration-100, 130ms))
 	transition-timing-function: ease-out
 
-global css .spectrum-SplitButton .spectrum-SplitButton-trigger .spectrum-Button[aria-expanded='true'] .spectrum-SplitButton-chevron
-	transform: rotate(270deg)
+# The turn itself is in lib/chevron.styles.imba, which this component's chevron opts into with
+# `spectrum-Chevron--flips`. ChevronDown100 is the right-pointing geometry already turned a
+# quarter by its own class, so the half-turn is added to that quarter rather than replacing it —
+# which is what the 270 degrees written here before was, spelled out as the sum.
+global css .spectrum-SplitButton-trigger
+	--spectrum-chevron-rest: 90deg
 
 global css @media(prefers-reduced-motion: reduce)
 	.spectrum-SplitButton-chevron

@@ -1,0 +1,113 @@
+import { types } from 'mobx-state-tree'
+import { storeActions, storeFactory } from '../../lib/store-tag'
+import { VALIDATION_STATES } from '../../lib/field'
+
+export const SPACING_FIELD_SIZES = ['S', 'M', 'L', 'XL']
+
+# Spectrum's own spacing scale, which is what a page should be reaching for before it reaches for
+# a number. The names rather than the values: the whole point of the field is that what is chosen
+# is kept as written, so a theme that redefines `--spectrum-spacing-200` moves everything using it.
+export const SPACING_SCALE = [
+	'--spectrum-spacing-50'
+	'--spectrum-spacing-75'
+	'--spectrum-spacing-100'
+	'--spectrum-spacing-200'
+	'--spectrum-spacing-300'
+	'--spectrum-spacing-400'
+	'--spectrum-spacing-500'
+	'--spectrum-spacing-600'
+	'--spectrum-spacing-700'
+	'--spectrum-spacing-800'
+	'--spectrum-spacing-900'
+	'--spectrum-spacing-1000'
+]
+
+# A length that can hold a variable. `<SpacingField label='Gap' value='var(--spectrum-spacing-200)'>`
+export const SpacingFieldStore = types.model('SpacingFieldStore', {
+	# What the field holds, exactly as it was typed or picked: `12px`, `0`, `1.5rem`, `auto`,
+	# `var(--spectrum-spacing-200)`. Never rewritten into what it comes out as — a page that asked
+	# for a token wants the token, not the eight pixels it happens to mean today.
+	value: types.optional(types.string, '')
+	label: types.optional(types.string, '')
+	placeholder: types.optional(types.string, '')
+	size: types.optional(types.enumeration('SpacingFieldSize', SPACING_FIELD_SIZES), 'M')
+	quiet: types.optional(types.boolean, no)
+	sideLabel: types.optional(types.boolean, no)
+	fullWidth: types.optional(types.boolean, no)
+	disabled: types.optional(types.boolean, no)
+	readOnly: types.optional(types.boolean, no)
+	required: types.optional(types.boolean, no)
+	validation: types.optional(types.enumeration('SpacingFieldValidation', VALIDATION_STATES), 'neutral')
+	helpText: types.optional(types.string, '')
+	errorText: types.optional(types.string, '')
+	name: types.optional(types.string, '')
+	# The tokens the picker offers, one per line or comma separated. Empty means Spectrum's own
+	# spacing scale; a design system with its own names passes them here.
+	scale: types.optional(types.string, '')
+	# Also offer the variables the page itself declares, filtered to the ones that come out as a
+	# length. A themed page keeps its real spacing in those, not in the scale above.
+	variables: types.optional(types.boolean, no)
+	# What the variable in the field comes out as here, and the names it goes through to get
+	# there, joined by `|`. Both are written by the tag, which is the only part that has an
+	# element to resolve against.
+	resolved: types.optional(types.string, '')
+	chain: types.optional(types.string, '')
+	open: types.optional(types.boolean, no)
+}).views(do(store)
+	{
+		get sizeClass
+			"spectrum-SpacingField--size{store.size}"
+
+		# The scale as a list. A page gives it with commas or newlines, because both are what
+		# someone pasting a list of token names ends up with.
+		get scaleNames
+			const given = store.scale.split(/[\n,]/).map(do $1.trim!).filter(do $1)
+			given.length ? given : SPACING_SCALE
+
+		# A name on its own, for a field holding `--spectrum-spacing-200` or `var(--…)` and
+		# nothing else. Anything with arithmetic in it is a value, not a reference.
+		get variableName
+			const match = store.value.trim!.match(/^var\(\s*(--[A-Za-z0-9-]+)\s*(?:,[^)]*)?\)$|^(--[A-Za-z0-9-]+)$/)
+			match ? (match[1] or match[2]) : ''
+
+		get isVariable
+			!!store.variableName
+
+		# What to show under the field: where a variable ends up, and the names it passed through
+		# on the way. A single step is the name itself and tells a reader nothing.
+		get chainNames
+			store.chain ? store.chain.split('|') : []
+
+		get showsChain
+			store.chainNames.length > 1
+
+		# Only a field that can be written in offers the picker.
+		get pickable
+			!store.disabled and !store.readOnly
+
+		get showsClear
+			!!store.value and store.pickable
+
+		# The smaller controls a small field carries, matching the text field's own sizes.
+		get endSize
+			store.size == 'S' ? 'S' : store.size == 'XL' ? 'L' : 'M'
+
+		get isInvalid
+			store.validation == 'invalid'
+	}
+).actions(do(store)
+	{
+		...storeActions(store)
+
+		setValue: do(next)
+			store.value = next
+
+		clear: do
+			store.value = ''
+			store.resolved = ''
+			store.chain = ''
+	}
+)
+
+# A SpacingFieldStore from loose values (invalid ones are dropped instead of throwing).
+export const createSpacingFieldStore = storeFactory(SpacingFieldStore)

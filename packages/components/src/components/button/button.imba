@@ -7,6 +7,7 @@ import { findByClass } from '../../lib/server-dom'
 import { connectStore, storeWarnings } from '../../lib/store-tag'
 import { Icon } from '../icon/icon'
 import { ProgressCircle } from '../progress-circle/progress-circle'
+import { uiIcon, uiIconBox } from '../../lib/ui-icons.generated'
 
 export * from './button.store'
 
@@ -20,6 +21,17 @@ tag ButtonContent
 		if store.pending
 			# in place of the icon, before the label (button.styles.imba keeps the label visible)
 			<ProgressCircle size='S' indeterminate=yes label=store.pendingLabel>
+		if store.uiIcon
+			<svg.spectrum-Button-uiIcon.spectrum-UIIcon.spectrum-UIIcon-{store.uiIcon}
+				viewBox=uiIconBox(store.uiIcon)
+				focusable='false'
+				aria-hidden='true'
+			>
+				for part in uiIcon(store.uiIcon)
+					<path d=part.d transform=part.transform
+						.spectrum-UIIcon--medium=(part.scale == 'medium')
+						.spectrum-UIIcon--large=(part.scale == 'large')
+					>
 		if store.showIconBefore
 			<Icon name=store.shownIcon size=store.size>
 		unless store.hideLabel

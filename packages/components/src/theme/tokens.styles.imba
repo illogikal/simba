@@ -3450,6 +3450,7 @@ global css .spectrum--medium
 #   --mod-animation-duration-200
 #   --mod-bold-font-weight
 #   --mod-border-width-200
+#   --mod-chevron-animation-duration
 #   --mod-coach-animation-indicator-ring-center-delay-multiple
 #   --mod-coach-animation-indicator-ring-duration
 #   --mod-coach-animation-indicator-ring-outer-delay-multiple

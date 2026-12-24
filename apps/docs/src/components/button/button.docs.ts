@@ -22,6 +22,11 @@ export const buttonDocs = defineDocs({
 			default: "",
 			group: "content",
 		},
+		uiIcon: {
+			type: "string",
+			default: "",
+			group: "content",
+		},
 		iconAfter: {
 			type: "boolean",
 			default: false,

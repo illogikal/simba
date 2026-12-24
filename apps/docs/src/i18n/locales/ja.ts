@@ -134,6 +134,23 @@ const ja: Messages = {
 			progress: "進行状況",
 		},
 		values: {
+			letterSpacing: "字間",
+			wordSpacing: "語間",
+			transform: "大文字・小文字",
+			decoration: "装飾線",
+			align: "行揃え",
+			verticalAlign: "縦方向の揃え",
+			position: "上付き",
+			caps: "スモールキャップス",
+			numeric: "数字",
+			features: "フォント機能",
+			more: "その他の組版",
+			all: "5 つすべて",
+			weight: "ウェイト",
+			size: "サイズ",
+			family: "フォントファミリー",
+			style: "スタイル",
+			lineHeight: "行の高さ",
 			corners: "角",
 			circular: "円形",
 			color: "色",
@@ -299,6 +316,50 @@ const ja: Messages = {
 		},
 	},
 	components: {
+		"spacing-field": {
+			name: "スペーシングフィールド",
+			description:
+				"変数を保持できる長さの入力欄。ステッパーは数値しか扱えませんが、テーマ付きのページにある長さの多くは数値ではなく名前です。そこでスペーシングスケールを備えたテキストフィールドとし、入力されたものをそのまま保ちます。",
+			props: {
+				value: {
+					description:
+						"入力または選択されたままの長さ（`12px`、`0`、`auto`、`var(--spectrum-spacing-200)`）。解決後の値に書き換えられることはありません。",
+				},
+				label: { description: "フィールドの上に置く文言。" },
+				placeholder: { description: "フィールドが空のあいだ表示されます。" },
+				scale: {
+					description: "一覧に出すトークン。1行に1つ、またはカンマ区切り。空の場合は Spectrum のスペーシングスケール。",
+				},
+				variables: { description: "ページ自身が宣言した変数も、長さになるものに絞って提示します。" },
+				size: { description: "フィールドと操作部のサイズ。" },
+				quiet: { description: "使うまで枠線を省きます。" },
+				sideLabel: { description: "ラベルをフィールドの上ではなく横に置きます。" },
+				fullWidth: { description: "フィールドが親要素いっぱいに広がります。" },
+				validation: { description: "有効、無効、またはどちらでもない。" },
+				helpText: { description: "フィールドの下に出す一行。" },
+				errorText: { description: "フィールドが無効なあいだ、ヘルプテキストに代えて表示されます。" },
+				required: { description: "これがないとフォームは送信されません。" },
+				readOnly: { description: "表示も読み上げもされますが、変更はできません。" },
+				disabled: { description: "フィールドを使えません。" },
+				name: { description: "フォームが値を送るときの名前。" },
+				resolved: { description: "フィールドの変数がここで何になるか。コンポーネントが書き込みます。" },
+				chain: { description: "変数が値に至るまでに通る名前。コンポーネントが書き込みます。" },
+				open: { description: "一覧が開いているかどうか。" },
+			},
+			presets: {
+				default: "デフォルト",
+				aPlainLength: "素の長さ",
+				pageVariables: "ページの変数",
+				sideLabel: "ラベルを横に",
+				invalid: "無効",
+				disabled: "使用不可",
+			},
+			events: {
+				change: "長さが変わりました。",
+				input: "長さを入力中です。",
+				open: "一覧が開閉しました。",
+			},
+		},
 		"color-field-group": {
 			name: "カラーフィールドグループ",
 			description:
@@ -2150,6 +2211,98 @@ const ja: Messages = {
 				confirm: "決定",
 			},
 		},
+		"font-field": {
+			name: "フォントフィールド",
+			description:
+				"書体を、まとめて、あるいは一つずつ設定します。フォントファミリー・ウェイト・サイズ・スタイル・行の高さは揃って初めて意味を持つため、既定では 5 つすべてを見本の 1 行とともに表示します。`facet` を渡すと、1 つしか持たない行のために 1 項目だけになります。",
+			props: {
+				family: {
+					description:
+						"フォントファミリー。入力または選択したまま — スタックか `var(--spectrum-serif-font-family-stack)`。",
+				},
+				weight: {
+					description:
+						"フォントウェイト。書かれたまま保たれます。テーマのあるページでは数値より名前が入ることがほとんどです。",
+				},
+				fontSize: { description: "フォントサイズ。`size` はフィールド自体の大きさなので、こちらは `fontSize` です。" },
+				fontStyle: {
+					description: "フォントスタイル。`style` は要素のインラインスタイルなので、こちらは `fontStyle` です。",
+				},
+				lineHeight: { description: "行の高さ。数値または長さ。" },
+				facet: { description: "このフィールドがどの 1 項目か。空なら 5 つすべて。" },
+				label: { description: "フィールドの上、または 5 行の上に出る文言。" },
+				sample: { description: "いま入っている書体で描かれる文字。" },
+				showSample: { description: "行の下に見本を描きます。" },
+				variables: {
+					description:
+						"ページ自身が宣言した変数も候補に出します。設定中の項目に使えるものだけに絞られ、Spectrum の文字スタイル一式はここから辿れます。",
+				},
+				letterSpacing: {
+					description: "文字と文字の間。入力したまま保たれます。長さか `normal`。",
+				},
+				wordSpacing: {
+					description: "語と語の間。入力したまま保たれます。",
+				},
+				textTransform: {
+					description: "大文字・小文字の扱い。`uppercase`、`lowercase`、`capitalize`、または指定なし。",
+				},
+				textDecoration: {
+					description: "文字を貫く線、下線、上線。",
+				},
+				textAlign: {
+					description: "与えられた幅の中で行をどう置くか。",
+				},
+				verticalAlign: {
+					description: "行のベースラインに対する位置。ベースラインそのものを動かします。「上付き」は動かしません。",
+				},
+				variantPosition: {
+					description:
+						"フォントが持つ上付き・下付きのグリフを求めます。持たないフォントはそのままなので、効いていないように見えることがあります。",
+				},
+				variantCaps: {
+					description: "スモールキャップスなど、フォントが備える字形の変種。",
+				},
+				variantNumeric: {
+					description: "どの数字を使うか。桁の揃う列には `tabular-nums`、本文には `oldstyle-nums`。",
+				},
+				fontFeatures: {
+					description: "OpenType の機能をタグで。CSS の書き方のまま：`'tnum' 1`。",
+				},
+				extras: {
+					description: "グループの最後のボタンを描き、その他の組版を開けるようにします。",
+				},
+				keywords: {
+					description:
+						"各項目が取る素の CSS キーワード（`bold`、`oblique`、`sans-serif`）をトークンと並べて出します。Spectrum のスケールはこれらのプロパティを網羅していません。",
+				},
+				size: { description: "フィールドとその操作部の大きさ。" },
+				quiet: { description: "使うまで枠線を消します。" },
+				sideLabel: { description: "ラベルをフィールドの上ではなく横に。" },
+				fullWidth: { description: "フィールドが収まる幅いっぱいに広がります。" },
+				validation: { description: "有効、無効、またはどちらでもない。" },
+				helpText: { description: "フィールドの下の 1 行。" },
+				errorText: { description: "無効な間、ヘルプテキストに代わって出ます。" },
+				required: { description: "入力がないとフォームは送信されません。" },
+				readOnly: { description: "表示も読み上げもされますが、変更はできません。" },
+				disabled: { description: "フィールドを使えません。" },
+				name: { description: "フォームが各項目を送るときの名前。行ごとに自身の名が付きます。" },
+				resolved: { description: "各項目がここで何になるか。`facet=値` の組。コンポーネントが書きます。" },
+				openFacet: { description: "どの項目のリストが開いているか。" },
+			},
+			presets: {
+				default: "既定",
+				aSerifBody: "セリフの本文",
+				oneFacet: "1 項目だけ",
+				plainValues: "素の値",
+				pageVariables: "ページ自身の変数",
+				disabled: "無効",
+			},
+			events: {
+				change: "項目が変わりました。",
+				input: "項目を入力しています。",
+				open: "リストが開いた、または閉じました。",
+			},
+		},
 		"floating-action-button": {
 			name: "フローティングアクションボタン",
 			description:
@@ -3211,6 +3364,10 @@ const ja: Messages = {
 			description:
 				"ボタンはユーザーがアクションを実行したりナビゲートしたりするためのものです。ビュー内で最も重要なアクションにはアクセントボタンを1つ使い、残りにはプライマリまたはセカンダリボタンを使います。",
 			props: {
+				uiIcon: {
+					description:
+						"ワークフローアイコンではなく、インラインで描かれる Spectrum の UI アイコン（シェブロンや×印など）。両者は別のセットで、`icon` ではこれを描けません。",
+				},
 				label: {
 					description:
 						'ボタンのテキスト。タグの内容(`<Button> "Save"`)として、または `label=` として書きます。`hideLabel` を指定すると、アクセシブルな名前になります。',

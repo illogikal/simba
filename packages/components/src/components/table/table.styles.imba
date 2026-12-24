@@ -261,9 +261,16 @@ global css .spectrum-Table-main, .spectrum-Table@not(.spectrum-Table-scroller)
 	border-spacing: 0
 	display: table
 
+# The tag element around the chevron is not part of the picture: without this it is a block, and
+# a block between the cell and the chevron is a line of its own above the column's words.
+global css .spectrum-Table-arrowHost
+	display: contents
+
 global css .spectrum-Table-sortedIcon
 	display: none
-	vertical-align: initial
+	# `initial` is baseline, which hangs a 10-pixel glyph off the bottom of the words it sits
+	# beside. The menu icon in the same header is `middle`, and so is this.
+	vertical-align: middle
 	margin-inline-start: var(--mod-table-sort-icon-inline-start-spacing, 0)
 	margin-inline-end: var(--mod-table-sort-icon-inline-end-spacing, var(--mod-table-icon-to-text, var(--spectrum-table-icon-to-text)))
 	transition-property: transform
@@ -586,8 +593,9 @@ global css .spectrum-Table-collapseInner .spectrum-Table-collapseContent
 
 global css .spectrum-Table-disclosureIcon.spectrum-Table-disclosureIcon
 	--spectrum-table-icon-color: var(--highcontrast-table-icon-color, var(--mod-table-icon-color-default, var(--spectrum-table-icon-color-default)))
-	block-size: var(--mod-table-disclosure-icon-size, var(--spectrum-table-disclosure-icon-size))
-	flex-basis: var(--mod-table-disclosure-icon-size, var(--spectrum-table-disclosure-icon-size))
+	# Not the disclosure size: that is the button's hit area, and Spectrum puts it here because
+	# upstream the icon *is* the button. Here a real button wraps it, so this rule sizing the
+	# glyph stretched a 10-pixel chevron to 32.
 	flex-grow: 0
 	flex-shrink: 0
 	transition-property: transform
@@ -709,7 +717,11 @@ global css .spectrum-Table-headRow
 # it from there rather than from vertical.
 # Spectrum sizes its own marks from a token; these two are drawn as real elements, so they are
 # sized here rather than by a rule that only applies to Spectrum's collapsible rows.
-global css .spectrum-Table-arrow
+# `--spectrum-table-disclosure-icon-size` is a component height — a hit area, not a glyph. Putting
+# it on the svg stretched a 10-pixel chevron to 32 against its own 0 0 10 10 viewBox, three times
+# the size the same icon is anywhere else. The button around it takes the hit area; the chevron
+# draws at the size its own UI-icon class gives it.
+global css .spectrum-Table-open
 	inline-size: var(--mod-table-disclosure-icon-size, var(--spectrum-table-disclosure-icon-size))
 	block-size: var(--mod-table-disclosure-icon-size, var(--spectrum-table-disclosure-icon-size))
 
@@ -754,8 +766,13 @@ global css .spectrum-Table-open .spectrum-Table-arrow
 	display: block
 	transition: transform var(--spectrum-animation-duration-100) ease-in-out
 
-global css .spectrum-Table-open.is-open .spectrum-Table-arrow
-	transform: rotate(90deg)
+# The turn is in lib/chevron.styles.imba now. It used to say `rotate(90deg)` here, which replaced
+# the quarter ChevronDown100's own class already applies with the same quarter — so the arrow never
+# visibly moved. `--spectrum-chevron-rest` is how the shared file adds to that quarter instead.
+# `transform: var(--spectrum-logical-rotation, initial)` above resets the quarter
+# ChevronDown100's own class applies, so this chevron rests pointing right and wants a quarter
+# turn, not a half — which is what Spectrum's own `[aria-expanded]` rule says. That rule never
+# matched: it expects the icon to be the button, and here a real button wraps it.
 
 # The detail under a row runs across the whole table and is drawn as part of it rather than as
 # a panel of its own: it is more of the row, not something else.

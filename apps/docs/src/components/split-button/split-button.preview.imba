@@ -1,5 +1,6 @@
 import { SplitButton, SplitButtonStore } from 'simba/split-button'
 import { Menu, MenuItem } from 'simba/menu'
+import { Popover } from 'simba/popover'
 import { changedValues } from '../../docs/preview-values'
 import { t } from '../../i18n/index'
 
@@ -39,12 +40,19 @@ export tag SplitButtonPreview
 			#applied = { ...values }
 			store.update(changed)
 		<self.docs-SplitButtonDemo>
-			<SplitButton store=store style=styleText @action=acted @select=chose @open=opened>
+			<SplitButton$splitButton store=store style=styleText @action=acted @select=chose @open=opened>
+			<span.docs-SplitButtonDemo-picked> picked
+			<Popover$popup
+				anchor=$splitButton
+				minWidth=yes
+				open=#applied.open
+				@open=handlePopover
+				@dismiss=handleDismiss
+			>
 				<Menu size=store.size>
 					<MenuItem label=t('components.split-button.demo.copy') value='copy'>
 					<MenuItem label=t('components.split-button.demo.template') value='template'>
 					<MenuItem label=t('components.split-button.demo.export') value='export'>
-			<span.docs-SplitButtonDemo-picked> picked
 
 global css .docs-SplitButtonDemo
 	display: flex

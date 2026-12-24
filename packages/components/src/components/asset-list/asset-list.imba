@@ -5,6 +5,7 @@ import { AssetListStore } from './asset-list.store'
 import { connectStore } from '../../lib/store-tag'
 import { Icon } from '../icon/icon'
 import { uiIcon, uiIconBox } from '../../lib/ui-icons.generated'
+import '../../lib/chevron.styles'
 
 export * from './asset-list.store'
 
@@ -100,7 +101,7 @@ export tag AssetListItem
 			thumbnail!
 			<span.spectrum-AssetList-itemLabel> label
 			if isFolder
-				<svg.spectrum-AssetList-itemChildIndicator.spectrum-AssetList-itemChevron.spectrum-UIIcon.spectrum-UIIcon-ChevronRight100
+				<svg.spectrum-AssetList-itemChildIndicator.spectrum-AssetList-itemChevron.spectrum-Chevron.spectrum-Chevron--turns.spectrum-UIIcon.spectrum-UIIcon-ChevronRight100
 					viewBox=uiIconBox('ChevronRight100')
 					focusable='false'
 					aria-hidden='true'

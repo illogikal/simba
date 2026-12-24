@@ -43,6 +43,12 @@ export const FieldGroupStore = types.model('FieldGroupStore', {
 		get labelClass
 			store.sideLabel ? 'spectrum-FieldGroup--sidelabel' : 'spectrum-FieldGroup--toplabel'
 
+		# The size was only being passed down to the label and the help text. The side-labelled
+		# grid needs it on the element too: the gap between a label and the field beside it is a
+		# per-size token, the same one the text field keys off its own size class.
+		get sizeClass
+			"spectrum-FieldGroup--size{store.size}"
+
 		# the error replaces the help when there is one, because two lines of small grey and
 		# red text under one group is two things to read and one of them is stale
 		get shownHelp

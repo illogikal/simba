@@ -25,6 +25,15 @@ global css .spectrum-FieldGroup.spectrum-FieldGroup--sidelabel
 	display: grid
 	grid-template-columns: auto 1fr
 	align-items: start
+	# Without this the label sits against the field. The text field solves the same gap with a
+	# per-size token, and a group of fields should not space its label differently from one.
+	column-gap: var(--mod-field-group-label-spacing-inline-side-label, var(--spectrum-field-group-label-spacing-inline-side-label))
+
+global css .spectrum-FieldGroup
+	--spectrum-field-group-label-spacing-inline-side-label: var(--spectrum-spacing-200)
+
+global css .spectrum-FieldGroup--sizeS
+	--spectrum-field-group-label-spacing-inline-side-label: var(--spectrum-spacing-100)
 
 global css .spectrum-FieldGroupInputLayout
 	display: flex
@@ -86,3 +95,4 @@ global css .spectrum-FieldGroup-host--disabled
 #   --mod-field-group-disabled-opacity
 #   --mod-field-group-gap
 #   --mod-field-group-gap-horizontal
+#   --mod-field-group-label-spacing-inline-side-label

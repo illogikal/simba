@@ -62,7 +62,6 @@ tag PropControl
 						<span.docs-Changed> (playground.isDefault(key) ? '' : ' •')
 					<ColorField
 						value=(value or '')
-						fullWidth=yes
 						variables=yes
 						placeholder=(p.placeholder or '')
 						@change=playground.set(key, e.detail.value)
@@ -78,7 +77,6 @@ tag PropControl
 					<ColorField
 						value=String(value ?? '')
 						mode=(p.type == 'hue' ? 'hue' : 'opacity')
-						fullWidth=yes
 						placeholderColor=(p.type == 'opacity' ? (playground.value('color') or '') : '')
 						@change=playground.set(key, e.detail.number ?? value)
 					>
@@ -91,7 +89,6 @@ tag PropControl
 						<span.docs-Changed> (playground.isDefault(key) ? '' : ' •')
 					<ColorFieldGroup
 						colors=(value or '')
-						fullWidth=yes
 						compact=yes
 						variables=yes
 						@change=playground.set(key, e.detail.colors)

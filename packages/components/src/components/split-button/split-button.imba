@@ -9,6 +9,7 @@ import { connectStore } from '../../lib/store-tag'
 import { Button } from '../button/button'
 import { Popover } from '../popover/popover'
 import { uiIcon, uiIconBox } from '../../lib/ui-icons.generated'
+import '../../lib/chevron.styles'
 
 export * from './split-button.store'
 
@@ -77,9 +78,15 @@ export tag SplitButton
 				disabled=store.isActionDisabled
 				@click=handleAction
 			>
-			<Button$trigger.spectrum-SplitButton-trigger
+			# The chevron is the Button's own `uiIcon`, not a child: a Button renders its slot only
+			# inside the label, which `hideLabel` skips, so the svg that used to sit here was never
+			# drawn — which is why nobody saw the 270-degree turn it was given. It is a UI icon
+			# rather than a workflow one, so `icon` would fetch a name the loader does not have and
+			# leave an empty box. `spectrum-Chevron--flips` turns it, from lib/chevron.styles.imba.
+			<Button$trigger.spectrum-SplitButton-trigger.spectrum-Chevron.spectrum-Chevron--flips
 				label=store.menuLabel
 				hideLabel=yes
+				uiIcon='ChevronDown100'
 				variant=store.variant
 				treatment=store.treatment
 				size=store.size
@@ -88,16 +95,6 @@ export tag SplitButton
 				ariaExpanded=(store.open ? 'true' : 'false')
 				@click=toggleMenu
 			>
-				<svg.spectrum-SplitButton-chevron.spectrum-UIIcon.spectrum-UIIcon-ChevronDown100
-					viewBox=uiIconBox('ChevronDown100')
-					focusable='false'
-					aria-hidden='true'
-				>
-					for part in uiIcon('ChevronDown100')
-						<path d=part.d transform=part.transform
-							.spectrum-UIIcon--medium=(part.scale == 'medium')
-							.spectrum-UIIcon--large=(part.scale == 'large')
-						>
 			# `card=no`: a menu paints its own card, and the page may put something else in
 			# here that paints its own too. The list is never narrower than the button.
 			<Popover$popup
