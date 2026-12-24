@@ -60,7 +60,7 @@ export tag Checkbox
 		>
 			<input$input.spectrum-Checkbox-input
 				type='checkbox'
-				name=(store.name or null)
+				name=(store.name or '')
 				value=store.value
 				disabled=store.disabled
 				# 'false', not null: a dashed attribute set to null is written out as the word

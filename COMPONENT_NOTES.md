@@ -158,7 +158,7 @@ Who draws what:
 combo box, date picker, colour slider — and is left off the fixed-aspect controls (dial,
 wheel, area), which would only stretch.
 
-## A component built out of several Spectrum packages
+## A component built out of multiple Spectrum packages
 
 Spectrum builds some components out of others: a combo box is a text field, a picker button
 and a menu in a popover; a date picker adds a calendar. Those packages ship their own CSS and
@@ -598,7 +598,7 @@ buttons show their text, how many items to draw. Mark that prop `preview: true`.
 - `tabIndex` set to `null` reads back as `0`, so every element written that way lands in the
   tab order. Set and remove the attribute in `rendered` instead.
 - `:empty` in a selector crashes the Imba compiler with an internal error; write `@empty`.
-- A CSS declaration written over several lines crashes the compiler ("Unexpected indentation"):
+- A CSS declaration written over multiple lines crashes the compiler ("Unexpected indentation"):
   a long `mask:`, `background:` or `background-image:` value stays on one line, however wide
   that line gets.
 - **A `style` a parent passes to a child tag replaces that tag's own `style=`.**
@@ -686,7 +686,7 @@ buttons show their text, how many items to draw. Mark that prop `preview: true`.
   a couple of hundred of them: past about the hundred and fiftieth it answers "Failed to create
   browser context" and whichever test is running looks broken. `open()` makes the context
   itself and closes it with the page. Don't clean these up in an `afterEach` — the tests run
-  several at a time, and an afterEach closes contexts another test is still using.
+  multiple at a time, and an afterEach closes contexts another test is still using.
 - Build before running: `bun run e2e` serves `apps/docs/public/assets`, so a stale build fails
   tests that have nothing to do with what changed. A build running *while* the tests run gives
   404s on the hashed assets.
@@ -939,7 +939,7 @@ not a port. All of these are fixed in the new ones:
   appeared rather than fading in. It goes on in a `requestAnimationFrame` now.
 - **A menu you can pick from does its own picking.** `selection` was only deciding what the
   rows were called for a screen reader; pressing one did nothing until the page listened for
-  `select` and set `selected` back. The Menu ticks the row itself — single, or several
+  `select` and set `selected` back. The Menu ticks the row itself — single, or multiple
   — and a menu of actions still leaves its rows alone.
 - **A local `display` rule beat Spectrum's layout for the third time** (illustrated message,
   then the drop zone's message, now the meter): the scaffold's `display: inline-block` on
@@ -1399,7 +1399,7 @@ how the old library's `icons.imba` keeps its 2,048 drawings.
 ## Batch 14: Swatch, Swatch group, Switch, Table, Tag, Tag group, Text area, Text field
 
 Tabs already existed, so this round is eight components rather than nine. Four of them are a
-single thing and a group that lays several of them out — Tag and TagGroup, Swatch and
+single thing and a group that lays multiple of them out — Tag and TagGroup, Swatch and
 SwatchGroup — and the pair follows the same shape both times, which is worth writing down once:
 
 **The group takes a list, or it takes children.** `<TagGroup tags='Oranges, Apples'>` and
@@ -1460,7 +1460,7 @@ what the tag stands for belongs to the page.
 Spectrum paints the colour on `.spectrum-Swatch-fill::before`, not on the fill itself, and
 takes it from `--spectrum-picked-color`; so the colour goes in as a variable rather than as a
 background. An image is a real `<img>` inside the fill, which is how Spectrum sizes and crops
-it. "No colour" is a slash drawn by Spectrum's own CSS, and "several colours at once" is the
+it. "No colour" is a slash drawn by Spectrum's own CSS, and "multiple colours at once" is the
 Dash UI icon — not a colour of its own, but "it depends which one".
 
 ### Table
@@ -1652,7 +1652,7 @@ be renamed together or the selectors between them would have broken.
 **Where `.spectrum-Popover` already means something.** Spectrum's class is on the popover's card,
 so the element that *positions* that card could not take the component's name. It became
 `spectrum-Popover-popup`, the host is `spectrum-Popover-host`, and the card keeps
-`spectrum-Popover-card` beside Spectrum's own. The generic positioning layer that several other
+`spectrum-Popover-card` beside Spectrum's own. The generic positioning layer that multiple other
 components place their own card inside is `spectrum-Popup`, with `spectrum-Popup--bare`.
 
 **The menu's sub-tags fold into the menu's namespace.** `isn-MenuItem` and `isn-MenuDivider` each
@@ -1676,7 +1676,7 @@ Two loose ends from batch 1 closed here: the Action bar's Close button, and the 
 whose page is now free of `isn-` entirely. What is left in the batch's own pages belongs to the
 final sweep: the Combo box still draws a Picker button, and the Action bar a Field label.
 
-## A menu that takes several shows boxes, not ticks
+## A menu that takes multiple shows boxes, not ticks
 
 Spectrum's menu CSS has two looks for a list you pick from, and we were only drawing one of
 them. `.spectrum-Menu.is-selectable` is a tick on the row that is picked; `is-selectableMultiple`
@@ -1742,7 +1742,7 @@ the other way:
 
 - **The typed text is cleared on every pick** (`select` sets `text` to `''` in a multiple), so
   the field goes back to being a summary of what has been picked. The alternative is to leave
-  what was typed, so a reader can pick several things out of one search.
+  what was typed, so a reader can pick multiple things out of one search.
 - **The field shows a count once more than one is picked** — one label while there is one,
   then "3 selected" — because five labels do not fit on a line. A page can change the word with
   `selectedWord` but not the shape of it.
@@ -2335,7 +2335,7 @@ colour the reader chose by eye into a different notation behind their back.
 ### A popover that stays in the page keeps building its contents
 
 The card is mounted whether or not it is open, so a colour field with the variable list on built
-sixty rows nobody could see — and an options panel now holds several colour fields. The list is
+sixty rows nobody could see — and an options panel now holds multiple colour fields. The list is
 built only while the picker is open. Anything expensive behind a closed overlay is worth the same
 look.
 
@@ -2593,7 +2593,7 @@ than a description of it.
 
 **What is offered by default is what Spectrum declares as a scale**, not every token that matches
 the word. There are six font families, six weights, fifteen sizes, two styles and eight line
-heights; the several hundred `--spectrum-heading-serif-light-strong-font-weight` kind name a role
+heights; the few hundred `--spectrum-heading-serif-light-strong-font-weight` kind name a role
 and would bury them. Those are reached through `variables`, with the page's own.
 
 **Two prop names had to bend.** `size` is the control's own size on every field here and `style`
@@ -2933,3 +2933,189 @@ on ColorField and SpacingField inputs (through the TextField inside them), Check
 Rating, Search, Stepper, text areas, ComboBox and DatePicker labels. A `pattern` of `null` makes
 every value but the word "null" fail the browser's validation. Not fixed here: it is everywhere,
 and it wants one rule applied across the library rather than a patch per component.
+
+## A component's slot renders only where the component leaves room for it
+
+ActionButton draws `<slot>` inside its label span, and only `if store.buttonLabel then
+store.buttonLabel else <slot>` — so a `label` on the store means the children never appear. It is
+stricter than that, too: `iconOnly` is true when there is an icon and no label, and `showLabel` is
+`not iconOnly`, so setting `icon` *also* throws the slot away. Passing both a label and children
+is silently the label; passing an icon and children is silently the icon.
+
+A button that wants to draw its own content therefore takes **neither**. The font field's facet
+buttons set no label and no icon, and put the name, the value and the invalid alert in the slot.
+Worth knowing before reaching for `label` out of habit, because nothing warns.
+
+## An Imba handler called with arguments does not also get the event
+
+`@input=handleEntry(store.openFacet)` calls `handleEntry` with one argument, and a `def
+handleEntry facet, e` then reads `e.target` off `undefined`. The event is in scope in the
+attribute as `e`, so it has to be handed over: `@input=handleEntry(store.openFacet, e)`.
+
+The failure is quiet in the way that costs time — the list simply did not filter, and the three
+`Cannot read properties of undefined` in the console looked like a rendering problem rather than a
+call with a missing argument.
+
+## Deleting a commented-out block, carefully
+
+Removing the font field's 51 commented lines took the comment off the *next* block with them: the
+loop that found the end of the block ran on through every line that began with `#`, and the
+sample's own explanation began with one too. Nothing failed — a comment is not a test — and it was
+only caught by reading the diff. **When the thing being deleted is delimited by nothing but its
+own syntax, print the first and last line before cutting**, and read them.
+
+## A prop that decides inside the render
+
+The search box drew its cross from a condition written where it was needed:
+`elif store.value.length > 0`. That reads well until a second thing has a say in it. Adding
+`clearable` to a render like that means adding it to the condition, and the next prop means adding
+it again, in a place no test and no docs page can see.
+
+The store is where the question gets answered, as one named view:
+
+```
+	get showsClear
+		store.clearable and !store.loading and store.value.length > 0
+```
+
+The render then asks `elif store.showsClear` and stops caring why. Drop zone had done it this way
+already, which is how the four fields ended up spelling the prop the same.
+
+## The docs form reads the built bundle
+
+`clearable` was in the store, in the spec, and the whole suite passed — but no checkbox appeared on
+the page. The props form is built from the spec at build time, so editing a `.docs.ts` and reloading
+shows the previous build. `bun run build`, and it was there. A prop that is missing from the Options
+tab but passes `bun run check` has almost certainly just not been built yet.
+
+## Two things cannot both sit against the same edge
+
+Spectrum's validation mark is `position: absolute; inset-inline-end: <gap>`. Any row a component
+adds at the end of a field is positioned the same way. Left alone they come to rest on the same
+spot, and the one drawn first ends up underneath — which is how the spacing field's alert triangle
+disappeared behind its clear button, and why the colour field had quietly hidden its own mark.
+
+Neither moving the mark nor hiding it is the fix. What the row needs is the distance to step
+inward by, and that distance is already spelled out in Spectrum's own tokens — the same ones its
+input-padding rule is built from:
+
+```
+global css .spectrum-Textfield.is-invalid
+	--spectrum-textfield-end-offset: calc(var(--mod-textfield-icon-size-invalid, …) + var(--mod-textfield-icon-spacing-inline-end-invalid, …))
+```
+
+A custom property rather than a rule on the row itself, for a reason worth remembering: the row's
+class belongs to the component, whose stylesheet loads after the text field's, so a rule here with
+the same specificity would lose the tie. A property does not compete — it inherits to the row and
+the row consumes it:
+
+```
+	inset-inline-end: calc(var(--spectrum-spacing-75) + var(--mod-textfield-end-offset, var(--spectrum-textfield-end-offset, 0px)))
+```
+
+Undeclared it is `0px`, so a field with no mark needs no condition of its own.
+
+Two cautions. Declare it for quiet fields too, which hold their mark at a gap of their own. And
+check that the component actually *draws* a mark before reading the offset: search writes
+`.spectrum-Textfield.is-invalid` on its field but renders no icon, so the property is declared
+there and reading it would have shifted its cross 32px for nothing.
+
+## An override that swallowed Spectrum's padding
+
+The widening that came with that fix looked like a regression and was not. Spectrum pads the input
+when a mark appears, which on a field whose `inline-size` acts as a minimum makes the whole field
+32px wider: a plain text field has always gone 242 → 274 when it becomes invalid.
+
+The colour and spacing fields were not doing that — not because they were better behaved, but
+because their own `.has-clear` padding rule is more specific and replaced Spectrum's invalid
+padding outright, mark allowance and all. That is the same omission that left no room for the mark
+in the first place. Adding the offset to those padding rules restored both at once.
+
+The lesson for the next override: when a rule replaces a Spectrum declaration rather than adding
+to it, check what the original was carrying. `padding-inline-end` on a field input is not one
+value, it is a sum, and overriding it drops every term you did not write.
+
+## `:has()` reaches all the way down
+
+A rule meant to ask "is this preview showing a full-width component?" was written
+
+```
+.docs-Stage-canvas > *:has(.is-full-width) { flex: 1 1 auto }
+```
+
+and it worked, until a component turned out to contain a full-width control of its own. The font
+field's entry box is a full-width text field inside its popover, so opening any list made the rule
+true and closing one made it false — and because the wrapper is a centred flex item, it stopped
+filling the stage and the whole field slid 275px sideways. The button that was pressed appeared to
+run away from the pointer.
+
+`:has()` has no depth limit, so a class that is meaningful on one element becomes a wildcard
+anywhere beneath it. When the question is about *this* element, say so: `:has(> .is-full-width)`.
+Worth checking any `:has()` written against a class that a nested component might also use.
+
+## Give the shared part the shared job
+
+Four components each drew their own clear button into a slot at the end of a text field, each with
+its own row, its own absolute positioning and its own padding rule to keep the writing clear. Every
+one of them was a chance to get the position slightly different, and when the validation mark
+arrived, two of them had.
+
+The cross and the row now belong to the text field, which is the thing that knows where the end of
+a field is. What a component wants to add — a swatch, a control that opens a list — it slots into
+that row, and the row places it. The fields built on it kept their `clearable` prop and pass it
+down; what they lost is the drawing of it.
+
+The event wiring came free. A field built on the text field already listens for `input` and
+`change`, so emptying it is heard without anything new: the clear is just another way the value
+changed. The only thing worth passing down is what to call it, because "Clear the color" is
+something only the colour field knows.
+
+## In Imba an attribute is a property, so there is no way to leave it off
+
+The way to write an optional attribute looks obvious:
+
+```
+	<input placeholder=(store.placeholder or null)>
+```
+
+It compiles to `el.placeholder = null`, and a non-nullable `DOMString` turns that into the string
+`"null"`. The field shows the word in grey. `undefined` gives `"undefined"`, `false` gives
+`"false"`, and `setAttribute(name, null)` gives `"null"` as well — the DOM coerces everywhere.
+
+What makes it hard to spot is that the idiom *does* work for nullable ARIA reflections: `role=null`
+and `ariaLabel=null` genuinely remove the attribute. Most uses in this library were those, so the
+pattern looked proven.
+
+Use `''`. For `placeholder`, `name`, `id`, `for`, `accept` and `autocomplete` an empty string means
+what absence means. Check that claim before relying on it, because it is not always true:
+
+- `pattern=""` is **not** absent. The browser anchors the pattern, so an empty one matches the
+  empty value and nothing else, and any field with writing in it becomes invalid. It has to be
+  added and removed with `setAttribute`/`removeAttribute` in `rendered` — which is what
+  `maxlength` was already doing, for exactly this reason. One existing workaround in the file was
+  the clue that the general problem was there.
+- `min`, `max`, `step` on a number input behave like `pattern` in spirit: `"null"` makes the box
+  invalid. Empty is fine for these.
+- `tabIndex` is a number, and Imba does drop it on null.
+
+The check is cheap: open the page and look for an attribute whose value is the word. That is now
+an e2e test over every component page, and it found a second instance — in the docs' own props
+form — within a minute of being written.
+
+## A bug can hold another bug up
+
+Fixing `placeholder="null"` turned 67 accessibility tests red that had been green an hour earlier.
+Nothing about labelling had changed; what changed is that the fields stopped having a placeholder.
+
+A placeholder is the last fallback for an input's accessible name, so for as long as every field
+carried the word *null* in its placeholder, every field had a name and axe was satisfied. The real
+state underneath — a text field whose visible name is not attached to its input — had been true
+all along and was never reported.
+
+Two things worth taking from it. When a fix makes unrelated tests fail, the first question is not
+"what did I break" but "what was this masking" — and a test that passes for the wrong reason tells
+you nothing until something moves. And when a component is careful about a thing (`FieldLabel`
+deliberately refuses to draw a `<label>` with nothing to point at), the care is wasted if what
+feeds it quietly hands over an empty string. Both fields now mint an id when the page gives none,
+so the label always has something to point at.
+

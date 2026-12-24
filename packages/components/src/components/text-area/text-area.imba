@@ -8,11 +8,13 @@ import { connectStore } from '../../lib/store-tag'
 import { FieldLabel } from '../field-label/field-label'
 import { HelpText } from '../help-text/help-text'
 import { Icon } from '../icon/icon'
+import { ClearButton } from '../clear-button/clear-button'
+import { strings } from '../../lib/strings'
 import { uiIcon, uiIconBox } from '../../lib/ui-icons.generated'
 
 export * from './text-area.store'
 
-# Spectrum text area: several lines of writing, with its name above or beside it and its help
+# Spectrum text area: multiple lines of writing, with its name above or beside it and its help
 # underneath. Its own data lives in a TextAreaStore (text-area.store.imba).
 #
 #   <TextArea label='Notes' rows=6 @input=(do draft.notes = $1.detail.value)>
@@ -24,7 +26,14 @@ export * from './text-area.store'
 # An area can be dragged bigger, or it can grow with the writing, which is the same control
 # measuring itself after every keystroke. A growing area is never dragged: it is already the
 # size of what is in it.
+# Each field needs an id of its own so its name can point at it. Without one `FieldLabel` draws
+# plain text rather than a `<label for=…>` — it refuses to label nothing — and then the only
+# accessible name the field has is whatever its placeholder happens to say.
+let nextFieldId = 0
+
 export tag TextArea
+	#inputId = 'simba-area-{++nextFieldId}'
+
 	get input
 		$input
 
@@ -52,6 +61,17 @@ export tag TextArea
 		return if store.inert
 		emit('change', { value: store.value })
 
+	# Emptying the area leaves the reader where they were working, so focus goes back to the
+	# writing rather than staying on a button that has just taken itself away.
+	def handleClear e
+		e.stopPropagation!
+		return if store.inert
+		store.clear!
+		fit!
+		$input.focus! if $input
+		emit('input', { value: '' })
+		emit('change', { value: '' })
+
 	def rendered
 		return unless $input
 		# A limit of 0 means none at all, and `maxlength="0"` would mean a field that takes
@@ -65,6 +85,10 @@ export tag TextArea
 		unless document.activeElement == $input
 			$input.value = store.value
 			fit!
+
+	# The page's id when it gave one, this instance's otherwise.
+	get inputId
+		self.id ? "{self.id}-input" : #inputId
 
 	def render
 		<self.spectrum-TextArea.spectrum-Validated
@@ -80,7 +104,7 @@ export tag TextArea
 							side=(store.sideLabel ? 'left' : 'none')
 							required=store.required
 							disabled=store.disabled
-							forId=(self.id ? "{self.id}-input" : '')
+							forId=inputId
 						>
 					if store.countsDown
 						# what is left of the limit, not read out: the area carries `maxlength`,
@@ -91,6 +115,7 @@ export tag TextArea
 							aria-hidden='true'
 						> store.countLabel
 			<div.spectrum-Textfield.spectrum-Textfield--multiline.spectrum-TextArea-field.{store.sizeClass}
+				.has-clear=store.showsClear
 				.spectrum-Textfield--quiet=store.quiet
 				.spectrum-Textfield--grows=store.grows
 				.is-disabled=store.disabled
@@ -115,10 +140,10 @@ export tag TextArea
 								.spectrum-UIIcon--large=(part.scale == 'large')
 							>
 				<textarea$input.spectrum-Textfield-input.spectrum-TextArea-input
-					id=(self.id ? "{self.id}-input" : null)
-					name=(store.name or null)
+					id=inputId
+					name=(store.name or '')
 					rows=store.rowsAttribute
-					placeholder=(store.placeholder or null)
+					placeholder=(store.placeholder or '')
 					required=store.required
 					disabled=store.disabled
 					readOnly=store.readOnly
@@ -128,6 +153,15 @@ export tag TextArea
 					@input=handleInput
 					@change=handleChange
 				>
+				# In the top corner, beside the first line of writing: the bottom corner is the
+				# resize grabber's, and the counter's. It steps inward by the room a validation
+				# mark takes, so the two never land on the same spot.
+				if store.showsClear
+					<ClearButton$clear.spectrum-TextArea-clear
+						size=store.clearSize
+						label=strings.clearWriting
+						@click=handleClear
+					>
 			if store.shownHelp
 				<HelpText.spectrum-TextArea-help
 					label=store.shownHelp

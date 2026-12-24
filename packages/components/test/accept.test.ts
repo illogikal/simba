@@ -71,7 +71,7 @@ describe("deciding about a drag that has not landed yet", () => {
 		expect(dragAllowed(["application/zip"], "image/*")).toBe(false);
 	});
 
-	test("one allowed item among several is enough, since the rest are turned away on landing", () => {
+	test("one allowed item among multiple is enough, since the rest are turned away on landing", () => {
 		expect(dragAllowed(["application/zip", "image/png"], "image/*")).toBe(true);
 	});
 

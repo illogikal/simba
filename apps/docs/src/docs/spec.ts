@@ -10,7 +10,7 @@
 import { i18n, t } from "../i18n/index";
 import { MOD_HOOK_NAMES } from "./mod-hooks.generated";
 
-/** `list` is a field holding several strings (`values`, `disabledDays`): the playground
+/** `list` is a field holding multiple strings (`values`, `disabledDays`): the playground
  * cannot edit one, so a `list` prop is always `hidden`, but it is still part of the API and
  * still documented. */
 // `color` and `colorList` are strings like any other prop as far as the code window and the URL
@@ -277,7 +277,7 @@ export function coerce(prop: PropSpec, raw: unknown): { ok: true; value: PropVal
 				? { ok: true, value }
 				: { ok: false, reason: t("docs.coerce.enum", { values: values.map((v) => `'${v}'`).join(", ") }) };
 		}
-		// A `list` holds several of something and the playground cannot edit one, so it is
+		// A `list` holds more than one of something and the playground cannot edit one, so it is
 		// never typed in: whatever arrives, the prop keeps the value it already had. Coercing
 		// it to a string would turn an empty list into an empty string, which then reads back
 		// out of the code window as a different value than went in.

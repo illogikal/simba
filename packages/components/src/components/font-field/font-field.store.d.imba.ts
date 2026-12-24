@@ -71,8 +71,10 @@ export interface FontFieldProps {
 	showSample: boolean;
 	variables: boolean;
 	keywords: boolean;
+	clearable: boolean;
 	extras: boolean;
 	resolved: string;
+	query: string;
 	openFacet: "none" | "more" | "family" | "weight" | "size" | "style" | "lineHeight" | "letterSpacing" | "wordSpacing" | "transform" | "decoration" | "align" | "verticalAlign" | "position" | "caps" | "numeric" | "features";
 }
 
@@ -88,6 +90,10 @@ export interface FontFieldInstance extends FontFieldProps, StoreActions<FontFiel
 	readonly extraSet: unknown[];
 	readonly showsExtra: boolean;
 	readonly isChoosing: boolean;
+	readonly problemLine: string;
+	readonly showsHelp: boolean;
+	readonly showsError: boolean;
+	readonly errorLine: string;
 	readonly showsClear: boolean;
 	readonly endSize: string;
 	readonly invalidFacets: unknown[];
@@ -102,12 +108,17 @@ export interface FontFieldInstance extends FontFieldProps, StoreActions<FontFiel
 	propertyOf: (...args: any[]) => any;
 	labelOf: (...args: any[]) => any;
 	iconOf: (...args: any[]) => any;
+	problemOf: (...args: any[]) => any;
+	matches: (...args: any[]) => any;
+	scaleMatching: (...args: any[]) => any;
+	keywordsMatching: (...args: any[]) => any;
 	isExtraFacet: (...args: any[]) => any;
 	variableOf: (...args: any[]) => any;
 	isVariableFacet: (...args: any[]) => any;
 	resolvedOf: (...args: any[]) => any;
 	facetInvalid: (...args: any[]) => any;
 	setFacet: (...args: any[]) => any;
+	setQuery: (...args: any[]) => any;
 	clearFacet: (...args: any[]) => any;
 	openList: (...args: any[]) => any;
 	chooseAgain: (...args: any[]) => any;

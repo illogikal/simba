@@ -69,7 +69,7 @@ export const SwatchGroupStore = types.model('SwatchGroupStore', {
 		...storeActions(store)
 
 		# Picks a color, or unpicks it where it was already picked. Single replaces what
-		# was picked; several at a time add to it.
+		# was picked; multiple at a time add to it.
 		select: do(name)
 			return unless store.picks and name
 			if store.selection == 'single'

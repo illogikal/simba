@@ -172,7 +172,7 @@ export const TableStore = types.model('TableStore', {
 		# type: (key: string) => unknown
 
 		# Ticks a row, or unticks it where it was already ticked. Single replaces what
-		# was ticked; several at a time add to it.
+		# was ticked; multiple at a time add to it.
 		select: do(key)
 			return unless store.picks and key
 			if store.selection == 'single'

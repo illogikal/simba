@@ -33,7 +33,7 @@ export * from './picker.store'
 # somebody else's field, where `direction`, `buttonRounded`, `icon` and `iconOnly` apply.
 #
 # `multiple` keeps its answer in `values` rather than `value`, so a page can move between the
-# two forms without losing either. The button then names one row, counts several ("3 selected",
+# two forms without losing either. The button then names one row, counts multiple ("3 selected",
 # or `selectedWord` of your own), and shows `allSelectorText` when `allSelector` is on and
 # nothing is picked — which is how a filter says it is not filtering.
 #
@@ -112,7 +112,7 @@ export tag Picker
 		return unless item and !item.disabled
 		store.select(item.value)
 		emit('change', store.detail)
-		# A multiple stays open: picking one of several and having the list shut each time is
+		# A multiple stays open: picking one of them and having the list shut each time is
 		# how a page makes a reader open it five times. A single is an answer, and shuts.
 		store.multiple ? imba.commit! : closeList!
 

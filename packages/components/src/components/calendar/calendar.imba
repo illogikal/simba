@@ -17,7 +17,7 @@ export * from './calendar.store'
 #
 #   <Calendar @change=(save($1.detail.value))>
 #   <Calendar range>                                    # a stretch of days
-#   <Calendar multiple>                                 # several separate days
+#   <Calendar multiple>                                 # multiple separate days
 #   <Calendar min='2027-01-01' max='2027-12-31' years>  # bounded, and paged by year too
 #   <Calendar disabledDays=['2027-03-17'] buttons>      # days that are shut, and the buttons
 #

@@ -55,7 +55,7 @@ export tag Switch
 			<input$input.spectrum-Switch-input
 				type='checkbox'
 				role='switch'
-				name=(store.name or null)
+				name=(store.name or '')
 				value=store.value
 				disabled=store.disabled
 				# 'false', not null: a dashed attribute set to null is written out as the word

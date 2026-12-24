@@ -20,7 +20,7 @@ export const PickerStore = types.model('PickerStore', {
 	options: types.optional(types.string, '')
 	# the row that is picked, by value
 	value: types.optional(types.string, '')
-	# Several rows, by value, comma separated — the multiple form's answer. `value` is left
+	# Multiple rows, by value, comma separated — the multiple form's answer. `value` is left
 	# alone in that form, so a page can switch between the two without losing either.
 	values: types.optional(types.string, '')
 	multiple: types.optional(types.boolean, no)
@@ -89,7 +89,7 @@ export const PickerStore = types.model('PickerStore', {
 		get selected
 			store.items.find(do(item) item.value == store.value) or null
 
-		# What the button reads. One row shows its own words; several show a count; none shows
+		# What the button reads. One row shows its own words; multiple show a count; none shows
 		# the all-row's words when there is one, and the placeholder otherwise.
 		get shownLabel
 			if store.multiple

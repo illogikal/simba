@@ -5,7 +5,7 @@ import { storeActions, storeFactory } from '../../lib/store-tag'
 export const TEXT_AREA_SIZES = ['S', 'M', 'L', 'XL']
 export const TEXT_AREA_RESIZE = ['none', 'vertical', 'horizontal', 'both']
 
-# Everything a TextArea shows: several lines of writing, with its name above or beside it and
+# Everything a TextArea shows: multiple lines of writing, with its name above or beside it and
 # its help underneath. Add a field per attribute; `<TextArea rows=6>` sets it.
 #
 # It is its own component rather than a flag on the TextField, because the two differ in what
@@ -13,6 +13,10 @@ export const TEXT_AREA_RESIZE = ['none', 'vertical', 'horizontal', 'both']
 # an area takes prose, with a height of its own, a way to grow, and a limit worth counting.
 export const TextAreaStore = types.model('TextAreaStore', {
 	value: types.optional(types.string, '')
+	# Draws a cross in the top corner of the area that empties it. Off by default, unlike the
+	# single-line fields: a text area has never carried one, and multiple lines of writing are
+	# not something a reader expects one button to be able to throw away.
+	clearable: types.optional(types.boolean, no)
 	# The grey words in an empty area. They go when writing starts, so anything the reader
 	# still needs then belongs in the label or the help text.
 	placeholder: types.optional(types.string, '')
@@ -85,6 +89,15 @@ export const TextAreaStore = types.model('TextAreaStore', {
 		# the lines it starts at, where a page asked for a number of them
 		get rowsAttribute
 			store.rows > 0 ? store.rows : null
+
+		# Only while there is writing to take back, and only while the area will accept the
+		# change: a cross on a disabled or read-only area offers something it cannot do.
+		get showsClear
+			store.clearable and !!store.value and !store.disabled and !store.readOnly
+
+		# The smaller cross a small area carries, matching the text field's own sizes.
+		get clearSize
+			store.size == 'S' ? 'S' : store.size == 'XL' ? 'L' : 'M'
 	}
 ).actions(do(store)
 	{

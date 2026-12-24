@@ -22,12 +22,30 @@ export const strings = {
 	 * past with a preposition wants whichever of its words goes last ("her", "atrás", "前").
 	 */
 	ago: "ago",
+	/**
+	 * what a FontField says under itself when one of its parts holds something CSS cannot use.
+	 * The part's own name goes in front of it — "Weight: not a weight" — so each of these is the
+	 * trouble alone, and a language that puts it differently can say so.
+	 */
+	notALength: "not a length",
+	/** a FontField's weight, which is a number from 100 to 900 or one of four words */
+	notAWeight: "not a weight",
+	/** a FontField's family, which is a font name or a stack of them */
+	notAFamily: "not a font family",
+	/** a FontField's style: `normal`, `italic`, or `oblique` with an angle after it */
+	notAFontStyle: "not a font style",
+	/** a FontField's line height, which is a number or a length */
+	notALineHeight: "not a line height",
+	/** a FontField part whose answers are a fixed set of words, such as capitalisation */
+	notAChoice: "not one of the choices",
 	/** what the cross in a Dialog's corner is called, for a reader who cannot see it */
 	close: "Close",
 	/** what a DropZone's button for taking the dropped file back out again is called */
 	clear: "Remove",
+	/** what a TextArea's cross for emptying the writing is called, for a reader who cannot see it */
+	clearWriting: "Clear the writing",
 	/**
-	 * what a DropZone that takes several files calls the link for adding more of them. The
+	 * what a DropZone that takes multiple files calls the link for adding more of them. The
 	 * message with its browse link is hidden once the zone is filled, so this stands in for it.
 	 */
 	addMore: "Add more",

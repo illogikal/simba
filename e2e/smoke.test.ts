@@ -57,7 +57,7 @@ async function open(path: string): Promise<{ page: Page; errors: string[] }> {
 	// but a run of this size then leaves a couple of hundred of them about: somewhere past the
 	// hundred and fiftieth Chromium answers "Failed to create browser context", and whichever
 	// test is running looks broken. It is tied to the page rather than cleaned up in an
-	// afterEach, because the tests run several at a time and an afterEach would be closing
+	// afterEach, because the tests run multiple at a time and an afterEach would be closing
 	// contexts that another test is still using.
 	const context = await browser.newContext();
 	const page = await context.newPage();
@@ -1035,7 +1035,7 @@ async function axeViolations(page: Page, selector?: string, skip: string[] = [])
  */
 const AXE_SKIPS: Record<string, string[]> = {
 	// every preset of every component at once, so a component that is a landmark of its own —
-	// breadcrumbs are a <nav> — appears several times under the one name it was given. The page
+	// breadcrumbs are a <nav> — appears multiple times under the one name it was given. The page
 	// is a catalogue; nothing on it is navigated by landmark.
 	"/preview?view=presets": ["landmark-unique"],
 };
@@ -1109,6 +1109,40 @@ describe("accessibility (axe-core)", () => {
  * its size (left out for parts with text). Catches Spectrum or Imba upgrades that move things.
  * Update with `bun run e2e --update-snapshots` after checking the change is intended.
  */
+/**
+ * No attribute anywhere says `null` or `undefined`.
+ *
+ * Imba compiles `placeholder=value` to a property assignment, so the usual way of leaving an
+ * attribute off — `placeholder=(store.placeholder or null)` — writes the *word* instead: a field
+ * with no placeholder showed "null" in grey, every input carried `id="null"`, and `pattern="null"`
+ * made a field with writing in it report itself invalid. Only nullable ARIA reflections (`role`,
+ * `ariaLabel`) actually drop out, which is why this went unnoticed for so long.
+ *
+ * It is cheap to check and impossible to argue with, so every component page is checked for it.
+ */
+describe("attributes carry values, not words", () => {
+	for (const spec of docs as DocSpec[]) {
+		test.concurrent(`${spec.id} writes no "null" or "undefined" attribute`, async () => {
+			const page = await browser.newPage();
+			await page.goto(`${base}/components/${spec.id}`);
+			await page.waitForLoadState("networkidle");
+			const bad = await page.evaluate(() => {
+				const out: string[] = [];
+				for (const el of document.querySelectorAll("*")) {
+					for (const a of el.attributes) {
+						if (a.value === "null" || a.value === "undefined") {
+							out.push(`${el.tagName.toLowerCase()}[${a.name}="${a.value}"]`);
+						}
+					}
+				}
+				return out;
+			});
+			await page.close();
+			expect(bad, `${spec.id}: an attribute holds a word where it should hold nothing`).toEqual([]);
+		});
+	}
+});
+
 describe("component layout", () => {
 	for (const spec of docs as DocSpec[]) {
 		test(`${spec.id} presets match the snapshot`, async () => {
@@ -1673,7 +1707,7 @@ describe("Quick actions behaviour in the page", () => {
 });
 
 describe("Menu behaviour in the page", () => {
-	test("a menu you can pick from does the picking: one row, or several", async () => {
+	test("a menu you can pick from does the picking: one row, or multiple", async () => {
 		const { page, errors } = await open("/components/menu?selection=multiple");
 		const rows = page.locator(".docs-Stage-canvas .spectrum-Menu-item");
 		// the demo starts with the first row ticked, so the tick's column is already there
@@ -1681,7 +1715,7 @@ describe("Menu behaviour in the page", () => {
 		await rows.nth(1).click();
 		await page.waitForTimeout(150);
 		expect(await rows.nth(1).getAttribute("aria-checked")).toBe("true");
-		// several at a time: the first one stays ticked
+		// multiple at a time: the first one stays ticked
 		expect(await rows.nth(0).getAttribute("aria-checked")).toBe("true");
 		// and a second press takes it off again
 		await rows.nth(1).click();
@@ -3151,7 +3185,7 @@ describe("Fields say whether what they hold is right", () => {
 	});
 });
 
-describe("A combo box that takes several", () => {
+describe("A combo box that takes multiple", () => {
 	const MANY =
 		"/components/combo-box?label=Countries&multiple=true&options=gb%3DUnited+Kingdom%2Cfr%3DFrance%2Cjp%3DJapan";
 
@@ -3164,7 +3198,7 @@ describe("A combo box that takes several", () => {
 		);
 		await page.locator(".spectrum-ComboBox-popup [role=option]").nth(1).click();
 		await page.waitForTimeout(200);
-		// still open, because picking several means picking again
+		// still open, because picking multiple means picking again
 		expect(await page.locator(".spectrum-ComboBox-popup [role=option]:visible").count()).toBe(3);
 		await page.locator(".spectrum-ComboBox-popup [role=option]").nth(2).click();
 		await page.waitForTimeout(250);
@@ -3634,7 +3668,7 @@ describe("Batch 13 behaviour in the page", () => {
 		await page.close();
 	});
 
-	test("picking in a tag group says what is picked, several at a time", async () => {
+	test("picking in a tag group says what is picked, multiple at a time", async () => {
 		const { page, errors } = await open(
 			"/components/tag-group?label=Fruit&tags=Oranges%2C+Apples%2C+Pears&selection=multiple",
 		);
@@ -3661,7 +3695,7 @@ describe("Batch 13 behaviour in the page", () => {
 				.locator(".docs-Stage-canvas .spectrum-Swatch-fill")
 				.evaluate((el) => getComputedStyle(el, "::before").backgroundColor),
 		).toBe("rgb(75, 207, 127)");
-		// a swatch for nothing, and one for several colors at once, are not colors of their own
+		// a swatch for nothing, and one for multiple colors at once, are not colors of their own
 		const none = await open("/components/swatch?nothing=true&label=No+fill");
 		expect(await none.page.locator(".docs-Stage-canvas .spectrum-Swatch").getAttribute("aria-label")).toBe("None");
 		const mixed = await open("/components/swatch?mixed=true");
@@ -3768,7 +3802,7 @@ describe("Batch 13 behaviour in the page", () => {
 		expect(errors).toEqual([]);
 		await page.close();
 	});
-	test("a menu that takes several draws a box on every row, and the labels keep their place", async () => {
+	test("a menu that takes multiple draws a box on every row, and the labels keep their place", async () => {
 		const { page, errors } = await open("/components/combo-box?label=Country&multiple=true&values=fr");
 		await page.click(".docs-Stage-canvas .spectrum-ComboBox-button");
 		await page.waitForTimeout(350);

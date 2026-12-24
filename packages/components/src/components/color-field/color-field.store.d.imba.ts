@@ -8,6 +8,7 @@ export declare const COLOR_FIELD_SIZES: readonly ["S", "M", "L", "XL"];
 
 export interface ColorFieldProps {
 	value: string;
+	clearable: boolean;
 	label: string;
 	placeholder: string;
 	size: "S" | "M" | "L" | "XL";

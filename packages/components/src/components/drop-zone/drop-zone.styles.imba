@@ -191,7 +191,7 @@ global css .spectrum-DropZone-thumb
 	border-radius: var(--spectrum-corner-radius-100)
 	background: var(--spectrum-gray-100)
 
-# A zone holding several files shows every picture in it, as a row that wraps, with the files
+# A zone holding multiple files shows every picture in it, as a row that wraps, with the files
 # that are not pictures listed underneath.
 global css .spectrum-DropZone-gallery
 	display: flex

@@ -35,12 +35,12 @@ export def parseOptions(text\string)
 export const ComboBoxStore = types.model('ComboBoxStore', {
 	options: types.optional(types.string, '')
 	value: types.optional(types.string, '')
-	# Several picked at once, as a comma-separated list of values, when `multiple` is set.
+	# Multiple picked at once, as a comma-separated list of values, when `multiple` is set.
 	values: types.optional(types.string, '')
 	# Pick more than one. The list stays open as rows are ticked, and the field summarises
 	# what has been picked rather than holding one row's label.
 	multiple: types.optional(types.boolean, no)
-	# the word after the count once several rows are picked ("3 selected"); set for the whole
+	# the word after the count once multiple rows are picked ("3 selected"); set for the whole
 	# app with `setStrings`, or here for one field
 	selectedWord: types.optional(types.string, do strings.selected)
 	text: types.optional(types.string, '')
@@ -89,7 +89,7 @@ export const ComboBoxStore = types.model('ComboBoxStore', {
 		isPicked: do(value)
 			store.picked.includes(value)
 
-		# What the field reads while several rows are picked: the one label when there is one,
+		# What the field reads while multiple rows are picked: the one label when there is one,
 		# and a count once there are more — a field is one line, and five labels do not fit in
 		# it. The count is what a reader can check at a glance; the rows carry the ticks.
 		get summary
@@ -196,7 +196,7 @@ export const ComboBoxStore = types.model('ComboBoxStore', {
 			store.active = at
 
 		# Pick a value. A single-pick field takes it, shows its label and shuts; a multiple
-		# ticks or unticks the row and stays open, because picking several means picking again.
+		# ticks or unticks the row and stays open, because picking multiple means picking again.
 		select: do(value)
 			const item = store.items.find(do(entry) entry.value == value)
 			return unless item and !item.disabled

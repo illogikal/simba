@@ -16,7 +16,7 @@ export * from './swatch.store'
 #   <Swatch image='/linen.png' label='Linen' shape='rectangle'>
 #   <Swatch nothing label='No fill'>
 #
-# Several of them go in a SwatchGroup (swatch-group/), which lays them out and moves between
+# Multiple swatches go in a SwatchGroup (swatch-group/), which lays them out and moves between
 # them with the arrow keys.
 #
 # The swatch is the tag itself rather than a <button> inside a wrapper: Spectrum's own rules are

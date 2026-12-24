@@ -1856,7 +1856,7 @@ global css .spectrum-Textfield-validationIcon.spectrum-ComboBox-validationIcon
 	inline-size: var(--mod-combo-box-validation-icon-size, var(--spectrum-workflow-icon-size-100))
 	block-size: var(--mod-combo-box-validation-icon-size, var(--spectrum-workflow-icon-size-100))
 
-# The tick on a row that has been picked, in a list you can pick several from.
+# The tick on a row that has been picked, in a list you can pick multiple from.
 # The tick on a picked row sits at the right end of it, in line with the label.
 #
 # Spectrum lays a row out as a grid and puts a `.spectrum-Menu-checkmark` in `checkmarkArea`,

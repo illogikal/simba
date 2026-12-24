@@ -45,7 +45,7 @@ export const dropZoneDocs = defineDocs({
 			options: [
 				{ value: "none", label: "Empty" },
 				{ value: "photo", label: "One picture" },
-				{ value: "photos", label: "Several pictures" },
+				{ value: "photos", label: "Multiple pictures" },
 				{ value: "papers", label: "Documents" },
 				{ value: "mixed", label: "Pictures and documents" },
 			],

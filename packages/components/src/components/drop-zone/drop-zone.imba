@@ -23,8 +23,8 @@ export * from './drop-zone.store'
 # The store holds the real `File` objects, so a page can read them from it rather than keeping
 # its own copy in step with the events.
 #
-# **One file is shown big; several are shown as what they are.** A zone taking a single file
-# draws its picture across the zone, as Spectrum does. A zone taking several draws each picture
+# **One file is shown big; multiple are shown as what they are.** A zone taking a single file
+# draws its picture across the zone, as Spectrum does. A zone taking multiple draws each picture
 # as a swatch with a remove button on it, and lists everything that is not a picture underneath,
 # in a box that scrolls once there are more than a few. `maxFiles` puts a ceiling on how many it
 # will hold: past it the link for adding more stops working and further files are turned away
@@ -89,7 +89,7 @@ export tag DropZone
 		return unless files and files.length
 		# `multiple` is applied here as well as on the input, because a drop ignores it too
 		const split = partitionFiles(files, store.accept, store.multiple)
-		# A zone that takes several files keeps what it already has: the second lot is added to
+		# A zone that takes multiple files keeps what it already has: the second lot is added to
 		# the first rather than standing in for it, which is what "more than one" has to mean
 		# once the zone is filled.
 		const adding = store.multiple and store.filled
@@ -228,7 +228,7 @@ export tag DropZone
 						<slot> store.description
 						<input.spectrum-DropZone-input
 							type='file'
-							accept=(store.accept or null)
+							accept=(store.accept or '')
 							multiple=store.multiple
 							disabled=store.disabled
 							@input=handleInput
@@ -238,10 +238,10 @@ export tag DropZone
 				# in the reader's own words rather than a tick that says nothing.
 				if store.filled or store.showsPreview
 					<div.spectrum-DropZone-taken>
-						# One file is shown big. A zone holding several does not: they are all
+						# One file is shown big. A zone holding multiple does not: they are all
 						# below, each one its own size. The picture is the one a page set if it
 						# set one, and otherwise the first file's, which is what keeps a zone
-						# turned from several files back to one from showing nothing at all.
+						# turned from multiple files back to one from showing nothing at all.
 						if !store.multiple and (store.showsPreview or bigPicture)
 							<img.spectrum-DropZone-thumb
 								src=(store.preview or bigPicture)
@@ -290,7 +290,7 @@ export tag DropZone
 								store.moreLabel
 								<input.spectrum-DropZone-input
 									type='file'
-									accept=(store.accept or null)
+									accept=(store.accept or '')
 									multiple=store.multiple
 									disabled=store.moreDisabled
 									@input=handleInput

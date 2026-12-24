@@ -145,7 +145,7 @@ export default {
 			caps: "Small caps",
 			numeric: "Figures",
 			features: "Font features",
-			more: "More typography",
+			more: "More",
 			all: "All five parts",
 			weight: "Weight",
 			size: "Size",
@@ -158,15 +158,15 @@ export default {
 			hue: "Hue",
 			opacity: "Opacity",
 			photo: "One picture",
-			photos: "Several pictures",
+			photos: "Pictures",
 			papers: "Documents",
-			mixed: "Pictures and documents",
+			mixed: "Pictures and files",
 			asc: "Smallest first",
 			desc: "Largest first",
 			rectangle: "Rectangle",
 			password: "Password",
 			time: "Time",
-			noSearchResults: "No search results",
+			noSearchResults: "No results",
 			timeout: "Timed out",
 			unauthorized: "Not allowed",
 			unavailable: "Unavailable",
@@ -181,22 +181,22 @@ export default {
 			"top-end": "Top right",
 			"bottom-start": "Bottom left",
 			"bottom-end": "Bottom right",
-			page: "A button per page",
+			page: "Page buttons",
 			and: "All of them",
 			or: "Any of them",
 			menu: "Things to do",
-			listbox: "Things to choose from",
+			listbox: "Choices",
 			single: "Single",
-			multiple: "Several",
-			explicit: "Type a page number",
-			button: "Previous and Next",
+			multiple: "Multiple",
+			explicit: "Type the page",
+			button: "Previous and next",
 			standalone: "On its own",
 			marker: "Marker stripe",
 			full: "The whole line",
 			underline: "Underline",
 			upload: "Upload",
 			notFound: "Nothing found",
-			error: "Something went wrong",
+			error: "Error",
 			polite: "Wait for a gap",
 			assertive: "Interrupt",
 			staticBlack: "Static black",
@@ -204,8 +204,8 @@ export default {
 			screen: "Over the page",
 			invalid: "Invalid",
 			valid: "Valid",
-			contains: "Anywhere in the row",
-			starts: "At the start of the row",
+			contains: "Anywhere",
+			starts: "At the start",
 			decimal: "Plain number",
 			currency: "Money",
 			percent: "Percentage",
@@ -230,16 +230,16 @@ export default {
 			"space-between": "Spread out",
 			vertical: "Vertical",
 			horizontal: "Horizontal",
-			overBackground: "Over a background",
+			overBackground: "Over background",
 			staticWhite: "Static white",
-			pointerdown: "As the press begins",
+			pointerdown: "On press",
 			click: "On release",
 			start: "Start edge",
 			end: "End edge",
 			compact: "Compact",
 			regular: "Regular",
 			spacious: "Spacious",
-			checkbox: "Mark in the corner",
+			checkbox: "Corner mark",
 			ordered: "Numbered",
 			highlight: "Highlight only",
 			image: "Image",
@@ -250,11 +250,11 @@ export default {
 			dot: "Dot",
 			toolbar: "Toolbar",
 			group: "Group",
-			left: "Left of the field",
-			right: "Right of the field",
+			left: "Left",
+			right: "Right",
 			informative: "Informative",
 			neutral: "Neutral",
-			colored: "Colored by state",
+			colored: "By state",
 			positive: "Positive",
 			notice: "Notice",
 			negative: "Negative",
@@ -288,7 +288,7 @@ export default {
 			white: "Static white",
 			black: "Static black",
 			default: "Default",
-			current: "Current text color",
+			current: "Text color",
 			XXS: "Extra extra small",
 			XS: "Extra small",
 			S: "Small",
@@ -309,10 +309,10 @@ export default {
 			outline: "Outline",
 			top: "Top",
 			bottom: "Bottom",
-			fullscreen: "Filling the window",
-			fullscreenTakeover: "Filling the window, edge to edge",
-			verticalRight: "Down the right side",
-			step: "A slide at a time",
+			fullscreen: "Full screen",
+			fullscreenTakeover: "Edge to edge",
+			verticalRight: "Right side",
+			step: "One at a time",
 			continuous: "Never stops",
 		},
 	},
@@ -370,6 +370,7 @@ export default {
 			description:
 				"A length that can hold a variable. A stepper can only hold a number, and most of the lengths in a themed page are not numbers but names — so this is a text field with the spacing scale behind it, and what is typed is what is kept.",
 			props: {
+				clearable: { description: "Draws the cross that empties the field." },
 				value: {
 					description:
 						"The length, exactly as typed or picked: `12px`, `0`, `auto`, `var(--spectrum-spacing-200)`. Never rewritten into what it comes out as.",
@@ -454,6 +455,7 @@ export default {
 			description:
 				"A text field holding a color, with a swatch at the end that opens a picker. Anything the browser reads is accepted — a hex, a name, an rgb — and what comes back out is written one way.",
 			props: {
+				clearable: { description: "Draws the cross that empties the field." },
 				value: {
 					description: "The color. Written in the chosen format once it reads as a color and the field is left.",
 				},
@@ -557,7 +559,7 @@ export default {
 		"swatch-group": {
 			name: "Swatch group",
 			description:
-				"Several swatches laid out in a grid, wrapping onto the next line as they run out of room. The group is one tab stop, and the arrow keys move between the swatches inside it.",
+				"Multiple swatches laid out in a grid, wrapping onto the next line as they run out of room. The group is one tab stop, and the arrow keys move between the swatches inside it.",
 			props: {
 				colors: { description: "The colors, one per line or separated by commas, in any form CSS takes." },
 				label: { description: "What the group is of, read out with it." },
@@ -577,7 +579,7 @@ export default {
 				default: "Default",
 				picked: "One picked",
 				compact: "Tightly packed",
-				several: "Several at a time",
+				multiple: "Multiple",
 				round: "Fully round",
 				disabled: "Disabled",
 			},
@@ -608,7 +610,7 @@ export default {
 				selected: { description: "Draws it as picked." },
 				nothing: { description: "No color at all, which is drawn as a slash." },
 				mixed: {
-					description: "Several things are picked and they are not all the same color, which is drawn as a dash.",
+					description: "Multiple things are picked and they are not all the same color, which is drawn as a dash.",
 				},
 				disabled: { description: "Greys it out and does nothing when pressed." },
 				value: { description: "What it stands for, where the color shown is not the thing itself." },
@@ -620,7 +622,7 @@ export default {
 				round: "Fully round",
 				lightBorder: "Light outline",
 				nothing: "No color",
-				mixed: "Several colors",
+				mixed: "Multiple colors",
 				disabled: "Disabled",
 			},
 			events: {
@@ -630,7 +632,7 @@ export default {
 		"tag-group": {
 			name: "Tag group",
 			description:
-				"Several tags laid out in a row, wrapping onto the next line as they run out of room. The group is one tab stop, and the arrow keys move between the tags inside it; Backspace takes one away where the group says they can be.",
+				"Multiple tags laid out in a row, wrapping onto the next line as they run out of room. The group is one tab stop, and the arrow keys move between the tags inside it; Backspace takes one away where the group says they can be.",
 			props: {
 				invalid: {
 					description:
@@ -650,7 +652,7 @@ export default {
 				invalid: "Invalid",
 				default: "Default",
 				removable: "With crosses",
-				picking: "Several at a time",
+				picking: "Multiple",
 				oneAtATime: "Single",
 				small: "Small",
 				disabled: "Disabled",
@@ -722,6 +724,11 @@ export default {
 			description:
 				"One line of writing, with its name above or beside it and its help underneath. It says what kind of writing it takes, which decides the keyboard a phone offers and what a browser will fill in.",
 			props: {
+				clearable: { description: "Draws a cross at the end of the field that empties it." },
+				clearLabel: {
+					description:
+						'What that cross is called, for a reader who cannot see it. Empty, it is called "Clear the writing".',
+				},
 				label: { description: "The name of the field, read out with it." },
 				placeholder: {
 					description:
@@ -763,8 +770,9 @@ export default {
 		"text-area": {
 			name: "Text area",
 			description:
-				"Several lines of writing, with its name above or beside it and its help underneath. It can be dragged bigger, or it can grow with the writing, which is the same control measuring itself after every keystroke.",
+				"Multiple lines of writing, with its name above or beside it and its help underneath. It can be dragged bigger, or it can grow with the writing, which is the same control measuring itself after every keystroke.",
 			props: {
+				clearable: { description: "Draws a cross in the top corner that empties the area. Off by default." },
 				label: { description: "The name of the area, read out with it." },
 				placeholder: { description: "Grey words in the empty area. They go when writing starts." },
 				value: { description: "What the area holds." },
@@ -843,6 +851,7 @@ export default {
 			description:
 				"A field with a magnifier in it and a cross for emptying it. It can offer what can be searched for as you type, and hold what has already been searched for as chips.",
 			props: {
+				clearable: { description: "Draws the cross that empties the search." },
 				value: { description: "What is in the field." },
 				placeholder: { description: "The grey words in an empty field." },
 				defaultValue: {
@@ -1326,7 +1335,7 @@ export default {
 		picker: {
 			name: "Picker",
 			description:
-				"A button that says what is picked and opens a list of what else there is — a select, with Spectrum's rows and marks instead of the browser's. Drawn as a field or as a picker button, with one answer or several.",
+				"A button that says what is picked and opens a list of what else there is — a select, with Spectrum's rows and marks instead of the browser's. Drawn as a field or as a picker button, with one answer or multiple.",
 			props: {
 				options: {
 					description:
@@ -1337,7 +1346,7 @@ export default {
 					description:
 						"The values of the rows that are picked, comma separated, in the multiple form. `value` is left alone, so a page can move between the two forms without losing either.",
 				},
-				multiple: { description: "Several rows can be picked at once. The list stays open as they are." },
+				multiple: { description: "Multiple rows can be picked at once. The list stays open as they are." },
 				selectedWord: {
 					description:
 						'The word after the count once more than one row is picked: "3 selected", "3 foods". One row shows its own words instead.',
@@ -1496,7 +1505,7 @@ export default {
 					description: "What the whole thing is called, for a screen reader.",
 				},
 				selectable: {
-					description: "A tick on every row, for picking several things rather than walking to one.",
+					description: "A tick on every row, for picking multiple things rather than walking to one.",
 				},
 				columnWidth: {
 					description: "How wide each column is.",
@@ -2162,14 +2171,14 @@ export default {
 		},
 		calendar: {
 			name: "Calendar",
-			description: "A month of days to pick from: one day, a stretch of them, or several separate ones.",
+			description: "A month of days to pick from: one day, a stretch of them, or multiple separate ones.",
 			props: {
 				value: { description: "The day picked, or the near end of a range, as YYYY-MM-DD." },
 				end: { description: "The far end of a range." },
 				range: { description: "Pick a stretch of days: the first press starts it, the second closes it." },
-				multiple: { description: "Pick several separate days; pressing one that is picked takes it back out." },
+				multiple: { description: "Pick multiple separate days; pressing one that is picked takes it back out." },
 				month: { description: "Which month is on show. Empty follows the day picked, or today." },
-				values: { description: "Every day picked, when several can be." },
+				values: { description: "Every day picked, when multiple can be." },
 				disabledDays: {
 					description:
 						"Days inside the bounds that still cannot be picked — the ones already booked, the days a shop is shut.",
@@ -2199,7 +2208,7 @@ export default {
 			presets: {
 				default: "Default",
 				range: "A stretch of days",
-				multiple: "Several days",
+				multiple: "Multiple days",
 				bounded: "Bounded",
 				withButtons: "With the buttons",
 				disabled: "Disabled",
@@ -2324,7 +2333,7 @@ export default {
 				files: {
 					description: "The files the zone is holding. A page can set this to start it off with files already in.",
 				},
-				maxFiles: { description: "How many files it will hold at once, when it takes several. 0 is no limit." },
+				maxFiles: { description: "How many files it will hold at once, when it takes multiple. 0 is no limit." },
 				demo: { description: "Which files this demo puts in the zone. The zone itself holds whatever was dropped." },
 				preview: {
 					description:
@@ -2336,7 +2345,7 @@ export default {
 				},
 				clearable: { description: "Draws a button for taking the dropped file back out again." },
 				clearLabel: { description: "What that button is called, for a reader who cannot see it." },
-				moreLabel: { description: "What the link for adding more files is called, on a zone that takes several." },
+				moreLabel: { description: "What the link for adding more files is called, on a zone that takes multiple." },
 				refusedCount: { description: "How many of the last drop were turned away for not matching the allowed types." },
 				refusedText: { description: "What the zone says when something was dropped that it does not take." },
 				refusedFull: { description: "What was turned away was turned away only because the zone is full." },
@@ -2349,7 +2358,7 @@ export default {
 				disabled: "Disabled",
 				picture: "A photo dropped on it",
 				filled: "Files taken",
-				gallery: "Several pictures",
+				gallery: "Multiple pictures",
 				mixed: "Pictures and documents",
 				refused: "Something it does not take",
 			},
@@ -2406,6 +2415,7 @@ export default {
 			description:
 				"A typeface, set either whole or one part at a time. Family, weight, size, style and line height only make sense together, so by default all five are drawn with a line of sample text under them; a `facet` narrows the field to one part for a row that has only one to give.",
 			props: {
+				clearable: { description: "Offers a row at the top of each part's list that empties it." },
 				family: {
 					description:
 						"The font family, exactly as typed or picked — a stack, or `var(--spectrum-serif-font-family-stack)`.",
@@ -2480,6 +2490,10 @@ export default {
 				name: { description: "The name a form would send the parts under; each row adds its own." },
 				resolved: {
 					description: "What each part comes out as here, as `facet=value` pairs. Written by the component.",
+				},
+				query: {
+					description:
+						"What has been typed into the open list's box, which narrows the rows under it. Written by the component.",
 				},
 				openFacet: { description: "Which part's list is up, if any." },
 			},
@@ -2598,8 +2612,8 @@ export default {
 						"The day the reader is over while a range waits for its far end, which previews the stretch a press would take.",
 				},
 				disabledDays: { description: "Days inside the bounds that still cannot be picked — the ones already booked." },
-				multiple: { description: "Not for a field: picking several separate days is what the Calendar is for." },
-				values: { description: "Every day picked, which only a calendar picking several uses." },
+				multiple: { description: "Not for a field: picking multiple separate days is what the Calendar is for." },
+				values: { description: "Every day picked, which only a calendar picking multiple uses." },
 				helpText: {
 					description: "The words underneath, for what the label cannot say on its own.",
 				},
@@ -2653,7 +2667,7 @@ export default {
 						"Pick more than one. The list stays open as rows are ticked, and the field says how many are picked.",
 				},
 				values: { placeholder: "fr,jp", description: "Everything picked, as a comma-separated list of values." },
-				selectedWord: { description: 'The word after the count once several rows are picked ("3 selected").' },
+				selectedWord: { description: 'The word after the count once multiple rows are picked ("3 selected").' },
 				helpText: {
 					description: "The words underneath, for what the label cannot say on its own.",
 				},

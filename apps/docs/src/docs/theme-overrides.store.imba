@@ -22,7 +22,7 @@ export const ThemeModel = types.model('ThemeOverrideSet', {
 	items: types.array(OverrideModel)
 })
 
-# Several themes, one of them active. The active one is applied to the page as it changes, so
+# Multiple themes, one of them active. The active one is applied to the page as it changes, so
 # the whole site previews it, and it exports as one file. Keeping more than one means a theme
 # can be tried without losing the last, which is how themes actually get made.
 export const ThemeOverridesStore = types.model('ThemeOverridesStore', {

@@ -25,7 +25,7 @@ export const SwatchStore = types.model('SwatchStore', {
 	selected: types.optional(types.boolean, no)
 	# No color at all — "none", a transparent fill — which Spectrum draws as a slash.
 	nothing: types.optional(types.boolean, no)
-	# Several things are picked and they are not all the same color, which Spectrum draws as a
+	# Multiple things are picked and they are not all the same color, which Spectrum draws as a
 	# dash. It is not a color of its own: it says "it depends which one".
 	mixed: types.optional(types.boolean, no)
 	disabled: types.optional(types.boolean, no)

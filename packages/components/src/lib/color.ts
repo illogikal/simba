@@ -18,7 +18,7 @@
  * - `okhsv`, the same perception with HSV's handling: Björn Ottosson's gamut-fitted wrapper
  *   around OKLab, where saturation and value run 0 to 1 and *every* pair inside the square is
  *   already a color sRGB can show. That is the one thing `oklch` cannot offer — past its
- *   gamut edge several pixels of the square all pick the same color, because what is out of
+ *   gamut edge a few pixels of the square all pick the same color, because what is out of
  *   gamut is clamped back in. Pick `okhsv` for a picker someone drags, `oklch` when the
  *   numbers themselves matter (a palette written as `oklch()`, a lightness held across hues).
  */

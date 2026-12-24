@@ -252,7 +252,7 @@ theme is a file that gives some of them new values. The docs build one for you: 
 studio** (`/theme`) lists every variable with what it is built from, which components read it and
 whether a color you pick can be read on each background, shows your theme on real components in
 both color schemes at once, and exports it. The **Color studio** (`/colors`) has the same editor
-with a color picker beside it. Both edit the same themes, and you can keep several.
+with a color picker beside it. Both edit the same themes, and you can keep multiple.
 
 ```imba
 # my-theme.styles.imba — made in the color studio
@@ -302,7 +302,7 @@ The library is published to GitHub Packages as `@illogikal/simba` and installed 
 
 Dependabot (`.github/dependabot.yml`) opens weekly PRs: the Spectrum packages together, the dev tools together, Imba and Playwright on their own. CI runs on each.
 
-Versions shared by several workspaces (Imba, mobx, mobx-state-tree and every `@spectrum-css/*` package) are written once, in the root `package.json` under `workspaces.catalog`; the workspaces say `"catalog:"`, and `bun run new` adds a new component's Spectrum package there. Bump them there (`bun install` updates the lockfile). If a Dependabot PR changes one of them in a single `package.json`, close it and bump the catalog instead. `bun run package:pack` writes the real versions into the published package.
+Versions shared by multiple workspaces (Imba, mobx, mobx-state-tree and every `@spectrum-css/*` package) are written once, in the root `package.json` under `workspaces.catalog`; the workspaces say `"catalog:"`, and `bun run new` adds a new component's Spectrum package there. Bump them there (`bun install` updates the lockfile). If a Dependabot PR changes one of them in a single `package.json`, close it and bump the catalog instead. `bun run package:pack` writes the real versions into the published package.
 
 - **A Spectrum package changed:** `styles --check` fails. Check out the PR branch, run `bun run styles` (and `bun run e2e`: the component layout and Button color snapshots show if anything moved), and commit the regenerated `.styles.imba` files.
 - **Imba changed:** it's a pinned alpha, so check the docs site in the browser too (`bun run dev`). The compiler's output can change between alphas.

@@ -53,7 +53,7 @@ export const swatchGroupDocs = defineDocs({
 			},
 		},
 		{
-			id: "several",
+			id: "multiple",
 			values: {
 				label: "Brand colors",
 				colors: "#4bcf7f, #0af, #f50, #1b1b1b",

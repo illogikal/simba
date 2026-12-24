@@ -130,9 +130,11 @@ tag PropControl
 						type=(p.type == 'number' ? 'number' : 'text')
 						value=value
 						placeholder=(p.placeholder or '')
-						min=(p.min ?? null)
-						max=(p.max ?? null)
-						step=(p.step ?? null)
+						# `?? null` would write the word: Imba assigns these as properties, and a
+						# number input turns `null` into "null" — which makes the box invalid.
+						min=(p.min ?? '')
+						max=(p.max ?? '')
+						step=(p.step ?? '')
 						@input=playground.set(key, e.target.value)
 					>
 

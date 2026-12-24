@@ -600,7 +600,7 @@ global css .spectrum.spectrum--express
 
 # ---- What the Menu tag adds to the rules above ----
 # A menu that takes one at a time draws a tick, so the box a row keeps for a menu that takes
-# several is not wanted there — and the reverse: where there is a box, the tick would be a
+# multiple is not wanted there — and the reverse: where there is a box, the tick would be a
 # second mark saying the same thing. Spectrum's own CSS switches the tick by the menu's class;
 # these two rules switch the box the same way.
 global css .spectrum-Menu@not(.is-selectableMultiple) .spectrum-Menu-itemBox

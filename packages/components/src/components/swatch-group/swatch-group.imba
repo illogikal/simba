@@ -7,7 +7,7 @@ import { Swatch } from '../swatch/swatch'
 
 export * from './swatch-group.store'
 
-# Spectrum swatch group: several swatches laid out in a grid, wrapping onto the next line as
+# Spectrum swatch group: multiple swatches laid out in a grid, wrapping onto the next line as
 # they run out of room. Its own data lives in a SwatchGroupStore (swatch-group.store.imba).
 #
 #   <SwatchGroup colors='#4bcf7f, #0af, #f50' @change=(do pick($1.detail.value))>

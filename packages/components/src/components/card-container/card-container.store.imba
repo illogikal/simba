@@ -21,7 +21,7 @@ export const CardContainerStore = types.model('CardContainerStore', {
 	scrolls: types.optional(types.boolean, no)
 	padded: types.optional(types.boolean, no)
 	# What the set is, read out before it. A page with one group of cards rarely needs it; a
-	# page with several does.
+	# page with multiple does.
 	label: types.optional(types.string, '')
 }).views(do(store)
 	{

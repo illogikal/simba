@@ -26,7 +26,7 @@ export tag ScrollMenuPreview
 
 	# An id of this preview's own. The menu finds its sections by id, so two scroll menus on
 	# one page need two sets of ids — which the presets page is, three of them side by side.
-	# A page with one menu can use plain ids; a page with several has to do this.
+	# A page with one menu can use plain ids; a page with more than one has to do this.
 	get uid
 		#uid ||= "sm{Math.random!.toString(36).slice(2, 8)}"
 

@@ -342,8 +342,15 @@ body {
  * its content unless it is told to grow. So `inline-size: 100%` inside it resolved to the
  * component's own natural width, and `fullWidth` changed the display to block and nothing else:
  * text field, text area, color field and spacing field all looked like the prop did nothing.
- * Only the wrappers holding a full-width component grow, so everything else still centres. */
-.docs-Stage-canvas > *:has(.is-full-width) {
+ * Only the wrappers holding a full-width component grow, so everything else still centres.
+ *
+ * The child combinator matters. Written `:has(.is-full-width)` this searched the whole subtree,
+ * and a full-width control *inside* a component answered for it: the font field's entry box lives
+ * in its popover and is full-width by nature, so opening a list switched this rule on and closing
+ * one switched it off — and the whole preview jumped sideways as the wrapper stopped filling and
+ * re-centred. Every component puts the class on its own host, which is the wrapper's direct
+ * child, so that is the only place worth looking. */
+.docs-Stage-canvas > *:has(> .is-full-width) {
 	flex: 1 1 auto;
 	min-inline-size: 0;
 }

@@ -54,7 +54,7 @@ export tag Radio
 		>
 			<input$input.spectrum-Radio-input
 				type='radio'
-				name=(store.name or null)
+				name=(store.name or '')
 				value=store.value
 				disabled=store.disabled
 				# No `aria-readonly` here: a radio does not take one — axe fails it as

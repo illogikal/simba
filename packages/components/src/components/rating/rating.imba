@@ -84,7 +84,7 @@ export tag Rating
 				<input$input.spectrum-Rating-input
 					type='hidden'
 					value=String(store.boundedValue)
-					name=(store.name or null)
+					name=(store.name or '')
 					disabled=store.disabled
 				>
 				for star in store.stars

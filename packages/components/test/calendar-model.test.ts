@@ -127,7 +127,7 @@ describe("the three kinds of selection", () => {
 		expect(store.hovered).toBe("");
 	});
 
-	test("several days toggle, stay sorted, and keep `value` on the first of them", () => {
+	test("multiple days toggle, stay sorted, and keep `value` on the first of them", () => {
 		const store = calendar({ multiple: true });
 		store.pick("2027-03-09");
 		store.pick("2027-03-05");
@@ -165,7 +165,7 @@ describe("getting back to where something is", () => {
 		expect(store.hasSelection).toBe(false);
 	});
 
-	test("clearing takes the lot: the day, the range, the several and the cursor", () => {
+	test("clearing takes the lot: the day, the range, the multiple and the cursor", () => {
 		const store = calendar({ multiple: true });
 		store.pick("2027-03-09");
 		store.clear();

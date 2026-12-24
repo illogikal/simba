@@ -147,7 +147,7 @@ const ja: Messages = {
 			caps: "スモールキャップス",
 			numeric: "数字",
 			features: "フォント機能",
-			more: "その他の組版",
+			more: "その他",
 			all: "5 つすべて",
 			weight: "ウェイト",
 			size: "サイズ",
@@ -160,15 +160,15 @@ const ja: Messages = {
 			hue: "色相",
 			opacity: "不透明度",
 			photo: "写真 1 枚",
-			photos: "写真を何枚か",
+			photos: "画像",
 			papers: "書類",
-			mixed: "写真と書類",
+			mixed: "画像とファイル",
 			asc: "小さい順",
 			desc: "大きい順",
 			rectangle: "長方形",
 			password: "パスワード",
 			time: "時刻",
-			noSearchResults: "検索結果なし",
+			noSearchResults: "該当なし",
 			timeout: "時間切れ",
 			unauthorized: "権限がありません",
 			unavailable: "利用できません",
@@ -183,14 +183,14 @@ const ja: Messages = {
 			"top-end": "右上",
 			"bottom-start": "左下",
 			"bottom-end": "右下",
-			page: "ページごとのボタン",
+			page: "ページボタン",
 			and: "すべて",
 			or: "どれか一つ",
 			menu: "すること",
-			listbox: "選ぶもの",
+			listbox: "選択肢",
 			single: "一つずつ",
 			multiple: "いくつも",
-			explicit: "番号を打つ",
+			explicit: "ページを入力",
 			button: "前へと次へ",
 			standalone: "単独",
 			marker: "蛍光ペンの帯",
@@ -206,8 +206,8 @@ const ja: Messages = {
 			screen: "ページの上",
 			invalid: "検査して誤り",
 			valid: "検査して問題なし",
-			contains: "行のどこかに一致",
-			starts: "行の先頭に一致",
+			contains: "どこでも",
+			starts: "先頭",
 			decimal: "そのままの数",
 			currency: "金額",
 			percent: "パーセント",
@@ -234,14 +234,14 @@ const ja: Messages = {
 			horizontal: "横向き",
 			overBackground: "背景の上",
 			staticWhite: "固定白",
-			pointerdown: "押し始め",
+			pointerdown: "押した時",
 			click: "離したとき",
 			start: "先頭側",
 			end: "末尾側",
 			compact: "コンパクト",
 			regular: "標準",
 			spacious: "ゆったり",
-			checkbox: "角の印",
+			checkbox: "角のマーク",
 			ordered: "番号つき",
 			highlight: "強調のみ",
 			image: "画像",
@@ -252,11 +252,11 @@ const ja: Messages = {
 			dot: "中黒",
 			toolbar: "ツールバー",
 			group: "グループ",
-			left: "フィールドの左",
-			right: "フィールドの右",
+			left: "左",
+			right: "右",
 			informative: "情報",
 			neutral: "ニュートラル",
-			colored: "状態で色分け",
+			colored: "状態で",
 			positive: "良好",
 			notice: "注意",
 			negative: "問題",
@@ -290,7 +290,7 @@ const ja: Messages = {
 			white: "固定の白",
 			black: "固定の黒",
 			default: "既定",
-			current: "現在の文字色",
+			current: "文字色",
 			XXS: "極小",
 			XS: "超小",
 			S: "小",
@@ -311,10 +311,10 @@ const ja: Messages = {
 			outline: "アウトライン",
 			top: "上",
 			bottom: "下",
-			fullscreen: "窓いっぱい",
-			fullscreenTakeover: "窓いっぱい、端まで",
-			verticalRight: "右側に縦",
-			step: "1 枚ずつ",
+			fullscreen: "全画面",
+			fullscreenTakeover: "画面いっぱい",
+			verticalRight: "右側",
+			step: "1 つずつ",
 			continuous: "止まらない",
 		},
 	},
@@ -369,6 +369,7 @@ const ja: Messages = {
 			description:
 				"変数を保持できる長さの入力欄。ステッパーは数値しか扱えませんが、テーマ付きのページにある長さの多くは数値ではなく名前です。そこでスペーシングスケールを備えたテキストフィールドとし、入力されたものをそのまま保ちます。",
 			props: {
+				clearable: { description: "フィールドを空にする×印を描きます。" },
 				value: {
 					description:
 						"入力または選択されたままの長さ（`12px`、`0`、`auto`、`var(--spectrum-spacing-200)`）。解決後の値に書き換えられることはありません。",
@@ -449,6 +450,7 @@ const ja: Messages = {
 			description:
 				"色を入れるテキストフィールドで、末尾のスウォッチからピッカーが開きます。ブラウザーが読めるもの（16 進数、色名、rgb）は何でも受け取り、返すときは常に同じ書き方にそろえます。",
 			props: {
+				clearable: { description: "フィールドを空にする×印を描きます。" },
 				value: { description: "色。色として読めて、フィールドを離れたときに選んだ形式で書き直されます。" },
 				label: { description: "フィールドの上の言葉。" },
 				placeholder: { description: "何も打つ前にフィールドの中に見える文字。" },
@@ -562,7 +564,7 @@ const ja: Messages = {
 				default: "既定",
 				picked: "1 つ選択",
 				compact: "詰めて配置",
-				several: "複数選択",
+				multiple: "複数",
 				round: "完全な丸",
 				disabled: "無効",
 			},
@@ -628,7 +630,7 @@ const ja: Messages = {
 				invalid: "無効",
 				default: "既定",
 				removable: "× つき",
-				picking: "複数選択",
+				picking: "複数",
 				oneAtATime: "単一選択",
 				small: "小",
 				disabled: "無効",
@@ -696,6 +698,11 @@ const ja: Messages = {
 			description:
 				"1 行の入力欄で、名前は上か横に、説明は下に置かれます。受け取る文字の種類を示すため、スマートフォンのキーボードやブラウザーの自動入力もそれに従います。",
 			props: {
+				clearable: { description: "フィールドの末尾に、内容を空にする×印を描きます。" },
+				clearLabel: {
+					description:
+						'その×印の名前です。目で見られない人のために使われます。空のときは "Clear the writing" になります。',
+				},
 				label: { description: "フィールドの名前。読み上げにも使われます。" },
 				placeholder: {
 					description: "空のときに灰色で出る文字。入力を始めると消えるため、その後も必要なことは名前か説明に書きます。",
@@ -738,6 +745,7 @@ const ja: Messages = {
 			description:
 				"複数行の入力欄で、名前は上か横に、説明は下に置かれます。ドラッグして大きくすることも、打鍵のたびに自分の高さを測って文章に合わせて伸びることもできます。",
 			props: {
+				clearable: { description: "上の角に、入力内容を空にする×印を描きます。既定ではオフです。" },
 				label: { description: "エリアの名前。読み上げにも使われます。" },
 				placeholder: { description: "空のときに灰色で出る文字。入力を始めると消えます。" },
 				value: { description: "エリアの中身。" },
@@ -813,6 +821,7 @@ const ja: Messages = {
 			description:
 				"虫眼鏡と、中身を消すバツ印を備えた入力欄。入力に応じて候補を出したり、すでに検索した語をチップとして保持したりできます。",
 			props: {
+				clearable: { description: "検索を空にする×印を描きます。" },
 				value: { description: "入力欄の中身。" },
 				placeholder: { description: "空のときに出る薄い文字。" },
 				defaultValue: {
@@ -2277,6 +2286,7 @@ const ja: Messages = {
 			description:
 				"書体を、まとめて、あるいは一つずつ設定します。フォントファミリー・ウェイト・サイズ・スタイル・行の高さは揃って初めて意味を持つため、既定では 5 つすべてを見本の 1 行とともに表示します。`facet` を渡すと、1 つしか持たない行のために 1 項目だけになります。",
 			props: {
+				clearable: { description: "各項目のリストの先頭に、その項目を空にする行を出します。" },
 				family: {
 					description:
 						"フォントファミリー。入力または選択したまま — スタックか `var(--spectrum-serif-font-family-stack)`。",
@@ -2348,6 +2358,9 @@ const ja: Messages = {
 				disabled: { description: "フィールドを使えません。" },
 				name: { description: "フォームが各項目を送るときの名前。行ごとに自身の名が付きます。" },
 				resolved: { description: "各項目がここで何になるか。`facet=値` の組。コンポーネントが書きます。" },
+				query: {
+					description: "開いているリストの入力欄に打ち込まれた文字。下の行を絞り込みます。コンポーネントが書きます。",
+				},
 				openFacet: { description: "どの項目のリストが開いているか。" },
 			},
 			presets: {
