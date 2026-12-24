@@ -71,6 +71,7 @@ describe("ButtonStore", () => {
 			size: "M",
 			label: "",
 			icon: "",
+			uiIcon: "",
 			iconAfter: false,
 			hideLabel: false,
 			disabled: false,

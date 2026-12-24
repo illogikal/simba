@@ -217,10 +217,9 @@ global css .spectrum-AssetList-itemTick input
 	margin: 0
 	accent-color: var(--spectrum-accent-background-color-default)
 
-# Spectrum turns the chevron when a folder opens, but leaves the turn to whoever builds the
-# tree. A quarter turn down, from the same transition it already has.
-global css .spectrum-AssetList-itemHost .spectrum-AssetList-item[aria-expanded="true"] .spectrum-AssetList-itemChevron
-	transform: rotate(90deg)
+# Spectrum turns the chevron when a folder opens but leaves the turn to whoever builds the tree.
+# It comes from lib/chevron.styles.imba now, which this chevron opts into with
+# `spectrum-Chevron--turns`.
 
 # A row out of use takes neither pointer nor keyboard, and says so by fading.
 global css .spectrum-AssetList-itemHost .spectrum-AssetList-item.is-disabled

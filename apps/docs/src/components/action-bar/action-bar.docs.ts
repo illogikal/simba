@@ -62,12 +62,24 @@ export const actionBarDocs = defineDocs({
 	slots: ["default"],
 	sample: {
 		imports: ["import { ActionGroup } from 'simba/action-group'", "import { ActionButton } from 'simba/action-button'"],
-		children: [
-			"<ActionGroup label='Bulk actions' quiet>",
-			"\t<ActionButton item icon='Edit' label='Edit' hideLabel>",
-			"\t<ActionButton item icon='Copy' label='Duplicate' hideLabel>",
-			"\t<ActionButton item icon='Delete' label='Delete' hideLabel>",
-		],
+		// The sample follows the demo: the group carries the bar's own label, and on an
+		// emphasized bar the buttons are static white, because the theme's content color is
+		// unreadable on a bar that is a color of its own.
+		//
+		// Every flag is written `=yes`. A bare attribute sets no store field, so `<ActionGroup
+		// quiet>` is not a quiet group — code that reads as if it works and does not.
+		children: (values) => {
+			const label = typeof values.label === "string" && values.label ? values.label : "Bulk actions";
+			const statik = values.emphasized ? " static='white'" : "";
+			return [
+				`<ActionGroup label='${label}' quiet=yes>`,
+				...[
+					["Edit", "Edit"],
+					["Copy", "Duplicate"],
+					["Delete", "Delete"],
+				].map(([icon, text]) => `\t<ActionButton item=yes icon='${icon}' label='${text}' hideLabel=yes${statik}>`),
+			];
+		},
 	},
 	events: ["close"],
 });

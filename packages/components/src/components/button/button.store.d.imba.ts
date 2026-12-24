@@ -36,6 +36,7 @@ export interface ButtonProps {
 	size: "S" | "M" | "L" | "XL";
 	label: string;
 	icon: string;
+	uiIcon: string;
 	iconAfter: boolean;
 	hideLabel: boolean;
 	noWrap: boolean;

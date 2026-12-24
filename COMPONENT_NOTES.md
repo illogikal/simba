@@ -939,7 +939,7 @@ not a port. All of these are fixed in the new ones:
   appeared rather than fading in. It goes on in a `requestAnimationFrame` now.
 - **A menu you can pick from does its own picking.** `selection` was only deciding what the
   rows were called for a screen reader; pressing one did nothing until the page listened for
-  `select` and set `selected` back. The Menu ticks the row itself — ingle, or several
+  `select` and set `selected` back. The Menu ticks the row itself — single, or several
   — and a menu of actions still leaves its rows alone.
 - **A local `display` rule beat Spectrum's layout for the third time** (illustrated message,
   then the drop zone's message, now the meter): the scaffold's `display: inline-block` on
@@ -2551,3 +2551,127 @@ free text box is a control that can only be used wrongly. Which rows get a Picke
 name, like the grouping: a hook naming `cursor-style` takes a cursor keyword and nothing else
 does. The same will be true of the spacing field when it exists — a length that can hold
 `var(--spectrum-spacing-200)` as written, the way the colour field holds a colour variable.
+
+## A chevron is one drawing turned by CSS, and `transform` replaces
+
+Spectrum ships one chevron geometry, `Chevron100`, pointing right, and turns it in CSS.
+`.spectrum-UIIcon-ChevronDown100` is that turn, not a second drawing. Three components here had
+each drawn their own and turned it with a local `transform`, which is how the split button ended
+up with a rule saying 270°: the class had already turned the glyph a quarter, and a `transform`
+in a second rule **replaces** rather than composes, so the two numbers together made 360°.
+Replacing that rule with a flat `rotate(180deg)` threw the quarter away and pointed the chevron
+sideways — the 270° was not a bug, it was the quarter being paid back.
+
+`lib/chevron.styles.imba` holds the turn once, with `--spectrum-chevron-rest` for where a
+component's own chevron starts from, so a local rule composes with the class instead of fighting
+it.
+
+**UI icons and workflow icons are different sets.** A `<svg>` passed as a child of `<Button>`
+disappears, because `Button` renders its default slot inside the label span and `hideLabel=yes`
+skips it. The obvious repair — `icon='ChevronDown100'` — is wrong twice over: `icon` names a
+*workflow* icon, loaded asynchronously from the icon packs, and there is no chevron among them,
+so it draws an empty box the size of an icon. `Button` takes a `uiIcon` now, drawn inline.
+
+**A component height is not a glyph size.** `--spectrum-table-disclosure-icon-size` is the
+former, and applying it to the glyph gave a 32×32 chevron inside a `0 0 10 10` viewBox. It
+belongs on the control. And a host element that is `display: block` puts its glyph on a line of
+its own: that was the sorted icon's 17px drop, cured with `display: contents` on the wrapper.
+
+## A value that is a name must stay a name
+
+The spacing field and the font field are both text fields first, and that is the decision in
+them. A stepper holds a number; a picker holds one of a list. Most of the lengths and weights in
+a themed page are neither — they are `var(--spectrum-spacing-200)` and
+`var(--spectrum-bold-font-weight)`, and a control that flattened those to `12px` and `700` would
+cut the value off from the theme it came from, so the next time the theme moved the number would
+stay where it was. Both fields give `value` back exactly as it went in and show what it currently
+resolves to on a line underneath, because the name alone says nothing about its value.
+
+**A list of names is worth less than a column of samples.** Each spacing row draws a bar to its
+own length; each font row is set in its own weight or family. The list is then the scale rather
+than a description of it.
+
+**What is offered by default is what Spectrum declares as a scale**, not every token that matches
+the word. There are six font families, six weights, fifteen sizes, two styles and eight line
+heights; the several hundred `--spectrum-heading-serif-light-strong-font-weight` kind name a role
+and would bury them. Those are reached through `variables`, with the page's own.
+
+**Two prop names had to bend.** `size` is the control's own size on every field here and `style`
+is the element's inline style, so the font field holds its two as `fontSize` and `fontStyle`. The
+facet names stay `size` and `style`.
+
+**A composite is for setting a thing whole, which is not what a hook row is.** A Mods panel row is
+one `--mod-*` name, and that name is a weight or a family, never both, so the font field takes a
+`facet`. Seventeen of the forty-one components with type hooks of their own expose only one or two
+of the five parts, so the composite would draw five rows where one does anything even outside the
+panel.
+
+**The order the routing is asked in is the whole of it.** Colour is asked before type, which is
+what keeps the twenty-three `--mod-*-font-color-*` hooks in a colour field: they say "font" and
+hold a colour. A `font` shorthand and the `text-transform` hooks match nothing and stay text
+boxes, which is right — a shorthand is the whole string or nothing.
+
+## A store field cannot be called `valueOf`
+
+mobx-state-tree refuses it outright: `'valueOf' is a property and cannot be declared as a view`,
+because it is on `Object.prototype`. A view taking an argument is `name: do(arg)` in an Imba
+object literal, not `name(arg)`.
+
+**The docs layer keys an enum option by its value**, so an empty string cannot be one: it asks for
+`docs.values.` and the words can never be found. The font field's "no facet, draw all five" is
+`all` and its "no list open" is `none` for that reason, which reads better in markup anyway.
+
+**A scaffolded preview writes every playground value back on every render**, which is correct for
+a static component and wrong for any field that writes to its own store: the list shuts a frame
+after it opens, what is typed is replaced, and a `resolved` the tag worked out is wiped. The
+colour field already had the answer — `changedValues`, pushing only what the playground actually
+changed, and handing back what the field settled on. Both new fields follow it.
+
+**`$ref` belongs on an inner element, not on `<self>`.** `$wrapper` on `<self>` fails with
+`TypeError: Cannot set properties of undefined (setting 'Symbol(##up)')` and renders nothing at
+all, which is a long way from what it looks like it would do.
+
+## An undefined list in a `for` renders nothing, and says nothing
+
+The font field's "More" button opened a popover with no rows in it. The store was right — a log
+in the handler showed `openFacet` set, `open` true, `isChoosing` true at the moment of the press —
+and the console was silent, no page error, nothing in `--check`. The render block simply did not
+appear.
+
+The cause was one missing name in the import line: `FONT_EXTRA_FACETS` was used in
+`for facet in FONT_EXTRA_FACETS` and never imported. Iterating an undefined subject in Imba
+produces no rows and no complaint, and because the whole section is inside the `if` that draws
+it, the section's own container vanished too, which is what made it look like a state bug rather
+than a missing import. Four rounds of probing the store went by before the render was suspected.
+
+**The tell is the gap between what the store says and what the DOM has.** When a log proves the
+state is right and the DOM has none of the markup, stop looking at the state: nothing downstream
+of a silent `for` leaves a trace. `check-imba-globals` catches an unknown *global*; a name
+imported from a sibling module that simply is not in the import list is not one.
+
+## A component's `--spectrum-*` tokens are scoped to that component
+
+The font field was given the text field's border so the two would match, by reading
+`--spectrum-textfield-border-width` and its neighbours. They are declared on `.spectrum-Textfield`
+and nowhere else, so from another element every one of them is undefined.
+
+**An undefined fallback is not a missing value, it is an invalid declaration**, and the result is
+not nothing — it is the property's initial value. `border-width` became `medium`, which is 3px, so
+asking for the text field's 1px border produced a border three times too thick, no radius at all
+and no background. It looks like a styling mistake rather than a scoping one, which is what makes
+it worth writing down.
+
+What to read instead is whatever the component's own token resolves to — here `--spectrum-gray-25`,
+`--spectrum-gray-500`, `--spectrum-border-width-100`, `--spectrum-corner-radius-100`. Those are
+global, both components sit on them, and the two now measure the same to the pixel and the colour.
+
+**An inner radius is the outer one less the border width.** A box with a 1px border and an 8px
+radius curves at 7px on the inside, and a child that uses 8px leaves a sliver of the box showing in
+each corner. The action group has `--mod-actiongroup-border-radius` for exactly this, and setting
+it on the frame also keeps each button's focus ring the right shape — the ring is drawn outside the
+button with a negative margin, so `overflow: hidden` on a wrapper would have cut it off.
+
+**Specificity against a generated stylesheet is counted, not guessed.** The group's own radius rule
+is four classes deep — `.spectrum-ActionGroup--compact@not(.spectrum-ActionGroup--quiet)
+.spectrum-ActionGroup-item@first-child` — and `@not()` counts what is inside it. A three-class
+override ties and leaves the outcome to whichever stylesheet the bundler put last.

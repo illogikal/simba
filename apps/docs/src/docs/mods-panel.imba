@@ -1,5 +1,7 @@
 import { t } from '../i18n/index'
 import { ColorField } from 'simba/color-field'
+import { FontField } from 'simba/font-field'
+import { SpacingField } from 'simba/spacing-field'
 import { Picker } from 'simba/picker'
 import { parseColor } from 'simba/color'
 import { variableNameIn } from 'simba/css-vars'
@@ -89,6 +91,25 @@ export tag ModsPanel
 			return options if name.indexOf(fragment) >= 0
 		null
 
+	# Which part of a typeface a hook sets, read off its name. `--mod-button-font-weight` is a
+	# weight and nothing else, so the row gets the font field narrowed to that one part rather
+	# than a text box that would take anything. `font-stlye` is upstream's spelling of one of
+	# them and is still read by a stylesheet, so it is matched too.
+	def fontFacetFor name
+		return 'family' if name.indexOf('font-family') >= 0
+		return 'weight' if name.indexOf('font-weight') >= 0
+		return 'size' if name.indexOf('font-size') >= 0
+		return 'style' if name.indexOf('font-style') >= 0 or name.indexOf('font-stlye') >= 0
+		return 'lineHeight' if name.indexOf('line-height') >= 0
+		null
+
+	# A hook that takes a length. The generator has already worked the kind out from the name, so
+	# this is only asking which kinds are lengths — and a font size, which is a length too, has
+	# gone to the font field by the time this is asked.
+	def isLengthHook name
+		const kind = facts[name] and facts[name].kind
+		kind == 'spacing' or kind == 'size' or kind == 'corner'
+
 	def isColor name
 		const override = playground.mods.get(name) or ''
 		# A reference is a color here even though it does not read as one: the whole point of
@@ -141,6 +162,36 @@ export tag ModsPanel
 				# What it is now, so the swatch shows the color about to be changed rather than an
 				# empty square. It is never written back.
 				placeholderColor=(resolved[name] or '')
+				ariaLabel=t("mods.overrideName", name: name)
+				@change=playground.setMod(name, e.detail.value)
+			>
+		elif fontFacetFor(name)
+			const facet = fontFacetFor(name)
+			const held = playground.mods.get(name) or ''
+			# One row sets one thing, so the field is narrowed to that part. Only the matching
+			# prop is filled: the other four would be a second value for a row that has one.
+			<FontField
+				facet=facet
+				family=(facet == 'family' ? held : '')
+				weight=(facet == 'weight' ? held : '')
+				fontSize=(facet == 'size' ? held : '')
+				fontStyle=(facet == 'style' ? held : '')
+				lineHeight=(facet == 'lineHeight' ? held : '')
+				size='S'
+				variables=yes
+				fullWidth=yes
+				showSample=no
+				label=''
+				ariaLabel=t("mods.overrideName", name: name)
+				@change=playground.setMod(name, e.detail.value)
+			>
+		elif isLengthHook(name)
+			<SpacingField
+				value=(playground.mods.get(name) or '')
+				size='S'
+				variables=yes
+				fullWidth=yes
+				placeholder=(resolved[name] or t('mods.value'))
 				ariaLabel=t("mods.overrideName", name: name)
 				@change=playground.setMod(name, e.detail.value)
 			>

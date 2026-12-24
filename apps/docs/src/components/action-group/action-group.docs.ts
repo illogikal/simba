@@ -67,15 +67,24 @@ export const actionGroupDocs = defineDocs({
 	slots: ["default"],
 	sample: {
 		imports: ["import { ActionButton } from 'simba/action-button'"],
-		// the sample follows the demo: with the labels shown, a button keeps its text
+		// The sample follows the demo, down to the first button being selected and the buttons
+		// taking their size and quietness from the group the way an app's would.
+		//
+		// Every flag is written `=yes`. A bare attribute sets no store field, so `<ActionButton
+		// item>` is a button the group cannot shape — code that reads as if it works and does
+		// not. The playground's own parser reads a bare flag as true, which would hide that.
 		children: (values) =>
 			[
 				["TextBold", "Bold"],
 				["TextItalic", "Italic"],
 				["TextUnderline", "Underline"],
-			].map(
-				([icon, label]) =>
-					`<ActionButton item icon='${icon}' label='${label}'${values.showLabels ? "" : " hideLabel"}>`,
-			),
+			].map(([icon, label], index) => {
+				const attrs = [`item=yes`, `icon='${icon}'`, `label='${label}'`];
+				if (!values.showLabels) attrs.push("hideLabel=yes");
+				if (index === 0) attrs.push("selected=yes");
+				if (values.size && values.size !== "M") attrs.push(`size='${values.size}'`);
+				if (values.quiet) attrs.push("quiet=yes");
+				return `<ActionButton ${attrs.join(" ")}>`;
+			}),
 	},
 });

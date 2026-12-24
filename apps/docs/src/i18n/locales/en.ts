@@ -132,6 +132,23 @@ export default {
 			progress: "Progress",
 		},
 		values: {
+			letterSpacing: "Letter spacing",
+			wordSpacing: "Word spacing",
+			transform: "Capitalisation",
+			decoration: "Decoration",
+			align: "Alignment",
+			verticalAlign: "Vertical align",
+			position: "Superscript",
+			caps: "Small caps",
+			numeric: "Figures",
+			features: "Font features",
+			more: "More typography",
+			all: "All five parts",
+			weight: "Weight",
+			size: "Size",
+			family: "Family",
+			style: "Style",
+			lineHeight: "Line height",
 			corners: "Corners",
 			circular: "Circular",
 			color: "Color",
@@ -297,6 +314,54 @@ export default {
 		},
 	},
 	components: {
+		"spacing-field": {
+			name: "Spacing field",
+			description:
+				"A length that can hold a variable. A stepper can only hold a number, and most of the lengths in a themed page are not numbers but names — so this is a text field with the spacing scale behind it, and what is typed is what is kept.",
+			props: {
+				value: {
+					description:
+						"The length, exactly as typed or picked: `12px`, `0`, `auto`, `var(--spectrum-spacing-200)`. Never rewritten into what it comes out as.",
+				},
+				label: { description: "The words above the field." },
+				placeholder: { description: "Shown while the field is empty." },
+				scale: {
+					description:
+						"The tokens the list offers, one per line or separated by commas. Empty means Spectrum's own spacing scale.",
+				},
+				variables: {
+					description:
+						"Also offer the variables the page itself declares, narrowed to the ones that come out as a length.",
+				},
+				size: { description: "Size of the field and its controls." },
+				quiet: { description: "Drops the field's border until it is used." },
+				sideLabel: { description: "The label beside the field rather than above it." },
+				fullWidth: { description: "The field fills what contains it." },
+				validation: { description: "Valid, invalid, or neither." },
+				helpText: { description: "A line under the field." },
+				errorText: { description: "Replaces the help text while the field is invalid." },
+				required: { description: "The form will not send without it." },
+				readOnly: { description: "Shown and read out, but not to be changed." },
+				disabled: { description: "The field cannot be used." },
+				name: { description: "The name a form would send the value under." },
+				resolved: { description: "What the variable in the field comes out as here. Written by the component." },
+				chain: { description: "The names a variable passes through to get to its value. Written by the component." },
+				open: { description: "Whether the list is up." },
+			},
+			presets: {
+				default: "Default",
+				aPlainLength: "A plain length",
+				pageVariables: "The page's own variables",
+				sideLabel: "Label beside it",
+				invalid: "Invalid",
+				disabled: "Disabled",
+			},
+			events: {
+				change: "The length changed.",
+				input: "The length is being typed.",
+				open: "The list went up or came down.",
+			},
+		},
 		"color-field-group": {
 			name: "Color field group",
 			description:
@@ -2271,6 +2336,102 @@ export default {
 				confirm: "Confirm",
 			},
 		},
+		"font-field": {
+			name: "Font field",
+			description:
+				"A typeface, set either whole or one part at a time. Family, weight, size, style and line height only make sense together, so by default all five are drawn with a line of sample text under them; a `facet` narrows the field to one part for a row that has only one to give.",
+			props: {
+				family: {
+					description:
+						"The font family, exactly as typed or picked — a stack, or `var(--spectrum-serif-font-family-stack)`.",
+				},
+				weight: {
+					description:
+						"The font weight, kept as written. A name rather than a number is what a themed page usually holds.",
+				},
+				fontSize: { description: "The font size. Held as `fontSize` because `size` is the control's own size." },
+				fontStyle: {
+					description: "The font style. Held as `fontStyle` because `style` is the element's inline style.",
+				},
+				lineHeight: { description: "The line height, a number or a length." },
+				facet: { description: "Which single part the field is. Empty draws all five." },
+				label: { description: "The words above the field, or above the five rows." },
+				sample: { description: "The words drawn in whatever the field currently holds." },
+				showSample: { description: "Draw the sample line under the rows." },
+				variables: {
+					description:
+						"Also offer the variables the page itself declares, narrowed to the ones that can work for the part being set. This is how Spectrum's type ramp is reached.",
+				},
+				letterSpacing: {
+					description: "The space between letters, kept as typed. A length or `normal`.",
+				},
+				wordSpacing: {
+					description: "The space between words, kept as typed.",
+				},
+				textTransform: {
+					description: "Capitalisation: `uppercase`, `lowercase`, `capitalize`, or none.",
+				},
+				textDecoration: {
+					description: "The line through, under or over the text.",
+				},
+				textAlign: {
+					description: "How the lines sit in the space they are given.",
+				},
+				verticalAlign: {
+					description:
+						"Where the text sits against the line's baseline. This moves the baseline, which `Superscript` does not.",
+				},
+				variantPosition: {
+					description:
+						"Asks the font for its own superscript or subscript glyphs. A font without them is left as it is, so this can look like it does nothing.",
+				},
+				variantCaps: {
+					description: "Small caps and the rest of the case variants the font carries.",
+				},
+				variantNumeric: {
+					description:
+						"Which figures the font uses — `tabular-nums` for a column of numbers that lines up, `oldstyle-nums` for text.",
+				},
+				fontFeatures: {
+					description: "OpenType features by tag, as CSS takes them: `'tnum' 1`.",
+				},
+				extras: {
+					description: "Draw the last button of the group, which opens the rest of typography.",
+				},
+				keywords: {
+					description:
+						"Offer the plain CSS keywords each part takes — `bold`, `oblique`, `sans-serif` — beside the tokens. Spectrum's scales do not cover any of these properties.",
+				},
+				size: { description: "Size of the fields and their controls." },
+				quiet: { description: "Drops the border until the field is used." },
+				sideLabel: { description: "The labels beside the fields rather than above them." },
+				fullWidth: { description: "The field fills what contains it." },
+				validation: { description: "Valid, invalid, or neither." },
+				helpText: { description: "A line under the field." },
+				errorText: { description: "Replaces the help text while the field is invalid." },
+				required: { description: "The form will not send without it." },
+				readOnly: { description: "Shown and read out, but not to be changed." },
+				disabled: { description: "The field cannot be used." },
+				name: { description: "The name a form would send the parts under; each row adds its own." },
+				resolved: {
+					description: "What each part comes out as here, as `facet=value` pairs. Written by the component.",
+				},
+				openFacet: { description: "Which part's list is up, if any." },
+			},
+			presets: {
+				default: "Default",
+				aSerifBody: "A serif body",
+				oneFacet: "One part only",
+				plainValues: "Plain values",
+				pageVariables: "The page's own variables",
+				disabled: "Disabled",
+			},
+			events: {
+				change: "A part changed.",
+				input: "A part is being typed.",
+				open: "A list went up or came down.",
+			},
+		},
 		"floating-action-button": {
 			name: "Floating action button",
 			description:
@@ -3432,6 +3593,10 @@ export default {
 			description:
 				"Buttons let people take an action or navigate. Use one accent button for the most important action in a view, and primary or secondary buttons for the rest.",
 			props: {
+				uiIcon: {
+					description:
+						"A Spectrum UI icon drawn inline — a chevron, a cross — rather than a workflow icon fetched by name. The two sets are separate: `icon` cannot draw one of these.",
+				},
 				label: {
 					description:
 						'Text of the button. Written as the tag\'s content (`<Button> "Save"`) or as `label=`. With `hideLabel`, it becomes the accessible name.',

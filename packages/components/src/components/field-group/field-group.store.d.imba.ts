@@ -22,6 +22,7 @@ export interface FieldGroupInstance extends FieldGroupProps, StoreActions<FieldG
 	readonly ariaInvalid: unknown;
 	readonly layoutClass: string;
 	readonly labelClass: string;
+	readonly sizeClass: string;
 	readonly shownHelp: string;
 	readonly showsHelp: boolean;
 	readonly helpVariant: string;

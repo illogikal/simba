@@ -26,6 +26,11 @@ export const ButtonStore = types.compose('ButtonStore', ActionRunner, types.mode
 	size: types.optional(types.enumeration('ButtonSize', BUTTON_SIZES), 'M')
 	label: types.optional(types.string, '')
 	icon: types.optional(types.string, '')
+	# A Spectrum UI icon — a chevron, a cross, a tick — drawn inline rather than fetched like a
+	# workflow icon. They are different sets: `icon` names one of the workflow icons the loader
+	# brings down, and asking it for `ChevronDown100` gets an empty box. A split button's chevron
+	# is the reason this exists; it had been passed as a child, which a Button never renders.
+	uiIcon: types.optional(types.string, '')
 	iconAfter: types.optional(types.boolean, no)
 	hideLabel: types.optional(types.boolean, no)
 	noWrap: types.optional(types.boolean, no)

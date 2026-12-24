@@ -40,7 +40,7 @@ export tag FieldGroup
 
 	def render
 		<self.spectrum-FieldGroup-host>
-			<div.spectrum-FieldGroup.{store.layoutClass}.{store.labelClass}
+			<div.spectrum-FieldGroup.{store.layoutClass}.{store.labelClass}.{store.sizeClass}
 				.spectrum-FieldGroup-host--disabled=store.disabled
 				role='group'
 				ariaInvalid=store.ariaInvalid
