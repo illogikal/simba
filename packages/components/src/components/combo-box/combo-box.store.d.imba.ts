@@ -14,6 +14,7 @@ export interface ComboBoxProps {
 	selectedWord: string;
 	text: string;
 	label: string;
+	sideLabel: boolean;
 	placeholder: string;
 	filter: "contains" | "starts" | "none";
 	size: "S" | "M" | "L" | "XL";

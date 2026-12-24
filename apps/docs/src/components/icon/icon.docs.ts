@@ -1,4 +1,4 @@
-import { ICON_SIZES } from "simba/icon";
+import { ICON_SETS, ICON_SIZES } from "simba/icon";
 import { defineDocs, enumOptions } from "../../docs/spec";
 
 export const iconDocs = defineDocs({
@@ -22,6 +22,17 @@ export const iconDocs = defineDocs({
 			group: "icon",
 			options: enumOptions(ICON_SIZES, "raw"),
 		},
+		iconSet: {
+			type: "enum",
+			default: "workflow",
+			group: "icon",
+			options: enumOptions(ICON_SETS),
+		},
+		fill: {
+			type: "string",
+			default: "",
+			group: "appearance",
+		},
 		label: {
 			type: "string",
 			default: "",
@@ -38,5 +49,7 @@ export const iconDocs = defineDocs({
 		{ id: "largeLabelled", values: { name: "Star", size: "XL", label: "Favorite" } },
 		{ id: "directionAware", values: { name: "ChevronRight", size: "L", flipRtl: true } },
 		{ id: "small", values: { name: "Checkmark", size: "S" } },
+		{ id: "filled", values: { name: "Delete", size: "L", fill: "var(--spectrum-negative-content-color-default)" } },
+		{ id: "uiIcon", values: { iconSet: "ui", name: "ChevronDown100" } },
 	],
 });

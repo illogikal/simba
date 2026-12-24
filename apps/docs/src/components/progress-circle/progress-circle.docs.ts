@@ -27,6 +27,11 @@ export const progressCircleDocs = defineDocs({
 			group: "appearance",
 			options: enumOptions(PROGRESS_CIRCLE_COLORS, "auto"),
 		},
+		staticWhite: {
+			type: "boolean",
+			default: false,
+			group: "appearance",
+		},
 		indeterminate: {
 			type: "boolean",
 			default: false,
@@ -52,5 +57,6 @@ export const progressCircleDocs = defineDocs({
 		{ id: "overAnImage", values: { color: "current", indeterminate: true } },
 	],
 	// on the dark stage the text, and so a `current` circle, is white
-	stage: (values) => (values.color === "current" ? "dark" : "default"),
+	// and a static white one belongs on a dark background
+	stage: (values) => (values.color === "current" || values.staticWhite ? "dark" : "default"),
 });

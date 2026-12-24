@@ -134,6 +134,9 @@ const de: Messages = {
 			progress: "Fortschritt",
 		},
 		values: {
+			overflow: "Überlauf",
+			workflow: "Workflow",
+			ui: "UI",
 			letterSpacing: "Laufweite",
 			wordSpacing: "Wortabstand",
 			transform: "Groß- und Kleinschreibung",
@@ -597,6 +600,10 @@ const de: Messages = {
 			description:
 				"Mehrere Tags in einer Reihe, die bei Platzmangel in die nächste Zeile umbrechen. Die Gruppe ist ein Tabstopp, die Pfeiltasten wechseln zwischen den Tags darin, und die Rücktaste entfernt eines, wo die Gruppe das erlaubt.",
 			props: {
+				invalid: {
+					description:
+						"Jedes Tag im ungültigen Stil von Spectrum, für eine Liste, die das Formular als Ganzes abgelehnt hat. Als Kinder geschriebene Tags entscheiden selbst.",
+				},
 				tags: { description: "Die Tags, eines pro Zeile oder durch Kommas getrennt." },
 				label: { description: "Worum es in der Gruppe geht; wird mit vorgelesen." },
 				size: { description: "Größe aller Tags in der Gruppe." },
@@ -608,6 +615,7 @@ const de: Messages = {
 				active: { description: "Auf welchem Tag die Pfeiltasten stehen." },
 			},
 			presets: {
+				invalid: "Ungültig",
 				default: "Standard",
 				removable: "Mit Kreuzen",
 				picking: "Mehrere auf einmal",
@@ -955,6 +963,10 @@ const de: Messages = {
 			description:
 				"Eine Zahl, die durch Schieben eines Griffs auf einer Schiene gewählt wird. Für Werte, bei denen das Gefühl mehr zählt als die Ziffern — Lautstärke, Preisgrenze, Weichheit eines Pinsels.",
 			props: {
+				fillColor: {
+					description:
+						"Die Farbe des gefüllten Teils der Spur oder des Bereichs zwischen den Griffen eines Intervalls, als beliebige CSS-Farbe. Leer ist die von Spectrum.",
+				},
 				value: { description: "Die Zahl des Griffs. Bei einem Bereich die des ersten Griffs." },
 				secondValue: {
 					description:
@@ -985,6 +997,7 @@ const de: Messages = {
 				name: { description: "Unter welchem Namen ein Formular die Zahl bzw. die beiden Zahlen sendet." },
 			},
 			presets: {
+				fillColor: "Eigene Füllfarbe",
 				default: "Standard",
 				filled: "Gefüllte Schiene",
 				fromMiddle: "Aus der Mitte gefüllt",
@@ -2191,7 +2204,10 @@ const de: Messages = {
 					description:
 						"Welcher Reiter offen ist, über seinen Schlüssel. Leer öffnet den ersten, der sich öffnen lässt.",
 				},
-				orientation: { description: "In welche Richtung die Leiste läuft und auf welcher Seite die Linie sitzt." },
+				orientation: {
+					description:
+						"In welche Richtung die Leiste läuft und auf welcher Seite die Linie sitzt. Überlauf legt die Reiter in eine Auswahl, für wenig Platz.",
+				},
 				size: { description: "Größe der Namen in der Leiste." },
 				quiet: { description: "Ohne Hintergrund und ohne Trennlinie, für Reiter in etwas, das schon Kanten hat." },
 				compact: { description: "Enger, für eine Leiste in einem Bereich oder einer Werkzeugleiste." },
@@ -2205,6 +2221,7 @@ const de: Messages = {
 				},
 			},
 			presets: {
+				overflow: "Überlauf",
 				default: "Standard",
 				emphasized: "Betont",
 				quiet: "Ruhig",
@@ -2536,6 +2553,19 @@ const de: Messages = {
 			description:
 				"Ein Feld mit einem Kalender darunter, für einen Tag oder einen Zeitraum. Tage gehen als schlichtes Datum hinein und heraus – ohne Uhrzeit und ohne Zeitzone.",
 			props: {
+				withTime: {
+					description:
+						"Fragt neben dem Tag auch eine Uhrzeit ab, in einem Zeitfeld unter dem Kalender. Das Feld zeigt dann beides.",
+				},
+				time: {
+					description:
+						"Die Uhrzeit als HH:MM im 24-Stunden-Format. Angezeigt wird sie so, wie die Lesenden es gewohnt sind.",
+				},
+				endTime: { description: "Die Uhrzeit am Ende eines Zeitraums, als HH:MM." },
+				required: {
+					description:
+						"Ein Tag muss gewählt werden. Die Beschriftung bekommt das Sternchen von Spectrum, und das Feld wird als Pflichtfeld vorgelesen.",
+				},
 				value: { placeholder: "2027-03-10", description: "Der gewählte Tag." },
 				end: { placeholder: "2027-03-17", description: "Das andere Ende, wenn ein Zeitraum gewählt wird." },
 				range: { description: "Zwei Tage wählen statt einen." },
@@ -2575,6 +2605,8 @@ const de: Messages = {
 				},
 			},
 			presets: {
+				dateTime: "Tage und Uhrzeiten",
+				required: "Pflichtfeld",
 				default: "Standard",
 				range: "Ein Zeitraum",
 				bounded: "Innerhalb eines Monats",
@@ -2583,7 +2615,8 @@ const de: Messages = {
 				invalid: "Geprüft und falsch",
 			},
 			events: {
-				change: "Ein Tag wurde gewählt. Das Detail trägt den Tag und bei einem Zeitraum sein Ende.",
+				change:
+					"Ein Tag wurde gewählt. Das Detail trägt den Tag und bei einem Zeitraum sein Ende. Mit Uhrzeit enthält das Detail auch die Uhrzeiten, und die Zeitfelder lösen es ebenfalls aus.",
 				open: "Der Kalender hat sich geöffnet oder geschlossen.",
 			},
 		},
@@ -2592,6 +2625,7 @@ const de: Messages = {
 			description:
 				"Ein Textfeld mit einer Liste darunter – zum Auswählen aus vielen, wenn Tippen schneller ist als Blättern.",
 			props: {
+				sideLabel: { description: "Die Beschriftung neben dem Feld statt darüber." },
 				options: {
 					placeholder: "gb=Vereinigtes Königreich, fr=Frankreich, de=Deutschland!",
 					description:
@@ -2625,6 +2659,7 @@ const de: Messages = {
 				},
 			},
 			presets: {
+				sideLabel: "Beschriftung daneben",
 				default: "Standard",
 				starts: "Nach Wortanfang",
 				quiet: "Leise",
@@ -3173,13 +3208,19 @@ const de: Messages = {
 			props: {
 				size: {
 					description:
-						"Größe der Abstände zwischen den Schaltflächen. Ihre eigene Größe bringen die Schaltflächen mit.",
+						"Größe der Schaltflächen in der Gruppe. S verkleinert auch die Abstände zwischen ihnen; M lässt jeder Schaltfläche ihre eigene Größe.",
 				},
 				vertical: { description: "Stapelt die Schaltflächen in einer Spalte, jede so breit wie die breiteste." },
 				alignment: { description: "Wo die Schaltflächen sitzen, wenn die Gruppe mehr Platz hat als sie braucht." },
 				label: { description: "Wofür die Schaltflächen da sind, wird vor ihnen vorgelesen." },
 			},
-			presets: { default: "Standard", vertical: "Vertikal", end: "Am Ende ausgerichtet", compact: "Kompakt" },
+			presets: {
+				default: "Standard",
+				vertical: "Vertikal",
+				end: "Am Ende ausgerichtet",
+				compact: "Kompakt",
+				large: "Groß",
+			},
 			slots: { default: "Die Schaltflächen." },
 			demo: { save: "Speichern", cancel: "Abbrechen" },
 		},
@@ -3212,6 +3253,11 @@ const de: Messages = {
 			description:
 				"Eine Schaltfläche, die ein kurzes Menü mit möglichen Aktionen öffnet. Die Zeilen sind ihre Kinder; eine Auswahl meldet, was gewählt wurde, und schließt das Menü.",
 			props: {
+				placement: {
+					description:
+						"Auf welcher Seite der Schaltfläche das Menü aufgeht. Ist dort kein Platz, wechselt es auf die andere Seite.",
+				},
+				tip: { description: "Gibt dem Menü ein kleines Dreieck, das auf die Schaltfläche zurückzeigt." },
 				size: { description: "Größe der Schaltfläche und der Zeilen." },
 				label: {
 					description:
@@ -3223,7 +3269,7 @@ const de: Messages = {
 				disabled: { description: "Die Schaltfläche lässt sich nicht drücken und das Menü nicht öffnen." },
 				open: { description: "Ob das Menü zu sehen ist. Jedes andere Schließen kommt hier an." },
 			},
-			presets: { default: "Standard", open: "Offen", quiet: "Leise", disabled: "Deaktiviert" },
+			presets: { default: "Standard", open: "Offen", quiet: "Leise", disabled: "Deaktiviert", tip: "Mit Spitze" },
 			demo: {
 				rename: "Umbenennen",
 				duplicate: "Duplizieren",
@@ -3383,6 +3429,18 @@ const de: Messages = {
 			description:
 				"Eine Reihe — oder Spalte — von Aktionsschaltflächen, die zusammengehören: eine Symbolleiste. Die Schaltflächen sind ihre Kinder und behalten ihren eigenen Zustand; die Gruppe ordnet sie an, benennt das Ganze und lässt die Pfeiltasten zwischen ihnen wechseln.",
 			props: {
+				emphasized: {
+					description:
+						"Jeder Button der Gruppe zeigt seinen ausgewählten Zustand in der Akzentfarbe, als hätte jeder `emphasized`.",
+				},
+				static: {
+					description:
+						"Jeder Button der Gruppe in Spectrums statischem Weiß oder Schwarz, für eine Werkzeugleiste auf einem Foto oder einem farbigen Banner. Ein Button mit eigenem `static` behält es.",
+				},
+				iconOnly: {
+					description: "Jeder Button zeigt nur sein Symbol; seine Beschriftung bleibt sein zugänglicher Name.",
+				},
+				disabled: { description: "Deaktiviert alle Buttons der Gruppe auf einmal." },
 				label: {
 					description:
 						"Der zugängliche Name der Gruppe. Eine Symbolleiste aus Symbolschaltflächen sagt ohne ihn nichts über sich aus.",
@@ -3472,6 +3530,10 @@ const de: Messages = {
 			description:
 				"Aktionsschaltflächen sind die kleinen Schaltflächen in Symbolleisten und Aktionsgruppen. Anders als ein Button haben sie einen eigenen Zustand – ausgewählt oder nicht – passend für „Fett“, „Listenansicht“, „Raster anzeigen“.",
 			props: {
+				hasPopup: {
+					description:
+						"Was der Button öffnet, für Screenreader (`aria-haspopup`): `menu`, `listbox`, `tree`, `grid` oder `dialog`, oder `true` für ein Menü. Sichtbar ändert sich nichts; das Eckzeichen zeichnet `hold`.",
+				},
 				label: {
 					description: "Text der Schaltfläche. Mit `hideLabel` bleibt er als zugänglicher Name.",
 				},
@@ -3817,6 +3879,14 @@ const de: Messages = {
 			description:
 				"Ein Spectrum-Workflow-Symbol nach Namen, gezeichnet in der aktuellen Textfarbe. Geben Sie ein Label an, wenn es allein eine Bedeutung trägt; lassen Sie das Label leer, wenn der danebenstehende Text bereits dasselbe sagt.",
 			props: {
+				iconSet: {
+					description:
+						"Welche Art Symbol der Name meint: ein Workflow-Symbol aus einem Symbolpaket oder eines der UI-Symbole von Spectrum (etwa Chevron100), deren Größe im Namen steckt.",
+				},
+				fill: {
+					description:
+						"Die Farbe, in der das Symbol gezeichnet wird, als beliebige CSS-Farbe. Leer übernimmt die Farbe des umgebenden Texts.",
+				},
 				name: {
 					description:
 						"Workflow-Symbolname (`Edit`, `Delete`, `Star` …). Das Symbole-Feld schlägt jeden verfügbaren Namen vor.",
@@ -3835,6 +3905,8 @@ const de: Messages = {
 				},
 			},
 			presets: {
+				filled: "Eigene Farbe",
+				uiIcon: "Ein UI-Symbol",
 				default: "Standard",
 				largeLabelled: "Groß, mit Label",
 				directionAware: "Richtungsbewusst",
@@ -3846,6 +3918,7 @@ const de: Messages = {
 			description:
 				"Zeigt an, dass etwas lädt oder wie weit ein Vorgang fortgeschritten ist. Unbestimmt, wenn die Dauer unbekannt ist; mit einem Wert (0–100), wenn sie es ist.",
 			props: {
+				staticWhite: { description: "Weiß, was das Thema auch sagt — für einen Kreis auf Bild oder farbiger Fläche." },
 				ownColor: {
 					description: "Eine eigene Farbe der Seite für den gefüllten Teil des Rings.",
 				},

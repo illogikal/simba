@@ -14,6 +14,7 @@ export interface TagGroupProps {
 	selection: "none" | "single" | "multiple";
 	selected: string;
 	emphasized: boolean;
+	invalid: boolean;
 	disabled: boolean;
 	active: number;
 }

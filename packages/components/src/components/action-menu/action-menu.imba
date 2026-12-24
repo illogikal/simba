@@ -32,6 +32,7 @@ export tag ActionMenuItem < MenuItem
 #       <ActionMenuItem label='Delete'>
 #
 #   <ActionMenu size='L' quiet alignment='end'>
+#   <ActionMenu placement='end' alignment='center' tip>      # beside the button, with a tip
 #   <ActionMenu store=myStore @select=(do console.log($1.detail.value))>
 #
 # The list opens in a <Popover>, which is where the top layer, the placement, and the Escape
@@ -118,7 +119,7 @@ export tag ActionMenu
 			button.setAttribute('aria-expanded', store.open ? 'true' : 'false')
 
 	def render
-		<self.spectrum-ActionMenu-host @keydown=handleKeydown>
+		<self.spectrum-ActionMenu-host .spectrum-ActionMenu-host--tip=store.tip @keydown=handleKeydown>
 			# the click is taken on a wrapper of ours: @click written on the ActionButton itself
 			# would be setting the same handler slot the button already uses for its own
 			<span.spectrum-ActionMenu-trigger @click=toggleMenu>
@@ -134,14 +135,18 @@ export tag ActionMenu
 					selected=store.open
 				>
 			# `card=no`: the menu paints its own, and a popover card around it would be a box
-			# inside a box. It is never narrower than the button it came from.
+			# inside a box. With a tip it is the other way round: the tip belongs to the popover's
+			# card, so the popover paints the card and the menu's own steps aside (the
+			# `--tip` rules in the local styles). It is never narrower than the button it came from.
 			<Popover$popup
 				popupClass='spectrum-ActionMenu-popup'
 				anchor=$trigger
 				gap=GAP
+				placement=store.placement
 				alignment=store.alignment
 				minWidth=yes
-				card=no
+				card=store.tip
+				tip=store.tip
 				open=store.open
 				@open=handlePopover
 				@dismiss=handleDismiss

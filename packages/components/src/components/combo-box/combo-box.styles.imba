@@ -1784,6 +1784,26 @@ global css .spectrum-ComboBox-host
 global css .spectrum-ComboBox-label
 	display: block
 
+# A side label is a column of its own, and the field and the words under it share the other
+# one, so the help text lines up with the field rather than going under the label. Spectrum's
+# `FieldLabel--left` gives the label its own inline-end padding and top margin; the label sits
+# on the field's first line of text (`baseline`), as the Picker's side label does.
+global css .spectrum-ComboBox-host.is-side-label
+	display: inline-grid
+	grid-template-columns: auto auto
+	align-items: baseline
+	column-gap: var(--spectrum-spacing-100)
+
+global css .spectrum-ComboBox-host.is-side-label .spectrum-ComboBox-label
+	grid-row: 1
+
+global css .spectrum-ComboBox-host.is-side-label > *@not(.spectrum-ComboBox-label)
+	grid-column: 2
+
+global css .spectrum-ComboBox-host.is-side-label.is-full-width
+	display: grid
+	grid-template-columns: auto 1fr
+
 # The list is a native popover, so the browser puts it in the top layer, where no parent's
 # overflow can cut it off — and gives it a border, a background and padding of its own, which
 # Spectrum's popover inside it already draws. Both of those — where the popup is, and taking

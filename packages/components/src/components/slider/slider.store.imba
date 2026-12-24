@@ -36,6 +36,9 @@ export const SliderStore = types.model('SliderStore', {
 	# where the fill starts from, for a slider that runs either side of a middle, like a
 	# balance control. Only read while `filled` is on and `range` is off.
 	fillFrom: types.optional(types.number, 0)
+	# The color of the filled part of the track — the fill, or the span between a range's two
+	# handles — as any CSS color. Empty is Spectrum's own. A ramp has no fill to color.
+	fillColor: types.optional(types.string, '')
 	label: types.optional(types.string, '')
 	# the number itself, at the end of the label row
 	showValue: types.optional(types.boolean, yes)
@@ -106,6 +109,10 @@ export const SliderStore = types.model('SliderStore', {
 			store.tickItems.some(do $1.label.length > 0)
 
 		# the span of track drawn as filled, as inline styles
+		# the fill's own color, as Spectrum's hook, for the controls the track pieces are in
+		get fillColorStyle
+			store.fillColor ? "--mod-slider-track-fill-color: {store.fillColor}" : ''
+
 		get fillStyle
 			if store.range
 				"inset-inline-start: {store.lowPercent}%; inline-size: {store.highPercent - store.lowPercent}%"

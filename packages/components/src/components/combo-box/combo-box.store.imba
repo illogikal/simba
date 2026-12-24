@@ -45,6 +45,8 @@ export const ComboBoxStore = types.model('ComboBoxStore', {
 	selectedWord: types.optional(types.string, do strings.selected)
 	text: types.optional(types.string, '')
 	label: types.optional(types.string, '')
+	# the label beside the field rather than above it
+	sideLabel: types.optional(types.boolean, no)
 	placeholder: types.optional(types.string, '')
 	filter: types.optional(types.enumeration('ComboBoxFilter', COMBO_BOX_FILTERS), 'contains')
 	size: types.optional(types.enumeration('ComboBoxSize', COMBO_BOX_SIZES), 'M')

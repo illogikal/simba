@@ -24,6 +24,7 @@ export * from './combo-box.store'
 #   <ComboBox label='Country' options=countries @change=(do pick($1.detail.value))>
 #   <ComboBox store=picker filter='starts' size='L'>
 #   <ComboBox options='gb=United Kingdom,fr=France,de=Germany!' loading>
+#   <ComboBox label='Country' sideLabel>         # the label beside the field
 #
 # Options are given as one string — a line or a comma each, `value=Label` where the value
 # differs from the label, ending in `!` for a row that cannot be picked — so a page can write
@@ -156,9 +157,14 @@ export tag ComboBox
 
 	<self.spectrum-ComboBox-host
 		.is-full-width=store.fullWidth
+		.is-side-label=(store.sideLabel and !!store.label)
 	>
 		if store.label
-			<label$fieldLabel.spectrum-FieldLabel.spectrum-ComboBox-label for=(self.id or null)> store.label
+			<label$fieldLabel.spectrum-FieldLabel.spectrum-ComboBox-label
+				.spectrum-FieldLabel--left=store.sideLabel
+				.{"spectrum-FieldLabel--size{store.size}"}
+				for=(self.id or null)
+			> store.label
 		<div$field.spectrum-Combobox.{store.sizeClass}
 			.spectrum-Combobox--quiet=store.quiet
 			.is-open=store.open

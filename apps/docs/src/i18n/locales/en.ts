@@ -132,6 +132,9 @@ export default {
 			progress: "Progress",
 		},
 		values: {
+			overflow: "Overflow",
+			workflow: "Workflow",
+			ui: "UI",
 			letterSpacing: "Letter spacing",
 			wordSpacing: "Word spacing",
 			transform: "Capitalisation",
@@ -581,6 +584,10 @@ export default {
 			description:
 				"Several tags laid out in a row, wrapping onto the next line as they run out of room. The group is one tab stop, and the arrow keys move between the tags inside it; Backspace takes one away where the group says they can be.",
 			props: {
+				invalid: {
+					description:
+						"Every tag in Spectrum's invalid style, for a list the form turned down as a whole. Tags written as children say for themselves.",
+				},
 				tags: { description: "The tags, one per line or separated by commas." },
 				label: { description: "What the group is of, read out with it." },
 				size: { description: "Size of every tag in the group." },
@@ -592,6 +599,7 @@ export default {
 				active: { description: "Which tag the arrow keys are on." },
 			},
 			presets: {
+				invalid: "Invalid",
 				default: "Default",
 				removable: "With crosses",
 				picking: "Several at a time",
@@ -944,6 +952,10 @@ export default {
 			description:
 				"A number picked by sliding a handle along a track. For a figure whose feel matters more than its digits — a volume, a price ceiling, how soft a brush is.",
 			props: {
+				fillColor: {
+					description:
+						"The color of the filled part of the track, or of the span between a range's handles, as any CSS color. Empty is Spectrum's own.",
+				},
 				value: { description: "The handle's number. On a range, the first handle's." },
 				secondValue: {
 					description:
@@ -974,6 +986,7 @@ export default {
 				name: { description: "What a form would send the number, or the two numbers, under." },
 			},
 			presets: {
+				fillColor: "A fill color of its own",
 				default: "Default",
 				filled: "Filled track",
 				fromMiddle: "Filled from the middle",
@@ -2154,7 +2167,10 @@ export default {
 			description: "A strip of names for the panels of one thing, with one of them open and a line under it.",
 			props: {
 				selected: { description: "Which tab is open, by its key. Empty opens the first one that can be opened." },
-				orientation: { description: "Which way the strip runs, and which side the line sits on." },
+				orientation: {
+					description:
+						"Which way the strip runs, and which side the line sits on. Overflow puts the tabs in a picker, for a narrow space.",
+				},
 				size: { description: "Size of the names in the strip." },
 				quiet: { description: "No background and no divider, for tabs inside something that already has edges." },
 				compact: { description: "Tighter, for a strip in a panel or a toolbar." },
@@ -2168,6 +2184,7 @@ export default {
 				},
 			},
 			presets: {
+				overflow: "Overflow",
 				default: "Default",
 				emphasized: "Emphasized",
 				quiet: "Quiet",
@@ -2496,6 +2513,16 @@ export default {
 			description:
 				"A field with a calendar under it, for one day or for a range. Days go in and come out as plain dates, with no time and no zone to lose.",
 			props: {
+				withTime: {
+					description:
+						"Asks for a time of day as well as the day, in a time field under the calendar. The field then shows both.",
+				},
+				time: { description: "The time of day, as HH:MM on a 24-hour clock. Shown the reader's own way." },
+				endTime: { description: "The time at the far end of a range, as HH:MM." },
+				required: {
+					description:
+						"A day has to be picked. The label gets Spectrum's asterisk, and the field is read out as required.",
+				},
 				value: { placeholder: "2027-03-10", description: "The day that has been picked." },
 				end: { placeholder: "2027-03-17", description: "The far end, when a range is being picked." },
 				range: { description: "Pick two days rather than one." },
@@ -2533,6 +2560,8 @@ export default {
 				},
 			},
 			presets: {
+				dateTime: "Days and times",
+				required: "Required",
 				default: "Default",
 				range: "A range",
 				bounded: "Inside one month",
@@ -2541,7 +2570,8 @@ export default {
 				invalid: "Invalid",
 			},
 			events: {
-				change: "A day was picked. The detail carries the day and, on a range, its far end.",
+				change:
+					"A day was picked. The detail carries the day and, on a range, its far end. With a time, the detail carries the times too, and the time fields send it as well.",
 				open: "The calendar opened or shut.",
 			},
 		},
@@ -2550,6 +2580,7 @@ export default {
 			description:
 				"A text field with a list under it, for picking one of many when typing the first letters is quicker than scrolling.",
 			props: {
+				sideLabel: { description: "The label beside the field rather than above it." },
 				options: {
 					placeholder: "gb=United Kingdom, fr=France, de=Germany!",
 					description:
@@ -2583,6 +2614,7 @@ export default {
 				},
 			},
 			presets: {
+				sideLabel: "Label beside it",
 				default: "Default",
 				starts: "Matching the start",
 				quiet: "Quiet",
@@ -3113,12 +3145,21 @@ export default {
 			description:
 				"The buttons a dialog, a form or a card ends with — the ones that belong together and are read as a set.",
 			props: {
-				size: { description: "Size of the gaps between the buttons. The buttons carry their own sizes." },
+				size: {
+					description:
+						"Size of the buttons in the group. S also closes the gaps between them; M leaves each button its own size.",
+				},
 				vertical: { description: "Stacks the buttons in a column, each as wide as the widest." },
 				alignment: { description: "Where the buttons sit when the group has more room than they need." },
 				label: { description: "What the buttons are for, read out before them." },
 			},
-			presets: { default: "Default", vertical: "Vertical", end: "Aligned to the end", compact: "Compact" },
+			presets: {
+				default: "Default",
+				vertical: "Vertical",
+				end: "Aligned to the end",
+				compact: "Compact",
+				large: "Large",
+			},
 			slots: { default: "The buttons." },
 			demo: { save: "Save", cancel: "Cancel" },
 		},
@@ -3146,6 +3187,10 @@ export default {
 			description:
 				"A button that opens a short menu of things to do. The rows are its children; picking one says which was picked and shuts the menu.",
 			props: {
+				placement: {
+					description: "Which side of the button the menu opens on. It moves to the other side when there is no room.",
+				},
+				tip: { description: "Gives the menu a small triangle pointing back at the button." },
 				size: { description: "Size of the button and the rows." },
 				label: { description: "What the button does. It wears an icon and no words, so it says nothing without one." },
 				icon: {
@@ -3156,7 +3201,7 @@ export default {
 				disabled: { description: "The button cannot be pressed and the menu cannot be opened." },
 				open: { description: "Whether the menu is showing. Closing it any other way comes back here." },
 			},
-			presets: { default: "Default", open: "Open", quiet: "Quiet", disabled: "Disabled" },
+			presets: { default: "Default", open: "Open", quiet: "Quiet", disabled: "Disabled", tip: "With tip" },
 			demo: {
 				rename: "Rename",
 				duplicate: "Duplicate",
@@ -3303,6 +3348,16 @@ export default {
 			description:
 				"A row — or a column — of action buttons that belong together: a toolbar. The buttons are its children, and each keeps its own state; the group arranges them, names the set, and lets the arrow keys move between them.",
 			props: {
+				emphasized: {
+					description:
+						"Every button in the group shows its selected state in the accent color, as if each had `emphasized`.",
+				},
+				static: {
+					description:
+						"Every button in the group in Spectrum's static white or black, for a toolbar on a photo or a colored banner. A button with a `static` of its own keeps it.",
+				},
+				iconOnly: { description: "Every button shows its icon alone; its label stays as its accessible name." },
+				disabled: { description: "Disables every button in the group at once." },
 				label: {
 					description: "The group's accessible name. A toolbar of icon buttons says nothing about itself without one.",
 				},
@@ -3385,6 +3440,10 @@ export default {
 			description:
 				"Action buttons are the small buttons of toolbars and action groups. Unlike a button, one has a state of its own — selected or not — which suits “bold”, “list view”, “show grid”.",
 			props: {
+				hasPopup: {
+					description:
+						"What the button opens, for screen readers (`aria-haspopup`): `menu`, `listbox`, `tree`, `grid` or `dialog`, or `true` for a menu. Nothing changes on screen; `hold` draws the corner mark.",
+				},
 				label: {
 					description: "Text of the button. With `hideLabel`, it stays as the accessible name.",
 				},
@@ -3727,6 +3786,13 @@ export default {
 			description:
 				"A Spectrum workflow icon by name, drawn in the current text color. Give it a label when it carries meaning on its own; leave the label empty when text next to it already says the same.",
 			props: {
+				iconSet: {
+					description:
+						"Which kind of icon the name is: a workflow icon from an icon pack, or one of Spectrum's UI icons (such as Chevron100), whose size is in its name.",
+				},
+				fill: {
+					description: "The color the icon is drawn in, as any CSS color. Empty takes the color of the text around it.",
+				},
 				name: {
 					description:
 						"Workflow icon name (`Edit`, `Delete`, `Star` …). The Icons field suggests every available name.",
@@ -3744,6 +3810,8 @@ export default {
 				},
 			},
 			presets: {
+				filled: "A color of its own",
+				uiIcon: "A UI icon",
 				default: "Default",
 				largeLabelled: "Large, labelled",
 				directionAware: "Direction-aware",
@@ -3755,6 +3823,7 @@ export default {
 			description:
 				"Shows that something is loading or how far an operation has got. Indeterminate when the duration is unknown; with a value (0–100) when it is.",
 			props: {
+				staticWhite: { description: "White whatever the theme says, for a circle on a picture or a colored panel." },
 				ownColor: {
 					description: "A color of the page's own for the filled part of the ring.",
 				},

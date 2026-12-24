@@ -15,6 +15,9 @@ export const ProgressCircleStore = types.model('ProgressCircleStore', {
 	indeterminate: types.optional(types.boolean, no)
 	color: types.optional(types.enumeration('ProgressCircleColor', PROGRESS_CIRCLE_COLORS), 'default')
 	label: types.optional(types.string, do strings.loading)
+	# White whatever the theme says, for a circle on a picture or a colored panel
+	# (Spectrum's static white, as on the ProgressBar and the Meter).
+	staticWhite: types.optional(types.boolean, no)
 	# A color of the page's own, in place of the variant's. It is written inline as the very
 	# mod hook the variant already reads, so it outranks the stylesheet without a class of its own.
 	ownColor: types.optional(types.string, '')

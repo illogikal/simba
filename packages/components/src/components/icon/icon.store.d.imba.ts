@@ -2,6 +2,8 @@
 import type { IStateTreeNode } from "mobx-state-tree";
 import type { StoreActions, StoreModel } from "../../lib/store-tag";
 
+export declare const ICON_SETS: readonly ["workflow", "ui"];
+
 export declare const ICON_SIZES: readonly ["XXS", "XS", "S", "M", "L", "XL", "XXL"];
 
 export interface IconProps {
@@ -9,6 +11,8 @@ export interface IconProps {
 	size: "XXS" | "XS" | "S" | "M" | "L" | "XL" | "XXL";
 	label: string;
 	flipRtl: boolean;
+	iconSet: "workflow" | "ui";
+	fill: string;
 }
 
 export interface IconInstance extends IconProps, StoreActions<IconProps>, IStateTreeNode {
@@ -18,6 +22,9 @@ export interface IconInstance extends IconProps, StoreActions<IconProps>, IState
 	readonly loading: boolean;
 	readonly decorative: boolean;
 	readonly needsLoad: boolean;
+	readonly isUi: boolean;
+	readonly fillStyle: string;
+	readonly sizeClass: string;
 	readonly pixels: number;
 	load: () => Promise<import("./icon-loader").IconData | null>;
 	loaded: (name: string, icon: import("./icon-loader").IconData | null) => import("./icon-loader").IconData | null;

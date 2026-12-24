@@ -8,6 +8,10 @@ export { isQuietError, isRetryable, namedError } from '../../lib/action-store'
 
 export const ACTION_BUTTON_SIZES = ['XS', 'S', 'M', 'L', 'XL']
 
+# What the button opens, for `aria-haspopup`: 'none' for an ordinary button, 'true' (the same
+# as 'menu' to ARIA) or the kind of element that pops up.
+export const ACTION_BUTTON_POPUPS = ['none', 'true', 'menu', 'listbox', 'tree', 'grid', 'dialog']
+
 # The same nine the Button has, plus 'neutral': Spectrum's own action button, which is what
 # one looks like in a toolbar and so the default here.
 export const ACTION_BUTTON_VARIANTS = [
@@ -61,14 +65,46 @@ export const ActionButtonStore = types.compose('ActionButtonStore', ActionRunner
 	# what the selected state means to assistive tech: a toggle ('pressed'), one of several
 	# ('checked'), or a menu trigger ('expanded')
 	toggles: types.optional(types.boolean, yes)
-}).views(do(store)
+	# says the button opens something (aria-haspopup): a menu, a listbox, a dialog. It changes
+	# nothing that can be seen; `hold` draws the corner mark.
+	hasPopup: types.optional(types.enumeration('ActionButtonPopup', ACTION_BUTTON_POPUPS), 'none')
+}).volatile(do
+	# The store of the <ActionGroup> this button is an item of, set by the tag when it mounts.
+	# Its quiet, emphasized, disabled, static and iconOnly add to the button's own.
+	{ group: null }
+).views(do(store)
 	{
+		# the group, only while the button is one of its items
+		get inGroup
+			store.item and store.group ? store.group : null
+
+		get isQuiet
+			store.quiet or !!(store.inGroup and store.inGroup.quiet)
+
+		get isEmphasized
+			store.emphasized or !!(store.inGroup and store.inGroup.emphasized)
+
+		get isDisabled
+			store.disabled or !!(store.inGroup and store.inGroup.disabled)
+
+		# the button's own static color, or else its group's
+		get shownStatic
+			if store.static != 'none' then store.static
+			elif store.inGroup then store.inGroup.static
+			else 'none'
+
+		get hidesLabel
+			store.hideLabel or !!(store.inGroup and store.inGroup.iconOnly)
+
+		get ariaHasPopup
+			store.hasPopup == 'none' ? null : store.hasPopup
+
 		get sizeClass
 			"spectrum-ActionButton--size{store.size}"
 
 		get staticClass
-			if store.static == 'white' then 'spectrum-ActionButton--staticWhite'
-			elif store.static == 'black' then 'spectrum-ActionButton--staticBlack'
+			if store.shownStatic == 'white' then 'spectrum-ActionButton--staticWhite'
+			elif store.shownStatic == 'black' then 'spectrum-ActionButton--staticBlack'
 			else ''
 
 		# what it shows right now: an outcome replaces the variant, the icon and the label
@@ -88,7 +124,7 @@ export const ActionButtonStore = types.compose('ActionButtonStore', ActionRunner
 			store.look == 'outline' ? 'spectrum-ActionButton--outline' : ''
 
 		get iconOnly
-			store.shownIcon.length > 0 and (store.hideLabel or store.label.length == 0)
+			store.shownIcon.length > 0 and (store.hidesLabel or store.label.length == 0)
 
 		get showLabel
 			not store.iconOnly
@@ -115,6 +151,7 @@ export const ActionButtonStore = types.compose('ActionButtonStore', ActionRunner
 ).actions(do(store)
 	Object.assign(storeActions(store), {
 		toggle: do store.selected = not store.selected
+		setGroup: do(group) store.group = group # type: (group: unknown) => void
 	})
 ))
 

@@ -5,6 +5,8 @@ export { isQuietError, isRetryable, namedError } from "../../lib/action-store.im
 
 export declare const ACTION_BUTTON_LOOKS: readonly ["fill", "outline"];
 
+export declare const ACTION_BUTTON_POPUPS: readonly ["none", "true", "menu", "listbox", "tree", "grid", "dialog"];
+
 export declare const ACTION_BUTTON_SIZES: readonly ["XS", "S", "M", "L", "XL"];
 
 export declare const ACTION_BUTTON_STATIC: readonly ["none", "white", "black"];
@@ -44,6 +46,7 @@ export interface ActionButtonProps {
 	item: boolean;
 	static: "none" | "white" | "black";
 	toggles: boolean;
+	hasPopup: "none" | "true" | "menu" | "listbox" | "tree" | "grid" | "dialog";
 }
 
 export interface ActionButtonInstance extends ActionButtonProps, StoreActions<ActionButtonProps>, IStateTreeNode {
@@ -59,6 +62,14 @@ export interface ActionButtonInstance extends ActionButtonProps, StoreActions<Ac
 	readonly announcement: string;
 	readonly outcome: 'success' | 'warning' | 'error' | null;
 	readonly shownLabel: string;
+	readonly group: unknown;
+	readonly inGroup: unknown;
+	readonly isQuiet: boolean;
+	readonly isEmphasized: boolean;
+	readonly isDisabled: boolean;
+	readonly shownStatic: string;
+	readonly hidesLabel: boolean;
+	readonly ariaHasPopup: unknown;
 	readonly sizeClass: string;
 	readonly staticClass: string;
 	readonly shownVariant: string;
@@ -85,6 +96,7 @@ export interface ActionButtonInstance extends ActionButtonProps, StoreActions<Ac
 	beforeDestroy: (...args: any[]) => any;
 	run: (task: (signal: AbortSignal, info: { attempt: number, key: string }) => unknown, options?: { key?: string }) => Promise<unknown>;
 	toggle: (...args: any[]) => any;
+	setGroup: (group: unknown) => void;
 }
 
 export declare const ActionButtonStore: StoreModel<ActionButtonProps, ActionButtonInstance>;

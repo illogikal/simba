@@ -2,7 +2,9 @@
 import type { IStateTreeNode } from "mobx-state-tree";
 import type { StoreActions, StoreModel } from "../../lib/store-tag";
 
-export declare const ACTION_MENU_ALIGNMENTS: readonly ["start", "end"];
+export declare const ACTION_MENU_ALIGNMENTS: readonly ["start", "end", "center"];
+
+export declare const ACTION_MENU_PLACEMENTS: readonly ["bottom", "top", "start", "end"];
 
 export declare const ACTION_MENU_SIZES: readonly ["XS", "S", "M", "L", "XL"];
 
@@ -10,7 +12,9 @@ export interface ActionMenuProps {
 	size: "XS" | "S" | "M" | "L" | "XL";
 	label: string;
 	icon: string;
-	alignment: "start" | "end";
+	placement: "bottom" | "top" | "start" | "end";
+	alignment: "start" | "end" | "center";
+	tip: boolean;
 	quiet: boolean;
 	disabled: boolean;
 	open: boolean;

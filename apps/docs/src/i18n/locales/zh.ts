@@ -134,6 +134,9 @@ const zh: Messages = {
 			progress: "进度",
 		},
 		values: {
+			overflow: "溢出",
+			workflow: "工作流",
+			ui: "UI",
 			letterSpacing: "字距",
 			wordSpacing: "词距",
 			transform: "大小写",
@@ -549,6 +552,9 @@ const zh: Messages = {
 			description:
 				"多枚标签排成一行，放不下时折到下一行。整组只占一个 Tab 停位，方向键在组内各标签之间移动；若该组允许，退格键可移除一枚。",
 			props: {
+				invalid: {
+					description: "每个标签都用 Spectrum 的无效样式，适合整个列表被表单拒绝时。作为子元素写的标签自己决定。",
+				},
 				tags: { description: "各枚标签，一行一枚，或以逗号分隔。" },
 				label: { description: "这组标签是关于什么的，朗读时一并读出。" },
 				size: { description: "组内所有标签的大小。" },
@@ -560,6 +566,7 @@ const zh: Messages = {
 				active: { description: "方向键当前停在哪一枚标签上。" },
 			},
 			presets: {
+				invalid: "无效",
 				default: "默认",
 				removable: "带叉",
 				picking: "可多选",
@@ -863,6 +870,10 @@ const zh: Messages = {
 			name: "滑块",
 			description: "沿轨道拖动滑柄来选取数值。适用于感觉比数字更重要的量：音量、价格上限、笔刷的柔和程度。",
 			props: {
+				fillColor: {
+					description:
+						"轨道已填充部分（或范围两个滑块之间那段）的颜色，可以是任意 CSS 颜色。留空则用 Spectrum 自己的颜色。",
+				},
 				value: { description: "滑柄的数值。范围模式下为第一个滑柄的数值。" },
 				secondValue: { description: "范围模式下第二个滑柄的数值。两者不强制排序：任一滑柄都可越过另一个。" },
 				min: { description: "最小值。" },
@@ -882,6 +893,7 @@ const zh: Messages = {
 				name: { description: "表单提交该数值（范围模式下为两个数值）时使用的名称。" },
 			},
 			presets: {
+				fillColor: "自定填充色",
 				default: "默认",
 				filled: "填充轨道",
 				fromMiddle: "从中间填充",
@@ -1948,7 +1960,9 @@ const zh: Messages = {
 			description: "一条写着同一样东西各个面板名字的横条，其中一个是打开的，下面有一道线。",
 			props: {
 				selected: { description: "哪个标签是打开的，用它的键来指。留空就打开第一个能打开的。" },
-				orientation: { description: "这条横条朝哪个方向走，线又落在哪一侧。" },
+				orientation: {
+					description: "这条横条朝哪个方向走，线又落在哪一侧。溢出会把标签页收进一个选择器，适合窄的地方。",
+				},
 				size: { description: "条上名字的大小。" },
 				quiet: { description: "没有底色也没有分隔线，用于放在本来就有边框的东西里。" },
 				compact: { description: "更紧凑，用于面板或工具栏里的一条。" },
@@ -1959,6 +1973,7 @@ const zh: Messages = {
 				},
 			},
 			presets: {
+				overflow: "溢出",
 				default: "默认",
 				emphasized: "强调",
 				quiet: "安静",
@@ -2239,6 +2254,10 @@ const zh: Messages = {
 			name: "日期选择器",
 			description: "下面带日历的输入框，可选一天或一段。日期进出都是纯粹的日子，不带时间，也不带时区。",
 			props: {
+				withTime: { description: "除了日期还要选时间，时间字段在日历下方，字段里同时显示两者。" },
+				time: { description: "时间，24 小时制的 HH:MM，按读者自己的习惯显示。" },
+				endTime: { description: "范围末端的时间，格式为 HH:MM。" },
+				required: { description: "必须选一个日期。标签上会出现 Spectrum 的星号，字段会被读作必填。" },
 				value: { placeholder: "2027-03-10", description: "选中的那一天。" },
 				end: { placeholder: "2027-03-17", description: "选一段时间时的另一头。" },
 				range: { description: "选两天而不是一天。" },
@@ -2270,6 +2289,8 @@ const zh: Messages = {
 				},
 			},
 			presets: {
+				dateTime: "日期和时间",
+				required: "必填",
 				default: "默认",
 				range: "一段时间",
 				bounded: "限定在一个月内",
@@ -2278,7 +2299,8 @@ const zh: Messages = {
 				invalid: "已检查，有错",
 			},
 			events: {
-				change: "选中了一天。detail 带着这一天，若是一段则还带另一头。",
+				change:
+					"选中了一天。detail 带着这一天，若是一段则还带另一头。带时间时，detail 里也有时间，时间字段改动时同样会触发。",
 				open: "日历打开或收起。",
 			},
 		},
@@ -2286,6 +2308,7 @@ const zh: Messages = {
 			name: "组合框",
 			description: "下面带一张列表的输入框：选项很多时，敲几个字母比一路滚动更快。",
 			props: {
+				sideLabel: { description: "标签放在字段旁边而非上方。" },
 				options: {
 					placeholder: "gb=英国, fr=法国, de=德国!",
 					description: "每一行用逗号分隔，或一行一个。行可以自带值，末尾加 ! 表示不可选。",
@@ -2315,6 +2338,7 @@ const zh: Messages = {
 				},
 			},
 			presets: {
+				sideLabel: "标签在旁边",
 				default: "默认",
 				starts: "按开头匹配",
 				quiet: "安静",
@@ -2753,12 +2777,12 @@ const zh: Messages = {
 			name: "按钮组",
 			description: "对话框、表单或卡片末尾的那几个按钮——属于同一组、被当作一个整体来读的按钮。",
 			props: {
-				size: { description: "按钮之间间隔的大小。按钮自身的大小由按钮各自决定。" },
+				size: { description: "组内按钮的大小。S 还会缩小按钮之间的间隔；M 则让每个按钮保持自己的大小。" },
 				vertical: { description: "把按钮竖着排成一列，宽度统一为最宽的那个。" },
 				alignment: { description: "地方有余时按钮靠在哪一侧。" },
 				label: { description: "这组按钮是做什么的，会先被读出来。" },
 			},
-			presets: { default: "默认", vertical: "竖排", end: "靠末端", compact: "紧凑" },
+			presets: { default: "默认", vertical: "竖排", end: "靠末端", compact: "紧凑", large: "大号" },
 			slots: { default: "各个按钮。" },
 			demo: { save: "保存", cancel: "取消" },
 		},
@@ -2784,6 +2808,8 @@ const zh: Messages = {
 			name: "操作菜单",
 			description: "一个按钮，按下后打开一份简短的操作列表。各行是它的子元素；选中一行会说明选了哪一项，并关闭菜单。",
 			props: {
+				placement: { description: "菜单在按钮的哪一侧打开。空间不够时会换到另一侧。" },
+				tip: { description: "给菜单加一个指回按钮的小三角。" },
 				size: { description: "按钮与各行的大小。" },
 				label: { description: "按钮的用途。它只有图标没有文字，没有这项就什么也说明不了。" },
 				icon: { description: "按钮上的图标。操作菜单几乎都用三个点。" },
@@ -2792,7 +2818,7 @@ const zh: Messages = {
 				disabled: { description: "按钮按不动，菜单也打不开。" },
 				open: { description: "菜单是否显示。以其他方式关闭也会回到这里。" },
 			},
-			presets: { default: "默认", open: "打开", quiet: "安静", disabled: "禁用" },
+			presets: { default: "默认", open: "打开", quiet: "安静", disabled: "禁用", tip: "带尖角" },
 			demo: {
 				rename: "重命名",
 				duplicate: "复制",
@@ -2911,6 +2937,13 @@ const zh: Messages = {
 			description:
 				"一行——或一列——归属在一起的操作按钮，也就是工具栏。按钮是它的子元素，各自保有自己的状态；组负责排列、为整体命名，并让方向键在按钮之间移动。",
 			props: {
+				emphasized: { description: "组内每个按钮都以强调色显示其选中状态，就像每个按钮都设置了 `emphasized`。" },
+				static: {
+					description:
+						"组内每个按钮都使用 Spectrum 的静态白色或黑色，适用于照片或彩色横幅上的工具栏。自带 `static` 的按钮保留自己的设置。",
+				},
+				iconOnly: { description: "每个按钮只显示图标；其标签仍作为无障碍名称。" },
+				disabled: { description: "一次禁用组内所有按钮。" },
 				label: { description: "组的无障碍名称。只有图标的工具栏若没有它，就无法说明自己是什么。" },
 				size: { description: "组内间距的尺寸。请给按钮相同的尺寸。" },
 				role: { description: "工具栏是一组作用于某物的控件，并响应方向键；组只是一个容器。" },
@@ -2981,6 +3014,10 @@ const zh: Messages = {
 			description:
 				"操作按钮是工具栏和操作组里的小按钮。与普通按钮不同，它自身带有选中状态，适合“加粗”“列表视图”“显示网格”这类用途。",
 			props: {
+				hasPopup: {
+					description:
+						"按钮会打开什么，供屏幕阅读器使用（`aria-haspopup`）：`menu`、`listbox`、`tree`、`grid` 或 `dialog`，或用 `true` 表示菜单。屏幕上不会有任何变化；角标由 `hold` 绘制。",
+				},
 				label: {
 					description: "按钮文字。使用 `hideLabel` 时，它会作为无障碍名称保留。",
 				},
@@ -3298,6 +3335,11 @@ const zh: Messages = {
 			description:
 				"按名称指定的 Spectrum 工作流图标,以当前文本颜色绘制。当图标本身就能表达含义时,请提供标签;当旁边的文字已表达相同含义时,请将标签留空。",
 			props: {
+				iconSet: {
+					description:
+						"名称指的是哪种图标：图标包里的工作流图标，或 Spectrum 的 UI 图标（如 Chevron100，大小写在名称里）。",
+				},
+				fill: { description: "绘制图标所用的颜色，可以是任意 CSS 颜色。留空则沿用周围文字的颜色。" },
 				name: {
 					description: "工作流图标名称(`Edit`、`Delete`、`Star` 等)。图标字段会建议所有可用的名称。",
 					placeholder: "例如 Edit",
@@ -3314,6 +3356,8 @@ const zh: Messages = {
 				},
 			},
 			presets: {
+				filled: "自定颜色",
+				uiIcon: "UI 图标",
 				default: "默认",
 				largeLabelled: "大号,带标签",
 				directionAware: "方向感知",
@@ -3325,6 +3369,7 @@ const zh: Messages = {
 			description:
 				"显示某项内容正在加载,或操作已进行到什么程度。当持续时间未知时为不确定状态;当有值(0–100)时则显示该值。",
 			props: {
+				staticWhite: { description: "无论主题如何都为白色，适用于图片或彩色面板上的圆环。" },
 				ownColor: {
 					description: "圆环已完成部分用页面自定的颜色。",
 				},

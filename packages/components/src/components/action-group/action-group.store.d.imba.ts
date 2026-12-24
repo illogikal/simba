@@ -6,6 +6,8 @@ export declare const ACTION_GROUP_ROLES: readonly ["toolbar", "group"];
 
 export declare const ACTION_GROUP_SIZES: readonly ["XS", "S", "M", "L", "XL"];
 
+export declare const ACTION_GROUP_STATIC: readonly ["none", "white", "black"];
+
 export interface ActionGroupProps {
 	size: "XS" | "S" | "M" | "L" | "XL";
 	role: "toolbar" | "group";
@@ -13,6 +15,10 @@ export interface ActionGroupProps {
 	compact: boolean;
 	quiet: boolean;
 	justified: boolean;
+	emphasized: boolean;
+	static: "none" | "white" | "black";
+	disabled: boolean;
+	iconOnly: boolean;
 	label: string;
 }
 

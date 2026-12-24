@@ -10,8 +10,9 @@ const ICONS = ['TextBold', 'TextItalic', 'TextUnderline']
 #
 # A group has no content of its own: what it shows is the buttons an app puts in it. These
 # three stand in for them, and the first is selected so the compact and quiet looks can be
-# judged with a button in each state. Their size and quietness follow the group's, the way an
-# app's would, and each is marked `item` — which is what lets the group shape and space it.
+# judged with a button in each state. Their size follows the group's, the way an app's would,
+# and each is marked `item` — which is what lets the group shape and space it, and what hands
+# it the group's quiet, emphasized, static, disabled and icon-only.
 export tag ActionGroupPreview
 	prop values = {}
 	prop styleText = ''
@@ -39,7 +40,6 @@ export tag ActionGroupPreview
 				label: names[index]
 				hideLabel: !showLabels
 				size: store.size
-				quiet: store.quiet
 			})
 		<self.docs-ActionGroupDemo>
 			<ActionGroup store=store style=styleText>

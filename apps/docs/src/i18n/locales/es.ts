@@ -134,6 +134,9 @@ const es: Messages = {
 			progress: "Progreso",
 		},
 		values: {
+			overflow: "Desbordamiento",
+			workflow: "Flujo de trabajo",
+			ui: "Interfaz",
 			letterSpacing: "Espaciado entre letras",
 			wordSpacing: "Espaciado entre palabras",
 			transform: "Mayúsculas y minúsculas",
@@ -587,6 +590,10 @@ const es: Messages = {
 			description:
 				"Varias etiquetas en fila, que pasan a la línea siguiente cuando se quedan sin sitio. El grupo es una sola parada de tabulación, las flechas se mueven entre las etiquetas y Retroceso quita una donde el grupo lo permite.",
 			props: {
+				invalid: {
+					description:
+						"Todas las etiquetas con el estilo de inválido de Spectrum, para una lista que el formulario rechazó entera. Las etiquetas escritas como hijas deciden por sí mismas.",
+				},
 				tags: { description: "Las etiquetas, una por línea o separadas por comas." },
 				label: { description: "De qué es el grupo; se lee junto a él." },
 				size: { description: "Tamaño de todas las etiquetas del grupo." },
@@ -598,6 +605,7 @@ const es: Messages = {
 				active: { description: "En qué etiqueta están las flechas." },
 			},
 			presets: {
+				invalid: "No válido",
 				default: "Predeterminado",
 				removable: "Con cruces",
 				picking: "Varias a la vez",
@@ -944,6 +952,10 @@ const es: Messages = {
 			description:
 				"Un número elegido arrastrando un tirador por una pista. Para cifras donde importa más la sensación que los dígitos: un volumen, un tope de precio, la suavidad de un pincel.",
 			props: {
+				fillColor: {
+					description:
+						"El color de la parte rellena de la pista, o del tramo entre los tiradores de un intervalo, cualquier color CSS. Vacío es el de Spectrum.",
+				},
 				value: { description: "El número del tirador. En un rango, el del primero." },
 				secondValue: {
 					description:
@@ -974,6 +986,7 @@ const es: Messages = {
 				name: { description: "Con qué nombre enviaría un formulario el número, o los dos números." },
 			},
 			presets: {
+				fillColor: "Un color de relleno propio",
 				default: "Predeterminado",
 				filled: "Pista rellena",
 				fromMiddle: "Relleno desde el centro",
@@ -2165,7 +2178,10 @@ const es: Messages = {
 			description: "Una tira con los nombres de los paneles de una misma cosa, con uno abierto y una línea debajo.",
 			props: {
 				selected: { description: "Qué pestaña está abierta, por su clave. Vacío abre la primera que se pueda abrir." },
-				orientation: { description: "Hacia dónde va la tira y de qué lado queda la línea." },
+				orientation: {
+					description:
+						"Hacia dónde va la tira y de qué lado queda la línea. Desbordamiento pone las pestañas en un selector, para un espacio estrecho.",
+				},
 				size: { description: "Tamaño de los nombres de la tira." },
 				quiet: { description: "Sin fondo ni separador, para pestañas dentro de algo que ya tiene bordes." },
 				compact: { description: "Más apretada, para una tira en un panel o una barra de herramientas." },
@@ -2180,6 +2196,7 @@ const es: Messages = {
 				},
 			},
 			presets: {
+				overflow: "Desbordamiento",
 				default: "Por defecto",
 				emphasized: "Destacada",
 				quiet: "Discreta",
@@ -2509,6 +2526,18 @@ const es: Messages = {
 			description:
 				"Un campo con un calendario debajo, para un día o para un intervalo. Los días entran y salen como fechas llanas, sin hora ni zona que perder.",
 			props: {
+				withTime: {
+					description:
+						"Pide una hora además del día, en un campo de hora bajo el calendario. El campo muestra entonces ambos.",
+				},
+				time: {
+					description: "La hora del día, como HH:MM en formato de 24 horas. Se muestra como la escribe quien lee.",
+				},
+				endTime: { description: "La hora del extremo final de un intervalo, como HH:MM." },
+				required: {
+					description:
+						"Hay que elegir un día. La etiqueta lleva el asterisco de Spectrum y el campo se anuncia como obligatorio.",
+				},
 				value: { placeholder: "2027-03-10", description: "El día elegido." },
 				end: { placeholder: "2027-03-17", description: "El otro extremo, cuando se elige un intervalo." },
 				range: { description: "Elegir dos días en lugar de uno." },
@@ -2548,6 +2577,8 @@ const es: Messages = {
 				},
 			},
 			presets: {
+				dateTime: "Días y horas",
+				required: "Obligatorio",
 				default: "Por defecto",
 				range: "Un intervalo",
 				bounded: "Dentro de un mes",
@@ -2556,7 +2587,8 @@ const es: Messages = {
 				invalid: "Comprobado y erróneo",
 			},
 			events: {
-				change: "Se eligió un día. El detalle lleva el día y, en un intervalo, su otro extremo.",
+				change:
+					"Se eligió un día. El detalle lleva el día y, en un intervalo, su otro extremo. Con hora, el detalle también lleva las horas, y los campos de hora también lo envían.",
 				open: "El calendario se abrió o se cerró.",
 			},
 		},
@@ -2565,6 +2597,7 @@ const es: Messages = {
 			description:
 				"Un campo de texto con una lista debajo, para elegir entre muchos cuando escribir las primeras letras es más rápido que desplazarse.",
 			props: {
+				sideLabel: { description: "La etiqueta al lado del campo en vez de encima." },
 				options: {
 					placeholder: "gb=Reino Unido, fr=Francia, de=Alemania!",
 					description:
@@ -2600,6 +2633,7 @@ const es: Messages = {
 				},
 			},
 			presets: {
+				sideLabel: "Etiqueta al lado",
 				default: "Por defecto",
 				starts: "Por el principio",
 				quiet: "Discreto",
@@ -3157,12 +3191,21 @@ const es: Messages = {
 			description:
 				"Los botones con los que termina un diálogo, un formulario o una tarjeta: los que van juntos y se leen como un conjunto.",
 			props: {
-				size: { description: "Tamaño de los huecos entre los botones. Cada botón lleva su propio tamaño." },
+				size: {
+					description:
+						"Tamaño de los botones del grupo. S también reduce los huecos entre ellos; M deja a cada botón su propio tamaño.",
+				},
 				vertical: { description: "Apila los botones en una columna, todos tan anchos como el más ancho." },
 				alignment: { description: "Dónde quedan los botones cuando el grupo tiene más sitio del que necesita." },
 				label: { description: "Para qué son los botones, leído antes de ellos." },
 			},
-			presets: { default: "Predeterminado", vertical: "Vertical", end: "Alineado al final", compact: "Compacto" },
+			presets: {
+				default: "Predeterminado",
+				vertical: "Vertical",
+				end: "Alineado al final",
+				compact: "Compacto",
+				large: "Grande",
+			},
 			slots: { default: "Los botones." },
 			demo: { save: "Guardar", cancel: "Cancelar" },
 		},
@@ -3195,6 +3238,8 @@ const es: Messages = {
 			description:
 				"Un botón que abre un menú breve de cosas por hacer. Las filas son sus hijos; al elegir una se indica cuál y el menú se cierra.",
 			props: {
+				placement: { description: "En qué lado del botón se abre el menú. Si no hay sitio, pasa al lado contrario." },
+				tip: { description: "Añade al menú un pequeño triángulo que apunta al botón." },
 				size: { description: "Tamaño del botón y de las filas." },
 				label: { description: "Qué hace el botón. Lleva un icono y ninguna palabra, así que sin esto no dice nada." },
 				icon: {
@@ -3205,7 +3250,13 @@ const es: Messages = {
 				disabled: { description: "El botón no se puede pulsar y el menú no se puede abrir." },
 				open: { description: "Si el menú está a la vista. Cerrarlo de cualquier otra forma vuelve aquí." },
 			},
-			presets: { default: "Predeterminado", open: "Abierto", quiet: "Discreto", disabled: "Deshabilitado" },
+			presets: {
+				default: "Predeterminado",
+				open: "Abierto",
+				quiet: "Discreto",
+				disabled: "Deshabilitado",
+				tip: "Con punta",
+			},
 			demo: {
 				rename: "Cambiar nombre",
 				duplicate: "Duplicar",
@@ -3356,6 +3407,16 @@ const es: Messages = {
 			description:
 				"Una fila —o una columna— de botones de acción que van juntos: una barra de herramientas. Los botones son sus hijos y cada uno conserva su estado; el grupo los ordena, nombra el conjunto y permite moverse entre ellos con las flechas.",
 			props: {
+				emphasized: {
+					description:
+						"Cada botón del grupo muestra su estado seleccionado en el color de acento, como si cada uno tuviera `emphasized`.",
+				},
+				static: {
+					description:
+						"Cada botón del grupo en el blanco o negro estático de Spectrum, para una barra sobre una foto o un banner de color. Un botón con su propio `static` lo conserva.",
+				},
+				iconOnly: { description: "Cada botón muestra solo su icono; su etiqueta sigue siendo su nombre accesible." },
+				disabled: { description: "Desactiva todos los botones del grupo a la vez." },
 				label: {
 					description:
 						"El nombre accesible del grupo. Una barra de botones con iconos no dice nada de sí misma sin él.",
@@ -3443,6 +3504,10 @@ const es: Messages = {
 			description:
 				"Los botones de acción son los botones pequeños de las barras de herramientas y los grupos de acciones. A diferencia de un botón, tienen un estado propio —seleccionado o no—, ideal para «negrita», «vista de lista» o «mostrar cuadrícula».",
 			props: {
+				hasPopup: {
+					description:
+						"Qué abre el botón, para lectores de pantalla (`aria-haspopup`): `menu`, `listbox`, `tree`, `grid` o `dialog`, o `true` para un menú. No cambia nada en pantalla; la marca de la esquina la dibuja `hold`.",
+				},
 				label: {
 					description: "Texto del botón. Con `hideLabel` se mantiene como nombre accesible.",
 				},
@@ -3790,6 +3855,14 @@ const es: Messages = {
 			description:
 				"Un icono de flujo de trabajo de Spectrum por nombre, dibujado en el color de texto actual. Dele una etiqueta cuando tenga significado por sí solo; déjela vacía cuando el texto adyacente ya diga lo mismo.",
 			props: {
+				iconSet: {
+					description:
+						"Qué tipo de icono es el nombre: un icono de flujo de trabajo de un paquete de iconos, o uno de los iconos de interfaz de Spectrum (como Chevron100), cuyo tamaño va en el nombre.",
+				},
+				fill: {
+					description:
+						"El color con que se dibuja el icono, cualquier color CSS. Vacío toma el color del texto que lo rodea.",
+				},
 				name: {
 					description:
 						"Nombre del icono de flujo de trabajo (`Edit`, `Delete`, `Star` …). El campo Iconos sugiere todos los nombres disponibles.",
@@ -3808,6 +3881,8 @@ const es: Messages = {
 				},
 			},
 			presets: {
+				filled: "Un color propio",
+				uiIcon: "Un icono de interfaz",
 				default: "Predeterminado",
 				largeLabelled: "Grande, con etiqueta",
 				directionAware: "Consciente de la dirección",
@@ -3819,6 +3894,9 @@ const es: Messages = {
 			description:
 				"Muestra que algo se está cargando o cuánto ha avanzado una operación. Indeterminado cuando se desconoce la duración; con un valor (0–100) cuando se conoce.",
 			props: {
+				staticWhite: {
+					description: "Blanco diga lo que diga el tema, para un círculo sobre una imagen o un panel de color.",
+				},
 				ownColor: {
 					description: "Un color propio de la página para la parte llena del anillo.",
 				},

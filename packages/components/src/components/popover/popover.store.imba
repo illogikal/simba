@@ -33,9 +33,20 @@ export const PopoverStore = types.model('PopoverStore', {
 		# Spectrum writes the side and the edge as one class: `--bottom`, `--bottom-start`.
 		# `center` is the bare side, which is also the only one its tip comes out of the middle
 		# of, so a tip on a `start` or `end` alignment is Spectrum's own offset triangle.
+		#
+		# Beside the anchor Spectrum names the edge by where it is on the page, not along the
+		# text: `--end-top`, `--end-bottom`. There is no `--end-start`, and a class Spectrum
+		# doesn't have falls back to the tip of a popover *below* — out of the bottom, pointing
+		# down, with the popover off to one side.
 		get placementClass
 			const side = store.placement
-			store.alignment == 'center' ? "spectrum-Popover--{side}" : "spectrum-Popover--{side}-{store.alignment}"
+			return "spectrum-Popover--{side}" if store.alignment == 'center'
+			return "spectrum-Popover--{side}-{store.alignment}" unless store.isBeside
+			"spectrum-Popover--{side}-{store.alignment == 'start' ? 'top' : 'bottom'}"
+
+		# on the anchor's start or end side rather than above or below it
+		get isBeside
+			store.placement == 'start' or store.placement == 'end'
 
 		get tipClass
 			store.tip ? 'spectrum-Popover--withTip' : ''

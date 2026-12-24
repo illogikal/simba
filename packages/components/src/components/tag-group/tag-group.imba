@@ -11,6 +11,7 @@ export * from './tag-group.store'
 # out of room. Its own data lives in a TagGroupStore (tag-group.store.imba).
 #
 #   <TagGroup tags='Oranges, Apples, Pears' removable>
+#   <TagGroup tags='Oranges, Apples' invalid>   # every tag in the invalid style
 #   <TagGroup tags=filters selection='multiple' @change=(do apply($1.detail.selected))>
 #   <TagGroup>
 #   	<Tag label='Oranges' icon='Add'>
@@ -83,6 +84,7 @@ export tag TagGroup
 						size=store.size
 						removable=store.removable
 						emphasized=store.emphasized
+						invalid=store.invalid
 						selected=store.isSelected(name)
 						disabled=store.disabled
 						listRole=store.itemRole

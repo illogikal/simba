@@ -27,6 +27,10 @@ export interface DatePickerProps {
 	helpText: string;
 	errorText: string;
 	fullWidth: boolean;
+	withTime: boolean;
+	time: string;
+	endTime: string;
+	required: boolean;
 	disabled: boolean;
 	readOnly: boolean;
 	open: boolean;
@@ -56,6 +60,8 @@ export interface DatePickerInstance extends DatePickerProps, StoreActions<DatePi
 	readonly hasSelection: boolean;
 	readonly firstPicked: string;
 	readonly fieldText: string;
+	readonly shownTime: string;
+	readonly shownEndTime: string;
 	readonly accessibleValue: string;
 	readonly isValid: boolean;
 	readonly isInvalid: boolean;
@@ -63,11 +69,12 @@ export interface DatePickerInstance extends DatePickerProps, StoreActions<DatePi
 	readonly ariaInvalid: unknown;
 	readonly startText: string;
 	readonly endText: string;
+	readonly ariaRequired: unknown;
 	readonly sizeClass: string;
 	readonly textfieldSizeClass: string;
 	readonly buttonSizeClass: string;
 	readonly inert: boolean;
-	readonly detail: { value: string, end: string, range: boolean };
+	readonly detail: { value: string, end: string, range: boolean, time: string, endTime: string };
 	outOfBounds: (...args: any[]) => any;
 	inRange: (...args: any[]) => any;
 	inRangeInclusive: (...args: any[]) => any;
@@ -83,6 +90,7 @@ export interface DatePickerInstance extends DatePickerProps, StoreActions<DatePi
 	pick: (...args: any[]) => any;
 	clear: (...args: any[]) => any;
 	setOpen: (...args: any[]) => any;
+	setTime: (text: string, end?: boolean) => void;
 }
 
 export declare const DatePickerStore: StoreModel<DatePickerProps, DatePickerInstance>;

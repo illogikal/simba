@@ -1,4 +1,4 @@
-import { ACTION_GROUP_ROLES, ACTION_GROUP_SIZES } from "simba/action-group";
+import { ACTION_GROUP_ROLES, ACTION_GROUP_SIZES, ACTION_GROUP_STATIC } from "simba/action-group";
 import { defineDocs, enumOptions } from "../../docs/spec";
 
 export const actionGroupDocs = defineDocs({
@@ -48,6 +48,27 @@ export const actionGroupDocs = defineDocs({
 			default: false,
 			group: "appearance",
 		},
+		emphasized: {
+			type: "boolean",
+			default: false,
+			group: "appearance",
+		},
+		static: {
+			type: "enum",
+			default: "none",
+			group: "appearance",
+			options: enumOptions(ACTION_GROUP_STATIC),
+		},
+		iconOnly: {
+			type: "boolean",
+			default: false,
+			group: "content",
+		},
+		disabled: {
+			type: "boolean",
+			default: false,
+			group: "state",
+		},
 		showLabels: {
 			type: "boolean",
 			default: false,
@@ -64,11 +85,14 @@ export const actionGroupDocs = defineDocs({
 		{ id: "withText", values: { showLabels: true } },
 		{ id: "withTextCompact", values: { showLabels: true, compact: true } },
 	],
+	// static white wants a dark background under it, static black a light one
+	stage: (values) => (values.static === "white" ? "dark" : values.static === "black" ? "light" : "default"),
 	slots: ["default"],
 	sample: {
 		imports: ["import { ActionButton } from 'simba/action-button'"],
 		// The sample follows the demo, down to the first button being selected and the buttons
-		// taking their size and quietness from the group the way an app's would.
+		// taking their size from the group the way an app's would. Quiet, emphasized, static,
+		// disabled and icon-only come from the group itself, so the buttons don't repeat them.
 		//
 		// Every flag is written `=yes`. A bare attribute sets no store field, so `<ActionButton
 		// item>` is a button the group cannot shape — code that reads as if it works and does
@@ -80,10 +104,9 @@ export const actionGroupDocs = defineDocs({
 				["TextUnderline", "Underline"],
 			].map(([icon, label], index) => {
 				const attrs = [`item=yes`, `icon='${icon}'`, `label='${label}'`];
-				if (!values.showLabels) attrs.push("hideLabel=yes");
+				if (!values.showLabels && !values.iconOnly) attrs.push("hideLabel=yes");
 				if (index === 0) attrs.push("selected=yes");
 				if (values.size && values.size !== "M") attrs.push(`size='${values.size}'`);
-				if (values.quiet) attrs.push("quiet=yes");
 				return `<ActionButton ${attrs.join(" ")}>`;
 			}),
 	},

@@ -22,11 +22,13 @@ export const tagGroupDocs = defineDocs({
 		},
 		selected: { type: "string", default: "", group: "state" },
 		emphasized: { type: "boolean", default: false, group: "appearance" },
+		invalid: { type: "boolean", default: false, group: "state" },
 		disabled: { type: "boolean", default: false, group: "state" },
 		active: { type: "number", default: 0, min: 0, max: 20, step: 1, group: "state", hidden: true },
 	},
 	presets: [
 		{ id: "default", values: { label: "Fruit", tags: "Oranges, Apples, Pears" } },
+		{ id: "invalid", values: { label: "Fruit", tags: "Oranges, Apples, Pears", invalid: true } },
 		{ id: "removable", values: { label: "Fruit", tags: "Oranges, Apples, Pears", removable: true } },
 		{
 			id: "picking",

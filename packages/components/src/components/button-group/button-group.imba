@@ -15,6 +15,7 @@ export * from './button-group.store'
 #       <Button treatment='outline' label='Cancel'>
 #
 #   <ButtonGroup vertical>                      # stacked, for a narrow column
+#   <ButtonGroup size='L'>                       # every button in it L
 #   <ButtonGroup alignment='end' label='Form actions'>
 #
 # This is not an action group: these are full buttons with words, each doing its own thing, and
@@ -31,8 +32,13 @@ export tag ButtonGroup
 	# Spectrum's spacing rules reach the buttons through this class. The children are the
 	# page's own tags, so it is put on them after each render rather than written into markup.
 	def rendered
+		const size = store.itemSize
 		for item in items
 			item.classList.add('spectrum-ButtonGroup-item')
+			# Spectrum sizes a group's buttons from the group. `M` puts nothing on them, so a group
+			# left at its default doesn't undo a size a button was given on its own.
+			if size and item.store and item.store.size != size
+				item.store.set('size', size)
 
 	<self.spectrum-ButtonGroup-host>
 		# the group is an element of its own rather than the tag's: on <self>, Imba sets `role`

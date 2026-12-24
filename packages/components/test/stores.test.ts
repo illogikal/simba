@@ -13,6 +13,7 @@ import { createAvatarStore } from "../src/components/avatar/avatar.imba";
 import { BADGE_COLOR_VARIANTS, BADGE_SEMANTIC_VARIANTS, createBadgeStore } from "../src/components/badge/badge.imba";
 import { createBreadcrumbsStore } from "../src/components/breadcrumbs/breadcrumbs.imba";
 import { ButtonStore, createButtonStore, internalPath } from "../src/components/button/button.imba";
+import { createButtonGroupStore } from "../src/components/button-group/button-group.imba";
 import { createCarouselStore } from "../src/components/carousel/carousel.imba";
 import { createCheckboxStore } from "../src/components/checkbox/checkbox.imba";
 import { CLOSE_BUTTON_SIZES, createCloseButtonStore } from "../src/components/close-button/close-button.imba";
@@ -50,10 +51,13 @@ import { createMillerColumnsStore } from "../src/components/miller-columns/mille
 import { createModalStore } from "../src/components/modal/modal.imba";
 import { createPaginationStore } from "../src/components/pagination/pagination.imba";
 import { createPickerStore } from "../src/components/picker/picker.imba";
+import { createPopoverStore } from "../src/components/popover/popover.imba";
 import { createProgressCircleStore } from "../src/components/progress-circle/progress-circle.imba";
 import { createScrollMenuStore } from "../src/components/scroll-menu/scroll-menu.imba";
+import { createSliderStore } from "../src/components/slider/slider.imba";
 import { createSpacingFieldStore, isSpacingValue } from "../src/components/spacing-field/spacing-field.imba";
 import { createTabsStore } from "../src/components/tabs/tabs.imba";
+import { createTagGroupStore } from "../src/components/tag-group/tag-group.imba";
 import { createTourStore } from "../src/components/tour/tour.imba";
 import { colorSyncBox, syncColor } from "../src/lib/color-sync";
 import { connectStore, storeWarnings, unwatchStore, watchStore } from "../src/lib/store-tag";
@@ -365,7 +369,14 @@ describe("IconStore", () => {
 		expect(icon?.viewBox).toBe("0 0 20 20");
 		expect(store.svg?.body).not.toContain("fill");
 		expect(store.needsLoad).toBe(false);
-		expect(getSnapshot(store)).toEqual({ name: "Edit", size: "L", label: "", flipRtl: false });
+		expect(getSnapshot(store)).toEqual({
+			name: "Edit",
+			size: "L",
+			label: "",
+			flipRtl: false,
+			iconSet: "workflow",
+			fill: "",
+		});
 	});
 
 	test("a load that finishes after the name changed is discarded", async () => {
@@ -870,6 +881,10 @@ describe("ActionGroupStore", () => {
 			vertical: false,
 			compact: false,
 			quiet: false,
+			emphasized: false,
+			static: "none",
+			disabled: false,
+			iconOnly: false,
 			justified: false,
 			label: "",
 		});
@@ -1084,11 +1099,22 @@ describe("ActionMenuStore", () => {
 			size: "M",
 			label: "More actions",
 			icon: "More",
+			placement: "bottom",
 			alignment: "start",
+			tip: false,
 			quiet: false,
 			disabled: false,
 			open: false,
 		});
+	});
+
+	test("placement and the tip go to the popover; center is an alignment of its own", () => {
+		const store = createActionMenuStore({ placement: "end", alignment: "center", tip: true });
+		expect(store.placement).toBe("end");
+		expect(store.alignment).toBe("center");
+		expect(store.tip).toBe(true);
+		// a side the popover doesn't know is dropped, not thrown
+		expect(createActionMenuStore({ placement: "left" } as any).placement).toBe("bottom");
 	});
 
 	test("the rows take the smallest menu Spectrum draws when the button is smaller still", () => {
@@ -2946,5 +2972,152 @@ describe("a spacing field knows whether what it holds is a length", () => {
 		const store = createSpacingFieldStore({ value: "12px", validation: "invalid" });
 		expect(store.isValue).toBe(true);
 		expect(store.isInvalid).toBe(true);
+	});
+});
+
+describe("IconStore's UI icons and fill", () => {
+	test("a UI icon is never fetched, and its name is its size class", () => {
+		const store = createIconStore({ iconSet: "ui", name: "ChevronDown100", size: "XL" });
+		expect(store.isUi).toBe(true);
+		expect(store.needsLoad).toBe(false);
+		expect(store.sizeClass).toBe("spectrum-UIIcon-ChevronDown100");
+		expect(createIconStore({ name: "Edit", size: "L" }).sizeClass).toBe("spectrum-Icon--sizeL");
+	});
+
+	test("the fill is the drawing's color, and nothing without one", () => {
+		expect(createIconStore({ name: "Edit" }).fillStyle).toBe("");
+		expect(createIconStore({ name: "Edit", fill: "red" }).fillStyle).toBe("color: red");
+	});
+});
+
+describe("ButtonGroupStore sizes", () => {
+	test("every size but M is put on the buttons", () => {
+		expect(createButtonGroupStore({}).itemSize).toBe(null);
+		expect(createButtonGroupStore({ size: "S" }).itemSize).toBe("S");
+		expect(createButtonGroupStore({ size: "XL" }).itemSize).toBe("XL");
+		// only S changes the group's own spacing
+		expect(createButtonGroupStore({ size: "L" }).sizeClass).toBe("");
+		expect(createButtonGroupStore({ size: "S" }).sizeClass).toBe("spectrum-ButtonGroup--sizeS");
+	});
+});
+
+describe("SliderStore fillColor", () => {
+	test("the fill's color is Spectrum's hook, and nothing without one", () => {
+		expect(createSliderStore({}).fillColorStyle).toBe("");
+		expect(createSliderStore({ fillColor: "var(--spectrum-red-800)" }).fillColorStyle).toBe(
+			"--mod-slider-track-fill-color: var(--spectrum-red-800)",
+		);
+	});
+});
+
+describe("TagGroupStore invalid", () => {
+	test("is off unless asked for", () => {
+		expect(createTagGroupStore({}).invalid).toBe(false);
+		expect(createTagGroupStore({ invalid: true }).invalid).toBe(true);
+	});
+});
+
+describe("ComboBoxStore sideLabel", () => {
+	test("is off unless asked for", () => {
+		expect(createComboBoxStore({}).sideLabel).toBe(false);
+		expect(createComboBoxStore({ sideLabel: true }).sideLabel).toBe(true);
+	});
+});
+
+describe("DatePickerStore with a time", () => {
+	test("the field shows the time after the day, the reader's own way", () => {
+		const store = createDatePickerStore({ locale: "en-GB", value: "2027-03-10", withTime: true, time: "14:30" });
+		expect(store.fieldText).toBe("10/03/2027, 14:30");
+		expect(store.accessibleValue).toBe("Wednesday, 10 March 2027, 14:30");
+		expect(store.detail).toEqual({ value: "2027-03-10", end: "", range: false, time: "14:30", endTime: "" });
+	});
+
+	test("without withTime the time is kept but not shown or sent", () => {
+		const store = createDatePickerStore({ locale: "en-GB", value: "2027-03-10", time: "14:30" });
+		expect(store.fieldText).toBe("10/03/2027");
+		expect(store.detail.time).toBe("");
+	});
+
+	test("a range carries a time at each end", () => {
+		const store = createDatePickerStore({
+			locale: "en-GB",
+			range: true,
+			value: "2027-03-10",
+			end: "2027-03-17",
+			withTime: true,
+			time: "14:00",
+			endTime: "11:00",
+		});
+		expect(store.startText).toBe("10/03/2027, 14:00");
+		expect(store.endText).toBe("17/03/2027, 11:00");
+		expect(store.detail.endTime).toBe("11:00");
+	});
+
+	test("setTime keeps HH:MM and empties anything else", () => {
+		const store = createDatePickerStore({ withTime: true });
+		store.setTime("09:05:30");
+		expect(store.time).toBe("09:05");
+		store.setTime("25:00");
+		expect(store.time).toBe("");
+		store.setTime("18:45", true);
+		expect(store.endTime).toBe("18:45");
+	});
+
+	test("required is read out, and left off a field that isn't", () => {
+		expect(createDatePickerStore({}).ariaRequired).toBe(null);
+		expect(createDatePickerStore({ required: true }).ariaRequired).toBe("true");
+	});
+});
+
+describe("TabsStore overflow", () => {
+	test("is drawn as a horizontal strip and isn't vertical", () => {
+		const store = createTabsStore({ orientation: "overflow" });
+		expect(store.isOverflow).toBe(true);
+		expect(store.isVertical).toBe(false);
+		expect(store.orientationClass).toBe("spectrum-Tabs--horizontal spectrum-Tabs--overflow");
+		expect(createTabsStore({ orientation: "verticalRight" }).isVertical).toBe(true);
+	});
+});
+
+describe("ProgressCircleStore staticWhite", () => {
+	test("is a field of the store, off unless asked for", () => {
+		expect(getSnapshot(createProgressCircleStore({})).staticWhite).toBe(false);
+		expect(createProgressCircleStore({ staticWhite: true }).staticWhite).toBe(true);
+	});
+});
+
+describe("ActionButtonStore hasPopup", () => {
+	test("says nothing by default, and names the popup otherwise", () => {
+		expect(createActionButtonStore({}).ariaHasPopup).toBe(null);
+		expect(createActionButtonStore({ hasPopup: "menu" }).ariaHasPopup).toBe("menu");
+	});
+
+	test("an item takes its group's quiet, emphasized, disabled and static", () => {
+		const group = createActionGroupStore({ quiet: true, emphasized: true, disabled: true, static: "white" });
+		const button = createActionButtonStore({ item: true });
+		button.setGroup(group);
+		expect(button.isQuiet).toBe(true);
+		expect(button.isEmphasized).toBe(true);
+		expect(button.isDisabled).toBe(true);
+		expect(button.shownStatic).toBe("white");
+		button.setGroup(null);
+		expect(button.isQuiet).toBe(false);
+	});
+});
+
+describe("PopoverStore placement classes", () => {
+	test("beside the anchor the edge is top or bottom, as Spectrum names it", () => {
+		expect(createPopoverStore({ placement: "end", alignment: "start" }).placementClass).toBe(
+			"spectrum-Popover--end-top",
+		);
+		expect(createPopoverStore({ placement: "start", alignment: "end" }).placementClass).toBe(
+			"spectrum-Popover--start-bottom",
+		);
+		expect(createPopoverStore({ placement: "end" }).placementClass).toBe("spectrum-Popover--end");
+		// above and below, the edge is along the text
+		expect(createPopoverStore({ placement: "bottom", alignment: "start" }).placementClass).toBe(
+			"spectrum-Popover--bottom-start",
+		);
+		expect(createPopoverStore({ placement: "top" }).isBeside).toBe(false);
 	});
 });

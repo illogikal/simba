@@ -1,5 +1,6 @@
 import {
 	ACTION_BUTTON_LOOKS,
+	ACTION_BUTTON_POPUPS,
 	ACTION_BUTTON_SIZES,
 	ACTION_BUTTON_STATIC,
 	ACTION_BUTTON_VARIANTS,
@@ -32,6 +33,12 @@ export const actionButtonDocs = defineDocs({
 		selected: { type: "boolean", default: false, group: "state" },
 		hold: { type: "boolean", default: false, group: "state" },
 		toggles: { type: "boolean", default: true, group: "accessibility" },
+		hasPopup: {
+			type: "enum",
+			default: "none",
+			group: "accessibility",
+			options: enumOptions(ACTION_BUTTON_POPUPS, "raw"),
+		},
 		disabled: {
 			type: "boolean",
 			default: false,

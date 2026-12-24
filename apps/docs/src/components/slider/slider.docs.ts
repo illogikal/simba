@@ -19,6 +19,7 @@ export const sliderDocs = defineDocs({
 		ramp: { type: "boolean", default: false, group: "appearance" },
 		filled: { type: "boolean", default: false, group: "appearance" },
 		fillFrom: { type: "number", default: 0, min: -100, max: 200, step: 1, group: "appearance" },
+		fillColor: { type: "string", default: "", group: "appearance" },
 		label: { type: "string", default: "", example: "Volume", group: "content" },
 		showValue: { type: "boolean", default: true, group: "content" },
 		sideLabel: { type: "boolean", default: false, group: "appearance" },
@@ -31,6 +32,7 @@ export const sliderDocs = defineDocs({
 	presets: [
 		{ id: "default", values: { label: "Volume", value: 30 } },
 		{ id: "filled", values: { label: "Volume", value: 30, filled: true } },
+		{ id: "fillColor", values: { label: "Heat", value: 60, filled: true, fillColor: "var(--spectrum-red-800)" } },
 		{ id: "fromMiddle", values: { label: "Balance", value: 20, min: -50, max: 50, filled: true, fillFrom: 0 } },
 		{ id: "range", values: { label: "Price", range: true, value: 20, secondValue: 80, step: 5 } },
 		{ id: "ramp", values: { label: "Softness", ramp: true, min: 0, max: 1, step: 0.05, value: 0.4, showValue: false } },

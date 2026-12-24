@@ -2,7 +2,7 @@ import { types } from 'mobx-state-tree'
 import { ariaInvalidFor, VALIDATION_STATES } from '../../lib/field'
 import { storeActions, storeFactory } from '../../lib/store-tag'
 import { CalendarCore } from '../../lib/calendar-model'
-import { dayName, parseDay, shortDay } from '../../lib/calendar'
+import { dayName, parseDay, parseTime, shortDay, shortTime } from '../../lib/calendar'
 
 export const DATE_PICKER_SIZES = ['S', 'M', 'L', 'XL']
 
@@ -33,6 +33,15 @@ export const DatePickerStore = types.compose(
 		errorText: types.optional(types.string, '')
 		# Fill the column the field is in, rather than Spectrum's own fixed width.
 		fullWidth: types.optional(types.boolean, no)
+		# A time of day as well as the day: a time field under the calendar (one for each end of
+		# a range), and the field shows both. Times are `HH:MM`, 24-hour, as a form sends them;
+		# the reader sees them written their own language's way.
+		withTime: types.optional(types.boolean, no)
+		time: types.optional(types.string, '')
+		endTime: types.optional(types.string, '')
+		# The form can't be sent without a day: read out as required, and marked on the label
+		# with Spectrum's asterisk.
+		required: types.optional(types.boolean, no)
 		disabled: types.optional(types.boolean, no)
 		readOnly: types.optional(types.boolean, no)
 		open: types.optional(types.boolean, no)
@@ -44,16 +53,25 @@ export const DatePickerStore = types.compose(
 		# fields with `.spectrum-DatePicker-rangeDash` between them, which draws the separator
 		# itself, so one here was a second dash on screen.
 		get fieldText
-			const start = store.startDate ? shortDay(store.startDate, store.locale or undefined) : ''
+			const start = store.startText
 			return start unless store.range
-			const end = store.endDate ? shortDay(store.endDate, store.locale or undefined) : ''
+			const end = store.endText
 			start and end ? "{start} {end}" : start
+
+		# the times as the reader's language writes them, empty without `withTime`
+		get shownTime
+			store.withTime ? shortTime(store.time, store.locale or undefined) : ''
+
+		get shownEndTime
+			store.withTime ? shortTime(store.endTime, store.locale or undefined) : ''
 
 		get accessibleValue
 			return '' unless store.startDate
-			const start = dayName(store.startDate, store.locale or undefined)
+			const day = dayName(store.startDate, store.locale or undefined)
+			const start = store.shownTime ? "{day}, {store.shownTime}" : day
 			return start unless store.range and store.endDate
-			"{start} – {dayName(store.endDate, store.locale or undefined)}"
+			const endDay = dayName(store.endDate, store.locale or undefined)
+			"{start} – {store.shownEndTime ? "{endDay}, {store.shownEndTime}" : endDay}"
 
 		get isValid
 			store.validation == 'valid'
@@ -69,11 +87,20 @@ export const DatePickerStore = types.compose(
 			ariaInvalidFor(store.validation)
 
 		# What each of the two fields of a range reads, and what one field reads on its own.
+		# A time is only shown once there is a day for it to belong to.
 		get startText
-			store.startDate ? shortDay(store.startDate, store.locale or undefined) : ''
+			return '' unless store.startDate
+			const day = shortDay(store.startDate, store.locale or undefined)
+			store.shownTime ? "{day}, {store.shownTime}" : day
 
 		get endText
-			store.endDate ? shortDay(store.endDate, store.locale or undefined) : ''
+			return '' unless store.endDate
+			const day = shortDay(store.endDate, store.locale or undefined)
+			store.shownEndTime ? "{day}, {store.shownEndTime}" : day
+
+		# `aria-required` takes the words, and is left off a field that isn't
+		get ariaRequired
+			store.required ? 'true' : null
 
 		get sizeClass
 			"spectrum-DatePicker--size{store.size}"
@@ -88,8 +115,14 @@ export const DatePickerStore = types.compose(
 			store.disabled or store.readOnly
 
 		# what a page is handed with every change
-		get detail # type: { value: string, end: string, range: boolean }
-			{ value: store.value, end: store.range ? store.end : '', range: store.range }
+		get detail # type: { value: string, end: string, range: boolean, time: string, endTime: string }
+			{
+				value: store.value
+				end: store.range ? store.end : ''
+				range: store.range
+				time: store.withTime ? store.time : ''
+				endTime: store.withTime and store.range ? store.endTime : ''
+			}
 	}
 ).actions(do(store)
 	{
@@ -99,6 +132,14 @@ export const DatePickerStore = types.compose(
 			store.open = open
 			# a calendar that has been put away is not under the pointer any more
 			store.hovered = '' unless open
+
+		# A time typed into one of the time fields; anything that isn't `HH:MM` empties it.
+		setTime: do(text, end = no) # type: (text: string, end?: boolean) => void
+			const value = parseTime(text) ? text.slice(0, 5) : ''
+			if end
+				store.endTime = value
+			else
+				store.time = value
 	}
 )
 

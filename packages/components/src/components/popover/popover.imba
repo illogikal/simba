@@ -172,7 +172,17 @@ export tag Popover
 						# The tip is an SVG, not a box: Spectrum sizes `.spectrum-Popover-tip` and
 						# then paints the shape with `fill` and `stroke` on the triangle inside
 						# it, which only an SVG path answers to.
-						if store.tip
+						# Beside the anchor the triangle is Spectrum's sideways one, drawn pointing
+						# to the end and turned round by Spectrum's own `--end` rule; above or
+						# below it, the one pointing down, turned for `--top`.
+						if store.tip and store.isBeside
+							<svg.spectrum-Popover-tip
+								viewBox='0 -0.5 9 16'
+								focusable='false'
+								aria-hidden='true'
+							>
+								<path.spectrum-Popover-tip-triangle d='M-1,-1 8,8 -1,17'>
+						elif store.tip
 							<svg.spectrum-Popover-tip
 								viewBox='0 0 12 12'
 								focusable='false'

@@ -623,6 +623,21 @@ global css .spectrum-ActionMenu-popup
 	overflow: auto
 	max-block-size: 50vh
 
+# With `tip` the card is the Popover's own, because Spectrum's tip is part of that card (it is
+# drawn on its edge, in its border color). The popup then stops being a card itself — two
+# borders and two shadows otherwise — and lets the tip hang outside it; the scrolling moves to
+# the menu inside the card.
+global css .spectrum-ActionMenu-host--tip .spectrum-ActionMenu-popup
+	border: none
+	background-color: transparent
+	box-shadow: none
+	overflow: visible
+	max-block-size: none
+
+global css .spectrum-ActionMenu-host--tip .spectrum-ActionMenu-popup .spectrum-Menu
+	overflow: auto
+	max-block-size: 50vh
+
 # A row is a tag rather than an `<li>`, so it needs the cursor and the text handling a menu
 # item has — but not the layout. Spectrum lays `.spectrum-Menu-item` out as a grid and puts
 # every part in a named area of it (`labelArea`, `checkmarkArea`, and five more), which the
