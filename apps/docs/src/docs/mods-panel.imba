@@ -30,6 +30,10 @@ export tag ModsPanel
 	resolved = {}
 	# which base rows have their states showing, by base name
 	open = {}
+	# which value-kind groups are open, by "<section>|<kind>". Closed is the default: ten groups
+	# of rows is a wall, and the counts on the headers are there so the wall need not be opened
+	# to be read.
+	openKinds = {}
 
 	get names
 		const q = filter.trim!.toLowerCase!
@@ -75,6 +79,47 @@ export tag ModsPanel
 				inSection.push(group)
 			out.push({ section: section, groups: inSection }) if inSection.length
 		out
+
+	# A group's key, and whether it is showing. While a filter is on, every group that still has
+	# rows is open: a search that answers with nothing but headers has not answered.
+	def kindKey group, kind
+		"{group.section}|{kind.kind}"
+
+	def kindOpen group, kind
+		return yes if filter.trim!
+		!!openKinds[kindKey(group, kind)]
+
+	def toggleKind group, kind
+		const key = kindKey(group, kind)
+		openKinds = Object.assign({}, openKinds, { [key]: !openKinds[key] })
+
+	# What the header says it holds: the rows that would appear, and the hooks behind them. The
+	# two differ wherever states fold — a combo box's Color is ten rows and thirty-four hooks —
+	# and with the group shut the second number is the one that says how much is in there.
+	def kindCount kind
+		let hooks = 0
+		for entry in kind.bases
+			hooks += entry.rows.length
+		{ rows: kind.bases.length, hooks: hooks }
+
+	# Every group on the page, so one press can open or shut the lot.
+	get everyKindKey
+		const keys = []
+		for group in sections
+			for kind in group.groups
+				keys.push(kindKey(group, kind))
+		keys
+
+	get allKindsOpen
+		const keys = everyKindKey
+		keys.length > 0 and keys.every(do(key) !!openKinds[key])
+
+	def toggleAllKinds
+		const next = {}
+		const opening = !allKindsOpen
+		for key in everyKindKey
+			next[key] = opening
+		openKinds = next
 
 	def sectionLabel section
 		section == 'own' ? t('mods.sectionOwn') : section == 'other' ? t('mods.sectionOther') : t('mods.sectionGlobal')
@@ -213,12 +258,19 @@ export tag ModsPanel
 	<self.docs-ModsPanel>
 		<p.docs-Help>
 			t("mods.help")
-		<input.docs-Input.docs-ModsPanel-filter
-			type='search'
-			placeholder=t('mods.filter')
-			value=filter
-			@input=(filter = e.target.value)
-		>
+		<div.docs-ModsPanel-tools>
+			<input.docs-Input.docs-ModsPanel-filter
+				type='search'
+				placeholder=t('mods.filter')
+				value=filter
+				@input=(filter = e.target.value)
+			>
+			if everyKindKey.length
+				<button.docs-ModsPanel-all
+					type='button'
+					disabled=(!!filter.trim!)
+					@click=toggleAllKinds
+				> allKindsOpen ? t('mods.collapseAll') : t('mods.expandAll')
 		<table.docs-Table>
 			<thead> <tr>
 				<th> t("mods.property")
@@ -230,9 +282,17 @@ export tag ModsPanel
 						sectionLabel(group.section)
 				for kind in group.groups
 					<tbody.docs-ModsPanel-group key="{group.section}-{kind.kind}">
-						<tr.docs-ModsPanel-groupRow> <th colSpan=3 scope='colgroup'>
-							kindLabel(kind.kind)
-						for entry in kind.bases
+						<tr.docs-ModsPanel-groupRow .is-open=kindOpen(group, kind)>
+							<th colSpan=3 scope='colgroup'>
+								<button.docs-ModsPanel-groupToggle
+									type='button'
+									aria-expanded=(kindOpen(group, kind) ? 'true' : 'false')
+									@click=toggleKind(group, kind)
+								>
+									<span.docs-ModsPanel-groupName> kindLabel(kind.kind)
+									<span.docs-ModsPanel-groupCount>
+										t('mods.groupCount', rows: kindCount(kind).rows, hooks: kindCount(kind).hooks)
+						for entry in kind.bases when kindOpen(group, kind)
 							# One row for the property, then its states under it when they are asked for. A
 							# page sets one state at a time, so eight rows that differ only in their last word
 							# are eight rows of noise until the moment one of them is wanted.

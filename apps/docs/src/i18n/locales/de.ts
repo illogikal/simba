@@ -3964,6 +3964,9 @@ const de: Messages = {
 		copy: "Kopieren",
 	},
 	mods: {
+		expandAll: "Alle öffnen",
+		collapseAll: "Alle schließen",
+		groupCount: "%{rows} von %{hooks}",
 		help: "Spectrum liest diese benutzerdefinierten Eigenschaften vor seinen eigenen Tokens. Setzen Sie sie auf dem Tag (wie unten) oder auf einem beliebigen Vorfahren, um ohne Überschreiben der Spectrum-Selektoren neu zu stylen.",
 		filter: "Filtern, z. B. radius",
 		property: "Benutzerdefinierte Eigenschaft",

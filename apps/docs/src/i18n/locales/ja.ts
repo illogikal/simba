@@ -3641,6 +3641,9 @@ const ja: Messages = {
 		copy: "コピー",
 	},
 	mods: {
+		expandAll: "すべて開く",
+		collapseAll: "すべて閉じる",
+		groupCount: "%{hooks} 件中 %{rows} 行",
 		help: "Spectrumは独自のトークンよりも先にこれらのカスタムプロパティを読み取ります。タグ(以下のように)または任意の祖先要素に設定して、Spectrumのセレクタを上書きせずにスタイルを変更できます。",
 		filter: "フィルター、例: radius",
 		property: "カスタムプロパティ",

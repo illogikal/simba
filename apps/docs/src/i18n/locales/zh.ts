@@ -3438,6 +3438,9 @@ const zh: Messages = {
 		copy: "复制",
 	},
 	mods: {
+		expandAll: "全部展开",
+		collapseAll: "全部收起",
+		groupCount: "%{hooks} 个中的 %{rows} 行",
 		help: "Spectrum 会在读取自身 token 之前先读取这些自定义属性。将它们设置在标签上(如下所示)或任意祖先元素上,即可在不覆盖 Spectrum 选择器的情况下重新设置样式。",
 		filter: "筛选,例如 radius",
 		property: "自定义属性",

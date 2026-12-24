@@ -2675,3 +2675,16 @@ button with a negative margin, so `overflow: hidden` on a wrapper would have cut
 is four classes deep — `.spectrum-ActionGroup--compact@not(.spectrum-ActionGroup--quiet)
 .spectrum-ActionGroup-item@first-child` — and `@not()` counts what is inside it. A three-class
 override ties and leaves the outcome to whichever stylesheet the bundler put last.
+
+
+## `--spectrum-spacing-150` does not exist, and nothing says so
+
+An "Expand all" button came out with no padding at all: `padding: var(--spectrum-spacing-75)
+var(--spectrum-spacing-150)` computed to `0px`. The scale is 50, 75, 100, then 200 — there is no
+150, and one undefined variable in a shorthand makes the **whole declaration** invalid, so the
+property falls back to its initial value rather than to the half of it that was fine.
+
+This is the same failure as reading another component's scoped tokens, and it has the same tell:
+a value that is not merely missing but *wrong* — a 3px border where 1px was asked for, a padding of
+zero where two values were given. When a property comes out at its initial value and the rule
+looks right, check that every `var()` in it resolves. The browser will not say.
