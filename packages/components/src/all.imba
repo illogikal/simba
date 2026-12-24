@@ -96,6 +96,7 @@ export * from './components/tag/tag'
 export * from './components/tag-group/tag-group'
 export * from './components/text-area/text-area'
 export * from './components/text-field/text-field'
+export * from './components/time-field/time-field'
 export * from './components/tour/tour'
 # ---- end of components
 export * from './theme/theme'

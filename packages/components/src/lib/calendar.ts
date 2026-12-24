@@ -162,6 +162,61 @@ export function shortTime(text: string, locale?: string): string {
 	return new Intl.DateTimeFormat(locale || undefined, { timeStyle: "short", timeZone: "UTC" }).format(date);
 }
 
+/** Minutes since midnight for `HH:MM`, or null. */
+export function minutesOf(text: string): number | null {
+	const time = parseTime(text);
+	return time ? time.hours * 60 + time.minutes : null;
+}
+
+/** `HH:MM` for minutes since midnight, wrapping round the day either way. */
+export function timeOfMinutes(total: number): string {
+	const day = 24 * 60;
+	const minutes = ((Math.round(total) % day) + day) % day;
+	const pad = (n: number) => String(n).padStart(2, "0");
+	return `${pad(Math.floor(minutes / 60))}:${pad(minutes % 60)}`;
+}
+
+/**
+ * A time as somebody types it, read into `HH:MM` (24-hour), or "" when it isn't a time.
+ *
+ * Takes what a field is likely to be given: `14:30`, `1430`, `9.30`, `9h30`, `14`, `2pm`,
+ * `2:30 pm`, `2:30 p.m.`, and the way the reader's own language writes one, which is what the
+ * field shows after a pick (`2:30 PM`, `14:30`, `午後2:30`, `下午2:30`). Twelve-hour times need
+ * their AM/PM to mean anything past 12; `12am` is midnight and `12pm` noon.
+ */
+export function readTime(text: string): string {
+	let typed = (text || "").trim().toLowerCase().replace(/\s+/g, " ");
+	if (!typed) return "";
+	// the markers a twelve-hour time carries, in the languages the docs ship in
+	let half: "am" | "pm" | null = null;
+	const pm = /(p\.?\s?m\.?|午後|下午|晚上|nachm\.?)/;
+	const am = /(a\.?\s?m\.?|午前|上午|早上|vorm\.?)/;
+	if (pm.test(typed)) half = "pm";
+	else if (am.test(typed)) half = "am";
+	typed = typed
+		.replace(pm, "")
+		.replace(am, "")
+		.replace(/\s?(uhr|h)$/, "")
+		.trim();
+	let hours: number;
+	let minutes: number;
+	const parts = typed.match(/^(\d{1,2})(?:\s?[:.h]\s?(\d{2}))?$/);
+	const packed = typed.match(/^(\d{1,2})(\d{2})$/);
+	if (parts) {
+		hours = Number(parts[1]);
+		minutes = parts[2] === undefined ? 0 : Number(parts[2]);
+	} else if (packed) {
+		hours = Number(packed[1]);
+		minutes = Number(packed[2]);
+	} else return "";
+	if (minutes > 59) return "";
+	if (half) {
+		if (hours < 1 || hours > 12) return "";
+		hours = (hours % 12) + (half === "pm" ? 12 : 0);
+	} else if (hours > 23) return "";
+	return timeOfMinutes(hours * 60 + minutes);
+}
+
 /** A day written the short way a field shows it ("01/03/2027"), in the reader's own order. */
 export function shortDay(day: Date, locale?: string): string {
 	return new Intl.DateTimeFormat(locale || undefined, { dateStyle: "short", timeZone: "UTC" }).format(day);

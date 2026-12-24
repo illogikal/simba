@@ -1785,9 +1785,11 @@ describe("Action menu behaviour in the page", () => {
 		await button.click();
 		await page.waitForTimeout(200);
 		expect(await popup.evaluate((el) => el.matches(":popover-open"))).toBe(true);
-		// the menu hangs below its button, lined up with the start edge
+		// the menu hangs below its button, lined up with the start edge. Measured on the card the
+		// reader sees: the popup around it is only where it is placed from, and starts right at
+		// the button's edge, with Spectrum's own 8px between that and the card.
 		const [menu, trigger] = await page.evaluate(() => {
-			const p = document.querySelector(".spectrum-ActionMenu-popup")!.getBoundingClientRect();
+			const p = document.querySelector(".spectrum-ActionMenu-popup .spectrum-Popover")!.getBoundingClientRect();
 			const b = document.querySelector(".spectrum-ActionMenu-host button")!.getBoundingClientRect();
 			return [
 				{ top: Math.round(p.top), left: Math.round(p.left) },

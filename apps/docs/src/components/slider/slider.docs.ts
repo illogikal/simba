@@ -19,7 +19,7 @@ export const sliderDocs = defineDocs({
 		ramp: { type: "boolean", default: false, group: "appearance" },
 		filled: { type: "boolean", default: false, group: "appearance" },
 		fillFrom: { type: "number", default: 0, min: -100, max: 200, step: 1, group: "appearance" },
-		fillColor: { type: "string", default: "", group: "appearance" },
+		fillColor: { type: "color", default: "", group: "appearance" },
 		label: { type: "string", default: "", example: "Volume", group: "content" },
 		showValue: { type: "boolean", default: true, group: "content" },
 		sideLabel: { type: "boolean", default: false, group: "appearance" },

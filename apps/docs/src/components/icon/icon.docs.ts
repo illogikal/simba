@@ -15,6 +15,8 @@ export const iconDocs = defineDocs({
 			default: "",
 			example: "Star",
 			group: "icon",
+			// the name field offers whichever set `iconSet` says
+			iconSetFrom: "iconSet",
 		},
 		size: {
 			type: "enum",
@@ -29,7 +31,7 @@ export const iconDocs = defineDocs({
 			options: enumOptions(ICON_SETS),
 		},
 		fill: {
-			type: "string",
+			type: "color",
 			default: "",
 			group: "appearance",
 		},

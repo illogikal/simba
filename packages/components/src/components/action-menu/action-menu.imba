@@ -43,8 +43,11 @@ export tag ActionMenuItem < MenuItem
 # Keyboard: Enter, Space or Down on the button opens the menu and lands on the first row; the
 # arrow keys walk the rows, Home and End jump to the ends, Enter or Space picks one, Escape
 # closes and puts focus back on the button.
-# how far the menu sits from the button, matching Spectrum's own popover offset
-const GAP = 6
+# Nothing on top of Spectrum's own offset: an open Spectrum popover already slides its
+# `--spectrum-popover-animation-distance` (8px) away from what it hangs off, and a tipped one
+# moves out by the tip's height too, so the tip's point lands that 8px from the button. A gap
+# here as well left the tip hanging in the air, pointing at nothing.
+const GAP = 0
 
 export tag ActionMenu
 	get items
@@ -119,7 +122,7 @@ export tag ActionMenu
 			button.setAttribute('aria-expanded', store.open ? 'true' : 'false')
 
 	def render
-		<self.spectrum-ActionMenu-host .spectrum-ActionMenu-host--tip=store.tip @keydown=handleKeydown>
+		<self.spectrum-ActionMenu-host @keydown=handleKeydown>
 			# the click is taken on a wrapper of ours: @click written on the ActionButton itself
 			# would be setting the same handler slot the button already uses for its own
 			<span.spectrum-ActionMenu-trigger @click=toggleMenu>
@@ -134,10 +137,10 @@ export tag ActionMenu
 					disabled=store.disabled
 					selected=store.open
 				>
-			# `card=no`: the menu paints its own, and a popover card around it would be a box
-			# inside a box. With a tip it is the other way round: the tip belongs to the popover's
-			# card, so the popover paints the card and the menu's own steps aside (the
-			# `--tip` rules in the local styles). It is never narrower than the button it came from.
+			# The card is the Popover's: Spectrum's own popover — its border, background, corner
+			# radius and drop shadow — which is what Spectrum's action menu opens in, and the
+			# only card a tip can hang from. The menu inside paints no card of its own. It is
+			# never narrower than the button it came from.
 			<Popover$popup
 				popupClass='spectrum-ActionMenu-popup'
 				anchor=$trigger
@@ -145,7 +148,7 @@ export tag ActionMenu
 				placement=store.placement
 				alignment=store.alignment
 				minWidth=yes
-				card=store.tip
+				card=yes
 				tip=store.tip
 				open=store.open
 				@open=handlePopover

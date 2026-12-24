@@ -65,6 +65,12 @@ export interface PropSource {
 	/** Hidden from the options form (still documented and parsed). */
 	hidden?: boolean;
 	/**
+	 * icon only: the prop that says which icon set this name is from (`iconSet` on the Icon), so
+	 * the name field suggests that set's names — Spectrum's UI icons rather than the workflow
+	 * pack's. Left out, it is always the workflow pack.
+	 */
+	iconSetFrom?: string;
+	/**
 	 * A control for the demo, not for the component: it shapes what the preview puts inside the
 	 * tag rather than setting anything on the store. A component that holds other components
 	 * needs one to show what it looks like with text on its buttons, or with more of them.

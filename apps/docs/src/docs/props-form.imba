@@ -51,7 +51,13 @@ tag PropControl
 					<span.docs-Field-label>
 						key
 						<span.docs-Changed> (playground.isDefault(key) ? '' : ' •')
-					<IconPicker inputId=id value=value placeholder=(p.placeholder or '') @pick=playground.set(key, e.detail)>
+					<IconPicker
+						inputId=id
+						value=value
+						iconSet=(p.iconSetFrom ? (playground.value(p.iconSetFrom) or 'workflow') : 'workflow')
+						placeholder=(p.placeholder or '')
+						@pick=playground.set(key, e.detail)
+					>
 			elif p.type == 'color'
 				# The component's own color field, rather than a box to type a hex into. Variables
 				# are on here because a docs page is exactly where someone wants to try a color

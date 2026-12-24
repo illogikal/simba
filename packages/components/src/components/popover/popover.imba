@@ -71,6 +71,14 @@ export tag Popover
 		const target = anchorElement
 		return unless target
 		placePopover(Object.assign({ anchor: target, popup: $popup }, store.placeOptions))
+		# The card's side class follows where it went, which can be the other side. lib/popover
+		# writes a sideways side by the screen (`end` is the right-hand one, in either direction),
+		# and Spectrum's classes are by the text, so a right-to-left page swaps the two back.
+		let landed = $popup.dataset.side or ''
+		landed = '' unless ['top', 'bottom', 'start', 'end'].includes(landed)
+		if (landed == 'start' or landed == 'end') and window.getComputedStyle($popup).direction == 'rtl'
+			landed = landed == 'end' ? 'start' : 'end'
+		store.setLanded(landed) if landed != store.landed
 
 	# The browser can close a popover without telling the store — Escape reaches it first, and
 	# a page may call `hidePopover` itself — so the store follows the popup rather than the

@@ -1,4 +1,4 @@
-import { Icon, loadIconNames } from 'simba/icon'
+import { Icon, loadIconNames, ICON_UI_NAMES } from 'simba/icon'
 import { t } from '../i18n/index'
 
 # Most icons shown at once: the list is filtered as you type, so this is plenty.
@@ -6,7 +6,9 @@ const MAX_RESULTS = 80
 let pickers = 0
 
 # A text field for a Spectrum workflow icon name, with a dropdown of matching icons, each
-# shown next to its name. Names that start with what you typed come first.
+# shown next to its name. Names that start with what you typed come first. With
+# `iconSet='ui'` it offers Spectrum's UI icons instead (`ChevronDown100`), the names an
+# `<Icon iconSet='ui'>` takes.
 #
 #   <IconPicker inputId='prop-button-icon' value=name placeholder='e.g. Edit' @pick=(set e.detail)>
 #
@@ -18,7 +20,9 @@ export tag IconPicker
 	prop value = ''
 	prop placeholder = ''
 	prop inputId = ''
-	names = []
+	prop iconSet = 'workflow'
+	# the workflow pack's names, once they have loaded
+	workflowNames = []
 	open = no
 	active = -1
 	# what the user typed since the last pick; null shows `value`
@@ -26,8 +30,12 @@ export tag IconPicker
 	#listId = "spectrum-IconPicker-{++pickers}"
 
 	def mount
-		names = await loadIconNames!
+		workflowNames = await loadIconNames!
 		imba.commit!
+
+	# the set's names: the UI icons are compiled in, the workflow pack's are fetched
+	get names
+		iconSet == 'ui' ? ICON_UI_NAMES : workflowNames
 
 	get text
 		typed ?? (value or '')
@@ -103,7 +111,7 @@ export tag IconPicker
 	<self.spectrum-IconPicker .is-known=known>
 		if known
 			<span.spectrum-IconPicker-current aria-hidden='true'>
-				<Icon name=value size='S'>
+				<Icon name=value size='S' iconSet=iconSet>
 		<input$input.docs-Input
 			id=inputId
 			type='text'
@@ -134,7 +142,7 @@ export tag IconPicker
 						.is-active=(i == active)
 						@pointerdown.prevent=pick(name)
 					>
-						<Icon name=name size='S'>
+						<Icon name=name size='S' iconSet=iconSet>
 						<span> name
 				unless matches.length
 					<li.spectrum-IconPicker-empty role='presentation'> names.length ? t('iconPicker.none') : t('iconPicker.loading')
