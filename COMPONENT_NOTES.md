@@ -2790,3 +2790,73 @@ function, and the same `querySelector is not a function` with a quite different 
 **`display: none` resolves nothing.** A copy rendered to be measured has to be laid out — off to
 the side at -10000px and `visibility: hidden`, never `display: none`, or every value comes back
 empty and the exercise is pointless.
+
+## A store field nobody declared reads as `undefined`, and nothing complains
+
+ProgressCircle's `ownColorStyle` read `store.staticWhite`, which the model never declared. MST
+doesn't throw on reading a field it doesn't have, so the view quietly took the "not static white"
+path forever and `<ProgressCircle staticWhite>` did nothing. **A view may only read what the model
+declares** — grep a store's views for `store.<name>` against its fields when adding one.
+
+## A group passes its settings down through a volatile reference, not by writing on its children
+
+Action group's `quiet`, `emphasized`, `static` and `disabled` reach the buttons inside it without
+the group touching their stores. Each item button finds its group's store on mount
+(`closest('.spectrum-ActionGroup-host').store`) and keeps it in a volatile `group`; its views
+(`isQuiet`, `shownStatic`, …) then read *its own value or the group's*. Writing the group's values
+onto the buttons would overwrite what a page gave one button on purpose, and leave them behind when
+the group's value changed back.
+
+Button group does write onto its buttons — `size` — because Spectrum sizes a group's buttons from
+the group. It only writes when the group's size isn't the default `M`, so a group left alone
+never undoes a size a page gave one of its buttons.
+
+## A field called `set` would be the store's own `set` action
+
+Spectrum's icon prop is `setName`. Calling the store field `set` replaced the `set(key, value)`
+every store gets from `storeActions` — the playground and every `update()` go through that. It is
+`iconSet`. **Check a new field's name against `storeActions` (`set`, `update`, `reset`) and the
+store's views before using it.**
+
+## `style.setProperty` doesn't exist when rendering on the server
+
+Icon's `fill` and Slider's `fillColor` first set their CSS hook with `style.setProperty` in
+`rendered`, so as not to replace a `style` the page put on the tag. Server rendering has no
+CSSStyleDeclaration, and the render threw. The hook goes on an **inner** element's `style=`
+instead — the Icon's `<svg>` (the drawing is `fill: currentColor`, worked out against the svg's
+own `color`), the Slider's controls (every filled piece of track is inside them) — which the page
+never styles.
+
+## Imba's CSS writes pseudo-classes with `@`
+
+`:not(.x)` in a `global css` selector is a compile error ("Unexpected '.'"); it is `@not(.x)`,
+and `> :not(.x)` is `> *@not(.x)`.
+
+## A tip belongs to the Popover's card
+
+Spectrum draws a popover's tip on the edge of `.spectrum-Popover`, in its border color. The action
+menu turns the Popover's card off (`card=no`) because its menu paints one, so a tip there had
+nothing to hang from. With `tip` on, the Popover paints the card and the menu's own card is taken
+off (`.spectrum-ActionMenu-host--tip` in the local styles) — one box, with the tip on it.
+
+## Beside its anchor, a popover's edge is `top` or `bottom`
+
+Spectrum names a side placement's edge by where it is on the page: `--end-top`, `--start-bottom`.
+Popover wrote `--end-start` for `placement='end' alignment='start'`, a class Spectrum doesn't
+have, so the tip fell back to the one for a popover *below* its anchor — out of the card's bottom
+edge, pointing down, with the anchor off to its left. Its own "beside" preset showed it. The
+triangle is a different drawing beside the anchor too (Spectrum's `0 -0.5 9 16` one, pointing to
+the end and turned round by its `--end` rule), not the downward one turned.
+
+## A bare boolean on a component inside a render doesn't reach its store
+
+`<FieldLabel label=… required>` written inside DatePicker's render drew no asterisk; with
+`required=yes` it did. The bare form is fine in a page's own markup, but between components, say
+`=yes` — which is what every other render in the library already does (`hideLabel=yes`,
+`quiet=yes`).
+
+## A docs prop's `example` is where the playground starts
+
+`example` isn't a placeholder: `initialValue` opens the playground on it. An `example` on `fill`
+opened the Icon page with a red star. Give an example only to a prop the page should open with
+set; a color a reader might try belongs in a preset.

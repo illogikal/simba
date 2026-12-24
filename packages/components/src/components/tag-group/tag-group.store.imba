@@ -29,6 +29,10 @@ export const TagGroupStore = types.model('TagGroupStore', {
 	# which tags are picked, by the same names as `tags`
 	selected: types.optional(types.string, '')
 	emphasized: types.optional(types.boolean, no)
+	# Every tag drawn in Spectrum's invalid style, for a list the form has turned down as a
+	# whole. It marks the tags the group draws from `tags`, as `emphasized` does; a page's own
+	# `<Tag>` children say for themselves.
+	invalid: types.optional(types.boolean, no)
 	disabled: types.optional(types.boolean, no)
 	# Which tag the arrow keys are on. One tab stop for the group, then left and right between
 	# the tags, which is how a list of chips is got through with a keyboard.

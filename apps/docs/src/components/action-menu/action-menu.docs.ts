@@ -1,4 +1,4 @@
-import { ACTION_MENU_ALIGNMENTS, ACTION_MENU_SIZES } from "simba/action-menu";
+import { ACTION_MENU_ALIGNMENTS, ACTION_MENU_PLACEMENTS, ACTION_MENU_SIZES } from "simba/action-menu";
 import { defineDocs, enumOptions } from "../../docs/spec";
 
 export const actionMenuDocs = defineDocs({
@@ -28,11 +28,22 @@ export const actionMenuDocs = defineDocs({
 			example: "More",
 			group: "content",
 		},
+		placement: {
+			type: "enum",
+			default: "bottom",
+			group: "appearance",
+			options: enumOptions(ACTION_MENU_PLACEMENTS),
+		},
 		alignment: {
 			type: "enum",
 			default: "start",
 			group: "appearance",
 			options: enumOptions(ACTION_MENU_ALIGNMENTS),
+		},
+		tip: {
+			type: "boolean",
+			default: false,
+			group: "appearance",
 		},
 		quiet: {
 			type: "boolean",
@@ -53,6 +64,7 @@ export const actionMenuDocs = defineDocs({
 	presets: [
 		{ id: "default", values: {} },
 		{ id: "open", values: { open: true } },
+		{ id: "tip", values: { open: true, tip: true, placement: "end", alignment: "center" } },
 		{ id: "quiet", values: { quiet: true } },
 		{ id: "disabled", values: { disabled: true } },
 	],

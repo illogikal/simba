@@ -1,9 +1,10 @@
 import { types } from 'mobx-state-tree'
 import { storeActions, storeFactory } from '../../lib/store-tag'
 
-# S is the only size Spectrum draws differently: it closes the gap between the buttons. The
-# buttons carry their own sizes.
-export const BUTTON_GROUP_SIZES = ['S', 'M']
+# The size of the buttons in the group, as Spectrum's own group sizes them. S also closes the
+# gap between them, the only size whose spacing Spectrum changes. M is the default and leaves
+# each button the size it was given; any other size is put on every button.
+export const BUTTON_GROUP_SIZES = ['S', 'M', 'L', 'XL']
 
 # Where the buttons sit when the group has more room than they need.
 export const BUTTON_GROUP_ALIGNMENTS = ['start', 'center', 'end', 'space-between']
@@ -33,6 +34,10 @@ export const ButtonGroupStore = types.model('ButtonGroupStore', {
 		# Spectrum reads the alignment from a mod var rather than a class.
 		get justifyContent
 			JUSTIFY[store.alignment]
+
+		# the size the buttons are given, or null when they keep their own
+		get itemSize
+			store.size == 'M' ? null : store.size
 
 		get alignmentStyle
 			store.alignment == 'start' ? '' : "--mod-buttongroup-justify-content: {store.justifyContent}"

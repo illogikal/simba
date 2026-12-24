@@ -4,10 +4,10 @@ import type { StoreActions, StoreModel } from "../../lib/store-tag";
 
 export declare const BUTTON_GROUP_ALIGNMENTS: readonly ["start", "center", "end", "space-between"];
 
-export declare const BUTTON_GROUP_SIZES: readonly ["S", "M"];
+export declare const BUTTON_GROUP_SIZES: readonly ["S", "M", "L", "XL"];
 
 export interface ButtonGroupProps {
-	size: "S" | "M";
+	size: "S" | "M" | "L" | "XL";
 	vertical: boolean;
 	alignment: "start" | "center" | "end" | "space-between";
 	label: string;
@@ -16,6 +16,7 @@ export interface ButtonGroupProps {
 export interface ButtonGroupInstance extends ButtonGroupProps, StoreActions<ButtonGroupProps>, IStateTreeNode {
 	readonly sizeClass: string;
 	readonly justifyContent: string;
+	readonly itemSize: unknown;
 	readonly alignmentStyle: string;
 }
 

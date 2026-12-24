@@ -13,6 +13,7 @@ export * from './slider.store'
 #   <Slider label='Price' range value=20 secondValue=80 min=0 max=200 step=10>
 #   <Slider label='Softness' ramp min=0 max=1 step=0.05 showValue=no>
 #   <Slider label='Balance' filled fillFrom=0 min=-50 max=50>
+#   <Slider label='Heat' filled fillColor='var(--spectrum-red-800)'>
 #
 # One tag covers all three forms. A range grows a second handle and fills the span between
 # them; a ramp draws the track as a wedge, for something with no natural units. The handles of
@@ -114,7 +115,9 @@ export tag Slider
 					<span.spectrum-Slider-label> store.label
 					if store.showValue
 						<div.spectrum-Slider-value> store.valueLabel
-			<div$controls.spectrum-Slider-controls @touch.fit($controls, 0, 100, 0.01)=handleTrack>
+			# The fill color is Spectrum's own hook, set on the controls so every piece of track
+			# drawn filled reads it; the slider's own `style` is the page's to set.
+			<div$controls.spectrum-Slider-controls style=store.fillColorStyle @touch.fit($controls, 0, 100, 0.01)=handleTrack>
 				if store.ramp
 					<div.spectrum-Slider-ramp>
 						<svg viewBox='0 0 240 16' preserveAspectRatio='none' focusable='false' aria-hidden='true'>

@@ -13,6 +13,7 @@ import { todayDay } from '../../lib/calendar'
 import { Calendar } from '../calendar/calendar'
 import { Popover } from '../popover/popover'
 import { PickerButton } from '../picker-button/picker-button'
+import { FieldLabel } from '../field-label/field-label'
 
 export * from './date-picker.store'
 
@@ -22,6 +23,7 @@ export * from './date-picker.store'
 #   <DatePicker label='Starts' value='2027-03-01' @change=(do save($1.detail.value))>
 #   <DatePicker store=booking range min='2027-01-01' max='2027-12-31'>
 #   <DatePicker locale='de' size='L' quiet>
+#   <DatePicker label='Departs' withTime time='09:30' required>   # a day and a time
 #
 # Days go in and come out as plain `YYYY-MM-DD` strings — the day somebody wrote on a form,
 # with no time and no zone to lose on the way — while everything a reader sees is written by
@@ -87,8 +89,22 @@ export tag DatePicker
 	# the popover and passes the change on to the page.
 	def handleCalendarChange e
 		emit('change', store.detail)
-		# a single day is all the calendar was open for; a range stays open for its far end
-		closeCalendar! unless store.range and store.picking == 'end'
+		# A single day is all the calendar was open for; a range stays open for its far end, and
+		# a calendar with a time under it stays open for the time.
+		closeCalendar! unless store.withTime or (store.range and store.picking == 'end')
+
+	# One of the time fields under the calendar changed. The browser's own time input does the
+	# typing, the 12/24-hour question and the arrows; the store keeps the `HH:MM` it gives.
+	def handleTime e, end = no
+		store.setTime(e.target.value, end)
+		emit('change', store.detail)
+
+	get timeLabel
+		return 'Time' unless store.range
+		store.label ? "{store.label} start time" : 'Start time'
+
+	get endTimeLabel
+		store.label ? "{store.label} end time" : 'End time'
 
 	def handleFieldKeydown e
 		if e.key == 'ArrowDown' or e.key == 'Enter' or e.key == ' '
@@ -123,11 +139,18 @@ export tag DatePicker
 		.is-range=store.range
 		.is-read-only=store.readOnly
 	>
-		if store.label
+		# A required field's label carries Spectrum's asterisk, which is the FieldLabel's to draw.
+		if store.label and store.required
+			<FieldLabel label=store.label size=store.size required=yes forId=(self.id or '')>
+		elif store.label
 			<label.spectrum-FieldLabel.spectrum-DatePicker-label for=(self.id or null)> store.label
 		<div$wrapper.spectrum-DatePicker.{store.sizeClass}
 			.spectrum-DatePicker--quiet=store.quiet
 			.spectrum-DatePicker--range=store.range
+			# Spectrum's wider fields for a day and a time, which it only draws for a range; one
+			# field with a time is widened by the local styles to match
+			.spectrum-DatePicker--datetimeRange=(store.range and store.withTime)
+			.is-with-time=store.withTime
 			.is-open=store.open
 			.is-valid=store.isValid
 			.is-invalid=store.isInvalid
@@ -160,6 +183,7 @@ export tag DatePicker
 					placeholder=(store.placeholder or null)
 					disabled=store.disabled
 					ariaLabel=(store.range ? startLabel : (store.label ? null : 'Date'))
+					ariaRequired=store.ariaRequired
 					ariaHasPopup='dialog'
 					ariaExpanded=(store.open ? 'true' : 'false')
 					ariaInvalid=store.ariaInvalid
@@ -182,6 +206,7 @@ export tag DatePicker
 						placeholder=(store.placeholder or null)
 						disabled=store.disabled
 						ariaLabel=endLabel
+						ariaRequired=store.ariaRequired
 						ariaHasPopup='dialog'
 						ariaExpanded=(store.open ? 'true' : 'false')
 						ariaInvalid=store.ariaInvalid
@@ -220,6 +245,27 @@ export tag DatePicker
 				# keyboard rules and one place where a range is worked out — not two that have
 				# to be kept in step.
 				<Calendar$calendar store=store @change=handleCalendarChange>
+				# The time is the browser's own time field, drawn as a Spectrum text field: it
+				# already knows the reader's 12- or 24-hour clock and how to step the hours.
+				if store.withTime
+					<div.spectrum-DatePicker-times>
+						<div.spectrum-Textfield.spectrum-DatePicker-time.{store.textfieldSizeClass}>
+							<input$time.spectrum-Textfield-input
+								type='time'
+								value=store.time
+								disabled=store.inert
+								ariaLabel=timeLabel
+								@change=handleTime(e)
+							>
+						if store.range
+							<div.spectrum-Textfield.spectrum-DatePicker-time.{store.textfieldSizeClass}>
+								<input$endTime.spectrum-Textfield-input
+									type='time'
+									value=store.endTime
+									disabled=store.inert
+									ariaLabel=endTimeLabel
+									@change=handleTime(e, yes)
+								>
 		if store.shownHelp
 			<HelpText.spectrum-DatePicker-help
 				label=store.shownHelp

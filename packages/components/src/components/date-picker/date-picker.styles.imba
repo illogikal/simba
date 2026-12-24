@@ -1115,6 +1115,29 @@ global css .spectrum-DatePicker-host .spectrum-DatePicker-input.spectrum-Textfie
 global css .spectrum-DatePicker-host.is-read-only .spectrum-DatePicker-input.spectrum-Textfield-input
 	border-color: rgb(0 0 0 / 0%)
 
+# One field with a time in it as well as a day. Spectrum only draws a day-and-time width for a
+# range (`--datetimeRange`), so a single field takes the same width as that range's first
+# field plus the button, from Spectrum's own tokens.
+global css .spectrum-DatePicker.is-with-time@not(.spectrum-DatePicker--range) .spectrum-DatePicker-textfield
+	inline-size: var(--spectrum-datepicker-datetime-input-width)
+
+global css .spectrum-DatePicker.is-with-time.spectrum-DatePicker--quiet@not(.spectrum-DatePicker--range) .spectrum-DatePicker-textfield
+	inline-size: var(--spectrum-datepicker-datetime-quiet-input-width)
+
+# The time fields under the calendar: one, or the two ends of a range side by side, as wide as
+# the calendar between them.
+global css .spectrum-DatePicker-times
+	display: flex
+	gap: var(--spectrum-spacing-100)
+	# the card has no padding at its sides (the calendar brings its own room), so the fields
+	# bring theirs
+	padding: var(--spectrum-spacing-200) var(--spectrum-spacing-100) var(--spectrum-spacing-100)
+
+global css .spectrum-DatePicker-time
+	flex: 1
+	min-inline-size: 0
+	inline-size: auto
+
 # A field asked to fill its column takes the width it is given, rather than Spectrum's own.
 global css .spectrum-DatePicker-host.is-full-width
 	display: flex

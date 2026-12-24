@@ -134,6 +134,9 @@ const ja: Messages = {
 			progress: "進行状況",
 		},
 		values: {
+			overflow: "オーバーフロー",
+			workflow: "ワークフロー",
+			ui: "UI",
 			letterSpacing: "字間",
 			wordSpacing: "語間",
 			transform: "大文字・小文字",
@@ -562,6 +565,10 @@ const ja: Messages = {
 			description:
 				"複数のタグを横に並べ、場所がなくなると次の行へ折り返します。グループ全体で 1 つのタブ位置になり、矢印キーで中のタグを移動し、グループが許していれば Backspace で 1 つ外せます。",
 			props: {
+				invalid: {
+					description:
+						"すべてのタグを Spectrum の無効スタイルで描きます。フォームがリスト全体を受け付けなかったときに。子として書いたタグは各自で指定します。",
+				},
 				tags: { description: "タグ。1 行に 1 つ、またはコンマ区切り。" },
 				label: { description: "このグループが何のものか。読み上げにも使われます。" },
 				size: { description: "グループ内のすべてのタグの大きさ。" },
@@ -573,6 +580,7 @@ const ja: Messages = {
 				active: { description: "矢印キーがどのタグにあるか。" },
 			},
 			presets: {
+				invalid: "無効",
 				default: "既定",
 				removable: "× つき",
 				picking: "複数選択",
@@ -901,6 +909,10 @@ const ja: Messages = {
 			description:
 				"つまみをトラック上で滑らせて数値を選びます。音量や価格の上限、ブラシの柔らかさのように、数字そのものより感覚が大事な値に。",
 			props: {
+				fillColor: {
+					description:
+						"トラックの塗られた部分、または範囲の 2 つのハンドルの間の色。任意の CSS カラーで指定します。空なら Spectrum 既定の色です。",
+				},
 				value: { description: "つまみの数値。範囲指定では 1 つ目のつまみの値。" },
 				secondValue: {
 					description: "範囲指定での 2 つ目のつまみの数値。順序は固定せず、どちらのつまみも相手を追い越せます。",
@@ -926,6 +938,7 @@ const ja: Messages = {
 				name: { description: "フォームが数値（範囲なら 2 つ）を送信するときの名前。" },
 			},
 			presets: {
+				fillColor: "独自の塗りの色",
 				default: "デフォルト",
 				filled: "塗りつぶし",
 				fromMiddle: "中央から塗る",
@@ -2043,7 +2056,9 @@ const ja: Messages = {
 			description: "一つのものの各面の名前を並べた帯。そのうち一つが開いていて、下に線が引かれる。",
 			props: {
 				selected: { description: "どのタブが開いているか。キーで指す。空なら開ける最初のタブを開く。" },
-				orientation: { description: "帯の向きと、線が付く側。" },
+				orientation: {
+					description: "帯の向きと、線が付く側。オーバーフローではタブがピッカーにまとまり、狭い場所に向きます。",
+				},
 				size: { description: "帯に並ぶ名前の大きさ。" },
 				quiet: { description: "背景も区切り線もなし。すでに縁のあるものの中に置くタブ向け。" },
 				compact: { description: "詰めた形。パネルやツールバーの中の帯向け。" },
@@ -2055,6 +2070,7 @@ const ja: Messages = {
 				},
 			},
 			presets: {
+				overflow: "オーバーフロー",
 				default: "既定",
 				emphasized: "強調",
 				quiet: "控えめ",
@@ -2358,6 +2374,16 @@ const ja: Messages = {
 			description:
 				"下にカレンダーのつく入力欄。1 日でも期間でも選べます。日付は時刻もタイムゾーンもない素の日として出入りします。",
 			props: {
+				withTime: {
+					description:
+						"日付に加えて時刻も入力させます。時刻フィールドはカレンダーの下に出て、フィールドには両方が表示されます。",
+				},
+				time: { description: "時刻。24 時間制の HH:MM で指定し、読み手の言語の書き方で表示されます。" },
+				endTime: { description: "期間の終わりの時刻。HH:MM で指定します。" },
+				required: {
+					description:
+						"日付の選択が必須です。ラベルに Spectrum のアスタリスクが付き、フィールドは必須として読み上げられます。",
+				},
 				value: { placeholder: "2027-03-10", description: "選ばれた日。" },
 				end: { placeholder: "2027-03-17", description: "期間を選ぶときの終わりの日。" },
 				range: { description: "1 日ではなく 2 日を選びます。" },
@@ -2392,6 +2418,8 @@ const ja: Messages = {
 				},
 			},
 			presets: {
+				dateTime: "日付と時刻",
+				required: "必須",
 				default: "既定",
 				range: "期間",
 				bounded: "1 か月のうち",
@@ -2400,7 +2428,8 @@ const ja: Messages = {
 				invalid: "検査して誤り",
 			},
 			events: {
-				change: "日が選ばれました。detail に日と、期間ならその終わりが入ります。",
+				change:
+					"日が選ばれました。detail に日と、期間ならその終わりが入ります。時刻付きのときは detail に時刻も入り、時刻フィールドからも送られます。",
 				open: "カレンダーが開いた、または閉じました。",
 			},
 		},
@@ -2408,6 +2437,7 @@ const ja: Messages = {
 			name: "コンボボックス",
 			description: "下にリストのつく入力欄。数が多く、頭文字を打つほうが早いときの選び方です。",
 			props: {
+				sideLabel: { description: "ラベルをフィールドの上ではなく横に置きます。" },
 				options: {
 					placeholder: "gb=イギリス, fr=フランス, de=ドイツ!",
 					description:
@@ -2438,6 +2468,7 @@ const ja: Messages = {
 				},
 			},
 			presets: {
+				sideLabel: "ラベルを横に",
 				default: "既定",
 				starts: "先頭一致",
 				quiet: "静か",
@@ -2912,12 +2943,15 @@ const ja: Messages = {
 			name: "ボタングループ",
 			description: "ダイアログやフォーム、カードの最後に並ぶボタン。ひとまとまりとして読まれるものです。",
 			props: {
-				size: { description: "ボタン同士の間隔の大きさ。ボタン自体の大きさは各ボタンが持ちます。" },
+				size: {
+					description:
+						"グループ内のボタンの大きさ。S ではボタン同士の間隔も狭くなり、M では各ボタンが自分の大きさのままです。",
+				},
 				vertical: { description: "ボタンを縦に積み、いちばん広いものに幅をそろえます。" },
 				alignment: { description: "余白があるときにボタンをどこに寄せるか。" },
 				label: { description: "これらのボタンが何のためのものか。先に読み上げられます。" },
 			},
-			presets: { default: "既定", vertical: "縦並び", end: "末尾寄せ", compact: "詰めて" },
+			presets: { default: "既定", vertical: "縦並び", end: "末尾寄せ", compact: "詰めて", large: "大" },
 			slots: { default: "ボタン。" },
 			demo: { save: "保存", cancel: "キャンセル" },
 		},
@@ -2945,6 +2979,8 @@ const ja: Messages = {
 			description:
 				"押すと短い操作の一覧が開くボタンです。行は子要素で、選ぶとどれを選んだかが伝わり、メニューは閉じます。",
 			props: {
+				placement: { description: "メニューがボタンのどちら側に開くか。余白がないときは反対側に移ります。" },
+				tip: { description: "ボタンを指す小さな三角形をメニューに付けます。" },
 				size: { description: "ボタンと行の大きさ。" },
 				label: { description: "ボタンの用途。アイコンだけで文字がないため、これがないと何も伝わりません。" },
 				icon: { description: "ボタンのアイコン。アクションメニューはたいてい三点を使います。" },
@@ -2953,7 +2989,7 @@ const ja: Messages = {
 				disabled: { description: "ボタンを押せず、メニューも開けません。" },
 				open: { description: "メニューが出ているかどうか。ほかの方法で閉じてもここに戻ります。" },
 			},
-			presets: { default: "既定", open: "開いた状態", quiet: "控えめ", disabled: "無効" },
+			presets: { default: "既定", open: "開いた状態", quiet: "控えめ", disabled: "無効", tip: "先端付き" },
 			demo: {
 				rename: "名前を変更",
 				duplicate: "複製",
@@ -3082,6 +3118,18 @@ const ja: Messages = {
 			description:
 				"ひとまとまりのアクションボタンの行、または列です。ボタンは子要素で、状態はそれぞれが持ちます。グループは並べ方を決め、全体に名前を与え、矢印キーでの移動を受け持ちます。",
 			props: {
+				emphasized: {
+					description:
+						"グループ内のすべてのボタンが、それぞれに `emphasized` があるかのように、選択状態をアクセントカラーで表示します。",
+				},
+				static: {
+					description:
+						"グループ内のすべてのボタンを Spectrum の静的な白または黒にします。写真や色付きのバナーの上のツールバー向け。独自の `static` を持つボタンはそれを保ちます。",
+				},
+				iconOnly: {
+					description: "すべてのボタンがアイコンだけを表示します。ラベルはアクセシブルな名前として残ります。",
+				},
+				disabled: { description: "グループ内のすべてのボタンを一度に無効にします。" },
 				label: {
 					description: "グループの読み上げ用の名前。アイコンだけのツールバーは、これがないと何も名乗れません。",
 				},
@@ -3161,6 +3209,10 @@ const ja: Messages = {
 			description:
 				"アクションボタンはツールバーやアクショングループに並ぶ小さなボタンです。ボタンと違って選択状態を持つため、「太字」「リスト表示」「グリッド表示」などに向いています。",
 			props: {
+				hasPopup: {
+					description:
+						"ボタンが開くもの（スクリーンリーダー向けの `aria-haspopup`）：`menu`、`listbox`、`tree`、`grid`、`dialog`、またはメニューを表す `true`。画面上は何も変わりません。角のマークは `hold` が描きます。",
+				},
 				label: {
 					description: "ボタンのテキスト。`hideLabel` のときはアクセシブルな名前として残ります。",
 				},
@@ -3497,6 +3549,11 @@ const ja: Messages = {
 			description:
 				"名前で指定するSpectrumワークフローアイコンで、現在のテキストカラーで描画されます。それ自体が意味を持つ場合はラベルを付け、隣接するテキストがすでに同じことを示している場合はラベルを空にしてください。",
 			props: {
+				iconSet: {
+					description:
+						"名前がどの種類のアイコンか。アイコンパックのワークフローアイコンか、Spectrum の UI アイコン（Chevron100 など、大きさが名前に含まれるもの）かを選びます。",
+				},
+				fill: { description: "アイコンを描く色。任意の CSS カラーで指定します。空なら周りのテキストの色になります。" },
 				name: {
 					description:
 						"ワークフローアイコン名(`Edit`、`Delete`、`Star` など)。アイコンフィールドは利用可能なすべての名前を提案します。",
@@ -3514,6 +3571,8 @@ const ja: Messages = {
 				},
 			},
 			presets: {
+				filled: "独自の色",
+				uiIcon: "UI アイコン",
 				default: "デフォルト",
 				largeLabelled: "大、ラベル付き",
 				directionAware: "方向対応",
@@ -3525,6 +3584,7 @@ const ja: Messages = {
 			description:
 				"何かが読み込み中であること、または操作がどこまで進んだかを示します。期間が不明な場合は不確定、値(0〜100)がある場合はそれを表示します。",
 			props: {
+				staticWhite: { description: "テーマに関わらず白。画像や色付きの面の上の円向け。" },
 				ownColor: {
 					description: "リングの満ちた部分にページ独自の色。",
 				},

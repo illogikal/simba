@@ -142,6 +142,26 @@ export function dayName(day: Date, locale?: string): string {
 	return new Intl.DateTimeFormat(locale || undefined, { dateStyle: "full", timeZone: "UTC" }).format(day);
 }
 
+/** `HH:MM` (24-hour, as `<input type="time">` gives it) → `{ hours, minutes }`, or null. */
+export function parseTime(text: string): { hours: number; minutes: number } | null {
+	const match = /^(\d{2}):(\d{2})(?::\d{2})?$/.exec(text || "");
+	if (!match) return null;
+	const hours = Number(match[1]);
+	const minutes = Number(match[2]);
+	return hours < 24 && minutes < 60 ? { hours, minutes } : null;
+}
+
+/**
+ * A time of day written the short way the reader's own language writes it ("14:30", "2:30 PM").
+ * Empty for anything that isn't `HH:MM`.
+ */
+export function shortTime(text: string, locale?: string): string {
+	const time = parseTime(text);
+	if (!time) return "";
+	const date = new Date(Date.UTC(2024, 0, 1, time.hours, time.minutes));
+	return new Intl.DateTimeFormat(locale || undefined, { timeStyle: "short", timeZone: "UTC" }).format(date);
+}
+
 /** A day written the short way a field shows it ("01/03/2027"), in the reader's own order. */
 export function shortDay(day: Date, locale?: string): string {
 	return new Intl.DateTimeFormat(locale || undefined, { dateStyle: "short", timeZone: "UTC" }).format(day);

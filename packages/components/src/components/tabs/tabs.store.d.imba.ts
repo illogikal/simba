@@ -2,13 +2,13 @@
 import type { IStateTreeNode } from "mobx-state-tree";
 import type { StoreActions, StoreModel } from "../../lib/store-tag";
 
-export declare const TABS_ORIENTATIONS: readonly ["horizontal", "vertical", "verticalRight"];
+export declare const TABS_ORIENTATIONS: readonly ["horizontal", "vertical", "verticalRight", "overflow"];
 
 export declare const TABS_SIZES: readonly ["S", "M", "L", "XL"];
 
 export interface TabsProps {
 	selected: string;
-	orientation: "horizontal" | "vertical" | "verticalRight";
+	orientation: "horizontal" | "vertical" | "verticalRight" | "overflow";
 	size: "S" | "M" | "L" | "XL";
 	quiet: boolean;
 	compact: boolean;
@@ -19,6 +19,7 @@ export interface TabsProps {
 
 export interface TabsInstance extends TabsProps, StoreActions<TabsProps>, IStateTreeNode {
 	readonly isVertical: boolean;
+	readonly isOverflow: boolean;
 	readonly orientationClass: string;
 	readonly sizeClass: string;
 	readonly modifierClass: string;

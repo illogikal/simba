@@ -4,6 +4,12 @@ import { loadIcon } from './icon-loader'
 
 export const ICON_SIZES = ['XXS', 'XS', 'S', 'M', 'L', 'XL', 'XXL']
 
+# Which kind of icon `name` is (Spectrum's `setName`). `workflow` is a picture from an icon pack (Spectrum's workflow
+# set unless the name says otherwise); `ui` is one of Spectrum's UI icons — the chevrons,
+# crosses and checkmarks components draw on themselves — by its Spectrum name, `Chevron100` or
+# `ChevronDown100`. A UI icon's size is in its name, so `size` doesn't apply to it.
+export const ICON_SETS = ['workflow', 'ui']
+
 # Everything an Icon shows: which icon, its size and label, and (volatile, not in the
 # snapshot) the drawing once it has loaded. `load` asks the icon packs for the current name;
 # a load that finishes after the name changed again is discarded.
@@ -15,6 +21,9 @@ export const IconStore = types.model('IconStore', {
 	size: types.optional(types.enumeration('IconSize', ICON_SIZES), 'M')
 	label: types.optional(types.string, '')
 	flipRtl: types.optional(types.boolean, no)
+	iconSet: types.optional(types.enumeration('IconSet', ICON_SETS), 'workflow')
+	# The color it is drawn in, any CSS color; empty takes the color of the text around it.
+	fill: types.optional(types.string, '')
 }).volatile(do
 	{
 		svg: null # type: import("./icon-loader").IconData | null
@@ -30,8 +39,23 @@ export const IconStore = types.model('IconStore', {
 		get decorative
 			!store.label
 
+		# a UI icon is compiled in (lib/ui-icons.generated.ts) and never fetched
 		get needsLoad
-			store.loadedName != store.name and store.failedName != store.name
+			!store.isUi and store.loadedName != store.name and store.failedName != store.name
+
+		get isUi
+			store.iconSet == 'ui'
+
+		# Spectrum's class for the icon's size: the size prop for a workflow icon, the name for a
+		# UI icon (whose class sizes it and turns it, for `ChevronDown100` and the like)
+		# The fill is the drawing's own color: `fill: currentColor` comes down from the icon and
+		# is worked out against the color of the <svg>, so this goes on the <svg> rather than on
+		# the tag, whose `style` is the page's to set.
+		get fillStyle
+			store.fill ? "color: {store.fill}" : ''
+
+		get sizeClass
+			store.isUi ? "spectrum-UIIcon-{store.name}" : "spectrum-Icon--size{store.size}"
 
 		# What the icon will be drawn at, in pixels, for a pack that draws an icon differently
 		# at one size and another rather than scaling the one drawing.

@@ -20,6 +20,7 @@ export const buttonGroupDocs = defineDocs({
 		{ id: "vertical", values: { vertical: true } },
 		{ id: "end", values: { alignment: "end" } },
 		{ id: "compact", values: { size: "S" } },
+		{ id: "large", values: { size: "L" } },
 	],
 	slots: ["default"],
 	sample: {

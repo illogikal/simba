@@ -3,9 +3,13 @@ import { storeActions, storeFactory } from '../../lib/store-tag'
 
 export const ACTION_MENU_SIZES = ['XS', 'S', 'M', 'L', 'XL']
 
-# Which corner the menu hangs from. The menu opens downwards unless there is no room below it,
-# and lines up with the button's start or end edge.
-export const ACTION_MENU_ALIGNMENTS = ['start', 'end']
+# Which side of the button the menu opens on. It flips to the other side when there is no room
+# on this one (the Popover's own placement).
+export const ACTION_MENU_PLACEMENTS = ['bottom', 'top', 'start', 'end']
+
+# Which edge of the button the menu lines up with on the other axis: its start, its end, or
+# its middle (where Spectrum's tip points from).
+export const ACTION_MENU_ALIGNMENTS = ['start', 'end', 'center']
 
 # Everything an ActionMenu shows. Add a field per attribute; `<ActionMenu size='L'>` sets it.
 export const ActionMenuStore = types.model('ActionMenuStore', {
@@ -15,7 +19,10 @@ export const ActionMenuStore = types.model('ActionMenuStore', {
 	label: types.optional(types.string, 'More actions')
 	# The icon on the button. The three dots are what an action menu wears nearly everywhere.
 	icon: types.optional(types.string, 'More')
+	placement: types.optional(types.enumeration('ActionMenuPlacement', ACTION_MENU_PLACEMENTS), 'bottom')
 	alignment: types.optional(types.enumeration('ActionMenuAlignment', ACTION_MENU_ALIGNMENTS), 'start')
+	# Spectrum's little triangle on the menu, pointing back at the button
+	tip: types.optional(types.boolean, no)
 	quiet: types.optional(types.boolean, no)
 	disabled: types.optional(types.boolean, no)
 	# Whether the menu is showing. The tag keeps this in step with the popup itself, so closing

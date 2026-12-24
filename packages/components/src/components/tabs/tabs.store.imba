@@ -5,8 +5,12 @@ export const TABS_SIZES = ['S', 'M', 'L', 'XL']
 
 # Which way the strip runs, and which side the line sits on. Spectrum draws three; `vertical`
 # is the one that puts the line on the reading-start side, `verticalRight` on the other, for a
-# strip against the right edge of a panel.
-export const TABS_ORIENTATIONS = ['horizontal', 'vertical', 'verticalRight']
+# strip against the right edge of a panel (Spectrum's "right-aligned tabs").
+#
+# `overflow` is Spectrum's strip for when the tabs don't fit: a quiet picker naming the open
+# tab, with the others in its list. The tabs are the same children either way, so a page can
+# switch to it when its strip runs out of room.
+export const TABS_ORIENTATIONS = ['horizontal', 'vertical', 'verticalRight', 'overflow']
 
 # Everything a strip of Tabs shows. The tabs themselves are its children — see tabs.imba.
 export const TabsStore = types.model('TabsStore', {
@@ -31,10 +35,15 @@ export const TabsStore = types.model('TabsStore', {
 }).views(do(store)
 	{
 		get isVertical
-			store.orientation != 'horizontal'
+			store.orientation == 'vertical' or store.orientation == 'verticalRight'
+
+		get isOverflow
+			store.orientation == 'overflow'
 
 		get orientationClass
 			return 'spectrum-Tabs--horizontal' if store.orientation == 'horizontal'
+			# Spectrum draws the overflow strip as a horizontal one with a picker in it
+			return 'spectrum-Tabs--horizontal spectrum-Tabs--overflow' if store.isOverflow
 			return 'spectrum-Tabs--vertical' if store.orientation == 'vertical'
 			'spectrum-Tabs--vertical-right'
 

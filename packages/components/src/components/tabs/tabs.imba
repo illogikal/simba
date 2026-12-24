@@ -4,6 +4,7 @@ import './tabs.styles'
 import { TabsStore } from './tabs.store'
 import { connectStore } from '../../lib/store-tag'
 import { Icon } from '../icon/icon'
+import { Picker } from '../picker/picker'
 
 export * from './tabs.store'
 
@@ -69,6 +70,14 @@ export tag Tab
 #
 #   <Tabs orientation='vertical' quiet>…        # down the side of a panel
 #   <Tabs emphasized selected='usage'>…         # accent color, and open on Usage
+#   <Tabs orientation='overflow'>…              # a picker of the tabs, for a narrow space
+#
+# **Overflow.** With `orientation='overflow'` the tabs are put away and a quiet Picker stands
+# in for them, as Spectrum draws it: it names the open tab and lists every tab, disabled ones
+# included and not pickable. Its rows are read from the tabs themselves after each render —
+# a slotted tab renders before the strip does, so the rows are one pass behind and the strip
+# renders once more when they change. The strip is then not a tablist: there are no tabs on
+# screen for a reader to arrow along, only the picker, which reads out the open tab.
 #
 # All of its own data lives in a TabsStore (tabs.store.imba); the tabs are its children.
 #
@@ -85,6 +94,8 @@ export tag Tab
 # moving focus only moves focus, which is what you want when a panel costs something to open.
 export tag Tabs
 	#observer = null
+	# the picker's rows in the overflow form, as the tabs were when last read
+	#rows = ''
 
 	get tabs
 		Array.from(self.querySelectorAll('[role="tab"]'))
@@ -102,8 +113,6 @@ export tag Tabs
 		usableTabs[0] or null
 
 	def mount
-		# The strip is a tablist whatever is in it, and a name on a landmark is worth having.
-		self.setAttribute('role', 'tablist')
 		watchSize!
 
 	def unmount
@@ -111,10 +120,34 @@ export tag Tabs
 		#observer = null
 
 	def rendered
-		self.setAttribute('aria-orientation', store.ariaOrientation)
-		self.setAttribute('aria-label', store.label) if store.label
+		# The strip is a tablist whatever is in it, and a name on a landmark is worth having —
+		# except in the overflow form, where the picker is all there is.
+		if store.isOverflow
+			self.removeAttribute('role')
+			self.removeAttribute('aria-orientation')
+			self.removeAttribute('aria-label')
+			const rows = overflowRows
+			if rows != #rows
+				#rows = rows
+				imba.commit!
+		else
+			self.setAttribute('role', 'tablist')
+			self.setAttribute('aria-orientation', store.ariaOrientation)
+			self.setAttribute('aria-label', store.label) if store.label
 		markTabs!
 		placeIndicator!
+
+	# The tabs as the Picker's rows: `value=words`, one per line (so a comma in a tab's words
+	# is safe), and `!` on a tab that can't be opened.
+	get overflowRows
+		const lines = for tab in tabs
+			const words = (tab.textContent or '').trim() or tab.tabKey
+			"{tab.tabKey}={words}{tab.isDisabled ? '!' : ''}"
+		lines.join('\n')
+
+	def handleOverflowPick e
+		const key = e.detail.value
+		open(tabs.find(do(tab) tab.tabKey == key))
 
 	# Writes the open tab's state onto the tabs themselves. Roving focus: only the open tab is
 	# in the tab order, and the arrow keys move between them — tabbing into a strip of twelve
@@ -137,7 +170,12 @@ export tag Tabs
 			$indicator.style.opacity = '0'
 			return
 		$indicator.style.opacity = ''
-		if store.isVertical
+		if store.isOverflow and $picker
+			# the line goes under the picker, which is where the open tab's name is
+			$indicator.style.height = ''
+			$indicator.style.width = "{$picker.offsetWidth}px"
+			$indicator.style.transform = "translateX({$picker.offsetLeft}px)"
+		elif store.isVertical
 			$indicator.style.width = ''
 			$indicator.style.height = "{open.offsetHeight}px"
 			$indicator.style.transform = "translateY({open.offsetTop}px)"
@@ -168,6 +206,8 @@ export tag Tabs
 		open(tab)
 
 	def handleKeydown e
+		# in the overflow form the keys are the picker's, and there are no tabs to move along
+		return if store.isOverflow
 		const key = e.key
 		const forward = store.isVertical ? 'ArrowDown' : 'ArrowRight'
 		const back = store.isVertical ? 'ArrowUp' : 'ArrowLeft'
@@ -208,6 +248,17 @@ export tag Tabs
 		@click=handleClick
 		@keydown=handleKeydown
 	>
+		# `.stop`: the picker's own `change` would otherwise reach a page listening for the
+		# strip's, with a different detail
+		if store.isOverflow
+			<Picker$picker.spectrum-Tabs-picker
+				quiet=yes
+				size=store.size
+				options=#rows
+				value=(selectedTab ? selectedTab.tabKey : '')
+				disabled=(usableTabs.length == 0)
+				@change.stop=handleOverflowPick
+			>
 		<slot>
 		<div$indicator.spectrum-Tabs-selectionIndicator aria-hidden='true'>
 

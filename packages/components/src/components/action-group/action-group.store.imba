@@ -8,6 +8,9 @@ export const ACTION_GROUP_SIZES = ['XS', 'S', 'M', 'L', 'XL']
 # to sit together and are each reached by Tab alone.
 export const ACTION_GROUP_ROLES = ['toolbar', 'group']
 
+# On a photo or a colored banner: every button in the group in Spectrum's static white or black.
+export const ACTION_GROUP_STATIC = ['none', 'white', 'black']
+
 # Everything an ActionGroup shows. Add a field per attribute; `<ActionGroup size='L'>` sets it.
 export const ActionGroupStore = types.model('ActionGroupStore', {
 	size: types.optional(types.enumeration('ActionGroupSize', ACTION_GROUP_SIZES), 'M')
@@ -18,6 +21,15 @@ export const ActionGroupStore = types.model('ActionGroupStore', {
 	quiet: types.optional(types.boolean, no)
 	# The buttons stretch to fill the row.
 	justified: types.optional(types.boolean, no)
+	# These four are for every button in the group at once, and add to each button's own: a
+	# button marked `item` is emphasized, disabled or icon-only when it or its group says so,
+	# and takes the group's static color unless it has one of its own. `quiet` (above) works
+	# the same way.
+	emphasized: types.optional(types.boolean, no)
+	static: types.optional(types.enumeration('ActionGroupStatic', ACTION_GROUP_STATIC), 'none')
+	disabled: types.optional(types.boolean, no)
+	# Every button shows its icon alone; its label stays as its accessible name.
+	iconOnly: types.optional(types.boolean, no)
 	# The group's accessible name. A toolbar of icon buttons says nothing about itself without
 	# one, so it is worth a few words: "Text formatting", "View".
 	label: types.optional(types.string, '')

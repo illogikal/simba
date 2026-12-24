@@ -36,6 +36,7 @@ export const tabsDocs = defineDocs({
 		{ id: "emphasized", values: { label: "Report", emphasized: true } },
 		{ id: "quiet", values: { label: "Report", quiet: true } },
 		{ id: "vertical", values: { label: "Report", orientation: "vertical" } },
+		{ id: "overflow", values: { label: "Report", orientation: "overflow" } },
 		{ id: "compact", values: { label: "Report", compact: true } },
 	],
 	events: ["change"],

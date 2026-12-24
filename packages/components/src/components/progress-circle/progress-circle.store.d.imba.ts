@@ -12,6 +12,7 @@ export interface ProgressCircleProps {
 	indeterminate: boolean;
 	color: "default" | "current";
 	label: string;
+	staticWhite: boolean;
 	ownColor: string;
 }
 

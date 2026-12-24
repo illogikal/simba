@@ -331,6 +331,14 @@ global css .spectrum-Tabs-itemHost
 global css .spectrum-Tabs-itemHost@disabled
 	cursor: default
 
+# The overflow form: the picker stands in for the tabs, which stay in the page (they are still
+# the strip's children, and still what it reads) but are not drawn.
+global css .spectrum-Tabs--overflow > .spectrum-Tabs-itemHost
+	display: none
+
+global css .spectrum-Tabs--overflow .spectrum-Tabs-picker
+	align-self: center
+
 # Spectrum spaces the tabs with `.spectrum-Tabs-item + :not(.selectionIndicator)`, which only
 # sees real siblings — and here the items are each inside a button, so the buttons are the
 # siblings and that rule never matches. The same spacing, by the same tokens, applied to the

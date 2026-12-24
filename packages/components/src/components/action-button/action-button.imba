@@ -20,6 +20,7 @@ export * from './action-button.store'
 #   <ActionButton quiet icon='Delete' label='Delete' hideLabel>
 #   <ActionButton hold icon='Add' label='Add' hideLabel>      # press and hold opens more
 #   <ActionButton toggles=no icon='Refresh' label='Refresh' hideLabel>   # not a toggle
+#   <ActionButton hasPopup='menu' toggles=no icon='More' label='More' hideLabel>   # opens a menu
 #
 #   # click → pending → outcome, the same as Button's: `action` runs with the button
 #   # pending, then it shows "Saved" with a checkmark, or the error if it throws.
@@ -60,22 +61,39 @@ export tag ActionButton
 	# leaving the page mid-action stops it (its signal aborts)
 	def unmount
 		store.cancel! if #running
+		store.setGroup(null) if store.group
+
+	# An item of an <ActionGroup> reads the group's store, so the group's quiet, emphasized,
+	# disabled, static and iconOnly reach it. Looked up again after each render, so a button
+	# moved into or out of a group, or one that only becomes an item later, follows.
+	def attachGroup
+		const parent = self.parentElement
+		const host = store.item and parent ? parent.closest('.spectrum-ActionGroup-host') : null
+		const group = host ? host.store : null
+		store.setGroup(group) unless store.group == group
+
+	def mount
+		attachGroup!
+
+	def rendered
+		attachGroup!
 
 	<self.spectrum-ActionButton-host.{store.itemClass} @click.capture=guard @click=runAction>
 		<button$button.spectrum-ActionButton.spectrum-Pressable.{store.sizeClass}.{store.staticClass}
 			.{store.variantClass}
 			.{store.lookClass}
 			type='button'
-			.spectrum-ActionButton--quiet=store.quiet
-			.spectrum-ActionButton--emphasized=store.emphasized
+			.spectrum-ActionButton--quiet=store.isQuiet
+			.spectrum-ActionButton--emphasized=store.isEmphasized
 			.is-selected=store.selected
-			.is-disabled=(store.disabled or store.waiting)
+			.is-disabled=(store.isDisabled or store.waiting)
 			.is-pending=store.pending
 			.spectrum-Alarmed=(store.outcome == 'error' or store.outcome == 'warning')
-			disabled=store.disabled
+			disabled=store.isDisabled
 			ariaDisabled=(store.pending or store.waiting ? 'true' : null)
 			ariaBusy=(store.pending ? 'true' : null)
 			ariaPressed=store.pressed
+			ariaHasPopup=store.ariaHasPopup
 			ariaLabel=store.accessibleLabel
 		>
 			if store.hold
