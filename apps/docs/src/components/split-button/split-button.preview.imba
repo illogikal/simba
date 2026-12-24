@@ -34,6 +34,16 @@ export tag SplitButtonPreview
 		#applied = { ...#applied, open: open }
 		change('open', open)
 
+	# The popover reports its own state as well, and both halves have to reach the playground or
+	# `open` goes out of step with what is on screen: the button says it opened, the popover says
+	# it shut, and whichever spoke last wins. Both are routed through `opened`, which already
+	# ignores anything that is not a change.
+	def handlePopover e
+		opened(e)
+
+	def handleDismiss
+		opened({ detail: no })
+
 	def render
 		const changed = changedValues(#applied, values)
 		if changed

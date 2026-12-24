@@ -52,6 +52,7 @@ import { createPaginationStore } from "../src/components/pagination/pagination.i
 import { createPickerStore } from "../src/components/picker/picker.imba";
 import { createProgressCircleStore } from "../src/components/progress-circle/progress-circle.imba";
 import { createScrollMenuStore } from "../src/components/scroll-menu/scroll-menu.imba";
+import { createSpacingFieldStore, isSpacingValue } from "../src/components/spacing-field/spacing-field.imba";
 import { createTabsStore } from "../src/components/tabs/tabs.imba";
 import { createTourStore } from "../src/components/tour/tour.imba";
 import { colorSyncBox, syncColor } from "../src/lib/color-sync";
@@ -2862,4 +2863,88 @@ test("syncColor does not send the component's own color back through the parser"
 	store.set("color", published);
 	syncColor(store, box);
 	expect(store.x).toBe(0.51);
+});
+
+describe("a spacing field knows whether what it holds is a length", () => {
+	// The field keeps what was typed rather than rewriting it, which is only a kindness if it
+	// also says when what was typed cannot work. Both halves matter: a value CSS takes must not
+	// be flagged, and one it drops must not pass.
+	const takes = [
+		"0",
+		"-0",
+		"12px",
+		"1.5rem",
+		"-.5em",
+		"100%",
+		"2vmin",
+		"0.25cqw",
+		"10q",
+		"1e2px",
+		"auto",
+		"none",
+		"fit-content",
+		"inherit",
+		"unset",
+		"--spectrum-spacing-200",
+		"var(--spectrum-spacing-200)",
+		"var(--x, 4px)",
+		"calc(100% - 12px)",
+		"clamp(1rem, 2vw, 3rem)",
+		"min(10px,2em)",
+		"max(var(--a), 10px)",
+		"env(safe-area-inset-top)",
+		// a hook feeding `padding` or `inset` takes two or four
+		"8px 12px",
+		"1px 2px 3px 4px",
+	];
+
+	const drops = [
+		"",
+		"nope",
+		"bold",
+		"red",
+		"#fff",
+		"rgb(0,0,0)",
+		"url(x.png)",
+		"translate(10px)",
+		"solid 1px red",
+		// a bare number is a length only at zero; everywhere else CSS wants the unit
+		"12",
+		// the single most common thing to mistype into a field like this
+		"var(--x",
+		"calc(1px + 2px",
+		"1px )",
+		// a space between the number and its unit is two values, neither of them a length
+		"12 px",
+	];
+
+	for (const value of takes) {
+		test(`takes ${JSON.stringify(value)}`, () => {
+			expect(isSpacingValue(value)).toBe(true);
+		});
+	}
+
+	for (const value of drops) {
+		test(`drops ${JSON.stringify(value)}`, () => {
+			expect(isSpacingValue(value)).toBe(false);
+		});
+	}
+
+	test("an empty field is not invalid, because nothing has been typed yet", () => {
+		const store = createSpacingFieldStore({});
+		expect(store.isEmpty).toBe(true);
+		expect(store.isInvalid).toBe(false);
+	});
+
+	test("a value that is not a length is invalid whatever the page says", () => {
+		const store = createSpacingFieldStore({ value: "nope", validation: "valid" });
+		expect(store.isInvalid).toBe(true);
+		expect(store.isValid).toBe(false);
+	});
+
+	test("a page can still call a perfectly good length invalid", () => {
+		const store = createSpacingFieldStore({ value: "12px", validation: "invalid" });
+		expect(store.isValue).toBe(true);
+		expect(store.isInvalid).toBe(true);
+	});
 });

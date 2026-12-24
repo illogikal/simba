@@ -2688,3 +2688,55 @@ This is the same failure as reading another component's scoped tokens, and it ha
 a value that is not merely missing but *wrong* — a 3px border where 1px was asked for, a padding of
 zero where two values were given. When a property comes out at its initial value and the rule
 looks right, check that every `var()` in it resolves. The browser will not say.
+
+## CSS closes a bracket you forgot, and `CSS.supports` agrees with it
+
+The spacing field now says whether what was typed is a length, and `CSS.supports('margin', value)`
+looked like the whole answer: it is the browser's own parser, and it never goes out of date as CSS
+grows units and functions.
+
+It is the right tool for the **vocabulary** and the wrong one for the **structure**. CSS's
+tokenizer closes any block left open at the end of the input, so `var(--x` tokenizes as `var(--x)`
+and `CSS.supports('margin', 'var(--x')` is **true**. A stylesheet does the same thing, which is
+how one missing bracket silently swallows whatever follows it — and an unclosed `var(` is the most
+common thing anyone mistypes into a field like this. Exactly the case the field exists to catch,
+waved through by the check meant to catch it.
+
+So the browser is only ever asked to *widen* what the field's own rules allow — a value they
+rejected and it accepts is kept — and it is not asked at all until the brackets balance. The
+field's own check stays the authority on structure, and the two can never disagree in the
+direction that matters.
+
+Two smaller things from the same work. **`css` is a keyword in Imba**: `const css = globalThis.CSS`
+fails to parse, and the error says `Unexpected 'CSS'` while pointing at the variable name, which
+sends you looking at the wrong half of the line. And **a bare number is not a length** except at
+zero — a field that accepted `12` would be promising something the browser then drops.
+
+## `fullWidth` never worked on this site, and the component was not at fault
+
+Setting `fullWidth` on the color or spacing field put the class on, flipped `display` to `block`,
+and changed the width by nothing. The same was true of the text field and the text area, which is
+the tell: four components cannot all be wrong in the same way.
+
+Each preview sits in a wrapper that is a **flex item** of the stage canvas, and a flex item is
+sized by its content unless it is told to grow. So `inline-size: 100%` on the host resolved
+against a parent that had already shrink-wrapped to the component's natural width — 100% of 271px
+is 271px. The components were right the whole time; the stage was squeezing them. Only the
+wrappers holding a full-width component grow, so everything else still centres.
+
+**`is-full-width` is the name.** Twenty-five components use it; the spacing and font fields were
+written with `--fullWidth` modifiers of their own and now follow the rest.
+
+## A tag field cannot be called `popover`
+
+`popover = createPopoverStore(...)` in a tag body assigns to the DOM's own `popover` property —
+the one the HTML Popover API reads — so it never becomes a field, and the first call on it fails
+with `update is not a function` from a line that looks perfectly right. `#popover` works.
+
+Two more from the same round. **An anchor that may not be rendered is a popover in the corner**:
+anchoring to the sample line, which only exists for a composite field with `showSample` on, put
+the list at four pixels from the top-left of the page with nothing to say it had gone wrong.
+Anchor to something that always exists. And **a control taken out of flow takes its room with
+it**: moving the field's end row to `position: absolute` meant the input no longer reserved space
+for it, so the writing ran under the picker — the padding has to be put back by hand, for the one
+control that is always there as well as the second one that comes with a value.

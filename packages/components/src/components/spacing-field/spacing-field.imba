@@ -3,11 +3,11 @@ import './spacing-field.styles'
 # the token rows are real buttons, so they press like every other button of ours
 import '../../lib/press.styles'
 import '../text-field/text-field.styles'
-import { SpacingFieldStore } from './spacing-field.store'
+import { SpacingFieldStore, bracketsBalance } from './spacing-field.store'
 import { connectStore } from '../../lib/store-tag'
 import { TextField } from '../text-field/text-field'
 import { ClearButton } from '../clear-button/clear-button'
-import { Popover } from '../popover/popover'
+import { Popover, createPopoverStore } from '../popover/popover'
 import { declared, names, referenceChain, resolve, variableNameIn } from '../../lib/css-vars'
 
 export * from './spacing-field.store'
@@ -70,6 +70,34 @@ export tag SpacingField
 		return yes if text == 'auto' or text == '0'
 		!!text.match(/^-?\d*\.?\d+(px|rem|em|%|vh|vw|vmin|vmax|ch|ex|pt|cm|mm|in)$/)
 
+	# The browser's own answer, which is the only complete one: CSS grows units and functions, and
+	# a list written here is a list that goes out of date. It is asked only to *widen* what the
+	# store allows — a value the store rejected and the browser accepts is kept — never to reject
+	# something the store was happy with, so what the tests see and what the page sees agree.
+	def browserTakes value
+		# Not `const css`: `css` is a keyword here, and a variable with that name is a parse
+		# error reported as `Unexpected CSS`, which points at the wrong half of the line.
+		const api = globalThis['CSS']
+		return no unless api and api.supports
+		try
+			api.supports('margin', value) or api.supports('inline-size', value)
+		catch
+			no
+
+	# What the field tells the TextField it is. A page that set `validation` itself keeps it; a
+	# page that left it alone gets the verdict on what is actually in the field.
+	get validationNow
+		return store.validation if store.validation == 'invalid'
+		return store.validation unless store.isInvalid
+		# The browser is asked about the vocabulary, never about the structure. **CSS's tokenizer
+		# closes an unclosed bracket at the end of the input**, so `CSS.supports('margin',
+		# 'var(--x')` is true — it reads the value as `var(--x)`. A stylesheet does the same, which
+		# is how a missing bracket swallows whatever follows it and is exactly the typo this field
+		# exists to catch. So a value whose brackets do not balance is invalid, and no answer from
+		# the browser changes that.
+		return 'invalid' unless bracketsBalance(store.value)
+		browserTakes(store.value.trim!) ? store.validation : 'invalid'
+
 	# Where each one comes out, for the figure beside its name.
 	def valueOfVariable name
 		resolve(self, name)
@@ -124,7 +152,11 @@ export tag SpacingField
 		return unless e.key == 'Escape' and store.open
 		e.stopPropagation!
 		store.set('open', no)
-		$picker.focus! if $picker
+		# Back to whatever opened the list, which is the field itself now that the picker button
+		# is gone. `$picker` went with the button, and a ref that is not rendered is undefined —
+		# so this quietly left focus on the page body, which drops a reader at the top of it.
+		const input = self.querySelector('input')
+		input.focus! if input
 
 	# Picking a row writes the name as a `var(…)`, which is the form a page can use as it stands.
 	def pick name
@@ -132,9 +164,18 @@ export tag SpacingField
 		store.set('open', no)
 		emit('change', { value: store.value, resolved: resolve(self, name) })
 
+	# Made once and kept. A getter that calls `createPopoverStore` hands back a new store on every
+	# read, so whatever the popover works out for itself is thrown away each render. `#popover`
+	# rather than `popover`, because a tag's `popover` is the DOM's own property of that name.
+	#popover = createPopoverStore({ alignment: 'start', matchWidth: yes, card: no })
+
+	get popoverStore
+		#popover.update({ open: store.open })
+		#popover
+
 	def render
 		<self.spectrum-SpacingField-host
-			.spectrum-SpacingField--fullWidth=store.fullWidth
+			.is-full-width=store.fullWidth
 			.is-open=store.open
 			@keydown=handleKeydown
 		>
@@ -145,18 +186,22 @@ export tag SpacingField
 					placeholder=store.placeholder
 					size=store.size
 					quiet=store.quiet
+					ariaLabel=(store.label ? "{store.label}, choose a spacing token" : 'Choose a spacing token')
+					ariaExpanded=(store.open ? 'true' : 'false')
+					ariaHasPopup='dialog'
 					sideLabel=store.sideLabel
 					fullWidth=store.fullWidth
 					disabled=store.disabled
 					readOnly=store.readOnly
 					required=store.required
 					name=store.name
-					validation=store.validation
+					validation=validationNow
 					helpText=store.helpText
 					errorText=store.errorText
 					autoComplete='off'
 					@input=handleInput
 					@change=handleChange
+					@click.if(store.pickable)=togglePicker
 				>
 					# One row at the end of the field holding everything that lives inside it. The
 					# slot takes elements, not conditions: a lone `if` around a slotted child
@@ -168,20 +213,6 @@ export tag SpacingField
 								size=store.endSize
 								@click.stop=handleClear
 							>
-						<button$picker.spectrum-SpacingField-picker.spectrum-Pressable
-							type='button'
-							ariaLabel=(store.label ? "{store.label}, choose a spacing token" : 'Choose a spacing token')
-							ariaExpanded=(store.open ? 'true' : 'false')
-							ariaHasPopup='dialog'
-							disabled=(!store.pickable)
-							@click.stop=togglePicker
-						>
-							# Three bars, widest at the bottom: a scale, not a chevron. Drawn here
-							# rather than taken from an icon set because Spectrum has no UI icon for it.
-							<span.spectrum-SpacingField-pickerMark aria-hidden='true'>
-								<span.spectrum-SpacingField-bar>
-								<span.spectrum-SpacingField-bar>
-								<span.spectrum-SpacingField-bar>
 				# What the variable in the field comes out as, under the field where a help text
 				# sits. A name says nothing about its length; the chain says where the name went.
 				if store.isVariable and store.resolved
@@ -191,10 +222,8 @@ export tag SpacingField
 							<span.spectrum-SpacingField-chain> store.chainNames.join(' → ')
 			if store.pickable
 				<Popover$popup
-					popupClass='spectrum-SpacingField-popup'
-					anchor=$wrapper
-					card=no
-					open=store.open
+					anchor=$field
+					store=popoverStore
 					@open=handlePopover
 					@dismiss=handleDismiss
 				>
