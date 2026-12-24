@@ -233,7 +233,9 @@ export tag FontField
 				# radius and background a TextField has, so a row of these does not look like a
 				# toolbar that happens to sit above some text.
 				<div$frame.spectrum-FontField-frame>
-					<ActionGroup store=actionGroup>
+					# A disabled field's buttons are disabled too: the group passes it to each one
+					# (action-button.store.imba, `isDisabled`). They used to stay pressable.
+					<ActionGroup store=actionGroup disabled=store.disabled>
 						for facet in store.facetList
 							# `item=yes`, not a class. The class it stands for lands on the button's
 							# *host* wrapper, which this tag cannot reach from out here, so setting

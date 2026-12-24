@@ -2832,12 +2832,23 @@ never styles.
 `:not(.x)` in a `global css` selector is a compile error ("Unexpected '.'"); it is `@not(.x)`,
 and `> :not(.x)` is `> *@not(.x)`.
 
-## A tip belongs to the Popover's card
+## An action menu opens in the Popover's card, with no gap of its own
 
-Spectrum draws a popover's tip on the edge of `.spectrum-Popover`, in its border color. The action
-menu turns the Popover's card off (`card=no`) because its menu paints one, so a tip there had
-nothing to hang from. With `tip` on, the Popover paints the card and the menu's own card is taken
-off (`.spectrum-ActionMenu-host--tip` in the local styles) — one box, with the tip on it.
+The action menu used to paint its own card with `card=no`: a gray-300 border and a 1×4px shadow
+on a background the same color as the page, which barely read as a card at all — and a tip had
+nothing to hang from. It now opens in the Popover's own Spectrum card (border, radius, drop
+shadow), always.
+
+**Spectrum's open popover already sits off its anchor.** `.spectrum-Popover--bottom.is-open`
+slides 8px (`--spectrum-popover-animation-distance`) away from what it hangs off, and a tipped
+one adds the tip's height as a margin, so the tip's point lands 8px from the anchor. A gap on
+top of that (the menu had 6px) left the tip hanging in the air. A component that uses the
+Popover's card passes `gap=0`.
+
+**Beside the anchor Spectrum makes room for the tip by its width.** The side rules use
+`--spectrum-popover-pointer-width` (16px) for the margin, but the sideways tip is 8px wide, so
+the card sat 8px further out than above or below. popover.styles.imba's local section puts the
+tip's height back for `--start*` and `--end*`.
 
 ## Beside its anchor, a popover's edge is `top` or `bottom`
 
@@ -2860,3 +2871,65 @@ the end and turned round by its `--end` rule), not the downward one turned.
 `example` isn't a placeholder: `initialValue` opens the playground on it. An `example` on `fill`
 opened the Icon page with a red star. Give an example only to a prop the page should open with
 set; a color a reader might try belongs in a preset.
+
+## The card's side class follows where it landed, not where it was asked to go
+
+A menu with no room below flips above its button (lib/popover.ts writes `data-side`), but the
+card kept `--bottom`, so Spectrum slid it *down* — into the button — with the tip on the wrong
+edge. The Popover now keeps the side it landed on (`landed`, volatile) and names that in the
+class. lib/popover.ts writes a sideways side by the screen (`end` is the right-hand one in either
+direction); Spectrum's classes are by the text, so a right-to-left page swaps them back.
+
+## A bare `getComputedStyle` in a tag method is a method on the tag
+
+`getComputedStyle($popup)` inside a tag compiles to `this.getComputedStyle(…)`, which a custom
+element doesn't have: it threw half-way through opening, and the popover stayed `is-placing`
+(opacity 0) for good. Write `window.getComputedStyle` — the same goes for any global with a
+name a tag might have.
+
+## Cursors
+
+A hand over anything that is pressed or picked, the arrow over what is disabled or read-only
+(the Dial keeps Spectrum's open hand, `grab`, because it is dragged). Checked by loading every
+preset of every component and reading the cursor of whatever is actually on top at each
+control's centre — the element under the pointer is not always the control (a hidden range
+input lies over a color area; a radio's words are a span over its label).
+
+What was wrong, for next time: Spectrum gives Checkbox, Radio and Switch the hand on the box
+alone, not the words that also toggle it; gives the color area, slider and wheel the arrow; has
+no cursor on a swatch or a picker button; and never takes the hand off a disabled menu row.
+A disabled tab is `aria-disabled` (it stays announced), so `@disabled` never matched it. And
+the action menu set its rows to the arrow on purpose — a row is pressed, so it is the hand.
+
+Field labels keep the arrow: they focus their field, they aren't a control of their own.
+
+## A time field keeps two things: what a form sends, and what the reader wrote
+
+`value` is `HH:MM` on a 24-hour clock; `text` is the field's writing until it is settled. One
+field holding both would either rewrite a half-typed `2:3` under the reader, or send `2:30 PM`
+to a server expecting `14:30`. While typing, the value follows the writing only once it reads as
+a time (`readTime` in lib/calendar.ts); leaving the field puts a good time the reader's own way
+and leaves bad writing where it is, marked invalid.
+
+The form gets the value from a hidden input under `name`, not the text box — the text box holds
+the reader's writing, and naming both sends the time twice.
+
+**Intl's 12-hour times have a narrow no-break space before AM/PM in some ICU versions and a
+plain space in others.** A test that hard-codes either fails on the other machine: compare with
+`shortTime` itself, or normalise `\s`.
+
+## A combobox's ARIA goes on the TextField's input, not on the TextField
+
+`<TextField ariaExpanded=…>` sets the property on the TextField's own element, which is not the
+thing focused, and the TextField has no props for these. The TimeField writes `role`,
+`aria-haspopup`, `aria-expanded` and `aria-controls` onto the inner input in `rendered`, as
+attributes (taken off again rather than written `null`).
+
+## `attr=(x or null)` writes the word "null" on more than dashed attributes
+
+Found while checking the color fields' placeholders: across the presets page, inputs carry
+`placeholder="null"`, `pattern="null"`, `name="null"`, `id="null"` and labels `for="null"` —
+on ColorField and SpacingField inputs (through the TextField inside them), Checkbox, Switch,
+Rating, Search, Stepper, text areas, ComboBox and DatePicker labels. A `pattern` of `null` makes
+every value but the word "null" fail the browser's validation. Not fixed here: it is everywhere,
+and it wants one rule applied across the library rather than a patch per component.

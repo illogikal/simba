@@ -58,6 +58,7 @@ import { createSliderStore } from "../src/components/slider/slider.imba";
 import { createSpacingFieldStore, isSpacingValue } from "../src/components/spacing-field/spacing-field.imba";
 import { createTabsStore } from "../src/components/tabs/tabs.imba";
 import { createTagGroupStore } from "../src/components/tag-group/tag-group.imba";
+import { createTimeFieldStore } from "../src/components/time-field/time-field.imba";
 import { createTourStore } from "../src/components/tour/tour.imba";
 import { colorSyncBox, syncColor } from "../src/lib/color-sync";
 import { connectStore, storeWarnings, unwatchStore, watchStore } from "../src/lib/store-tag";
@@ -3119,5 +3120,130 @@ describe("PopoverStore placement classes", () => {
 			"spectrum-Popover--bottom-start",
 		);
 		expect(createPopoverStore({ placement: "top" }).isBeside).toBe(false);
+	});
+});
+
+describe("PopoverStore landed side", () => {
+	test("the class names the side it landed on, which can be the other one", () => {
+		const store = createPopoverStore({ placement: "bottom", alignment: "start", tip: true });
+		expect(store.placementClass).toBe("spectrum-Popover--bottom-start");
+		store.setLanded("top");
+		expect(store.placementClass).toBe("spectrum-Popover--top-start");
+		store.setLanded("");
+		expect(store.placementClass).toBe("spectrum-Popover--bottom-start");
+	});
+
+	test("a side that flipped beside the anchor still names its edge top or bottom", () => {
+		const store = createPopoverStore({ placement: "end", alignment: "end" });
+		store.setLanded("start");
+		expect(store.isBeside).toBe(true);
+		expect(store.placementClass).toBe("spectrum-Popover--start-bottom");
+	});
+});
+
+describe("TimeFieldStore", () => {
+	test("typing keeps the writing and moves the value as soon as it reads as a time", async () => {
+		const store = createTimeFieldStore({ locale: "en-US" });
+		store.type("2:3");
+		expect(store.text).toBe("2:3");
+		// not a time yet, so the value waits rather than guessing
+		expect(store.value).toBe("");
+		store.type("2:30");
+		expect(store.value).toBe("02:30");
+		store.type("2:30 pm");
+		expect(store.value).toBe("14:30");
+		// settling puts it the reader's way
+		store.settle();
+		expect(store.text).toBe("");
+		// the reader's way, as this browser's Intl writes it (some put a narrow space before PM)
+		const { shortTime } = await import("../src/lib/calendar");
+		expect(store.shownText).toBe(shortTime("14:30", "en-US"));
+		expect(store.shownText.replace(/\s/g, " ")).toBe("2:30 PM");
+	});
+
+	test("writing that isn't a time is kept for the reader to fix, and is invalid", () => {
+		const store = createTimeFieldStore({ value: "09:00" });
+		store.type("half nine");
+		store.settle();
+		expect(store.shownText).toBe("half nine");
+		expect(store.value).toBe("09:00");
+		expect(store.isInvalid).toBe(true);
+		expect(store.validationNow).toBe("invalid");
+		store.type("");
+		expect(store.value).toBe("");
+		expect(store.isInvalid).toBe(false);
+	});
+
+	test("the list runs every step from min to max, past midnight when max is earlier", () => {
+		const day = createTimeFieldStore({ locale: "en-GB" });
+		expect(day.rows.length).toBe(48);
+		expect(day.rows[1]).toEqual({ value: "00:30", label: "00:30" });
+		const office = createTimeFieldStore({ min: "09:00", max: "10:00", step: 15 });
+		expect(office.rows.map((r) => r.value)).toEqual(["09:00", "09:15", "09:30", "09:45", "10:00"]);
+		const night = createTimeFieldStore({ min: "22:00", max: "01:00", step: 60 });
+		expect(night.rows.map((r) => r.value)).toEqual(["22:00", "23:00", "00:00", "01:00"]);
+		expect(night.inRange("23:30")).toBe(true);
+		expect(night.inRange("12:00")).toBe(false);
+		// a step that is no use is the half hour
+		expect(createTimeFieldStore({ step: 0 }).rows.length).toBe(48);
+	});
+
+	test("a time outside min and max is invalid", () => {
+		const store = createTimeFieldStore({ value: "18:00", max: "17:30" });
+		expect(store.isInvalid).toBe(true);
+		store.pick("17:00");
+		expect(store.isInvalid).toBe(false);
+	});
+
+	test("the arrow keys step onto the step, and stop at the ends of the range", () => {
+		const store = createTimeFieldStore({ value: "09:10", step: 30, min: "09:00", max: "10:00" });
+		store.stepBy(1);
+		expect(store.value).toBe("09:30");
+		store.stepBy(1);
+		store.stepBy(1);
+		expect(store.value).toBe("10:00");
+		store.set("value", "09:10");
+		store.stepBy(-1);
+		expect(store.value).toBe("09:00");
+		store.stepBy(-1);
+		expect(store.value).toBe("09:00");
+	});
+
+	test("the list opens at the field's time, the cross only with something to clear", () => {
+		const store = createTimeFieldStore({ value: "10:40" });
+		expect(store.rows[store.nearestRow]?.value).toBe("10:30");
+		expect(store.showsClear).toBe(true);
+		store.clear();
+		expect(store.showsClear).toBe(false);
+		expect(createTimeFieldStore({ value: "10:00", clearable: false }).showsClear).toBe(false);
+		expect(createTimeFieldStore({ value: "10:00", disabled: true }).showsClear).toBe(false);
+	});
+});
+
+describe("readTime", () => {
+	test("reads the ways people write a time, and nothing else", async () => {
+		const { readTime } = await import("../src/lib/calendar");
+		const cases: [string, string][] = [
+			["14:30", "14:30"],
+			["1430", "14:30"],
+			["930", "09:30"],
+			["9.30", "09:30"],
+			["9h30", "09:30"],
+			["14", "14:00"],
+			["2pm", "14:00"],
+			["2:30 p.m.", "14:30"],
+			["12am", "00:00"],
+			["12pm", "12:00"],
+			["午後2:30", "14:30"],
+			["下午2:30", "14:30"],
+			["14.30 Uhr", "14:30"],
+			["24:00", ""],
+			["13pm", ""],
+			["9:75", ""],
+			["7:5", ""],
+			["abc", ""],
+			["", ""],
+		];
+		for (const [typed, want] of cases) expect([typed, readTime(typed)]).toEqual([typed, want]);
 	});
 });

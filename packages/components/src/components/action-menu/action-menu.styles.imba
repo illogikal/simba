@@ -608,38 +608,18 @@ global css .spectrum-ActionMenu-host
 global css .spectrum-ActionMenu-trigger
 	display: inline-flex
 
-# The popup is a native popover, so the browser puts it in the top layer and gives it a border
-# and a backdrop of its own to clear. Everything it is drawn with comes from the tokens, which
-# is where Spectrum's own popover takes its card from too.
-# Where it sits is `.spectrum-Popup` in lib/popover.styles.imba, which the popup carries as well;
-# this is the card itself, which the menu draws rather than wrapping a Spectrum popover.
+# The popup is a native popover in the top layer; where it sits is `.spectrum-Popup` in
+# lib/popover.styles.imba, and the card in it is the Popover's own Spectrum card.
 global css .spectrum-ActionMenu-popup
-	padding: 0
-	border: var(--spectrum-border-width-100) solid var(--spectrum-gray-300)
-	border-radius: var(--spectrum-corner-radius-100)
-	background-color: var(--spectrum-background-layer-2-color)
-	box-shadow: 0 1px 4px var(--spectrum-drop-shadow-color)
 	color: inherit
+
+# A long menu scrolls inside the card, so the card's border, corners and tip stay put.
+global css .spectrum-ActionMenu-popup .spectrum-Menu
 	overflow: auto
 	max-block-size: 50vh
 
-# With `tip` the card is the Popover's own, because Spectrum's tip is part of that card (it is
-# drawn on its edge, in its border color). The popup then stops being a card itself — two
-# borders and two shadows otherwise — and lets the tip hang outside it; the scrolling moves to
-# the menu inside the card.
-global css .spectrum-ActionMenu-host--tip .spectrum-ActionMenu-popup
-	border: none
-	background-color: transparent
-	box-shadow: none
-	overflow: visible
-	max-block-size: none
-
-global css .spectrum-ActionMenu-host--tip .spectrum-ActionMenu-popup .spectrum-Menu
-	overflow: auto
-	max-block-size: 50vh
-
-# A row is a tag rather than an `<li>`, so it needs the cursor and the text handling a menu
-# item has — but not the layout. Spectrum lays `.spectrum-Menu-item` out as a grid and puts
+# A row is a tag rather than an `<li>`, so it needs the cursor (the hand: a row is pressed)
+# and the text handling a menu item has — but not the layout. Spectrum lays `.spectrum-Menu-item` out as a grid and puts
 # every part in a named area of it (`labelArea`, `checkmarkArea`, and five more), which the
 # row already carries.
 #
@@ -649,7 +629,7 @@ global css .spectrum-ActionMenu-host--tip .spectrum-ActionMenu-popup .spectrum-M
 # gaps between four rows, three of which are empty, is 36px of nothing added to every item.
 # A 33px row was being drawn 69px tall.
 global css .spectrum-ActionMenu-popup .spectrum-Menu-item
-	cursor: default
+	cursor: pointer
 	user-select: none
 
 global css .spectrum-ActionMenu-popup .spectrum-Menu-item[aria-disabled='true']

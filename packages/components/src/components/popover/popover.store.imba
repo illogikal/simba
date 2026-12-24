@@ -28,7 +28,13 @@ export const PopoverStore = types.model('PopoverStore', {
 	open: types.optional(types.boolean, no)
 	# read out when the popover is a thing of its own rather than a list belonging to a field
 	label: types.optional(types.string, '')
-}).views(do(store)
+}).volatile(do
+	{
+		# The side it actually landed on, which is the placement unless there was no room there
+		# and it flipped (lib/popover.ts). Empty until it has been placed.
+		landed: '' # type: string
+	}
+).views(do(store)
 	{
 		# Spectrum writes the side and the edge as one class: `--bottom`, `--bottom-start`.
 		# `center` is the bare side, which is also the only one its tip comes out of the middle
@@ -38,15 +44,22 @@ export const PopoverStore = types.model('PopoverStore', {
 		# text: `--end-top`, `--end-bottom`. There is no `--end-start`, and a class Spectrum
 		# doesn't have falls back to the tip of a popover *below* — out of the bottom, pointing
 		# down, with the popover off to one side.
+		#
+		# It is the side the card *landed* on that is named, not the one asked for: Spectrum's
+		# open card slides away from its anchor by its own distance, and a menu that flipped
+		# above its button but kept `--bottom` slid down into the button, tip on the wrong edge.
 		get placementClass
-			const side = store.placement
+			const side = store.side
 			return "spectrum-Popover--{side}" if store.alignment == 'center'
 			return "spectrum-Popover--{side}-{store.alignment}" unless store.isBeside
 			"spectrum-Popover--{side}-{store.alignment == 'start' ? 'top' : 'bottom'}"
 
 		# on the anchor's start or end side rather than above or below it
+		get side
+			store.landed or store.placement
+
 		get isBeside
-			store.placement == 'start' or store.placement == 'end'
+			store.side == 'start' or store.side == 'end'
 
 		get tipClass
 			store.tip ? 'spectrum-Popover--withTip' : ''
@@ -69,6 +82,7 @@ export const PopoverStore = types.model('PopoverStore', {
 		...storeActions(store)
 		setOpen: do(open) store.set('open', !!open) # type: (open: boolean) => boolean
 		toggle: do store.set('open', !store.open) # type: () => boolean
+		setLanded: do(side) store.landed = side or '' # type: (side: string) => void
 	}
 )
 

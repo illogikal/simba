@@ -686,6 +686,12 @@ export const MOD_HOOKS: Record<string, ModHook[]> = {
 		{ name: "--mod-overlay-animation-duration", section: "global", kind: "motion", base: "--mod-overlay-animation-duration", state: "" },
 		{ name: "--mod-overlay-animation-duration-opened", section: "global", kind: "motion", base: "--mod-overlay-animation-duration-opened", state: "" },
 	],
+	"time-field": [
+		{ name: "--mod-time-field-clear-size", section: "own", kind: "size", base: "--mod-time-field-clear-size", state: "" },
+		{ name: "--mod-time-field-list-height", section: "own", kind: "size", base: "--mod-time-field-list-height", state: "" },
+		{ name: "--mod-textfield-icon-size-invalid", section: "other", kind: "size", base: "--mod-textfield-icon-size", state: "invalid" },
+		{ name: "--mod-textfield-icon-spacing-inline-end-invalid", section: "other", kind: "spacing", base: "--mod-textfield-icon-spacing-inline-end", state: "invalid" },
+	],
 	"pagination": [
 		{ name: "--mod-pagination-counter-color", section: "own", kind: "color", base: "--mod-pagination-counter-color", state: "" },
 		{ name: "--mod-pagination-counter-font-size", section: "own", kind: "size", base: "--mod-pagination-counter-font-size", state: "" },

@@ -20,12 +20,15 @@ export interface PopoverProps {
 }
 
 export interface PopoverInstance extends PopoverProps, StoreActions<PopoverProps>, IStateTreeNode {
+	readonly landed: string;
 	readonly placementClass: string;
+	readonly side: string;
 	readonly isBeside: boolean;
 	readonly tipClass: string;
 	readonly placeOptions: unknown;
 	setOpen: (open: boolean) => boolean;
 	toggle: () => boolean;
+	setLanded: (side: string) => void;
 }
 
 export declare const PopoverStore: StoreModel<PopoverProps, PopoverInstance>;

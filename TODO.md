@@ -11,6 +11,32 @@
 - [ ] Icon field autocomplete — the docs icon picker is a text field with a list under it;
   **ComboBox** is now built, so move it onto that (`apps/docs/src/docs/icon-picker.imba`).
 
+## Spectrum components not built yet
+
+From a comparison with the Spectrum CSS docs site (the same package versions as the catalog).
+Each has a page there with its markup and props; build them with `bun run new <name> --spectrum
+<package>`.
+
+- [ ] **Alert banner** (`alertbanner`) — a page-wide message with an action and a close button.
+- [ ] **Alert dialog** (`alertdialog`) — Dialog has no alert variants (confirmation,
+  destructive, error, warning).
+- [ ] **Contextual help** (`contextualhelp`) — the info/help icon button with a popover.
+- [ ] **Form** (`form`) — the layout for a set of fields: labels on top or at the side,
+  aligned left or right.
+- [ ] **Thumbnail** (`thumbnail`) — only its styles exist, inside Table. Also wanted by Table's
+  thumbnails in cells.
+- [ ] **Toast** (`toast`) — neutral, info, positive and negative, with an inline action.
+- [ ] **Tooltip** (`tooltip`) — only drawn inside Steplist today. ActionBar and ActionGroup's
+  icon-only buttons are waiting on it (see "Swap in components as they land").
+- [ ] **Tray** (`tray`) — the bottom sheet for small screens. Drawer with `side='bottom'` comes
+  close; Menu's `isTraySubmenu` needs it.
+- [ ] **Tree view** (`treeview`) — default, detached and thumbnail variants, quiet.
+- [ ] **Typography** (`typography`) — headings, body, detail and code, sizes XXS to XXXL.
+- [ ] **Well** (`well`) — also wanted by the AudioPlayer, below.
+- [ ] **Underlay** (`underlay`), **Opacity checkerboard** (`opacitycheckerboard`), **Page**
+  (`page`) — helpers rather than components: a backdrop, the transparency pattern, the page
+  frame. Worth having only if a component wants one.
+
 ## Swap in components as they land
 
 Several components are built out of native elements or hand-rolled parts because the piece they

@@ -91,5 +91,6 @@ export const previewLoaders = {
 	'tag-group': do import('./tag-group/tag-group.preview').then(do $1.TagGroupPreview)
 	'text-area': do import('./text-area/text-area.preview').then(do $1.TextAreaPreview)
 	'text-field': do import('./text-field/text-field.preview').then(do $1.TextFieldPreview)
+	'time-field': do import('./time-field/time-field.preview').then(do $1.TimeFieldPreview)
 	'tour': do import('./tour/tour.preview').then(do $1.TourPreview)
 }

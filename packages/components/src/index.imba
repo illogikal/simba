@@ -103,6 +103,7 @@ export * from './components/tag/tag.store'
 export * from './components/tag-group/tag-group.store'
 export * from './components/text-area/text-area.store'
 export * from './components/text-field/text-field.store'
+export * from './components/time-field/time-field.store'
 export * from './components/tour/tour.store'
 # ---- end of components
 export { loadIcon, loadIconNames, setIconBaseUrl, isIconName, preloadIcons, parseSvg } from './components/icon/icon-loader'

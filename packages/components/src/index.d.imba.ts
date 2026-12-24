@@ -88,6 +88,7 @@ export * from "./components/tag/tag.store.imba";
 export * from "./components/tag-group/tag-group.store.imba";
 export * from "./components/text-area/text-area.store.imba";
 export * from "./components/text-field/text-field.store.imba";
+export * from "./components/time-field/time-field.store.imba";
 export * from "./components/tour/tour.store.imba";
 export { loadIcon, loadIconNames, setIconBaseUrl, isIconName, preloadIcons, parseSvg } from "./components/icon/icon-loader";
 export { registerIconPack, unregisterIconPack, setDefaultIconPack, defaultIconPack, iconPacks, getIconPack, urlIconPack, inlineIconPack, spriteIconPack, symbolIconPack } from "./lib/icon-packs";

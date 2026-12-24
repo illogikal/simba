@@ -1,6 +1,7 @@
 import { types } from 'mobx-state-tree'
 import { storeActions, storeFactory } from '../../lib/store-tag'
 import { loadIcon } from './icon-loader'
+import { UI_ICON_NAMES } from '../../lib/ui-icons.generated'
 
 export const ICON_SIZES = ['XXS', 'XS', 'S', 'M', 'L', 'XL', 'XXL']
 
@@ -9,6 +10,16 @@ export const ICON_SIZES = ['XXS', 'XS', 'S', 'M', 'L', 'XL', 'XXL']
 # crosses and checkmarks components draw on themselves — by its Spectrum name, `Chevron100` or
 # `ChevronDown100`. A UI icon's size is in its name, so `size` doesn't apply to it.
 export const ICON_SETS = ['workflow', 'ui']
+
+# The UI icons an Icon can be asked for by name, for a picker. Arrow and Chevron are one
+# drawing turned four ways by Spectrum's CSS, so each is offered by its turned names
+# (`ChevronDown100`) — the bare `Chevron100` has no class to size or turn it. The rest are as
+# Spectrum names them.
+const TURNS = ['Right', 'Left', 'Up', 'Down']
+export const ICON_UI_NAMES = UI_ICON_NAMES.flatMap(do(name)
+	const turned = name.match(/^(Arrow|Chevron)(\d+)$/)
+	turned ? TURNS.map(do(way) "{turned[1]}{way}{turned[2]}") : [name]
+)
 
 # Everything an Icon shows: which icon, its size and label, and (volatile, not in the
 # snapshot) the drawing once it has loaded. `load` asks the icon packs for the current name;

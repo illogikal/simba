@@ -88,6 +88,7 @@ export * from "./components/tag/tag.imba";
 export * from "./components/tag-group/tag-group.imba";
 export * from "./components/text-area/text-area.imba";
 export * from "./components/text-field/text-field.imba";
+export * from "./components/time-field/time-field.imba";
 export * from "./components/tour/tour.imba";
 export * from "./theme/theme.imba";
 export { connectStore, storeActions, storeFactory, storeWarnings, watchStore, unwatchStore } from "./lib/store-tag";
