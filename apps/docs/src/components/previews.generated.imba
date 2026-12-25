@@ -42,6 +42,7 @@ export const previewLoaders = {
 	'countdown': do import('./countdown/countdown.preview').then(do $1.CountdownPreview)
 	'counter': do import('./counter/counter.preview').then(do $1.CounterPreview)
 	'cycle-button': do import('./cycle-button/cycle-button.preview').then(do $1.CycleButtonPreview)
+	'data-picker': do import('./data-picker/data-picker.preview').then(do $1.DataPickerPreview)
 	'date-picker': do import('./date-picker/date-picker.preview').then(do $1.DatePickerPreview)
 	'detail': do import('./detail/detail.preview').then(do $1.DetailPreview)
 	'device-mockup': do import('./device-mockup/device-mockup.preview').then(do $1.DeviceMockupPreview)

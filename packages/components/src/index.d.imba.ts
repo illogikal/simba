@@ -39,6 +39,7 @@ export * from "./components/contextual-help/contextual-help.store.imba";
 export * from "./components/countdown/countdown.store.imba";
 export * from "./components/counter/counter.store.imba";
 export * from "./components/cycle-button/cycle-button.store.imba";
+export * from "./components/data-picker/data-picker.store.imba";
 export * from "./components/date-picker/date-picker.store.imba";
 export * from "./components/detail/detail.store.imba";
 export * from "./components/device-mockup/device-mockup.store.imba";

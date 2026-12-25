@@ -7,6 +7,7 @@ import type { Messages } from "../index";
 
 const de: Messages = {
 	guides: {
+		data: "Statische Daten",
 		getStarted: "Erste Schritte",
 		preview: "Komponenten-Vorschau",
 		variables: "CSS-Variablen",
@@ -14,6 +15,58 @@ const de: Messages = {
 		colors: "Farbstudio",
 		formSubmit: "Formular absenden",
 		why: "Warum simba",
+	},
+	data: {
+		title: "Statische Daten",
+		description:
+			"Listen, die jede App braucht und niemand gern tippt: Länder, Bundesstaaten, Zeitzonen, Einheiten. Sie kommen als importierbare Daten und als Auswahlfeld, das eine davon lädt.",
+		onThisPage: "Auf dieser Seite",
+		sections: {
+			try: "Ausprobieren",
+			pickers: "Eine pro Paket",
+			packs: "Was mitgeliefert wird",
+			filtering: "Eine Liste eingrenzen",
+			staleness: "Aktuell halten",
+		},
+		try: {
+			body: "Ein `DataPicker` ist eine Combo-Box mit bereits gefüllter Liste. Tippen grenzt ein; die Namen erscheinen in der Sprache der Seite, denn sie kommen aus dem Browser und nicht aus einer Datei in diesem Repo.",
+			label: "Land",
+		},
+		pickers: {
+			body: "Dreizehn Tags, eines je Paket. Jedes ist `DataPicker` mit ausgefülltem `kind` und sonst unverändert, denn `<BloodTypePicker>` liest sich in einem Formular besser als `<DataPicker kind='blood-types'>`. Alle Combo-Box-Props gelten weiterhin, und `kind=` sticht nach wie vor.",
+		},
+		packs: {
+			body: "%{count} Pakete. Ein Paket sind Daten plus eine Notiz, woher sie stammen und wann zuletzt jemand nachgesehen hat.",
+			caption: "Alle Pakete, ihre Quelle und der Tag des letzten Abgleichs.",
+			fromEngine: "aus der Engine",
+			columns: {
+				kind: "kind",
+				rows: "Zeilen",
+				source: "Quelle",
+				checked: "Zuletzt geprüft",
+			},
+		},
+		filtering: {
+			body: "Kaum ein Formular will alle 250 Länder oben stehen haben. Jedes Paket nimmt dieselben vier, und sie greifen ineinander: `only`, dann `except`, dann `first`.",
+			props: {
+				only: "Nur diese behalten, nach Code.",
+				except: "Diese weglassen.",
+				first: "Diese nach oben holen, ohne sie aus der Liste darunter zu entfernen.",
+				sections: "Die eigenen Überschriften des Pakets zeichnen, sofern vorhanden.",
+				locale: "Die Zeilen in dieser Sprache benennen statt in der der Seite.",
+			},
+		},
+		staleness: {
+			body: "Daten, die einmal stimmten, gehen besonders leise kaputt. Jedes Paket hält fest, wann es zuletzt geprüft wurde und wie oft sich das lohnt; `bun run data:check` nennt die überfälligen. Es endet mit einem Fehlercode, ein CI-Schritt kann also daran scheitern.",
+			drift:
+				"Das beantwortet, ob jemand *nachgesehen* hat. Ob die Daten noch *stimmen*, prüft ein Test, und der läuft ohne Netz: Jeder Code muss sich weiterhin gegen die Tabellen des Browsers auflösen lassen, und keine zwei Codes dürfen denselben Namen ergeben — so sieht ein zurückgezogener Code von innen aus, denn CLDR verweist stillgelegte Codes auf ihre Nachfolger, statt sie zu entfernen.",
+		},
+		cadence: {
+			never: "fest",
+			years: "jährlich",
+			months: "monatlich",
+			weeks: "wöchentlich",
+		},
 	},
 	app: {
 		brandName: "Simba",
@@ -3012,6 +3065,31 @@ const de: Messages = {
 				refuse:
 					"Es wurden Dateien abgelegt, die die erlaubten Arten nicht abdecken. Das Detail trägt sie und ihre Anzahl.",
 				clear: "Die abgelegte Datei wurde wieder herausgenommen.",
+			},
+		},
+		"data-picker": {
+			name: "Datenauswahl",
+			description:
+				"Ein Kombinationsfeld mit bereits vorhandener Liste – Länder, US-Bundesstaaten, Zeitzonen – über eigene Props eingegrenzt und sortiert, statt die Optionen auszuschreiben.",
+			props: {
+				kind: { description: "Woher die Zeilen kommen." },
+				only: { description: 'Nur diese behalten, nach Wert: "US,CA,MX". Leer bedeutet alle.' },
+				except: { description: "Diese entfernen, nach Wert. Wird nach `only` angewendet und gewinnt daher immer." },
+				first: { description: "Diese nach oben heften, in der angegebenen Reihenfolge, über jede Überschrift." },
+				sections: { description: "Die eigenen Überschriften der Liste zeichnen, sofern vorhanden." },
+				locale: { description: "In welcher Sprache benannt wird. Leer bedeutet die der Seite." },
+			},
+			presets: {
+				default: "Alle Länder",
+				pinned: "Die üblichen zuerst",
+				narrowed: "Nur einige Länder",
+				states: "Bundesstaaten, gruppiert",
+				zones: "Zeitzonen, gruppiert",
+				multiple: "Mehrere Länder",
+			},
+			events: {
+				input: "Während im Feld getippt wird.",
+				change: "Sobald eine Zeile gewählt wurde.",
 			},
 		},
 		dialog: {

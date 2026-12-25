@@ -3308,3 +3308,65 @@ at the root, where the code family is the bare `source code pro`. `.spectrum-Cod
 redefines `--spectrum-code-font-family` as the whole stack, but a custom property's `var()` is
 resolved on the element that declares it, so the CJK one had already inherited the bare name:
 CJK code fell back to serif. Redeclaring the dependent token on the element fixes it.
+
+## A list that resolves is not a list that is right
+
+CLDR never deletes a retired country code; it aliases it to its successor. `AN` was the Netherlands
+Antilles until 2010 and today answers "Curaçao". `UK` was never an ISO code and answers "United
+Kingdom". So the obvious drift test — does every code still resolve? — cannot catch a withdrawal,
+because a withdrawn code resolves beautifully. What catches it is asking whether any two codes now
+answer to the *same name*, because that is what an alias looks like from the inside.
+
+The general shape: when a system's failure mode is silent substitution rather than absence, test for
+the collision, not for the gap.
+
+## Ship the codes, let the engine ship the names
+
+Every browser already carries CLDR. A country list that ships names ships them in one language and
+then needs four more, and all five start rotting the day they land. A country list that ships
+*codes* gets its names from `Intl.DisplayNames` in whatever language the page is in, free and always
+current. Same for time zones, same for units.
+
+Where this does not reach is worth knowing: `Intl` sanctions exactly 45 units, and the set is
+arbitrary enough that `gram` and `kilogram` are in it and `milligram` is not. A unit outside it
+cannot be named in any language. The fix was not to drop the unit or hide the gap, but to export the
+list of unlocalisable units and pin it with a test, so the next one added is a decision rather than a
+regression.
+
+## Group before you sort
+
+Emitting section headings while walking a sorted list printed `[Territories]` twice with California
+in between, because sorting had interleaved the sections. Grouping first and sorting within each
+group is the order that works. Obvious in hindsight; the bug reads as a sorting bug and is not one.
+
+## The best data file is one with no data in it
+
+The time-zone pack ships zero zone names — `Intl.supportedValuesOf('timeZone')` has all 418, and the
+offsets come from `DateTimeFormat`, which means they follow daylight saving without anyone
+maintaining a table. The thing that protects this is a test asserting the file does *not* contain
+`"America/New_York"`. Without it, the first person who wants a tweak will paste a list in, and it
+will be correct for about a year.
+
+## connectStore wraps; it must not wrap twice
+
+`connectStore(Tag, Model)` replaces `render`, `mount` and `unmount` with wrappers, and the render
+wrapper keeps a mobx Reaction in one slot on the instance. Call it on a subclass of a tag that is
+already connected and the inherited render gets wrapped a second time: two Reactions, one slot,
+each disposing the other, and the tag throws on its first commit — `Cannot read properties of null`
+from inside mobx, naming nothing you wrote. Connect the base; a subclass inherits all of it.
+ActionMenuItem had already established this and said nothing about why.
+
+## A field initializer on a base class is inherited, which is not what a default means
+
+DataPicker declared `store = DataPickerStore.create!`, which looks like "this is my default store".
+What it actually is, is a line of constructor code that runs for every subclass too — so thirteen
+aliases each built a default-kind store before `createStore` could be consulted, and every one of
+them read the countries pack. `<StatePicker value='CA'>` showed **Canada**, which is the kind of
+wrong that looks right: a real place, a plausible name, the wrong list entirely.
+
+No other connected tag in this library declares the field; they all leave it to the lazy getter in
+`connectStore`, which asks `createStore` first. The convention was already correct and this was the
+one component not following it.
+
+The general shape: a default that belongs to *this* class goes somewhere a subclass can replace,
+not in a field initializer that every subclass silently re-runs.

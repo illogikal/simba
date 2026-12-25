@@ -1635,11 +1635,50 @@ describe("ComboBoxStore", () => {
 
 	test("options carry a value of their own, and `!` marks a row that cannot be picked", () => {
 		const store = createComboBoxStore({ options: OPTIONS });
+		// every row carries a section, empty when the list has no headings in it
 		expect(store.items).toEqual([
-			{ value: "gb", label: "United Kingdom", disabled: false },
-			{ value: "fr", label: "France", disabled: false },
-			{ value: "de", label: "Germany", disabled: true },
+			{ value: "gb", label: "United Kingdom", disabled: false, section: "" },
+			{ value: "fr", label: "France", disabled: false, section: "" },
+			{ value: "de", label: "Germany", disabled: true, section: "" },
 		]);
+	});
+
+	test("a line in square brackets is a heading, and the rows under it carry it", () => {
+		const store = createComboBoxStore({
+			options: "[Europe]\nfr=France\nde=Germany\n[Asia]\njp=Japan",
+		});
+		expect(store.items.map((i) => [i.value, i.section])).toEqual([
+			["fr", "Europe"],
+			["de", "Europe"],
+			["jp", "Asia"],
+		]);
+		expect(store.hasSections).toBe(true);
+		// the rows keep the place they have in the flat list, because that is what the keyboard
+		// counts — a heading is not a row
+		expect(store.groups.map((g) => [g.name, g.rows.map((r) => r.index)])).toEqual([
+			["Europe", [0, 1]],
+			["Asia", [2]],
+		]);
+	});
+
+	test("a search that empties a section drops its heading rather than leaving it over nothing", () => {
+		const store = createComboBoxStore({
+			options: "[Europe]\nfr=France\nde=Germany\n[Asia]\njp=Japan",
+		});
+		store.setText("jap");
+		expect(store.groups.map((g) => g.name)).toEqual(["Asia"]);
+	});
+
+	test("a list with no headings is one nameless group, so the render needs no condition", () => {
+		const store = createComboBoxStore({ options: OPTIONS });
+		expect(store.hasSections).toBe(false);
+		expect(store.groups.map((g) => g.name)).toEqual([""]);
+	});
+
+	test("a value that looks like a custom property or a hex colour is not a heading", () => {
+		const store = createComboBoxStore({ options: "--spectrum-spacing-100\n#ff0000\n[Real]\n8px" });
+		expect(store.items.map((i) => i.value)).toEqual(["--spectrum-spacing-100", "#ff0000", "8px"]);
+		expect(store.items.map((i) => i.section)).toEqual(["", "", "Real"]);
 	});
 
 	test("the list narrows as the field is typed in, ignoring case and accents", () => {

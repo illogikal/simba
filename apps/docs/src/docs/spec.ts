@@ -97,6 +97,8 @@ export interface PropSource {
 export interface PropSpec extends PropSource {
 	readonly description: string;
 	readonly placeholder: string;
+	/** Set on a prop that came from the component in `inheritsFrom`, naming that component. */
+	readonly from?: string;
 }
 
 export interface SlotSpec {
@@ -162,6 +164,19 @@ export interface DocSource {
 	 * TODO.md lists which components want one.
 	 */
 	binding?: { code: string[]; attribute: string };
+	/**
+	 * A component whose store this one composes, and whose props it therefore has as well.
+	 *
+	 * Written as that component's own spec — `inheritsFrom: comboBoxDocs` — not its id, because
+	 * what gets merged is its already-built props, each with the getter that reads its words from
+	 * `components.<that id>.props.<key>`. So an inherited prop is documented once, where the
+	 * component it belongs to documents it, and a DataPicker's `size` says in five languages
+	 * exactly what a ComboBox's `size` says, by being the same prop rather than a copy of it.
+	 *
+	 * The specs-match-stores test needs nothing special for this: a composed store has the fields
+	 * of both models, and the merged spec has the props of both.
+	 */
+	inheritsFrom?: DocSpec;
 }
 
 /** The spec the docs use: the source plus its words in the current language. */
@@ -188,6 +203,18 @@ export function defineDocs(source: DocSource): DocSpec {
 			{ ...prop },
 			{ description: text(`props.${key}.description`), placeholder: optional(`props.${key}.placeholder`) },
 		) as PropSpec;
+	// The component's own props come first — they are what is particular about it — and the
+	// inherited ones follow in their own order. A prop written here wins: a component that
+	// composes another and then redeclares one of its fields means the redeclaration.
+	for (const [key, prop] of Object.entries(source.inheritsFrom?.props ?? {}))
+		if (!(key in props))
+			// `Object.getOwnPropertyDescriptors`, not a spread: spreading would *call* the
+			// description getter and store whatever language was loaded at the time, so every
+			// inherited prop would be stuck in it. The descriptors carry the getter itself across.
+			props[key] = Object.defineProperties(
+				{ from: source.inheritsFrom?.id },
+				Object.getOwnPropertyDescriptors(prop),
+			) as PropSpec;
 	const named = (kind: "slots" | "events") => (name: string) =>
 		Object.defineProperty({ name }, "description", text(`${kind}.${name}`)) as SlotSpec;
 	return Object.defineProperties(

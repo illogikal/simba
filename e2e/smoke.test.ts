@@ -84,6 +84,46 @@ const pages = [
 	...docs.map((d) => `/components/${d.id}`),
 ];
 
+describe("every picker reads its own pack", () => {
+	// Thirteen aliases, each DataPicker with a different `kind`. The failure this guards against
+	// is not a crash: every alias worked, on the wrong list. `<StatePicker value="CA">` showed
+	// "Canada" — a real place, a plausible name, the countries pack. Nothing else in the suite
+	// could see it, because the only difference is which rows the field resolves against.
+	//
+	// The expected words are what each pack's own data says, with one twist worth knowing: the
+	// country and time-zone rows are named by the browser from CLDR, so these assert that the
+	// engine's names arrive too, not just that a row was found.
+	const EXPECTED: [string, string][] = [
+		["CountryPicker", "United States"],
+		["StatePicker", "California"],
+		["ProvincePicker", "Ontario"],
+		["TimeZonePicker", "New York (GMT-05:00)"],
+		["ContinentPicker", "Europe"],
+		["RegionPicker", "Northern Europe"],
+		["ColorNamePicker", "steelblue"],
+		["UnitPicker", "rem — the root font size"],
+		["MeasurePicker", "kilometer"],
+		["NatoPicker", "Sierra"],
+		["BloodTypePicker", "O positive"],
+		["PrefixPicker", "Dr"],
+		["SuffixPicker", "PhD"],
+	];
+
+	test("each one shows a row from the pack it is named for", async () => {
+		const { page, errors } = await open("/data");
+		const rows = await page.locator(".docs-Data-pickers > li").all();
+		expect(rows).toHaveLength(EXPECTED.length);
+		const got: [string, string][] = [];
+		for (const row of rows) {
+			const tag = ((await row.locator(".docs-Data-tag").innerText()) ?? "").replace(/[<>]/g, "");
+			got.push([tag, await row.locator("input").inputValue()]);
+		}
+		expect(got).toEqual(EXPECTED);
+		expect(errors).toEqual([]);
+		await page.close();
+	});
+});
+
 describe("docs site", () => {
 	for (const path of pages) {
 		test(`${path} renders without errors`, async () => {

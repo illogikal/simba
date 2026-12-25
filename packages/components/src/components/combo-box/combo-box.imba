@@ -8,7 +8,7 @@ import '../../lib/popover.styles'
 import { ComboBoxStore } from './combo-box.store'
 import { connectStore } from '../../lib/store-tag'
 import { HelpText } from '../help-text/help-text'
-import { Menu, MenuItem } from '../menu/menu'
+import { Menu, MenuItem, MenuSection } from '../menu/menu'
 import { Popover } from '../popover/popover'
 import { PickerButton } from '../picker-button/picker-button'
 import { ProgressCircle } from '../progress-circle/progress-circle'
@@ -250,17 +250,23 @@ export tag ComboBox
 					label=(store.label or 'Options')
 					roving=no
 				>
-					for item, index in rows
-						<MenuItem
-							label=item.label
-							value=item.value
-							itemRole='option'
-							selected=store.isPicked(item.value)
-							focused=(index == store.activeAt)
-							disabled=item.disabled
-							id="{self.id or 'combobox'}-row-{index}"
-							@pointerdown.prevent=(pick(item))
-						>
+					# Grouped or not, the rows are the same rows: `groups` carries each one's place in
+					# the list, so the keyboard counts and the row ids do not change when headings
+					# appear. A list with no headings comes back as one nameless group, and
+					# <MenuSection> with no heading draws nothing of its own.
+					for group in store.groups
+						<MenuSection heading=group.name key=(group.name or '-')>
+							for row in group.rows
+								<MenuItem
+									label=row.item.label
+									value=row.item.value
+									itemRole='option'
+									selected=store.isPicked(row.item.value)
+									focused=(row.index == store.activeAt)
+									disabled=row.item.disabled
+									id="{self.id or 'combobox'}-row-{row.index}"
+									@pointerdown.prevent=(pick(row.item))
+								>
 		if store.shownHelp
 			<HelpText.spectrum-ComboBox-help
 				label=store.shownHelp

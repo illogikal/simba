@@ -2224,3 +2224,109 @@ button.docs-VarRow-name:hover {
 	pointer-events: none;
 	visibility: hidden;
 }
+
+/* Static data page ------------------------------------------------------- */
+
+.docs-Data-demo {
+	margin-block: var(--spectrum-spacing-300);
+	max-inline-size: 320px;
+}
+
+.docs-Data-table {
+	inline-size: 100%;
+	border-collapse: collapse;
+	margin-block: var(--spectrum-spacing-300);
+	font-size: var(--spectrum-font-size-75);
+}
+
+.docs-Data-caption {
+	/* the caption reads as a note about the table, so it sits under it rather than over */
+	caption-side: bottom;
+	text-align: start;
+	padding-block-start: var(--spectrum-spacing-200);
+	color: var(--spectrum-gray-700);
+}
+
+.docs-Data-table th,
+.docs-Data-table td {
+	text-align: start;
+	vertical-align: baseline;
+	padding: var(--spectrum-spacing-150) var(--spectrum-spacing-200);
+	border-block-end: 1px solid var(--spectrum-gray-300);
+}
+
+.docs-Data-table thead th {
+	color: var(--spectrum-gray-700);
+	font-weight: var(--spectrum-bold-font-weight);
+	white-space: nowrap;
+}
+
+.docs-Data-table tbody th {
+	font-family: var(--spectrum-code-font-family);
+	font-weight: var(--spectrum-regular-font-weight);
+	/* kind= is typed by hand, so it must not be broken across lines */
+	white-space: nowrap;
+}
+
+/* The date and how often it is worth repeating are two facts, not one sentence. */
+.docs-Data-when {
+	display: block;
+	white-space: nowrap;
+}
+
+.docs-Data-cadence {
+	display: block;
+	color: var(--spectrum-gray-700);
+	font-size: var(--spectrum-font-size-50);
+}
+
+.docs-Data-props {
+	margin-block: var(--spectrum-spacing-300);
+	display: grid;
+	gap: var(--spectrum-spacing-200);
+}
+
+.docs-Data-props > div {
+	display: grid;
+	grid-template-columns: minmax(6rem, max-content) 1fr;
+	gap: var(--spectrum-spacing-300);
+	align-items: baseline;
+}
+
+.docs-Data-props dt code {
+	white-space: nowrap;
+}
+
+.docs-Data-props dd {
+	margin: 0;
+}
+
+@media (max-width: 700px) {
+	.docs-Data-props > div {
+		grid-template-columns: 1fr;
+		gap: var(--spectrum-spacing-75);
+	}
+}
+
+/* One live picker per pack. */
+.docs-Data-pickers {
+	list-style: none;
+	margin: var(--spectrum-spacing-300) 0;
+	padding: 0;
+	display: grid;
+	grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+	gap: var(--spectrum-spacing-300);
+}
+
+.docs-Data-pickers > li {
+	display: grid;
+	gap: var(--spectrum-spacing-75);
+	align-content: start;
+}
+
+/* The tag name is the caption, so it is code rather than a label. */
+.docs-Data-tag {
+	font-family: var(--spectrum-code-font-family);
+	font-size: var(--spectrum-font-size-50);
+	color: var(--spectrum-gray-700);
+}

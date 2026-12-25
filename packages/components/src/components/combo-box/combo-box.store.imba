@@ -15,19 +15,57 @@ const fold = do(text) text.toLocaleLowerCase!.normalize('NFKD').replace(/\p{Diac
 
 # One option per line, or separated by commas. A line can carry a value of its own
 # ('gb=United Kingdom'), and end in '!' to say the row cannot be picked.
+#
+# A line wrapped in square brackets is a heading, and the rows under it belong to it until the
+# next heading:
+#
+#   [Europe]
+#   fr=France
+#   de=Germany
+#   [Asia]
+#   jp=Japan
+#
+# Brackets rather than the obvious `--` or `#`, because in this library an option list can hold
+# `--spectrum-spacing-100` or `#ff0000` as a real value — the spacing field and the colour field
+# both do. A whole entry wrapped in brackets is not something either of them can mean.
+#
+# Every option still comes back in one flat list, in the order it was written, each carrying the
+# heading it fell under. Nothing that reads `items` has to know about headings, and a list with
+# no headings parses to exactly what it did before.
 export def parseOptions(text\string)
 	const parts = text.includes('\n') ? text.split('\n') : text.split(',')
 	const options = []
+	let section = ''
 	for part in parts
 		let entry = part.trim()
 		continue unless entry
+		if entry.length > 2 and entry.startsWith('[') and entry.endsWith(']')
+			section = entry.slice(1, -1).trim()
+			continue
 		const disabled = entry.endsWith('!')
 		entry = entry.slice(0, -1).trim() if disabled
 		const at = entry.indexOf('=')
 		const value = at > 0 ? entry.slice(0, at).trim() : entry
 		const label = at > 0 ? entry.slice(at + 1).trim() : entry
-		options.push({ value, label, disabled })
+		options.push({ value, label, disabled, section })
 	options
+
+# The rows of a list, cut into the runs their headings cover. Each row keeps the place it has in
+# the list it came from, because that is what the keyboard counts: a heading is not a row, and
+# the arrow keys have to land on the same thing whether or not the list is grouped.
+#
+# Called with what is actually on show, so a search that empties a section drops the heading too
+# rather than leaving it over nothing.
+export def groupOptions(items)
+	const groups = []
+	let current = null
+	for item, index in items
+		const name = item.section or ''
+		if !current or current.name != name
+			current = { name, rows: [] }
+			groups.push(current)
+		current.rows.push({ item, index })
+	groups
 
 # Everything a ComboBox shows. The options are a string so a page can set them in markup;
 # `text` is what is in the field and `value` is what has been picked, which are not the same
@@ -69,10 +107,10 @@ export const ComboBoxStore = types.model('ComboBoxStore', {
 	active: types.optional(types.number, -1)
 }).views(do(store)
 	{
-		get items # type: { value: string, label: string, disabled: boolean }[]
+		get items # type: { value: string, label: string, disabled: boolean, section: string }[]
 			parseOptions(store.options)
 
-		get selected # type: { value: string, label: string, disabled: boolean } | null
+		get selected # type: { value: string, label: string, disabled: boolean, section: string } | null
 			store.items.find(do(item) item.value == store.value) or null
 
 		get selectedLabel
@@ -101,7 +139,7 @@ export const ComboBoxStore = types.model('ComboBoxStore', {
 		# The rows on show. While the field holds exactly what was picked, the whole list is
 		# shown: someone who opened a filled field is looking for the other options, not for
 		# the one row they already have.
-		get shown # type: { value: string, label: string, disabled: boolean }[]
+		get shown # type: { value: string, label: string, disabled: boolean, section: string }[]
 			return store.items if store.filter == 'none'
 			const typed = store.text.trim!
 			return store.items unless typed
@@ -125,6 +163,14 @@ export const ComboBoxStore = types.model('ComboBoxStore', {
 			store.validation == 'invalid'
 
 		# the words underneath: the error while it is invalid, the help text otherwise
+		# What is on show, cut into its headings' runs. One group with an empty name means the
+		# list has no headings at all, which is what every list written before this looked like.
+		get groups # type: { name: string, rows: { item: { value: string, label: string, disabled: boolean, section: string }, index: number }[] }[]
+			groupOptions(store.shown)
+
+		get hasSections
+			store.items.some(do(item) !!item.section)
+
 		get shownHelp
 			store.isInvalid and store.errorText ? store.errorText : store.helpText
 
@@ -135,7 +181,7 @@ export const ComboBoxStore = types.model('ComboBoxStore', {
 		get activeAt
 			store.active >= 0 and store.active < store.shown.length ? store.active : -1
 
-		get activeItem # type: { value: string, label: string, disabled: boolean } | null
+		get activeItem # type: { value: string, label: string, disabled: boolean, section: string } | null
 			store.activeAt >= 0 ? store.shown[store.activeAt] : null
 
 		get sizeClass

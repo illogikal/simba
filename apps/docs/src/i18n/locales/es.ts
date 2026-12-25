@@ -7,6 +7,7 @@ import type { Messages } from "../index";
 
 const es: Messages = {
 	guides: {
+		data: "Datos estáticos",
 		getStarted: "Primeros pasos",
 		preview: "Vista previa de componentes",
 		variables: "Variables CSS",
@@ -14,6 +15,58 @@ const es: Messages = {
 		colors: "Estudio de color",
 		formSubmit: "Envío de formulario",
 		why: "Por qué simba",
+	},
+	data: {
+		title: "Datos estáticos",
+		description:
+			"Listas que toda aplicación necesita y nadie disfruta escribiendo: países, estados, zonas horarias, unidades. Vienen como datos que puedes importar y como un selector que carga una de ellas.",
+		onThisPage: "En esta página",
+		sections: {
+			try: "Pruébalo",
+			pickers: "Uno por paquete",
+			packs: "Qué se incluye",
+			filtering: "Acotar una lista",
+			staleness: "Mantenerlo al día",
+		},
+		try: {
+			body: "Un `DataPicker` es un combo con la lista ya dentro. Escribe para acotar; los nombres salen en el idioma de la página, porque vienen del navegador y no de un archivo de este repositorio.",
+			label: "País",
+		},
+		pickers: {
+			body: "Trece etiquetas, una por paquete. Cada una es `DataPicker` con `kind` ya puesto y nada más cambiado, porque `<BloodTypePicker>` se lee mejor en un formulario que `<DataPicker kind='blood-types'>`. Todas las props del combo siguen funcionando, y `kind=` sigue mandando.",
+		},
+		packs: {
+			body: "%{count} paquetes. Un paquete son datos más una nota que dice de dónde salieron y cuándo se miraron por última vez.",
+			caption: "Cada paquete, su fuente y el día en que se puso al día.",
+			fromEngine: "del motor",
+			columns: {
+				kind: "kind",
+				rows: "Filas",
+				source: "Fuente",
+				checked: "Última revisión",
+			},
+		},
+		filtering: {
+			body: "Pocos formularios quieren los 250 países arriba del todo. Todos los paquetes aceptan los mismos cuatro, y se combinan: `only`, luego `except`, luego `first`.",
+			props: {
+				only: "Quedarse solo con estos, por código.",
+				except: "Quitar estos.",
+				first: "Subir estos arriba, sin sacarlos de la lista de abajo.",
+				sections: "Dibujar los encabezados propios del paquete, cuando los tiene.",
+				locale: "Nombrar las filas en este idioma en lugar del de la página.",
+			},
+		},
+		staleness: {
+			body: "Los datos que alguna vez fueron correctos son los que se estropean en silencio. Cada paquete anota el día de su última revisión y cada cuánto conviene repetirla, y `bun run data:check` dice cuáles van con retraso. Termina con código distinto de cero, así que un paso de CI puede fallar por ello.",
+			drift:
+				"Eso responde si alguien ha *mirado*. Si los datos siguen siendo *correctos* lo comprueba un test, y corre sin red: todo código debe seguir resolviéndose contra las tablas del propio navegador, y dos códigos no pueden dar el mismo nombre — que es como se ve por dentro un código retirado, porque CLDR redirige los códigos jubilados a sus sucesores en vez de eliminarlos.",
+		},
+		cadence: {
+			never: "fijo",
+			years: "anual",
+			months: "mensual",
+			weeks: "semanal",
+		},
 	},
 	app: {
 		brandName: "Simba",
@@ -2978,6 +3031,31 @@ const es: Messages = {
 				change: "Llegaron archivos, soltados o elegidos. El detalle los lleva, cuántos son y el nombre del primero.",
 				refuse: "Se soltaron archivos que los tipos permitidos no cubren. El detalle los lleva y cuántos son.",
 				clear: "Se volvió a sacar el archivo soltado.",
+			},
+		},
+		"data-picker": {
+			name: "Selector de datos",
+			description:
+				"Un cuadro combinado con una lista ya incorporada —países, estados de EE. UU., zonas horarias— acotada y ordenada por sus propias props en lugar de escribir las opciones.",
+			props: {
+				kind: { description: "De qué lista salen las filas." },
+				only: { description: 'Conservar solo estos, por valor: "US,CA,MX". Vacío significa todos.' },
+				except: { description: "Quitar estos, por valor. Se aplica después de `only`, así que siempre gana." },
+				first: { description: "Fijar estos arriba, en el orden dado, por encima de cualquier encabezado." },
+				sections: { description: "Dibujar los encabezados propios de la lista, cuando los tiene." },
+				locale: { description: "En qué idioma se nombran las cosas. Vacío significa el de la página." },
+			},
+			presets: {
+				default: "Todos los países",
+				pinned: "Con los habituales primero",
+				narrowed: "Solo unos pocos países",
+				states: "Estados, agrupados",
+				zones: "Zonas horarias, agrupadas",
+				multiple: "Más de un país",
+			},
+			events: {
+				input: "Mientras se escribe en el campo.",
+				change: "Cuando se ha elegido una fila.",
 			},
 		},
 		dialog: {
