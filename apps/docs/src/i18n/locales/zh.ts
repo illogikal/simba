@@ -7,6 +7,7 @@ import type { Messages } from "../index";
 
 const zh: Messages = {
 	guides: {
+		data: "静态数据",
 		getStarted: "快速入门",
 		preview: "组件预览",
 		variables: "CSS 变量",
@@ -14,6 +15,58 @@ const zh: Messages = {
 		colors: "色彩工作室",
 		formSubmit: "表单提交",
 		why: "为什么选 simba",
+	},
+	data: {
+		title: "静态数据",
+		description:
+			"每个应用都要用、却没人愿意手敲的列表：国家、州省、时区、单位。它们既是可以导入的数据，也是一个能加载其中之一的选择器。",
+		onThisPage: "本页内容",
+		sections: {
+			try: "试一试",
+			pickers: "每个数据包一个",
+			packs: "内置哪些",
+			filtering: "收窄列表",
+			staleness: "保持可信",
+		},
+		try: {
+			body: "`DataPicker` 是一个已经装好列表的组合框。输入即可收窄；名称按页面语言显示，因为它们取自浏览器，而不是本仓库里的某个文件。",
+			label: "国家/地区",
+		},
+		pickers: {
+			body: "13 个标签，每个数据包一个。每个都是填好 `kind` 的 `DataPicker`，其余毫无改动——在表单里 `<BloodTypePicker>` 比 `<DataPicker kind='blood-types'>` 更好读。组合框的所有属性照常可用，`kind=` 也依然可以覆盖。",
+		},
+		packs: {
+			body: "共 %{count} 个数据包。一个数据包是数据，外加一条说明：它从哪里来，上次是什么时候看过。",
+			caption: "每个数据包、它的来源，以及最近一次核对的日期。",
+			fromEngine: "来自引擎",
+			columns: {
+				kind: "kind",
+				rows: "行数",
+				source: "来源",
+				checked: "最近核对",
+			},
+		},
+		filtering: {
+			body: "很少有表单希望 250 个国家全摆在最上面。每个数据包都接受同样的四个参数，并且可以叠加：先 `only`，再 `except`，再 `first`。",
+			props: {
+				only: "按代码只保留这些。",
+				except: "去掉这些。",
+				first: "把这些提到顶部，同时保留在下方列表里。",
+				sections: "在数据包自带分组时，绘制它的标题。",
+				locale: "用这种语言而不是页面语言来命名各行。",
+			},
+		},
+		staleness: {
+			body: "曾经正确的数据，坏起来是悄无声息的。每个数据包都记下最近核对的日期，以及多久重做一次才值得，而 `bun run data:check` 会指出哪些已经过期。它以非零状态退出，所以 CI 步骤可以据此失败。",
+			drift:
+				"这回答的是有没有人*看过*。数据是否*仍然正确*由一个测试判断，而且离线运行：每个代码都必须仍能在浏览器自己的表里解析出来，并且任意两个代码不得解析出同一个名称——从内部看，这正是一个已撤销代码的样子，因为 CLDR 会把退役代码指向其继任者，而不是删掉它。",
+		},
+		cadence: {
+			never: "固定",
+			years: "每年",
+			months: "每月",
+			weeks: "每周",
+		},
 	},
 	app: {
 		brandName: "Simba",
@@ -2661,6 +2714,30 @@ const zh: Messages = {
 				change: "有文件进来了，拖放或挑选均可。详情里带着文件本身、数量，以及头一个的名字。",
 				refuse: "放进来的文件不在允许的类型里。详情里带着这些文件和数量。",
 				clear: "放进来的文件被取走了。",
+			},
+		},
+		"data-picker": {
+			name: "数据选择器",
+			description: "内置了列表的组合框——国家、美国各州、时区——用自带的属性来筛选和排序，而不必把选项逐个写出。",
+			props: {
+				kind: { description: "行来自哪个列表。" },
+				only: { description: '按值只保留这些："US,CA,MX"。留空表示全部。' },
+				except: { description: "按值去掉这些。在 `only` 之后应用，因此始终优先。" },
+				first: { description: "按给定顺序固定在顶部，位于任何标题之上。" },
+				sections: { description: "当列表自带标题时，把标题画出来。" },
+				locale: { description: "用哪种语言显示名称。留空表示页面所用的语言。" },
+			},
+			presets: {
+				default: "所有国家",
+				pinned: "常用的排在前面",
+				narrowed: "只列出少数国家",
+				states: "各州（分组）",
+				zones: "时区（分组）",
+				multiple: "多个国家",
+			},
+			events: {
+				input: "在字段中输入时。",
+				change: "选定某一行后。",
 			},
 		},
 		dialog: {

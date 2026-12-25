@@ -16,6 +16,8 @@
 		"./icon-packs": "./src/lib/icon-packs.ts",
 		"./ui-icons": "./src/lib/ui-icons.generated.ts",
 		"./chevron-styles": "./src/lib/chevron.styles.imba",
+		"./data": "./src/data/index.ts",
+		"./data/*": "./src/data/*.ts",
 		"./icons/*": "./icons/*",
 		"./*": "./src/components/*/*.imba"
 	},

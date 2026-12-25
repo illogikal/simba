@@ -99,7 +99,12 @@ describe("the source uses only keys that exist", () => {
 			const base = `components.${spec.id}`;
 			const need = [`${base}.name`, `${base}.description`];
 			for (const [key, prop] of Object.entries(spec.props)) {
-				need.push(`${base}.props.${key}.description`);
+				// A prop a component inherited is documented where it came from: a DataPicker's
+				// `size` reads the combo box's words, so asking for them again here would be
+				// asking every language to say the same thing twice. See `inheritsFrom` in
+				// docs/spec.ts. The shared `docs.groups.*` and `docs.values.*` keys below are
+				// still needed either way — those belong to no one component.
+				if (!prop.from) need.push(`${base}.props.${key}.description`);
 				if (prop.group) need.push(`docs.groups.${prop.group}`);
 				for (const option of prop.options ?? [])
 					if (option.label !== option.value || has(`docs.values.${option.value}`))

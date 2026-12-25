@@ -16,6 +16,7 @@ const GUIDES = [
 	{ path: '/colors', key: 'guides.colors', load: do import('./docs/pages/color-studio').then(do $1.ColorStudioPage) }
 	{ path: '/theme', key: 'guides.theme', load: do import('./docs/pages/theme').then(do $1.ThemePage) }
 	{ path: '/form-submit', key: 'guides.formSubmit', load: do import('./docs/pages/form-submit').then(do $1.FormSubmitPage) }
+	{ path: '/data', key: 'guides.data', load: do import('./docs/pages/data').then(do $1.DataPage) }
 ]
 
 # loaded guide page tags, by path

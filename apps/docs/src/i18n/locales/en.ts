@@ -5,6 +5,7 @@
  */
 export default {
 	guides: {
+		data: "Static data",
 		getStarted: "Get started",
 		preview: "Preview components",
 		variables: "CSS variables",
@@ -12,6 +13,58 @@ export default {
 		colors: "Color studio",
 		formSubmit: "Form submit",
 		why: "Why simba",
+	},
+	data: {
+		title: "Static data",
+		description:
+			"Lists that every app needs and nobody enjoys typing: countries, states, time zones, units. They ship as data you can import, and as a picker that loads one of them.",
+		onThisPage: "On this page",
+		sections: {
+			try: "Try one",
+			pickers: "One per pack",
+			packs: "What ships",
+			filtering: "Narrowing a list",
+			staleness: "Keeping it honest",
+		},
+		try: {
+			body: "A `DataPicker` is a combo box with a list already in it. Type to narrow; the names come out in the page's language, because they come from the browser rather than from a file in this repo.",
+			label: "Country",
+		},
+		pickers: {
+			body: "Thirteen tags, one for each pack. Each is `DataPicker` with `kind` filled in and nothing else changed, because `<BloodTypePicker>` reads better in a form than `<DataPicker kind='blood-types'>`. Every combo box prop still works on them, and `kind=` still overrides.",
+		},
+		packs: {
+			body: "%{count} packs. A pack is data plus a note saying where it came from and when anyone last looked.",
+			caption: "Every pack, its source, and the day it was last brought in line.",
+			fromEngine: "from the engine",
+			columns: {
+				kind: "kind",
+				rows: "Rows",
+				source: "Source",
+				checked: "Last checked",
+			},
+		},
+		filtering: {
+			body: "Few forms want all 250 countries at the top. Every pack takes the same four, and they compose: `only` then `except` then `first`.",
+			props: {
+				only: "Keep just these, by code.",
+				except: "Drop these.",
+				first: "Lift these to the top, without removing them from the list below.",
+				sections: "Draw the pack's own headings, where it has them.",
+				locale: "Name the rows in this language rather than the page's.",
+			},
+		},
+		staleness: {
+			body: "Data that was right once is the kind that goes wrong quietly. Every pack records the day it was last checked and how often that is worth repeating, and `bun run data:check` says which are overdue. It exits non-zero, so a CI step can fail on it.",
+			drift:
+				"That answers whether anyone has *looked*. Whether the data is still *right* is a test, and it runs offline: every code must still resolve against the browser's own tables, and no two codes may answer to the same name — which is what a withdrawn code looks like from the inside, because CLDR aliases retired codes to their successors rather than removing them.",
+		},
+		cadence: {
+			never: "fixed",
+			years: "yearly",
+			months: "monthly",
+			weeks: "weekly",
+		},
 	},
 	app: {
 		brandName: "Simba",
@@ -2942,6 +2995,31 @@ export default {
 				change: "Files arrived, by drop or by picking. The detail carries them, how many, and the first one's name.",
 				refuse: "Files were dropped that the allowed types do not cover. The detail carries them and how many.",
 				clear: "The dropped file was taken back out.",
+			},
+		},
+		"data-picker": {
+			name: "Data select",
+			description:
+				"A combo box with a list already in it — countries, US states, time zones — narrowed and ordered by its own props rather than by writing the options out.",
+			props: {
+				kind: { description: "Which list the rows come from." },
+				only: { description: 'Keep only these, by value: "US,CA,MX". Empty means all of them.' },
+				except: { description: "Drop these, by value. Applied after `only`, so it always wins." },
+				first: { description: "Pin these to the top, in the order given, above any heading." },
+				sections: { description: "Draw the list's own headings, where it has them." },
+				locale: { description: "What language to name things in. Empty means the page's own." },
+			},
+			presets: {
+				default: "Every country",
+				pinned: "With the usual ones first",
+				narrowed: "A few countries only",
+				states: "States, grouped",
+				zones: "Time zones, grouped",
+				multiple: "More than one country",
+			},
+			events: {
+				input: "While the field is being typed in.",
+				change: "Once a row has been picked.",
 			},
 		},
 		dialog: {

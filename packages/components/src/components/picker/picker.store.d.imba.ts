@@ -40,7 +40,7 @@ export interface PickerInstance extends PickerProps, StoreActions<PickerProps>, 
 	readonly rows: { value: string, label: string, disabled: boolean }[];
 	readonly isEmpty: boolean;
 	readonly picked: string[];
-	readonly selected: { value: string, label: string, disabled: boolean } | null;
+	readonly selected: { value: string, label: string, disabled: boolean, section: string } | null;
 	readonly shownLabel: string;
 	readonly emptyLabel: string;
 	readonly isPlaceholder: boolean;

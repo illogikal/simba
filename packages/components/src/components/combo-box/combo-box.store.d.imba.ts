@@ -31,21 +31,23 @@ export interface ComboBoxProps {
 }
 
 export interface ComboBoxInstance extends ComboBoxProps, StoreActions<ComboBoxProps>, IStateTreeNode {
-	readonly items: { value: string, label: string, disabled: boolean }[];
-	readonly selected: { value: string, label: string, disabled: boolean } | null;
+	readonly items: { value: string, label: string, disabled: boolean, section: string }[];
+	readonly selected: { value: string, label: string, disabled: boolean, section: string } | null;
 	readonly selectedLabel: string;
 	readonly picked: string[];
 	readonly pickedItems: { value: string, label: string, disabled: boolean }[];
 	readonly summary: string;
-	readonly shown: { value: string, label: string, disabled: boolean }[];
+	readonly shown: { value: string, label: string, disabled: boolean, section: string }[];
 	readonly pickable: { value: string, label: string, disabled: boolean }[];
 	readonly isEmpty: boolean;
 	readonly isValid: boolean;
 	readonly isInvalid: boolean;
+	readonly groups: { name: string, rows: { item: { value: string, label: string, disabled: boolean, section: string }, index: number }[] }[];
+	readonly hasSections: boolean;
 	readonly shownHelp: string;
 	readonly ariaInvalid: unknown;
 	readonly activeAt: number;
-	readonly activeItem: { value: string, label: string, disabled: boolean } | null;
+	readonly activeItem: { value: string, label: string, disabled: boolean, section: string } | null;
 	readonly sizeClass: string;
 	readonly textfieldSizeClass: string;
 	readonly buttonSizeClass: string;
@@ -64,5 +66,7 @@ export interface ComboBoxInstance extends ComboBoxProps, StoreActions<ComboBoxPr
 export declare const ComboBoxStore: StoreModel<ComboBoxProps, ComboBoxInstance>;
 
 export declare function createComboBoxStore(values?: { [K in keyof ComboBoxProps]?: unknown } & Record<string, unknown>): ComboBoxInstance;
+
+export declare function groupOptions(...args: any[]): any;
 
 export declare function parseOptions(...args: any[]): any;
