@@ -22,7 +22,17 @@ export type Cadence = "never" | "years" | "months" | "weeks";
  * the NATO alphabet, blood types, the SI definitions. "manual" is the honest admission that
  * nothing here can check it.
  */
-export type CheckedBy = "intl-region" | "intl-currency" | "intl-timezone" | "intl-unit" | "fixed" | "manual";
+export type CheckedBy =
+	| "intl-region"
+	| "intl-currency"
+	| "intl-timezone"
+	| "intl-unit"
+	| "intl-language"
+	| "intl-calendar"
+	| "intl-numbering"
+	| "intl-collation"
+	| "fixed"
+	| "manual";
 
 /** Where a pack's data came from, when, and how to tell when it has gone off. */
 export type DataSource = {
@@ -130,7 +140,11 @@ export function toOptions(entries: readonly Entry[], o: PackOptions = {}): strin
 }
 
 /** The names a pack leaves to `Intl`: regions, languages, scripts and currencies. */
-export function nameIn(kind: "region" | "language" | "script" | "currency", code: string, locale?: string): string {
+export function nameIn(
+	kind: "region" | "language" | "script" | "currency" | "calendar",
+	code: string,
+	locale?: string,
+): string {
 	// `fallback: "none"` returns undefined for a code CLDR does not know, which is what the drift
 	// test looks for. Here we fall back to the code so a picker never shows a blank row.
 	const names = new Intl.DisplayNames(locale ? [locale] : undefined, { type: kind, fallback: "none" });

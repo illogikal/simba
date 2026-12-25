@@ -21,6 +21,8 @@ export interface ComboBoxProps {
 	quiet: boolean;
 	validation: "valid" | "invalid" | "neutral";
 	helpText: string;
+	name: string;
+	autoComplete: string;
 	errorText: string;
 	fullWidth: boolean;
 	loading: boolean;

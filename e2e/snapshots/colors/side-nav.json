@@ -1,0 +1,64 @@
+{
+	"presets": [
+		"Default",
+		"With icons",
+		"Groups and headings",
+		"Disabled"
+	],
+	"rows": {
+		"spectrum-SideNav: rgba(0, 0, 0, 0) | rgb(41, 41, 41) | rgb(41, 41, 41) | rgb(0, 0, 0)": {
+			"Default": "light ×4, express ×4",
+			"With icons": "light ×4, express ×4",
+			"Groups and headings": "light ×6, express ×6",
+			"Disabled": "light ×4, express ×4"
+		},
+		"spectrum-SideNav-item: rgba(0, 0, 0, 0) | rgb(41, 41, 41) | rgb(41, 41, 41) | rgb(0, 0, 0)": {
+			"Default": "light ×3, express ×3",
+			"With icons": "light ×3, express ×3",
+			"Groups and headings": "light ×5, express ×5",
+			"Disabled": "light ×3, express ×3"
+		},
+		"spectrum-SideNav-itemLink: rgba(0, 0, 0, 0) | rgb(0, 0, 0) | rgb(41, 41, 41) | rgb(0, 0, 0)": {
+			"every preset": "light ×2, express ×2"
+		},
+		"spectrum-SideNav-link-text: rgba(0, 0, 0, 0) | rgb(41, 41, 41) | rgb(41, 41, 41) | rgb(0, 0, 0)": {
+			"every preset": "light ×3, express ×3"
+		},
+		"spectrum-SideNav-itemLink: rgb(233, 233, 233) | rgb(0, 0, 0) | rgb(41, 41, 41) | rgb(0, 0, 0)": {
+			"every preset": "light, express"
+		},
+		"spectrum-SideNav: rgba(0, 0, 0, 0) | rgb(219, 219, 219) | rgb(219, 219, 219) | rgb(0, 0, 0)": {
+			"Default": "dark ×4",
+			"With icons": "dark ×4",
+			"Groups and headings": "dark ×6",
+			"Disabled": "dark ×4"
+		},
+		"spectrum-SideNav-item: rgba(0, 0, 0, 0) | rgb(219, 219, 219) | rgb(219, 219, 219) | rgb(0, 0, 0)": {
+			"Default": "dark ×3",
+			"With icons": "dark ×3",
+			"Groups and headings": "dark ×5",
+			"Disabled": "dark ×3"
+		},
+		"spectrum-SideNav-itemLink: rgba(0, 0, 0, 0) | rgb(255, 255, 255) | rgb(219, 219, 219) | rgb(0, 0, 0)": {
+			"every preset": "dark ×2"
+		},
+		"spectrum-SideNav-link-text: rgba(0, 0, 0, 0) | rgb(219, 219, 219) | rgb(219, 219, 219) | rgb(0, 0, 0)": {
+			"every preset": "dark ×3"
+		},
+		"spectrum-SideNav-itemLink: rgb(44, 44, 44) | rgb(255, 255, 255) | rgb(219, 219, 219) | rgb(0, 0, 0)": {
+			"every preset": "dark"
+		},
+		"spectrum-SideNav-itemIcon: rgba(0, 0, 0, 0) | rgb(41, 41, 41) | rgb(41, 41, 41) | rgb(41, 41, 41)": {
+			"With icons": "light ×3, express ×3"
+		},
+		"spectrum-SideNav-itemIcon: rgba(0, 0, 0, 0) | rgb(219, 219, 219) | rgb(219, 219, 219) | rgb(219, 219, 219)": {
+			"With icons": "dark ×3"
+		},
+		"spectrum-SideNav-heading: rgba(0, 0, 0, 0) | rgb(113, 113, 113) | rgb(113, 113, 113) | rgb(0, 0, 0)": {
+			"Groups and headings": "light ×2, express ×2"
+		},
+		"spectrum-SideNav-heading: rgba(0, 0, 0, 0) | rgb(138, 138, 138) | rgb(138, 138, 138) | rgb(0, 0, 0)": {
+			"Groups and headings": "dark ×2"
+		}
+	}
+}

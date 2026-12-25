@@ -7,6 +7,7 @@ export const previewLoaders = {
 	'action-button': do import('./action-button/action-button.preview').then(do $1.ActionButtonPreview)
 	'action-group': do import('./action-group/action-group.preview').then(do $1.ActionGroupPreview)
 	'action-menu': do import('./action-menu/action-menu.preview').then(do $1.ActionMenuPreview)
+	'address-form': do import('./address-form/address-form.preview').then(do $1.AddressFormPreview)
 	'alert-banner': do import('./alert-banner/alert-banner.preview').then(do $1.AlertBannerPreview)
 	'alert-dialog': do import('./alert-dialog/alert-dialog.preview').then(do $1.AlertDialogPreview)
 	'asset': do import('./asset/asset.preview').then(do $1.AssetPreview)

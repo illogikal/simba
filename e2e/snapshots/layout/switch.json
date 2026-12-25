@@ -1,0 +1,117 @@
+{
+	"Default": {
+		"top": 0,
+		"height": 32,
+		"parts": [
+			{
+				"part": "spectrum-Switch-input",
+				"top": 0,
+				"width": 81,
+				"height": 32
+			},
+			{
+				"part": "spectrum-Switch-switch",
+				"top": 9,
+				"width": 26,
+				"height": 14
+			},
+			{
+				"part": "spectrum-Switch-label",
+				"top": 6,
+				"height": 18
+			}
+		]
+	},
+	"On": {
+		"top": 0,
+		"height": 32,
+		"parts": [
+			{
+				"part": "spectrum-Switch-input",
+				"top": 0,
+				"width": 81,
+				"height": 32
+			},
+			{
+				"part": "spectrum-Switch-switch",
+				"top": 9,
+				"width": 26,
+				"height": 14
+			},
+			{
+				"part": "spectrum-Switch-label",
+				"top": 6,
+				"height": 18
+			}
+		]
+	},
+	"A row of settings": {
+		"top": 0,
+		"height": 32,
+		"parts": [
+			{
+				"part": "spectrum-Switch-input",
+				"top": 0,
+				"width": 930,
+				"height": 32
+			},
+			{
+				"part": "spectrum-Switch-switch",
+				"top": 9,
+				"width": 26,
+				"height": 14
+			},
+			{
+				"part": "spectrum-Switch-label",
+				"top": 6,
+				"height": 18
+			}
+		]
+	},
+	"Read-only": {
+		"top": 0,
+		"height": 32,
+		"parts": [
+			{
+				"part": "spectrum-Switch-input",
+				"top": 0,
+				"width": 247,
+				"height": 32
+			},
+			{
+				"part": "spectrum-Switch-switch",
+				"top": 9,
+				"width": 26,
+				"height": 14
+			},
+			{
+				"part": "spectrum-Switch-label",
+				"top": 6,
+				"height": 18
+			}
+		]
+	},
+	"Disabled": {
+		"top": 0,
+		"height": 32,
+		"parts": [
+			{
+				"part": "spectrum-Switch-input",
+				"top": 0,
+				"width": 81,
+				"height": 32
+			},
+			{
+				"part": "spectrum-Switch-switch",
+				"top": 9,
+				"width": 26,
+				"height": 14
+			},
+			{
+				"part": "spectrum-Switch-label",
+				"top": 6,
+				"height": 18
+			}
+		]
+	}
+}

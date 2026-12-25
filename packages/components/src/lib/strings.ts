@@ -16,6 +16,15 @@ export const strings = {
 	/** what a multiple-pick ComboBox's field reads once more than one row is picked */
 	selected: "selected",
 	/**
+	 * what an AddressForm puts in front of the countries it takes, when it is asked to say so.
+	 * The names follow it, so this is the lead-in alone and a colon is added after it.
+	 */
+	countriesAllowed: "Countries",
+	/** the same, in front of the countries its narrowing took away */
+	countriesExcluded: "Not available",
+	/** what that note reads instead when nothing narrows the list at all */
+	everyCountry: "Every country",
+	/**
 	 * the word a Countdown adds once it is past its moment and counting up. The numbers and
 	 * their units are already on screen, so this is the pastness alone — English puts it after
 	 * them ("3 days ago"), which is where the component draws it, so a language that marks the
@@ -44,6 +53,29 @@ export const strings = {
 	clear: "Remove",
 	/** what a TextArea's cross for emptying the writing is called, for a reader who cannot see it */
 	clearWriting: "Clear the writing",
+
+	// AddressForm draws whichever of these the country asks for; the admin-area names are
+	// the local word rather than a translation of "state", which is the point of having them.
+	address_country: "Country",
+	address_givenName: "First name",
+	address_familyName: "Last name",
+	address_firstFamilyName: "First surname",
+	address_secondFamilyName: "Second surname",
+	address_companyName: "Company",
+	address_address1: "Address",
+	address_address2: "Apartment, suite, etc.",
+	address_addressNum: "Number",
+	address_city: "City",
+	address_postalCode: "Postal code",
+	address_state: "State",
+	address_region: "Region",
+	address_province: "Province",
+	address_prefecture: "Prefecture",
+	address_republic: "Republic",
+	address_do: "Province",
+	address_si: "City",
+	address_gu: "District",
+	address_dong: "Neighbourhood",
 	/**
 	 * what a DropZone that takes multiple files calls the link for adding more of them. The
 	 * message with its browse link is hidden once the zone is filled, so this stands in for it.

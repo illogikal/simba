@@ -1,0 +1,22 @@
+{
+	"Default": {
+		"top": 0,
+		"height": 0,
+		"parts": []
+	},
+	"On click": {
+		"top": 0,
+		"height": 0,
+		"parts": []
+	},
+	"With blur": {
+		"top": 0,
+		"height": 0,
+		"parts": []
+	},
+	"Off": {
+		"top": 0,
+		"height": 0,
+		"parts": []
+	}
+}

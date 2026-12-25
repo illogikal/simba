@@ -1,0 +1,134 @@
+{
+	"presets": [
+		"Default",
+		"Picked, with a mark",
+		"Picked, numbered",
+		"Picked, highlighted",
+		"Folder"
+	],
+	"rows": {
+		"spectrum-AssetCard: rgba(0, 0, 0, 0) | rgb(41, 41, 41) | rgb(41, 41, 41) | rgb(0, 0, 0)": {
+			"every preset": "light, express"
+		},
+		"spectrum-AssetCard-assetContainer: rgb(243, 243, 243) | rgb(41, 41, 41) | rgb(41, 41, 41) | rgb(0, 0, 0)": {
+			"every preset": "light, express"
+		},
+		"spectrum-AssetCard-selectionOverlay: rgba(0, 0, 0, 0) | rgb(41, 41, 41) | rgb(41, 41, 41) | rgb(0, 0, 0)": {
+			"Default": "light, express",
+			"Folder": "light, express"
+		},
+		"spectrum-AssetCard-asset: rgba(0, 0, 0, 0) | rgb(41, 41, 41) | rgb(41, 41, 41) | rgb(0, 0, 0)": {
+			"every preset": "light, express"
+		},
+		"spectrum-Asset-image: rgba(0, 0, 0, 0) | rgb(41, 41, 41) | rgb(41, 41, 41) | rgb(0, 0, 0)": {
+			"Default": "light, express",
+			"Picked, with a mark": "light, express",
+			"Picked, numbered": "light, express",
+			"Picked, highlighted": "light, express"
+		},
+		"spectrum-AssetCard-header: rgba(0, 0, 0, 0) | rgb(41, 41, 41) | rgb(41, 41, 41) | rgb(0, 0, 0)": {
+			"every preset": "light, express"
+		},
+		"spectrum-AssetCard-title: rgba(0, 0, 0, 0) | rgb(19, 19, 19) | rgb(19, 19, 19) | rgb(0, 0, 0)": {
+			"every preset": "light, express"
+		},
+		"spectrum-AssetCard-headerContent: rgba(0, 0, 0, 0) | rgb(19, 19, 19) | rgb(19, 19, 19) | rgb(0, 0, 0)": {
+			"every preset": "light, express"
+		},
+		"spectrum-AssetCard-content: rgba(0, 0, 0, 0) | rgb(80, 80, 80) | rgb(80, 80, 80) | rgb(0, 0, 0)": {
+			"every preset": "light, express"
+		},
+		"spectrum-AssetCard: rgba(0, 0, 0, 0) | rgb(219, 219, 219) | rgb(219, 219, 219) | rgb(0, 0, 0)": {
+			"every preset": "dark"
+		},
+		"spectrum-AssetCard-assetContainer: rgb(34, 34, 34) | rgb(219, 219, 219) | rgb(219, 219, 219) | rgb(0, 0, 0)": {
+			"every preset": "dark"
+		},
+		"spectrum-AssetCard-selectionOverlay: rgba(0, 0, 0, 0) | rgb(219, 219, 219) | rgb(219, 219, 219) | rgb(0, 0, 0)": {
+			"Default": "dark",
+			"Folder": "dark"
+		},
+		"spectrum-AssetCard-asset: rgba(0, 0, 0, 0) | rgb(219, 219, 219) | rgb(219, 219, 219) | rgb(0, 0, 0)": {
+			"every preset": "dark"
+		},
+		"spectrum-Asset-image: rgba(0, 0, 0, 0) | rgb(219, 219, 219) | rgb(219, 219, 219) | rgb(0, 0, 0)": {
+			"Default": "dark",
+			"Picked, with a mark": "dark",
+			"Picked, numbered": "dark",
+			"Picked, highlighted": "dark"
+		},
+		"spectrum-AssetCard-header: rgba(0, 0, 0, 0) | rgb(219, 219, 219) | rgb(219, 219, 219) | rgb(0, 0, 0)": {
+			"every preset": "dark"
+		},
+		"spectrum-AssetCard-title: rgba(0, 0, 0, 0) | rgb(242, 242, 242) | rgb(242, 242, 242) | rgb(0, 0, 0)": {
+			"every preset": "dark"
+		},
+		"spectrum-AssetCard-headerContent: rgba(0, 0, 0, 0) | rgb(242, 242, 242) | rgb(242, 242, 242) | rgb(0, 0, 0)": {
+			"every preset": "dark"
+		},
+		"spectrum-AssetCard-content: rgba(0, 0, 0, 0) | rgb(175, 175, 175) | rgb(175, 175, 175) | rgb(0, 0, 0)": {
+			"every preset": "dark"
+		},
+		"spectrum-AssetCard-selectionOverlay: rgba(27, 127, 245, 0.1) | rgb(41, 41, 41) | rgb(41, 41, 41) | rgb(0, 0, 0)": {
+			"Picked, with a mark": "light, express",
+			"Picked, numbered": "light, express",
+			"Picked, highlighted": "light, express"
+		},
+		"spectrum-AssetCard-selectionIndicator: rgba(243, 243, 243, 0.9) | rgb(255, 255, 255) | rgb(255, 255, 255) | rgb(0, 0, 0)": {
+			"Picked, with a mark": "light, express"
+		},
+		"spectrum-UIIcon: rgba(0, 0, 0, 0) | rgb(41, 41, 41) | rgb(41, 41, 41) | rgb(41, 41, 41)": {
+			"Picked, with a mark": "light, express"
+		},
+		"spectrum-UIIcon--large: rgba(0, 0, 0, 0) | rgb(41, 41, 41) | rgb(41, 41, 41) | rgb(41, 41, 41)": {
+			"Picked, with a mark": "light, express"
+		},
+		"spectrum-UIIcon--medium: rgba(0, 0, 0, 0) | rgb(41, 41, 41) | rgb(41, 41, 41) | rgb(41, 41, 41)": {
+			"Picked, with a mark": "light, express"
+		},
+		"spectrum-AssetCard-selectionOverlay: rgba(27, 127, 245, 0.1) | rgb(219, 219, 219) | rgb(219, 219, 219) | rgb(0, 0, 0)": {
+			"Picked, with a mark": "dark",
+			"Picked, numbered": "dark",
+			"Picked, highlighted": "dark"
+		},
+		"spectrum-AssetCard-selectionIndicator: rgba(34, 34, 34, 0.9) | rgb(255, 255, 255) | rgb(255, 255, 255) | rgb(0, 0, 0)": {
+			"Picked, with a mark": "dark"
+		},
+		"spectrum-UIIcon: rgba(0, 0, 0, 0) | rgb(219, 219, 219) | rgb(219, 219, 219) | rgb(219, 219, 219)": {
+			"Picked, with a mark": "dark"
+		},
+		"spectrum-UIIcon--large: rgba(0, 0, 0, 0) | rgb(219, 219, 219) | rgb(219, 219, 219) | rgb(219, 219, 219)": {
+			"Picked, with a mark": "dark"
+		},
+		"spectrum-UIIcon--medium: rgba(0, 0, 0, 0) | rgb(219, 219, 219) | rgb(219, 219, 219) | rgb(219, 219, 219)": {
+			"Picked, with a mark": "dark"
+		},
+		"spectrum-AssetCard-selectionIndicator: rgb(59, 99, 251) | rgb(255, 255, 255) | rgb(255, 255, 255) | rgb(0, 0, 0)": {
+			"Picked, numbered": "light, express"
+		},
+		"spectrum-AssetCard-selectionOrder: rgba(0, 0, 0, 0) | rgb(255, 255, 255) | rgb(255, 255, 255) | rgb(0, 0, 0)": {
+			"Picked, numbered": "light, dark, express"
+		},
+		"spectrum-AssetCard-selectionIndicator: rgb(64, 105, 253) | rgb(255, 255, 255) | rgb(255, 255, 255) | rgb(0, 0, 0)": {
+			"Picked, numbered": "dark"
+		},
+		"spectrum-Asset-folder: rgba(0, 0, 0, 0) | rgb(41, 41, 41) | rgb(41, 41, 41) | rgb(0, 0, 0)": {
+			"Folder": "light, express"
+		},
+		"spectrum-Asset-folderBackground: rgba(0, 0, 0, 0) | rgb(41, 41, 41) | rgb(41, 41, 41) | rgb(225, 225, 225)": {
+			"Folder": "light, express"
+		},
+		"spectrum-Asset-folderOutline: rgba(0, 0, 0, 0) | rgb(41, 41, 41) | rgb(41, 41, 41) | rgb(143, 143, 143)": {
+			"Folder": "light, express"
+		},
+		"spectrum-Asset-folder: rgba(0, 0, 0, 0) | rgb(219, 219, 219) | rgb(219, 219, 219) | rgb(0, 0, 0)": {
+			"Folder": "dark"
+		},
+		"spectrum-Asset-folderBackground: rgba(0, 0, 0, 0) | rgb(219, 219, 219) | rgb(219, 219, 219) | rgb(50, 50, 50)": {
+			"Folder": "dark"
+		},
+		"spectrum-Asset-folderOutline: rgba(0, 0, 0, 0) | rgb(219, 219, 219) | rgb(219, 219, 219) | rgb(109, 109, 109)": {
+			"Folder": "dark"
+		}
+	}
+}

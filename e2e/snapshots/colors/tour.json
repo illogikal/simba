@@ -1,0 +1,172 @@
+{
+	"presets": [
+		"Default",
+		"Without the dim",
+		"A wider hole",
+		"No way to skip"
+	],
+	"rows": {
+		"spectrum-Tour: rgba(0, 0, 0, 0) | rgb(41, 41, 41) | rgb(41, 41, 41) | rgb(0, 0, 0)": {
+			"every preset": "light, express"
+		},
+		"spectrum-Popup: rgba(0, 0, 0, 0) | rgb(41, 41, 41) | rgb(41, 41, 41) | rgb(0, 0, 0)": {
+			"every preset": "light, express"
+		},
+		"spectrum-CoachMark-host: rgba(0, 0, 0, 0) | rgb(41, 41, 41) | rgb(41, 41, 41) | rgb(0, 0, 0)": {
+			"every preset": "light, express"
+		},
+		"spectrum-CoachMark-popover: rgb(255, 255, 255) | rgb(218, 218, 218) | rgb(41, 41, 41) | rgb(0, 0, 0)": {
+			"every preset": "light, express"
+		},
+		"spectrum-CoachMark: rgba(0, 0, 0, 0) | rgb(41, 41, 41) | rgb(41, 41, 41) | rgb(0, 0, 0)": {
+			"every preset": "light, express"
+		},
+		"spectrum-CoachMark-header: rgba(0, 0, 0, 0) | rgb(41, 41, 41) | rgb(41, 41, 41) | rgb(0, 0, 0)": {
+			"every preset": "light, express"
+		},
+		"spectrum-CoachMark-title: rgba(0, 0, 0, 0) | rgb(19, 19, 19) | rgb(19, 19, 19) | rgb(0, 0, 0)": {
+			"every preset": "light, express"
+		},
+		"spectrum-CoachMark-action-menu: rgba(0, 0, 0, 0) | rgb(41, 41, 41) | rgb(41, 41, 41) | rgb(0, 0, 0)": {
+			"every preset": "light, express"
+		},
+		"spectrum-CoachMark-content: rgba(0, 0, 0, 0) | rgb(41, 41, 41) | rgb(41, 41, 41) | rgb(0, 0, 0)": {
+			"every preset": "light, express"
+		},
+		"spectrum-CoachMark-footer: rgba(0, 0, 0, 0) | rgb(41, 41, 41) | rgb(41, 41, 41) | rgb(0, 0, 0)": {
+			"every preset": "light, express"
+		},
+		"spectrum-CoachMark-step: rgba(0, 0, 0, 0) | rgb(113, 113, 113) | rgb(113, 113, 113) | rgb(0, 0, 0)": {
+			"every preset": "light, express"
+		},
+		"spectrum-CoachMark-buttongroup: rgba(0, 0, 0, 0) | rgb(41, 41, 41) | rgb(41, 41, 41) | rgb(0, 0, 0)": {
+			"every preset": "light, express"
+		},
+		"spectrum-Tour-buttons: rgba(0, 0, 0, 0) | rgb(41, 41, 41) | rgb(41, 41, 41) | rgb(0, 0, 0)": {
+			"every preset": "light, express"
+		},
+		"spectrum-Button-host: rgba(0, 0, 0, 0) | rgb(41, 41, 41) | rgb(41, 41, 41) | rgb(0, 0, 0)": {
+			"Default": "light ×3, express ×3",
+			"Without the dim": "light ×3, express ×3",
+			"A wider hole": "light ×3, express ×3",
+			"No way to skip": "light ×2, express ×2"
+		},
+		"spectrum-Button: rgba(0, 0, 0, 0) | rgb(218, 218, 218) | rgb(41, 41, 41) | rgb(0, 0, 0)": {
+			"Default": "light, express",
+			"Without the dim": "light, express",
+			"A wider hole": "light, express"
+		},
+		"spectrum-Button-content: rgba(0, 0, 0, 0) | rgb(41, 41, 41) | rgb(41, 41, 41) | rgb(0, 0, 0)": {
+			"Default": "light, express",
+			"Without the dim": "light, express",
+			"A wider hole": "light, express"
+		},
+		"spectrum-Button-label: rgba(0, 0, 0, 0) | rgb(41, 41, 41) | rgb(41, 41, 41) | rgb(0, 0, 0)": {
+			"Default": "light, express",
+			"Without the dim": "light, express",
+			"A wider hole": "light, express"
+		},
+		"spectrum-Button-status: rgba(0, 0, 0, 0) | rgb(41, 41, 41) | rgb(41, 41, 41) | rgb(0, 0, 0)": {
+			"Default": "light ×3, express ×3",
+			"Without the dim": "light ×3, express ×3",
+			"A wider hole": "light ×3, express ×3",
+			"No way to skip": "light ×2, express ×2"
+		},
+		"spectrum-Button: rgba(0, 0, 0, 0) | rgb(218, 218, 218) | rgb(198, 198, 198) | rgb(0, 0, 0)": {
+			"every preset": "light, express"
+		},
+		"spectrum-Button-content: rgba(0, 0, 0, 0) | rgb(198, 198, 198) | rgb(198, 198, 198) | rgb(0, 0, 0)": {
+			"every preset": "light, express"
+		},
+		"spectrum-Button-label: rgba(0, 0, 0, 0) | rgb(198, 198, 198) | rgb(198, 198, 198) | rgb(0, 0, 0)": {
+			"every preset": "light, express"
+		},
+		"spectrum-Button: rgb(59, 99, 251) | rgba(0, 0, 0, 0) | rgb(255, 255, 255) | rgb(0, 0, 0)": {
+			"every preset": "light, express"
+		},
+		"spectrum-Button-content: rgba(0, 0, 0, 0) | rgb(255, 255, 255) | rgb(255, 255, 255) | rgb(0, 0, 0)": {
+			"every preset": "light, dark, express"
+		},
+		"spectrum-Button-label: rgba(0, 0, 0, 0) | rgb(255, 255, 255) | rgb(255, 255, 255) | rgb(0, 0, 0)": {
+			"every preset": "light, dark, express"
+		},
+		"spectrum-Tour: rgba(0, 0, 0, 0) | rgb(219, 219, 219) | rgb(219, 219, 219) | rgb(0, 0, 0)": {
+			"every preset": "dark"
+		},
+		"spectrum-Popup: rgba(0, 0, 0, 0) | rgb(219, 219, 219) | rgb(219, 219, 219) | rgb(0, 0, 0)": {
+			"every preset": "dark"
+		},
+		"spectrum-CoachMark-host: rgba(0, 0, 0, 0) | rgb(219, 219, 219) | rgb(219, 219, 219) | rgb(0, 0, 0)": {
+			"every preset": "dark"
+		},
+		"spectrum-CoachMark-popover: rgb(34, 34, 34) | rgb(57, 57, 57) | rgb(219, 219, 219) | rgb(0, 0, 0)": {
+			"every preset": "dark"
+		},
+		"spectrum-CoachMark: rgba(0, 0, 0, 0) | rgb(219, 219, 219) | rgb(219, 219, 219) | rgb(0, 0, 0)": {
+			"every preset": "dark"
+		},
+		"spectrum-CoachMark-header: rgba(0, 0, 0, 0) | rgb(219, 219, 219) | rgb(219, 219, 219) | rgb(0, 0, 0)": {
+			"every preset": "dark"
+		},
+		"spectrum-CoachMark-title: rgba(0, 0, 0, 0) | rgb(242, 242, 242) | rgb(242, 242, 242) | rgb(0, 0, 0)": {
+			"every preset": "dark"
+		},
+		"spectrum-CoachMark-action-menu: rgba(0, 0, 0, 0) | rgb(219, 219, 219) | rgb(219, 219, 219) | rgb(0, 0, 0)": {
+			"every preset": "dark"
+		},
+		"spectrum-CoachMark-content: rgba(0, 0, 0, 0) | rgb(219, 219, 219) | rgb(219, 219, 219) | rgb(0, 0, 0)": {
+			"every preset": "dark"
+		},
+		"spectrum-CoachMark-footer: rgba(0, 0, 0, 0) | rgb(219, 219, 219) | rgb(219, 219, 219) | rgb(0, 0, 0)": {
+			"every preset": "dark"
+		},
+		"spectrum-CoachMark-step: rgba(0, 0, 0, 0) | rgb(138, 138, 138) | rgb(138, 138, 138) | rgb(0, 0, 0)": {
+			"every preset": "dark"
+		},
+		"spectrum-CoachMark-buttongroup: rgba(0, 0, 0, 0) | rgb(219, 219, 219) | rgb(219, 219, 219) | rgb(0, 0, 0)": {
+			"every preset": "dark"
+		},
+		"spectrum-Tour-buttons: rgba(0, 0, 0, 0) | rgb(219, 219, 219) | rgb(219, 219, 219) | rgb(0, 0, 0)": {
+			"every preset": "dark"
+		},
+		"spectrum-Button-host: rgba(0, 0, 0, 0) | rgb(219, 219, 219) | rgb(219, 219, 219) | rgb(0, 0, 0)": {
+			"Default": "dark ×3",
+			"Without the dim": "dark ×3",
+			"A wider hole": "dark ×3",
+			"No way to skip": "dark ×2"
+		},
+		"spectrum-Button: rgba(0, 0, 0, 0) | rgb(57, 57, 57) | rgb(219, 219, 219) | rgb(0, 0, 0)": {
+			"Default": "dark",
+			"Without the dim": "dark",
+			"A wider hole": "dark"
+		},
+		"spectrum-Button-content: rgba(0, 0, 0, 0) | rgb(219, 219, 219) | rgb(219, 219, 219) | rgb(0, 0, 0)": {
+			"Default": "dark",
+			"Without the dim": "dark",
+			"A wider hole": "dark"
+		},
+		"spectrum-Button-label: rgba(0, 0, 0, 0) | rgb(219, 219, 219) | rgb(219, 219, 219) | rgb(0, 0, 0)": {
+			"Default": "dark",
+			"Without the dim": "dark",
+			"A wider hole": "dark"
+		},
+		"spectrum-Button-status: rgba(0, 0, 0, 0) | rgb(219, 219, 219) | rgb(219, 219, 219) | rgb(0, 0, 0)": {
+			"Default": "dark ×3",
+			"Without the dim": "dark ×3",
+			"A wider hole": "dark ×3",
+			"No way to skip": "dark ×2"
+		},
+		"spectrum-Button: rgba(0, 0, 0, 0) | rgb(57, 57, 57) | rgb(68, 68, 68) | rgb(0, 0, 0)": {
+			"every preset": "dark"
+		},
+		"spectrum-Button-content: rgba(0, 0, 0, 0) | rgb(68, 68, 68) | rgb(68, 68, 68) | rgb(0, 0, 0)": {
+			"every preset": "dark"
+		},
+		"spectrum-Button-label: rgba(0, 0, 0, 0) | rgb(68, 68, 68) | rgb(68, 68, 68) | rgb(0, 0, 0)": {
+			"every preset": "dark"
+		},
+		"spectrum-Button: rgb(64, 105, 253) | rgba(0, 0, 0, 0) | rgb(255, 255, 255) | rgb(0, 0, 0)": {
+			"every preset": "dark"
+		}
+	}
+}

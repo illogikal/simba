@@ -1,0 +1,135 @@
+{
+	"presets": [
+		"A color of its own",
+		"Default",
+		"Loading (indeterminate)",
+		"Almost done",
+		"Over an image"
+	],
+	"rows": {
+		"spectrum-ProgressCircle: rgba(0, 0, 0, 0) | rgb(41, 41, 41) | rgb(41, 41, 41) | rgb(0, 0, 0)": {
+			"A color of its own": "light, express",
+			"Default": "light, express",
+			"Loading (indeterminate)": "light, express",
+			"Almost done": "light, express"
+		},
+		"spectrum-ProgressCircle-track: rgba(0, 0, 0, 0) | rgb(218, 218, 218) | rgb(41, 41, 41) | rgb(0, 0, 0)": {
+			"A color of its own": "light, express",
+			"Default": "light, express",
+			"Loading (indeterminate)": "light, express",
+			"Almost done": "light, express"
+		},
+		"spectrum-ProgressCircle-fills: rgba(0, 0, 0, 0) | rgb(41, 41, 41) | rgb(41, 41, 41) | rgb(0, 0, 0)": {
+			"A color of its own": "light, express",
+			"Default": "light, express",
+			"Loading (indeterminate)": "light, express",
+			"Almost done": "light, express"
+		},
+		"spectrum-ProgressCircle-fillMask1: rgba(0, 0, 0, 0) | rgb(41, 41, 41) | rgb(41, 41, 41) | rgb(0, 0, 0)": {
+			"A color of its own": "light, express",
+			"Default": "light, express",
+			"Loading (indeterminate)": "light, express",
+			"Almost done": "light, express"
+		},
+		"spectrum-ProgressCircle-fillSubMask1: rgba(0, 0, 0, 0) | rgb(41, 41, 41) | rgb(41, 41, 41) | rgb(0, 0, 0)": {
+			"A color of its own": "light, express",
+			"Default": "light, express",
+			"Loading (indeterminate)": "light, express",
+			"Almost done": "light, express"
+		},
+		"spectrum-ProgressCircle-fill: rgba(0, 0, 0, 0) | rgb(109, 70, 255) | rgb(41, 41, 41) | rgb(0, 0, 0)": {
+			"A color of its own": "light ×2, express ×2"
+		},
+		"spectrum-ProgressCircle-fillMask2: rgba(0, 0, 0, 0) | rgb(41, 41, 41) | rgb(41, 41, 41) | rgb(0, 0, 0)": {
+			"A color of its own": "light, express",
+			"Default": "light, express",
+			"Loading (indeterminate)": "light, express",
+			"Almost done": "light, express"
+		},
+		"spectrum-ProgressCircle-fillSubMask2: rgba(0, 0, 0, 0) | rgb(41, 41, 41) | rgb(41, 41, 41) | rgb(0, 0, 0)": {
+			"A color of its own": "light, express",
+			"Default": "light, express",
+			"Loading (indeterminate)": "light, express",
+			"Almost done": "light, express"
+		},
+		"spectrum-ProgressCircle: rgba(0, 0, 0, 0) | rgb(219, 219, 219) | rgb(219, 219, 219) | rgb(0, 0, 0)": {
+			"A color of its own": "dark",
+			"Default": "dark",
+			"Loading (indeterminate)": "dark",
+			"Almost done": "dark"
+		},
+		"spectrum-ProgressCircle-track: rgba(0, 0, 0, 0) | rgb(57, 57, 57) | rgb(219, 219, 219) | rgb(0, 0, 0)": {
+			"A color of its own": "dark",
+			"Default": "dark",
+			"Loading (indeterminate)": "dark",
+			"Almost done": "dark"
+		},
+		"spectrum-ProgressCircle-fills: rgba(0, 0, 0, 0) | rgb(219, 219, 219) | rgb(219, 219, 219) | rgb(0, 0, 0)": {
+			"A color of its own": "dark",
+			"Default": "dark",
+			"Loading (indeterminate)": "dark",
+			"Almost done": "dark"
+		},
+		"spectrum-ProgressCircle-fillMask1: rgba(0, 0, 0, 0) | rgb(219, 219, 219) | rgb(219, 219, 219) | rgb(0, 0, 0)": {
+			"A color of its own": "dark",
+			"Default": "dark",
+			"Loading (indeterminate)": "dark",
+			"Almost done": "dark"
+		},
+		"spectrum-ProgressCircle-fillSubMask1: rgba(0, 0, 0, 0) | rgb(219, 219, 219) | rgb(219, 219, 219) | rgb(0, 0, 0)": {
+			"A color of its own": "dark",
+			"Default": "dark",
+			"Loading (indeterminate)": "dark",
+			"Almost done": "dark"
+		},
+		"spectrum-ProgressCircle-fill: rgba(0, 0, 0, 0) | rgb(109, 70, 255) | rgb(219, 219, 219) | rgb(0, 0, 0)": {
+			"A color of its own": "dark ×2"
+		},
+		"spectrum-ProgressCircle-fillMask2: rgba(0, 0, 0, 0) | rgb(219, 219, 219) | rgb(219, 219, 219) | rgb(0, 0, 0)": {
+			"A color of its own": "dark",
+			"Default": "dark",
+			"Loading (indeterminate)": "dark",
+			"Almost done": "dark"
+		},
+		"spectrum-ProgressCircle-fillSubMask2: rgba(0, 0, 0, 0) | rgb(219, 219, 219) | rgb(219, 219, 219) | rgb(0, 0, 0)": {
+			"A color of its own": "dark",
+			"Default": "dark",
+			"Loading (indeterminate)": "dark",
+			"Almost done": "dark"
+		},
+		"spectrum-ProgressCircle-fill: rgba(0, 0, 0, 0) | rgb(59, 99, 251) | rgb(41, 41, 41) | rgb(0, 0, 0)": {
+			"Default": "light ×2, express ×2",
+			"Loading (indeterminate)": "light ×2, express ×2",
+			"Almost done": "light ×2, express ×2"
+		},
+		"spectrum-ProgressCircle-fill: rgba(0, 0, 0, 0) | rgb(86, 129, 255) | rgb(219, 219, 219) | rgb(0, 0, 0)": {
+			"Default": "dark ×2",
+			"Loading (indeterminate)": "dark ×2",
+			"Almost done": "dark ×2"
+		},
+		"spectrum-ProgressCircle: rgba(0, 0, 0, 0) | rgb(255, 255, 255) | rgb(255, 255, 255) | rgb(0, 0, 0)": {
+			"Over an image": "light, dark, express"
+		},
+		"spectrum-ProgressCircle-track: rgba(0, 0, 0, 0) | color(srgb 1 1 1 / 0.3) | rgb(255, 255, 255) | rgb(0, 0, 0)": {
+			"Over an image": "light, dark, express"
+		},
+		"spectrum-ProgressCircle-fills: rgba(0, 0, 0, 0) | rgb(255, 255, 255) | rgb(255, 255, 255) | rgb(0, 0, 0)": {
+			"Over an image": "light, dark, express"
+		},
+		"spectrum-ProgressCircle-fillMask1: rgba(0, 0, 0, 0) | rgb(255, 255, 255) | rgb(255, 255, 255) | rgb(0, 0, 0)": {
+			"Over an image": "light, dark, express"
+		},
+		"spectrum-ProgressCircle-fillSubMask1: rgba(0, 0, 0, 0) | rgb(255, 255, 255) | rgb(255, 255, 255) | rgb(0, 0, 0)": {
+			"Over an image": "light, dark, express"
+		},
+		"spectrum-ProgressCircle-fill: rgba(0, 0, 0, 0) | rgb(255, 255, 255) | rgb(255, 255, 255) | rgb(0, 0, 0)": {
+			"Over an image": "light ×2, dark ×2, express ×2"
+		},
+		"spectrum-ProgressCircle-fillMask2: rgba(0, 0, 0, 0) | rgb(255, 255, 255) | rgb(255, 255, 255) | rgb(0, 0, 0)": {
+			"Over an image": "light, dark, express"
+		},
+		"spectrum-ProgressCircle-fillSubMask2: rgba(0, 0, 0, 0) | rgb(255, 255, 255) | rgb(255, 255, 255) | rgb(0, 0, 0)": {
+			"Over an image": "light, dark, express"
+		}
+	}
+}

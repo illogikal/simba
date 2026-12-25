@@ -1,0 +1,382 @@
+{
+	"Default": {
+		"top": 0,
+		"width": 240,
+		"height": 32,
+		"parts": [
+			{
+				"part": "spectrum-Textfield",
+				"top": 0,
+				"width": 240,
+				"height": 32
+			},
+			{
+				"part": "spectrum-Textfield-input",
+				"top": 0,
+				"width": 240,
+				"height": 32
+			},
+			{
+				"part": "spectrum-DatePicker-pickerButton",
+				"top": -369,
+				"width": 0,
+				"height": 0
+			},
+			{
+				"part": "spectrum-PickerButton",
+				"top": 0,
+				"width": 32,
+				"height": 32
+			},
+			{
+				"part": "spectrum-PickerButton-fill",
+				"top": 4,
+				"width": 24,
+				"height": 24
+			},
+			{
+				"part": "spectrum-PickerButton-icon",
+				"top": 6,
+				"width": 20,
+				"height": 20
+			}
+		]
+	},
+	"A range": {
+		"top": 0,
+		"width": 260,
+		"height": 32,
+		"parts": [
+			{
+				"part": "spectrum-Textfield",
+				"top": 0,
+				"width": 104,
+				"height": 32
+			},
+			{
+				"part": "spectrum-Textfield-input",
+				"top": 0,
+				"width": 104,
+				"height": 32
+			},
+			{
+				"part": "spectrum-DatePicker-rangeDash",
+				"top": 0,
+				"width": 0,
+				"height": 32
+			},
+			{
+				"part": "spectrum-Textfield",
+				"top": 0,
+				"width": 156,
+				"height": 32
+			},
+			{
+				"part": "spectrum-Textfield-input",
+				"top": 0,
+				"width": 156,
+				"height": 32
+			},
+			{
+				"part": "spectrum-DatePicker-pickerButton",
+				"top": -369,
+				"width": 0,
+				"height": 0
+			},
+			{
+				"part": "spectrum-PickerButton",
+				"top": 0,
+				"width": 32,
+				"height": 32
+			},
+			{
+				"part": "spectrum-PickerButton-fill",
+				"top": 4,
+				"width": 24,
+				"height": 24
+			},
+			{
+				"part": "spectrum-PickerButton-icon",
+				"top": 6,
+				"width": 20,
+				"height": 20
+			}
+		]
+	},
+	"Inside one month": {
+		"top": 0,
+		"width": 240,
+		"height": 32,
+		"parts": [
+			{
+				"part": "spectrum-Textfield",
+				"top": 0,
+				"width": 240,
+				"height": 32
+			},
+			{
+				"part": "spectrum-Textfield-input",
+				"top": 0,
+				"width": 240,
+				"height": 32
+			},
+			{
+				"part": "spectrum-DatePicker-pickerButton",
+				"top": -369,
+				"width": 0,
+				"height": 0
+			},
+			{
+				"part": "spectrum-PickerButton",
+				"top": 0,
+				"width": 32,
+				"height": 32
+			},
+			{
+				"part": "spectrum-PickerButton-fill",
+				"top": 4,
+				"width": 24,
+				"height": 24
+			},
+			{
+				"part": "spectrum-PickerButton-icon",
+				"top": 6,
+				"width": 20,
+				"height": 20
+			}
+		]
+	},
+	"In German": {
+		"top": 0,
+		"width": 240,
+		"height": 32,
+		"parts": [
+			{
+				"part": "spectrum-Textfield",
+				"top": 0,
+				"width": 240,
+				"height": 32
+			},
+			{
+				"part": "spectrum-Textfield-input",
+				"top": 0,
+				"width": 240,
+				"height": 32
+			},
+			{
+				"part": "spectrum-DatePicker-pickerButton",
+				"top": -369,
+				"width": 0,
+				"height": 0
+			},
+			{
+				"part": "spectrum-PickerButton",
+				"top": 0,
+				"width": 32,
+				"height": 32
+			},
+			{
+				"part": "spectrum-PickerButton-fill",
+				"top": 4,
+				"width": 24,
+				"height": 24
+			},
+			{
+				"part": "spectrum-PickerButton-icon",
+				"top": 6,
+				"width": 20,
+				"height": 20
+			}
+		]
+	},
+	"Quiet": {
+		"top": 0,
+		"width": 240,
+		"height": 32,
+		"parts": [
+			{
+				"part": "spectrum-Textfield",
+				"top": 0,
+				"width": 240,
+				"height": 32
+			},
+			{
+				"part": "spectrum-Textfield-input",
+				"top": 0,
+				"width": 240,
+				"height": 32
+			},
+			{
+				"part": "spectrum-DatePicker-pickerButton",
+				"top": -369,
+				"width": 0,
+				"height": 0
+			},
+			{
+				"part": "spectrum-PickerButton",
+				"top": 0,
+				"width": 32,
+				"height": 32
+			},
+			{
+				"part": "spectrum-PickerButton-fill",
+				"top": 4,
+				"width": 24,
+				"height": 24
+			},
+			{
+				"part": "spectrum-PickerButton-icon",
+				"top": 6,
+				"width": 20,
+				"height": 20
+			}
+		]
+	},
+	"Invalid": {
+		"top": 0,
+		"width": 240,
+		"height": 32,
+		"parts": [
+			{
+				"part": "spectrum-Textfield",
+				"top": 0,
+				"width": 240,
+				"height": 32
+			},
+			{
+				"part": "spectrum-Textfield-input",
+				"top": 0,
+				"width": 240,
+				"height": 32
+			},
+			{
+				"part": "spectrum-DatePicker-pickerButton",
+				"top": -369,
+				"width": 0,
+				"height": 0
+			},
+			{
+				"part": "spectrum-PickerButton",
+				"top": 0,
+				"width": 32,
+				"height": 32
+			},
+			{
+				"part": "spectrum-PickerButton-fill",
+				"top": 4,
+				"width": 24,
+				"height": 24
+			},
+			{
+				"part": "spectrum-PickerButton-icon",
+				"top": 6,
+				"width": 20,
+				"height": 20
+			}
+		]
+	},
+	"Days and times": {
+		"top": 0,
+		"width": 372,
+		"height": 32,
+		"parts": [
+			{
+				"part": "spectrum-Textfield",
+				"top": 0,
+				"width": 160,
+				"height": 32
+			},
+			{
+				"part": "spectrum-Textfield-input",
+				"top": 0,
+				"width": 160,
+				"height": 32
+			},
+			{
+				"part": "spectrum-DatePicker-rangeDash",
+				"top": 0,
+				"width": 0,
+				"height": 32
+			},
+			{
+				"part": "spectrum-Textfield",
+				"top": 0,
+				"width": 212,
+				"height": 32
+			},
+			{
+				"part": "spectrum-Textfield-input",
+				"top": 0,
+				"width": 212,
+				"height": 32
+			},
+			{
+				"part": "spectrum-DatePicker-pickerButton",
+				"top": -369,
+				"width": 0,
+				"height": 0
+			},
+			{
+				"part": "spectrum-PickerButton",
+				"top": 0,
+				"width": 32,
+				"height": 32
+			},
+			{
+				"part": "spectrum-PickerButton-fill",
+				"top": 4,
+				"width": 24,
+				"height": 24
+			},
+			{
+				"part": "spectrum-PickerButton-icon",
+				"top": 6,
+				"width": 20,
+				"height": 20
+			}
+		]
+	},
+	"Required": {
+		"top": 0,
+		"width": 240,
+		"height": 32,
+		"parts": [
+			{
+				"part": "spectrum-Textfield",
+				"top": 0,
+				"width": 240,
+				"height": 32
+			},
+			{
+				"part": "spectrum-Textfield-input",
+				"top": 0,
+				"width": 240,
+				"height": 32
+			},
+			{
+				"part": "spectrum-DatePicker-pickerButton",
+				"top": -369,
+				"width": 0,
+				"height": 0
+			},
+			{
+				"part": "spectrum-PickerButton",
+				"top": 0,
+				"width": 32,
+				"height": 32
+			},
+			{
+				"part": "spectrum-PickerButton-fill",
+				"top": 4,
+				"width": 24,
+				"height": 24
+			},
+			{
+				"part": "spectrum-PickerButton-icon",
+				"top": 6,
+				"width": 20,
+				"height": 20
+			}
+		]
+	}
+}

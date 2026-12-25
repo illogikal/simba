@@ -1,0 +1,159 @@
+{
+	"presets": [
+		"Default",
+		"Secondary, outlined",
+		"Chevron on the left",
+		"Main half off",
+		"Disabled"
+	],
+	"rows": {
+		"spectrum-SplitButton: rgba(0, 0, 0, 0) | rgb(41, 41, 41) | rgb(41, 41, 41) | rgb(0, 0, 0)": {
+			"every preset": "light, express"
+		},
+		"spectrum-SplitButton-action: rgba(0, 0, 0, 0) | rgb(41, 41, 41) | rgb(41, 41, 41) | rgb(0, 0, 0)": {
+			"every preset": "light, express"
+		},
+		"spectrum-Button: rgb(59, 99, 251) | rgba(0, 0, 0, 0) | rgb(255, 255, 255) | rgb(0, 0, 0)": {
+			"Default": "light ×2, express ×2",
+			"Chevron on the left": "light ×2, express ×2",
+			"Main half off": "light, express"
+		},
+		"spectrum-Button-content: rgba(0, 0, 0, 0) | rgb(255, 255, 255) | rgb(255, 255, 255) | rgb(0, 0, 0)": {
+			"Default": "light ×2, dark ×2, express ×2",
+			"Chevron on the left": "light ×2, dark ×2, express ×2",
+			"Main half off": "light, dark, express"
+		},
+		"spectrum-Button-label: rgba(0, 0, 0, 0) | rgb(255, 255, 255) | rgb(255, 255, 255) | rgb(0, 0, 0)": {
+			"Default": "light, dark, express",
+			"Chevron on the left": "light, dark, express"
+		},
+		"spectrum-Button-status: rgba(0, 0, 0, 0) | rgb(41, 41, 41) | rgb(41, 41, 41) | rgb(0, 0, 0)": {
+			"every preset": "light ×2, express ×2"
+		},
+		"spectrum-SplitButton-trigger: rgba(0, 0, 0, 0) | rgb(41, 41, 41) | rgb(41, 41, 41) | rgb(0, 0, 0)": {
+			"every preset": "light, express"
+		},
+		"spectrum-Button-uiIcon: rgba(0, 0, 0, 0) | rgb(255, 255, 255) | rgb(255, 255, 255) | rgb(255, 255, 255)": {
+			"Default": "light, dark, express",
+			"Chevron on the left": "light, dark, express",
+			"Main half off": "light, dark, express"
+		},
+		"spectrum-UIIcon--large: rgba(0, 0, 0, 0) | rgb(255, 255, 255) | rgb(255, 255, 255) | rgb(255, 255, 255)": {
+			"Default": "light, dark, express",
+			"Chevron on the left": "light, dark, express",
+			"Main half off": "light, dark, express"
+		},
+		"spectrum-UIIcon--medium: rgba(0, 0, 0, 0) | rgb(255, 255, 255) | rgb(255, 255, 255) | rgb(255, 255, 255)": {
+			"Default": "light, dark, express",
+			"Chevron on the left": "light, dark, express",
+			"Main half off": "light, dark, express"
+		},
+		"spectrum-Popover-host: rgba(0, 0, 0, 0) | rgb(41, 41, 41) | rgb(41, 41, 41) | rgb(0, 0, 0)": {
+			"every preset": "light, express"
+		},
+		"spectrum-Popover-popup: rgba(0, 0, 0, 0) | rgb(41, 41, 41) | rgb(41, 41, 41) | rgb(0, 0, 0)": {
+			"every preset": "light, express"
+		},
+		"spectrum-SplitButton: rgba(0, 0, 0, 0) | rgb(219, 219, 219) | rgb(219, 219, 219) | rgb(0, 0, 0)": {
+			"every preset": "dark"
+		},
+		"spectrum-SplitButton-action: rgba(0, 0, 0, 0) | rgb(219, 219, 219) | rgb(219, 219, 219) | rgb(0, 0, 0)": {
+			"every preset": "dark"
+		},
+		"spectrum-Button: rgb(64, 105, 253) | rgba(0, 0, 0, 0) | rgb(255, 255, 255) | rgb(0, 0, 0)": {
+			"Default": "dark ×2",
+			"Chevron on the left": "dark ×2",
+			"Main half off": "dark"
+		},
+		"spectrum-Button-status: rgba(0, 0, 0, 0) | rgb(219, 219, 219) | rgb(219, 219, 219) | rgb(0, 0, 0)": {
+			"every preset": "dark ×2"
+		},
+		"spectrum-SplitButton-trigger: rgba(0, 0, 0, 0) | rgb(219, 219, 219) | rgb(219, 219, 219) | rgb(0, 0, 0)": {
+			"every preset": "dark"
+		},
+		"spectrum-Popover-host: rgba(0, 0, 0, 0) | rgb(219, 219, 219) | rgb(219, 219, 219) | rgb(0, 0, 0)": {
+			"every preset": "dark"
+		},
+		"spectrum-Popover-popup: rgba(0, 0, 0, 0) | rgb(219, 219, 219) | rgb(219, 219, 219) | rgb(0, 0, 0)": {
+			"every preset": "dark"
+		},
+		"spectrum-Button: rgba(0, 0, 0, 0) | rgb(218, 218, 218) | rgb(41, 41, 41) | rgb(0, 0, 0)": {
+			"Secondary, outlined": "light ×2, express ×2"
+		},
+		"spectrum-Button-content: rgba(0, 0, 0, 0) | rgb(41, 41, 41) | rgb(41, 41, 41) | rgb(0, 0, 0)": {
+			"Secondary, outlined": "light ×2, express ×2"
+		},
+		"spectrum-Button-label: rgba(0, 0, 0, 0) | rgb(41, 41, 41) | rgb(41, 41, 41) | rgb(0, 0, 0)": {
+			"Secondary, outlined": "light, express"
+		},
+		"spectrum-Button-uiIcon: rgba(0, 0, 0, 0) | rgb(41, 41, 41) | rgb(41, 41, 41) | rgb(41, 41, 41)": {
+			"Secondary, outlined": "light, express"
+		},
+		"spectrum-UIIcon--large: rgba(0, 0, 0, 0) | rgb(41, 41, 41) | rgb(41, 41, 41) | rgb(41, 41, 41)": {
+			"Secondary, outlined": "light, express"
+		},
+		"spectrum-UIIcon--medium: rgba(0, 0, 0, 0) | rgb(41, 41, 41) | rgb(41, 41, 41) | rgb(41, 41, 41)": {
+			"Secondary, outlined": "light, express"
+		},
+		"spectrum-Button: rgba(0, 0, 0, 0) | rgb(57, 57, 57) | rgb(219, 219, 219) | rgb(0, 0, 0)": {
+			"Secondary, outlined": "dark ×2"
+		},
+		"spectrum-Button-content: rgba(0, 0, 0, 0) | rgb(219, 219, 219) | rgb(219, 219, 219) | rgb(0, 0, 0)": {
+			"Secondary, outlined": "dark ×2"
+		},
+		"spectrum-Button-label: rgba(0, 0, 0, 0) | rgb(219, 219, 219) | rgb(219, 219, 219) | rgb(0, 0, 0)": {
+			"Secondary, outlined": "dark"
+		},
+		"spectrum-Button-uiIcon: rgba(0, 0, 0, 0) | rgb(219, 219, 219) | rgb(219, 219, 219) | rgb(219, 219, 219)": {
+			"Secondary, outlined": "dark"
+		},
+		"spectrum-UIIcon--large: rgba(0, 0, 0, 0) | rgb(219, 219, 219) | rgb(219, 219, 219) | rgb(219, 219, 219)": {
+			"Secondary, outlined": "dark"
+		},
+		"spectrum-UIIcon--medium: rgba(0, 0, 0, 0) | rgb(219, 219, 219) | rgb(219, 219, 219) | rgb(219, 219, 219)": {
+			"Secondary, outlined": "dark"
+		},
+		"spectrum-Button: rgb(233, 233, 233) | rgba(0, 0, 0, 0) | rgb(198, 198, 198) | rgb(0, 0, 0)": {
+			"Main half off": "light, express",
+			"Disabled": "light ×2, express ×2"
+		},
+		"spectrum-Button-content: rgba(0, 0, 0, 0) | rgb(198, 198, 198) | rgb(198, 198, 198) | rgb(0, 0, 0)": {
+			"Main half off": "light, express",
+			"Disabled": "light ×2, express ×2"
+		},
+		"spectrum-Button-label: rgba(0, 0, 0, 0) | rgb(198, 198, 198) | rgb(198, 198, 198) | rgb(0, 0, 0)": {
+			"Main half off": "light, express",
+			"Disabled": "light, express"
+		},
+		"spectrum-Button: rgb(44, 44, 44) | rgba(0, 0, 0, 0) | rgb(68, 68, 68) | rgb(0, 0, 0)": {
+			"Main half off": "dark",
+			"Disabled": "dark ×2"
+		},
+		"spectrum-Button-content: rgba(0, 0, 0, 0) | rgb(68, 68, 68) | rgb(68, 68, 68) | rgb(0, 0, 0)": {
+			"Main half off": "dark",
+			"Disabled": "dark ×2"
+		},
+		"spectrum-Button-label: rgba(0, 0, 0, 0) | rgb(68, 68, 68) | rgb(68, 68, 68) | rgb(0, 0, 0)": {
+			"Main half off": "dark",
+			"Disabled": "dark"
+		},
+		"spectrum-Button-uiIcon: rgba(0, 0, 0, 0) | rgb(198, 198, 198) | rgb(198, 198, 198) | rgb(198, 198, 198)": {
+			"Disabled": "light, express"
+		},
+		"spectrum-UIIcon--large: rgba(0, 0, 0, 0) | rgb(198, 198, 198) | rgb(198, 198, 198) | rgb(198, 198, 198)": {
+			"Disabled": "light, express"
+		},
+		"spectrum-UIIcon--medium: rgba(0, 0, 0, 0) | rgb(198, 198, 198) | rgb(198, 198, 198) | rgb(198, 198, 198)": {
+			"Disabled": "light, express"
+		},
+		"spectrum-Button-uiIcon: rgba(0, 0, 0, 0) | rgb(68, 68, 68) | rgb(68, 68, 68) | rgb(68, 68, 68)": {
+			"Disabled": "dark"
+		},
+		"spectrum-UIIcon--large: rgba(0, 0, 0, 0) | rgb(68, 68, 68) | rgb(68, 68, 68) | rgb(68, 68, 68)": {
+			"Disabled": "dark"
+		},
+		"spectrum-UIIcon--medium: rgba(0, 0, 0, 0) | rgb(68, 68, 68) | rgb(68, 68, 68) | rgb(68, 68, 68)": {
+			"Disabled": "dark"
+		}
+	}
+}

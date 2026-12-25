@@ -1,0 +1,248 @@
+{
+	"presets": [
+		"Default",
+		"Emphasized",
+		"Quiet",
+		"Down the side",
+		"Overflow",
+		"Compact"
+	],
+	"rows": {
+		"spectrum-Tabs: rgba(0, 0, 0, 0) | rgb(41, 41, 41) | rgb(41, 41, 41) | rgb(0, 0, 0)": {
+			"Default": "light, express",
+			"Emphasized": "light, express",
+			"Down the side": "light, express",
+			"Overflow": "light, express",
+			"Compact": "light, express"
+		},
+		"spectrum-Tabs-itemHost: rgba(0, 0, 0, 0) | rgb(41, 41, 41) | rgb(41, 41, 41) | rgb(0, 0, 0)": {
+			"every preset": "light ×3, express ×3"
+		},
+		"spectrum-Tabs-item: rgba(0, 0, 0, 0) | rgb(41, 41, 41) | rgb(41, 41, 41) | rgb(0, 0, 0)": {
+			"Default": "light, express",
+			"Quiet": "light, express",
+			"Down the side": "light, express",
+			"Overflow": "light, express",
+			"Compact": "light, express"
+		},
+		"spectrum-Tabs-itemLabel: rgba(0, 0, 0, 0) | rgb(41, 41, 41) | rgb(41, 41, 41) | rgb(0, 0, 0)": {
+			"Default": "light, express",
+			"Quiet": "light, express",
+			"Down the side": "light, express",
+			"Overflow": "light, express",
+			"Compact": "light, express"
+		},
+		"spectrum-Tabs-item: rgba(0, 0, 0, 0) | rgb(80, 80, 80) | rgb(80, 80, 80) | rgb(0, 0, 0)": {
+			"every preset": "light, express"
+		},
+		"spectrum-Tabs-itemLabel: rgba(0, 0, 0, 0) | rgb(80, 80, 80) | rgb(80, 80, 80) | rgb(0, 0, 0)": {
+			"every preset": "light, express"
+		},
+		"spectrum-Tabs-item: rgba(0, 0, 0, 0) | rgb(143, 143, 143) | rgb(143, 143, 143) | rgb(0, 0, 0)": {
+			"every preset": "light, express"
+		},
+		"spectrum-Tabs-itemLabel: rgba(0, 0, 0, 0) | rgb(143, 143, 143) | rgb(143, 143, 143) | rgb(0, 0, 0)": {
+			"every preset": "light, express"
+		},
+		"spectrum-Tabs-selectionIndicator: rgb(41, 41, 41) | rgb(41, 41, 41) | rgb(41, 41, 41) | rgb(0, 0, 0)": {
+			"Default": "light, express",
+			"Quiet": "light, express",
+			"Down the side": "light, express",
+			"Overflow": "light, express",
+			"Compact": "light, express"
+		},
+		"spectrum-Tabs: rgba(0, 0, 0, 0) | rgb(219, 219, 219) | rgb(219, 219, 219) | rgb(0, 0, 0)": {
+			"Default": "dark",
+			"Emphasized": "dark",
+			"Down the side": "dark",
+			"Overflow": "dark",
+			"Compact": "dark"
+		},
+		"spectrum-Tabs-itemHost: rgba(0, 0, 0, 0) | rgb(219, 219, 219) | rgb(219, 219, 219) | rgb(0, 0, 0)": {
+			"every preset": "dark ×3"
+		},
+		"spectrum-Tabs-item: rgba(0, 0, 0, 0) | rgb(219, 219, 219) | rgb(219, 219, 219) | rgb(0, 0, 0)": {
+			"Default": "dark",
+			"Quiet": "dark",
+			"Down the side": "dark",
+			"Overflow": "dark",
+			"Compact": "dark"
+		},
+		"spectrum-Tabs-itemLabel: rgba(0, 0, 0, 0) | rgb(219, 219, 219) | rgb(219, 219, 219) | rgb(0, 0, 0)": {
+			"Default": "dark",
+			"Quiet": "dark",
+			"Down the side": "dark",
+			"Overflow": "dark",
+			"Compact": "dark"
+		},
+		"spectrum-Tabs-item: rgba(0, 0, 0, 0) | rgb(175, 175, 175) | rgb(175, 175, 175) | rgb(0, 0, 0)": {
+			"every preset": "dark"
+		},
+		"spectrum-Tabs-itemLabel: rgba(0, 0, 0, 0) | rgb(175, 175, 175) | rgb(175, 175, 175) | rgb(0, 0, 0)": {
+			"every preset": "dark"
+		},
+		"spectrum-Tabs-item: rgba(0, 0, 0, 0) | rgb(109, 109, 109) | rgb(109, 109, 109) | rgb(0, 0, 0)": {
+			"every preset": "dark"
+		},
+		"spectrum-Tabs-itemLabel: rgba(0, 0, 0, 0) | rgb(109, 109, 109) | rgb(109, 109, 109) | rgb(0, 0, 0)": {
+			"every preset": "dark"
+		},
+		"spectrum-Tabs-selectionIndicator: rgb(219, 219, 219) | rgb(219, 219, 219) | rgb(219, 219, 219) | rgb(0, 0, 0)": {
+			"Default": "dark",
+			"Quiet": "dark",
+			"Down the side": "dark",
+			"Overflow": "dark",
+			"Compact": "dark"
+		},
+		"spectrum-Tabs-item: rgba(0, 0, 0, 0) | rgb(59, 99, 251) | rgb(59, 99, 251) | rgb(0, 0, 0)": {
+			"Emphasized": "light, express"
+		},
+		"spectrum-Tabs-itemLabel: rgba(0, 0, 0, 0) | rgb(59, 99, 251) | rgb(59, 99, 251) | rgb(0, 0, 0)": {
+			"Emphasized": "light, express"
+		},
+		"spectrum-Tabs-selectionIndicator: rgb(59, 99, 251) | rgb(41, 41, 41) | rgb(41, 41, 41) | rgb(0, 0, 0)": {
+			"Emphasized": "light, express"
+		},
+		"spectrum-Tabs-item: rgba(0, 0, 0, 0) | rgb(86, 129, 255) | rgb(86, 129, 255) | rgb(0, 0, 0)": {
+			"Emphasized": "dark"
+		},
+		"spectrum-Tabs-itemLabel: rgba(0, 0, 0, 0) | rgb(86, 129, 255) | rgb(86, 129, 255) | rgb(0, 0, 0)": {
+			"Emphasized": "dark"
+		},
+		"spectrum-Tabs-selectionIndicator: rgb(86, 129, 255) | rgb(219, 219, 219) | rgb(219, 219, 219) | rgb(0, 0, 0)": {
+			"Emphasized": "dark"
+		},
+		"spectrum-Tabs: rgba(0, 0, 0, 0) | rgba(0, 0, 0, 0) | rgb(41, 41, 41) | rgb(0, 0, 0)": {
+			"Quiet": "light, express"
+		},
+		"spectrum-Tabs: rgba(0, 0, 0, 0) | rgba(0, 0, 0, 0) | rgb(219, 219, 219) | rgb(0, 0, 0)": {
+			"Quiet": "dark"
+		},
+		"spectrum-Tabs-picker: rgba(0, 0, 0, 0) | rgb(41, 41, 41) | rgb(41, 41, 41) | rgb(0, 0, 0)": {
+			"Overflow": "light, express"
+		},
+		"spectrum-Picker: rgba(0, 0, 0, 0) | rgb(143, 143, 143) | rgb(41, 41, 41) | rgb(0, 0, 0)": {
+			"Overflow": "light, express"
+		},
+		"spectrum-Picker-label: rgba(0, 0, 0, 0) | rgb(41, 41, 41) | rgb(41, 41, 41) | rgb(0, 0, 0)": {
+			"Overflow": "light, express"
+		},
+		"spectrum-Picker-menuIcon: rgba(0, 0, 0, 0) | rgb(41, 41, 41) | rgb(41, 41, 41) | rgb(41, 41, 41)": {
+			"Overflow": "light, express"
+		},
+		"spectrum-UIIcon--large: rgba(0, 0, 0, 0) | rgb(41, 41, 41) | rgb(41, 41, 41) | rgb(41, 41, 41)": {
+			"Overflow": "light, express"
+		},
+		"spectrum-UIIcon--medium: rgba(0, 0, 0, 0) | rgb(41, 41, 41) | rgb(41, 41, 41) | rgb(41, 41, 41)": {
+			"Overflow": "light, express"
+		},
+		"spectrum-Popover-host: rgba(0, 0, 0, 0) | rgb(41, 41, 41) | rgb(41, 41, 41) | rgb(0, 0, 0)": {
+			"Overflow": "light, express"
+		},
+		"spectrum-Popover-popup: rgba(0, 0, 0, 0) | rgb(41, 41, 41) | rgb(41, 41, 41) | rgb(0, 0, 0)": {
+			"Overflow": "light, express"
+		},
+		"spectrum-Popover: rgb(255, 255, 255) | rgb(198, 198, 198) | rgb(41, 41, 41) | rgb(0, 0, 0)": {
+			"Overflow": "light, express"
+		},
+		"spectrum-Picker-menu: rgba(0, 0, 0, 0) | rgb(41, 41, 41) | rgb(41, 41, 41) | rgb(0, 0, 0)": {
+			"Overflow": "light, express"
+		},
+		"spectrum-Menu-item: rgba(0, 0, 0, 0) | rgb(41, 41, 41) | rgb(41, 41, 41) | rgb(0, 0, 0)": {
+			"Overflow": "light ×3, express ×3"
+		},
+		"spectrum-Menu-itemCheckbox: rgba(0, 0, 0, 0) | rgb(41, 41, 41) | rgb(41, 41, 41) | rgb(0, 0, 0)": {
+			"Overflow": "light ×3, express ×3"
+		},
+		"spectrum-Checkbox-box: rgba(0, 0, 0, 0) | rgb(41, 41, 41) | rgb(41, 41, 41) | rgb(0, 0, 0)": {
+			"Overflow": "light ×3, express ×3"
+		},
+		"spectrum-Checkbox-checkmark: rgba(0, 0, 0, 0) | rgb(248, 248, 248) | rgb(248, 248, 248) | rgb(248, 248, 248)": {
+			"Overflow": "light ×3, express ×3"
+		},
+		"spectrum-UIIcon--large: rgba(0, 0, 0, 0) | rgb(248, 248, 248) | rgb(248, 248, 248) | rgb(248, 248, 248)": {
+			"Overflow": "light ×3, express ×3"
+		},
+		"spectrum-UIIcon--medium: rgba(0, 0, 0, 0) | rgb(248, 248, 248) | rgb(248, 248, 248) | rgb(248, 248, 248)": {
+			"Overflow": "light ×3, express ×3"
+		},
+		"spectrum-Menu-checkmark: rgba(0, 0, 0, 0) | rgb(59, 99, 251) | rgb(59, 99, 251) | rgb(59, 99, 251)": {
+			"Overflow": "light, express"
+		},
+		"spectrum-UIIcon--large: rgba(0, 0, 0, 0) | rgb(59, 99, 251) | rgb(59, 99, 251) | rgb(59, 99, 251)": {
+			"Overflow": "light, express"
+		},
+		"spectrum-UIIcon--medium: rgba(0, 0, 0, 0) | rgb(59, 99, 251) | rgb(59, 99, 251) | rgb(59, 99, 251)": {
+			"Overflow": "light, express"
+		},
+		"spectrum-Menu-itemLabel: rgba(0, 0, 0, 0) | rgb(41, 41, 41) | rgb(41, 41, 41) | rgb(0, 0, 0)": {
+			"Overflow": "light ×2, express ×2"
+		},
+		"spectrum-Menu-itemLabel: rgba(0, 0, 0, 0) | rgb(198, 198, 198) | rgb(198, 198, 198) | rgb(0, 0, 0)": {
+			"Overflow": "light, express"
+		},
+		"spectrum-Tabs-picker: rgba(0, 0, 0, 0) | rgb(219, 219, 219) | rgb(219, 219, 219) | rgb(0, 0, 0)": {
+			"Overflow": "dark"
+		},
+		"spectrum-Picker: rgba(0, 0, 0, 0) | rgb(109, 109, 109) | rgb(219, 219, 219) | rgb(0, 0, 0)": {
+			"Overflow": "dark"
+		},
+		"spectrum-Picker-label: rgba(0, 0, 0, 0) | rgb(219, 219, 219) | rgb(219, 219, 219) | rgb(0, 0, 0)": {
+			"Overflow": "dark"
+		},
+		"spectrum-Picker-menuIcon: rgba(0, 0, 0, 0) | rgb(219, 219, 219) | rgb(219, 219, 219) | rgb(219, 219, 219)": {
+			"Overflow": "dark"
+		},
+		"spectrum-UIIcon--large: rgba(0, 0, 0, 0) | rgb(219, 219, 219) | rgb(219, 219, 219) | rgb(219, 219, 219)": {
+			"Overflow": "dark"
+		},
+		"spectrum-UIIcon--medium: rgba(0, 0, 0, 0) | rgb(219, 219, 219) | rgb(219, 219, 219) | rgb(219, 219, 219)": {
+			"Overflow": "dark"
+		},
+		"spectrum-Popover-host: rgba(0, 0, 0, 0) | rgb(219, 219, 219) | rgb(219, 219, 219) | rgb(0, 0, 0)": {
+			"Overflow": "dark"
+		},
+		"spectrum-Popover-popup: rgba(0, 0, 0, 0) | rgb(219, 219, 219) | rgb(219, 219, 219) | rgb(0, 0, 0)": {
+			"Overflow": "dark"
+		},
+		"spectrum-Popover: rgb(34, 34, 34) | rgb(68, 68, 68) | rgb(219, 219, 219) | rgb(0, 0, 0)": {
+			"Overflow": "dark"
+		},
+		"spectrum-Picker-menu: rgba(0, 0, 0, 0) | rgb(219, 219, 219) | rgb(219, 219, 219) | rgb(0, 0, 0)": {
+			"Overflow": "dark"
+		},
+		"spectrum-Menu-item: rgba(0, 0, 0, 0) | rgb(219, 219, 219) | rgb(219, 219, 219) | rgb(0, 0, 0)": {
+			"Overflow": "dark ×3"
+		},
+		"spectrum-Menu-itemCheckbox: rgba(0, 0, 0, 0) | rgb(219, 219, 219) | rgb(219, 219, 219) | rgb(0, 0, 0)": {
+			"Overflow": "dark ×3"
+		},
+		"spectrum-Checkbox-box: rgba(0, 0, 0, 0) | rgb(219, 219, 219) | rgb(219, 219, 219) | rgb(0, 0, 0)": {
+			"Overflow": "dark ×3"
+		},
+		"spectrum-Checkbox-checkmark: rgba(0, 0, 0, 0) | rgb(27, 27, 27) | rgb(27, 27, 27) | rgb(27, 27, 27)": {
+			"Overflow": "dark ×3"
+		},
+		"spectrum-UIIcon--large: rgba(0, 0, 0, 0) | rgb(27, 27, 27) | rgb(27, 27, 27) | rgb(27, 27, 27)": {
+			"Overflow": "dark ×3"
+		},
+		"spectrum-UIIcon--medium: rgba(0, 0, 0, 0) | rgb(27, 27, 27) | rgb(27, 27, 27) | rgb(27, 27, 27)": {
+			"Overflow": "dark ×3"
+		},
+		"spectrum-Menu-checkmark: rgba(0, 0, 0, 0) | rgb(86, 129, 255) | rgb(86, 129, 255) | rgb(86, 129, 255)": {
+			"Overflow": "dark"
+		},
+		"spectrum-UIIcon--large: rgba(0, 0, 0, 0) | rgb(86, 129, 255) | rgb(86, 129, 255) | rgb(86, 129, 255)": {
+			"Overflow": "dark"
+		},
+		"spectrum-UIIcon--medium: rgba(0, 0, 0, 0) | rgb(86, 129, 255) | rgb(86, 129, 255) | rgb(86, 129, 255)": {
+			"Overflow": "dark"
+		},
+		"spectrum-Menu-itemLabel: rgba(0, 0, 0, 0) | rgb(219, 219, 219) | rgb(219, 219, 219) | rgb(0, 0, 0)": {
+			"Overflow": "dark ×2"
+		},
+		"spectrum-Menu-itemLabel: rgba(0, 0, 0, 0) | rgb(68, 68, 68) | rgb(68, 68, 68) | rgb(0, 0, 0)": {
+			"Overflow": "dark"
+		}
+	}
+}

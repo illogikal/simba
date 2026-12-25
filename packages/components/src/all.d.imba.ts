@@ -4,6 +4,7 @@ export * from "./components/action-bar/action-bar.imba";
 export * from "./components/action-button/action-button.imba";
 export * from "./components/action-group/action-group.imba";
 export * from "./components/action-menu/action-menu.imba";
+export * from "./components/address-form/address-form.imba";
 export * from "./components/alert-banner/alert-banner.imba";
 export * from "./components/alert-dialog/alert-dialog.imba";
 export * from "./components/asset/asset.imba";

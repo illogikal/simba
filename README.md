@@ -30,7 +30,7 @@ bun run dev        # http://localhost:4444 — rebuilds on change and reloads th
 bun run test       # 71 unit tests (packages/ and apps/; `bun test` also works inside either folder)
 bun run check      # biome + Imba globals + styles, types and registry up to date + typecheck + tests
 bun run e2e        # browser smoke test of the built site (after `bun run build`; once: `bunx playwright install chromium`)
-                   # includes a Button layout snapshot: `bun run e2e --update-snapshots` after an intended change
+                   # with layout and colour snapshots per component in e2e/snapshots/: `bun run e2e:focus <id> --update` after an intended change
 bun run new <name> # add a component: Spectrum package, styles, tag, store, docs, preview, types
 bun run styles     # regenerate the .styles.imba files from the @spectrum-css packages
 bun run types      # regenerate the .d.imba.ts types of the library's Imba modules

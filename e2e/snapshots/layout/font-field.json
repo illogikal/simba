@@ -1,0 +1,1124 @@
+{
+	"Default": {
+		"top": 0,
+		"height": 103,
+		"parts": [
+			{
+				"part": "spectrum-FontField-groupLabel",
+				"top": 0,
+				"height": 15
+			},
+			{
+				"part": "spectrum-FontField-frame",
+				"top": 23,
+				"height": 80
+			},
+			{
+				"part": "spectrum-ActionGroup-host",
+				"top": 24,
+				"height": 32
+			},
+			{
+				"part": "spectrum-ActionGroup",
+				"top": 24,
+				"height": 32
+			},
+			{
+				"part": "spectrum-ActionButton-host",
+				"top": 24,
+				"height": 32
+			},
+			{
+				"part": "spectrum-ActionButton",
+				"top": 24,
+				"height": 32
+			},
+			{
+				"part": "spectrum-ActionButton-label",
+				"top": 24,
+				"height": 32
+			},
+			{
+				"part": "spectrum-FontField-buttonName",
+				"top": 24,
+				"height": 32
+			},
+			{
+				"part": "spectrum-FontField-buttonLabel",
+				"top": 24,
+				"height": 32
+			},
+			{
+				"part": "spectrum-ActionButton-status",
+				"top": 40,
+				"width": 1,
+				"height": 1
+			},
+			{
+				"part": "spectrum-ActionButton-host",
+				"top": 24,
+				"height": 32
+			},
+			{
+				"part": "spectrum-ActionButton",
+				"top": 24,
+				"height": 32
+			},
+			{
+				"part": "spectrum-ActionButton-label",
+				"top": 24,
+				"height": 32
+			},
+			{
+				"part": "spectrum-FontField-buttonName",
+				"top": 24,
+				"height": 32
+			},
+			{
+				"part": "spectrum-FontField-buttonLabel",
+				"top": 24,
+				"height": 32
+			},
+			{
+				"part": "spectrum-ActionButton-status",
+				"top": 40,
+				"width": 1,
+				"height": 1
+			},
+			{
+				"part": "spectrum-ActionButton-host",
+				"top": 24,
+				"height": 32
+			},
+			{
+				"part": "spectrum-ActionButton",
+				"top": 24,
+				"height": 32
+			},
+			{
+				"part": "spectrum-ActionButton-label",
+				"top": 24,
+				"height": 32
+			},
+			{
+				"part": "spectrum-FontField-buttonName",
+				"top": 24,
+				"height": 32
+			},
+			{
+				"part": "spectrum-FontField-buttonLabel",
+				"top": 24,
+				"height": 32
+			},
+			{
+				"part": "spectrum-ActionButton-status",
+				"top": 40,
+				"width": 1,
+				"height": 1
+			},
+			{
+				"part": "spectrum-ActionButton-host",
+				"top": 24,
+				"height": 32
+			},
+			{
+				"part": "spectrum-ActionButton",
+				"top": 24,
+				"height": 32
+			},
+			{
+				"part": "spectrum-ActionButton-label",
+				"top": 24,
+				"height": 32
+			},
+			{
+				"part": "spectrum-FontField-buttonName",
+				"top": 24,
+				"height": 32
+			},
+			{
+				"part": "spectrum-FontField-buttonLabel",
+				"top": 24,
+				"height": 32
+			},
+			{
+				"part": "spectrum-ActionButton-status",
+				"top": 40,
+				"width": 1,
+				"height": 1
+			},
+			{
+				"part": "spectrum-ActionButton-host",
+				"top": 24,
+				"height": 32
+			},
+			{
+				"part": "spectrum-ActionButton",
+				"top": 24,
+				"height": 32
+			},
+			{
+				"part": "spectrum-ActionButton-label",
+				"top": 24,
+				"height": 32
+			},
+			{
+				"part": "spectrum-FontField-buttonName",
+				"top": 24,
+				"height": 32
+			},
+			{
+				"part": "spectrum-FontField-buttonLabel",
+				"top": 24,
+				"height": 32
+			},
+			{
+				"part": "spectrum-ActionButton-status",
+				"top": 40,
+				"width": 1,
+				"height": 1
+			},
+			{
+				"part": "spectrum-ActionButton-host",
+				"top": 24,
+				"height": 32
+			},
+			{
+				"part": "spectrum-ActionButton",
+				"top": 24,
+				"height": 32
+			},
+			{
+				"part": "spectrum-ActionButton-icon",
+				"top": 30,
+				"width": 20,
+				"height": 20
+			},
+			{
+				"part": "spectrum-ActionButton-label",
+				"top": 24,
+				"height": 32
+			},
+			{
+				"part": "spectrum-ActionButton-status",
+				"top": 40,
+				"width": 1,
+				"height": 1
+			},
+			{
+				"part": "spectrum-FontField-sample",
+				"top": 56,
+				"height": 46
+			}
+		]
+	},
+	"A serif body": {
+		"top": 0,
+		"height": 95,
+		"parts": [
+			{
+				"part": "spectrum-FontField-groupLabel",
+				"top": 0,
+				"height": 15
+			},
+			{
+				"part": "spectrum-FontField-frame",
+				"top": 23,
+				"height": 72
+			},
+			{
+				"part": "spectrum-ActionGroup-host",
+				"top": 24,
+				"height": 32
+			},
+			{
+				"part": "spectrum-ActionGroup",
+				"top": 24,
+				"height": 32
+			},
+			{
+				"part": "spectrum-ActionButton-host",
+				"top": 24,
+				"height": 32
+			},
+			{
+				"part": "spectrum-ActionButton",
+				"top": 24,
+				"height": 32
+			},
+			{
+				"part": "spectrum-ActionButton-label",
+				"top": 24,
+				"height": 32
+			},
+			{
+				"part": "spectrum-FontField-buttonName",
+				"top": 24,
+				"height": 32
+			},
+			{
+				"part": "spectrum-FontField-buttonLabel",
+				"top": 24,
+				"height": 32
+			},
+			{
+				"part": "spectrum-ActionButton-status",
+				"top": 40,
+				"width": 1,
+				"height": 1
+			},
+			{
+				"part": "spectrum-ActionButton-host",
+				"top": 24,
+				"height": 32
+			},
+			{
+				"part": "spectrum-ActionButton",
+				"top": 24,
+				"height": 32
+			},
+			{
+				"part": "spectrum-ActionButton-label",
+				"top": 24,
+				"height": 32
+			},
+			{
+				"part": "spectrum-FontField-buttonName",
+				"top": 24,
+				"height": 32
+			},
+			{
+				"part": "spectrum-FontField-buttonLabel",
+				"top": 24,
+				"height": 32
+			},
+			{
+				"part": "spectrum-ActionButton-status",
+				"top": 40,
+				"width": 1,
+				"height": 1
+			},
+			{
+				"part": "spectrum-ActionButton-host",
+				"top": 24,
+				"height": 32
+			},
+			{
+				"part": "spectrum-ActionButton",
+				"top": 24,
+				"height": 32
+			},
+			{
+				"part": "spectrum-ActionButton-label",
+				"top": 24,
+				"height": 32
+			},
+			{
+				"part": "spectrum-FontField-buttonName",
+				"top": 24,
+				"height": 32
+			},
+			{
+				"part": "spectrum-FontField-buttonLabel",
+				"top": 24,
+				"height": 32
+			},
+			{
+				"part": "spectrum-ActionButton-status",
+				"top": 40,
+				"width": 1,
+				"height": 1
+			},
+			{
+				"part": "spectrum-ActionButton-host",
+				"top": 24,
+				"height": 32
+			},
+			{
+				"part": "spectrum-ActionButton",
+				"top": 24,
+				"height": 32
+			},
+			{
+				"part": "spectrum-ActionButton-label",
+				"top": 24,
+				"height": 32
+			},
+			{
+				"part": "spectrum-FontField-buttonName",
+				"top": 24,
+				"height": 32
+			},
+			{
+				"part": "spectrum-FontField-buttonLabel",
+				"top": 24,
+				"height": 32
+			},
+			{
+				"part": "spectrum-ActionButton-status",
+				"top": 40,
+				"width": 1,
+				"height": 1
+			},
+			{
+				"part": "spectrum-ActionButton-host",
+				"top": 24,
+				"height": 32
+			},
+			{
+				"part": "spectrum-ActionButton",
+				"top": 24,
+				"height": 32
+			},
+			{
+				"part": "spectrum-ActionButton-label",
+				"top": 24,
+				"height": 32
+			},
+			{
+				"part": "spectrum-FontField-buttonName",
+				"top": 24,
+				"height": 32
+			},
+			{
+				"part": "spectrum-FontField-buttonLabel",
+				"top": 24,
+				"height": 32
+			},
+			{
+				"part": "spectrum-ActionButton-status",
+				"top": 40,
+				"width": 1,
+				"height": 1
+			},
+			{
+				"part": "spectrum-ActionButton-host",
+				"top": 24,
+				"height": 32
+			},
+			{
+				"part": "spectrum-ActionButton",
+				"top": 24,
+				"height": 32
+			},
+			{
+				"part": "spectrum-ActionButton-icon",
+				"top": 30,
+				"width": 20,
+				"height": 20
+			},
+			{
+				"part": "spectrum-ActionButton-label",
+				"top": 24,
+				"height": 32
+			},
+			{
+				"part": "spectrum-ActionButton-status",
+				"top": 40,
+				"width": 1,
+				"height": 1
+			},
+			{
+				"part": "spectrum-FontField-sample",
+				"top": 56,
+				"height": 38
+			}
+		]
+	},
+	"One part only": {
+		"top": 0,
+		"height": 49,
+		"parts": [
+			{
+				"part": "spectrum-FontField-groupLabel",
+				"top": 0,
+				"height": 15
+			},
+			{
+				"part": "spectrum-FontField-frame",
+				"top": 15,
+				"height": 34
+			},
+			{
+				"part": "spectrum-ActionGroup-host",
+				"top": 16,
+				"height": 32
+			},
+			{
+				"part": "spectrum-ActionGroup",
+				"top": 16,
+				"height": 32
+			},
+			{
+				"part": "spectrum-ActionButton-host",
+				"top": 16,
+				"height": 32
+			},
+			{
+				"part": "spectrum-ActionButton",
+				"top": 16,
+				"height": 32
+			},
+			{
+				"part": "spectrum-ActionButton-label",
+				"top": 16,
+				"height": 32
+			},
+			{
+				"part": "spectrum-FontField-buttonName",
+				"top": 16,
+				"height": 32
+			},
+			{
+				"part": "spectrum-FontField-buttonLabel",
+				"top": 16,
+				"height": 32
+			},
+			{
+				"part": "spectrum-ActionButton-status",
+				"top": 32,
+				"width": 1,
+				"height": 1
+			}
+		]
+	},
+	"Plain values": {
+		"top": 0,
+		"height": 92,
+		"parts": [
+			{
+				"part": "spectrum-FontField-groupLabel",
+				"top": 0,
+				"height": 15
+			},
+			{
+				"part": "spectrum-FontField-frame",
+				"top": 23,
+				"height": 69
+			},
+			{
+				"part": "spectrum-ActionGroup-host",
+				"top": 24,
+				"height": 32
+			},
+			{
+				"part": "spectrum-ActionGroup",
+				"top": 24,
+				"height": 32
+			},
+			{
+				"part": "spectrum-ActionButton-host",
+				"top": 24,
+				"height": 32
+			},
+			{
+				"part": "spectrum-ActionButton",
+				"top": 24,
+				"height": 32
+			},
+			{
+				"part": "spectrum-ActionButton-label",
+				"top": 24,
+				"height": 32
+			},
+			{
+				"part": "spectrum-FontField-buttonName",
+				"top": 24,
+				"height": 32
+			},
+			{
+				"part": "spectrum-FontField-buttonLabel",
+				"top": 24,
+				"height": 32
+			},
+			{
+				"part": "spectrum-ActionButton-status",
+				"top": 40,
+				"width": 1,
+				"height": 1
+			},
+			{
+				"part": "spectrum-ActionButton-host",
+				"top": 24,
+				"height": 32
+			},
+			{
+				"part": "spectrum-ActionButton",
+				"top": 24,
+				"height": 32
+			},
+			{
+				"part": "spectrum-ActionButton-label",
+				"top": 24,
+				"height": 32
+			},
+			{
+				"part": "spectrum-FontField-buttonName",
+				"top": 24,
+				"height": 32
+			},
+			{
+				"part": "spectrum-FontField-buttonLabel",
+				"top": 24,
+				"height": 32
+			},
+			{
+				"part": "spectrum-ActionButton-status",
+				"top": 40,
+				"width": 1,
+				"height": 1
+			},
+			{
+				"part": "spectrum-ActionButton-host",
+				"top": 24,
+				"height": 32
+			},
+			{
+				"part": "spectrum-ActionButton",
+				"top": 24,
+				"height": 32
+			},
+			{
+				"part": "spectrum-ActionButton-label",
+				"top": 24,
+				"height": 32
+			},
+			{
+				"part": "spectrum-FontField-buttonName",
+				"top": 24,
+				"height": 32
+			},
+			{
+				"part": "spectrum-FontField-buttonLabel",
+				"top": 24,
+				"height": 32
+			},
+			{
+				"part": "spectrum-ActionButton-status",
+				"top": 40,
+				"width": 1,
+				"height": 1
+			},
+			{
+				"part": "spectrum-ActionButton-host",
+				"top": 24,
+				"height": 32
+			},
+			{
+				"part": "spectrum-ActionButton",
+				"top": 24,
+				"height": 32
+			},
+			{
+				"part": "spectrum-ActionButton-label",
+				"top": 24,
+				"height": 32
+			},
+			{
+				"part": "spectrum-FontField-buttonName",
+				"top": 24,
+				"height": 32
+			},
+			{
+				"part": "spectrum-FontField-buttonLabel",
+				"top": 24,
+				"height": 32
+			},
+			{
+				"part": "spectrum-ActionButton-status",
+				"top": 40,
+				"width": 1,
+				"height": 1
+			},
+			{
+				"part": "spectrum-ActionButton-host",
+				"top": 24,
+				"height": 32
+			},
+			{
+				"part": "spectrum-ActionButton",
+				"top": 24,
+				"height": 32
+			},
+			{
+				"part": "spectrum-ActionButton-label",
+				"top": 24,
+				"height": 32
+			},
+			{
+				"part": "spectrum-FontField-buttonName",
+				"top": 24,
+				"height": 32
+			},
+			{
+				"part": "spectrum-FontField-buttonLabel",
+				"top": 24,
+				"height": 32
+			},
+			{
+				"part": "spectrum-ActionButton-status",
+				"top": 40,
+				"width": 1,
+				"height": 1
+			},
+			{
+				"part": "spectrum-ActionButton-host",
+				"top": 24,
+				"height": 32
+			},
+			{
+				"part": "spectrum-ActionButton",
+				"top": 24,
+				"height": 32
+			},
+			{
+				"part": "spectrum-ActionButton-icon",
+				"top": 30,
+				"width": 20,
+				"height": 20
+			},
+			{
+				"part": "spectrum-ActionButton-label",
+				"top": 24,
+				"height": 32
+			},
+			{
+				"part": "spectrum-ActionButton-status",
+				"top": 40,
+				"width": 1,
+				"height": 1
+			},
+			{
+				"part": "spectrum-FontField-sample",
+				"top": 56,
+				"height": 35
+			}
+		]
+	},
+	"The page's own variables": {
+		"top": 0,
+		"height": 92,
+		"parts": [
+			{
+				"part": "spectrum-FontField-groupLabel",
+				"top": 0,
+				"height": 15
+			},
+			{
+				"part": "spectrum-FontField-frame",
+				"top": 23,
+				"height": 69
+			},
+			{
+				"part": "spectrum-ActionGroup-host",
+				"top": 24,
+				"height": 32
+			},
+			{
+				"part": "spectrum-ActionGroup",
+				"top": 24,
+				"height": 32
+			},
+			{
+				"part": "spectrum-ActionButton-host",
+				"top": 24,
+				"height": 32
+			},
+			{
+				"part": "spectrum-ActionButton",
+				"top": 24,
+				"height": 32
+			},
+			{
+				"part": "spectrum-ActionButton-label",
+				"top": 24,
+				"height": 32
+			},
+			{
+				"part": "spectrum-FontField-buttonName",
+				"top": 24,
+				"height": 32
+			},
+			{
+				"part": "spectrum-FontField-buttonLabel",
+				"top": 24,
+				"height": 32
+			},
+			{
+				"part": "spectrum-ActionButton-status",
+				"top": 40,
+				"width": 1,
+				"height": 1
+			},
+			{
+				"part": "spectrum-ActionButton-host",
+				"top": 24,
+				"height": 32
+			},
+			{
+				"part": "spectrum-ActionButton",
+				"top": 24,
+				"height": 32
+			},
+			{
+				"part": "spectrum-ActionButton-label",
+				"top": 24,
+				"height": 32
+			},
+			{
+				"part": "spectrum-FontField-buttonName",
+				"top": 24,
+				"height": 32
+			},
+			{
+				"part": "spectrum-FontField-buttonLabel",
+				"top": 24,
+				"height": 32
+			},
+			{
+				"part": "spectrum-ActionButton-status",
+				"top": 40,
+				"width": 1,
+				"height": 1
+			},
+			{
+				"part": "spectrum-ActionButton-host",
+				"top": 24,
+				"height": 32
+			},
+			{
+				"part": "spectrum-ActionButton",
+				"top": 24,
+				"height": 32
+			},
+			{
+				"part": "spectrum-ActionButton-label",
+				"top": 24,
+				"height": 32
+			},
+			{
+				"part": "spectrum-FontField-buttonName",
+				"top": 24,
+				"height": 32
+			},
+			{
+				"part": "spectrum-FontField-buttonLabel",
+				"top": 24,
+				"height": 32
+			},
+			{
+				"part": "spectrum-ActionButton-status",
+				"top": 40,
+				"width": 1,
+				"height": 1
+			},
+			{
+				"part": "spectrum-ActionButton-host",
+				"top": 24,
+				"height": 32
+			},
+			{
+				"part": "spectrum-ActionButton",
+				"top": 24,
+				"height": 32
+			},
+			{
+				"part": "spectrum-ActionButton-label",
+				"top": 24,
+				"height": 32
+			},
+			{
+				"part": "spectrum-FontField-buttonName",
+				"top": 24,
+				"height": 32
+			},
+			{
+				"part": "spectrum-FontField-buttonLabel",
+				"top": 24,
+				"height": 32
+			},
+			{
+				"part": "spectrum-ActionButton-status",
+				"top": 40,
+				"width": 1,
+				"height": 1
+			},
+			{
+				"part": "spectrum-ActionButton-host",
+				"top": 24,
+				"height": 32
+			},
+			{
+				"part": "spectrum-ActionButton",
+				"top": 24,
+				"height": 32
+			},
+			{
+				"part": "spectrum-ActionButton-label",
+				"top": 24,
+				"height": 32
+			},
+			{
+				"part": "spectrum-FontField-buttonName",
+				"top": 24,
+				"height": 32
+			},
+			{
+				"part": "spectrum-FontField-buttonLabel",
+				"top": 24,
+				"height": 32
+			},
+			{
+				"part": "spectrum-ActionButton-status",
+				"top": 40,
+				"width": 1,
+				"height": 1
+			},
+			{
+				"part": "spectrum-ActionButton-host",
+				"top": 24,
+				"height": 32
+			},
+			{
+				"part": "spectrum-ActionButton",
+				"top": 24,
+				"height": 32
+			},
+			{
+				"part": "spectrum-ActionButton-icon",
+				"top": 30,
+				"width": 20,
+				"height": 20
+			},
+			{
+				"part": "spectrum-ActionButton-label",
+				"top": 24,
+				"height": 32
+			},
+			{
+				"part": "spectrum-ActionButton-status",
+				"top": 40,
+				"width": 1,
+				"height": 1
+			},
+			{
+				"part": "spectrum-FontField-sample",
+				"top": 56,
+				"height": 35
+			}
+		]
+	},
+	"Disabled": {
+		"top": 0,
+		"height": 94,
+		"parts": [
+			{
+				"part": "spectrum-FontField-groupLabel",
+				"top": 0,
+				"height": 15
+			},
+			{
+				"part": "spectrum-FontField-frame",
+				"top": 23,
+				"height": 71
+			},
+			{
+				"part": "spectrum-ActionGroup-host",
+				"top": 24,
+				"height": 32
+			},
+			{
+				"part": "spectrum-ActionGroup",
+				"top": 24,
+				"height": 32
+			},
+			{
+				"part": "spectrum-ActionButton-host",
+				"top": 24,
+				"height": 32
+			},
+			{
+				"part": "spectrum-ActionButton",
+				"top": 24,
+				"height": 32
+			},
+			{
+				"part": "spectrum-ActionButton-label",
+				"top": 24,
+				"height": 32
+			},
+			{
+				"part": "spectrum-FontField-buttonName",
+				"top": 24,
+				"height": 32
+			},
+			{
+				"part": "spectrum-FontField-buttonLabel",
+				"top": 24,
+				"height": 32
+			},
+			{
+				"part": "spectrum-ActionButton-status",
+				"top": 40,
+				"width": 1,
+				"height": 1
+			},
+			{
+				"part": "spectrum-ActionButton-host",
+				"top": 24,
+				"height": 32
+			},
+			{
+				"part": "spectrum-ActionButton",
+				"top": 24,
+				"height": 32
+			},
+			{
+				"part": "spectrum-ActionButton-label",
+				"top": 24,
+				"height": 32
+			},
+			{
+				"part": "spectrum-FontField-buttonName",
+				"top": 24,
+				"height": 32
+			},
+			{
+				"part": "spectrum-FontField-buttonLabel",
+				"top": 24,
+				"height": 32
+			},
+			{
+				"part": "spectrum-ActionButton-status",
+				"top": 40,
+				"width": 1,
+				"height": 1
+			},
+			{
+				"part": "spectrum-ActionButton-host",
+				"top": 24,
+				"height": 32
+			},
+			{
+				"part": "spectrum-ActionButton",
+				"top": 24,
+				"height": 32
+			},
+			{
+				"part": "spectrum-ActionButton-label",
+				"top": 24,
+				"height": 32
+			},
+			{
+				"part": "spectrum-FontField-buttonName",
+				"top": 24,
+				"height": 32
+			},
+			{
+				"part": "spectrum-FontField-buttonLabel",
+				"top": 24,
+				"height": 32
+			},
+			{
+				"part": "spectrum-ActionButton-status",
+				"top": 40,
+				"width": 1,
+				"height": 1
+			},
+			{
+				"part": "spectrum-ActionButton-host",
+				"top": 24,
+				"height": 32
+			},
+			{
+				"part": "spectrum-ActionButton",
+				"top": 24,
+				"height": 32
+			},
+			{
+				"part": "spectrum-ActionButton-label",
+				"top": 24,
+				"height": 32
+			},
+			{
+				"part": "spectrum-FontField-buttonName",
+				"top": 24,
+				"height": 32
+			},
+			{
+				"part": "spectrum-FontField-buttonLabel",
+				"top": 24,
+				"height": 32
+			},
+			{
+				"part": "spectrum-ActionButton-status",
+				"top": 40,
+				"width": 1,
+				"height": 1
+			},
+			{
+				"part": "spectrum-ActionButton-host",
+				"top": 24,
+				"height": 32
+			},
+			{
+				"part": "spectrum-ActionButton",
+				"top": 24,
+				"height": 32
+			},
+			{
+				"part": "spectrum-ActionButton-label",
+				"top": 24,
+				"height": 32
+			},
+			{
+				"part": "spectrum-FontField-buttonName",
+				"top": 24,
+				"height": 32
+			},
+			{
+				"part": "spectrum-FontField-buttonLabel",
+				"top": 24,
+				"height": 32
+			},
+			{
+				"part": "spectrum-ActionButton-status",
+				"top": 40,
+				"width": 1,
+				"height": 1
+			},
+			{
+				"part": "spectrum-ActionButton-host",
+				"top": 24,
+				"height": 32
+			},
+			{
+				"part": "spectrum-ActionButton",
+				"top": 24,
+				"height": 32
+			},
+			{
+				"part": "spectrum-ActionButton-icon",
+				"top": 30,
+				"width": 20,
+				"height": 20
+			},
+			{
+				"part": "spectrum-ActionButton-label",
+				"top": 24,
+				"height": 32
+			},
+			{
+				"part": "spectrum-ActionButton-status",
+				"top": 40,
+				"width": 1,
+				"height": 1
+			},
+			{
+				"part": "spectrum-FontField-sample",
+				"top": 56,
+				"height": 37
+			}
+		]
+	}
+}

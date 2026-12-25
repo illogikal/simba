@@ -1,0 +1,86 @@
+{
+	"presets": [
+		"Default",
+		"Wide",
+		"Numbered",
+		"Picked, with a mark"
+	],
+	"rows": {
+		"spectrum-GalleryCard: rgba(0, 0, 0, 0) | rgb(41, 41, 41) | rgb(41, 41, 41) | rgb(0, 0, 0)": {
+			"every preset": "light, express"
+		},
+		"spectrum-Card: rgba(0, 0, 0, 0) | rgba(0, 0, 0, 0) | rgb(41, 41, 41) | rgb(0, 0, 0)": {
+			"every preset": "light, express"
+		},
+		"spectrum-Card-preview: rgb(225, 225, 225) | rgb(41, 41, 41) | rgb(41, 41, 41) | rgb(0, 0, 0)": {
+			"every preset": "light, express"
+		},
+		"spectrum-Card-body: rgba(0, 0, 0, 0) | rgb(41, 41, 41) | rgb(41, 41, 41) | rgb(0, 0, 0)": {
+			"every preset": "light, express"
+		},
+		"spectrum-Card-header: rgba(0, 0, 0, 0) | rgb(41, 41, 41) | rgb(41, 41, 41) | rgb(0, 0, 0)": {
+			"every preset": "light, express"
+		},
+		"spectrum-Card-title: rgba(0, 0, 0, 0) | rgb(19, 19, 19) | rgb(19, 19, 19) | rgb(0, 0, 0)": {
+			"every preset": "light, express"
+		},
+		"spectrum-GalleryCard-actions: rgba(0, 0, 0, 0) | rgb(41, 41, 41) | rgb(41, 41, 41) | rgb(0, 0, 0)": {
+			"every preset": "light, express"
+		},
+		"spectrum-Card-subtitle: rgba(0, 0, 0, 0) | rgb(19, 19, 19) | rgb(19, 19, 19) | rgb(0, 0, 0)": {
+			"every preset": "light, express"
+		},
+		"spectrum-GalleryCard: rgba(0, 0, 0, 0) | rgb(219, 219, 219) | rgb(219, 219, 219) | rgb(0, 0, 0)": {
+			"every preset": "dark"
+		},
+		"spectrum-Card: rgba(0, 0, 0, 0) | rgba(0, 0, 0, 0) | rgb(219, 219, 219) | rgb(0, 0, 0)": {
+			"every preset": "dark"
+		},
+		"spectrum-Card-preview: rgb(50, 50, 50) | rgb(219, 219, 219) | rgb(219, 219, 219) | rgb(0, 0, 0)": {
+			"every preset": "dark"
+		},
+		"spectrum-Card-body: rgba(0, 0, 0, 0) | rgb(219, 219, 219) | rgb(219, 219, 219) | rgb(0, 0, 0)": {
+			"every preset": "dark"
+		},
+		"spectrum-Card-header: rgba(0, 0, 0, 0) | rgb(219, 219, 219) | rgb(219, 219, 219) | rgb(0, 0, 0)": {
+			"every preset": "dark"
+		},
+		"spectrum-Card-title: rgba(0, 0, 0, 0) | rgb(242, 242, 242) | rgb(242, 242, 242) | rgb(0, 0, 0)": {
+			"every preset": "dark"
+		},
+		"spectrum-GalleryCard-actions: rgba(0, 0, 0, 0) | rgb(219, 219, 219) | rgb(219, 219, 219) | rgb(0, 0, 0)": {
+			"every preset": "dark"
+		},
+		"spectrum-Card-subtitle: rgba(0, 0, 0, 0) | rgb(242, 242, 242) | rgb(242, 242, 242) | rgb(0, 0, 0)": {
+			"every preset": "dark"
+		},
+		"spectrum-GalleryCard-selectionOverlay: rgba(0, 0, 0, 0) | rgb(41, 41, 41) | rgb(41, 41, 41) | rgb(0, 0, 0)": {
+			"Numbered": "light, express",
+			"Picked, with a mark": "light, express"
+		},
+		"spectrum-GalleryCard-selectionIndicator: rgb(59, 99, 251) | rgb(59, 99, 251) | rgb(255, 255, 255) | rgb(0, 0, 0)": {
+			"Numbered": "light, express",
+			"Picked, with a mark": "light, express"
+		},
+		"spectrum-GalleryCard-selectionOrder: rgba(0, 0, 0, 0) | rgb(255, 255, 255) | rgb(255, 255, 255) | rgb(0, 0, 0)": {
+			"Numbered": "light, dark, express"
+		},
+		"spectrum-GalleryCard-selectionOverlay: rgba(0, 0, 0, 0) | rgb(219, 219, 219) | rgb(219, 219, 219) | rgb(0, 0, 0)": {
+			"Numbered": "dark",
+			"Picked, with a mark": "dark"
+		},
+		"spectrum-GalleryCard-selectionIndicator: rgb(64, 105, 253) | rgb(64, 105, 253) | rgb(255, 255, 255) | rgb(0, 0, 0)": {
+			"Numbered": "dark",
+			"Picked, with a mark": "dark"
+		},
+		"spectrum-GalleryCard-checkmark: rgba(0, 0, 0, 0) | rgb(255, 255, 255) | rgb(255, 255, 255) | rgb(255, 255, 255)": {
+			"Picked, with a mark": "light, dark, express"
+		},
+		"spectrum-UIIcon--large: rgba(0, 0, 0, 0) | rgb(255, 255, 255) | rgb(255, 255, 255) | rgb(255, 255, 255)": {
+			"Picked, with a mark": "light, dark, express"
+		},
+		"spectrum-UIIcon--medium: rgba(0, 0, 0, 0) | rgb(255, 255, 255) | rgb(255, 255, 255) | rgb(255, 255, 255)": {
+			"Picked, with a mark": "light, dark, express"
+		}
+	}
+}

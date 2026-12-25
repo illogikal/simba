@@ -1,0 +1,129 @@
+{
+	"presets": [
+		"Default",
+		"Steps you can jump to",
+		"Markers only",
+		"Small"
+	],
+	"rows": {
+		"spectrum-Steplist: rgba(0, 0, 0, 0) | rgb(41, 41, 41) | rgb(41, 41, 41) | rgb(0, 0, 0)": {
+			"every preset": "light, express"
+		},
+		"spectrum-Steplist-item: rgba(0, 0, 0, 0) | rgb(41, 41, 41) | rgb(41, 41, 41) | rgb(0, 0, 0)": {
+			"every preset": "light ×4, express ×4"
+		},
+		"spectrum-Steplist-label: rgba(0, 0, 0, 0) | rgb(80, 80, 80) | rgb(80, 80, 80) | rgb(0, 0, 0)": {
+			"Default": "light, express",
+			"Steps you can jump to": "light ×2, express ×2"
+		},
+		"spectrum-Steplist-markerContainer: rgba(0, 0, 0, 0) | rgb(41, 41, 41) | rgb(41, 41, 41) | rgb(0, 0, 0)": {
+			"Default": "light ×4, express ×4",
+			"Markers only": "light ×4, express ×4",
+			"Small": "light ×4, express ×4"
+		},
+		"spectrum-Steplist-marker: rgb(113, 113, 113) | rgb(225, 225, 225) | rgb(41, 41, 41) | rgb(0, 0, 0)": {
+			"Default": "light, express",
+			"Markers only": "light, express",
+			"Small": "light ×3, express ×3"
+		},
+		"spectrum-Steplist-segment: rgba(0, 0, 0, 0) | rgb(41, 41, 41) | rgb(41, 41, 41) | rgb(0, 0, 0)": {
+			"every preset": "light ×3, express ×3"
+		},
+		"spectrum-Steplist-label: rgba(0, 0, 0, 0) | rgb(41, 41, 41) | rgb(41, 41, 41) | rgb(0, 0, 0)": {
+			"Default": "light, express",
+			"Steps you can jump to": "light, express"
+		},
+		"spectrum-Steplist-marker: rgb(41, 41, 41) | rgb(225, 225, 225) | rgb(41, 41, 41) | rgb(0, 0, 0)": {
+			"Default": "light, express",
+			"Markers only": "light, express",
+			"Small": "light, express"
+		},
+		"spectrum-Steplist-label: rgba(0, 0, 0, 0) | rgb(113, 113, 113) | rgb(113, 113, 113) | rgb(0, 0, 0)": {
+			"Default": "light ×2, express ×2",
+			"Steps you can jump to": "light, express"
+		},
+		"spectrum-Steplist-marker: rgba(0, 0, 0, 0) | rgb(225, 225, 225) | rgb(41, 41, 41) | rgb(0, 0, 0)": {
+			"Default": "light ×2, express ×2",
+			"Markers only": "light ×2, express ×2"
+		},
+		"spectrum-Steplist: rgba(0, 0, 0, 0) | rgb(219, 219, 219) | rgb(219, 219, 219) | rgb(0, 0, 0)": {
+			"every preset": "dark"
+		},
+		"spectrum-Steplist-item: rgba(0, 0, 0, 0) | rgb(219, 219, 219) | rgb(219, 219, 219) | rgb(0, 0, 0)": {
+			"every preset": "dark ×4"
+		},
+		"spectrum-Steplist-label: rgba(0, 0, 0, 0) | rgb(175, 175, 175) | rgb(175, 175, 175) | rgb(0, 0, 0)": {
+			"Default": "dark",
+			"Steps you can jump to": "dark ×2"
+		},
+		"spectrum-Steplist-markerContainer: rgba(0, 0, 0, 0) | rgb(219, 219, 219) | rgb(219, 219, 219) | rgb(0, 0, 0)": {
+			"Default": "dark ×4",
+			"Markers only": "dark ×4",
+			"Small": "dark ×4"
+		},
+		"spectrum-Steplist-marker: rgb(138, 138, 138) | rgb(50, 50, 50) | rgb(219, 219, 219) | rgb(0, 0, 0)": {
+			"Default": "dark",
+			"Markers only": "dark",
+			"Small": "dark ×3"
+		},
+		"spectrum-Steplist-segment: rgba(0, 0, 0, 0) | rgb(219, 219, 219) | rgb(219, 219, 219) | rgb(0, 0, 0)": {
+			"every preset": "dark ×3"
+		},
+		"spectrum-Steplist-label: rgba(0, 0, 0, 0) | rgb(219, 219, 219) | rgb(219, 219, 219) | rgb(0, 0, 0)": {
+			"Default": "dark",
+			"Steps you can jump to": "dark"
+		},
+		"spectrum-Steplist-marker: rgb(219, 219, 219) | rgb(50, 50, 50) | rgb(219, 219, 219) | rgb(0, 0, 0)": {
+			"Default": "dark",
+			"Markers only": "dark",
+			"Small": "dark"
+		},
+		"spectrum-Steplist-label: rgba(0, 0, 0, 0) | rgb(138, 138, 138) | rgb(138, 138, 138) | rgb(0, 0, 0)": {
+			"Default": "dark ×2",
+			"Steps you can jump to": "dark"
+		},
+		"spectrum-Steplist-marker: rgba(0, 0, 0, 0) | rgb(50, 50, 50) | rgb(219, 219, 219) | rgb(0, 0, 0)": {
+			"Default": "dark ×2",
+			"Markers only": "dark ×2"
+		},
+		"spectrum-Steplist-markerContainer: rgb(239, 239, 239) | rgb(0, 0, 0) | rgb(0, 0, 0) | rgb(0, 0, 0)": {
+			"Steps you can jump to": "light ×4, express ×4"
+		},
+		"spectrum-Steplist-marker: rgb(113, 113, 113) | rgb(225, 225, 225) | rgb(0, 0, 0) | rgb(0, 0, 0)": {
+			"Steps you can jump to": "light ×2, express ×2"
+		},
+		"spectrum-Steplist-marker: rgb(41, 41, 41) | rgb(225, 225, 225) | rgb(0, 0, 0) | rgb(0, 0, 0)": {
+			"Steps you can jump to": "light, express"
+		},
+		"spectrum-Steplist-marker: rgba(0, 0, 0, 0) | rgb(225, 225, 225) | rgb(0, 0, 0) | rgb(0, 0, 0)": {
+			"Steps you can jump to": "light, express"
+		},
+		"spectrum-Steplist-markerContainer: rgb(107, 107, 107) | rgb(255, 255, 255) | rgb(255, 255, 255) | rgb(0, 0, 0)": {
+			"Steps you can jump to": "dark ×4"
+		},
+		"spectrum-Steplist-marker: rgb(138, 138, 138) | rgb(50, 50, 50) | rgb(255, 255, 255) | rgb(0, 0, 0)": {
+			"Steps you can jump to": "dark ×2"
+		},
+		"spectrum-Steplist-marker: rgb(219, 219, 219) | rgb(50, 50, 50) | rgb(255, 255, 255) | rgb(0, 0, 0)": {
+			"Steps you can jump to": "dark"
+		},
+		"spectrum-Steplist-marker: rgba(0, 0, 0, 0) | rgb(50, 50, 50) | rgb(255, 255, 255) | rgb(0, 0, 0)": {
+			"Steps you can jump to": "dark"
+		},
+		"spectrum-Tooltip: rgb(80, 80, 80) | rgb(255, 255, 255) | rgb(255, 255, 255) | rgb(0, 0, 0)": {
+			"Markers only": "light ×4, express ×4"
+		},
+		"spectrum-Tooltip-label: rgba(0, 0, 0, 0) | rgb(255, 255, 255) | rgb(255, 255, 255) | rgb(0, 0, 0)": {
+			"Markers only": "light ×4, dark ×4, express ×4"
+		},
+		"spectrum-Tooltip-tip: rgb(80, 80, 80) | rgb(255, 255, 255) | rgb(255, 255, 255) | rgb(0, 0, 0)": {
+			"Markers only": "light ×4, express ×4"
+		},
+		"spectrum-Tooltip: rgb(109, 109, 109) | rgb(255, 255, 255) | rgb(255, 255, 255) | rgb(0, 0, 0)": {
+			"Markers only": "dark ×4"
+		},
+		"spectrum-Tooltip-tip: rgb(109, 109, 109) | rgb(255, 255, 255) | rgb(255, 255, 255) | rgb(0, 0, 0)": {
+			"Markers only": "dark ×4"
+		}
+	}
+}

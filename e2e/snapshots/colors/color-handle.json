@@ -1,0 +1,42 @@
+{
+	"presets": [
+		"Default",
+		"Focused",
+		"Part transparent",
+		"Disabled"
+	],
+	"rows": {
+		"spectrum-ColorHandle: rgb(255, 255, 255) | rgb(255, 255, 255) | rgb(41, 41, 41) | rgb(0, 0, 0)": {
+			"Default": "light, express",
+			"Focused": "light, express",
+			"Part transparent": "light, express"
+		},
+		"spectrum-ColorHandle-inner: rgb(230, 138, 20) | rgb(41, 41, 41) | rgb(41, 41, 41) | rgb(0, 0, 0)": {
+			"Default": "light, express",
+			"Focused": "light, express",
+			"Disabled": "light, express"
+		},
+		"spectrum-ColorHandle: rgb(255, 255, 255) | rgb(255, 255, 255) | rgb(219, 219, 219) | rgb(0, 0, 0)": {
+			"Default": "dark",
+			"Focused": "dark",
+			"Part transparent": "dark"
+		},
+		"spectrum-ColorHandle-inner: rgb(230, 138, 20) | rgb(219, 219, 219) | rgb(219, 219, 219) | rgb(0, 0, 0)": {
+			"Default": "dark",
+			"Focused": "dark",
+			"Disabled": "dark"
+		},
+		"spectrum-ColorHandle-inner: rgba(230, 138, 20, 0.5) | rgb(41, 41, 41) | rgb(41, 41, 41) | rgb(0, 0, 0)": {
+			"Part transparent": "light, express"
+		},
+		"spectrum-ColorHandle-inner: rgba(230, 138, 20, 0.5) | rgb(219, 219, 219) | rgb(219, 219, 219) | rgb(0, 0, 0)": {
+			"Part transparent": "dark"
+		},
+		"spectrum-ColorHandle: rgb(233, 233, 233) | rgb(198, 198, 198) | rgb(41, 41, 41) | rgb(0, 0, 0)": {
+			"Disabled": "light, express"
+		},
+		"spectrum-ColorHandle: rgb(44, 44, 44) | rgb(68, 68, 68) | rgb(219, 219, 219) | rgb(0, 0, 0)": {
+			"Disabled": "dark"
+		}
+	}
+}

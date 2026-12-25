@@ -1,0 +1,50 @@
+{
+	"presets": [
+		"Default",
+		"Hours, minutes, seconds",
+		"Years and months",
+		"Numbers only"
+	],
+	"rows": {
+		"spectrum-Countdown: rgba(0, 0, 0, 0) | rgb(41, 41, 41) | rgb(41, 41, 41) | rgb(0, 0, 0)": {
+			"every preset": "light, express"
+		},
+		"spectrum-Countdown-part: rgba(0, 0, 0, 0) | rgb(41, 41, 41) | rgb(41, 41, 41) | rgb(0, 0, 0)": {
+			"Default": "light ×4, express ×4",
+			"Hours, minutes, seconds": "light ×3, express ×3",
+			"Years and months": "light ×3, express ×3",
+			"Numbers only": "light ×3, express ×3"
+		},
+		"spectrum-Countdown-value: rgba(0, 0, 0, 0) | rgb(41, 41, 41) | rgb(41, 41, 41) | rgb(0, 0, 0)": {
+			"Default": "light ×4, express ×4",
+			"Hours, minutes, seconds": "light ×3, express ×3",
+			"Years and months": "light ×3, express ×3",
+			"Numbers only": "light ×3, express ×3"
+		},
+		"spectrum-Countdown-label: rgba(0, 0, 0, 0) | rgb(80, 80, 80) | rgb(80, 80, 80) | rgb(0, 0, 0)": {
+			"Default": "light ×4, express ×4",
+			"Hours, minutes, seconds": "light ×3, express ×3",
+			"Years and months": "light ×3, express ×3"
+		},
+		"spectrum-Countdown: rgba(0, 0, 0, 0) | rgb(219, 219, 219) | rgb(219, 219, 219) | rgb(0, 0, 0)": {
+			"every preset": "dark"
+		},
+		"spectrum-Countdown-part: rgba(0, 0, 0, 0) | rgb(219, 219, 219) | rgb(219, 219, 219) | rgb(0, 0, 0)": {
+			"Default": "dark ×4",
+			"Hours, minutes, seconds": "dark ×3",
+			"Years and months": "dark ×3",
+			"Numbers only": "dark ×3"
+		},
+		"spectrum-Countdown-value: rgba(0, 0, 0, 0) | rgb(219, 219, 219) | rgb(219, 219, 219) | rgb(0, 0, 0)": {
+			"Default": "dark ×4",
+			"Hours, minutes, seconds": "dark ×3",
+			"Years and months": "dark ×3",
+			"Numbers only": "dark ×3"
+		},
+		"spectrum-Countdown-label: rgba(0, 0, 0, 0) | rgb(175, 175, 175) | rgb(175, 175, 175) | rgb(0, 0, 0)": {
+			"Default": "dark ×4",
+			"Hours, minutes, seconds": "dark ×3",
+			"Years and months": "dark ×3"
+		}
+	}
+}

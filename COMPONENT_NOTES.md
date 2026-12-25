@@ -3341,7 +3341,7 @@ group is the order that works. Obvious in hindsight; the bug reads as a sorting 
 
 ## The best data file is one with no data in it
 
-The time-zone pack ships zero zone names — `Intl.supportedValuesOf('timeZone')` has all 418, and the
+The time-zone pack ships zero zone names — `Intl.supportedValuesOf('timeZone')` has all of them, and the
 offsets come from `DateTimeFormat`, which means they follow daylight saving without anyone
 maintaining a table. The thing that protects this is a test asserting the file does *not* contain
 `"America/New_York"`. Without it, the first person who wants a tweak will paste a list in, and it
@@ -3370,3 +3370,225 @@ one component not following it.
 
 The general shape: a default that belongs to *this* class goes somewhere a subclass can replace,
 not in a field initializer that every subclass silently re-runs.
+
+## Derived data is somebody else's judgement, so audit the output
+
+Three packs this round are generated from MIT npm packages at build time rather than taken as
+dependencies — dialing codes from libphonenumber, IBAN specs from ibantools, address layouts from
+i18n-postal-address. Deriving keeps the runtime dependency count at zero and keeps the licence
+story simple, because what ships is our file with the source recorded in it.
+
+What it does not do is make the data right. Reading the output — the fifty-four countries the
+address source claims have no postal code — turned up **China and Russia**, both of which plainly
+use six-digit codes. A Chinese or Russian address form with no postcode field is broken for an
+enormous number of people, and nothing would have caught it: the data loads, the form renders, the
+tests pass, the field simply is not there.
+
+So the derivation carries a `CORRECTIONS` map with a reason per entry, and a test asserts both
+countries keep their postal code. The general shape: when you derive, read the output in the
+places where being wrong would be invisible. "It parsed" is not "it is true".
+
+## A validator that says only "invalid" cannot tell anyone what to fix
+
+The IBAN check returns which of five things is wrong — empty, unknown country, wrong length, wrong
+shape, failed checksum — rather than a boolean. The boolean is one line on top of it (`isValid`),
+and the five cases are what a form needs to say something useful.
+
+The checksum is ours rather than a dependency's: ISO 7064 mod-97-10 is a dozen lines, needs no data
+beyond the per-country lengths, and catches a single transposed digit, which is the mistake a
+length check and a pattern check both sail straight past.
+
+## A label that points at the host names nothing
+
+ComboBox drew `<label for={self.id or ''}>`. Two things wrong with that, and they hid each other:
+the host element of a custom tag is not labelable, so `for` pointing at it names nothing even when
+there *is* an id; and with no id the attribute was `for=""`, which also names nothing. The input
+then set `ariaLabel` to null whenever a label existed, trusting the `for`. So setting a label took
+away the only accessible name the field had — the failure mode was *adding* a label.
+
+It survived because every page in the docs either gives an explicit id or sets `ariaLabel`. It took
+a component that uses a bare `label=` on an inner combo box to expose it. The fix is the one
+TextField already had: the tag mints an id for itself, the label points at the input, the input
+carries it.
+
+Worth generalising: when a component has two mechanisms for the same job and one stands down in the
+presence of the other, test the combination where the stand-down happens. Here that was simply
+"a label is set", and nothing exercised it.
+
+## Imba's `?.` is not optional chaining
+
+`e.detail?.value` looks like JavaScript's optional chaining and is not. It compiles to:
+
+```js
+pred$(e, e.detail).value
+```
+
+— the helper returns the object when it is truthy, and `.value` is then read off the result
+*unconditionally*. With no detail it throws `Cannot read properties of undefined`, which is exactly
+the error optional chaining exists to prevent, from the syntax that looks like it.
+
+Found when the country picker inside AddressForm stopped working: the combo box emits `change` with
+a detail, the inner `<input>`'s **native** `change` bubbles past immediately afterwards with none,
+the handler ran twice, and the second run threw before reaching the store. The form never redrew,
+and the only visible symptom was a picker that appeared to do nothing.
+
+It is the same shape as the `input` note above and the fix is the same: check the detail, do not
+reach into it.
+
+```imba
+const detail = e.detail
+return unless detail and typeof detail.value == 'string'
+```
+
+Worth knowing that this was the only `?.` in the Imba sources — the rest of the library already
+checks explicitly. It reads as a safe idiom borrowed from TypeScript and is not one here.
+
+## A custom tag's own event and its children's share a name
+
+AddressForm emits `input` with `{ field, value, address }`. Inside it sit a dozen text fields and a
+combo box, each emitting their own `input` — some with `{ text }`, the raw elements' native ones
+with no detail at all — and every one of them bubbles through the host. A listener on the form got
+all of them, and the docs preview was handing the playground `change(undefined, undefined)`.
+
+Re-emitting an event under a name the children already use means the listener cannot tell whose it
+is without looking. The cheap fix is a field only the parent sets (`field` here) and a guard on it;
+the thing to notice is that it needs a guard at all.
+
+## `bun test -u` with `-t` deletes every snapshot the filter did not match
+
+Updating one component's layout snapshot looks like `bun test e2e -u -t "address-form presets"`.
+That run rewrote the snapshot file from **220 entries to 2**: bun treats everything the filter
+skipped as obsolete and prunes it. Three such runs in a row each pruned the one before.
+
+`bun run e2e:focus <component> --update` exists for exactly this and is the thing to reach for,
+but it could not merge these: it restored the file and said so (`readSnapshots` did not recognise
+what the run wrote), which is the right failure — it put the file back rather than leaving a hole.
+
+The recovery, if it happens again: copy the snapshot file aside first. Then per component, restore
+the copy, run the filtered update, and save *its* output; finally merge the captured entries into
+the original by key. Six entries went in that way here — four replacing existing ones, two new —
+and the count went 220 → 222, which is the number to check afterwards.
+
+The cheap habit: `cp e2e/__snapshots__/smoke.test.ts.snap /tmp/` before any `-u`.
+
+## A new component's snapshots are not the only ones that move
+
+Removing the empty `<MenuSection>` wrapper from ungrouped combo boxes changed the layout snapshot of
+**typography**, because its `lang` field is a combo box. A change to a shared component moves the
+snapshot of every component that contains one, and the layout group is the only place that shows it.
+
+Which is also how this was found late: the sections work shipped a batch earlier having only been
+checked against the docs-site, attributes and accessibility groups. The layout group was never run,
+so an empty section element sat inside every combo box in the library for a batch. Run the full
+set at the end of a batch, not the subset that seems related.
+
+## Imba's slot names are compile-time only
+
+`<slot name='footer'>` works, and fallback content works too — it compiles to
+`if (!slot || !slot.hasChildNodes()) { fallback }`, so a slot with children is a default that a
+page can replace. That made per-field slots look like the obvious way to let a page swap one field
+of an address form.
+
+A **dynamic** name does not work. `<slot name=f>` inside a loop compiles to:
+
+```js
+τSELF.__slots['VarOrAccess(f)']
+```
+
+— the compiler emitted the AST node's description as a literal string. Nothing warns; the slot
+simply never matches. Since the form's layout comes from data and its fields are looped, slots were
+out, and the extension point became a `fields` prop mapping a field name to a tag, rendered with
+`<{Tag}>`. Both of those are patterns the repo already uses (`<{Preview}>` in doc-page, `prop
+anchor` on Popover), so it reads as ordinary code rather than a workaround.
+
+Worth checking the compiled output whenever a tag attribute takes a variable where the examples
+all show a literal.
+
+## A prop that is silently dropped looks exactly like a prop that does nothing
+
+`<DataPicker name=field autoComplete=…>` had no effect, because ComboBoxStore had neither field.
+Nothing errored — connectStore writes what the model knows and ignores the rest — so the address
+form's administrative field was the one box a browser could not autofill, while every text field
+around it filled in correctly. The symptom was an absence, in one field, in a feature that worked.
+
+ComboBox has both now, which it wanted anyway: any combo box inside a form needs a `name` for a
+plain submit and an `autoComplete` for the browser.
+
+The lesson for the next composite component: when passing a prop down to a child component, check
+the child's store actually has that field. A typo and an unsupported prop are the same silence.
+
+## The e2e suite reads presets from source and the page from the build
+
+The worst kind of green: a run that passes because it never saw the change.
+
+`bun test e2e` and `bun run e2e:focus` do not build. The test file imports `loadAllDocs()` straight
+from `apps/docs/src`, so a new preset appears in the run the moment it is written — but the page
+those presets are measured against is served from `apps/docs/public/assets`, which is whatever
+`bun run build` last wrote. The two halves drift apart silently, and the half that moves is the one
+that makes a run look current.
+
+What this looked like in practice: a new `countryNote` prop, its store views unit-tested and
+passing, two new presets exercising it, and a snapshot that captured both presets — while the note
+itself was nowhere in the DOM, because the bundle still held the component from before the prop
+existed. The "docs site" group passed 148/148 against that stale bundle. Had the snapshot been
+accepted at that point, the recorded baseline would have been the component without the feature,
+and the test would have gone on asserting its absence.
+
+So: after changing anything under `packages/components/src`, run `bun run build` before any e2e
+run. The build takes four seconds; the run takes thirty-five minutes.
+
+The tell is a preset that renders at all but is missing exactly the part the change added. The
+store is usually innocent — check the build's timestamp against the source file's before reaching
+for the component:
+
+    ls -la apps/docs/public/assets/manifest.json packages/components/src/components/<c>/<c>.imba
+
+## `e2e:focus --update` still cannot merge what it recorded
+
+Second time: the run records correctly, then "nothing could be read out of what the run wrote", and
+the tool puts the file back (it does restore safely — the 222 keys survived both times). The same
+regex `readSnapshots` uses finds both entries when run by hand over the same two files, so the
+fault is not the pattern. Until it is chased down, the manual path works and is quick:
+
+1. `cp e2e/__snapshots__/smoke.test.ts.snap /tmp/full.snap`
+2. `bun test e2e --timeout 30000 --max-concurrency 2 -u -t "<component>"` — this PRUNES the file to
+   just the matched entries, which is why step 1 is not optional
+3. splice the fresh entries into the copy by key, and write that back
+
+Check the key count after merging. It should be unchanged unless a preset was added or removed.
+## Snapshots: one file per component, colours grouped
+
+Bun's single snapshot file had grown to 13.3 MB: 9.8 MB of it colours, 3.5 MB layout, and nearly
+all of the colour part the same rows over again (a part keeps its colours from preset to preset).
+Address form and Data picker were most of it, since their shut menus draw every row.
+
+- **Where:** `e2e/snapshots/layout/<id>.json` and `e2e/snapshots/colors/<id>.json`, written by
+  `matchFileSnapshot` (`e2e/file-snapshot.ts`). Only the Button's two snapshots stay in bun's file.
+- **Colours are grouped by row:** each "part: background | border | text | fill" row is written
+  once, with the presets and themes it appears in, a count where a part repeats (`light ×252`),
+  and "every preset" when it is alike in all of them. 9.8 MB became 0.6 MB. The order of parts
+  within a preset is left to the layout snapshot.
+- **Update mode** is read from the run's own command line through `ps`: bun keeps
+  `--update-snapshots` out of `process.argv`. `SNAPSHOTS=update` works too. A missing file is
+  written and passes, as bun's are, unless `CI` is set.
+- **`undefined` parts are named:** a UI icon's per-size `<path>`s have only a modifier class
+  (`spectrum-UIIcon--medium`), which the part lookup skipped. They now keep that class, and
+  failing that their tag name. About 2,650 rows were `undefined`.
+- **Checked on the move:** all 220 entries were compared with the old file. Every layout is the
+  same apart from those names, and every colour list rebuilt from its groups is the same. Time
+  field's two differ: they already failed on `main`, so the new files hold how it looks now.
+- **Biome skips `e2e/snapshots`**, which it would otherwise reformat; `.gitattributes` marks
+  them `linguist-generated`, so GitHub collapses them in a pull request. `git diff` still shows
+  them in full.
+- Layout is now most of the size (2.9 MB), and Address form and Data picker are most of that:
+  each row of their shut menus is measured. Leaving shut popovers' contents out of the layout
+  snapshot would shrink them further.
+- **`e2e:focus --update`'s merge** ("nothing could be read out of what the run wrote", above) no
+  longer stands in the way of a component's snapshots: they don't go through it. bun's file
+  holds the Button's two entries, a few kilobytes, and the merge reads them.
+- **Time:** a run of all 220 layout and colour tests takes as long as before (1,017 s against
+  1,031 s): it is page loads, not snapshots. Updating one component is where it shows:
+  `e2e:focus address-form --update` failed after 62 s the old way ("nothing could be read out of
+  what the run wrote"), leaving a hand splice or `--full` (two whole runs, over an hour), and
+  now takes 59 s and writes the file.
+

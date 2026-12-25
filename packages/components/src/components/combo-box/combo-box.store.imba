@@ -95,6 +95,11 @@ export const ComboBoxStore = types.model('ComboBoxStore', {
 	# The words underneath: what is expected, and what went wrong. The error is shown in
 	# place of the help text while the field is invalid.
 	helpText: types.optional(types.string, '')
+	# A combo box inside a form needs these for the same reasons a text field does: `name` so a
+	# plain form submit carries it, and `autoComplete` so the browser can fill a saved value in.
+	# Without them an address form's administrative field is the one box autofill cannot complete.
+	name: types.optional(types.string, '')
+	autoComplete: types.optional(types.string, '')
 	errorText: types.optional(types.string, '')
 	# Fill the column the field is in, rather than Spectrum's own fixed width.
 	fullWidth: types.optional(types.boolean, no)

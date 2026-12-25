@@ -1,0 +1,206 @@
+{
+	"presets": [
+		"Default",
+		"With a count and help",
+		"Invalid",
+		"Valid",
+		"Quiet",
+		"Name beside it",
+		"Read only",
+		"Disabled"
+	],
+	"rows": {
+		"spectrum-TextField: rgba(0, 0, 0, 0) | rgb(41, 41, 41) | rgb(41, 41, 41) | rgb(0, 0, 0)": {
+			"every preset": "light, express"
+		},
+		"spectrum-TextField-labelRow: rgba(0, 0, 0, 0) | rgb(41, 41, 41) | rgb(41, 41, 41) | rgb(0, 0, 0)": {
+			"every preset": "light, express"
+		},
+		"spectrum-TextField-label: rgba(0, 0, 0, 0) | rgb(41, 41, 41) | rgb(41, 41, 41) | rgb(0, 0, 0)": {
+			"every preset": "light, express"
+		},
+		"spectrum-FieldLabel: rgba(0, 0, 0, 0) | rgb(80, 80, 80) | rgb(80, 80, 80) | rgb(0, 0, 0)": {
+			"Default": "light, express",
+			"With a count and help": "light, express",
+			"Invalid": "light, express",
+			"Valid": "light, express",
+			"Quiet": "light, express",
+			"Name beside it": "light, express",
+			"Read only": "light, express"
+		},
+		"spectrum-Textfield: rgba(0, 0, 0, 0) | rgb(41, 41, 41) | rgb(41, 41, 41) | rgb(0, 0, 0)": {
+			"every preset": "light, express"
+		},
+		"spectrum-Textfield-input: rgb(255, 255, 255) | rgb(143, 143, 143) | rgb(41, 41, 41) | rgb(0, 0, 0)": {
+			"Default": "light, express",
+			"With a count and help": "light, express",
+			"Valid": "light, express",
+			"Name beside it": "light, express"
+		},
+		"spectrum-TextField-end: rgba(0, 0, 0, 0) | rgb(41, 41, 41) | rgb(41, 41, 41) | rgb(0, 0, 0)": {
+			"every preset": "light, express"
+		},
+		"spectrum-TextField: rgba(0, 0, 0, 0) | rgb(219, 219, 219) | rgb(219, 219, 219) | rgb(0, 0, 0)": {
+			"every preset": "dark"
+		},
+		"spectrum-TextField-labelRow: rgba(0, 0, 0, 0) | rgb(219, 219, 219) | rgb(219, 219, 219) | rgb(0, 0, 0)": {
+			"every preset": "dark"
+		},
+		"spectrum-TextField-label: rgba(0, 0, 0, 0) | rgb(219, 219, 219) | rgb(219, 219, 219) | rgb(0, 0, 0)": {
+			"every preset": "dark"
+		},
+		"spectrum-FieldLabel: rgba(0, 0, 0, 0) | rgb(175, 175, 175) | rgb(175, 175, 175) | rgb(0, 0, 0)": {
+			"Default": "dark",
+			"With a count and help": "dark",
+			"Invalid": "dark",
+			"Valid": "dark",
+			"Quiet": "dark",
+			"Name beside it": "dark",
+			"Read only": "dark"
+		},
+		"spectrum-Textfield: rgba(0, 0, 0, 0) | rgb(219, 219, 219) | rgb(219, 219, 219) | rgb(0, 0, 0)": {
+			"every preset": "dark"
+		},
+		"spectrum-Textfield-input: rgb(17, 17, 17) | rgb(109, 109, 109) | rgb(219, 219, 219) | rgb(0, 0, 0)": {
+			"Default": "dark",
+			"With a count and help": "dark",
+			"Valid": "dark",
+			"Name beside it": "dark"
+		},
+		"spectrum-TextField-end: rgba(0, 0, 0, 0) | rgb(219, 219, 219) | rgb(219, 219, 219) | rgb(0, 0, 0)": {
+			"every preset": "dark"
+		},
+		"spectrum-Textfield-characterCount: rgba(0, 0, 0, 0) | rgb(41, 41, 41) | rgb(41, 41, 41) | rgb(0, 0, 0)": {
+			"With a count and help": "light, express"
+		},
+		"spectrum-TextField-help: rgba(0, 0, 0, 0) | rgb(80, 80, 80) | rgb(80, 80, 80) | rgb(0, 0, 0)": {
+			"With a count and help": "light, express"
+		},
+		"spectrum-HelpText-text: rgba(0, 0, 0, 0) | rgb(80, 80, 80) | rgb(80, 80, 80) | rgb(0, 0, 0)": {
+			"With a count and help": "light, express"
+		},
+		"spectrum-Textfield-characterCount: rgba(0, 0, 0, 0) | rgb(219, 219, 219) | rgb(219, 219, 219) | rgb(0, 0, 0)": {
+			"With a count and help": "dark"
+		},
+		"spectrum-TextField-help: rgba(0, 0, 0, 0) | rgb(175, 175, 175) | rgb(175, 175, 175) | rgb(0, 0, 0)": {
+			"With a count and help": "dark"
+		},
+		"spectrum-HelpText-text: rgba(0, 0, 0, 0) | rgb(175, 175, 175) | rgb(175, 175, 175) | rgb(0, 0, 0)": {
+			"With a count and help": "dark"
+		},
+		"spectrum-Textfield-validationIcon: rgba(0, 0, 0, 0) | rgb(240, 56, 35) | rgb(240, 56, 35) | rgb(240, 56, 35)": {
+			"Invalid": "light, express"
+		},
+		"spectrum-Textfield-input: rgb(255, 255, 255) | rgb(215, 50, 32) | rgb(41, 41, 41) | rgb(0, 0, 0)": {
+			"Invalid": "light, express"
+		},
+		"spectrum-TextField-clear: rgba(0, 0, 0, 0) | rgb(41, 41, 41) | rgb(41, 41, 41) | rgb(0, 0, 0)": {
+			"Invalid": "light, express",
+			"Valid": "light, express"
+		},
+		"spectrum-ClearButton: rgba(0, 0, 0, 0) | rgb(0, 0, 0) | rgb(41, 41, 41) | rgb(0, 0, 0)": {
+			"Invalid": "light, express",
+			"Valid": "light, express"
+		},
+		"spectrum-ClearButton-fill: rgba(0, 0, 0, 0) | rgb(41, 41, 41) | rgb(41, 41, 41) | rgb(0, 0, 0)": {
+			"Invalid": "light, express",
+			"Valid": "light, express"
+		},
+		"spectrum-ClearButton-icon: rgba(0, 0, 0, 0) | rgb(41, 41, 41) | rgb(41, 41, 41) | rgb(41, 41, 41)": {
+			"Invalid": "light, express",
+			"Valid": "light, express"
+		},
+		"spectrum-UIIcon--large: rgba(0, 0, 0, 0) | rgb(41, 41, 41) | rgb(41, 41, 41) | rgb(41, 41, 41)": {
+			"Invalid": "light, express",
+			"Valid": "light, express"
+		},
+		"spectrum-UIIcon--medium: rgba(0, 0, 0, 0) | rgb(41, 41, 41) | rgb(41, 41, 41) | rgb(41, 41, 41)": {
+			"Invalid": "light, express",
+			"Valid": "light, express"
+		},
+		"spectrum-TextField-help: rgba(0, 0, 0, 0) | rgb(215, 50, 32) | rgb(215, 50, 32) | rgb(0, 0, 0)": {
+			"Invalid": "light, express"
+		},
+		"spectrum-HelpText-text: rgba(0, 0, 0, 0) | rgb(215, 50, 32) | rgb(215, 50, 32) | rgb(0, 0, 0)": {
+			"Invalid": "light, express"
+		},
+		"spectrum-Textfield-validationIcon: rgba(0, 0, 0, 0) | rgb(252, 67, 46) | rgb(252, 67, 46) | rgb(252, 67, 46)": {
+			"Invalid": "dark"
+		},
+		"spectrum-Textfield-input: rgb(17, 17, 17) | rgb(252, 67, 46) | rgb(219, 219, 219) | rgb(0, 0, 0)": {
+			"Invalid": "dark"
+		},
+		"spectrum-TextField-clear: rgba(0, 0, 0, 0) | rgb(219, 219, 219) | rgb(219, 219, 219) | rgb(0, 0, 0)": {
+			"Invalid": "dark",
+			"Valid": "dark"
+		},
+		"spectrum-ClearButton: rgba(0, 0, 0, 0) | rgb(255, 255, 255) | rgb(219, 219, 219) | rgb(0, 0, 0)": {
+			"Invalid": "dark",
+			"Valid": "dark"
+		},
+		"spectrum-ClearButton-fill: rgba(0, 0, 0, 0) | rgb(219, 219, 219) | rgb(219, 219, 219) | rgb(0, 0, 0)": {
+			"Invalid": "dark",
+			"Valid": "dark"
+		},
+		"spectrum-ClearButton-icon: rgba(0, 0, 0, 0) | rgb(219, 219, 219) | rgb(219, 219, 219) | rgb(219, 219, 219)": {
+			"Invalid": "dark",
+			"Valid": "dark"
+		},
+		"spectrum-UIIcon--large: rgba(0, 0, 0, 0) | rgb(219, 219, 219) | rgb(219, 219, 219) | rgb(219, 219, 219)": {
+			"Invalid": "dark",
+			"Valid": "dark"
+		},
+		"spectrum-UIIcon--medium: rgba(0, 0, 0, 0) | rgb(219, 219, 219) | rgb(219, 219, 219) | rgb(219, 219, 219)": {
+			"Invalid": "dark",
+			"Valid": "dark"
+		},
+		"spectrum-TextField-help: rgba(0, 0, 0, 0) | rgb(252, 67, 46) | rgb(252, 67, 46) | rgb(0, 0, 0)": {
+			"Invalid": "dark"
+		},
+		"spectrum-HelpText-text: rgba(0, 0, 0, 0) | rgb(252, 67, 46) | rgb(252, 67, 46) | rgb(0, 0, 0)": {
+			"Invalid": "dark"
+		},
+		"spectrum-Textfield-validationIcon: rgba(0, 0, 0, 0) | rgb(7, 147, 85) | rgb(7, 147, 85) | rgb(7, 147, 85)": {
+			"Valid": "light, express"
+		},
+		"spectrum-UIIcon--large: rgba(0, 0, 0, 0) | rgb(7, 147, 85) | rgb(7, 147, 85) | rgb(7, 147, 85)": {
+			"Valid": "light, express"
+		},
+		"spectrum-UIIcon--medium: rgba(0, 0, 0, 0) | rgb(7, 147, 85) | rgb(7, 147, 85) | rgb(7, 147, 85)": {
+			"Valid": "light, express"
+		},
+		"spectrum-Textfield-validationIcon: rgba(0, 0, 0, 0) | rgb(9, 157, 89) | rgb(9, 157, 89) | rgb(9, 157, 89)": {
+			"Valid": "dark"
+		},
+		"spectrum-UIIcon--large: rgba(0, 0, 0, 0) | rgb(9, 157, 89) | rgb(9, 157, 89) | rgb(9, 157, 89)": {
+			"Valid": "dark"
+		},
+		"spectrum-UIIcon--medium: rgba(0, 0, 0, 0) | rgb(9, 157, 89) | rgb(9, 157, 89) | rgb(9, 157, 89)": {
+			"Valid": "dark"
+		},
+		"spectrum-Textfield-input: rgba(0, 0, 0, 0) | rgb(143, 143, 143) | rgb(41, 41, 41) | rgb(0, 0, 0)": {
+			"Quiet": "light, express"
+		},
+		"spectrum-Textfield-input: rgba(0, 0, 0, 0) | rgb(109, 109, 109) | rgb(219, 219, 219) | rgb(0, 0, 0)": {
+			"Quiet": "dark"
+		},
+		"spectrum-Textfield-input: rgba(0, 0, 0, 0) | rgba(0, 0, 0, 0) | rgb(41, 41, 41) | rgb(0, 0, 0)": {
+			"Read only": "light, express"
+		},
+		"spectrum-Textfield-input: rgba(0, 0, 0, 0) | rgba(0, 0, 0, 0) | rgb(219, 219, 219) | rgb(0, 0, 0)": {
+			"Read only": "dark"
+		},
+		"spectrum-FieldLabel: rgba(0, 0, 0, 0) | rgb(113, 113, 113) | rgb(113, 113, 113) | rgb(0, 0, 0)": {
+			"Disabled": "light, express"
+		},
+		"spectrum-Textfield-input: rgb(255, 255, 255) | rgb(218, 218, 218) | rgb(198, 198, 198) | rgb(0, 0, 0)": {
+			"Disabled": "light, express"
+		},
+		"spectrum-FieldLabel: rgba(0, 0, 0, 0) | rgb(138, 138, 138) | rgb(138, 138, 138) | rgb(0, 0, 0)": {
+			"Disabled": "dark"
+		},
+		"spectrum-Textfield-input: rgb(17, 17, 17) | rgb(57, 57, 57) | rgb(68, 68, 68) | rgb(0, 0, 0)": {
+			"Disabled": "dark"
+		}
+	}
+}

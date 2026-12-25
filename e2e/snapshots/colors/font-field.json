@@ -1,0 +1,196 @@
+{
+	"presets": [
+		"Default",
+		"A serif body",
+		"One part only",
+		"Plain values",
+		"The page's own variables",
+		"Disabled"
+	],
+	"rows": {
+		"spectrum-FontField: rgba(0, 0, 0, 0) | rgb(41, 41, 41) | rgb(41, 41, 41) | rgb(0, 0, 0)": {
+			"every preset": "light, express"
+		},
+		"spectrum-FontField-groupLabel: rgba(0, 0, 0, 0) | rgb(80, 80, 80) | rgb(80, 80, 80) | rgb(0, 0, 0)": {
+			"every preset": "light, express"
+		},
+		"spectrum-FontField-frame: rgb(255, 255, 255) | rgb(143, 143, 143) | rgb(41, 41, 41) | rgb(0, 0, 0)": {
+			"Default": "light, express",
+			"A serif body": "light, express",
+			"One part only": "light, express",
+			"Plain values": "light, express",
+			"The page's own variables": "light, express"
+		},
+		"spectrum-ActionGroup-host: rgba(0, 0, 0, 0) | rgb(41, 41, 41) | rgb(41, 41, 41) | rgb(0, 0, 0)": {
+			"every preset": "light, express"
+		},
+		"spectrum-ActionGroup: rgba(0, 0, 0, 0) | rgb(41, 41, 41) | rgb(41, 41, 41) | rgb(0, 0, 0)": {
+			"every preset": "light, express"
+		},
+		"spectrum-ActionButton-host: rgba(0, 0, 0, 0) | rgb(41, 41, 41) | rgb(41, 41, 41) | rgb(0, 0, 0)": {
+			"Default": "light ×6, express ×6",
+			"A serif body": "light ×6, express ×6",
+			"One part only": "light, express",
+			"Plain values": "light ×6, express ×6",
+			"The page's own variables": "light ×6, express ×6",
+			"Disabled": "light ×6, express ×6"
+		},
+		"spectrum-ActionButton: rgba(0, 0, 0, 0) | rgba(0, 0, 0, 0) | rgb(41, 41, 41) | rgb(0, 0, 0)": {
+			"Default": "light ×6, express ×6",
+			"A serif body": "light ×6, express ×6",
+			"One part only": "light, express",
+			"Plain values": "light ×6, express ×6",
+			"The page's own variables": "light ×6, express ×6"
+		},
+		"spectrum-ActionButton-label: rgba(0, 0, 0, 0) | rgb(41, 41, 41) | rgb(41, 41, 41) | rgb(0, 0, 0)": {
+			"Default": "light ×6, express ×6",
+			"A serif body": "light ×6, express ×6",
+			"One part only": "light, express",
+			"Plain values": "light ×6, express ×6",
+			"The page's own variables": "light ×6, express ×6"
+		},
+		"spectrum-FontField-buttonName: rgba(0, 0, 0, 0) | rgb(41, 41, 41) | rgb(41, 41, 41) | rgb(0, 0, 0)": {
+			"Default": "light ×5, express ×5",
+			"A serif body": "light ×5, express ×5",
+			"One part only": "light, express",
+			"Plain values": "light ×5, express ×5",
+			"The page's own variables": "light ×5, express ×5"
+		},
+		"spectrum-FontField-buttonLabel: rgba(0, 0, 0, 0) | rgb(41, 41, 41) | rgb(41, 41, 41) | rgb(0, 0, 0)": {
+			"Default": "light ×5, express ×5",
+			"A serif body": "light ×5, express ×5",
+			"One part only": "light, express",
+			"Plain values": "light ×5, express ×5",
+			"The page's own variables": "light ×5, express ×5"
+		},
+		"spectrum-ActionButton-status: rgba(0, 0, 0, 0) | rgb(41, 41, 41) | rgb(41, 41, 41) | rgb(0, 0, 0)": {
+			"Default": "light ×6, express ×6",
+			"A serif body": "light ×6, express ×6",
+			"One part only": "light, express",
+			"Plain values": "light ×6, express ×6",
+			"The page's own variables": "light ×6, express ×6",
+			"Disabled": "light ×6, express ×6"
+		},
+		"spectrum-ActionButton-icon: rgba(0, 0, 0, 0) | rgb(215, 50, 32) | rgb(215, 50, 32) | rgb(215, 50, 32)": {
+			"Default": "light, express",
+			"A serif body": "light, express",
+			"Plain values": "light, express",
+			"The page's own variables": "light, express",
+			"Disabled": "light, express"
+		},
+		"spectrum-FontField-sample: rgba(0, 0, 0, 0) | rgb(143, 143, 143) | rgb(19, 19, 19) | rgb(0, 0, 0)": {
+			"Default": "light, express",
+			"A serif body": "light, express",
+			"Plain values": "light, express",
+			"The page's own variables": "light, express",
+			"Disabled": "light, express"
+		},
+		"spectrum-FontField: rgba(0, 0, 0, 0) | rgb(219, 219, 219) | rgb(219, 219, 219) | rgb(0, 0, 0)": {
+			"every preset": "dark"
+		},
+		"spectrum-FontField-groupLabel: rgba(0, 0, 0, 0) | rgb(175, 175, 175) | rgb(175, 175, 175) | rgb(0, 0, 0)": {
+			"every preset": "dark"
+		},
+		"spectrum-FontField-frame: rgb(17, 17, 17) | rgb(109, 109, 109) | rgb(219, 219, 219) | rgb(0, 0, 0)": {
+			"Default": "dark",
+			"A serif body": "dark",
+			"One part only": "dark",
+			"Plain values": "dark",
+			"The page's own variables": "dark"
+		},
+		"spectrum-ActionGroup-host: rgba(0, 0, 0, 0) | rgb(219, 219, 219) | rgb(219, 219, 219) | rgb(0, 0, 0)": {
+			"every preset": "dark"
+		},
+		"spectrum-ActionGroup: rgba(0, 0, 0, 0) | rgb(219, 219, 219) | rgb(219, 219, 219) | rgb(0, 0, 0)": {
+			"every preset": "dark"
+		},
+		"spectrum-ActionButton-host: rgba(0, 0, 0, 0) | rgb(219, 219, 219) | rgb(219, 219, 219) | rgb(0, 0, 0)": {
+			"Default": "dark ×6",
+			"A serif body": "dark ×6",
+			"One part only": "dark",
+			"Plain values": "dark ×6",
+			"The page's own variables": "dark ×6",
+			"Disabled": "dark ×6"
+		},
+		"spectrum-ActionButton: rgba(0, 0, 0, 0) | rgba(0, 0, 0, 0) | rgb(219, 219, 219) | rgb(0, 0, 0)": {
+			"Default": "dark ×6",
+			"A serif body": "dark ×6",
+			"One part only": "dark",
+			"Plain values": "dark ×6",
+			"The page's own variables": "dark ×6"
+		},
+		"spectrum-ActionButton-label: rgba(0, 0, 0, 0) | rgb(219, 219, 219) | rgb(219, 219, 219) | rgb(0, 0, 0)": {
+			"Default": "dark ×6",
+			"A serif body": "dark ×6",
+			"One part only": "dark",
+			"Plain values": "dark ×6",
+			"The page's own variables": "dark ×6"
+		},
+		"spectrum-FontField-buttonName: rgba(0, 0, 0, 0) | rgb(219, 219, 219) | rgb(219, 219, 219) | rgb(0, 0, 0)": {
+			"Default": "dark ×5",
+			"A serif body": "dark ×5",
+			"One part only": "dark",
+			"Plain values": "dark ×5",
+			"The page's own variables": "dark ×5"
+		},
+		"spectrum-FontField-buttonLabel: rgba(0, 0, 0, 0) | rgb(219, 219, 219) | rgb(219, 219, 219) | rgb(0, 0, 0)": {
+			"Default": "dark ×5",
+			"A serif body": "dark ×5",
+			"One part only": "dark",
+			"Plain values": "dark ×5",
+			"The page's own variables": "dark ×5"
+		},
+		"spectrum-ActionButton-status: rgba(0, 0, 0, 0) | rgb(219, 219, 219) | rgb(219, 219, 219) | rgb(0, 0, 0)": {
+			"Default": "dark ×6",
+			"A serif body": "dark ×6",
+			"One part only": "dark",
+			"Plain values": "dark ×6",
+			"The page's own variables": "dark ×6",
+			"Disabled": "dark ×6"
+		},
+		"spectrum-ActionButton-icon: rgba(0, 0, 0, 0) | rgb(252, 67, 46) | rgb(252, 67, 46) | rgb(252, 67, 46)": {
+			"Default": "dark",
+			"A serif body": "dark",
+			"Plain values": "dark",
+			"The page's own variables": "dark",
+			"Disabled": "dark"
+		},
+		"spectrum-FontField-sample: rgba(0, 0, 0, 0) | rgb(109, 109, 109) | rgb(242, 242, 242) | rgb(0, 0, 0)": {
+			"Default": "dark",
+			"A serif body": "dark",
+			"Plain values": "dark",
+			"The page's own variables": "dark",
+			"Disabled": "dark"
+		},
+		"spectrum-FontField-frame: rgb(255, 255, 255) | rgb(218, 218, 218) | rgb(41, 41, 41) | rgb(0, 0, 0)": {
+			"Disabled": "light, express"
+		},
+		"spectrum-ActionButton: rgba(0, 0, 0, 0) | rgba(0, 0, 0, 0) | rgb(198, 198, 198) | rgb(0, 0, 0)": {
+			"Disabled": "light ×6, express ×6"
+		},
+		"spectrum-ActionButton-label: rgba(0, 0, 0, 0) | rgb(198, 198, 198) | rgb(198, 198, 198) | rgb(0, 0, 0)": {
+			"Disabled": "light ×6, express ×6"
+		},
+		"spectrum-FontField-buttonName: rgba(0, 0, 0, 0) | rgb(198, 198, 198) | rgb(198, 198, 198) | rgb(0, 0, 0)": {
+			"Disabled": "light ×5, express ×5"
+		},
+		"spectrum-FontField-buttonLabel: rgba(0, 0, 0, 0) | rgb(198, 198, 198) | rgb(198, 198, 198) | rgb(0, 0, 0)": {
+			"Disabled": "light ×5, express ×5"
+		},
+		"spectrum-FontField-frame: rgb(17, 17, 17) | rgb(57, 57, 57) | rgb(219, 219, 219) | rgb(0, 0, 0)": {
+			"Disabled": "dark"
+		},
+		"spectrum-ActionButton: rgba(0, 0, 0, 0) | rgba(0, 0, 0, 0) | rgb(68, 68, 68) | rgb(0, 0, 0)": {
+			"Disabled": "dark ×6"
+		},
+		"spectrum-ActionButton-label: rgba(0, 0, 0, 0) | rgb(68, 68, 68) | rgb(68, 68, 68) | rgb(0, 0, 0)": {
+			"Disabled": "dark ×6"
+		},
+		"spectrum-FontField-buttonName: rgba(0, 0, 0, 0) | rgb(68, 68, 68) | rgb(68, 68, 68) | rgb(0, 0, 0)": {
+			"Disabled": "dark ×5"
+		},
+		"spectrum-FontField-buttonLabel: rgba(0, 0, 0, 0) | rgb(68, 68, 68) | rgb(68, 68, 68) | rgb(0, 0, 0)": {
+			"Disabled": "dark ×5"
+		}
+	}
+}

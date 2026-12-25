@@ -1,0 +1,22 @@
+{
+	"presets": [
+		"Default",
+		"Large",
+		"Strong",
+		"Block of code"
+	],
+	"rows": {
+		"spectrum-Code: rgba(0, 0, 0, 0) | rgb(41, 41, 41) | rgb(41, 41, 41) | rgb(0, 0, 0)": {
+			"every preset": "light, express"
+		},
+		"spectrum-Code: rgba(0, 0, 0, 0) | rgb(219, 219, 219) | rgb(219, 219, 219) | rgb(0, 0, 0)": {
+			"every preset": "dark"
+		},
+		"spectrum-Code-strong: rgba(0, 0, 0, 0) | rgb(41, 41, 41) | rgb(41, 41, 41) | rgb(0, 0, 0)": {
+			"Strong": "light, express"
+		},
+		"spectrum-Code-strong: rgba(0, 0, 0, 0) | rgb(219, 219, 219) | rgb(219, 219, 219) | rgb(0, 0, 0)": {
+			"Strong": "dark"
+		}
+	}
+}

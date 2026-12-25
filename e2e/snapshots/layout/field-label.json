@@ -1,0 +1,52 @@
+{
+	"Default": {
+		"top": 0,
+		"height": 25,
+		"parts": []
+	},
+	"Required": {
+		"top": 0,
+		"height": 25,
+		"parts": [
+			{
+				"part": "spectrum-FieldLabel-required",
+				"top": 4,
+				"width": 12,
+				"height": 15
+			},
+			{
+				"part": "spectrum-FieldLabel-requiredIcon",
+				"top": 8,
+				"width": 8,
+				"height": 8
+			},
+			{
+				"part": "spectrum-UIIcon--large",
+				"top": -383,
+				"width": 0,
+				"height": 0
+			},
+			{
+				"part": "spectrum-UIIcon--medium",
+				"top": 9,
+				"width": 6,
+				"height": 6
+			}
+		]
+	},
+	"Beside the field": {
+		"top": 0,
+		"height": 25,
+		"parts": []
+	},
+	"Standing text": {
+		"top": 0,
+		"height": 25,
+		"parts": []
+	},
+	"Disabled": {
+		"top": 0,
+		"height": 25,
+		"parts": []
+	}
+}

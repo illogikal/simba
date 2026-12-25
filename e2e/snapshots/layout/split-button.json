@@ -1,0 +1,432 @@
+{
+	"Default": {
+		"top": 0,
+		"height": 32,
+		"parts": [
+			{
+				"part": "spectrum-SplitButton-action",
+				"top": 0,
+				"height": 32
+			},
+			{
+				"part": "spectrum-Button",
+				"top": 0,
+				"height": 32
+			},
+			{
+				"part": "spectrum-Button-content",
+				"top": -344,
+				"height": 0
+			},
+			{
+				"part": "spectrum-Button-label",
+				"top": 2,
+				"height": 28
+			},
+			{
+				"part": "spectrum-Button-status",
+				"top": -1,
+				"width": 1,
+				"height": 1
+			},
+			{
+				"part": "spectrum-SplitButton-trigger",
+				"top": 0,
+				"width": 31,
+				"height": 32
+			},
+			{
+				"part": "spectrum-Button",
+				"top": 0,
+				"width": 30,
+				"height": 32
+			},
+			{
+				"part": "spectrum-Button-content",
+				"top": -344,
+				"width": 0,
+				"height": 0
+			},
+			{
+				"part": "spectrum-Button-uiIcon",
+				"top": 11,
+				"width": 10,
+				"height": 10
+			},
+			{
+				"part": "spectrum-UIIcon--large",
+				"top": -344,
+				"width": 0,
+				"height": 0
+			},
+			{
+				"part": "spectrum-UIIcon--medium",
+				"top": 13,
+				"width": 10,
+				"height": 6
+			},
+			{
+				"part": "spectrum-Button-status",
+				"top": -1,
+				"width": 1,
+				"height": 1
+			},
+			{
+				"part": "spectrum-Popover-host",
+				"top": -344,
+				"width": 0,
+				"height": 0
+			},
+			{
+				"part": "spectrum-Popover-popup",
+				"top": -344,
+				"width": 0,
+				"height": 0
+			}
+		]
+	},
+	"Secondary, outlined": {
+		"top": 0,
+		"height": 32,
+		"parts": [
+			{
+				"part": "spectrum-SplitButton-action",
+				"top": 0,
+				"height": 32
+			},
+			{
+				"part": "spectrum-Button",
+				"top": 0,
+				"height": 32
+			},
+			{
+				"part": "spectrum-Button-content",
+				"top": -344,
+				"height": 0
+			},
+			{
+				"part": "spectrum-Button-label",
+				"top": 2,
+				"height": 28
+			},
+			{
+				"part": "spectrum-Button-status",
+				"top": -1,
+				"width": 1,
+				"height": 1
+			},
+			{
+				"part": "spectrum-SplitButton-trigger",
+				"top": 0,
+				"width": 31,
+				"height": 32
+			},
+			{
+				"part": "spectrum-Button",
+				"top": 0,
+				"width": 30,
+				"height": 32
+			},
+			{
+				"part": "spectrum-Button-content",
+				"top": -344,
+				"width": 0,
+				"height": 0
+			},
+			{
+				"part": "spectrum-Button-uiIcon",
+				"top": 11,
+				"width": 10,
+				"height": 10
+			},
+			{
+				"part": "spectrum-UIIcon--large",
+				"top": -344,
+				"width": 0,
+				"height": 0
+			},
+			{
+				"part": "spectrum-UIIcon--medium",
+				"top": 13,
+				"width": 10,
+				"height": 6
+			},
+			{
+				"part": "spectrum-Button-status",
+				"top": -1,
+				"width": 1,
+				"height": 1
+			},
+			{
+				"part": "spectrum-Popover-host",
+				"top": -344,
+				"width": 0,
+				"height": 0
+			},
+			{
+				"part": "spectrum-Popover-popup",
+				"top": -344,
+				"width": 0,
+				"height": 0
+			}
+		]
+	},
+	"Chevron on the left": {
+		"top": 0,
+		"height": 32,
+		"parts": [
+			{
+				"part": "spectrum-SplitButton-action",
+				"top": 0,
+				"height": 32
+			},
+			{
+				"part": "spectrum-Button",
+				"top": 0,
+				"height": 32
+			},
+			{
+				"part": "spectrum-Button-content",
+				"top": -344,
+				"height": 0
+			},
+			{
+				"part": "spectrum-Button-label",
+				"top": 2,
+				"height": 28
+			},
+			{
+				"part": "spectrum-Button-status",
+				"top": -1,
+				"width": 1,
+				"height": 1
+			},
+			{
+				"part": "spectrum-SplitButton-trigger",
+				"top": 0,
+				"width": 31,
+				"height": 32
+			},
+			{
+				"part": "spectrum-Button",
+				"top": 0,
+				"width": 30,
+				"height": 32
+			},
+			{
+				"part": "spectrum-Button-content",
+				"top": -344,
+				"width": 0,
+				"height": 0
+			},
+			{
+				"part": "spectrum-Button-uiIcon",
+				"top": 11,
+				"width": 10,
+				"height": 10
+			},
+			{
+				"part": "spectrum-UIIcon--large",
+				"top": -344,
+				"width": 0,
+				"height": 0
+			},
+			{
+				"part": "spectrum-UIIcon--medium",
+				"top": 13,
+				"width": 10,
+				"height": 6
+			},
+			{
+				"part": "spectrum-Button-status",
+				"top": -1,
+				"width": 1,
+				"height": 1
+			},
+			{
+				"part": "spectrum-Popover-host",
+				"top": -344,
+				"width": 0,
+				"height": 0
+			},
+			{
+				"part": "spectrum-Popover-popup",
+				"top": -344,
+				"width": 0,
+				"height": 0
+			}
+		]
+	},
+	"Main half off": {
+		"top": 0,
+		"height": 32,
+		"parts": [
+			{
+				"part": "spectrum-SplitButton-action",
+				"top": 0,
+				"height": 32
+			},
+			{
+				"part": "spectrum-Button",
+				"top": 0,
+				"height": 32
+			},
+			{
+				"part": "spectrum-Button-content",
+				"top": -344,
+				"height": 0
+			},
+			{
+				"part": "spectrum-Button-label",
+				"top": 2,
+				"height": 28
+			},
+			{
+				"part": "spectrum-Button-status",
+				"top": -1,
+				"width": 1,
+				"height": 1
+			},
+			{
+				"part": "spectrum-SplitButton-trigger",
+				"top": 0,
+				"width": 31,
+				"height": 32
+			},
+			{
+				"part": "spectrum-Button",
+				"top": 0,
+				"width": 30,
+				"height": 32
+			},
+			{
+				"part": "spectrum-Button-content",
+				"top": -344,
+				"width": 0,
+				"height": 0
+			},
+			{
+				"part": "spectrum-Button-uiIcon",
+				"top": 11,
+				"width": 10,
+				"height": 10
+			},
+			{
+				"part": "spectrum-UIIcon--large",
+				"top": -344,
+				"width": 0,
+				"height": 0
+			},
+			{
+				"part": "spectrum-UIIcon--medium",
+				"top": 13,
+				"width": 10,
+				"height": 6
+			},
+			{
+				"part": "spectrum-Button-status",
+				"top": -1,
+				"width": 1,
+				"height": 1
+			},
+			{
+				"part": "spectrum-Popover-host",
+				"top": -344,
+				"width": 0,
+				"height": 0
+			},
+			{
+				"part": "spectrum-Popover-popup",
+				"top": -344,
+				"width": 0,
+				"height": 0
+			}
+		]
+	},
+	"Disabled": {
+		"top": 0,
+		"height": 32,
+		"parts": [
+			{
+				"part": "spectrum-SplitButton-action",
+				"top": 0,
+				"height": 32
+			},
+			{
+				"part": "spectrum-Button",
+				"top": 0,
+				"height": 32
+			},
+			{
+				"part": "spectrum-Button-content",
+				"top": -344,
+				"height": 0
+			},
+			{
+				"part": "spectrum-Button-label",
+				"top": 2,
+				"height": 28
+			},
+			{
+				"part": "spectrum-Button-status",
+				"top": -1,
+				"width": 1,
+				"height": 1
+			},
+			{
+				"part": "spectrum-SplitButton-trigger",
+				"top": 0,
+				"width": 31,
+				"height": 32
+			},
+			{
+				"part": "spectrum-Button",
+				"top": 0,
+				"width": 30,
+				"height": 32
+			},
+			{
+				"part": "spectrum-Button-content",
+				"top": -344,
+				"width": 0,
+				"height": 0
+			},
+			{
+				"part": "spectrum-Button-uiIcon",
+				"top": 11,
+				"width": 10,
+				"height": 10
+			},
+			{
+				"part": "spectrum-UIIcon--large",
+				"top": -344,
+				"width": 0,
+				"height": 0
+			},
+			{
+				"part": "spectrum-UIIcon--medium",
+				"top": 13,
+				"width": 10,
+				"height": 6
+			},
+			{
+				"part": "spectrum-Button-status",
+				"top": -1,
+				"width": 1,
+				"height": 1
+			},
+			{
+				"part": "spectrum-Popover-host",
+				"top": -344,
+				"width": 0,
+				"height": 0
+			},
+			{
+				"part": "spectrum-Popover-popup",
+				"top": -344,
+				"width": 0,
+				"height": 0
+			}
+		]
+	}
+}

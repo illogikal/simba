@@ -1,0 +1,350 @@
+{
+	"Default": {
+		"top": 0,
+		"height": 0,
+		"parts": [
+			{
+				"part": "spectrum-Drawer-element",
+				"top": 0,
+				"height": 0
+			},
+			{
+				"part": "spectrum-Drawer-panel",
+				"top": 0,
+				"height": 0
+			},
+			{
+				"part": "spectrum-Drawer-header",
+				"top": 0,
+				"height": 0
+			},
+			{
+				"part": "spectrum-Drawer-heading",
+				"top": 0,
+				"height": 0
+			},
+			{
+				"part": "spectrum-Drawer-close",
+				"top": 0,
+				"width": 0,
+				"height": 0
+			},
+			{
+				"part": "spectrum-CloseButton",
+				"top": 0,
+				"width": 0,
+				"height": 0
+			},
+			{
+				"part": "spectrum-CloseButton-UIIcon",
+				"top": 0,
+				"width": 0,
+				"height": 0
+			},
+			{
+				"part": "spectrum-UIIcon--large",
+				"top": 0,
+				"width": 0,
+				"height": 0
+			},
+			{
+				"part": "spectrum-UIIcon--medium",
+				"top": 0,
+				"width": 0,
+				"height": 0
+			},
+			{
+				"part": "spectrum-Drawer-content",
+				"top": 0,
+				"height": 0
+			},
+			{
+				"part": "spectrum-Button-host",
+				"top": 0,
+				"height": 0
+			},
+			{
+				"part": "spectrum-Button",
+				"top": 0,
+				"height": 0
+			},
+			{
+				"part": "spectrum-Button-content",
+				"top": 0,
+				"height": 0
+			},
+			{
+				"part": "spectrum-Button-label",
+				"top": 0,
+				"height": 0
+			},
+			{
+				"part": "spectrum-Button-status",
+				"top": 0,
+				"width": 0,
+				"height": 0
+			}
+		]
+	},
+	"From the start edge": {
+		"top": 0,
+		"height": 0,
+		"parts": [
+			{
+				"part": "spectrum-Drawer-element",
+				"top": 0,
+				"height": 0
+			},
+			{
+				"part": "spectrum-Drawer-panel",
+				"top": 0,
+				"height": 0
+			},
+			{
+				"part": "spectrum-Drawer-header",
+				"top": 0,
+				"height": 0
+			},
+			{
+				"part": "spectrum-Drawer-heading",
+				"top": 0,
+				"height": 0
+			},
+			{
+				"part": "spectrum-Drawer-close",
+				"top": 0,
+				"width": 0,
+				"height": 0
+			},
+			{
+				"part": "spectrum-CloseButton",
+				"top": 0,
+				"width": 0,
+				"height": 0
+			},
+			{
+				"part": "spectrum-CloseButton-UIIcon",
+				"top": 0,
+				"width": 0,
+				"height": 0
+			},
+			{
+				"part": "spectrum-UIIcon--large",
+				"top": 0,
+				"width": 0,
+				"height": 0
+			},
+			{
+				"part": "spectrum-UIIcon--medium",
+				"top": 0,
+				"width": 0,
+				"height": 0
+			},
+			{
+				"part": "spectrum-Drawer-content",
+				"top": 0,
+				"height": 0
+			},
+			{
+				"part": "spectrum-Button-host",
+				"top": 0,
+				"height": 0
+			},
+			{
+				"part": "spectrum-Button",
+				"top": 0,
+				"height": 0
+			},
+			{
+				"part": "spectrum-Button-content",
+				"top": 0,
+				"height": 0
+			},
+			{
+				"part": "spectrum-Button-label",
+				"top": 0,
+				"height": 0
+			},
+			{
+				"part": "spectrum-Button-status",
+				"top": 0,
+				"width": 0,
+				"height": 0
+			}
+		]
+	},
+	"From the bottom": {
+		"top": 0,
+		"height": 0,
+		"parts": [
+			{
+				"part": "spectrum-Drawer-element",
+				"top": 0,
+				"height": 0
+			},
+			{
+				"part": "spectrum-Drawer-panel",
+				"top": 0,
+				"height": 0
+			},
+			{
+				"part": "spectrum-Drawer-header",
+				"top": 0,
+				"height": 0
+			},
+			{
+				"part": "spectrum-Drawer-heading",
+				"top": 0,
+				"height": 0
+			},
+			{
+				"part": "spectrum-Drawer-close",
+				"top": 0,
+				"width": 0,
+				"height": 0
+			},
+			{
+				"part": "spectrum-CloseButton",
+				"top": 0,
+				"width": 0,
+				"height": 0
+			},
+			{
+				"part": "spectrum-CloseButton-UIIcon",
+				"top": 0,
+				"width": 0,
+				"height": 0
+			},
+			{
+				"part": "spectrum-UIIcon--large",
+				"top": 0,
+				"width": 0,
+				"height": 0
+			},
+			{
+				"part": "spectrum-UIIcon--medium",
+				"top": 0,
+				"width": 0,
+				"height": 0
+			},
+			{
+				"part": "spectrum-Drawer-content",
+				"top": 0,
+				"height": 0
+			},
+			{
+				"part": "spectrum-Button-host",
+				"top": 0,
+				"height": 0
+			},
+			{
+				"part": "spectrum-Button",
+				"top": 0,
+				"height": 0
+			},
+			{
+				"part": "spectrum-Button-content",
+				"top": 0,
+				"height": 0
+			},
+			{
+				"part": "spectrum-Button-label",
+				"top": 0,
+				"height": 0
+			},
+			{
+				"part": "spectrum-Button-status",
+				"top": 0,
+				"width": 0,
+				"height": 0
+			}
+		]
+	},
+	"Large": {
+		"top": 0,
+		"height": 0,
+		"parts": [
+			{
+				"part": "spectrum-Drawer-element",
+				"top": 0,
+				"height": 0
+			},
+			{
+				"part": "spectrum-Drawer-panel",
+				"top": 0,
+				"height": 0
+			},
+			{
+				"part": "spectrum-Drawer-header",
+				"top": 0,
+				"height": 0
+			},
+			{
+				"part": "spectrum-Drawer-heading",
+				"top": 0,
+				"height": 0
+			},
+			{
+				"part": "spectrum-Drawer-close",
+				"top": 0,
+				"width": 0,
+				"height": 0
+			},
+			{
+				"part": "spectrum-CloseButton",
+				"top": 0,
+				"width": 0,
+				"height": 0
+			},
+			{
+				"part": "spectrum-CloseButton-UIIcon",
+				"top": 0,
+				"width": 0,
+				"height": 0
+			},
+			{
+				"part": "spectrum-UIIcon--large",
+				"top": 0,
+				"width": 0,
+				"height": 0
+			},
+			{
+				"part": "spectrum-UIIcon--medium",
+				"top": 0,
+				"width": 0,
+				"height": 0
+			},
+			{
+				"part": "spectrum-Drawer-content",
+				"top": 0,
+				"height": 0
+			},
+			{
+				"part": "spectrum-Button-host",
+				"top": 0,
+				"height": 0
+			},
+			{
+				"part": "spectrum-Button",
+				"top": 0,
+				"height": 0
+			},
+			{
+				"part": "spectrum-Button-content",
+				"top": 0,
+				"height": 0
+			},
+			{
+				"part": "spectrum-Button-label",
+				"top": 0,
+				"height": 0
+			},
+			{
+				"part": "spectrum-Button-status",
+				"top": 0,
+				"width": 0,
+				"height": 0
+			}
+		]
+	}
+}

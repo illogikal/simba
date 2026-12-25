@@ -1,0 +1,67 @@
+{
+	"presets": [
+		"Default",
+		"Bottom left",
+		"Over a picture",
+		"Always showing"
+	],
+	"rows": {
+		"spectrum-QuickActions: rgba(0, 0, 0, 0) | rgb(41, 41, 41) | rgb(41, 41, 41) | rgb(0, 0, 0)": {
+			"every preset": "light, express"
+		},
+		"spectrum-QuickActions-bar: rgb(255, 255, 255) | rgb(41, 41, 41) | rgb(41, 41, 41) | rgb(0, 0, 0)": {
+			"Default": "light, express",
+			"Bottom left": "light, express",
+			"Always showing": "light, express"
+		},
+		"spectrum-ActionButton-host: rgba(0, 0, 0, 0) | rgb(41, 41, 41) | rgb(41, 41, 41) | rgb(0, 0, 0)": {
+			"Default": "light ×2, express ×2",
+			"Bottom left": "light ×2, express ×2",
+			"Always showing": "light ×2, express ×2"
+		},
+		"spectrum-ActionButton: rgba(0, 0, 0, 0) | rgba(0, 0, 0, 0) | rgb(41, 41, 41) | rgb(0, 0, 0)": {
+			"every preset": "light ×2, express ×2"
+		},
+		"spectrum-ActionButton-icon: rgba(0, 0, 0, 0) | rgb(41, 41, 41) | rgb(41, 41, 41) | rgb(41, 41, 41)": {
+			"every preset": "light ×2, express ×2"
+		},
+		"spectrum-ActionButton-status: rgba(0, 0, 0, 0) | rgb(41, 41, 41) | rgb(41, 41, 41) | rgb(0, 0, 0)": {
+			"Default": "light ×2, express ×2",
+			"Bottom left": "light ×2, express ×2",
+			"Always showing": "light ×2, express ×2"
+		},
+		"spectrum-QuickActions: rgba(0, 0, 0, 0) | rgb(219, 219, 219) | rgb(219, 219, 219) | rgb(0, 0, 0)": {
+			"every preset": "dark"
+		},
+		"spectrum-QuickActions-bar: rgb(34, 34, 34) | rgb(219, 219, 219) | rgb(219, 219, 219) | rgb(0, 0, 0)": {
+			"Default": "dark",
+			"Bottom left": "dark",
+			"Always showing": "dark"
+		},
+		"spectrum-ActionButton-host: rgba(0, 0, 0, 0) | rgb(219, 219, 219) | rgb(219, 219, 219) | rgb(0, 0, 0)": {
+			"Default": "dark ×2",
+			"Bottom left": "dark ×2",
+			"Always showing": "dark ×2"
+		},
+		"spectrum-ActionButton: rgba(0, 0, 0, 0) | rgba(0, 0, 0, 0) | rgb(219, 219, 219) | rgb(0, 0, 0)": {
+			"every preset": "dark ×2"
+		},
+		"spectrum-ActionButton-icon: rgba(0, 0, 0, 0) | rgb(219, 219, 219) | rgb(219, 219, 219) | rgb(219, 219, 219)": {
+			"every preset": "dark ×2"
+		},
+		"spectrum-ActionButton-status: rgba(0, 0, 0, 0) | rgb(219, 219, 219) | rgb(219, 219, 219) | rgb(0, 0, 0)": {
+			"Default": "dark ×2",
+			"Bottom left": "dark ×2",
+			"Always showing": "dark ×2"
+		},
+		"spectrum-QuickActions-bar: rgba(0, 0, 0, 0.6) | rgb(255, 255, 255) | rgb(255, 255, 255) | rgb(0, 0, 0)": {
+			"Over a picture": "light, dark, express"
+		},
+		"spectrum-ActionButton-host: rgba(0, 0, 0, 0) | rgb(255, 255, 255) | rgb(255, 255, 255) | rgb(0, 0, 0)": {
+			"Over a picture": "light ×2, dark ×2, express ×2"
+		},
+		"spectrum-ActionButton-status: rgba(0, 0, 0, 0) | rgb(255, 255, 255) | rgb(255, 255, 255) | rgb(0, 0, 0)": {
+			"Over a picture": "light ×2, dark ×2, express ×2"
+		}
+	}
+}

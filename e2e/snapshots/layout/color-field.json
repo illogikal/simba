@@ -1,0 +1,978 @@
+{
+	"Default": {
+		"top": 0,
+		"height": 61,
+		"parts": [
+			{
+				"part": "spectrum-ColorField-field",
+				"top": 0,
+				"height": 61
+			},
+			{
+				"part": "spectrum-TextField-labelRow",
+				"top": 0,
+				"height": 25
+			},
+			{
+				"part": "spectrum-TextField-label",
+				"top": -365,
+				"height": 0
+			},
+			{
+				"part": "spectrum-FieldLabel",
+				"top": 0,
+				"height": 25
+			},
+			{
+				"part": "spectrum-Textfield",
+				"top": 29,
+				"width": 263,
+				"height": 32
+			},
+			{
+				"part": "spectrum-Textfield-input",
+				"top": 29,
+				"width": 263,
+				"height": 32
+			},
+			{
+				"part": "spectrum-TextField-end",
+				"top": 29,
+				"width": 60,
+				"height": 32
+			},
+			{
+				"part": "spectrum-TextField-clear",
+				"top": 29,
+				"width": 32,
+				"height": 32
+			},
+			{
+				"part": "spectrum-ClearButton",
+				"top": 29,
+				"width": 32,
+				"height": 32
+			},
+			{
+				"part": "spectrum-ClearButton-fill",
+				"top": 29,
+				"width": 32,
+				"height": 32
+			},
+			{
+				"part": "spectrum-ClearButton-icon",
+				"top": 40,
+				"width": 10,
+				"height": 10
+			},
+			{
+				"part": "spectrum-UIIcon--large",
+				"top": -365,
+				"width": 0,
+				"height": 0
+			},
+			{
+				"part": "spectrum-UIIcon--medium",
+				"top": 40,
+				"width": 10,
+				"height": 10
+			},
+			{
+				"part": "spectrum-ColorField-end",
+				"top": 33,
+				"width": 24,
+				"height": 24
+			},
+			{
+				"part": "spectrum-ColorField-swatch",
+				"top": 33,
+				"width": 24,
+				"height": 24
+			},
+			{
+				"part": "spectrum-Swatch-fill",
+				"top": 33,
+				"width": 24,
+				"height": 24
+			}
+		]
+	},
+	"A color by name": {
+		"top": 0,
+		"height": 89,
+		"parts": [
+			{
+				"part": "spectrum-ColorField-field",
+				"top": 0,
+				"height": 89
+			},
+			{
+				"part": "spectrum-TextField-labelRow",
+				"top": 0,
+				"height": 25
+			},
+			{
+				"part": "spectrum-TextField-label",
+				"top": -350,
+				"height": 0
+			},
+			{
+				"part": "spectrum-FieldLabel",
+				"top": 0,
+				"height": 25
+			},
+			{
+				"part": "spectrum-Textfield",
+				"top": 29,
+				"width": 263,
+				"height": 32
+			},
+			{
+				"part": "spectrum-Textfield-input",
+				"top": 29,
+				"width": 263,
+				"height": 32
+			},
+			{
+				"part": "spectrum-TextField-end",
+				"top": 29,
+				"width": 60,
+				"height": 32
+			},
+			{
+				"part": "spectrum-TextField-clear",
+				"top": 29,
+				"width": 32,
+				"height": 32
+			},
+			{
+				"part": "spectrum-ClearButton",
+				"top": 29,
+				"width": 32,
+				"height": 32
+			},
+			{
+				"part": "spectrum-ClearButton-fill",
+				"top": 29,
+				"width": 32,
+				"height": 32
+			},
+			{
+				"part": "spectrum-ClearButton-icon",
+				"top": 40,
+				"width": 10,
+				"height": 10
+			},
+			{
+				"part": "spectrum-UIIcon--large",
+				"top": -350,
+				"width": 0,
+				"height": 0
+			},
+			{
+				"part": "spectrum-UIIcon--medium",
+				"top": 40,
+				"width": 10,
+				"height": 10
+			},
+			{
+				"part": "spectrum-ColorField-end",
+				"top": 33,
+				"width": 24,
+				"height": 24
+			},
+			{
+				"part": "spectrum-ColorField-swatch",
+				"top": 33,
+				"width": 24,
+				"height": 24
+			},
+			{
+				"part": "spectrum-Swatch-fill",
+				"top": 33,
+				"width": 24,
+				"height": 24
+			},
+			{
+				"part": "spectrum-TextField-help",
+				"top": 65,
+				"height": 25
+			},
+			{
+				"part": "spectrum-HelpText-text",
+				"top": 65,
+				"height": 25
+			}
+		]
+	},
+	"With colors to hand": {
+		"top": 0,
+		"height": 61,
+		"parts": [
+			{
+				"part": "spectrum-ColorField-field",
+				"top": 0,
+				"height": 61
+			},
+			{
+				"part": "spectrum-TextField-labelRow",
+				"top": 0,
+				"height": 25
+			},
+			{
+				"part": "spectrum-TextField-label",
+				"top": -365,
+				"height": 0
+			},
+			{
+				"part": "spectrum-FieldLabel",
+				"top": 0,
+				"height": 25
+			},
+			{
+				"part": "spectrum-Textfield",
+				"top": 29,
+				"width": 263,
+				"height": 32
+			},
+			{
+				"part": "spectrum-Textfield-input",
+				"top": 29,
+				"width": 263,
+				"height": 32
+			},
+			{
+				"part": "spectrum-TextField-end",
+				"top": 29,
+				"width": 60,
+				"height": 32
+			},
+			{
+				"part": "spectrum-TextField-clear",
+				"top": 29,
+				"width": 32,
+				"height": 32
+			},
+			{
+				"part": "spectrum-ClearButton",
+				"top": 29,
+				"width": 32,
+				"height": 32
+			},
+			{
+				"part": "spectrum-ClearButton-fill",
+				"top": 29,
+				"width": 32,
+				"height": 32
+			},
+			{
+				"part": "spectrum-ClearButton-icon",
+				"top": 40,
+				"width": 10,
+				"height": 10
+			},
+			{
+				"part": "spectrum-UIIcon--large",
+				"top": -365,
+				"width": 0,
+				"height": 0
+			},
+			{
+				"part": "spectrum-UIIcon--medium",
+				"top": 40,
+				"width": 10,
+				"height": 10
+			},
+			{
+				"part": "spectrum-ColorField-end",
+				"top": 33,
+				"width": 24,
+				"height": 24
+			},
+			{
+				"part": "spectrum-ColorField-swatch",
+				"top": 33,
+				"width": 24,
+				"height": 24
+			},
+			{
+				"part": "spectrum-Swatch-fill",
+				"top": 33,
+				"width": 24,
+				"height": 24
+			}
+		]
+	},
+	"See-through": {
+		"top": 0,
+		"height": 61,
+		"parts": [
+			{
+				"part": "spectrum-ColorField-field",
+				"top": 0,
+				"height": 61
+			},
+			{
+				"part": "spectrum-TextField-labelRow",
+				"top": 0,
+				"height": 25
+			},
+			{
+				"part": "spectrum-TextField-label",
+				"top": -365,
+				"height": 0
+			},
+			{
+				"part": "spectrum-FieldLabel",
+				"top": 0,
+				"height": 25
+			},
+			{
+				"part": "spectrum-Textfield",
+				"top": 29,
+				"width": 263,
+				"height": 32
+			},
+			{
+				"part": "spectrum-Textfield-input",
+				"top": 29,
+				"width": 263,
+				"height": 32
+			},
+			{
+				"part": "spectrum-TextField-end",
+				"top": 29,
+				"width": 60,
+				"height": 32
+			},
+			{
+				"part": "spectrum-TextField-clear",
+				"top": 29,
+				"width": 32,
+				"height": 32
+			},
+			{
+				"part": "spectrum-ClearButton",
+				"top": 29,
+				"width": 32,
+				"height": 32
+			},
+			{
+				"part": "spectrum-ClearButton-fill",
+				"top": 29,
+				"width": 32,
+				"height": 32
+			},
+			{
+				"part": "spectrum-ClearButton-icon",
+				"top": 40,
+				"width": 10,
+				"height": 10
+			},
+			{
+				"part": "spectrum-UIIcon--large",
+				"top": -365,
+				"width": 0,
+				"height": 0
+			},
+			{
+				"part": "spectrum-UIIcon--medium",
+				"top": 40,
+				"width": 10,
+				"height": 10
+			},
+			{
+				"part": "spectrum-ColorField-end",
+				"top": 33,
+				"width": 24,
+				"height": 24
+			},
+			{
+				"part": "spectrum-ColorField-swatch",
+				"top": 33,
+				"width": 24,
+				"height": 24
+			},
+			{
+				"part": "spectrum-Swatch-fill",
+				"top": 33,
+				"width": 24,
+				"height": 24
+			}
+		]
+	},
+	"In OKLCH": {
+		"top": 0,
+		"height": 61,
+		"parts": [
+			{
+				"part": "spectrum-ColorField-field",
+				"top": 0,
+				"height": 61
+			},
+			{
+				"part": "spectrum-TextField-labelRow",
+				"top": 0,
+				"height": 25
+			},
+			{
+				"part": "spectrum-TextField-label",
+				"top": -365,
+				"height": 0
+			},
+			{
+				"part": "spectrum-FieldLabel",
+				"top": 0,
+				"height": 25
+			},
+			{
+				"part": "spectrum-Textfield",
+				"top": 29,
+				"width": 263,
+				"height": 32
+			},
+			{
+				"part": "spectrum-Textfield-input",
+				"top": 29,
+				"width": 263,
+				"height": 32
+			},
+			{
+				"part": "spectrum-TextField-end",
+				"top": 29,
+				"width": 60,
+				"height": 32
+			},
+			{
+				"part": "spectrum-TextField-clear",
+				"top": 29,
+				"width": 32,
+				"height": 32
+			},
+			{
+				"part": "spectrum-ClearButton",
+				"top": 29,
+				"width": 32,
+				"height": 32
+			},
+			{
+				"part": "spectrum-ClearButton-fill",
+				"top": 29,
+				"width": 32,
+				"height": 32
+			},
+			{
+				"part": "spectrum-ClearButton-icon",
+				"top": 40,
+				"width": 10,
+				"height": 10
+			},
+			{
+				"part": "spectrum-UIIcon--large",
+				"top": -365,
+				"width": 0,
+				"height": 0
+			},
+			{
+				"part": "spectrum-UIIcon--medium",
+				"top": 40,
+				"width": 10,
+				"height": 10
+			},
+			{
+				"part": "spectrum-ColorField-end",
+				"top": 33,
+				"width": 24,
+				"height": 24
+			},
+			{
+				"part": "spectrum-ColorField-swatch",
+				"top": 33,
+				"width": 24,
+				"height": 24
+			},
+			{
+				"part": "spectrum-Swatch-fill",
+				"top": 33,
+				"width": 24,
+				"height": 24
+			}
+		]
+	},
+	"Hue only": {
+		"top": 0,
+		"height": 61,
+		"parts": [
+			{
+				"part": "spectrum-ColorField-field",
+				"top": 0,
+				"height": 61
+			},
+			{
+				"part": "spectrum-TextField-labelRow",
+				"top": 0,
+				"height": 25
+			},
+			{
+				"part": "spectrum-TextField-label",
+				"top": -365,
+				"height": 0
+			},
+			{
+				"part": "spectrum-FieldLabel",
+				"top": 0,
+				"height": 25
+			},
+			{
+				"part": "spectrum-Textfield",
+				"top": 29,
+				"width": 263,
+				"height": 32
+			},
+			{
+				"part": "spectrum-Textfield-input",
+				"top": 29,
+				"width": 263,
+				"height": 32
+			},
+			{
+				"part": "spectrum-TextField-end",
+				"top": 29,
+				"width": 60,
+				"height": 32
+			},
+			{
+				"part": "spectrum-TextField-clear",
+				"top": 29,
+				"width": 32,
+				"height": 32
+			},
+			{
+				"part": "spectrum-ClearButton",
+				"top": 29,
+				"width": 32,
+				"height": 32
+			},
+			{
+				"part": "spectrum-ClearButton-fill",
+				"top": 29,
+				"width": 32,
+				"height": 32
+			},
+			{
+				"part": "spectrum-ClearButton-icon",
+				"top": 40,
+				"width": 10,
+				"height": 10
+			},
+			{
+				"part": "spectrum-UIIcon--large",
+				"top": -365,
+				"width": 0,
+				"height": 0
+			},
+			{
+				"part": "spectrum-UIIcon--medium",
+				"top": 40,
+				"width": 10,
+				"height": 10
+			},
+			{
+				"part": "spectrum-ColorField-end",
+				"top": 33,
+				"width": 24,
+				"height": 24
+			},
+			{
+				"part": "spectrum-ColorField-swatch",
+				"top": 33,
+				"width": 24,
+				"height": 24
+			},
+			{
+				"part": "spectrum-Swatch-fill",
+				"top": 33,
+				"width": 24,
+				"height": 24
+			}
+		]
+	},
+	"Opacity only": {
+		"top": 0,
+		"height": 61,
+		"parts": [
+			{
+				"part": "spectrum-ColorField-field",
+				"top": 0,
+				"height": 61
+			},
+			{
+				"part": "spectrum-TextField-labelRow",
+				"top": 0,
+				"height": 25
+			},
+			{
+				"part": "spectrum-TextField-label",
+				"top": -365,
+				"height": 0
+			},
+			{
+				"part": "spectrum-FieldLabel",
+				"top": 0,
+				"height": 25
+			},
+			{
+				"part": "spectrum-Textfield",
+				"top": 29,
+				"width": 263,
+				"height": 32
+			},
+			{
+				"part": "spectrum-Textfield-input",
+				"top": 29,
+				"width": 263,
+				"height": 32
+			},
+			{
+				"part": "spectrum-TextField-end",
+				"top": 29,
+				"width": 60,
+				"height": 32
+			},
+			{
+				"part": "spectrum-TextField-clear",
+				"top": 29,
+				"width": 32,
+				"height": 32
+			},
+			{
+				"part": "spectrum-ClearButton",
+				"top": 29,
+				"width": 32,
+				"height": 32
+			},
+			{
+				"part": "spectrum-ClearButton-fill",
+				"top": 29,
+				"width": 32,
+				"height": 32
+			},
+			{
+				"part": "spectrum-ClearButton-icon",
+				"top": 40,
+				"width": 10,
+				"height": 10
+			},
+			{
+				"part": "spectrum-UIIcon--large",
+				"top": -365,
+				"width": 0,
+				"height": 0
+			},
+			{
+				"part": "spectrum-UIIcon--medium",
+				"top": 40,
+				"width": 10,
+				"height": 10
+			},
+			{
+				"part": "spectrum-ColorField-end",
+				"top": 33,
+				"width": 24,
+				"height": 24
+			},
+			{
+				"part": "spectrum-ColorField-swatch",
+				"top": 33,
+				"width": 24,
+				"height": 24
+			},
+			{
+				"part": "spectrum-Swatch-fill",
+				"top": 33,
+				"width": 24,
+				"height": 24
+			}
+		]
+	},
+	"Not a color": {
+		"top": 0,
+		"height": 89,
+		"parts": [
+			{
+				"part": "spectrum-ColorField-field",
+				"top": 0,
+				"height": 89
+			},
+			{
+				"part": "spectrum-TextField-labelRow",
+				"top": 0,
+				"height": 25
+			},
+			{
+				"part": "spectrum-TextField-label",
+				"top": -350,
+				"height": 0
+			},
+			{
+				"part": "spectrum-FieldLabel",
+				"top": 0,
+				"height": 25
+			},
+			{
+				"part": "spectrum-Textfield",
+				"top": 29,
+				"width": 295,
+				"height": 32
+			},
+			{
+				"part": "spectrum-Textfield-validationIcon",
+				"top": 35,
+				"width": 20,
+				"height": 20
+			},
+			{
+				"part": "spectrum-Textfield-input",
+				"top": 29,
+				"width": 295,
+				"height": 32
+			},
+			{
+				"part": "spectrum-TextField-end",
+				"top": 29,
+				"width": 60,
+				"height": 32
+			},
+			{
+				"part": "spectrum-TextField-clear",
+				"top": 29,
+				"width": 32,
+				"height": 32
+			},
+			{
+				"part": "spectrum-ClearButton",
+				"top": 29,
+				"width": 32,
+				"height": 32
+			},
+			{
+				"part": "spectrum-ClearButton-fill",
+				"top": 29,
+				"width": 32,
+				"height": 32
+			},
+			{
+				"part": "spectrum-ClearButton-icon",
+				"top": 40,
+				"width": 10,
+				"height": 10
+			},
+			{
+				"part": "spectrum-UIIcon--large",
+				"top": -350,
+				"width": 0,
+				"height": 0
+			},
+			{
+				"part": "spectrum-UIIcon--medium",
+				"top": 40,
+				"width": 10,
+				"height": 10
+			},
+			{
+				"part": "spectrum-ColorField-end",
+				"top": 33,
+				"width": 24,
+				"height": 24
+			},
+			{
+				"part": "spectrum-ColorField-swatch",
+				"top": 33,
+				"width": 24,
+				"height": 24
+			},
+			{
+				"part": "spectrum-Swatch-fill",
+				"top": 33,
+				"width": 24,
+				"height": 24
+			},
+			{
+				"part": "spectrum-TextField-help",
+				"top": 65,
+				"height": 25
+			},
+			{
+				"part": "spectrum-HelpText-text",
+				"top": 65,
+				"height": 25
+			}
+		]
+	},
+	"Label beside it": {
+		"top": 0,
+		"height": 33,
+		"parts": [
+			{
+				"part": "spectrum-ColorField-field",
+				"top": 0,
+				"height": 33
+			},
+			{
+				"part": "spectrum-TextField-labelRow",
+				"top": 0,
+				"height": 33
+			},
+			{
+				"part": "spectrum-TextField-label",
+				"top": -379,
+				"height": 0
+			},
+			{
+				"part": "spectrum-FieldLabel",
+				"top": 8,
+				"height": 25
+			},
+			{
+				"part": "spectrum-Textfield",
+				"top": 0,
+				"width": 263,
+				"height": 32
+			},
+			{
+				"part": "spectrum-Textfield-input",
+				"top": 0,
+				"width": 263,
+				"height": 32
+			},
+			{
+				"part": "spectrum-TextField-end",
+				"top": 0,
+				"width": 60,
+				"height": 32
+			},
+			{
+				"part": "spectrum-TextField-clear",
+				"top": 0,
+				"width": 32,
+				"height": 32
+			},
+			{
+				"part": "spectrum-ClearButton",
+				"top": 0,
+				"width": 32,
+				"height": 32
+			},
+			{
+				"part": "spectrum-ClearButton-fill",
+				"top": 0,
+				"width": 32,
+				"height": 32
+			},
+			{
+				"part": "spectrum-ClearButton-icon",
+				"top": 11,
+				"width": 10,
+				"height": 10
+			},
+			{
+				"part": "spectrum-UIIcon--large",
+				"top": -379,
+				"width": 0,
+				"height": 0
+			},
+			{
+				"part": "spectrum-UIIcon--medium",
+				"top": 11,
+				"width": 10,
+				"height": 10
+			},
+			{
+				"part": "spectrum-ColorField-end",
+				"top": 4,
+				"width": 24,
+				"height": 24
+			},
+			{
+				"part": "spectrum-ColorField-swatch",
+				"top": 4,
+				"width": 24,
+				"height": 24
+			},
+			{
+				"part": "spectrum-Swatch-fill",
+				"top": 4,
+				"width": 24,
+				"height": 24
+			}
+		]
+	},
+	"Disabled": {
+		"top": 0,
+		"height": 61,
+		"parts": [
+			{
+				"part": "spectrum-ColorField-field",
+				"top": 0,
+				"height": 61
+			},
+			{
+				"part": "spectrum-TextField-labelRow",
+				"top": 0,
+				"height": 25
+			},
+			{
+				"part": "spectrum-TextField-label",
+				"top": -365,
+				"height": 0
+			},
+			{
+				"part": "spectrum-FieldLabel",
+				"top": 0,
+				"height": 25
+			},
+			{
+				"part": "spectrum-Textfield",
+				"top": 29,
+				"width": 271,
+				"height": 32
+			},
+			{
+				"part": "spectrum-Textfield-input",
+				"top": 29,
+				"width": 271,
+				"height": 32
+			},
+			{
+				"part": "spectrum-TextField-end",
+				"top": 33,
+				"width": 24,
+				"height": 24
+			},
+			{
+				"part": "spectrum-ColorField-end",
+				"top": 33,
+				"width": 24,
+				"height": 24
+			},
+			{
+				"part": "spectrum-ColorField-swatch",
+				"top": 33,
+				"width": 24,
+				"height": 24
+			},
+			{
+				"part": "spectrum-Swatch-fill",
+				"top": 33,
+				"width": 24,
+				"height": 24
+			},
+			{
+				"part": "spectrum-Swatch-disabledIcon",
+				"top": 37,
+				"width": 16,
+				"height": 16
+			}
+		]
+	}
+}

@@ -1,0 +1,56 @@
+{
+	"presets": [
+		"Default",
+		"What went wrong",
+		"Large",
+		"Disabled"
+	],
+	"rows": {
+		"spectrum-HelpText: rgba(0, 0, 0, 0) | rgb(80, 80, 80) | rgb(80, 80, 80) | rgb(0, 0, 0)": {
+			"Default": "light, express",
+			"Large": "light, express"
+		},
+		"spectrum-HelpText-text: rgba(0, 0, 0, 0) | rgb(80, 80, 80) | rgb(80, 80, 80) | rgb(0, 0, 0)": {
+			"Default": "light, express",
+			"Large": "light, express"
+		},
+		"spectrum-HelpText: rgba(0, 0, 0, 0) | rgb(175, 175, 175) | rgb(175, 175, 175) | rgb(0, 0, 0)": {
+			"Default": "dark",
+			"Large": "dark"
+		},
+		"spectrum-HelpText-text: rgba(0, 0, 0, 0) | rgb(175, 175, 175) | rgb(175, 175, 175) | rgb(0, 0, 0)": {
+			"Default": "dark",
+			"Large": "dark"
+		},
+		"spectrum-HelpText: rgba(0, 0, 0, 0) | rgb(215, 50, 32) | rgb(215, 50, 32) | rgb(0, 0, 0)": {
+			"What went wrong": "light, express"
+		},
+		"spectrum-HelpText-validationIcon: rgba(0, 0, 0, 0) | rgb(215, 50, 32) | rgb(215, 50, 32) | rgb(215, 50, 32)": {
+			"What went wrong": "light, express"
+		},
+		"spectrum-HelpText-text: rgba(0, 0, 0, 0) | rgb(215, 50, 32) | rgb(215, 50, 32) | rgb(0, 0, 0)": {
+			"What went wrong": "light, express"
+		},
+		"spectrum-HelpText: rgba(0, 0, 0, 0) | rgb(252, 67, 46) | rgb(252, 67, 46) | rgb(0, 0, 0)": {
+			"What went wrong": "dark"
+		},
+		"spectrum-HelpText-validationIcon: rgba(0, 0, 0, 0) | rgb(252, 67, 46) | rgb(252, 67, 46) | rgb(252, 67, 46)": {
+			"What went wrong": "dark"
+		},
+		"spectrum-HelpText-text: rgba(0, 0, 0, 0) | rgb(252, 67, 46) | rgb(252, 67, 46) | rgb(0, 0, 0)": {
+			"What went wrong": "dark"
+		},
+		"spectrum-HelpText: rgba(0, 0, 0, 0) | rgb(198, 198, 198) | rgb(198, 198, 198) | rgb(0, 0, 0)": {
+			"Disabled": "light, express"
+		},
+		"spectrum-HelpText-text: rgba(0, 0, 0, 0) | rgb(198, 198, 198) | rgb(198, 198, 198) | rgb(0, 0, 0)": {
+			"Disabled": "light, express"
+		},
+		"spectrum-HelpText: rgba(0, 0, 0, 0) | rgb(68, 68, 68) | rgb(68, 68, 68) | rgb(0, 0, 0)": {
+			"Disabled": "dark"
+		},
+		"spectrum-HelpText-text: rgba(0, 0, 0, 0) | rgb(68, 68, 68) | rgb(68, 68, 68) | rgb(0, 0, 0)": {
+			"Disabled": "dark"
+		}
+	}
+}

@@ -9,6 +9,7 @@
 			"!**/*.md",
 			"!**/*.d.imba.ts",
 			"!**/*.generated.*",
+			"!e2e/snapshots",
 			"!tools/why"
 		]
 	},

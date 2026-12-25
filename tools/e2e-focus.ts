@@ -18,21 +18,70 @@
  *     tested nothing at all, which is the worst possible failure for a tool like this. So
  *     every component named here has to be seen running its own snapshot tests, by name,
  *     and the run is failed if one is missing.
- *   - **A filtered `--update-snapshots` truncates the snapshot file** to only the tests that
+ *   - **A filtered `--update-snapshots` truncates bun's snapshot file** to only the tests that
  *     ran: 174 entries become 10. `--update` therefore runs against a copy and puts the new
- *     entries back into the full file itself, rather than letting bun rewrite it.
+ *     entries back into the full file itself, rather than letting bun rewrite it. The layout
+ *     and colour snapshots are not in that file any more but one file per component in
+ *     `e2e/snapshots/` (`e2e/file-snapshot.ts`), which a run rewrites only for what it ran;
+ *     their files are copied first all the same, and put back if the run proves nothing.
  *
  * It also refuses to answer when the question is wrong: a change to the tokens, the theme, a
  * file in `lib/` or the docs harness can land anywhere at all, so `--changed` escalates to
  * "run the whole suite" rather than reporting on a few components it happens to know about.
  */
-import { existsSync, readFileSync, rmSync, writeFileSync } from "node:fs";
+import { existsSync, mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 
 const root = join(import.meta.dir, "..");
 const componentsDir = join(root, "packages/components/src/components");
 const snapshotPath = join(root, "e2e/__snapshots__/smoke.test.ts.snap");
+/** One file per component and kind: `e2e/snapshots/<kind>/<id>.json`. */
+const fileSnapshotDir = join(root, "e2e/snapshots");
+const fileSnapshotKinds = ["layout", "colors"];
+
+/** The per-component snapshot files' text, by path; only `ids` when given, else all of them. */
+function readFileSnapshots(ids?: string[]): Map<string, string | null> {
+	const out = new Map<string, string | null>();
+	for (const kind of fileSnapshotKinds) {
+		const dir = join(fileSnapshotDir, kind);
+		const names = ids
+			? ids.map((id) => `${id}.json`)
+			: existsSync(dir)
+				? readdirSync(dir).filter((file) => file.endsWith(".json"))
+				: [];
+		for (const file of names) {
+			const path = join(dir, file);
+			out.set(path, existsSync(path) ? readFileSync(path, "utf8") : null);
+		}
+	}
+	return out;
+}
+
+/** Puts per-component snapshot files back as they were read; a file that wasn't there goes. */
+function restoreFileSnapshots(saved: Map<string, string | null>): void {
+	for (const [path, text] of saved) {
+		if (text === null) rmSync(path, { force: true });
+		else {
+			mkdirSync(join(path, ".."), { recursive: true });
+			writeFileSync(path, text);
+		}
+	}
+}
+
+/** What a run did to the per-component snapshot files: changed, new, by their repo path. */
+function fileSnapshotChanges(before: Map<string, string | null>): { changed: string[]; added: string[] } {
+	const now = readFileSnapshots();
+	const short = (path: string) => path.slice(root.length + 1);
+	const changed: string[] = [];
+	const added: string[] = [];
+	for (const [path, text] of now) {
+		const was = before.get(path);
+		if (was === undefined || was === null) added.push(short(path));
+		else if (was !== text) changed.push(short(path));
+	}
+	return { changed, added };
+}
 
 /** Every component in the library, by its folder name, which is also its id in the docs. */
 function allComponents(): string[] {
@@ -226,6 +275,7 @@ async function runSuite(args: string[], cwd: string): Promise<{ code: number; ou
 async function fullRun(concurrency: string): Promise<number> {
 	const before = existsSync(snapshotPath) ? readFileSync(snapshotPath, "utf8") : "";
 	const was = readSnapshots(before).length;
+	const filesBefore = readFileSnapshots();
 	const base = ["bun", "test", "e2e", "--timeout", "30000", "--max-concurrency", concurrency];
 
 	console.log(`Updating snapshots across the whole suite (${was} entries to start).\n`);
@@ -234,6 +284,7 @@ async function fullRun(concurrency: string): Promise<number> {
 	const now = readSnapshots(after).length;
 	if (update.code !== 0 || now === 0) {
 		if (before) writeFileSync(snapshotPath, before);
+		restoreFileSnapshots(filesBefore);
 		console.log(`\nThe update run did not finish (${now} entries were written, ${was} restored).`);
 		console.log("Nothing has been changed. If the machine ran out of memory, try --concurrency=2.");
 		return 1;
@@ -249,6 +300,11 @@ async function fullRun(concurrency: string): Promise<number> {
 		`  ${[...fresh.keys()].length - changed.length - added.length} identical, ${changed.length} changed, ${added.length} new, ${gone.length} gone`,
 	);
 	for (const key of [...changed, ...added, ...gone].slice(0, 20)) console.log(`    ${key}`);
+	const files = fileSnapshotChanges(filesBefore);
+	console.log(
+		`  Per-component files: ${filesBefore.size} before, ${files.changed.length} changed, ${files.added.length} new`,
+	);
+	for (const path of [...files.changed, ...files.added].slice(0, 20)) console.log(`    ${path}`);
 	console.log("\nNow running the whole suite again, to prove what was written holds.\n");
 
 	const verify = await runSuite(base, root);
@@ -332,6 +388,8 @@ async function main() {
 		console.log("There is no snapshot file to update yet. Run the whole suite once first.");
 		process.exit(2);
 	}
+	// the per-component files of what this run covers, to put back if it proves nothing
+	const filesBefore = readFileSnapshots(documented);
 
 	// bun prints the names of failing tests and no others, so the only way to see what actually
 	// ran — which is the whole question here — is to have it write the run out as JUnit and read
@@ -391,29 +449,40 @@ async function main() {
 	if (!ran.size) missing.push("(the run produced no report at all)");
 
 	if (update) {
-		const after = readFileSync(snapshotPath, "utf8");
+		const after = existsSync(snapshotPath) ? readFileSync(snapshotPath, "utf8") : "";
 		// If nothing can be read out of what bun just wrote, the file's shape has changed and
 		// this script no longer understands it. Splicing then would read as "every entry this
 		// run covered is obsolete" and delete them, so the file goes back as it was instead.
-		if (readSnapshots(after).length === 0) {
+		// A file with no entries at all is different: the run reached none of the tests kept
+		// there (they are only the Button's now), so there is nothing to splice.
+		const reachedNone = !after.includes("exports[");
+		if (!reachedNone && readSnapshots(after).length === 0) {
 			writeFileSync(snapshotPath, before);
 			console.log("\nPut the snapshot file back as it was: nothing could be read out of what the run wrote.");
 			console.log("The snapshot format has probably changed — check readSnapshots in tools/e2e-focus.ts.");
 			process.exit(1);
 		}
-		const { text, added, dropped } = spliceSnapshots(before, after, names);
+		const { text, added, dropped } = reachedNone
+			? { text: before, added: [], dropped: [] }
+			: spliceSnapshots(before, after, names);
 		const merged = readSnapshots(text).length;
 		const was = readSnapshots(before).length;
 		if (missing.length) {
 			writeFileSync(snapshotPath, before);
+			restoreFileSnapshots(filesBefore);
 			console.log(
-				`\nPut the snapshot file back as it was (${was} entries): the run did not cover what it should have.`,
+				`\nPut the snapshots back as they were (${was} entries, ${filesBefore.size} files): the run did not cover what it should have.`,
 			);
 		} else {
 			writeFileSync(snapshotPath, text);
 			console.log(`\nSnapshots: ${was} entries before, ${merged} after.`);
 			if (added.length) console.log(`  new: ${added.join(", ")}`);
 			if (dropped.length) console.log(`  gone: ${dropped.join(", ")}`);
+			const files = fileSnapshotChanges(filesBefore);
+			const touched = [...files.changed, ...files.added].filter((path) =>
+				documented.some((id) => path.endsWith(`/${id}.json`)),
+			);
+			console.log(`  Per-component files written: ${touched.length ? touched.join(", ") : "none changed"}`);
 		}
 	}
 

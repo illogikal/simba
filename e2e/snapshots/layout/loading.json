@@ -1,0 +1,429 @@
+{
+	"Default": {
+		"top": 0,
+		"width": 32,
+		"height": 32,
+		"parts": [
+			{
+				"part": "spectrum-Loading-box",
+				"top": 0,
+				"width": 32,
+				"height": 32
+			},
+			{
+				"part": "spectrum-ProgressCircle",
+				"top": 0,
+				"width": 32,
+				"height": 32
+			},
+			{
+				"part": "spectrum-ProgressCircle-track",
+				"top": 0,
+				"width": 32,
+				"height": 32
+			},
+			{
+				"part": "spectrum-ProgressCircle-fills",
+				"top": 0,
+				"width": 32,
+				"height": 32
+			},
+			{
+				"part": "spectrum-ProgressCircle-fillMask1",
+				"top": 0,
+				"width": 16,
+				"height": 32
+			},
+			{
+				"part": "spectrum-ProgressCircle-fillSubMask1",
+				"top": 0,
+				"width": 16,
+				"height": 32
+			},
+			{
+				"part": "spectrum-ProgressCircle-fill",
+				"top": 0,
+				"width": 32,
+				"height": 32
+			},
+			{
+				"part": "spectrum-ProgressCircle-fillMask2",
+				"top": 0,
+				"width": 16,
+				"height": 32
+			},
+			{
+				"part": "spectrum-ProgressCircle-fillSubMask2",
+				"top": 0,
+				"width": 16,
+				"height": 32
+			},
+			{
+				"part": "spectrum-ProgressCircle-fill",
+				"top": 0,
+				"width": 32,
+				"height": 32
+			}
+		]
+	},
+	"A wait of unknown length": {
+		"top": 0,
+		"height": 61,
+		"parts": [
+			{
+				"part": "spectrum-Loading-box",
+				"top": 0,
+				"height": 61
+			},
+			{
+				"part": "spectrum-ProgressCircle",
+				"top": 0,
+				"width": 32,
+				"height": 32
+			},
+			{
+				"part": "spectrum-ProgressCircle-track",
+				"top": 0,
+				"width": 32,
+				"height": 32
+			},
+			{
+				"part": "spectrum-ProgressCircle-fills",
+				"top": 0,
+				"width": 32,
+				"height": 32
+			},
+			{
+				"part": "spectrum-ProgressCircle-fillMask1",
+				"top": 0,
+				"width": 16,
+				"height": 32
+			},
+			{
+				"part": "spectrum-ProgressCircle-fillSubMask1",
+				"top": 0,
+				"width": 16,
+				"height": 32
+			},
+			{
+				"part": "spectrum-ProgressCircle-fill",
+				"top": 0,
+				"width": 32,
+				"height": 32
+			},
+			{
+				"part": "spectrum-ProgressCircle-fillMask2",
+				"top": 0,
+				"width": 16,
+				"height": 32
+			},
+			{
+				"part": "spectrum-ProgressCircle-fillSubMask2",
+				"top": 0,
+				"width": 16,
+				"height": 32
+			},
+			{
+				"part": "spectrum-ProgressCircle-fill",
+				"top": 0,
+				"width": 32,
+				"height": 32
+			},
+			{
+				"part": "spectrum-Loading-label",
+				"top": 44,
+				"height": 17
+			}
+		]
+	},
+	"Part of the way through": {
+		"top": 0,
+		"width": 32,
+		"height": 32,
+		"parts": [
+			{
+				"part": "spectrum-Loading-box",
+				"top": 0,
+				"width": 32,
+				"height": 32
+			},
+			{
+				"part": "spectrum-ProgressCircle",
+				"top": 0,
+				"width": 32,
+				"height": 32
+			},
+			{
+				"part": "spectrum-ProgressCircle-track",
+				"top": 0,
+				"width": 32,
+				"height": 32
+			},
+			{
+				"part": "spectrum-ProgressCircle-fills",
+				"top": 0,
+				"width": 32,
+				"height": 32
+			},
+			{
+				"part": "spectrum-ProgressCircle-fillMask1",
+				"top": 0,
+				"width": 16,
+				"height": 32
+			},
+			{
+				"part": "spectrum-ProgressCircle-fillSubMask1",
+				"top": 0,
+				"width": 16,
+				"height": 32
+			},
+			{
+				"part": "spectrum-ProgressCircle-fill",
+				"top": 0,
+				"width": 32,
+				"height": 32
+			},
+			{
+				"part": "spectrum-ProgressCircle-fillMask2",
+				"top": 0,
+				"width": 16,
+				"height": 32
+			},
+			{
+				"part": "spectrum-ProgressCircle-fillSubMask2",
+				"top": -6,
+				"width": 32,
+				"height": 35
+			},
+			{
+				"part": "spectrum-ProgressCircle-fill",
+				"top": -6,
+				"width": 45,
+				"height": 45
+			}
+		]
+	},
+	"In a panel": {
+		"top": 0,
+		"height": 61,
+		"parts": [
+			{
+				"part": "spectrum-Loading-box",
+				"top": 0,
+				"height": 61
+			},
+			{
+				"part": "spectrum-ProgressCircle",
+				"top": 0,
+				"width": 32,
+				"height": 32
+			},
+			{
+				"part": "spectrum-ProgressCircle-track",
+				"top": 0,
+				"width": 32,
+				"height": 32
+			},
+			{
+				"part": "spectrum-ProgressCircle-fills",
+				"top": 0,
+				"width": 32,
+				"height": 32
+			},
+			{
+				"part": "spectrum-ProgressCircle-fillMask1",
+				"top": 0,
+				"width": 16,
+				"height": 32
+			},
+			{
+				"part": "spectrum-ProgressCircle-fillSubMask1",
+				"top": 0,
+				"width": 16,
+				"height": 32
+			},
+			{
+				"part": "spectrum-ProgressCircle-fill",
+				"top": 0,
+				"width": 32,
+				"height": 32
+			},
+			{
+				"part": "spectrum-ProgressCircle-fillMask2",
+				"top": 0,
+				"width": 16,
+				"height": 32
+			},
+			{
+				"part": "spectrum-ProgressCircle-fillSubMask2",
+				"top": 0,
+				"width": 16,
+				"height": 32
+			},
+			{
+				"part": "spectrum-ProgressCircle-fill",
+				"top": 0,
+				"width": 32,
+				"height": 32
+			},
+			{
+				"part": "spectrum-Loading-label",
+				"top": 44,
+				"height": 17
+			}
+		]
+	},
+	"Over a panel": {
+		"top": 0,
+		"width": 928,
+		"height": 212,
+		"parts": [
+			{
+				"part": "spectrum-Loading-box",
+				"top": 90,
+				"width": 32,
+				"height": 32
+			},
+			{
+				"part": "spectrum-ProgressCircle",
+				"top": 90,
+				"width": 32,
+				"height": 32
+			},
+			{
+				"part": "spectrum-ProgressCircle-track",
+				"top": 90,
+				"width": 32,
+				"height": 32
+			},
+			{
+				"part": "spectrum-ProgressCircle-fills",
+				"top": 90,
+				"width": 32,
+				"height": 32
+			},
+			{
+				"part": "spectrum-ProgressCircle-fillMask1",
+				"top": 90,
+				"width": 16,
+				"height": 32
+			},
+			{
+				"part": "spectrum-ProgressCircle-fillSubMask1",
+				"top": 90,
+				"width": 16,
+				"height": 32
+			},
+			{
+				"part": "spectrum-ProgressCircle-fill",
+				"top": 90,
+				"width": 32,
+				"height": 32
+			},
+			{
+				"part": "spectrum-ProgressCircle-fillMask2",
+				"top": 90,
+				"width": 16,
+				"height": 32
+			},
+			{
+				"part": "spectrum-ProgressCircle-fillSubMask2",
+				"top": 90,
+				"width": 16,
+				"height": 32
+			},
+			{
+				"part": "spectrum-ProgressCircle-fill",
+				"top": 90,
+				"width": 32,
+				"height": 32
+			}
+		]
+	},
+	"An icon of your own": {
+		"top": 0,
+		"width": 22,
+		"height": 22,
+		"parts": [
+			{
+				"part": "spectrum-Loading-box",
+				"top": 0,
+				"width": 22,
+				"height": 22
+			},
+			{
+				"part": "spectrum-Loading-icon",
+				"top": 0,
+				"width": 22,
+				"height": 22
+			}
+		]
+	},
+	"After a delay": {
+		"top": 0,
+		"width": 32,
+		"height": 32,
+		"parts": [
+			{
+				"part": "spectrum-Loading-box",
+				"top": 0,
+				"width": 32,
+				"height": 32
+			},
+			{
+				"part": "spectrum-ProgressCircle",
+				"top": 0,
+				"width": 32,
+				"height": 32
+			},
+			{
+				"part": "spectrum-ProgressCircle-track",
+				"top": 0,
+				"width": 32,
+				"height": 32
+			},
+			{
+				"part": "spectrum-ProgressCircle-fills",
+				"top": 0,
+				"width": 32,
+				"height": 32
+			},
+			{
+				"part": "spectrum-ProgressCircle-fillMask1",
+				"top": 0,
+				"width": 16,
+				"height": 32
+			},
+			{
+				"part": "spectrum-ProgressCircle-fillSubMask1",
+				"top": 0,
+				"width": 16,
+				"height": 32
+			},
+			{
+				"part": "spectrum-ProgressCircle-fill",
+				"top": 0,
+				"width": 32,
+				"height": 32
+			},
+			{
+				"part": "spectrum-ProgressCircle-fillMask2",
+				"top": 0,
+				"width": 16,
+				"height": 32
+			},
+			{
+				"part": "spectrum-ProgressCircle-fillSubMask2",
+				"top": 0,
+				"width": 16,
+				"height": 32
+			},
+			{
+				"part": "spectrum-ProgressCircle-fill",
+				"top": 0,
+				"width": 32,
+				"height": 32
+			}
+		]
+	}
+}

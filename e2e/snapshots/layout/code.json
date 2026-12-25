@@ -1,0 +1,28 @@
+{
+	"Default": {
+		"top": 0,
+		"height": 19,
+		"parts": []
+	},
+	"Large": {
+		"top": 0,
+		"height": 24,
+		"parts": []
+	},
+	"Strong": {
+		"top": 0,
+		"height": 19,
+		"parts": [
+			{
+				"part": "spectrum-Code-strong",
+				"top": 0,
+				"height": 19
+			}
+		]
+	},
+	"Block of code": {
+		"top": 0,
+		"height": 67,
+		"parts": []
+	}
+}

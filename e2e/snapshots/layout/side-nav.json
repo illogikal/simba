@@ -1,0 +1,326 @@
+{
+	"Default": {
+		"top": 0,
+		"height": 120,
+		"parts": [
+			{
+				"part": "spectrum-SideNav-item",
+				"top": 0,
+				"height": 40
+			},
+			{
+				"part": "spectrum-SideNav-itemLink",
+				"top": 0,
+				"height": 36
+			},
+			{
+				"part": "spectrum-SideNav-link-text",
+				"top": 7,
+				"height": 20
+			},
+			{
+				"part": "spectrum-SideNav",
+				"top": 40,
+				"width": 220,
+				"height": 0
+			},
+			{
+				"part": "spectrum-SideNav-item",
+				"top": 40,
+				"height": 40
+			},
+			{
+				"part": "spectrum-SideNav-itemLink",
+				"top": 40,
+				"height": 36
+			},
+			{
+				"part": "spectrum-SideNav-link-text",
+				"top": 47,
+				"height": 20
+			},
+			{
+				"part": "spectrum-SideNav",
+				"top": 80,
+				"width": 220,
+				"height": 0
+			},
+			{
+				"part": "spectrum-SideNav-item",
+				"top": 80,
+				"height": 40
+			},
+			{
+				"part": "spectrum-SideNav-itemLink",
+				"top": 80,
+				"height": 36
+			},
+			{
+				"part": "spectrum-SideNav-link-text",
+				"top": 87,
+				"height": 20
+			},
+			{
+				"part": "spectrum-SideNav",
+				"top": 120,
+				"width": 220,
+				"height": 0
+			}
+		]
+	},
+	"With icons": {
+		"top": 0,
+		"height": 120,
+		"parts": [
+			{
+				"part": "spectrum-SideNav-item",
+				"top": 0,
+				"height": 40
+			},
+			{
+				"part": "spectrum-SideNav-itemLink",
+				"top": 0,
+				"height": 36
+			},
+			{
+				"part": "spectrum-SideNav-itemIcon",
+				"top": 7,
+				"width": 20,
+				"height": 20
+			},
+			{
+				"part": "spectrum-SideNav-link-text",
+				"top": 7,
+				"height": 20
+			},
+			{
+				"part": "spectrum-SideNav",
+				"top": 40,
+				"width": 220,
+				"height": 0
+			},
+			{
+				"part": "spectrum-SideNav-item",
+				"top": 40,
+				"height": 40
+			},
+			{
+				"part": "spectrum-SideNav-itemLink",
+				"top": 40,
+				"height": 36
+			},
+			{
+				"part": "spectrum-SideNav-itemIcon",
+				"top": 47,
+				"width": 20,
+				"height": 20
+			},
+			{
+				"part": "spectrum-SideNav-link-text",
+				"top": 47,
+				"height": 20
+			},
+			{
+				"part": "spectrum-SideNav",
+				"top": 80,
+				"width": 220,
+				"height": 0
+			},
+			{
+				"part": "spectrum-SideNav-item",
+				"top": 80,
+				"height": 40
+			},
+			{
+				"part": "spectrum-SideNav-itemLink",
+				"top": 80,
+				"height": 36
+			},
+			{
+				"part": "spectrum-SideNav-itemIcon",
+				"top": 87,
+				"width": 20,
+				"height": 20
+			},
+			{
+				"part": "spectrum-SideNav-link-text",
+				"top": 87,
+				"height": 20
+			},
+			{
+				"part": "spectrum-SideNav",
+				"top": 120,
+				"width": 220,
+				"height": 0
+			}
+		]
+	},
+	"Groups and headings": {
+		"top": 0,
+		"height": 202,
+		"parts": [
+			{
+				"part": "spectrum-SideNav-item",
+				"top": 0,
+				"height": 120
+			},
+			{
+				"part": "spectrum-SideNav-heading",
+				"top": 20,
+				"height": 16
+			},
+			{
+				"part": "spectrum-SideNav",
+				"top": 44,
+				"height": 76
+			},
+			{
+				"part": "spectrum-SideNav-item",
+				"top": 44,
+				"height": 38
+			},
+			{
+				"part": "spectrum-SideNav-itemLink",
+				"top": 44,
+				"height": 34
+			},
+			{
+				"part": "spectrum-SideNav-link-text",
+				"top": 51,
+				"height": 18
+			},
+			{
+				"part": "spectrum-SideNav",
+				"top": 82,
+				"width": 220,
+				"height": 0
+			},
+			{
+				"part": "spectrum-SideNav-item",
+				"top": 82,
+				"height": 38
+			},
+			{
+				"part": "spectrum-SideNav-itemLink",
+				"top": 82,
+				"height": 34
+			},
+			{
+				"part": "spectrum-SideNav-link-text",
+				"top": 89,
+				"height": 18
+			},
+			{
+				"part": "spectrum-SideNav",
+				"top": 120,
+				"width": 220,
+				"height": 0
+			},
+			{
+				"part": "spectrum-SideNav-item",
+				"top": 120,
+				"height": 82
+			},
+			{
+				"part": "spectrum-SideNav-heading",
+				"top": 140,
+				"height": 16
+			},
+			{
+				"part": "spectrum-SideNav",
+				"top": 164,
+				"height": 38
+			},
+			{
+				"part": "spectrum-SideNav-item",
+				"top": 164,
+				"height": 38
+			},
+			{
+				"part": "spectrum-SideNav-itemLink",
+				"top": 164,
+				"height": 34
+			},
+			{
+				"part": "spectrum-SideNav-link-text",
+				"top": 171,
+				"height": 18
+			},
+			{
+				"part": "spectrum-SideNav",
+				"top": 202,
+				"width": 220,
+				"height": 0
+			}
+		]
+	},
+	"Disabled": {
+		"top": 0,
+		"height": 120,
+		"parts": [
+			{
+				"part": "spectrum-SideNav-item",
+				"top": 0,
+				"height": 40
+			},
+			{
+				"part": "spectrum-SideNav-itemLink",
+				"top": 0,
+				"height": 36
+			},
+			{
+				"part": "spectrum-SideNav-link-text",
+				"top": 7,
+				"height": 20
+			},
+			{
+				"part": "spectrum-SideNav",
+				"top": 40,
+				"width": 220,
+				"height": 0
+			},
+			{
+				"part": "spectrum-SideNav-item",
+				"top": 40,
+				"height": 40
+			},
+			{
+				"part": "spectrum-SideNav-itemLink",
+				"top": 40,
+				"height": 36
+			},
+			{
+				"part": "spectrum-SideNav-link-text",
+				"top": 47,
+				"height": 20
+			},
+			{
+				"part": "spectrum-SideNav",
+				"top": 80,
+				"width": 220,
+				"height": 0
+			},
+			{
+				"part": "spectrum-SideNav-item",
+				"top": 80,
+				"height": 40
+			},
+			{
+				"part": "spectrum-SideNav-itemLink",
+				"top": 80,
+				"height": 36
+			},
+			{
+				"part": "spectrum-SideNav-link-text",
+				"top": 87,
+				"height": 20
+			},
+			{
+				"part": "spectrum-SideNav",
+				"top": 120,
+				"width": 220,
+				"height": 0
+			}
+		]
+	}
+}

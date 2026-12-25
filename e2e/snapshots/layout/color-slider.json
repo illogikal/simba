@@ -1,0 +1,713 @@
+{
+	"Hue": {
+		"top": 0,
+		"width": 240,
+		"height": 24,
+		"parts": [
+			{
+				"part": "spectrum-ColorSlider-checkerboard",
+				"top": 0,
+				"width": 240,
+				"height": 24
+			},
+			{
+				"part": "spectrum-ColorSlider-gradient",
+				"top": 0,
+				"width": 240,
+				"height": 24
+			},
+			{
+				"part": "spectrum-ColorSlider-handle",
+				"top": 4,
+				"width": 16,
+				"height": 16
+			},
+			{
+				"part": "spectrum-ColorHandle-inner",
+				"top": 6,
+				"width": 12,
+				"height": 12
+			},
+			{
+				"part": "spectrum-ColorLoupe",
+				"top": -55,
+				"width": 48,
+				"height": 64
+			},
+			{
+				"part": "spectrum-ColorLoupe-shape",
+				"top": -55,
+				"width": 48,
+				"height": 64
+			},
+			{
+				"part": "spectrum-ColorLoupe-checkerboard-background",
+				"top": -301,
+				"width": 0,
+				"height": 0
+			},
+			{
+				"part": "spectrum-ColorLoupe-checkerboard-pattern",
+				"top": -301,
+				"width": 0,
+				"height": 0
+			},
+			{
+				"part": "spectrum-ColorLoupe-checkerboard-pattern",
+				"top": -301,
+				"width": 0,
+				"height": 0
+			},
+			{
+				"part": "spectrum-ColorLoupe-inner-border",
+				"top": -55,
+				"width": 48,
+				"height": 64
+			},
+			{
+				"part": "spectrum-ColorLoupe-outer-border",
+				"top": -55,
+				"width": 48,
+				"height": 64
+			},
+			{
+				"part": "spectrum-ColorSlider-slider",
+				"top": 0,
+				"width": 240,
+				"height": 24
+			}
+		]
+	},
+	"How much color": {
+		"top": 0,
+		"width": 240,
+		"height": 24,
+		"parts": [
+			{
+				"part": "spectrum-ColorSlider-checkerboard",
+				"top": 0,
+				"width": 240,
+				"height": 24
+			},
+			{
+				"part": "spectrum-ColorSlider-gradient",
+				"top": 0,
+				"width": 240,
+				"height": 24
+			},
+			{
+				"part": "spectrum-ColorSlider-handle",
+				"top": 4,
+				"width": 16,
+				"height": 16
+			},
+			{
+				"part": "spectrum-ColorHandle-inner",
+				"top": 6,
+				"width": 12,
+				"height": 12
+			},
+			{
+				"part": "spectrum-ColorLoupe",
+				"top": -55,
+				"width": 48,
+				"height": 64
+			},
+			{
+				"part": "spectrum-ColorLoupe-shape",
+				"top": -55,
+				"width": 48,
+				"height": 64
+			},
+			{
+				"part": "spectrum-ColorLoupe-checkerboard-background",
+				"top": -309,
+				"width": 0,
+				"height": 0
+			},
+			{
+				"part": "spectrum-ColorLoupe-checkerboard-pattern",
+				"top": -309,
+				"width": 0,
+				"height": 0
+			},
+			{
+				"part": "spectrum-ColorLoupe-checkerboard-pattern",
+				"top": -309,
+				"width": 0,
+				"height": 0
+			},
+			{
+				"part": "spectrum-ColorLoupe-inner-border",
+				"top": -55,
+				"width": 48,
+				"height": 64
+			},
+			{
+				"part": "spectrum-ColorLoupe-outer-border",
+				"top": -55,
+				"width": 48,
+				"height": 64
+			},
+			{
+				"part": "spectrum-ColorSlider-slider",
+				"top": 0,
+				"width": 240,
+				"height": 24
+			}
+		]
+	},
+	"How opaque": {
+		"top": 0,
+		"width": 240,
+		"height": 24,
+		"parts": [
+			{
+				"part": "spectrum-ColorSlider-checkerboard",
+				"top": 0,
+				"width": 240,
+				"height": 24
+			},
+			{
+				"part": "spectrum-ColorSlider-gradient",
+				"top": 0,
+				"width": 240,
+				"height": 24
+			},
+			{
+				"part": "spectrum-ColorSlider-handle",
+				"top": 4,
+				"width": 16,
+				"height": 16
+			},
+			{
+				"part": "spectrum-ColorHandle-inner",
+				"top": 6,
+				"width": 12,
+				"height": 12
+			},
+			{
+				"part": "spectrum-ColorLoupe",
+				"top": -55,
+				"width": 48,
+				"height": 64
+			},
+			{
+				"part": "spectrum-ColorLoupe-shape",
+				"top": -55,
+				"width": 48,
+				"height": 64
+			},
+			{
+				"part": "spectrum-ColorLoupe-checkerboard-background",
+				"top": -301,
+				"width": 0,
+				"height": 0
+			},
+			{
+				"part": "spectrum-ColorLoupe-checkerboard-pattern",
+				"top": -301,
+				"width": 0,
+				"height": 0
+			},
+			{
+				"part": "spectrum-ColorLoupe-checkerboard-pattern",
+				"top": -301,
+				"width": 0,
+				"height": 0
+			},
+			{
+				"part": "spectrum-ColorLoupe-inner-border",
+				"top": -55,
+				"width": 48,
+				"height": 64
+			},
+			{
+				"part": "spectrum-ColorLoupe-outer-border",
+				"top": -55,
+				"width": 48,
+				"height": 64
+			},
+			{
+				"part": "spectrum-ColorSlider-slider",
+				"top": 0,
+				"width": 240,
+				"height": 24
+			}
+		]
+	},
+	"OKLCH lightness": {
+		"top": 0,
+		"width": 240,
+		"height": 24,
+		"parts": [
+			{
+				"part": "spectrum-ColorSlider-checkerboard",
+				"top": 0,
+				"width": 240,
+				"height": 24
+			},
+			{
+				"part": "spectrum-ColorSlider-gradient",
+				"top": 0,
+				"width": 240,
+				"height": 24
+			},
+			{
+				"part": "spectrum-ColorSlider-handle",
+				"top": 4,
+				"width": 16,
+				"height": 16
+			},
+			{
+				"part": "spectrum-ColorHandle-inner",
+				"top": 6,
+				"width": 12,
+				"height": 12
+			},
+			{
+				"part": "spectrum-ColorLoupe",
+				"top": -55,
+				"width": 48,
+				"height": 64
+			},
+			{
+				"part": "spectrum-ColorLoupe-shape",
+				"top": -55,
+				"width": 48,
+				"height": 64
+			},
+			{
+				"part": "spectrum-ColorLoupe-checkerboard-background",
+				"top": -309,
+				"width": 0,
+				"height": 0
+			},
+			{
+				"part": "spectrum-ColorLoupe-checkerboard-pattern",
+				"top": -309,
+				"width": 0,
+				"height": 0
+			},
+			{
+				"part": "spectrum-ColorLoupe-checkerboard-pattern",
+				"top": -309,
+				"width": 0,
+				"height": 0
+			},
+			{
+				"part": "spectrum-ColorLoupe-inner-border",
+				"top": -55,
+				"width": 48,
+				"height": 64
+			},
+			{
+				"part": "spectrum-ColorLoupe-outer-border",
+				"top": -55,
+				"width": 48,
+				"height": 64
+			},
+			{
+				"part": "spectrum-ColorSlider-slider",
+				"top": 0,
+				"width": 240,
+				"height": 24
+			}
+		]
+	},
+	"OKHSV": {
+		"top": 0,
+		"width": 240,
+		"height": 24,
+		"parts": [
+			{
+				"part": "spectrum-ColorSlider-checkerboard",
+				"top": 0,
+				"width": 240,
+				"height": 24
+			},
+			{
+				"part": "spectrum-ColorSlider-gradient",
+				"top": 0,
+				"width": 240,
+				"height": 24
+			},
+			{
+				"part": "spectrum-ColorSlider-handle",
+				"top": 4,
+				"width": 16,
+				"height": 16
+			},
+			{
+				"part": "spectrum-ColorHandle-inner",
+				"top": 6,
+				"width": 12,
+				"height": 12
+			},
+			{
+				"part": "spectrum-ColorLoupe",
+				"top": -55,
+				"width": 48,
+				"height": 64
+			},
+			{
+				"part": "spectrum-ColorLoupe-shape",
+				"top": -55,
+				"width": 48,
+				"height": 64
+			},
+			{
+				"part": "spectrum-ColorLoupe-checkerboard-background",
+				"top": -309,
+				"width": 0,
+				"height": 0
+			},
+			{
+				"part": "spectrum-ColorLoupe-checkerboard-pattern",
+				"top": -309,
+				"width": 0,
+				"height": 0
+			},
+			{
+				"part": "spectrum-ColorLoupe-checkerboard-pattern",
+				"top": -309,
+				"width": 0,
+				"height": 0
+			},
+			{
+				"part": "spectrum-ColorLoupe-inner-border",
+				"top": -55,
+				"width": 48,
+				"height": 64
+			},
+			{
+				"part": "spectrum-ColorLoupe-outer-border",
+				"top": -55,
+				"width": 48,
+				"height": 64
+			},
+			{
+				"part": "spectrum-ColorSlider-slider",
+				"top": 0,
+				"width": 240,
+				"height": 24
+			}
+		]
+	},
+	"A range of its own": {
+		"top": 0,
+		"width": 240,
+		"height": 24,
+		"parts": [
+			{
+				"part": "spectrum-ColorSlider-checkerboard",
+				"top": 0,
+				"width": 240,
+				"height": 24
+			},
+			{
+				"part": "spectrum-ColorSlider-gradient",
+				"top": 0,
+				"width": 240,
+				"height": 24
+			},
+			{
+				"part": "spectrum-ColorSlider-handle",
+				"top": 4,
+				"width": 16,
+				"height": 16
+			},
+			{
+				"part": "spectrum-ColorHandle-inner",
+				"top": 6,
+				"width": 12,
+				"height": 12
+			},
+			{
+				"part": "spectrum-ColorLoupe",
+				"top": -55,
+				"width": 48,
+				"height": 64
+			},
+			{
+				"part": "spectrum-ColorLoupe-shape",
+				"top": -55,
+				"width": 48,
+				"height": 64
+			},
+			{
+				"part": "spectrum-ColorLoupe-checkerboard-background",
+				"top": -309,
+				"width": 0,
+				"height": 0
+			},
+			{
+				"part": "spectrum-ColorLoupe-checkerboard-pattern",
+				"top": -309,
+				"width": 0,
+				"height": 0
+			},
+			{
+				"part": "spectrum-ColorLoupe-checkerboard-pattern",
+				"top": -309,
+				"width": 0,
+				"height": 0
+			},
+			{
+				"part": "spectrum-ColorLoupe-inner-border",
+				"top": -55,
+				"width": 48,
+				"height": 64
+			},
+			{
+				"part": "spectrum-ColorLoupe-outer-border",
+				"top": -55,
+				"width": 48,
+				"height": 64
+			},
+			{
+				"part": "spectrum-ColorSlider-slider",
+				"top": 0,
+				"width": 240,
+				"height": 24
+			}
+		]
+	},
+	"A range, mixed in OKLCH": {
+		"top": 0,
+		"width": 240,
+		"height": 24,
+		"parts": [
+			{
+				"part": "spectrum-ColorSlider-checkerboard",
+				"top": 0,
+				"width": 240,
+				"height": 24
+			},
+			{
+				"part": "spectrum-ColorSlider-gradient",
+				"top": 0,
+				"width": 240,
+				"height": 24
+			},
+			{
+				"part": "spectrum-ColorSlider-handle",
+				"top": 4,
+				"width": 16,
+				"height": 16
+			},
+			{
+				"part": "spectrum-ColorHandle-inner",
+				"top": 6,
+				"width": 12,
+				"height": 12
+			},
+			{
+				"part": "spectrum-ColorLoupe",
+				"top": -55,
+				"width": 48,
+				"height": 64
+			},
+			{
+				"part": "spectrum-ColorLoupe-shape",
+				"top": -55,
+				"width": 48,
+				"height": 64
+			},
+			{
+				"part": "spectrum-ColorLoupe-checkerboard-background",
+				"top": -309,
+				"width": 0,
+				"height": 0
+			},
+			{
+				"part": "spectrum-ColorLoupe-checkerboard-pattern",
+				"top": -309,
+				"width": 0,
+				"height": 0
+			},
+			{
+				"part": "spectrum-ColorLoupe-checkerboard-pattern",
+				"top": -309,
+				"width": 0,
+				"height": 0
+			},
+			{
+				"part": "spectrum-ColorLoupe-inner-border",
+				"top": -55,
+				"width": 48,
+				"height": 64
+			},
+			{
+				"part": "spectrum-ColorLoupe-outer-border",
+				"top": -55,
+				"width": 48,
+				"height": 64
+			},
+			{
+				"part": "spectrum-ColorSlider-slider",
+				"top": 0,
+				"width": 240,
+				"height": 24
+			}
+		]
+	},
+	"Vertical": {
+		"top": 0,
+		"width": 24,
+		"height": 240,
+		"parts": [
+			{
+				"part": "spectrum-ColorSlider-checkerboard",
+				"top": 0,
+				"width": 24,
+				"height": 240
+			},
+			{
+				"part": "spectrum-ColorSlider-gradient",
+				"top": 0,
+				"width": 24,
+				"height": 240
+			},
+			{
+				"part": "spectrum-ColorSlider-handle",
+				"top": 92,
+				"width": 16,
+				"height": 16
+			},
+			{
+				"part": "spectrum-ColorHandle-inner",
+				"top": 94,
+				"width": 12,
+				"height": 12
+			},
+			{
+				"part": "spectrum-ColorLoupe",
+				"top": 33,
+				"width": 48,
+				"height": 64
+			},
+			{
+				"part": "spectrum-ColorLoupe-shape",
+				"top": 33,
+				"width": 48,
+				"height": 64
+			},
+			{
+				"part": "spectrum-ColorLoupe-checkerboard-background",
+				"top": -301,
+				"width": 0,
+				"height": 0
+			},
+			{
+				"part": "spectrum-ColorLoupe-checkerboard-pattern",
+				"top": -301,
+				"width": 0,
+				"height": 0
+			},
+			{
+				"part": "spectrum-ColorLoupe-checkerboard-pattern",
+				"top": -301,
+				"width": 0,
+				"height": 0
+			},
+			{
+				"part": "spectrum-ColorLoupe-inner-border",
+				"top": 33,
+				"width": 48,
+				"height": 64
+			},
+			{
+				"part": "spectrum-ColorLoupe-outer-border",
+				"top": 33,
+				"width": 48,
+				"height": 64
+			},
+			{
+				"part": "spectrum-ColorSlider-slider",
+				"top": 0,
+				"width": 24,
+				"height": 240
+			}
+		]
+	},
+	"Disabled": {
+		"top": 0,
+		"width": 240,
+		"height": 24,
+		"parts": [
+			{
+				"part": "spectrum-ColorSlider-checkerboard",
+				"top": 0,
+				"width": 240,
+				"height": 24
+			},
+			{
+				"part": "spectrum-ColorSlider-gradient",
+				"top": -301,
+				"width": 0,
+				"height": 0
+			},
+			{
+				"part": "spectrum-ColorSlider-handle",
+				"top": 4,
+				"width": 16,
+				"height": 16
+			},
+			{
+				"part": "spectrum-ColorHandle-inner",
+				"top": -301,
+				"width": 0,
+				"height": 0
+			},
+			{
+				"part": "spectrum-ColorLoupe",
+				"top": -55,
+				"width": 48,
+				"height": 64
+			},
+			{
+				"part": "spectrum-ColorLoupe-shape",
+				"top": -55,
+				"width": 48,
+				"height": 64
+			},
+			{
+				"part": "spectrum-ColorLoupe-checkerboard-background",
+				"top": -301,
+				"width": 0,
+				"height": 0
+			},
+			{
+				"part": "spectrum-ColorLoupe-checkerboard-pattern",
+				"top": -301,
+				"width": 0,
+				"height": 0
+			},
+			{
+				"part": "spectrum-ColorLoupe-checkerboard-pattern",
+				"top": -301,
+				"width": 0,
+				"height": 0
+			},
+			{
+				"part": "spectrum-ColorLoupe-inner-border",
+				"top": -55,
+				"width": 48,
+				"height": 64
+			},
+			{
+				"part": "spectrum-ColorLoupe-outer-border",
+				"top": -55,
+				"width": 48,
+				"height": 64
+			},
+			{
+				"part": "spectrum-ColorSlider-slider",
+				"top": 0,
+				"width": 240,
+				"height": 24
+			}
+		]
+	}
+}

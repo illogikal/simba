@@ -1,0 +1,22 @@
+{
+	"Default": {
+		"top": 0,
+		"height": 24,
+		"parts": []
+	},
+	"Any of them": {
+		"top": 0,
+		"height": 24,
+		"parts": []
+	},
+	"Read only": {
+		"top": 0,
+		"height": 24,
+		"parts": []
+	},
+	"Disabled": {
+		"top": 0,
+		"height": 24,
+		"parts": []
+	}
+}

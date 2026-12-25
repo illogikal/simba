@@ -1,0 +1,14 @@
+{
+	"presets": [
+		"Open",
+		"Shut"
+	],
+	"rows": {
+		"spectrum-Underlay: rgba(0, 0, 0, 0.4) | rgb(41, 41, 41) | rgb(41, 41, 41) | rgb(0, 0, 0)": {
+			"every preset": "light, express"
+		},
+		"spectrum-Underlay: rgba(0, 0, 0, 0.6) | rgb(219, 219, 219) | rgb(219, 219, 219) | rgb(0, 0, 0)": {
+			"every preset": "dark"
+		}
+	}
+}

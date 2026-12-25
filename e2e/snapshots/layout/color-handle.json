@@ -1,0 +1,54 @@
+{
+	"Default": {
+		"top": 0,
+		"width": 16,
+		"height": 16,
+		"parts": [
+			{
+				"part": "spectrum-ColorHandle-inner",
+				"top": 2,
+				"width": 12,
+				"height": 12
+			}
+		]
+	},
+	"Focused": {
+		"top": 0,
+		"width": 32,
+		"height": 32,
+		"parts": [
+			{
+				"part": "spectrum-ColorHandle-inner",
+				"top": 2,
+				"width": 28,
+				"height": 28
+			}
+		]
+	},
+	"Part transparent": {
+		"top": 0,
+		"width": 16,
+		"height": 16,
+		"parts": [
+			{
+				"part": "spectrum-ColorHandle-inner",
+				"top": 2,
+				"width": 12,
+				"height": 12
+			}
+		]
+	},
+	"Disabled": {
+		"top": 0,
+		"width": 16,
+		"height": 16,
+		"parts": [
+			{
+				"part": "spectrum-ColorHandle-inner",
+				"top": -363,
+				"width": 0,
+				"height": 0
+			}
+		]
+	}
+}

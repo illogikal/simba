@@ -1,0 +1,71 @@
+{
+	"presets": [
+		"A color of its own",
+		"Default",
+		"Getting tight",
+		"Run out",
+		"Plenty left",
+		"Small, label beside",
+		"Across the row"
+	],
+	"rows": {
+		"spectrum-Meter: rgba(0, 0, 0, 0) | rgb(41, 41, 41) | rgb(41, 41, 41) | rgb(0, 0, 0)": {
+			"every preset": "light, express"
+		},
+		"spectrum-ProgressBar-label: rgba(0, 0, 0, 0) | rgb(41, 41, 41) | rgb(41, 41, 41) | rgb(0, 0, 0)": {
+			"every preset": "light, express"
+		},
+		"spectrum-ProgressBar-percentage: rgba(0, 0, 0, 0) | rgb(41, 41, 41) | rgb(41, 41, 41) | rgb(0, 0, 0)": {
+			"every preset": "light, express"
+		},
+		"spectrum-ProgressBar-track: rgb(225, 225, 225) | rgb(41, 41, 41) | rgb(41, 41, 41) | rgb(0, 0, 0)": {
+			"every preset": "light, express"
+		},
+		"spectrum-ProgressBar-fill: rgb(109, 70, 255) | rgb(41, 41, 41) | rgb(41, 41, 41) | rgb(0, 0, 0)": {
+			"A color of its own": "light, express"
+		},
+		"spectrum-Meter: rgba(0, 0, 0, 0) | rgb(219, 219, 219) | rgb(219, 219, 219) | rgb(0, 0, 0)": {
+			"every preset": "dark"
+		},
+		"spectrum-ProgressBar-label: rgba(0, 0, 0, 0) | rgb(219, 219, 219) | rgb(219, 219, 219) | rgb(0, 0, 0)": {
+			"every preset": "dark"
+		},
+		"spectrum-ProgressBar-percentage: rgba(0, 0, 0, 0) | rgb(219, 219, 219) | rgb(219, 219, 219) | rgb(0, 0, 0)": {
+			"every preset": "dark"
+		},
+		"spectrum-ProgressBar-track: rgb(50, 50, 50) | rgb(219, 219, 219) | rgb(219, 219, 219) | rgb(0, 0, 0)": {
+			"every preset": "dark"
+		},
+		"spectrum-ProgressBar-fill: rgb(109, 70, 255) | rgb(219, 219, 219) | rgb(219, 219, 219) | rgb(0, 0, 0)": {
+			"A color of its own": "dark"
+		},
+		"spectrum-ProgressBar-fill: rgb(59, 99, 251) | rgb(41, 41, 41) | rgb(41, 41, 41) | rgb(0, 0, 0)": {
+			"Default": "light, express",
+			"Small, label beside": "light, express",
+			"Across the row": "light, express"
+		},
+		"spectrum-ProgressBar-fill: rgb(86, 129, 255) | rgb(219, 219, 219) | rgb(219, 219, 219) | rgb(0, 0, 0)": {
+			"Default": "dark",
+			"Small, label beside": "dark",
+			"Across the row": "dark"
+		},
+		"spectrum-ProgressBar-fill: rgb(212, 91, 0) | rgb(41, 41, 41) | rgb(41, 41, 41) | rgb(0, 0, 0)": {
+			"Getting tight": "light, express"
+		},
+		"spectrum-ProgressBar-fill: rgb(224, 100, 0) | rgb(219, 219, 219) | rgb(219, 219, 219) | rgb(0, 0, 0)": {
+			"Getting tight": "dark"
+		},
+		"spectrum-ProgressBar-fill: rgb(240, 56, 35) | rgb(41, 41, 41) | rgb(41, 41, 41) | rgb(0, 0, 0)": {
+			"Run out": "light, express"
+		},
+		"spectrum-ProgressBar-fill: rgb(252, 67, 46) | rgb(219, 219, 219) | rgb(219, 219, 219) | rgb(0, 0, 0)": {
+			"Run out": "dark"
+		},
+		"spectrum-ProgressBar-fill: rgb(7, 147, 85) | rgb(41, 41, 41) | rgb(41, 41, 41) | rgb(0, 0, 0)": {
+			"Plenty left": "light, express"
+		},
+		"spectrum-ProgressBar-fill: rgb(9, 157, 89) | rgb(219, 219, 219) | rgb(219, 219, 219) | rgb(0, 0, 0)": {
+			"Plenty left": "dark"
+		}
+	}
+}

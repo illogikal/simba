@@ -1,0 +1,27 @@
+{
+	"Default": {
+		"top": 0,
+		"height": 17,
+		"parts": []
+	},
+	"Underline": {
+		"top": 0,
+		"height": 17,
+		"parts": []
+	},
+	"The whole line": {
+		"top": 0,
+		"height": 17,
+		"parts": []
+	},
+	"A thin stripe": {
+		"top": 0,
+		"height": 17,
+		"parts": []
+	},
+	"A color of your own": {
+		"top": 0,
+		"height": 17,
+		"parts": []
+	}
+}

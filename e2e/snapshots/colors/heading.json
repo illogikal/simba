@@ -1,0 +1,24 @@
+{
+	"presets": [
+		"Default",
+		"Large",
+		"Heavy",
+		"Light",
+		"Serif",
+		"Emphasized"
+	],
+	"rows": {
+		"spectrum-Heading: rgba(0, 0, 0, 0) | rgb(19, 19, 19) | rgb(19, 19, 19) | rgb(0, 0, 0)": {
+			"every preset": "light, express"
+		},
+		"spectrum-Heading: rgba(0, 0, 0, 0) | rgb(242, 242, 242) | rgb(242, 242, 242) | rgb(0, 0, 0)": {
+			"every preset": "dark"
+		},
+		"spectrum-Heading-emphasized: rgba(0, 0, 0, 0) | rgb(19, 19, 19) | rgb(19, 19, 19) | rgb(0, 0, 0)": {
+			"Emphasized": "light, express"
+		},
+		"spectrum-Heading-emphasized: rgba(0, 0, 0, 0) | rgb(242, 242, 242) | rgb(242, 242, 242) | rgb(0, 0, 0)": {
+			"Emphasized": "dark"
+		}
+	}
+}

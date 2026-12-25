@@ -1,0 +1,183 @@
+{
+	"presets": [
+		"Default",
+		"A wait of unknown length",
+		"Part of the way through",
+		"In a panel",
+		"Over a panel",
+		"An icon of your own",
+		"After a delay"
+	],
+	"rows": {
+		"spectrum-Loading: rgba(0, 0, 0, 0) | rgb(41, 41, 41) | rgb(41, 41, 41) | rgb(0, 0, 0)": {
+			"Default": "light, express",
+			"A wait of unknown length": "light, express",
+			"Part of the way through": "light, express",
+			"In a panel": "light, express",
+			"An icon of your own": "light, express",
+			"After a delay": "light, express"
+		},
+		"spectrum-Loading-box: rgba(0, 0, 0, 0) | rgb(41, 41, 41) | rgb(41, 41, 41) | rgb(0, 0, 0)": {
+			"every preset": "light, express"
+		},
+		"spectrum-ProgressCircle: rgba(0, 0, 0, 0) | rgb(41, 41, 41) | rgb(41, 41, 41) | rgb(0, 0, 0)": {
+			"Default": "light, express",
+			"A wait of unknown length": "light, express",
+			"Part of the way through": "light, express",
+			"In a panel": "light, express",
+			"Over a panel": "light, express",
+			"After a delay": "light, express"
+		},
+		"spectrum-ProgressCircle-track: rgba(0, 0, 0, 0) | rgb(218, 218, 218) | rgb(41, 41, 41) | rgb(0, 0, 0)": {
+			"Default": "light, express",
+			"A wait of unknown length": "light, express",
+			"Part of the way through": "light, express",
+			"In a panel": "light, express",
+			"Over a panel": "light, express",
+			"After a delay": "light, express"
+		},
+		"spectrum-ProgressCircle-fills: rgba(0, 0, 0, 0) | rgb(41, 41, 41) | rgb(41, 41, 41) | rgb(0, 0, 0)": {
+			"Default": "light, express",
+			"A wait of unknown length": "light, express",
+			"Part of the way through": "light, express",
+			"In a panel": "light, express",
+			"Over a panel": "light, express",
+			"After a delay": "light, express"
+		},
+		"spectrum-ProgressCircle-fillMask1: rgba(0, 0, 0, 0) | rgb(41, 41, 41) | rgb(41, 41, 41) | rgb(0, 0, 0)": {
+			"Default": "light, express",
+			"A wait of unknown length": "light, express",
+			"Part of the way through": "light, express",
+			"In a panel": "light, express",
+			"Over a panel": "light, express",
+			"After a delay": "light, express"
+		},
+		"spectrum-ProgressCircle-fillSubMask1: rgba(0, 0, 0, 0) | rgb(41, 41, 41) | rgb(41, 41, 41) | rgb(0, 0, 0)": {
+			"Default": "light, express",
+			"A wait of unknown length": "light, express",
+			"Part of the way through": "light, express",
+			"In a panel": "light, express",
+			"Over a panel": "light, express",
+			"After a delay": "light, express"
+		},
+		"spectrum-ProgressCircle-fill: rgba(0, 0, 0, 0) | rgb(59, 99, 251) | rgb(41, 41, 41) | rgb(0, 0, 0)": {
+			"Default": "light ×2, express ×2",
+			"A wait of unknown length": "light ×2, express ×2",
+			"Part of the way through": "light ×2, express ×2",
+			"In a panel": "light ×2, express ×2",
+			"Over a panel": "light ×2, express ×2",
+			"After a delay": "light ×2, express ×2"
+		},
+		"spectrum-ProgressCircle-fillMask2: rgba(0, 0, 0, 0) | rgb(41, 41, 41) | rgb(41, 41, 41) | rgb(0, 0, 0)": {
+			"Default": "light, express",
+			"A wait of unknown length": "light, express",
+			"Part of the way through": "light, express",
+			"In a panel": "light, express",
+			"Over a panel": "light, express",
+			"After a delay": "light, express"
+		},
+		"spectrum-ProgressCircle-fillSubMask2: rgba(0, 0, 0, 0) | rgb(41, 41, 41) | rgb(41, 41, 41) | rgb(0, 0, 0)": {
+			"Default": "light, express",
+			"A wait of unknown length": "light, express",
+			"Part of the way through": "light, express",
+			"In a panel": "light, express",
+			"Over a panel": "light, express",
+			"After a delay": "light, express"
+		},
+		"spectrum-Loading: rgba(0, 0, 0, 0) | rgb(219, 219, 219) | rgb(219, 219, 219) | rgb(0, 0, 0)": {
+			"Default": "dark",
+			"A wait of unknown length": "dark",
+			"Part of the way through": "dark",
+			"In a panel": "dark",
+			"An icon of your own": "dark",
+			"After a delay": "dark"
+		},
+		"spectrum-Loading-box: rgba(0, 0, 0, 0) | rgb(219, 219, 219) | rgb(219, 219, 219) | rgb(0, 0, 0)": {
+			"every preset": "dark"
+		},
+		"spectrum-ProgressCircle: rgba(0, 0, 0, 0) | rgb(219, 219, 219) | rgb(219, 219, 219) | rgb(0, 0, 0)": {
+			"Default": "dark",
+			"A wait of unknown length": "dark",
+			"Part of the way through": "dark",
+			"In a panel": "dark",
+			"Over a panel": "dark",
+			"After a delay": "dark"
+		},
+		"spectrum-ProgressCircle-track: rgba(0, 0, 0, 0) | rgb(57, 57, 57) | rgb(219, 219, 219) | rgb(0, 0, 0)": {
+			"Default": "dark",
+			"A wait of unknown length": "dark",
+			"Part of the way through": "dark",
+			"In a panel": "dark",
+			"Over a panel": "dark",
+			"After a delay": "dark"
+		},
+		"spectrum-ProgressCircle-fills: rgba(0, 0, 0, 0) | rgb(219, 219, 219) | rgb(219, 219, 219) | rgb(0, 0, 0)": {
+			"Default": "dark",
+			"A wait of unknown length": "dark",
+			"Part of the way through": "dark",
+			"In a panel": "dark",
+			"Over a panel": "dark",
+			"After a delay": "dark"
+		},
+		"spectrum-ProgressCircle-fillMask1: rgba(0, 0, 0, 0) | rgb(219, 219, 219) | rgb(219, 219, 219) | rgb(0, 0, 0)": {
+			"Default": "dark",
+			"A wait of unknown length": "dark",
+			"Part of the way through": "dark",
+			"In a panel": "dark",
+			"Over a panel": "dark",
+			"After a delay": "dark"
+		},
+		"spectrum-ProgressCircle-fillSubMask1: rgba(0, 0, 0, 0) | rgb(219, 219, 219) | rgb(219, 219, 219) | rgb(0, 0, 0)": {
+			"Default": "dark",
+			"A wait of unknown length": "dark",
+			"Part of the way through": "dark",
+			"In a panel": "dark",
+			"Over a panel": "dark",
+			"After a delay": "dark"
+		},
+		"spectrum-ProgressCircle-fill: rgba(0, 0, 0, 0) | rgb(86, 129, 255) | rgb(219, 219, 219) | rgb(0, 0, 0)": {
+			"Default": "dark ×2",
+			"A wait of unknown length": "dark ×2",
+			"Part of the way through": "dark ×2",
+			"In a panel": "dark ×2",
+			"Over a panel": "dark ×2",
+			"After a delay": "dark ×2"
+		},
+		"spectrum-ProgressCircle-fillMask2: rgba(0, 0, 0, 0) | rgb(219, 219, 219) | rgb(219, 219, 219) | rgb(0, 0, 0)": {
+			"Default": "dark",
+			"A wait of unknown length": "dark",
+			"Part of the way through": "dark",
+			"In a panel": "dark",
+			"Over a panel": "dark",
+			"After a delay": "dark"
+		},
+		"spectrum-ProgressCircle-fillSubMask2: rgba(0, 0, 0, 0) | rgb(219, 219, 219) | rgb(219, 219, 219) | rgb(0, 0, 0)": {
+			"Default": "dark",
+			"A wait of unknown length": "dark",
+			"Part of the way through": "dark",
+			"In a panel": "dark",
+			"Over a panel": "dark",
+			"After a delay": "dark"
+		},
+		"spectrum-Loading-label: rgba(0, 0, 0, 0) | rgb(41, 41, 41) | rgb(41, 41, 41) | rgb(0, 0, 0)": {
+			"A wait of unknown length": "light, express",
+			"In a panel": "light, express"
+		},
+		"spectrum-Loading-label: rgba(0, 0, 0, 0) | rgb(219, 219, 219) | rgb(219, 219, 219) | rgb(0, 0, 0)": {
+			"A wait of unknown length": "dark",
+			"In a panel": "dark"
+		},
+		"spectrum-Loading: rgba(248, 248, 248, 0.75) | rgb(41, 41, 41) | rgb(41, 41, 41) | rgb(0, 0, 0)": {
+			"Over a panel": "light, express"
+		},
+		"spectrum-Loading: rgba(27, 27, 27, 0.75) | rgb(219, 219, 219) | rgb(219, 219, 219) | rgb(0, 0, 0)": {
+			"Over a panel": "dark"
+		},
+		"spectrum-Loading-icon: rgba(0, 0, 0, 0) | rgb(41, 41, 41) | rgb(41, 41, 41) | rgb(41, 41, 41)": {
+			"An icon of your own": "light, express"
+		},
+		"spectrum-Loading-icon: rgba(0, 0, 0, 0) | rgb(219, 219, 219) | rgb(219, 219, 219) | rgb(219, 219, 219)": {
+			"An icon of your own": "dark"
+		}
+	}
+}

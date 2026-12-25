@@ -1,0 +1,243 @@
+{
+	"Default": {
+		"top": 0,
+		"height": 180,
+		"parts": [
+			{
+				"part": "spectrum-SplitView-pane",
+				"top": 0,
+				"height": 180
+			},
+			{
+				"part": "spectrum-SplitView-pane",
+				"top": 0,
+				"height": 180
+			},
+			{
+				"part": "spectrum-SplitView-splitter",
+				"top": 0,
+				"width": 2,
+				"height": 180
+			},
+			{
+				"part": "spectrum-SplitView-gripper",
+				"top": 78,
+				"width": 10,
+				"height": 24
+			}
+		]
+	},
+	"A bare bar": {
+		"top": 0,
+		"height": 180,
+		"parts": [
+			{
+				"part": "spectrum-SplitView-pane",
+				"top": 0,
+				"height": 180
+			},
+			{
+				"part": "spectrum-SplitView-pane",
+				"top": 0,
+				"height": 180
+			},
+			{
+				"part": "spectrum-SplitView-splitter",
+				"top": 0,
+				"width": 2,
+				"height": 180
+			}
+		]
+	},
+	"One above the other": {
+		"top": 0,
+		"height": 180,
+		"parts": [
+			{
+				"part": "spectrum-SplitView-pane",
+				"top": 0,
+				"height": 89
+			},
+			{
+				"part": "spectrum-SplitView-pane",
+				"top": 91,
+				"height": 89
+			},
+			{
+				"part": "spectrum-SplitView-splitter",
+				"top": 89,
+				"width": 420,
+				"height": 2
+			},
+			{
+				"part": "spectrum-SplitView-gripper",
+				"top": 85,
+				"width": 24,
+				"height": 10
+			}
+		]
+	},
+	"Foldable first pane": {
+		"top": 0,
+		"height": 180,
+		"parts": [
+			{
+				"part": "spectrum-SplitView-pane",
+				"top": 0,
+				"height": 180
+			},
+			{
+				"part": "spectrum-SplitView-pane",
+				"top": 0,
+				"height": 180
+			},
+			{
+				"part": "spectrum-SplitView-splitter",
+				"top": 0,
+				"width": 2,
+				"height": 180
+			},
+			{
+				"part": "spectrum-SplitView-gripper",
+				"top": 78,
+				"width": 10,
+				"height": 24
+			}
+		]
+	},
+	"Fixed": {
+		"top": 0,
+		"height": 180,
+		"parts": [
+			{
+				"part": "spectrum-SplitView-pane",
+				"top": 0,
+				"height": 180
+			},
+			{
+				"part": "spectrum-SplitView-pane",
+				"top": 0,
+				"height": 180
+			},
+			{
+				"part": "spectrum-SplitView-splitter",
+				"top": 0,
+				"width": 2,
+				"height": 180
+			},
+			{
+				"part": "spectrum-SplitView-gripper",
+				"top": 78,
+				"width": 10,
+				"height": 24
+			}
+		]
+	},
+	"Three panes": {
+		"top": 0,
+		"height": 180,
+		"parts": [
+			{
+				"part": "spectrum-SplitView-pane",
+				"top": 0,
+				"height": 180
+			},
+			{
+				"part": "spectrum-SplitView-pane",
+				"top": 0,
+				"height": 180
+			},
+			{
+				"part": "spectrum-SplitView-pane",
+				"top": 0,
+				"height": 180
+			},
+			{
+				"part": "spectrum-SplitView-splitter",
+				"top": 0,
+				"width": 2,
+				"height": 180
+			},
+			{
+				"part": "spectrum-SplitView-gripper",
+				"top": 78,
+				"width": 10,
+				"height": 24
+			},
+			{
+				"part": "spectrum-SplitView-splitter",
+				"top": 0,
+				"width": 2,
+				"height": 180
+			},
+			{
+				"part": "spectrum-SplitView-gripper",
+				"top": 78,
+				"width": 10,
+				"height": 24
+			}
+		]
+	},
+	"Four panes": {
+		"top": 0,
+		"height": 180,
+		"parts": [
+			{
+				"part": "spectrum-SplitView-pane",
+				"top": 0,
+				"height": 180
+			},
+			{
+				"part": "spectrum-SplitView-pane",
+				"top": 0,
+				"height": 180
+			},
+			{
+				"part": "spectrum-SplitView-pane",
+				"top": 0,
+				"height": 180
+			},
+			{
+				"part": "spectrum-SplitView-pane",
+				"top": 0,
+				"height": 180
+			},
+			{
+				"part": "spectrum-SplitView-splitter",
+				"top": 0,
+				"width": 2,
+				"height": 180
+			},
+			{
+				"part": "spectrum-SplitView-gripper",
+				"top": 78,
+				"width": 10,
+				"height": 24
+			},
+			{
+				"part": "spectrum-SplitView-splitter",
+				"top": 0,
+				"width": 2,
+				"height": 180
+			},
+			{
+				"part": "spectrum-SplitView-gripper",
+				"top": 78,
+				"width": 10,
+				"height": 24
+			},
+			{
+				"part": "spectrum-SplitView-splitter",
+				"top": 0,
+				"width": 2,
+				"height": 180
+			},
+			{
+				"part": "spectrum-SplitView-gripper",
+				"top": 78,
+				"width": 10,
+				"height": 24
+			}
+		]
+	}
+}

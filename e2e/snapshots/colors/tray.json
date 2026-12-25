@@ -1,0 +1,14 @@
+{
+	"presets": [
+		"Default",
+		"Must be answered"
+	],
+	"rows": {
+		"spectrum-Tray: rgb(255, 255, 255) | rgb(41, 41, 41) | rgb(41, 41, 41) | rgb(0, 0, 0)": {
+			"every preset": "light, express"
+		},
+		"spectrum-Tray: rgb(34, 34, 34) | rgb(219, 219, 219) | rgb(219, 219, 219) | rgb(0, 0, 0)": {
+			"every preset": "dark"
+		}
+	}
+}

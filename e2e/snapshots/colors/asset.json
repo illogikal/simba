@@ -1,0 +1,64 @@
+{
+	"presets": [
+		"Image",
+		"File",
+		"Folder",
+		"Image with nothing to show"
+	],
+	"rows": {
+		"spectrum-Asset: rgba(0, 0, 0, 0) | rgb(41, 41, 41) | rgb(41, 41, 41) | rgb(0, 0, 0)": {
+			"every preset": "light, express"
+		},
+		"spectrum-Asset-image: rgba(0, 0, 0, 0) | rgb(41, 41, 41) | rgb(41, 41, 41) | rgb(0, 0, 0)": {
+			"Image": "light, express"
+		},
+		"spectrum-Asset: rgba(0, 0, 0, 0) | rgb(219, 219, 219) | rgb(219, 219, 219) | rgb(0, 0, 0)": {
+			"every preset": "dark"
+		},
+		"spectrum-Asset-image: rgba(0, 0, 0, 0) | rgb(219, 219, 219) | rgb(219, 219, 219) | rgb(0, 0, 0)": {
+			"Image": "dark"
+		},
+		"spectrum-Asset-file: rgba(0, 0, 0, 0) | rgb(41, 41, 41) | rgb(41, 41, 41) | rgb(0, 0, 0)": {
+			"File": "light, express",
+			"Image with nothing to show": "light, express"
+		},
+		"spectrum-Asset-fileBackground: rgba(0, 0, 0, 0) | rgb(41, 41, 41) | rgb(41, 41, 41) | rgb(255, 255, 255)": {
+			"File": "light, express",
+			"Image with nothing to show": "light, express"
+		},
+		"spectrum-Asset-fileOutline: rgba(0, 0, 0, 0) | rgb(41, 41, 41) | rgb(41, 41, 41) | rgb(143, 143, 143)": {
+			"File": "light, express",
+			"Image with nothing to show": "light, express"
+		},
+		"spectrum-Asset-file: rgba(0, 0, 0, 0) | rgb(219, 219, 219) | rgb(219, 219, 219) | rgb(0, 0, 0)": {
+			"File": "dark",
+			"Image with nothing to show": "dark"
+		},
+		"spectrum-Asset-fileBackground: rgba(0, 0, 0, 0) | rgb(219, 219, 219) | rgb(219, 219, 219) | rgb(17, 17, 17)": {
+			"File": "dark",
+			"Image with nothing to show": "dark"
+		},
+		"spectrum-Asset-fileOutline: rgba(0, 0, 0, 0) | rgb(219, 219, 219) | rgb(219, 219, 219) | rgb(109, 109, 109)": {
+			"File": "dark",
+			"Image with nothing to show": "dark"
+		},
+		"spectrum-Asset-folder: rgba(0, 0, 0, 0) | rgb(41, 41, 41) | rgb(41, 41, 41) | rgb(0, 0, 0)": {
+			"Folder": "light, express"
+		},
+		"spectrum-Asset-folderBackground: rgba(0, 0, 0, 0) | rgb(41, 41, 41) | rgb(41, 41, 41) | rgb(225, 225, 225)": {
+			"Folder": "light, express"
+		},
+		"spectrum-Asset-folderOutline: rgba(0, 0, 0, 0) | rgb(41, 41, 41) | rgb(41, 41, 41) | rgb(143, 143, 143)": {
+			"Folder": "light, express"
+		},
+		"spectrum-Asset-folder: rgba(0, 0, 0, 0) | rgb(219, 219, 219) | rgb(219, 219, 219) | rgb(0, 0, 0)": {
+			"Folder": "dark"
+		},
+		"spectrum-Asset-folderBackground: rgba(0, 0, 0, 0) | rgb(219, 219, 219) | rgb(219, 219, 219) | rgb(50, 50, 50)": {
+			"Folder": "dark"
+		},
+		"spectrum-Asset-folderOutline: rgba(0, 0, 0, 0) | rgb(219, 219, 219) | rgb(219, 219, 219) | rgb(109, 109, 109)": {
+			"Folder": "dark"
+		}
+	}
+}

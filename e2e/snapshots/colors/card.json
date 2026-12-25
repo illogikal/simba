@@ -1,0 +1,108 @@
+{
+	"presets": [
+		"Default",
+		"Quiet",
+		"Horizontal",
+		"Picked"
+	],
+	"rows": {
+		"spectrum-Card: rgb(255, 255, 255) | rgb(233, 233, 233) | rgb(41, 41, 41) | rgb(0, 0, 0)": {
+			"Default": "light, express",
+			"Horizontal": "light, express"
+		},
+		"spectrum-Card-preview: rgba(0, 0, 0, 0) | rgb(41, 41, 41) | rgb(41, 41, 41) | rgb(0, 0, 0)": {
+			"Default": "light, express",
+			"Picked": "light, express"
+		},
+		"spectrum-Card-coverPhoto: rgb(233, 233, 233) | rgb(41, 41, 41) | rgb(41, 41, 41) | rgb(0, 0, 0)": {
+			"every preset": "light, express"
+		},
+		"spectrum-Card-body: rgba(0, 0, 0, 0) | rgb(41, 41, 41) | rgb(41, 41, 41) | rgb(0, 0, 0)": {
+			"every preset": "light, express"
+		},
+		"spectrum-Card-header: rgba(0, 0, 0, 0) | rgb(41, 41, 41) | rgb(41, 41, 41) | rgb(0, 0, 0)": {
+			"every preset": "light, express"
+		},
+		"spectrum-Card-title: rgba(0, 0, 0, 0) | rgb(19, 19, 19) | rgb(19, 19, 19) | rgb(0, 0, 0)": {
+			"every preset": "light, express"
+		},
+		"spectrum-Card-actionButton: rgba(0, 0, 0, 0) | rgb(41, 41, 41) | rgb(41, 41, 41) | rgb(0, 0, 0)": {
+			"every preset": "light, express"
+		},
+		"spectrum-Card-subtitle: rgba(0, 0, 0, 0) | rgb(19, 19, 19) | rgb(19, 19, 19) | rgb(0, 0, 0)": {
+			"every preset": "light, express"
+		},
+		"spectrum-Card-content: rgba(0, 0, 0, 0) | rgb(41, 41, 41) | rgb(41, 41, 41) | rgb(0, 0, 0)": {
+			"every preset": "light, express"
+		},
+		"spectrum-Card-description: rgba(0, 0, 0, 0) | rgb(41, 41, 41) | rgb(41, 41, 41) | rgb(0, 0, 0)": {
+			"every preset": "light, express"
+		},
+		"spectrum-Card-footer: rgba(0, 0, 0, 0) | rgb(225, 225, 225) | rgb(41, 41, 41) | rgb(0, 0, 0)": {
+			"Default": "light, express",
+			"Quiet": "light, express",
+			"Picked": "light, express"
+		},
+		"spectrum-Card: rgb(34, 34, 34) | rgb(44, 44, 44) | rgb(219, 219, 219) | rgb(0, 0, 0)": {
+			"Default": "dark",
+			"Horizontal": "dark"
+		},
+		"spectrum-Card-preview: rgba(0, 0, 0, 0) | rgb(219, 219, 219) | rgb(219, 219, 219) | rgb(0, 0, 0)": {
+			"Default": "dark",
+			"Picked": "dark"
+		},
+		"spectrum-Card-coverPhoto: rgb(44, 44, 44) | rgb(219, 219, 219) | rgb(219, 219, 219) | rgb(0, 0, 0)": {
+			"every preset": "dark"
+		},
+		"spectrum-Card-body: rgba(0, 0, 0, 0) | rgb(219, 219, 219) | rgb(219, 219, 219) | rgb(0, 0, 0)": {
+			"every preset": "dark"
+		},
+		"spectrum-Card-header: rgba(0, 0, 0, 0) | rgb(219, 219, 219) | rgb(219, 219, 219) | rgb(0, 0, 0)": {
+			"every preset": "dark"
+		},
+		"spectrum-Card-title: rgba(0, 0, 0, 0) | rgb(242, 242, 242) | rgb(242, 242, 242) | rgb(0, 0, 0)": {
+			"every preset": "dark"
+		},
+		"spectrum-Card-actionButton: rgba(0, 0, 0, 0) | rgb(219, 219, 219) | rgb(219, 219, 219) | rgb(0, 0, 0)": {
+			"every preset": "dark"
+		},
+		"spectrum-Card-subtitle: rgba(0, 0, 0, 0) | rgb(242, 242, 242) | rgb(242, 242, 242) | rgb(0, 0, 0)": {
+			"every preset": "dark"
+		},
+		"spectrum-Card-content: rgba(0, 0, 0, 0) | rgb(219, 219, 219) | rgb(219, 219, 219) | rgb(0, 0, 0)": {
+			"every preset": "dark"
+		},
+		"spectrum-Card-description: rgba(0, 0, 0, 0) | rgb(219, 219, 219) | rgb(219, 219, 219) | rgb(0, 0, 0)": {
+			"every preset": "dark"
+		},
+		"spectrum-Card-footer: rgba(0, 0, 0, 0) | rgb(50, 50, 50) | rgb(219, 219, 219) | rgb(0, 0, 0)": {
+			"Default": "dark",
+			"Quiet": "dark",
+			"Picked": "dark"
+		},
+		"spectrum-Card: rgba(0, 0, 0, 0) | rgba(0, 0, 0, 0) | rgb(41, 41, 41) | rgb(0, 0, 0)": {
+			"Quiet": "light, express"
+		},
+		"spectrum-Card-preview: rgb(233, 233, 233) | rgba(0, 0, 0, 0) | rgb(41, 41, 41) | rgb(0, 0, 0)": {
+			"Quiet": "light, express"
+		},
+		"spectrum-Card: rgba(0, 0, 0, 0) | rgba(0, 0, 0, 0) | rgb(219, 219, 219) | rgb(0, 0, 0)": {
+			"Quiet": "dark"
+		},
+		"spectrum-Card-preview: rgb(44, 44, 44) | rgba(0, 0, 0, 0) | rgb(219, 219, 219) | rgb(0, 0, 0)": {
+			"Quiet": "dark"
+		},
+		"spectrum-Card-preview: rgb(233, 233, 233) | rgb(233, 233, 233) | rgb(41, 41, 41) | rgb(0, 0, 0)": {
+			"Horizontal": "light, express"
+		},
+		"spectrum-Card-preview: rgb(44, 44, 44) | rgb(44, 44, 44) | rgb(219, 219, 219) | rgb(0, 0, 0)": {
+			"Horizontal": "dark"
+		},
+		"spectrum-Card: rgb(255, 255, 255) | rgb(93, 137, 255) | rgb(41, 41, 41) | rgb(0, 0, 0)": {
+			"Picked": "light, express"
+		},
+		"spectrum-Card: rgb(34, 34, 34) | rgb(52, 91, 248) | rgb(219, 219, 219) | rgb(0, 0, 0)": {
+			"Picked": "dark"
+		}
+	}
+}

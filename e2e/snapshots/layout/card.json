@@ -1,0 +1,233 @@
+{
+	"Default": {
+		"top": 0,
+		"height": 347,
+		"parts": [
+			{
+				"part": "spectrum-Card-preview",
+				"top": 1,
+				"width": 254,
+				"height": 169
+			},
+			{
+				"part": "spectrum-Card-coverPhoto",
+				"top": 1,
+				"width": 254,
+				"height": 169
+			},
+			{
+				"part": "spectrum-Card-body",
+				"top": 170,
+				"height": 127
+			},
+			{
+				"part": "spectrum-Card-header",
+				"top": 186,
+				"height": 18
+			},
+			{
+				"part": "spectrum-Card-title",
+				"top": 186,
+				"height": 18
+			},
+			{
+				"part": "spectrum-Card-actionButton",
+				"top": -301,
+				"width": 0,
+				"height": 0
+			},
+			{
+				"part": "spectrum-Card-subtitle",
+				"top": 205,
+				"height": 20
+			},
+			{
+				"part": "spectrum-Card-content",
+				"top": 233,
+				"height": 42
+			},
+			{
+				"part": "spectrum-Card-description",
+				"top": 233,
+				"height": 42
+			},
+			{
+				"part": "spectrum-Card-footer",
+				"top": 290,
+				"height": 56
+			}
+		]
+	},
+	"Quiet": {
+		"top": 0,
+		"height": 315,
+		"parts": [
+			{
+				"part": "spectrum-Card-preview",
+				"top": 0,
+				"width": 256,
+				"height": 171
+			},
+			{
+				"part": "spectrum-Card-coverPhoto",
+				"top": 2,
+				"width": 252,
+				"height": 167
+			},
+			{
+				"part": "spectrum-Card-body",
+				"top": 179,
+				"height": 88
+			},
+			{
+				"part": "spectrum-Card-header",
+				"top": 179,
+				"height": 18
+			},
+			{
+				"part": "spectrum-Card-title",
+				"top": 179,
+				"height": 18
+			},
+			{
+				"part": "spectrum-Card-actionButton",
+				"top": -301,
+				"width": 0,
+				"height": 0
+			},
+			{
+				"part": "spectrum-Card-subtitle",
+				"top": 197,
+				"height": 20
+			},
+			{
+				"part": "spectrum-Card-content",
+				"top": 225,
+				"height": 42
+			},
+			{
+				"part": "spectrum-Card-description",
+				"top": 225,
+				"height": 42
+			},
+			{
+				"part": "spectrum-Card-footer",
+				"top": 259,
+				"height": 56
+			}
+		]
+	},
+	"Horizontal": {
+		"top": 0,
+		"height": 106,
+		"parts": [
+			{
+				"part": "spectrum-Card-preview",
+				"top": 1,
+				"width": 104,
+				"height": 104
+			},
+			{
+				"part": "spectrum-Card-coverPhoto",
+				"top": 13,
+				"width": 80,
+				"height": 80
+			},
+			{
+				"part": "spectrum-Card-body",
+				"top": 1,
+				"height": 104
+			},
+			{
+				"part": "spectrum-Card-header",
+				"top": 13,
+				"height": 18
+			},
+			{
+				"part": "spectrum-Card-title",
+				"top": 13,
+				"height": 18
+			},
+			{
+				"part": "spectrum-Card-actionButton",
+				"top": -318,
+				"width": 0,
+				"height": 0
+			},
+			{
+				"part": "spectrum-Card-subtitle",
+				"top": 31,
+				"height": 20
+			},
+			{
+				"part": "spectrum-Card-content",
+				"top": 51,
+				"height": 42
+			},
+			{
+				"part": "spectrum-Card-description",
+				"top": 51,
+				"height": 42
+			}
+		]
+	},
+	"Picked": {
+		"top": 0,
+		"height": 347,
+		"parts": [
+			{
+				"part": "spectrum-Card-preview",
+				"top": 1,
+				"width": 254,
+				"height": 169
+			},
+			{
+				"part": "spectrum-Card-coverPhoto",
+				"top": 1,
+				"width": 254,
+				"height": 169
+			},
+			{
+				"part": "spectrum-Card-body",
+				"top": 170,
+				"height": 127
+			},
+			{
+				"part": "spectrum-Card-header",
+				"top": 186,
+				"height": 18
+			},
+			{
+				"part": "spectrum-Card-title",
+				"top": 186,
+				"height": 18
+			},
+			{
+				"part": "spectrum-Card-actionButton",
+				"top": -301,
+				"width": 0,
+				"height": 0
+			},
+			{
+				"part": "spectrum-Card-subtitle",
+				"top": 205,
+				"height": 20
+			},
+			{
+				"part": "spectrum-Card-content",
+				"top": 233,
+				"height": 42
+			},
+			{
+				"part": "spectrum-Card-description",
+				"top": 233,
+				"height": 42
+			},
+			{
+				"part": "spectrum-Card-footer",
+				"top": 290,
+				"height": 56
+			}
+		]
+	}
+}

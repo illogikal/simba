@@ -1,0 +1,165 @@
+{
+	"A color of its own": {
+		"top": 0,
+		"height": 66,
+		"parts": [
+			{
+				"part": "spectrum-ProgressBar-label",
+				"top": 6,
+				"height": 21
+			},
+			{
+				"part": "spectrum-ProgressBar-percentage",
+				"top": 33,
+				"height": 21
+			},
+			{
+				"part": "spectrum-ProgressBar-track",
+				"top": 58,
+				"width": 192,
+				"height": 8
+			},
+			{
+				"part": "spectrum-ProgressBar-fill",
+				"top": 58,
+				"width": 77,
+				"height": 8
+			}
+		]
+	},
+	"Default": {
+		"top": 0,
+		"height": 66,
+		"parts": [
+			{
+				"part": "spectrum-ProgressBar-label",
+				"top": 6,
+				"height": 21
+			},
+			{
+				"part": "spectrum-ProgressBar-percentage",
+				"top": 33,
+				"height": 21
+			},
+			{
+				"part": "spectrum-ProgressBar-track",
+				"top": 58,
+				"width": 192,
+				"height": 8
+			},
+			{
+				"part": "spectrum-ProgressBar-fill",
+				"top": 58,
+				"width": 77,
+				"height": 8
+			}
+		]
+	},
+	"No value yet": {
+		"top": 0,
+		"height": 39,
+		"parts": [
+			{
+				"part": "spectrum-ProgressBar-label",
+				"top": 6,
+				"height": 21
+			},
+			{
+				"part": "spectrum-ProgressBar-track",
+				"top": 31,
+				"width": 192,
+				"height": 8
+			},
+			{
+				"part": "spectrum-ProgressBar-fill",
+				"top": 31,
+				"width": 134,
+				"height": 8
+			}
+		]
+	},
+	"Label beside it": {
+		"top": 0,
+		"height": 62,
+		"parts": [
+			{
+				"part": "spectrum-ProgressBar-label",
+				"top": 6,
+				"height": 21
+			},
+			{
+				"part": "spectrum-ProgressBar-percentage",
+				"top": 33,
+				"height": 21
+			},
+			{
+				"part": "spectrum-ProgressBar-track",
+				"top": 54,
+				"width": 192,
+				"height": 8
+			},
+			{
+				"part": "spectrum-ProgressBar-fill",
+				"top": 54,
+				"width": 125,
+				"height": 8
+			}
+		]
+	},
+	"Words of its own": {
+		"top": 0,
+		"height": 66,
+		"parts": [
+			{
+				"part": "spectrum-ProgressBar-label",
+				"top": 6,
+				"height": 21
+			},
+			{
+				"part": "spectrum-ProgressBar-percentage",
+				"top": 33,
+				"height": 21
+			},
+			{
+				"part": "spectrum-ProgressBar-track",
+				"top": 58,
+				"width": 192,
+				"height": 8
+			},
+			{
+				"part": "spectrum-ProgressBar-fill",
+				"top": 58,
+				"width": 73,
+				"height": 8
+			}
+		]
+	},
+	"Large": {
+		"top": 0,
+		"height": 72,
+		"parts": [
+			{
+				"part": "spectrum-ProgressBar-label",
+				"top": 9,
+				"height": 21
+			},
+			{
+				"part": "spectrum-ProgressBar-percentage",
+				"top": 39,
+				"height": 21
+			},
+			{
+				"part": "spectrum-ProgressBar-track",
+				"top": 64,
+				"width": 200,
+				"height": 8
+			},
+			{
+				"part": "spectrum-ProgressBar-fill",
+				"top": 64,
+				"width": 160,
+				"height": 8
+			}
+		]
+	}
+}

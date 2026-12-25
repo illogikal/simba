@@ -2,7 +2,7 @@
 import type { IStateTreeNode } from "mobx-state-tree";
 import type { StoreActions, StoreModel } from "../../lib/store-tag";
 
-export declare const DATA_SELECT_KINDS: readonly ["countries", "us-states", "time-zones", "ca-provinces", "continents", "world-regions", "css-colors", "css-units", "measures", "nato-alphabet", "blood-types", "name-prefixes", "name-suffixes"];
+export declare const DATA_PICKER_KINDS: readonly ["countries", "us-states", "time-zones", "ca-provinces", "continents", "world-regions", "css-colors", "css-units", "measures", "nato-alphabet", "blood-types", "name-prefixes", "name-suffixes", "currencies", "languages", "calendars", "numbering-systems", "collations", "dialing-codes", "keyboard-keys"];
 
 export interface DataPickerProps {
 	options: string;
@@ -19,6 +19,8 @@ export interface DataPickerProps {
 	quiet: boolean;
 	validation: "valid" | "invalid" | "neutral";
 	helpText: string;
+	name: string;
+	autoComplete: string;
 	errorText: string;
 	fullWidth: boolean;
 	loading: boolean;
@@ -26,7 +28,7 @@ export interface DataPickerProps {
 	readOnly: boolean;
 	open: boolean;
 	active: number;
-	kind: "countries" | "us-states" | "time-zones" | "ca-provinces" | "continents" | "world-regions" | "css-colors" | "css-units" | "measures" | "nato-alphabet" | "blood-types" | "name-prefixes" | "name-suffixes";
+	kind: "countries" | "us-states" | "time-zones" | "ca-provinces" | "continents" | "world-regions" | "css-colors" | "css-units" | "measures" | "nato-alphabet" | "blood-types" | "name-prefixes" | "name-suffixes" | "currencies" | "languages" | "calendars" | "numbering-systems" | "collations" | "dialing-codes" | "keyboard-keys";
 	only: string;
 	except: string;
 	first: string;

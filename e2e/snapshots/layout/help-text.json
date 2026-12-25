@@ -1,0 +1,52 @@
+{
+	"Default": {
+		"top": 0,
+		"height": 25,
+		"parts": [
+			{
+				"part": "spectrum-HelpText-text",
+				"top": 0,
+				"height": 25
+			}
+		]
+	},
+	"What went wrong": {
+		"top": 0,
+		"height": 26,
+		"parts": [
+			{
+				"part": "spectrum-HelpText-validationIcon",
+				"top": 0,
+				"width": 20,
+				"height": 26
+			},
+			{
+				"part": "spectrum-HelpText-text",
+				"top": 0,
+				"height": 26
+			}
+		]
+	},
+	"Large": {
+		"top": 0,
+		"height": 33,
+		"parts": [
+			{
+				"part": "spectrum-HelpText-text",
+				"top": 0,
+				"height": 33
+			}
+		]
+	},
+	"Disabled": {
+		"top": 0,
+		"height": 25,
+		"parts": [
+			{
+				"part": "spectrum-HelpText-text",
+				"top": 0,
+				"height": 25
+			}
+		]
+	}
+}

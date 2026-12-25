@@ -1,0 +1,1030 @@
+{
+	"presets": [
+		"Default",
+		"Compact",
+		"Empty",
+		"Up to a limit",
+		"From the theme",
+		"With help text",
+		"Read only",
+		"Disabled"
+	],
+	"rows": {
+		"spectrum-ColorFieldGroup: rgba(0, 0, 0, 0) | rgb(41, 41, 41) | rgb(41, 41, 41) | rgb(0, 0, 0)": {
+			"Default": "light, express",
+			"Compact": "light, express",
+			"Up to a limit": "light, express",
+			"From the theme": "light, express",
+			"With help text": "light, express",
+			"Read only": "light, express",
+			"Disabled": "light, express"
+		},
+		"spectrum-ColorFieldGroup-row: rgba(0, 0, 0, 0) | rgb(41, 41, 41) | rgb(41, 41, 41) | rgb(0, 0, 0)": {
+			"Default": "light ×3, express ×3",
+			"Compact": "light ×4, express ×4",
+			"Up to a limit": "light ×3, express ×3",
+			"From the theme": "light ×2, express ×2",
+			"With help text": "light ×2, express ×2",
+			"Read only": "light ×2, express ×2",
+			"Disabled": "light ×2, express ×2"
+		},
+		"spectrum-ColorFieldGroup-handle: rgba(255, 255, 255, 0) | rgb(0, 0, 0) | rgb(80, 80, 80) | rgb(0, 0, 0)": {
+			"Default": "light ×3, express ×3",
+			"Compact": "light ×4, express ×4",
+			"Up to a limit": "light ×3, express ×3",
+			"From the theme": "light ×2, express ×2",
+			"With help text": "light ×2, express ×2"
+		},
+		"spectrum-ColorFieldGroup-grip: rgba(0, 0, 0, 0) | rgb(80, 80, 80) | rgb(80, 80, 80) | rgb(0, 0, 0)": {
+			"Default": "light ×3, express ×3",
+			"Compact": "light ×4, express ×4",
+			"Up to a limit": "light ×3, express ×3",
+			"From the theme": "light ×2, express ×2",
+			"With help text": "light ×2, express ×2",
+			"Read only": "light ×2, express ×2",
+			"Disabled": "light ×2, express ×2"
+		},
+		"spectrum-ColorFieldGroup-field: rgba(0, 0, 0, 0) | rgb(41, 41, 41) | rgb(41, 41, 41) | rgb(0, 0, 0)": {
+			"Default": "light ×3, express ×3",
+			"Compact": "light ×4, express ×4",
+			"Up to a limit": "light ×3, express ×3",
+			"From the theme": "light ×2, express ×2",
+			"With help text": "light ×2, express ×2",
+			"Read only": "light ×2, express ×2",
+			"Disabled": "light ×2, express ×2"
+		},
+		"spectrum-ColorField: rgba(0, 0, 0, 0) | rgb(41, 41, 41) | rgb(41, 41, 41) | rgb(0, 0, 0)": {
+			"Default": "light ×3, express ×3",
+			"Compact": "light ×4, express ×4",
+			"Up to a limit": "light ×3, express ×3",
+			"From the theme": "light ×2, express ×2",
+			"With help text": "light ×2, express ×2",
+			"Read only": "light ×2, express ×2",
+			"Disabled": "light ×2, express ×2"
+		},
+		"spectrum-ColorField-field: rgba(0, 0, 0, 0) | rgb(41, 41, 41) | rgb(41, 41, 41) | rgb(0, 0, 0)": {
+			"Default": "light ×3, express ×3",
+			"Compact": "light ×4, express ×4",
+			"Up to a limit": "light ×3, express ×3",
+			"From the theme": "light ×2, express ×2",
+			"With help text": "light ×2, express ×2",
+			"Read only": "light ×2, express ×2",
+			"Disabled": "light ×2, express ×2"
+		},
+		"spectrum-TextField-labelRow: rgba(0, 0, 0, 0) | rgb(41, 41, 41) | rgb(41, 41, 41) | rgb(0, 0, 0)": {
+			"Default": "light ×3, express ×3",
+			"Up to a limit": "light ×3, express ×3",
+			"With help text": "light ×2, express ×2",
+			"Read only": "light ×2, express ×2",
+			"Disabled": "light ×2, express ×2"
+		},
+		"spectrum-TextField-label: rgba(0, 0, 0, 0) | rgb(41, 41, 41) | rgb(41, 41, 41) | rgb(0, 0, 0)": {
+			"Default": "light ×3, express ×3",
+			"Up to a limit": "light ×3, express ×3",
+			"With help text": "light ×2, express ×2",
+			"Read only": "light ×2, express ×2",
+			"Disabled": "light ×2, express ×2"
+		},
+		"spectrum-FieldLabel: rgba(0, 0, 0, 0) | rgb(80, 80, 80) | rgb(80, 80, 80) | rgb(0, 0, 0)": {
+			"Default": "light ×3, express ×3",
+			"Empty": "light, express",
+			"Up to a limit": "light ×3, express ×3",
+			"With help text": "light ×2, express ×2",
+			"Read only": "light ×2, express ×2"
+		},
+		"spectrum-Textfield: rgba(0, 0, 0, 0) | rgb(41, 41, 41) | rgb(41, 41, 41) | rgb(0, 0, 0)": {
+			"Default": "light ×3, express ×3",
+			"Compact": "light ×4, express ×4",
+			"Up to a limit": "light ×3, express ×3",
+			"From the theme": "light ×2, express ×2",
+			"With help text": "light ×2, express ×2",
+			"Read only": "light ×2, express ×2",
+			"Disabled": "light ×2, express ×2"
+		},
+		"spectrum-Textfield-input: rgb(255, 255, 255) | rgb(143, 143, 143) | rgb(41, 41, 41) | rgb(0, 0, 0)": {
+			"Default": "light ×3, express ×3",
+			"Compact": "light ×4, express ×4",
+			"Up to a limit": "light ×3, express ×3",
+			"From the theme": "light ×2, express ×2",
+			"With help text": "light ×2, express ×2"
+		},
+		"spectrum-TextField-end: rgba(0, 0, 0, 0) | rgb(41, 41, 41) | rgb(41, 41, 41) | rgb(0, 0, 0)": {
+			"Default": "light ×3, express ×3",
+			"Compact": "light ×4, express ×4",
+			"Up to a limit": "light ×3, express ×3",
+			"From the theme": "light ×2, express ×2",
+			"With help text": "light ×2, express ×2",
+			"Read only": "light ×2, express ×2",
+			"Disabled": "light ×2, express ×2"
+		},
+		"spectrum-TextField-clear: rgba(0, 0, 0, 0) | rgb(41, 41, 41) | rgb(41, 41, 41) | rgb(0, 0, 0)": {
+			"Default": "light ×3, express ×3",
+			"Compact": "light ×4, express ×4",
+			"Up to a limit": "light ×3, express ×3",
+			"From the theme": "light ×2, express ×2",
+			"With help text": "light ×2, express ×2"
+		},
+		"spectrum-ClearButton: rgba(0, 0, 0, 0) | rgb(0, 0, 0) | rgb(41, 41, 41) | rgb(0, 0, 0)": {
+			"Default": "light ×3, express ×3",
+			"Compact": "light ×4, express ×4",
+			"Up to a limit": "light ×3, express ×3",
+			"From the theme": "light ×2, express ×2",
+			"With help text": "light ×2, express ×2"
+		},
+		"spectrum-ClearButton-fill: rgba(0, 0, 0, 0) | rgb(41, 41, 41) | rgb(41, 41, 41) | rgb(0, 0, 0)": {
+			"Default": "light ×3, express ×3",
+			"Compact": "light ×4, express ×4",
+			"Up to a limit": "light ×3, express ×3",
+			"From the theme": "light ×2, express ×2",
+			"With help text": "light ×2, express ×2"
+		},
+		"spectrum-ClearButton-icon: rgba(0, 0, 0, 0) | rgb(41, 41, 41) | rgb(41, 41, 41) | rgb(41, 41, 41)": {
+			"Default": "light ×3, express ×3",
+			"Compact": "light ×4, express ×4",
+			"Up to a limit": "light ×3, express ×3",
+			"From the theme": "light ×2, express ×2",
+			"With help text": "light ×2, express ×2"
+		},
+		"spectrum-UIIcon--large: rgba(0, 0, 0, 0) | rgb(41, 41, 41) | rgb(41, 41, 41) | rgb(41, 41, 41)": {
+			"Default": "light ×6, express ×6",
+			"Compact": "light ×8, express ×8",
+			"Up to a limit": "light ×6, express ×6",
+			"From the theme": "light ×4, express ×4",
+			"With help text": "light ×4, express ×4"
+		},
+		"spectrum-UIIcon--medium: rgba(0, 0, 0, 0) | rgb(41, 41, 41) | rgb(41, 41, 41) | rgb(41, 41, 41)": {
+			"Default": "light ×6, express ×6",
+			"Compact": "light ×8, express ×8",
+			"Up to a limit": "light ×6, express ×6",
+			"From the theme": "light ×4, express ×4",
+			"With help text": "light ×4, express ×4"
+		},
+		"spectrum-ColorField-end: rgba(0, 0, 0, 0) | rgb(41, 41, 41) | rgb(41, 41, 41) | rgb(0, 0, 0)": {
+			"Default": "light ×3, express ×3",
+			"Compact": "light ×4, express ×4",
+			"Up to a limit": "light ×3, express ×3",
+			"From the theme": "light ×2, express ×2",
+			"With help text": "light ×2, express ×2",
+			"Read only": "light ×2, express ×2",
+			"Disabled": "light ×2, express ×2"
+		},
+		"spectrum-ColorField-swatch: rgba(0, 0, 0, 0) | rgb(41, 41, 41) | rgb(41, 41, 41) | rgb(0, 0, 0)": {
+			"Default": "light ×3, express ×3",
+			"Compact": "light ×4, express ×4",
+			"Up to a limit": "light ×3, express ×3",
+			"From the theme": "light ×2, express ×2",
+			"With help text": "light ×2, express ×2",
+			"Read only": "light ×2, express ×2",
+			"Disabled": "light ×2, express ×2"
+		},
+		"spectrum-Swatch-fill: rgba(0, 0, 0, 0) | rgb(41, 41, 41) | rgb(41, 41, 41) | rgb(0, 0, 0)": {
+			"Default": "light ×3, express ×3",
+			"Compact": "light ×4, express ×4",
+			"Up to a limit": "light ×3, express ×3",
+			"From the theme": "light ×2, express ×2",
+			"With help text": "light ×2, express ×2",
+			"Read only": "light ×2, express ×2",
+			"Disabled": "light ×2, express ×2"
+		},
+		"spectrum-Popover-host: rgba(0, 0, 0, 0) | rgb(41, 41, 41) | rgb(41, 41, 41) | rgb(0, 0, 0)": {
+			"Default": "light ×3, express ×3",
+			"Compact": "light ×4, express ×4",
+			"Up to a limit": "light ×3, express ×3",
+			"From the theme": "light ×2, express ×2",
+			"With help text": "light ×2, express ×2"
+		},
+		"spectrum-Popover-popup: rgba(0, 0, 0, 0) | rgb(41, 41, 41) | rgb(41, 41, 41) | rgb(0, 0, 0)": {
+			"Default": "light ×3, express ×3",
+			"Compact": "light ×4, express ×4",
+			"Up to a limit": "light ×3, express ×3",
+			"From the theme": "light ×2, express ×2",
+			"With help text": "light ×2, express ×2"
+		},
+		"spectrum-Popover: rgb(255, 255, 255) | rgb(198, 198, 198) | rgb(41, 41, 41) | rgb(0, 0, 0)": {
+			"Default": "light ×3, express ×3",
+			"Compact": "light ×4, express ×4",
+			"Up to a limit": "light ×3, express ×3",
+			"From the theme": "light ×2, express ×2",
+			"With help text": "light ×2, express ×2"
+		},
+		"spectrum-ColorField-area: rgba(0, 0, 0, 0) | rgb(41, 41, 41) | rgb(41, 41, 41) | rgb(0, 0, 0)": {
+			"Default": "light ×3, express ×3",
+			"Compact": "light ×4, express ×4",
+			"Up to a limit": "light ×3, express ×3",
+			"From the theme": "light ×2, express ×2",
+			"With help text": "light ×2, express ×2"
+		},
+		"spectrum-ColorArea: rgba(0, 0, 0, 0) | rgba(0, 0, 0, 0.1) | rgb(41, 41, 41) | rgb(0, 0, 0)": {
+			"Default": "light ×3, express ×3",
+			"Compact": "light ×4, express ×4",
+			"Up to a limit": "light ×3, express ×3",
+			"From the theme": "light ×2, express ×2",
+			"With help text": "light ×2, express ×2"
+		},
+		"spectrum-ColorArea-gradient: rgb(128, 0, 255) | rgb(41, 41, 41) | rgb(41, 41, 41) | rgb(0, 0, 0)": {
+			"Default": "light, express",
+			"Compact": "light, express",
+			"Up to a limit": "light, express",
+			"With help text": "light, express"
+		},
+		"spectrum-ColorArea-handle: rgb(255, 255, 255) | rgb(255, 255, 255) | rgb(41, 41, 41) | rgb(0, 0, 0)": {
+			"Default": "light ×3, express ×3",
+			"Compact": "light ×4, express ×4",
+			"Up to a limit": "light ×3, express ×3",
+			"From the theme": "light ×2, express ×2",
+			"With help text": "light ×2, express ×2"
+		},
+		"spectrum-ColorHandle-inner: rgb(102, 51, 153) | rgb(41, 41, 41) | rgb(41, 41, 41) | rgb(0, 0, 0)": {
+			"Default": "light ×2, express ×2",
+			"Compact": "light ×2, express ×2",
+			"Up to a limit": "light ×2, express ×2",
+			"With help text": "light ×2, express ×2"
+		},
+		"spectrum-ColorLoupe: rgba(0, 0, 0, 0) | rgb(41, 41, 41) | rgb(41, 41, 41) | rgb(0, 0, 0)": {
+			"Default": "light ×9, express ×9",
+			"Compact": "light ×12, express ×12",
+			"Up to a limit": "light ×9, express ×9",
+			"From the theme": "light ×6, express ×6",
+			"With help text": "light ×6, express ×6"
+		},
+		"spectrum-ColorLoupe-shape: rgba(0, 0, 0, 0) | rgb(41, 41, 41) | rgb(41, 41, 41) | rgb(0, 0, 0)": {
+			"Default": "light ×9, express ×9",
+			"Compact": "light ×12, express ×12",
+			"Up to a limit": "light ×9, express ×9",
+			"From the theme": "light ×6, express ×6",
+			"With help text": "light ×6, express ×6"
+		},
+		"spectrum-ColorLoupe-checkerboard-background: rgba(0, 0, 0, 0) | rgb(41, 41, 41) | rgb(41, 41, 41) | rgb(255, 255, 255)": {
+			"Default": "light ×9, express ×9",
+			"Compact": "light ×12, express ×12",
+			"Up to a limit": "light ×9, express ×9",
+			"From the theme": "light ×6, express ×6",
+			"With help text": "light ×6, express ×6"
+		},
+		"spectrum-ColorLoupe-checkerboard-pattern: rgba(0, 0, 0, 0) | rgb(41, 41, 41) | rgb(41, 41, 41) | rgb(225, 225, 225)": {
+			"Default": "light ×18, express ×18",
+			"Compact": "light ×24, express ×24",
+			"Up to a limit": "light ×18, express ×18",
+			"From the theme": "light ×12, express ×12",
+			"With help text": "light ×12, express ×12"
+		},
+		"spectrum-ColorLoupe-inner-border: rgba(0, 0, 0, 0) | rgb(41, 41, 41) | rgb(41, 41, 41) | rgb(102, 51, 153)": {
+			"Default": "light ×2, express ×2",
+			"Compact": "light ×2, express ×2",
+			"Up to a limit": "light ×2, express ×2",
+			"With help text": "light ×2, express ×2"
+		},
+		"spectrum-ColorLoupe-outer-border: rgba(0, 0, 0, 0) | rgb(41, 41, 41) | rgb(41, 41, 41) | none": {
+			"Default": "light ×9, express ×9",
+			"Compact": "light ×12, express ×12",
+			"Up to a limit": "light ×9, express ×9",
+			"From the theme": "light ×6, express ×6",
+			"With help text": "light ×6, express ×6"
+		},
+		"spectrum-ColorArea-slider: rgb(255, 255, 255) | rgb(157, 150, 142) | rgb(157, 150, 142) | rgb(0, 0, 0)": {
+			"Default": "light ×6, express ×6",
+			"Compact": "light ×8, express ×8",
+			"Up to a limit": "light ×6, express ×6",
+			"From the theme": "light ×4, express ×4",
+			"With help text": "light ×4, express ×4"
+		},
+		"spectrum-ColorField-track: rgba(0, 0, 0, 0) | rgb(41, 41, 41) | rgb(41, 41, 41) | rgb(0, 0, 0)": {
+			"Default": "light ×6, express ×6",
+			"Compact": "light ×8, express ×8",
+			"Up to a limit": "light ×6, express ×6",
+			"From the theme": "light ×4, express ×4",
+			"With help text": "light ×4, express ×4"
+		},
+		"spectrum-ColorSlider: rgba(0, 0, 0, 0) | rgb(41, 41, 41) | rgb(41, 41, 41) | rgb(0, 0, 0)": {
+			"Default": "light ×6, express ×6",
+			"Compact": "light ×8, express ×8",
+			"Up to a limit": "light ×6, express ×6",
+			"From the theme": "light ×4, express ×4",
+			"With help text": "light ×4, express ×4"
+		},
+		"spectrum-ColorSlider-checkerboard: rgb(255, 255, 255) | rgb(41, 41, 41) | rgb(41, 41, 41) | rgb(0, 0, 0)": {
+			"Default": "light ×6, express ×6",
+			"Compact": "light ×8, express ×8",
+			"Up to a limit": "light ×6, express ×6",
+			"From the theme": "light ×4, express ×4",
+			"With help text": "light ×4, express ×4"
+		},
+		"spectrum-ColorSlider-gradient: rgba(0, 0, 0, 0) | rgb(41, 41, 41) | rgb(41, 41, 41) | rgb(0, 0, 0)": {
+			"Default": "light ×6, express ×6",
+			"Compact": "light ×8, express ×8",
+			"Up to a limit": "light ×6, express ×6",
+			"From the theme": "light ×4, express ×4",
+			"With help text": "light ×4, express ×4"
+		},
+		"spectrum-ColorSlider-handle: rgb(255, 255, 255) | rgb(255, 255, 255) | rgb(41, 41, 41) | rgb(0, 0, 0)": {
+			"Default": "light ×6, express ×6",
+			"Compact": "light ×8, express ×8",
+			"Up to a limit": "light ×6, express ×6",
+			"From the theme": "light ×4, express ×4",
+			"With help text": "light ×4, express ×4"
+		},
+		"spectrum-ColorHandle-inner: rgb(128, 0, 255) | rgb(41, 41, 41) | rgb(41, 41, 41) | rgb(0, 0, 0)": {
+			"Default": "light, express",
+			"Compact": "light, express",
+			"Up to a limit": "light, express",
+			"With help text": "light, express"
+		},
+		"spectrum-ColorLoupe-inner-border: rgba(0, 0, 0, 0) | rgb(41, 41, 41) | rgb(41, 41, 41) | rgb(128, 0, 255)": {
+			"Default": "light, express",
+			"Compact": "light, express",
+			"Up to a limit": "light, express",
+			"With help text": "light, express"
+		},
+		"spectrum-ColorSlider-slider: rgb(255, 255, 255) | rgb(157, 150, 142) | rgb(157, 150, 142) | rgb(0, 0, 0)": {
+			"Default": "light ×6, express ×6",
+			"Compact": "light ×8, express ×8",
+			"Up to a limit": "light ×6, express ×6",
+			"From the theme": "light ×4, express ×4",
+			"With help text": "light ×4, express ×4"
+		},
+		"spectrum-ColorFieldGroup-remove: rgba(0, 0, 0, 0) | rgb(41, 41, 41) | rgb(41, 41, 41) | rgb(0, 0, 0)": {
+			"Default": "light ×3, express ×3",
+			"Compact": "light ×4, express ×4",
+			"Up to a limit": "light ×3, express ×3",
+			"From the theme": "light ×2, express ×2",
+			"With help text": "light ×2, express ×2",
+			"Read only": "light ×2, express ×2",
+			"Disabled": "light ×2, express ×2"
+		},
+		"spectrum-CloseButton: rgba(0, 0, 0, 0) | rgba(0, 0, 0, 0) | rgb(41, 41, 41) | rgb(0, 0, 0)": {
+			"Default": "light ×3, express ×3",
+			"Compact": "light ×4, express ×4",
+			"Up to a limit": "light ×3, express ×3",
+			"From the theme": "light ×2, express ×2",
+			"With help text": "light ×2, express ×2",
+			"Read only": "light ×2, express ×2",
+			"Disabled": "light ×2, express ×2"
+		},
+		"spectrum-CloseButton-UIIcon: rgba(0, 0, 0, 0) | rgb(41, 41, 41) | rgb(41, 41, 41) | rgb(41, 41, 41)": {
+			"Default": "light ×3, express ×3",
+			"Compact": "light ×4, express ×4",
+			"Up to a limit": "light ×3, express ×3",
+			"From the theme": "light ×2, express ×2",
+			"With help text": "light ×2, express ×2"
+		},
+		"spectrum-ColorArea-gradient: rgb(0, 116, 255) | rgb(41, 41, 41) | rgb(41, 41, 41) | rgb(0, 0, 0)": {
+			"Default": "light, express",
+			"Compact": "light, express",
+			"Up to a limit": "light, express",
+			"With help text": "light, express"
+		},
+		"spectrum-ColorHandle-inner: rgb(38, 128, 235) | rgb(41, 41, 41) | rgb(41, 41, 41) | rgb(0, 0, 0)": {
+			"Default": "light ×2, express ×2",
+			"Compact": "light ×2, express ×2",
+			"Up to a limit": "light ×2, express ×2",
+			"With help text": "light ×2, express ×2"
+		},
+		"spectrum-ColorLoupe-inner-border: rgba(0, 0, 0, 0) | rgb(41, 41, 41) | rgb(41, 41, 41) | rgb(38, 128, 235)": {
+			"Default": "light ×2, express ×2",
+			"Compact": "light ×2, express ×2",
+			"Up to a limit": "light ×2, express ×2",
+			"With help text": "light ×2, express ×2"
+		},
+		"spectrum-ColorHandle-inner: rgb(0, 116, 255) | rgb(41, 41, 41) | rgb(41, 41, 41) | rgb(0, 0, 0)": {
+			"Default": "light, express",
+			"Compact": "light, express",
+			"Up to a limit": "light, express",
+			"With help text": "light, express"
+		},
+		"spectrum-ColorLoupe-inner-border: rgba(0, 0, 0, 0) | rgb(41, 41, 41) | rgb(41, 41, 41) | rgb(0, 116, 255)": {
+			"Default": "light, express",
+			"Compact": "light, express",
+			"Up to a limit": "light, express",
+			"With help text": "light, express"
+		},
+		"spectrum-ColorArea-gradient: rgb(255, 107, 0) | rgb(41, 41, 41) | rgb(41, 41, 41) | rgb(0, 0, 0)": {
+			"Default": "light, express",
+			"Compact": "light, express",
+			"Up to a limit": "light, express"
+		},
+		"spectrum-ColorHandle-inner: rgb(232, 131, 58) | rgb(41, 41, 41) | rgb(41, 41, 41) | rgb(0, 0, 0)": {
+			"Default": "light ×2, express ×2",
+			"Compact": "light ×2, express ×2",
+			"Up to a limit": "light ×2, express ×2"
+		},
+		"spectrum-ColorLoupe-inner-border: rgba(0, 0, 0, 0) | rgb(41, 41, 41) | rgb(41, 41, 41) | rgb(232, 131, 58)": {
+			"Default": "light ×2, express ×2",
+			"Compact": "light ×2, express ×2",
+			"Up to a limit": "light ×2, express ×2"
+		},
+		"spectrum-ColorHandle-inner: rgb(255, 107, 0) | rgb(41, 41, 41) | rgb(41, 41, 41) | rgb(0, 0, 0)": {
+			"Default": "light, express",
+			"Compact": "light, express",
+			"Up to a limit": "light, express"
+		},
+		"spectrum-ColorLoupe-inner-border: rgba(0, 0, 0, 0) | rgb(41, 41, 41) | rgb(41, 41, 41) | rgb(255, 107, 0)": {
+			"Default": "light, express",
+			"Compact": "light, express",
+			"Up to a limit": "light, express"
+		},
+		"spectrum-ColorFieldGroup: rgba(0, 0, 0, 0) | rgb(219, 219, 219) | rgb(219, 219, 219) | rgb(0, 0, 0)": {
+			"Default": "dark",
+			"Compact": "dark",
+			"Up to a limit": "dark",
+			"From the theme": "dark",
+			"With help text": "dark",
+			"Read only": "dark",
+			"Disabled": "dark"
+		},
+		"spectrum-ColorFieldGroup-row: rgba(0, 0, 0, 0) | rgb(219, 219, 219) | rgb(219, 219, 219) | rgb(0, 0, 0)": {
+			"Default": "dark ×3",
+			"Compact": "dark ×4",
+			"Up to a limit": "dark ×3",
+			"From the theme": "dark ×2",
+			"With help text": "dark ×2",
+			"Read only": "dark ×2",
+			"Disabled": "dark ×2"
+		},
+		"spectrum-ColorFieldGroup-handle: rgba(255, 255, 255, 0) | rgb(255, 255, 255) | rgb(175, 175, 175) | rgb(0, 0, 0)": {
+			"Default": "dark ×3",
+			"Compact": "dark ×4",
+			"Up to a limit": "dark ×3",
+			"From the theme": "dark ×2",
+			"With help text": "dark ×2"
+		},
+		"spectrum-ColorFieldGroup-grip: rgba(0, 0, 0, 0) | rgb(175, 175, 175) | rgb(175, 175, 175) | rgb(0, 0, 0)": {
+			"Default": "dark ×3",
+			"Compact": "dark ×4",
+			"Up to a limit": "dark ×3",
+			"From the theme": "dark ×2",
+			"With help text": "dark ×2",
+			"Read only": "dark ×2",
+			"Disabled": "dark ×2"
+		},
+		"spectrum-ColorFieldGroup-field: rgba(0, 0, 0, 0) | rgb(219, 219, 219) | rgb(219, 219, 219) | rgb(0, 0, 0)": {
+			"Default": "dark ×3",
+			"Compact": "dark ×4",
+			"Up to a limit": "dark ×3",
+			"From the theme": "dark ×2",
+			"With help text": "dark ×2",
+			"Read only": "dark ×2",
+			"Disabled": "dark ×2"
+		},
+		"spectrum-ColorField: rgba(0, 0, 0, 0) | rgb(219, 219, 219) | rgb(219, 219, 219) | rgb(0, 0, 0)": {
+			"Default": "dark ×3",
+			"Compact": "dark ×4",
+			"Up to a limit": "dark ×3",
+			"From the theme": "dark ×2",
+			"With help text": "dark ×2",
+			"Read only": "dark ×2",
+			"Disabled": "dark ×2"
+		},
+		"spectrum-ColorField-field: rgba(0, 0, 0, 0) | rgb(219, 219, 219) | rgb(219, 219, 219) | rgb(0, 0, 0)": {
+			"Default": "dark ×3",
+			"Compact": "dark ×4",
+			"Up to a limit": "dark ×3",
+			"From the theme": "dark ×2",
+			"With help text": "dark ×2",
+			"Read only": "dark ×2",
+			"Disabled": "dark ×2"
+		},
+		"spectrum-TextField-labelRow: rgba(0, 0, 0, 0) | rgb(219, 219, 219) | rgb(219, 219, 219) | rgb(0, 0, 0)": {
+			"Default": "dark ×3",
+			"Up to a limit": "dark ×3",
+			"With help text": "dark ×2",
+			"Read only": "dark ×2",
+			"Disabled": "dark ×2"
+		},
+		"spectrum-TextField-label: rgba(0, 0, 0, 0) | rgb(219, 219, 219) | rgb(219, 219, 219) | rgb(0, 0, 0)": {
+			"Default": "dark ×3",
+			"Up to a limit": "dark ×3",
+			"With help text": "dark ×2",
+			"Read only": "dark ×2",
+			"Disabled": "dark ×2"
+		},
+		"spectrum-FieldLabel: rgba(0, 0, 0, 0) | rgb(175, 175, 175) | rgb(175, 175, 175) | rgb(0, 0, 0)": {
+			"Default": "dark ×3",
+			"Empty": "dark",
+			"Up to a limit": "dark ×3",
+			"With help text": "dark ×2",
+			"Read only": "dark ×2"
+		},
+		"spectrum-Textfield: rgba(0, 0, 0, 0) | rgb(219, 219, 219) | rgb(219, 219, 219) | rgb(0, 0, 0)": {
+			"Default": "dark ×3",
+			"Compact": "dark ×4",
+			"Up to a limit": "dark ×3",
+			"From the theme": "dark ×2",
+			"With help text": "dark ×2",
+			"Read only": "dark ×2",
+			"Disabled": "dark ×2"
+		},
+		"spectrum-Textfield-input: rgb(17, 17, 17) | rgb(109, 109, 109) | rgb(219, 219, 219) | rgb(0, 0, 0)": {
+			"Default": "dark ×3",
+			"Compact": "dark ×4",
+			"Up to a limit": "dark ×3",
+			"From the theme": "dark ×2",
+			"With help text": "dark ×2"
+		},
+		"spectrum-TextField-end: rgba(0, 0, 0, 0) | rgb(219, 219, 219) | rgb(219, 219, 219) | rgb(0, 0, 0)": {
+			"Default": "dark ×3",
+			"Compact": "dark ×4",
+			"Up to a limit": "dark ×3",
+			"From the theme": "dark ×2",
+			"With help text": "dark ×2",
+			"Read only": "dark ×2",
+			"Disabled": "dark ×2"
+		},
+		"spectrum-TextField-clear: rgba(0, 0, 0, 0) | rgb(219, 219, 219) | rgb(219, 219, 219) | rgb(0, 0, 0)": {
+			"Default": "dark ×3",
+			"Compact": "dark ×4",
+			"Up to a limit": "dark ×3",
+			"From the theme": "dark ×2",
+			"With help text": "dark ×2"
+		},
+		"spectrum-ClearButton: rgba(0, 0, 0, 0) | rgb(255, 255, 255) | rgb(219, 219, 219) | rgb(0, 0, 0)": {
+			"Default": "dark ×3",
+			"Compact": "dark ×4",
+			"Up to a limit": "dark ×3",
+			"From the theme": "dark ×2",
+			"With help text": "dark ×2"
+		},
+		"spectrum-ClearButton-fill: rgba(0, 0, 0, 0) | rgb(219, 219, 219) | rgb(219, 219, 219) | rgb(0, 0, 0)": {
+			"Default": "dark ×3",
+			"Compact": "dark ×4",
+			"Up to a limit": "dark ×3",
+			"From the theme": "dark ×2",
+			"With help text": "dark ×2"
+		},
+		"spectrum-ClearButton-icon: rgba(0, 0, 0, 0) | rgb(219, 219, 219) | rgb(219, 219, 219) | rgb(219, 219, 219)": {
+			"Default": "dark ×3",
+			"Compact": "dark ×4",
+			"Up to a limit": "dark ×3",
+			"From the theme": "dark ×2",
+			"With help text": "dark ×2"
+		},
+		"spectrum-UIIcon--large: rgba(0, 0, 0, 0) | rgb(219, 219, 219) | rgb(219, 219, 219) | rgb(219, 219, 219)": {
+			"Default": "dark ×6",
+			"Compact": "dark ×8",
+			"Up to a limit": "dark ×6",
+			"From the theme": "dark ×4",
+			"With help text": "dark ×4"
+		},
+		"spectrum-UIIcon--medium: rgba(0, 0, 0, 0) | rgb(219, 219, 219) | rgb(219, 219, 219) | rgb(219, 219, 219)": {
+			"Default": "dark ×6",
+			"Compact": "dark ×8",
+			"Up to a limit": "dark ×6",
+			"From the theme": "dark ×4",
+			"With help text": "dark ×4"
+		},
+		"spectrum-ColorField-end: rgba(0, 0, 0, 0) | rgb(219, 219, 219) | rgb(219, 219, 219) | rgb(0, 0, 0)": {
+			"Default": "dark ×3",
+			"Compact": "dark ×4",
+			"Up to a limit": "dark ×3",
+			"From the theme": "dark ×2",
+			"With help text": "dark ×2",
+			"Read only": "dark ×2",
+			"Disabled": "dark ×2"
+		},
+		"spectrum-ColorField-swatch: rgba(0, 0, 0, 0) | rgb(219, 219, 219) | rgb(219, 219, 219) | rgb(0, 0, 0)": {
+			"Default": "dark ×3",
+			"Compact": "dark ×4",
+			"Up to a limit": "dark ×3",
+			"From the theme": "dark ×2",
+			"With help text": "dark ×2",
+			"Read only": "dark ×2",
+			"Disabled": "dark ×2"
+		},
+		"spectrum-Swatch-fill: rgba(0, 0, 0, 0) | rgb(219, 219, 219) | rgb(219, 219, 219) | rgb(0, 0, 0)": {
+			"Default": "dark ×3",
+			"Compact": "dark ×4",
+			"Up to a limit": "dark ×3",
+			"From the theme": "dark ×2",
+			"With help text": "dark ×2",
+			"Read only": "dark ×2",
+			"Disabled": "dark ×2"
+		},
+		"spectrum-Popover-host: rgba(0, 0, 0, 0) | rgb(219, 219, 219) | rgb(219, 219, 219) | rgb(0, 0, 0)": {
+			"Default": "dark ×3",
+			"Compact": "dark ×4",
+			"Up to a limit": "dark ×3",
+			"From the theme": "dark ×2",
+			"With help text": "dark ×2"
+		},
+		"spectrum-Popover-popup: rgba(0, 0, 0, 0) | rgb(219, 219, 219) | rgb(219, 219, 219) | rgb(0, 0, 0)": {
+			"Default": "dark ×3",
+			"Compact": "dark ×4",
+			"Up to a limit": "dark ×3",
+			"From the theme": "dark ×2",
+			"With help text": "dark ×2"
+		},
+		"spectrum-Popover: rgb(34, 34, 34) | rgb(68, 68, 68) | rgb(219, 219, 219) | rgb(0, 0, 0)": {
+			"Default": "dark ×3",
+			"Compact": "dark ×4",
+			"Up to a limit": "dark ×3",
+			"From the theme": "dark ×2",
+			"With help text": "dark ×2"
+		},
+		"spectrum-ColorField-area: rgba(0, 0, 0, 0) | rgb(219, 219, 219) | rgb(219, 219, 219) | rgb(0, 0, 0)": {
+			"Default": "dark ×3",
+			"Compact": "dark ×4",
+			"Up to a limit": "dark ×3",
+			"From the theme": "dark ×2",
+			"With help text": "dark ×2"
+		},
+		"spectrum-ColorArea: rgba(0, 0, 0, 0) | rgba(0, 0, 0, 0.1) | rgb(219, 219, 219) | rgb(0, 0, 0)": {
+			"Default": "dark ×3",
+			"Compact": "dark ×4",
+			"Up to a limit": "dark ×3",
+			"From the theme": "dark ×2",
+			"With help text": "dark ×2"
+		},
+		"spectrum-ColorArea-gradient: rgb(128, 0, 255) | rgb(219, 219, 219) | rgb(219, 219, 219) | rgb(0, 0, 0)": {
+			"Default": "dark",
+			"Compact": "dark",
+			"Up to a limit": "dark",
+			"With help text": "dark"
+		},
+		"spectrum-ColorArea-handle: rgb(255, 255, 255) | rgb(255, 255, 255) | rgb(219, 219, 219) | rgb(0, 0, 0)": {
+			"Default": "dark ×3",
+			"Compact": "dark ×4",
+			"Up to a limit": "dark ×3",
+			"From the theme": "dark ×2",
+			"With help text": "dark ×2"
+		},
+		"spectrum-ColorHandle-inner: rgb(102, 51, 153) | rgb(219, 219, 219) | rgb(219, 219, 219) | rgb(0, 0, 0)": {
+			"Default": "dark ×2",
+			"Compact": "dark ×2",
+			"Up to a limit": "dark ×2",
+			"With help text": "dark ×2"
+		},
+		"spectrum-ColorLoupe: rgba(0, 0, 0, 0) | rgb(219, 219, 219) | rgb(219, 219, 219) | rgb(0, 0, 0)": {
+			"Default": "dark ×9",
+			"Compact": "dark ×12",
+			"Up to a limit": "dark ×9",
+			"From the theme": "dark ×6",
+			"With help text": "dark ×6"
+		},
+		"spectrum-ColorLoupe-shape: rgba(0, 0, 0, 0) | rgb(219, 219, 219) | rgb(219, 219, 219) | rgb(0, 0, 0)": {
+			"Default": "dark ×9",
+			"Compact": "dark ×12",
+			"Up to a limit": "dark ×9",
+			"From the theme": "dark ×6",
+			"With help text": "dark ×6"
+		},
+		"spectrum-ColorLoupe-checkerboard-background: rgba(0, 0, 0, 0) | rgb(219, 219, 219) | rgb(219, 219, 219) | rgb(255, 255, 255)": {
+			"Default": "dark ×9",
+			"Compact": "dark ×12",
+			"Up to a limit": "dark ×9",
+			"From the theme": "dark ×6",
+			"With help text": "dark ×6"
+		},
+		"spectrum-ColorLoupe-checkerboard-pattern: rgba(0, 0, 0, 0) | rgb(219, 219, 219) | rgb(219, 219, 219) | rgb(219, 219, 219)": {
+			"Default": "dark ×18",
+			"Compact": "dark ×24",
+			"Up to a limit": "dark ×18",
+			"From the theme": "dark ×12",
+			"With help text": "dark ×12"
+		},
+		"spectrum-ColorLoupe-inner-border: rgba(0, 0, 0, 0) | rgb(219, 219, 219) | rgb(219, 219, 219) | rgb(102, 51, 153)": {
+			"Default": "dark ×2",
+			"Compact": "dark ×2",
+			"Up to a limit": "dark ×2",
+			"With help text": "dark ×2"
+		},
+		"spectrum-ColorLoupe-outer-border: rgba(0, 0, 0, 0) | rgb(219, 219, 219) | rgb(219, 219, 219) | none": {
+			"Default": "dark ×9",
+			"Compact": "dark ×12",
+			"Up to a limit": "dark ×9",
+			"From the theme": "dark ×6",
+			"With help text": "dark ×6"
+		},
+		"spectrum-ColorArea-slider: rgb(59, 59, 59) | rgb(157, 150, 142) | rgb(157, 150, 142) | rgb(0, 0, 0)": {
+			"Default": "dark ×6",
+			"Compact": "dark ×8",
+			"Up to a limit": "dark ×6",
+			"From the theme": "dark ×4",
+			"With help text": "dark ×4"
+		},
+		"spectrum-ColorField-track: rgba(0, 0, 0, 0) | rgb(219, 219, 219) | rgb(219, 219, 219) | rgb(0, 0, 0)": {
+			"Default": "dark ×6",
+			"Compact": "dark ×8",
+			"Up to a limit": "dark ×6",
+			"From the theme": "dark ×4",
+			"With help text": "dark ×4"
+		},
+		"spectrum-ColorSlider: rgba(0, 0, 0, 0) | rgb(219, 219, 219) | rgb(219, 219, 219) | rgb(0, 0, 0)": {
+			"Default": "dark ×6",
+			"Compact": "dark ×8",
+			"Up to a limit": "dark ×6",
+			"From the theme": "dark ×4",
+			"With help text": "dark ×4"
+		},
+		"spectrum-ColorSlider-checkerboard: rgb(255, 255, 255) | rgb(219, 219, 219) | rgb(219, 219, 219) | rgb(0, 0, 0)": {
+			"Default": "dark ×6",
+			"Compact": "dark ×8",
+			"Up to a limit": "dark ×6",
+			"From the theme": "dark ×4",
+			"With help text": "dark ×4"
+		},
+		"spectrum-ColorSlider-gradient: rgba(0, 0, 0, 0) | rgb(219, 219, 219) | rgb(219, 219, 219) | rgb(0, 0, 0)": {
+			"Default": "dark ×6",
+			"Compact": "dark ×8",
+			"Up to a limit": "dark ×6",
+			"From the theme": "dark ×4",
+			"With help text": "dark ×4"
+		},
+		"spectrum-ColorSlider-handle: rgb(255, 255, 255) | rgb(255, 255, 255) | rgb(219, 219, 219) | rgb(0, 0, 0)": {
+			"Default": "dark ×6",
+			"Compact": "dark ×8",
+			"Up to a limit": "dark ×6",
+			"From the theme": "dark ×4",
+			"With help text": "dark ×4"
+		},
+		"spectrum-ColorHandle-inner: rgb(128, 0, 255) | rgb(219, 219, 219) | rgb(219, 219, 219) | rgb(0, 0, 0)": {
+			"Default": "dark",
+			"Compact": "dark",
+			"Up to a limit": "dark",
+			"With help text": "dark"
+		},
+		"spectrum-ColorLoupe-inner-border: rgba(0, 0, 0, 0) | rgb(219, 219, 219) | rgb(219, 219, 219) | rgb(128, 0, 255)": {
+			"Default": "dark",
+			"Compact": "dark",
+			"Up to a limit": "dark",
+			"With help text": "dark"
+		},
+		"spectrum-ColorSlider-slider: rgb(59, 59, 59) | rgb(157, 150, 142) | rgb(157, 150, 142) | rgb(0, 0, 0)": {
+			"Default": "dark ×6",
+			"Compact": "dark ×8",
+			"Up to a limit": "dark ×6",
+			"From the theme": "dark ×4",
+			"With help text": "dark ×4"
+		},
+		"spectrum-ColorFieldGroup-remove: rgba(0, 0, 0, 0) | rgb(219, 219, 219) | rgb(219, 219, 219) | rgb(0, 0, 0)": {
+			"Default": "dark ×3",
+			"Compact": "dark ×4",
+			"Up to a limit": "dark ×3",
+			"From the theme": "dark ×2",
+			"With help text": "dark ×2",
+			"Read only": "dark ×2",
+			"Disabled": "dark ×2"
+		},
+		"spectrum-CloseButton: rgba(0, 0, 0, 0) | rgba(0, 0, 0, 0) | rgb(219, 219, 219) | rgb(0, 0, 0)": {
+			"Default": "dark ×3",
+			"Compact": "dark ×4",
+			"Up to a limit": "dark ×3",
+			"From the theme": "dark ×2",
+			"With help text": "dark ×2",
+			"Read only": "dark ×2",
+			"Disabled": "dark ×2"
+		},
+		"spectrum-CloseButton-UIIcon: rgba(0, 0, 0, 0) | rgb(219, 219, 219) | rgb(219, 219, 219) | rgb(219, 219, 219)": {
+			"Default": "dark ×3",
+			"Compact": "dark ×4",
+			"Up to a limit": "dark ×3",
+			"From the theme": "dark ×2",
+			"With help text": "dark ×2"
+		},
+		"spectrum-ColorArea-gradient: rgb(0, 116, 255) | rgb(219, 219, 219) | rgb(219, 219, 219) | rgb(0, 0, 0)": {
+			"Default": "dark",
+			"Compact": "dark",
+			"Up to a limit": "dark",
+			"With help text": "dark"
+		},
+		"spectrum-ColorHandle-inner: rgb(38, 128, 235) | rgb(219, 219, 219) | rgb(219, 219, 219) | rgb(0, 0, 0)": {
+			"Default": "dark ×2",
+			"Compact": "dark ×2",
+			"Up to a limit": "dark ×2",
+			"With help text": "dark ×2"
+		},
+		"spectrum-ColorLoupe-inner-border: rgba(0, 0, 0, 0) | rgb(219, 219, 219) | rgb(219, 219, 219) | rgb(38, 128, 235)": {
+			"Default": "dark ×2",
+			"Compact": "dark ×2",
+			"Up to a limit": "dark ×2",
+			"With help text": "dark ×2"
+		},
+		"spectrum-ColorHandle-inner: rgb(0, 116, 255) | rgb(219, 219, 219) | rgb(219, 219, 219) | rgb(0, 0, 0)": {
+			"Default": "dark",
+			"Compact": "dark",
+			"Up to a limit": "dark",
+			"With help text": "dark"
+		},
+		"spectrum-ColorLoupe-inner-border: rgba(0, 0, 0, 0) | rgb(219, 219, 219) | rgb(219, 219, 219) | rgb(0, 116, 255)": {
+			"Default": "dark",
+			"Compact": "dark",
+			"Up to a limit": "dark",
+			"With help text": "dark"
+		},
+		"spectrum-ColorArea-gradient: rgb(255, 107, 0) | rgb(219, 219, 219) | rgb(219, 219, 219) | rgb(0, 0, 0)": {
+			"Default": "dark",
+			"Compact": "dark",
+			"Up to a limit": "dark"
+		},
+		"spectrum-ColorHandle-inner: rgb(232, 131, 58) | rgb(219, 219, 219) | rgb(219, 219, 219) | rgb(0, 0, 0)": {
+			"Default": "dark ×2",
+			"Compact": "dark ×2",
+			"Up to a limit": "dark ×2"
+		},
+		"spectrum-ColorLoupe-inner-border: rgba(0, 0, 0, 0) | rgb(219, 219, 219) | rgb(219, 219, 219) | rgb(232, 131, 58)": {
+			"Default": "dark ×2",
+			"Compact": "dark ×2",
+			"Up to a limit": "dark ×2"
+		},
+		"spectrum-ColorHandle-inner: rgb(255, 107, 0) | rgb(219, 219, 219) | rgb(219, 219, 219) | rgb(0, 0, 0)": {
+			"Default": "dark",
+			"Compact": "dark",
+			"Up to a limit": "dark"
+		},
+		"spectrum-ColorLoupe-inner-border: rgba(0, 0, 0, 0) | rgb(219, 219, 219) | rgb(219, 219, 219) | rgb(255, 107, 0)": {
+			"Default": "dark",
+			"Compact": "dark",
+			"Up to a limit": "dark"
+		},
+		"spectrum-ColorArea-gradient: rgb(255, 0, 0) | rgb(41, 41, 41) | rgb(41, 41, 41) | rgb(0, 0, 0)": {
+			"Compact": "light, express"
+		},
+		"spectrum-ColorHandle-inner: rgb(27, 27, 27) | rgb(41, 41, 41) | rgb(41, 41, 41) | rgb(0, 0, 0)": {
+			"Compact": "light ×2, express ×2"
+		},
+		"spectrum-ColorLoupe-inner-border: rgba(0, 0, 0, 0) | rgb(41, 41, 41) | rgb(41, 41, 41) | rgb(27, 27, 27)": {
+			"Compact": "light ×2, express ×2"
+		},
+		"spectrum-ColorHandle-inner: rgb(255, 0, 0) | rgb(41, 41, 41) | rgb(41, 41, 41) | rgb(0, 0, 0)": {
+			"Compact": "light, express"
+		},
+		"spectrum-ColorLoupe-inner-border: rgba(0, 0, 0, 0) | rgb(41, 41, 41) | rgb(41, 41, 41) | rgb(255, 0, 0)": {
+			"Compact": "light, express"
+		},
+		"spectrum-ColorArea-gradient: rgb(255, 0, 0) | rgb(219, 219, 219) | rgb(219, 219, 219) | rgb(0, 0, 0)": {
+			"Compact": "dark"
+		},
+		"spectrum-ColorHandle-inner: rgb(27, 27, 27) | rgb(219, 219, 219) | rgb(219, 219, 219) | rgb(0, 0, 0)": {
+			"Compact": "dark ×2"
+		},
+		"spectrum-ColorLoupe-inner-border: rgba(0, 0, 0, 0) | rgb(219, 219, 219) | rgb(219, 219, 219) | rgb(27, 27, 27)": {
+			"Compact": "dark ×2"
+		},
+		"spectrum-ColorHandle-inner: rgb(255, 0, 0) | rgb(219, 219, 219) | rgb(219, 219, 219) | rgb(0, 0, 0)": {
+			"Compact": "dark"
+		},
+		"spectrum-ColorLoupe-inner-border: rgba(0, 0, 0, 0) | rgb(219, 219, 219) | rgb(219, 219, 219) | rgb(255, 0, 0)": {
+			"Compact": "dark"
+		},
+		"spectrum-ColorFieldGroup-host: rgba(0, 0, 0, 0) | rgb(41, 41, 41) | rgb(41, 41, 41) | rgb(0, 0, 0)": {
+			"Empty": "light, express"
+		},
+		"spectrum-ColorFieldGroup-label: rgba(0, 0, 0, 0) | rgb(41, 41, 41) | rgb(41, 41, 41) | rgb(0, 0, 0)": {
+			"Empty": "light, express"
+		},
+		"spectrum-ColorFieldGroup-none: rgba(0, 0, 0, 0) | rgb(80, 80, 80) | rgb(80, 80, 80) | rgb(0, 0, 0)": {
+			"Empty": "light, express"
+		},
+		"spectrum-ColorFieldGroup-add: rgba(0, 0, 0, 0) | rgb(41, 41, 41) | rgb(41, 41, 41) | rgb(0, 0, 0)": {
+			"Empty": "light, express"
+		},
+		"spectrum-Button: rgba(0, 0, 0, 0) | rgb(218, 218, 218) | rgb(41, 41, 41) | rgb(0, 0, 0)": {
+			"Empty": "light, express"
+		},
+		"spectrum-Button-content: rgba(0, 0, 0, 0) | rgb(41, 41, 41) | rgb(41, 41, 41) | rgb(0, 0, 0)": {
+			"Empty": "light, express"
+		},
+		"spectrum-Button-label: rgba(0, 0, 0, 0) | rgb(41, 41, 41) | rgb(41, 41, 41) | rgb(0, 0, 0)": {
+			"Empty": "light, express"
+		},
+		"spectrum-Button-status: rgba(0, 0, 0, 0) | rgb(41, 41, 41) | rgb(41, 41, 41) | rgb(0, 0, 0)": {
+			"Empty": "light, express"
+		},
+		"spectrum-ColorFieldGroup-host: rgba(0, 0, 0, 0) | rgb(219, 219, 219) | rgb(219, 219, 219) | rgb(0, 0, 0)": {
+			"Empty": "dark"
+		},
+		"spectrum-ColorFieldGroup-label: rgba(0, 0, 0, 0) | rgb(219, 219, 219) | rgb(219, 219, 219) | rgb(0, 0, 0)": {
+			"Empty": "dark"
+		},
+		"spectrum-ColorFieldGroup-none: rgba(0, 0, 0, 0) | rgb(175, 175, 175) | rgb(175, 175, 175) | rgb(0, 0, 0)": {
+			"Empty": "dark"
+		},
+		"spectrum-ColorFieldGroup-add: rgba(0, 0, 0, 0) | rgb(219, 219, 219) | rgb(219, 219, 219) | rgb(0, 0, 0)": {
+			"Empty": "dark"
+		},
+		"spectrum-Button: rgba(0, 0, 0, 0) | rgb(57, 57, 57) | rgb(219, 219, 219) | rgb(0, 0, 0)": {
+			"Empty": "dark"
+		},
+		"spectrum-Button-content: rgba(0, 0, 0, 0) | rgb(219, 219, 219) | rgb(219, 219, 219) | rgb(0, 0, 0)": {
+			"Empty": "dark"
+		},
+		"spectrum-Button-label: rgba(0, 0, 0, 0) | rgb(219, 219, 219) | rgb(219, 219, 219) | rgb(0, 0, 0)": {
+			"Empty": "dark"
+		},
+		"spectrum-Button-status: rgba(0, 0, 0, 0) | rgb(219, 219, 219) | rgb(219, 219, 219) | rgb(0, 0, 0)": {
+			"Empty": "dark"
+		},
+		"spectrum-ColorArea-gradient: rgb(0, 53, 255) | rgb(41, 41, 41) | rgb(41, 41, 41) | rgb(0, 0, 0)": {
+			"From the theme": "light, express"
+		},
+		"spectrum-ColorHandle-inner: rgb(59, 99, 251) | rgb(41, 41, 41) | rgb(41, 41, 41) | rgb(0, 0, 0)": {
+			"From the theme": "light ×2, express ×2"
+		},
+		"spectrum-ColorLoupe-inner-border: rgba(0, 0, 0, 0) | rgb(41, 41, 41) | rgb(41, 41, 41) | rgb(59, 99, 251)": {
+			"From the theme": "light ×2, express ×2"
+		},
+		"spectrum-ColorHandle-inner: rgb(0, 53, 255) | rgb(41, 41, 41) | rgb(41, 41, 41) | rgb(0, 0, 0)": {
+			"From the theme": "light, express"
+		},
+		"spectrum-ColorLoupe-inner-border: rgba(0, 0, 0, 0) | rgb(41, 41, 41) | rgb(41, 41, 41) | rgb(0, 53, 255)": {
+			"From the theme": "light, express"
+		},
+		"spectrum-ColorArea-gradient: rgb(255, 25, 0) | rgb(41, 41, 41) | rgb(41, 41, 41) | rgb(0, 0, 0)": {
+			"From the theme": "light, express"
+		},
+		"spectrum-ColorHandle-inner: rgb(215, 50, 32) | rgb(41, 41, 41) | rgb(41, 41, 41) | rgb(0, 0, 0)": {
+			"From the theme": "light ×2, express ×2"
+		},
+		"spectrum-ColorLoupe-inner-border: rgba(0, 0, 0, 0) | rgb(41, 41, 41) | rgb(41, 41, 41) | rgb(215, 50, 32)": {
+			"From the theme": "light ×2, express ×2"
+		},
+		"spectrum-ColorHandle-inner: rgb(255, 25, 0) | rgb(41, 41, 41) | rgb(41, 41, 41) | rgb(0, 0, 0)": {
+			"From the theme": "light, express"
+		},
+		"spectrum-ColorLoupe-inner-border: rgba(0, 0, 0, 0) | rgb(41, 41, 41) | rgb(41, 41, 41) | rgb(255, 25, 0)": {
+			"From the theme": "light, express"
+		},
+		"spectrum-ColorArea-gradient: rgb(0, 53, 255) | rgb(219, 219, 219) | rgb(219, 219, 219) | rgb(0, 0, 0)": {
+			"From the theme": "dark"
+		},
+		"spectrum-ColorHandle-inner: rgb(59, 99, 251) | rgb(219, 219, 219) | rgb(219, 219, 219) | rgb(0, 0, 0)": {
+			"From the theme": "dark ×2"
+		},
+		"spectrum-ColorLoupe-inner-border: rgba(0, 0, 0, 0) | rgb(219, 219, 219) | rgb(219, 219, 219) | rgb(59, 99, 251)": {
+			"From the theme": "dark ×2"
+		},
+		"spectrum-ColorHandle-inner: rgb(0, 53, 255) | rgb(219, 219, 219) | rgb(219, 219, 219) | rgb(0, 0, 0)": {
+			"From the theme": "dark"
+		},
+		"spectrum-ColorLoupe-inner-border: rgba(0, 0, 0, 0) | rgb(219, 219, 219) | rgb(219, 219, 219) | rgb(0, 53, 255)": {
+			"From the theme": "dark"
+		},
+		"spectrum-ColorArea-gradient: rgb(255, 25, 0) | rgb(219, 219, 219) | rgb(219, 219, 219) | rgb(0, 0, 0)": {
+			"From the theme": "dark"
+		},
+		"spectrum-ColorHandle-inner: rgb(215, 50, 32) | rgb(219, 219, 219) | rgb(219, 219, 219) | rgb(0, 0, 0)": {
+			"From the theme": "dark ×2"
+		},
+		"spectrum-ColorLoupe-inner-border: rgba(0, 0, 0, 0) | rgb(219, 219, 219) | rgb(219, 219, 219) | rgb(215, 50, 32)": {
+			"From the theme": "dark ×2"
+		},
+		"spectrum-ColorHandle-inner: rgb(255, 25, 0) | rgb(219, 219, 219) | rgb(219, 219, 219) | rgb(0, 0, 0)": {
+			"From the theme": "dark"
+		},
+		"spectrum-ColorLoupe-inner-border: rgba(0, 0, 0, 0) | rgb(219, 219, 219) | rgb(219, 219, 219) | rgb(255, 25, 0)": {
+			"From the theme": "dark"
+		},
+		"spectrum-ColorFieldGroup-handle: rgba(255, 255, 255, 0) | rgba(118, 118, 118, 0.3) | rgb(80, 80, 80) | rgb(0, 0, 0)": {
+			"Read only": "light ×2, express ×2",
+			"Disabled": "light ×2, express ×2"
+		},
+		"spectrum-Textfield-input: rgba(0, 0, 0, 0) | rgba(0, 0, 0, 0) | rgb(41, 41, 41) | rgb(0, 0, 0)": {
+			"Read only": "light ×2, express ×2"
+		},
+		"spectrum-Swatch-disabledIcon: rgba(0, 0, 0, 0) | rgb(255, 255, 255) | rgb(255, 255, 255) | rgb(255, 255, 255)": {
+			"Read only": "light ×2, dark ×2, express ×2",
+			"Disabled": "light ×2, dark ×2, express ×2"
+		},
+		"spectrum-CloseButton-UIIcon: rgba(0, 0, 0, 0) | rgb(198, 198, 198) | rgb(198, 198, 198) | rgb(198, 198, 198)": {
+			"Read only": "light ×2, express ×2",
+			"Disabled": "light ×2, express ×2"
+		},
+		"spectrum-UIIcon--large: rgba(0, 0, 0, 0) | rgb(198, 198, 198) | rgb(198, 198, 198) | rgb(198, 198, 198)": {
+			"Read only": "light ×2, express ×2",
+			"Disabled": "light ×2, express ×2"
+		},
+		"spectrum-UIIcon--medium: rgba(0, 0, 0, 0) | rgb(198, 198, 198) | rgb(198, 198, 198) | rgb(198, 198, 198)": {
+			"Read only": "light ×2, express ×2",
+			"Disabled": "light ×2, express ×2"
+		},
+		"spectrum-ColorFieldGroup-handle: rgba(255, 255, 255, 0) | rgba(195, 195, 195, 0.3) | rgb(175, 175, 175) | rgb(0, 0, 0)": {
+			"Read only": "dark ×2",
+			"Disabled": "dark ×2"
+		},
+		"spectrum-Textfield-input: rgba(0, 0, 0, 0) | rgba(0, 0, 0, 0) | rgb(219, 219, 219) | rgb(0, 0, 0)": {
+			"Read only": "dark ×2"
+		},
+		"spectrum-CloseButton-UIIcon: rgba(0, 0, 0, 0) | rgb(68, 68, 68) | rgb(68, 68, 68) | rgb(68, 68, 68)": {
+			"Read only": "dark ×2",
+			"Disabled": "dark ×2"
+		},
+		"spectrum-UIIcon--large: rgba(0, 0, 0, 0) | rgb(68, 68, 68) | rgb(68, 68, 68) | rgb(68, 68, 68)": {
+			"Read only": "dark ×2",
+			"Disabled": "dark ×2"
+		},
+		"spectrum-UIIcon--medium: rgba(0, 0, 0, 0) | rgb(68, 68, 68) | rgb(68, 68, 68) | rgb(68, 68, 68)": {
+			"Read only": "dark ×2",
+			"Disabled": "dark ×2"
+		},
+		"spectrum-FieldLabel: rgba(0, 0, 0, 0) | rgb(113, 113, 113) | rgb(113, 113, 113) | rgb(0, 0, 0)": {
+			"Disabled": "light ×2, express ×2"
+		},
+		"spectrum-Textfield-input: rgb(255, 255, 255) | rgb(218, 218, 218) | rgb(198, 198, 198) | rgb(0, 0, 0)": {
+			"Disabled": "light ×2, express ×2"
+		},
+		"spectrum-FieldLabel: rgba(0, 0, 0, 0) | rgb(138, 138, 138) | rgb(138, 138, 138) | rgb(0, 0, 0)": {
+			"Disabled": "dark ×2"
+		},
+		"spectrum-Textfield-input: rgb(17, 17, 17) | rgb(57, 57, 57) | rgb(68, 68, 68) | rgb(0, 0, 0)": {
+			"Disabled": "dark ×2"
+		}
+	}
+}

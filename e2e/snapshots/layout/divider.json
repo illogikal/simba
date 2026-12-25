@@ -1,0 +1,32 @@
+{
+	"Default": {
+		"top": 0,
+		"width": 142,
+		"height": 2,
+		"parts": []
+	},
+	"Large": {
+		"top": 0,
+		"width": 142,
+		"height": 4,
+		"parts": []
+	},
+	"Small": {
+		"top": 0,
+		"width": 142,
+		"height": 1,
+		"parts": []
+	},
+	"With words in the middle": {
+		"top": 0,
+		"width": 142,
+		"height": 2,
+		"parts": []
+	},
+	"Vertical": {
+		"top": 0,
+		"width": 2,
+		"height": 72,
+		"parts": []
+	}
+}

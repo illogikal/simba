@@ -1,0 +1,38 @@
+{
+	"Default": {
+		"top": 0,
+		"height": 29,
+		"parts": []
+	},
+	"Large": {
+		"top": 0,
+		"height": 59,
+		"parts": []
+	},
+	"Heavy": {
+		"top": 0,
+		"height": 36,
+		"parts": []
+	},
+	"Light": {
+		"top": 0,
+		"height": 36,
+		"parts": []
+	},
+	"Serif": {
+		"top": 0,
+		"height": 36,
+		"parts": []
+	},
+	"Emphasized": {
+		"top": 0,
+		"height": 29,
+		"parts": [
+			{
+				"part": "spectrum-Heading-emphasized",
+				"top": 1,
+				"height": 26
+			}
+		]
+	}
+}

@@ -1,0 +1,256 @@
+{
+	"Default": {
+		"top": 0,
+		"height": 21,
+		"parts": [
+			{
+				"part": "spectrum-ContextualHelp-trigger",
+				"top": 0,
+				"width": 20,
+				"height": 20
+			},
+			{
+				"part": "spectrum-ContextualHelp-button",
+				"top": 0,
+				"width": 20,
+				"height": 20
+			},
+			{
+				"part": "spectrum-ActionButton",
+				"top": 0,
+				"width": 20,
+				"height": 20
+			},
+			{
+				"part": "spectrum-ActionButton-icon",
+				"top": 3,
+				"width": 14,
+				"height": 14
+			},
+			{
+				"part": "spectrum-ActionButton-status",
+				"top": -1,
+				"width": 1,
+				"height": 1
+			},
+			{
+				"part": "spectrum-Popover-host",
+				"top": -384,
+				"height": 0
+			},
+			{
+				"part": "spectrum-Popover-popup",
+				"top": -384,
+				"height": 0
+			},
+			{
+				"part": "spectrum-Popover",
+				"top": -384,
+				"height": 0
+			},
+			{
+				"part": "spectrum-ContextualHelp-heading",
+				"top": -384,
+				"height": 0
+			},
+			{
+				"part": "spectrum-ContextualHelp-body",
+				"top": -384,
+				"height": 0
+			}
+		]
+	},
+	"Open": {
+		"top": 0,
+		"height": 21,
+		"parts": [
+			{
+				"part": "spectrum-ContextualHelp-trigger",
+				"top": 0,
+				"width": 20,
+				"height": 20
+			},
+			{
+				"part": "spectrum-ContextualHelp-button",
+				"top": 0,
+				"width": 20,
+				"height": 20
+			},
+			{
+				"part": "spectrum-ActionButton",
+				"top": 0,
+				"width": 20,
+				"height": 20
+			},
+			{
+				"part": "spectrum-ActionButton-icon",
+				"top": 3,
+				"width": 14,
+				"height": 14
+			},
+			{
+				"part": "spectrum-ActionButton-status",
+				"top": -1,
+				"width": 1,
+				"height": 1
+			},
+			{
+				"part": "spectrum-Popover-host",
+				"top": -384,
+				"height": 0
+			},
+			{
+				"part": "spectrum-Popover-popup",
+				"top": 25,
+				"height": 129
+			},
+			{
+				"part": "spectrum-Popover",
+				"top": 25,
+				"height": 129
+			},
+			{
+				"part": "spectrum-ContextualHelp-heading",
+				"top": 50,
+				"height": 20
+			},
+			{
+				"part": "spectrum-ContextualHelp-body",
+				"top": 78,
+				"height": 51
+			}
+		]
+	},
+	"With a link": {
+		"top": 0,
+		"height": 21,
+		"parts": [
+			{
+				"part": "spectrum-ContextualHelp-trigger",
+				"top": 0,
+				"width": 20,
+				"height": 20
+			},
+			{
+				"part": "spectrum-ContextualHelp-button",
+				"top": 0,
+				"width": 20,
+				"height": 20
+			},
+			{
+				"part": "spectrum-ActionButton",
+				"top": 0,
+				"width": 20,
+				"height": 20
+			},
+			{
+				"part": "spectrum-ActionButton-icon",
+				"top": 3,
+				"width": 14,
+				"height": 14
+			},
+			{
+				"part": "spectrum-ActionButton-status",
+				"top": -1,
+				"width": 1,
+				"height": 1
+			},
+			{
+				"part": "spectrum-Popover-host",
+				"top": -384,
+				"height": 0
+			},
+			{
+				"part": "spectrum-Popover-popup",
+				"top": 25,
+				"height": 145
+			},
+			{
+				"part": "spectrum-Popover",
+				"top": 25,
+				"height": 145
+			},
+			{
+				"part": "spectrum-ContextualHelp-heading",
+				"top": 50,
+				"height": 20
+			},
+			{
+				"part": "spectrum-ContextualHelp-body",
+				"top": 78,
+				"height": 34
+			},
+			{
+				"part": "spectrum-ContextualHelp-link",
+				"top": 128,
+				"height": 17
+			},
+			{
+				"part": "spectrum-Link",
+				"top": 128,
+				"height": 17
+			}
+		]
+	},
+	"Above": {
+		"top": 0,
+		"height": 21,
+		"parts": [
+			{
+				"part": "spectrum-ContextualHelp-trigger",
+				"top": 0,
+				"width": 20,
+				"height": 20
+			},
+			{
+				"part": "spectrum-ContextualHelp-button",
+				"top": 0,
+				"width": 20,
+				"height": 20
+			},
+			{
+				"part": "spectrum-ActionButton",
+				"top": 0,
+				"width": 20,
+				"height": 20
+			},
+			{
+				"part": "spectrum-ActionButton-icon",
+				"top": 3,
+				"width": 14,
+				"height": 14
+			},
+			{
+				"part": "spectrum-ActionButton-status",
+				"top": -1,
+				"width": 1,
+				"height": 1
+			},
+			{
+				"part": "spectrum-Popover-host",
+				"top": -384,
+				"height": 0
+			},
+			{
+				"part": "spectrum-Popover-popup",
+				"top": -115,
+				"height": 112
+			},
+			{
+				"part": "spectrum-Popover",
+				"top": -115,
+				"height": 112
+			},
+			{
+				"part": "spectrum-ContextualHelp-heading",
+				"top": -90,
+				"height": 20
+			},
+			{
+				"part": "spectrum-ContextualHelp-body",
+				"top": -62,
+				"height": 34
+			}
+		]
+	}
+}

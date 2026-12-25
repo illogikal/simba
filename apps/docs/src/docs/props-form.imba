@@ -46,6 +46,28 @@ tag PropControl
 	get suggestionOptions
 		suggested.map(do "{$1.value}={$1.label}").join(',')
 
+	# Several of a long list (`suggestions` with `multiple`): a combo box that ticks rather than a
+	# row of tags, because 250 countries are not tags. Written out one per line, since a country
+	# called "Bonaire, Sint Eustatius and Saba" would otherwise parse as three.
+	get suggestionLines
+		const lines = []
+		let section = ''
+		for entry in suggested
+			const next = entry.section or ''
+			if next != section
+				section = next
+				lines.push("[{section}]") if section
+			lines.push("{entry.value}={entry.label}")
+		lines.join('\n')
+
+	get suggestionValues
+		String(playground.value(name) or '').split(',').map(do $1.trim!).filter(Boolean).join(',')
+
+	def pickManySuggested e
+		const detail = e.detail
+		return unless detail and Array.isArray(detail.values)
+		playground.set(name, detail.values.join(','))
+
 	get suggestionText
 		const value = String(playground.value(name) or '')
 		const found = suggested.find(do $1.value == value)
@@ -180,6 +202,22 @@ tag PropControl
 						size='S'
 						label=key
 						@change=pickMany
+					>
+			elif p.type == 'string' and p.suggestions and p.multiple
+				# several of a long list: tick as many as apply, the value their codes in order
+				<div.docs-Field>
+					<div.docs-Field-head>
+						<span.docs-Field-label>
+							key
+							<span.docs-Changed> (playground.isDefault(key) ? '' : ' •')
+						<ContextualHelp.docs-Field-help heading=key body=p.description label=t('docs.aboutProp', { name: key }) placement='bottom' alignment='start'>
+					<ComboBox
+						options=suggestionLines
+						values=suggestionValues
+						multiple=yes
+						placeholder=(p.placeholder or '')
+						label=key
+						@change=pickManySuggested
 					>
 			elif p.type == 'string' and p.suggestions
 				# a value to type, with the likely ones offered as it is typed

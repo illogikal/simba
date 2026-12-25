@@ -1,0 +1,90 @@
+{
+	"presets": [
+		"Initials",
+		"Picture",
+		"Online",
+		"Busy",
+		"As a link",
+		"Picture, as a link",
+		"Small",
+		"Disabled"
+	],
+	"rows": {
+		"spectrum-Avatar: rgba(0, 0, 0, 0) | rgb(41, 41, 41) | rgb(41, 41, 41) | rgb(0, 0, 0)": {
+			"every preset": "light, express"
+		},
+		"spectrum-Avatar-face: rgba(0, 0, 0, 0) | rgb(41, 41, 41) | rgb(41, 41, 41) | rgb(0, 0, 0)": {
+			"every preset": "light, express"
+		},
+		"spectrum-Avatar-image: rgb(11, 120, 179) | rgb(255, 255, 255) | rgb(255, 255, 255) | rgb(0, 0, 0)": {
+			"Initials": "light, express",
+			"Busy": "light, express",
+			"As a link": "light, express"
+		},
+		"spectrum-Avatar: rgba(0, 0, 0, 0) | rgb(219, 219, 219) | rgb(219, 219, 219) | rgb(0, 0, 0)": {
+			"every preset": "dark"
+		},
+		"spectrum-Avatar-face: rgba(0, 0, 0, 0) | rgb(219, 219, 219) | rgb(219, 219, 219) | rgb(0, 0, 0)": {
+			"every preset": "dark"
+		},
+		"spectrum-Avatar-image: rgb(13, 125, 186) | rgb(255, 255, 255) | rgb(255, 255, 255) | rgb(0, 0, 0)": {
+			"Initials": "dark",
+			"Busy": "dark",
+			"As a link": "dark"
+		},
+		"spectrum-Avatar-image: rgba(0, 0, 0, 0) | rgb(41, 41, 41) | rgb(41, 41, 41) | rgb(0, 0, 0)": {
+			"Picture": "light, express",
+			"Picture, as a link": "light, express"
+		},
+		"spectrum-Avatar-image: rgba(0, 0, 0, 0) | rgb(219, 219, 219) | rgb(219, 219, 219) | rgb(0, 0, 0)": {
+			"Picture": "dark",
+			"Picture, as a link": "dark"
+		},
+		"spectrum-Avatar-image: rgb(59, 99, 251) | rgb(255, 255, 255) | rgb(255, 255, 255) | rgb(0, 0, 0)": {
+			"Online": "light, express"
+		},
+		"spectrum-Avatar-status: rgb(7, 147, 85) | rgb(248, 248, 248) | rgb(41, 41, 41) | rgb(0, 0, 0)": {
+			"Online": "light, express"
+		},
+		"spectrum-Avatar-image: rgb(64, 105, 253) | rgb(255, 255, 255) | rgb(255, 255, 255) | rgb(0, 0, 0)": {
+			"Online": "dark"
+		},
+		"spectrum-Avatar-status: rgb(9, 157, 89) | rgb(27, 27, 27) | rgb(219, 219, 219) | rgb(0, 0, 0)": {
+			"Online": "dark"
+		},
+		"spectrum-Avatar-status: rgb(240, 56, 35) | rgb(248, 248, 248) | rgb(41, 41, 41) | rgb(0, 0, 0)": {
+			"Busy": "light, express"
+		},
+		"spectrum-Avatar-status: rgb(252, 67, 46) | rgb(27, 27, 27) | rgb(219, 219, 219) | rgb(0, 0, 0)": {
+			"Busy": "dark"
+		},
+		"spectrum-Avatar-link: rgba(0, 0, 0, 0) | rgb(41, 41, 41) | rgb(41, 41, 41) | rgb(0, 0, 0)": {
+			"As a link": "light, express",
+			"Picture, as a link": "light, express"
+		},
+		"spectrum-Avatar-name: rgba(0, 0, 0, 0) | rgb(41, 41, 41) | rgb(41, 41, 41) | rgb(0, 0, 0)": {
+			"As a link": "light, express",
+			"Picture, as a link": "light, express"
+		},
+		"spectrum-Avatar-link: rgba(0, 0, 0, 0) | rgb(219, 219, 219) | rgb(219, 219, 219) | rgb(0, 0, 0)": {
+			"As a link": "dark",
+			"Picture, as a link": "dark"
+		},
+		"spectrum-Avatar-name: rgba(0, 0, 0, 0) | rgb(219, 219, 219) | rgb(219, 219, 219) | rgb(0, 0, 0)": {
+			"As a link": "dark",
+			"Picture, as a link": "dark"
+		},
+		"spectrum-Avatar-image: rgb(215, 50, 32) | rgb(255, 255, 255) | rgb(255, 255, 255) | rgb(0, 0, 0)": {
+			"Small": "light, express"
+		},
+		"spectrum-Avatar-image: rgb(223, 52, 34) | rgb(255, 255, 255) | rgb(255, 255, 255) | rgb(0, 0, 0)": {
+			"Small": "dark"
+		},
+		"spectrum-Avatar-image: rgb(113, 113, 113) | rgb(255, 255, 255) | rgb(255, 255, 255) | rgb(0, 0, 0)": {
+			"Disabled": "light, express"
+		},
+		"spectrum-Avatar-image: rgb(109, 109, 109) | rgb(255, 255, 255) | rgb(255, 255, 255) | rgb(0, 0, 0)": {
+			"Disabled": "dark"
+		}
+	}
+}

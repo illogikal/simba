@@ -1,0 +1,186 @@
+{
+	"presets": [
+		"Default",
+		"A stretch of days",
+		"Multiple days",
+		"Bounded",
+		"With the buttons",
+		"Disabled"
+	],
+	"rows": {
+		"spectrum-Calendar: rgba(0, 0, 0, 0) | rgb(41, 41, 41) | rgb(41, 41, 41) | rgb(0, 0, 0)": {
+			"every preset": "light, express"
+		},
+		"spectrum-Calendar-header: rgba(0, 0, 0, 0) | rgb(41, 41, 41) | rgb(41, 41, 41) | rgb(0, 0, 0)": {
+			"every preset": "light, express"
+		},
+		"spectrum-ActionButton: rgba(0, 0, 0, 0) | rgba(0, 0, 0, 0) | rgb(80, 80, 80) | rgb(0, 0, 0)": {
+			"Default": "light ×2, express ×2",
+			"A stretch of days": "light ×2, express ×2",
+			"Multiple days": "light ×2, express ×2",
+			"With the buttons": "light ×2, express ×2"
+		},
+		"spectrum-Icon: rgba(0, 0, 0, 0) | rgb(80, 80, 80) | rgb(80, 80, 80) | rgb(80, 80, 80)": {
+			"Default": "light ×2, express ×2",
+			"A stretch of days": "light ×2, express ×2",
+			"Multiple days": "light ×2, express ×2",
+			"With the buttons": "light ×2, express ×2"
+		},
+		"spectrum-Calendar-title: rgba(0, 0, 0, 0) | rgb(80, 80, 80) | rgb(80, 80, 80) | rgb(0, 0, 0)": {
+			"every preset": "light, express"
+		},
+		"spectrum-Calendar-body: rgba(0, 0, 0, 0) | rgb(41, 41, 41) | rgb(41, 41, 41) | rgb(0, 0, 0)": {
+			"every preset": "light, express"
+		},
+		"spectrum-Calendar-table: rgba(0, 0, 0, 0) | rgb(41, 41, 41) | rgb(41, 41, 41) | rgb(0, 0, 0)": {
+			"every preset": "light, express"
+		},
+		"spectrum-Calendar-dayOfWeek: rgba(0, 0, 0, 0) | rgb(80, 80, 80) | rgb(80, 80, 80) | rgb(0, 0, 0)": {
+			"every preset": "light ×7, express ×7"
+		},
+		"spectrum-Calendar-tableCell: rgba(0, 0, 0, 0) | rgb(41, 41, 41) | rgb(41, 41, 41) | rgb(0, 0, 0)": {
+			"every preset": "light ×42, express ×42"
+		},
+		"spectrum-Calendar-date: rgba(0, 0, 0, 0) | rgba(0, 0, 0, 0) | rgb(80, 80, 80) | rgb(0, 0, 0)": {
+			"Default": "light ×41, express ×41",
+			"A stretch of days": "light ×34, express ×34",
+			"Multiple days": "light ×41, express ×41",
+			"Bounded": "light ×16, express ×16",
+			"With the buttons": "light ×41, express ×41",
+			"Disabled": "light ×41, express ×41"
+		},
+		"spectrum-Calendar-date: rgba(0, 0, 0, 0) | rgb(41, 41, 41) | rgb(41, 41, 41) | rgb(0, 0, 0)": {
+			"Default": "light, express",
+			"Multiple days": "light, express",
+			"Bounded": "light, express",
+			"With the buttons": "light, express",
+			"Disabled": "light, express"
+		},
+		"spectrum-Calendar: rgba(0, 0, 0, 0) | rgb(219, 219, 219) | rgb(219, 219, 219) | rgb(0, 0, 0)": {
+			"every preset": "dark"
+		},
+		"spectrum-Calendar-header: rgba(0, 0, 0, 0) | rgb(219, 219, 219) | rgb(219, 219, 219) | rgb(0, 0, 0)": {
+			"every preset": "dark"
+		},
+		"spectrum-ActionButton: rgba(0, 0, 0, 0) | rgba(0, 0, 0, 0) | rgb(175, 175, 175) | rgb(0, 0, 0)": {
+			"Default": "dark ×2",
+			"A stretch of days": "dark ×2",
+			"Multiple days": "dark ×2",
+			"With the buttons": "dark ×2"
+		},
+		"spectrum-Icon: rgba(0, 0, 0, 0) | rgb(175, 175, 175) | rgb(175, 175, 175) | rgb(175, 175, 175)": {
+			"Default": "dark ×2",
+			"A stretch of days": "dark ×2",
+			"Multiple days": "dark ×2",
+			"With the buttons": "dark ×2"
+		},
+		"spectrum-Calendar-title: rgba(0, 0, 0, 0) | rgb(175, 175, 175) | rgb(175, 175, 175) | rgb(0, 0, 0)": {
+			"every preset": "dark"
+		},
+		"spectrum-Calendar-body: rgba(0, 0, 0, 0) | rgb(219, 219, 219) | rgb(219, 219, 219) | rgb(0, 0, 0)": {
+			"every preset": "dark"
+		},
+		"spectrum-Calendar-table: rgba(0, 0, 0, 0) | rgb(219, 219, 219) | rgb(219, 219, 219) | rgb(0, 0, 0)": {
+			"every preset": "dark"
+		},
+		"spectrum-Calendar-dayOfWeek: rgba(0, 0, 0, 0) | rgb(175, 175, 175) | rgb(175, 175, 175) | rgb(0, 0, 0)": {
+			"every preset": "dark ×7"
+		},
+		"spectrum-Calendar-tableCell: rgba(0, 0, 0, 0) | rgb(219, 219, 219) | rgb(219, 219, 219) | rgb(0, 0, 0)": {
+			"every preset": "dark ×42"
+		},
+		"spectrum-Calendar-date: rgba(0, 0, 0, 0) | rgba(0, 0, 0, 0) | rgb(175, 175, 175) | rgb(0, 0, 0)": {
+			"Default": "dark ×41",
+			"A stretch of days": "dark ×34",
+			"Multiple days": "dark ×41",
+			"Bounded": "dark ×16",
+			"With the buttons": "dark ×41",
+			"Disabled": "dark ×41"
+		},
+		"spectrum-Calendar-date: rgba(0, 0, 0, 0) | rgb(219, 219, 219) | rgb(219, 219, 219) | rgb(0, 0, 0)": {
+			"Default": "dark",
+			"Multiple days": "dark",
+			"Bounded": "dark",
+			"With the buttons": "dark",
+			"Disabled": "dark"
+		},
+		"spectrum-Calendar-date: rgba(59, 99, 251, 0.1) | rgba(0, 0, 0, 0) | rgb(19, 19, 19) | rgb(0, 0, 0)": {
+			"A stretch of days": "light ×7, express ×7"
+		},
+		"spectrum-Calendar-date: rgba(59, 99, 251, 0.1) | rgb(41, 41, 41) | rgb(19, 19, 19) | rgb(0, 0, 0)": {
+			"A stretch of days": "light, express"
+		},
+		"spectrum-Calendar-date: rgba(64, 105, 253, 0.15) | rgba(0, 0, 0, 0) | rgb(242, 242, 242) | rgb(0, 0, 0)": {
+			"A stretch of days": "dark ×7"
+		},
+		"spectrum-Calendar-date: rgba(64, 105, 253, 0.15) | rgb(219, 219, 219) | rgb(242, 242, 242) | rgb(0, 0, 0)": {
+			"A stretch of days": "dark"
+		},
+		"spectrum-ActionButton: rgba(0, 0, 0, 0) | rgba(0, 0, 0, 0) | rgb(198, 198, 198) | rgb(0, 0, 0)": {
+			"Bounded": "light ×2, express ×2",
+			"With the buttons": "light ×2, express ×2",
+			"Disabled": "light ×2, express ×2"
+		},
+		"spectrum-Icon: rgba(0, 0, 0, 0) | rgb(198, 198, 198) | rgb(198, 198, 198) | rgb(198, 198, 198)": {
+			"Bounded": "light ×2, express ×2",
+			"Disabled": "light ×2, express ×2"
+		},
+		"spectrum-Calendar-date: rgba(0, 0, 0, 0) | rgba(0, 0, 0, 0) | rgb(198, 198, 198) | rgb(0, 0, 0)": {
+			"Bounded": "light ×25, express ×25"
+		},
+		"spectrum-ActionButton: rgba(0, 0, 0, 0) | rgba(0, 0, 0, 0) | rgb(68, 68, 68) | rgb(0, 0, 0)": {
+			"Bounded": "dark ×2",
+			"With the buttons": "dark ×2",
+			"Disabled": "dark ×2"
+		},
+		"spectrum-Icon: rgba(0, 0, 0, 0) | rgb(68, 68, 68) | rgb(68, 68, 68) | rgb(68, 68, 68)": {
+			"Bounded": "dark ×2",
+			"Disabled": "dark ×2"
+		},
+		"spectrum-Calendar-date: rgba(0, 0, 0, 0) | rgba(0, 0, 0, 0) | rgb(68, 68, 68) | rgb(0, 0, 0)": {
+			"Bounded": "dark ×25"
+		},
+		"spectrum-ActionButton: rgba(0, 0, 0, 0) | rgba(0, 0, 0, 0) | rgb(41, 41, 41) | rgb(0, 0, 0)": {
+			"With the buttons": "light ×3, express ×3"
+		},
+		"spectrum-Icon: rgba(0, 0, 0, 0) | rgb(41, 41, 41) | rgb(41, 41, 41) | rgb(41, 41, 41)": {
+			"With the buttons": "light ×2, express ×2"
+		},
+		"spectrum-Calendar-buttons: rgba(0, 0, 0, 0) | rgb(41, 41, 41) | rgb(41, 41, 41) | rgb(0, 0, 0)": {
+			"With the buttons": "light, express"
+		},
+		"spectrum-ActionButton-host: rgba(0, 0, 0, 0) | rgb(41, 41, 41) | rgb(41, 41, 41) | rgb(0, 0, 0)": {
+			"With the buttons": "light ×3, express ×3"
+		},
+		"spectrum-ActionButton-label: rgba(0, 0, 0, 0) | rgb(41, 41, 41) | rgb(41, 41, 41) | rgb(0, 0, 0)": {
+			"With the buttons": "light, express"
+		},
+		"spectrum-ActionButton-status: rgba(0, 0, 0, 0) | rgb(41, 41, 41) | rgb(41, 41, 41) | rgb(0, 0, 0)": {
+			"With the buttons": "light ×3, express ×3"
+		},
+		"spectrum-ActionButton-label: rgba(0, 0, 0, 0) | rgb(198, 198, 198) | rgb(198, 198, 198) | rgb(0, 0, 0)": {
+			"With the buttons": "light ×2, express ×2"
+		},
+		"spectrum-ActionButton: rgba(0, 0, 0, 0) | rgba(0, 0, 0, 0) | rgb(219, 219, 219) | rgb(0, 0, 0)": {
+			"With the buttons": "dark ×3"
+		},
+		"spectrum-Icon: rgba(0, 0, 0, 0) | rgb(219, 219, 219) | rgb(219, 219, 219) | rgb(219, 219, 219)": {
+			"With the buttons": "dark ×2"
+		},
+		"spectrum-Calendar-buttons: rgba(0, 0, 0, 0) | rgb(219, 219, 219) | rgb(219, 219, 219) | rgb(0, 0, 0)": {
+			"With the buttons": "dark"
+		},
+		"spectrum-ActionButton-host: rgba(0, 0, 0, 0) | rgb(219, 219, 219) | rgb(219, 219, 219) | rgb(0, 0, 0)": {
+			"With the buttons": "dark ×3"
+		},
+		"spectrum-ActionButton-label: rgba(0, 0, 0, 0) | rgb(219, 219, 219) | rgb(219, 219, 219) | rgb(0, 0, 0)": {
+			"With the buttons": "dark"
+		},
+		"spectrum-ActionButton-status: rgba(0, 0, 0, 0) | rgb(219, 219, 219) | rgb(219, 219, 219) | rgb(0, 0, 0)": {
+			"With the buttons": "dark ×3"
+		},
+		"spectrum-ActionButton-label: rgba(0, 0, 0, 0) | rgb(68, 68, 68) | rgb(68, 68, 68) | rgb(0, 0, 0)": {
+			"With the buttons": "dark ×2"
+		}
+	}
+}

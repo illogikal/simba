@@ -1,0 +1,65 @@
+{
+	"presets": [
+		"Default",
+		"Picked",
+		"A rectangle",
+		"Fully round",
+		"Light outline",
+		"No color",
+		"Multiple colors",
+		"Disabled"
+	],
+	"rows": {
+		"spectrum-Swatch: rgba(0, 0, 0, 0) | rgb(41, 41, 41) | rgb(41, 41, 41) | rgb(0, 0, 0)": {
+			"Default": "light, express",
+			"A rectangle": "light, express",
+			"Fully round": "light, express",
+			"Light outline": "light, express",
+			"No color": "light, express",
+			"Multiple colors": "light, express",
+			"Disabled": "light, express"
+		},
+		"spectrum-Swatch-fill: rgba(0, 0, 0, 0) | rgb(41, 41, 41) | rgb(41, 41, 41) | rgb(0, 0, 0)": {
+			"every preset": "light, express"
+		},
+		"spectrum-Swatch: rgba(0, 0, 0, 0) | rgb(219, 219, 219) | rgb(219, 219, 219) | rgb(0, 0, 0)": {
+			"Default": "dark",
+			"A rectangle": "dark",
+			"Fully round": "dark",
+			"Light outline": "dark",
+			"No color": "dark",
+			"Multiple colors": "dark",
+			"Disabled": "dark"
+		},
+		"spectrum-Swatch-fill: rgba(0, 0, 0, 0) | rgb(219, 219, 219) | rgb(219, 219, 219) | rgb(0, 0, 0)": {
+			"every preset": "dark"
+		},
+		"spectrum-Swatch: rgb(255, 255, 255) | rgb(41, 41, 41) | rgb(41, 41, 41) | rgb(0, 0, 0)": {
+			"Picked": "light, express"
+		},
+		"spectrum-Swatch: rgb(17, 17, 17) | rgb(219, 219, 219) | rgb(219, 219, 219) | rgb(0, 0, 0)": {
+			"Picked": "dark"
+		},
+		"spectrum-Swatch-mixedValueIcon: rgba(0, 0, 0, 0) | rgb(41, 41, 41) | rgb(41, 41, 41) | rgb(41, 41, 41)": {
+			"Multiple colors": "light, express"
+		},
+		"spectrum-UIIcon--large: rgba(0, 0, 0, 0) | rgb(41, 41, 41) | rgb(41, 41, 41) | rgb(41, 41, 41)": {
+			"Multiple colors": "light, express"
+		},
+		"spectrum-UIIcon--medium: rgba(0, 0, 0, 0) | rgb(41, 41, 41) | rgb(41, 41, 41) | rgb(41, 41, 41)": {
+			"Multiple colors": "light, express"
+		},
+		"spectrum-Swatch-mixedValueIcon: rgba(0, 0, 0, 0) | rgb(219, 219, 219) | rgb(219, 219, 219) | rgb(219, 219, 219)": {
+			"Multiple colors": "dark"
+		},
+		"spectrum-UIIcon--large: rgba(0, 0, 0, 0) | rgb(219, 219, 219) | rgb(219, 219, 219) | rgb(219, 219, 219)": {
+			"Multiple colors": "dark"
+		},
+		"spectrum-UIIcon--medium: rgba(0, 0, 0, 0) | rgb(219, 219, 219) | rgb(219, 219, 219) | rgb(219, 219, 219)": {
+			"Multiple colors": "dark"
+		},
+		"spectrum-Swatch-disabledIcon: rgba(0, 0, 0, 0) | rgb(255, 255, 255) | rgb(255, 255, 255) | rgb(255, 255, 255)": {
+			"Disabled": "light, dark, express"
+		}
+	}
+}

@@ -1,0 +1,225 @@
+{
+	"Default": {
+		"top": 0,
+		"height": 32,
+		"parts": [
+			{
+				"part": "spectrum-Button-content",
+				"top": -355,
+				"height": 0
+			},
+			{
+				"part": "spectrum-Button-label",
+				"top": 2,
+				"height": 28
+			}
+		]
+	},
+	"Save (primary action)": {
+		"top": 0,
+		"height": 32,
+		"parts": [
+			{
+				"part": "spectrum-Button-content",
+				"top": -355,
+				"height": 0
+			},
+			{
+				"part": "spectrum-Button-label",
+				"top": 2,
+				"height": 28
+			}
+		]
+	},
+	"Cancel": {
+		"top": 0,
+		"height": 32,
+		"parts": [
+			{
+				"part": "spectrum-Button-content",
+				"top": -355,
+				"height": 0
+			},
+			{
+				"part": "spectrum-Button-label",
+				"top": 2,
+				"height": 28
+			}
+		]
+	},
+	"Delete": {
+		"top": 0,
+		"height": 32,
+		"parts": [
+			{
+				"part": "spectrum-Button-content",
+				"top": -355,
+				"height": 0
+			},
+			{
+				"part": "spectrum-Icon",
+				"top": 6,
+				"width": 20,
+				"height": 20
+			},
+			{
+				"part": "spectrum-Button-label",
+				"top": 2,
+				"height": 28
+			}
+		]
+	},
+	"Icon only": {
+		"top": 0,
+		"width": 32,
+		"height": 32,
+		"parts": [
+			{
+				"part": "spectrum-Button-content",
+				"top": -355,
+				"width": 0,
+				"height": 0
+			},
+			{
+				"part": "spectrum-Icon",
+				"top": 6,
+				"width": 20,
+				"height": 20
+			}
+		]
+	},
+	"Publish (success)": {
+		"top": 0,
+		"height": 32,
+		"parts": [
+			{
+				"part": "spectrum-Button-content",
+				"top": -355,
+				"height": 0
+			},
+			{
+				"part": "spectrum-Button-label",
+				"top": 2,
+				"height": 28
+			}
+		]
+	},
+	"Saving…": {
+		"top": 0,
+		"height": 32,
+		"parts": [
+			{
+				"part": "spectrum-Button-content",
+				"top": -355,
+				"height": 0
+			},
+			{
+				"part": "spectrum-ProgressCircle",
+				"top": 8,
+				"width": 16,
+				"height": 16
+			},
+			{
+				"part": "spectrum-ProgressCircle-track",
+				"top": 8,
+				"width": 16,
+				"height": 16
+			},
+			{
+				"part": "spectrum-ProgressCircle-fills",
+				"top": 8,
+				"width": 16,
+				"height": 16
+			},
+			{
+				"part": "spectrum-ProgressCircle-fillMask1",
+				"top": 8,
+				"width": 8,
+				"height": 16
+			},
+			{
+				"part": "spectrum-ProgressCircle-fillSubMask1",
+				"top": 8,
+				"width": 8,
+				"height": 16
+			},
+			{
+				"part": "spectrum-ProgressCircle-fill",
+				"top": 8,
+				"width": 16,
+				"height": 16
+			},
+			{
+				"part": "spectrum-ProgressCircle-fillMask2",
+				"top": 8,
+				"width": 8,
+				"height": 16
+			},
+			{
+				"part": "spectrum-ProgressCircle-fillSubMask2",
+				"top": 8,
+				"width": 8,
+				"height": 16
+			},
+			{
+				"part": "spectrum-ProgressCircle-fill",
+				"top": 8,
+				"width": 16,
+				"height": 16
+			},
+			{
+				"part": "spectrum-Button-label",
+				"top": 2,
+				"height": 28
+			}
+		]
+	},
+	"Save with feedback (click it)": {
+		"top": 0,
+		"height": 32,
+		"parts": [
+			{
+				"part": "spectrum-Button-content",
+				"top": -355,
+				"height": 0
+			},
+			{
+				"part": "spectrum-Button-label",
+				"top": 2,
+				"height": 28
+			}
+		]
+	},
+	"Over an image": {
+		"top": 0,
+		"height": 32,
+		"parts": [
+			{
+				"part": "spectrum-Button-content",
+				"top": -355,
+				"height": 0
+			},
+			{
+				"part": "spectrum-Button-label",
+				"top": 2,
+				"height": 28
+			}
+		]
+	},
+	"Link": {
+		"top": 0,
+		"height": 32,
+		"parts": [
+			{
+				"part": "spectrum-Button-content",
+				"top": -355,
+				"height": 0
+			},
+			{
+				"part": "spectrum-Button-label",
+				"top": 2,
+				"height": 28
+			}
+		]
+	}
+}

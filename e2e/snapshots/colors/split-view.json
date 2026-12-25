@@ -1,0 +1,71 @@
+{
+	"presets": [
+		"Default",
+		"A bare bar",
+		"One above the other",
+		"Foldable first pane",
+		"Fixed",
+		"Three panes",
+		"Four panes"
+	],
+	"rows": {
+		"spectrum-SplitView: rgba(0, 0, 0, 0) | rgb(41, 41, 41) | rgb(41, 41, 41) | rgb(0, 0, 0)": {
+			"every preset": "light, express"
+		},
+		"spectrum-SplitView-pane: rgb(243, 243, 243) | rgb(41, 41, 41) | rgb(41, 41, 41) | rgb(0, 0, 0)": {
+			"Default": "light ×2, express ×2",
+			"A bare bar": "light ×2, express ×2",
+			"One above the other": "light ×2, express ×2",
+			"Foldable first pane": "light ×2, express ×2",
+			"Fixed": "light ×2, express ×2",
+			"Three panes": "light ×3, express ×3",
+			"Four panes": "light ×4, express ×4"
+		},
+		"spectrum-SplitView-splitter: rgb(225, 225, 225) | rgb(41, 41, 41) | rgb(41, 41, 41) | rgb(0, 0, 0)": {
+			"Default": "light, express",
+			"A bare bar": "light, express",
+			"One above the other": "light, express",
+			"Foldable first pane": "light, express",
+			"Fixed": "light, express",
+			"Three panes": "light ×2, express ×2",
+			"Four panes": "light ×3, express ×3"
+		},
+		"spectrum-SplitView-gripper: rgba(0, 0, 0, 0) | rgb(225, 225, 225) | rgb(41, 41, 41) | rgb(0, 0, 0)": {
+			"Default": "light, express",
+			"One above the other": "light, express",
+			"Foldable first pane": "light, express",
+			"Fixed": "light, express",
+			"Three panes": "light ×2, express ×2",
+			"Four panes": "light ×3, express ×3"
+		},
+		"spectrum-SplitView: rgba(0, 0, 0, 0) | rgb(219, 219, 219) | rgb(219, 219, 219) | rgb(0, 0, 0)": {
+			"every preset": "dark"
+		},
+		"spectrum-SplitView-pane: rgb(34, 34, 34) | rgb(219, 219, 219) | rgb(219, 219, 219) | rgb(0, 0, 0)": {
+			"Default": "dark ×2",
+			"A bare bar": "dark ×2",
+			"One above the other": "dark ×2",
+			"Foldable first pane": "dark ×2",
+			"Fixed": "dark ×2",
+			"Three panes": "dark ×3",
+			"Four panes": "dark ×4"
+		},
+		"spectrum-SplitView-splitter: rgb(50, 50, 50) | rgb(219, 219, 219) | rgb(219, 219, 219) | rgb(0, 0, 0)": {
+			"Default": "dark",
+			"A bare bar": "dark",
+			"One above the other": "dark",
+			"Foldable first pane": "dark",
+			"Fixed": "dark",
+			"Three panes": "dark ×2",
+			"Four panes": "dark ×3"
+		},
+		"spectrum-SplitView-gripper: rgba(0, 0, 0, 0) | rgb(50, 50, 50) | rgb(219, 219, 219) | rgb(0, 0, 0)": {
+			"Default": "dark",
+			"One above the other": "dark",
+			"Foldable first pane": "dark",
+			"Fixed": "dark",
+			"Three panes": "dark ×2",
+			"Four panes": "dark ×3"
+		}
+	}
+}

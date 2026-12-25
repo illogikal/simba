@@ -1,0 +1,857 @@
+{
+	"Default": {
+		"top": 0,
+		"height": 166,
+		"parts": [
+			{
+				"part": "spectrum-Accordion-item",
+				"top": 0,
+				"height": 84
+			},
+			{
+				"part": "spectrum-Accordion-itemHeading",
+				"top": 1,
+				"height": 40
+			},
+			{
+				"part": "spectrum-Accordion-itemHeader",
+				"top": 1,
+				"height": 40
+			},
+			{
+				"part": "spectrum-Accordion-itemIconContainer",
+				"top": 5,
+				"width": 32,
+				"height": 32
+			},
+			{
+				"part": "spectrum-Accordion-itemChevron",
+				"top": 16,
+				"width": 10,
+				"height": 10
+			},
+			{
+				"part": "spectrum-Accordion-itemIndicator",
+				"top": 16,
+				"width": 10,
+				"height": 10
+			},
+			{
+				"part": "spectrum-UIIcon--large",
+				"top": -301,
+				"width": 0,
+				"height": 0
+			},
+			{
+				"part": "spectrum-UIIcon--medium",
+				"top": 18,
+				"width": 10,
+				"height": 6
+			},
+			{
+				"part": "spectrum-Accordion-itemContentHost",
+				"top": 41,
+				"height": 42
+			},
+			{
+				"part": "spectrum-Accordion-itemContent",
+				"top": 41,
+				"height": 42
+			},
+			{
+				"part": "spectrum-Accordion-item",
+				"top": 84,
+				"height": 41
+			},
+			{
+				"part": "spectrum-Accordion-itemHeading",
+				"top": 84,
+				"height": 40
+			},
+			{
+				"part": "spectrum-Accordion-itemHeader",
+				"top": 84,
+				"height": 40
+			},
+			{
+				"part": "spectrum-Accordion-itemIconContainer",
+				"top": 88,
+				"width": 32,
+				"height": 32
+			},
+			{
+				"part": "spectrum-Accordion-itemChevron",
+				"top": 99,
+				"width": 10,
+				"height": 10
+			},
+			{
+				"part": "spectrum-Accordion-itemIndicator",
+				"top": 99,
+				"width": 10,
+				"height": 10
+			},
+			{
+				"part": "spectrum-UIIcon--large",
+				"top": -301,
+				"width": 0,
+				"height": 0
+			},
+			{
+				"part": "spectrum-UIIcon--medium",
+				"top": 99,
+				"width": 6,
+				"height": 10
+			},
+			{
+				"part": "spectrum-Accordion-itemContentHost",
+				"top": 124,
+				"height": 0
+			},
+			{
+				"part": "spectrum-Accordion-itemContent",
+				"top": 124,
+				"height": 0
+			},
+			{
+				"part": "spectrum-Accordion-item",
+				"top": 125,
+				"height": 41
+			},
+			{
+				"part": "spectrum-Accordion-itemHeading",
+				"top": 125,
+				"height": 40
+			},
+			{
+				"part": "spectrum-Accordion-itemHeader",
+				"top": 125,
+				"height": 40
+			},
+			{
+				"part": "spectrum-Accordion-itemIconContainer",
+				"top": 129,
+				"width": 32,
+				"height": 32
+			},
+			{
+				"part": "spectrum-Accordion-itemChevron",
+				"top": 140,
+				"width": 10,
+				"height": 10
+			},
+			{
+				"part": "spectrum-Accordion-itemIndicator",
+				"top": 140,
+				"width": 10,
+				"height": 10
+			},
+			{
+				"part": "spectrum-UIIcon--large",
+				"top": -301,
+				"width": 0,
+				"height": 0
+			},
+			{
+				"part": "spectrum-UIIcon--medium",
+				"top": 140,
+				"width": 6,
+				"height": 10
+			},
+			{
+				"part": "spectrum-Accordion-itemContentHost",
+				"top": 165,
+				"height": 0
+			},
+			{
+				"part": "spectrum-Accordion-itemContent",
+				"top": 165,
+				"height": 0
+			}
+		]
+	},
+	"Single": {
+		"top": 0,
+		"height": 166,
+		"parts": [
+			{
+				"part": "spectrum-Accordion-item",
+				"top": 0,
+				"height": 84
+			},
+			{
+				"part": "spectrum-Accordion-itemHeading",
+				"top": 1,
+				"height": 40
+			},
+			{
+				"part": "spectrum-Accordion-itemHeader",
+				"top": 1,
+				"height": 40
+			},
+			{
+				"part": "spectrum-Accordion-itemIconContainer",
+				"top": 5,
+				"width": 32,
+				"height": 32
+			},
+			{
+				"part": "spectrum-Accordion-itemChevron",
+				"top": 16,
+				"width": 10,
+				"height": 10
+			},
+			{
+				"part": "spectrum-Accordion-itemIndicator",
+				"top": 16,
+				"width": 10,
+				"height": 10
+			},
+			{
+				"part": "spectrum-UIIcon--large",
+				"top": -301,
+				"width": 0,
+				"height": 0
+			},
+			{
+				"part": "spectrum-UIIcon--medium",
+				"top": 18,
+				"width": 10,
+				"height": 6
+			},
+			{
+				"part": "spectrum-Accordion-itemContentHost",
+				"top": 41,
+				"height": 42
+			},
+			{
+				"part": "spectrum-Accordion-itemContent",
+				"top": 41,
+				"height": 42
+			},
+			{
+				"part": "spectrum-Accordion-item",
+				"top": 84,
+				"height": 41
+			},
+			{
+				"part": "spectrum-Accordion-itemHeading",
+				"top": 84,
+				"height": 40
+			},
+			{
+				"part": "spectrum-Accordion-itemHeader",
+				"top": 84,
+				"height": 40
+			},
+			{
+				"part": "spectrum-Accordion-itemIconContainer",
+				"top": 88,
+				"width": 32,
+				"height": 32
+			},
+			{
+				"part": "spectrum-Accordion-itemChevron",
+				"top": 99,
+				"width": 10,
+				"height": 10
+			},
+			{
+				"part": "spectrum-Accordion-itemIndicator",
+				"top": 99,
+				"width": 10,
+				"height": 10
+			},
+			{
+				"part": "spectrum-UIIcon--large",
+				"top": -301,
+				"width": 0,
+				"height": 0
+			},
+			{
+				"part": "spectrum-UIIcon--medium",
+				"top": 99,
+				"width": 6,
+				"height": 10
+			},
+			{
+				"part": "spectrum-Accordion-itemContentHost",
+				"top": 124,
+				"height": 0
+			},
+			{
+				"part": "spectrum-Accordion-itemContent",
+				"top": 124,
+				"height": 0
+			},
+			{
+				"part": "spectrum-Accordion-item",
+				"top": 125,
+				"height": 41
+			},
+			{
+				"part": "spectrum-Accordion-itemHeading",
+				"top": 125,
+				"height": 40
+			},
+			{
+				"part": "spectrum-Accordion-itemHeader",
+				"top": 125,
+				"height": 40
+			},
+			{
+				"part": "spectrum-Accordion-itemIconContainer",
+				"top": 129,
+				"width": 32,
+				"height": 32
+			},
+			{
+				"part": "spectrum-Accordion-itemChevron",
+				"top": 140,
+				"width": 10,
+				"height": 10
+			},
+			{
+				"part": "spectrum-Accordion-itemIndicator",
+				"top": 140,
+				"width": 10,
+				"height": 10
+			},
+			{
+				"part": "spectrum-UIIcon--large",
+				"top": -301,
+				"width": 0,
+				"height": 0
+			},
+			{
+				"part": "spectrum-UIIcon--medium",
+				"top": 140,
+				"width": 6,
+				"height": 10
+			},
+			{
+				"part": "spectrum-Accordion-itemContentHost",
+				"top": 165,
+				"height": 0
+			},
+			{
+				"part": "spectrum-Accordion-itemContent",
+				"top": 165,
+				"height": 0
+			}
+		]
+	},
+	"Compact": {
+		"top": 0,
+		"height": 116,
+		"parts": [
+			{
+				"part": "spectrum-Accordion-item",
+				"top": 0,
+				"height": 66
+			},
+			{
+				"part": "spectrum-Accordion-itemHeading",
+				"top": 1,
+				"height": 24
+			},
+			{
+				"part": "spectrum-Accordion-itemHeader",
+				"top": 1,
+				"height": 24
+			},
+			{
+				"part": "spectrum-Accordion-itemIconContainer",
+				"top": 1,
+				"width": 24,
+				"height": 24
+			},
+			{
+				"part": "spectrum-Accordion-itemChevron",
+				"top": 8,
+				"width": 10,
+				"height": 10
+			},
+			{
+				"part": "spectrum-Accordion-itemIndicator",
+				"top": 8,
+				"width": 10,
+				"height": 10
+			},
+			{
+				"part": "spectrum-UIIcon--large",
+				"top": -313,
+				"width": 0,
+				"height": 0
+			},
+			{
+				"part": "spectrum-UIIcon--medium",
+				"top": 10,
+				"width": 10,
+				"height": 6
+			},
+			{
+				"part": "spectrum-Accordion-itemContentHost",
+				"top": 25,
+				"height": 40
+			},
+			{
+				"part": "spectrum-Accordion-itemContent",
+				"top": 25,
+				"height": 40
+			},
+			{
+				"part": "spectrum-Accordion-item",
+				"top": 66,
+				"height": 25
+			},
+			{
+				"part": "spectrum-Accordion-itemHeading",
+				"top": 66,
+				"height": 24
+			},
+			{
+				"part": "spectrum-Accordion-itemHeader",
+				"top": 66,
+				"height": 24
+			},
+			{
+				"part": "spectrum-Accordion-itemIconContainer",
+				"top": 66,
+				"width": 24,
+				"height": 24
+			},
+			{
+				"part": "spectrum-Accordion-itemChevron",
+				"top": 73,
+				"width": 10,
+				"height": 10
+			},
+			{
+				"part": "spectrum-Accordion-itemIndicator",
+				"top": 73,
+				"width": 10,
+				"height": 10
+			},
+			{
+				"part": "spectrum-UIIcon--large",
+				"top": -313,
+				"width": 0,
+				"height": 0
+			},
+			{
+				"part": "spectrum-UIIcon--medium",
+				"top": 73,
+				"width": 6,
+				"height": 10
+			},
+			{
+				"part": "spectrum-Accordion-itemContentHost",
+				"top": 90,
+				"height": 0
+			},
+			{
+				"part": "spectrum-Accordion-itemContent",
+				"top": 90,
+				"height": 0
+			},
+			{
+				"part": "spectrum-Accordion-item",
+				"top": 91,
+				"height": 25
+			},
+			{
+				"part": "spectrum-Accordion-itemHeading",
+				"top": 91,
+				"height": 24
+			},
+			{
+				"part": "spectrum-Accordion-itemHeader",
+				"top": 91,
+				"height": 24
+			},
+			{
+				"part": "spectrum-Accordion-itemIconContainer",
+				"top": 91,
+				"width": 24,
+				"height": 24
+			},
+			{
+				"part": "spectrum-Accordion-itemChevron",
+				"top": 98,
+				"width": 10,
+				"height": 10
+			},
+			{
+				"part": "spectrum-Accordion-itemIndicator",
+				"top": 98,
+				"width": 10,
+				"height": 10
+			},
+			{
+				"part": "spectrum-UIIcon--large",
+				"top": -313,
+				"width": 0,
+				"height": 0
+			},
+			{
+				"part": "spectrum-UIIcon--medium",
+				"top": 98,
+				"width": 6,
+				"height": 10
+			},
+			{
+				"part": "spectrum-Accordion-itemContentHost",
+				"top": 115,
+				"height": 0
+			},
+			{
+				"part": "spectrum-Accordion-itemContent",
+				"top": 115,
+				"height": 0
+			}
+		]
+	},
+	"Spacious": {
+		"top": 0,
+		"height": 238,
+		"parts": [
+			{
+				"part": "spectrum-Accordion-item",
+				"top": 0,
+				"height": 124
+			},
+			{
+				"part": "spectrum-Accordion-itemHeading",
+				"top": 1,
+				"height": 56
+			},
+			{
+				"part": "spectrum-Accordion-itemHeader",
+				"top": 1,
+				"height": 56
+			},
+			{
+				"part": "spectrum-Accordion-itemIconContainer",
+				"top": 9,
+				"width": 40,
+				"height": 40
+			},
+			{
+				"part": "spectrum-Accordion-itemChevron",
+				"top": 24,
+				"width": 10,
+				"height": 10
+			},
+			{
+				"part": "spectrum-Accordion-itemIndicator",
+				"top": 24,
+				"width": 10,
+				"height": 10
+			},
+			{
+				"part": "spectrum-UIIcon--large",
+				"top": -301,
+				"width": 0,
+				"height": 0
+			},
+			{
+				"part": "spectrum-UIIcon--medium",
+				"top": 26,
+				"width": 10,
+				"height": 6
+			},
+			{
+				"part": "spectrum-Accordion-itemContentHost",
+				"top": 57,
+				"height": 66
+			},
+			{
+				"part": "spectrum-Accordion-itemContent",
+				"top": 57,
+				"height": 66
+			},
+			{
+				"part": "spectrum-Accordion-item",
+				"top": 124,
+				"height": 57
+			},
+			{
+				"part": "spectrum-Accordion-itemHeading",
+				"top": 124,
+				"height": 56
+			},
+			{
+				"part": "spectrum-Accordion-itemHeader",
+				"top": 124,
+				"height": 56
+			},
+			{
+				"part": "spectrum-Accordion-itemIconContainer",
+				"top": 132,
+				"width": 40,
+				"height": 40
+			},
+			{
+				"part": "spectrum-Accordion-itemChevron",
+				"top": 147,
+				"width": 10,
+				"height": 10
+			},
+			{
+				"part": "spectrum-Accordion-itemIndicator",
+				"top": 147,
+				"width": 10,
+				"height": 10
+			},
+			{
+				"part": "spectrum-UIIcon--large",
+				"top": -301,
+				"width": 0,
+				"height": 0
+			},
+			{
+				"part": "spectrum-UIIcon--medium",
+				"top": 147,
+				"width": 6,
+				"height": 10
+			},
+			{
+				"part": "spectrum-Accordion-itemContentHost",
+				"top": 180,
+				"height": 0
+			},
+			{
+				"part": "spectrum-Accordion-itemContent",
+				"top": 180,
+				"height": 0
+			},
+			{
+				"part": "spectrum-Accordion-item",
+				"top": 181,
+				"height": 57
+			},
+			{
+				"part": "spectrum-Accordion-itemHeading",
+				"top": 181,
+				"height": 56
+			},
+			{
+				"part": "spectrum-Accordion-itemHeader",
+				"top": 181,
+				"height": 56
+			},
+			{
+				"part": "spectrum-Accordion-itemIconContainer",
+				"top": 189,
+				"width": 40,
+				"height": 40
+			},
+			{
+				"part": "spectrum-Accordion-itemChevron",
+				"top": 204,
+				"width": 10,
+				"height": 10
+			},
+			{
+				"part": "spectrum-Accordion-itemIndicator",
+				"top": 204,
+				"width": 10,
+				"height": 10
+			},
+			{
+				"part": "spectrum-UIIcon--large",
+				"top": -301,
+				"width": 0,
+				"height": 0
+			},
+			{
+				"part": "spectrum-UIIcon--medium",
+				"top": 204,
+				"width": 6,
+				"height": 10
+			},
+			{
+				"part": "spectrum-Accordion-itemContentHost",
+				"top": 237,
+				"height": 0
+			},
+			{
+				"part": "spectrum-Accordion-itemContent",
+				"top": 237,
+				"height": 0
+			}
+		]
+	},
+	"Disabled": {
+		"top": 0,
+		"height": 166,
+		"parts": [
+			{
+				"part": "spectrum-Accordion-item",
+				"top": 0,
+				"height": 84
+			},
+			{
+				"part": "spectrum-Accordion-itemHeading",
+				"top": 1,
+				"height": 40
+			},
+			{
+				"part": "spectrum-Accordion-itemHeader",
+				"top": 1,
+				"height": 40
+			},
+			{
+				"part": "spectrum-Accordion-itemIconContainer",
+				"top": 5,
+				"width": 32,
+				"height": 32
+			},
+			{
+				"part": "spectrum-Accordion-itemChevron",
+				"top": 16,
+				"width": 10,
+				"height": 10
+			},
+			{
+				"part": "spectrum-Accordion-itemIndicator",
+				"top": 16,
+				"width": 10,
+				"height": 10
+			},
+			{
+				"part": "spectrum-UIIcon--large",
+				"top": -301,
+				"width": 0,
+				"height": 0
+			},
+			{
+				"part": "spectrum-UIIcon--medium",
+				"top": 18,
+				"width": 10,
+				"height": 6
+			},
+			{
+				"part": "spectrum-Accordion-itemContentHost",
+				"top": 41,
+				"height": 42
+			},
+			{
+				"part": "spectrum-Accordion-itemContent",
+				"top": 41,
+				"height": 42
+			},
+			{
+				"part": "spectrum-Accordion-item",
+				"top": 84,
+				"height": 41
+			},
+			{
+				"part": "spectrum-Accordion-itemHeading",
+				"top": 84,
+				"height": 40
+			},
+			{
+				"part": "spectrum-Accordion-itemHeader",
+				"top": 84,
+				"height": 40
+			},
+			{
+				"part": "spectrum-Accordion-itemIconContainer",
+				"top": 88,
+				"width": 32,
+				"height": 32
+			},
+			{
+				"part": "spectrum-Accordion-itemChevron",
+				"top": 99,
+				"width": 10,
+				"height": 10
+			},
+			{
+				"part": "spectrum-Accordion-itemIndicator",
+				"top": 99,
+				"width": 10,
+				"height": 10
+			},
+			{
+				"part": "spectrum-UIIcon--large",
+				"top": -301,
+				"width": 0,
+				"height": 0
+			},
+			{
+				"part": "spectrum-UIIcon--medium",
+				"top": 99,
+				"width": 6,
+				"height": 10
+			},
+			{
+				"part": "spectrum-Accordion-itemContentHost",
+				"top": 124,
+				"height": 0
+			},
+			{
+				"part": "spectrum-Accordion-itemContent",
+				"top": 124,
+				"height": 0
+			},
+			{
+				"part": "spectrum-Accordion-item",
+				"top": 125,
+				"height": 41
+			},
+			{
+				"part": "spectrum-Accordion-itemHeading",
+				"top": 125,
+				"height": 40
+			},
+			{
+				"part": "spectrum-Accordion-itemHeader",
+				"top": 125,
+				"height": 40
+			},
+			{
+				"part": "spectrum-Accordion-itemIconContainer",
+				"top": 129,
+				"width": 32,
+				"height": 32
+			},
+			{
+				"part": "spectrum-Accordion-itemChevron",
+				"top": 140,
+				"width": 10,
+				"height": 10
+			},
+			{
+				"part": "spectrum-Accordion-itemIndicator",
+				"top": 140,
+				"width": 10,
+				"height": 10
+			},
+			{
+				"part": "spectrum-UIIcon--large",
+				"top": -301,
+				"width": 0,
+				"height": 0
+			},
+			{
+				"part": "spectrum-UIIcon--medium",
+				"top": 140,
+				"width": 6,
+				"height": 10
+			},
+			{
+				"part": "spectrum-Accordion-itemContentHost",
+				"top": 165,
+				"height": 0
+			},
+			{
+				"part": "spectrum-Accordion-itemContent",
+				"top": 165,
+				"height": 0
+			}
+		]
+	}
+}

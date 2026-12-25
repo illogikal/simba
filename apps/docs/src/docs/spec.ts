@@ -35,6 +35,12 @@ export interface EnumOption {
 	value: string;
 	/** Localized (`docs.values.<value>`), or the value itself for `enumOptions(…, "raw")` */
 	readonly label: string;
+	/**
+	 * The heading this option falls under, for a `suggestions` list long enough to want them
+	 * (country groups above countries). Options carrying no section draw as one flat list, which
+	 * is what every existing list does.
+	 */
+	readonly section?: string;
 }
 
 /** A prop as written in a `.docs.ts` file. */
@@ -51,9 +57,12 @@ export interface PropSource {
 	/** enum, or a string with `multiple` */
 	options?: EnumOption[];
 	/**
-	 * string only, with `options`: several of them at once, as on/off tags. The value is the
-	 * chosen values, comma separated, in the options' order, so the playground holds it as the
-	 * one string it already knows how to keep, link and reset.
+	 * string only: several at once, the value being the chosen values comma separated, so the
+	 * playground holds it as the one string it already knows how to keep, link and reset.
+	 *
+	 * With `options` they draw as on/off tags, which suits a handful of choices. With
+	 * `suggestions` they draw as a combo box that ticks, which is the only readable way to offer
+	 * 250 countries — and the only one that can be searched.
 	 */
 	multiple?: boolean;
 	/**

@@ -1,0 +1,104 @@
+{
+	"presets": [
+		"Default",
+		"Phone",
+		"Both",
+		"No shadow"
+	],
+	"rows": {
+		"spectrum-DeviceMockup: rgba(0, 0, 0, 0) | rgb(41, 41, 41) | rgb(41, 41, 41) | rgb(0, 0, 0)": {
+			"every preset": "light, express"
+		},
+		"spectrum-DeviceMockup-browser: rgb(255, 255, 255) | rgb(41, 41, 41) | rgb(41, 41, 41) | rgb(0, 0, 0)": {
+			"Default": "light, express",
+			"Both": "light, express",
+			"No shadow": "light, express"
+		},
+		"spectrum-DeviceMockup-browserBar: rgba(0, 0, 0, 0) | rgb(41, 41, 41) | rgb(41, 41, 41) | rgb(0, 0, 0)": {
+			"Default": "light, express",
+			"Both": "light, express",
+			"No shadow": "light, express"
+		},
+		"spectrum-DeviceMockup-dots: rgba(0, 0, 0, 0) | rgb(41, 41, 41) | rgb(41, 41, 41) | rgb(0, 0, 0)": {
+			"Default": "light, express",
+			"Both": "light, express",
+			"No shadow": "light, express"
+		},
+		"spectrum-DeviceMockup-dot: rgb(198, 198, 198) | rgb(41, 41, 41) | rgb(41, 41, 41) | rgb(0, 0, 0)": {
+			"Default": "light ×3, express ×3",
+			"Both": "light ×3, express ×3",
+			"No shadow": "light ×3, express ×3"
+		},
+		"spectrum-DeviceMockup-url: rgb(233, 233, 233) | rgb(80, 80, 80) | rgb(80, 80, 80) | rgb(0, 0, 0)": {
+			"Default": "light, express",
+			"Both": "light, express",
+			"No shadow": "light, express"
+		},
+		"spectrum-DeviceMockup-browserScreen: rgb(248, 248, 248) | rgb(41, 41, 41) | rgb(41, 41, 41) | rgb(0, 0, 0)": {
+			"Default": "light, express",
+			"Both": "light, express",
+			"No shadow": "light, express"
+		},
+		"spectrum-DeviceMockup-image: rgba(0, 0, 0, 0) | rgb(41, 41, 41) | rgb(41, 41, 41) | rgb(0, 0, 0)": {
+			"Default": "light, express",
+			"Phone": "light, express",
+			"Both": "light ×2, express ×2",
+			"No shadow": "light, express"
+		},
+		"spectrum-DeviceMockup: rgba(0, 0, 0, 0) | rgb(219, 219, 219) | rgb(219, 219, 219) | rgb(0, 0, 0)": {
+			"every preset": "dark"
+		},
+		"spectrum-DeviceMockup-browser: rgb(34, 34, 34) | rgb(219, 219, 219) | rgb(219, 219, 219) | rgb(0, 0, 0)": {
+			"Default": "dark",
+			"Both": "dark",
+			"No shadow": "dark"
+		},
+		"spectrum-DeviceMockup-browserBar: rgba(0, 0, 0, 0) | rgb(219, 219, 219) | rgb(219, 219, 219) | rgb(0, 0, 0)": {
+			"Default": "dark",
+			"Both": "dark",
+			"No shadow": "dark"
+		},
+		"spectrum-DeviceMockup-dots: rgba(0, 0, 0, 0) | rgb(219, 219, 219) | rgb(219, 219, 219) | rgb(0, 0, 0)": {
+			"Default": "dark",
+			"Both": "dark",
+			"No shadow": "dark"
+		},
+		"spectrum-DeviceMockup-dot: rgb(68, 68, 68) | rgb(219, 219, 219) | rgb(219, 219, 219) | rgb(0, 0, 0)": {
+			"Default": "dark ×3",
+			"Both": "dark ×3",
+			"No shadow": "dark ×3"
+		},
+		"spectrum-DeviceMockup-url: rgb(44, 44, 44) | rgb(175, 175, 175) | rgb(175, 175, 175) | rgb(0, 0, 0)": {
+			"Default": "dark",
+			"Both": "dark",
+			"No shadow": "dark"
+		},
+		"spectrum-DeviceMockup-browserScreen: rgb(27, 27, 27) | rgb(219, 219, 219) | rgb(219, 219, 219) | rgb(0, 0, 0)": {
+			"Default": "dark",
+			"Both": "dark",
+			"No shadow": "dark"
+		},
+		"spectrum-DeviceMockup-image: rgba(0, 0, 0, 0) | rgb(219, 219, 219) | rgb(219, 219, 219) | rgb(0, 0, 0)": {
+			"Default": "dark",
+			"Phone": "dark",
+			"Both": "dark ×2",
+			"No shadow": "dark"
+		},
+		"spectrum-DeviceMockup-phone: rgba(0, 0, 0, 0) | rgb(41, 41, 41) | rgb(41, 41, 41) | rgb(0, 0, 0)": {
+			"Phone": "light, express",
+			"Both": "light, express"
+		},
+		"spectrum-DeviceMockup-phoneFrame: rgb(225, 225, 225) | rgb(41, 41, 41) | rgb(41, 41, 41) | rgb(0, 0, 0)": {
+			"Phone": "light, express",
+			"Both": "light, express"
+		},
+		"spectrum-DeviceMockup-phone: rgba(0, 0, 0, 0) | rgb(219, 219, 219) | rgb(219, 219, 219) | rgb(0, 0, 0)": {
+			"Phone": "dark",
+			"Both": "dark"
+		},
+		"spectrum-DeviceMockup-phoneFrame: rgb(50, 50, 50) | rgb(219, 219, 219) | rgb(219, 219, 219) | rgb(0, 0, 0)": {
+			"Phone": "dark",
+			"Both": "dark"
+		}
+	}
+}

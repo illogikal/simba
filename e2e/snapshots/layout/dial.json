@@ -1,0 +1,221 @@
+{
+	"Default": {
+		"top": 0,
+		"height": 59,
+		"parts": [
+			{
+				"part": "spectrum-Dial-labelContainer",
+				"top": 0,
+				"height": 22
+			},
+			{
+				"part": "spectrum-Dial-label",
+				"top": 4,
+				"height": 18
+			},
+			{
+				"part": "spectrum-Dial-controls",
+				"top": 27,
+				"width": 32,
+				"height": 32
+			},
+			{
+				"part": "spectrum-Dial-handle",
+				"top": 21,
+				"width": 43,
+				"height": 43
+			},
+			{
+				"part": "spectrum-Dial-input",
+				"top": 24,
+				"width": 38,
+				"height": 38
+			}
+		]
+	},
+	"With its value": {
+		"top": 0,
+		"height": 83,
+		"parts": [
+			{
+				"part": "spectrum-Dial-labelContainer",
+				"top": 0,
+				"height": 22
+			},
+			{
+				"part": "spectrum-Dial-label",
+				"top": 4,
+				"height": 18
+			},
+			{
+				"part": "spectrum-Dial-controls",
+				"top": 27,
+				"width": 32,
+				"height": 32
+			},
+			{
+				"part": "spectrum-Dial-handle",
+				"top": 21,
+				"width": 43,
+				"height": 43
+			},
+			{
+				"part": "spectrum-Dial-input",
+				"top": 24,
+				"width": 38,
+				"height": 38
+			},
+			{
+				"part": "spectrum-Dial-value",
+				"top": 63,
+				"height": 20
+			}
+		]
+	},
+	"In steps of five": {
+		"top": 0,
+		"height": 83,
+		"parts": [
+			{
+				"part": "spectrum-Dial-labelContainer",
+				"top": 0,
+				"height": 22
+			},
+			{
+				"part": "spectrum-Dial-label",
+				"top": 4,
+				"height": 18
+			},
+			{
+				"part": "spectrum-Dial-controls",
+				"top": 27,
+				"width": 32,
+				"height": 32
+			},
+			{
+				"part": "spectrum-Dial-handle",
+				"top": 27,
+				"width": 32,
+				"height": 32
+			},
+			{
+				"part": "spectrum-Dial-input",
+				"top": 29,
+				"width": 28,
+				"height": 28
+			},
+			{
+				"part": "spectrum-Dial-value",
+				"top": 63,
+				"height": 20
+			}
+		]
+	},
+	"Small": {
+		"top": 0,
+		"height": 51,
+		"parts": [
+			{
+				"part": "spectrum-Dial-labelContainer",
+				"top": 0,
+				"height": 22
+			},
+			{
+				"part": "spectrum-Dial-label",
+				"top": 4,
+				"height": 18
+			},
+			{
+				"part": "spectrum-Dial-controls",
+				"top": 27,
+				"width": 24,
+				"height": 24
+			},
+			{
+				"part": "spectrum-Dial-handle",
+				"top": 22,
+				"width": 34,
+				"height": 34
+			},
+			{
+				"part": "spectrum-Dial-input",
+				"top": 25,
+				"width": 28,
+				"height": 28
+			}
+		]
+	},
+	"Disabled": {
+		"top": 0,
+		"height": 59,
+		"parts": [
+			{
+				"part": "spectrum-Dial-labelContainer",
+				"top": 0,
+				"height": 22
+			},
+			{
+				"part": "spectrum-Dial-label",
+				"top": 4,
+				"height": 18
+			},
+			{
+				"part": "spectrum-Dial-controls",
+				"top": 27,
+				"width": 32,
+				"height": 32
+			},
+			{
+				"part": "spectrum-Dial-handle",
+				"top": 21,
+				"width": 43,
+				"height": 43
+			},
+			{
+				"part": "spectrum-Dial-input",
+				"top": 24,
+				"width": 38,
+				"height": 38
+			}
+		]
+	},
+	"Invalid": {
+		"top": 0,
+		"height": 83,
+		"parts": [
+			{
+				"part": "spectrum-Dial-labelContainer",
+				"top": 0,
+				"height": 22
+			},
+			{
+				"part": "spectrum-Dial-label",
+				"top": 4,
+				"height": 18
+			},
+			{
+				"part": "spectrum-Dial-controls",
+				"top": 27,
+				"width": 32,
+				"height": 32
+			},
+			{
+				"part": "spectrum-Dial-handle",
+				"top": 21,
+				"width": 44,
+				"height": 44
+			},
+			{
+				"part": "spectrum-Dial-input",
+				"top": 24,
+				"width": 39,
+				"height": 39
+			},
+			{
+				"part": "spectrum-Dial-value",
+				"top": 63,
+				"height": 20
+			}
+		]
+	}
+}

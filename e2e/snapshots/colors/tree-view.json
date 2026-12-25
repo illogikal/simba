@@ -1,0 +1,133 @@
+{
+	"presets": [
+		"Default",
+		"Quiet",
+		"Detached",
+		"Thumbnails",
+		"Several selected",
+		"Small",
+		"Large"
+	],
+	"rows": {
+		"spectrum-TreeView: rgba(0, 0, 0, 0) | rgb(41, 41, 41) | rgb(41, 41, 41) | rgb(0, 0, 0)": {
+			"every preset": "light, express"
+		},
+		"spectrum-TreeView-item: rgba(0, 0, 0, 0) | rgb(41, 41, 41) | rgb(41, 41, 41) | rgb(0, 0, 0)": {
+			"every preset": "light ×7, express ×7"
+		},
+		"spectrum-TreeView-itemLink: rgba(0, 0, 0, 0) | rgb(41, 41, 41) | rgb(41, 41, 41) | rgb(0, 0, 0)": {
+			"every preset": "light ×5, express ×5"
+		},
+		"spectrum-TreeView-itemIndicator: rgba(0, 0, 0, 0) | rgb(41, 41, 41) | rgb(41, 41, 41) | rgb(41, 41, 41)": {
+			"every preset": "light ×3, express ×3"
+		},
+		"spectrum-UIIcon--large: rgba(0, 0, 0, 0) | rgb(41, 41, 41) | rgb(41, 41, 41) | rgb(41, 41, 41)": {
+			"every preset": "light ×3, express ×3"
+		},
+		"spectrum-UIIcon--medium: rgba(0, 0, 0, 0) | rgb(41, 41, 41) | rgb(41, 41, 41) | rgb(41, 41, 41)": {
+			"every preset": "light ×3, express ×3"
+		},
+		"spectrum-TreeView-itemIcon: rgba(0, 0, 0, 0) | rgb(80, 80, 80) | rgb(80, 80, 80) | rgb(80, 80, 80)": {
+			"Default": "light ×5, express ×5",
+			"Quiet": "light ×5, express ×5",
+			"Detached": "light ×5, express ×5",
+			"Thumbnails": "light ×4, express ×4",
+			"Several selected": "light ×5, express ×5",
+			"Small": "light ×5, express ×5",
+			"Large": "light ×5, express ×5"
+		},
+		"spectrum-TreeView-itemLabel: rgba(0, 0, 0, 0) | rgb(41, 41, 41) | rgb(41, 41, 41) | rgb(0, 0, 0)": {
+			"every preset": "light ×5, express ×5"
+		},
+		"spectrum-TreeView-itemLink: rgba(0, 0, 0, 0) | rgb(19, 19, 19) | rgb(19, 19, 19) | rgb(0, 0, 0)": {
+			"every preset": "light, express"
+		},
+		"spectrum-TreeView-itemIcon: rgba(0, 0, 0, 0) | rgb(19, 19, 19) | rgb(19, 19, 19) | rgb(19, 19, 19)": {
+			"every preset": "light, express"
+		},
+		"spectrum-TreeView-itemLabel: rgba(0, 0, 0, 0) | rgb(19, 19, 19) | rgb(19, 19, 19) | rgb(0, 0, 0)": {
+			"every preset": "light, express"
+		},
+		"spectrum-TreeView-itemLink: rgba(0, 0, 0, 0) | rgb(143, 143, 143) | rgb(143, 143, 143) | rgb(0, 0, 0)": {
+			"every preset": "light, express"
+		},
+		"spectrum-TreeView-itemIcon: rgba(0, 0, 0, 0) | rgb(198, 198, 198) | rgb(198, 198, 198) | rgb(198, 198, 198)": {
+			"every preset": "light, express"
+		},
+		"spectrum-TreeView-itemLabel: rgba(0, 0, 0, 0) | rgb(143, 143, 143) | rgb(143, 143, 143) | rgb(0, 0, 0)": {
+			"every preset": "light, express"
+		},
+		"spectrum-TreeView: rgba(0, 0, 0, 0) | rgb(219, 219, 219) | rgb(219, 219, 219) | rgb(0, 0, 0)": {
+			"every preset": "dark"
+		},
+		"spectrum-TreeView-item: rgba(0, 0, 0, 0) | rgb(219, 219, 219) | rgb(219, 219, 219) | rgb(0, 0, 0)": {
+			"every preset": "dark ×7"
+		},
+		"spectrum-TreeView-itemLink: rgba(0, 0, 0, 0) | rgb(219, 219, 219) | rgb(219, 219, 219) | rgb(0, 0, 0)": {
+			"every preset": "dark ×5"
+		},
+		"spectrum-TreeView-itemIndicator: rgba(0, 0, 0, 0) | rgb(219, 219, 219) | rgb(219, 219, 219) | rgb(219, 219, 219)": {
+			"every preset": "dark ×3"
+		},
+		"spectrum-UIIcon--large: rgba(0, 0, 0, 0) | rgb(219, 219, 219) | rgb(219, 219, 219) | rgb(219, 219, 219)": {
+			"every preset": "dark ×3"
+		},
+		"spectrum-UIIcon--medium: rgba(0, 0, 0, 0) | rgb(219, 219, 219) | rgb(219, 219, 219) | rgb(219, 219, 219)": {
+			"every preset": "dark ×3"
+		},
+		"spectrum-TreeView-itemIcon: rgba(0, 0, 0, 0) | rgb(175, 175, 175) | rgb(175, 175, 175) | rgb(175, 175, 175)": {
+			"Default": "dark ×5",
+			"Quiet": "dark ×5",
+			"Detached": "dark ×5",
+			"Thumbnails": "dark ×4",
+			"Several selected": "dark ×5",
+			"Small": "dark ×5",
+			"Large": "dark ×5"
+		},
+		"spectrum-TreeView-itemLabel: rgba(0, 0, 0, 0) | rgb(219, 219, 219) | rgb(219, 219, 219) | rgb(0, 0, 0)": {
+			"every preset": "dark ×5"
+		},
+		"spectrum-TreeView-itemLink: rgba(0, 0, 0, 0) | rgb(242, 242, 242) | rgb(242, 242, 242) | rgb(0, 0, 0)": {
+			"every preset": "dark"
+		},
+		"spectrum-TreeView-itemIcon: rgba(0, 0, 0, 0) | rgb(242, 242, 242) | rgb(242, 242, 242) | rgb(242, 242, 242)": {
+			"every preset": "dark"
+		},
+		"spectrum-TreeView-itemLabel: rgba(0, 0, 0, 0) | rgb(242, 242, 242) | rgb(242, 242, 242) | rgb(0, 0, 0)": {
+			"every preset": "dark"
+		},
+		"spectrum-TreeView-itemLink: rgba(0, 0, 0, 0) | rgb(109, 109, 109) | rgb(109, 109, 109) | rgb(0, 0, 0)": {
+			"every preset": "dark"
+		},
+		"spectrum-TreeView-itemIcon: rgba(0, 0, 0, 0) | rgb(68, 68, 68) | rgb(68, 68, 68) | rgb(68, 68, 68)": {
+			"every preset": "dark"
+		},
+		"spectrum-TreeView-itemLabel: rgba(0, 0, 0, 0) | rgb(109, 109, 109) | rgb(109, 109, 109) | rgb(0, 0, 0)": {
+			"every preset": "dark"
+		},
+		"spectrum-TreeView-itemThumbnail: rgba(0, 0, 0, 0) | rgb(143, 143, 143) | rgb(41, 41, 41) | rgb(0, 0, 0)": {
+			"Thumbnails": "light, express"
+		},
+		"spectrum-OpacityCheckerboard: rgba(0, 0, 0, 0) | rgb(41, 41, 41) | rgb(41, 41, 41) | rgb(0, 0, 0)": {
+			"Thumbnails": "light, express"
+		},
+		"spectrum-Thumbnail-image-wrapper: rgba(0, 0, 0, 0) | rgb(41, 41, 41) | rgb(41, 41, 41) | rgb(0, 0, 0)": {
+			"Thumbnails": "light, express"
+		},
+		"spectrum-Thumbnail-image: rgba(0, 0, 0, 0) | rgb(41, 41, 41) | rgb(41, 41, 41) | rgb(0, 0, 0)": {
+			"Thumbnails": "light, express"
+		},
+		"spectrum-TreeView-itemThumbnail: rgba(0, 0, 0, 0) | rgb(109, 109, 109) | rgb(219, 219, 219) | rgb(0, 0, 0)": {
+			"Thumbnails": "dark"
+		},
+		"spectrum-OpacityCheckerboard: rgba(0, 0, 0, 0) | rgb(219, 219, 219) | rgb(219, 219, 219) | rgb(0, 0, 0)": {
+			"Thumbnails": "dark"
+		},
+		"spectrum-Thumbnail-image-wrapper: rgba(0, 0, 0, 0) | rgb(219, 219, 219) | rgb(219, 219, 219) | rgb(0, 0, 0)": {
+			"Thumbnails": "dark"
+		},
+		"spectrum-Thumbnail-image: rgba(0, 0, 0, 0) | rgb(219, 219, 219) | rgb(219, 219, 219) | rgb(0, 0, 0)": {
+			"Thumbnails": "dark"
+		}
+	}
+}

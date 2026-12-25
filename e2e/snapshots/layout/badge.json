@@ -1,0 +1,110 @@
+{
+	"A color of its own": {
+		"top": 0,
+		"height": 35,
+		"parts": [
+			{
+				"part": "spectrum-Badge-label",
+				"top": 1,
+				"height": 33
+			}
+		]
+	},
+	"Default": {
+		"top": 0,
+		"height": 35,
+		"parts": [
+			{
+				"part": "spectrum-Badge-label",
+				"top": 1,
+				"height": 33
+			}
+		]
+	},
+	"Shipped": {
+		"top": 0,
+		"height": 35,
+		"parts": [
+			{
+				"part": "spectrum-Badge-icon",
+				"top": 1,
+				"width": 36,
+				"height": 32
+			},
+			{
+				"part": "spectrum-Badge-label",
+				"top": 1,
+				"height": 33
+			}
+		]
+	},
+	"Failed": {
+		"top": 0,
+		"height": 35,
+		"parts": [
+			{
+				"part": "spectrum-Badge-icon",
+				"top": 1,
+				"width": 36,
+				"height": 32
+			},
+			{
+				"part": "spectrum-Badge-label",
+				"top": 1,
+				"height": 33
+			}
+		]
+	},
+	"Needs review": {
+		"top": 0,
+		"height": 35,
+		"parts": [
+			{
+				"part": "spectrum-Badge-icon",
+				"top": 1,
+				"width": 36,
+				"height": 32
+			},
+			{
+				"part": "spectrum-Badge-label",
+				"top": 1,
+				"height": 33
+			}
+		]
+	},
+	"Category": {
+		"top": 0,
+		"height": 35,
+		"parts": [
+			{
+				"part": "spectrum-Badge-label",
+				"top": 1,
+				"height": 33
+			}
+		]
+	},
+	"Large accent": {
+		"top": 0,
+		"height": 43,
+		"parts": [
+			{
+				"part": "spectrum-Badge-label",
+				"top": 1,
+				"height": 41
+			}
+		]
+	},
+	"Icon only": {
+		"top": 0,
+		"width": 34,
+		"height": 34,
+		"parts": [
+			{
+				"part": "spectrum-Badge-icon",
+				"top": 1,
+				"width": 32,
+				"height": 32
+			}
+		]
+	}
+}

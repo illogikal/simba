@@ -1,0 +1,127 @@
+{
+	"Default": {
+		"top": 0,
+		"width": 32,
+		"height": 32,
+		"parts": [
+			{
+				"part": "spectrum-CloseButton-UIIcon",
+				"top": 12,
+				"width": 8,
+				"height": 8
+			},
+			{
+				"part": "spectrum-UIIcon--large",
+				"top": -355,
+				"width": 0,
+				"height": 0
+			},
+			{
+				"part": "spectrum-UIIcon--medium",
+				"top": 12,
+				"width": 8,
+				"height": 8
+			}
+		]
+	},
+	"Small": {
+		"top": 0,
+		"width": 24,
+		"height": 24,
+		"parts": [
+			{
+				"part": "spectrum-CloseButton-UIIcon",
+				"top": 8,
+				"width": 8,
+				"height": 8
+			},
+			{
+				"part": "spectrum-UIIcon--large",
+				"top": -359,
+				"width": 0,
+				"height": 0
+			},
+			{
+				"part": "spectrum-UIIcon--medium",
+				"top": 8,
+				"width": 7,
+				"height": 7
+			}
+		]
+	},
+	"On a dark background": {
+		"top": 0,
+		"width": 32,
+		"height": 32,
+		"parts": [
+			{
+				"part": "spectrum-CloseButton-UIIcon",
+				"top": 12,
+				"width": 8,
+				"height": 8
+			},
+			{
+				"part": "spectrum-UIIcon--large",
+				"top": -355,
+				"width": 0,
+				"height": 0
+			},
+			{
+				"part": "spectrum-UIIcon--medium",
+				"top": 12,
+				"width": 8,
+				"height": 8
+			}
+		]
+	},
+	"On a light background": {
+		"top": 0,
+		"width": 32,
+		"height": 32,
+		"parts": [
+			{
+				"part": "spectrum-CloseButton-UIIcon",
+				"top": 12,
+				"width": 8,
+				"height": 8
+			},
+			{
+				"part": "spectrum-UIIcon--large",
+				"top": -355,
+				"width": 0,
+				"height": 0
+			},
+			{
+				"part": "spectrum-UIIcon--medium",
+				"top": 12,
+				"width": 8,
+				"height": 8
+			}
+		]
+	},
+	"Disabled": {
+		"top": 0,
+		"width": 32,
+		"height": 32,
+		"parts": [
+			{
+				"part": "spectrum-CloseButton-UIIcon",
+				"top": 12,
+				"width": 8,
+				"height": 8
+			},
+			{
+				"part": "spectrum-UIIcon--large",
+				"top": -355,
+				"width": 0,
+				"height": 0
+			},
+			{
+				"part": "spectrum-UIIcon--medium",
+				"top": 12,
+				"width": 8,
+				"height": 8
+			}
+		]
+	}
+}

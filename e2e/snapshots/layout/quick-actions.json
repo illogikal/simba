@@ -1,0 +1,246 @@
+{
+	"Default": {
+		"top": 0,
+		"width": 70,
+		"height": 36,
+		"parts": [
+			{
+				"part": "spectrum-QuickActions-bar",
+				"top": 0,
+				"width": 70,
+				"height": 36
+			},
+			{
+				"part": "spectrum-ActionButton-host",
+				"top": 2,
+				"width": 32,
+				"height": 32
+			},
+			{
+				"part": "spectrum-ActionButton",
+				"top": 2,
+				"width": 32,
+				"height": 32
+			},
+			{
+				"part": "spectrum-ActionButton-icon",
+				"top": 8,
+				"width": 20,
+				"height": 20
+			},
+			{
+				"part": "spectrum-ActionButton-status",
+				"top": 1,
+				"width": 1,
+				"height": 1
+			},
+			{
+				"part": "spectrum-ActionButton-host",
+				"top": 2,
+				"width": 32,
+				"height": 32
+			},
+			{
+				"part": "spectrum-ActionButton",
+				"top": 2,
+				"width": 32,
+				"height": 32
+			},
+			{
+				"part": "spectrum-ActionButton-icon",
+				"top": 8,
+				"width": 20,
+				"height": 20
+			},
+			{
+				"part": "spectrum-ActionButton-status",
+				"top": 1,
+				"width": 1,
+				"height": 1
+			}
+		]
+	},
+	"Bottom left": {
+		"top": 0,
+		"width": 70,
+		"height": 36,
+		"parts": [
+			{
+				"part": "spectrum-QuickActions-bar",
+				"top": 0,
+				"width": 70,
+				"height": 36
+			},
+			{
+				"part": "spectrum-ActionButton-host",
+				"top": 2,
+				"width": 32,
+				"height": 32
+			},
+			{
+				"part": "spectrum-ActionButton",
+				"top": 2,
+				"width": 32,
+				"height": 32
+			},
+			{
+				"part": "spectrum-ActionButton-icon",
+				"top": 8,
+				"width": 20,
+				"height": 20
+			},
+			{
+				"part": "spectrum-ActionButton-status",
+				"top": 1,
+				"width": 1,
+				"height": 1
+			},
+			{
+				"part": "spectrum-ActionButton-host",
+				"top": 2,
+				"width": 32,
+				"height": 32
+			},
+			{
+				"part": "spectrum-ActionButton",
+				"top": 2,
+				"width": 32,
+				"height": 32
+			},
+			{
+				"part": "spectrum-ActionButton-icon",
+				"top": 8,
+				"width": 20,
+				"height": 20
+			},
+			{
+				"part": "spectrum-ActionButton-status",
+				"top": 1,
+				"width": 1,
+				"height": 1
+			}
+		]
+	},
+	"Over a picture": {
+		"top": 0,
+		"width": 70,
+		"height": 36,
+		"parts": [
+			{
+				"part": "spectrum-QuickActions-bar",
+				"top": 0,
+				"width": 70,
+				"height": 36
+			},
+			{
+				"part": "spectrum-ActionButton-host",
+				"top": 2,
+				"width": 32,
+				"height": 32
+			},
+			{
+				"part": "spectrum-ActionButton",
+				"top": 2,
+				"width": 32,
+				"height": 32
+			},
+			{
+				"part": "spectrum-ActionButton-icon",
+				"top": 8,
+				"width": 20,
+				"height": 20
+			},
+			{
+				"part": "spectrum-ActionButton-status",
+				"top": 1,
+				"width": 1,
+				"height": 1
+			},
+			{
+				"part": "spectrum-ActionButton-host",
+				"top": 2,
+				"width": 32,
+				"height": 32
+			},
+			{
+				"part": "spectrum-ActionButton",
+				"top": 2,
+				"width": 32,
+				"height": 32
+			},
+			{
+				"part": "spectrum-ActionButton-icon",
+				"top": 8,
+				"width": 20,
+				"height": 20
+			},
+			{
+				"part": "spectrum-ActionButton-status",
+				"top": 1,
+				"width": 1,
+				"height": 1
+			}
+		]
+	},
+	"Always showing": {
+		"top": 0,
+		"width": 70,
+		"height": 36,
+		"parts": [
+			{
+				"part": "spectrum-QuickActions-bar",
+				"top": 0,
+				"width": 70,
+				"height": 36
+			},
+			{
+				"part": "spectrum-ActionButton-host",
+				"top": 2,
+				"width": 32,
+				"height": 32
+			},
+			{
+				"part": "spectrum-ActionButton",
+				"top": 2,
+				"width": 32,
+				"height": 32
+			},
+			{
+				"part": "spectrum-ActionButton-icon",
+				"top": 8,
+				"width": 20,
+				"height": 20
+			},
+			{
+				"part": "spectrum-ActionButton-status",
+				"top": 1,
+				"width": 1,
+				"height": 1
+			},
+			{
+				"part": "spectrum-ActionButton-host",
+				"top": 2,
+				"width": 32,
+				"height": 32
+			},
+			{
+				"part": "spectrum-ActionButton",
+				"top": 2,
+				"width": 32,
+				"height": 32
+			},
+			{
+				"part": "spectrum-ActionButton-icon",
+				"top": 8,
+				"width": 20,
+				"height": 20
+			},
+			{
+				"part": "spectrum-ActionButton-status",
+				"top": 1,
+				"width": 1,
+				"height": 1
+			}
+		]
+	}
+}
