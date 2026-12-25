@@ -48,8 +48,20 @@ export interface PropSource {
 	default: PropValue;
 	/** Where the playground starts when it differs from `default`: sample text, an icon, a value. */
 	example?: PropValue;
-	/** enum only */
+	/** enum, or a string with `multiple` */
 	options?: EnumOption[];
+	/**
+	 * string only, with `options`: several of them at once, as on/off tags. The value is the
+	 * chosen values, comma separated, in the options' order, so the playground holds it as the
+	 * one string it already knows how to keep, link and reset.
+	 */
+	multiple?: boolean;
+	/**
+	 * string only: what the field suggests as it is typed in, drawn as a combo box. Anything else
+	 * can still be typed. A function, for a list that follows something that changes (the
+	 * languages the docs are in).
+	 */
+	suggestions?: EnumOption[] | (() => EnumOption[]);
 	/**
 	 * number only: the range the field accepts, and how far one press of its arrows moves. A
 	 * hue runs 0 to 360 by ones, a fraction 0 to 1 by hundredths, and a field without them

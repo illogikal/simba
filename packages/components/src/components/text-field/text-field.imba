@@ -32,7 +32,7 @@ export * from './text-field.store'
 let nextFieldId = 0
 
 export tag TextField
-	#inputId = 'simba-field-{++nextFieldId}'
+	#inputId = "simba-field-{++nextFieldId}"
 
 	get input
 		$input

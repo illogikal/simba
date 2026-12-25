@@ -115,6 +115,7 @@ const ja: Messages = {
 		colorListType: "CSS の色、カンマ区切り",
 	},
 	docs: {
+		aboutProp: "%{name} について",
 		coerce: {
 			boolean: "yesかnoを指定してください",
 			number: "数値を指定してください",
@@ -827,9 +828,12 @@ const ja: Messages = {
 			props: {
 				lang: {
 					description:
-						"中の文章の言語。Spectrum は中国語・日本語・韓国語を CJK 書体とサイズで、アラビア語とヘブライ語をそれぞれの書体で組みます。空ならページに従います。",
+						"中の文章の言語。Spectrum は中国語・日本語・韓国語を CJK 書体とサイズで、アラビア語とヘブライ語をそれぞれの書体で組みます。空ならページに従います。このフィールドはこのドキュメントの言語を候補に出します。どの言語コードも入力できます。",
 				},
-				type: { description: "4 つのうちどれを表示するか：すべて、または 1 つ。" },
+				parts: {
+					description:
+						"4 つのうちどれを表示するか：詳細・見出し・本文・コードをそれぞれオン・オフでき、最初は 4 つすべてオンです。",
+				},
 				text: { description: "各タグに表示する文言。空のときはそれぞれ独自の文言。" },
 				size: { description: "4 つすべてのサイズ。そのサイズがないタグは最も近いものを使います。" },
 				color: { description: "4 つすべての文言の色。各タグの font-color フックを使います。" },
@@ -856,7 +860,7 @@ const ja: Messages = {
 				detail: "アカウント",
 				heading: "請求と請求書",
 				body: "プランは毎月 1 日に更新されます。いつでも変更または停止できます。",
-				code: "bun run check",
+				code: "plan.renew()  # 毎月1日",
 			},
 		},
 		well: {

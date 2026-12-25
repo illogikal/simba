@@ -2,6 +2,8 @@ import { IconPicker } from './icon-picker'
 import { ColorField } from 'simba/color-field'
 import { ColorFieldGroup } from 'simba/color-field-group'
 import { TagGroup } from 'simba/tag-group'
+import { ContextualHelp } from 'simba/contextual-help'
+import { ComboBox } from 'simba/combo-box'
 import { t } from '../i18n/index'
 
 # One control for one prop: checkbox, select or text field, by the prop's type.
@@ -24,6 +26,41 @@ tag PropControl
 		const found = (specProp.options or []).find(do $1.value == playground.value(name))
 		found ? found.label : ''
 
+	# Several at once (`multiple`): the tags are the labels, the value the chosen values in the
+	# options' order, comma separated.
+	get manySelected
+		const chosen = String(playground.value(name) or '').split(',').map(do $1.trim!)
+		(specProp.options or []).filter(do chosen.includes($1.value)).map(do $1.label).join(',')
+
+	def pickMany e
+		const labels = (e.detail and e.detail.selected) or []
+		const values = (specProp.options or []).filter(do labels.includes($1.label)).map(do $1.value)
+		playground.set(name, values.join(','))
+
+	# A field that suggests (`suggestions`): the choices as `value=label` for the combo box, and
+	# a value it doesn't list still shown as typed.
+	get suggested
+		const list = specProp.suggestions
+		typeof list == 'function' ? list() : (list or [])
+
+	get suggestionOptions
+		suggested.map(do "{$1.value}={$1.label}").join(',')
+
+	get suggestionText
+		const value = String(playground.value(name) or '')
+		const found = suggested.find(do $1.value == value)
+		found ? found.label : value
+
+	# a row picked sets its value; typing sets what is typed only when it already reads as one
+	# (a language code, say), so a half-typed label isn't handed to the component
+	def suggestTyped e
+		# the combo box's own `input`, with the text; the input element's native one bubbles past
+		# after it with none, and would empty the field
+		return unless e.detail and typeof e.detail.text == 'string'
+		const text = e.detail.text.trim!
+		return unless text == '' or /^[A-Za-z0-9_-]+$/.test(text)
+		playground.set(name, text) unless suggested.find(do $1.label == text)
+
 	def pickTag e
 		const chosen = (e.detail and e.detail.selected) or []
 		# Pressing the chosen one again would unpick it, and a prop that must have one of three
@@ -35,22 +72,45 @@ tag PropControl
 		const found = (specProp.options or []).find(do $1.label == label)
 		playground.set(name, found.value) if found
 
+	# A color field's input is the ColorField's own, with an id it gives itself: its label is
+	# pointed at it once it is there.
+	# (A combo box's input has no id at all: the label gets one, and names the input through
+	# `aria-labelledby`, which outranks the "Combo box" it calls itself otherwise.)
+	def rendered
+		for label in querySelectorAll('label.docs-Field-label[for=""]')
+			const field = label.closest('.docs-Field')
+			const input = field and field.querySelector('input')
+			continue unless input
+			if input.id
+				label.htmlFor = input.id
+			else
+				label.id ||= "prop-{playground.spec.id}-{name}-label"
+				input.setAttribute('aria-labelledby', label.id)
+
 	def render
 		const key = name
 		const p = specProp
 		const value = playground.value(key)
 		const id = "prop-{playground.spec.id}-{key}"
+		# Each field has its label and, beside it, a small info button whose card says exactly
+		# what the prop does, in the prop's own words from the locale files (the same as the API
+		# tab). The button sits beside the label, not inside it, so its words aren't read out as
+		# part of the field's name.
 		<self[d:contents]>
 			if p.type == 'boolean'
-				<label.docs-Check title=p.description>
-					<input id=id type='checkbox' checked=value @change=playground.set(key, e.target.checked)>
-					<span> key
-					<span.docs-Changed> (playground.isDefault(key) ? '' : '•')
+				<div.docs-CheckRow>
+					<label.docs-Check>
+						<input id=id type='checkbox' checked=value @change=playground.set(key, e.target.checked)>
+						<span> key
+						<span.docs-Changed> (playground.isDefault(key) ? '' : '•')
+					<ContextualHelp.docs-Field-help heading=key body=p.description label=t('docs.aboutProp', { name: key }) placement='bottom' alignment='start'>
 			elif p.type == 'icon'
-				<label.docs-Field for=id title=p.description>
-					<span.docs-Field-label>
-						key
-						<span.docs-Changed> (playground.isDefault(key) ? '' : ' •')
+				<div.docs-Field>
+					<div.docs-Field-head>
+						<label.docs-Field-label for=id>
+							key
+							<span.docs-Changed> (playground.isDefault(key) ? '' : ' •')
+						<ContextualHelp.docs-Field-help heading=key body=p.description label=t('docs.aboutProp', { name: key }) placement='bottom' alignment='start'>
 					<IconPicker
 						inputId=id
 						value=value
@@ -62,10 +122,12 @@ tag PropControl
 				# The component's own color field, rather than a box to type a hex into. Variables
 				# are on here because a docs page is exactly where someone wants to try a color
 				# against the theme it will live in.
-				<label.docs-Field title=p.description>
-					<span.docs-Field-label>
-						key
-						<span.docs-Changed> (playground.isDefault(key) ? '' : ' •')
+				<div.docs-Field>
+					<div.docs-Field-head>
+						<label.docs-Field-label for=''>
+							key
+							<span.docs-Changed> (playground.isDefault(key) ? '' : ' •')
+						<ContextualHelp.docs-Field-help heading=key body=p.description label=t('docs.aboutProp', { name: key }) placement='bottom' alignment='start'>
 					<ColorField
 						value=(value or '')
 						variables=yes
@@ -76,10 +138,12 @@ tag PropControl
 				# The number, with the color it means behind it. An opacity is shown over whatever
 				# color the same component is holding, when it has one, so what the number does is
 				# visible rather than imagined.
-				<label.docs-Field title=p.description>
-					<span.docs-Field-label>
-						key
-						<span.docs-Changed> (playground.isDefault(key) ? '' : ' •')
+				<div.docs-Field>
+					<div.docs-Field-head>
+						<label.docs-Field-label for=''>
+							key
+							<span.docs-Changed> (playground.isDefault(key) ? '' : ' •')
+						<ContextualHelp.docs-Field-help heading=key body=p.description label=t('docs.aboutProp', { name: key }) placement='bottom' alignment='start'>
 					<ColorField
 						value=String(value ?? '')
 						mode=(p.type == 'hue' ? 'hue' : 'opacity')
@@ -89,21 +153,57 @@ tag PropControl
 			elif p.type == 'colorList'
 				# A row per color, which is what the value is: a list. Typing a comma-separated
 				# list into one box works until there are six of them and one is wrong.
-				<div.docs-Field title=p.description>
-					<span.docs-Field-label>
-						key
-						<span.docs-Changed> (playground.isDefault(key) ? '' : ' •')
+				<div.docs-Field>
+					<div.docs-Field-head>
+						<span.docs-Field-label>
+							key
+							<span.docs-Changed> (playground.isDefault(key) ? '' : ' •')
+						<ContextualHelp.docs-Field-help heading=key body=p.description label=t('docs.aboutProp', { name: key }) placement='bottom' alignment='start'>
 					<ColorFieldGroup
 						colors=(value or '')
 						compact=yes
 						variables=yes
 						@change=playground.set(key, e.detail.colors)
 					>
+			elif p.type == 'string' and p.multiple and p.options
+				# several of a few choices: on/off tags, any combination
+				<div.docs-Field>
+					<div.docs-Field-head>
+						<span.docs-Field-label>
+							key
+							<span.docs-Changed> (playground.isDefault(key) ? '' : ' •')
+						<ContextualHelp.docs-Field-help heading=key body=p.description label=t('docs.aboutProp', { name: key }) placement='bottom' alignment='start'>
+					<TagGroup.docs-TagChoice
+						tags=(p.options.map(do $1.label).join(','))
+						selected=manySelected
+						selection='multiple'
+						size='S'
+						label=key
+						@change=pickMany
+					>
+			elif p.type == 'string' and p.suggestions
+				# a value to type, with the likely ones offered as it is typed
+				<div.docs-Field>
+					<div.docs-Field-head>
+						<label.docs-Field-label for=''>
+							key
+							<span.docs-Changed> (playground.isDefault(key) ? '' : ' •')
+						<ContextualHelp.docs-Field-help heading=key body=p.description label=t('docs.aboutProp', { name: key }) placement='bottom' alignment='start'>
+					<ComboBox
+						options=suggestionOptions
+						value=String(value or '')
+						text=suggestionText
+						placeholder=(p.placeholder or '')
+						@change=playground.set(key, e.detail.value)
+						@input=suggestTyped
+					>
 			elif asTags
-				<div.docs-Field title=p.description>
-					<span.docs-Field-label>
-						key
-						<span.docs-Changed> (playground.isDefault(key) ? '' : ' •')
+				<div.docs-Field>
+					<div.docs-Field-head>
+						<span.docs-Field-label>
+							key
+							<span.docs-Changed> (playground.isDefault(key) ? '' : ' •')
+						<ContextualHelp.docs-Field-help heading=key body=p.description label=t('docs.aboutProp', { name: key }) placement='bottom' alignment='start'>
 					<TagGroup$tags.docs-TagChoice
 						tags=tagLabels
 						selected=tagForValue
@@ -113,18 +213,22 @@ tag PropControl
 						@change=pickTag
 					>
 			elif p.type == 'enum'
-				<label.docs-Field for=id title=p.description>
-					<span.docs-Field-label>
-						key
-						<span.docs-Changed> (playground.isDefault(key) ? '' : ' •')
+				<div.docs-Field>
+					<div.docs-Field-head>
+						<label.docs-Field-label for=id>
+							key
+							<span.docs-Changed> (playground.isDefault(key) ? '' : ' •')
+						<ContextualHelp.docs-Field-help heading=key body=p.description label=t('docs.aboutProp', { name: key }) placement='bottom' alignment='start'>
 					<select.docs-Select id=id value=value @change=playground.set(key, e.target.value)>
 						for o in p.options
 							<option value=o.value selected=(o.value == value)> o.label
 			else
-				<label.docs-Field for=id title=p.description>
-					<span.docs-Field-label>
-						key
-						<span.docs-Changed> (playground.isDefault(key) ? '' : ' •')
+				<div.docs-Field>
+					<div.docs-Field-head>
+						<label.docs-Field-label for=id>
+							key
+							<span.docs-Changed> (playground.isDefault(key) ? '' : ' •')
+						<ContextualHelp.docs-Field-help heading=key body=p.description label=t('docs.aboutProp', { name: key }) placement='bottom' alignment='start'>
 					<input.docs-Input
 						id=id
 						type=(p.type == 'number' ? 'number' : 'text')

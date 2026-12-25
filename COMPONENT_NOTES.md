@@ -3270,3 +3270,41 @@ toast without the class and put it back, so it has to skip while closing. And wh
 closes it by setting `open`, the render that sees `open` false removes the element before
 `rendered` can mark it as leaving, and a fresh one comes back with nothing to fade from. The
 condition that draws it has to include "was showing" (`#shown`), so the same element stays.
+
+## Single quotes don't interpolate
+
+`'simba-field-{++nextFieldId}'` is that text, braces and all: Imba interpolates in double quotes
+only. Text field and Text area both had it, so every field without an id shared one. Grep for
+`'[^']*{` when an id or a class comes out with braces in it.
+
+## A method that draws elements can't be a child of another element
+
+In the docs props form, `help!` and `head(id)` called from inside an element's body threw
+"Cannot set properties of undefined (setting 'Symbol(##up)')" and the whole form vanished. As
+with `<slot>` in a method, the markup has to be written inline in each branch.
+
+## A control moved out of its `<label>` loses the label's refocusing
+
+The icon picker's list used to sit inside the field's `<label>`, so any press on it sent focus
+back to the input. Beside the label instead, a press must not move focus by itself: the list's
+`@mousedown.prevent` is what keeps it open, and a press off-screen is a real press outside.
+
+## A custom element's own `input` event and the native one both reach the page
+
+Combo box emits `input` with `{ text }` on its host, and the input element's native `input`
+bubbles past the host straight after, with no detail. A listener on the host gets both, native
+last: treating the second as "the text is now empty" undid every keystroke. Check for the
+detail (`typeof e.detail.text == 'string'`) before reading it.
+
+## Found, not fixed: Combo box's `fullWidth` detaches its button
+
+With `fullWidth`, the field stretches and the dropdown button stays where it was, with a gap
+between them. The docs' `lang` field doesn't set it.
+
+## A token that points at another is worked out where it is declared
+
+Spectrum's theme declares `--spectrum-code-cjk-font-family: var(--spectrum-code-font-family)`
+at the root, where the code family is the bare `source code pro`. `.spectrum-Code` later
+redefines `--spectrum-code-font-family` as the whole stack, but a custom property's `var()` is
+resolved on the element that declares it, so the CJK one had already inherited the bare name:
+CJK code fell back to serif. Redeclaring the dependent token on the element fixes it.

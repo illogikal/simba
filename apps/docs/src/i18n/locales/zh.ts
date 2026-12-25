@@ -115,6 +115,7 @@ const zh: Messages = {
 		colorListType: "CSS 颜色，以逗号分隔",
 	},
 	docs: {
+		aboutProp: "关于 %{name}",
 		coerce: {
 			boolean: "需要 yes 或 no",
 			number: "需要一个数字",
@@ -807,9 +808,9 @@ const zh: Messages = {
 			props: {
 				lang: {
 					description:
-						"其中文字的语言。Spectrum 对中文、日文和韩文使用 CJK 字体和字号,对阿拉伯文和希伯来文使用各自的字体。留空则跟随页面。",
+						"其中文字的语言。Spectrum 对中文、日文和韩文使用 CJK 字体和字号,对阿拉伯文和希伯来文使用各自的字体。留空则跟随页面。该字段会提示本文档所用的语言；也可以输入任意语言代码。",
 				},
-				type: { description: "显示四个中的哪些：全部或其中一个。" },
+				parts: { description: "显示四个中的哪些：细节、标题、正文和代码可分别打开或关闭，开始时四个都打开。" },
 				text: { description: "每个标签显示的文字。留空则各自显示自己的文字。" },
 				size: { description: "四个标签共用的大小。没有该大小的标签取最接近的一个。" },
 				color: { description: "四个标签文字的颜色，通过各标签的 font-color 钩子设置。" },
@@ -836,7 +837,7 @@ const zh: Messages = {
 				detail: "账户",
 				heading: "账单与发票",
 				body: "你的套餐在每月第一天续订。你可以随时更改或停止。",
-				code: "bun run check",
+				code: "plan.renew()  # 每月第一天",
 			},
 		},
 		well: {

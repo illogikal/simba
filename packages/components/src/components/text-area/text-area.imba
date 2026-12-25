@@ -32,7 +32,7 @@ export * from './text-area.store'
 let nextFieldId = 0
 
 export tag TextArea
-	#inputId = 'simba-area-{++nextFieldId}'
+	#inputId = "simba-area-{++nextFieldId}"
 
 	get input
 		$input

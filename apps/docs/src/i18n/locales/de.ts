@@ -115,6 +115,7 @@ const de: Messages = {
 		colorListType: "CSS-Farben, durch Kommas getrennt",
 	},
 	docs: {
+		aboutProp: "Über %{name}",
 		coerce: {
 			boolean: "ja oder nein erwartet",
 			number: "eine Zahl erwartet",
@@ -874,9 +875,12 @@ const de: Messages = {
 			props: {
 				lang: {
 					description:
-						"Die Sprache des Textes darin. Spectrum setzt Chinesisch, Japanisch und Koreanisch in seinen CJK-Schriften und -Größen, Arabisch und Hebräisch in deren. Leer überlässt es der Seite.",
+						"Die Sprache des Textes darin. Spectrum setzt Chinesisch, Japanisch und Koreanisch in seinen CJK-Schriften und -Größen, Arabisch und Hebräisch in deren. Leer überlässt es der Seite. Das Feld schlägt die Sprachen dieser Dokumentation vor; jeder Sprachcode lässt sich eintippen.",
 				},
-				type: { description: "Welche der vier gezeigt werden: alle oder eines." },
+				parts: {
+					description:
+						"Welche der vier gezeigt werden: Detail, Überschrift, Fließtext und Code lassen sich einzeln ein- und ausschalten, zu Beginn alle vier.",
+				},
 				text: { description: "Der Text, den jedes Tag zeigt. Leer zeigt jedes seinen eigenen." },
 				size: { description: "Die Größe für alle vier. Ein Tag ohne diese Größe nimmt die nächstliegende." },
 				color: { description: "Eine Textfarbe für alle vier, über den font-color-Hook jedes Tags." },
@@ -905,7 +909,7 @@ const de: Messages = {
 				detail: "Konto",
 				heading: "Abrechnung und Rechnungen",
 				body: "Ihr Tarif verlängert sich am Ersten jedes Monats. Sie können ihn jederzeit ändern oder beenden.",
-				code: "bun run check",
+				code: "plan.renew()  # am Ersten jedes Monats",
 			},
 		},
 		well: {

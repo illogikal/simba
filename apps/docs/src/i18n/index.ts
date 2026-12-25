@@ -57,6 +57,25 @@ export function t(key: string, options?: TranslateOptions): string {
 }
 
 /**
+ * The text for `key` in another language than the page's: the one a demo is set in (the
+ * Typography page's `lang`). A regional code falls back to its language (de-AT → de); a
+ * language the docs don't have, or one not fetched yet (`loadLocale`), gives the page's own.
+ */
+export function tIn(code: string, key: string, options?: TranslateOptions): string {
+	const base = code.split("-")[0] ?? "";
+	const locale = LOCALES[code] ? code : LOCALES[base] ? base : "";
+	if (!locale || !(locale === DEFAULT_LOCALE || i18n.translations[locale])) return t(key, options);
+	return i18n.t(key, { ...options, locale });
+}
+
+/** Whether `tIn` can already answer in this language, or has to wait for `loadLocale`. */
+export function hasLocale(code: string): boolean {
+	const base = code.split("-")[0] ?? "";
+	const locale = LOCALES[code] ? code : LOCALES[base] ? base : "";
+	return !locale || locale === DEFAULT_LOCALE || !!i18n.translations[locale];
+}
+
+/**
  * Fetches a language's words if they aren't there yet. Resolves false for a language we don't
  * have, or one whose chunk can't be fetched — the caller stays on the language it has.
  */

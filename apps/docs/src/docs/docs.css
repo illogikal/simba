@@ -180,6 +180,15 @@ body {
 	color: var(--spectrum-gray-700);
 }
 
+/* a field's label with its help button beside it, over the control */
+.docs-Field-head,
+.docs-CheckRow {
+	display: flex;
+	align-items: center;
+	gap: 2px;
+	min-block-size: 24px;
+}
+
 .docs-Select,
 .docs-Input {
 	font: inherit;

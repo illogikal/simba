@@ -115,6 +115,7 @@ const es: Messages = {
 		colorListType: "colores CSS separados por comas",
 	},
 	docs: {
+		aboutProp: "Acerca de %{name}",
 		coerce: {
 			boolean: "se esperaba sí o no",
 			number: "se esperaba un número",
@@ -868,9 +869,12 @@ const es: Messages = {
 			props: {
 				lang: {
 					description:
-						"El idioma del texto. Spectrum usa sus tipografías y tamaños CJK para chino, japonés y coreano, y los suyos para árabe y hebreo. Vacío lo deja a la página.",
+						"El idioma del texto. Spectrum usa sus tipografías y tamaños CJK para chino, japonés y coreano, y los suyos para árabe y hebreo. Vacío lo deja a la página. El campo sugiere los idiomas de esta documentación; se puede escribir cualquier código.",
 				},
-				type: { description: "Cuál de las cuatro mostrar: todas, o una." },
+				parts: {
+					description:
+						"Cuáles de las cuatro mostrar: Detalle, Título, Cuerpo y Código se activan o desactivan por separado; al principio, las cuatro.",
+				},
 				text: { description: "El texto que muestra cada etiqueta. Vacío, cada una muestra el suyo." },
 				size: { description: "El tamaño para las cuatro. Una etiqueta sin ese tamaño toma el más cercano." },
 				color: { description: "Un color para el texto de las cuatro, mediante el hook font-color de cada una." },
@@ -897,7 +901,7 @@ const es: Messages = {
 				detail: "Cuenta",
 				heading: "Facturación y facturas",
 				body: "Tu plan se renueva el primer día de cada mes. Puedes cambiarlo o cancelarlo en cualquier momento.",
-				code: "bun run check",
+				code: "plan.renew()  # el primer día de cada mes",
 			},
 		},
 		well: {

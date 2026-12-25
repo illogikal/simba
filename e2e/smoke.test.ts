@@ -790,7 +790,8 @@ describe("docs site", () => {
 		expect(await button.innerText()).toContain("Saved");
 		expect(await button.getAttribute("class")).toContain("spectrum-ActionButton--success");
 		// the outcome is spoken, since a reader hears nothing when text changes under it
-		expect(await page.locator(".spectrum-ActionButton-status").innerText()).toContain("Saved");
+		// the stage's button: the Options tab's help buttons are action buttons too
+		expect(await page.locator(".docs-Stage-canvas .spectrum-ActionButton-status").innerText()).toContain("Saved");
 		expect(errors).toEqual([]);
 		await page.close();
 	});
@@ -938,6 +939,9 @@ describe("docs site", () => {
 		await field.click();
 		const list = page.locator(".spectrum-IconPicker-list");
 		await list.getByRole("option").first().waitFor();
+		// on screen first: with a help button beside each field's label the form is taller, and
+		// at 720px the list can open below the fold, where a press would land on the page
+		await list.scrollIntoViewIfNeeded();
 		const box = (await list.boundingBox())!;
 		await page.mouse.click(box.x + box.width / 2, box.y + 2); // the list's own padding, not an option
 		await page.waitForTimeout(300);
