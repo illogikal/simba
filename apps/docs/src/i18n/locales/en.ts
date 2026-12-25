@@ -113,6 +113,7 @@ export default {
 		colorListType: "CSS colors, comma separated",
 	},
 	docs: {
+		aboutProp: "About %{name}",
 		coerce: {
 			boolean: "expected yes or no",
 			number: "expected a number",
@@ -849,9 +850,12 @@ export default {
 			props: {
 				lang: {
 					description:
-						"The language of the text in it. Spectrum sets Chinese, Japanese and Korean in its CJK faces and sizes, and Arabic and Hebrew in theirs. Empty leaves it to the page.",
+						"The language of the text in it. Spectrum sets Chinese, Japanese and Korean in its CJK faces and sizes, and Arabic and Hebrew in theirs. Empty leaves it to the page. The field suggests the languages these docs are in; any code can be typed.",
 				},
-				type: { description: "Which of the four to show: all of them, or one." },
+				parts: {
+					description:
+						"Which of the four to show: each of Detail, Heading, Body and Code is on or off, all four to start with.",
+				},
 				text: { description: "The words every tag shows. Empty, each shows its own." },
 				size: { description: "The size for all four. A tag without that size takes its nearest." },
 				color: { description: "A color for the words of all four, through each tag's font-color hook." },
@@ -878,7 +882,7 @@ export default {
 				detail: "Account",
 				heading: "Billing and invoices",
 				body: "Your plan renews on the first of each month. You can change it, or stop it, at any time.",
-				code: "bun run check",
+				code: "plan.renew()  # on the first of each month",
 			},
 		},
 		well: {

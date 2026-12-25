@@ -81821,7 +81821,7 @@ exports[`component layout typography presets match the snapshot 1`] = `
     "top": 0,
   },
   "Extra large": {
-    "height": 214,
+    "height": 244,
     "parts": [
       {
         "height": 0,
@@ -81864,7 +81864,7 @@ exports[`component layout typography presets match the snapshot 1`] = `
         "top": -325,
       },
       {
-        "height": 24,
+        "height": 54,
         "part": "spectrum-Code",
         "top": 187,
       },
@@ -81966,9 +81966,9 @@ exports[`component layout typography presets match the snapshot 1`] = `
         "top": -325,
       },
       {
-        "height": 17,
+        "height": 19,
         "part": "spectrum-Code",
-        "top": 145,
+        "top": 144,
       },
     ],
     "top": 0,
