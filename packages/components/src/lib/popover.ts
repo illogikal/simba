@@ -78,7 +78,7 @@ function stopLeaving(popup: HTMLElement): void {
 }
 
 /** How long the popup says it takes to go, from whatever the CSS and its `--mod-` hooks say. */
-function exitMs(popup: HTMLElement): number {
+export function exitMs(popup: HTMLElement): number {
 	const declared = getComputedStyle(popup).transitionDuration;
 	const longest = declared
 		.split(",")

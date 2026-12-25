@@ -134,9 +134,22 @@ const zh: Messages = {
 			progress: "进度",
 		},
 		values: {
+			clear: "透明",
+			heading: "标题",
+			body: "正文",
+			detail: "细节",
+			code: "代码",
 			overflow: "溢出",
 			workflow: "工作流",
 			ui: "UI",
+			confirmation: "确认",
+			information: "信息",
+			destructive: "破坏性",
+			side: "侧边",
+			detached: "分离",
+			thumbnail: "缩略图",
+			help: "帮助",
+			heavy: "粗",
 			letterSpacing: "字距",
 			wordSpacing: "词距",
 			transform: "大小写",
@@ -359,6 +372,516 @@ const zh: Messages = {
 				change: "确定了一个时间:选中、用方向键到达,或输入后离开。detail 带有值和文字。",
 				input: "正在输入时间。",
 				open: "列表打开或关闭了。",
+			},
+		},
+		"tree-view": {
+			name: "树视图",
+			description:
+				"文件夹及其内容，每项一行，原地展开和收起：文件浏览器的侧栏、图层面板、目录。只有一个 Tab 停靠点；方向键在行间移动，右键和左键展开和收起。",
+			props: {
+				items: {
+					description:
+						"各行，每行有 label，可选 value、icon、thumbnail、disabled 和 children。标为 heading 的顶层行是分区标题。",
+				},
+				size: { description: "行的大小。" },
+				variant: { description: "行占满宽度、作为独立的块，或在标签前带缩略图。" },
+				quiet: { description: "行在悬停或选中前没有背景。" },
+				selection: { description: "不可选、一次一行或多行。" },
+				selected: { description: "已选行的键。" },
+				expanded: { description: "已展开文件夹的键。" },
+				label: { description: "屏幕阅读器读到的树名称。" },
+			},
+			presets: {
+				default: "默认",
+				quiet: "低调",
+				detached: "分离",
+				thumbnail: "缩略图",
+				multiple: "多选",
+				small: "小",
+				large: "大",
+			},
+			events: {
+				select: "选中了一行；detail 中有其键及当前所有已选键。",
+				toggle: "文件夹展开或收起；detail 中有其键和 open。",
+			},
+			demo: {
+				projects: "项目",
+				archive: "归档",
+				music: "音乐",
+			},
+		},
+		form: {
+			name: "表单",
+			description:
+				"带标签的字段（标签在上方，或在旁边单独一列）以及提交按钮。每个字段与其标签一起放在 FormItem 中。它是真正的表单：按 Enter 提交，浏览器会检查必填字段，submit 带有各字段的值。",
+			props: {
+				labelPosition: { description: "标签在字段上方，或在旁边单独一列。" },
+				labelAlignment: { description: "旁边的标签在其列中的对齐方式。" },
+				disabled: { description: "一次停用其中所有字段。" },
+				name: { description: "表单名称，供页面脚本使用。" },
+				action: { description: "浏览器提交的目标。留空则留在页面中：submit 带有值，由页面发送。" },
+				method: { description: "有 action 时浏览器的提交方式。" },
+				noValidate: { description: "跳过浏览器自带的检查，适用于自行检查的页面。" },
+				label: { description: "屏幕阅读器读到的表单名称，使其成为地标。" },
+			},
+			presets: {
+				default: "标签在上方",
+				side: "标签在旁边",
+				sideEnd: "标签在旁边，末端对齐",
+				disabled: "已停用",
+			},
+			events: {
+				submit: "已提交；detail 中有按字段名排列的 values 和表单元素。",
+				reset: "所有字段已恢复初始状态。",
+			},
+			slots: {
+				default: "各个 FormItem，每个包含标签和字段。",
+			},
+			demo: {
+				name: "姓名",
+				email: "电子邮件",
+				updates: "给我发送更新",
+				reset: "清空",
+				send: "发送",
+			},
+		},
+		tray: {
+			name: "托盘",
+			description:
+				"从窗口底部滑上、覆盖在变暗页面上的面板，用于在大屏幕上会放进 Popover 或对话框的内容：菜单、选择器、简短表单。竖屏时与窗口同宽，横屏时为 375px。",
+			props: {
+				label: { description: "屏幕阅读器读到的托盘名称。在内容中放标题更好。" },
+				dismissable: { description: "点击变暗的页面会关闭它。" },
+				dismissOnEscape: { description: "按 Esc 关闭它。" },
+				open: { description: "是否显示。" },
+			},
+			presets: {
+				default: "默认",
+				mustAnswer: "必须回答",
+			},
+			events: {
+				close: "已关闭：按了 Esc、点击了页面，或页面设置了 open。",
+			},
+			slots: {
+				default: "托盘中的内容。",
+			},
+			demo: {
+				open: "打开托盘",
+				heading: "排序方式",
+				name: "名称",
+				date: "修改日期",
+				size: "大小",
+			},
+		},
+		"alert-dialog": {
+			name: "警示对话框",
+			description:
+				"页面需要等待回答的问题或警告，例如“删除 3 个文件？”，附几句说明和最多三个按钮。按 Esc 会取消；点击变暗的页面不起作用。在代码中可用 confirm() 提问并等待回答。",
+			props: {
+				variant: {
+					description:
+						"Spectrum 的类型：确认（强调按钮）、信息、警告和错误（描边按钮；警告和错误带标记），或破坏性（红色按钮，焦点从取消开始）。",
+				},
+				heading: { description: "问题本身，也是屏幕阅读器读到的对话框名称。" },
+				content: { description: "标题下的文字，作为屏幕阅读器读到的说明。子元素会替换它。" },
+				primaryLabel: { description: "对话框所要的回答：放在最后，最为醒目。" },
+				secondaryLabel: { description: "主回答之前的第二个回答。留空则没有。" },
+				cancelLabel: { description: "不回答而退出的按钮，放在最前。留空则没有。" },
+				dismissOnEscape: { description: "按 Esc 取消。若必须用按钮回答，请关闭此项。" },
+				open: { description: "是否显示。每个按钮都会关闭它。" },
+			},
+			presets: {
+				default: "确认",
+				information: "信息",
+				warning: "警告",
+				error: "错误",
+				destructive: "破坏性",
+			},
+			events: {
+				primary: "主按钮被按下。",
+				secondary: "次按钮被按下。",
+				cancel: "取消按钮或 Esc 被按下。",
+				close: "已关闭；detail 中的 answer 为 primary、secondary 或 cancel。",
+			},
+			slots: {
+				default: "标题下的文字，代替 content。",
+			},
+			demo: {
+				open: "打开对话框",
+				ask: "用 confirm() 提问",
+				answer: "回答：",
+			},
+		},
+		"alert-banner": {
+			name: "警示横幅",
+			description:
+				"横贯页面或面板顶部的横条，告知关乎整个应用的事，例如连接中断或会话即将结束，并可附上一个应对操作。关于页面某一部分的消息用内联警示，来去短暂的用 Toast。",
+			props: {
+				variant: {
+					description:
+						"中性、信息、成功、警告或错误。成功和警告为 simba 新增，使用 Spectrum 自带的成功色和提示色；警告为橙底深色文字。",
+				},
+				text: { description: "消息内容。子元素会替换它。" },
+				actionLabel: { description: "唯一的应对操作，显示为末尾的描边按钮。留空则没有。" },
+				dismissable: { description: "分隔线后的关闭按钮。若横幅必须保留到原因消除，请关闭此项。" },
+				closeLabel: { description: "屏幕阅读器读到的关闭按钮名称。" },
+				open: { description: "是否显示。关闭按钮会将其关闭。" },
+			},
+			presets: {
+				default: "默认",
+				info: "信息",
+				positive: "成功",
+				warning: "警告",
+				negative: "错误",
+				fixed: "不可关闭",
+			},
+			events: {
+				action: "其按钮被按下。",
+				close: "其关闭按钮被按下，横幅已关闭。",
+			},
+			slots: {
+				default: "消息内容，代替 text。",
+			},
+		},
+		"contextual-help": {
+			name: "上下文帮助",
+			description:
+				"放在字段或标题旁的小型低调按钮，点开后显示几句相关说明，也可附上指向详情的链接。适合一两句话：表单或需要填写的内容应使用单独的 Popover。",
+			props: {
+				icon: { description: "信息：关于旁边元素值得了解的内容；帮助：如何使用它。" },
+				heading: { description: "卡片顶部的标题，也是屏幕阅读器读到的卡片名称。" },
+				body: { description: "标题下的文字。超过一两句时用子元素替换。" },
+				linkLabel: { description: "末尾链接的文字，指向完整说明所在之处。" },
+				linkHref: { description: "该链接的目标。两者都有时才显示链接。" },
+				placement: { description: "卡片在按钮的哪一侧打开。" },
+				alignment: { description: "卡片沿该侧的对齐位置。" },
+				label: { description: "屏幕阅读器读到的按钮名称。留空时按图标为“信息”或“帮助”。" },
+				open: { description: "卡片是否显示。按 Esc 或点击外部会关闭。" },
+			},
+			presets: {
+				default: "默认",
+				open: "打开",
+				withLink: "带链接",
+				above: "上方",
+			},
+			events: {
+				open: "卡片打开或关闭；打开时 detail 为 true。",
+			},
+			slots: {
+				default: "标题下的文字，代替 body。",
+			},
+			demo: {
+				label: "权限",
+			},
+		},
+		toast: {
+			name: "轻提示",
+			description:
+				"某事发生后在页面上方出现、随后自行消失的简短消息，例如“已保存”或“上传失败”。在页面中放一个 ToastRegion 并调用 toast()；指针悬停或获得焦点时计时暂停。操作可以是一个函数：标签上的 onAction，或在 toast() 中传入。它像 Popover 一样淡入滑入、淡出滑出。",
+			props: {
+				variant: { description: "中性、信息、成功或错误。" },
+				message: { description: "消息内容。子元素会替换它。" },
+				actionLabel: { description: "一个应对操作，显示为描边按钮。带操作的轻提示不会超时。" },
+				dismissable: { description: "其关闭按钮。" },
+				timeout: {
+					description: "停留时长，单位为毫秒，不少于 5000。0 表示一直显示到被关闭。演练场从 0 开始，以便保持显示。",
+				},
+				closeLabel: { description: "屏幕阅读器读到的关闭按钮名称。" },
+				open: { description: "是否显示。时间到或被关闭时关闭。" },
+				id: { description: "它是队列中的哪一条。相同的 id 出现两次会替换第一条。" },
+			},
+			presets: {
+				default: "默认",
+				info: "信息",
+				positive: "成功",
+				negative: "错误",
+				long: "长消息",
+				notDismissable: "不可关闭",
+			},
+			events: {
+				action: "其按钮被按下；随后轻提示关闭。",
+				close: "已关闭；detail 中的 reason 为 timeout、button 或 action。",
+			},
+			slots: {
+				default: "消息内容，代替 message。",
+			},
+			demo: {
+				show: "以轻提示显示",
+				region: "通知",
+				calls: "函数被调用时传入的参数",
+				none: "点按撤销、关闭一条轻提示，或等它超时。",
+			},
+		},
+		tooltip: {
+			name: "工具提示",
+			description:
+				"指针停在控件上或控件获得键盘焦点时，在其旁边出现的简短标签。它说明控件的名称或用途：需要细读或要点按的内容应放在 Popover 中。",
+			props: {
+				color: {
+					description:
+						"自定义背景，可为任意 CSS 颜色，取代变体的背景（标记保留）。文字会自动变为黑色或白色，以便阅读。",
+				},
+				label: { description: "显示的文字。保持简短：一个名称或一行。" },
+				variant: {
+					description:
+						"Badge 拥有的所有颜色：中性和强调；在文字前带标记的信息、成功、提示和错误；从灰色到洋红的十四种命名颜色；或透明，只有文字叠在后面的内容上。",
+				},
+				placement: { description: "出现在控件的哪一侧。开始和结束随阅读方向而定。" },
+				alignment: { description: "沿该侧的对齐位置。" },
+				tip: { description: "指向控件的小三角。" },
+				delay: { description: "指针停留多久后出现，单位为毫秒。键盘焦点会立即打开。" },
+				disabled: { description: "从不出现。" },
+				open: { description: "是否正在显示。为导览或截图保持显示时设置。" },
+			},
+			presets: {
+				notice: "提示",
+				purple: "紫色",
+				yellow: "黄色",
+				accent: "强调",
+				clear: "透明",
+				custom: "自定义颜色",
+				default: "默认",
+				open: "打开",
+				below: "下方",
+				beside: "旁边",
+				info: "信息",
+				positive: "成功",
+				negative: "错误",
+			},
+			slots: {
+				default: "它所说明的控件：其第一个子元素，通过 aria-describedby 关联。",
+			},
+			demo: {
+				button: "复制链接",
+			},
+		},
+		code: {
+			name: "代码",
+			description: "用 Spectrum 代码字体显示的名称、值或一行代码。",
+			props: {
+				color: {
+					description: "文字的自定义颜色，可为任意 CSS 颜色，通过 Spectrum 的 --mod-code-font-color 钩子设置。",
+				},
+				inline: { description: "放在周围文字的行内，而不是单独成块。" },
+				noMargin: { description: "去掉 Spectrum 在 Typography 块中为其上下留出的间距。" },
+				pre: { description: "保留换行和空格的代码块，放在 <pre> 中。" },
+				text: { description: "标签没有子元素时显示的文字。" },
+				size: { description: "Spectrum 代码阶梯中的字号,XS 到 XL。" },
+				strong: { description: "更粗,即 Spectrum 的 strong 变体。" },
+				emphasized: { description: "强调:拉丁文字为斜体,中文、日文和韩文为更粗的字重。" },
+			},
+			presets: {
+				block: "代码块",
+				default: "默认",
+				large: "大",
+				strong: "加粗",
+			},
+			slots: {
+				default: "代码。",
+			},
+		},
+		detail: {
+			name: "细节",
+			description: "Spectrum 的小号大写字:分组上方的标签,或某事发生的时间。",
+			props: {
+				color: {
+					description: "文字的自定义颜色，可为任意 CSS 颜色，通过 Spectrum 的 --mod-detail-font-color 钩子设置。",
+				},
+				inline: { description: "放在周围文字的行内，而不是单独成块。" },
+				noMargin: { description: "去掉 Spectrum 在 Typography 块中为其上下留出的间距。" },
+				text: { description: "标签没有子元素时显示的文字。" },
+				size: { description: "Spectrum 细节阶梯中的字号,S 到 XL。" },
+				light: { description: "Spectrum 为细节准备的较细字重。" },
+				serif: { description: "用 Spectrum 的衬线体而非无衬线体排版。" },
+				strong: { description: "更粗,即 Spectrum 的 strong 变体。" },
+				emphasized: { description: "强调:拉丁文字为斜体,中文、日文和韩文为更粗的字重。" },
+			},
+			presets: {
+				default: "默认",
+				large: "大",
+				light: "细",
+				serif: "衬线",
+			},
+			slots: {
+				default: "细节的文字。",
+			},
+		},
+		body: {
+			name: "正文",
+			description: "Spectrum 字号阶梯中的正文:段落、说明、消息。",
+			props: {
+				color: {
+					description: "文字的自定义颜色，可为任意 CSS 颜色，通过 Spectrum 的 --mod-body-font-color 钩子设置。",
+				},
+				inline: { description: "放在周围文字的行内，而不是单独成块。" },
+				noMargin: { description: "去掉 Spectrum 在 Typography 块中为其上下留出的间距。" },
+				text: { description: "标签没有子元素时显示的文字。" },
+				size: { description: "Spectrum 正文阶梯中的字号,XS 到 XXXL。" },
+				serif: { description: "用 Spectrum 的衬线体而非无衬线体排版。" },
+				strong: { description: "更粗,即 Spectrum 的 strong 变体。" },
+				emphasized: { description: "强调:拉丁文字为斜体,中文、日文和韩文为更粗的字重。" },
+			},
+			presets: {
+				default: "默认",
+				large: "大",
+				serif: "衬线",
+				strong: "加粗",
+				emphasized: "强调",
+			},
+			slots: {
+				default: "段落的文字。",
+			},
+		},
+		heading: {
+			name: "标题",
+			description: "页面或章节的标题,遵循 Spectrum 的字号阶梯。未指定时,大纲级别随字号而定。",
+			props: {
+				color: {
+					description: "文字的自定义颜色，可为任意 CSS 颜色，通过 Spectrum 的 --mod-heading-font-color 钩子设置。",
+				},
+				inline: { description: "放在周围文字的行内，而不是单独成块。" },
+				noMargin: { description: "去掉 Spectrum 在 Typography 块中为其上下留出的间距。" },
+				text: { description: "标签没有子元素时显示的文字。" },
+				size: { description: "Spectrum 标题阶梯中的字号,XXS 到 XXXL。" },
+				weight: { description: "Spectrum 的粗或细字重;默认为其本身。" },
+				serif: { description: "用 Spectrum 的衬线体而非无衬线体排版。" },
+				strong: { description: "更粗,即 Spectrum 的 strong 变体。" },
+				emphasized: { description: "强调:拉丁文字为斜体,中文、日文和韩文为更粗的字重。" },
+				level: {
+					description: "在页面大纲中是第几级标题,1 到 6。0 则由字号推出:XL 及以上为 1,L 为 2,M 为 3,依此类推。",
+				},
+			},
+			presets: {
+				default: "默认",
+				large: "大",
+				heavy: "粗",
+				light: "细",
+				serif: "衬线",
+				emphasized: "强调",
+			},
+			slots: {
+				default: "标题的文字。",
+			},
+		},
+		"opacity-checkerboard": {
+			name: "透明棋盘格",
+			description: "Spectrum 放在透明内容后面的灰色方格,用来区分透明与白色。",
+			props: {
+				position: { description: "方格的起始位置,CSS 背景位置。相邻的两个棋盘格使用相同值时会对齐。留空为左上。" },
+				size: { description: "单个方格的边长,CSS 长度。留空为 Spectrum 的默认值。" },
+			},
+			presets: {
+				default: "默认",
+				small: "小方格",
+				shifted: "偏移",
+			},
+			slots: {
+				default: "叠在图案上的内容。",
+			},
+			demo: {
+				leaf: "一片抠出的叶子",
+			},
+		},
+		underlay: {
+			name: "遮罩层",
+			description: "页面自建的覆盖层后面的变暗层。Modal、Dialog 和 Drawer 使用浏览器自带的背景。",
+			props: {
+				open: { description: "是否显示。淡入淡出,只在打开时接受点按。" },
+				contained: { description: "只让已定位的父元素变暗,而不是整个窗口。" },
+			},
+			presets: {
+				default: "打开",
+				shut: "关闭",
+			},
+			events: {
+				press: "被点按了,页面以此关闭其上的覆盖层。",
+			},
+			demo: {
+				text: "遮罩层下的面板。点按变暗的区域即可关闭。",
+			},
+		},
+		typography: {
+			name: "排版",
+			description:
+				"由标题、段落、细节和代码组成的块，之间使用 Spectrum 的间距。这里的设置同时作用于四个标签，每个只取自己支持的部分，代码中会分别写出每个标签。",
+			props: {
+				lang: {
+					description:
+						"其中文字的语言。Spectrum 对中文、日文和韩文使用 CJK 字体和字号,对阿拉伯文和希伯来文使用各自的字体。留空则跟随页面。",
+				},
+				type: { description: "显示四个中的哪些：全部或其中一个。" },
+				text: { description: "每个标签显示的文字。留空则各自显示自己的文字。" },
+				size: { description: "四个标签共用的大小。没有该大小的标签取最接近的一个。" },
+				color: { description: "四个标签文字的颜色，通过各标签的 font-color 钩子设置。" },
+				serif: { description: "Spectrum 的衬线体，Code 除外。" },
+				emphasized: { description: "强调：拉丁文字为斜体。" },
+				strong: { description: "加粗：更重的字重。" },
+				light: { description: "标题和细节的细字重。正文和代码没有。" },
+				inline: { description: "每个都放在周围文字的行内。" },
+				pre: { description: "代码显示为保留换行的块。" },
+				noMargin: { description: "去掉块中它们之间的间距。" },
+			},
+			presets: {
+				default: "默认",
+				large: "特大",
+				serif: "衬线",
+				colored: "强调色，加粗",
+				inline: "行内，无间距",
+				japanese: "日语",
+			},
+			slots: {
+				default: "标题、正文、细节和代码。",
+			},
+			demo: {
+				detail: "账户",
+				heading: "账单与发票",
+				body: "你的套餐在每月第一天续订。你可以随时更改或停止。",
+				code: "bun run check",
+			},
+		},
+		well: {
+			name: "凹槽",
+			description: "一个低调的框,把某样东西与周围的页面区分开:代码示例、预览、播放器。",
+			props: {
+				padding: { description: "框在内容周围留出的空间。无,用于自带空间的内容。" },
+				label: { description: "框内内容是什么,作为命名区域朗读。留空则框只是装饰。" },
+			},
+			presets: {
+				default: "默认",
+				noPadding: "无内边距",
+				region: "命名区域",
+			},
+			slots: {
+				default: "凹槽框住的内容。",
+			},
+			demo: {
+				text: "凹槽里可以放任何东西:代码示例、预览、播放器。",
+			},
+		},
+		thumbnail: {
+			name: "缩略图",
+			description: "图像、图层或颜色的小方形预览。带透明部分的图像会透出棋盘格,以便区分透明与白色。",
+			props: {
+				src: { description: "图像的地址。" },
+				alt: {
+					description: "图像的内容,供看不到它的读者使用。留空则视为装饰——旁边的标签已说明同样内容时这样做是对的。",
+				},
+				size: { description: "Spectrum 的缩略图尺寸,50 到 1000。任何数字都会按最接近的尺寸绘制。" },
+				cover: { description: "图像填满方块并被裁切,而不是缩放放入其中。" },
+				layer: { description: "按图层面板中的图层绘制,带边框和选中状态。" },
+				background: { description: "图像背后的颜色,替代棋盘格。" },
+				selected: { description: "标记为选中的那个(用于图层)。" },
+				disabled: { description: "变暗:可见但不可用。" },
+			},
+			presets: {
+				selected: "已选中",
+				default: "默认",
+				transparent: "带透明",
+				cover: "裁切填满",
+				background: "在颜色上",
+				layer: "选中的图层",
+				large: "大",
+				disabled: "禁用",
 			},
 		},
 		"spacing-field": {

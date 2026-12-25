@@ -841,6 +841,8 @@ global css .spectrum--dark
 	--spectrum-swatch-border-color-light-rgb: 255, 255, 255
 	--spectrum-swatch-border-color-light-opacity: 0.2
 	--spectrum-swatch-border-color-light: rgb(var(--spectrum-swatch-border-color-light-rgb), var(--spectrum-swatch-border-color-light-opacity))
+	--spectrum-treeview-item-background-color-quiet-selected: rgb(var(--spectrum-gray-900-rgb), 0.07)
+	--spectrum-treeview-item-background-color-selected: rgb(var(--spectrum-blue-800-rgb), 0.15)
 
 global css .spectrum
 	--spectrum-focus-indicator-color: var(--spectrum-blue-800)
@@ -932,6 +934,9 @@ global css .spectrum
 	--spectrum-static-white-track-indicator-color: rgba(var(--spectrum-static-white-track-indicator-color-rgb), var(--spectrum-static-white-track-indicator-color-opacity))
 	--spectrum-swatch-border-color: var(--spectrum-gray-900)
 	--spectrum-swatch-disabled-icon-border-opacity: 0.51
+	--spectrum-thumbnail-border-color: var(--spectrum-gray-800)
+	--spectrum-thumbnail-border-opacity: 0.1
+	--spectrum-thumbnail-opacity-disabled: var(--spectrum-opacity-disabled)
 	--spectrum-opacity-checkerboard-square-light: var(--spectrum-white)
 	--spectrum-avatar-opacity-disabled: var(--spectrum-opacity-disabled)
 	--spectrum-color-area-border-color: var(--spectrum-gray-900)
@@ -1008,6 +1013,9 @@ global css .spectrum
 	--spectrum-combo-box-minimum-width-multiplier: 2.5
 	--spectrum-combo-box-quiet-minimum-width-multiplier: 2
 	--spectrum-combo-box-visual-to-field-button-quiet: 0px
+	--spectrum-alert-dialog-minimum-width: 288px
+	--spectrum-alert-dialog-maximum-width: 480px
+	--spectrum-contextual-help-minimum-width: 268px
 	--spectrum-breadcrumbs-height: var(--spectrum-component-height-300)
 	--spectrum-breadcrumbs-height-compact: var(--spectrum-component-height-200)
 	--spectrum-breadcrumbs-end-edge-to-text: 0px
@@ -1606,12 +1614,20 @@ global css .spectrum--large
 	--spectrum-action-button-edge-to-hold-icon-medium: 5px
 	--spectrum-action-button-edge-to-hold-icon-large: 6px
 	--spectrum-action-button-edge-to-hold-icon-extra-large: 7px
+	--spectrum-tooltip-tip-width: 10px
+	--spectrum-tooltip-tip-height: 5px
+	--spectrum-tooltip-maximum-width: 200px
 	--spectrum-progress-circle-size-small: 20px
 	--spectrum-progress-circle-size-medium: 40px
 	--spectrum-progress-circle-size-large: 80px
 	--spectrum-progress-circle-thickness-small: 3px
 	--spectrum-progress-circle-thickness-medium: 4px
 	--spectrum-progress-circle-thickness-large: 5px
+	--spectrum-toast-height: 56px
+	--spectrum-toast-maximum-width: 420px
+	--spectrum-toast-top-to-workflow-icon: 17px
+	--spectrum-toast-top-to-text: 16px
+	--spectrum-toast-bottom-to-text: 19px
 	--spectrum-action-bar-height: 56px
 	--spectrum-action-bar-top-to-item-counter: 16px
 	--spectrum-swatch-size-extra-small: 20px
@@ -1658,12 +1674,22 @@ global css .spectrum--large
 	--spectrum-combo-box-visual-to-field-button-large: 11px
 	--spectrum-combo-box-visual-to-field-button-extra-large: 13px
 	--spectrum-thumbnail-size-50: 20px
+	--spectrum-thumbnail-size-75: 22px
+	--spectrum-thumbnail-size-100: 26px
 	--spectrum-thumbnail-size-200: 28px
 	--spectrum-thumbnail-size-300: 32px
+	--spectrum-thumbnail-size-400: 36px
 	--spectrum-thumbnail-size-500: 40px
+	--spectrum-thumbnail-size-600: 46px
 	--spectrum-thumbnail-size-700: 50px
 	--spectrum-thumbnail-size-800: 55px
+	--spectrum-thumbnail-size-900: 62px
+	--spectrum-thumbnail-size-1000: 70px
+	--spectrum-alert-dialog-title-size: var(--spectrum-heading-size-xs)
+	--spectrum-alert-dialog-description-size: var(--spectrum-body-size-xs)
 	--spectrum-opacity-checkerboard-square-size: 10px
+	--spectrum-contextual-help-title-size: var(--spectrum-heading-size-xxs)
+	--spectrum-contextual-help-body-size: var(--spectrum-body-size-xs)
 	--spectrum-breadcrumbs-height-multiline: 84px
 	--spectrum-breadcrumbs-top-to-text: 17px
 	--spectrum-breadcrumbs-top-to-text-compact: 16px
@@ -1688,6 +1714,11 @@ global css .spectrum--large
 	--spectrum-avatar-size-500: 40px
 	--spectrum-avatar-size-600: 46px
 	--spectrum-avatar-size-700: 50px
+	--spectrum-alert-banner-minimum-height: 64px
+	--spectrum-alert-banner-width: 680px
+	--spectrum-alert-banner-top-to-workflow-icon: 21px
+	--spectrum-alert-banner-top-to-text: 21px
+	--spectrum-alert-banner-bottom-to-text: 22px
 	--spectrum-rating-indicator-width: 22px
 	--spectrum-color-area-width: 240px
 	--spectrum-color-area-minimum-width: 80px
@@ -1848,6 +1879,7 @@ global css .spectrum--large
 	--spectrum-side-navigation-item-to-header: 30px
 	--spectrum-side-navigation-header-to-item: 10px
 	--spectrum-side-navigation-bottom-to-text: 10px
+	--spectrum-tray-top-to-content-area: 5px
 	--spectrum-drop-shadow-y: 2px
 	--spectrum-drop-shadow-blur: 6px
 	--spectrum-text-to-visual-50: 7px
@@ -1988,6 +2020,12 @@ global css .spectrum--large
 	--spectrum-font-size-1200: 62px
 	--spectrum-font-size-1300: 70px
 	--scale: large
+	--spectrum-alert-banner-close-button-spacing: var(--spectrum-spacing-200)
+	--spectrum-alert-banner-edge-to-divider: var(--spectrum-spacing-200)
+	--spectrum-alert-banner-edge-to-button: var(--spectrum-spacing-200)
+	--spectrum-alert-banner-text-to-button-vertical: var(--spectrum-spacing-200)
+	--spectrum-alert-dialog-padding: var(--spectrum-spacing-400)
+	--spectrum-alert-dialog-description-to-buttons: var(--spectrum-spacing-600)
 	--spectrum-assetcard-focus-ring-border-radius: 9px
 	--spectrum-assetcard-selectionindicator-margin: 15px
 	--spectrum-assetcard-title-font-size: var(--spectrum-heading-size-xxs)
@@ -2012,6 +2050,7 @@ global css .spectrum--large
 	--spectrum-colorwheel-borders-clip-path: "M 120 120 m -120 0 a 120 120 0 1 0 240 0 a 120 120 0 1 0 -240 0.2 M 120 120 m -90 0 a 90 90 0 1 0 180 0 a 90 90 0 1 0 -180 0"
 	--spectrum-colorwheel-colorarea-container-size: 182px
 	--spectrum-colorloupe-checkerboard-fill: url(#checkerboard-secondary)
+	--spectrum-contextual-help-content-spacing: var(--spectrum-spacing-200)
 	--spectrum-datepicker-initial-width: 160px
 	--spectrum-datepicker-generic-padding: 15px
 	--spectrum-datepicker-dash-line-height: 30px
@@ -2051,8 +2090,18 @@ global css .spectrum--large
 	--spectrum-rating-icon-spacing: var(--spectrum-spacing-100)
 	--spectrum-slider-tick-mark-height: 13px
 	--spectrum-slider-ramp-track-height: 20px
+	--spectrum-treeview-item-indentation-medium: 20px
+	--spectrum-treeview-item-indentation-small: 15px
+	--spectrum-treeview-item-indentation-large: 25px
+	--spectrum-treeview-item-indentation-extra-large: 30px
+	--spectrum-treeview-item-min-block-size-thumbnail-offset-medium: 2px
+	--spectrum-tooltip-animation-distance: 5px
 	--spectrum-ui-icon-medium-display: none
 	--spectrum-ui-icon-large-display: block
+	--spectrum-well-border-radius: 5px
+	--spectrum-well-margin-top: 5px
+	--spectrum-well-min-width: 300px
+	--spectrum-well-padding: 20px
 	--spectrum-workflow-icon-size-xxl: 40px
 	--spectrum-workflow-icon-size-xxs: 15px
 
@@ -2883,6 +2932,8 @@ global css .spectrum--light
 	--spectrum-swatch-border-color-light-rgb: 0, 0, 0
 	--spectrum-swatch-border-color-light-opacity: 0.2
 	--spectrum-swatch-border-color-light: rgb(var(--spectrum-swatch-border-color-light-rgb), var(--spectrum-swatch-border-color-light-opacity))
+	--spectrum-treeview-item-background-color-quiet-selected: rgb(var(--spectrum-gray-900-rgb), 0.06)
+	--spectrum-treeview-item-background-color-selected: rgb(var(--spectrum-blue-900-rgb), 0.1)
 
 global css .spectrum--medium
 	--spectrum-workflow-icon-size-50: 14px
@@ -2988,12 +3039,20 @@ global css .spectrum--medium
 	--spectrum-action-button-edge-to-hold-icon-medium: 4px
 	--spectrum-action-button-edge-to-hold-icon-large: 5px
 	--spectrum-action-button-edge-to-hold-icon-extra-large: 6px
+	--spectrum-tooltip-tip-width: 8px
+	--spectrum-tooltip-tip-height: 4px
+	--spectrum-tooltip-maximum-width: 160px
 	--spectrum-progress-circle-size-small: 16px
 	--spectrum-progress-circle-size-medium: 32px
 	--spectrum-progress-circle-size-large: 64px
 	--spectrum-progress-circle-thickness-small: 2px
 	--spectrum-progress-circle-thickness-medium: 3px
 	--spectrum-progress-circle-thickness-large: 4px
+	--spectrum-toast-height: 48px
+	--spectrum-toast-maximum-width: 336px
+	--spectrum-toast-top-to-workflow-icon: 15px
+	--spectrum-toast-top-to-text: 14px
+	--spectrum-toast-bottom-to-text: 17px
 	--spectrum-action-bar-height: 48px
 	--spectrum-action-bar-top-to-item-counter: 14px
 	--spectrum-swatch-size-extra-small: 16px
@@ -3040,12 +3099,22 @@ global css .spectrum--medium
 	--spectrum-combo-box-visual-to-field-button-large: 9px
 	--spectrum-combo-box-visual-to-field-button-extra-large: 10px
 	--spectrum-thumbnail-size-50: 16px
+	--spectrum-thumbnail-size-75: 18px
+	--spectrum-thumbnail-size-100: 20px
 	--spectrum-thumbnail-size-200: 22px
 	--spectrum-thumbnail-size-300: 26px
+	--spectrum-thumbnail-size-400: 28px
 	--spectrum-thumbnail-size-500: 32px
+	--spectrum-thumbnail-size-600: 36px
 	--spectrum-thumbnail-size-700: 40px
 	--spectrum-thumbnail-size-800: 44px
+	--spectrum-thumbnail-size-900: 50px
+	--spectrum-thumbnail-size-1000: 56px
+	--spectrum-alert-dialog-title-size: var(--spectrum-heading-size-s)
+	--spectrum-alert-dialog-description-size: var(--spectrum-body-size-s)
 	--spectrum-opacity-checkerboard-square-size: 8px
+	--spectrum-contextual-help-title-size: var(--spectrum-heading-size-xs)
+	--spectrum-contextual-help-body-size: var(--spectrum-body-size-s)
 	--spectrum-breadcrumbs-height-multiline: 72px
 	--spectrum-breadcrumbs-top-to-text: 13px
 	--spectrum-breadcrumbs-top-to-text-compact: 11px
@@ -3070,6 +3139,11 @@ global css .spectrum--medium
 	--spectrum-avatar-size-500: 32px
 	--spectrum-avatar-size-600: 36px
 	--spectrum-avatar-size-700: 40px
+	--spectrum-alert-banner-minimum-height: 48px
+	--spectrum-alert-banner-width: 832px
+	--spectrum-alert-banner-top-to-workflow-icon: 15px
+	--spectrum-alert-banner-top-to-text: 14px
+	--spectrum-alert-banner-bottom-to-text: 17px
 	--spectrum-rating-indicator-width: 18px
 	--spectrum-color-area-width: 192px
 	--spectrum-color-area-minimum-width: 64px
@@ -3230,6 +3304,7 @@ global css .spectrum--medium
 	--spectrum-side-navigation-item-to-header: 24px
 	--spectrum-side-navigation-header-to-item: 8px
 	--spectrum-side-navigation-bottom-to-text: 8px
+	--spectrum-tray-top-to-content-area: 4px
 	--spectrum-drop-shadow-y: 1px
 	--spectrum-drop-shadow-blur: 4px
 	--spectrum-text-to-visual-50: 5px
@@ -3370,6 +3445,12 @@ global css .spectrum--medium
 	--spectrum-font-size-1200: 50px
 	--spectrum-font-size-1300: 60px
 	--scale: medium
+	--spectrum-alert-banner-close-button-spacing: var(--spectrum-spacing-100)
+	--spectrum-alert-banner-edge-to-button: var(--spectrum-spacing-100)
+	--spectrum-alert-banner-edge-to-divider: var(--spectrum-spacing-100)
+	--spectrum-alert-banner-text-to-button-vertical: var(--spectrum-spacing-100)
+	--spectrum-alert-dialog-description-to-buttons: var(--spectrum-spacing-700)
+	--spectrum-alert-dialog-padding: var(--spectrum-spacing-500)
 	--spectrum-assetcard-content-font-size: var(--spectrum-body-size-s)
 	--spectrum-assetcard-focus-ring-border-radius: 8px
 	--spectrum-assetcard-header-content-font-size: var(--spectrum-heading-size-xs)
@@ -3394,6 +3475,7 @@ global css .spectrum--medium
 	--spectrum-colorwheel-colorarea-container-size: 144px
 	--spectrum-colorwheel-clip-path: "M 95 95 m -95 0 a 95 95 0 1 0 190 0 a 95 95 0 1 0 -190 0.2 M 95 95 m -73 0 a 73 73 0 1 0 146 0 a 73 73 0 1 0 -146 0"
 	--spectrum-colorwheel-borders-clip-path: "M 96 96 m -96 0 a 96 96 0 1 0 192 0 a 96 96 0 1 0 -192 0.2 M 96 96 m -72 0 a 72 72 0 1 0 144 0 a 72 72 0 1 0 -144 0"
+	--spectrum-contextual-help-content-spacing: var(--spectrum-spacing-100)
 	--spectrum-datepicker-dash-line-height: 24px
 	--spectrum-datepicker-datetime-width-first: 36px
 	--spectrum-datepicker-generic-padding: var(--spectrum-spacing-200)
@@ -3433,8 +3515,18 @@ global css .spectrum--medium
 	--spectrum-rating-icon-spacing: var(--spectrum-spacing-75)
 	--spectrum-slider-ramp-track-height: 16px
 	--spectrum-slider-tick-mark-height: 10px
+	--spectrum-treeview-item-indentation-small: var(--spectrum-spacing-200)
+	--spectrum-treeview-item-indentation-medium: var(--spectrum-spacing-300)
+	--spectrum-treeview-item-indentation-large: 20px
+	--spectrum-treeview-item-indentation-extra-large: var(--spectrum-spacing-400)
+	--spectrum-treeview-item-min-block-size-thumbnail-offset-medium: 0px
+	--spectrum-tooltip-animation-distance: var(--spectrum-spacing-75)
 	--spectrum-ui-icon-medium-display: block
 	--spectrum-ui-icon-large-display: none
+	--spectrum-well-border-radius: var(--spectrum-spacing-75)
+	--spectrum-well-margin-top: var(--spectrum-spacing-75)
+	--spectrum-well-min-width: 240px
+	--spectrum-well-padding: var(--spectrum-spacing-300)
 	--spectrum-workflow-icon-size-xxl: 32px
 	--spectrum-workflow-icon-size-xxs: 12px
 
@@ -3464,6 +3556,13 @@ global css .spectrum--medium
 #   --mod-overlay-animation-duration
 #   --mod-overlay-animation-duration-opened
 #   --mod-sans-font-family-stack
+#   --mod-spectrum-contextual-help-body-size
+#   --mod-spectrum-contextual-help-content-spacing
+#   --mod-spectrum-contextual-help-heading-size
+#   --mod-spectrum-contextual-help-link-spacing
+#   --mod-spectrum-contextual-help-minimum-width
+#   --mod-spectrum-contextual-help-padding
+#   --mod-spectrum-contextual-help-popover-maximum-width
 #   --mod-static-black-focus-indicator-color
 #   --mod-ui-icon-large-display
 #   --mod-ui-icon-medium-display

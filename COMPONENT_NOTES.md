@@ -3119,3 +3119,154 @@ deliberately refuses to draw a `<label>` with nothing to point at), the care is 
 feeds it quietly hands over an empty string. Both fields now mint an id when the page gives none,
 so the label always has something to point at.
 
+## A method that draws itself breaks Imba's render cache
+
+Tree view first drew its levels with a `branch` method that called `row`, which called `branch`
+for an open folder. It rendered an empty tree, and the error (`τ[$placeChild$] is not a
+function`, minified to `L[W] is not a function`) said nothing about recursion. Imba keeps the
+elements a method draws in a cache keyed by **where in the code** they are drawn, so two calls
+of the same method, one inside the other, share one slot and overwrite each other.
+
+The fix was to draw what Spectrum also supports, a flat list: the visible rows in order, each
+with Spectrum's `spectrum-TreeView-item--indentN` class. With `aria-level`, `aria-setsize` and
+`aria-posinset` on each row, a flat tree is a whole ARIA tree. **For a recursive structure,
+flatten it in the store (a view) and draw one loop**, or use a tag of its own for each level.
+
+To see an unminified stack, render the tag in a throwaway `bun test` that imports an `.imba`
+fixture and prints `String(<div> <Tag store=…>)`.
+
+## `attr=(x or null)` writes the word "null": it broke every form
+
+Imba sets most attributes as properties, and `input.pattern = null` is the pattern `"null"`.
+Text field wrote `pattern`, `placeholder`, `autocomplete`, `name` and `id` that way, so an empty
+field without its own pattern failed the browser's check ("Please match the requested format")
+and the Form never submitted, and `placeholder="null"` was on every field without a placeholder.
+(Fixed on `main` by the Time field work, which landed while this was being built: the same
+fix, an input id that is always real and `pattern` set in `rendered`.) About two dozen more `or null)` attributes remain in other components (date picker, text
+area, slider, search, drop zone, combo box, tag, switch…) and want the same treatment.
+
+**An attribute that is only sometimes there is set in `rendered`, never with `=`.** ARIA
+properties (`ariaLabel=null`) are the exception: they reflect, and null removes them. But
+**`rendered` never runs on the server**: an attribute something else points at (an `id` a
+`<label for>` needs) belongs in the markup, with a real value every time. Text field's input
+always has an id (`{id}-input`, or one of its own) and its label always points at it.
+
+The "null" placeholder had been hiding a real gap: a Text field with a `label` but no `id`
+had a label pointing at nothing, and axe passed it only because `placeholder="null"` stood in
+for a name. Removing a wrong attribute can uncover what it was covering for; run the axe tests
+for everything built on the component (`e2e:focus` brings them along).
+
+## Inside a tag, a bare global is a property of the tag
+
+`encodeURIComponent(key)` in Tree view compiled to `this.encodeURIComponent` and threw. As with
+`getComputedStyle`, write `globalThis.encodeURIComponent` or `window.…` in a tag.
+
+## An element put in the page by code is outside `imba.commit`
+
+`confirm()` builds an `<AlertDialog>` and appends it to `body`. `imba.commit!` re-renders the
+app's tree, not that element, so its `.is-open` class (set a frame after `showModal`) never
+landed and the dialog opened invisible. Such an element calls its own `render!`. And focus goes
+to a dialog's button only after `.is-open`: until then Spectrum's modal is `visibility: hidden`,
+and a hidden button can't be focused.
+
+## Spectrum CSS that only works because of a variable it never sets
+
+Three in this batch:
+- Tree view turns an open chevron with `var(--spectrum-logical-rotation, initial) rotate(90deg)`
+  and sets the variable only in RTL; in LTR it is `initial rotate(90deg)`, an invalid transform,
+  so the chevron never turned. Defined as `rotate(0deg)` on `.spectrum-TreeView`.
+- Contextual help reads `--mod-spectrum-contextual-help-popover-maximum-width` with no fallback;
+  set to Spectrum's documented 275px.
+- Contextual help puts the card's 268px minimum width on the root, for a card positioned inside
+  it. Ours opens in the top layer, so the root kept the space and pushed the button sideways.
+
+Also: **Popover's own rules come later in the page and outrank a component's card rules of the
+same specificity** (`.spectrum-Popup > .spectrum-Popover` gives every card `max-inline-size:
+100%` and 4px padding). Target the card as `.spectrum-Popup > .spectrum-Popover.<own-class>`.
+
+## This icon set uses Spectrum 2 names
+
+`Info`, `Alert` and `Help` don't exist (404, a blank square). Use `InfoCircle`,
+`AlertTriangle` (notice), `AlertDiamond` (negative), `HelpCircle`, as In-line alert does.
+
+## The docs' page-text check reads `: 'Capitalised'` as words to translate
+
+`icon: 'Folder'` in a preview fails "no page text is left in the code". Keep icon names in a
+lookup built from pairs (`Object.fromEntries([['folder', 'Folder']])`) and refer to them.
+
+## A text on orange is black
+
+Spectrum's notice background (`--spectrum-notice-background-color-default`) is orange-600 in
+light and orange-900 in dark: white text on it is 2.6:1, black 8:1 and 6:1. Alert banner's
+warning uses black words, mark, divider and buttons (`variant='dark'`, `static='black'`).
+
+## A demo heading sits under the docs page's h1
+
+Heading picks its level from its size (an h3 for M), which on the docs stage skipped a level
+and failed axe's `heading-order`. The preview pins an auto level to 2; a level set in the
+playground is kept.
+
+## The static outline buttons draw their words at 85%
+
+Our `light` and `dark` outline buttons (Spectrum's static white and black) use
+`transparent-white-800` for their words and edge. On a coloured background that passes with
+solid white (the banner's and toast's own words do), the 85% version fell just under 4.5:1.
+Alert banner and Toast set the button's words and edge solid, through the button's own
+custom properties, with a selector that outranks its variant rules.
+
+## A component that draws another's markup needs that one's CSS too
+
+Steplist draws Spectrum's tooltip markup (`spectrum-Tooltip` inside `u-tooltip-showOnHover`)
+but never imported any tooltip CSS: there was none until the Tooltip component. Its root has
+`font-size: 0`, so the unstyled tooltips measured 0px and never showed. The docs bundle now
+loads Tooltip's styles, which made them work there (and changed Steplist's snapshots); Steplist
+now imports `../tooltip/tooltip.styles` itself, so an app with only Steplist gets them too.
+**A snapshot that changes in a component you didn't touch is worth a look before an update**:
+here it was a fix, but it could as easily have been a leak.
+
+## Spectrum's thumbnail is selected only as a layer
+
+`.spectrum-Thumbnail-layer.is-selected` is the only selected rule Spectrum has, so `selected`
+on a plain or backgrounded thumbnail set the class and drew nothing. A local rule draws the
+same ring from the same tokens (`--spectrum-thumbnail-border-color-selected`, which reads
+`--mod-thumbnail-border-color-selected`), so the hooks still work.
+
+## Composing a component: set its hooks on the container, through hooks of your own
+
+Toast and Alert banner first restyled their buttons by redefining Button's internal
+`--spectrum-button-*` variables with a selector long enough to outrank its variant rules.
+Spectrum's own way, which its alert banner already uses for margins, is to set the inner
+component's `--mod-*` hooks on the outer one: `--mod-button-content-color-default` on
+`.spectrum-Toast`, inherited by the button. Route each through a hook of the outer component
+(`var(--mod-toast-button-content-color, var(--spectrum-white))`) so a page can still change
+it, and name new hooks the way the styles tool can read them (`-color`, `-duration`,
+`-distance`, …; Tray's `--mod-tray-entry-animation-duration` is the model for an entrance).
+
+## A colour only set inline needs a fallback in its `var()`
+
+`component-css.test.ts` fails on a `--spectrum-*` variable that no stylesheet defines. A
+private variable set only from a store's inline style (Tooltip's custom background) passes
+with a fallback in every `var()` that reads it.
+
+## Text that has to read on any colour: OKLCH lightness
+
+`color: oklch(from var(--bg) clamp(0, (0.65 - l) * 1000, 1) 0 0)` is white on a dark
+background and black on a light one, in CSS alone. Tooltip's custom `color` uses it.
+
+## A docs page for a family of tags
+
+The Typography page's controls are `preview` props: they set Detail, Heading, Body and Code at
+once, each taking only what it has (`propsFor` in typography.docs.ts), and the sample's
+`children` is a function of the values, so the Code tab writes out each tag with exactly the
+props the preview gave it. Imba has no prop spread into a tag, so the preview gives each tag a
+store of its own and updates it whole every render.
+
+## An overlay that animates out has to stay drawn for it
+
+Toast fades out the way a Popover does: `.is-open` comes off, and the element stays until
+`exitMs` (lib/popover.ts, which reads the computed transition) says the fade is over. Two
+traps on the way. The "open it a frame after it appears" step in `rendered` saw a closing
+toast without the class and put it back, so it has to skip while closing. And when the page
+closes it by setting `open`, the render that sees `open` false removes the element before
+`rendered` can mark it as leaving, and a fresh one comes back with nothing to fade from. The
+condition that draws it has to include "was showing" (`#shown`), so the same element stays.

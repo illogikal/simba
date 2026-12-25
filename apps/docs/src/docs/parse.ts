@@ -238,6 +238,17 @@ export function parseCode(spec: DocSpec, code: string): ParseResult {
 		}
 		j++;
 		while (code[j] === " " || code[j] === "\t") j++;
+		// a function handed to the tag (`onAction=(do undo!)`, Toast's): code of the page's own,
+		// like an event handler, and not a value the playground holds. Read past it.
+		if (/^on[A-Z]/.test(name) && code[j] === "(") {
+			const end = readBalanced(code, j, "(", ")");
+			if (end < 0) {
+				errors.push({ line, message: t("parse.unclosedHandler") });
+				return result();
+			}
+			i = end;
+			continue;
+		}
 		if (name === "store") {
 			// store=button: the variable holding the store read above
 			const variable = /[A-Za-z_$][\w$]*/y;

@@ -2,7 +2,7 @@
 import type { DocSpec } from "../docs/spec";
 
 /** Every documented component, in folder order. */
-export const docIds: string[] = ["accordion", "action-bar", "action-button", "action-group", "action-menu", "asset", "asset-card", "asset-list", "audio-player", "avatar", "badge", "breadcrumbs", "button", "button-group", "calendar", "card", "card-container", "carousel", "checkbox", "clear-button", "clickout", "close-button", "coach-indicator", "coach-mark", "color-area", "color-field", "color-field-group", "color-handle", "color-loupe", "color-slider", "color-wheel", "combo-box", "countdown", "counter", "cycle-button", "date-picker", "device-mockup", "dial", "dialog", "divider", "drawer", "drop-indicator", "drop-zone", "field-group", "field-label", "floating-action-button", "font-field", "gallery-card", "help-text", "highlight-text", "icon", "illustrated-message", "in-line-alert", "infield-button", "link", "loading", "logic-button", "menu", "meter", "miller-columns", "modal", "pagination", "picker", "picker-button", "popover", "progress-bar", "progress-circle", "quick-actions", "radio", "rating", "scroll-menu", "search", "side-nav", "slider", "spacing-field", "split-button", "split-view", "status-light", "steplist", "stepper", "swatch", "swatch-group", "switch", "table", "tabs", "tag", "tag-group", "text-area", "text-field", "time-field", "tour"];
+export const docIds: string[] = ["accordion", "action-bar", "action-button", "action-group", "action-menu", "alert-banner", "alert-dialog", "asset", "asset-card", "asset-list", "audio-player", "avatar", "badge", "body", "breadcrumbs", "button", "button-group", "calendar", "card", "card-container", "carousel", "checkbox", "clear-button", "clickout", "close-button", "coach-indicator", "coach-mark", "code", "color-area", "color-field", "color-field-group", "color-handle", "color-loupe", "color-slider", "color-wheel", "combo-box", "contextual-help", "countdown", "counter", "cycle-button", "date-picker", "detail", "device-mockup", "dial", "dialog", "divider", "drawer", "drop-indicator", "drop-zone", "field-group", "field-label", "floating-action-button", "font-field", "form", "gallery-card", "heading", "help-text", "highlight-text", "icon", "illustrated-message", "in-line-alert", "infield-button", "link", "loading", "logic-button", "menu", "meter", "miller-columns", "modal", "opacity-checkerboard", "pagination", "picker", "picker-button", "popover", "progress-bar", "progress-circle", "quick-actions", "radio", "rating", "scroll-menu", "search", "side-nav", "slider", "spacing-field", "split-button", "split-view", "status-light", "steplist", "stepper", "swatch", "swatch-group", "switch", "table", "tabs", "tag", "tag-group", "text-area", "text-field", "thumbnail", "time-field", "toast", "tooltip", "tour", "tray", "tree-view", "typography", "underlay", "well"];
 
 /** Each component's spec, loaded with its page (src/docs/registry.ts caches them). */
 export const docLoaders: Record<string, () => Promise<DocSpec>> = {
@@ -11,12 +11,15 @@ export const docLoaders: Record<string, () => Promise<DocSpec>> = {
 	"action-button": () => import("./action-button/action-button.docs").then((m) => m.actionButtonDocs),
 	"action-group": () => import("./action-group/action-group.docs").then((m) => m.actionGroupDocs),
 	"action-menu": () => import("./action-menu/action-menu.docs").then((m) => m.actionMenuDocs),
+	"alert-banner": () => import("./alert-banner/alert-banner.docs").then((m) => m.alertBannerDocs),
+	"alert-dialog": () => import("./alert-dialog/alert-dialog.docs").then((m) => m.alertDialogDocs),
 	asset: () => import("./asset/asset.docs").then((m) => m.assetDocs),
 	"asset-card": () => import("./asset-card/asset-card.docs").then((m) => m.assetCardDocs),
 	"asset-list": () => import("./asset-list/asset-list.docs").then((m) => m.assetListDocs),
 	"audio-player": () => import("./audio-player/audio-player.docs").then((m) => m.audioPlayerDocs),
 	avatar: () => import("./avatar/avatar.docs").then((m) => m.avatarDocs),
 	badge: () => import("./badge/badge.docs").then((m) => m.badgeDocs),
+	body: () => import("./body/body.docs").then((m) => m.bodyDocs),
 	breadcrumbs: () => import("./breadcrumbs/breadcrumbs.docs").then((m) => m.breadcrumbsDocs),
 	button: () => import("./button/button.docs").then((m) => m.buttonDocs),
 	"button-group": () => import("./button-group/button-group.docs").then((m) => m.buttonGroupDocs),
@@ -30,6 +33,7 @@ export const docLoaders: Record<string, () => Promise<DocSpec>> = {
 	"close-button": () => import("./close-button/close-button.docs").then((m) => m.closeButtonDocs),
 	"coach-indicator": () => import("./coach-indicator/coach-indicator.docs").then((m) => m.coachIndicatorDocs),
 	"coach-mark": () => import("./coach-mark/coach-mark.docs").then((m) => m.coachMarkDocs),
+	code: () => import("./code/code.docs").then((m) => m.codeDocs),
 	"color-area": () => import("./color-area/color-area.docs").then((m) => m.colorAreaDocs),
 	"color-field": () => import("./color-field/color-field.docs").then((m) => m.colorFieldDocs),
 	"color-field-group": () => import("./color-field-group/color-field-group.docs").then((m) => m.colorFieldGroupDocs),
@@ -38,10 +42,12 @@ export const docLoaders: Record<string, () => Promise<DocSpec>> = {
 	"color-slider": () => import("./color-slider/color-slider.docs").then((m) => m.colorSliderDocs),
 	"color-wheel": () => import("./color-wheel/color-wheel.docs").then((m) => m.colorWheelDocs),
 	"combo-box": () => import("./combo-box/combo-box.docs").then((m) => m.comboBoxDocs),
+	"contextual-help": () => import("./contextual-help/contextual-help.docs").then((m) => m.contextualHelpDocs),
 	countdown: () => import("./countdown/countdown.docs").then((m) => m.countdownDocs),
 	counter: () => import("./counter/counter.docs").then((m) => m.counterDocs),
 	"cycle-button": () => import("./cycle-button/cycle-button.docs").then((m) => m.cycleButtonDocs),
 	"date-picker": () => import("./date-picker/date-picker.docs").then((m) => m.datePickerDocs),
+	detail: () => import("./detail/detail.docs").then((m) => m.detailDocs),
 	"device-mockup": () => import("./device-mockup/device-mockup.docs").then((m) => m.deviceMockupDocs),
 	dial: () => import("./dial/dial.docs").then((m) => m.dialDocs),
 	dialog: () => import("./dialog/dialog.docs").then((m) => m.dialogDocs),
@@ -53,7 +59,9 @@ export const docLoaders: Record<string, () => Promise<DocSpec>> = {
 	"field-label": () => import("./field-label/field-label.docs").then((m) => m.fieldLabelDocs),
 	"floating-action-button": () => import("./floating-action-button/floating-action-button.docs").then((m) => m.floatingActionButtonDocs),
 	"font-field": () => import("./font-field/font-field.docs").then((m) => m.fontFieldDocs),
+	form: () => import("./form/form.docs").then((m) => m.formDocs),
 	"gallery-card": () => import("./gallery-card/gallery-card.docs").then((m) => m.galleryCardDocs),
+	heading: () => import("./heading/heading.docs").then((m) => m.headingDocs),
 	"help-text": () => import("./help-text/help-text.docs").then((m) => m.helpTextDocs),
 	"highlight-text": () => import("./highlight-text/highlight-text.docs").then((m) => m.highlightTextDocs),
 	icon: () => import("./icon/icon.docs").then((m) => m.iconDocs),
@@ -67,6 +75,7 @@ export const docLoaders: Record<string, () => Promise<DocSpec>> = {
 	meter: () => import("./meter/meter.docs").then((m) => m.meterDocs),
 	"miller-columns": () => import("./miller-columns/miller-columns.docs").then((m) => m.millerColumnsDocs),
 	modal: () => import("./modal/modal.docs").then((m) => m.modalDocs),
+	"opacity-checkerboard": () => import("./opacity-checkerboard/opacity-checkerboard.docs").then((m) => m.opacityCheckerboardDocs),
 	pagination: () => import("./pagination/pagination.docs").then((m) => m.paginationDocs),
 	picker: () => import("./picker/picker.docs").then((m) => m.pickerDocs),
 	"picker-button": () => import("./picker-button/picker-button.docs").then((m) => m.pickerButtonDocs),
@@ -95,6 +104,14 @@ export const docLoaders: Record<string, () => Promise<DocSpec>> = {
 	"tag-group": () => import("./tag-group/tag-group.docs").then((m) => m.tagGroupDocs),
 	"text-area": () => import("./text-area/text-area.docs").then((m) => m.textAreaDocs),
 	"text-field": () => import("./text-field/text-field.docs").then((m) => m.textFieldDocs),
+	thumbnail: () => import("./thumbnail/thumbnail.docs").then((m) => m.thumbnailDocs),
 	"time-field": () => import("./time-field/time-field.docs").then((m) => m.timeFieldDocs),
+	toast: () => import("./toast/toast.docs").then((m) => m.toastDocs),
+	tooltip: () => import("./tooltip/tooltip.docs").then((m) => m.tooltipDocs),
 	tour: () => import("./tour/tour.docs").then((m) => m.tourDocs),
+	tray: () => import("./tray/tray.docs").then((m) => m.trayDocs),
+	"tree-view": () => import("./tree-view/tree-view.docs").then((m) => m.treeViewDocs),
+	typography: () => import("./typography/typography.docs").then((m) => m.typographyDocs),
+	underlay: () => import("./underlay/underlay.docs").then((m) => m.underlayDocs),
+	well: () => import("./well/well.docs").then((m) => m.wellDocs),
 };
