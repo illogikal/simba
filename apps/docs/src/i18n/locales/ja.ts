@@ -134,9 +134,22 @@ const ja: Messages = {
 			progress: "進行状況",
 		},
 		values: {
+			clear: "透明",
+			heading: "見出し",
+			body: "本文",
+			detail: "詳細",
+			code: "コード",
 			overflow: "オーバーフロー",
 			workflow: "ワークフロー",
 			ui: "UI",
+			confirmation: "確認",
+			information: "情報",
+			destructive: "破壊的",
+			side: "横",
+			detached: "分離",
+			thumbnail: "サムネイル",
+			help: "ヘルプ",
+			heavy: "太字",
 			letterSpacing: "字間",
 			wordSpacing: "語間",
 			transform: "大文字・小文字",
@@ -362,6 +375,535 @@ const ja: Messages = {
 				change: "時刻が決まりました(選択、矢印キー、または入力して離れたとき)。detail に値と文字が入ります。",
 				input: "時刻を入力しています。",
 				open: "リストが開いた、または閉じました。",
+			},
+		},
+		"tree-view": {
+			name: "ツリービュー",
+			description:
+				"フォルダーとその中身を一行ずつ並べ、その場で開閉します。ファイルブラウザーのサイドバー、レイヤーパネル、目次などに使います。タブ移動先は一つで、矢印キーで行を移動し、右と左で開閉します。",
+			props: {
+				items: {
+					description:
+						"行の一覧。各行は label と、必要に応じて value、icon、thumbnail、disabled、children を持ちます。heading を付けた最上位の行はセクションの見出しになります。",
+				},
+				size: { description: "行のサイズ。" },
+				variant: { description: "端から端までの行、個別のタイル、またはラベルの前にサムネイル付き。" },
+				quiet: { description: "ホバーまたは選択されるまで行に背景を付けません。" },
+				selection: { description: "なし、一度に一行、または複数。" },
+				selected: { description: "選択中の行のキー。" },
+				expanded: { description: "開いているフォルダーのキー。" },
+				label: { description: "スクリーンリーダー向けのツリーの名前。" },
+			},
+			presets: {
+				default: "デフォルト",
+				quiet: "控えめ",
+				detached: "分離",
+				thumbnail: "サムネイル",
+				multiple: "複数選択",
+				small: "小",
+				large: "大",
+			},
+			events: {
+				select: "行が選択された。detail にはそのキーと現在選択中のキーが入ります。",
+				toggle: "フォルダーが開いた、または閉じた。detail にはそのキーと open が入ります。",
+			},
+			demo: {
+				projects: "プロジェクト",
+				archive: "アーカイブ",
+				music: "音楽",
+			},
+		},
+		form: {
+			name: "フォーム",
+			description:
+				"ラベル付きのフィールド（ラベルは上、または横の専用の列）と、送信するボタンを並べます。各フィールドはラベルと一緒に FormItem に入れます。本物のフォームなので、Enter キーで送信し、ブラウザーが必須フィールドを確認し、submit に値が入ります。",
+			props: {
+				labelPosition: { description: "ラベルをフィールドの上に置くか、横の専用の列に置くか。" },
+				labelAlignment: { description: "横に置いたラベルを列の中でどう揃えるか。" },
+				disabled: { description: "中のすべてのフィールドを一度に無効にします。" },
+				name: { description: "ページのスクリプト向けのフォーム名。" },
+				action: {
+					description: "ブラウザーの送信先。空のときはページに留まり、submit に入った値をページが送信します。",
+				},
+				method: { description: "action があるときのブラウザーの送信方法。" },
+				noValidate: { description: "ブラウザーの確認を省略します。独自に確認するページ向けです。" },
+				label: { description: "スクリーンリーダー向けのフォームの名前。これによりランドマークになります。" },
+			},
+			presets: {
+				default: "ラベルを上に",
+				side: "ラベルを横に",
+				sideEnd: "ラベルを横に（末尾揃え）",
+				disabled: "無効",
+			},
+			events: {
+				submit: "送信された。detail にはフィールド名ごとの values とフォーム要素が入ります。",
+				reset: "すべてのフィールドが初期状態に戻った。",
+			},
+			slots: {
+				default: "FormItem。それぞれラベルとフィールドです。",
+			},
+			demo: {
+				name: "名前",
+				email: "メール",
+				updates: "お知らせを受け取る",
+				reset: "クリア",
+				send: "送信",
+			},
+		},
+		tray: {
+			name: "トレイ",
+			description:
+				"ウィンドウの下端から暗くなったページの上にせり上がるパネルで、大きな画面なら Popover やダイアログに入れるもの（メニュー、ピッカー、短いフォーム）を入れます。縦向きではウィンドウ幅、横向きでは 375px です。",
+			props: {
+				label: { description: "スクリーンリーダー向けのトレイの名前。中身に見出しを置くほうが適切です。" },
+				dismissable: { description: "暗くなったページのクリックで閉じます。" },
+				dismissOnEscape: { description: "Escape キーで閉じます。" },
+				open: { description: "表示されているかどうか。" },
+			},
+			presets: {
+				default: "デフォルト",
+				mustAnswer: "回答が必要",
+			},
+			events: {
+				close: "閉じた（Escape キー、ページのクリック、またはページが open を設定した）。",
+			},
+			slots: {
+				default: "トレイの中身。",
+			},
+			demo: {
+				open: "トレイを開く",
+				heading: "並べ替え",
+				name: "名前",
+				date: "変更日",
+				size: "サイズ",
+			},
+		},
+		"alert-dialog": {
+			name: "アラートダイアログ",
+			description:
+				"「3 件のファイルを削除しますか？」のように、ページが答えを待つ質問や警告で、短い説明と最大 3 つのボタンを持ちます。Escape キーでキャンセルし、暗くなったページのクリックでは閉じません。コードからは confirm() で質問して答えを待てます。",
+			props: {
+				variant: {
+					description:
+						"Spectrum の種類：確認（アクセントボタン）、情報・警告・エラー（アウトラインボタン。警告とエラーは記号付き）、破壊的（赤いボタン。フォーカスはキャンセルから始まります）。",
+				},
+				heading: { description: "質問。スクリーンリーダー向けのダイアログの名前になります。" },
+				content: { description: "見出しの下の文言。スクリーンリーダー向けの説明になります。子要素で置き換えます。" },
+				primaryLabel: { description: "ダイアログが求める答え。最後に置かれ、最も目立ちます。" },
+				secondaryLabel: { description: "主な答えの前に置く 2 つ目の答え。空のときはなし。" },
+				cancelLabel: { description: "答えずに抜ける方法。最初に置かれます。空のときはなし。" },
+				dismissOnEscape: { description: "Escape キーでキャンセルします。ボタンで答える必要があるときはオフにします。" },
+				open: { description: "表示されているかどうか。どのボタンでも閉じます。" },
+			},
+			presets: {
+				default: "確認",
+				information: "情報",
+				warning: "警告",
+				error: "エラー",
+				destructive: "破壊的",
+			},
+			events: {
+				primary: "主なボタンが押された。",
+				secondary: "2 つ目のボタンが押された。",
+				cancel: "キャンセルボタンか Escape キーが押された。",
+				close: "閉じた。detail の answer は primary、secondary、cancel のいずれか。",
+			},
+			slots: {
+				default: "content の代わりの、見出しの下の文言。",
+			},
+			demo: {
+				open: "ダイアログを開く",
+				ask: "confirm() で質問",
+				answer: "答え：",
+			},
+		},
+		"alert-banner": {
+			name: "アラートバナー",
+			description:
+				"ページやパネルの上部に横に伸びるバーで、接続の切断やセッションの終了などアプリ全体に関わることを伝え、必要ならそれに対する操作を一つ添えます。ページの一部についてのメッセージはインラインアラート、現れて消えるものは Toast を使います。",
+			props: {
+				variant: {
+					description:
+						"ニュートラル、情報、成功、警告、エラー。成功と警告は simba 独自で、Spectrum の成功色と注意色を使います。警告はオレンジに暗い文字です。",
+				},
+				text: { description: "メッセージ。子要素で置き換えます。" },
+				actionLabel: { description: "それに対する一つの操作。末尾のアウトラインボタンになります。空のときはなし。" },
+				dismissable: {
+					description: "区切り線の後の閉じるボタン。原因が解消するまで残す必要のあるバナーではオフにします。",
+				},
+				closeLabel: { description: "スクリーンリーダー向けの閉じるボタンの名前。" },
+				open: { description: "表示されているかどうか。閉じるボタンで閉じます。" },
+			},
+			presets: {
+				default: "デフォルト",
+				info: "情報",
+				positive: "成功",
+				warning: "警告",
+				negative: "エラー",
+				fixed: "閉じられない",
+			},
+			events: {
+				action: "ボタンが押された。",
+				close: "閉じるボタンが押され、閉じた。",
+			},
+			slots: {
+				default: "text の代わりのメッセージ。",
+			},
+		},
+		"contextual-help": {
+			name: "コンテキストヘルプ",
+			description:
+				"フィールドや見出しの横に置く小さな控えめのボタンで、それについての短い説明と、必要なら詳細へのリンクを開きます。一、二文向けです。フォームや入力するものには専用の Popover を使います。",
+			props: {
+				icon: { description: "隣の要素について知っておくとよいことには情報、使い方にはヘルプ。" },
+				heading: { description: "カードの上部のタイトル。スクリーンリーダー向けのカードの名前にもなります。" },
+				body: { description: "見出しの下の文言。一、二文を超えるときは子要素で置き換えます。" },
+				linkLabel: { description: "末尾のリンクの文言。詳しい説明のある場所へのリンクです。" },
+				linkHref: { description: "そのリンクの行き先。両方あるときだけリンクが表示されます。" },
+				placement: { description: "ボタンのどちら側にカードを開くか。" },
+				alignment: { description: "その辺に沿ってカードをどこに揃えるか。" },
+				label: {
+					description: "スクリーンリーダー向けのボタンの名前。空のときはアイコンに応じて「情報」または「ヘルプ」。",
+				},
+				open: { description: "カードが表示されているかどうか。Escape キーか外側のクリックで閉じます。" },
+			},
+			presets: {
+				default: "デフォルト",
+				open: "表示",
+				withLink: "リンク付き",
+				above: "上",
+			},
+			events: {
+				open: "カードが開いた、または閉じた。開いたときは detail が true です。",
+			},
+			slots: {
+				default: "見出しの下の文言。body の代わりになります。",
+			},
+			demo: {
+				label: "権限",
+			},
+		},
+		toast: {
+			name: "トースト",
+			description:
+				"何かが起きた後にページの上に現れ、ひとりでに消える短いメッセージです（「保存しました」「アップロードに失敗しました」など）。ページに ToastRegion を一つ置き、toast() を呼びます。ポインターやフォーカスがある間は時間が止まります。操作の内容は関数で渡せます（タグの onAction、または toast() で）。Popover と同じようにフェードとスライドで出入りします。",
+			props: {
+				variant: { description: "ニュートラル、情報、成功、エラー。" },
+				message: { description: "メッセージ。子要素で置き換えます。" },
+				actionLabel: {
+					description: "それに対する操作。アウトラインボタンになります。操作のあるトーストは時間切れになりません。",
+				},
+				dismissable: { description: "閉じるボタン。" },
+				timeout: {
+					description:
+						"表示しておく時間（ミリ秒、5000 以上）。0 のときは閉じるまで表示します。プレイグラウンドは表示したままにするため 0 から始まります。",
+				},
+				closeLabel: { description: "スクリーンリーダー向けの閉じるボタンの名前。" },
+				open: { description: "表示されているかどうか。時間切れか閉じると閉じます。" },
+				id: { description: "キューの中のどのトーストか。同じ id を二度使うと最初のものを置き換えます。" },
+			},
+			presets: {
+				default: "デフォルト",
+				info: "情報",
+				positive: "成功",
+				negative: "エラー",
+				long: "長いメッセージ",
+				notDismissable: "閉じられない",
+			},
+			events: {
+				action: "ボタンが押された。その後トーストは閉じます。",
+				close: "閉じた。detail の reason は timeout、button、action のいずれか。",
+			},
+			slots: {
+				default: "message の代わりのメッセージ。",
+			},
+			demo: {
+				show: "トーストとして表示",
+				region: "通知",
+				calls: "関数が呼ばれたときの引数",
+				none: "元に戻すを押す、トーストを閉じる、または時間切れを待ってください。",
+			},
+		},
+		tooltip: {
+			name: "ツールチップ",
+			description:
+				"ポインターがコントロールの上で止まっている間、またはキーボードフォーカスがある間に、その横に表示される短いラベルです。コントロールの名前や説明を示します。じっくり読む内容や押すものは Popover に入れます。",
+			props: {
+				color: {
+					description:
+						"バリアントの代わりの独自の背景色（任意の CSS カラー）。記号はそのまま残ります。文言は読みやすいほうの黒か白になります。",
+				},
+				label: { description: "表示する文言。名前や一行程度に短くします。" },
+				variant: {
+					description:
+						"Badge と同じすべての色：ニュートラルとアクセント、文言の前に記号が付く情報・成功・注意・エラー、グレーからマゼンタまでの 14 の名前付きの色、または背後の上に文言だけを置く透明。",
+				},
+				placement: { description: "コントロールのどちら側に表示するか。開始と終了は読む方向に従います。" },
+				alignment: { description: "その辺に沿ってどこに揃えるか。" },
+				tip: { description: "コントロールを指す小さな三角形。" },
+				delay: {
+					description:
+						"表示されるまでポインターが止まっている時間（ミリ秒）。キーボードフォーカスではすぐに表示されます。",
+				},
+				disabled: { description: "表示しません。" },
+				open: { description: "表示中かどうか。ツアーやスクリーンショットのために表示したままにするときに設定します。" },
+			},
+			presets: {
+				notice: "注意",
+				purple: "紫",
+				yellow: "黄",
+				accent: "アクセント",
+				clear: "透明",
+				custom: "カスタムカラー",
+				default: "デフォルト",
+				open: "表示",
+				below: "下",
+				beside: "横",
+				info: "情報",
+				positive: "成功",
+				negative: "エラー",
+			},
+			slots: {
+				default: "対象のコントロール。最初の子要素で、aria-describedby で説明を関連付けます。",
+			},
+			demo: {
+				button: "リンクをコピー",
+			},
+		},
+		code: {
+			name: "コード",
+			description: "名前、値、コードの一行を Spectrum のコード書体で。",
+			props: {
+				color: {
+					description: "文言の独自の色（任意の CSS カラー）。Spectrum の --mod-code-font-color フックを使います。",
+				},
+				inline: { description: "独立したブロックではなく、周りの文章の行の中に置きます。" },
+				noMargin: { description: "Typography ブロックの中で Spectrum が上下に付ける余白をなくします。" },
+				pre: { description: "改行と空白を保つコードブロック（<pre> の中）。" },
+				text: { description: "タグに子要素がないときの文字。" },
+				size: { description: "Spectrum のコードスケールでのサイズ(XS〜XL)。" },
+				strong: { description: "Spectrum の strong 変種として強調します。" },
+				emphasized: { description: "強調:ラテン文字では斜体、中国語・日本語・韓国語では太めになります。" },
+			},
+			presets: {
+				block: "コードブロック",
+				default: "既定",
+				large: "大",
+				strong: "強調(strong)",
+			},
+			slots: {
+				default: "コード。",
+			},
+		},
+		detail: {
+			name: "詳細",
+			description: "Spectrum の小さな大文字。グループの上のラベルや、いつ起きたかの表示に。",
+			props: {
+				color: {
+					description: "文言の独自の色（任意の CSS カラー）。Spectrum の --mod-detail-font-color フックを使います。",
+				},
+				inline: { description: "独立したブロックではなく、周りの文章の行の中に置きます。" },
+				noMargin: { description: "Typography ブロックの中で Spectrum が上下に付ける余白をなくします。" },
+				text: { description: "タグに子要素がないときの文字。" },
+				size: { description: "Spectrum の詳細スケールでのサイズ(S〜XL)。" },
+				light: { description: "詳細用の Spectrum の細めの太さ。" },
+				serif: { description: "Spectrum のサンセリフではなくセリフ体で組みます。" },
+				strong: { description: "Spectrum の strong 変種として強調します。" },
+				emphasized: { description: "強調:ラテン文字では斜体、中国語・日本語・韓国語では太めになります。" },
+			},
+			presets: {
+				default: "既定",
+				large: "大",
+				light: "細字",
+				serif: "セリフ",
+			},
+			slots: {
+				default: "詳細の文字。",
+			},
+		},
+		body: {
+			name: "本文",
+			description: "Spectrum の文字スケールでの本文。段落、説明、メッセージなどに。",
+			props: {
+				color: {
+					description: "文言の独自の色（任意の CSS カラー）。Spectrum の --mod-body-font-color フックを使います。",
+				},
+				inline: { description: "独立したブロックではなく、周りの文章の行の中に置きます。" },
+				noMargin: { description: "Typography ブロックの中で Spectrum が上下に付ける余白をなくします。" },
+				text: { description: "タグに子要素がないときの文字。" },
+				size: { description: "Spectrum の本文スケールでのサイズ(XS〜XXXL)。" },
+				serif: { description: "Spectrum のサンセリフではなくセリフ体で組みます。" },
+				strong: { description: "Spectrum の strong 変種として強調します。" },
+				emphasized: { description: "強調:ラテン文字では斜体、中国語・日本語・韓国語では太めになります。" },
+			},
+			presets: {
+				default: "既定",
+				large: "大",
+				serif: "セリフ",
+				strong: "強調(strong)",
+				emphasized: "強調",
+			},
+			slots: {
+				default: "段落の文字。",
+			},
+		},
+		heading: {
+			name: "見出し",
+			description:
+				"ページやセクションの見出し。Spectrum の文字スケールに沿います。アウトラインのレベルは、指定がなければサイズから決まります。",
+			props: {
+				color: {
+					description: "文言の独自の色（任意の CSS カラー）。Spectrum の --mod-heading-font-color フックを使います。",
+				},
+				inline: { description: "独立したブロックではなく、周りの文章の行の中に置きます。" },
+				noMargin: { description: "Typography ブロックの中で Spectrum が上下に付ける余白をなくします。" },
+				text: { description: "タグに子要素がないときの文字。" },
+				size: { description: "Spectrum の見出しスケールでのサイズ(XXS〜XXXL)。" },
+				weight: { description: "Spectrum の太字または細字。既定はそのままの太さ。" },
+				serif: { description: "Spectrum のサンセリフではなくセリフ体で組みます。" },
+				strong: { description: "Spectrum の strong 変種として強調します。" },
+				emphasized: { description: "強調:ラテン文字では斜体、中国語・日本語・韓国語では太めになります。" },
+				level: {
+					description:
+						"ページのアウトラインでの見出しレベル(1〜6)。0 ならサイズから決まります(XL 以上は 1、L は 2、M は 3 など)。",
+				},
+			},
+			presets: {
+				default: "既定",
+				large: "大",
+				heavy: "太字",
+				light: "細字",
+				serif: "セリフ",
+				emphasized: "強調",
+			},
+			slots: {
+				default: "見出しの文字。",
+			},
+		},
+		"opacity-checkerboard": {
+			name: "透明度チェッカーボード",
+			description: "透明な部分の後ろに敷く Spectrum の灰色の市松模様。透明と白を見分けられます。",
+			props: {
+				position: {
+					description: "マス目の開始位置(CSS の background-position)。並べた 2 つは同じ値なら揃います。空なら左上。",
+				},
+				size: { description: "マス 1 つの一辺(CSS の長さ)。空なら Spectrum の既定値。" },
+			},
+			presets: {
+				default: "既定",
+				small: "小さなマス",
+				shifted: "ずらした位置",
+			},
+			slots: {
+				default: "模様の上に重ねるもの。",
+			},
+			demo: {
+				leaf: "切り抜かれた葉",
+			},
+		},
+		underlay: {
+			name: "アンダーレイ",
+			description:
+				"ページが自前で作るオーバーレイの後ろに敷く暗い層。Modal・Dialog・Drawer はブラウザー自身の背景を使います。",
+			props: {
+				open: { description: "表示するかどうか。フェードで出入りし、開いているあいだだけ押下を受け付けます。" },
+				contained: { description: "ウィンドウ全体ではなく、位置指定された親だけを暗くします。" },
+			},
+			presets: {
+				default: "開いた状態",
+				shut: "閉じた状態",
+			},
+			events: {
+				press: "押されました。ページはこれで上のオーバーレイを閉じます。",
+			},
+			demo: {
+				text: "アンダーレイの下のパネル。暗い部分を押すと閉じます。",
+			},
+		},
+		typography: {
+			name: "タイポグラフィ",
+			description:
+				"見出し、段落、詳細、コードを Spectrum の間隔で並べるブロックです。ここの設定は 4 つのタグすべてに同時にかかり、それぞれが持つものだけを使います。コードには各タグがそのまま書かれます。",
+			props: {
+				lang: {
+					description:
+						"中の文章の言語。Spectrum は中国語・日本語・韓国語を CJK 書体とサイズで、アラビア語とヘブライ語をそれぞれの書体で組みます。空ならページに従います。",
+				},
+				type: { description: "4 つのうちどれを表示するか：すべて、または 1 つ。" },
+				text: { description: "各タグに表示する文言。空のときはそれぞれ独自の文言。" },
+				size: { description: "4 つすべてのサイズ。そのサイズがないタグは最も近いものを使います。" },
+				color: { description: "4 つすべての文言の色。各タグの font-color フックを使います。" },
+				serif: { description: "Spectrum のセリフ体（Code 以外）。" },
+				emphasized: { description: "強調：ラテン文字では斜体。" },
+				strong: { description: "太字：より重いウェイト。" },
+				light: { description: "見出しと詳細の細いウェイト。本文とコードにはありません。" },
+				inline: { description: "それぞれを周りの文章の行の中に置きます。" },
+				pre: { description: "改行を保つブロックとしてのコード。" },
+				noMargin: { description: "ブロック内の間隔をなくします。" },
+			},
+			presets: {
+				default: "デフォルト",
+				large: "特大",
+				serif: "セリフ体",
+				colored: "アクセントカラー、太字",
+				inline: "インライン、余白なし",
+				japanese: "日本語",
+			},
+			slots: {
+				default: "見出し、本文、詳細、コード。",
+			},
+			demo: {
+				detail: "アカウント",
+				heading: "請求と請求書",
+				body: "プランは毎月 1 日に更新されます。いつでも変更または停止できます。",
+				code: "bun run check",
+			},
+		},
+		well: {
+			name: "ウェル",
+			description: "周囲のページから何かを控えめに区切る枠。コード例、プレビュー、プレーヤーなどに。",
+			props: {
+				padding: { description: "枠が中身の周りに取る余白。なしは、中身が自前の余白を持つ場合に。" },
+				label: { description: "枠の中身が何か。名前付きの領域として読み上げられます。空なら枠は装飾のままです。" },
+			},
+			presets: {
+				default: "既定",
+				noPadding: "余白なし",
+				region: "名前付きの領域",
+			},
+			slots: {
+				default: "ウェルが囲むもの。",
+			},
+			demo: {
+				text: "ウェルには何でも入ります。コード例、プレビュー、プレーヤーなど。",
+			},
+		},
+		thumbnail: {
+			name: "サムネイル",
+			description:
+				"画像・レイヤー・色の小さな正方形のプレビュー。透明部分のある画像には市松模様が透けて見え、透明と白を見分けられます。",
+			props: {
+				src: { description: "画像のアドレス。" },
+				alt: {
+					description:
+						"画像に写っているもの(見えない読み手のため)。空なら装飾として扱います。横のラベルが同じことを言っている場合はそれで構いません。",
+				},
+				size: { description: "Spectrum のサムネイルサイズ(50〜1000)。どの数値も最も近いサイズで描かれます。" },
+				cover: { description: "画像を正方形いっぱいに広げて切り抜きます(収めるのではなく)。" },
+				layer: { description: "レイヤーパネルのレイヤーとして、枠と選択状態付きで描きます。" },
+				background: { description: "市松模様の代わりに画像の後ろに置く色。" },
+				selected: { description: "選ばれたものとして示します(レイヤー用)。" },
+				disabled: { description: "淡色表示:見えますが使えません。" },
+			},
+			presets: {
+				selected: "選択中",
+				default: "既定",
+				transparent: "透明部分あり",
+				cover: "切り抜いて全面に",
+				background: "色の上",
+				layer: "選択されたレイヤー",
+				large: "大",
+				disabled: "無効",
 			},
 		},
 		"spacing-field": {

@@ -134,9 +134,22 @@ const de: Messages = {
 			progress: "Fortschritt",
 		},
 		values: {
+			clear: "Transparent",
+			heading: "Überschrift",
+			body: "Fließtext",
+			detail: "Detail",
+			code: "Code",
 			overflow: "Überlauf",
 			workflow: "Workflow",
 			ui: "UI",
+			confirmation: "Bestätigung",
+			information: "Information",
+			destructive: "Destruktiv",
+			side: "Seitlich",
+			detached: "Abgesetzt",
+			thumbnail: "Miniatur",
+			help: "Hilfe",
+			heavy: "Kräftig",
 			letterSpacing: "Laufweite",
 			wordSpacing: "Wortabstand",
 			transform: "Groß- und Kleinschreibung",
@@ -371,6 +384,584 @@ const de: Messages = {
 					"Eine Uhrzeit steht fest: gewählt, per Pfeiltaste erreicht oder getippt und verlassen. Das Detail trägt den Wert und den Text.",
 				input: "Die Uhrzeit wird gerade getippt.",
 				open: "Die Liste ging auf oder zu.",
+			},
+		},
+		"tree-view": {
+			name: "Baumansicht",
+			description:
+				"Ordner und ihr Inhalt, eine Zeile je Eintrag, die sich an Ort und Stelle öffnen und schließen: die Seitenleiste eines Dateibrowsers, ein Ebenenbereich, ein Inhaltsverzeichnis. Ein Tabstopp; die Pfeiltasten gehen durch die Zeilen, rechts und links öffnen und schließen.",
+			props: {
+				items: {
+					description:
+						"Die Zeilen, jede mit label und vielleicht value, icon, thumbnail, disabled und children. Eine oberste Zeile mit heading ist ein Abschnittstitel.",
+				},
+				size: { description: "Größe der Zeilen." },
+				variant: {
+					description: "Zeilen von Rand zu Rand, als einzelne Kacheln oder mit Miniatur vor der Beschriftung.",
+				},
+				quiet: { description: "Kein Hintergrund auf den Zeilen, bis sie überfahren oder ausgewählt werden." },
+				selection: { description: "Keine, eine Zeile auf einmal oder mehrere." },
+				selected: { description: "Die Schlüssel der ausgewählten Zeilen." },
+				expanded: { description: "Die Schlüssel der offenen Ordner." },
+				label: { description: "Wie der Baum für Screenreader heißt." },
+			},
+			presets: {
+				default: "Standard",
+				quiet: "Dezent",
+				detached: "Abgesetzt",
+				thumbnail: "Miniaturen",
+				multiple: "Mehrere ausgewählt",
+				small: "Klein",
+				large: "Groß",
+			},
+			events: {
+				select: "Eine Zeile wurde ausgewählt; detail enthält ihren Schlüssel und die nun ausgewählten.",
+				toggle: "Ein Ordner ging auf oder zu; detail enthält seinen Schlüssel und open.",
+			},
+			demo: {
+				projects: "Projekte",
+				archive: "Archiv",
+				music: "Musik",
+			},
+		},
+		form: {
+			name: "Formular",
+			description:
+				"Felder mit ihren Beschriftungen, darüber oder in einer eigenen Spalte daneben, und die Schaltflächen zum Absenden. Jedes Feld steht mit seiner Beschriftung in einem FormItem. Es ist ein echtes Formular: Enter sendet es ab, der Browser prüft Pflichtfelder, und submit enthält die Werte.",
+			props: {
+				labelPosition: { description: "Beschriftungen über den Feldern oder in einer eigenen Spalte daneben." },
+				labelAlignment: { description: "Wie Beschriftungen neben den Feldern in ihrer Spalte ausgerichtet sind." },
+				disabled: { description: "Schaltet alle Felder darin auf einmal ab." },
+				name: { description: "Der Name des Formulars, für die Skripte der Seite." },
+				action: {
+					description:
+						"Wohin der Browser es sendet. Leer behält es in der Seite: submit enthält die Werte, und die Seite sendet sie.",
+				},
+				method: { description: "Wie der Browser es sendet, wenn es eine action hat." },
+				noValidate: { description: "Überspringt die Prüfungen des Browsers, für eine Seite mit eigenen." },
+				label: { description: "Wie das Formular für Screenreader heißt; damit wird es zu einer Landmarke." },
+			},
+			presets: {
+				default: "Beschriftungen darüber",
+				side: "Beschriftungen daneben",
+				sideEnd: "Beschriftungen daneben, am Ende",
+				disabled: "Deaktiviert",
+			},
+			events: {
+				submit: "Es wurde abgesendet; detail enthält values, einen je Feldname, und das Formularelement.",
+				reset: "Alle Felder wurden zurückgesetzt.",
+			},
+			slots: {
+				default: "Die FormItems, jeweils Beschriftung und Feld.",
+			},
+			demo: {
+				name: "Name",
+				email: "E-Mail",
+				updates: "Neuigkeiten erhalten",
+				reset: "Leeren",
+				send: "Senden",
+			},
+		},
+		tray: {
+			name: "Ablage",
+			description:
+				"Ein Bereich, der vom unteren Fensterrand über die abgedunkelte Seite gleitet, für das, was auf großen Bildschirmen ein Popover oder Dialog enthielte: ein Menü, eine Auswahl, ein kurzes Formular. Im Hochformat so breit wie das Fenster, im Querformat 375 px.",
+			props: {
+				label: { description: "Wie die Ablage für Screenreader heißt. Eine Überschrift im Inhalt benennt sie besser." },
+				dismissable: { description: "Ein Klick auf die abgedunkelte Seite schließt sie." },
+				dismissOnEscape: { description: "Escape schließt sie." },
+				open: { description: "Ob sie angezeigt wird." },
+			},
+			presets: {
+				default: "Standard",
+				mustAnswer: "Muss beantwortet werden",
+			},
+			events: {
+				close: "Sie ging zu, durch Escape, einen Klick auf die Seite oder weil die Seite open setzte.",
+			},
+			slots: {
+				default: "Was die Ablage enthält.",
+			},
+			demo: {
+				open: "Ablage öffnen",
+				heading: "Sortieren nach",
+				name: "Name",
+				date: "Änderungsdatum",
+				size: "Größe",
+			},
+		},
+		"alert-dialog": {
+			name: "Warndialog",
+			description:
+				"Eine Frage oder Warnung, auf die die Seite wartet, etwa „3 Dateien löschen?“, mit ein paar Worten dazu und bis zu drei Schaltflächen. Escape bricht ab; ein Klick auf die abgedunkelte Seite bewirkt nichts. Im Code fragt confirm() und wartet auf die Antwort.",
+			props: {
+				variant: {
+					description:
+						"Spectrums Art: Bestätigung (eine Akzent-Schaltfläche), Information, Warnung und Fehler (eine Kontur-Schaltfläche; Warnung und Fehler mit Zeichen) oder destruktiv (eine rote Schaltfläche, und der Fokus beginnt auf Abbrechen).",
+				},
+				heading: { description: "Die Frage, die den Dialog für Screenreader benennt." },
+				content: {
+					description: "Der Text unter der Überschrift, der ihn für Screenreader beschreibt. Kinder ersetzen ihn.",
+				},
+				primaryLabel: { description: "Die Antwort, um die der Dialog bittet: zuletzt und am deutlichsten." },
+				secondaryLabel: { description: "Eine zweite Antwort vor der Hauptantwort. Leer heißt keine." },
+				cancelLabel: { description: "Der Ausweg ohne Antwort, zuerst. Leer heißt keiner." },
+				dismissOnEscape: {
+					description: "Escape bricht ab. Aus für einen, der mit einer Schaltfläche beantwortet werden muss.",
+				},
+				open: { description: "Ob er angezeigt wird. Jede Schaltfläche schließt ihn." },
+			},
+			presets: {
+				default: "Bestätigung",
+				information: "Information",
+				warning: "Warnung",
+				error: "Fehler",
+				destructive: "Destruktiv",
+			},
+			events: {
+				primary: "Die Hauptschaltfläche wurde gedrückt.",
+				secondary: "Die zweite Schaltfläche wurde gedrückt.",
+				cancel: "Abbrechen oder Escape wurde gedrückt.",
+				close: "Er ging zu; answer im detail ist primary, secondary oder cancel.",
+			},
+			slots: {
+				default: "Der Text unter der Überschrift, anstelle von content.",
+			},
+			demo: {
+				open: "Dialog öffnen",
+				ask: "Mit confirm() fragen",
+				answer: "Die Antwort:",
+			},
+		},
+		"alert-banner": {
+			name: "Warnbanner",
+			description:
+				"Eine Leiste oben über einer Seite oder einem Bereich mit etwas, das die ganze App betrifft, etwa eine verlorene Verbindung oder eine ablaufende Sitzung, und vielleicht eine Sache, die man dagegen tun kann. Eine Meldung zu einem Teil der Seite ist ein Inline-Hinweis, eine, die kommt und geht, ein Toast.",
+			props: {
+				variant: {
+					description:
+						"Neutral, Info, Positiv, Warnung oder Negativ. Positiv und Warnung kommen von simba, auf Spectrums eigenen Positiv- und Hinweisfarben; Warnung ist dunkler Text auf Orange.",
+				},
+				text: { description: "Die Meldung. Kinder ersetzen sie." },
+				actionLabel: {
+					description: "Die eine Sache, die man tun kann, als Kontur-Schaltfläche am Ende. Leer heißt keine.",
+				},
+				dismissable: {
+					description:
+						"Eine Schließen-Schaltfläche hinter einem Trenner. Aus für ein Banner, das bleiben muss, bis seine Ursache behoben ist.",
+				},
+				closeLabel: { description: "Wie die Schließen-Schaltfläche für Screenreader heißt." },
+				open: { description: "Ob es angezeigt wird. Die Schließen-Schaltfläche schließt es." },
+			},
+			presets: {
+				default: "Standard",
+				info: "Info",
+				positive: "Positiv",
+				warning: "Warnung",
+				negative: "Negativ",
+				fixed: "Nicht schließbar",
+			},
+			events: {
+				action: "Seine Schaltfläche wurde gedrückt.",
+				close: "Seine Schließen-Schaltfläche wurde gedrückt, und es ging zu.",
+			},
+			slots: {
+				default: "Die Meldung, anstelle von text.",
+			},
+		},
+		"contextual-help": {
+			name: "Kontexthilfe",
+			description:
+				"Eine kleine, dezente Schaltfläche neben einem Feld oder einer Überschrift, die ein paar Worte dazu öffnet und vielleicht einen Link zum Rest. Für ein, zwei Sätze: Ein Formular oder etwas zum Ausfüllen braucht ein eigenes Popover.",
+			props: {
+				icon: { description: "Info für Wissenswertes zum Element daneben, oder Hilfe für seine Bedienung." },
+				heading: { description: "Der Titel oben auf der Karte, der sie auch für Screenreader benennt." },
+				body: { description: "Der Text unter der Überschrift. Kinder ersetzen ihn, für mehr als ein, zwei Sätze." },
+				linkLabel: { description: "Der Text eines Links am Ende, dorthin, wo alles steht." },
+				linkHref: { description: "Wohin dieser Link führt. Der Link erscheint nur mit beidem." },
+				placement: { description: "Auf welcher Seite der Schaltfläche die Karte aufgeht." },
+				alignment: { description: "Wo die Karte entlang dieser Seite ausgerichtet ist." },
+				label: {
+					description:
+						"Wie die Schaltfläche für Screenreader heißt. Leer ist „Information“ oder „Hilfe“, je nach Symbol.",
+				},
+				open: { description: "Ob die Karte angezeigt wird. Escape oder ein Klick außerhalb schließt sie." },
+			},
+			presets: {
+				default: "Standard",
+				open: "Offen",
+				withLink: "Mit Link",
+				above: "Darüber",
+			},
+			events: {
+				open: "Die Karte ging auf oder zu; detail ist true, wenn sie aufging.",
+			},
+			slots: {
+				default: "Der Text unter der Überschrift, anstelle von body.",
+			},
+			demo: {
+				label: "Berechtigungen",
+			},
+		},
+		toast: {
+			name: "Toast",
+			description:
+				"Eine kurze Meldung, die nach einem Ereignis über der Seite erscheint, etwa „Gespeichert“ oder „Hochladen fehlgeschlagen“, und von selbst verschwindet. Eine ToastRegion in die Seite setzen und toast() aufrufen; die Zeit steht still, solange der Zeiger oder der Fokus darauf ist. Was die Aktion tut, kann eine Funktion sein: onAction am Tag oder in toast(). Er blendet sich wie ein Popover ein und aus.",
+			props: {
+				variant: { description: "Neutral, Info, Positiv oder Negativ." },
+				message: { description: "Die Meldung. Kinder ersetzen sie." },
+				actionLabel: {
+					description: "Eine Sache, die man tun kann, als Kontur-Schaltfläche. Ein Toast mit einer läuft nicht ab.",
+				},
+				dismissable: { description: "Seine Schließen-Schaltfläche." },
+				timeout: {
+					description:
+						"Wie lange er bleibt, in Millisekunden, mindestens 5000. 0 hält ihn, bis er geschlossen wird. Der Playground beginnt bei 0, damit er stehen bleibt.",
+				},
+				closeLabel: { description: "Wie die Schließen-Schaltfläche für Screenreader heißt." },
+				open: { description: "Ob er angezeigt wird. Er geht zu, wenn seine Zeit um ist oder er geschlossen wird." },
+				id: { description: "Welcher Toast in einer Warteschlange das ist. Dieselbe ID zweimal ersetzt den ersten." },
+			},
+			presets: {
+				default: "Standard",
+				info: "Info",
+				positive: "Positiv",
+				negative: "Negativ",
+				long: "Lange Meldung",
+				notDismissable: "Nicht schließbar",
+			},
+			events: {
+				action: "Seine Schaltfläche wurde gedrückt; danach geht der Toast zu.",
+				close: "Er ging zu; reason im detail ist timeout, button oder action.",
+			},
+			slots: {
+				default: "Die Meldung, anstelle von message.",
+			},
+			demo: {
+				show: "Als Toast anzeigen",
+				region: "Benachrichtigungen",
+				calls: "Womit die Funktionen aufgerufen wurden",
+				none: "Auf Rückgängig drücken, einen Toast schließen oder einen ablaufen lassen.",
+			},
+		},
+		tooltip: {
+			name: "Tooltip",
+			description:
+				"Eine kurze Beschriftung, die neben einem Bedienelement erscheint, solange der Zeiger darauf ruht oder es den Tastaturfokus hat. Sie benennt oder erklärt das Element: Längeres zum Lesen oder etwas zum Drücken gehört in ein Popover.",
+			props: {
+				color: {
+					description:
+						"Ein eigener Hintergrund in einer beliebigen CSS-Farbe statt dem der Variante (ihr Zeichen bleibt). Der Text wird schwarz oder weiß, je nachdem, was darauf lesbar ist.",
+				},
+				label: { description: "Der angezeigte Text. Kurz halten: ein Name oder eine Zeile." },
+				variant: {
+					description:
+						"Alle Farben, die ein Badge hat: Neutral und Akzent; Info, Positiv, Hinweis und Negativ mit einem Zeichen vor dem Text; die vierzehn benannten Farben von Grau bis Magenta; oder transparent, nur der Text auf dem, was dahinter liegt.",
+				},
+				placement: {
+					description: "Auf welcher Seite des Elements er erscheint. Anfang und Ende folgen der Leserichtung.",
+				},
+				alignment: { description: "Wo er entlang dieser Seite ausgerichtet ist." },
+				tip: { description: "Das kleine Dreieck, das auf das Element zeigt." },
+				delay: {
+					description:
+						"Wie lange der Zeiger ruht, bevor er erscheint, in Millisekunden. Tastaturfokus öffnet ihn sofort.",
+				},
+				disabled: { description: "Erscheint nie." },
+				open: {
+					description:
+						"Ob er angezeigt wird. Setzen, um einen Tooltip für eine Tour oder einen Screenshot offen zu halten.",
+				},
+			},
+			presets: {
+				notice: "Hinweis",
+				purple: "Lila",
+				yellow: "Gelb",
+				accent: "Akzent",
+				clear: "Transparent",
+				custom: "Eigene Farbe",
+				default: "Standard",
+				open: "Offen",
+				below: "Darunter",
+				beside: "Daneben",
+				info: "Info",
+				positive: "Positiv",
+				negative: "Negativ",
+			},
+			slots: {
+				default: "Das Element, zu dem er gehört: sein erstes Kind, das er mit aria-describedby beschreibt.",
+			},
+			demo: {
+				button: "Link kopieren",
+			},
+		},
+		code: {
+			name: "Code",
+			description: "Ein Name, ein Wert oder eine Codezeile, in Spectrums Codeschrift.",
+			props: {
+				color: {
+					description:
+						"Eine eigene Textfarbe in einer beliebigen CSS-Farbe, über Spectrums Hook --mod-code-font-color.",
+				},
+				inline: { description: "In der Zeile des umgebenden Texts statt als eigener Block." },
+				noMargin: {
+					description: "Ohne den Abstand, den Spectrum in einem Typography-Block darüber und darunter setzt.",
+				},
+				pre: { description: "Ein Codeblock, der Zeilenumbrüche und Leerzeichen behält, in einem <pre>." },
+				text: { description: "Die Worte, wenn das Tag keine eigenen Kinder hat." },
+				size: { description: "Größe auf Spectrums Codeskala, XS bis XL." },
+				strong: { description: "Kräftiger, wie Spectrums Variante „strong“." },
+				emphasized: {
+					description: "Betont: kursiv in lateinischen Schriften, kräftiger in Chinesisch, Japanisch und Koreanisch.",
+				},
+			},
+			presets: {
+				block: "Codeblock",
+				default: "Standard",
+				large: "Groß",
+				strong: "Kräftig",
+			},
+			slots: {
+				default: "Der Code.",
+			},
+		},
+		detail: {
+			name: "Detail",
+			description: "Spectrums kleine Großbuchstaben: die Beschriftung über einer Gruppe, oder wann etwas geschah.",
+			props: {
+				color: {
+					description:
+						"Eine eigene Textfarbe in einer beliebigen CSS-Farbe, über Spectrums Hook --mod-detail-font-color.",
+				},
+				inline: { description: "In der Zeile des umgebenden Texts statt als eigener Block." },
+				noMargin: {
+					description: "Ohne den Abstand, den Spectrum in einem Typography-Block darüber und darunter setzt.",
+				},
+				text: { description: "Die Worte, wenn das Tag keine eigenen Kinder hat." },
+				size: { description: "Größe auf Spectrums Detailskala, S bis XL." },
+				light: { description: "Spectrums leichteres Gewicht für ein Detail." },
+				serif: { description: "In Spectrums Serifenschrift statt der serifenlosen gesetzt." },
+				strong: { description: "Kräftiger, wie Spectrums Variante „strong“." },
+				emphasized: {
+					description: "Betont: kursiv in lateinischen Schriften, kräftiger in Chinesisch, Japanisch und Koreanisch.",
+				},
+			},
+			presets: {
+				default: "Standard",
+				large: "Groß",
+				light: "Leicht",
+				serif: "Serifen",
+			},
+			slots: {
+				default: "Die Worte des Details.",
+			},
+		},
+		body: {
+			name: "Fließtext",
+			description: "Fließtext in Spectrums Schriftskala: ein Absatz, eine Beschreibung, eine Nachricht.",
+			props: {
+				color: {
+					description:
+						"Eine eigene Textfarbe in einer beliebigen CSS-Farbe, über Spectrums Hook --mod-body-font-color.",
+				},
+				inline: { description: "In der Zeile des umgebenden Texts statt als eigener Block." },
+				noMargin: {
+					description: "Ohne den Abstand, den Spectrum in einem Typography-Block darüber und darunter setzt.",
+				},
+				text: { description: "Die Worte, wenn das Tag keine eigenen Kinder hat." },
+				size: { description: "Größe auf Spectrums Fließtextskala, XS bis XXXL." },
+				serif: { description: "In Spectrums Serifenschrift statt der serifenlosen gesetzt." },
+				strong: { description: "Kräftiger, wie Spectrums Variante „strong“." },
+				emphasized: {
+					description: "Betont: kursiv in lateinischen Schriften, kräftiger in Chinesisch, Japanisch und Koreanisch.",
+				},
+			},
+			presets: {
+				default: "Standard",
+				large: "Groß",
+				serif: "Serifen",
+				strong: "Kräftig",
+				emphasized: "Betont",
+			},
+			slots: {
+				default: "Die Worte des Absatzes.",
+			},
+		},
+		heading: {
+			name: "Überschrift",
+			description:
+				"Der Titel einer Seite oder eines Abschnitts, in Spectrums Schriftskala. Die Gliederungsebene folgt der Größe, wenn sie nicht angegeben ist.",
+			props: {
+				color: {
+					description:
+						"Eine eigene Textfarbe in einer beliebigen CSS-Farbe, über Spectrums Hook --mod-heading-font-color.",
+				},
+				inline: { description: "In der Zeile des umgebenden Texts statt als eigener Block." },
+				noMargin: {
+					description: "Ohne den Abstand, den Spectrum in einem Typography-Block darüber und darunter setzt.",
+				},
+				text: { description: "Die Worte, wenn das Tag keine eigenen Kinder hat." },
+				size: { description: "Größe auf Spectrums Überschriftenskala, XXS bis XXXL." },
+				weight: { description: "Spectrums kräftiges oder leichtes Gewicht; Standard ist sein eigenes." },
+				serif: { description: "In Spectrums Serifenschrift statt der serifenlosen gesetzt." },
+				strong: { description: "Kräftiger, wie Spectrums Variante „strong“." },
+				emphasized: {
+					description: "Betont: kursiv in lateinischen Schriften, kräftiger in Chinesisch, Japanisch und Koreanisch.",
+				},
+				level: {
+					description:
+						"Welche Überschrift es in der Gliederung der Seite ist, 1 bis 6. 0 leitet sie aus der Größe ab: ab XL ist es 1, L ist 2, M ist 3 und so weiter.",
+				},
+			},
+			presets: {
+				default: "Standard",
+				large: "Groß",
+				heavy: "Kräftig",
+				light: "Leicht",
+				serif: "Serifen",
+				emphasized: "Betont",
+			},
+			slots: {
+				default: "Die Worte der Überschrift.",
+			},
+		},
+		"opacity-checkerboard": {
+			name: "Transparenz-Schachbrett",
+			description:
+				"Spectrums graue Quadrate hinter allem, was transparent ist, damit sich transparent von Weiß unterscheiden lässt.",
+			props: {
+				position: {
+					description:
+						"Wo die Quadrate beginnen, als CSS-Hintergrundposition. Zwei Schachbretter nebeneinander passen zusammen, wenn sie sie teilen. Leer ist links oben.",
+				},
+				size: { description: "Die Seitenlänge eines Quadrats, als CSS-Länge. Leer ist die von Spectrum." },
+			},
+			presets: {
+				default: "Standard",
+				small: "Kleine Quadrate",
+				shifted: "Verschoben",
+			},
+			slots: {
+				default: "Was über dem Muster liegt.",
+			},
+			demo: {
+				leaf: "Ein freigestelltes Blatt",
+			},
+		},
+		underlay: {
+			name: "Unterlage",
+			description:
+				"Die abgedunkelte Schicht hinter einem Overlay, das eine Seite selbst baut. Modal, Dialog und Drawer nutzen stattdessen den Hintergrund des Browsers.",
+			props: {
+				open: { description: "Ob sie angezeigt wird. Sie blendet ein und aus und nimmt nur offen Klicks an." },
+				contained: { description: "Dunkelt das positionierte Elternelement ab statt des ganzen Fensters." },
+			},
+			presets: {
+				default: "Offen",
+				shut: "Geschlossen",
+			},
+			events: {
+				press: "Sie wurde gedrückt – so schließt eine Seite das Overlay darüber.",
+			},
+			demo: {
+				text: "Das Feld unter der Unterlage. Drücken Sie auf den abgedunkelten Bereich, um sie zu schließen.",
+			},
+		},
+		typography: {
+			name: "Typografie",
+			description:
+				"Ein Block aus Überschriften, Absätzen, Details und Code mit Spectrums Abständen dazwischen. Die Einstellungen hier gelten für alle vier Tags zugleich; jedes übernimmt, was es kennt, und der Code zeigt jedes einzeln.",
+			props: {
+				lang: {
+					description:
+						"Die Sprache des Textes darin. Spectrum setzt Chinesisch, Japanisch und Koreanisch in seinen CJK-Schriften und -Größen, Arabisch und Hebräisch in deren. Leer überlässt es der Seite.",
+				},
+				type: { description: "Welche der vier gezeigt werden: alle oder eines." },
+				text: { description: "Der Text, den jedes Tag zeigt. Leer zeigt jedes seinen eigenen." },
+				size: { description: "Die Größe für alle vier. Ein Tag ohne diese Größe nimmt die nächstliegende." },
+				color: { description: "Eine Textfarbe für alle vier, über den font-color-Hook jedes Tags." },
+				serif: { description: "Spectrums Serifenschrift, für alle außer Code." },
+				emphasized: { description: "Betont: kursiv in lateinischen Schriften." },
+				strong: { description: "Kräftig: ein schwererer Schnitt." },
+				light: {
+					description: "Der leichte Schnitt einer Überschrift und eines Details. Fließtext und Code haben keinen.",
+				},
+				inline: { description: "Jedes in der Zeile des umgebenden Texts." },
+				pre: { description: "Code als Block, der seine Zeilenumbrüche behält." },
+				noMargin: { description: "Ohne die Abstände des Blocks zwischen ihnen." },
+			},
+			presets: {
+				default: "Standard",
+				large: "Sehr groß",
+				serif: "Serifen",
+				colored: "Akzentfarbe, kräftig",
+				inline: "Inline, ohne Abstände",
+				japanese: "Japanisch",
+			},
+			slots: {
+				default: "Überschriften, Fließtexte, Details und Code.",
+			},
+			demo: {
+				detail: "Konto",
+				heading: "Abrechnung und Rechnungen",
+				body: "Ihr Tarif verlängert sich am Ersten jedes Monats. Sie können ihn jederzeit ändern oder beenden.",
+				code: "bun run check",
+			},
+		},
+		well: {
+			name: "Mulde",
+			description:
+				"Ein ruhiger Rahmen, der etwas von der Seite drumherum absetzt: ein Codebeispiel, eine Vorschau, einen Player.",
+			props: {
+				padding: {
+					description:
+						"Wie viel Platz der Rahmen um seinen Inhalt lässt. Keiner ist für Inhalt, der seinen eigenen mitbringt.",
+				},
+				label: {
+					description:
+						"Was der gerahmte Inhalt ist, vorgelesen als benannter Bereich. Leer lässt den Rahmen Dekoration sein.",
+				},
+			},
+			presets: {
+				default: "Standard",
+				noPadding: "Ohne Innenabstand",
+				region: "Ein benannter Bereich",
+			},
+			slots: {
+				default: "Was die Mulde einrahmt.",
+			},
+			demo: {
+				text: "In eine Mulde passt alles: ein Codebeispiel, eine Vorschau, ein Player.",
+			},
+		},
+		thumbnail: {
+			name: "Miniatur",
+			description:
+				"Eine kleine quadratische Vorschau eines Bildes, einer Ebene oder einer Farbe. Durch ein Bild mit Transparenz scheint ein Schachbrett, damit sich transparent von Weiß unterscheiden lässt.",
+			props: {
+				src: { description: "Adresse des Bildes." },
+				alt: {
+					description:
+						"Was das Bild zeigt, für Lesende, die es nicht sehen. Leer kennzeichnet es als Dekoration – richtig, wenn eine Beschriftung daneben dasselbe sagt.",
+				},
+				size: {
+					description: "Spectrums Miniaturgröße, 50 bis 1000. Jede Zahl wird in der nächstliegenden gezeichnet.",
+				},
+				cover: { description: "Das Bild füllt das Quadrat und wird beschnitten, statt hineinzupassen." },
+				layer: { description: "Als Ebene in einem Ebenenbedienfeld gezeichnet, mit Rahmen und Auswahlzustand." },
+				background: { description: "Eine Farbe hinter dem Bild anstelle des Schachbretts." },
+				selected: { description: "Als die gewählte markiert, für eine Ebene." },
+				disabled: { description: "Abgeblendet: sichtbar, aber nicht verfügbar." },
+			},
+			presets: {
+				selected: "Ausgewählt",
+				default: "Standard",
+				transparent: "Mit Transparenz",
+				cover: "Zum Füllen beschnitten",
+				background: "Auf einer Farbe",
+				layer: "Eine gewählte Ebene",
+				large: "Groß",
+				disabled: "Deaktiviert",
 			},
 		},
 		"spacing-field": {

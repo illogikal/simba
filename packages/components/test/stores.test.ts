@@ -5,12 +5,20 @@ import { createActionBarStore } from "../src/components/action-bar/action-bar.im
 import { createActionButtonStore } from "../src/components/action-button/action-button.imba";
 import { createActionGroupStore } from "../src/components/action-group/action-group.imba";
 import { createActionMenuStore } from "../src/components/action-menu/action-menu.imba";
+import { createAlertBannerStore } from "../src/components/alert-banner/alert-banner.imba";
+import { createAlertDialogStore } from "../src/components/alert-dialog/alert-dialog.imba";
 import { createAssetStore } from "../src/components/asset/asset.imba";
 import { createAssetCardStore } from "../src/components/asset-card/asset-card.imba";
 import { createAssetListStore } from "../src/components/asset-list/asset-list.imba";
 import { createAudioPlayerStore, formatTime } from "../src/components/audio-player/audio-player.imba";
 import { createAvatarStore } from "../src/components/avatar/avatar.imba";
-import { BADGE_COLOR_VARIANTS, BADGE_SEMANTIC_VARIANTS, createBadgeStore } from "../src/components/badge/badge.imba";
+import {
+	BADGE_COLOR_VARIANTS,
+	BADGE_SEMANTIC_VARIANTS,
+	BADGE_VARIANTS,
+	createBadgeStore,
+} from "../src/components/badge/badge.imba";
+import { createBodyStore } from "../src/components/body/body.imba";
 import { createBreadcrumbsStore } from "../src/components/breadcrumbs/breadcrumbs.imba";
 import { ButtonStore, createButtonStore, internalPath } from "../src/components/button/button.imba";
 import { createButtonGroupStore } from "../src/components/button-group/button-group.imba";
@@ -18,16 +26,19 @@ import { createCarouselStore } from "../src/components/carousel/carousel.imba";
 import { createCheckboxStore } from "../src/components/checkbox/checkbox.imba";
 import { CLOSE_BUTTON_SIZES, createCloseButtonStore } from "../src/components/close-button/close-button.imba";
 import { createCoachMarkStore } from "../src/components/coach-mark/coach-mark.imba";
+import { createCodeStore } from "../src/components/code/code.imba";
 import { createColorAreaStore } from "../src/components/color-area/color-area.imba";
 import { createColorHandleStore } from "../src/components/color-handle/color-handle.imba";
 import { createColorLoupeStore } from "../src/components/color-loupe/color-loupe.imba";
 import { createColorSliderStore } from "../src/components/color-slider/color-slider.imba";
 import { createColorWheelStore } from "../src/components/color-wheel/color-wheel.imba";
 import { createComboBoxStore } from "../src/components/combo-box/combo-box.imba";
+import { createContextualHelpStore } from "../src/components/contextual-help/contextual-help.imba";
 import { createCountdownStore } from "../src/components/countdown/countdown.imba";
 import { createCounterStore } from "../src/components/counter/counter.imba";
 import { createCycleButtonStore } from "../src/components/cycle-button/cycle-button.imba";
 import { createDatePickerStore } from "../src/components/date-picker/date-picker.imba";
+import { createDetailStore } from "../src/components/detail/detail.imba";
 import { createDeviceMockupStore } from "../src/components/device-mockup/device-mockup.imba";
 import { createDialStore } from "../src/components/dial/dial.imba";
 import { createDialogStore } from "../src/components/dialog/dialog.imba";
@@ -36,6 +47,8 @@ import { createDropZoneStore } from "../src/components/drop-zone/drop-zone.imba"
 import { createFieldGroupStore } from "../src/components/field-group/field-group.imba";
 import { createFieldLabelStore } from "../src/components/field-label/field-label.imba";
 import { createFloatingActionButtonStore } from "../src/components/floating-action-button/floating-action-button.imba";
+import { createFormStore } from "../src/components/form/form.imba";
+import { createHeadingStore } from "../src/components/heading/heading.imba";
 import { createHelpTextStore } from "../src/components/help-text/help-text.imba";
 import { createHighlightTextStore } from "../src/components/highlight-text/highlight-text.imba";
 import { createIconStore, setIconBaseUrl } from "../src/components/icon/icon.imba";
@@ -49,6 +62,7 @@ import { createMenuStore } from "../src/components/menu/menu.imba";
 import { createMeterStore } from "../src/components/meter/meter.imba";
 import { createMillerColumnsStore } from "../src/components/miller-columns/miller-columns.imba";
 import { createModalStore } from "../src/components/modal/modal.imba";
+import { createOpacityCheckerboardStore } from "../src/components/opacity-checkerboard/opacity-checkerboard.imba";
 import { createPaginationStore } from "../src/components/pagination/pagination.imba";
 import { createPickerStore } from "../src/components/picker/picker.imba";
 import { createPopoverStore } from "../src/components/popover/popover.imba";
@@ -58,8 +72,15 @@ import { createSliderStore } from "../src/components/slider/slider.imba";
 import { createSpacingFieldStore, isSpacingValue } from "../src/components/spacing-field/spacing-field.imba";
 import { createTabsStore } from "../src/components/tabs/tabs.imba";
 import { createTagGroupStore } from "../src/components/tag-group/tag-group.imba";
+import { createThumbnailStore } from "../src/components/thumbnail/thumbnail.imba";
 import { createTimeFieldStore } from "../src/components/time-field/time-field.imba";
+import { createToastStore, ToastQueueStore, toast, toastQueue } from "../src/components/toast/toast.imba";
+import { createTooltipStore, TOOLTIP_VARIANTS } from "../src/components/tooltip/tooltip.imba";
 import { createTourStore } from "../src/components/tour/tour.imba";
+import { createTrayStore } from "../src/components/tray/tray.imba";
+import { createTreeViewStore } from "../src/components/tree-view/tree-view.imba";
+import { createUnderlayStore } from "../src/components/underlay/underlay.imba";
+import { createWellStore } from "../src/components/well/well.imba";
 import { colorSyncBox, syncColor } from "../src/lib/color-sync";
 import { connectStore, storeWarnings, unwatchStore, watchStore } from "../src/lib/store-tag";
 import { setStrings, strings } from "../src/lib/strings";
@@ -3245,5 +3266,287 @@ describe("readTime", () => {
 			["", ""],
 		];
 		for (const [typed, want] of cases) expect([typed, readTime(typed)]).toEqual([typed, want]);
+	});
+});
+
+describe("ThumbnailStore", () => {
+	test("any size is drawn at the nearest one on Spectrum's scale", () => {
+		expect(createThumbnailStore({}).sizeClass).toBe("spectrum-Thumbnail--size500");
+		expect(createThumbnailStore({ size: 150 }).shownSize).toBe(100);
+		expect(createThumbnailStore({ size: 160 }).shownSize).toBe(200);
+		expect(createThumbnailStore({ size: 4000 }).shownSize).toBe(1000);
+		expect(createThumbnailStore({ size: 1 }).shownSize).toBe(50);
+	});
+
+	test("a background replaces the checkerboard, and no alt is decoration", () => {
+		expect(createThumbnailStore({ background: "red" }).backgroundStyle).toBe("background-color: red");
+		expect(createThumbnailStore({}).backgroundStyle).toBe("");
+		expect(createThumbnailStore({}).decorative).toBe(true);
+		expect(createThumbnailStore({ alt: "Sunset" }).decorative).toBe(false);
+	});
+});
+
+describe("HeadingStore", () => {
+	test("the outline level follows the size unless one is given", () => {
+		expect(createHeadingStore({ size: "XXXL" }).shownLevel).toBe(1);
+		expect(createHeadingStore({ size: "L" }).shownLevel).toBe(2);
+		expect(createHeadingStore({}).shownLevel).toBe(3);
+		expect(createHeadingStore({ size: "XXS" }).shownLevel).toBe(6);
+		expect(createHeadingStore({ size: "XXL", level: 4 }).shownLevel).toBe(4);
+		expect(createHeadingStore({ level: 9 }).shownLevel).toBe(3);
+	});
+
+	test("Spectrum's classes for size, weight and glyph", () => {
+		expect(createHeadingStore({}).classes).toBe("spectrum-Heading--sizeM");
+		expect(createHeadingStore({ size: "L", weight: "heavy", serif: true }).classes).toBe(
+			"spectrum-Heading--sizeL spectrum-Heading--heavy spectrum-Heading--serif",
+		);
+	});
+});
+
+describe("BodyStore and DetailStore", () => {
+	test("Spectrum's classes", () => {
+		expect(createBodyStore({ size: "XL", serif: true }).classes).toBe("spectrum-Body--sizeXL spectrum-Body--serif");
+		expect(createDetailStore({ light: true }).classes).toBe("spectrum-Detail--sizeM spectrum-Detail--light");
+		// a size a detail doesn't have is dropped, not thrown
+		expect(createDetailStore({ size: "XXS" } as any).size).toBe("M");
+	});
+});
+
+describe("WellStore, OpacityCheckerboardStore, UnderlayStore", () => {
+	test("a well with a label is a named region, one without is decoration", () => {
+		expect(createWellStore({}).role).toBe(null);
+		expect(createWellStore({ label: "Preview" }).role).toBe("region");
+	});
+
+	test("the checkerboard's settings go through Spectrum's own hooks, and only when set", () => {
+		expect(createOpacityCheckerboardStore({}).patternStyle).toBe("");
+		expect(createOpacityCheckerboardStore({ size: "4px", position: "2px 2px" }).patternStyle).toBe(
+			"--mod-opacity-checkerboard-position: 2px 2px; --mod-opacity-checkerboard-size: 4px",
+		);
+	});
+
+	test("an underlay is shut until it is opened", () => {
+		expect(createUnderlayStore({}).open).toBe(false);
+		expect(createUnderlayStore({ open: true, contained: true }).contained).toBe(true);
+	});
+});
+
+describe("TooltipStore", () => {
+	test("start and end sit beside the control, with a tip on the matching side", () => {
+		const s = createTooltipStore({ label: "Copy", placement: "end" });
+		expect(s.isBeside).toBe(true);
+		expect(s.placeOptions.gap).toBe(0);
+		expect(createTooltipStore({ placement: "bottom" }).isBeside).toBe(false);
+	});
+	test("a tooltip opens only with words and while enabled", () => {
+		const s = createTooltipStore({});
+		s.setOpen(true);
+		expect(s.open).toBe(false);
+		s.update({ label: "Copy" });
+		s.setOpen(true);
+		expect(s.open).toBe(true);
+		const off = createTooltipStore({ label: "Copy", disabled: true });
+		off.setOpen(true);
+		expect(off.open).toBe(false);
+	});
+	test("info, positive and negative carry a mark; neutral none", () => {
+		expect(createTooltipStore({ variant: "positive" }).icon).toBe("CheckmarkCircle");
+		expect(createTooltipStore({}).icon).toBeFalsy();
+	});
+});
+
+describe("ContextualHelpStore", () => {
+	test("the button is named by its icon unless given a label", () => {
+		expect(createContextualHelpStore({}).buttonLabel).toBe("Information");
+		expect(createContextualHelpStore({ icon: "help" }).buttonLabel).toBe("Help");
+		expect(createContextualHelpStore({ icon: "help" }).workflowIcon).toBe("HelpCircle");
+		expect(createContextualHelpStore({ label: "About roles" }).buttonLabel).toBe("About roles");
+	});
+	test("the link shows only with both its words and its address", () => {
+		expect(createContextualHelpStore({ linkLabel: "More" }).showsLink).toBe(false);
+		expect(createContextualHelpStore({ linkLabel: "More", linkHref: "/more" }).showsLink).toBe(true);
+	});
+});
+
+describe("AlertBannerStore", () => {
+	test("positive and warning are variants, warning with black text and buttons", () => {
+		const warning = createAlertBannerStore({ variant: "warning" });
+		expect(warning.variantClass).toBe("spectrum-AlertBanner--warning");
+		expect(warning.onLight).toBe(true);
+		expect(warning.buttonVariant).toBe("dark");
+		expect(warning.closeStatic).toBe("black");
+		const positive = createAlertBannerStore({ variant: "positive" });
+		expect(positive.icon).toBe("CheckmarkCircle");
+		expect(positive.buttonVariant).toBe("light");
+	});
+	test("neutral has no mark or class; negative is an alert, the rest a status", () => {
+		const neutral = createAlertBannerStore({});
+		expect(neutral.icon).toBe("");
+		expect(neutral.variantClass).toBe("");
+		expect(neutral.role).toBe("status");
+		expect(createAlertBannerStore({ variant: "negative" }).role).toBe("alert");
+	});
+	test("closing shuts it", () => {
+		const s = createAlertBannerStore({});
+		s.close();
+		expect(s.open).toBe(false);
+	});
+});
+
+describe("ToastStore and the toast queue", () => {
+	test("a toast stays at least five seconds, and one with an action until closed", () => {
+		expect(createToastStore({ timeout: 1000 }).shownTimeout).toBe(5000);
+		expect(createToastStore({ timeout: 8000 }).shownTimeout).toBe(8000);
+		expect(createToastStore({ timeout: 0 }).shownTimeout).toBe(0);
+		expect(createToastStore({ actionLabel: "Undo" }).shownTimeout).toBe(0);
+	});
+	test("each queued toast gets its own id", () => {
+		const q = ToastQueueStore.create({});
+		expect(q.add({}).id).not.toBe(q.add({}).id);
+		expect(createToastStore({}).id).toBe("");
+	});
+	test("the queue shows its oldest few, and the same id replaces", () => {
+		const q = ToastQueueStore.create({ max: 2 });
+		q.add({ id: "a", message: "One" });
+		q.add({ id: "b", message: "Two" });
+		q.add({ id: "c", message: "Three" });
+		expect(q.shown.map((t: { id: string }) => t.id)).toEqual(["a", "b"]);
+		expect(q.waiting).toBe(1);
+		q.add({ id: "a", message: "One again" });
+		expect(q.toasts.length).toBe(3);
+		expect(q.toasts[0].message).toBe("One again");
+		q.remove("a");
+		expect(q.shown.map((t: { id: string }) => t.id)).toEqual(["b", "c"]);
+	});
+	test("toast() queues one and its returned function takes it away, once, with onClose", () => {
+		toastQueue.clear();
+		let closes = 0;
+		let how = "";
+		const hide = toast({
+			message: "Saved",
+			onClose: (reason) => {
+				closes++;
+				how = reason;
+			},
+		});
+		expect(toastQueue.toasts.length).toBe(1);
+		hide();
+		hide();
+		expect(toastQueue.toasts.length).toBe(0);
+		expect(closes).toBe(1);
+		expect(how).toBe("hide");
+	});
+});
+
+describe("AlertDialogStore", () => {
+	test("each kind sets its primary button, and warning and error a mark", () => {
+		expect(createAlertDialogStore({}).primaryButton).toEqual({ variant: "accent", treatment: "fill" });
+		expect(createAlertDialogStore({ variant: "information" }).primaryButton.treatment).toBe("outline");
+		expect(createAlertDialogStore({ variant: "destructive" }).primaryButton).toEqual({
+			variant: "danger",
+			treatment: "fill",
+		});
+		expect(createAlertDialogStore({ variant: "warning" }).icon).toBe("AlertTriangle");
+		expect(createAlertDialogStore({ variant: "error" }).variantClass).toBe("spectrum-AlertDialog--error");
+		expect(createAlertDialogStore({ variant: "confirmation" }).icon).toBe("");
+	});
+	test("a destructive dialog starts on Cancel, when it has one", () => {
+		expect(createAlertDialogStore({ variant: "destructive", cancelLabel: "Cancel" }).focusOn).toBe("cancel");
+		expect(createAlertDialogStore({ variant: "destructive" }).focusOn).toBe("primary");
+		expect(createAlertDialogStore({ cancelLabel: "Cancel" }).focusOn).toBe("primary");
+	});
+});
+
+describe("TrayStore", () => {
+	test("a tray shuts by a press outside and Escape unless told not to", () => {
+		const s = createTrayStore({});
+		expect(s.dismissable).toBe(true);
+		s.show();
+		expect(s.open).toBe(true);
+		s.hide();
+		expect(s.open).toBe(false);
+	});
+});
+
+describe("FormStore", () => {
+	test("labels above, or beside at the start or the end", () => {
+		expect(createFormStore({}).labelSide).toBe("none");
+		expect(createFormStore({ labelPosition: "side" }).labelSide).toBe("left");
+		expect(createFormStore({ labelPosition: "side", labelAlignment: "end" }).labelSide).toBe("right");
+	});
+});
+
+describe("TreeViewStore", () => {
+	const items = [
+		{ label: "Projects", children: [{ label: "brief" }, { label: "Archive", children: [{ label: "old" }] }] },
+		{ label: "readme" },
+		{ label: "Section", heading: true, children: [{ label: "inside" }] },
+	];
+	test("only rows under open folders are visible, and a heading is not a row", () => {
+		const s = createTreeViewStore({ items });
+		expect(s.visibleRows.map((r: { key: string }) => r.key)).toEqual(["Projects", "readme", "inside"]);
+		s.toggle("Projects");
+		expect(s.visibleRows.map((r: { key: string }) => r.key)).toEqual([
+			"Projects",
+			"brief",
+			"Archive",
+			"readme",
+			"inside",
+		]);
+		expect(s.visibleRows[2]).toMatchObject({ level: 2, parent: "Projects", folder: true });
+	});
+	test("single selection keeps one row; multiple adds and removes", () => {
+		const s = createTreeViewStore({ items });
+		s.select("readme");
+		s.select("Projects");
+		expect(s.selected.slice()).toEqual(["Projects"]);
+		const m = createTreeViewStore({ items, selection: "multiple" });
+		m.select("readme");
+		m.select("Projects");
+		m.select("readme");
+		expect(m.selected.slice()).toEqual(["Projects"]);
+		const none = createTreeViewStore({ items, selection: "none" });
+		none.select("readme");
+		expect(none.selected.length).toBe(0);
+	});
+	test("a disabled row can't be selected", () => {
+		const s = createTreeViewStore({ items: [{ label: "locked", disabled: true }] });
+		s.select("locked");
+		expect(s.selected.length).toBe(0);
+	});
+});
+
+describe("the text tags' color, margins, inline and pre", () => {
+	test("color and noMargin go through Spectrum's own hooks", () => {
+		expect(createHeadingStore({}).hookStyle).toBe("");
+		expect(createHeadingStore({ color: "red" }).hookStyle).toBe("--mod-heading-font-color: red");
+		expect(createBodyStore({ noMargin: true }).hookStyle).toBe("--mod-body-margin-start: 0; --mod-body-margin-end: 0");
+		expect(createDetailStore({ color: " teal ", noMargin: true }).hookStyle).toBe(
+			"--mod-detail-font-color: teal; --mod-detail-margin-start: 0; --mod-detail-margin-end: 0",
+		);
+		expect(createCodeStore({ pre: true, inline: true }).pre).toBe(true);
+	});
+});
+
+describe("TooltipStore colors", () => {
+	test("accent and clear are variants; a custom color is a class and the color itself", () => {
+		expect(createTooltipStore({ variant: "accent" }).variantClass).toBe("spectrum-Tooltip--accent");
+		expect(createTooltipStore({ variant: "clear" }).icon).toBeFalsy();
+		const custom = createTooltipStore({ variant: "info", color: "#ffd84d" });
+		expect(custom.colorClass).toBe("spectrum-Tooltip--custom");
+		expect(custom.colorStyle).toBe("--spectrum-tooltip-background-color-custom: #ffd84d");
+		expect(custom.icon).toBe("InfoCircle");
+		expect(createTooltipStore({}).colorClass).toBe("");
+	});
+});
+
+describe("Tooltip has every Badge color", () => {
+	test("each of Badge's variants is a Tooltip variant, info standing for informative", () => {
+		for (const variant of BADGE_VARIANTS)
+			expect(TOOLTIP_VARIANTS).toContain(variant === "informative" ? "info" : variant);
+		expect(createTooltipStore({ variant: "notice" }).icon).toBe("AlertTriangle");
+		expect(createTooltipStore({ variant: "seafoam" }).variantClass).toBe("spectrum-Tooltip--seafoam");
+		expect(createTooltipStore({ variant: "seafoam" }).icon).toBeFalsy();
 	});
 });

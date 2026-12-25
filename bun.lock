@@ -30,6 +30,19 @@
         "tinycolor2": "^1.6.0",
       },
       "devDependencies": {
+        "@spectrum-css/alertbanner": "catalog:",
+        "@spectrum-css/alertdialog": "catalog:",
+        "@spectrum-css/contextualhelp": "catalog:",
+        "@spectrum-css/form": "catalog:",
+        "@spectrum-css/opacitycheckerboard": "catalog:",
+        "@spectrum-css/thumbnail": "catalog:",
+        "@spectrum-css/toast": "catalog:",
+        "@spectrum-css/tooltip": "catalog:",
+        "@spectrum-css/tray": "catalog:",
+        "@spectrum-css/treeview": "catalog:",
+        "@spectrum-css/typography": "catalog:",
+        "@spectrum-css/underlay": "catalog:",
+        "@spectrum-css/well": "catalog:",
         "@types/tinycolor2": "^1.4.6",
       },
     },
@@ -45,6 +58,8 @@
       },
       "devDependencies": {
         "@spectrum-css/actionbutton": "catalog:",
+        "@spectrum-css/alertbanner": "catalog:",
+        "@spectrum-css/alertdialog": "catalog:",
         "@spectrum-css/avatar": "catalog:",
         "@spectrum-css/badge": "catalog:",
         "@spectrum-css/button": "catalog:",
@@ -59,6 +74,7 @@
         "@spectrum-css/colorloupe": "catalog:",
         "@spectrum-css/colorslider": "catalog:",
         "@spectrum-css/colorwheel": "catalog:",
+        "@spectrum-css/contextualhelp": "catalog:",
         "@spectrum-css/datepicker": "catalog:",
         "@spectrum-css/dial": "catalog:",
         "@spectrum-css/dialog": "catalog:",
@@ -67,6 +83,7 @@
         "@spectrum-css/dropzone": "catalog:",
         "@spectrum-css/fieldgroup": "catalog:",
         "@spectrum-css/floatingactionbutton": "catalog:",
+        "@spectrum-css/form": "catalog:",
         "@spectrum-css/helptext": "catalog:",
         "@spectrum-css/icon": "catalog:",
         "@spectrum-css/illustratedmessage": "catalog:",
@@ -76,18 +93,29 @@
         "@spectrum-css/logicbutton": "catalog:",
         "@spectrum-css/meter": "catalog:",
         "@spectrum-css/modal": "catalog:",
+        "@spectrum-css/opacitycheckerboard": "catalog:",
         "@spectrum-css/pagination": "catalog:",
         "@spectrum-css/progressbar": "^6.2.0",
         "@spectrum-css/progresscircle": "catalog:",
         "@spectrum-css/tabs": "catalog:",
+        "@spectrum-css/thumbnail": "catalog:",
+        "@spectrum-css/toast": "catalog:",
         "@spectrum-css/tokens": "catalog:",
+        "@spectrum-css/tooltip": "catalog:",
+        "@spectrum-css/tray": "catalog:",
+        "@spectrum-css/treeview": "catalog:",
+        "@spectrum-css/typography": "catalog:",
         "@spectrum-css/ui-icons": "^1.1.2",
+        "@spectrum-css/underlay": "catalog:",
+        "@spectrum-css/well": "catalog:",
       },
     },
   },
   "catalog": {
     "@adobe/spectrum-css-workflow-icons": "^5.0.0",
     "@spectrum-css/actionbutton": "^7.2.0",
+    "@spectrum-css/alertbanner": "^3.2.0",
+    "@spectrum-css/alertdialog": "^4.2.0",
     "@spectrum-css/avatar": "^9.2.0",
     "@spectrum-css/badge": "^6.2.0",
     "@spectrum-css/button": "^14.2.0",
@@ -103,6 +131,7 @@
     "@spectrum-css/colorslider": "^8.2.0",
     "@spectrum-css/colorwheel": "^6.2.0",
     "@spectrum-css/combobox": "^4.2.0",
+    "@spectrum-css/contextualhelp": "^5.2.0",
     "@spectrum-css/datepicker": "^4.2.0",
     "@spectrum-css/dial": "^5.3.0",
     "@spectrum-css/dialog": "^12.2.0",
@@ -111,6 +140,7 @@
     "@spectrum-css/dropzone": "^8.2.0",
     "@spectrum-css/fieldgroup": "^7.2.0",
     "@spectrum-css/floatingactionbutton": "^4.2.0",
+    "@spectrum-css/form": "^1.2.0",
     "@spectrum-css/helptext": "^7.2.0",
     "@spectrum-css/icon": "^9.2.0",
     "@spectrum-css/illustratedmessage": "^9.2.0",
@@ -120,10 +150,19 @@
     "@spectrum-css/logicbutton": "^6.2.0",
     "@spectrum-css/meter": "^1.2.0",
     "@spectrum-css/modal": "^7.2.0",
+    "@spectrum-css/opacitycheckerboard": "^4.2.0",
     "@spectrum-css/pagination": "^10.2.0",
     "@spectrum-css/progresscircle": "^5.2.0",
     "@spectrum-css/tabs": "^6.2.0",
+    "@spectrum-css/thumbnail": "^8.2.0",
+    "@spectrum-css/toast": "^11.2.0",
     "@spectrum-css/tokens": "^16.0.2",
+    "@spectrum-css/tooltip": "^7.2.0",
+    "@spectrum-css/tray": "^5.2.0",
+    "@spectrum-css/treeview": "^12.2.0",
+    "@spectrum-css/typography": "^8.2.0",
+    "@spectrum-css/underlay": "^6.2.0",
+    "@spectrum-css/well": "^7.2.0",
     "imba": "2.0.0-alpha.254",
     "mobx": "^7.1.8",
     "mobx-state-tree": "^9.0.4",
@@ -241,6 +280,10 @@
 
     "@spectrum-css/actionbutton": ["@spectrum-css/actionbutton@7.2.0", "", { "peerDependencies": { "@spectrum-css/icon": ">=9.0.0 <10.0.0", "@spectrum-css/tokens": ">=16.0.0 <17.0.0" }, "optionalPeers": ["@spectrum-css/icon", "@spectrum-css/tokens"] }, "sha512-uz6/TTQS05ZHwvKSKUE21WBLKcsl3JvVPTGEnwrNm88DO6ZFXwNyAK770oKWlCv1HHB/M0q0F0sKhXKA18mJFA=="],
 
+    "@spectrum-css/alertbanner": ["@spectrum-css/alertbanner@3.2.0", "", { "peerDependencies": { "@spectrum-css/button": ">=14.0.0 <15.0.0", "@spectrum-css/closebutton": ">=6.0.0 <7.0.0", "@spectrum-css/divider": ">=5.0.0 <6.0.0", "@spectrum-css/icon": ">=9.0.0 <10.0.0", "@spectrum-css/tokens": ">=16.0.0 <17.0.0" }, "optionalPeers": ["@spectrum-css/button", "@spectrum-css/closebutton", "@spectrum-css/divider", "@spectrum-css/icon", "@spectrum-css/tokens"] }, "sha512-RrhBZ7AIy+K45M3041C/ETbscsRUmsH7lGgKJjSeSPQfSqDLRFuDQTZWRZj1IzNMsLlHBAhxHpQnQIgYDksHxg=="],
+
+    "@spectrum-css/alertdialog": ["@spectrum-css/alertdialog@4.2.0", "", { "peerDependencies": { "@spectrum-css/buttongroup": ">=9.0.0 <10.0.0", "@spectrum-css/divider": ">=5.0.0 <6.0.0", "@spectrum-css/icon": ">=9.0.0 <10.0.0", "@spectrum-css/modal": ">=7.0.0 <8.0.0", "@spectrum-css/tokens": ">=16.0.0 <17.0.0", "@spectrum-css/underlay": ">=6.0.0 <7.0.0" }, "optionalPeers": ["@spectrum-css/buttongroup", "@spectrum-css/divider", "@spectrum-css/icon", "@spectrum-css/modal", "@spectrum-css/tokens", "@spectrum-css/underlay"] }, "sha512-WyM5bvo0182ku9li5rP71zuEhqVwJe8LIR3vWzE51dGTYgni60xD/X5LHCIs8YdSFQmiW06/3h7tk0986jshuQ=="],
+
     "@spectrum-css/avatar": ["@spectrum-css/avatar@9.2.0", "", { "peerDependencies": { "@spectrum-css/tokens": ">=16.0.1" }, "optionalPeers": ["@spectrum-css/tokens"] }, "sha512-Iq9src/F3Ojj9kKtbXIWgL4l67JIatmfmbV1u93YjVpLM91EcqbbAhzZby7xBPn+TqEAOP1YoQM9oZBKIJhYgg=="],
 
     "@spectrum-css/badge": ["@spectrum-css/badge@6.2.0", "", { "peerDependencies": { "@spectrum-css/icon": ">=9.0.0 <10.0.0", "@spectrum-css/tokens": ">=16.0.0 <17.0.0" }, "optionalPeers": ["@spectrum-css/icon", "@spectrum-css/tokens"] }, "sha512-XqnX6p/T0YDw63F8kRReGJ0Dd//G6eRLHWidq6KuzxbvLw2/YZSe8r2jyiOXoecK44hYsL8+LDb9J+fuNakRIg=="],
@@ -269,6 +312,8 @@
 
     "@spectrum-css/colorwheel": ["@spectrum-css/colorwheel@6.2.0", "", { "peerDependencies": { "@spectrum-css/colorarea": ">=7.0.0 <8.0.0", "@spectrum-css/colorhandle": ">=10.0.0 <11.0.0", "@spectrum-css/colorloupe": ">=7.0.0 <8.0.0", "@spectrum-css/tokens": ">=16.0.0 <17.0.0" }, "optionalPeers": ["@spectrum-css/colorarea", "@spectrum-css/colorhandle", "@spectrum-css/colorloupe", "@spectrum-css/tokens"] }, "sha512-4NNKOvaHkKHk3R8Vn+tqXDm1392HbCuk4JUf84QPBzltLZOZTDs80snZuRhrYXrd8a2GfeLMKL7NBxLa8CvB+Q=="],
 
+    "@spectrum-css/contextualhelp": ["@spectrum-css/contextualhelp@5.2.0", "", { "peerDependencies": { "@spectrum-css/actionbutton": ">=7.0.0 <8.0.0", "@spectrum-css/link": ">=7.0.0 <8.0.0", "@spectrum-css/popover": ">=8.0.0 <9.0.0", "@spectrum-css/tokens": ">=16.0.0 <17.0.0" }, "optionalPeers": ["@spectrum-css/actionbutton", "@spectrum-css/link", "@spectrum-css/popover", "@spectrum-css/tokens"] }, "sha512-ocrdUGjzin9SHiYy2ptpu9bL8vx9rLmE5+2eXyFX6Lp8FJm5DroKde4zYiJjsqb6iAIpuRSdSuAtXqqHwXp//w=="],
+
     "@spectrum-css/datepicker": ["@spectrum-css/datepicker@4.2.0", "", { "peerDependencies": { "@spectrum-css/calendar": ">=7.0.0 <8.0.0", "@spectrum-css/pickerbutton": ">=6.0.0 <7.0.0", "@spectrum-css/popover": ">=8.0.0 <9.0.0", "@spectrum-css/textfield": ">=8.0.0 <9.0.0", "@spectrum-css/tokens": ">=16.0.0 <17.0.0" }, "optionalPeers": ["@spectrum-css/calendar", "@spectrum-css/pickerbutton", "@spectrum-css/popover", "@spectrum-css/textfield", "@spectrum-css/tokens"] }, "sha512-C7VvRxSirOX47kypw6yaEk+M8T8owx3zJxkiWeT4NfUJQ44J/anTARtwo2CXvKv06bIjRBrORPwHart34SsjyQ=="],
 
     "@spectrum-css/dial": ["@spectrum-css/dial@5.3.0", "", { "peerDependencies": { "@spectrum-css/tokens": ">=16.0.0 <17.0.0" }, "optionalPeers": ["@spectrum-css/tokens"] }, "sha512-9J8G8H8tVId4kXs3UT0bstoYnEbKcZZllABdlXwcvTyLc+/aWy0Mf0kRmGxUgqljjO5qudar/Y5DWbkffULv4g=="],
@@ -284,6 +329,8 @@
     "@spectrum-css/fieldgroup": ["@spectrum-css/fieldgroup@7.2.0", "", { "peerDependencies": { "@spectrum-css/checkbox": ">=10.0.0 <11.0.0", "@spectrum-css/helptext": ">=7.0.0 <8.0.0", "@spectrum-css/radio": ">=10.0.0 <11.0.0", "@spectrum-css/tokens": ">=16.0.0 <17.0.0" }, "optionalPeers": ["@spectrum-css/checkbox", "@spectrum-css/helptext", "@spectrum-css/radio", "@spectrum-css/tokens"] }, "sha512-iOhkHjaN4X0yZERdJTDTnZlxdohEp/fdW/gkg3l+a9cWRSrJPLpa069o8oG3U8kTm6/6RGnNQwpAzS2D7oCsRw=="],
 
     "@spectrum-css/floatingactionbutton": ["@spectrum-css/floatingactionbutton@4.2.0", "", { "peerDependencies": { "@spectrum-css/tokens": ">=16.0.1" }, "optionalPeers": ["@spectrum-css/tokens"] }, "sha512-gYlocTg8Ysc2r6EfOU9W4Qy0A1j5Y6AezFhH75cwn2g67spt0ZoUXOuIch5fXUMWuTmEe2qsf7/qGmmgSRHTWA=="],
+
+    "@spectrum-css/form": ["@spectrum-css/form@1.2.0", "", { "peerDependencies": { "@spectrum-css/tokens": ">=16.0.1" }, "optionalPeers": ["@spectrum-css/tokens"] }, "sha512-DS+7h/4TORw6E/4LCOrbP59nygrdOEzgMPf+E9rP1Rd2vmxlwORWT9LUHoTUyXRenK6+ljXF6v5YYuhvrgGSUA=="],
 
     "@spectrum-css/helptext": ["@spectrum-css/helptext@7.2.0", "", { "peerDependencies": { "@spectrum-css/icon": ">=9.0.0 <10.0.0", "@spectrum-css/tokens": ">=16.0.0 <17.0.0" }, "optionalPeers": ["@spectrum-css/icon", "@spectrum-css/tokens"] }, "sha512-OZNCiP0m+j0qzneSAifjkWk67P4HC+7KksDMKoXau10nNYYVjvHYQSWzXcdAX6ISKGbqkeQ11iMfYbJck6oIRw=="],
 
@@ -303,6 +350,8 @@
 
     "@spectrum-css/modal": ["@spectrum-css/modal@7.2.0", "", { "peerDependencies": { "@spectrum-css/tokens": ">=16.0.1" }, "optionalPeers": ["@spectrum-css/tokens"] }, "sha512-Ui/OjV9doXNoi4MFfEgYvqHcMHKQb8aVtyyv2ivp1fS45PAlGX8YLJLacqJD9ngb2Q7NPnFapEEUgg7A24+3xQ=="],
 
+    "@spectrum-css/opacitycheckerboard": ["@spectrum-css/opacitycheckerboard@4.2.0", "", { "peerDependencies": { "@spectrum-css/tokens": ">=16.0.1" }, "optionalPeers": ["@spectrum-css/tokens"] }, "sha512-mG0gM0LAh1YoEBAn6rHNIftdXSqFSyMP3TGvKCosRVVaQLPgdtGMWXdxp+s4SeLkPiHjEaMONPMo4gAOFz953w=="],
+
     "@spectrum-css/pagination": ["@spectrum-css/pagination@10.2.0", "", { "peerDependencies": { "@spectrum-css/actionbutton": ">=7.0.0 <8.0.0", "@spectrum-css/button": ">=14.0.0 <15.0.0", "@spectrum-css/icon": ">=9.0.0 <10.0.0", "@spectrum-css/textfield": ">=8.0.0 <9.0.0", "@spectrum-css/tokens": ">=16.0.0 <17.0.0" }, "optionalPeers": ["@spectrum-css/actionbutton", "@spectrum-css/button", "@spectrum-css/icon", "@spectrum-css/textfield", "@spectrum-css/tokens"] }, "sha512-V2eBwBKrCswzJ1GJT6dy6M2fMetiB4gMx5QowynOGT8yT5oBvKtHUgJCdKxXdr7hIgg3cvVFPTR1r2JzxpH84g=="],
 
     "@spectrum-css/progressbar": ["@spectrum-css/progressbar@6.2.0", "", { "peerDependencies": { "@spectrum-css/fieldlabel": ">=10.0.0 <11.0.0", "@spectrum-css/tokens": ">=16.0.0 <17.0.0" }, "optionalPeers": ["@spectrum-css/fieldlabel", "@spectrum-css/tokens"] }, "sha512-oIHgfDgfMp28t/YTlZrI+rtCP/oVT6EHS9lvTsCgtcbORKC18agBIRDfDBMGZfhRglTogJWvfewcBrtEJW9YjA=="],
@@ -311,9 +360,25 @@
 
     "@spectrum-css/tabs": ["@spectrum-css/tabs@6.2.0", "", { "peerDependencies": { "@spectrum-css/icon": ">=9.0.0 <10.0.0", "@spectrum-css/menu": ">=9.0.0 <10.0.0", "@spectrum-css/picker": ">=9.0.0 <10.0.0", "@spectrum-css/tokens": ">=16.0.0 <17.0.0" }, "optionalPeers": ["@spectrum-css/icon", "@spectrum-css/menu", "@spectrum-css/picker", "@spectrum-css/tokens"] }, "sha512-hFnO6IlJIGOn2o8leFqhrIXDLiTonOGCHdVk1hZ+8ut/8lGBiPfoom5ls/oyAHE0PfGYqMmfmf5TNY/A/CShmA=="],
 
+    "@spectrum-css/thumbnail": ["@spectrum-css/thumbnail@8.2.0", "", { "peerDependencies": { "@spectrum-css/opacitycheckerboard": ">=4.0.0 <5.0.0", "@spectrum-css/tokens": ">=16.0.0 <17.0.0" }, "optionalPeers": ["@spectrum-css/opacitycheckerboard", "@spectrum-css/tokens"] }, "sha512-L+ldH5uPIiO9GkDCO2PNNz4QPUQwdzpdhGLc1LRO9W/c7OsgTqSj2WKKaf7dSkg0bB1NPEAFIFEC8YpIl6do3A=="],
+
+    "@spectrum-css/toast": ["@spectrum-css/toast@11.2.0", "", { "peerDependencies": { "@spectrum-css/button": ">=14.0.0 <15.0.0", "@spectrum-css/closebutton": ">=6.0.0 <7.0.0", "@spectrum-css/icon": ">=9.0.0 <10.0.0", "@spectrum-css/tokens": ">=16.0.0 <17.0.0" }, "optionalPeers": ["@spectrum-css/button", "@spectrum-css/closebutton", "@spectrum-css/icon", "@spectrum-css/tokens"] }, "sha512-dSpZEWaVAqG8tE/o/BnoarspmX1zNd3bsThaOiitpemFwkidIRYIYpLtvfP3fmXk/WL6qDduHobdq9kO5GPP9g=="],
+
     "@spectrum-css/tokens": ["@spectrum-css/tokens@16.0.2", "", {}, "sha512-VF/O5I903qpwO6TUZY4hTvYTy7t5HHe1nY6xBD2ZbaT4tX5Dm7RsSw8umVw5qbjCinHJL/pEsb0xsWtlsyUicQ=="],
 
+    "@spectrum-css/tooltip": ["@spectrum-css/tooltip@7.2.0", "", { "peerDependencies": { "@spectrum-css/icon": ">=9.0.0 <10.0.0", "@spectrum-css/tokens": ">=16.0.0 <17.0.0" }, "optionalPeers": ["@spectrum-css/icon", "@spectrum-css/tokens"] }, "sha512-yYlraA9C55/00MWac7eGqjg93l/FR6X3Te1Hb4s8+1Br6KK/ff/FmFbcQpegemMq21vV0/32Yikim7CUx1eRJA=="],
+
+    "@spectrum-css/tray": ["@spectrum-css/tray@5.2.0", "", { "peerDependencies": { "@spectrum-css/button": ">=14.0.0 <15.0.0", "@spectrum-css/dialog": ">=12.0.0 <13.0.0", "@spectrum-css/divider": ">=5.0.0 <6.0.0", "@spectrum-css/icon": ">=9.0.0 <10.0.0", "@spectrum-css/modal": ">=7.0.0 <8.0.0", "@spectrum-css/tokens": ">=16.0.0 <17.0.0" }, "optionalPeers": ["@spectrum-css/button", "@spectrum-css/dialog", "@spectrum-css/divider", "@spectrum-css/icon", "@spectrum-css/modal", "@spectrum-css/tokens"] }, "sha512-e99yuFfM3PC4rd08nfulgpReU4YigAUVGw4OOXNfhQcp4T4xrZcK9tEh6yWIaD5bhni3VZNspkVTdPZk/ti8dQ=="],
+
+    "@spectrum-css/treeview": ["@spectrum-css/treeview@12.2.0", "", { "peerDependencies": { "@spectrum-css/icon": ">=9.0.0 <10.0.0", "@spectrum-css/thumbnail": ">=8.0.0 <9.0.0", "@spectrum-css/tokens": ">=16.0.0 <17.0.0" }, "optionalPeers": ["@spectrum-css/icon", "@spectrum-css/thumbnail", "@spectrum-css/tokens"] }, "sha512-+OSf7p5TY6wJZQfMcuMQsXNgevbTieTxNuDyuoal4hiYHUD/FTuy5L5k1YEFl8hOXlcIRX2LL99439D9PfpAGw=="],
+
+    "@spectrum-css/typography": ["@spectrum-css/typography@8.2.0", "", { "peerDependencies": { "@spectrum-css/tokens": ">=16.0.1" }, "optionalPeers": ["@spectrum-css/tokens"] }, "sha512-8xDYN1n1Z2VmY8rWWz2TtN8gP2uyJ0SLPH7aEuXSEh0+sjWrKSK5eMaSSN1RVxKoJWIM+ZRTjQbm1NxL+WKI3w=="],
+
     "@spectrum-css/ui-icons": ["@spectrum-css/ui-icons@1.1.2", "", {}, "sha512-rD0EOdabyUJ6pjfvh9eiGlvhk2huhaah+AG8Utzqh/+YgMCn+NQEUz2zxRo9Jva8GXxORLGLDtISafHguOtiOA=="],
+
+    "@spectrum-css/underlay": ["@spectrum-css/underlay@6.2.0", "", { "peerDependencies": { "@spectrum-css/tokens": ">=16.0.1" }, "optionalPeers": ["@spectrum-css/tokens"] }, "sha512-Zkgq+xY7n5vihXe+SMLD1rS1AQ/xm+XAzIxIpjlTlCRDx7rbnXRaWNBLoY5Gz98SiZrOXRYJKAEJNj6m01akDQ=="],
+
+    "@spectrum-css/well": ["@spectrum-css/well@7.2.0", "", { "peerDependencies": { "@spectrum-css/tokens": ">=16.0.1" }, "optionalPeers": ["@spectrum-css/tokens"] }, "sha512-Nc+s8JIDhxbMTt3U5N++O/fjaEtCAqhEUeTI6xkh7LAcWOhpuUxC9nRY0EfsSUyAx0if+ym/ZJrOK2T7v8K8Rw=="],
 
     "@spectrum-icons/illustrations": ["@spectrum-icons/illustrations@3.7.2", "", { "dependencies": { "@swc/helpers": "^0.5.0" }, "peerDependencies": { "@adobe/react-spectrum": "^3.47.0", "react": "^16.8.0 || ^17.0.0-rc.1 || ^18.0.0 || ^19.0.0-rc.1", "react-dom": "^16.8.0 || ^17.0.0-rc.1 || ^18.0.0 || ^19.0.0-rc.1" } }, "sha512-r09GzHLYUgs0rnRrobDMsNOYxCdHoI3p2oP3UXD0Z+9iMMpWBLpQC/GOmlKrtotqJ0q+C+DKhA4uxLjcey1qrw=="],
 

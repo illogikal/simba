@@ -132,9 +132,22 @@ export default {
 			progress: "Progress",
 		},
 		values: {
+			clear: "Clear",
+			heading: "Heading",
+			body: "Body",
+			detail: "Detail",
+			code: "Code",
 			overflow: "Overflow",
 			workflow: "Workflow",
 			ui: "UI",
+			confirmation: "Confirmation",
+			information: "Information",
+			destructive: "Destructive",
+			side: "Side",
+			detached: "Detached",
+			thumbnail: "Thumbnail",
+			help: "Help",
+			heavy: "Heavy",
 			letterSpacing: "Letter spacing",
 			wordSpacing: "Word spacing",
 			transform: "Capitalisation",
@@ -363,6 +376,561 @@ export default {
 					"A time was settled on: picked, stepped to, or typed and left. The detail carries the value and the text.",
 				input: "The time is being typed.",
 				open: "The list went up or came down.",
+			},
+		},
+		"tree-view": {
+			name: "Tree view",
+			description:
+				"Folders and the things in them, one row each, opening and shutting in place: a file browser's sidebar, a layers panel, a table of contents. One tab stop; the arrow keys walk the rows, Right and Left open and shut.",
+			props: {
+				items: {
+					description:
+						"The rows, each with a label and perhaps a value, an icon, a thumbnail, disabled, and children. A top row marked heading is a section title.",
+				},
+				size: { description: "Size of the rows." },
+				variant: { description: "Rows edge to edge, as separate tiles, or with a thumbnail before the label." },
+				quiet: { description: "No background on the rows until they are hovered or selected." },
+				selection: { description: "None, one row at a time, or several." },
+				selected: { description: "The keys of the selected rows." },
+				expanded: { description: "The keys of the open folders." },
+				label: { description: "What the tree is called for screen readers." },
+			},
+			presets: {
+				default: "Default",
+				quiet: "Quiet",
+				detached: "Detached",
+				thumbnail: "Thumbnails",
+				multiple: "Several selected",
+				small: "Small",
+				large: "Large",
+			},
+			events: {
+				select: "A row was selected; the detail has its key and the keys now selected.",
+				toggle: "A folder opened or shut; the detail has its key and open.",
+			},
+			demo: {
+				projects: "Projects",
+				archive: "Archive",
+				music: "Music",
+			},
+		},
+		form: {
+			name: "Form",
+			description:
+				"Fields laid out with their labels, above them or in a column of their own, and the buttons that send it. Each field goes in a FormItem with its label. It is a real form: Enter sends it, the browser checks required fields, and submit has the values.",
+			props: {
+				labelPosition: { description: "Labels above their fields, or in a column of their own beside them." },
+				labelAlignment: { description: "How labels beside their fields line up in their column." },
+				disabled: { description: "Turns off every field in it at once." },
+				name: { description: "The form's name, for the page's scripts." },
+				action: {
+					description:
+						"Where the browser sends it. Empty keeps it in the page: submit has the values and the page sends them.",
+				},
+				method: { description: "How the browser sends it, when it has an action." },
+				noValidate: { description: "Skips the browser's own checks, for a page that does its own." },
+				label: { description: "What the form is called for screen readers, which makes it a landmark." },
+			},
+			presets: {
+				default: "Labels above",
+				side: "Labels beside",
+				sideEnd: "Labels beside, at the end",
+				disabled: "Disabled",
+			},
+			events: {
+				submit: "It was sent; the detail has values, one per field name, and the form element.",
+				reset: "Every field went back to how it started.",
+			},
+			slots: {
+				default: "The FormItems, each a label and its field.",
+			},
+			demo: {
+				name: "Name",
+				email: "Email",
+				updates: "Send me updates",
+				reset: "Clear",
+				send: "Send",
+			},
+		},
+		tray: {
+			name: "Tray",
+			description:
+				"A panel that slides up from the bottom of the window over a dimmed page, for what a popover or a dialog would hold on a large screen: a menu, a picker, a short form. As wide as the window in portrait, 375px in landscape.",
+			props: {
+				label: {
+					description: "What the tray is called for screen readers. Its content names it better with a heading.",
+				},
+				dismissable: { description: "A press on the dimmed page closes it." },
+				dismissOnEscape: { description: "Escape closes it." },
+				open: { description: "Whether it is showing." },
+			},
+			presets: {
+				default: "Default",
+				mustAnswer: "Must be answered",
+			},
+			events: {
+				close: "It closed, by Escape, a press on the page or the page setting open.",
+			},
+			slots: {
+				default: "What the tray holds.",
+			},
+			demo: {
+				open: "Open the tray",
+				heading: "Sort by",
+				name: "Name",
+				date: "Date modified",
+				size: "Size",
+			},
+		},
+		"alert-dialog": {
+			name: "Alert dialog",
+			description:
+				"A question or a warning the page waits on, such as “Delete 3 files?”, with a few words about it and up to three buttons. Escape cancels it; a press on the dimmed page does nothing. From code, confirm() asks and waits for the answer.",
+			props: {
+				variant: {
+					description:
+						"Spectrum's kind: confirmation (an accent button), information, warning and error (an outline button; warning and error with a mark), or destructive (a red button, and focus starts on Cancel).",
+				},
+				heading: { description: "The question, which names the dialog for screen readers." },
+				content: {
+					description: "The words under the heading, which describe it for screen readers. Children replace them.",
+				},
+				primaryLabel: { description: "The answer the dialog asks for: last, and the most prominent." },
+				secondaryLabel: { description: "A second answer, before the primary one. Empty is none." },
+				cancelLabel: { description: "The way out without answering, first. Empty is none." },
+				dismissOnEscape: { description: "Escape cancels it. Off for one that must be answered with a button." },
+				open: { description: "Whether it is showing. Each button shuts it." },
+			},
+			presets: {
+				default: "Confirmation",
+				information: "Information",
+				warning: "Warning",
+				error: "Error",
+				destructive: "Destructive",
+			},
+			events: {
+				primary: "The primary button was pressed.",
+				secondary: "The secondary button was pressed.",
+				cancel: "The cancel button or Escape was pressed.",
+				close: "It shut; the detail's answer is primary, secondary or cancel.",
+			},
+			slots: {
+				default: "The words under the heading, in place of content.",
+			},
+			demo: {
+				open: "Open the dialog",
+				ask: "Ask with confirm()",
+				answer: "The answer:",
+			},
+		},
+		"alert-banner": {
+			name: "Alert banner",
+			description:
+				"A bar across the top of a page or a panel with something about the whole app, such as a lost connection or an ending session, and perhaps one thing to do about it. A message about one part of a page is an In-line alert, and one that comes and goes a Toast.",
+			props: {
+				variant: {
+					description:
+						"Neutral, info, positive, warning or negative. Positive and warning are simba's, on Spectrum's own positive and notice colors; warning is dark text on orange.",
+				},
+				text: { description: "The message. Children replace it." },
+				actionLabel: { description: "The one thing to do about it, as an outline button at the end. Empty is none." },
+				dismissable: {
+					description: "A close button after a divider. Off for a banner that must stay until its cause is gone.",
+				},
+				closeLabel: { description: "What the close button is called for screen readers." },
+				open: { description: "Whether it is showing. The close button shuts it." },
+			},
+			presets: {
+				default: "Default",
+				info: "Info",
+				positive: "Positive",
+				warning: "Warning",
+				negative: "Negative",
+				fixed: "Not dismissable",
+			},
+			events: {
+				action: "Its button was pressed.",
+				close: "Its close button was pressed, and it shut.",
+			},
+			slots: {
+				default: "The message, in place of text.",
+			},
+		},
+		"contextual-help": {
+			name: "Contextual help",
+			description:
+				"A small quiet button beside a field or a heading that opens a few words about it, and perhaps a link to the rest. For a sentence or two: a form, or anything to fill in, wants a Popover of its own.",
+			props: {
+				icon: {
+					description: "Info, for something worth knowing about the thing beside it, or help, for how to use it.",
+				},
+				heading: { description: "The title at the top of the card, which also names it for screen readers." },
+				body: { description: "The words under the heading. Children replace them, for more than a sentence or two." },
+				linkLabel: { description: "The words of a link at the end, to where the whole story is." },
+				linkHref: { description: "Where that link goes. The link shows only with both." },
+				placement: { description: "Which side of the button the card opens on." },
+				alignment: { description: "Where the card lines up along that side." },
+				label: {
+					description: "What the button is called for screen readers. Empty is “Information” or “Help”, by the icon.",
+				},
+				open: { description: "Whether the card is showing. Escape or a press outside shuts it." },
+			},
+			presets: {
+				default: "Default",
+				open: "Open",
+				withLink: "With a link",
+				above: "Above",
+			},
+			events: {
+				open: "The card opened or shut; the detail is true when it opened.",
+			},
+			slots: {
+				default: "The words under the heading, in place of body.",
+			},
+			demo: {
+				label: "Permissions",
+			},
+		},
+		toast: {
+			name: "Toast",
+			description:
+				"A short message that comes up over the page after something happened, such as “Saved” or “Upload failed”, and goes by itself. Put one ToastRegion in the page and call toast(); the clock stops while it is pointed at or focused. What the action does can be a function: onAction on the tag, or in toast(). It fades and slides in and out like a Popover.",
+			props: {
+				variant: { description: "Neutral, info, positive or negative." },
+				message: { description: "The message. Children replace it." },
+				actionLabel: {
+					description: "One thing to do about it, as an outline button. A toast with one doesn't time out.",
+				},
+				dismissable: { description: "Its close button." },
+				timeout: {
+					description:
+						"How long it stays, in milliseconds, no less than 5000. 0 keeps it until it is closed. The playground starts at 0 so it stays put.",
+				},
+				closeLabel: { description: "What the close button is called for screen readers." },
+				open: { description: "Whether it is showing. It shuts when its time is up or it is closed." },
+				id: { description: "Which toast in a queue this is. The same id twice replaces the first." },
+			},
+			presets: {
+				default: "Default",
+				info: "Info",
+				positive: "Positive",
+				negative: "Negative",
+				long: "Long message",
+				notDismissable: "Not dismissable",
+			},
+			events: {
+				action: "Its button was pressed; the toast then shuts.",
+				close: "It shut; the detail's reason is timeout, button or action.",
+			},
+			slots: {
+				default: "The message, in place of message.",
+			},
+			demo: {
+				show: "Show as a toast",
+				region: "Notifications",
+				calls: "What the functions were called with",
+				none: "Press Undo, close a toast, or let one run out.",
+			},
+		},
+		tooltip: {
+			name: "Tooltip",
+			description:
+				"A short label that comes up beside a control while the pointer rests on it or it has keyboard focus. It names or explains the control: anything to read at length, or to press, belongs in a Popover.",
+			props: {
+				color: {
+					description:
+						"A background of its own, any CSS color, in place of the variant's (its mark stays). The words go black or white, whichever reads on it.",
+				},
+				label: { description: "The words it shows. Keep them short: a name or a line." },
+				variant: {
+					description:
+						"Every color a Badge has: neutral and accent; info, positive, notice and negative with a mark before the words; the fourteen named colors, gray to magenta; or clear, the words alone on what is behind them.",
+				},
+				placement: {
+					description: "Which side of the control it opens on. Start and end follow the reading direction.",
+				},
+				alignment: { description: "Where it lines up along that side." },
+				tip: { description: "The small triangle pointing at the control." },
+				delay: {
+					description: "How long the pointer rests before it opens, in milliseconds. Keyboard focus opens it at once.",
+				},
+				disabled: { description: "Never opens." },
+				open: { description: "Whether it is showing. Set it to keep a tooltip up for a tour or a screenshot." },
+			},
+			presets: {
+				notice: "Notice",
+				purple: "Purple",
+				yellow: "Yellow",
+				accent: "Accent",
+				clear: "Clear",
+				custom: "Custom color",
+				default: "Default",
+				open: "Open",
+				below: "Below",
+				beside: "Beside",
+				info: "Info",
+				positive: "Positive",
+				negative: "Negative",
+			},
+			slots: {
+				default: "The control it is for: its first child, which it describes with aria-describedby.",
+			},
+			demo: {
+				button: "Copy the link",
+			},
+		},
+		code: {
+			name: "Code",
+			description: "A name, a value or a line of code, in Spectrum's code face.",
+			props: {
+				color: {
+					description:
+						"A color of its own for the words, any CSS color, through Spectrum's --mod-code-font-color hook.",
+				},
+				inline: { description: "In the line of the text round it rather than a block of its own." },
+				noMargin: { description: "None of the space Spectrum puts above and below it in a Typography block." },
+				pre: { description: "A block of code that keeps its line breaks and spaces, in a <pre>." },
+				text: { description: "The words, when the tag has no children of its own." },
+				size: { description: "Size on Spectrum's code scale, XS to XL." },
+				strong: { description: "Stronger, as Spectrum's strong variant." },
+				emphasized: {
+					description: "Emphasized: italic in Latin scripts, a heavier weight in Chinese, Japanese and Korean.",
+				},
+			},
+			presets: {
+				block: "Block of code",
+				default: "Default",
+				large: "Large",
+				strong: "Strong",
+			},
+			slots: {
+				default: "The code.",
+			},
+		},
+		detail: {
+			name: "Detail",
+			description: "Spectrum's small capitals: the label over a group, or when something happened.",
+			props: {
+				color: {
+					description:
+						"A color of its own for the words, any CSS color, through Spectrum's --mod-detail-font-color hook.",
+				},
+				inline: { description: "In the line of the text round it rather than a block of its own." },
+				noMargin: { description: "None of the space Spectrum puts above and below it in a Typography block." },
+				text: { description: "The words, when the tag has no children of its own." },
+				size: { description: "Size on Spectrum's detail scale, S to XL." },
+				light: { description: "Spectrum's lighter weight for a detail." },
+				serif: { description: "Set in Spectrum's serif rather than its sans." },
+				strong: { description: "Stronger, as Spectrum's strong variant." },
+				emphasized: {
+					description: "Emphasized: italic in Latin scripts, a heavier weight in Chinese, Japanese and Korean.",
+				},
+			},
+			presets: {
+				default: "Default",
+				large: "Large",
+				light: "Light",
+				serif: "Serif",
+			},
+			slots: {
+				default: "The words of the detail.",
+			},
+		},
+		body: {
+			name: "Body",
+			description: "Running text in Spectrum's type scale: a paragraph, a description, a message.",
+			props: {
+				color: {
+					description:
+						"A color of its own for the words, any CSS color, through Spectrum's --mod-body-font-color hook.",
+				},
+				inline: { description: "In the line of the text round it rather than a block of its own." },
+				noMargin: { description: "None of the space Spectrum puts above and below it in a Typography block." },
+				text: { description: "The words, when the tag has no children of its own." },
+				size: { description: "Size on Spectrum's body scale, XS to XXXL." },
+				serif: { description: "Set in Spectrum's serif rather than its sans." },
+				strong: { description: "Stronger, as Spectrum's strong variant." },
+				emphasized: {
+					description: "Emphasized: italic in Latin scripts, a heavier weight in Chinese, Japanese and Korean.",
+				},
+			},
+			presets: {
+				default: "Default",
+				large: "Large",
+				serif: "Serif",
+				strong: "Strong",
+				emphasized: "Emphasized",
+			},
+			slots: {
+				default: "The words of the paragraph.",
+			},
+		},
+		heading: {
+			name: "Heading",
+			description:
+				"The title of a page or a section, in Spectrum's type scale. The outline level follows the size unless it is given.",
+			props: {
+				color: {
+					description:
+						"A color of its own for the words, any CSS color, through Spectrum's --mod-heading-font-color hook.",
+				},
+				inline: { description: "In the line of the text round it rather than a block of its own." },
+				noMargin: { description: "None of the space Spectrum puts above and below it in a Typography block." },
+				text: { description: "The words, when the tag has no children of its own." },
+				size: { description: "Size on Spectrum's heading scale, XXS to XXXL." },
+				weight: { description: "Spectrum's heavy or light weight; default is its own." },
+				serif: { description: "Set in Spectrum's serif rather than its sans." },
+				strong: { description: "Stronger, as Spectrum's strong variant." },
+				emphasized: {
+					description: "Emphasized: italic in Latin scripts, a heavier weight in Chinese, Japanese and Korean.",
+				},
+				level: {
+					description:
+						"Which heading it is in the page's outline, 1 to 6. 0 works it out from the size: XL and up is 1, L is 2, M is 3 and so on.",
+				},
+			},
+			presets: {
+				default: "Default",
+				large: "Large",
+				heavy: "Heavy",
+				light: "Light",
+				serif: "Serif",
+				emphasized: "Emphasized",
+			},
+			slots: {
+				default: "The words of the heading.",
+			},
+		},
+		"opacity-checkerboard": {
+			name: "Opacity checkerboard",
+			description: "Spectrum's grey squares behind whatever is transparent, so transparent can be told from white.",
+			props: {
+				position: {
+					description:
+						"Where the squares start, as a CSS background position. Two checkerboards side by side line up when they share it. Empty is left top.",
+				},
+				size: { description: "The side of one square, as a CSS length. Empty is Spectrum's own." },
+			},
+			presets: {
+				default: "Default",
+				small: "Small squares",
+				shifted: "Shifted",
+			},
+			slots: {
+				default: "What lies over the pattern.",
+			},
+			demo: {
+				leaf: "A cut-out leaf",
+			},
+		},
+		underlay: {
+			name: "Underlay",
+			description:
+				"The dimmed layer behind an overlay a page builds itself. Modal, Dialog and Drawer use the browser's own backdrop instead.",
+			props: {
+				open: { description: "Whether it is showing. It fades in and out, and takes presses only while open." },
+				contained: { description: "Dims its positioned parent rather than the whole window." },
+			},
+			presets: {
+				default: "Open",
+				shut: "Shut",
+			},
+			events: {
+				press: "It was pressed, which is how a page closes the overlay over it.",
+			},
+			demo: {
+				text: "The panel under the underlay. Press the dimmed area to shut it.",
+			},
+		},
+		typography: {
+			name: "Typography",
+			description:
+				"A block of headings, paragraphs, details and code with Spectrum's spacing between them. The controls here set all four tags at once; each takes what it has, and the code shows each one.",
+			props: {
+				lang: {
+					description:
+						"The language of the text in it. Spectrum sets Chinese, Japanese and Korean in its CJK faces and sizes, and Arabic and Hebrew in theirs. Empty leaves it to the page.",
+				},
+				type: { description: "Which of the four to show: all of them, or one." },
+				text: { description: "The words every tag shows. Empty, each shows its own." },
+				size: { description: "The size for all four. A tag without that size takes its nearest." },
+				color: { description: "A color for the words of all four, through each tag's font-color hook." },
+				serif: { description: "Spectrum's serif, on all but Code." },
+				emphasized: { description: "Emphasized: italic in Latin scripts." },
+				strong: { description: "Strong: a heavier weight." },
+				light: { description: "A Heading's light weight and a Detail's light. Body and Code have none." },
+				inline: { description: "Each in the line of the text round it." },
+				pre: { description: "Code as a block that keeps its line breaks." },
+				noMargin: { description: "None of the block's spacing between them." },
+			},
+			presets: {
+				default: "Default",
+				large: "Extra large",
+				serif: "Serif",
+				colored: "Accent color, strong",
+				inline: "Inline, no margins",
+				japanese: "Japanese",
+			},
+			slots: {
+				default: "Headings, Bodies, Details and Codes.",
+			},
+			demo: {
+				detail: "Account",
+				heading: "Billing and invoices",
+				body: "Your plan renews on the first of each month. You can change it, or stop it, at any time.",
+				code: "bun run check",
+			},
+		},
+		well: {
+			name: "Well",
+			description:
+				"A quiet frame that sets something apart from the page round it: a code sample, a preview, a player.",
+			props: {
+				padding: {
+					description: "How much room the frame keeps round its content. None is for content that brings its own.",
+				},
+				label: {
+					description: "What the framed content is, read out as a named region. Empty leaves the frame as decoration.",
+				},
+			},
+			presets: {
+				default: "Default",
+				noPadding: "No padding",
+				region: "A named region",
+			},
+			slots: {
+				default: "What the well frames.",
+			},
+			demo: {
+				text: "Anything at all can go in a well: a code sample, a preview, a player.",
+			},
+		},
+		thumbnail: {
+			name: "Thumbnail",
+			description:
+				"A small square preview of an image, a layer or a color. A picture with transparency shows a checkerboard through it, so transparent can be told from white.",
+			props: {
+				src: { description: "Address of the picture." },
+				alt: {
+					description:
+						"What the picture shows, for a reader who can't see it. Empty marks it as decoration, which is right when a label beside it already says the same.",
+				},
+				size: { description: "Spectrum's thumbnail size, 50 to 1000. Any number is drawn at the nearest one." },
+				cover: { description: "The picture fills the square and is cropped, rather than fitting inside it." },
+				layer: { description: "Drawn as a layer in a layers panel, with a frame and a selected state." },
+				background: { description: "A color behind the picture, in place of the checkerboard." },
+				selected: { description: "Marked as the chosen one, for a layer." },
+				disabled: { description: "Dimmed: shown, but not available." },
+			},
+			presets: {
+				selected: "Selected",
+				default: "Default",
+				transparent: "With transparency",
+				cover: "Cropped to fill",
+				background: "On a color",
+				layer: "A selected layer",
+				large: "Large",
+				disabled: "Disabled",
 			},
 		},
 		"spacing-field": {

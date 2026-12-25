@@ -20,6 +20,19 @@
 		"tinycolor2": "^1.6.0"
 	},
 	"devDependencies": {
+		"@spectrum-css/treeview": "catalog:",
+		"@spectrum-css/form": "catalog:",
+		"@spectrum-css/tray": "catalog:",
+		"@spectrum-css/alertdialog": "catalog:",
+		"@spectrum-css/alertbanner": "catalog:",
+		"@spectrum-css/contextualhelp": "catalog:",
+		"@spectrum-css/toast": "catalog:",
+		"@spectrum-css/tooltip": "catalog:",
+		"@spectrum-css/opacitycheckerboard": "catalog:",
+		"@spectrum-css/underlay": "catalog:",
+		"@spectrum-css/typography": "catalog:",
+		"@spectrum-css/well": "catalog:",
+		"@spectrum-css/thumbnail": "catalog:",
 		"@types/tinycolor2": "^1.4.6"
 	}
 }

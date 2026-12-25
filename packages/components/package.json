@@ -34,6 +34,8 @@
 	},
 	"devDependencies": {
 		"@spectrum-css/actionbutton": "catalog:",
+		"@spectrum-css/alertbanner": "catalog:",
+		"@spectrum-css/alertdialog": "catalog:",
 		"@spectrum-css/avatar": "catalog:",
 		"@spectrum-css/badge": "catalog:",
 		"@spectrum-css/button": "catalog:",
@@ -48,6 +50,7 @@
 		"@spectrum-css/colorloupe": "catalog:",
 		"@spectrum-css/colorslider": "catalog:",
 		"@spectrum-css/colorwheel": "catalog:",
+		"@spectrum-css/contextualhelp": "catalog:",
 		"@spectrum-css/datepicker": "catalog:",
 		"@spectrum-css/dial": "catalog:",
 		"@spectrum-css/dialog": "catalog:",
@@ -56,6 +59,7 @@
 		"@spectrum-css/dropzone": "catalog:",
 		"@spectrum-css/fieldgroup": "catalog:",
 		"@spectrum-css/floatingactionbutton": "catalog:",
+		"@spectrum-css/form": "catalog:",
 		"@spectrum-css/helptext": "catalog:",
 		"@spectrum-css/icon": "catalog:",
 		"@spectrum-css/illustratedmessage": "catalog:",
@@ -65,11 +69,20 @@
 		"@spectrum-css/logicbutton": "catalog:",
 		"@spectrum-css/meter": "catalog:",
 		"@spectrum-css/modal": "catalog:",
+		"@spectrum-css/opacitycheckerboard": "catalog:",
 		"@spectrum-css/pagination": "catalog:",
 		"@spectrum-css/progressbar": "^6.2.0",
 		"@spectrum-css/progresscircle": "catalog:",
 		"@spectrum-css/tabs": "catalog:",
+		"@spectrum-css/thumbnail": "catalog:",
+		"@spectrum-css/toast": "catalog:",
 		"@spectrum-css/tokens": "catalog:",
-		"@spectrum-css/ui-icons": "^1.1.2"
+		"@spectrum-css/tooltip": "catalog:",
+		"@spectrum-css/tray": "catalog:",
+		"@spectrum-css/treeview": "catalog:",
+		"@spectrum-css/typography": "catalog:",
+		"@spectrum-css/ui-icons": "^1.1.2",
+		"@spectrum-css/underlay": "catalog:",
+		"@spectrum-css/well": "catalog:"
 	}
 }

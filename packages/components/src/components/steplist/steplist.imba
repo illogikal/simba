@@ -1,6 +1,9 @@
 # All of the Steplist's styles: Spectrum's steplist CSS, copied into Imba by `bun run styles`,
 # and the tag's own rules in the file's "Local styles" section.
 import './steplist.styles'
+# Spectrum's tooltip CSS, for the step tooltips (`u-tooltip-showOnHover`): Steplist draws
+# Spectrum's tooltip markup and had none of its rules, so the tooltips never showed
+import '../tooltip/tooltip.styles'
 import '../../lib/press.styles'
 import { SteplistStore } from './steplist.store'
 import { connectStore } from '../../lib/store-tag'

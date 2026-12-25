@@ -58,6 +58,84 @@ export const SOURCES: StyleSource[] = [
 		files: ["dist/css/index.css"],
 		tokens: true,
 	},
+	{
+		out: "src/components/thumbnail/thumbnail.styles.imba",
+		title: "Spectrum thumbnail",
+		package: "@spectrum-css/thumbnail",
+		files: ["dist/index.css", "dist/themes/express.css"],
+	},
+	{
+		out: "src/components/well/well.styles.imba",
+		title: "Spectrum well",
+		package: "@spectrum-css/well",
+		files: ["dist/index.css", "dist/themes/express.css"],
+	},
+	{
+		out: "src/components/typography/typography.styles.imba",
+		title: "Spectrum typography",
+		package: "@spectrum-css/typography",
+		files: ["dist/index.css"],
+	},
+	{
+		out: "src/components/underlay/underlay.styles.imba",
+		title: "Spectrum underlay",
+		package: "@spectrum-css/underlay",
+		files: ["dist/index.css"],
+	},
+	{
+		out: "src/components/opacity-checkerboard/opacity-checkerboard.styles.imba",
+		title: "Spectrum opacity checkerboard",
+		package: "@spectrum-css/opacitycheckerboard",
+		files: ["dist/index.css"],
+	},
+	{
+		out: "src/components/tooltip/tooltip.styles.imba",
+		title: "Spectrum tooltip",
+		package: "@spectrum-css/tooltip",
+		files: ["dist/index.css", "dist/themes/express.css"],
+	},
+	{
+		out: "src/components/toast/toast.styles.imba",
+		title: "Spectrum toast",
+		package: "@spectrum-css/toast",
+		files: ["dist/index.css", "dist/themes/express.css"],
+	},
+	{
+		out: "src/components/contextual-help/contextual-help.styles.imba",
+		title: "Spectrum contextual help",
+		package: "@spectrum-css/contextualhelp",
+		files: ["dist/index.css"],
+	},
+	{
+		out: "src/components/alert-banner/alert-banner.styles.imba",
+		title: "Spectrum alert banner",
+		package: "@spectrum-css/alertbanner",
+		files: ["dist/index.css", "dist/themes/express.css"],
+	},
+	{
+		out: "src/components/alert-dialog/alert-dialog.styles.imba",
+		title: "Spectrum alert dialog",
+		package: "@spectrum-css/alertdialog",
+		files: ["dist/index.css"],
+	},
+	{
+		out: "src/components/tray/tray.styles.imba",
+		title: "Spectrum tray",
+		package: "@spectrum-css/tray",
+		files: ["dist/index.css"],
+	},
+	{
+		out: "src/components/form/form.styles.imba",
+		title: "Spectrum form",
+		package: "@spectrum-css/form",
+		files: ["dist/index.css"],
+	},
+	{
+		out: "src/components/tree-view/tree-view.styles.imba",
+		title: "Spectrum tree view",
+		package: "@spectrum-css/treeview",
+		files: ["dist/index.css", "dist/themes/express.css"],
+	},
 ];
 
 // ---------------------------------------------------------------- CSS parsing

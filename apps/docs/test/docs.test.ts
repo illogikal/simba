@@ -107,6 +107,12 @@ describe("parseCode", () => {
 		expect(result.warnings[0]).toEqual({ line: 5, message: 'Unknown value "color" is ignored' });
 	});
 
+	test("a function handed to the tag is read past, like an event handler", () => {
+		const result = parseCode(spec, `<Button onPress=(do(e) save(e)) size='L'>`);
+		expect(result.errors).toEqual([]);
+		expect(result.values.size).toBe("L");
+	});
+
 	test("expressions are refused, not evaluated", () => {
 		const result = parseCode(spec, `<Button disabled=isBusy label={x}>`);
 		expect(result.errors.map((e) => e.message)).toEqual([

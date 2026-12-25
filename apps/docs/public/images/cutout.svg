@@ -1,0 +1,7 @@
+<!-- A stand-in for a cut-out picture: a shape with nothing behind it, so a thumbnail shows its
+     checkerboard through the transparent part. Drawn rather than photographed, like photo.svg,
+     so it needs no network and looks the same in every run of the snapshot tests. -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" role="img" aria-label="A cut-out leaf">
+	<path d="M60 10c32 18 44 52 26 82-10 16-34 22-52 10C14 88 14 54 34 30 42 20 50 14 60 10z" fill="#3f8f5b"/>
+	<path d="M60 22v84" stroke="#2c6b43" stroke-width="4" stroke-linecap="round"/>
+</svg>
