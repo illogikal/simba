@@ -1,0 +1,36 @@
+{
+	"presets": [
+		"Default",
+		"In a block of text",
+		"Quiet",
+		"Another site",
+		"The page you are on",
+		"Disabled"
+	],
+	"rows": {
+		"spectrum-Link: rgba(0, 0, 0, 0) | rgb(59, 99, 251) | rgb(59, 99, 251) | rgb(0, 0, 0)": {
+			"Default": "light, express",
+			"Quiet": "light, express",
+			"Another site": "light, express"
+		},
+		"spectrum-Link: rgba(0, 0, 0, 0) | rgb(86, 129, 255) | rgb(86, 129, 255) | rgb(0, 0, 0)": {
+			"Default": "dark",
+			"Quiet": "dark",
+			"Another site": "dark"
+		},
+		"spectrum-Link: rgba(0, 0, 0, 0) | rgb(41, 41, 41) | rgb(41, 41, 41) | rgb(0, 0, 0)": {
+			"In a block of text": "light, express",
+			"The page you are on": "light, express"
+		},
+		"spectrum-Link: rgba(0, 0, 0, 0) | rgb(219, 219, 219) | rgb(219, 219, 219) | rgb(0, 0, 0)": {
+			"In a block of text": "dark",
+			"The page you are on": "dark"
+		},
+		"spectrum-Link: rgba(0, 0, 0, 0) | rgb(198, 198, 198) | rgb(198, 198, 198) | rgb(0, 0, 0)": {
+			"Disabled": "light, express"
+		},
+		"spectrum-Link: rgba(0, 0, 0, 0) | rgb(68, 68, 68) | rgb(68, 68, 68) | rgb(0, 0, 0)": {
+			"Disabled": "dark"
+		}
+	}
+}

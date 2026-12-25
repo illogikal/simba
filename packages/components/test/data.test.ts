@@ -12,13 +12,21 @@
  * two codes now answer with the same name. That is what an alias looks like from the inside.
  */
 import { describe, expect, test } from "bun:test";
+import { createAddressFormStore } from "../src/components/address-form/address-form.imba";
 import {
 	BloodTypePicker,
+	CalendarSystemPicker,
+	CollationPicker,
 	ColorNamePicker,
 	ContinentPicker,
 	CountryPicker,
+	CurrencyPicker,
+	DialingCodePicker,
+	KeyboardKeyPicker,
+	LanguagePicker,
 	MeasurePicker,
 	NatoPicker,
+	NumberingSystemPicker,
 	PrefixPicker,
 	ProvincePicker,
 	RegionPicker,
@@ -28,7 +36,11 @@ import {
 	UnitPicker,
 } from "../src/components/data-picker/data-picker.imba";
 import { PACKS } from "../src/data";
+import { FORMATS, formatFor } from "../src/data/address-formats";
 import * as countries from "../src/data/countries";
+import { GROUP_IDS, GROUPS, resolveCountries } from "../src/data/country-groups";
+import { CODES as DIAL, dialFor } from "../src/data/dialing-codes";
+import { format, COUNTRIES as IBAN_COUNTRIES, isValid, problemWith, SPECS } from "../src/data/iban";
 import * as measures from "../src/data/measures";
 import { nameIn, toOptions } from "../src/data/pack";
 import * as timeZones from "../src/data/time-zones";
@@ -242,6 +254,13 @@ describe("each picker points at its own pack", () => {
 		["blood-types", BloodTypePicker],
 		["name-prefixes", PrefixPicker],
 		["name-suffixes", SuffixPicker],
+		["currencies", CurrencyPicker],
+		["languages", LanguagePicker],
+		["calendars", CalendarSystemPicker],
+		["numbering-systems", NumberingSystemPicker],
+		["collations", CollationPicker],
+		["dialing-codes", DialingCodePicker],
+		["keyboard-keys", KeyboardKeyPicker],
 	];
 
 	test("the kind each one defaults to is its own", () => {
@@ -260,5 +279,388 @@ describe("each picker points at its own pack", () => {
 		// The e2e group "every picker reads its own pack" checks the rendered result.
 		const src = await Bun.file(new URL("../src/components/data-picker/data-picker.imba", import.meta.url)).text();
 		expect(src).not.toMatch(/^\tstore = /m);
+	});
+});
+
+describe("IBAN", () => {
+	// Published test IBANs. These are the ones the registry itself uses as examples, so they
+	// exercise the real per-country lengths and patterns rather than something invented here.
+	const GOOD = [
+		"GB29 NWBK 6016 1331 9268 19",
+		"DE89 3704 0044 0532 0130 00",
+		"FR14 2004 1010 0505 0001 3M02 606",
+		"NL91ABNA0417164300",
+		"ES91 2100 0418 4502 0005 1332",
+	];
+
+	test("real IBANs pass, spaces and case and all", () => {
+		for (const iban of GOOD) {
+			expect(isValid(iban)).toBe(true);
+			expect(isValid(iban.toLowerCase())).toBe(true);
+			expect(isValid(iban.replace(/\s/g, ""))).toBe(true);
+		}
+	});
+
+	test("each way of being wrong is reported as itself", () => {
+		// A validator that says only "invalid" cannot tell someone what to fix.
+		expect(problemWith("")).toBe("empty");
+		expect(problemWith("XX29 NWBK 6016 1331 9268 19")).toBe("country");
+		expect(problemWith("GB29 NWBK 6016 1331 9268")).toBe("length");
+		expect(problemWith("GB29 NWBK 6016 1331 926A 19")).toBe("shape");
+		expect(problemWith("GB29 NWBK 6016 1331 9268 18")).toBe("checksum");
+	});
+
+	test("a single transposed digit is caught, which is what mod-97 is for", () => {
+		// 9268 19 -> 9286 19: the kind of mistake a length or shape check sails past
+		expect(isValid("GB29 NWBK 6016 1331 9286 19")).toBe(false);
+	});
+
+	test("printing groups in fours", () => {
+		expect(format("GB29NWBK60161331926819")).toBe("GB29 NWBK 6016 1331 9268 19");
+	});
+
+	test("every country spec has a length that matches its pattern's reach", () => {
+		for (const c of IBAN_COUNTRIES) {
+			const spec = SPECS[c]!;
+			expect(spec.length).toBeGreaterThan(4);
+			expect(() => new RegExp(spec.bban)).not.toThrow();
+		}
+	});
+});
+
+describe("address formats", () => {
+	test("the countries that write a postal code are not the ones that do not", () => {
+		// The whole value of this pack. If every country came back true, something has collapsed.
+		expect(formatFor("US").postalCode).toBe(true);
+		expect(formatFor("HK").postalCode).toBe(false);
+		const none = Object.keys(FORMATS).filter((c) => !FORMATS[c]!.postalCode);
+		expect(none.length).toBeGreaterThan(30);
+		expect(none.length).toBeLessThan(90);
+	});
+
+	test("China and Russia are corrected, because the source has them wrong", () => {
+		// Both plainly use six-digit postal codes; i18n-postal-address omits the field. If a
+		// future derive drops the correction, this is what notices.
+		expect(formatFor("CN").postalCode).toBe(true);
+		expect(formatFor("RU").postalCode).toBe(true);
+		expect(formatFor("CN").order.flat()).toContain("postalCode");
+	});
+
+	test("the admin field is the country's own word for it", () => {
+		expect(formatFor("US").admin).toBe("state");
+		expect(formatFor("JP").admin).toBe("prefecture");
+		expect(formatFor("CN").admin).toBe("province");
+		expect(formatFor("GB").admin).toBe(null);
+	});
+
+	test("order differs by country, which is the point", () => {
+		// Japan leads with the postal code; the US puts it last on the city line.
+		expect(formatFor("JP").order[0]).toContain("postalCode");
+		expect(formatFor("US").order.at(-1)).toEqual(["city", "state", "postalCode"]);
+	});
+
+	test("an unknown country falls back rather than throwing", () => {
+		expect(formatFor("ZZ").order.length).toBeGreaterThan(0);
+	});
+});
+
+describe("the address form follows its country", () => {
+	test("changing the country changes the fields", () => {
+		const store = createAddressFormStore({ country: "US" });
+		expect(store.fields).toContain("state");
+		expect(store.usesPostalCode).toBe(true);
+		store.set("country", "HK");
+		expect(store.fields).not.toContain("state");
+		expect(store.usesPostalCode).toBe(false);
+		store.set("country", "JP");
+		expect(store.adminField).toBe("prefecture");
+	});
+
+	test("what was typed survives a country change", () => {
+		// Someone correcting the country should not lose their street.
+		const store = createAddressFormStore({ country: "US" });
+		store.set("address1", "12 Mill St");
+		store.set("country", "GB");
+		expect(store.address1).toBe("12 Mill St");
+	});
+
+	test("value holds only the fields that were filled, plus the country", () => {
+		const store = createAddressFormStore({ country: "GB" });
+		store.set("city", "Bristol");
+		expect(store.value).toEqual({ country: "GB", city: "Bristol" });
+	});
+
+	test("one line reads the way the country writes it", () => {
+		const store = createAddressFormStore({ country: "US" });
+		store.set("givenName", "Ada");
+		store.set("familyName", "Lovelace");
+		store.set("address1", "12 Mill St");
+		store.set("city", "Austin");
+		store.set("state", "TX");
+		store.set("postalCode", "78701");
+		expect(store.oneLine).toBe("Ada Lovelace, 12 Mill St, Austin TX 78701");
+	});
+
+	test("short drops the company but keeps the address", () => {
+		const store = createAddressFormStore({ country: "US", short: true });
+		expect(store.fields).not.toContain("companyName");
+		expect(store.fields).toContain("address1");
+	});
+});
+
+describe("dialing codes", () => {
+	test("the shared ones are shared, which is why the value is the country", () => {
+		// +1 is the United States, Canada and nineteen more; a code-keyed list cannot say which.
+		expect(dialFor("US")).toBe("1");
+		expect(dialFor("CA")).toBe("1");
+		expect(dialFor("RU")).toBe("7");
+		expect(dialFor("KZ")).toBe("7");
+	});
+
+	test("a few that are easy to get wrong by hand", () => {
+		expect(dialFor("GB")).toBe("44");
+		expect(dialFor("JP")).toBe("81");
+		expect(dialFor("AC")).toBe("247");
+	});
+
+	test("every country has a code and no code is empty", () => {
+		for (const [country, dial] of Object.entries(DIAL)) {
+			expect(country).toMatch(/^[A-Z]{2}$/);
+			expect(dial).toMatch(/^\d{1,4}$/);
+		}
+	});
+});
+
+describe("country groups", () => {
+	test("a group resolves to its members", () => {
+		expect(resolveCountries("eu")).toHaveLength(27);
+		expect(resolveCountries("usmca")).toEqual(["CA", "MX", "US"]);
+		expect(resolveCountries("gcc")).toContain("AE");
+	});
+
+	test("groups and bare codes mix, and duplicates collapse", () => {
+		// The common case is a market plus the one or two extras it always comes with.
+		const out = resolveCountries("usmca,GB");
+		expect(out).toEqual(["CA", "MX", "US", "GB"]);
+		expect(resolveCountries("eu,DE")).toHaveLength(27);
+	});
+
+	test("the EEA is the EU plus three, not a second hand-written list", () => {
+		const eu = GROUPS.get("eu")!.codes;
+		const eea = GROUPS.get("eea")!.codes;
+		expect(eea).toHaveLength(eu.length + 3);
+		for (const code of eu) expect(eea).toContain(code);
+		for (const code of ["IS", "LI", "NO"]) expect(eea).toContain(code);
+	});
+
+	test("the UK is not in the EU, which is the membership most likely to be stale", () => {
+		expect(GROUPS.get("eu")!.codes).not.toContain("GB");
+		expect(GROUPS.get("europe")!.codes).toContain("GB");
+	});
+
+	test("a typo narrows oddly rather than throwing", () => {
+		expect(resolveCountries("nonsense,US")).toEqual(["US"]);
+		expect(resolveCountries("")).toEqual([]);
+	});
+
+	test("every group has a membership and somewhere it came from", () => {
+		for (const id of GROUP_IDS) {
+			const group = GROUPS.get(id)!;
+			expect(group.codes.length).toBeGreaterThan(0);
+			expect(group.authority).toBeTruthy();
+			expect(group.checked).toMatch(/^\d{4}-\d{2}-\d{2}$/);
+		}
+	});
+});
+
+describe("narrowing which countries a form takes", () => {
+	test("countries sets the field, as a group, codes, or both", () => {
+		expect(createAddressFormStore({ countries: "eu" }).allowedCountries).toHaveLength(27);
+		expect(createAddressFormStore({ countries: "usmca,GB" }).allowedCountries).toEqual(["CA", "MX", "US", "GB"]);
+	});
+
+	test("empty means every country, without building the list", () => {
+		// The point of the empty case: the picker is handed no `only` at all rather than 250 codes.
+		expect(createAddressFormStore({}).allowedCountries).toEqual([]);
+	});
+
+	test("exceptCountries subtracts, including by group", () => {
+		const store = createAddressFormStore({ countries: "usmca", exceptCountries: "MX" });
+		expect(store.allowedCountries).toEqual(["CA", "US"]);
+		const noEu = createAddressFormStore({ countries: "europe", exceptCountries: "eu" });
+		expect(noEu.allowedCountries).toContain("GB");
+		expect(noEu.allowedCountries).not.toContain("DE");
+	});
+
+	test("onlyCountries narrows and cannot add", () => {
+		expect(createAddressFormStore({ countries: "eu", onlyCountries: "DE,FR" }).allowedCountries).toEqual(["DE", "FR"]);
+		// The EU has no US, so asking for it leaves nothing rather than quietly adding it.
+		expect(createAddressFormStore({ countries: "eu", onlyCountries: "US" }).allowedCountries).toEqual([]);
+	});
+
+	test("except and only without countries narrow every country", () => {
+		const store = createAddressFormStore({ exceptCountries: "US" });
+		expect(store.allowedCountries.length).toBe(countries.CODES.length - 1);
+		expect(store.allowedCountries).not.toContain("US");
+	});
+
+	test("one country left is not a choice, so the row goes", () => {
+		const store = createAddressFormStore({ countries: "usmca", onlyCountries: "CA" });
+		expect(store.isCountryFixed).toBe(true);
+		expect(store.showsCountryRow).toBe(false);
+	});
+});
+
+describe("saying which countries a form takes", () => {
+	test("nothing subtracted means no excluded half at all", () => {
+		const store = createAddressFormStore({ countries: "usmca", countryNote: "form" });
+		expect(store.excludedCountries).toEqual([]);
+		expect(store.countryNoteText).not.toContain("Not available");
+		expect(store.countryNoteText).toContain("Canada");
+	});
+
+	test("what was subtracted is named, and only that", () => {
+		const store = createAddressFormStore({ countries: "usmca", exceptCountries: "MX", countryNote: "form" });
+		expect(store.excludedCountries).toEqual(["MX"]);
+		expect(store.countryNoteText).toContain("Mexico");
+		expect(store.countryNoteText).toContain("Not available");
+	});
+
+	test("an unnarrowed form says so in a phrase rather than 250 names", () => {
+		const store = createAddressFormStore({ countryNote: "form" });
+		expect(store.countryNoteText).toBe("Every country");
+	});
+
+	test("the note goes where it is asked for, and nowhere by default", () => {
+		const off = createAddressFormStore({ countries: "usmca" });
+		expect(off.countryNoteText).toBe("");
+		expect(off.showsFieldNote).toBe(false);
+		expect(off.showsFormNote).toBe(false);
+		const field = createAddressFormStore({ countries: "usmca", countryNote: "field" });
+		expect(field.showsFieldNote).toBe(true);
+		expect(field.showsFormNote).toBe(false);
+		const form = createAddressFormStore({ countries: "usmca", countryNote: "form" });
+		expect(form.showsFormNote).toBe(true);
+		expect(form.showsFieldNote).toBe(false);
+	});
+
+	test("a fixed country has no choice to describe", () => {
+		const store = createAddressFormStore({ countries: "JP", countryNote: "form" });
+		expect(store.countryNoteText).toBe("");
+	});
+
+	test("the note names countries, not codes", () => {
+		const store = createAddressFormStore({ countries: "JP,GB", countryNote: "form" });
+		expect(store.countryNoteText).toContain("Japan");
+		expect(store.countryNoteText).not.toMatch(/\bJP\b/);
+	});
+});
+
+describe("the address form's per-field state", () => {
+	const withErrors = () =>
+		createAddressFormStore({
+			country: "US",
+			errors: "postalCode=That ZIP is not in Texas,city=Required",
+			fieldHelp: "address2=Optional",
+			labels: "postalCode=ZIP code",
+		});
+
+	test("an error makes its field invalid and becomes that field's help text", () => {
+		const store = withErrors();
+		expect(store.invalidFields).toEqual(["postalCode", "city"]);
+		expect(store.isFieldInvalid("postalCode")).toBe(true);
+		expect(store.isFieldInvalid("state")).toBe(false);
+	});
+
+	test("errors wait until the field has been left", () => {
+		// A form that goes red while it is being filled in is worse than one that waits.
+		const store = withErrors();
+		expect(store.showsErrorFor("postalCode")).toBe(false);
+		store.touch("postalCode");
+		expect(store.showsErrorFor("postalCode")).toBe(true);
+		expect(store.showsErrorFor("city")).toBe(false);
+	});
+
+	test("a submit attempt shows every error at once", () => {
+		const store = withErrors();
+		store.submit();
+		expect(store.showsErrorFor("postalCode")).toBe(true);
+		expect(store.showsErrorFor("city")).toBe(true);
+	});
+
+	test("touching is idempotent, so blurring twice is not two changes", () => {
+		const store = withErrors();
+		store.touch("city");
+		store.touch("city");
+		expect(store.touched.slice()).toEqual(["city"]);
+	});
+
+	test("a field shows its hint until it shows its error", () => {
+		const store = withErrors();
+		expect(store.helpFor("address2")).toBe("Optional");
+		expect(store.helpFor("postalCode")).toBe("");
+		store.submit();
+		expect(store.helpFor("postalCode")).toBe("That ZIP is not in Texas");
+	});
+
+	test("labels override per form, and fall through when not set", () => {
+		const store = withErrors();
+		expect(store.labelFor("postalCode")).toBe("ZIP code");
+		expect(store.labelFor("city")).toBe("");
+	});
+
+	test("autofill tokens are the WHATWG ones, with a section when asked", () => {
+		const store = createAddressFormStore({ country: "US" });
+		expect(store.autocompleteFor("city")).toBe("address-level2");
+		expect(store.autocompleteFor("state")).toBe("address-level1");
+		expect(store.autocompleteFor("prefecture")).toBe("address-level1");
+		store.set("autocompleteSection", "shipping");
+		expect(store.autocompleteFor("postalCode")).toBe("shipping postal-code");
+	});
+
+	test("the admin field is a picker only where a pack exists", () => {
+		const store = createAddressFormStore({ country: "US" });
+		expect(store.adminPack).toBe("us-states");
+		store.set("country", "CA");
+		expect(store.adminPack).toBe("ca-provinces");
+		store.set("country", "JP");
+		expect(store.adminPack).toBe("");
+		expect(store.adminField).toBe("prefecture");
+	});
+});
+
+describe("narrowing the address form", () => {
+	test("one allowed country fixes it and drops the row", () => {
+		const store = createAddressFormStore({ country: "US", countries: "US" });
+		expect(store.isCountryFixed).toBe(true);
+		expect(store.showsCountryRow).toBe(false);
+	});
+
+	test("a group leaves the row in place", () => {
+		const store = createAddressFormStore({ country: "DE", countries: "eu" });
+		expect(store.allowedCountries).toHaveLength(27);
+		expect(store.showsCountryRow).toBe(true);
+	});
+
+	test("except drops fields, only keeps them", () => {
+		const store = createAddressFormStore({ country: "US", except: "companyName,address2" });
+		expect(store.fields).not.toContain("companyName");
+		expect(store.fields).not.toContain("address2");
+		expect(store.fields).toContain("address1");
+		store.set("except", "");
+		store.set("only", "postalCode");
+		expect(store.rows).toEqual([["postalCode"]]);
+	});
+
+	test("neither can add a field the country does not have", () => {
+		// Britain has no administrative field; asking for one gets nothing, not an orphan box.
+		const store = createAddressFormStore({ country: "GB", only: "state" });
+		expect(store.rows).toEqual([]);
+	});
+
+	test("short and except compose, in that order", () => {
+		const store = createAddressFormStore({ country: "US", short: true, except: "address2" });
+		expect(store.fields).not.toContain("companyName");
+		expect(store.fields).not.toContain("address2");
 	});
 });

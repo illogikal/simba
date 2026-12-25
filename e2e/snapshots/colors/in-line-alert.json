@@ -1,0 +1,159 @@
+{
+	"presets": [
+		"A color of its own",
+		"Default",
+		"It went well",
+		"It went wrong",
+		"Worth knowing",
+		"Can be dismissed",
+		"Buttons of your own"
+	],
+	"rows": {
+		"spectrum-InLineAlert: rgb(255, 255, 255) | rgb(109, 70, 255) | rgb(41, 41, 41) | rgb(0, 0, 0)": {
+			"A color of its own": "light, express"
+		},
+		"spectrum-InLineAlert-header: rgba(0, 0, 0, 0) | rgb(19, 19, 19) | rgb(19, 19, 19) | rgb(0, 0, 0)": {
+			"every preset": "light, express"
+		},
+		"spectrum-InLineAlert-content: rgba(0, 0, 0, 0) | rgb(41, 41, 41) | rgb(41, 41, 41) | rgb(0, 0, 0)": {
+			"every preset": "light, express"
+		},
+		"spectrum-InLineAlert: rgb(34, 34, 34) | rgb(109, 70, 255) | rgb(219, 219, 219) | rgb(0, 0, 0)": {
+			"A color of its own": "dark"
+		},
+		"spectrum-InLineAlert-header: rgba(0, 0, 0, 0) | rgb(242, 242, 242) | rgb(242, 242, 242) | rgb(0, 0, 0)": {
+			"every preset": "dark"
+		},
+		"spectrum-InLineAlert-content: rgba(0, 0, 0, 0) | rgb(219, 219, 219) | rgb(219, 219, 219) | rgb(0, 0, 0)": {
+			"every preset": "dark"
+		},
+		"spectrum-InLineAlert: rgb(255, 255, 255) | rgb(143, 143, 143) | rgb(41, 41, 41) | rgb(0, 0, 0)": {
+			"Default": "light, express"
+		},
+		"spectrum-InLineAlert: rgb(34, 34, 34) | rgb(138, 138, 138) | rgb(219, 219, 219) | rgb(0, 0, 0)": {
+			"Default": "dark"
+		},
+		"spectrum-InLineAlert: rgb(255, 255, 255) | rgb(7, 147, 85) | rgb(41, 41, 41) | rgb(0, 0, 0)": {
+			"It went well": "light, express"
+		},
+		"spectrum-InLineAlert-icon: rgba(0, 0, 0, 0) | rgb(7, 147, 85) | rgb(7, 147, 85) | rgb(7, 147, 85)": {
+			"It went well": "light, express"
+		},
+		"spectrum-InLineAlert: rgb(34, 34, 34) | rgb(9, 157, 89) | rgb(219, 219, 219) | rgb(0, 0, 0)": {
+			"It went well": "dark"
+		},
+		"spectrum-InLineAlert-icon: rgba(0, 0, 0, 0) | rgb(9, 157, 89) | rgb(9, 157, 89) | rgb(9, 157, 89)": {
+			"It went well": "dark"
+		},
+		"spectrum-InLineAlert: rgb(255, 255, 255) | rgb(240, 56, 35) | rgb(41, 41, 41) | rgb(0, 0, 0)": {
+			"It went wrong": "light, express"
+		},
+		"spectrum-InLineAlert-icon: rgba(0, 0, 0, 0) | rgb(240, 56, 35) | rgb(240, 56, 35) | rgb(240, 56, 35)": {
+			"It went wrong": "light, express"
+		},
+		"spectrum-InLineAlert: rgb(34, 34, 34) | rgb(252, 67, 46) | rgb(219, 219, 219) | rgb(0, 0, 0)": {
+			"It went wrong": "dark"
+		},
+		"spectrum-InLineAlert-icon: rgba(0, 0, 0, 0) | rgb(252, 67, 46) | rgb(252, 67, 46) | rgb(252, 67, 46)": {
+			"It went wrong": "dark"
+		},
+		"spectrum-InLineAlert: rgb(255, 255, 255) | rgb(212, 91, 0) | rgb(41, 41, 41) | rgb(0, 0, 0)": {
+			"Worth knowing": "light, express",
+			"Buttons of your own": "light, express"
+		},
+		"spectrum-InLineAlert-icon: rgba(0, 0, 0, 0) | rgb(212, 91, 0) | rgb(212, 91, 0) | rgb(212, 91, 0)": {
+			"Worth knowing": "light, express",
+			"Buttons of your own": "light, express"
+		},
+		"spectrum-InLineAlert: rgb(34, 34, 34) | rgb(224, 100, 0) | rgb(219, 219, 219) | rgb(0, 0, 0)": {
+			"Worth knowing": "dark",
+			"Buttons of your own": "dark"
+		},
+		"spectrum-InLineAlert-icon: rgba(0, 0, 0, 0) | rgb(224, 100, 0) | rgb(224, 100, 0) | rgb(224, 100, 0)": {
+			"Worth knowing": "dark",
+			"Buttons of your own": "dark"
+		},
+		"spectrum-InLineAlert: rgb(255, 255, 255) | rgb(75, 117, 255) | rgb(41, 41, 41) | rgb(0, 0, 0)": {
+			"Can be dismissed": "light, express"
+		},
+		"spectrum-InLineAlert-icon: rgba(0, 0, 0, 0) | rgb(75, 117, 255) | rgb(75, 117, 255) | rgb(75, 117, 255)": {
+			"Can be dismissed": "light, express"
+		},
+		"spectrum-InLineAlert-footer: rgba(0, 0, 0, 0) | rgb(41, 41, 41) | rgb(41, 41, 41) | rgb(0, 0, 0)": {
+			"Can be dismissed": "light, express"
+		},
+		"spectrum-Button-host: rgba(0, 0, 0, 0) | rgb(41, 41, 41) | rgb(41, 41, 41) | rgb(0, 0, 0)": {
+			"Can be dismissed": "light, express",
+			"Buttons of your own": "light ×2, express ×2"
+		},
+		"spectrum-Button: rgba(0, 0, 0, 0) | rgb(218, 218, 218) | rgb(41, 41, 41) | rgb(0, 0, 0)": {
+			"Can be dismissed": "light, express",
+			"Buttons of your own": "light, express"
+		},
+		"spectrum-Button-content: rgba(0, 0, 0, 0) | rgb(41, 41, 41) | rgb(41, 41, 41) | rgb(0, 0, 0)": {
+			"Can be dismissed": "light, express",
+			"Buttons of your own": "light, express"
+		},
+		"spectrum-Button-label: rgba(0, 0, 0, 0) | rgb(41, 41, 41) | rgb(41, 41, 41) | rgb(0, 0, 0)": {
+			"Can be dismissed": "light, express",
+			"Buttons of your own": "light, express"
+		},
+		"spectrum-Button-status: rgba(0, 0, 0, 0) | rgb(41, 41, 41) | rgb(41, 41, 41) | rgb(0, 0, 0)": {
+			"Can be dismissed": "light, express",
+			"Buttons of your own": "light ×2, express ×2"
+		},
+		"spectrum-InLineAlert: rgb(34, 34, 34) | rgb(86, 129, 255) | rgb(219, 219, 219) | rgb(0, 0, 0)": {
+			"Can be dismissed": "dark"
+		},
+		"spectrum-InLineAlert-icon: rgba(0, 0, 0, 0) | rgb(86, 129, 255) | rgb(86, 129, 255) | rgb(86, 129, 255)": {
+			"Can be dismissed": "dark"
+		},
+		"spectrum-InLineAlert-footer: rgba(0, 0, 0, 0) | rgb(219, 219, 219) | rgb(219, 219, 219) | rgb(0, 0, 0)": {
+			"Can be dismissed": "dark"
+		},
+		"spectrum-Button-host: rgba(0, 0, 0, 0) | rgb(219, 219, 219) | rgb(219, 219, 219) | rgb(0, 0, 0)": {
+			"Can be dismissed": "dark",
+			"Buttons of your own": "dark ×2"
+		},
+		"spectrum-Button: rgba(0, 0, 0, 0) | rgb(57, 57, 57) | rgb(219, 219, 219) | rgb(0, 0, 0)": {
+			"Can be dismissed": "dark",
+			"Buttons of your own": "dark"
+		},
+		"spectrum-Button-content: rgba(0, 0, 0, 0) | rgb(219, 219, 219) | rgb(219, 219, 219) | rgb(0, 0, 0)": {
+			"Can be dismissed": "dark",
+			"Buttons of your own": "dark"
+		},
+		"spectrum-Button-label: rgba(0, 0, 0, 0) | rgb(219, 219, 219) | rgb(219, 219, 219) | rgb(0, 0, 0)": {
+			"Can be dismissed": "dark",
+			"Buttons of your own": "dark"
+		},
+		"spectrum-Button-status: rgba(0, 0, 0, 0) | rgb(219, 219, 219) | rgb(219, 219, 219) | rgb(0, 0, 0)": {
+			"Can be dismissed": "dark",
+			"Buttons of your own": "dark ×2"
+		},
+		"spectrum-ButtonGroup-host: rgba(0, 0, 0, 0) | rgb(41, 41, 41) | rgb(41, 41, 41) | rgb(0, 0, 0)": {
+			"Buttons of your own": "light, express"
+		},
+		"spectrum-ButtonGroup: rgba(0, 0, 0, 0) | rgb(41, 41, 41) | rgb(41, 41, 41) | rgb(0, 0, 0)": {
+			"Buttons of your own": "light, express"
+		},
+		"spectrum-Button: rgb(59, 99, 251) | rgba(0, 0, 0, 0) | rgb(255, 255, 255) | rgb(0, 0, 0)": {
+			"Buttons of your own": "light, express"
+		},
+		"spectrum-Button-content: rgba(0, 0, 0, 0) | rgb(255, 255, 255) | rgb(255, 255, 255) | rgb(0, 0, 0)": {
+			"Buttons of your own": "light, dark, express"
+		},
+		"spectrum-Button-label: rgba(0, 0, 0, 0) | rgb(255, 255, 255) | rgb(255, 255, 255) | rgb(0, 0, 0)": {
+			"Buttons of your own": "light, dark, express"
+		},
+		"spectrum-ButtonGroup-host: rgba(0, 0, 0, 0) | rgb(219, 219, 219) | rgb(219, 219, 219) | rgb(0, 0, 0)": {
+			"Buttons of your own": "dark"
+		},
+		"spectrum-ButtonGroup: rgba(0, 0, 0, 0) | rgb(219, 219, 219) | rgb(219, 219, 219) | rgb(0, 0, 0)": {
+			"Buttons of your own": "dark"
+		},
+		"spectrum-Button: rgb(64, 105, 253) | rgba(0, 0, 0, 0) | rgb(255, 255, 255) | rgb(0, 0, 0)": {
+			"Buttons of your own": "dark"
+		}
+	}
+}

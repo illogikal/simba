@@ -1,0 +1,166 @@
+{
+	"Default": {
+		"top": 0,
+		"width": 32,
+		"height": 32,
+		"parts": [
+			{
+				"part": "spectrum-OpacityCheckerboard",
+				"top": 0,
+				"width": 32,
+				"height": 32
+			},
+			{
+				"part": "spectrum-Thumbnail-image",
+				"top": 4,
+				"width": 32,
+				"height": 24
+			}
+		]
+	},
+	"With transparency": {
+		"top": 0,
+		"width": 32,
+		"height": 32,
+		"parts": [
+			{
+				"part": "spectrum-OpacityCheckerboard",
+				"top": 0,
+				"width": 32,
+				"height": 32
+			},
+			{
+				"part": "spectrum-Thumbnail-image",
+				"top": 0,
+				"width": 32,
+				"height": 32
+			}
+		]
+	},
+	"Cropped to fill": {
+		"top": 0,
+		"width": 32,
+		"height": 32,
+		"parts": [
+			{
+				"part": "spectrum-OpacityCheckerboard",
+				"top": 0,
+				"width": 32,
+				"height": 32
+			},
+			{
+				"part": "spectrum-Thumbnail-image",
+				"top": 0,
+				"width": 32,
+				"height": 32
+			}
+		]
+	},
+	"On a color": {
+		"top": 0,
+		"width": 32,
+		"height": 32,
+		"parts": [
+			{
+				"part": "spectrum-Thumbnail-background",
+				"top": 0,
+				"width": 32,
+				"height": 32
+			},
+			{
+				"part": "spectrum-Thumbnail-image-wrapper",
+				"top": 0,
+				"width": 32,
+				"height": 32
+			},
+			{
+				"part": "spectrum-Thumbnail-image",
+				"top": 0,
+				"width": 32,
+				"height": 32
+			}
+		]
+	},
+	"Selected": {
+		"top": 0,
+		"width": 32,
+		"height": 32,
+		"parts": [
+			{
+				"part": "spectrum-OpacityCheckerboard",
+				"top": 0,
+				"width": 32,
+				"height": 32
+			},
+			{
+				"part": "spectrum-Thumbnail-image",
+				"top": 4,
+				"width": 32,
+				"height": 24
+			}
+		]
+	},
+	"A selected layer": {
+		"top": 0,
+		"width": 32,
+		"height": 32,
+		"parts": [
+			{
+				"part": "spectrum-OpacityCheckerboard",
+				"top": 1,
+				"width": 24,
+				"height": 24
+			},
+			{
+				"part": "spectrum-Thumbnail-image-wrapper",
+				"top": 1,
+				"width": 24,
+				"height": 24
+			},
+			{
+				"part": "spectrum-Thumbnail-image",
+				"top": 1,
+				"width": 24,
+				"height": 24
+			}
+		]
+	},
+	"Large": {
+		"top": 0,
+		"width": 56,
+		"height": 56,
+		"parts": [
+			{
+				"part": "spectrum-OpacityCheckerboard",
+				"top": 0,
+				"width": 56,
+				"height": 56
+			},
+			{
+				"part": "spectrum-Thumbnail-image",
+				"top": 7,
+				"width": 56,
+				"height": 42
+			}
+		]
+	},
+	"Disabled": {
+		"top": 0,
+		"width": 32,
+		"height": 32,
+		"parts": [
+			{
+				"part": "spectrum-OpacityCheckerboard",
+				"top": 0,
+				"width": 32,
+				"height": 32
+			},
+			{
+				"part": "spectrum-Thumbnail-image",
+				"top": 4,
+				"width": 32,
+				"height": 24
+			}
+		]
+	}
+}

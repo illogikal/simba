@@ -1,0 +1,87 @@
+{
+	"presets": [
+		"Default",
+		"Compact",
+		"Quiet",
+		"Vertical",
+		"Justified",
+		"With text",
+		"With text, compact"
+	],
+	"rows": {
+		"spectrum-ActionGroup: rgba(0, 0, 0, 0) | rgb(41, 41, 41) | rgb(41, 41, 41) | rgb(0, 0, 0)": {
+			"every preset": "light, express"
+		},
+		"spectrum-ActionButton-host: rgba(0, 0, 0, 0) | rgb(41, 41, 41) | rgb(41, 41, 41) | rgb(0, 0, 0)": {
+			"every preset": "light ×3, express ×3"
+		},
+		"spectrum-ActionButton: rgb(41, 41, 41) | rgba(0, 0, 0, 0) | rgb(248, 248, 248) | rgb(0, 0, 0)": {
+			"every preset": "light, express"
+		},
+		"spectrum-ActionButton-icon: rgba(0, 0, 0, 0) | rgb(248, 248, 248) | rgb(248, 248, 248) | rgb(248, 248, 248)": {
+			"every preset": "light, express"
+		},
+		"spectrum-ActionButton-status: rgba(0, 0, 0, 0) | rgb(41, 41, 41) | rgb(41, 41, 41) | rgb(0, 0, 0)": {
+			"every preset": "light ×3, express ×3"
+		},
+		"spectrum-ActionButton: rgb(233, 233, 233) | rgba(0, 0, 0, 0) | rgb(41, 41, 41) | rgb(0, 0, 0)": {
+			"Default": "light ×2, express ×2",
+			"Compact": "light ×2, express ×2",
+			"Vertical": "light ×2, express ×2",
+			"Justified": "light ×2, express ×2",
+			"With text": "light ×2, express ×2",
+			"With text, compact": "light ×2, express ×2"
+		},
+		"spectrum-ActionButton-icon: rgba(0, 0, 0, 0) | rgb(41, 41, 41) | rgb(41, 41, 41) | rgb(41, 41, 41)": {
+			"every preset": "light ×2, express ×2"
+		},
+		"spectrum-ActionGroup: rgba(0, 0, 0, 0) | rgb(219, 219, 219) | rgb(219, 219, 219) | rgb(0, 0, 0)": {
+			"every preset": "dark"
+		},
+		"spectrum-ActionButton-host: rgba(0, 0, 0, 0) | rgb(219, 219, 219) | rgb(219, 219, 219) | rgb(0, 0, 0)": {
+			"every preset": "dark ×3"
+		},
+		"spectrum-ActionButton: rgb(219, 219, 219) | rgba(0, 0, 0, 0) | rgb(27, 27, 27) | rgb(0, 0, 0)": {
+			"every preset": "dark"
+		},
+		"spectrum-ActionButton-icon: rgba(0, 0, 0, 0) | rgb(27, 27, 27) | rgb(27, 27, 27) | rgb(27, 27, 27)": {
+			"every preset": "dark"
+		},
+		"spectrum-ActionButton-status: rgba(0, 0, 0, 0) | rgb(219, 219, 219) | rgb(219, 219, 219) | rgb(0, 0, 0)": {
+			"every preset": "dark ×3"
+		},
+		"spectrum-ActionButton: rgb(44, 44, 44) | rgba(0, 0, 0, 0) | rgb(219, 219, 219) | rgb(0, 0, 0)": {
+			"Default": "dark ×2",
+			"Compact": "dark ×2",
+			"Vertical": "dark ×2",
+			"Justified": "dark ×2",
+			"With text": "dark ×2",
+			"With text, compact": "dark ×2"
+		},
+		"spectrum-ActionButton-icon: rgba(0, 0, 0, 0) | rgb(219, 219, 219) | rgb(219, 219, 219) | rgb(219, 219, 219)": {
+			"every preset": "dark ×2"
+		},
+		"spectrum-ActionButton: rgba(0, 0, 0, 0) | rgba(0, 0, 0, 0) | rgb(41, 41, 41) | rgb(0, 0, 0)": {
+			"Quiet": "light ×2, express ×2"
+		},
+		"spectrum-ActionButton: rgba(0, 0, 0, 0) | rgba(0, 0, 0, 0) | rgb(219, 219, 219) | rgb(0, 0, 0)": {
+			"Quiet": "dark ×2"
+		},
+		"spectrum-ActionButton-label: rgba(0, 0, 0, 0) | rgb(248, 248, 248) | rgb(248, 248, 248) | rgb(0, 0, 0)": {
+			"With text": "light, express",
+			"With text, compact": "light, express"
+		},
+		"spectrum-ActionButton-label: rgba(0, 0, 0, 0) | rgb(41, 41, 41) | rgb(41, 41, 41) | rgb(0, 0, 0)": {
+			"With text": "light ×2, express ×2",
+			"With text, compact": "light ×2, express ×2"
+		},
+		"spectrum-ActionButton-label: rgba(0, 0, 0, 0) | rgb(27, 27, 27) | rgb(27, 27, 27) | rgb(0, 0, 0)": {
+			"With text": "dark",
+			"With text, compact": "dark"
+		},
+		"spectrum-ActionButton-label: rgba(0, 0, 0, 0) | rgb(219, 219, 219) | rgb(219, 219, 219) | rgb(0, 0, 0)": {
+			"With text": "dark ×2",
+			"With text, compact": "dark ×2"
+		}
+	}
+}

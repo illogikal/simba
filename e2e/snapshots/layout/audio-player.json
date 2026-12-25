@@ -1,0 +1,406 @@
+{
+	"Default": {
+		"top": 0,
+		"height": 71,
+		"parts": [
+			{
+				"part": "spectrum-AudioPlayer-audio",
+				"top": -335,
+				"width": 0,
+				"height": 0
+			},
+			{
+				"part": "spectrum-AudioPlayer-label",
+				"top": 9,
+				"height": 17
+			},
+			{
+				"part": "spectrum-AudioPlayer-controls",
+				"top": 30,
+				"height": 32
+			},
+			{
+				"part": "spectrum-ActionButton-host",
+				"top": 30,
+				"width": 32,
+				"height": 32
+			},
+			{
+				"part": "spectrum-ActionButton",
+				"top": 30,
+				"width": 32,
+				"height": 32
+			},
+			{
+				"part": "spectrum-ActionButton-icon",
+				"top": 36,
+				"width": 20,
+				"height": 20
+			},
+			{
+				"part": "spectrum-ActionButton-status",
+				"top": 29,
+				"width": 1,
+				"height": 1
+			},
+			{
+				"part": "spectrum-AudioPlayer-scrubber",
+				"top": 45,
+				"width": 129,
+				"height": 2
+			},
+			{
+				"part": "spectrum-AudioPlayer-range",
+				"top": 45,
+				"width": 129,
+				"height": 2
+			},
+			{
+				"part": "spectrum-AudioPlayer-time",
+				"top": 39,
+				"height": 15
+			},
+			{
+				"part": "spectrum-ActionButton-host",
+				"top": 30,
+				"width": 32,
+				"height": 32
+			},
+			{
+				"part": "spectrum-ActionButton",
+				"top": 30,
+				"width": 32,
+				"height": 32
+			},
+			{
+				"part": "spectrum-ActionButton-icon",
+				"top": 36,
+				"width": 20,
+				"height": 20
+			},
+			{
+				"part": "spectrum-ActionButton-status",
+				"top": 29,
+				"width": 1,
+				"height": 1
+			},
+			{
+				"part": "spectrum-AudioPlayer-range",
+				"top": 45,
+				"width": 64,
+				"height": 2
+			},
+			{
+				"part": "spectrum-AudioPlayer-rate",
+				"top": 37,
+				"height": 19
+			}
+		]
+	},
+	"Labelled": {
+		"top": 0,
+		"height": 71,
+		"parts": [
+			{
+				"part": "spectrum-AudioPlayer-audio",
+				"top": -335,
+				"width": 0,
+				"height": 0
+			},
+			{
+				"part": "spectrum-AudioPlayer-label",
+				"top": 9,
+				"height": 17
+			},
+			{
+				"part": "spectrum-AudioPlayer-controls",
+				"top": 30,
+				"height": 32
+			},
+			{
+				"part": "spectrum-ActionButton-host",
+				"top": 30,
+				"width": 32,
+				"height": 32
+			},
+			{
+				"part": "spectrum-ActionButton",
+				"top": 30,
+				"width": 32,
+				"height": 32
+			},
+			{
+				"part": "spectrum-ActionButton-icon",
+				"top": 36,
+				"width": 20,
+				"height": 20
+			},
+			{
+				"part": "spectrum-ActionButton-status",
+				"top": 29,
+				"width": 1,
+				"height": 1
+			},
+			{
+				"part": "spectrum-AudioPlayer-scrubber",
+				"top": 45,
+				"width": 129,
+				"height": 2
+			},
+			{
+				"part": "spectrum-AudioPlayer-range",
+				"top": 45,
+				"width": 129,
+				"height": 2
+			},
+			{
+				"part": "spectrum-AudioPlayer-time",
+				"top": 39,
+				"height": 15
+			},
+			{
+				"part": "spectrum-ActionButton-host",
+				"top": 30,
+				"width": 32,
+				"height": 32
+			},
+			{
+				"part": "spectrum-ActionButton",
+				"top": 30,
+				"width": 32,
+				"height": 32
+			},
+			{
+				"part": "spectrum-ActionButton-icon",
+				"top": 36,
+				"width": 20,
+				"height": 20
+			},
+			{
+				"part": "spectrum-ActionButton-status",
+				"top": 29,
+				"width": 1,
+				"height": 1
+			},
+			{
+				"part": "spectrum-AudioPlayer-range",
+				"top": 45,
+				"width": 64,
+				"height": 2
+			},
+			{
+				"part": "spectrum-AudioPlayer-rate",
+				"top": 37,
+				"height": 19
+			},
+			{
+				"part": "spectrum-AudioPlayer-download",
+				"top": 34,
+				"width": 24,
+				"height": 24
+			},
+			{
+				"part": "spectrum-Icon",
+				"top": 38,
+				"width": 16,
+				"height": 16
+			}
+		]
+	},
+	"Large": {
+		"top": 0,
+		"height": 82,
+		"parts": [
+			{
+				"part": "spectrum-AudioPlayer-audio",
+				"top": -330,
+				"width": 0,
+				"height": 0
+			},
+			{
+				"part": "spectrum-AudioPlayer-label",
+				"top": 9,
+				"height": 20
+			},
+			{
+				"part": "spectrum-AudioPlayer-controls",
+				"top": 33,
+				"height": 40
+			},
+			{
+				"part": "spectrum-ActionButton-host",
+				"top": 33,
+				"width": 40,
+				"height": 40
+			},
+			{
+				"part": "spectrum-ActionButton",
+				"top": 33,
+				"width": 40,
+				"height": 40
+			},
+			{
+				"part": "spectrum-ActionButton-icon",
+				"top": 42,
+				"width": 22,
+				"height": 22
+			},
+			{
+				"part": "spectrum-ActionButton-status",
+				"top": 32,
+				"width": 1,
+				"height": 1
+			},
+			{
+				"part": "spectrum-AudioPlayer-scrubber",
+				"top": 52,
+				"width": 129,
+				"height": 2
+			},
+			{
+				"part": "spectrum-AudioPlayer-range",
+				"top": 52,
+				"width": 129,
+				"height": 2
+			},
+			{
+				"part": "spectrum-AudioPlayer-time",
+				"top": 45,
+				"height": 17
+			},
+			{
+				"part": "spectrum-ActionButton-host",
+				"top": 33,
+				"width": 40,
+				"height": 40
+			},
+			{
+				"part": "spectrum-ActionButton",
+				"top": 33,
+				"width": 40,
+				"height": 40
+			},
+			{
+				"part": "spectrum-ActionButton-icon",
+				"top": 42,
+				"width": 22,
+				"height": 22
+			},
+			{
+				"part": "spectrum-ActionButton-status",
+				"top": 32,
+				"width": 1,
+				"height": 1
+			},
+			{
+				"part": "spectrum-AudioPlayer-range",
+				"top": 52,
+				"width": 64,
+				"height": 2
+			},
+			{
+				"part": "spectrum-AudioPlayer-rate",
+				"top": 44,
+				"height": 19
+			}
+		]
+	},
+	"Disabled": {
+		"top": 0,
+		"height": 71,
+		"parts": [
+			{
+				"part": "spectrum-AudioPlayer-audio",
+				"top": -335,
+				"width": 0,
+				"height": 0
+			},
+			{
+				"part": "spectrum-AudioPlayer-label",
+				"top": 9,
+				"height": 17
+			},
+			{
+				"part": "spectrum-AudioPlayer-controls",
+				"top": 30,
+				"height": 32
+			},
+			{
+				"part": "spectrum-ActionButton-host",
+				"top": 30,
+				"width": 32,
+				"height": 32
+			},
+			{
+				"part": "spectrum-ActionButton",
+				"top": 30,
+				"width": 32,
+				"height": 32
+			},
+			{
+				"part": "spectrum-ActionButton-icon",
+				"top": 36,
+				"width": 20,
+				"height": 20
+			},
+			{
+				"part": "spectrum-ActionButton-status",
+				"top": 29,
+				"width": 1,
+				"height": 1
+			},
+			{
+				"part": "spectrum-AudioPlayer-scrubber",
+				"top": 45,
+				"width": 129,
+				"height": 2
+			},
+			{
+				"part": "spectrum-AudioPlayer-range",
+				"top": 45,
+				"width": 129,
+				"height": 2
+			},
+			{
+				"part": "spectrum-AudioPlayer-time",
+				"top": 39,
+				"height": 15
+			},
+			{
+				"part": "spectrum-ActionButton-host",
+				"top": 30,
+				"width": 32,
+				"height": 32
+			},
+			{
+				"part": "spectrum-ActionButton",
+				"top": 30,
+				"width": 32,
+				"height": 32
+			},
+			{
+				"part": "spectrum-ActionButton-icon",
+				"top": 36,
+				"width": 20,
+				"height": 20
+			},
+			{
+				"part": "spectrum-ActionButton-status",
+				"top": 29,
+				"width": 1,
+				"height": 1
+			},
+			{
+				"part": "spectrum-AudioPlayer-range",
+				"top": 45,
+				"width": 64,
+				"height": 2
+			},
+			{
+				"part": "spectrum-AudioPlayer-rate",
+				"top": 37,
+				"height": 19
+			}
+		]
+	}
+}

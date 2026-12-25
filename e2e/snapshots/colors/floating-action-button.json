@@ -1,0 +1,75 @@
+{
+	"presets": [
+		"Default",
+		"Secondary",
+		"Danger",
+		"Over a picture",
+		"Large",
+		"Small",
+		"Disabled"
+	],
+	"rows": {
+		"spectrum-FloatingActionButton: rgb(59, 99, 251) | rgb(0, 0, 0) | rgb(0, 0, 0) | rgb(0, 0, 0)": {
+			"Default": "light, express",
+			"Large": "light, express",
+			"Small": "light, express"
+		},
+		"spectrum-FloatingActionButton-icon: rgba(0, 0, 0, 0) | rgb(0, 0, 0) | rgb(0, 0, 0) | rgb(255, 255, 255)": {
+			"Default": "light, express",
+			"Danger": "light, express",
+			"Large": "light, express",
+			"Small": "light, express"
+		},
+		"spectrum-FloatingActionButton: rgb(64, 105, 253) | rgb(255, 255, 255) | rgb(255, 255, 255) | rgb(0, 0, 0)": {
+			"Default": "dark",
+			"Large": "dark",
+			"Small": "dark"
+		},
+		"spectrum-FloatingActionButton-icon: rgba(0, 0, 0, 0) | rgb(255, 255, 255) | rgb(255, 255, 255) | rgb(255, 255, 255)": {
+			"Default": "dark",
+			"Danger": "dark",
+			"Large": "dark",
+			"Small": "dark"
+		},
+		"spectrum-FloatingActionButton: rgb(255, 255, 255) | rgb(0, 0, 0) | rgb(0, 0, 0) | rgb(0, 0, 0)": {
+			"Secondary": "light, express",
+			"Over a picture": "light, express"
+		},
+		"spectrum-FloatingActionButton-icon: rgba(0, 0, 0, 0) | rgb(0, 0, 0) | rgb(0, 0, 0) | rgb(80, 80, 80)": {
+			"Secondary": "light, express"
+		},
+		"spectrum-FloatingActionButton: rgb(34, 34, 34) | rgb(255, 255, 255) | rgb(255, 255, 255) | rgb(0, 0, 0)": {
+			"Secondary": "dark"
+		},
+		"spectrum-FloatingActionButton-icon: rgba(0, 0, 0, 0) | rgb(255, 255, 255) | rgb(255, 255, 255) | rgb(175, 175, 175)": {
+			"Secondary": "dark"
+		},
+		"spectrum-FloatingActionButton: rgb(215, 50, 32) | rgb(0, 0, 0) | rgb(0, 0, 0) | rgb(0, 0, 0)": {
+			"Danger": "light, express"
+		},
+		"spectrum-FloatingActionButton: rgb(223, 52, 34) | rgb(255, 255, 255) | rgb(255, 255, 255) | rgb(0, 0, 0)": {
+			"Danger": "dark"
+		},
+		"spectrum-FloatingActionButton-icon: rgba(0, 0, 0, 0) | rgb(0, 0, 0) | rgb(0, 0, 0) | rgb(0, 0, 0)": {
+			"Over a picture": "light, express"
+		},
+		"spectrum-FloatingActionButton: rgb(255, 255, 255) | rgb(255, 255, 255) | rgb(255, 255, 255) | rgb(0, 0, 0)": {
+			"Over a picture": "dark"
+		},
+		"spectrum-FloatingActionButton-icon: rgba(0, 0, 0, 0) | rgb(255, 255, 255) | rgb(255, 255, 255) | rgb(0, 0, 0)": {
+			"Over a picture": "dark"
+		},
+		"spectrum-FloatingActionButton: rgb(233, 233, 233) | rgba(118, 118, 118, 0.3) | rgba(16, 16, 16, 0.3) | rgb(0, 0, 0)": {
+			"Disabled": "light, express"
+		},
+		"spectrum-FloatingActionButton-icon: rgba(0, 0, 0, 0) | rgb(198, 198, 198) | rgb(198, 198, 198) | rgb(255, 255, 255)": {
+			"Disabled": "light, express"
+		},
+		"spectrum-FloatingActionButton: rgb(44, 44, 44) | rgba(195, 195, 195, 0.3) | rgba(255, 255, 255, 0.3) | rgb(0, 0, 0)": {
+			"Disabled": "dark"
+		},
+		"spectrum-FloatingActionButton-icon: rgba(0, 0, 0, 0) | rgb(68, 68, 68) | rgb(68, 68, 68) | rgb(255, 255, 255)": {
+			"Disabled": "dark"
+		}
+	}
+}

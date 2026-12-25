@@ -1,0 +1,295 @@
+{
+	"presets": [
+		"Default",
+		"A color by name",
+		"With colors to hand",
+		"See-through",
+		"In OKLCH",
+		"Hue only",
+		"Opacity only",
+		"Not a color",
+		"Label beside it",
+		"Disabled"
+	],
+	"rows": {
+		"spectrum-ColorField: rgba(0, 0, 0, 0) | rgb(41, 41, 41) | rgb(41, 41, 41) | rgb(0, 0, 0)": {
+			"every preset": "light, express"
+		},
+		"spectrum-ColorField-field: rgba(0, 0, 0, 0) | rgb(41, 41, 41) | rgb(41, 41, 41) | rgb(0, 0, 0)": {
+			"every preset": "light, express"
+		},
+		"spectrum-TextField-labelRow: rgba(0, 0, 0, 0) | rgb(41, 41, 41) | rgb(41, 41, 41) | rgb(0, 0, 0)": {
+			"every preset": "light, express"
+		},
+		"spectrum-TextField-label: rgba(0, 0, 0, 0) | rgb(41, 41, 41) | rgb(41, 41, 41) | rgb(0, 0, 0)": {
+			"every preset": "light, express"
+		},
+		"spectrum-FieldLabel: rgba(0, 0, 0, 0) | rgb(80, 80, 80) | rgb(80, 80, 80) | rgb(0, 0, 0)": {
+			"Default": "light, express",
+			"A color by name": "light, express",
+			"With colors to hand": "light, express",
+			"See-through": "light, express",
+			"In OKLCH": "light, express",
+			"Hue only": "light, express",
+			"Opacity only": "light, express",
+			"Not a color": "light, express",
+			"Label beside it": "light, express"
+		},
+		"spectrum-Textfield: rgba(0, 0, 0, 0) | rgb(41, 41, 41) | rgb(41, 41, 41) | rgb(0, 0, 0)": {
+			"every preset": "light, express"
+		},
+		"spectrum-Textfield-input: rgb(255, 255, 255) | rgb(143, 143, 143) | rgb(41, 41, 41) | rgb(0, 0, 0)": {
+			"Default": "light, express",
+			"A color by name": "light, express",
+			"With colors to hand": "light, express",
+			"See-through": "light, express",
+			"In OKLCH": "light, express",
+			"Hue only": "light, express",
+			"Opacity only": "light, express",
+			"Label beside it": "light, express"
+		},
+		"spectrum-TextField-end: rgba(0, 0, 0, 0) | rgb(41, 41, 41) | rgb(41, 41, 41) | rgb(0, 0, 0)": {
+			"every preset": "light, express"
+		},
+		"spectrum-TextField-clear: rgba(0, 0, 0, 0) | rgb(41, 41, 41) | rgb(41, 41, 41) | rgb(0, 0, 0)": {
+			"Default": "light, express",
+			"A color by name": "light, express",
+			"With colors to hand": "light, express",
+			"See-through": "light, express",
+			"In OKLCH": "light, express",
+			"Hue only": "light, express",
+			"Opacity only": "light, express",
+			"Not a color": "light, express",
+			"Label beside it": "light, express"
+		},
+		"spectrum-ClearButton: rgba(0, 0, 0, 0) | rgb(0, 0, 0) | rgb(41, 41, 41) | rgb(0, 0, 0)": {
+			"Default": "light, express",
+			"A color by name": "light, express",
+			"With colors to hand": "light, express",
+			"See-through": "light, express",
+			"In OKLCH": "light, express",
+			"Hue only": "light, express",
+			"Opacity only": "light, express",
+			"Not a color": "light, express",
+			"Label beside it": "light, express"
+		},
+		"spectrum-ClearButton-fill: rgba(0, 0, 0, 0) | rgb(41, 41, 41) | rgb(41, 41, 41) | rgb(0, 0, 0)": {
+			"Default": "light, express",
+			"A color by name": "light, express",
+			"With colors to hand": "light, express",
+			"See-through": "light, express",
+			"In OKLCH": "light, express",
+			"Hue only": "light, express",
+			"Opacity only": "light, express",
+			"Not a color": "light, express",
+			"Label beside it": "light, express"
+		},
+		"spectrum-ClearButton-icon: rgba(0, 0, 0, 0) | rgb(41, 41, 41) | rgb(41, 41, 41) | rgb(41, 41, 41)": {
+			"Default": "light, express",
+			"A color by name": "light, express",
+			"With colors to hand": "light, express",
+			"See-through": "light, express",
+			"In OKLCH": "light, express",
+			"Hue only": "light, express",
+			"Opacity only": "light, express",
+			"Not a color": "light, express",
+			"Label beside it": "light, express"
+		},
+		"spectrum-UIIcon--large: rgba(0, 0, 0, 0) | rgb(41, 41, 41) | rgb(41, 41, 41) | rgb(41, 41, 41)": {
+			"Default": "light, express",
+			"A color by name": "light, express",
+			"With colors to hand": "light, express",
+			"See-through": "light, express",
+			"In OKLCH": "light, express",
+			"Hue only": "light, express",
+			"Opacity only": "light, express",
+			"Not a color": "light, express",
+			"Label beside it": "light, express"
+		},
+		"spectrum-UIIcon--medium: rgba(0, 0, 0, 0) | rgb(41, 41, 41) | rgb(41, 41, 41) | rgb(41, 41, 41)": {
+			"Default": "light, express",
+			"A color by name": "light, express",
+			"With colors to hand": "light, express",
+			"See-through": "light, express",
+			"In OKLCH": "light, express",
+			"Hue only": "light, express",
+			"Opacity only": "light, express",
+			"Not a color": "light, express",
+			"Label beside it": "light, express"
+		},
+		"spectrum-ColorField-end: rgba(0, 0, 0, 0) | rgb(41, 41, 41) | rgb(41, 41, 41) | rgb(0, 0, 0)": {
+			"every preset": "light, express"
+		},
+		"spectrum-ColorField-swatch: rgba(0, 0, 0, 0) | rgb(41, 41, 41) | rgb(41, 41, 41) | rgb(0, 0, 0)": {
+			"every preset": "light, express"
+		},
+		"spectrum-Swatch-fill: rgba(0, 0, 0, 0) | rgb(41, 41, 41) | rgb(41, 41, 41) | rgb(0, 0, 0)": {
+			"every preset": "light, express"
+		},
+		"spectrum-ColorField: rgba(0, 0, 0, 0) | rgb(219, 219, 219) | rgb(219, 219, 219) | rgb(0, 0, 0)": {
+			"every preset": "dark"
+		},
+		"spectrum-ColorField-field: rgba(0, 0, 0, 0) | rgb(219, 219, 219) | rgb(219, 219, 219) | rgb(0, 0, 0)": {
+			"every preset": "dark"
+		},
+		"spectrum-TextField-labelRow: rgba(0, 0, 0, 0) | rgb(219, 219, 219) | rgb(219, 219, 219) | rgb(0, 0, 0)": {
+			"every preset": "dark"
+		},
+		"spectrum-TextField-label: rgba(0, 0, 0, 0) | rgb(219, 219, 219) | rgb(219, 219, 219) | rgb(0, 0, 0)": {
+			"every preset": "dark"
+		},
+		"spectrum-FieldLabel: rgba(0, 0, 0, 0) | rgb(175, 175, 175) | rgb(175, 175, 175) | rgb(0, 0, 0)": {
+			"Default": "dark",
+			"A color by name": "dark",
+			"With colors to hand": "dark",
+			"See-through": "dark",
+			"In OKLCH": "dark",
+			"Hue only": "dark",
+			"Opacity only": "dark",
+			"Not a color": "dark",
+			"Label beside it": "dark"
+		},
+		"spectrum-Textfield: rgba(0, 0, 0, 0) | rgb(219, 219, 219) | rgb(219, 219, 219) | rgb(0, 0, 0)": {
+			"every preset": "dark"
+		},
+		"spectrum-Textfield-input: rgb(17, 17, 17) | rgb(109, 109, 109) | rgb(219, 219, 219) | rgb(0, 0, 0)": {
+			"Default": "dark",
+			"A color by name": "dark",
+			"With colors to hand": "dark",
+			"See-through": "dark",
+			"In OKLCH": "dark",
+			"Hue only": "dark",
+			"Opacity only": "dark",
+			"Label beside it": "dark"
+		},
+		"spectrum-TextField-end: rgba(0, 0, 0, 0) | rgb(219, 219, 219) | rgb(219, 219, 219) | rgb(0, 0, 0)": {
+			"every preset": "dark"
+		},
+		"spectrum-TextField-clear: rgba(0, 0, 0, 0) | rgb(219, 219, 219) | rgb(219, 219, 219) | rgb(0, 0, 0)": {
+			"Default": "dark",
+			"A color by name": "dark",
+			"With colors to hand": "dark",
+			"See-through": "dark",
+			"In OKLCH": "dark",
+			"Hue only": "dark",
+			"Opacity only": "dark",
+			"Not a color": "dark",
+			"Label beside it": "dark"
+		},
+		"spectrum-ClearButton: rgba(0, 0, 0, 0) | rgb(255, 255, 255) | rgb(219, 219, 219) | rgb(0, 0, 0)": {
+			"Default": "dark",
+			"A color by name": "dark",
+			"With colors to hand": "dark",
+			"See-through": "dark",
+			"In OKLCH": "dark",
+			"Hue only": "dark",
+			"Opacity only": "dark",
+			"Not a color": "dark",
+			"Label beside it": "dark"
+		},
+		"spectrum-ClearButton-fill: rgba(0, 0, 0, 0) | rgb(219, 219, 219) | rgb(219, 219, 219) | rgb(0, 0, 0)": {
+			"Default": "dark",
+			"A color by name": "dark",
+			"With colors to hand": "dark",
+			"See-through": "dark",
+			"In OKLCH": "dark",
+			"Hue only": "dark",
+			"Opacity only": "dark",
+			"Not a color": "dark",
+			"Label beside it": "dark"
+		},
+		"spectrum-ClearButton-icon: rgba(0, 0, 0, 0) | rgb(219, 219, 219) | rgb(219, 219, 219) | rgb(219, 219, 219)": {
+			"Default": "dark",
+			"A color by name": "dark",
+			"With colors to hand": "dark",
+			"See-through": "dark",
+			"In OKLCH": "dark",
+			"Hue only": "dark",
+			"Opacity only": "dark",
+			"Not a color": "dark",
+			"Label beside it": "dark"
+		},
+		"spectrum-UIIcon--large: rgba(0, 0, 0, 0) | rgb(219, 219, 219) | rgb(219, 219, 219) | rgb(219, 219, 219)": {
+			"Default": "dark",
+			"A color by name": "dark",
+			"With colors to hand": "dark",
+			"See-through": "dark",
+			"In OKLCH": "dark",
+			"Hue only": "dark",
+			"Opacity only": "dark",
+			"Not a color": "dark",
+			"Label beside it": "dark"
+		},
+		"spectrum-UIIcon--medium: rgba(0, 0, 0, 0) | rgb(219, 219, 219) | rgb(219, 219, 219) | rgb(219, 219, 219)": {
+			"Default": "dark",
+			"A color by name": "dark",
+			"With colors to hand": "dark",
+			"See-through": "dark",
+			"In OKLCH": "dark",
+			"Hue only": "dark",
+			"Opacity only": "dark",
+			"Not a color": "dark",
+			"Label beside it": "dark"
+		},
+		"spectrum-ColorField-end: rgba(0, 0, 0, 0) | rgb(219, 219, 219) | rgb(219, 219, 219) | rgb(0, 0, 0)": {
+			"every preset": "dark"
+		},
+		"spectrum-ColorField-swatch: rgba(0, 0, 0, 0) | rgb(219, 219, 219) | rgb(219, 219, 219) | rgb(0, 0, 0)": {
+			"every preset": "dark"
+		},
+		"spectrum-Swatch-fill: rgba(0, 0, 0, 0) | rgb(219, 219, 219) | rgb(219, 219, 219) | rgb(0, 0, 0)": {
+			"every preset": "dark"
+		},
+		"spectrum-TextField-help: rgba(0, 0, 0, 0) | rgb(80, 80, 80) | rgb(80, 80, 80) | rgb(0, 0, 0)": {
+			"A color by name": "light, express"
+		},
+		"spectrum-HelpText-text: rgba(0, 0, 0, 0) | rgb(80, 80, 80) | rgb(80, 80, 80) | rgb(0, 0, 0)": {
+			"A color by name": "light, express"
+		},
+		"spectrum-TextField-help: rgba(0, 0, 0, 0) | rgb(175, 175, 175) | rgb(175, 175, 175) | rgb(0, 0, 0)": {
+			"A color by name": "dark"
+		},
+		"spectrum-HelpText-text: rgba(0, 0, 0, 0) | rgb(175, 175, 175) | rgb(175, 175, 175) | rgb(0, 0, 0)": {
+			"A color by name": "dark"
+		},
+		"spectrum-Textfield-validationIcon: rgba(0, 0, 0, 0) | rgb(240, 56, 35) | rgb(240, 56, 35) | rgb(240, 56, 35)": {
+			"Not a color": "light, express"
+		},
+		"spectrum-Textfield-input: rgb(255, 255, 255) | rgb(215, 50, 32) | rgb(41, 41, 41) | rgb(0, 0, 0)": {
+			"Not a color": "light, express"
+		},
+		"spectrum-TextField-help: rgba(0, 0, 0, 0) | rgb(215, 50, 32) | rgb(215, 50, 32) | rgb(0, 0, 0)": {
+			"Not a color": "light, express"
+		},
+		"spectrum-HelpText-text: rgba(0, 0, 0, 0) | rgb(215, 50, 32) | rgb(215, 50, 32) | rgb(0, 0, 0)": {
+			"Not a color": "light, express"
+		},
+		"spectrum-Textfield-validationIcon: rgba(0, 0, 0, 0) | rgb(252, 67, 46) | rgb(252, 67, 46) | rgb(252, 67, 46)": {
+			"Not a color": "dark"
+		},
+		"spectrum-Textfield-input: rgb(17, 17, 17) | rgb(252, 67, 46) | rgb(219, 219, 219) | rgb(0, 0, 0)": {
+			"Not a color": "dark"
+		},
+		"spectrum-TextField-help: rgba(0, 0, 0, 0) | rgb(252, 67, 46) | rgb(252, 67, 46) | rgb(0, 0, 0)": {
+			"Not a color": "dark"
+		},
+		"spectrum-HelpText-text: rgba(0, 0, 0, 0) | rgb(252, 67, 46) | rgb(252, 67, 46) | rgb(0, 0, 0)": {
+			"Not a color": "dark"
+		},
+		"spectrum-FieldLabel: rgba(0, 0, 0, 0) | rgb(113, 113, 113) | rgb(113, 113, 113) | rgb(0, 0, 0)": {
+			"Disabled": "light, express"
+		},
+		"spectrum-Textfield-input: rgb(255, 255, 255) | rgb(218, 218, 218) | rgb(198, 198, 198) | rgb(0, 0, 0)": {
+			"Disabled": "light, express"
+		},
+		"spectrum-Swatch-disabledIcon: rgba(0, 0, 0, 0) | rgb(255, 255, 255) | rgb(255, 255, 255) | rgb(255, 255, 255)": {
+			"Disabled": "light, dark, express"
+		},
+		"spectrum-FieldLabel: rgba(0, 0, 0, 0) | rgb(138, 138, 138) | rgb(138, 138, 138) | rgb(0, 0, 0)": {
+			"Disabled": "dark"
+		},
+		"spectrum-Textfield-input: rgb(17, 17, 17) | rgb(57, 57, 57) | rgb(68, 68, 68) | rgb(0, 0, 0)": {
+			"Disabled": "dark"
+		}
+	}
+}

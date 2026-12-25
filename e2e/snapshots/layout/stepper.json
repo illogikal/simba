@@ -1,0 +1,440 @@
+{
+	"Default": {
+		"top": 0,
+		"width": 269,
+		"height": 32,
+		"parts": [
+			{
+				"part": "spectrum-Stepper-textfield",
+				"top": 0,
+				"width": 241,
+				"height": 32
+			},
+			{
+				"part": "spectrum-Stepper-input",
+				"top": 0,
+				"width": 241,
+				"height": 32
+			},
+			{
+				"part": "spectrum-Stepper-buttons",
+				"top": 0,
+				"width": 28,
+				"height": 32
+			},
+			{
+				"part": "spectrum-InfieldButton-host",
+				"top": 0,
+				"width": 28,
+				"height": 16
+			},
+			{
+				"part": "spectrum-InfieldButton",
+				"top": 0,
+				"width": 28,
+				"height": 16
+			},
+			{
+				"part": "spectrum-InfieldButton-fill",
+				"top": 0,
+				"width": 28,
+				"height": 16
+			},
+			{
+				"part": "spectrum-InfieldButton-icon",
+				"top": -1,
+				"width": 16,
+				"height": 16
+			},
+			{
+				"part": "spectrum-InfieldButton-host",
+				"top": 16,
+				"width": 28,
+				"height": 16
+			},
+			{
+				"part": "spectrum-InfieldButton",
+				"top": 16,
+				"width": 28,
+				"height": 16
+			},
+			{
+				"part": "spectrum-InfieldButton-fill",
+				"top": 16,
+				"width": 28,
+				"height": 16
+			},
+			{
+				"part": "spectrum-InfieldButton-icon",
+				"top": 15,
+				"width": 16,
+				"height": 16
+			}
+		]
+	},
+	"Quiet": {
+		"top": 0,
+		"width": 246,
+		"height": 32,
+		"parts": [
+			{
+				"part": "spectrum-Stepper-textfield",
+				"top": 0,
+				"width": 218,
+				"height": 32
+			},
+			{
+				"part": "spectrum-Stepper-input",
+				"top": 0,
+				"width": 218,
+				"height": 32
+			},
+			{
+				"part": "spectrum-Stepper-buttons",
+				"top": 0,
+				"width": 28,
+				"height": 32
+			},
+			{
+				"part": "spectrum-InfieldButton-host",
+				"top": 0,
+				"width": 28,
+				"height": 16
+			},
+			{
+				"part": "spectrum-InfieldButton",
+				"top": 0,
+				"width": 28,
+				"height": 16
+			},
+			{
+				"part": "spectrum-InfieldButton-fill",
+				"top": 0,
+				"width": 28,
+				"height": 16
+			},
+			{
+				"part": "spectrum-InfieldButton-icon",
+				"top": 0,
+				"width": 16,
+				"height": 16
+			},
+			{
+				"part": "spectrum-InfieldButton-host",
+				"top": 16,
+				"width": 28,
+				"height": 16
+			},
+			{
+				"part": "spectrum-InfieldButton",
+				"top": 16,
+				"width": 28,
+				"height": 16
+			},
+			{
+				"part": "spectrum-InfieldButton-fill",
+				"top": 16,
+				"width": 28,
+				"height": 16
+			},
+			{
+				"part": "spectrum-InfieldButton-icon",
+				"top": 16,
+				"width": 16,
+				"height": 16
+			}
+		]
+	},
+	"Counting in quarters": {
+		"top": 0,
+		"width": 269,
+		"height": 32,
+		"parts": [
+			{
+				"part": "spectrum-Stepper-textfield",
+				"top": 0,
+				"width": 241,
+				"height": 32
+			},
+			{
+				"part": "spectrum-Stepper-input",
+				"top": 0,
+				"width": 241,
+				"height": 32
+			},
+			{
+				"part": "spectrum-Stepper-buttons",
+				"top": 0,
+				"width": 28,
+				"height": 32
+			},
+			{
+				"part": "spectrum-InfieldButton-host",
+				"top": 0,
+				"width": 28,
+				"height": 16
+			},
+			{
+				"part": "spectrum-InfieldButton",
+				"top": 0,
+				"width": 28,
+				"height": 16
+			},
+			{
+				"part": "spectrum-InfieldButton-fill",
+				"top": 0,
+				"width": 28,
+				"height": 16
+			},
+			{
+				"part": "spectrum-InfieldButton-icon",
+				"top": -1,
+				"width": 16,
+				"height": 16
+			},
+			{
+				"part": "spectrum-InfieldButton-host",
+				"top": 16,
+				"width": 28,
+				"height": 16
+			},
+			{
+				"part": "spectrum-InfieldButton",
+				"top": 16,
+				"width": 28,
+				"height": 16
+			},
+			{
+				"part": "spectrum-InfieldButton-fill",
+				"top": 16,
+				"width": 28,
+				"height": 16
+			},
+			{
+				"part": "spectrum-InfieldButton-icon",
+				"top": 15,
+				"width": 16,
+				"height": 16
+			}
+		]
+	},
+	"Buttons only": {
+		"top": 0,
+		"width": 269,
+		"height": 32,
+		"parts": [
+			{
+				"part": "spectrum-Stepper-textfield",
+				"top": 0,
+				"width": 241,
+				"height": 32
+			},
+			{
+				"part": "spectrum-Stepper-input",
+				"top": 0,
+				"width": 241,
+				"height": 32
+			},
+			{
+				"part": "spectrum-Stepper-buttons",
+				"top": 0,
+				"width": 28,
+				"height": 32
+			},
+			{
+				"part": "spectrum-InfieldButton-host",
+				"top": 0,
+				"width": 28,
+				"height": 16
+			},
+			{
+				"part": "spectrum-InfieldButton",
+				"top": 0,
+				"width": 28,
+				"height": 16
+			},
+			{
+				"part": "spectrum-InfieldButton-fill",
+				"top": 0,
+				"width": 28,
+				"height": 16
+			},
+			{
+				"part": "spectrum-InfieldButton-icon",
+				"top": -1,
+				"width": 16,
+				"height": 16
+			},
+			{
+				"part": "spectrum-InfieldButton-host",
+				"top": 16,
+				"width": 28,
+				"height": 16
+			},
+			{
+				"part": "spectrum-InfieldButton",
+				"top": 16,
+				"width": 28,
+				"height": 16
+			},
+			{
+				"part": "spectrum-InfieldButton-fill",
+				"top": 16,
+				"width": 28,
+				"height": 16
+			},
+			{
+				"part": "spectrum-InfieldButton-icon",
+				"top": 15,
+				"width": 16,
+				"height": 16
+			}
+		]
+	},
+	"Invalid": {
+		"top": 0,
+		"width": 258,
+		"height": 32,
+		"parts": [
+			{
+				"part": "spectrum-Stepper-textfield",
+				"top": 0,
+				"width": 230,
+				"height": 32
+			},
+			{
+				"part": "spectrum-Stepper-input",
+				"top": 0,
+				"width": 230,
+				"height": 32
+			},
+			{
+				"part": "spectrum-Stepper-buttons",
+				"top": 0,
+				"width": 28,
+				"height": 32
+			},
+			{
+				"part": "spectrum-InfieldButton-host",
+				"top": 0,
+				"width": 28,
+				"height": 16
+			},
+			{
+				"part": "spectrum-InfieldButton",
+				"top": 0,
+				"width": 28,
+				"height": 16
+			},
+			{
+				"part": "spectrum-InfieldButton-fill",
+				"top": 0,
+				"width": 28,
+				"height": 16
+			},
+			{
+				"part": "spectrum-InfieldButton-icon",
+				"top": -1,
+				"width": 16,
+				"height": 16
+			},
+			{
+				"part": "spectrum-InfieldButton-host",
+				"top": 16,
+				"width": 28,
+				"height": 16
+			},
+			{
+				"part": "spectrum-InfieldButton",
+				"top": 16,
+				"width": 28,
+				"height": 16
+			},
+			{
+				"part": "spectrum-InfieldButton-fill",
+				"top": 16,
+				"width": 28,
+				"height": 16
+			},
+			{
+				"part": "spectrum-InfieldButton-icon",
+				"top": 15,
+				"width": 16,
+				"height": 16
+			}
+		]
+	},
+	"Disabled": {
+		"top": 0,
+		"width": 269,
+		"height": 32,
+		"parts": [
+			{
+				"part": "spectrum-Stepper-textfield",
+				"top": 0,
+				"width": 241,
+				"height": 32
+			},
+			{
+				"part": "spectrum-Stepper-input",
+				"top": 0,
+				"width": 241,
+				"height": 32
+			},
+			{
+				"part": "spectrum-Stepper-buttons",
+				"top": 0,
+				"width": 28,
+				"height": 32
+			},
+			{
+				"part": "spectrum-InfieldButton-host",
+				"top": 0,
+				"width": 28,
+				"height": 16
+			},
+			{
+				"part": "spectrum-InfieldButton",
+				"top": 0,
+				"width": 28,
+				"height": 16
+			},
+			{
+				"part": "spectrum-InfieldButton-fill",
+				"top": 0,
+				"width": 28,
+				"height": 16
+			},
+			{
+				"part": "spectrum-InfieldButton-icon",
+				"top": -1,
+				"width": 16,
+				"height": 16
+			},
+			{
+				"part": "spectrum-InfieldButton-host",
+				"top": 16,
+				"width": 28,
+				"height": 16
+			},
+			{
+				"part": "spectrum-InfieldButton",
+				"top": 16,
+				"width": 28,
+				"height": 16
+			},
+			{
+				"part": "spectrum-InfieldButton-fill",
+				"top": 16,
+				"width": 28,
+				"height": 16
+			},
+			{
+				"part": "spectrum-InfieldButton-icon",
+				"top": 15,
+				"width": 16,
+				"height": 16
+			}
+		]
+	}
+}

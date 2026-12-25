@@ -1,0 +1,30 @@
+{
+	"presets": [
+		"Default",
+		"Any of them",
+		"Read only",
+		"Disabled"
+	],
+	"rows": {
+		"spectrum-LogicButton: rgb(59, 99, 251) | rgb(59, 99, 251) | rgb(255, 255, 255) | rgb(0, 0, 0)": {
+			"Default": "light, express",
+			"Read only": "light, express"
+		},
+		"spectrum-LogicButton: rgb(64, 105, 253) | rgb(64, 105, 253) | rgb(255, 255, 255) | rgb(0, 0, 0)": {
+			"Default": "dark",
+			"Read only": "dark"
+		},
+		"spectrum-LogicButton: rgb(217, 35, 97) | rgb(217, 35, 97) | rgb(255, 255, 255) | rgb(0, 0, 0)": {
+			"Any of them": "light, express"
+		},
+		"spectrum-LogicButton: rgb(207, 31, 92) | rgb(207, 31, 92) | rgb(255, 255, 255) | rgb(0, 0, 0)": {
+			"Any of them": "dark"
+		},
+		"spectrum-LogicButton: rgb(233, 233, 233) | rgb(233, 233, 233) | rgb(143, 143, 143) | rgb(0, 0, 0)": {
+			"Disabled": "light, express"
+		},
+		"spectrum-LogicButton: rgb(44, 44, 44) | rgb(44, 44, 44) | rgb(109, 109, 109) | rgb(0, 0, 0)": {
+			"Disabled": "dark"
+		}
+	}
+}

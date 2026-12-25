@@ -1,0 +1,86 @@
+{
+	"presets": [
+		"Default",
+		"Small",
+		"On a dark background",
+		"On a light background",
+		"Disabled"
+	],
+	"rows": {
+		"spectrum-CloseButton: rgba(0, 0, 0, 0) | rgba(0, 0, 0, 0) | rgb(41, 41, 41) | rgb(0, 0, 0)": {
+			"Default": "light, express",
+			"Small": "light, express",
+			"On a light background": "light, express",
+			"Disabled": "light, express"
+		},
+		"spectrum-CloseButton-UIIcon: rgba(0, 0, 0, 0) | rgb(41, 41, 41) | rgb(41, 41, 41) | rgb(41, 41, 41)": {
+			"Default": "light, express",
+			"Small": "light, express"
+		},
+		"spectrum-UIIcon--large: rgba(0, 0, 0, 0) | rgb(41, 41, 41) | rgb(41, 41, 41) | rgb(41, 41, 41)": {
+			"Default": "light, express",
+			"Small": "light, express"
+		},
+		"spectrum-UIIcon--medium: rgba(0, 0, 0, 0) | rgb(41, 41, 41) | rgb(41, 41, 41) | rgb(41, 41, 41)": {
+			"Default": "light, express",
+			"Small": "light, express"
+		},
+		"spectrum-CloseButton: rgba(0, 0, 0, 0) | rgba(0, 0, 0, 0) | rgb(219, 219, 219) | rgb(0, 0, 0)": {
+			"Default": "dark",
+			"Small": "dark",
+			"On a light background": "dark",
+			"Disabled": "dark"
+		},
+		"spectrum-CloseButton-UIIcon: rgba(0, 0, 0, 0) | rgb(219, 219, 219) | rgb(219, 219, 219) | rgb(219, 219, 219)": {
+			"Default": "dark",
+			"Small": "dark"
+		},
+		"spectrum-UIIcon--large: rgba(0, 0, 0, 0) | rgb(219, 219, 219) | rgb(219, 219, 219) | rgb(219, 219, 219)": {
+			"Default": "dark",
+			"Small": "dark"
+		},
+		"spectrum-UIIcon--medium: rgba(0, 0, 0, 0) | rgb(219, 219, 219) | rgb(219, 219, 219) | rgb(219, 219, 219)": {
+			"Default": "dark",
+			"Small": "dark"
+		},
+		"spectrum-CloseButton: rgba(0, 0, 0, 0) | rgba(0, 0, 0, 0) | rgb(255, 255, 255) | rgb(0, 0, 0)": {
+			"On a dark background": "light, dark, express"
+		},
+		"spectrum-CloseButton-UIIcon: rgba(0, 0, 0, 0) | rgb(255, 255, 255) | rgb(255, 255, 255) | rgb(255, 255, 255)": {
+			"On a dark background": "light, dark, express"
+		},
+		"spectrum-UIIcon--large: rgba(0, 0, 0, 0) | rgb(255, 255, 255) | rgb(255, 255, 255) | rgb(255, 255, 255)": {
+			"On a dark background": "light, dark, express"
+		},
+		"spectrum-UIIcon--medium: rgba(0, 0, 0, 0) | rgb(255, 255, 255) | rgb(255, 255, 255) | rgb(255, 255, 255)": {
+			"On a dark background": "light, dark, express"
+		},
+		"spectrum-CloseButton-UIIcon: rgba(0, 0, 0, 0) | rgb(0, 0, 0) | rgb(0, 0, 0) | rgb(0, 0, 0)": {
+			"On a light background": "light, dark, express"
+		},
+		"spectrum-UIIcon--large: rgba(0, 0, 0, 0) | rgb(0, 0, 0) | rgb(0, 0, 0) | rgb(0, 0, 0)": {
+			"On a light background": "light, dark, express"
+		},
+		"spectrum-UIIcon--medium: rgba(0, 0, 0, 0) | rgb(0, 0, 0) | rgb(0, 0, 0) | rgb(0, 0, 0)": {
+			"On a light background": "light, dark, express"
+		},
+		"spectrum-CloseButton-UIIcon: rgba(0, 0, 0, 0) | rgb(198, 198, 198) | rgb(198, 198, 198) | rgb(198, 198, 198)": {
+			"Disabled": "light, express"
+		},
+		"spectrum-UIIcon--large: rgba(0, 0, 0, 0) | rgb(198, 198, 198) | rgb(198, 198, 198) | rgb(198, 198, 198)": {
+			"Disabled": "light, express"
+		},
+		"spectrum-UIIcon--medium: rgba(0, 0, 0, 0) | rgb(198, 198, 198) | rgb(198, 198, 198) | rgb(198, 198, 198)": {
+			"Disabled": "light, express"
+		},
+		"spectrum-CloseButton-UIIcon: rgba(0, 0, 0, 0) | rgb(68, 68, 68) | rgb(68, 68, 68) | rgb(68, 68, 68)": {
+			"Disabled": "dark"
+		},
+		"spectrum-UIIcon--large: rgba(0, 0, 0, 0) | rgb(68, 68, 68) | rgb(68, 68, 68) | rgb(68, 68, 68)": {
+			"Disabled": "dark"
+		},
+		"spectrum-UIIcon--medium: rgba(0, 0, 0, 0) | rgb(68, 68, 68) | rgb(68, 68, 68) | rgb(68, 68, 68)": {
+			"Disabled": "dark"
+		}
+	}
+}

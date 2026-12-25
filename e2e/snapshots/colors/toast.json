@@ -1,0 +1,220 @@
+{
+	"presets": [
+		"Default",
+		"Info",
+		"Positive",
+		"Negative",
+		"Long message",
+		"Not dismissable"
+	],
+	"rows": {
+		"spectrum-Toast: rgb(80, 80, 80) | rgb(80, 80, 80) | rgb(80, 80, 80) | rgb(0, 0, 0)": {
+			"Default": "light, express"
+		},
+		"spectrum-Toast-body: rgba(0, 0, 0, 0) | rgb(80, 80, 80) | rgb(80, 80, 80) | rgb(0, 0, 0)": {
+			"Default": "light, express"
+		},
+		"spectrum-Toast-content: rgba(0, 0, 0, 0) | rgb(255, 255, 255) | rgb(255, 255, 255) | rgb(0, 0, 0)": {
+			"every preset": "light, dark, express"
+		},
+		"spectrum-Toast-buttons: rgba(0, 0, 0, 0) | rgb(80, 80, 80) | rgb(80, 80, 80) | rgb(0, 0, 0)": {
+			"Default": "light, express"
+		},
+		"spectrum-CloseButton-host: rgba(0, 0, 0, 0) | rgb(80, 80, 80) | rgb(80, 80, 80) | rgb(0, 0, 0)": {
+			"Default": "light, express"
+		},
+		"spectrum-CloseButton: rgba(0, 0, 0, 0) | rgba(0, 0, 0, 0) | rgb(80, 80, 80) | rgb(0, 0, 0)": {
+			"Default": "light, express"
+		},
+		"spectrum-CloseButton-UIIcon: rgba(0, 0, 0, 0) | rgb(255, 255, 255) | rgb(255, 255, 255) | rgb(255, 255, 255)": {
+			"Default": "light, dark, express",
+			"Info": "light, dark, express",
+			"Positive": "light, dark, express",
+			"Negative": "light, dark, express",
+			"Long message": "light, dark, express"
+		},
+		"spectrum-UIIcon--large: rgba(0, 0, 0, 0) | rgb(255, 255, 255) | rgb(255, 255, 255) | rgb(255, 255, 255)": {
+			"Default": "light, dark, express",
+			"Info": "light, dark, express",
+			"Positive": "light, dark, express",
+			"Negative": "light, dark, express",
+			"Long message": "light, dark, express"
+		},
+		"spectrum-UIIcon--medium: rgba(0, 0, 0, 0) | rgb(255, 255, 255) | rgb(255, 255, 255) | rgb(255, 255, 255)": {
+			"Default": "light, dark, express",
+			"Info": "light, dark, express",
+			"Positive": "light, dark, express",
+			"Negative": "light, dark, express",
+			"Long message": "light, dark, express"
+		},
+		"spectrum-Toast: rgb(109, 109, 109) | rgb(109, 109, 109) | rgb(109, 109, 109) | rgb(0, 0, 0)": {
+			"Default": "dark"
+		},
+		"spectrum-Toast-body: rgba(0, 0, 0, 0) | rgb(109, 109, 109) | rgb(109, 109, 109) | rgb(0, 0, 0)": {
+			"Default": "dark"
+		},
+		"spectrum-Toast-buttons: rgba(0, 0, 0, 0) | rgb(109, 109, 109) | rgb(109, 109, 109) | rgb(0, 0, 0)": {
+			"Default": "dark"
+		},
+		"spectrum-CloseButton-host: rgba(0, 0, 0, 0) | rgb(109, 109, 109) | rgb(109, 109, 109) | rgb(0, 0, 0)": {
+			"Default": "dark"
+		},
+		"spectrum-CloseButton: rgba(0, 0, 0, 0) | rgba(0, 0, 0, 0) | rgb(109, 109, 109) | rgb(0, 0, 0)": {
+			"Default": "dark"
+		},
+		"spectrum-Toast: rgb(59, 99, 251) | rgb(59, 99, 251) | rgb(59, 99, 251) | rgb(0, 0, 0)": {
+			"Info": "light, express",
+			"Long message": "light, express"
+		},
+		"spectrum-Toast-typeIcon: rgba(0, 0, 0, 0) | rgb(255, 255, 255) | rgb(255, 255, 255) | rgb(255, 255, 255)": {
+			"Info": "light, dark, express",
+			"Positive": "light, dark, express",
+			"Negative": "light, dark, express",
+			"Long message": "light, dark, express",
+			"Not dismissable": "light, dark, express"
+		},
+		"spectrum-Toast-body: rgba(0, 0, 0, 0) | rgb(59, 99, 251) | rgb(59, 99, 251) | rgb(0, 0, 0)": {
+			"Info": "light, express",
+			"Long message": "light, express"
+		},
+		"spectrum-Button-host: rgba(0, 0, 0, 0) | rgb(59, 99, 251) | rgb(59, 99, 251) | rgb(0, 0, 0)": {
+			"Info": "light, express",
+			"Long message": "light, express"
+		},
+		"spectrum-Button: rgba(0, 0, 0, 0) | rgb(255, 255, 255) | rgb(255, 255, 255) | rgb(0, 0, 0)": {
+			"Info": "light, dark, express",
+			"Negative": "light, dark, express",
+			"Long message": "light, dark, express"
+		},
+		"spectrum-Button-content: rgba(0, 0, 0, 0) | rgb(255, 255, 255) | rgb(255, 255, 255) | rgb(0, 0, 0)": {
+			"Info": "light, dark, express",
+			"Negative": "light, dark, express",
+			"Long message": "light, dark, express"
+		},
+		"spectrum-Button-label: rgba(0, 0, 0, 0) | rgb(255, 255, 255) | rgb(255, 255, 255) | rgb(0, 0, 0)": {
+			"Info": "light, dark, express",
+			"Negative": "light, dark, express",
+			"Long message": "light, dark, express"
+		},
+		"spectrum-Button-status: rgba(0, 0, 0, 0) | rgb(59, 99, 251) | rgb(59, 99, 251) | rgb(0, 0, 0)": {
+			"Info": "light, express",
+			"Long message": "light, express"
+		},
+		"spectrum-Toast-buttons: rgba(0, 0, 0, 0) | rgb(59, 99, 251) | rgb(59, 99, 251) | rgb(0, 0, 0)": {
+			"Info": "light, express",
+			"Long message": "light, express"
+		},
+		"spectrum-CloseButton-host: rgba(0, 0, 0, 0) | rgb(59, 99, 251) | rgb(59, 99, 251) | rgb(0, 0, 0)": {
+			"Info": "light, express",
+			"Long message": "light, express"
+		},
+		"spectrum-CloseButton: rgba(0, 0, 0, 0) | rgba(0, 0, 0, 0) | rgb(59, 99, 251) | rgb(0, 0, 0)": {
+			"Info": "light, express",
+			"Long message": "light, express"
+		},
+		"spectrum-Toast: rgb(64, 105, 253) | rgb(64, 105, 253) | rgb(64, 105, 253) | rgb(0, 0, 0)": {
+			"Info": "dark",
+			"Long message": "dark"
+		},
+		"spectrum-Toast-body: rgba(0, 0, 0, 0) | rgb(64, 105, 253) | rgb(64, 105, 253) | rgb(0, 0, 0)": {
+			"Info": "dark",
+			"Long message": "dark"
+		},
+		"spectrum-Button-host: rgba(0, 0, 0, 0) | rgb(64, 105, 253) | rgb(64, 105, 253) | rgb(0, 0, 0)": {
+			"Info": "dark",
+			"Long message": "dark"
+		},
+		"spectrum-Button-status: rgba(0, 0, 0, 0) | rgb(64, 105, 253) | rgb(64, 105, 253) | rgb(0, 0, 0)": {
+			"Info": "dark",
+			"Long message": "dark"
+		},
+		"spectrum-Toast-buttons: rgba(0, 0, 0, 0) | rgb(64, 105, 253) | rgb(64, 105, 253) | rgb(0, 0, 0)": {
+			"Info": "dark",
+			"Long message": "dark"
+		},
+		"spectrum-CloseButton-host: rgba(0, 0, 0, 0) | rgb(64, 105, 253) | rgb(64, 105, 253) | rgb(0, 0, 0)": {
+			"Info": "dark",
+			"Long message": "dark"
+		},
+		"spectrum-CloseButton: rgba(0, 0, 0, 0) | rgba(0, 0, 0, 0) | rgb(64, 105, 253) | rgb(0, 0, 0)": {
+			"Info": "dark",
+			"Long message": "dark"
+		},
+		"spectrum-Toast: rgb(5, 131, 78) | rgb(5, 131, 78) | rgb(5, 131, 78) | rgb(0, 0, 0)": {
+			"Positive": "light, express",
+			"Not dismissable": "light, express"
+		},
+		"spectrum-Toast-body: rgba(0, 0, 0, 0) | rgb(5, 131, 78) | rgb(5, 131, 78) | rgb(0, 0, 0)": {
+			"Positive": "light, express",
+			"Not dismissable": "light, express"
+		},
+		"spectrum-Toast-buttons: rgba(0, 0, 0, 0) | rgb(5, 131, 78) | rgb(5, 131, 78) | rgb(0, 0, 0)": {
+			"Positive": "light, express"
+		},
+		"spectrum-CloseButton-host: rgba(0, 0, 0, 0) | rgb(5, 131, 78) | rgb(5, 131, 78) | rgb(0, 0, 0)": {
+			"Positive": "light, express"
+		},
+		"spectrum-CloseButton: rgba(0, 0, 0, 0) | rgba(0, 0, 0, 0) | rgb(5, 131, 78) | rgb(0, 0, 0)": {
+			"Positive": "light, express"
+		},
+		"spectrum-Toast: rgb(6, 136, 80) | rgb(6, 136, 80) | rgb(6, 136, 80) | rgb(0, 0, 0)": {
+			"Positive": "dark",
+			"Not dismissable": "dark"
+		},
+		"spectrum-Toast-body: rgba(0, 0, 0, 0) | rgb(6, 136, 80) | rgb(6, 136, 80) | rgb(0, 0, 0)": {
+			"Positive": "dark",
+			"Not dismissable": "dark"
+		},
+		"spectrum-Toast-buttons: rgba(0, 0, 0, 0) | rgb(6, 136, 80) | rgb(6, 136, 80) | rgb(0, 0, 0)": {
+			"Positive": "dark"
+		},
+		"spectrum-CloseButton-host: rgba(0, 0, 0, 0) | rgb(6, 136, 80) | rgb(6, 136, 80) | rgb(0, 0, 0)": {
+			"Positive": "dark"
+		},
+		"spectrum-CloseButton: rgba(0, 0, 0, 0) | rgba(0, 0, 0, 0) | rgb(6, 136, 80) | rgb(0, 0, 0)": {
+			"Positive": "dark"
+		},
+		"spectrum-Toast: rgb(215, 50, 32) | rgb(215, 50, 32) | rgb(215, 50, 32) | rgb(0, 0, 0)": {
+			"Negative": "light, express"
+		},
+		"spectrum-Toast-body: rgba(0, 0, 0, 0) | rgb(215, 50, 32) | rgb(215, 50, 32) | rgb(0, 0, 0)": {
+			"Negative": "light, express"
+		},
+		"spectrum-Button-host: rgba(0, 0, 0, 0) | rgb(215, 50, 32) | rgb(215, 50, 32) | rgb(0, 0, 0)": {
+			"Negative": "light, express"
+		},
+		"spectrum-Button-status: rgba(0, 0, 0, 0) | rgb(215, 50, 32) | rgb(215, 50, 32) | rgb(0, 0, 0)": {
+			"Negative": "light, express"
+		},
+		"spectrum-Toast-buttons: rgba(0, 0, 0, 0) | rgb(215, 50, 32) | rgb(215, 50, 32) | rgb(0, 0, 0)": {
+			"Negative": "light, express"
+		},
+		"spectrum-CloseButton-host: rgba(0, 0, 0, 0) | rgb(215, 50, 32) | rgb(215, 50, 32) | rgb(0, 0, 0)": {
+			"Negative": "light, express"
+		},
+		"spectrum-CloseButton: rgba(0, 0, 0, 0) | rgba(0, 0, 0, 0) | rgb(215, 50, 32) | rgb(0, 0, 0)": {
+			"Negative": "light, express"
+		},
+		"spectrum-Toast: rgb(223, 52, 34) | rgb(223, 52, 34) | rgb(223, 52, 34) | rgb(0, 0, 0)": {
+			"Negative": "dark"
+		},
+		"spectrum-Toast-body: rgba(0, 0, 0, 0) | rgb(223, 52, 34) | rgb(223, 52, 34) | rgb(0, 0, 0)": {
+			"Negative": "dark"
+		},
+		"spectrum-Button-host: rgba(0, 0, 0, 0) | rgb(223, 52, 34) | rgb(223, 52, 34) | rgb(0, 0, 0)": {
+			"Negative": "dark"
+		},
+		"spectrum-Button-status: rgba(0, 0, 0, 0) | rgb(223, 52, 34) | rgb(223, 52, 34) | rgb(0, 0, 0)": {
+			"Negative": "dark"
+		},
+		"spectrum-Toast-buttons: rgba(0, 0, 0, 0) | rgb(223, 52, 34) | rgb(223, 52, 34) | rgb(0, 0, 0)": {
+			"Negative": "dark"
+		},
+		"spectrum-CloseButton-host: rgba(0, 0, 0, 0) | rgb(223, 52, 34) | rgb(223, 52, 34) | rgb(0, 0, 0)": {
+			"Negative": "dark"
+		},
+		"spectrum-CloseButton: rgba(0, 0, 0, 0) | rgba(0, 0, 0, 0) | rgb(223, 52, 34) | rgb(0, 0, 0)": {
+			"Negative": "dark"
+		}
+	}
+}

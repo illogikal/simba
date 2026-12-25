@@ -1,0 +1,170 @@
+{
+	"presets": [
+		"Default",
+		"Quiet",
+		"Counting in quarters",
+		"Buttons only",
+		"Invalid",
+		"Disabled"
+	],
+	"rows": {
+		"spectrum-Stepper: rgba(0, 0, 0, 0) | rgb(41, 41, 41) | rgb(41, 41, 41) | rgb(0, 0, 0)": {
+			"every preset": "light, express"
+		},
+		"spectrum-Stepper-textfield: rgba(0, 0, 0, 0) | rgb(41, 41, 41) | rgb(41, 41, 41) | rgb(0, 0, 0)": {
+			"every preset": "light, express"
+		},
+		"spectrum-Stepper-input: rgb(255, 255, 255) | rgb(143, 143, 143) | rgb(41, 41, 41) | rgb(0, 0, 0)": {
+			"Default": "light, express",
+			"Counting in quarters": "light, express"
+		},
+		"spectrum-Stepper-buttons: rgb(233, 233, 233) | rgb(143, 143, 143) | rgb(41, 41, 41) | rgb(0, 0, 0)": {
+			"Default": "light, express",
+			"Counting in quarters": "light, express",
+			"Buttons only": "light, express"
+		},
+		"spectrum-InfieldButton-host: rgba(0, 0, 0, 0) | rgb(41, 41, 41) | rgb(41, 41, 41) | rgb(0, 0, 0)": {
+			"every preset": "light ×2, express ×2"
+		},
+		"spectrum-InfieldButton: rgba(0, 0, 0, 0) | rgb(0, 0, 0) | rgb(0, 0, 0) | rgb(0, 0, 0)": {
+			"Default": "light, express",
+			"Quiet": "light ×2, express ×2",
+			"Counting in quarters": "light ×2, express ×2",
+			"Buttons only": "light ×2, express ×2",
+			"Invalid": "light, express"
+		},
+		"spectrum-InfieldButton-fill: rgb(233, 233, 233) | rgb(143, 143, 143) | rgb(0, 0, 0) | rgb(0, 0, 0)": {
+			"Default": "light, express",
+			"Counting in quarters": "light ×2, express ×2",
+			"Buttons only": "light ×2, express ×2"
+		},
+		"spectrum-InfieldButton-icon: rgba(0, 0, 0, 0) | rgb(41, 41, 41) | rgb(41, 41, 41) | rgb(41, 41, 41)": {
+			"Default": "light, express",
+			"Quiet": "light ×2, express ×2",
+			"Counting in quarters": "light ×2, express ×2",
+			"Buttons only": "light ×2, express ×2",
+			"Invalid": "light, express"
+		},
+		"spectrum-InfieldButton: rgba(0, 0, 0, 0) | rgba(118, 118, 118, 0.3) | rgba(16, 16, 16, 0.3) | rgb(0, 0, 0)": {
+			"Default": "light, express",
+			"Invalid": "light, express",
+			"Disabled": "light ×2, express ×2"
+		},
+		"spectrum-InfieldButton-fill: rgb(233, 233, 233) | rgb(218, 218, 218) | rgba(16, 16, 16, 0.3) | rgb(0, 0, 0)": {
+			"Default": "light, express",
+			"Invalid": "light, express",
+			"Disabled": "light ×2, express ×2"
+		},
+		"spectrum-InfieldButton-icon: rgba(0, 0, 0, 0) | rgb(198, 198, 198) | rgb(198, 198, 198) | rgb(198, 198, 198)": {
+			"Default": "light, express",
+			"Invalid": "light, express",
+			"Disabled": "light ×2, express ×2"
+		},
+		"spectrum-Stepper: rgba(0, 0, 0, 0) | rgb(219, 219, 219) | rgb(219, 219, 219) | rgb(0, 0, 0)": {
+			"every preset": "dark"
+		},
+		"spectrum-Stepper-textfield: rgba(0, 0, 0, 0) | rgb(219, 219, 219) | rgb(219, 219, 219) | rgb(0, 0, 0)": {
+			"every preset": "dark"
+		},
+		"spectrum-Stepper-input: rgb(17, 17, 17) | rgb(109, 109, 109) | rgb(219, 219, 219) | rgb(0, 0, 0)": {
+			"Default": "dark",
+			"Counting in quarters": "dark"
+		},
+		"spectrum-Stepper-buttons: rgb(44, 44, 44) | rgb(109, 109, 109) | rgb(219, 219, 219) | rgb(0, 0, 0)": {
+			"Default": "dark",
+			"Counting in quarters": "dark",
+			"Buttons only": "dark"
+		},
+		"spectrum-InfieldButton-host: rgba(0, 0, 0, 0) | rgb(219, 219, 219) | rgb(219, 219, 219) | rgb(0, 0, 0)": {
+			"every preset": "dark ×2"
+		},
+		"spectrum-InfieldButton: rgba(0, 0, 0, 0) | rgb(255, 255, 255) | rgb(255, 255, 255) | rgb(0, 0, 0)": {
+			"Default": "dark",
+			"Quiet": "dark ×2",
+			"Counting in quarters": "dark ×2",
+			"Buttons only": "dark ×2",
+			"Invalid": "dark"
+		},
+		"spectrum-InfieldButton-fill: rgb(44, 44, 44) | rgb(109, 109, 109) | rgb(255, 255, 255) | rgb(0, 0, 0)": {
+			"Default": "dark",
+			"Counting in quarters": "dark ×2",
+			"Buttons only": "dark ×2"
+		},
+		"spectrum-InfieldButton-icon: rgba(0, 0, 0, 0) | rgb(219, 219, 219) | rgb(219, 219, 219) | rgb(219, 219, 219)": {
+			"Default": "dark",
+			"Quiet": "dark ×2",
+			"Counting in quarters": "dark ×2",
+			"Buttons only": "dark ×2",
+			"Invalid": "dark"
+		},
+		"spectrum-InfieldButton: rgba(0, 0, 0, 0) | rgba(195, 195, 195, 0.3) | rgba(255, 255, 255, 0.3) | rgb(0, 0, 0)": {
+			"Default": "dark",
+			"Invalid": "dark",
+			"Disabled": "dark ×2"
+		},
+		"spectrum-InfieldButton-fill: rgb(44, 44, 44) | rgb(57, 57, 57) | rgba(255, 255, 255, 0.3) | rgb(0, 0, 0)": {
+			"Default": "dark",
+			"Invalid": "dark",
+			"Disabled": "dark ×2"
+		},
+		"spectrum-InfieldButton-icon: rgba(0, 0, 0, 0) | rgb(68, 68, 68) | rgb(68, 68, 68) | rgb(68, 68, 68)": {
+			"Default": "dark",
+			"Invalid": "dark",
+			"Disabled": "dark ×2"
+		},
+		"spectrum-Stepper-input: rgba(0, 0, 0, 0) | rgb(143, 143, 143) | rgb(41, 41, 41) | rgb(0, 0, 0)": {
+			"Quiet": "light, express"
+		},
+		"spectrum-Stepper-buttons: rgba(0, 0, 0, 0) | rgb(143, 143, 143) | rgb(41, 41, 41) | rgb(0, 0, 0)": {
+			"Quiet": "light, express"
+		},
+		"spectrum-InfieldButton-fill: rgba(0, 0, 0, 0) | rgb(143, 143, 143) | rgb(0, 0, 0) | rgb(0, 0, 0)": {
+			"Quiet": "light ×2, express ×2"
+		},
+		"spectrum-Stepper-input: rgba(0, 0, 0, 0) | rgb(109, 109, 109) | rgb(219, 219, 219) | rgb(0, 0, 0)": {
+			"Quiet": "dark"
+		},
+		"spectrum-Stepper-buttons: rgba(0, 0, 0, 0) | rgb(109, 109, 109) | rgb(219, 219, 219) | rgb(0, 0, 0)": {
+			"Quiet": "dark"
+		},
+		"spectrum-InfieldButton-fill: rgba(0, 0, 0, 0) | rgb(109, 109, 109) | rgb(255, 255, 255) | rgb(0, 0, 0)": {
+			"Quiet": "dark ×2"
+		},
+		"spectrum-Stepper-input: rgba(0, 0, 0, 0) | rgba(0, 0, 0, 0) | rgb(41, 41, 41) | rgb(0, 0, 0)": {
+			"Buttons only": "light, express"
+		},
+		"spectrum-Stepper-input: rgba(0, 0, 0, 0) | rgba(0, 0, 0, 0) | rgb(219, 219, 219) | rgb(0, 0, 0)": {
+			"Buttons only": "dark"
+		},
+		"spectrum-Stepper-input: rgb(255, 255, 255) | rgb(215, 50, 32) | rgb(41, 41, 41) | rgb(0, 0, 0)": {
+			"Invalid": "light, express"
+		},
+		"spectrum-Stepper-buttons: rgb(233, 233, 233) | rgb(215, 50, 32) | rgb(41, 41, 41) | rgb(0, 0, 0)": {
+			"Invalid": "light, express"
+		},
+		"spectrum-InfieldButton-fill: rgb(233, 233, 233) | rgb(215, 50, 32) | rgb(0, 0, 0) | rgb(0, 0, 0)": {
+			"Invalid": "light, express"
+		},
+		"spectrum-Stepper-input: rgb(17, 17, 17) | rgb(252, 67, 46) | rgb(219, 219, 219) | rgb(0, 0, 0)": {
+			"Invalid": "dark"
+		},
+		"spectrum-Stepper-buttons: rgb(44, 44, 44) | rgb(252, 67, 46) | rgb(219, 219, 219) | rgb(0, 0, 0)": {
+			"Invalid": "dark"
+		},
+		"spectrum-InfieldButton-fill: rgb(44, 44, 44) | rgb(252, 67, 46) | rgb(255, 255, 255) | rgb(0, 0, 0)": {
+			"Invalid": "dark"
+		},
+		"spectrum-Stepper-input: rgb(255, 255, 255) | rgb(218, 218, 218) | rgb(198, 198, 198) | rgb(0, 0, 0)": {
+			"Disabled": "light, express"
+		},
+		"spectrum-Stepper-buttons: rgb(248, 248, 248) | rgb(143, 143, 143) | rgb(41, 41, 41) | rgb(0, 0, 0)": {
+			"Disabled": "light, express"
+		},
+		"spectrum-Stepper-input: rgb(17, 17, 17) | rgb(57, 57, 57) | rgb(68, 68, 68) | rgb(0, 0, 0)": {
+			"Disabled": "dark"
+		},
+		"spectrum-Stepper-buttons: rgb(27, 27, 27) | rgb(109, 109, 109) | rgb(219, 219, 219) | rgb(0, 0, 0)": {
+			"Disabled": "dark"
+		}
+	}
+}

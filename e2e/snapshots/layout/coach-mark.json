@@ -1,0 +1,527 @@
+{
+	"Default": {
+		"top": 0,
+		"height": 391,
+		"parts": [
+			{
+				"part": "spectrum-CoachMark-image-wrapper",
+				"top": 0,
+				"width": 294,
+				"height": 222
+			},
+			{
+				"part": "spectrum-CoachMark-image",
+				"top": 0,
+				"width": 294,
+				"height": 222
+			},
+			{
+				"part": "spectrum-CoachMark-header",
+				"top": 222,
+				"height": 45
+			},
+			{
+				"part": "spectrum-CoachMark-title",
+				"top": 246,
+				"height": 21
+			},
+			{
+				"part": "spectrum-CoachMark-action-menu",
+				"top": 256,
+				"width": 0,
+				"height": 0
+			},
+			{
+				"part": "spectrum-CoachMark-content",
+				"top": 279,
+				"height": 42
+			},
+			{
+				"part": "spectrum-CoachMark-footer",
+				"top": 337,
+				"height": 54
+			},
+			{
+				"part": "spectrum-CoachMark-step",
+				"top": 337,
+				"height": 21
+			},
+			{
+				"part": "spectrum-CoachMark-buttongroup",
+				"top": 343,
+				"height": 24
+			},
+			{
+				"part": "spectrum-Button-host",
+				"top": 343,
+				"height": 24
+			},
+			{
+				"part": "spectrum-Button",
+				"top": 343,
+				"height": 24
+			},
+			{
+				"part": "spectrum-Button-content",
+				"top": -342,
+				"height": 0
+			},
+			{
+				"part": "spectrum-Button-label",
+				"top": 345,
+				"height": 19
+			},
+			{
+				"part": "spectrum-Button-status",
+				"top": 342,
+				"width": 1,
+				"height": 1
+			},
+			{
+				"part": "spectrum-Button-host",
+				"top": 343,
+				"height": 24
+			},
+			{
+				"part": "spectrum-Button",
+				"top": 343,
+				"height": 24
+			},
+			{
+				"part": "spectrum-Button-content",
+				"top": -342,
+				"height": 0
+			},
+			{
+				"part": "spectrum-Button-label",
+				"top": 345,
+				"height": 19
+			},
+			{
+				"part": "spectrum-Button-status",
+				"top": 342,
+				"width": 1,
+				"height": 1
+			}
+		]
+	},
+	"Shut": {
+		"top": 0,
+		"height": 391,
+		"parts": [
+			{
+				"part": "spectrum-CoachMark-image-wrapper",
+				"top": 0,
+				"width": 294,
+				"height": 222
+			},
+			{
+				"part": "spectrum-CoachMark-image",
+				"top": 0,
+				"width": 294,
+				"height": 222
+			},
+			{
+				"part": "spectrum-CoachMark-header",
+				"top": 222,
+				"height": 45
+			},
+			{
+				"part": "spectrum-CoachMark-title",
+				"top": 246,
+				"height": 21
+			},
+			{
+				"part": "spectrum-CoachMark-action-menu",
+				"top": 256,
+				"width": 0,
+				"height": 0
+			},
+			{
+				"part": "spectrum-CoachMark-content",
+				"top": 279,
+				"height": 42
+			},
+			{
+				"part": "spectrum-CoachMark-footer",
+				"top": 337,
+				"height": 54
+			},
+			{
+				"part": "spectrum-CoachMark-step",
+				"top": 337,
+				"height": 21
+			},
+			{
+				"part": "spectrum-CoachMark-buttongroup",
+				"top": 343,
+				"height": 24
+			},
+			{
+				"part": "spectrum-Button-host",
+				"top": 343,
+				"height": 24
+			},
+			{
+				"part": "spectrum-Button",
+				"top": 343,
+				"height": 24
+			},
+			{
+				"part": "spectrum-Button-content",
+				"top": -338,
+				"height": 0
+			},
+			{
+				"part": "spectrum-Button-label",
+				"top": 345,
+				"height": 19
+			},
+			{
+				"part": "spectrum-Button-status",
+				"top": 342,
+				"width": 1,
+				"height": 1
+			},
+			{
+				"part": "spectrum-Button-host",
+				"top": 343,
+				"height": 24
+			},
+			{
+				"part": "spectrum-Button",
+				"top": 343,
+				"height": 24
+			},
+			{
+				"part": "spectrum-Button-content",
+				"top": -338,
+				"height": 0
+			},
+			{
+				"part": "spectrum-Button-label",
+				"top": 345,
+				"height": 19
+			},
+			{
+				"part": "spectrum-Button-status",
+				"top": 342,
+				"width": 1,
+				"height": 1
+			}
+		]
+	},
+	"With a picture": {
+		"top": 0,
+		"height": 391,
+		"parts": [
+			{
+				"part": "spectrum-CoachMark-image-wrapper",
+				"top": 0,
+				"width": 294,
+				"height": 222
+			},
+			{
+				"part": "spectrum-CoachMark-image",
+				"top": 0,
+				"width": 294,
+				"height": 222
+			},
+			{
+				"part": "spectrum-CoachMark-header",
+				"top": 222,
+				"height": 45
+			},
+			{
+				"part": "spectrum-CoachMark-title",
+				"top": 246,
+				"height": 21
+			},
+			{
+				"part": "spectrum-CoachMark-action-menu",
+				"top": 256,
+				"width": 0,
+				"height": 0
+			},
+			{
+				"part": "spectrum-CoachMark-content",
+				"top": 279,
+				"height": 42
+			},
+			{
+				"part": "spectrum-CoachMark-footer",
+				"top": 337,
+				"height": 54
+			},
+			{
+				"part": "spectrum-CoachMark-step",
+				"top": 337,
+				"height": 21
+			},
+			{
+				"part": "spectrum-CoachMark-buttongroup",
+				"top": 343,
+				"height": 24
+			},
+			{
+				"part": "spectrum-Button-host",
+				"top": 343,
+				"height": 24
+			},
+			{
+				"part": "spectrum-Button",
+				"top": 343,
+				"height": 24
+			},
+			{
+				"part": "spectrum-Button-content",
+				"top": -342,
+				"height": 0
+			},
+			{
+				"part": "spectrum-Button-label",
+				"top": 345,
+				"height": 19
+			},
+			{
+				"part": "spectrum-Button-status",
+				"top": 342,
+				"width": 1,
+				"height": 1
+			},
+			{
+				"part": "spectrum-Button-host",
+				"top": 343,
+				"height": 24
+			},
+			{
+				"part": "spectrum-Button",
+				"top": 343,
+				"height": 24
+			},
+			{
+				"part": "spectrum-Button-content",
+				"top": -342,
+				"height": 0
+			},
+			{
+				"part": "spectrum-Button-label",
+				"top": 345,
+				"height": 19
+			},
+			{
+				"part": "spectrum-Button-status",
+				"top": 342,
+				"width": 1,
+				"height": 1
+			}
+		]
+	},
+	"On its own": {
+		"top": 0,
+		"height": 385,
+		"parts": [
+			{
+				"part": "spectrum-CoachMark-image-wrapper",
+				"top": 0,
+				"width": 294,
+				"height": 222
+			},
+			{
+				"part": "spectrum-CoachMark-image",
+				"top": 0,
+				"width": 294,
+				"height": 222
+			},
+			{
+				"part": "spectrum-CoachMark-header",
+				"top": 222,
+				"height": 45
+			},
+			{
+				"part": "spectrum-CoachMark-title",
+				"top": 246,
+				"height": 21
+			},
+			{
+				"part": "spectrum-CoachMark-action-menu",
+				"top": 256,
+				"width": 0,
+				"height": 0
+			},
+			{
+				"part": "spectrum-CoachMark-content",
+				"top": 279,
+				"height": 42
+			},
+			{
+				"part": "spectrum-CoachMark-footer",
+				"top": 337,
+				"height": 48
+			},
+			{
+				"part": "spectrum-CoachMark-buttongroup",
+				"top": 337,
+				"height": 24
+			},
+			{
+				"part": "spectrum-Button-host",
+				"top": 337,
+				"height": 24
+			},
+			{
+				"part": "spectrum-Button",
+				"top": 337,
+				"height": 24
+			},
+			{
+				"part": "spectrum-Button-content",
+				"top": -342,
+				"height": 0
+			},
+			{
+				"part": "spectrum-Button-label",
+				"top": 339,
+				"height": 19
+			},
+			{
+				"part": "spectrum-Button-status",
+				"top": 336,
+				"width": 1,
+				"height": 1
+			},
+			{
+				"part": "spectrum-Button-host",
+				"top": 337,
+				"height": 24
+			},
+			{
+				"part": "spectrum-Button",
+				"top": 337,
+				"height": 24
+			},
+			{
+				"part": "spectrum-Button-content",
+				"top": -342,
+				"height": 0
+			},
+			{
+				"part": "spectrum-Button-label",
+				"top": 339,
+				"height": 19
+			},
+			{
+				"part": "spectrum-Button-status",
+				"top": 336,
+				"width": 1,
+				"height": 1
+			}
+		]
+	},
+	"Narrow": {
+		"top": 0,
+		"height": 391,
+		"parts": [
+			{
+				"part": "spectrum-CoachMark-image-wrapper",
+				"top": 0,
+				"width": 294,
+				"height": 222
+			},
+			{
+				"part": "spectrum-CoachMark-image",
+				"top": 0,
+				"width": 294,
+				"height": 222
+			},
+			{
+				"part": "spectrum-CoachMark-header",
+				"top": 222,
+				"height": 45
+			},
+			{
+				"part": "spectrum-CoachMark-title",
+				"top": 246,
+				"height": 21
+			},
+			{
+				"part": "spectrum-CoachMark-action-menu",
+				"top": -342,
+				"width": 0,
+				"height": 0
+			},
+			{
+				"part": "spectrum-CoachMark-content",
+				"top": 279,
+				"height": 42
+			},
+			{
+				"part": "spectrum-CoachMark-footer",
+				"top": 337,
+				"height": 54
+			},
+			{
+				"part": "spectrum-CoachMark-step",
+				"top": 337,
+				"height": 21
+			},
+			{
+				"part": "spectrum-CoachMark-buttongroup",
+				"top": -342,
+				"height": 0
+			},
+			{
+				"part": "spectrum-Button-host",
+				"top": -342,
+				"height": 0
+			},
+			{
+				"part": "spectrum-Button",
+				"top": -342,
+				"height": 0
+			},
+			{
+				"part": "spectrum-Button-content",
+				"top": -342,
+				"height": 0
+			},
+			{
+				"part": "spectrum-Button-label",
+				"top": -342,
+				"height": 0
+			},
+			{
+				"part": "spectrum-Button-status",
+				"top": -342,
+				"width": 0,
+				"height": 0
+			},
+			{
+				"part": "spectrum-Button-host",
+				"top": -342,
+				"height": 0
+			},
+			{
+				"part": "spectrum-Button",
+				"top": -342,
+				"height": 0
+			},
+			{
+				"part": "spectrum-Button-content",
+				"top": -342,
+				"height": 0
+			},
+			{
+				"part": "spectrum-Button-label",
+				"top": -342,
+				"height": 0
+			},
+			{
+				"part": "spectrum-Button-status",
+				"top": -342,
+				"width": 0,
+				"height": 0
+			}
+		]
+	}
+}

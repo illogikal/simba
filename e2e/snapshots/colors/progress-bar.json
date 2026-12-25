@@ -1,0 +1,64 @@
+{
+	"presets": [
+		"A color of its own",
+		"Default",
+		"No value yet",
+		"Label beside it",
+		"Words of its own",
+		"Large"
+	],
+	"rows": {
+		"spectrum-ProgressBar: rgba(0, 0, 0, 0) | rgb(41, 41, 41) | rgb(41, 41, 41) | rgb(0, 0, 0)": {
+			"every preset": "light, express"
+		},
+		"spectrum-ProgressBar-label: rgba(0, 0, 0, 0) | rgb(41, 41, 41) | rgb(41, 41, 41) | rgb(0, 0, 0)": {
+			"every preset": "light, express"
+		},
+		"spectrum-ProgressBar-percentage: rgba(0, 0, 0, 0) | rgb(41, 41, 41) | rgb(41, 41, 41) | rgb(0, 0, 0)": {
+			"A color of its own": "light, express",
+			"Default": "light, express",
+			"Label beside it": "light, express",
+			"Words of its own": "light, express",
+			"Large": "light, express"
+		},
+		"spectrum-ProgressBar-track: rgb(225, 225, 225) | rgb(41, 41, 41) | rgb(41, 41, 41) | rgb(0, 0, 0)": {
+			"every preset": "light, express"
+		},
+		"spectrum-ProgressBar-fill: rgb(109, 70, 255) | rgb(41, 41, 41) | rgb(41, 41, 41) | rgb(0, 0, 0)": {
+			"A color of its own": "light, express"
+		},
+		"spectrum-ProgressBar: rgba(0, 0, 0, 0) | rgb(219, 219, 219) | rgb(219, 219, 219) | rgb(0, 0, 0)": {
+			"every preset": "dark"
+		},
+		"spectrum-ProgressBar-label: rgba(0, 0, 0, 0) | rgb(219, 219, 219) | rgb(219, 219, 219) | rgb(0, 0, 0)": {
+			"every preset": "dark"
+		},
+		"spectrum-ProgressBar-percentage: rgba(0, 0, 0, 0) | rgb(219, 219, 219) | rgb(219, 219, 219) | rgb(0, 0, 0)": {
+			"A color of its own": "dark",
+			"Default": "dark",
+			"Label beside it": "dark",
+			"Words of its own": "dark",
+			"Large": "dark"
+		},
+		"spectrum-ProgressBar-track: rgb(50, 50, 50) | rgb(219, 219, 219) | rgb(219, 219, 219) | rgb(0, 0, 0)": {
+			"every preset": "dark"
+		},
+		"spectrum-ProgressBar-fill: rgb(109, 70, 255) | rgb(219, 219, 219) | rgb(219, 219, 219) | rgb(0, 0, 0)": {
+			"A color of its own": "dark"
+		},
+		"spectrum-ProgressBar-fill: rgb(59, 99, 251) | rgb(41, 41, 41) | rgb(41, 41, 41) | rgb(0, 0, 0)": {
+			"Default": "light, express",
+			"No value yet": "light, express",
+			"Label beside it": "light, express",
+			"Words of its own": "light, express",
+			"Large": "light, express"
+		},
+		"spectrum-ProgressBar-fill: rgb(86, 129, 255) | rgb(219, 219, 219) | rgb(219, 219, 219) | rgb(0, 0, 0)": {
+			"Default": "dark",
+			"No value yet": "dark",
+			"Label beside it": "dark",
+			"Words of its own": "dark",
+			"Large": "dark"
+		}
+	}
+}

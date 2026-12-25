@@ -1,0 +1,263 @@
+{
+	"Default": {
+		"top": 0,
+		"height": 420,
+		"parts": [
+			{
+				"part": "spectrum-ScrollMenu-menu",
+				"top": 0,
+				"height": 220
+			},
+			{
+				"part": "spectrum-Tabs",
+				"top": 0,
+				"height": 220
+			},
+			{
+				"part": "spectrum-Tabs-itemHost",
+				"top": 0,
+				"height": 52
+			},
+			{
+				"part": "spectrum-Tabs-item",
+				"top": 0,
+				"height": 48
+			},
+			{
+				"part": "spectrum-Tabs-itemLabel",
+				"top": 14,
+				"height": 18
+			},
+			{
+				"part": "spectrum-Tabs-itemHost",
+				"top": 56,
+				"height": 52
+			},
+			{
+				"part": "spectrum-Tabs-item",
+				"top": 56,
+				"height": 48
+			},
+			{
+				"part": "spectrum-Tabs-itemLabel",
+				"top": 70,
+				"height": 18
+			},
+			{
+				"part": "spectrum-Tabs-itemHost",
+				"top": 112,
+				"height": 52
+			},
+			{
+				"part": "spectrum-Tabs-item",
+				"top": 112,
+				"height": 48
+			},
+			{
+				"part": "spectrum-Tabs-itemLabel",
+				"top": 126,
+				"height": 18
+			},
+			{
+				"part": "spectrum-Tabs-itemHost",
+				"top": 168,
+				"height": 52
+			},
+			{
+				"part": "spectrum-Tabs-item",
+				"top": 168,
+				"height": 48
+			},
+			{
+				"part": "spectrum-Tabs-itemLabel",
+				"top": 182,
+				"height": 18
+			},
+			{
+				"part": "spectrum-Tabs-selectionIndicator",
+				"top": 0,
+				"width": 2,
+				"height": 52
+			},
+			{
+				"part": "spectrum-ScrollMenu-content",
+				"top": 0,
+				"height": 420
+			}
+		]
+	},
+	"Menu on the other side": {
+		"top": 0,
+		"height": 420,
+		"parts": [
+			{
+				"part": "spectrum-ScrollMenu-menu",
+				"top": 0,
+				"height": 220
+			},
+			{
+				"part": "spectrum-Tabs",
+				"top": 0,
+				"height": 220
+			},
+			{
+				"part": "spectrum-Tabs-itemHost",
+				"top": 0,
+				"height": 52
+			},
+			{
+				"part": "spectrum-Tabs-item",
+				"top": 0,
+				"height": 48
+			},
+			{
+				"part": "spectrum-Tabs-itemLabel",
+				"top": 14,
+				"height": 18
+			},
+			{
+				"part": "spectrum-Tabs-itemHost",
+				"top": 56,
+				"height": 52
+			},
+			{
+				"part": "spectrum-Tabs-item",
+				"top": 56,
+				"height": 48
+			},
+			{
+				"part": "spectrum-Tabs-itemLabel",
+				"top": 70,
+				"height": 18
+			},
+			{
+				"part": "spectrum-Tabs-itemHost",
+				"top": 112,
+				"height": 52
+			},
+			{
+				"part": "spectrum-Tabs-item",
+				"top": 112,
+				"height": 48
+			},
+			{
+				"part": "spectrum-Tabs-itemLabel",
+				"top": 126,
+				"height": 18
+			},
+			{
+				"part": "spectrum-Tabs-itemHost",
+				"top": 168,
+				"height": 52
+			},
+			{
+				"part": "spectrum-Tabs-item",
+				"top": 168,
+				"height": 48
+			},
+			{
+				"part": "spectrum-Tabs-itemLabel",
+				"top": 182,
+				"height": 18
+			},
+			{
+				"part": "spectrum-Tabs-selectionIndicator",
+				"top": 0,
+				"width": 2,
+				"height": 52
+			},
+			{
+				"part": "spectrum-ScrollMenu-content",
+				"top": 0,
+				"height": 420
+			}
+		]
+	},
+	"Wider menu": {
+		"top": 0,
+		"height": 420,
+		"parts": [
+			{
+				"part": "spectrum-ScrollMenu-menu",
+				"top": 0,
+				"height": 220
+			},
+			{
+				"part": "spectrum-Tabs",
+				"top": 0,
+				"height": 220
+			},
+			{
+				"part": "spectrum-Tabs-itemHost",
+				"top": 0,
+				"height": 52
+			},
+			{
+				"part": "spectrum-Tabs-item",
+				"top": 0,
+				"height": 48
+			},
+			{
+				"part": "spectrum-Tabs-itemLabel",
+				"top": 14,
+				"height": 18
+			},
+			{
+				"part": "spectrum-Tabs-itemHost",
+				"top": 56,
+				"height": 52
+			},
+			{
+				"part": "spectrum-Tabs-item",
+				"top": 56,
+				"height": 48
+			},
+			{
+				"part": "spectrum-Tabs-itemLabel",
+				"top": 70,
+				"height": 18
+			},
+			{
+				"part": "spectrum-Tabs-itemHost",
+				"top": 112,
+				"height": 52
+			},
+			{
+				"part": "spectrum-Tabs-item",
+				"top": 112,
+				"height": 48
+			},
+			{
+				"part": "spectrum-Tabs-itemLabel",
+				"top": 126,
+				"height": 18
+			},
+			{
+				"part": "spectrum-Tabs-itemHost",
+				"top": 168,
+				"height": 52
+			},
+			{
+				"part": "spectrum-Tabs-item",
+				"top": 168,
+				"height": 48
+			},
+			{
+				"part": "spectrum-Tabs-itemLabel",
+				"top": 182,
+				"height": 18
+			},
+			{
+				"part": "spectrum-Tabs-selectionIndicator",
+				"top": 0,
+				"width": 2,
+				"height": 52
+			},
+			{
+				"part": "spectrum-ScrollMenu-content",
+				"top": 0,
+				"height": 420
+			}
+		]
+	}
+}

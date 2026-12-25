@@ -1,0 +1,29 @@
+{
+	"presets": [
+		"Default",
+		"Large",
+		"Small",
+		"With words in the middle",
+		"Vertical"
+	],
+	"rows": {
+		"spectrum-Divider: rgb(225, 225, 225) | rgb(128, 128, 128) | rgb(128, 128, 128) | rgb(0, 0, 0)": {
+			"Default": "light, express",
+			"Small": "light, express",
+			"With words in the middle": "light, express",
+			"Vertical": "light, express"
+		},
+		"spectrum-Divider: rgb(50, 50, 50) | rgb(128, 128, 128) | rgb(128, 128, 128) | rgb(0, 0, 0)": {
+			"Default": "dark",
+			"Small": "dark",
+			"With words in the middle": "dark",
+			"Vertical": "dark"
+		},
+		"spectrum-Divider: rgb(41, 41, 41) | rgb(128, 128, 128) | rgb(128, 128, 128) | rgb(0, 0, 0)": {
+			"Large": "light, express"
+		},
+		"spectrum-Divider: rgb(219, 219, 219) | rgb(128, 128, 128) | rgb(128, 128, 128) | rgb(0, 0, 0)": {
+			"Large": "dark"
+		}
+	}
+}

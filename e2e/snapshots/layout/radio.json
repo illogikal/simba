@@ -1,0 +1,642 @@
+{
+	"Default": {
+		"top": 0,
+		"height": 173,
+		"parts": [
+			{
+				"part": "spectrum-FieldGroup-host",
+				"top": 0,
+				"height": 173
+			},
+			{
+				"part": "spectrum-FieldGroup",
+				"top": 0,
+				"height": 173
+			},
+			{
+				"part": "spectrum-FieldLabel-host",
+				"top": -301,
+				"height": 0
+			},
+			{
+				"part": "spectrum-FieldLabel",
+				"top": 0,
+				"height": 25
+			},
+			{
+				"part": "spectrum-FieldGroupInputLayout",
+				"top": 25,
+				"height": 116
+			},
+			{
+				"part": "spectrum-Radio-host",
+				"top": 25,
+				"height": 33
+			},
+			{
+				"part": "spectrum-Radio",
+				"top": 25,
+				"height": 33
+			},
+			{
+				"part": "spectrum-Radio-input",
+				"top": 25,
+				"width": 80,
+				"height": 33
+			},
+			{
+				"part": "spectrum-Radio-button",
+				"top": 34,
+				"width": 14,
+				"height": 14
+			},
+			{
+				"part": "spectrum-Radio-label",
+				"top": 31,
+				"height": 18
+			},
+			{
+				"part": "spectrum-Radio-host",
+				"top": 66,
+				"height": 33
+			},
+			{
+				"part": "spectrum-Radio",
+				"top": 66,
+				"height": 33
+			},
+			{
+				"part": "spectrum-Radio-input",
+				"top": 66,
+				"width": 70,
+				"height": 33
+			},
+			{
+				"part": "spectrum-Radio-button",
+				"top": 75,
+				"width": 14,
+				"height": 14
+			},
+			{
+				"part": "spectrum-Radio-label",
+				"top": 72,
+				"height": 18
+			},
+			{
+				"part": "spectrum-Radio-host",
+				"top": 107,
+				"height": 33
+			},
+			{
+				"part": "spectrum-Radio",
+				"top": 107,
+				"height": 33
+			},
+			{
+				"part": "spectrum-Radio-input",
+				"top": 107,
+				"width": 82,
+				"height": 33
+			},
+			{
+				"part": "spectrum-Radio-button",
+				"top": 116,
+				"width": 14,
+				"height": 14
+			},
+			{
+				"part": "spectrum-Radio-label",
+				"top": 113,
+				"height": 18
+			},
+			{
+				"part": "spectrum-FieldGroup-help",
+				"top": 148,
+				"height": 25
+			},
+			{
+				"part": "spectrum-HelpText-text",
+				"top": 148,
+				"height": 25
+			}
+		]
+	},
+	"In a row": {
+		"top": 0,
+		"height": 90,
+		"parts": [
+			{
+				"part": "spectrum-FieldGroup-host",
+				"top": 0,
+				"height": 90
+			},
+			{
+				"part": "spectrum-FieldGroup",
+				"top": 0,
+				"height": 90
+			},
+			{
+				"part": "spectrum-FieldLabel-host",
+				"top": -326,
+				"height": 0
+			},
+			{
+				"part": "spectrum-FieldLabel",
+				"top": 0,
+				"height": 25
+			},
+			{
+				"part": "spectrum-FieldGroupInputLayout",
+				"top": 25,
+				"height": 33
+			},
+			{
+				"part": "spectrum-Radio-host",
+				"top": 25,
+				"height": 33
+			},
+			{
+				"part": "spectrum-Radio",
+				"top": 25,
+				"height": 33
+			},
+			{
+				"part": "spectrum-Radio-input",
+				"top": 25,
+				"width": 80,
+				"height": 33
+			},
+			{
+				"part": "spectrum-Radio-button",
+				"top": 34,
+				"width": 14,
+				"height": 14
+			},
+			{
+				"part": "spectrum-Radio-label",
+				"top": 31,
+				"height": 18
+			},
+			{
+				"part": "spectrum-Radio-host",
+				"top": 25,
+				"height": 33
+			},
+			{
+				"part": "spectrum-Radio",
+				"top": 25,
+				"height": 33
+			},
+			{
+				"part": "spectrum-Radio-input",
+				"top": 25,
+				"width": 70,
+				"height": 33
+			},
+			{
+				"part": "spectrum-Radio-button",
+				"top": 34,
+				"width": 14,
+				"height": 14
+			},
+			{
+				"part": "spectrum-Radio-label",
+				"top": 31,
+				"height": 18
+			},
+			{
+				"part": "spectrum-Radio-host",
+				"top": 25,
+				"height": 33
+			},
+			{
+				"part": "spectrum-Radio",
+				"top": 25,
+				"height": 33
+			},
+			{
+				"part": "spectrum-Radio-input",
+				"top": 25,
+				"width": 82,
+				"height": 33
+			},
+			{
+				"part": "spectrum-Radio-button",
+				"top": 34,
+				"width": 14,
+				"height": 14
+			},
+			{
+				"part": "spectrum-Radio-label",
+				"top": 31,
+				"height": 18
+			},
+			{
+				"part": "spectrum-FieldGroup-help",
+				"top": 66,
+				"height": 25
+			},
+			{
+				"part": "spectrum-HelpText-text",
+				"top": 66,
+				"height": 25
+			}
+		]
+	},
+	"Emphasized": {
+		"top": 0,
+		"height": 173,
+		"parts": [
+			{
+				"part": "spectrum-FieldGroup-host",
+				"top": 0,
+				"height": 173
+			},
+			{
+				"part": "spectrum-FieldGroup",
+				"top": 0,
+				"height": 173
+			},
+			{
+				"part": "spectrum-FieldLabel-host",
+				"top": -301,
+				"height": 0
+			},
+			{
+				"part": "spectrum-FieldLabel",
+				"top": 0,
+				"height": 25
+			},
+			{
+				"part": "spectrum-FieldGroupInputLayout",
+				"top": 25,
+				"height": 116
+			},
+			{
+				"part": "spectrum-Radio-host",
+				"top": 25,
+				"height": 33
+			},
+			{
+				"part": "spectrum-Radio",
+				"top": 25,
+				"height": 33
+			},
+			{
+				"part": "spectrum-Radio-input",
+				"top": 25,
+				"width": 80,
+				"height": 33
+			},
+			{
+				"part": "spectrum-Radio-button",
+				"top": 34,
+				"width": 14,
+				"height": 14
+			},
+			{
+				"part": "spectrum-Radio-label",
+				"top": 31,
+				"height": 18
+			},
+			{
+				"part": "spectrum-Radio-host",
+				"top": 66,
+				"height": 33
+			},
+			{
+				"part": "spectrum-Radio",
+				"top": 66,
+				"height": 33
+			},
+			{
+				"part": "spectrum-Radio-input",
+				"top": 66,
+				"width": 70,
+				"height": 33
+			},
+			{
+				"part": "spectrum-Radio-button",
+				"top": 75,
+				"width": 14,
+				"height": 14
+			},
+			{
+				"part": "spectrum-Radio-label",
+				"top": 72,
+				"height": 18
+			},
+			{
+				"part": "spectrum-Radio-host",
+				"top": 107,
+				"height": 33
+			},
+			{
+				"part": "spectrum-Radio",
+				"top": 107,
+				"height": 33
+			},
+			{
+				"part": "spectrum-Radio-input",
+				"top": 107,
+				"width": 82,
+				"height": 33
+			},
+			{
+				"part": "spectrum-Radio-button",
+				"top": 116,
+				"width": 14,
+				"height": 14
+			},
+			{
+				"part": "spectrum-Radio-label",
+				"top": 113,
+				"height": 18
+			},
+			{
+				"part": "spectrum-FieldGroup-help",
+				"top": 148,
+				"height": 25
+			},
+			{
+				"part": "spectrum-HelpText-text",
+				"top": 148,
+				"height": 25
+			}
+		]
+	},
+	"Invalid": {
+		"top": 0,
+		"height": 174,
+		"parts": [
+			{
+				"part": "spectrum-FieldGroup-host",
+				"top": 0,
+				"height": 174
+			},
+			{
+				"part": "spectrum-FieldGroup",
+				"top": 0,
+				"height": 174
+			},
+			{
+				"part": "spectrum-FieldLabel-host",
+				"top": -301,
+				"height": 0
+			},
+			{
+				"part": "spectrum-FieldLabel",
+				"top": 0,
+				"height": 25
+			},
+			{
+				"part": "spectrum-FieldLabel-required",
+				"top": 4,
+				"width": 12,
+				"height": 15
+			},
+			{
+				"part": "spectrum-FieldLabel-requiredIcon",
+				"top": 8,
+				"width": 8,
+				"height": 8
+			},
+			{
+				"part": "spectrum-UIIcon--large",
+				"top": -301,
+				"width": 0,
+				"height": 0
+			},
+			{
+				"part": "spectrum-UIIcon--medium",
+				"top": 9,
+				"width": 6,
+				"height": 6
+			},
+			{
+				"part": "spectrum-FieldGroupInputLayout",
+				"top": 25,
+				"height": 116
+			},
+			{
+				"part": "spectrum-Radio-host",
+				"top": 25,
+				"height": 33
+			},
+			{
+				"part": "spectrum-Radio",
+				"top": 25,
+				"height": 33
+			},
+			{
+				"part": "spectrum-Radio-input",
+				"top": 25,
+				"width": 80,
+				"height": 33
+			},
+			{
+				"part": "spectrum-Radio-button",
+				"top": 34,
+				"width": 14,
+				"height": 14
+			},
+			{
+				"part": "spectrum-Radio-label",
+				"top": 31,
+				"height": 18
+			},
+			{
+				"part": "spectrum-Radio-host",
+				"top": 66,
+				"height": 33
+			},
+			{
+				"part": "spectrum-Radio",
+				"top": 66,
+				"height": 33
+			},
+			{
+				"part": "spectrum-Radio-input",
+				"top": 66,
+				"width": 70,
+				"height": 33
+			},
+			{
+				"part": "spectrum-Radio-button",
+				"top": 75,
+				"width": 14,
+				"height": 14
+			},
+			{
+				"part": "spectrum-Radio-label",
+				"top": 72,
+				"height": 18
+			},
+			{
+				"part": "spectrum-Radio-host",
+				"top": 107,
+				"height": 33
+			},
+			{
+				"part": "spectrum-Radio",
+				"top": 107,
+				"height": 33
+			},
+			{
+				"part": "spectrum-Radio-input",
+				"top": 107,
+				"width": 82,
+				"height": 33
+			},
+			{
+				"part": "spectrum-Radio-button",
+				"top": 116,
+				"width": 14,
+				"height": 14
+			},
+			{
+				"part": "spectrum-Radio-label",
+				"top": 113,
+				"height": 18
+			},
+			{
+				"part": "spectrum-FieldGroup-help",
+				"top": 148,
+				"height": 26
+			},
+			{
+				"part": "spectrum-HelpText-validationIcon",
+				"top": 148,
+				"width": 20,
+				"height": 26
+			},
+			{
+				"part": "spectrum-HelpText-text",
+				"top": 148,
+				"height": 26
+			}
+		]
+	},
+	"Read-only": {
+		"top": 0,
+		"height": 173,
+		"parts": [
+			{
+				"part": "spectrum-FieldGroup-host",
+				"top": 0,
+				"height": 173
+			},
+			{
+				"part": "spectrum-FieldGroup",
+				"top": 0,
+				"height": 173
+			},
+			{
+				"part": "spectrum-FieldLabel-host",
+				"top": -301,
+				"height": 0
+			},
+			{
+				"part": "spectrum-FieldLabel",
+				"top": 0,
+				"height": 25
+			},
+			{
+				"part": "spectrum-FieldGroupInputLayout",
+				"top": 25,
+				"height": 116
+			},
+			{
+				"part": "spectrum-Radio-host",
+				"top": 25,
+				"height": 33
+			},
+			{
+				"part": "spectrum-Radio",
+				"top": 25,
+				"height": 33
+			},
+			{
+				"part": "spectrum-Radio-input",
+				"top": 25,
+				"width": 80,
+				"height": 33
+			},
+			{
+				"part": "spectrum-Radio-button",
+				"top": 34,
+				"width": 14,
+				"height": 14
+			},
+			{
+				"part": "spectrum-Radio-label",
+				"top": 31,
+				"height": 18
+			},
+			{
+				"part": "spectrum-Radio-host",
+				"top": 66,
+				"height": 33
+			},
+			{
+				"part": "spectrum-Radio",
+				"top": 66,
+				"height": 33
+			},
+			{
+				"part": "spectrum-Radio-input",
+				"top": 66,
+				"width": 70,
+				"height": 33
+			},
+			{
+				"part": "spectrum-Radio-button",
+				"top": 75,
+				"width": 14,
+				"height": 14
+			},
+			{
+				"part": "spectrum-Radio-label",
+				"top": 72,
+				"height": 18
+			},
+			{
+				"part": "spectrum-Radio-host",
+				"top": 107,
+				"height": 33
+			},
+			{
+				"part": "spectrum-Radio",
+				"top": 107,
+				"height": 33
+			},
+			{
+				"part": "spectrum-Radio-input",
+				"top": 107,
+				"width": 82,
+				"height": 33
+			},
+			{
+				"part": "spectrum-Radio-button",
+				"top": 116,
+				"width": 14,
+				"height": 14
+			},
+			{
+				"part": "spectrum-Radio-label",
+				"top": 113,
+				"height": 18
+			},
+			{
+				"part": "spectrum-FieldGroup-help",
+				"top": 148,
+				"height": 25
+			},
+			{
+				"part": "spectrum-HelpText-text",
+				"top": 148,
+				"height": 25
+			}
+		]
+	}
+}

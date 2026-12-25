@@ -1,0 +1,148 @@
+{
+	"presets": [
+		"Default",
+		"With a close cross",
+		"Small",
+		"Filling the window"
+	],
+	"rows": {
+		"spectrum-Dialog: rgb(255, 255, 255) | rgb(41, 41, 41) | rgb(41, 41, 41) | rgb(0, 0, 0)": {
+			"every preset": "light, express"
+		},
+		"spectrum-Dialog-grid: rgba(0, 0, 0, 0) | rgb(41, 41, 41) | rgb(41, 41, 41) | rgb(0, 0, 0)": {
+			"every preset": "light, express"
+		},
+		"spectrum-Dialog-heading: rgba(0, 0, 0, 0) | rgb(19, 19, 19) | rgb(19, 19, 19) | rgb(0, 0, 0)": {
+			"every preset": "light, express"
+		},
+		"spectrum-Dialog-header: rgba(0, 0, 0, 0) | rgb(41, 41, 41) | rgb(41, 41, 41) | rgb(0, 0, 0)": {
+			"every preset": "light, express"
+		},
+		"spectrum-Dialog-divider: rgba(0, 0, 0, 0) | rgb(41, 41, 41) | rgb(41, 41, 41) | rgb(0, 0, 0)": {
+			"every preset": "light, express"
+		},
+		"spectrum-Divider: rgb(225, 225, 225) | rgb(128, 128, 128) | rgb(128, 128, 128) | rgb(0, 0, 0)": {
+			"every preset": "light, express"
+		},
+		"spectrum-Dialog-content: rgba(0, 0, 0, 0) | rgb(41, 41, 41) | rgb(41, 41, 41) | rgb(0, 0, 0)": {
+			"every preset": "light, express"
+		},
+		"spectrum-Dialog-footer: rgba(0, 0, 0, 0) | rgb(41, 41, 41) | rgb(41, 41, 41) | rgb(0, 0, 0)": {
+			"every preset": "light, express"
+		},
+		"spectrum-Dialog-buttonGroup: rgba(0, 0, 0, 0) | rgb(41, 41, 41) | rgb(41, 41, 41) | rgb(0, 0, 0)": {
+			"every preset": "light, express"
+		},
+		"spectrum-ButtonGroup-host: rgba(0, 0, 0, 0) | rgb(41, 41, 41) | rgb(41, 41, 41) | rgb(0, 0, 0)": {
+			"every preset": "light, express"
+		},
+		"spectrum-ButtonGroup: rgba(0, 0, 0, 0) | rgb(41, 41, 41) | rgb(41, 41, 41) | rgb(0, 0, 0)": {
+			"every preset": "light, express"
+		},
+		"spectrum-Button-host: rgba(0, 0, 0, 0) | rgb(41, 41, 41) | rgb(41, 41, 41) | rgb(0, 0, 0)": {
+			"every preset": "light ×2, express ×2"
+		},
+		"spectrum-Button: rgba(0, 0, 0, 0) | rgb(59, 99, 251) | rgb(59, 99, 251) | rgb(0, 0, 0)": {
+			"every preset": "light, express"
+		},
+		"spectrum-Button-content: rgba(0, 0, 0, 0) | rgb(59, 99, 251) | rgb(59, 99, 251) | rgb(0, 0, 0)": {
+			"every preset": "light, express"
+		},
+		"spectrum-Button-label: rgba(0, 0, 0, 0) | rgb(59, 99, 251) | rgb(59, 99, 251) | rgb(0, 0, 0)": {
+			"every preset": "light, express"
+		},
+		"spectrum-Button-status: rgba(0, 0, 0, 0) | rgb(41, 41, 41) | rgb(41, 41, 41) | rgb(0, 0, 0)": {
+			"every preset": "light ×2, express ×2"
+		},
+		"spectrum-Button: rgb(59, 99, 251) | rgba(0, 0, 0, 0) | rgb(255, 255, 255) | rgb(0, 0, 0)": {
+			"every preset": "light, express"
+		},
+		"spectrum-Button-content: rgba(0, 0, 0, 0) | rgb(255, 255, 255) | rgb(255, 255, 255) | rgb(0, 0, 0)": {
+			"every preset": "light, dark, express"
+		},
+		"spectrum-Button-label: rgba(0, 0, 0, 0) | rgb(255, 255, 255) | rgb(255, 255, 255) | rgb(0, 0, 0)": {
+			"every preset": "light, dark, express"
+		},
+		"spectrum-Dialog: rgb(34, 34, 34) | rgb(219, 219, 219) | rgb(219, 219, 219) | rgb(0, 0, 0)": {
+			"every preset": "dark"
+		},
+		"spectrum-Dialog-grid: rgba(0, 0, 0, 0) | rgb(219, 219, 219) | rgb(219, 219, 219) | rgb(0, 0, 0)": {
+			"every preset": "dark"
+		},
+		"spectrum-Dialog-heading: rgba(0, 0, 0, 0) | rgb(242, 242, 242) | rgb(242, 242, 242) | rgb(0, 0, 0)": {
+			"every preset": "dark"
+		},
+		"spectrum-Dialog-header: rgba(0, 0, 0, 0) | rgb(219, 219, 219) | rgb(219, 219, 219) | rgb(0, 0, 0)": {
+			"every preset": "dark"
+		},
+		"spectrum-Dialog-divider: rgba(0, 0, 0, 0) | rgb(219, 219, 219) | rgb(219, 219, 219) | rgb(0, 0, 0)": {
+			"every preset": "dark"
+		},
+		"spectrum-Divider: rgb(50, 50, 50) | rgb(128, 128, 128) | rgb(128, 128, 128) | rgb(0, 0, 0)": {
+			"every preset": "dark"
+		},
+		"spectrum-Dialog-content: rgba(0, 0, 0, 0) | rgb(219, 219, 219) | rgb(219, 219, 219) | rgb(0, 0, 0)": {
+			"every preset": "dark"
+		},
+		"spectrum-Dialog-footer: rgba(0, 0, 0, 0) | rgb(219, 219, 219) | rgb(219, 219, 219) | rgb(0, 0, 0)": {
+			"every preset": "dark"
+		},
+		"spectrum-Dialog-buttonGroup: rgba(0, 0, 0, 0) | rgb(219, 219, 219) | rgb(219, 219, 219) | rgb(0, 0, 0)": {
+			"every preset": "dark"
+		},
+		"spectrum-ButtonGroup-host: rgba(0, 0, 0, 0) | rgb(219, 219, 219) | rgb(219, 219, 219) | rgb(0, 0, 0)": {
+			"every preset": "dark"
+		},
+		"spectrum-ButtonGroup: rgba(0, 0, 0, 0) | rgb(219, 219, 219) | rgb(219, 219, 219) | rgb(0, 0, 0)": {
+			"every preset": "dark"
+		},
+		"spectrum-Button-host: rgba(0, 0, 0, 0) | rgb(219, 219, 219) | rgb(219, 219, 219) | rgb(0, 0, 0)": {
+			"every preset": "dark ×2"
+		},
+		"spectrum-Button: rgba(0, 0, 0, 0) | rgb(86, 129, 255) | rgb(86, 129, 255) | rgb(0, 0, 0)": {
+			"every preset": "dark"
+		},
+		"spectrum-Button-content: rgba(0, 0, 0, 0) | rgb(86, 129, 255) | rgb(86, 129, 255) | rgb(0, 0, 0)": {
+			"every preset": "dark"
+		},
+		"spectrum-Button-label: rgba(0, 0, 0, 0) | rgb(86, 129, 255) | rgb(86, 129, 255) | rgb(0, 0, 0)": {
+			"every preset": "dark"
+		},
+		"spectrum-Button-status: rgba(0, 0, 0, 0) | rgb(219, 219, 219) | rgb(219, 219, 219) | rgb(0, 0, 0)": {
+			"every preset": "dark ×2"
+		},
+		"spectrum-Button: rgb(64, 105, 253) | rgba(0, 0, 0, 0) | rgb(255, 255, 255) | rgb(0, 0, 0)": {
+			"every preset": "dark"
+		},
+		"spectrum-Dialog-closeButton: rgba(0, 0, 0, 0) | rgb(41, 41, 41) | rgb(41, 41, 41) | rgb(0, 0, 0)": {
+			"With a close cross": "light, express"
+		},
+		"spectrum-CloseButton: rgba(0, 0, 0, 0) | rgba(0, 0, 0, 0) | rgb(41, 41, 41) | rgb(0, 0, 0)": {
+			"With a close cross": "light, express"
+		},
+		"spectrum-CloseButton-UIIcon: rgba(0, 0, 0, 0) | rgb(41, 41, 41) | rgb(41, 41, 41) | rgb(41, 41, 41)": {
+			"With a close cross": "light, express"
+		},
+		"spectrum-UIIcon--large: rgba(0, 0, 0, 0) | rgb(41, 41, 41) | rgb(41, 41, 41) | rgb(41, 41, 41)": {
+			"With a close cross": "light, express"
+		},
+		"spectrum-UIIcon--medium: rgba(0, 0, 0, 0) | rgb(41, 41, 41) | rgb(41, 41, 41) | rgb(41, 41, 41)": {
+			"With a close cross": "light, express"
+		},
+		"spectrum-Dialog-closeButton: rgba(0, 0, 0, 0) | rgb(219, 219, 219) | rgb(219, 219, 219) | rgb(0, 0, 0)": {
+			"With a close cross": "dark"
+		},
+		"spectrum-CloseButton: rgba(0, 0, 0, 0) | rgba(0, 0, 0, 0) | rgb(219, 219, 219) | rgb(0, 0, 0)": {
+			"With a close cross": "dark"
+		},
+		"spectrum-CloseButton-UIIcon: rgba(0, 0, 0, 0) | rgb(219, 219, 219) | rgb(219, 219, 219) | rgb(219, 219, 219)": {
+			"With a close cross": "dark"
+		},
+		"spectrum-UIIcon--large: rgba(0, 0, 0, 0) | rgb(219, 219, 219) | rgb(219, 219, 219) | rgb(219, 219, 219)": {
+			"With a close cross": "dark"
+		},
+		"spectrum-UIIcon--medium: rgba(0, 0, 0, 0) | rgb(219, 219, 219) | rgb(219, 219, 219) | rgb(219, 219, 219)": {
+			"With a close cross": "dark"
+		}
+	}
+}

@@ -1,0 +1,386 @@
+{
+	"Default": {
+		"top": 0,
+		"height": 49,
+		"parts": [
+			{
+				"part": "spectrum-Toast-body",
+				"top": 0,
+				"height": 49
+			},
+			{
+				"part": "spectrum-Toast-content",
+				"top": 8,
+				"height": 33
+			},
+			{
+				"part": "spectrum-Toast-buttons",
+				"top": 8,
+				"width": 49,
+				"height": 33
+			},
+			{
+				"part": "spectrum-CloseButton-host",
+				"top": 8,
+				"width": 32,
+				"height": 32
+			},
+			{
+				"part": "spectrum-CloseButton",
+				"top": 8,
+				"width": 32,
+				"height": 32
+			},
+			{
+				"part": "spectrum-CloseButton-UIIcon",
+				"top": 20,
+				"width": 8,
+				"height": 8
+			},
+			{
+				"part": "spectrum-UIIcon--large",
+				"top": -349,
+				"width": 0,
+				"height": 0
+			},
+			{
+				"part": "spectrum-UIIcon--medium",
+				"top": 20,
+				"width": 8,
+				"height": 8
+			}
+		]
+	},
+	"Info": {
+		"top": 0,
+		"height": 81,
+		"parts": [
+			{
+				"part": "spectrum-Toast-typeIcon",
+				"top": 15,
+				"width": 20,
+				"height": 20
+			},
+			{
+				"part": "spectrum-Toast-body",
+				"top": 0,
+				"height": 81
+			},
+			{
+				"part": "spectrum-Toast-content",
+				"top": 8,
+				"height": 33
+			},
+			{
+				"part": "spectrum-Button-host",
+				"top": 41,
+				"height": 32
+			},
+			{
+				"part": "spectrum-Button",
+				"top": 41,
+				"height": 32
+			},
+			{
+				"part": "spectrum-Button-content",
+				"top": -349,
+				"height": 0
+			},
+			{
+				"part": "spectrum-Button-label",
+				"top": 43,
+				"height": 28
+			},
+			{
+				"part": "spectrum-Button-status",
+				"top": 40,
+				"width": 1,
+				"height": 1
+			},
+			{
+				"part": "spectrum-Toast-buttons",
+				"top": 8,
+				"width": 49,
+				"height": 65
+			},
+			{
+				"part": "spectrum-CloseButton-host",
+				"top": 8,
+				"width": 32,
+				"height": 32
+			},
+			{
+				"part": "spectrum-CloseButton",
+				"top": 8,
+				"width": 32,
+				"height": 32
+			},
+			{
+				"part": "spectrum-CloseButton-UIIcon",
+				"top": 20,
+				"width": 8,
+				"height": 8
+			},
+			{
+				"part": "spectrum-UIIcon--large",
+				"top": -349,
+				"width": 0,
+				"height": 0
+			},
+			{
+				"part": "spectrum-UIIcon--medium",
+				"top": 20,
+				"width": 8,
+				"height": 8
+			}
+		]
+	},
+	"Positive": {
+		"top": 0,
+		"height": 49,
+		"parts": [
+			{
+				"part": "spectrum-Toast-typeIcon",
+				"top": 15,
+				"width": 20,
+				"height": 20
+			},
+			{
+				"part": "spectrum-Toast-body",
+				"top": 0,
+				"height": 49
+			},
+			{
+				"part": "spectrum-Toast-content",
+				"top": 8,
+				"height": 33
+			},
+			{
+				"part": "spectrum-Toast-buttons",
+				"top": 8,
+				"width": 49,
+				"height": 33
+			},
+			{
+				"part": "spectrum-CloseButton-host",
+				"top": 8,
+				"width": 32,
+				"height": 32
+			},
+			{
+				"part": "spectrum-CloseButton",
+				"top": 8,
+				"width": 32,
+				"height": 32
+			},
+			{
+				"part": "spectrum-CloseButton-UIIcon",
+				"top": 20,
+				"width": 8,
+				"height": 8
+			},
+			{
+				"part": "spectrum-UIIcon--large",
+				"top": -349,
+				"width": 0,
+				"height": 0
+			},
+			{
+				"part": "spectrum-UIIcon--medium",
+				"top": 20,
+				"width": 8,
+				"height": 8
+			}
+		]
+	},
+	"Negative": {
+		"top": 0,
+		"height": 49,
+		"parts": [
+			{
+				"part": "spectrum-Toast-typeIcon",
+				"top": 15,
+				"width": 20,
+				"height": 20
+			},
+			{
+				"part": "spectrum-Toast-body",
+				"top": 0,
+				"height": 49
+			},
+			{
+				"part": "spectrum-Toast-content",
+				"top": 8,
+				"height": 33
+			},
+			{
+				"part": "spectrum-Button-host",
+				"top": 9,
+				"height": 32
+			},
+			{
+				"part": "spectrum-Button",
+				"top": 9,
+				"height": 32
+			},
+			{
+				"part": "spectrum-Button-content",
+				"top": -349,
+				"height": 0
+			},
+			{
+				"part": "spectrum-Button-label",
+				"top": 11,
+				"height": 28
+			},
+			{
+				"part": "spectrum-Button-status",
+				"top": 8,
+				"width": 1,
+				"height": 1
+			},
+			{
+				"part": "spectrum-Toast-buttons",
+				"top": 8,
+				"width": 49,
+				"height": 33
+			},
+			{
+				"part": "spectrum-CloseButton-host",
+				"top": 8,
+				"width": 32,
+				"height": 32
+			},
+			{
+				"part": "spectrum-CloseButton",
+				"top": 8,
+				"width": 32,
+				"height": 32
+			},
+			{
+				"part": "spectrum-CloseButton-UIIcon",
+				"top": 20,
+				"width": 8,
+				"height": 8
+			},
+			{
+				"part": "spectrum-UIIcon--large",
+				"top": -349,
+				"width": 0,
+				"height": 0
+			},
+			{
+				"part": "spectrum-UIIcon--medium",
+				"top": 20,
+				"width": 8,
+				"height": 8
+			}
+		]
+	},
+	"Long message": {
+		"top": 0,
+		"height": 118,
+		"parts": [
+			{
+				"part": "spectrum-Toast-typeIcon",
+				"top": 15,
+				"width": 20,
+				"height": 20
+			},
+			{
+				"part": "spectrum-Toast-body",
+				"top": 0,
+				"height": 118
+			},
+			{
+				"part": "spectrum-Toast-content",
+				"top": 8,
+				"height": 70
+			},
+			{
+				"part": "spectrum-Button-host",
+				"top": 78,
+				"height": 32
+			},
+			{
+				"part": "spectrum-Button",
+				"top": 78,
+				"height": 32
+			},
+			{
+				"part": "spectrum-Button-content",
+				"top": -349,
+				"height": 0
+			},
+			{
+				"part": "spectrum-Button-label",
+				"top": 80,
+				"height": 28
+			},
+			{
+				"part": "spectrum-Button-status",
+				"top": 77,
+				"width": 1,
+				"height": 1
+			},
+			{
+				"part": "spectrum-Toast-buttons",
+				"top": 8,
+				"width": 49,
+				"height": 102
+			},
+			{
+				"part": "spectrum-CloseButton-host",
+				"top": 8,
+				"width": 32,
+				"height": 32
+			},
+			{
+				"part": "spectrum-CloseButton",
+				"top": 8,
+				"width": 32,
+				"height": 32
+			},
+			{
+				"part": "spectrum-CloseButton-UIIcon",
+				"top": 20,
+				"width": 8,
+				"height": 8
+			},
+			{
+				"part": "spectrum-UIIcon--large",
+				"top": -349,
+				"width": 0,
+				"height": 0
+			},
+			{
+				"part": "spectrum-UIIcon--medium",
+				"top": 20,
+				"width": 8,
+				"height": 8
+			}
+		]
+	},
+	"Not dismissable": {
+		"top": 0,
+		"height": 49,
+		"parts": [
+			{
+				"part": "spectrum-Toast-typeIcon",
+				"top": 15,
+				"width": 20,
+				"height": 20
+			},
+			{
+				"part": "spectrum-Toast-body",
+				"top": 0,
+				"height": 49
+			},
+			{
+				"part": "spectrum-Toast-content",
+				"top": 8,
+				"height": 33
+			}
+		]
+	}
+}

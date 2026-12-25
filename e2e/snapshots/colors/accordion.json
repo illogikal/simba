@@ -1,0 +1,161 @@
+{
+	"presets": [
+		"Default",
+		"Single",
+		"Compact",
+		"Spacious",
+		"Disabled"
+	],
+	"rows": {
+		"spectrum-Accordion: rgba(0, 0, 0, 0) | rgb(41, 41, 41) | rgb(41, 41, 41) | rgb(0, 0, 0)": {
+			"every preset": "light, express"
+		},
+		"spectrum-Accordion-item: rgba(0, 0, 0, 0) | rgb(225, 225, 225) | rgb(41, 41, 41) | rgb(0, 0, 0)": {
+			"every preset": "light ×3, express ×3"
+		},
+		"spectrum-Accordion-itemHeading: rgba(0, 0, 0, 0) | rgb(41, 41, 41) | rgb(41, 41, 41) | rgb(0, 0, 0)": {
+			"every preset": "light ×3, express ×3"
+		},
+		"spectrum-Accordion-itemHeader: rgba(19, 19, 19, 0) | rgb(0, 0, 0) | rgb(41, 41, 41) | rgb(0, 0, 0)": {
+			"Default": "light ×3, express ×3",
+			"Single": "light ×3, express ×3",
+			"Compact": "light ×3, express ×3",
+			"Spacious": "light ×3, express ×3"
+		},
+		"spectrum-Accordion-itemIconContainer: rgba(0, 0, 0, 0) | rgb(41, 41, 41) | rgb(41, 41, 41) | rgb(0, 0, 0)": {
+			"Default": "light ×3, express ×3",
+			"Single": "light ×3, express ×3",
+			"Compact": "light ×3, express ×3",
+			"Spacious": "light ×3, express ×3"
+		},
+		"spectrum-Accordion-itemChevron: rgba(0, 0, 0, 0) | rgb(41, 41, 41) | rgb(41, 41, 41) | rgb(0, 0, 0)": {
+			"Default": "light ×3, express ×3",
+			"Single": "light ×3, express ×3",
+			"Compact": "light ×3, express ×3",
+			"Spacious": "light ×3, express ×3"
+		},
+		"spectrum-Accordion-itemIndicator: rgba(0, 0, 0, 0) | rgb(41, 41, 41) | rgb(41, 41, 41) | rgb(41, 41, 41)": {
+			"Default": "light ×3, express ×3",
+			"Single": "light ×3, express ×3",
+			"Compact": "light ×3, express ×3",
+			"Spacious": "light ×3, express ×3"
+		},
+		"spectrum-UIIcon--large: rgba(0, 0, 0, 0) | rgb(41, 41, 41) | rgb(41, 41, 41) | rgb(41, 41, 41)": {
+			"Default": "light ×3, express ×3",
+			"Single": "light ×3, express ×3",
+			"Compact": "light ×3, express ×3",
+			"Spacious": "light ×3, express ×3"
+		},
+		"spectrum-UIIcon--medium: rgba(0, 0, 0, 0) | rgb(41, 41, 41) | rgb(41, 41, 41) | rgb(41, 41, 41)": {
+			"Default": "light ×3, express ×3",
+			"Single": "light ×3, express ×3",
+			"Compact": "light ×3, express ×3",
+			"Spacious": "light ×3, express ×3"
+		},
+		"spectrum-Accordion-itemContentHost: rgba(0, 0, 0, 0) | rgb(41, 41, 41) | rgb(41, 41, 41) | rgb(0, 0, 0)": {
+			"every preset": "light ×3, express ×3"
+		},
+		"spectrum-Accordion-itemContent: rgba(0, 0, 0, 0) | rgb(41, 41, 41) | rgb(41, 41, 41) | rgb(0, 0, 0)": {
+			"Default": "light ×3, express ×3",
+			"Single": "light ×3, express ×3",
+			"Compact": "light ×3, express ×3",
+			"Spacious": "light ×3, express ×3"
+		},
+		"spectrum-Accordion: rgba(0, 0, 0, 0) | rgb(219, 219, 219) | rgb(219, 219, 219) | rgb(0, 0, 0)": {
+			"every preset": "dark"
+		},
+		"spectrum-Accordion-item: rgba(0, 0, 0, 0) | rgb(50, 50, 50) | rgb(219, 219, 219) | rgb(0, 0, 0)": {
+			"every preset": "dark ×3"
+		},
+		"spectrum-Accordion-itemHeading: rgba(0, 0, 0, 0) | rgb(219, 219, 219) | rgb(219, 219, 219) | rgb(0, 0, 0)": {
+			"every preset": "dark ×3"
+		},
+		"spectrum-Accordion-itemHeader: rgba(242, 242, 242, 0) | rgb(255, 255, 255) | rgb(219, 219, 219) | rgb(0, 0, 0)": {
+			"Default": "dark ×3",
+			"Single": "dark ×3",
+			"Compact": "dark ×3",
+			"Spacious": "dark ×3"
+		},
+		"spectrum-Accordion-itemIconContainer: rgba(0, 0, 0, 0) | rgb(219, 219, 219) | rgb(219, 219, 219) | rgb(0, 0, 0)": {
+			"Default": "dark ×3",
+			"Single": "dark ×3",
+			"Compact": "dark ×3",
+			"Spacious": "dark ×3"
+		},
+		"spectrum-Accordion-itemChevron: rgba(0, 0, 0, 0) | rgb(219, 219, 219) | rgb(219, 219, 219) | rgb(0, 0, 0)": {
+			"Default": "dark ×3",
+			"Single": "dark ×3",
+			"Compact": "dark ×3",
+			"Spacious": "dark ×3"
+		},
+		"spectrum-Accordion-itemIndicator: rgba(0, 0, 0, 0) | rgb(219, 219, 219) | rgb(219, 219, 219) | rgb(219, 219, 219)": {
+			"Default": "dark ×3",
+			"Single": "dark ×3",
+			"Compact": "dark ×3",
+			"Spacious": "dark ×3"
+		},
+		"spectrum-UIIcon--large: rgba(0, 0, 0, 0) | rgb(219, 219, 219) | rgb(219, 219, 219) | rgb(219, 219, 219)": {
+			"Default": "dark ×3",
+			"Single": "dark ×3",
+			"Compact": "dark ×3",
+			"Spacious": "dark ×3"
+		},
+		"spectrum-UIIcon--medium: rgba(0, 0, 0, 0) | rgb(219, 219, 219) | rgb(219, 219, 219) | rgb(219, 219, 219)": {
+			"Default": "dark ×3",
+			"Single": "dark ×3",
+			"Compact": "dark ×3",
+			"Spacious": "dark ×3"
+		},
+		"spectrum-Accordion-itemContentHost: rgba(0, 0, 0, 0) | rgb(219, 219, 219) | rgb(219, 219, 219) | rgb(0, 0, 0)": {
+			"every preset": "dark ×3"
+		},
+		"spectrum-Accordion-itemContent: rgba(0, 0, 0, 0) | rgb(219, 219, 219) | rgb(219, 219, 219) | rgb(0, 0, 0)": {
+			"Default": "dark ×3",
+			"Single": "dark ×3",
+			"Compact": "dark ×3",
+			"Spacious": "dark ×3"
+		},
+		"spectrum-Accordion-itemHeader: rgba(0, 0, 0, 0) | rgba(118, 118, 118, 0.3) | rgb(198, 198, 198) | rgb(0, 0, 0)": {
+			"Disabled": "light ×3, express ×3"
+		},
+		"spectrum-Accordion-itemIconContainer: rgba(0, 0, 0, 0) | rgb(198, 198, 198) | rgb(198, 198, 198) | rgb(0, 0, 0)": {
+			"Disabled": "light ×3, express ×3"
+		},
+		"spectrum-Accordion-itemChevron: rgba(0, 0, 0, 0) | rgb(198, 198, 198) | rgb(198, 198, 198) | rgb(0, 0, 0)": {
+			"Disabled": "light ×3, express ×3"
+		},
+		"spectrum-Accordion-itemIndicator: rgba(0, 0, 0, 0) | rgb(198, 198, 198) | rgb(198, 198, 198) | rgb(198, 198, 198)": {
+			"Disabled": "light ×3, express ×3"
+		},
+		"spectrum-UIIcon--large: rgba(0, 0, 0, 0) | rgb(198, 198, 198) | rgb(198, 198, 198) | rgb(198, 198, 198)": {
+			"Disabled": "light ×3, express ×3"
+		},
+		"spectrum-UIIcon--medium: rgba(0, 0, 0, 0) | rgb(198, 198, 198) | rgb(198, 198, 198) | rgb(198, 198, 198)": {
+			"Disabled": "light ×3, express ×3"
+		},
+		"spectrum-Accordion-itemContent: rgba(0, 0, 0, 0) | rgb(113, 113, 113) | rgb(113, 113, 113) | rgb(0, 0, 0)": {
+			"Disabled": "light ×3, express ×3"
+		},
+		"spectrum-Accordion-itemHeader: rgba(0, 0, 0, 0) | rgba(195, 195, 195, 0.3) | rgb(68, 68, 68) | rgb(0, 0, 0)": {
+			"Disabled": "dark ×3"
+		},
+		"spectrum-Accordion-itemIconContainer: rgba(0, 0, 0, 0) | rgb(68, 68, 68) | rgb(68, 68, 68) | rgb(0, 0, 0)": {
+			"Disabled": "dark ×3"
+		},
+		"spectrum-Accordion-itemChevron: rgba(0, 0, 0, 0) | rgb(68, 68, 68) | rgb(68, 68, 68) | rgb(0, 0, 0)": {
+			"Disabled": "dark ×3"
+		},
+		"spectrum-Accordion-itemIndicator: rgba(0, 0, 0, 0) | rgb(68, 68, 68) | rgb(68, 68, 68) | rgb(68, 68, 68)": {
+			"Disabled": "dark ×3"
+		},
+		"spectrum-UIIcon--large: rgba(0, 0, 0, 0) | rgb(68, 68, 68) | rgb(68, 68, 68) | rgb(68, 68, 68)": {
+			"Disabled": "dark ×3"
+		},
+		"spectrum-UIIcon--medium: rgba(0, 0, 0, 0) | rgb(68, 68, 68) | rgb(68, 68, 68) | rgb(68, 68, 68)": {
+			"Disabled": "dark ×3"
+		},
+		"spectrum-Accordion-itemContent: rgba(0, 0, 0, 0) | rgb(138, 138, 138) | rgb(138, 138, 138) | rgb(0, 0, 0)": {
+			"Disabled": "dark ×3"
+		}
+	}
+}

@@ -1,0 +1,114 @@
+{
+	"presets": [
+		"Default",
+		"A range",
+		"Inside one month",
+		"In German",
+		"Quiet",
+		"Invalid",
+		"Days and times",
+		"Required"
+	],
+	"rows": {
+		"spectrum-DatePicker: rgba(0, 0, 0, 0) | rgb(41, 41, 41) | rgb(41, 41, 41) | rgb(0, 0, 0)": {
+			"every preset": "light, express"
+		},
+		"spectrum-Textfield: rgba(0, 0, 0, 0) | rgb(41, 41, 41) | rgb(41, 41, 41) | rgb(0, 0, 0)": {
+			"Default": "light, express",
+			"A range": "light ×2, express ×2",
+			"Inside one month": "light, express",
+			"In German": "light, express",
+			"Quiet": "light, express",
+			"Invalid": "light, express",
+			"Days and times": "light ×2, express ×2",
+			"Required": "light, express"
+		},
+		"spectrum-Textfield-input: rgba(0, 0, 0, 0) | rgb(143, 143, 143) | rgb(41, 41, 41) | rgb(0, 0, 0)": {
+			"Default": "light, express",
+			"A range": "light ×2, express ×2",
+			"Inside one month": "light, express",
+			"In German": "light, express",
+			"Quiet": "light, express",
+			"Invalid": "light, express",
+			"Days and times": "light ×2, express ×2",
+			"Required": "light, express"
+		},
+		"spectrum-DatePicker-pickerButton: rgba(0, 0, 0, 0) | rgb(41, 41, 41) | rgb(41, 41, 41) | rgb(0, 0, 0)": {
+			"every preset": "light, express"
+		},
+		"spectrum-PickerButton: rgba(0, 0, 0, 0) | rgb(0, 0, 0) | rgb(0, 0, 0) | rgb(0, 0, 0)": {
+			"every preset": "light, express"
+		},
+		"spectrum-PickerButton-fill: rgb(233, 233, 233) | rgb(143, 143, 143) | rgb(0, 0, 0) | rgb(0, 0, 0)": {
+			"Default": "light, express",
+			"A range": "light, express",
+			"Inside one month": "light, express",
+			"In German": "light, express",
+			"Days and times": "light, express",
+			"Required": "light, express"
+		},
+		"spectrum-PickerButton-icon: rgba(0, 0, 0, 0) | rgb(41, 41, 41) | rgb(41, 41, 41) | rgb(41, 41, 41)": {
+			"every preset": "light, express"
+		},
+		"spectrum-DatePicker: rgba(0, 0, 0, 0) | rgb(219, 219, 219) | rgb(219, 219, 219) | rgb(0, 0, 0)": {
+			"every preset": "dark"
+		},
+		"spectrum-Textfield: rgba(0, 0, 0, 0) | rgb(219, 219, 219) | rgb(219, 219, 219) | rgb(0, 0, 0)": {
+			"Default": "dark",
+			"A range": "dark ×2",
+			"Inside one month": "dark",
+			"In German": "dark",
+			"Quiet": "dark",
+			"Invalid": "dark",
+			"Days and times": "dark ×2",
+			"Required": "dark"
+		},
+		"spectrum-Textfield-input: rgba(0, 0, 0, 0) | rgb(109, 109, 109) | rgb(219, 219, 219) | rgb(0, 0, 0)": {
+			"Default": "dark",
+			"A range": "dark ×2",
+			"Inside one month": "dark",
+			"In German": "dark",
+			"Quiet": "dark",
+			"Invalid": "dark",
+			"Days and times": "dark ×2",
+			"Required": "dark"
+		},
+		"spectrum-DatePicker-pickerButton: rgba(0, 0, 0, 0) | rgb(219, 219, 219) | rgb(219, 219, 219) | rgb(0, 0, 0)": {
+			"every preset": "dark"
+		},
+		"spectrum-PickerButton: rgba(0, 0, 0, 0) | rgb(255, 255, 255) | rgb(255, 255, 255) | rgb(0, 0, 0)": {
+			"every preset": "dark"
+		},
+		"spectrum-PickerButton-fill: rgb(44, 44, 44) | rgb(109, 109, 109) | rgb(255, 255, 255) | rgb(0, 0, 0)": {
+			"Default": "dark",
+			"A range": "dark",
+			"Inside one month": "dark",
+			"In German": "dark",
+			"Days and times": "dark",
+			"Required": "dark"
+		},
+		"spectrum-PickerButton-icon: rgba(0, 0, 0, 0) | rgb(219, 219, 219) | rgb(219, 219, 219) | rgb(219, 219, 219)": {
+			"every preset": "dark"
+		},
+		"spectrum-DatePicker-rangeDash: rgba(0, 0, 0, 0) | rgb(41, 41, 41) | rgb(41, 41, 41) | rgb(0, 0, 0)": {
+			"A range": "light, express",
+			"Days and times": "light, express"
+		},
+		"spectrum-DatePicker-rangeDash: rgba(0, 0, 0, 0) | rgb(219, 219, 219) | rgb(219, 219, 219) | rgb(0, 0, 0)": {
+			"A range": "dark",
+			"Days and times": "dark"
+		},
+		"spectrum-PickerButton-fill: rgba(0, 0, 0, 0) | rgba(0, 0, 0, 0) | rgb(0, 0, 0) | rgb(0, 0, 0)": {
+			"Quiet": "light, express"
+		},
+		"spectrum-PickerButton-fill: rgba(0, 0, 0, 0) | rgba(0, 0, 0, 0) | rgb(255, 255, 255) | rgb(0, 0, 0)": {
+			"Quiet": "dark"
+		},
+		"spectrum-PickerButton-fill: rgb(233, 233, 233) | rgb(215, 50, 32) | rgb(0, 0, 0) | rgb(0, 0, 0)": {
+			"Invalid": "light, express"
+		},
+		"spectrum-PickerButton-fill: rgb(44, 44, 44) | rgb(252, 67, 46) | rgb(255, 255, 255) | rgb(0, 0, 0)": {
+			"Invalid": "dark"
+		}
+	}
+}

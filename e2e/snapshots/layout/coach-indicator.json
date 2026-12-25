@@ -1,0 +1,115 @@
+{
+	"A color of its own": {
+		"top": 0,
+		"width": 48,
+		"height": 48,
+		"parts": [
+			{
+				"part": "spectrum-CoachIndicator-ring",
+				"top": 14,
+				"width": 20,
+				"height": 20
+			},
+			{
+				"part": "spectrum-CoachIndicator-ring",
+				"top": 14,
+				"width": 20,
+				"height": 20
+			},
+			{
+				"part": "spectrum-CoachIndicator-ring",
+				"top": 14,
+				"width": 20,
+				"height": 20
+			}
+		]
+	},
+	"Default": {
+		"top": 0,
+		"width": 48,
+		"height": 48,
+		"parts": [
+			{
+				"part": "spectrum-CoachIndicator-ring",
+				"top": 14,
+				"width": 20,
+				"height": 20
+			},
+			{
+				"part": "spectrum-CoachIndicator-ring",
+				"top": 14,
+				"width": 20,
+				"height": 20
+			},
+			{
+				"part": "spectrum-CoachIndicator-ring",
+				"top": 14,
+				"width": 20,
+				"height": 20
+			}
+		]
+	},
+	"Quiet": {
+		"top": 0,
+		"width": 22,
+		"height": 22,
+		"parts": [
+			{
+				"part": "spectrum-CoachIndicator-ring",
+				"top": 5,
+				"width": 12,
+				"height": 12
+			}
+		]
+	},
+	"Danger": {
+		"top": 0,
+		"width": 48,
+		"height": 48,
+		"parts": [
+			{
+				"part": "spectrum-CoachIndicator-ring",
+				"top": 14,
+				"width": 20,
+				"height": 20
+			},
+			{
+				"part": "spectrum-CoachIndicator-ring",
+				"top": 14,
+				"width": 20,
+				"height": 20
+			},
+			{
+				"part": "spectrum-CoachIndicator-ring",
+				"top": 14,
+				"width": 20,
+				"height": 20
+			}
+		]
+	},
+	"Light": {
+		"top": 0,
+		"width": 48,
+		"height": 48,
+		"parts": [
+			{
+				"part": "spectrum-CoachIndicator-ring",
+				"top": 14,
+				"width": 20,
+				"height": 20
+			},
+			{
+				"part": "spectrum-CoachIndicator-ring",
+				"top": 14,
+				"width": 20,
+				"height": 20
+			},
+			{
+				"part": "spectrum-CoachIndicator-ring",
+				"top": 14,
+				"width": 20,
+				"height": 20
+			}
+		]
+	}
+}

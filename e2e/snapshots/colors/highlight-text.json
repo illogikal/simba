@@ -1,0 +1,17 @@
+{
+	"presets": [
+		"Default",
+		"Underline",
+		"The whole line",
+		"A thin stripe",
+		"A color of your own"
+	],
+	"rows": {
+		"spectrum-HighlightText: rgba(0, 0, 0, 0) | rgb(41, 41, 41) | rgb(41, 41, 41) | rgb(0, 0, 0)": {
+			"every preset": "light, express"
+		},
+		"spectrum-HighlightText: rgba(0, 0, 0, 0) | rgb(219, 219, 219) | rgb(219, 219, 219) | rgb(0, 0, 0)": {
+			"every preset": "dark"
+		}
+	}
+}

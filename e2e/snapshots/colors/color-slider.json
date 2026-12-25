@@ -1,0 +1,216 @@
+{
+	"presets": [
+		"Hue",
+		"How much color",
+		"How opaque",
+		"OKLCH lightness",
+		"OKHSV",
+		"A range of its own",
+		"A range, mixed in OKLCH",
+		"Vertical",
+		"Disabled"
+	],
+	"rows": {
+		"spectrum-ColorSlider: rgba(0, 0, 0, 0) | rgb(41, 41, 41) | rgb(41, 41, 41) | rgb(0, 0, 0)": {
+			"every preset": "light, express"
+		},
+		"spectrum-ColorSlider-checkerboard: rgb(255, 255, 255) | rgb(41, 41, 41) | rgb(41, 41, 41) | rgb(0, 0, 0)": {
+			"Hue": "light, express",
+			"How much color": "light, express",
+			"How opaque": "light, express",
+			"OKLCH lightness": "light, express",
+			"OKHSV": "light, express",
+			"A range of its own": "light, express",
+			"A range, mixed in OKLCH": "light, express",
+			"Vertical": "light, express"
+		},
+		"spectrum-ColorSlider-gradient: rgba(0, 0, 0, 0) | rgb(41, 41, 41) | rgb(41, 41, 41) | rgb(0, 0, 0)": {
+			"every preset": "light, express"
+		},
+		"spectrum-ColorSlider-handle: rgb(255, 255, 255) | rgb(255, 255, 255) | rgb(41, 41, 41) | rgb(0, 0, 0)": {
+			"Hue": "light, express",
+			"How much color": "light, express",
+			"How opaque": "light, express",
+			"OKLCH lightness": "light, express",
+			"OKHSV": "light, express",
+			"A range of its own": "light, express",
+			"A range, mixed in OKLCH": "light, express",
+			"Vertical": "light, express"
+		},
+		"spectrum-ColorHandle-inner: rgb(0, 128, 255) | rgb(41, 41, 41) | rgb(41, 41, 41) | rgb(0, 0, 0)": {
+			"Hue": "light, express",
+			"How opaque": "light, express",
+			"Vertical": "light, express",
+			"Disabled": "light, express"
+		},
+		"spectrum-ColorLoupe: rgba(0, 0, 0, 0) | rgb(41, 41, 41) | rgb(41, 41, 41) | rgb(0, 0, 0)": {
+			"every preset": "light, express"
+		},
+		"spectrum-ColorLoupe-shape: rgba(0, 0, 0, 0) | rgb(41, 41, 41) | rgb(41, 41, 41) | rgb(0, 0, 0)": {
+			"every preset": "light, express"
+		},
+		"spectrum-ColorLoupe-checkerboard-background: rgba(0, 0, 0, 0) | rgb(41, 41, 41) | rgb(41, 41, 41) | rgb(255, 255, 255)": {
+			"every preset": "light, express"
+		},
+		"spectrum-ColorLoupe-checkerboard-pattern: rgba(0, 0, 0, 0) | rgb(41, 41, 41) | rgb(41, 41, 41) | rgb(225, 225, 225)": {
+			"every preset": "light ×2, express ×2"
+		},
+		"spectrum-ColorLoupe-inner-border: rgba(0, 0, 0, 0) | rgb(41, 41, 41) | rgb(41, 41, 41) | rgb(0, 128, 255)": {
+			"Hue": "light, express",
+			"How opaque": "light, express",
+			"Vertical": "light, express",
+			"Disabled": "light, express"
+		},
+		"spectrum-ColorLoupe-outer-border: rgba(0, 0, 0, 0) | rgb(41, 41, 41) | rgb(41, 41, 41) | none": {
+			"every preset": "light, express"
+		},
+		"spectrum-ColorSlider-slider: rgb(255, 255, 255) | rgb(157, 150, 142) | rgb(157, 150, 142) | rgb(0, 0, 0)": {
+			"Hue": "light, express",
+			"How much color": "light, express",
+			"How opaque": "light, express",
+			"OKLCH lightness": "light, express",
+			"OKHSV": "light, express",
+			"A range of its own": "light, express",
+			"A range, mixed in OKLCH": "light, express",
+			"Vertical": "light, express"
+		},
+		"spectrum-ColorSlider: rgba(0, 0, 0, 0) | rgb(219, 219, 219) | rgb(219, 219, 219) | rgb(0, 0, 0)": {
+			"every preset": "dark"
+		},
+		"spectrum-ColorSlider-checkerboard: rgb(255, 255, 255) | rgb(219, 219, 219) | rgb(219, 219, 219) | rgb(0, 0, 0)": {
+			"Hue": "dark",
+			"How much color": "dark",
+			"How opaque": "dark",
+			"OKLCH lightness": "dark",
+			"OKHSV": "dark",
+			"A range of its own": "dark",
+			"A range, mixed in OKLCH": "dark",
+			"Vertical": "dark"
+		},
+		"spectrum-ColorSlider-gradient: rgba(0, 0, 0, 0) | rgb(219, 219, 219) | rgb(219, 219, 219) | rgb(0, 0, 0)": {
+			"every preset": "dark"
+		},
+		"spectrum-ColorSlider-handle: rgb(255, 255, 255) | rgb(255, 255, 255) | rgb(219, 219, 219) | rgb(0, 0, 0)": {
+			"Hue": "dark",
+			"How much color": "dark",
+			"How opaque": "dark",
+			"OKLCH lightness": "dark",
+			"OKHSV": "dark",
+			"A range of its own": "dark",
+			"A range, mixed in OKLCH": "dark",
+			"Vertical": "dark"
+		},
+		"spectrum-ColorHandle-inner: rgb(0, 128, 255) | rgb(219, 219, 219) | rgb(219, 219, 219) | rgb(0, 0, 0)": {
+			"Hue": "dark",
+			"How opaque": "dark",
+			"Vertical": "dark",
+			"Disabled": "dark"
+		},
+		"spectrum-ColorLoupe: rgba(0, 0, 0, 0) | rgb(219, 219, 219) | rgb(219, 219, 219) | rgb(0, 0, 0)": {
+			"every preset": "dark"
+		},
+		"spectrum-ColorLoupe-shape: rgba(0, 0, 0, 0) | rgb(219, 219, 219) | rgb(219, 219, 219) | rgb(0, 0, 0)": {
+			"every preset": "dark"
+		},
+		"spectrum-ColorLoupe-checkerboard-background: rgba(0, 0, 0, 0) | rgb(219, 219, 219) | rgb(219, 219, 219) | rgb(255, 255, 255)": {
+			"every preset": "dark"
+		},
+		"spectrum-ColorLoupe-checkerboard-pattern: rgba(0, 0, 0, 0) | rgb(219, 219, 219) | rgb(219, 219, 219) | rgb(219, 219, 219)": {
+			"every preset": "dark ×2"
+		},
+		"spectrum-ColorLoupe-inner-border: rgba(0, 0, 0, 0) | rgb(219, 219, 219) | rgb(219, 219, 219) | rgb(0, 128, 255)": {
+			"Hue": "dark",
+			"How opaque": "dark",
+			"Vertical": "dark",
+			"Disabled": "dark"
+		},
+		"spectrum-ColorLoupe-outer-border: rgba(0, 0, 0, 0) | rgb(219, 219, 219) | rgb(219, 219, 219) | none": {
+			"every preset": "dark"
+		},
+		"spectrum-ColorSlider-slider: rgb(59, 59, 59) | rgb(157, 150, 142) | rgb(157, 150, 142) | rgb(0, 0, 0)": {
+			"Hue": "dark",
+			"How much color": "dark",
+			"How opaque": "dark",
+			"OKLCH lightness": "dark",
+			"OKHSV": "dark",
+			"A range of its own": "dark",
+			"A range, mixed in OKLCH": "dark",
+			"Vertical": "dark"
+		},
+		"spectrum-ColorHandle-inner: rgb(102, 179, 255) | rgb(41, 41, 41) | rgb(41, 41, 41) | rgb(0, 0, 0)": {
+			"How much color": "light, express"
+		},
+		"spectrum-ColorLoupe-inner-border: rgba(0, 0, 0, 0) | rgb(41, 41, 41) | rgb(41, 41, 41) | rgb(102, 179, 255)": {
+			"How much color": "light, express"
+		},
+		"spectrum-ColorHandle-inner: rgb(102, 179, 255) | rgb(219, 219, 219) | rgb(219, 219, 219) | rgb(0, 0, 0)": {
+			"How much color": "dark"
+		},
+		"spectrum-ColorLoupe-inner-border: rgba(0, 0, 0, 0) | rgb(219, 219, 219) | rgb(219, 219, 219) | rgb(102, 179, 255)": {
+			"How much color": "dark"
+		},
+		"spectrum-ColorHandle-inner: rgb(0, 178, 200) | rgb(41, 41, 41) | rgb(41, 41, 41) | rgb(0, 0, 0)": {
+			"OKLCH lightness": "light, express"
+		},
+		"spectrum-ColorLoupe-inner-border: rgba(0, 0, 0, 0) | rgb(41, 41, 41) | rgb(41, 41, 41) | rgb(0, 178, 200)": {
+			"OKLCH lightness": "light, express"
+		},
+		"spectrum-ColorHandle-inner: rgb(0, 178, 200) | rgb(219, 219, 219) | rgb(219, 219, 219) | rgb(0, 0, 0)": {
+			"OKLCH lightness": "dark"
+		},
+		"spectrum-ColorLoupe-inner-border: rgba(0, 0, 0, 0) | rgb(219, 219, 219) | rgb(219, 219, 219) | rgb(0, 178, 200)": {
+			"OKLCH lightness": "dark"
+		},
+		"spectrum-ColorHandle-inner: rgb(74, 231, 255) | rgb(41, 41, 41) | rgb(41, 41, 41) | rgb(0, 0, 0)": {
+			"OKHSV": "light, express"
+		},
+		"spectrum-ColorLoupe-inner-border: rgba(0, 0, 0, 0) | rgb(41, 41, 41) | rgb(41, 41, 41) | rgb(74, 231, 255)": {
+			"OKHSV": "light, express"
+		},
+		"spectrum-ColorHandle-inner: rgb(74, 231, 255) | rgb(219, 219, 219) | rgb(219, 219, 219) | rgb(0, 0, 0)": {
+			"OKHSV": "dark"
+		},
+		"spectrum-ColorLoupe-inner-border: rgba(0, 0, 0, 0) | rgb(219, 219, 219) | rgb(219, 219, 219) | rgb(74, 231, 255)": {
+			"OKHSV": "dark"
+		},
+		"spectrum-ColorHandle-inner: rgb(202, 167, 125) | rgb(41, 41, 41) | rgb(41, 41, 41) | rgb(0, 0, 0)": {
+			"A range of its own": "light, express"
+		},
+		"spectrum-ColorLoupe-inner-border: rgba(0, 0, 0, 0) | rgb(41, 41, 41) | rgb(41, 41, 41) | rgb(202, 167, 125)": {
+			"A range of its own": "light, express"
+		},
+		"spectrum-ColorHandle-inner: rgb(202, 167, 125) | rgb(219, 219, 219) | rgb(219, 219, 219) | rgb(0, 0, 0)": {
+			"A range of its own": "dark"
+		},
+		"spectrum-ColorLoupe-inner-border: rgba(0, 0, 0, 0) | rgb(219, 219, 219) | rgb(219, 219, 219) | rgb(202, 167, 125)": {
+			"A range of its own": "dark"
+		},
+		"spectrum-ColorHandle-inner: rgb(173, 139, 160) | rgb(41, 41, 41) | rgb(41, 41, 41) | rgb(0, 0, 0)": {
+			"A range, mixed in OKLCH": "light, express"
+		},
+		"spectrum-ColorLoupe-inner-border: rgba(0, 0, 0, 0) | rgb(41, 41, 41) | rgb(41, 41, 41) | rgb(173, 139, 160)": {
+			"A range, mixed in OKLCH": "light, express"
+		},
+		"spectrum-ColorHandle-inner: rgb(173, 139, 160) | rgb(219, 219, 219) | rgb(219, 219, 219) | rgb(0, 0, 0)": {
+			"A range, mixed in OKLCH": "dark"
+		},
+		"spectrum-ColorLoupe-inner-border: rgba(0, 0, 0, 0) | rgb(219, 219, 219) | rgb(219, 219, 219) | rgb(173, 139, 160)": {
+			"A range, mixed in OKLCH": "dark"
+		},
+		"spectrum-ColorSlider-checkerboard: rgb(233, 233, 233) | rgb(41, 41, 41) | rgb(41, 41, 41) | rgb(0, 0, 0)": {
+			"Disabled": "light, express"
+		},
+		"spectrum-ColorSlider-handle: rgb(233, 233, 233) | rgb(198, 198, 198) | rgb(41, 41, 41) | rgb(0, 0, 0)": {
+			"Disabled": "light, express"
+		},
+		"spectrum-ColorSlider-slider: rgba(0, 0, 0, 0) | rgba(118, 118, 118, 0.3) | rgb(197, 197, 197) | rgb(0, 0, 0)": {
+			"Disabled": "light, dark, express"
+		},
+		"spectrum-ColorSlider-checkerboard: rgb(44, 44, 44) | rgb(219, 219, 219) | rgb(219, 219, 219) | rgb(0, 0, 0)": {
+			"Disabled": "dark"
+		},
+		"spectrum-ColorSlider-handle: rgb(44, 44, 44) | rgb(68, 68, 68) | rgb(219, 219, 219) | rgb(0, 0, 0)": {
+			"Disabled": "dark"
+		}
+	}
+}

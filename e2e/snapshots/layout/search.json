@@ -1,0 +1,502 @@
+{
+	"Default": {
+		"top": 0,
+		"width": 240,
+		"height": 32,
+		"parts": [
+			{
+				"part": "spectrum-Textfield",
+				"top": 0,
+				"width": 240,
+				"height": 32
+			},
+			{
+				"part": "spectrum-Search-icon",
+				"top": 8,
+				"width": 16,
+				"height": 16
+			},
+			{
+				"part": "spectrum-Textfield-input",
+				"top": 0,
+				"width": 240,
+				"height": 32
+			},
+			{
+				"part": "spectrum-Search-clearButton",
+				"top": 16,
+				"width": 0,
+				"height": 0
+			}
+		]
+	},
+	"With suggestions": {
+		"top": 0,
+		"width": 240,
+		"height": 32,
+		"parts": [
+			{
+				"part": "spectrum-Textfield",
+				"top": 0,
+				"width": 240,
+				"height": 32
+			},
+			{
+				"part": "spectrum-Search-icon",
+				"top": 8,
+				"width": 16,
+				"height": 16
+			},
+			{
+				"part": "spectrum-Textfield-input",
+				"top": 0,
+				"width": 240,
+				"height": 32
+			},
+			{
+				"part": "spectrum-Search-clearButton",
+				"top": 16,
+				"width": 0,
+				"height": 0
+			}
+		]
+	},
+	"Collecting chips": {
+		"top": 0,
+		"height": 32,
+		"parts": [
+			{
+				"part": "spectrum-Textfield",
+				"top": 0,
+				"height": 32
+			},
+			{
+				"part": "spectrum-Search-icon",
+				"top": 8,
+				"width": 16,
+				"height": 16
+			},
+			{
+				"part": "spectrum-Textfield-input",
+				"top": 0,
+				"width": 240,
+				"height": 32
+			},
+			{
+				"part": "spectrum-Search-tags",
+				"top": 4,
+				"height": 24
+			},
+			{
+				"part": "spectrum-Search-tag",
+				"top": 4,
+				"height": 24
+			},
+			{
+				"part": "spectrum-Tag-itemLabel",
+				"top": 5,
+				"height": 22
+			},
+			{
+				"part": "spectrum-Tag-clearButton",
+				"top": 4,
+				"width": 8,
+				"height": 24
+			},
+			{
+				"part": "spectrum-ClearButton",
+				"top": 4,
+				"width": 8,
+				"height": 24
+			},
+			{
+				"part": "spectrum-ClearButton-fill",
+				"top": 12,
+				"width": 8,
+				"height": 8
+			},
+			{
+				"part": "spectrum-ClearButton-icon",
+				"top": 12,
+				"width": 8,
+				"height": 8
+			},
+			{
+				"part": "spectrum-UIIcon--large",
+				"top": -355,
+				"width": 0,
+				"height": 0
+			},
+			{
+				"part": "spectrum-UIIcon--medium",
+				"top": 12,
+				"width": 7,
+				"height": 7
+			},
+			{
+				"part": "spectrum-Search-tag",
+				"top": 4,
+				"height": 24
+			},
+			{
+				"part": "spectrum-Tag-itemLabel",
+				"top": 5,
+				"height": 22
+			},
+			{
+				"part": "spectrum-Tag-clearButton",
+				"top": 4,
+				"width": 8,
+				"height": 24
+			},
+			{
+				"part": "spectrum-ClearButton",
+				"top": 4,
+				"width": 8,
+				"height": 24
+			},
+			{
+				"part": "spectrum-ClearButton-fill",
+				"top": 12,
+				"width": 8,
+				"height": 8
+			},
+			{
+				"part": "spectrum-ClearButton-icon",
+				"top": 12,
+				"width": 8,
+				"height": 8
+			},
+			{
+				"part": "spectrum-UIIcon--large",
+				"top": -355,
+				"width": 0,
+				"height": 0
+			},
+			{
+				"part": "spectrum-UIIcon--medium",
+				"top": 12,
+				"width": 7,
+				"height": 7
+			},
+			{
+				"part": "spectrum-Search-clearButton",
+				"top": 16,
+				"width": 0,
+				"height": 0
+			}
+		]
+	},
+	"Searching": {
+		"top": 0,
+		"width": 240,
+		"height": 32,
+		"parts": [
+			{
+				"part": "spectrum-Textfield",
+				"top": 0,
+				"width": 240,
+				"height": 32
+			},
+			{
+				"part": "spectrum-Search-icon",
+				"top": 8,
+				"width": 16,
+				"height": 16
+			},
+			{
+				"part": "spectrum-Textfield-input",
+				"top": 0,
+				"width": 240,
+				"height": 32
+			},
+			{
+				"part": "spectrum-Search-clearButton",
+				"top": 8,
+				"width": 16,
+				"height": 16
+			},
+			{
+				"part": "spectrum-Search-spinner",
+				"top": 8,
+				"width": 16,
+				"height": 16
+			},
+			{
+				"part": "spectrum-ProgressCircle-track",
+				"top": 8,
+				"width": 16,
+				"height": 16
+			},
+			{
+				"part": "spectrum-ProgressCircle-fills",
+				"top": 8,
+				"width": 16,
+				"height": 16
+			},
+			{
+				"part": "spectrum-ProgressCircle-fillMask1",
+				"top": 8,
+				"width": 8,
+				"height": 16
+			},
+			{
+				"part": "spectrum-ProgressCircle-fillSubMask1",
+				"top": 8,
+				"width": 8,
+				"height": 16
+			},
+			{
+				"part": "spectrum-ProgressCircle-fill",
+				"top": 8,
+				"width": 16,
+				"height": 16
+			},
+			{
+				"part": "spectrum-ProgressCircle-fillMask2",
+				"top": 8,
+				"width": 8,
+				"height": 16
+			},
+			{
+				"part": "spectrum-ProgressCircle-fillSubMask2",
+				"top": 8,
+				"width": 8,
+				"height": 16
+			},
+			{
+				"part": "spectrum-ProgressCircle-fill",
+				"top": 8,
+				"width": 16,
+				"height": 16
+			}
+		]
+	},
+	"Waiting for suggestions": {
+		"top": 0,
+		"width": 240,
+		"height": 32,
+		"parts": [
+			{
+				"part": "spectrum-Textfield",
+				"top": 0,
+				"width": 240,
+				"height": 32
+			},
+			{
+				"part": "spectrum-Search-icon",
+				"top": 8,
+				"width": 16,
+				"height": 16
+			},
+			{
+				"part": "spectrum-Textfield-input",
+				"top": 0,
+				"width": 240,
+				"height": 32
+			},
+			{
+				"part": "spectrum-Search-clearButton",
+				"top": 0,
+				"width": 32,
+				"height": 32
+			},
+			{
+				"part": "spectrum-ClearButton-host",
+				"top": 0,
+				"width": 32,
+				"height": 32
+			},
+			{
+				"part": "spectrum-ClearButton",
+				"top": 0,
+				"width": 32,
+				"height": 32
+			},
+			{
+				"part": "spectrum-ClearButton-fill",
+				"top": 0,
+				"width": 32,
+				"height": 32
+			},
+			{
+				"part": "spectrum-ClearButton-icon",
+				"top": 11,
+				"width": 10,
+				"height": 10
+			},
+			{
+				"part": "spectrum-UIIcon--large",
+				"top": -355,
+				"width": 0,
+				"height": 0
+			},
+			{
+				"part": "spectrum-UIIcon--medium",
+				"top": 11,
+				"width": 10,
+				"height": 10
+			}
+		]
+	},
+	"Quiet": {
+		"top": 0,
+		"width": 240,
+		"height": 32,
+		"parts": [
+			{
+				"part": "spectrum-Textfield",
+				"top": 0,
+				"width": 240,
+				"height": 32
+			},
+			{
+				"part": "spectrum-Search-icon",
+				"top": 8,
+				"width": 16,
+				"height": 16
+			},
+			{
+				"part": "spectrum-Textfield-input",
+				"top": 0,
+				"width": 240,
+				"height": 32
+			},
+			{
+				"part": "spectrum-Search-clearButton",
+				"top": 16,
+				"width": 0,
+				"height": 0
+			}
+		]
+	},
+	"Full height": {
+		"top": 0,
+		"width": 930,
+		"height": 48,
+		"parts": [
+			{
+				"part": "spectrum-Textfield",
+				"top": 0,
+				"width": 240,
+				"height": 48
+			},
+			{
+				"part": "spectrum-Search-icon",
+				"top": 12,
+				"width": 24,
+				"height": 24
+			},
+			{
+				"part": "spectrum-Textfield-input",
+				"top": 5,
+				"width": 240,
+				"height": 32
+			},
+			{
+				"part": "spectrum-Search-clearButton",
+				"top": 24,
+				"width": 0,
+				"height": 0
+			}
+		]
+	},
+	"Invalid": {
+		"top": 0,
+		"width": 240,
+		"height": 32,
+		"parts": [
+			{
+				"part": "spectrum-Textfield",
+				"top": 0,
+				"width": 240,
+				"height": 32
+			},
+			{
+				"part": "spectrum-Search-icon",
+				"top": 8,
+				"width": 16,
+				"height": 16
+			},
+			{
+				"part": "spectrum-Textfield-input",
+				"top": 0,
+				"width": 240,
+				"height": 32
+			},
+			{
+				"part": "spectrum-Search-clearButton",
+				"top": 0,
+				"width": 32,
+				"height": 32
+			},
+			{
+				"part": "spectrum-ClearButton-host",
+				"top": 0,
+				"width": 32,
+				"height": 32
+			},
+			{
+				"part": "spectrum-ClearButton",
+				"top": 0,
+				"width": 32,
+				"height": 32
+			},
+			{
+				"part": "spectrum-ClearButton-fill",
+				"top": 0,
+				"width": 32,
+				"height": 32
+			},
+			{
+				"part": "spectrum-ClearButton-icon",
+				"top": 11,
+				"width": 10,
+				"height": 10
+			},
+			{
+				"part": "spectrum-UIIcon--large",
+				"top": -355,
+				"width": 0,
+				"height": 0
+			},
+			{
+				"part": "spectrum-UIIcon--medium",
+				"top": 11,
+				"width": 10,
+				"height": 10
+			}
+		]
+	},
+	"Disabled": {
+		"top": 0,
+		"width": 240,
+		"height": 32,
+		"parts": [
+			{
+				"part": "spectrum-Textfield",
+				"top": 0,
+				"width": 240,
+				"height": 32
+			},
+			{
+				"part": "spectrum-Search-icon",
+				"top": 8,
+				"width": 16,
+				"height": 16
+			},
+			{
+				"part": "spectrum-Textfield-input",
+				"top": 0,
+				"width": 240,
+				"height": 32
+			},
+			{
+				"part": "spectrum-Search-clearButton",
+				"top": -355,
+				"width": 0,
+				"height": 0
+			}
+		]
+	}
+}

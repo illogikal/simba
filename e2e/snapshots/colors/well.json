@@ -1,0 +1,15 @@
+{
+	"presets": [
+		"Default",
+		"No padding",
+		"A named region"
+	],
+	"rows": {
+		"spectrum-Well: rgba(41, 41, 41, 0.02) | rgba(0, 0, 0, 0.05) | rgb(41, 41, 41) | rgb(0, 0, 0)": {
+			"every preset": "light, express"
+		},
+		"spectrum-Well: rgba(219, 219, 219, 0.02) | rgba(255, 255, 255, 0.05) | rgb(219, 219, 219) | rgb(0, 0, 0)": {
+			"every preset": "dark"
+		}
+	}
+}

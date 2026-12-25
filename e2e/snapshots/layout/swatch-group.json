@@ -1,0 +1,350 @@
+{
+	"Default": {
+		"top": 0,
+		"width": 140,
+		"height": 32,
+		"parts": [
+			{
+				"part": "spectrum-SwatchGroup-item",
+				"top": 0,
+				"width": 32,
+				"height": 32
+			},
+			{
+				"part": "spectrum-Swatch-fill",
+				"top": 0,
+				"width": 32,
+				"height": 32
+			},
+			{
+				"part": "spectrum-SwatchGroup-item",
+				"top": 0,
+				"width": 32,
+				"height": 32
+			},
+			{
+				"part": "spectrum-Swatch-fill",
+				"top": 0,
+				"width": 32,
+				"height": 32
+			},
+			{
+				"part": "spectrum-SwatchGroup-item",
+				"top": 0,
+				"width": 32,
+				"height": 32
+			},
+			{
+				"part": "spectrum-Swatch-fill",
+				"top": 0,
+				"width": 32,
+				"height": 32
+			},
+			{
+				"part": "spectrum-SwatchGroup-item",
+				"top": 0,
+				"width": 32,
+				"height": 32
+			},
+			{
+				"part": "spectrum-Swatch-fill",
+				"top": 0,
+				"width": 32,
+				"height": 32
+			}
+		]
+	},
+	"One picked": {
+		"top": 0,
+		"width": 140,
+		"height": 32,
+		"parts": [
+			{
+				"part": "spectrum-SwatchGroup-item",
+				"top": 0,
+				"width": 32,
+				"height": 32
+			},
+			{
+				"part": "spectrum-Swatch-fill",
+				"top": 0,
+				"width": 32,
+				"height": 32
+			},
+			{
+				"part": "spectrum-SwatchGroup-item",
+				"top": 0,
+				"width": 32,
+				"height": 32
+			},
+			{
+				"part": "spectrum-Swatch-fill",
+				"top": 0,
+				"width": 32,
+				"height": 32
+			},
+			{
+				"part": "spectrum-SwatchGroup-item",
+				"top": 0,
+				"width": 32,
+				"height": 32
+			},
+			{
+				"part": "spectrum-Swatch-fill",
+				"top": 0,
+				"width": 32,
+				"height": 32
+			},
+			{
+				"part": "spectrum-SwatchGroup-item",
+				"top": 0,
+				"width": 32,
+				"height": 32
+			},
+			{
+				"part": "spectrum-Swatch-fill",
+				"top": 0,
+				"width": 32,
+				"height": 32
+			}
+		]
+	},
+	"Tightly packed": {
+		"top": 0,
+		"width": 202,
+		"height": 32,
+		"parts": [
+			{
+				"part": "spectrum-SwatchGroup-item",
+				"top": 0,
+				"width": 32,
+				"height": 32
+			},
+			{
+				"part": "spectrum-Swatch-fill",
+				"top": 0,
+				"width": 32,
+				"height": 32
+			},
+			{
+				"part": "spectrum-SwatchGroup-item",
+				"top": 0,
+				"width": 32,
+				"height": 32
+			},
+			{
+				"part": "spectrum-Swatch-fill",
+				"top": 0,
+				"width": 32,
+				"height": 32
+			},
+			{
+				"part": "spectrum-SwatchGroup-item",
+				"top": 0,
+				"width": 32,
+				"height": 32
+			},
+			{
+				"part": "spectrum-Swatch-fill",
+				"top": 0,
+				"width": 32,
+				"height": 32
+			},
+			{
+				"part": "spectrum-SwatchGroup-item",
+				"top": 0,
+				"width": 32,
+				"height": 32
+			},
+			{
+				"part": "spectrum-Swatch-fill",
+				"top": 0,
+				"width": 32,
+				"height": 32
+			},
+			{
+				"part": "spectrum-SwatchGroup-item",
+				"top": 0,
+				"width": 32,
+				"height": 32
+			},
+			{
+				"part": "spectrum-Swatch-fill",
+				"top": 0,
+				"width": 32,
+				"height": 32
+			},
+			{
+				"part": "spectrum-SwatchGroup-item",
+				"top": 0,
+				"width": 32,
+				"height": 32
+			},
+			{
+				"part": "spectrum-Swatch-fill",
+				"top": 0,
+				"width": 32,
+				"height": 32
+			}
+		]
+	},
+	"Multiple": {
+		"top": 0,
+		"width": 140,
+		"height": 32,
+		"parts": [
+			{
+				"part": "spectrum-SwatchGroup-item",
+				"top": 0,
+				"width": 32,
+				"height": 32
+			},
+			{
+				"part": "spectrum-Swatch-fill",
+				"top": 0,
+				"width": 32,
+				"height": 32
+			},
+			{
+				"part": "spectrum-SwatchGroup-item",
+				"top": 0,
+				"width": 32,
+				"height": 32
+			},
+			{
+				"part": "spectrum-Swatch-fill",
+				"top": 0,
+				"width": 32,
+				"height": 32
+			},
+			{
+				"part": "spectrum-SwatchGroup-item",
+				"top": 0,
+				"width": 32,
+				"height": 32
+			},
+			{
+				"part": "spectrum-Swatch-fill",
+				"top": 0,
+				"width": 32,
+				"height": 32
+			},
+			{
+				"part": "spectrum-SwatchGroup-item",
+				"top": 0,
+				"width": 32,
+				"height": 32
+			},
+			{
+				"part": "spectrum-Swatch-fill",
+				"top": 0,
+				"width": 32,
+				"height": 32
+			}
+		]
+	},
+	"Fully round": {
+		"top": 0,
+		"width": 128,
+		"height": 40,
+		"parts": [
+			{
+				"part": "spectrum-SwatchGroup-item",
+				"top": 0,
+				"width": 40,
+				"height": 40
+			},
+			{
+				"part": "spectrum-Swatch-fill",
+				"top": 0,
+				"width": 40,
+				"height": 40
+			},
+			{
+				"part": "spectrum-SwatchGroup-item",
+				"top": 0,
+				"width": 40,
+				"height": 40
+			},
+			{
+				"part": "spectrum-Swatch-fill",
+				"top": 0,
+				"width": 40,
+				"height": 40
+			},
+			{
+				"part": "spectrum-SwatchGroup-item",
+				"top": 0,
+				"width": 40,
+				"height": 40
+			},
+			{
+				"part": "spectrum-Swatch-fill",
+				"top": 0,
+				"width": 40,
+				"height": 40
+			}
+		]
+	},
+	"Disabled": {
+		"top": 0,
+		"width": 104,
+		"height": 32,
+		"parts": [
+			{
+				"part": "spectrum-SwatchGroup-item",
+				"top": 0,
+				"width": 32,
+				"height": 32
+			},
+			{
+				"part": "spectrum-Swatch-fill",
+				"top": 0,
+				"width": 32,
+				"height": 32
+			},
+			{
+				"part": "spectrum-Swatch-disabledIcon",
+				"top": 6,
+				"width": 20,
+				"height": 20
+			},
+			{
+				"part": "spectrum-SwatchGroup-item",
+				"top": 0,
+				"width": 32,
+				"height": 32
+			},
+			{
+				"part": "spectrum-Swatch-fill",
+				"top": 0,
+				"width": 32,
+				"height": 32
+			},
+			{
+				"part": "spectrum-Swatch-disabledIcon",
+				"top": 6,
+				"width": 20,
+				"height": 20
+			},
+			{
+				"part": "spectrum-SwatchGroup-item",
+				"top": 0,
+				"width": 32,
+				"height": 32
+			},
+			{
+				"part": "spectrum-Swatch-fill",
+				"top": 0,
+				"width": 32,
+				"height": 32
+			},
+			{
+				"part": "spectrum-Swatch-disabledIcon",
+				"top": 6,
+				"width": 20,
+				"height": 20
+			}
+		]
+	}
+}

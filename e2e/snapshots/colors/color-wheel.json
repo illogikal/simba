@@ -1,0 +1,245 @@
+{
+	"presets": [
+		"Default",
+		"With a color area",
+		"OKLCH",
+		"OKHSV",
+		"A thicker ring",
+		"Disabled"
+	],
+	"rows": {
+		"spectrum-ColorWheel: rgba(0, 0, 0, 0) | rgb(41, 41, 41) | rgb(41, 41, 41) | rgb(0, 0, 0)": {
+			"every preset": "light, express"
+		},
+		"spectrum-ColorWheel-wheel: rgba(0, 0, 0, 0) | rgb(41, 41, 41) | rgb(41, 41, 41) | rgb(0, 0, 0)": {
+			"Default": "light, express",
+			"With a color area": "light, express",
+			"OKLCH": "light, express",
+			"OKHSV": "light, express",
+			"A thicker ring": "light, express"
+		},
+		"spectrum-ColorWheel-border: rgba(0, 0, 0, 0.15) | rgb(41, 41, 41) | rgb(41, 41, 41) | rgb(0, 0, 0)": {
+			"every preset": "light, express"
+		},
+		"spectrum-ColorWheel-handle: rgb(255, 255, 255) | rgb(255, 255, 255) | rgb(41, 41, 41) | rgb(0, 0, 0)": {
+			"Default": "light, express",
+			"With a color area": "light, express",
+			"OKLCH": "light, express",
+			"OKHSV": "light, express",
+			"A thicker ring": "light, express"
+		},
+		"spectrum-ColorHandle-inner: rgb(0, 128, 255) | rgb(41, 41, 41) | rgb(41, 41, 41) | rgb(0, 0, 0)": {
+			"Default": "light, express",
+			"With a color area": "light ×2, express ×2",
+			"A thicker ring": "light, express",
+			"Disabled": "light, express"
+		},
+		"spectrum-ColorLoupe: rgba(0, 0, 0, 0) | rgb(41, 41, 41) | rgb(41, 41, 41) | rgb(0, 0, 0)": {
+			"Default": "light, express",
+			"With a color area": "light ×2, express ×2",
+			"OKLCH": "light, express",
+			"OKHSV": "light, express",
+			"A thicker ring": "light, express",
+			"Disabled": "light, express"
+		},
+		"spectrum-ColorLoupe-shape: rgba(0, 0, 0, 0) | rgb(41, 41, 41) | rgb(41, 41, 41) | rgb(0, 0, 0)": {
+			"Default": "light, express",
+			"With a color area": "light ×2, express ×2",
+			"OKLCH": "light, express",
+			"OKHSV": "light, express",
+			"A thicker ring": "light, express",
+			"Disabled": "light, express"
+		},
+		"spectrum-ColorLoupe-checkerboard-background: rgba(0, 0, 0, 0) | rgb(41, 41, 41) | rgb(41, 41, 41) | rgb(255, 255, 255)": {
+			"Default": "light, express",
+			"With a color area": "light ×2, express ×2",
+			"OKLCH": "light, express",
+			"OKHSV": "light, express",
+			"A thicker ring": "light, express",
+			"Disabled": "light, express"
+		},
+		"spectrum-ColorLoupe-checkerboard-pattern: rgba(0, 0, 0, 0) | rgb(41, 41, 41) | rgb(41, 41, 41) | rgb(225, 225, 225)": {
+			"Default": "light ×2, express ×2",
+			"With a color area": "light ×4, express ×4",
+			"OKLCH": "light ×2, express ×2",
+			"OKHSV": "light ×2, express ×2",
+			"A thicker ring": "light ×2, express ×2",
+			"Disabled": "light ×2, express ×2"
+		},
+		"spectrum-ColorLoupe-inner-border: rgba(0, 0, 0, 0) | rgb(41, 41, 41) | rgb(41, 41, 41) | rgb(0, 128, 255)": {
+			"Default": "light, express",
+			"With a color area": "light ×2, express ×2",
+			"A thicker ring": "light, express",
+			"Disabled": "light, express"
+		},
+		"spectrum-ColorLoupe-outer-border: rgba(0, 0, 0, 0) | rgb(41, 41, 41) | rgb(41, 41, 41) | none": {
+			"Default": "light, express",
+			"With a color area": "light ×2, express ×2",
+			"OKLCH": "light, express",
+			"OKHSV": "light, express",
+			"A thicker ring": "light, express",
+			"Disabled": "light, express"
+		},
+		"spectrum-ColorWheel-slider: rgb(255, 255, 255) | rgb(157, 150, 142) | rgb(157, 150, 142) | rgb(0, 0, 0)": {
+			"Default": "light, express",
+			"With a color area": "light, express",
+			"OKLCH": "light, express",
+			"OKHSV": "light, express",
+			"A thicker ring": "light, express"
+		},
+		"spectrum-ColorWheel-inner: rgba(0, 0, 0, 0) | rgb(41, 41, 41) | rgb(41, 41, 41) | rgb(0, 0, 0)": {
+			"every preset": "light, express"
+		},
+		"spectrum-ColorWheel: rgba(0, 0, 0, 0) | rgb(219, 219, 219) | rgb(219, 219, 219) | rgb(0, 0, 0)": {
+			"every preset": "dark"
+		},
+		"spectrum-ColorWheel-wheel: rgba(0, 0, 0, 0) | rgb(219, 219, 219) | rgb(219, 219, 219) | rgb(0, 0, 0)": {
+			"Default": "dark",
+			"With a color area": "dark",
+			"OKLCH": "dark",
+			"OKHSV": "dark",
+			"A thicker ring": "dark"
+		},
+		"spectrum-ColorWheel-border: rgba(0, 0, 0, 0.15) | rgb(219, 219, 219) | rgb(219, 219, 219) | rgb(0, 0, 0)": {
+			"every preset": "dark"
+		},
+		"spectrum-ColorWheel-handle: rgb(255, 255, 255) | rgb(255, 255, 255) | rgb(219, 219, 219) | rgb(0, 0, 0)": {
+			"Default": "dark",
+			"With a color area": "dark",
+			"OKLCH": "dark",
+			"OKHSV": "dark",
+			"A thicker ring": "dark"
+		},
+		"spectrum-ColorHandle-inner: rgb(0, 128, 255) | rgb(219, 219, 219) | rgb(219, 219, 219) | rgb(0, 0, 0)": {
+			"Default": "dark",
+			"With a color area": "dark ×2",
+			"A thicker ring": "dark",
+			"Disabled": "dark"
+		},
+		"spectrum-ColorLoupe: rgba(0, 0, 0, 0) | rgb(219, 219, 219) | rgb(219, 219, 219) | rgb(0, 0, 0)": {
+			"Default": "dark",
+			"With a color area": "dark ×2",
+			"OKLCH": "dark",
+			"OKHSV": "dark",
+			"A thicker ring": "dark",
+			"Disabled": "dark"
+		},
+		"spectrum-ColorLoupe-shape: rgba(0, 0, 0, 0) | rgb(219, 219, 219) | rgb(219, 219, 219) | rgb(0, 0, 0)": {
+			"Default": "dark",
+			"With a color area": "dark ×2",
+			"OKLCH": "dark",
+			"OKHSV": "dark",
+			"A thicker ring": "dark",
+			"Disabled": "dark"
+		},
+		"spectrum-ColorLoupe-checkerboard-background: rgba(0, 0, 0, 0) | rgb(219, 219, 219) | rgb(219, 219, 219) | rgb(255, 255, 255)": {
+			"Default": "dark",
+			"With a color area": "dark ×2",
+			"OKLCH": "dark",
+			"OKHSV": "dark",
+			"A thicker ring": "dark",
+			"Disabled": "dark"
+		},
+		"spectrum-ColorLoupe-checkerboard-pattern: rgba(0, 0, 0, 0) | rgb(219, 219, 219) | rgb(219, 219, 219) | rgb(219, 219, 219)": {
+			"Default": "dark ×2",
+			"With a color area": "dark ×4",
+			"OKLCH": "dark ×2",
+			"OKHSV": "dark ×2",
+			"A thicker ring": "dark ×2",
+			"Disabled": "dark ×2"
+		},
+		"spectrum-ColorLoupe-inner-border: rgba(0, 0, 0, 0) | rgb(219, 219, 219) | rgb(219, 219, 219) | rgb(0, 128, 255)": {
+			"Default": "dark",
+			"With a color area": "dark ×2",
+			"A thicker ring": "dark",
+			"Disabled": "dark"
+		},
+		"spectrum-ColorLoupe-outer-border: rgba(0, 0, 0, 0) | rgb(219, 219, 219) | rgb(219, 219, 219) | none": {
+			"Default": "dark",
+			"With a color area": "dark ×2",
+			"OKLCH": "dark",
+			"OKHSV": "dark",
+			"A thicker ring": "dark",
+			"Disabled": "dark"
+		},
+		"spectrum-ColorWheel-slider: rgb(59, 59, 59) | rgb(157, 150, 142) | rgb(157, 150, 142) | rgb(0, 0, 0)": {
+			"Default": "dark",
+			"With a color area": "dark",
+			"OKLCH": "dark",
+			"OKHSV": "dark",
+			"A thicker ring": "dark"
+		},
+		"spectrum-ColorWheel-inner: rgba(0, 0, 0, 0) | rgb(219, 219, 219) | rgb(219, 219, 219) | rgb(0, 0, 0)": {
+			"every preset": "dark"
+		},
+		"spectrum-ColorArea-host: rgba(0, 0, 0, 0) | rgb(41, 41, 41) | rgb(41, 41, 41) | rgb(0, 0, 0)": {
+			"With a color area": "light, express"
+		},
+		"spectrum-ColorArea: rgba(0, 0, 0, 0) | rgba(0, 0, 0, 0.1) | rgb(41, 41, 41) | rgb(0, 0, 0)": {
+			"With a color area": "light, express"
+		},
+		"spectrum-ColorArea-gradient: rgb(0, 128, 255) | rgb(41, 41, 41) | rgb(41, 41, 41) | rgb(0, 0, 0)": {
+			"With a color area": "light, express"
+		},
+		"spectrum-ColorArea-handle: rgb(255, 255, 255) | rgb(255, 255, 255) | rgb(41, 41, 41) | rgb(0, 0, 0)": {
+			"With a color area": "light, express"
+		},
+		"spectrum-ColorArea-slider: rgb(255, 255, 255) | rgb(157, 150, 142) | rgb(157, 150, 142) | rgb(0, 0, 0)": {
+			"With a color area": "light ×2, express ×2"
+		},
+		"spectrum-ColorArea-host: rgba(0, 0, 0, 0) | rgb(219, 219, 219) | rgb(219, 219, 219) | rgb(0, 0, 0)": {
+			"With a color area": "dark"
+		},
+		"spectrum-ColorArea: rgba(0, 0, 0, 0) | rgba(0, 0, 0, 0.1) | rgb(219, 219, 219) | rgb(0, 0, 0)": {
+			"With a color area": "dark"
+		},
+		"spectrum-ColorArea-gradient: rgb(0, 128, 255) | rgb(219, 219, 219) | rgb(219, 219, 219) | rgb(0, 0, 0)": {
+			"With a color area": "dark"
+		},
+		"spectrum-ColorArea-handle: rgb(255, 255, 255) | rgb(255, 255, 255) | rgb(219, 219, 219) | rgb(0, 0, 0)": {
+			"With a color area": "dark"
+		},
+		"spectrum-ColorArea-slider: rgb(59, 59, 59) | rgb(157, 150, 142) | rgb(157, 150, 142) | rgb(0, 0, 0)": {
+			"With a color area": "dark ×2"
+		},
+		"spectrum-ColorHandle-inner: rgb(0, 178, 200) | rgb(41, 41, 41) | rgb(41, 41, 41) | rgb(0, 0, 0)": {
+			"OKLCH": "light, express"
+		},
+		"spectrum-ColorLoupe-inner-border: rgba(0, 0, 0, 0) | rgb(41, 41, 41) | rgb(41, 41, 41) | rgb(0, 178, 200)": {
+			"OKLCH": "light, express"
+		},
+		"spectrum-ColorHandle-inner: rgb(0, 178, 200) | rgb(219, 219, 219) | rgb(219, 219, 219) | rgb(0, 0, 0)": {
+			"OKLCH": "dark"
+		},
+		"spectrum-ColorLoupe-inner-border: rgba(0, 0, 0, 0) | rgb(219, 219, 219) | rgb(219, 219, 219) | rgb(0, 178, 200)": {
+			"OKLCH": "dark"
+		},
+		"spectrum-ColorHandle-inner: rgb(0, 228, 255) | rgb(41, 41, 41) | rgb(41, 41, 41) | rgb(0, 0, 0)": {
+			"OKHSV": "light, express"
+		},
+		"spectrum-ColorLoupe-inner-border: rgba(0, 0, 0, 0) | rgb(41, 41, 41) | rgb(41, 41, 41) | rgb(0, 228, 255)": {
+			"OKHSV": "light, express"
+		},
+		"spectrum-ColorHandle-inner: rgb(0, 228, 255) | rgb(219, 219, 219) | rgb(219, 219, 219) | rgb(0, 0, 0)": {
+			"OKHSV": "dark"
+		},
+		"spectrum-ColorLoupe-inner-border: rgba(0, 0, 0, 0) | rgb(219, 219, 219) | rgb(219, 219, 219) | rgb(0, 228, 255)": {
+			"OKHSV": "dark"
+		},
+		"spectrum-ColorWheel-wheel: rgb(233, 233, 233) | rgb(41, 41, 41) | rgb(41, 41, 41) | rgb(0, 0, 0)": {
+			"Disabled": "light, express"
+		},
+		"spectrum-ColorWheel-handle: rgb(233, 233, 233) | rgb(198, 198, 198) | rgb(41, 41, 41) | rgb(0, 0, 0)": {
+			"Disabled": "light, express"
+		},
+		"spectrum-ColorWheel-slider: rgba(0, 0, 0, 0) | rgba(118, 118, 118, 0.3) | rgb(197, 197, 197) | rgb(0, 0, 0)": {
+			"Disabled": "light, dark, express"
+		},
+		"spectrum-ColorWheel-wheel: rgb(44, 44, 44) | rgb(219, 219, 219) | rgb(219, 219, 219) | rgb(0, 0, 0)": {
+			"Disabled": "dark"
+		},
+		"spectrum-ColorWheel-handle: rgb(44, 44, 44) | rgb(68, 68, 68) | rgb(219, 219, 219) | rgb(0, 0, 0)": {
+			"Disabled": "dark"
+		}
+	}
+}

@@ -1,0 +1,32 @@
+{
+	"presets": [
+		"Default",
+		"With a tip",
+		"Beside its anchor",
+		"Above its anchor"
+	],
+	"rows": {
+		"spectrum-Popover: rgb(255, 255, 255) | rgb(198, 198, 198) | rgb(41, 41, 41) | rgb(0, 0, 0)": {
+			"every preset": "light, express"
+		},
+		"spectrum-Popover: rgb(34, 34, 34) | rgb(68, 68, 68) | rgb(219, 219, 219) | rgb(0, 0, 0)": {
+			"every preset": "dark"
+		},
+		"spectrum-Popover-tip: rgba(0, 0, 0, 0) | rgb(41, 41, 41) | rgb(41, 41, 41) | rgb(0, 0, 0)": {
+			"With a tip": "light, express",
+			"Beside its anchor": "light, express"
+		},
+		"spectrum-Popover-tip-triangle: rgba(0, 0, 0, 0) | rgb(41, 41, 41) | rgb(41, 41, 41) | rgb(255, 255, 255)": {
+			"With a tip": "light, express",
+			"Beside its anchor": "light, express"
+		},
+		"spectrum-Popover-tip: rgba(0, 0, 0, 0) | rgb(219, 219, 219) | rgb(219, 219, 219) | rgb(0, 0, 0)": {
+			"With a tip": "dark",
+			"Beside its anchor": "dark"
+		},
+		"spectrum-Popover-tip-triangle: rgba(0, 0, 0, 0) | rgb(219, 219, 219) | rgb(219, 219, 219) | rgb(34, 34, 34)": {
+			"With a tip": "dark",
+			"Beside its anchor": "dark"
+		}
+	}
+}

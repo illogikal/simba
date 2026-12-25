@@ -1,0 +1,15 @@
+{
+	"presets": [
+		"Default",
+		"Small squares",
+		"Shifted"
+	],
+	"rows": {
+		"spectrum-OpacityCheckerboard: rgba(0, 0, 0, 0) | rgb(41, 41, 41) | rgb(41, 41, 41) | rgb(0, 0, 0)": {
+			"every preset": "light, express"
+		},
+		"spectrum-OpacityCheckerboard: rgba(0, 0, 0, 0) | rgb(219, 219, 219) | rgb(219, 219, 219) | rgb(0, 0, 0)": {
+			"every preset": "dark"
+		}
+	}
+}

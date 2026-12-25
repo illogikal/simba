@@ -1,0 +1,64 @@
+{
+	"presets": [
+		"Default",
+		"Wide cards",
+		"Scrolling row",
+		"Padded"
+	],
+	"rows": {
+		"spectrum-CardContainer: rgba(0, 0, 0, 0) | rgb(41, 41, 41) | rgb(41, 41, 41) | rgb(0, 0, 0)": {
+			"every preset": "light, express"
+		},
+		"spectrum-Card-host: rgba(0, 0, 0, 0) | rgb(41, 41, 41) | rgb(41, 41, 41) | rgb(0, 0, 0)": {
+			"every preset": "light ×4, express ×4"
+		},
+		"spectrum-Card: rgb(255, 255, 255) | rgb(233, 233, 233) | rgb(41, 41, 41) | rgb(0, 0, 0)": {
+			"every preset": "light ×4, express ×4"
+		},
+		"spectrum-Card-preview: rgba(0, 0, 0, 0) | rgb(41, 41, 41) | rgb(41, 41, 41) | rgb(0, 0, 0)": {
+			"every preset": "light ×4, express ×4"
+		},
+		"spectrum-Card-coverPhoto: rgb(233, 233, 233) | rgb(41, 41, 41) | rgb(41, 41, 41) | rgb(0, 0, 0)": {
+			"every preset": "light ×4, express ×4"
+		},
+		"spectrum-Card-body: rgba(0, 0, 0, 0) | rgb(41, 41, 41) | rgb(41, 41, 41) | rgb(0, 0, 0)": {
+			"every preset": "light ×4, express ×4"
+		},
+		"spectrum-Card-header: rgba(0, 0, 0, 0) | rgb(41, 41, 41) | rgb(41, 41, 41) | rgb(0, 0, 0)": {
+			"every preset": "light ×4, express ×4"
+		},
+		"spectrum-Card-title: rgba(0, 0, 0, 0) | rgb(19, 19, 19) | rgb(19, 19, 19) | rgb(0, 0, 0)": {
+			"every preset": "light ×4, express ×4"
+		},
+		"spectrum-Card-actionButton: rgba(0, 0, 0, 0) | rgb(41, 41, 41) | rgb(41, 41, 41) | rgb(0, 0, 0)": {
+			"every preset": "light ×4, express ×4"
+		},
+		"spectrum-CardContainer: rgba(0, 0, 0, 0) | rgb(219, 219, 219) | rgb(219, 219, 219) | rgb(0, 0, 0)": {
+			"every preset": "dark"
+		},
+		"spectrum-Card-host: rgba(0, 0, 0, 0) | rgb(219, 219, 219) | rgb(219, 219, 219) | rgb(0, 0, 0)": {
+			"every preset": "dark ×4"
+		},
+		"spectrum-Card: rgb(34, 34, 34) | rgb(44, 44, 44) | rgb(219, 219, 219) | rgb(0, 0, 0)": {
+			"every preset": "dark ×4"
+		},
+		"spectrum-Card-preview: rgba(0, 0, 0, 0) | rgb(219, 219, 219) | rgb(219, 219, 219) | rgb(0, 0, 0)": {
+			"every preset": "dark ×4"
+		},
+		"spectrum-Card-coverPhoto: rgb(44, 44, 44) | rgb(219, 219, 219) | rgb(219, 219, 219) | rgb(0, 0, 0)": {
+			"every preset": "dark ×4"
+		},
+		"spectrum-Card-body: rgba(0, 0, 0, 0) | rgb(219, 219, 219) | rgb(219, 219, 219) | rgb(0, 0, 0)": {
+			"every preset": "dark ×4"
+		},
+		"spectrum-Card-header: rgba(0, 0, 0, 0) | rgb(219, 219, 219) | rgb(219, 219, 219) | rgb(0, 0, 0)": {
+			"every preset": "dark ×4"
+		},
+		"spectrum-Card-title: rgba(0, 0, 0, 0) | rgb(242, 242, 242) | rgb(242, 242, 242) | rgb(0, 0, 0)": {
+			"every preset": "dark ×4"
+		},
+		"spectrum-Card-actionButton: rgba(0, 0, 0, 0) | rgb(219, 219, 219) | rgb(219, 219, 219) | rgb(0, 0, 0)": {
+			"every preset": "dark ×4"
+		}
+	}
+}

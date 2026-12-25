@@ -1,0 +1,90 @@
+{
+	"Image": {
+		"top": 0,
+		"width": 128,
+		"height": 128,
+		"parts": [
+			{
+				"part": "spectrum-Asset-image",
+				"top": 16,
+				"width": 128,
+				"height": 96
+			}
+		]
+	},
+	"File": {
+		"top": 0,
+		"width": 128,
+		"height": 128,
+		"parts": [
+			{
+				"part": "spectrum-Asset-file",
+				"top": 0,
+				"width": 80,
+				"height": 128
+			},
+			{
+				"part": "spectrum-Asset-fileBackground",
+				"top": 25,
+				"width": 63,
+				"height": 78
+			},
+			{
+				"part": "spectrum-Asset-fileOutline",
+				"top": 24,
+				"width": 65,
+				"height": 80
+			}
+		]
+	},
+	"Folder": {
+		"top": 0,
+		"width": 128,
+		"height": 128,
+		"parts": [
+			{
+				"part": "spectrum-Asset-folder",
+				"top": 0,
+				"width": 80,
+				"height": 128
+			},
+			{
+				"part": "spectrum-Asset-folderBackground",
+				"top": 30,
+				"width": 78,
+				"height": 68
+			},
+			{
+				"part": "spectrum-Asset-folderOutline",
+				"top": 29,
+				"width": 80,
+				"height": 70
+			}
+		]
+	},
+	"Image with nothing to show": {
+		"top": 0,
+		"width": 128,
+		"height": 128,
+		"parts": [
+			{
+				"part": "spectrum-Asset-file",
+				"top": 0,
+				"width": 80,
+				"height": 128
+			},
+			{
+				"part": "spectrum-Asset-fileBackground",
+				"top": 25,
+				"width": 63,
+				"height": 78
+			},
+			{
+				"part": "spectrum-Asset-fileOutline",
+				"top": 24,
+				"width": 65,
+				"height": 80
+			}
+		]
+	}
+}

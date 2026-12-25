@@ -1,7 +1,8 @@
 /**
  * IANA time zones. This pack ships no data.
  *
- * `Intl.supportedValuesOf("timeZone")` is the list — 418 zones in Chromium today — and the browser
+ * `Intl.supportedValuesOf("timeZone")` is the list — how many depends on the engine's CLDR, which is
+ * the point — and the browser
  * updates it as the tz database releases, several times a year. There is nothing here to go stale
  * and nothing to check: the one pack where the right answer is to ship an empty file and ask at
  * runtime.

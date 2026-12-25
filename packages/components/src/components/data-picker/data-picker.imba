@@ -55,9 +55,11 @@ connectStore(DataPicker, DataPickerStore)
 # on its first commit. The base is connected; a subclass inherits all of it. ActionMenuItem does
 # the same thing for the same reason.
 #
-# ColorNamePicker is the odd name in the list, and deliberately: it picks one of the 148 *named*
-# CSS colours, so calling it ColorPicker would promise the arbitrary-colour field that ColorField,
-# ColorArea and ColorWheel already are.
+# Two names in the list are awkward on purpose. ColorNamePicker picks one of the 148 *named* CSS
+# colours, so calling it ColorPicker would promise the arbitrary-colour field that ColorField,
+# ColorArea and ColorWheel already are. CalendarSystemPicker picks a calendar *system* — Gregorian,
+# Buddhist, Hebrew — and CalendarPicker next to this library's Calendar and DatePicker would read
+# as a way of choosing a date, which it is not.
 
 # every country, by ISO code
 export tag CountryPicker < DataPicker
@@ -123,3 +125,38 @@ export tag PrefixPicker < DataPicker
 export tag SuffixPicker < DataPicker
 	def createStore
 		DataPickerStore.create({ kind: 'name-suffixes' })
+
+# circulating currencies, named by the engine
+export tag CurrencyPicker < DataPicker
+	def createStore
+		DataPickerStore.create({ kind: 'currencies' })
+
+# languages by ISO 639-1 code
+export tag LanguagePicker < DataPicker
+	def createStore
+		DataPickerStore.create({ kind: 'languages' })
+
+# calendar systems, not dates — see Calendar for those
+export tag CalendarSystemPicker < DataPicker
+	def createStore
+		DataPickerStore.create({ kind: 'calendars' })
+
+# numbering systems, each shown in its own digits
+export tag NumberingSystemPicker < DataPicker
+	def createStore
+		DataPickerStore.create({ kind: 'numbering-systems' })
+
+# the order a language sorts in
+export tag CollationPicker < DataPicker
+	def createStore
+		DataPickerStore.create({ kind: 'collations' })
+
+# named keyboard keys, by KeyboardEvent.key
+export tag KeyboardKeyPicker < DataPicker
+	def createStore
+		DataPickerStore.create({ kind: 'keyboard-keys' })
+
+# international dialing codes, by country
+export tag DialingCodePicker < DataPicker
+	def createStore
+		DataPickerStore.create({ kind: 'dialing-codes' })

@@ -1,0 +1,247 @@
+{
+	"Default": {
+		"top": 0,
+		"height": 32,
+		"parts": [
+			{
+				"part": "spectrum-Tag-itemLabel",
+				"top": 1,
+				"height": 30
+			}
+		]
+	},
+	"With a cross": {
+		"top": 0,
+		"height": 32,
+		"parts": [
+			{
+				"part": "spectrum-Tag-itemLabel",
+				"top": 1,
+				"height": 30
+			},
+			{
+				"part": "spectrum-Tag-clearButton",
+				"top": 0,
+				"width": 10,
+				"height": 32
+			},
+			{
+				"part": "spectrum-ClearButton",
+				"top": 0,
+				"width": 10,
+				"height": 32
+			},
+			{
+				"part": "spectrum-ClearButton-fill",
+				"top": 11,
+				"width": 10,
+				"height": 10
+			},
+			{
+				"part": "spectrum-ClearButton-icon",
+				"top": 11,
+				"width": 10,
+				"height": 10
+			},
+			{
+				"part": "spectrum-UIIcon--large",
+				"top": -379,
+				"width": 0,
+				"height": 0
+			},
+			{
+				"part": "spectrum-UIIcon--medium",
+				"top": 11,
+				"width": 10,
+				"height": 10
+			}
+		]
+	},
+	"With an icon": {
+		"top": 0,
+		"height": 32,
+		"parts": [
+			{
+				"part": "spectrum-Tag-itemIcon",
+				"top": 6,
+				"width": 20,
+				"height": 20
+			},
+			{
+				"part": "spectrum-Tag-itemLabel",
+				"top": 1,
+				"height": 30
+			},
+			{
+				"part": "spectrum-Tag-clearButton",
+				"top": 0,
+				"width": 10,
+				"height": 32
+			},
+			{
+				"part": "spectrum-ClearButton",
+				"top": 0,
+				"width": 10,
+				"height": 32
+			},
+			{
+				"part": "spectrum-ClearButton-fill",
+				"top": 11,
+				"width": 10,
+				"height": 10
+			},
+			{
+				"part": "spectrum-ClearButton-icon",
+				"top": 11,
+				"width": 10,
+				"height": 10
+			},
+			{
+				"part": "spectrum-UIIcon--large",
+				"top": -379,
+				"width": 0,
+				"height": 0
+			},
+			{
+				"part": "spectrum-UIIcon--medium",
+				"top": 11,
+				"width": 10,
+				"height": 10
+			}
+		]
+	},
+	"With a face": {
+		"top": 0,
+		"height": 32,
+		"parts": [
+			{
+				"part": "spectrum-Tag-itemIcon",
+				"top": 6,
+				"width": 20,
+				"height": 20
+			},
+			{
+				"part": "spectrum-Avatar-face",
+				"top": 6,
+				"width": 16,
+				"height": 20
+			},
+			{
+				"part": "spectrum-Avatar-image",
+				"top": 6,
+				"width": 16,
+				"height": 16
+			},
+			{
+				"part": "spectrum-Tag-itemLabel",
+				"top": 1,
+				"height": 30
+			},
+			{
+				"part": "spectrum-Tag-clearButton",
+				"top": 0,
+				"width": 10,
+				"height": 32
+			},
+			{
+				"part": "spectrum-ClearButton",
+				"top": 0,
+				"width": 10,
+				"height": 32
+			},
+			{
+				"part": "spectrum-ClearButton-fill",
+				"top": 11,
+				"width": 10,
+				"height": 10
+			},
+			{
+				"part": "spectrum-ClearButton-icon",
+				"top": 11,
+				"width": 10,
+				"height": 10
+			},
+			{
+				"part": "spectrum-UIIcon--large",
+				"top": -379,
+				"width": 0,
+				"height": 0
+			},
+			{
+				"part": "spectrum-UIIcon--medium",
+				"top": 11,
+				"width": 10,
+				"height": 10
+			}
+		]
+	},
+	"Picked": {
+		"top": 0,
+		"height": 32,
+		"parts": [
+			{
+				"part": "spectrum-Tag-itemLabel",
+				"top": 1,
+				"height": 30
+			}
+		]
+	},
+	"Something is wrong": {
+		"top": 0,
+		"height": 32,
+		"parts": [
+			{
+				"part": "spectrum-Tag-itemLabel",
+				"top": 1,
+				"height": 30
+			},
+			{
+				"part": "spectrum-Tag-clearButton",
+				"top": 0,
+				"width": 10,
+				"height": 32
+			},
+			{
+				"part": "spectrum-ClearButton",
+				"top": 0,
+				"width": 10,
+				"height": 32
+			},
+			{
+				"part": "spectrum-ClearButton-fill",
+				"top": 11,
+				"width": 10,
+				"height": 10
+			},
+			{
+				"part": "spectrum-ClearButton-icon",
+				"top": 11,
+				"width": 10,
+				"height": 10
+			},
+			{
+				"part": "spectrum-UIIcon--large",
+				"top": -379,
+				"width": 0,
+				"height": 0
+			},
+			{
+				"part": "spectrum-UIIcon--medium",
+				"top": 11,
+				"width": 10,
+				"height": 10
+			}
+		]
+	},
+	"Disabled": {
+		"top": 0,
+		"height": 32,
+		"parts": [
+			{
+				"part": "spectrum-Tag-itemLabel",
+				"top": 1,
+				"height": 30
+			}
+		]
+	}
+}

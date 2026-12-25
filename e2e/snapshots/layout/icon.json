@@ -1,0 +1,51 @@
+{
+	"Default": {
+		"top": 0,
+		"width": 20,
+		"height": 20,
+		"parts": []
+	},
+	"Large, labelled": {
+		"top": 0,
+		"width": 26,
+		"height": 26,
+		"parts": []
+	},
+	"Direction-aware": {
+		"top": 0,
+		"width": 22,
+		"height": 22,
+		"parts": []
+	},
+	"Small": {
+		"top": 0,
+		"width": 16,
+		"height": 16,
+		"parts": []
+	},
+	"A color of its own": {
+		"top": 0,
+		"width": 22,
+		"height": 22,
+		"parts": []
+	},
+	"A UI icon": {
+		"top": 0,
+		"width": 10,
+		"height": 10,
+		"parts": [
+			{
+				"part": "spectrum-UIIcon--large",
+				"top": -367,
+				"width": 0,
+				"height": 0
+			},
+			{
+				"part": "spectrum-UIIcon--medium",
+				"top": 2,
+				"width": 10,
+				"height": 6
+			}
+		]
+	}
+}

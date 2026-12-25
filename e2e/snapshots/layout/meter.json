@@ -1,0 +1,198 @@
+{
+	"A color of its own": {
+		"top": 0,
+		"height": 40,
+		"parts": [
+			{
+				"part": "spectrum-ProgressBar-label",
+				"top": 9,
+				"height": 21
+			},
+			{
+				"part": "spectrum-ProgressBar-percentage",
+				"top": 9,
+				"height": 21
+			},
+			{
+				"part": "spectrum-ProgressBar-track",
+				"top": 34,
+				"width": 192,
+				"height": 6
+			},
+			{
+				"part": "spectrum-ProgressBar-fill",
+				"top": 34,
+				"width": 123,
+				"height": 6
+			}
+		]
+	},
+	"Default": {
+		"top": 0,
+		"height": 40,
+		"parts": [
+			{
+				"part": "spectrum-ProgressBar-label",
+				"top": 9,
+				"height": 21
+			},
+			{
+				"part": "spectrum-ProgressBar-percentage",
+				"top": 9,
+				"height": 21
+			},
+			{
+				"part": "spectrum-ProgressBar-track",
+				"top": 34,
+				"width": 192,
+				"height": 6
+			},
+			{
+				"part": "spectrum-ProgressBar-fill",
+				"top": 34,
+				"width": 123,
+				"height": 6
+			}
+		]
+	},
+	"Getting tight": {
+		"top": 0,
+		"height": 40,
+		"parts": [
+			{
+				"part": "spectrum-ProgressBar-label",
+				"top": 9,
+				"height": 21
+			},
+			{
+				"part": "spectrum-ProgressBar-percentage",
+				"top": 9,
+				"height": 21
+			},
+			{
+				"part": "spectrum-ProgressBar-track",
+				"top": 34,
+				"width": 192,
+				"height": 6
+			},
+			{
+				"part": "spectrum-ProgressBar-fill",
+				"top": 34,
+				"width": 169,
+				"height": 6
+			}
+		]
+	},
+	"Run out": {
+		"top": 0,
+		"height": 40,
+		"parts": [
+			{
+				"part": "spectrum-ProgressBar-label",
+				"top": 9,
+				"height": 21
+			},
+			{
+				"part": "spectrum-ProgressBar-percentage",
+				"top": 9,
+				"height": 21
+			},
+			{
+				"part": "spectrum-ProgressBar-track",
+				"top": 34,
+				"width": 192,
+				"height": 6
+			},
+			{
+				"part": "spectrum-ProgressBar-fill",
+				"top": 34,
+				"width": 192,
+				"height": 6
+			}
+		]
+	},
+	"Plenty left": {
+		"top": 0,
+		"height": 40,
+		"parts": [
+			{
+				"part": "spectrum-ProgressBar-label",
+				"top": 9,
+				"height": 21
+			},
+			{
+				"part": "spectrum-ProgressBar-percentage",
+				"top": 9,
+				"height": 21
+			},
+			{
+				"part": "spectrum-ProgressBar-track",
+				"top": 34,
+				"width": 192,
+				"height": 6
+			},
+			{
+				"part": "spectrum-ProgressBar-fill",
+				"top": 34,
+				"width": 46,
+				"height": 6
+			}
+		]
+	},
+	"Small, label beside": {
+		"top": 0,
+		"height": 21,
+		"parts": [
+			{
+				"part": "spectrum-ProgressBar-label",
+				"top": 0,
+				"height": 21
+			},
+			{
+				"part": "spectrum-ProgressBar-percentage",
+				"top": 0,
+				"height": 21
+			},
+			{
+				"part": "spectrum-ProgressBar-track",
+				"top": 8,
+				"width": 73,
+				"height": 4
+			},
+			{
+				"part": "spectrum-ProgressBar-fill",
+				"top": 8,
+				"width": 47,
+				"height": 4
+			}
+		]
+	},
+	"Across the row": {
+		"top": 0,
+		"height": 21,
+		"parts": [
+			{
+				"part": "spectrum-ProgressBar-label",
+				"top": 0,
+				"height": 21
+			},
+			{
+				"part": "spectrum-ProgressBar-percentage",
+				"top": 0,
+				"height": 21
+			},
+			{
+				"part": "spectrum-ProgressBar-track",
+				"top": 7,
+				"width": 302,
+				"height": 6
+			},
+			{
+				"part": "spectrum-ProgressBar-fill",
+				"top": 7,
+				"width": 218,
+				"height": 6
+			}
+		]
+	}
+}

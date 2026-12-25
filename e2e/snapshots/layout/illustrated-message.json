@@ -1,0 +1,108 @@
+{
+	"Default": {
+		"top": 0,
+		"height": 175,
+		"parts": [
+			{
+				"part": "spectrum-Illustration",
+				"top": -301,
+				"width": 0,
+				"height": 0
+			},
+			{
+				"part": "spectrum-IllustratedMessage-illustration",
+				"top": 0,
+				"width": 191,
+				"height": 98
+			},
+			{
+				"part": "spectrum-IllustratedMessage-heading",
+				"top": 122,
+				"height": 29
+			},
+			{
+				"part": "spectrum-IllustratedMessage-description",
+				"top": 154,
+				"height": 21
+			}
+		]
+	},
+	"Nothing found": {
+		"top": 0,
+		"height": 165,
+		"parts": [
+			{
+				"part": "spectrum-Illustration",
+				"top": -301,
+				"width": 0,
+				"height": 0
+			},
+			{
+				"part": "spectrum-IllustratedMessage-illustration",
+				"top": 0,
+				"width": 135,
+				"height": 87
+			},
+			{
+				"part": "spectrum-IllustratedMessage-heading",
+				"top": 111,
+				"height": 29
+			},
+			{
+				"part": "spectrum-IllustratedMessage-description",
+				"top": 144,
+				"height": 21
+			}
+		]
+	},
+	"Gone": {
+		"top": 0,
+		"height": 172,
+		"parts": [
+			{
+				"part": "spectrum-Illustration",
+				"top": -301,
+				"width": 0,
+				"height": 0
+			},
+			{
+				"part": "spectrum-IllustratedMessage-illustration",
+				"top": 0,
+				"width": 147,
+				"height": 94
+			},
+			{
+				"part": "spectrum-IllustratedMessage-heading",
+				"top": 118,
+				"height": 29
+			},
+			{
+				"part": "spectrum-IllustratedMessage-description",
+				"top": 151,
+				"height": 21
+			},
+			{
+				"part": "spectrum-IllustratedMessage-accent",
+				"top": 172,
+				"width": 0,
+				"height": 0
+			}
+		]
+	},
+	"Words only": {
+		"top": 0,
+		"height": 54,
+		"parts": [
+			{
+				"part": "spectrum-IllustratedMessage-heading",
+				"top": 0,
+				"height": 29
+			},
+			{
+				"part": "spectrum-IllustratedMessage-description",
+				"top": 33,
+				"height": 21
+			}
+		]
+	}
+}

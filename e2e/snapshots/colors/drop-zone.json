@@ -1,0 +1,341 @@
+{
+	"presets": [
+		"Default",
+		"While a file is over it",
+		"Pictures only",
+		"A photo dropped on it",
+		"Files taken",
+		"Multiple pictures",
+		"Pictures and documents",
+		"Something it does not take",
+		"Disabled"
+	],
+	"rows": {
+		"spectrum-DropZone: rgba(0, 0, 0, 0) | rgb(225, 225, 225) | rgb(41, 41, 41) | rgb(0, 0, 0)": {
+			"Default": "light, express",
+			"Pictures only": "light, express",
+			"Something it does not take": "light, express",
+			"Disabled": "light, express"
+		},
+		"spectrum-DropZone-message: rgba(0, 0, 0, 0) | rgb(41, 41, 41) | rgb(41, 41, 41) | rgb(0, 0, 0)": {
+			"every preset": "light, express"
+		},
+		"spectrum-Illustration: rgba(0, 0, 0, 0) | rgb(41, 41, 41) | rgb(41, 41, 41) | rgb(0, 0, 0)": {
+			"every preset": "light, express"
+		},
+		"spectrum-IllustratedMessage-illustration: rgba(0, 0, 0, 0) | rgb(143, 143, 143) | rgb(143, 143, 143) | none": {
+			"Default": "light, express",
+			"Pictures only": "light, express",
+			"A photo dropped on it": "light, express",
+			"Files taken": "light, express",
+			"Multiple pictures": "light, express",
+			"Pictures and documents": "light, express",
+			"Something it does not take": "light, express",
+			"Disabled": "light, express"
+		},
+		"spectrum-IllustratedMessage-heading: rgba(0, 0, 0, 0) | rgb(19, 19, 19) | rgb(19, 19, 19) | rgb(0, 0, 0)": {
+			"every preset": "light, express"
+		},
+		"spectrum-IllustratedMessage-description: rgba(0, 0, 0, 0) | rgb(41, 41, 41) | rgb(41, 41, 41) | rgb(0, 0, 0)": {
+			"every preset": "light, express"
+		},
+		"spectrum-DropZone-pick: rgba(0, 0, 0, 0) | rgb(59, 99, 251) | rgb(59, 99, 251) | rgb(0, 0, 0)": {
+			"Default": "light, express",
+			"Pictures only": "light, express",
+			"A photo dropped on it": "light, express",
+			"Files taken": "light, express",
+			"Multiple pictures": "light, express",
+			"Pictures and documents": "light, express",
+			"Something it does not take": "light, express",
+			"Disabled": "light, express"
+		},
+		"spectrum-DropZone-input: rgba(0, 0, 0, 0) | rgb(59, 99, 251) | rgb(59, 99, 251) | rgb(0, 0, 0)": {
+			"Default": "light, express",
+			"Pictures only": "light, express",
+			"A photo dropped on it": "light, express",
+			"Files taken": "light, express",
+			"Multiple pictures": "light, express",
+			"Pictures and documents": "light, express",
+			"Something it does not take": "light, express"
+		},
+		"spectrum-DropZone: rgba(0, 0, 0, 0) | rgb(50, 50, 50) | rgb(219, 219, 219) | rgb(0, 0, 0)": {
+			"Default": "dark",
+			"Pictures only": "dark",
+			"Something it does not take": "dark",
+			"Disabled": "dark"
+		},
+		"spectrum-DropZone-message: rgba(0, 0, 0, 0) | rgb(219, 219, 219) | rgb(219, 219, 219) | rgb(0, 0, 0)": {
+			"every preset": "dark"
+		},
+		"spectrum-Illustration: rgba(0, 0, 0, 0) | rgb(219, 219, 219) | rgb(219, 219, 219) | rgb(0, 0, 0)": {
+			"every preset": "dark"
+		},
+		"spectrum-IllustratedMessage-illustration: rgba(0, 0, 0, 0) | rgb(138, 138, 138) | rgb(138, 138, 138) | none": {
+			"Default": "dark",
+			"Pictures only": "dark",
+			"A photo dropped on it": "dark",
+			"Files taken": "dark",
+			"Multiple pictures": "dark",
+			"Pictures and documents": "dark",
+			"Something it does not take": "dark",
+			"Disabled": "dark"
+		},
+		"spectrum-IllustratedMessage-heading: rgba(0, 0, 0, 0) | rgb(242, 242, 242) | rgb(242, 242, 242) | rgb(0, 0, 0)": {
+			"every preset": "dark"
+		},
+		"spectrum-IllustratedMessage-description: rgba(0, 0, 0, 0) | rgb(219, 219, 219) | rgb(219, 219, 219) | rgb(0, 0, 0)": {
+			"every preset": "dark"
+		},
+		"spectrum-DropZone-pick: rgba(0, 0, 0, 0) | rgb(86, 129, 255) | rgb(86, 129, 255) | rgb(0, 0, 0)": {
+			"Default": "dark",
+			"Pictures only": "dark",
+			"A photo dropped on it": "dark",
+			"Files taken": "dark",
+			"Multiple pictures": "dark",
+			"Pictures and documents": "dark",
+			"Something it does not take": "dark",
+			"Disabled": "dark"
+		},
+		"spectrum-DropZone-input: rgba(0, 0, 0, 0) | rgb(86, 129, 255) | rgb(86, 129, 255) | rgb(0, 0, 0)": {
+			"Default": "dark",
+			"Pictures only": "dark",
+			"A photo dropped on it": "dark",
+			"Files taken": "dark",
+			"Multiple pictures": "dark",
+			"Pictures and documents": "dark",
+			"Something it does not take": "dark"
+		},
+		"spectrum-DropZone: rgba(75, 117, 255, 0.1) | rgb(75, 117, 255) | rgb(41, 41, 41) | rgb(0, 0, 0)": {
+			"While a file is over it": "light, express"
+		},
+		"spectrum-IllustratedMessage-illustration: rgba(0, 0, 0, 0) | rgb(75, 117, 255) | rgb(75, 117, 255) | none": {
+			"While a file is over it": "light, express"
+		},
+		"spectrum-DropZone-pick: rgba(0, 0, 0, 0) | rgb(39, 77, 234) | rgb(39, 77, 234) | rgb(0, 0, 0)": {
+			"While a file is over it": "light, express"
+		},
+		"spectrum-DropZone-input: rgba(0, 0, 0, 0) | rgb(39, 77, 234) | rgb(39, 77, 234) | rgb(0, 0, 0)": {
+			"While a file is over it": "light, express"
+		},
+		"spectrum-DropZone: rgba(86, 129, 255, 0.1) | rgb(86, 129, 255) | rgb(219, 219, 219) | rgb(0, 0, 0)": {
+			"While a file is over it": "dark"
+		},
+		"spectrum-IllustratedMessage-illustration: rgba(0, 0, 0, 0) | rgb(86, 129, 255) | rgb(86, 129, 255) | none": {
+			"While a file is over it": "dark"
+		},
+		"spectrum-DropZone-pick: rgba(0, 0, 0, 0) | rgb(105, 149, 254) | rgb(105, 149, 254) | rgb(0, 0, 0)": {
+			"While a file is over it": "dark"
+		},
+		"spectrum-DropZone-input: rgba(0, 0, 0, 0) | rgb(105, 149, 254) | rgb(105, 149, 254) | rgb(0, 0, 0)": {
+			"While a file is over it": "dark"
+		},
+		"spectrum-DropZone: rgba(75, 117, 255, 0.3) | rgb(225, 225, 225) | rgb(41, 41, 41) | rgb(0, 0, 0)": {
+			"A photo dropped on it": "light, express",
+			"Files taken": "light, express",
+			"Multiple pictures": "light, express",
+			"Pictures and documents": "light, express"
+		},
+		"spectrum-DropZone-taken: rgba(0, 0, 0, 0) | rgb(41, 41, 41) | rgb(41, 41, 41) | rgb(0, 0, 0)": {
+			"A photo dropped on it": "light, express",
+			"Files taken": "light, express",
+			"Multiple pictures": "light, express",
+			"Pictures and documents": "light, express"
+		},
+		"spectrum-DropZone-thumb: rgb(233, 233, 233) | rgb(41, 41, 41) | rgb(41, 41, 41) | rgb(0, 0, 0)": {
+			"A photo dropped on it": "light, express"
+		},
+		"spectrum-DropZone-filled: rgba(0, 0, 0, 0) | rgb(41, 41, 41) | rgb(41, 41, 41) | rgb(0, 0, 0)": {
+			"A photo dropped on it": "light, express"
+		},
+		"spectrum-DropZone-clear: rgba(0, 0, 0, 0) | rgb(41, 41, 41) | rgb(41, 41, 41) | rgb(0, 0, 0)": {
+			"A photo dropped on it": "light, express",
+			"Files taken": "light, express",
+			"Multiple pictures": "light, express",
+			"Pictures and documents": "light, express"
+		},
+		"spectrum-CloseButton: rgba(0, 0, 0, 0) | rgba(0, 0, 0, 0) | rgb(41, 41, 41) | rgb(0, 0, 0)": {
+			"A photo dropped on it": "light, express",
+			"Files taken": "light ×4, express ×4",
+			"Multiple pictures": "light ×5, express ×5",
+			"Pictures and documents": "light ×7, express ×7"
+		},
+		"spectrum-CloseButton-UIIcon: rgba(0, 0, 0, 0) | rgb(41, 41, 41) | rgb(41, 41, 41) | rgb(41, 41, 41)": {
+			"A photo dropped on it": "light, express",
+			"Files taken": "light ×4, express ×4",
+			"Multiple pictures": "light ×5, express ×5",
+			"Pictures and documents": "light ×7, express ×7"
+		},
+		"spectrum-UIIcon--large: rgba(0, 0, 0, 0) | rgb(41, 41, 41) | rgb(41, 41, 41) | rgb(41, 41, 41)": {
+			"A photo dropped on it": "light, express",
+			"Files taken": "light ×4, express ×4",
+			"Multiple pictures": "light ×5, express ×5",
+			"Pictures and documents": "light ×7, express ×7"
+		},
+		"spectrum-UIIcon--medium: rgba(0, 0, 0, 0) | rgb(41, 41, 41) | rgb(41, 41, 41) | rgb(41, 41, 41)": {
+			"A photo dropped on it": "light, express",
+			"Files taken": "light ×4, express ×4",
+			"Multiple pictures": "light ×5, express ×5",
+			"Pictures and documents": "light ×7, express ×7"
+		},
+		"spectrum-DropZone: rgba(86, 129, 255, 0.3) | rgb(50, 50, 50) | rgb(219, 219, 219) | rgb(0, 0, 0)": {
+			"A photo dropped on it": "dark",
+			"Files taken": "dark",
+			"Multiple pictures": "dark",
+			"Pictures and documents": "dark"
+		},
+		"spectrum-DropZone-taken: rgba(0, 0, 0, 0) | rgb(219, 219, 219) | rgb(219, 219, 219) | rgb(0, 0, 0)": {
+			"A photo dropped on it": "dark",
+			"Files taken": "dark",
+			"Multiple pictures": "dark",
+			"Pictures and documents": "dark"
+		},
+		"spectrum-DropZone-thumb: rgb(44, 44, 44) | rgb(219, 219, 219) | rgb(219, 219, 219) | rgb(0, 0, 0)": {
+			"A photo dropped on it": "dark"
+		},
+		"spectrum-DropZone-filled: rgba(0, 0, 0, 0) | rgb(219, 219, 219) | rgb(219, 219, 219) | rgb(0, 0, 0)": {
+			"A photo dropped on it": "dark"
+		},
+		"spectrum-DropZone-clear: rgba(0, 0, 0, 0) | rgb(219, 219, 219) | rgb(219, 219, 219) | rgb(0, 0, 0)": {
+			"A photo dropped on it": "dark",
+			"Files taken": "dark",
+			"Multiple pictures": "dark",
+			"Pictures and documents": "dark"
+		},
+		"spectrum-CloseButton: rgba(0, 0, 0, 0) | rgba(0, 0, 0, 0) | rgb(219, 219, 219) | rgb(0, 0, 0)": {
+			"A photo dropped on it": "dark",
+			"Files taken": "dark ×4",
+			"Multiple pictures": "dark ×5",
+			"Pictures and documents": "dark ×7"
+		},
+		"spectrum-CloseButton-UIIcon: rgba(0, 0, 0, 0) | rgb(219, 219, 219) | rgb(219, 219, 219) | rgb(219, 219, 219)": {
+			"A photo dropped on it": "dark",
+			"Files taken": "dark ×4",
+			"Multiple pictures": "dark ×5",
+			"Pictures and documents": "dark ×7"
+		},
+		"spectrum-UIIcon--large: rgba(0, 0, 0, 0) | rgb(219, 219, 219) | rgb(219, 219, 219) | rgb(219, 219, 219)": {
+			"A photo dropped on it": "dark",
+			"Files taken": "dark ×4",
+			"Multiple pictures": "dark ×5",
+			"Pictures and documents": "dark ×7"
+		},
+		"spectrum-UIIcon--medium: rgba(0, 0, 0, 0) | rgb(219, 219, 219) | rgb(219, 219, 219) | rgb(219, 219, 219)": {
+			"A photo dropped on it": "dark",
+			"Files taken": "dark ×4",
+			"Multiple pictures": "dark ×5",
+			"Pictures and documents": "dark ×7"
+		},
+		"spectrum-DropZone-files: rgba(0, 0, 0, 0) | rgb(41, 41, 41) | rgb(41, 41, 41) | rgb(0, 0, 0)": {
+			"Files taken": "light, express",
+			"Pictures and documents": "light, express"
+		},
+		"spectrum-DropZone-file: rgb(233, 233, 233) | rgb(41, 41, 41) | rgb(41, 41, 41) | rgb(0, 0, 0)": {
+			"Files taken": "light ×3, express ×3",
+			"Pictures and documents": "light ×4, express ×4"
+		},
+		"spectrum-DropZone-fileName: rgba(0, 0, 0, 0) | rgb(41, 41, 41) | rgb(41, 41, 41) | rgb(0, 0, 0)": {
+			"Files taken": "light ×3, express ×3",
+			"Pictures and documents": "light ×4, express ×4"
+		},
+		"spectrum-DropZone-drop: rgba(0, 0, 0, 0) | rgb(41, 41, 41) | rgb(41, 41, 41) | rgb(0, 0, 0)": {
+			"Files taken": "light ×3, express ×3",
+			"Pictures and documents": "light ×4, express ×4"
+		},
+		"spectrum-DropZone-pick: rgba(0, 0, 0, 0) | rgb(21, 50, 173) | rgb(21, 50, 173) | rgb(0, 0, 0)": {
+			"Files taken": "light, express",
+			"Multiple pictures": "light, express",
+			"Pictures and documents": "light, express"
+		},
+		"spectrum-DropZone-input: rgba(0, 0, 0, 0) | rgb(21, 50, 173) | rgb(21, 50, 173) | rgb(0, 0, 0)": {
+			"Files taken": "light, express",
+			"Multiple pictures": "light, express"
+		},
+		"spectrum-DropZone-files: rgba(0, 0, 0, 0) | rgb(219, 219, 219) | rgb(219, 219, 219) | rgb(0, 0, 0)": {
+			"Files taken": "dark",
+			"Pictures and documents": "dark"
+		},
+		"spectrum-DropZone-file: rgb(44, 44, 44) | rgb(219, 219, 219) | rgb(219, 219, 219) | rgb(0, 0, 0)": {
+			"Files taken": "dark ×3",
+			"Pictures and documents": "dark ×4"
+		},
+		"spectrum-DropZone-fileName: rgba(0, 0, 0, 0) | rgb(219, 219, 219) | rgb(219, 219, 219) | rgb(0, 0, 0)": {
+			"Files taken": "dark ×3",
+			"Pictures and documents": "dark ×4"
+		},
+		"spectrum-DropZone-drop: rgba(0, 0, 0, 0) | rgb(219, 219, 219) | rgb(219, 219, 219) | rgb(0, 0, 0)": {
+			"Files taken": "dark ×3",
+			"Pictures and documents": "dark ×4"
+		},
+		"spectrum-DropZone-pick: rgba(0, 0, 0, 0) | rgb(152, 192, 252) | rgb(152, 192, 252) | rgb(0, 0, 0)": {
+			"Files taken": "dark",
+			"Multiple pictures": "dark",
+			"Pictures and documents": "dark"
+		},
+		"spectrum-DropZone-input: rgba(0, 0, 0, 0) | rgb(152, 192, 252) | rgb(152, 192, 252) | rgb(0, 0, 0)": {
+			"Files taken": "dark",
+			"Multiple pictures": "dark"
+		},
+		"spectrum-DropZone-gallery: rgba(0, 0, 0, 0) | rgb(41, 41, 41) | rgb(41, 41, 41) | rgb(0, 0, 0)": {
+			"Multiple pictures": "light, express",
+			"Pictures and documents": "light, express"
+		},
+		"spectrum-DropZone-shot: rgba(0, 0, 0, 0) | rgb(41, 41, 41) | rgb(41, 41, 41) | rgb(0, 0, 0)": {
+			"Multiple pictures": "light ×4, express ×4",
+			"Pictures and documents": "light ×2, express ×2"
+		},
+		"spectrum-DropZone-swatch: rgba(0, 0, 0, 0) | rgb(41, 41, 41) | rgb(41, 41, 41) | rgb(0, 0, 0)": {
+			"Multiple pictures": "light ×4, express ×4",
+			"Pictures and documents": "light ×2, express ×2"
+		},
+		"spectrum-Swatch-fill: rgba(0, 0, 0, 0) | rgb(41, 41, 41) | rgb(41, 41, 41) | rgb(0, 0, 0)": {
+			"Multiple pictures": "light ×4, express ×4",
+			"Pictures and documents": "light ×2, express ×2"
+		},
+		"spectrum-Swatch-image: rgba(0, 0, 0, 0) | rgb(41, 41, 41) | rgb(41, 41, 41) | rgb(0, 0, 0)": {
+			"Multiple pictures": "light ×4, express ×4",
+			"Pictures and documents": "light ×2, express ×2"
+		},
+		"spectrum-DropZone-drop: rgb(255, 255, 255) | rgb(41, 41, 41) | rgb(41, 41, 41) | rgb(0, 0, 0)": {
+			"Multiple pictures": "light ×4, express ×4",
+			"Pictures and documents": "light ×2, express ×2"
+		},
+		"spectrum-DropZone-gallery: rgba(0, 0, 0, 0) | rgb(219, 219, 219) | rgb(219, 219, 219) | rgb(0, 0, 0)": {
+			"Multiple pictures": "dark",
+			"Pictures and documents": "dark"
+		},
+		"spectrum-DropZone-shot: rgba(0, 0, 0, 0) | rgb(219, 219, 219) | rgb(219, 219, 219) | rgb(0, 0, 0)": {
+			"Multiple pictures": "dark ×4",
+			"Pictures and documents": "dark ×2"
+		},
+		"spectrum-DropZone-swatch: rgba(0, 0, 0, 0) | rgb(219, 219, 219) | rgb(219, 219, 219) | rgb(0, 0, 0)": {
+			"Multiple pictures": "dark ×4",
+			"Pictures and documents": "dark ×2"
+		},
+		"spectrum-Swatch-fill: rgba(0, 0, 0, 0) | rgb(219, 219, 219) | rgb(219, 219, 219) | rgb(0, 0, 0)": {
+			"Multiple pictures": "dark ×4",
+			"Pictures and documents": "dark ×2"
+		},
+		"spectrum-Swatch-image: rgba(0, 0, 0, 0) | rgb(219, 219, 219) | rgb(219, 219, 219) | rgb(0, 0, 0)": {
+			"Multiple pictures": "dark ×4",
+			"Pictures and documents": "dark ×2"
+		},
+		"spectrum-DropZone-drop: rgb(34, 34, 34) | rgb(219, 219, 219) | rgb(219, 219, 219) | rgb(0, 0, 0)": {
+			"Multiple pictures": "dark ×4",
+			"Pictures and documents": "dark ×2"
+		},
+		"spectrum-DropZone-input: rgba(0, 0, 0, 0) | rgba(118, 118, 118, 0.3) | rgb(84, 84, 84) | rgb(0, 0, 0)": {
+			"Pictures and documents": "light, express",
+			"Disabled": "light, express"
+		},
+		"spectrum-DropZone-input: rgba(0, 0, 0, 0) | rgba(118, 118, 118, 0.3) | rgb(170, 170, 170) | rgb(0, 0, 0)": {
+			"Pictures and documents": "dark",
+			"Disabled": "dark"
+		},
+		"spectrum-DropZone-refused: rgba(0, 0, 0, 0) | rgb(194, 78, 0) | rgb(194, 78, 0) | rgb(0, 0, 0)": {
+			"Something it does not take": "light, express"
+		},
+		"spectrum-DropZone-refused: rgba(0, 0, 0, 0) | rgb(224, 100, 0) | rgb(224, 100, 0) | rgb(0, 0, 0)": {
+			"Something it does not take": "dark"
+		}
+	}
+}

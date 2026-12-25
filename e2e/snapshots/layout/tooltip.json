@@ -1,0 +1,247 @@
+{
+	"Default": {
+		"top": 0,
+		"height": 0,
+		"parts": [
+			{
+				"part": "spectrum-Tooltip-label",
+				"top": 0,
+				"height": 0
+			},
+			{
+				"part": "spectrum-Tooltip-tip",
+				"top": 0,
+				"width": 0,
+				"height": 0
+			}
+		]
+	},
+	"Open": {
+		"top": 0,
+		"height": 25,
+		"parts": [
+			{
+				"part": "spectrum-Tooltip-label",
+				"top": 4,
+				"height": 16
+			},
+			{
+				"part": "spectrum-Tooltip-tip",
+				"top": 25,
+				"width": 8,
+				"height": 8
+			}
+		]
+	},
+	"Below": {
+		"top": 0,
+		"height": 25,
+		"parts": [
+			{
+				"part": "spectrum-Tooltip-label",
+				"top": 4,
+				"height": 16
+			},
+			{
+				"part": "spectrum-Tooltip-tip",
+				"top": -8,
+				"width": 8,
+				"height": 8
+			}
+		]
+	},
+	"Beside": {
+		"top": 0,
+		"height": 25,
+		"parts": [
+			{
+				"part": "spectrum-Tooltip-label",
+				"top": 4,
+				"height": 16
+			},
+			{
+				"part": "spectrum-Tooltip-tip",
+				"top": 8,
+				"width": 8,
+				"height": 8
+			}
+		]
+	},
+	"Info": {
+		"top": 0,
+		"height": 25,
+		"parts": [
+			{
+				"part": "spectrum-Tooltip-typeIcon",
+				"top": 4,
+				"width": 14,
+				"height": 14
+			},
+			{
+				"part": "spectrum-Tooltip-label",
+				"top": 4,
+				"height": 16
+			},
+			{
+				"part": "spectrum-Tooltip-tip",
+				"top": 25,
+				"width": 8,
+				"height": 8
+			}
+		]
+	},
+	"Positive": {
+		"top": 0,
+		"height": 25,
+		"parts": [
+			{
+				"part": "spectrum-Tooltip-typeIcon",
+				"top": 4,
+				"width": 14,
+				"height": 14
+			},
+			{
+				"part": "spectrum-Tooltip-label",
+				"top": 4,
+				"height": 16
+			},
+			{
+				"part": "spectrum-Tooltip-tip",
+				"top": 25,
+				"width": 8,
+				"height": 8
+			}
+		]
+	},
+	"Negative": {
+		"top": 0,
+		"height": 25,
+		"parts": [
+			{
+				"part": "spectrum-Tooltip-typeIcon",
+				"top": 4,
+				"width": 14,
+				"height": 14
+			},
+			{
+				"part": "spectrum-Tooltip-label",
+				"top": 4,
+				"height": 16
+			},
+			{
+				"part": "spectrum-Tooltip-tip",
+				"top": 25,
+				"width": 8,
+				"height": 8
+			}
+		]
+	},
+	"Notice": {
+		"top": 0,
+		"height": 25,
+		"parts": [
+			{
+				"part": "spectrum-Tooltip-typeIcon",
+				"top": 4,
+				"width": 14,
+				"height": 14
+			},
+			{
+				"part": "spectrum-Tooltip-label",
+				"top": 4,
+				"height": 16
+			},
+			{
+				"part": "spectrum-Tooltip-tip",
+				"top": 25,
+				"width": 8,
+				"height": 8
+			}
+		]
+	},
+	"Purple": {
+		"top": 0,
+		"height": 25,
+		"parts": [
+			{
+				"part": "spectrum-Tooltip-label",
+				"top": 4,
+				"height": 16
+			},
+			{
+				"part": "spectrum-Tooltip-tip",
+				"top": 25,
+				"width": 8,
+				"height": 8
+			}
+		]
+	},
+	"Yellow": {
+		"top": 0,
+		"height": 25,
+		"parts": [
+			{
+				"part": "spectrum-Tooltip-label",
+				"top": 4,
+				"height": 16
+			},
+			{
+				"part": "spectrum-Tooltip-tip",
+				"top": 25,
+				"width": 8,
+				"height": 8
+			}
+		]
+	},
+	"Accent": {
+		"top": 0,
+		"height": 25,
+		"parts": [
+			{
+				"part": "spectrum-Tooltip-label",
+				"top": 4,
+				"height": 16
+			},
+			{
+				"part": "spectrum-Tooltip-tip",
+				"top": 25,
+				"width": 8,
+				"height": 8
+			}
+		]
+	},
+	"Clear": {
+		"top": 0,
+		"height": 25,
+		"parts": [
+			{
+				"part": "spectrum-Tooltip-label",
+				"top": 4,
+				"height": 16
+			},
+			{
+				"part": "spectrum-Tooltip-tip",
+				"top": 25,
+				"width": 8,
+				"height": 8
+			}
+		]
+	},
+	"Custom color": {
+		"top": 0,
+		"height": 25,
+		"parts": [
+			{
+				"part": "spectrum-Tooltip-label",
+				"top": 4,
+				"height": 16
+			},
+			{
+				"part": "spectrum-Tooltip-tip",
+				"top": 25,
+				"width": 8,
+				"height": 8
+			}
+		]
+	}
+}

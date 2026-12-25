@@ -1,0 +1,208 @@
+{
+	"Default": {
+		"top": 0,
+		"height": 603,
+		"parts": [
+			{
+				"part": "spectrum-DeviceMockup-browser",
+				"top": 0,
+				"height": 603
+			},
+			{
+				"part": "spectrum-DeviceMockup-browserBar",
+				"top": 0,
+				"height": 35
+			},
+			{
+				"part": "spectrum-DeviceMockup-dots",
+				"top": 13,
+				"width": 32,
+				"height": 8
+			},
+			{
+				"part": "spectrum-DeviceMockup-dot",
+				"top": 13,
+				"width": 8,
+				"height": 8
+			},
+			{
+				"part": "spectrum-DeviceMockup-dot",
+				"top": 13,
+				"width": 8,
+				"height": 8
+			},
+			{
+				"part": "spectrum-DeviceMockup-dot",
+				"top": 13,
+				"width": 8,
+				"height": 8
+			},
+			{
+				"part": "spectrum-DeviceMockup-url",
+				"top": 8,
+				"height": 18
+			},
+			{
+				"part": "spectrum-DeviceMockup-browserScreen",
+				"top": 35,
+				"height": 568
+			},
+			{
+				"part": "spectrum-DeviceMockup-image",
+				"top": 35,
+				"width": 800,
+				"height": 500
+			}
+		]
+	},
+	"Phone": {
+		"top": 0,
+		"height": 553,
+		"parts": [
+			{
+				"part": "spectrum-DeviceMockup-phone",
+				"top": 0,
+				"height": 553
+			},
+			{
+				"part": "spectrum-DeviceMockup-phoneFrame",
+				"top": 0,
+				"height": 553
+			},
+			{
+				"part": "spectrum-DeviceMockup-image",
+				"top": 5,
+				"width": 230,
+				"height": 475
+			}
+		]
+	},
+	"Both": {
+		"top": 0,
+		"height": 667,
+		"parts": [
+			{
+				"part": "spectrum-DeviceMockup-browser",
+				"top": 0,
+				"height": 603
+			},
+			{
+				"part": "spectrum-DeviceMockup-browserBar",
+				"top": 0,
+				"height": 35
+			},
+			{
+				"part": "spectrum-DeviceMockup-dots",
+				"top": 13,
+				"width": 32,
+				"height": 8
+			},
+			{
+				"part": "spectrum-DeviceMockup-dot",
+				"top": 13,
+				"width": 8,
+				"height": 8
+			},
+			{
+				"part": "spectrum-DeviceMockup-dot",
+				"top": 13,
+				"width": 8,
+				"height": 8
+			},
+			{
+				"part": "spectrum-DeviceMockup-dot",
+				"top": 13,
+				"width": 8,
+				"height": 8
+			},
+			{
+				"part": "spectrum-DeviceMockup-url",
+				"top": 8,
+				"height": 18
+			},
+			{
+				"part": "spectrum-DeviceMockup-browserScreen",
+				"top": 35,
+				"height": 568
+			},
+			{
+				"part": "spectrum-DeviceMockup-image",
+				"top": 35,
+				"width": 800,
+				"height": 500
+			},
+			{
+				"part": "spectrum-DeviceMockup-phone",
+				"top": 114,
+				"height": 553
+			},
+			{
+				"part": "spectrum-DeviceMockup-phoneFrame",
+				"top": 114,
+				"height": 553
+			},
+			{
+				"part": "spectrum-DeviceMockup-image",
+				"top": 119,
+				"width": 230,
+				"height": 475
+			}
+		]
+	},
+	"No shadow": {
+		"top": 0,
+		"height": 603,
+		"parts": [
+			{
+				"part": "spectrum-DeviceMockup-browser",
+				"top": 0,
+				"height": 603
+			},
+			{
+				"part": "spectrum-DeviceMockup-browserBar",
+				"top": 0,
+				"height": 35
+			},
+			{
+				"part": "spectrum-DeviceMockup-dots",
+				"top": 13,
+				"width": 32,
+				"height": 8
+			},
+			{
+				"part": "spectrum-DeviceMockup-dot",
+				"top": 13,
+				"width": 8,
+				"height": 8
+			},
+			{
+				"part": "spectrum-DeviceMockup-dot",
+				"top": 13,
+				"width": 8,
+				"height": 8
+			},
+			{
+				"part": "spectrum-DeviceMockup-dot",
+				"top": 13,
+				"width": 8,
+				"height": 8
+			},
+			{
+				"part": "spectrum-DeviceMockup-url",
+				"top": 8,
+				"height": 18
+			},
+			{
+				"part": "spectrum-DeviceMockup-browserScreen",
+				"top": 35,
+				"height": 568
+			},
+			{
+				"part": "spectrum-DeviceMockup-image",
+				"top": 35,
+				"width": 800,
+				"height": 500
+			}
+		]
+	}
+}

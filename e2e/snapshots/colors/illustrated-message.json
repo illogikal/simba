@@ -1,0 +1,54 @@
+{
+	"presets": [
+		"Default",
+		"Nothing found",
+		"Gone",
+		"Words only"
+	],
+	"rows": {
+		"spectrum-IllustratedMessage: rgba(0, 0, 0, 0) | rgb(41, 41, 41) | rgb(41, 41, 41) | rgb(0, 0, 0)": {
+			"every preset": "light, express"
+		},
+		"spectrum-Illustration: rgba(0, 0, 0, 0) | rgb(41, 41, 41) | rgb(41, 41, 41) | rgb(0, 0, 0)": {
+			"Default": "light, express",
+			"Nothing found": "light, express",
+			"Gone": "light, express"
+		},
+		"spectrum-IllustratedMessage-illustration: rgba(0, 0, 0, 0) | rgb(143, 143, 143) | rgb(143, 143, 143) | none": {
+			"Default": "light, express",
+			"Nothing found": "light, express",
+			"Gone": "light, express"
+		},
+		"spectrum-IllustratedMessage-heading: rgba(0, 0, 0, 0) | rgb(19, 19, 19) | rgb(19, 19, 19) | rgb(0, 0, 0)": {
+			"every preset": "light, express"
+		},
+		"spectrum-IllustratedMessage-description: rgba(0, 0, 0, 0) | rgb(41, 41, 41) | rgb(41, 41, 41) | rgb(0, 0, 0)": {
+			"every preset": "light, express"
+		},
+		"spectrum-IllustratedMessage: rgba(0, 0, 0, 0) | rgb(219, 219, 219) | rgb(219, 219, 219) | rgb(0, 0, 0)": {
+			"every preset": "dark"
+		},
+		"spectrum-Illustration: rgba(0, 0, 0, 0) | rgb(219, 219, 219) | rgb(219, 219, 219) | rgb(0, 0, 0)": {
+			"Default": "dark",
+			"Nothing found": "dark",
+			"Gone": "dark"
+		},
+		"spectrum-IllustratedMessage-illustration: rgba(0, 0, 0, 0) | rgb(138, 138, 138) | rgb(138, 138, 138) | none": {
+			"Default": "dark",
+			"Nothing found": "dark",
+			"Gone": "dark"
+		},
+		"spectrum-IllustratedMessage-heading: rgba(0, 0, 0, 0) | rgb(242, 242, 242) | rgb(242, 242, 242) | rgb(0, 0, 0)": {
+			"every preset": "dark"
+		},
+		"spectrum-IllustratedMessage-description: rgba(0, 0, 0, 0) | rgb(219, 219, 219) | rgb(219, 219, 219) | rgb(0, 0, 0)": {
+			"every preset": "dark"
+		},
+		"spectrum-IllustratedMessage-accent: rgba(0, 0, 0, 0) | rgb(75, 117, 255) | rgb(75, 117, 255) | rgb(75, 117, 255)": {
+			"Gone": "light, express"
+		},
+		"spectrum-IllustratedMessage-accent: rgba(0, 0, 0, 0) | rgb(86, 129, 255) | rgb(86, 129, 255) | rgb(86, 129, 255)": {
+			"Gone": "dark"
+		}
+	}
+}

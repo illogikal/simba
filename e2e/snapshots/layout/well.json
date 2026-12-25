@@ -1,0 +1,17 @@
+{
+	"Default": {
+		"top": 0,
+		"height": 70,
+		"parts": []
+	},
+	"No padding": {
+		"top": 0,
+		"height": 38,
+		"parts": []
+	},
+	"A named region": {
+		"top": 0,
+		"height": 70,
+		"parts": []
+	}
+}

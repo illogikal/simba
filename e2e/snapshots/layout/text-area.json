@@ -1,0 +1,287 @@
+{
+	"Default": {
+		"top": 0,
+		"height": 112,
+		"parts": [
+			{
+				"part": "spectrum-TextArea-labelRow",
+				"top": 0,
+				"height": 25
+			},
+			{
+				"part": "spectrum-TextArea-label",
+				"top": -339,
+				"height": 0
+			},
+			{
+				"part": "spectrum-FieldLabel",
+				"top": 0,
+				"height": 25
+			},
+			{
+				"part": "spectrum-Textfield",
+				"top": 29,
+				"width": 240,
+				"height": 83
+			},
+			{
+				"part": "spectrum-Textfield-input",
+				"top": 29,
+				"width": 240,
+				"height": 83
+			}
+		]
+	},
+	"With a count": {
+		"top": 0,
+		"height": 112,
+		"parts": [
+			{
+				"part": "spectrum-TextArea-labelRow",
+				"top": 0,
+				"height": 25
+			},
+			{
+				"part": "spectrum-TextArea-label",
+				"top": -339,
+				"height": 0
+			},
+			{
+				"part": "spectrum-FieldLabel",
+				"top": 0,
+				"height": 25
+			},
+			{
+				"part": "spectrum-Textfield-characterCount",
+				"top": 5,
+				"height": 20
+			},
+			{
+				"part": "spectrum-Textfield",
+				"top": 29,
+				"width": 240,
+				"height": 83
+			},
+			{
+				"part": "spectrum-Textfield-input",
+				"top": 29,
+				"width": 240,
+				"height": 83
+			}
+		]
+	},
+	"Grows with the writing": {
+		"top": 0,
+		"height": 85,
+		"parts": [
+			{
+				"part": "spectrum-TextArea-labelRow",
+				"top": 0,
+				"height": 25
+			},
+			{
+				"part": "spectrum-TextArea-label",
+				"top": -353,
+				"height": 0
+			},
+			{
+				"part": "spectrum-FieldLabel",
+				"top": 0,
+				"height": 25
+			},
+			{
+				"part": "spectrum-Textfield",
+				"top": 29,
+				"width": 240,
+				"height": 56
+			},
+			{
+				"part": "spectrum-Textfield-input",
+				"top": 29,
+				"width": 240,
+				"height": 56
+			}
+		]
+	},
+	"Invalid": {
+		"top": 0,
+		"height": 113,
+		"parts": [
+			{
+				"part": "spectrum-TextArea-labelRow",
+				"top": 0,
+				"height": 25
+			},
+			{
+				"part": "spectrum-TextArea-label",
+				"top": -338,
+				"height": 0
+			},
+			{
+				"part": "spectrum-FieldLabel",
+				"top": 0,
+				"height": 25
+			},
+			{
+				"part": "spectrum-Textfield",
+				"top": 29,
+				"width": 240,
+				"height": 56
+			},
+			{
+				"part": "spectrum-Textfield-validationIcon",
+				"top": 35,
+				"width": 20,
+				"height": 20
+			},
+			{
+				"part": "spectrum-Textfield-input",
+				"top": 29,
+				"width": 240,
+				"height": 56
+			},
+			{
+				"part": "spectrum-TextArea-help",
+				"top": 89,
+				"height": 25
+			},
+			{
+				"part": "spectrum-HelpText-text",
+				"top": 89,
+				"height": 25
+			}
+		]
+	},
+	"Quiet": {
+		"top": 0,
+		"height": 95,
+		"parts": [
+			{
+				"part": "spectrum-TextArea-labelRow",
+				"top": 0,
+				"height": 25
+			},
+			{
+				"part": "spectrum-TextArea-label",
+				"top": -348,
+				"height": 0
+			},
+			{
+				"part": "spectrum-FieldLabel",
+				"top": 0,
+				"height": 25
+			},
+			{
+				"part": "spectrum-Textfield",
+				"top": 29,
+				"width": 240,
+				"height": 66
+			},
+			{
+				"part": "spectrum-Textfield-input",
+				"top": 29,
+				"width": 240,
+				"height": 66
+			}
+		]
+	},
+	"Fixed height": {
+		"top": 0,
+		"height": 95,
+		"parts": [
+			{
+				"part": "spectrum-TextArea-labelRow",
+				"top": 0,
+				"height": 25
+			},
+			{
+				"part": "spectrum-TextArea-label",
+				"top": -348,
+				"height": 0
+			},
+			{
+				"part": "spectrum-FieldLabel",
+				"top": 0,
+				"height": 25
+			},
+			{
+				"part": "spectrum-Textfield",
+				"top": 29,
+				"width": 240,
+				"height": 66
+			},
+			{
+				"part": "spectrum-Textfield-input",
+				"top": 29,
+				"width": 240,
+				"height": 66
+			}
+		]
+	},
+	"Read only": {
+		"top": 0,
+		"height": 95,
+		"parts": [
+			{
+				"part": "spectrum-TextArea-labelRow",
+				"top": 0,
+				"height": 25
+			},
+			{
+				"part": "spectrum-TextArea-label",
+				"top": -348,
+				"height": 0
+			},
+			{
+				"part": "spectrum-FieldLabel",
+				"top": 0,
+				"height": 25
+			},
+			{
+				"part": "spectrum-Textfield",
+				"top": 29,
+				"width": 240,
+				"height": 66
+			},
+			{
+				"part": "spectrum-Textfield-input",
+				"top": 29,
+				"width": 240,
+				"height": 66
+			}
+		]
+	},
+	"Disabled": {
+		"top": 0,
+		"height": 95,
+		"parts": [
+			{
+				"part": "spectrum-TextArea-labelRow",
+				"top": 0,
+				"height": 25
+			},
+			{
+				"part": "spectrum-TextArea-label",
+				"top": -348,
+				"height": 0
+			},
+			{
+				"part": "spectrum-FieldLabel",
+				"top": 0,
+				"height": 25
+			},
+			{
+				"part": "spectrum-Textfield",
+				"top": 29,
+				"width": 240,
+				"height": 66
+			},
+			{
+				"part": "spectrum-Textfield-input",
+				"top": 29,
+				"width": 240,
+				"height": 66
+			}
+		]
+	}
+}

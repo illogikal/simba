@@ -1,0 +1,48 @@
+{
+	"Default": {
+		"top": 0,
+		"height": 0,
+		"parts": []
+	},
+	"With a tip": {
+		"top": 0,
+		"height": 0,
+		"parts": [
+			{
+				"part": "spectrum-Popover-tip",
+				"top": 0,
+				"width": 0,
+				"height": 0
+			},
+			{
+				"part": "spectrum-Popover-tip-triangle",
+				"top": 0,
+				"width": 0,
+				"height": 0
+			}
+		]
+	},
+	"Beside its anchor": {
+		"top": 0,
+		"height": 0,
+		"parts": [
+			{
+				"part": "spectrum-Popover-tip",
+				"top": 0,
+				"width": 0,
+				"height": 0
+			},
+			{
+				"part": "spectrum-Popover-tip-triangle",
+				"top": 0,
+				"width": 0,
+				"height": 0
+			}
+		]
+	},
+	"Above its anchor": {
+		"top": 0,
+		"height": 0,
+		"parts": []
+	}
+}

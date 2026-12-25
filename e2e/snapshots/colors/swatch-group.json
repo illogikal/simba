@@ -1,0 +1,61 @@
+{
+	"presets": [
+		"Default",
+		"One picked",
+		"Tightly packed",
+		"Multiple",
+		"Fully round",
+		"Disabled"
+	],
+	"rows": {
+		"spectrum-SwatchGroup: rgba(0, 0, 0, 0) | rgb(41, 41, 41) | rgb(41, 41, 41) | rgb(0, 0, 0)": {
+			"every preset": "light, express"
+		},
+		"spectrum-SwatchGroup-item: rgba(0, 0, 0, 0) | rgb(41, 41, 41) | rgb(41, 41, 41) | rgb(0, 0, 0)": {
+			"Default": "light ×4, express ×4",
+			"One picked": "light ×3, express ×3",
+			"Tightly packed": "light ×6, express ×6",
+			"Multiple": "light ×2, express ×2",
+			"Fully round": "light ×3, express ×3",
+			"Disabled": "light ×3, express ×3"
+		},
+		"spectrum-Swatch-fill: rgba(0, 0, 0, 0) | rgb(41, 41, 41) | rgb(41, 41, 41) | rgb(0, 0, 0)": {
+			"Default": "light ×4, express ×4",
+			"One picked": "light ×4, express ×4",
+			"Tightly packed": "light ×6, express ×6",
+			"Multiple": "light ×4, express ×4",
+			"Fully round": "light ×3, express ×3",
+			"Disabled": "light ×3, express ×3"
+		},
+		"spectrum-SwatchGroup: rgba(0, 0, 0, 0) | rgb(219, 219, 219) | rgb(219, 219, 219) | rgb(0, 0, 0)": {
+			"every preset": "dark"
+		},
+		"spectrum-SwatchGroup-item: rgba(0, 0, 0, 0) | rgb(219, 219, 219) | rgb(219, 219, 219) | rgb(0, 0, 0)": {
+			"Default": "dark ×4",
+			"One picked": "dark ×3",
+			"Tightly packed": "dark ×6",
+			"Multiple": "dark ×2",
+			"Fully round": "dark ×3",
+			"Disabled": "dark ×3"
+		},
+		"spectrum-Swatch-fill: rgba(0, 0, 0, 0) | rgb(219, 219, 219) | rgb(219, 219, 219) | rgb(0, 0, 0)": {
+			"Default": "dark ×4",
+			"One picked": "dark ×4",
+			"Tightly packed": "dark ×6",
+			"Multiple": "dark ×4",
+			"Fully round": "dark ×3",
+			"Disabled": "dark ×3"
+		},
+		"spectrum-SwatchGroup-item: rgb(255, 255, 255) | rgb(41, 41, 41) | rgb(41, 41, 41) | rgb(0, 0, 0)": {
+			"One picked": "light, express",
+			"Multiple": "light ×2, express ×2"
+		},
+		"spectrum-SwatchGroup-item: rgb(17, 17, 17) | rgb(219, 219, 219) | rgb(219, 219, 219) | rgb(0, 0, 0)": {
+			"One picked": "dark",
+			"Multiple": "dark ×2"
+		},
+		"spectrum-Swatch-disabledIcon: rgba(0, 0, 0, 0) | rgb(255, 255, 255) | rgb(255, 255, 255) | rgb(255, 255, 255)": {
+			"Disabled": "light ×3, dark ×3, express ×3"
+		}
+	}
+}

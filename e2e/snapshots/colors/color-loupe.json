@@ -1,0 +1,45 @@
+{
+	"presets": [
+		"Up",
+		"Down",
+		"Turned over"
+	],
+	"rows": {
+		"spectrum-ColorLoupe: rgba(0, 0, 0, 0) | rgb(41, 41, 41) | rgb(41, 41, 41) | rgb(0, 0, 0)": {
+			"every preset": "light, express"
+		},
+		"spectrum-ColorLoupe-shape: rgba(0, 0, 0, 0) | rgb(41, 41, 41) | rgb(41, 41, 41) | rgb(0, 0, 0)": {
+			"every preset": "light, express"
+		},
+		"spectrum-ColorLoupe-checkerboard-background: rgba(0, 0, 0, 0) | rgb(41, 41, 41) | rgb(41, 41, 41) | rgb(255, 255, 255)": {
+			"every preset": "light, express"
+		},
+		"spectrum-ColorLoupe-checkerboard-pattern: rgba(0, 0, 0, 0) | rgb(41, 41, 41) | rgb(41, 41, 41) | rgb(225, 225, 225)": {
+			"every preset": "light ×2, express ×2"
+		},
+		"spectrum-ColorLoupe-inner-border: rgba(0, 0, 0, 0) | rgb(41, 41, 41) | rgb(41, 41, 41) | rgb(230, 138, 20)": {
+			"every preset": "light, express"
+		},
+		"spectrum-ColorLoupe-outer-border: rgba(0, 0, 0, 0) | rgb(41, 41, 41) | rgb(41, 41, 41) | none": {
+			"every preset": "light, express"
+		},
+		"spectrum-ColorLoupe: rgba(0, 0, 0, 0) | rgb(219, 219, 219) | rgb(219, 219, 219) | rgb(0, 0, 0)": {
+			"every preset": "dark"
+		},
+		"spectrum-ColorLoupe-shape: rgba(0, 0, 0, 0) | rgb(219, 219, 219) | rgb(219, 219, 219) | rgb(0, 0, 0)": {
+			"every preset": "dark"
+		},
+		"spectrum-ColorLoupe-checkerboard-background: rgba(0, 0, 0, 0) | rgb(219, 219, 219) | rgb(219, 219, 219) | rgb(255, 255, 255)": {
+			"every preset": "dark"
+		},
+		"spectrum-ColorLoupe-checkerboard-pattern: rgba(0, 0, 0, 0) | rgb(219, 219, 219) | rgb(219, 219, 219) | rgb(219, 219, 219)": {
+			"every preset": "dark ×2"
+		},
+		"spectrum-ColorLoupe-inner-border: rgba(0, 0, 0, 0) | rgb(219, 219, 219) | rgb(219, 219, 219) | rgb(230, 138, 20)": {
+			"every preset": "dark"
+		},
+		"spectrum-ColorLoupe-outer-border: rgba(0, 0, 0, 0) | rgb(219, 219, 219) | rgb(219, 219, 219) | none": {
+			"every preset": "dark"
+		}
+	}
+}

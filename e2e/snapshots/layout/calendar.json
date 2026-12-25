@@ -1,0 +1,3124 @@
+{
+	"Default": {
+		"top": 0,
+		"height": 288,
+		"parts": [
+			{
+				"part": "spectrum-Calendar-header",
+				"top": 0,
+				"height": 32
+			},
+			{
+				"part": "spectrum-ActionButton",
+				"top": 0,
+				"width": 26,
+				"height": 32
+			},
+			{
+				"part": "spectrum-Icon",
+				"top": 6,
+				"width": 20,
+				"height": 20
+			},
+			{
+				"part": "spectrum-Calendar-title",
+				"top": 0,
+				"height": 32
+			},
+			{
+				"part": "spectrum-ActionButton",
+				"top": 0,
+				"width": 26,
+				"height": 32
+			},
+			{
+				"part": "spectrum-Icon",
+				"top": 6,
+				"width": 20,
+				"height": 20
+			},
+			{
+				"part": "spectrum-Calendar-body",
+				"top": 32,
+				"height": 256
+			},
+			{
+				"part": "spectrum-Calendar-table",
+				"top": 32,
+				"height": 256
+			},
+			{
+				"part": "spectrum-Calendar-dayOfWeek",
+				"top": 32,
+				"height": 16
+			},
+			{
+				"part": "spectrum-Calendar-dayOfWeek",
+				"top": 32,
+				"height": 16
+			},
+			{
+				"part": "spectrum-Calendar-dayOfWeek",
+				"top": 32,
+				"height": 16
+			},
+			{
+				"part": "spectrum-Calendar-dayOfWeek",
+				"top": 32,
+				"height": 16
+			},
+			{
+				"part": "spectrum-Calendar-dayOfWeek",
+				"top": 32,
+				"height": 16
+			},
+			{
+				"part": "spectrum-Calendar-dayOfWeek",
+				"top": 32,
+				"height": 16
+			},
+			{
+				"part": "spectrum-Calendar-dayOfWeek",
+				"top": 32,
+				"height": 16
+			},
+			{
+				"part": "spectrum-Calendar-tableCell",
+				"top": 48,
+				"height": 40
+			},
+			{
+				"part": "spectrum-Calendar-date",
+				"top": -277,
+				"height": 0
+			},
+			{
+				"part": "spectrum-Calendar-tableCell",
+				"top": 48,
+				"height": 40
+			},
+			{
+				"part": "spectrum-Calendar-date",
+				"top": 52,
+				"height": 32
+			},
+			{
+				"part": "spectrum-Calendar-tableCell",
+				"top": 48,
+				"height": 40
+			},
+			{
+				"part": "spectrum-Calendar-date",
+				"top": 52,
+				"height": 32
+			},
+			{
+				"part": "spectrum-Calendar-tableCell",
+				"top": 48,
+				"height": 40
+			},
+			{
+				"part": "spectrum-Calendar-date",
+				"top": 52,
+				"height": 32
+			},
+			{
+				"part": "spectrum-Calendar-tableCell",
+				"top": 48,
+				"height": 40
+			},
+			{
+				"part": "spectrum-Calendar-date",
+				"top": 52,
+				"height": 32
+			},
+			{
+				"part": "spectrum-Calendar-tableCell",
+				"top": 48,
+				"height": 40
+			},
+			{
+				"part": "spectrum-Calendar-date",
+				"top": 52,
+				"height": 32
+			},
+			{
+				"part": "spectrum-Calendar-tableCell",
+				"top": 48,
+				"height": 40
+			},
+			{
+				"part": "spectrum-Calendar-date",
+				"top": 52,
+				"height": 32
+			},
+			{
+				"part": "spectrum-Calendar-tableCell",
+				"top": 88,
+				"height": 40
+			},
+			{
+				"part": "spectrum-Calendar-date",
+				"top": 92,
+				"height": 32
+			},
+			{
+				"part": "spectrum-Calendar-tableCell",
+				"top": 88,
+				"height": 40
+			},
+			{
+				"part": "spectrum-Calendar-date",
+				"top": 92,
+				"height": 32
+			},
+			{
+				"part": "spectrum-Calendar-tableCell",
+				"top": 88,
+				"height": 40
+			},
+			{
+				"part": "spectrum-Calendar-date",
+				"top": 92,
+				"height": 32
+			},
+			{
+				"part": "spectrum-Calendar-tableCell",
+				"top": 88,
+				"height": 40
+			},
+			{
+				"part": "spectrum-Calendar-date",
+				"top": 92,
+				"height": 32
+			},
+			{
+				"part": "spectrum-Calendar-tableCell",
+				"top": 88,
+				"height": 40
+			},
+			{
+				"part": "spectrum-Calendar-date",
+				"top": 92,
+				"height": 32
+			},
+			{
+				"part": "spectrum-Calendar-tableCell",
+				"top": 88,
+				"height": 40
+			},
+			{
+				"part": "spectrum-Calendar-date",
+				"top": 92,
+				"height": 32
+			},
+			{
+				"part": "spectrum-Calendar-tableCell",
+				"top": 88,
+				"height": 40
+			},
+			{
+				"part": "spectrum-Calendar-date",
+				"top": 92,
+				"height": 32
+			},
+			{
+				"part": "spectrum-Calendar-tableCell",
+				"top": 128,
+				"height": 40
+			},
+			{
+				"part": "spectrum-Calendar-date",
+				"top": 132,
+				"height": 32
+			},
+			{
+				"part": "spectrum-Calendar-tableCell",
+				"top": 128,
+				"height": 40
+			},
+			{
+				"part": "spectrum-Calendar-date",
+				"top": 132,
+				"height": 32
+			},
+			{
+				"part": "spectrum-Calendar-tableCell",
+				"top": 128,
+				"height": 40
+			},
+			{
+				"part": "spectrum-Calendar-date",
+				"top": 132,
+				"height": 32
+			},
+			{
+				"part": "spectrum-Calendar-tableCell",
+				"top": 128,
+				"height": 40
+			},
+			{
+				"part": "spectrum-Calendar-date",
+				"top": 132,
+				"height": 32
+			},
+			{
+				"part": "spectrum-Calendar-tableCell",
+				"top": 128,
+				"height": 40
+			},
+			{
+				"part": "spectrum-Calendar-date",
+				"top": 132,
+				"height": 32
+			},
+			{
+				"part": "spectrum-Calendar-tableCell",
+				"top": 128,
+				"height": 40
+			},
+			{
+				"part": "spectrum-Calendar-date",
+				"top": 132,
+				"height": 32
+			},
+			{
+				"part": "spectrum-Calendar-tableCell",
+				"top": 128,
+				"height": 40
+			},
+			{
+				"part": "spectrum-Calendar-date",
+				"top": 132,
+				"height": 32
+			},
+			{
+				"part": "spectrum-Calendar-tableCell",
+				"top": 168,
+				"height": 40
+			},
+			{
+				"part": "spectrum-Calendar-date",
+				"top": 172,
+				"height": 32
+			},
+			{
+				"part": "spectrum-Calendar-tableCell",
+				"top": 168,
+				"height": 40
+			},
+			{
+				"part": "spectrum-Calendar-date",
+				"top": 172,
+				"height": 32
+			},
+			{
+				"part": "spectrum-Calendar-tableCell",
+				"top": 168,
+				"height": 40
+			},
+			{
+				"part": "spectrum-Calendar-date",
+				"top": 172,
+				"height": 32
+			},
+			{
+				"part": "spectrum-Calendar-tableCell",
+				"top": 168,
+				"height": 40
+			},
+			{
+				"part": "spectrum-Calendar-date",
+				"top": 172,
+				"height": 32
+			},
+			{
+				"part": "spectrum-Calendar-tableCell",
+				"top": 168,
+				"height": 40
+			},
+			{
+				"part": "spectrum-Calendar-date",
+				"top": 172,
+				"height": 32
+			},
+			{
+				"part": "spectrum-Calendar-tableCell",
+				"top": 168,
+				"height": 40
+			},
+			{
+				"part": "spectrum-Calendar-date",
+				"top": 172,
+				"height": 32
+			},
+			{
+				"part": "spectrum-Calendar-tableCell",
+				"top": 168,
+				"height": 40
+			},
+			{
+				"part": "spectrum-Calendar-date",
+				"top": 172,
+				"height": 32
+			},
+			{
+				"part": "spectrum-Calendar-tableCell",
+				"top": 208,
+				"height": 40
+			},
+			{
+				"part": "spectrum-Calendar-date",
+				"top": 212,
+				"height": 32
+			},
+			{
+				"part": "spectrum-Calendar-tableCell",
+				"top": 208,
+				"height": 40
+			},
+			{
+				"part": "spectrum-Calendar-date",
+				"top": 212,
+				"height": 32
+			},
+			{
+				"part": "spectrum-Calendar-tableCell",
+				"top": 208,
+				"height": 40
+			},
+			{
+				"part": "spectrum-Calendar-date",
+				"top": 212,
+				"height": 32
+			},
+			{
+				"part": "spectrum-Calendar-tableCell",
+				"top": 208,
+				"height": 40
+			},
+			{
+				"part": "spectrum-Calendar-date",
+				"top": 212,
+				"height": 32
+			},
+			{
+				"part": "spectrum-Calendar-tableCell",
+				"top": 208,
+				"height": 40
+			},
+			{
+				"part": "spectrum-Calendar-date",
+				"top": -277,
+				"height": 0
+			},
+			{
+				"part": "spectrum-Calendar-tableCell",
+				"top": 208,
+				"height": 40
+			},
+			{
+				"part": "spectrum-Calendar-date",
+				"top": -277,
+				"height": 0
+			},
+			{
+				"part": "spectrum-Calendar-tableCell",
+				"top": 208,
+				"height": 40
+			},
+			{
+				"part": "spectrum-Calendar-date",
+				"top": -277,
+				"height": 0
+			},
+			{
+				"part": "spectrum-Calendar-tableCell",
+				"top": 248,
+				"height": 40
+			},
+			{
+				"part": "spectrum-Calendar-date",
+				"top": -277,
+				"height": 0
+			},
+			{
+				"part": "spectrum-Calendar-tableCell",
+				"top": 248,
+				"height": 40
+			},
+			{
+				"part": "spectrum-Calendar-date",
+				"top": -277,
+				"height": 0
+			},
+			{
+				"part": "spectrum-Calendar-tableCell",
+				"top": 248,
+				"height": 40
+			},
+			{
+				"part": "spectrum-Calendar-date",
+				"top": -277,
+				"height": 0
+			},
+			{
+				"part": "spectrum-Calendar-tableCell",
+				"top": 248,
+				"height": 40
+			},
+			{
+				"part": "spectrum-Calendar-date",
+				"top": -277,
+				"height": 0
+			},
+			{
+				"part": "spectrum-Calendar-tableCell",
+				"top": 248,
+				"height": 40
+			},
+			{
+				"part": "spectrum-Calendar-date",
+				"top": -277,
+				"height": 0
+			},
+			{
+				"part": "spectrum-Calendar-tableCell",
+				"top": 248,
+				"height": 40
+			},
+			{
+				"part": "spectrum-Calendar-date",
+				"top": -277,
+				"height": 0
+			},
+			{
+				"part": "spectrum-Calendar-tableCell",
+				"top": 248,
+				"height": 40
+			},
+			{
+				"part": "spectrum-Calendar-date",
+				"top": -277,
+				"height": 0
+			}
+		]
+	},
+	"A stretch of days": {
+		"top": 0,
+		"height": 288,
+		"parts": [
+			{
+				"part": "spectrum-Calendar-header",
+				"top": 0,
+				"height": 32
+			},
+			{
+				"part": "spectrum-ActionButton",
+				"top": 0,
+				"width": 26,
+				"height": 32
+			},
+			{
+				"part": "spectrum-Icon",
+				"top": 6,
+				"width": 20,
+				"height": 20
+			},
+			{
+				"part": "spectrum-Calendar-title",
+				"top": 0,
+				"height": 32
+			},
+			{
+				"part": "spectrum-ActionButton",
+				"top": 0,
+				"width": 26,
+				"height": 32
+			},
+			{
+				"part": "spectrum-Icon",
+				"top": 6,
+				"width": 20,
+				"height": 20
+			},
+			{
+				"part": "spectrum-Calendar-body",
+				"top": 32,
+				"height": 256
+			},
+			{
+				"part": "spectrum-Calendar-table",
+				"top": 32,
+				"height": 256
+			},
+			{
+				"part": "spectrum-Calendar-dayOfWeek",
+				"top": 32,
+				"height": 16
+			},
+			{
+				"part": "spectrum-Calendar-dayOfWeek",
+				"top": 32,
+				"height": 16
+			},
+			{
+				"part": "spectrum-Calendar-dayOfWeek",
+				"top": 32,
+				"height": 16
+			},
+			{
+				"part": "spectrum-Calendar-dayOfWeek",
+				"top": 32,
+				"height": 16
+			},
+			{
+				"part": "spectrum-Calendar-dayOfWeek",
+				"top": 32,
+				"height": 16
+			},
+			{
+				"part": "spectrum-Calendar-dayOfWeek",
+				"top": 32,
+				"height": 16
+			},
+			{
+				"part": "spectrum-Calendar-dayOfWeek",
+				"top": 32,
+				"height": 16
+			},
+			{
+				"part": "spectrum-Calendar-tableCell",
+				"top": 48,
+				"height": 40
+			},
+			{
+				"part": "spectrum-Calendar-date",
+				"top": -277,
+				"height": 0
+			},
+			{
+				"part": "spectrum-Calendar-tableCell",
+				"top": 48,
+				"height": 40
+			},
+			{
+				"part": "spectrum-Calendar-date",
+				"top": 52,
+				"height": 32
+			},
+			{
+				"part": "spectrum-Calendar-tableCell",
+				"top": 48,
+				"height": 40
+			},
+			{
+				"part": "spectrum-Calendar-date",
+				"top": 52,
+				"height": 32
+			},
+			{
+				"part": "spectrum-Calendar-tableCell",
+				"top": 48,
+				"height": 40
+			},
+			{
+				"part": "spectrum-Calendar-date",
+				"top": 52,
+				"height": 32
+			},
+			{
+				"part": "spectrum-Calendar-tableCell",
+				"top": 48,
+				"height": 40
+			},
+			{
+				"part": "spectrum-Calendar-date",
+				"top": 52,
+				"height": 32
+			},
+			{
+				"part": "spectrum-Calendar-tableCell",
+				"top": 48,
+				"height": 40
+			},
+			{
+				"part": "spectrum-Calendar-date",
+				"top": 52,
+				"height": 32
+			},
+			{
+				"part": "spectrum-Calendar-tableCell",
+				"top": 48,
+				"height": 40
+			},
+			{
+				"part": "spectrum-Calendar-date",
+				"top": 52,
+				"height": 32
+			},
+			{
+				"part": "spectrum-Calendar-tableCell",
+				"top": 88,
+				"height": 40
+			},
+			{
+				"part": "spectrum-Calendar-date",
+				"top": 92,
+				"height": 32
+			},
+			{
+				"part": "spectrum-Calendar-tableCell",
+				"top": 88,
+				"height": 40
+			},
+			{
+				"part": "spectrum-Calendar-date",
+				"top": 92,
+				"height": 32
+			},
+			{
+				"part": "spectrum-Calendar-tableCell",
+				"top": 88,
+				"height": 40
+			},
+			{
+				"part": "spectrum-Calendar-date",
+				"top": 92,
+				"height": 32
+			},
+			{
+				"part": "spectrum-Calendar-tableCell",
+				"top": 88,
+				"height": 40
+			},
+			{
+				"part": "spectrum-Calendar-date",
+				"top": 92,
+				"height": 32
+			},
+			{
+				"part": "spectrum-Calendar-tableCell",
+				"top": 88,
+				"height": 40
+			},
+			{
+				"part": "spectrum-Calendar-date",
+				"top": 92,
+				"height": 32
+			},
+			{
+				"part": "spectrum-Calendar-tableCell",
+				"top": 88,
+				"height": 40
+			},
+			{
+				"part": "spectrum-Calendar-date",
+				"top": 92,
+				"height": 32
+			},
+			{
+				"part": "spectrum-Calendar-tableCell",
+				"top": 88,
+				"height": 40
+			},
+			{
+				"part": "spectrum-Calendar-date",
+				"top": 92,
+				"height": 32
+			},
+			{
+				"part": "spectrum-Calendar-tableCell",
+				"top": 128,
+				"height": 40
+			},
+			{
+				"part": "spectrum-Calendar-date",
+				"top": 132,
+				"height": 32
+			},
+			{
+				"part": "spectrum-Calendar-tableCell",
+				"top": 128,
+				"height": 40
+			},
+			{
+				"part": "spectrum-Calendar-date",
+				"top": 132,
+				"height": 32
+			},
+			{
+				"part": "spectrum-Calendar-tableCell",
+				"top": 128,
+				"height": 40
+			},
+			{
+				"part": "spectrum-Calendar-date",
+				"top": 132,
+				"height": 32
+			},
+			{
+				"part": "spectrum-Calendar-tableCell",
+				"top": 128,
+				"height": 40
+			},
+			{
+				"part": "spectrum-Calendar-date",
+				"top": 132,
+				"height": 32
+			},
+			{
+				"part": "spectrum-Calendar-tableCell",
+				"top": 128,
+				"height": 40
+			},
+			{
+				"part": "spectrum-Calendar-date",
+				"top": 132,
+				"height": 32
+			},
+			{
+				"part": "spectrum-Calendar-tableCell",
+				"top": 128,
+				"height": 40
+			},
+			{
+				"part": "spectrum-Calendar-date",
+				"top": 132,
+				"height": 32
+			},
+			{
+				"part": "spectrum-Calendar-tableCell",
+				"top": 128,
+				"height": 40
+			},
+			{
+				"part": "spectrum-Calendar-date",
+				"top": 132,
+				"height": 32
+			},
+			{
+				"part": "spectrum-Calendar-tableCell",
+				"top": 168,
+				"height": 40
+			},
+			{
+				"part": "spectrum-Calendar-date",
+				"top": 172,
+				"height": 32
+			},
+			{
+				"part": "spectrum-Calendar-tableCell",
+				"top": 168,
+				"height": 40
+			},
+			{
+				"part": "spectrum-Calendar-date",
+				"top": 172,
+				"height": 32
+			},
+			{
+				"part": "spectrum-Calendar-tableCell",
+				"top": 168,
+				"height": 40
+			},
+			{
+				"part": "spectrum-Calendar-date",
+				"top": 172,
+				"height": 32
+			},
+			{
+				"part": "spectrum-Calendar-tableCell",
+				"top": 168,
+				"height": 40
+			},
+			{
+				"part": "spectrum-Calendar-date",
+				"top": 172,
+				"height": 32
+			},
+			{
+				"part": "spectrum-Calendar-tableCell",
+				"top": 168,
+				"height": 40
+			},
+			{
+				"part": "spectrum-Calendar-date",
+				"top": 172,
+				"height": 32
+			},
+			{
+				"part": "spectrum-Calendar-tableCell",
+				"top": 168,
+				"height": 40
+			},
+			{
+				"part": "spectrum-Calendar-date",
+				"top": 172,
+				"height": 32
+			},
+			{
+				"part": "spectrum-Calendar-tableCell",
+				"top": 168,
+				"height": 40
+			},
+			{
+				"part": "spectrum-Calendar-date",
+				"top": 172,
+				"height": 32
+			},
+			{
+				"part": "spectrum-Calendar-tableCell",
+				"top": 208,
+				"height": 40
+			},
+			{
+				"part": "spectrum-Calendar-date",
+				"top": 212,
+				"height": 32
+			},
+			{
+				"part": "spectrum-Calendar-tableCell",
+				"top": 208,
+				"height": 40
+			},
+			{
+				"part": "spectrum-Calendar-date",
+				"top": 212,
+				"height": 32
+			},
+			{
+				"part": "spectrum-Calendar-tableCell",
+				"top": 208,
+				"height": 40
+			},
+			{
+				"part": "spectrum-Calendar-date",
+				"top": 212,
+				"height": 32
+			},
+			{
+				"part": "spectrum-Calendar-tableCell",
+				"top": 208,
+				"height": 40
+			},
+			{
+				"part": "spectrum-Calendar-date",
+				"top": 212,
+				"height": 32
+			},
+			{
+				"part": "spectrum-Calendar-tableCell",
+				"top": 208,
+				"height": 40
+			},
+			{
+				"part": "spectrum-Calendar-date",
+				"top": -277,
+				"height": 0
+			},
+			{
+				"part": "spectrum-Calendar-tableCell",
+				"top": 208,
+				"height": 40
+			},
+			{
+				"part": "spectrum-Calendar-date",
+				"top": -277,
+				"height": 0
+			},
+			{
+				"part": "spectrum-Calendar-tableCell",
+				"top": 208,
+				"height": 40
+			},
+			{
+				"part": "spectrum-Calendar-date",
+				"top": -277,
+				"height": 0
+			},
+			{
+				"part": "spectrum-Calendar-tableCell",
+				"top": 248,
+				"height": 40
+			},
+			{
+				"part": "spectrum-Calendar-date",
+				"top": -277,
+				"height": 0
+			},
+			{
+				"part": "spectrum-Calendar-tableCell",
+				"top": 248,
+				"height": 40
+			},
+			{
+				"part": "spectrum-Calendar-date",
+				"top": -277,
+				"height": 0
+			},
+			{
+				"part": "spectrum-Calendar-tableCell",
+				"top": 248,
+				"height": 40
+			},
+			{
+				"part": "spectrum-Calendar-date",
+				"top": -277,
+				"height": 0
+			},
+			{
+				"part": "spectrum-Calendar-tableCell",
+				"top": 248,
+				"height": 40
+			},
+			{
+				"part": "spectrum-Calendar-date",
+				"top": -277,
+				"height": 0
+			},
+			{
+				"part": "spectrum-Calendar-tableCell",
+				"top": 248,
+				"height": 40
+			},
+			{
+				"part": "spectrum-Calendar-date",
+				"top": -277,
+				"height": 0
+			},
+			{
+				"part": "spectrum-Calendar-tableCell",
+				"top": 248,
+				"height": 40
+			},
+			{
+				"part": "spectrum-Calendar-date",
+				"top": -277,
+				"height": 0
+			},
+			{
+				"part": "spectrum-Calendar-tableCell",
+				"top": 248,
+				"height": 40
+			},
+			{
+				"part": "spectrum-Calendar-date",
+				"top": -277,
+				"height": 0
+			}
+		]
+	},
+	"Multiple days": {
+		"top": 0,
+		"height": 288,
+		"parts": [
+			{
+				"part": "spectrum-Calendar-header",
+				"top": 0,
+				"height": 32
+			},
+			{
+				"part": "spectrum-ActionButton",
+				"top": 0,
+				"width": 26,
+				"height": 32
+			},
+			{
+				"part": "spectrum-Icon",
+				"top": 6,
+				"width": 20,
+				"height": 20
+			},
+			{
+				"part": "spectrum-Calendar-title",
+				"top": 0,
+				"height": 32
+			},
+			{
+				"part": "spectrum-ActionButton",
+				"top": 0,
+				"width": 26,
+				"height": 32
+			},
+			{
+				"part": "spectrum-Icon",
+				"top": 6,
+				"width": 20,
+				"height": 20
+			},
+			{
+				"part": "spectrum-Calendar-body",
+				"top": 32,
+				"height": 256
+			},
+			{
+				"part": "spectrum-Calendar-table",
+				"top": 32,
+				"height": 256
+			},
+			{
+				"part": "spectrum-Calendar-dayOfWeek",
+				"top": 32,
+				"height": 16
+			},
+			{
+				"part": "spectrum-Calendar-dayOfWeek",
+				"top": 32,
+				"height": 16
+			},
+			{
+				"part": "spectrum-Calendar-dayOfWeek",
+				"top": 32,
+				"height": 16
+			},
+			{
+				"part": "spectrum-Calendar-dayOfWeek",
+				"top": 32,
+				"height": 16
+			},
+			{
+				"part": "spectrum-Calendar-dayOfWeek",
+				"top": 32,
+				"height": 16
+			},
+			{
+				"part": "spectrum-Calendar-dayOfWeek",
+				"top": 32,
+				"height": 16
+			},
+			{
+				"part": "spectrum-Calendar-dayOfWeek",
+				"top": 32,
+				"height": 16
+			},
+			{
+				"part": "spectrum-Calendar-tableCell",
+				"top": 48,
+				"height": 40
+			},
+			{
+				"part": "spectrum-Calendar-date",
+				"top": -277,
+				"height": 0
+			},
+			{
+				"part": "spectrum-Calendar-tableCell",
+				"top": 48,
+				"height": 40
+			},
+			{
+				"part": "spectrum-Calendar-date",
+				"top": 52,
+				"height": 32
+			},
+			{
+				"part": "spectrum-Calendar-tableCell",
+				"top": 48,
+				"height": 40
+			},
+			{
+				"part": "spectrum-Calendar-date",
+				"top": 52,
+				"height": 32
+			},
+			{
+				"part": "spectrum-Calendar-tableCell",
+				"top": 48,
+				"height": 40
+			},
+			{
+				"part": "spectrum-Calendar-date",
+				"top": 52,
+				"height": 32
+			},
+			{
+				"part": "spectrum-Calendar-tableCell",
+				"top": 48,
+				"height": 40
+			},
+			{
+				"part": "spectrum-Calendar-date",
+				"top": 52,
+				"height": 32
+			},
+			{
+				"part": "spectrum-Calendar-tableCell",
+				"top": 48,
+				"height": 40
+			},
+			{
+				"part": "spectrum-Calendar-date",
+				"top": 52,
+				"height": 32
+			},
+			{
+				"part": "spectrum-Calendar-tableCell",
+				"top": 48,
+				"height": 40
+			},
+			{
+				"part": "spectrum-Calendar-date",
+				"top": 52,
+				"height": 32
+			},
+			{
+				"part": "spectrum-Calendar-tableCell",
+				"top": 88,
+				"height": 40
+			},
+			{
+				"part": "spectrum-Calendar-date",
+				"top": 92,
+				"height": 32
+			},
+			{
+				"part": "spectrum-Calendar-tableCell",
+				"top": 88,
+				"height": 40
+			},
+			{
+				"part": "spectrum-Calendar-date",
+				"top": 92,
+				"height": 32
+			},
+			{
+				"part": "spectrum-Calendar-tableCell",
+				"top": 88,
+				"height": 40
+			},
+			{
+				"part": "spectrum-Calendar-date",
+				"top": 92,
+				"height": 32
+			},
+			{
+				"part": "spectrum-Calendar-tableCell",
+				"top": 88,
+				"height": 40
+			},
+			{
+				"part": "spectrum-Calendar-date",
+				"top": 92,
+				"height": 32
+			},
+			{
+				"part": "spectrum-Calendar-tableCell",
+				"top": 88,
+				"height": 40
+			},
+			{
+				"part": "spectrum-Calendar-date",
+				"top": 92,
+				"height": 32
+			},
+			{
+				"part": "spectrum-Calendar-tableCell",
+				"top": 88,
+				"height": 40
+			},
+			{
+				"part": "spectrum-Calendar-date",
+				"top": 92,
+				"height": 32
+			},
+			{
+				"part": "spectrum-Calendar-tableCell",
+				"top": 88,
+				"height": 40
+			},
+			{
+				"part": "spectrum-Calendar-date",
+				"top": 92,
+				"height": 32
+			},
+			{
+				"part": "spectrum-Calendar-tableCell",
+				"top": 128,
+				"height": 40
+			},
+			{
+				"part": "spectrum-Calendar-date",
+				"top": 132,
+				"height": 32
+			},
+			{
+				"part": "spectrum-Calendar-tableCell",
+				"top": 128,
+				"height": 40
+			},
+			{
+				"part": "spectrum-Calendar-date",
+				"top": 132,
+				"height": 32
+			},
+			{
+				"part": "spectrum-Calendar-tableCell",
+				"top": 128,
+				"height": 40
+			},
+			{
+				"part": "spectrum-Calendar-date",
+				"top": 132,
+				"height": 32
+			},
+			{
+				"part": "spectrum-Calendar-tableCell",
+				"top": 128,
+				"height": 40
+			},
+			{
+				"part": "spectrum-Calendar-date",
+				"top": 132,
+				"height": 32
+			},
+			{
+				"part": "spectrum-Calendar-tableCell",
+				"top": 128,
+				"height": 40
+			},
+			{
+				"part": "spectrum-Calendar-date",
+				"top": 132,
+				"height": 32
+			},
+			{
+				"part": "spectrum-Calendar-tableCell",
+				"top": 128,
+				"height": 40
+			},
+			{
+				"part": "spectrum-Calendar-date",
+				"top": 132,
+				"height": 32
+			},
+			{
+				"part": "spectrum-Calendar-tableCell",
+				"top": 128,
+				"height": 40
+			},
+			{
+				"part": "spectrum-Calendar-date",
+				"top": 132,
+				"height": 32
+			},
+			{
+				"part": "spectrum-Calendar-tableCell",
+				"top": 168,
+				"height": 40
+			},
+			{
+				"part": "spectrum-Calendar-date",
+				"top": 172,
+				"height": 32
+			},
+			{
+				"part": "spectrum-Calendar-tableCell",
+				"top": 168,
+				"height": 40
+			},
+			{
+				"part": "spectrum-Calendar-date",
+				"top": 172,
+				"height": 32
+			},
+			{
+				"part": "spectrum-Calendar-tableCell",
+				"top": 168,
+				"height": 40
+			},
+			{
+				"part": "spectrum-Calendar-date",
+				"top": 172,
+				"height": 32
+			},
+			{
+				"part": "spectrum-Calendar-tableCell",
+				"top": 168,
+				"height": 40
+			},
+			{
+				"part": "spectrum-Calendar-date",
+				"top": 172,
+				"height": 32
+			},
+			{
+				"part": "spectrum-Calendar-tableCell",
+				"top": 168,
+				"height": 40
+			},
+			{
+				"part": "spectrum-Calendar-date",
+				"top": 172,
+				"height": 32
+			},
+			{
+				"part": "spectrum-Calendar-tableCell",
+				"top": 168,
+				"height": 40
+			},
+			{
+				"part": "spectrum-Calendar-date",
+				"top": 172,
+				"height": 32
+			},
+			{
+				"part": "spectrum-Calendar-tableCell",
+				"top": 168,
+				"height": 40
+			},
+			{
+				"part": "spectrum-Calendar-date",
+				"top": 172,
+				"height": 32
+			},
+			{
+				"part": "spectrum-Calendar-tableCell",
+				"top": 208,
+				"height": 40
+			},
+			{
+				"part": "spectrum-Calendar-date",
+				"top": 212,
+				"height": 32
+			},
+			{
+				"part": "spectrum-Calendar-tableCell",
+				"top": 208,
+				"height": 40
+			},
+			{
+				"part": "spectrum-Calendar-date",
+				"top": 212,
+				"height": 32
+			},
+			{
+				"part": "spectrum-Calendar-tableCell",
+				"top": 208,
+				"height": 40
+			},
+			{
+				"part": "spectrum-Calendar-date",
+				"top": 212,
+				"height": 32
+			},
+			{
+				"part": "spectrum-Calendar-tableCell",
+				"top": 208,
+				"height": 40
+			},
+			{
+				"part": "spectrum-Calendar-date",
+				"top": 212,
+				"height": 32
+			},
+			{
+				"part": "spectrum-Calendar-tableCell",
+				"top": 208,
+				"height": 40
+			},
+			{
+				"part": "spectrum-Calendar-date",
+				"top": -277,
+				"height": 0
+			},
+			{
+				"part": "spectrum-Calendar-tableCell",
+				"top": 208,
+				"height": 40
+			},
+			{
+				"part": "spectrum-Calendar-date",
+				"top": -277,
+				"height": 0
+			},
+			{
+				"part": "spectrum-Calendar-tableCell",
+				"top": 208,
+				"height": 40
+			},
+			{
+				"part": "spectrum-Calendar-date",
+				"top": -277,
+				"height": 0
+			},
+			{
+				"part": "spectrum-Calendar-tableCell",
+				"top": 248,
+				"height": 40
+			},
+			{
+				"part": "spectrum-Calendar-date",
+				"top": -277,
+				"height": 0
+			},
+			{
+				"part": "spectrum-Calendar-tableCell",
+				"top": 248,
+				"height": 40
+			},
+			{
+				"part": "spectrum-Calendar-date",
+				"top": -277,
+				"height": 0
+			},
+			{
+				"part": "spectrum-Calendar-tableCell",
+				"top": 248,
+				"height": 40
+			},
+			{
+				"part": "spectrum-Calendar-date",
+				"top": -277,
+				"height": 0
+			},
+			{
+				"part": "spectrum-Calendar-tableCell",
+				"top": 248,
+				"height": 40
+			},
+			{
+				"part": "spectrum-Calendar-date",
+				"top": -277,
+				"height": 0
+			},
+			{
+				"part": "spectrum-Calendar-tableCell",
+				"top": 248,
+				"height": 40
+			},
+			{
+				"part": "spectrum-Calendar-date",
+				"top": -277,
+				"height": 0
+			},
+			{
+				"part": "spectrum-Calendar-tableCell",
+				"top": 248,
+				"height": 40
+			},
+			{
+				"part": "spectrum-Calendar-date",
+				"top": -277,
+				"height": 0
+			},
+			{
+				"part": "spectrum-Calendar-tableCell",
+				"top": 248,
+				"height": 40
+			},
+			{
+				"part": "spectrum-Calendar-date",
+				"top": -277,
+				"height": 0
+			}
+		]
+	},
+	"Bounded": {
+		"top": 0,
+		"height": 288,
+		"parts": [
+			{
+				"part": "spectrum-Calendar-header",
+				"top": 0,
+				"height": 32
+			},
+			{
+				"part": "spectrum-ActionButton",
+				"top": 0,
+				"width": 26,
+				"height": 32
+			},
+			{
+				"part": "spectrum-Icon",
+				"top": 6,
+				"width": 20,
+				"height": 20
+			},
+			{
+				"part": "spectrum-Calendar-title",
+				"top": 0,
+				"height": 32
+			},
+			{
+				"part": "spectrum-ActionButton",
+				"top": 0,
+				"width": 26,
+				"height": 32
+			},
+			{
+				"part": "spectrum-Icon",
+				"top": 6,
+				"width": 20,
+				"height": 20
+			},
+			{
+				"part": "spectrum-Calendar-body",
+				"top": 32,
+				"height": 256
+			},
+			{
+				"part": "spectrum-Calendar-table",
+				"top": 32,
+				"height": 256
+			},
+			{
+				"part": "spectrum-Calendar-dayOfWeek",
+				"top": 32,
+				"height": 16
+			},
+			{
+				"part": "spectrum-Calendar-dayOfWeek",
+				"top": 32,
+				"height": 16
+			},
+			{
+				"part": "spectrum-Calendar-dayOfWeek",
+				"top": 32,
+				"height": 16
+			},
+			{
+				"part": "spectrum-Calendar-dayOfWeek",
+				"top": 32,
+				"height": 16
+			},
+			{
+				"part": "spectrum-Calendar-dayOfWeek",
+				"top": 32,
+				"height": 16
+			},
+			{
+				"part": "spectrum-Calendar-dayOfWeek",
+				"top": 32,
+				"height": 16
+			},
+			{
+				"part": "spectrum-Calendar-dayOfWeek",
+				"top": 32,
+				"height": 16
+			},
+			{
+				"part": "spectrum-Calendar-tableCell",
+				"top": 48,
+				"height": 40
+			},
+			{
+				"part": "spectrum-Calendar-date",
+				"top": -277,
+				"height": 0
+			},
+			{
+				"part": "spectrum-Calendar-tableCell",
+				"top": 48,
+				"height": 40
+			},
+			{
+				"part": "spectrum-Calendar-date",
+				"top": 52,
+				"height": 32
+			},
+			{
+				"part": "spectrum-Calendar-tableCell",
+				"top": 48,
+				"height": 40
+			},
+			{
+				"part": "spectrum-Calendar-date",
+				"top": 52,
+				"height": 32
+			},
+			{
+				"part": "spectrum-Calendar-tableCell",
+				"top": 48,
+				"height": 40
+			},
+			{
+				"part": "spectrum-Calendar-date",
+				"top": 52,
+				"height": 32
+			},
+			{
+				"part": "spectrum-Calendar-tableCell",
+				"top": 48,
+				"height": 40
+			},
+			{
+				"part": "spectrum-Calendar-date",
+				"top": 52,
+				"height": 32
+			},
+			{
+				"part": "spectrum-Calendar-tableCell",
+				"top": 48,
+				"height": 40
+			},
+			{
+				"part": "spectrum-Calendar-date",
+				"top": 52,
+				"height": 32
+			},
+			{
+				"part": "spectrum-Calendar-tableCell",
+				"top": 48,
+				"height": 40
+			},
+			{
+				"part": "spectrum-Calendar-date",
+				"top": 52,
+				"height": 32
+			},
+			{
+				"part": "spectrum-Calendar-tableCell",
+				"top": 88,
+				"height": 40
+			},
+			{
+				"part": "spectrum-Calendar-date",
+				"top": 92,
+				"height": 32
+			},
+			{
+				"part": "spectrum-Calendar-tableCell",
+				"top": 88,
+				"height": 40
+			},
+			{
+				"part": "spectrum-Calendar-date",
+				"top": 92,
+				"height": 32
+			},
+			{
+				"part": "spectrum-Calendar-tableCell",
+				"top": 88,
+				"height": 40
+			},
+			{
+				"part": "spectrum-Calendar-date",
+				"top": 92,
+				"height": 32
+			},
+			{
+				"part": "spectrum-Calendar-tableCell",
+				"top": 88,
+				"height": 40
+			},
+			{
+				"part": "spectrum-Calendar-date",
+				"top": 92,
+				"height": 32
+			},
+			{
+				"part": "spectrum-Calendar-tableCell",
+				"top": 88,
+				"height": 40
+			},
+			{
+				"part": "spectrum-Calendar-date",
+				"top": 92,
+				"height": 32
+			},
+			{
+				"part": "spectrum-Calendar-tableCell",
+				"top": 88,
+				"height": 40
+			},
+			{
+				"part": "spectrum-Calendar-date",
+				"top": 92,
+				"height": 32
+			},
+			{
+				"part": "spectrum-Calendar-tableCell",
+				"top": 88,
+				"height": 40
+			},
+			{
+				"part": "spectrum-Calendar-date",
+				"top": 92,
+				"height": 32
+			},
+			{
+				"part": "spectrum-Calendar-tableCell",
+				"top": 128,
+				"height": 40
+			},
+			{
+				"part": "spectrum-Calendar-date",
+				"top": 132,
+				"height": 32
+			},
+			{
+				"part": "spectrum-Calendar-tableCell",
+				"top": 128,
+				"height": 40
+			},
+			{
+				"part": "spectrum-Calendar-date",
+				"top": 132,
+				"height": 32
+			},
+			{
+				"part": "spectrum-Calendar-tableCell",
+				"top": 128,
+				"height": 40
+			},
+			{
+				"part": "spectrum-Calendar-date",
+				"top": 132,
+				"height": 32
+			},
+			{
+				"part": "spectrum-Calendar-tableCell",
+				"top": 128,
+				"height": 40
+			},
+			{
+				"part": "spectrum-Calendar-date",
+				"top": 132,
+				"height": 32
+			},
+			{
+				"part": "spectrum-Calendar-tableCell",
+				"top": 128,
+				"height": 40
+			},
+			{
+				"part": "spectrum-Calendar-date",
+				"top": 132,
+				"height": 32
+			},
+			{
+				"part": "spectrum-Calendar-tableCell",
+				"top": 128,
+				"height": 40
+			},
+			{
+				"part": "spectrum-Calendar-date",
+				"top": 132,
+				"height": 32
+			},
+			{
+				"part": "spectrum-Calendar-tableCell",
+				"top": 128,
+				"height": 40
+			},
+			{
+				"part": "spectrum-Calendar-date",
+				"top": 132,
+				"height": 32
+			},
+			{
+				"part": "spectrum-Calendar-tableCell",
+				"top": 168,
+				"height": 40
+			},
+			{
+				"part": "spectrum-Calendar-date",
+				"top": 172,
+				"height": 32
+			},
+			{
+				"part": "spectrum-Calendar-tableCell",
+				"top": 168,
+				"height": 40
+			},
+			{
+				"part": "spectrum-Calendar-date",
+				"top": 172,
+				"height": 32
+			},
+			{
+				"part": "spectrum-Calendar-tableCell",
+				"top": 168,
+				"height": 40
+			},
+			{
+				"part": "spectrum-Calendar-date",
+				"top": 172,
+				"height": 32
+			},
+			{
+				"part": "spectrum-Calendar-tableCell",
+				"top": 168,
+				"height": 40
+			},
+			{
+				"part": "spectrum-Calendar-date",
+				"top": 172,
+				"height": 32
+			},
+			{
+				"part": "spectrum-Calendar-tableCell",
+				"top": 168,
+				"height": 40
+			},
+			{
+				"part": "spectrum-Calendar-date",
+				"top": 172,
+				"height": 32
+			},
+			{
+				"part": "spectrum-Calendar-tableCell",
+				"top": 168,
+				"height": 40
+			},
+			{
+				"part": "spectrum-Calendar-date",
+				"top": 172,
+				"height": 32
+			},
+			{
+				"part": "spectrum-Calendar-tableCell",
+				"top": 168,
+				"height": 40
+			},
+			{
+				"part": "spectrum-Calendar-date",
+				"top": 172,
+				"height": 32
+			},
+			{
+				"part": "spectrum-Calendar-tableCell",
+				"top": 208,
+				"height": 40
+			},
+			{
+				"part": "spectrum-Calendar-date",
+				"top": 212,
+				"height": 32
+			},
+			{
+				"part": "spectrum-Calendar-tableCell",
+				"top": 208,
+				"height": 40
+			},
+			{
+				"part": "spectrum-Calendar-date",
+				"top": 212,
+				"height": 32
+			},
+			{
+				"part": "spectrum-Calendar-tableCell",
+				"top": 208,
+				"height": 40
+			},
+			{
+				"part": "spectrum-Calendar-date",
+				"top": 212,
+				"height": 32
+			},
+			{
+				"part": "spectrum-Calendar-tableCell",
+				"top": 208,
+				"height": 40
+			},
+			{
+				"part": "spectrum-Calendar-date",
+				"top": 212,
+				"height": 32
+			},
+			{
+				"part": "spectrum-Calendar-tableCell",
+				"top": 208,
+				"height": 40
+			},
+			{
+				"part": "spectrum-Calendar-date",
+				"top": -277,
+				"height": 0
+			},
+			{
+				"part": "spectrum-Calendar-tableCell",
+				"top": 208,
+				"height": 40
+			},
+			{
+				"part": "spectrum-Calendar-date",
+				"top": -277,
+				"height": 0
+			},
+			{
+				"part": "spectrum-Calendar-tableCell",
+				"top": 208,
+				"height": 40
+			},
+			{
+				"part": "spectrum-Calendar-date",
+				"top": -277,
+				"height": 0
+			},
+			{
+				"part": "spectrum-Calendar-tableCell",
+				"top": 248,
+				"height": 40
+			},
+			{
+				"part": "spectrum-Calendar-date",
+				"top": -277,
+				"height": 0
+			},
+			{
+				"part": "spectrum-Calendar-tableCell",
+				"top": 248,
+				"height": 40
+			},
+			{
+				"part": "spectrum-Calendar-date",
+				"top": -277,
+				"height": 0
+			},
+			{
+				"part": "spectrum-Calendar-tableCell",
+				"top": 248,
+				"height": 40
+			},
+			{
+				"part": "spectrum-Calendar-date",
+				"top": -277,
+				"height": 0
+			},
+			{
+				"part": "spectrum-Calendar-tableCell",
+				"top": 248,
+				"height": 40
+			},
+			{
+				"part": "spectrum-Calendar-date",
+				"top": -277,
+				"height": 0
+			},
+			{
+				"part": "spectrum-Calendar-tableCell",
+				"top": 248,
+				"height": 40
+			},
+			{
+				"part": "spectrum-Calendar-date",
+				"top": -277,
+				"height": 0
+			},
+			{
+				"part": "spectrum-Calendar-tableCell",
+				"top": 248,
+				"height": 40
+			},
+			{
+				"part": "spectrum-Calendar-date",
+				"top": -277,
+				"height": 0
+			},
+			{
+				"part": "spectrum-Calendar-tableCell",
+				"top": 248,
+				"height": 40
+			},
+			{
+				"part": "spectrum-Calendar-date",
+				"top": -277,
+				"height": 0
+			}
+		]
+	},
+	"With the buttons": {
+		"top": 0,
+		"height": 328,
+		"parts": [
+			{
+				"part": "spectrum-Calendar-header",
+				"top": 0,
+				"height": 32
+			},
+			{
+				"part": "spectrum-ActionButton",
+				"top": 0,
+				"width": 26,
+				"height": 32
+			},
+			{
+				"part": "spectrum-Icon",
+				"top": 6,
+				"width": 20,
+				"height": 20
+			},
+			{
+				"part": "spectrum-ActionButton",
+				"top": 0,
+				"width": 26,
+				"height": 32
+			},
+			{
+				"part": "spectrum-Icon",
+				"top": 6,
+				"width": 20,
+				"height": 20
+			},
+			{
+				"part": "spectrum-Calendar-title",
+				"top": 0,
+				"height": 32
+			},
+			{
+				"part": "spectrum-ActionButton",
+				"top": 0,
+				"width": 26,
+				"height": 32
+			},
+			{
+				"part": "spectrum-Icon",
+				"top": 6,
+				"width": 20,
+				"height": 20
+			},
+			{
+				"part": "spectrum-ActionButton",
+				"top": 0,
+				"width": 26,
+				"height": 32
+			},
+			{
+				"part": "spectrum-Icon",
+				"top": 6,
+				"width": 20,
+				"height": 20
+			},
+			{
+				"part": "spectrum-Calendar-body",
+				"top": 32,
+				"height": 256
+			},
+			{
+				"part": "spectrum-Calendar-table",
+				"top": 32,
+				"height": 256
+			},
+			{
+				"part": "spectrum-Calendar-dayOfWeek",
+				"top": 32,
+				"height": 16
+			},
+			{
+				"part": "spectrum-Calendar-dayOfWeek",
+				"top": 32,
+				"height": 16
+			},
+			{
+				"part": "spectrum-Calendar-dayOfWeek",
+				"top": 32,
+				"height": 16
+			},
+			{
+				"part": "spectrum-Calendar-dayOfWeek",
+				"top": 32,
+				"height": 16
+			},
+			{
+				"part": "spectrum-Calendar-dayOfWeek",
+				"top": 32,
+				"height": 16
+			},
+			{
+				"part": "spectrum-Calendar-dayOfWeek",
+				"top": 32,
+				"height": 16
+			},
+			{
+				"part": "spectrum-Calendar-dayOfWeek",
+				"top": 32,
+				"height": 16
+			},
+			{
+				"part": "spectrum-Calendar-tableCell",
+				"top": 48,
+				"height": 40
+			},
+			{
+				"part": "spectrum-Calendar-date",
+				"top": -277,
+				"height": 0
+			},
+			{
+				"part": "spectrum-Calendar-tableCell",
+				"top": 48,
+				"height": 40
+			},
+			{
+				"part": "spectrum-Calendar-date",
+				"top": 52,
+				"height": 32
+			},
+			{
+				"part": "spectrum-Calendar-tableCell",
+				"top": 48,
+				"height": 40
+			},
+			{
+				"part": "spectrum-Calendar-date",
+				"top": 52,
+				"height": 32
+			},
+			{
+				"part": "spectrum-Calendar-tableCell",
+				"top": 48,
+				"height": 40
+			},
+			{
+				"part": "spectrum-Calendar-date",
+				"top": 52,
+				"height": 32
+			},
+			{
+				"part": "spectrum-Calendar-tableCell",
+				"top": 48,
+				"height": 40
+			},
+			{
+				"part": "spectrum-Calendar-date",
+				"top": 52,
+				"height": 32
+			},
+			{
+				"part": "spectrum-Calendar-tableCell",
+				"top": 48,
+				"height": 40
+			},
+			{
+				"part": "spectrum-Calendar-date",
+				"top": 52,
+				"height": 32
+			},
+			{
+				"part": "spectrum-Calendar-tableCell",
+				"top": 48,
+				"height": 40
+			},
+			{
+				"part": "spectrum-Calendar-date",
+				"top": 52,
+				"height": 32
+			},
+			{
+				"part": "spectrum-Calendar-tableCell",
+				"top": 88,
+				"height": 40
+			},
+			{
+				"part": "spectrum-Calendar-date",
+				"top": 92,
+				"height": 32
+			},
+			{
+				"part": "spectrum-Calendar-tableCell",
+				"top": 88,
+				"height": 40
+			},
+			{
+				"part": "spectrum-Calendar-date",
+				"top": 92,
+				"height": 32
+			},
+			{
+				"part": "spectrum-Calendar-tableCell",
+				"top": 88,
+				"height": 40
+			},
+			{
+				"part": "spectrum-Calendar-date",
+				"top": 92,
+				"height": 32
+			},
+			{
+				"part": "spectrum-Calendar-tableCell",
+				"top": 88,
+				"height": 40
+			},
+			{
+				"part": "spectrum-Calendar-date",
+				"top": 92,
+				"height": 32
+			},
+			{
+				"part": "spectrum-Calendar-tableCell",
+				"top": 88,
+				"height": 40
+			},
+			{
+				"part": "spectrum-Calendar-date",
+				"top": 92,
+				"height": 32
+			},
+			{
+				"part": "spectrum-Calendar-tableCell",
+				"top": 88,
+				"height": 40
+			},
+			{
+				"part": "spectrum-Calendar-date",
+				"top": 92,
+				"height": 32
+			},
+			{
+				"part": "spectrum-Calendar-tableCell",
+				"top": 88,
+				"height": 40
+			},
+			{
+				"part": "spectrum-Calendar-date",
+				"top": 92,
+				"height": 32
+			},
+			{
+				"part": "spectrum-Calendar-tableCell",
+				"top": 128,
+				"height": 40
+			},
+			{
+				"part": "spectrum-Calendar-date",
+				"top": 132,
+				"height": 32
+			},
+			{
+				"part": "spectrum-Calendar-tableCell",
+				"top": 128,
+				"height": 40
+			},
+			{
+				"part": "spectrum-Calendar-date",
+				"top": 132,
+				"height": 32
+			},
+			{
+				"part": "spectrum-Calendar-tableCell",
+				"top": 128,
+				"height": 40
+			},
+			{
+				"part": "spectrum-Calendar-date",
+				"top": 132,
+				"height": 32
+			},
+			{
+				"part": "spectrum-Calendar-tableCell",
+				"top": 128,
+				"height": 40
+			},
+			{
+				"part": "spectrum-Calendar-date",
+				"top": 132,
+				"height": 32
+			},
+			{
+				"part": "spectrum-Calendar-tableCell",
+				"top": 128,
+				"height": 40
+			},
+			{
+				"part": "spectrum-Calendar-date",
+				"top": 132,
+				"height": 32
+			},
+			{
+				"part": "spectrum-Calendar-tableCell",
+				"top": 128,
+				"height": 40
+			},
+			{
+				"part": "spectrum-Calendar-date",
+				"top": 132,
+				"height": 32
+			},
+			{
+				"part": "spectrum-Calendar-tableCell",
+				"top": 128,
+				"height": 40
+			},
+			{
+				"part": "spectrum-Calendar-date",
+				"top": 132,
+				"height": 32
+			},
+			{
+				"part": "spectrum-Calendar-tableCell",
+				"top": 168,
+				"height": 40
+			},
+			{
+				"part": "spectrum-Calendar-date",
+				"top": 172,
+				"height": 32
+			},
+			{
+				"part": "spectrum-Calendar-tableCell",
+				"top": 168,
+				"height": 40
+			},
+			{
+				"part": "spectrum-Calendar-date",
+				"top": 172,
+				"height": 32
+			},
+			{
+				"part": "spectrum-Calendar-tableCell",
+				"top": 168,
+				"height": 40
+			},
+			{
+				"part": "spectrum-Calendar-date",
+				"top": 172,
+				"height": 32
+			},
+			{
+				"part": "spectrum-Calendar-tableCell",
+				"top": 168,
+				"height": 40
+			},
+			{
+				"part": "spectrum-Calendar-date",
+				"top": 172,
+				"height": 32
+			},
+			{
+				"part": "spectrum-Calendar-tableCell",
+				"top": 168,
+				"height": 40
+			},
+			{
+				"part": "spectrum-Calendar-date",
+				"top": 172,
+				"height": 32
+			},
+			{
+				"part": "spectrum-Calendar-tableCell",
+				"top": 168,
+				"height": 40
+			},
+			{
+				"part": "spectrum-Calendar-date",
+				"top": 172,
+				"height": 32
+			},
+			{
+				"part": "spectrum-Calendar-tableCell",
+				"top": 168,
+				"height": 40
+			},
+			{
+				"part": "spectrum-Calendar-date",
+				"top": 172,
+				"height": 32
+			},
+			{
+				"part": "spectrum-Calendar-tableCell",
+				"top": 208,
+				"height": 40
+			},
+			{
+				"part": "spectrum-Calendar-date",
+				"top": 212,
+				"height": 32
+			},
+			{
+				"part": "spectrum-Calendar-tableCell",
+				"top": 208,
+				"height": 40
+			},
+			{
+				"part": "spectrum-Calendar-date",
+				"top": 212,
+				"height": 32
+			},
+			{
+				"part": "spectrum-Calendar-tableCell",
+				"top": 208,
+				"height": 40
+			},
+			{
+				"part": "spectrum-Calendar-date",
+				"top": 212,
+				"height": 32
+			},
+			{
+				"part": "spectrum-Calendar-tableCell",
+				"top": 208,
+				"height": 40
+			},
+			{
+				"part": "spectrum-Calendar-date",
+				"top": 212,
+				"height": 32
+			},
+			{
+				"part": "spectrum-Calendar-tableCell",
+				"top": 208,
+				"height": 40
+			},
+			{
+				"part": "spectrum-Calendar-date",
+				"top": -277,
+				"height": 0
+			},
+			{
+				"part": "spectrum-Calendar-tableCell",
+				"top": 208,
+				"height": 40
+			},
+			{
+				"part": "spectrum-Calendar-date",
+				"top": -277,
+				"height": 0
+			},
+			{
+				"part": "spectrum-Calendar-tableCell",
+				"top": 208,
+				"height": 40
+			},
+			{
+				"part": "spectrum-Calendar-date",
+				"top": -277,
+				"height": 0
+			},
+			{
+				"part": "spectrum-Calendar-tableCell",
+				"top": 248,
+				"height": 40
+			},
+			{
+				"part": "spectrum-Calendar-date",
+				"top": -277,
+				"height": 0
+			},
+			{
+				"part": "spectrum-Calendar-tableCell",
+				"top": 248,
+				"height": 40
+			},
+			{
+				"part": "spectrum-Calendar-date",
+				"top": -277,
+				"height": 0
+			},
+			{
+				"part": "spectrum-Calendar-tableCell",
+				"top": 248,
+				"height": 40
+			},
+			{
+				"part": "spectrum-Calendar-date",
+				"top": -277,
+				"height": 0
+			},
+			{
+				"part": "spectrum-Calendar-tableCell",
+				"top": 248,
+				"height": 40
+			},
+			{
+				"part": "spectrum-Calendar-date",
+				"top": -277,
+				"height": 0
+			},
+			{
+				"part": "spectrum-Calendar-tableCell",
+				"top": 248,
+				"height": 40
+			},
+			{
+				"part": "spectrum-Calendar-date",
+				"top": -277,
+				"height": 0
+			},
+			{
+				"part": "spectrum-Calendar-tableCell",
+				"top": 248,
+				"height": 40
+			},
+			{
+				"part": "spectrum-Calendar-date",
+				"top": -277,
+				"height": 0
+			},
+			{
+				"part": "spectrum-Calendar-tableCell",
+				"top": 248,
+				"height": 40
+			},
+			{
+				"part": "spectrum-Calendar-date",
+				"top": -277,
+				"height": 0
+			},
+			{
+				"part": "spectrum-Calendar-buttons",
+				"top": 296,
+				"height": 32
+			},
+			{
+				"part": "spectrum-ActionButton-host",
+				"top": 296,
+				"height": 32
+			},
+			{
+				"part": "spectrum-ActionButton",
+				"top": 296,
+				"height": 32
+			},
+			{
+				"part": "spectrum-ActionButton-label",
+				"top": 296,
+				"height": 32
+			},
+			{
+				"part": "spectrum-ActionButton-status",
+				"top": 295,
+				"width": 1,
+				"height": 1
+			},
+			{
+				"part": "spectrum-ActionButton-host",
+				"top": 296,
+				"height": 32
+			},
+			{
+				"part": "spectrum-ActionButton",
+				"top": 296,
+				"height": 32
+			},
+			{
+				"part": "spectrum-ActionButton-label",
+				"top": 296,
+				"height": 32
+			},
+			{
+				"part": "spectrum-ActionButton-status",
+				"top": 295,
+				"width": 1,
+				"height": 1
+			},
+			{
+				"part": "spectrum-ActionButton-host",
+				"top": 296,
+				"height": 32
+			},
+			{
+				"part": "spectrum-ActionButton",
+				"top": 296,
+				"height": 32
+			},
+			{
+				"part": "spectrum-ActionButton-label",
+				"top": 296,
+				"height": 32
+			},
+			{
+				"part": "spectrum-ActionButton-status",
+				"top": 295,
+				"width": 1,
+				"height": 1
+			}
+		]
+	},
+	"Disabled": {
+		"top": 0,
+		"height": 288,
+		"parts": [
+			{
+				"part": "spectrum-Calendar-header",
+				"top": 0,
+				"height": 32
+			},
+			{
+				"part": "spectrum-ActionButton",
+				"top": 0,
+				"width": 26,
+				"height": 32
+			},
+			{
+				"part": "spectrum-Icon",
+				"top": 6,
+				"width": 20,
+				"height": 20
+			},
+			{
+				"part": "spectrum-Calendar-title",
+				"top": 0,
+				"height": 32
+			},
+			{
+				"part": "spectrum-ActionButton",
+				"top": 0,
+				"width": 26,
+				"height": 32
+			},
+			{
+				"part": "spectrum-Icon",
+				"top": 6,
+				"width": 20,
+				"height": 20
+			},
+			{
+				"part": "spectrum-Calendar-body",
+				"top": 32,
+				"height": 256
+			},
+			{
+				"part": "spectrum-Calendar-table",
+				"top": 32,
+				"height": 256
+			},
+			{
+				"part": "spectrum-Calendar-dayOfWeek",
+				"top": 32,
+				"height": 16
+			},
+			{
+				"part": "spectrum-Calendar-dayOfWeek",
+				"top": 32,
+				"height": 16
+			},
+			{
+				"part": "spectrum-Calendar-dayOfWeek",
+				"top": 32,
+				"height": 16
+			},
+			{
+				"part": "spectrum-Calendar-dayOfWeek",
+				"top": 32,
+				"height": 16
+			},
+			{
+				"part": "spectrum-Calendar-dayOfWeek",
+				"top": 32,
+				"height": 16
+			},
+			{
+				"part": "spectrum-Calendar-dayOfWeek",
+				"top": 32,
+				"height": 16
+			},
+			{
+				"part": "spectrum-Calendar-dayOfWeek",
+				"top": 32,
+				"height": 16
+			},
+			{
+				"part": "spectrum-Calendar-tableCell",
+				"top": 48,
+				"height": 40
+			},
+			{
+				"part": "spectrum-Calendar-date",
+				"top": -277,
+				"height": 0
+			},
+			{
+				"part": "spectrum-Calendar-tableCell",
+				"top": 48,
+				"height": 40
+			},
+			{
+				"part": "spectrum-Calendar-date",
+				"top": 52,
+				"height": 32
+			},
+			{
+				"part": "spectrum-Calendar-tableCell",
+				"top": 48,
+				"height": 40
+			},
+			{
+				"part": "spectrum-Calendar-date",
+				"top": 52,
+				"height": 32
+			},
+			{
+				"part": "spectrum-Calendar-tableCell",
+				"top": 48,
+				"height": 40
+			},
+			{
+				"part": "spectrum-Calendar-date",
+				"top": 52,
+				"height": 32
+			},
+			{
+				"part": "spectrum-Calendar-tableCell",
+				"top": 48,
+				"height": 40
+			},
+			{
+				"part": "spectrum-Calendar-date",
+				"top": 52,
+				"height": 32
+			},
+			{
+				"part": "spectrum-Calendar-tableCell",
+				"top": 48,
+				"height": 40
+			},
+			{
+				"part": "spectrum-Calendar-date",
+				"top": 52,
+				"height": 32
+			},
+			{
+				"part": "spectrum-Calendar-tableCell",
+				"top": 48,
+				"height": 40
+			},
+			{
+				"part": "spectrum-Calendar-date",
+				"top": 52,
+				"height": 32
+			},
+			{
+				"part": "spectrum-Calendar-tableCell",
+				"top": 88,
+				"height": 40
+			},
+			{
+				"part": "spectrum-Calendar-date",
+				"top": 92,
+				"height": 32
+			},
+			{
+				"part": "spectrum-Calendar-tableCell",
+				"top": 88,
+				"height": 40
+			},
+			{
+				"part": "spectrum-Calendar-date",
+				"top": 92,
+				"height": 32
+			},
+			{
+				"part": "spectrum-Calendar-tableCell",
+				"top": 88,
+				"height": 40
+			},
+			{
+				"part": "spectrum-Calendar-date",
+				"top": 92,
+				"height": 32
+			},
+			{
+				"part": "spectrum-Calendar-tableCell",
+				"top": 88,
+				"height": 40
+			},
+			{
+				"part": "spectrum-Calendar-date",
+				"top": 92,
+				"height": 32
+			},
+			{
+				"part": "spectrum-Calendar-tableCell",
+				"top": 88,
+				"height": 40
+			},
+			{
+				"part": "spectrum-Calendar-date",
+				"top": 92,
+				"height": 32
+			},
+			{
+				"part": "spectrum-Calendar-tableCell",
+				"top": 88,
+				"height": 40
+			},
+			{
+				"part": "spectrum-Calendar-date",
+				"top": 92,
+				"height": 32
+			},
+			{
+				"part": "spectrum-Calendar-tableCell",
+				"top": 88,
+				"height": 40
+			},
+			{
+				"part": "spectrum-Calendar-date",
+				"top": 92,
+				"height": 32
+			},
+			{
+				"part": "spectrum-Calendar-tableCell",
+				"top": 128,
+				"height": 40
+			},
+			{
+				"part": "spectrum-Calendar-date",
+				"top": 132,
+				"height": 32
+			},
+			{
+				"part": "spectrum-Calendar-tableCell",
+				"top": 128,
+				"height": 40
+			},
+			{
+				"part": "spectrum-Calendar-date",
+				"top": 132,
+				"height": 32
+			},
+			{
+				"part": "spectrum-Calendar-tableCell",
+				"top": 128,
+				"height": 40
+			},
+			{
+				"part": "spectrum-Calendar-date",
+				"top": 132,
+				"height": 32
+			},
+			{
+				"part": "spectrum-Calendar-tableCell",
+				"top": 128,
+				"height": 40
+			},
+			{
+				"part": "spectrum-Calendar-date",
+				"top": 132,
+				"height": 32
+			},
+			{
+				"part": "spectrum-Calendar-tableCell",
+				"top": 128,
+				"height": 40
+			},
+			{
+				"part": "spectrum-Calendar-date",
+				"top": 132,
+				"height": 32
+			},
+			{
+				"part": "spectrum-Calendar-tableCell",
+				"top": 128,
+				"height": 40
+			},
+			{
+				"part": "spectrum-Calendar-date",
+				"top": 132,
+				"height": 32
+			},
+			{
+				"part": "spectrum-Calendar-tableCell",
+				"top": 128,
+				"height": 40
+			},
+			{
+				"part": "spectrum-Calendar-date",
+				"top": 132,
+				"height": 32
+			},
+			{
+				"part": "spectrum-Calendar-tableCell",
+				"top": 168,
+				"height": 40
+			},
+			{
+				"part": "spectrum-Calendar-date",
+				"top": 172,
+				"height": 32
+			},
+			{
+				"part": "spectrum-Calendar-tableCell",
+				"top": 168,
+				"height": 40
+			},
+			{
+				"part": "spectrum-Calendar-date",
+				"top": 172,
+				"height": 32
+			},
+			{
+				"part": "spectrum-Calendar-tableCell",
+				"top": 168,
+				"height": 40
+			},
+			{
+				"part": "spectrum-Calendar-date",
+				"top": 172,
+				"height": 32
+			},
+			{
+				"part": "spectrum-Calendar-tableCell",
+				"top": 168,
+				"height": 40
+			},
+			{
+				"part": "spectrum-Calendar-date",
+				"top": 172,
+				"height": 32
+			},
+			{
+				"part": "spectrum-Calendar-tableCell",
+				"top": 168,
+				"height": 40
+			},
+			{
+				"part": "spectrum-Calendar-date",
+				"top": 172,
+				"height": 32
+			},
+			{
+				"part": "spectrum-Calendar-tableCell",
+				"top": 168,
+				"height": 40
+			},
+			{
+				"part": "spectrum-Calendar-date",
+				"top": 172,
+				"height": 32
+			},
+			{
+				"part": "spectrum-Calendar-tableCell",
+				"top": 168,
+				"height": 40
+			},
+			{
+				"part": "spectrum-Calendar-date",
+				"top": 172,
+				"height": 32
+			},
+			{
+				"part": "spectrum-Calendar-tableCell",
+				"top": 208,
+				"height": 40
+			},
+			{
+				"part": "spectrum-Calendar-date",
+				"top": 212,
+				"height": 32
+			},
+			{
+				"part": "spectrum-Calendar-tableCell",
+				"top": 208,
+				"height": 40
+			},
+			{
+				"part": "spectrum-Calendar-date",
+				"top": 212,
+				"height": 32
+			},
+			{
+				"part": "spectrum-Calendar-tableCell",
+				"top": 208,
+				"height": 40
+			},
+			{
+				"part": "spectrum-Calendar-date",
+				"top": 212,
+				"height": 32
+			},
+			{
+				"part": "spectrum-Calendar-tableCell",
+				"top": 208,
+				"height": 40
+			},
+			{
+				"part": "spectrum-Calendar-date",
+				"top": 212,
+				"height": 32
+			},
+			{
+				"part": "spectrum-Calendar-tableCell",
+				"top": 208,
+				"height": 40
+			},
+			{
+				"part": "spectrum-Calendar-date",
+				"top": -277,
+				"height": 0
+			},
+			{
+				"part": "spectrum-Calendar-tableCell",
+				"top": 208,
+				"height": 40
+			},
+			{
+				"part": "spectrum-Calendar-date",
+				"top": -277,
+				"height": 0
+			},
+			{
+				"part": "spectrum-Calendar-tableCell",
+				"top": 208,
+				"height": 40
+			},
+			{
+				"part": "spectrum-Calendar-date",
+				"top": -277,
+				"height": 0
+			},
+			{
+				"part": "spectrum-Calendar-tableCell",
+				"top": 248,
+				"height": 40
+			},
+			{
+				"part": "spectrum-Calendar-date",
+				"top": -277,
+				"height": 0
+			},
+			{
+				"part": "spectrum-Calendar-tableCell",
+				"top": 248,
+				"height": 40
+			},
+			{
+				"part": "spectrum-Calendar-date",
+				"top": -277,
+				"height": 0
+			},
+			{
+				"part": "spectrum-Calendar-tableCell",
+				"top": 248,
+				"height": 40
+			},
+			{
+				"part": "spectrum-Calendar-date",
+				"top": -277,
+				"height": 0
+			},
+			{
+				"part": "spectrum-Calendar-tableCell",
+				"top": 248,
+				"height": 40
+			},
+			{
+				"part": "spectrum-Calendar-date",
+				"top": -277,
+				"height": 0
+			},
+			{
+				"part": "spectrum-Calendar-tableCell",
+				"top": 248,
+				"height": 40
+			},
+			{
+				"part": "spectrum-Calendar-date",
+				"top": -277,
+				"height": 0
+			},
+			{
+				"part": "spectrum-Calendar-tableCell",
+				"top": 248,
+				"height": 40
+			},
+			{
+				"part": "spectrum-Calendar-date",
+				"top": -277,
+				"height": 0
+			},
+			{
+				"part": "spectrum-Calendar-tableCell",
+				"top": 248,
+				"height": 40
+			},
+			{
+				"part": "spectrum-Calendar-date",
+				"top": -277,
+				"height": 0
+			}
+		]
+	}
+}

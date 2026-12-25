@@ -1,0 +1,356 @@
+{
+	"Valid": {
+		"top": 0,
+		"height": 32,
+		"parts": [
+			{
+				"part": "spectrum-Checkbox-input",
+				"top": 0,
+				"width": 120,
+				"height": 32
+			},
+			{
+				"part": "spectrum-Checkbox-box",
+				"top": 9,
+				"width": 14,
+				"height": 14
+			},
+			{
+				"part": "spectrum-Checkbox-checkmark",
+				"top": 9,
+				"width": 14,
+				"height": 14
+			},
+			{
+				"part": "spectrum-UIIcon--large",
+				"top": -355,
+				"width": 0,
+				"height": 0
+			},
+			{
+				"part": "spectrum-UIIcon--medium",
+				"top": 10,
+				"width": 14,
+				"height": 13
+			},
+			{
+				"part": "spectrum-Checkbox-partialCheckmark",
+				"top": -355,
+				"width": 0,
+				"height": 0
+			},
+			{
+				"part": "spectrum-UIIcon--large",
+				"top": -355,
+				"width": 0,
+				"height": 0
+			},
+			{
+				"part": "spectrum-UIIcon--medium",
+				"top": -355,
+				"width": 0,
+				"height": 0
+			},
+			{
+				"part": "spectrum-Checkbox-label",
+				"top": 6,
+				"height": 18
+			}
+		]
+	},
+	"Invalid": {
+		"top": 0,
+		"height": 32,
+		"parts": [
+			{
+				"part": "spectrum-Checkbox-input",
+				"top": 0,
+				"width": 120,
+				"height": 32
+			},
+			{
+				"part": "spectrum-Checkbox-box",
+				"top": 9,
+				"width": 14,
+				"height": 14
+			},
+			{
+				"part": "spectrum-Checkbox-checkmark",
+				"top": 16,
+				"width": 0,
+				"height": 0
+			},
+			{
+				"part": "spectrum-UIIcon--large",
+				"top": -355,
+				"width": 0,
+				"height": 0
+			},
+			{
+				"part": "spectrum-UIIcon--medium",
+				"top": 16,
+				"width": 0,
+				"height": 0
+			},
+			{
+				"part": "spectrum-Checkbox-partialCheckmark",
+				"top": -355,
+				"width": 0,
+				"height": 0
+			},
+			{
+				"part": "spectrum-UIIcon--large",
+				"top": -355,
+				"width": 0,
+				"height": 0
+			},
+			{
+				"part": "spectrum-UIIcon--medium",
+				"top": -355,
+				"width": 0,
+				"height": 0
+			},
+			{
+				"part": "spectrum-Checkbox-label",
+				"top": 6,
+				"height": 18
+			}
+		]
+	},
+	"Default": {
+		"top": 0,
+		"height": 32,
+		"parts": [
+			{
+				"part": "spectrum-Checkbox-input",
+				"top": 0,
+				"width": 120,
+				"height": 32
+			},
+			{
+				"part": "spectrum-Checkbox-box",
+				"top": 9,
+				"width": 14,
+				"height": 14
+			},
+			{
+				"part": "spectrum-Checkbox-checkmark",
+				"top": 16,
+				"width": 0,
+				"height": 0
+			},
+			{
+				"part": "spectrum-UIIcon--large",
+				"top": -355,
+				"width": 0,
+				"height": 0
+			},
+			{
+				"part": "spectrum-UIIcon--medium",
+				"top": 16,
+				"width": 0,
+				"height": 0
+			},
+			{
+				"part": "spectrum-Checkbox-partialCheckmark",
+				"top": -355,
+				"width": 0,
+				"height": 0
+			},
+			{
+				"part": "spectrum-UIIcon--large",
+				"top": -355,
+				"width": 0,
+				"height": 0
+			},
+			{
+				"part": "spectrum-UIIcon--medium",
+				"top": -355,
+				"width": 0,
+				"height": 0
+			},
+			{
+				"part": "spectrum-Checkbox-label",
+				"top": 6,
+				"height": 18
+			}
+		]
+	},
+	"Ticked": {
+		"top": 0,
+		"height": 32,
+		"parts": [
+			{
+				"part": "spectrum-Checkbox-input",
+				"top": 0,
+				"width": 120,
+				"height": 32
+			},
+			{
+				"part": "spectrum-Checkbox-box",
+				"top": 9,
+				"width": 14,
+				"height": 14
+			},
+			{
+				"part": "spectrum-Checkbox-checkmark",
+				"top": 9,
+				"width": 14,
+				"height": 14
+			},
+			{
+				"part": "spectrum-UIIcon--large",
+				"top": -355,
+				"width": 0,
+				"height": 0
+			},
+			{
+				"part": "spectrum-UIIcon--medium",
+				"top": 10,
+				"width": 14,
+				"height": 13
+			},
+			{
+				"part": "spectrum-Checkbox-partialCheckmark",
+				"top": -355,
+				"width": 0,
+				"height": 0
+			},
+			{
+				"part": "spectrum-UIIcon--large",
+				"top": -355,
+				"width": 0,
+				"height": 0
+			},
+			{
+				"part": "spectrum-UIIcon--medium",
+				"top": -355,
+				"width": 0,
+				"height": 0
+			},
+			{
+				"part": "spectrum-Checkbox-label",
+				"top": 6,
+				"height": 18
+			}
+		]
+	},
+	"Half-ticked": {
+		"top": 0,
+		"height": 32,
+		"parts": [
+			{
+				"part": "spectrum-Checkbox-input",
+				"top": 0,
+				"width": 120,
+				"height": 32
+			},
+			{
+				"part": "spectrum-Checkbox-box",
+				"top": 9,
+				"width": 14,
+				"height": 14
+			},
+			{
+				"part": "spectrum-Checkbox-checkmark",
+				"top": -355,
+				"width": 0,
+				"height": 0
+			},
+			{
+				"part": "spectrum-UIIcon--large",
+				"top": -355,
+				"width": 0,
+				"height": 0
+			},
+			{
+				"part": "spectrum-UIIcon--medium",
+				"top": -355,
+				"width": 0,
+				"height": 0
+			},
+			{
+				"part": "spectrum-Checkbox-partialCheckmark",
+				"top": 9,
+				"width": 14,
+				"height": 14
+			},
+			{
+				"part": "spectrum-UIIcon--large",
+				"top": -355,
+				"width": 0,
+				"height": 0
+			},
+			{
+				"part": "spectrum-UIIcon--medium",
+				"top": 15,
+				"width": 13,
+				"height": 3
+			},
+			{
+				"part": "spectrum-Checkbox-label",
+				"top": 6,
+				"height": 18
+			}
+		]
+	},
+	"Disabled": {
+		"top": 0,
+		"height": 32,
+		"parts": [
+			{
+				"part": "spectrum-Checkbox-input",
+				"top": 0,
+				"width": 120,
+				"height": 32
+			},
+			{
+				"part": "spectrum-Checkbox-box",
+				"top": 9,
+				"width": 14,
+				"height": 14
+			},
+			{
+				"part": "spectrum-Checkbox-checkmark",
+				"top": 9,
+				"width": 14,
+				"height": 14
+			},
+			{
+				"part": "spectrum-UIIcon--large",
+				"top": -355,
+				"width": 0,
+				"height": 0
+			},
+			{
+				"part": "spectrum-UIIcon--medium",
+				"top": 10,
+				"width": 14,
+				"height": 13
+			},
+			{
+				"part": "spectrum-Checkbox-partialCheckmark",
+				"top": -355,
+				"width": 0,
+				"height": 0
+			},
+			{
+				"part": "spectrum-UIIcon--large",
+				"top": -355,
+				"width": 0,
+				"height": 0
+			},
+			{
+				"part": "spectrum-UIIcon--medium",
+				"top": -355,
+				"width": 0,
+				"height": 0
+			},
+			{
+				"part": "spectrum-Checkbox-label",
+				"top": 6,
+				"height": 18
+			}
+		]
+	}
+}

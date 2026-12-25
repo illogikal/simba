@@ -1,0 +1,328 @@
+{
+	"Default": {
+		"top": 0,
+		"height": 155,
+		"parts": [
+			{
+				"part": "spectrum-Detail-host",
+				"top": -325,
+				"height": 0
+			},
+			{
+				"part": "spectrum-Detail",
+				"top": 2,
+				"height": 15
+			},
+			{
+				"part": "spectrum-Heading-host",
+				"top": -325,
+				"height": 0
+			},
+			{
+				"part": "spectrum-Heading",
+				"top": 37,
+				"height": 29
+			},
+			{
+				"part": "spectrum-Body-host",
+				"top": -325,
+				"height": 0
+			},
+			{
+				"part": "spectrum-Body",
+				"top": 71,
+				"height": 48
+			},
+			{
+				"part": "spectrum-Code-host",
+				"top": -325,
+				"height": 0
+			},
+			{
+				"part": "spectrum-Code-wrap",
+				"top": -325,
+				"height": 0
+			},
+			{
+				"part": "spectrum-Code",
+				"top": 133,
+				"height": 19
+			}
+		]
+	},
+	"Extra large": {
+		"top": 0,
+		"height": 244,
+		"parts": [
+			{
+				"part": "spectrum-Detail-host",
+				"top": -325,
+				"height": 0
+			},
+			{
+				"part": "spectrum-Detail",
+				"top": 0,
+				"height": 20
+			},
+			{
+				"part": "spectrum-Heading-host",
+				"top": -325,
+				"height": 0
+			},
+			{
+				"part": "spectrum-Heading",
+				"top": 53,
+				"height": 47
+			},
+			{
+				"part": "spectrum-Body-host",
+				"top": -325,
+				"height": 0
+			},
+			{
+				"part": "spectrum-Body",
+				"top": 109,
+				"height": 60
+			},
+			{
+				"part": "spectrum-Code-host",
+				"top": -325,
+				"height": 0
+			},
+			{
+				"part": "spectrum-Code-wrap",
+				"top": -325,
+				"height": 0
+			},
+			{
+				"part": "spectrum-Code",
+				"top": 187,
+				"height": 54
+			}
+		]
+	},
+	"Serif": {
+		"top": 0,
+		"height": 156,
+		"parts": [
+			{
+				"part": "spectrum-Detail-host",
+				"top": -325,
+				"height": 0
+			},
+			{
+				"part": "spectrum-Detail",
+				"top": 3,
+				"height": 14
+			},
+			{
+				"part": "spectrum-Heading-host",
+				"top": -325,
+				"height": 0
+			},
+			{
+				"part": "spectrum-Heading",
+				"top": 38,
+				"height": 29
+			},
+			{
+				"part": "spectrum-Body-host",
+				"top": -325,
+				"height": 0
+			},
+			{
+				"part": "spectrum-Body",
+				"top": 72,
+				"height": 48
+			},
+			{
+				"part": "spectrum-Code-host",
+				"top": -325,
+				"height": 0
+			},
+			{
+				"part": "spectrum-Code-wrap",
+				"top": -325,
+				"height": 0
+			},
+			{
+				"part": "spectrum-Code",
+				"top": 134,
+				"height": 19
+			}
+		]
+	},
+	"Accent color, strong": {
+		"top": 0,
+		"height": 155,
+		"parts": [
+			{
+				"part": "spectrum-Detail-host",
+				"top": -325,
+				"height": 0
+			},
+			{
+				"part": "spectrum-Detail",
+				"top": 2,
+				"height": 15
+			},
+			{
+				"part": "spectrum-Detail-strong",
+				"top": 2,
+				"height": 15
+			},
+			{
+				"part": "spectrum-Heading-host",
+				"top": -325,
+				"height": 0
+			},
+			{
+				"part": "spectrum-Heading",
+				"top": 37,
+				"height": 29
+			},
+			{
+				"part": "spectrum-Heading-strong",
+				"top": 38,
+				"height": 26
+			},
+			{
+				"part": "spectrum-Body-host",
+				"top": -325,
+				"height": 0
+			},
+			{
+				"part": "spectrum-Body",
+				"top": 71,
+				"height": 48
+			},
+			{
+				"part": "spectrum-Body-strong",
+				"top": 73,
+				"height": 44
+			},
+			{
+				"part": "spectrum-Code-host",
+				"top": -325,
+				"height": 0
+			},
+			{
+				"part": "spectrum-Code-wrap",
+				"top": -325,
+				"height": 0
+			},
+			{
+				"part": "spectrum-Code",
+				"top": 133,
+				"height": 19
+			},
+			{
+				"part": "spectrum-Code-strong",
+				"top": 133,
+				"height": 19
+			}
+		]
+	},
+	"Inline, no margins": {
+		"top": 0,
+		"height": 77,
+		"parts": [
+			{
+				"part": "spectrum-Detail-host",
+				"top": -357,
+				"height": 0
+			},
+			{
+				"part": "spectrum-Detail",
+				"top": 10,
+				"height": 15
+			},
+			{
+				"part": "spectrum-Heading-host",
+				"top": -357,
+				"height": 0
+			},
+			{
+				"part": "spectrum-Heading",
+				"top": 1,
+				"height": 26
+			},
+			{
+				"part": "spectrum-Body-host",
+				"top": -357,
+				"height": 0
+			},
+			{
+				"part": "spectrum-Body",
+				"top": 6,
+				"height": 45
+			},
+			{
+				"part": "spectrum-Code-host",
+				"top": -357,
+				"height": 0
+			},
+			{
+				"part": "spectrum-Code-wrap",
+				"top": -357,
+				"height": 0
+			},
+			{
+				"part": "spectrum-Code",
+				"top": 55,
+				"height": 19
+			}
+		]
+	},
+	"Japanese": {
+		"top": 0,
+		"height": 168,
+		"parts": [
+			{
+				"part": "spectrum-Detail-host",
+				"top": -325,
+				"height": 0
+			},
+			{
+				"part": "spectrum-Detail",
+				"top": 3,
+				"height": 14
+			},
+			{
+				"part": "spectrum-Heading-host",
+				"top": -325,
+				"height": 0
+			},
+			{
+				"part": "spectrum-Heading",
+				"top": 39,
+				"height": 30
+			},
+			{
+				"part": "spectrum-Body-host",
+				"top": -325,
+				"height": 0
+			},
+			{
+				"part": "spectrum-Body",
+				"top": 74,
+				"height": 54
+			},
+			{
+				"part": "spectrum-Code-host",
+				"top": -325,
+				"height": 0
+			},
+			{
+				"part": "spectrum-Code-wrap",
+				"top": -325,
+				"height": 0
+			},
+			{
+				"part": "spectrum-Code",
+				"top": 144,
+				"height": 19
+			}
+		]
+	}
+}

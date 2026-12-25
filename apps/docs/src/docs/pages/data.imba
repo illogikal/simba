@@ -6,10 +6,17 @@ import {
 	BloodTypePicker
 	ColorNamePicker
 	ContinentPicker
+	CalendarSystemPicker
+	CollationPicker
 	CountryPicker
+	CurrencyPicker
+	DialingCodePicker
 	DataPicker
+	KeyboardKeyPicker
+	LanguagePicker
 	MeasurePicker
 	NatoPicker
+	NumberingSystemPicker
 	PrefixPicker
 	ProvincePicker
 	RegionPicker
@@ -141,6 +148,27 @@ export tag DataPage
 				<li>
 					<code.docs-Data-tag> '<SuffixPicker>'
 					<SuffixPicker ariaLabel='Name suffix' value='phd'>
+				<li>
+					<code.docs-Data-tag> '<CurrencyPicker>'
+					<CurrencyPicker value='EUR' ariaLabel='Currency'>
+				<li>
+					<code.docs-Data-tag> '<LanguagePicker>'
+					<LanguagePicker value='ja' ariaLabel='Language'>
+				<li>
+					<code.docs-Data-tag> '<CalendarSystemPicker>'
+					<CalendarSystemPicker value='buddhist' ariaLabel='Calendar System'>
+				<li>
+					<code.docs-Data-tag> '<NumberingSystemPicker>'
+					<NumberingSystemPicker value='arab' ariaLabel='Numbering System'>
+				<li>
+					<code.docs-Data-tag> '<CollationPicker>'
+					<CollationPicker value='pinyin' ariaLabel='Collation'>
+				<li>
+					<code.docs-Data-tag> '<KeyboardKeyPicker>'
+					<KeyboardKeyPicker sections value='ArrowUp' ariaLabel='Keyboard Key'>
+				<li>
+					<code.docs-Data-tag> '<DialingCodePicker>'
+					<DialingCodePicker value='GB' ariaLabel='Dialing code'>
 			<CodeBlock title='main.imba' code=PICKERS>
 
 		<section id='packs'>

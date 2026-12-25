@@ -1,0 +1,607 @@
+{
+	"Default": {
+		"top": 0,
+		"width": 125,
+		"height": 36,
+		"parts": [
+			{
+				"part": "spectrum-Rating-input",
+				"top": -351,
+				"width": 0,
+				"height": 0
+			},
+			{
+				"part": "spectrum-Rating-icon",
+				"top": 0,
+				"width": 20,
+				"height": 36
+			},
+			{
+				"part": "spectrum-Rating-starActive",
+				"top": 8,
+				"width": 16,
+				"height": 16
+			},
+			{
+				"part": "spectrum-Rating-starInactive",
+				"top": -351,
+				"width": 0,
+				"height": 0
+			},
+			{
+				"part": "spectrum-Rating-icon",
+				"top": 0,
+				"width": 20,
+				"height": 36
+			},
+			{
+				"part": "spectrum-Rating-starActive",
+				"top": 8,
+				"width": 16,
+				"height": 16
+			},
+			{
+				"part": "spectrum-Rating-starInactive",
+				"top": -351,
+				"width": 0,
+				"height": 0
+			},
+			{
+				"part": "spectrum-Rating-icon",
+				"top": 0,
+				"width": 20,
+				"height": 36
+			},
+			{
+				"part": "spectrum-Rating-starActive",
+				"top": 8,
+				"width": 16,
+				"height": 16
+			},
+			{
+				"part": "spectrum-Rating-starInactive",
+				"top": -351,
+				"width": 0,
+				"height": 0
+			},
+			{
+				"part": "spectrum-Rating-icon",
+				"top": 0,
+				"width": 20,
+				"height": 36
+			},
+			{
+				"part": "spectrum-Rating-starActive",
+				"top": -351,
+				"width": 0,
+				"height": 0
+			},
+			{
+				"part": "spectrum-Rating-starInactive",
+				"top": 8,
+				"width": 16,
+				"height": 16
+			},
+			{
+				"part": "spectrum-Rating-icon",
+				"top": 0,
+				"width": 20,
+				"height": 36
+			},
+			{
+				"part": "spectrum-Rating-starActive",
+				"top": -351,
+				"width": 0,
+				"height": 0
+			},
+			{
+				"part": "spectrum-Rating-starInactive",
+				"top": 8,
+				"width": 16,
+				"height": 16
+			}
+		]
+	},
+	"Emphasized": {
+		"top": 0,
+		"width": 125,
+		"height": 36,
+		"parts": [
+			{
+				"part": "spectrum-Rating-input",
+				"top": -351,
+				"width": 0,
+				"height": 0
+			},
+			{
+				"part": "spectrum-Rating-icon",
+				"top": 0,
+				"width": 20,
+				"height": 36
+			},
+			{
+				"part": "spectrum-Rating-starActive",
+				"top": 8,
+				"width": 16,
+				"height": 16
+			},
+			{
+				"part": "spectrum-Rating-starInactive",
+				"top": -351,
+				"width": 0,
+				"height": 0
+			},
+			{
+				"part": "spectrum-Rating-icon",
+				"top": 0,
+				"width": 20,
+				"height": 36
+			},
+			{
+				"part": "spectrum-Rating-starActive",
+				"top": 8,
+				"width": 16,
+				"height": 16
+			},
+			{
+				"part": "spectrum-Rating-starInactive",
+				"top": -351,
+				"width": 0,
+				"height": 0
+			},
+			{
+				"part": "spectrum-Rating-icon",
+				"top": 0,
+				"width": 20,
+				"height": 36
+			},
+			{
+				"part": "spectrum-Rating-starActive",
+				"top": 8,
+				"width": 16,
+				"height": 16
+			},
+			{
+				"part": "spectrum-Rating-starInactive",
+				"top": -351,
+				"width": 0,
+				"height": 0
+			},
+			{
+				"part": "spectrum-Rating-icon",
+				"top": 0,
+				"width": 20,
+				"height": 36
+			},
+			{
+				"part": "spectrum-Rating-starActive",
+				"top": 8,
+				"width": 16,
+				"height": 16
+			},
+			{
+				"part": "spectrum-Rating-starInactive",
+				"top": -351,
+				"width": 0,
+				"height": 0
+			},
+			{
+				"part": "spectrum-Rating-icon",
+				"top": 0,
+				"width": 20,
+				"height": 36
+			},
+			{
+				"part": "spectrum-Rating-starActive",
+				"top": -351,
+				"width": 0,
+				"height": 0
+			},
+			{
+				"part": "spectrum-Rating-starInactive",
+				"top": 8,
+				"width": 16,
+				"height": 16
+			}
+		]
+	},
+	"Read-only": {
+		"top": 0,
+		"width": 125,
+		"height": 36,
+		"parts": [
+			{
+				"part": "spectrum-Rating-input",
+				"top": -351,
+				"width": 0,
+				"height": 0
+			},
+			{
+				"part": "spectrum-Rating-icon",
+				"top": 0,
+				"width": 20,
+				"height": 36
+			},
+			{
+				"part": "spectrum-Rating-starActive",
+				"top": 8,
+				"width": 16,
+				"height": 16
+			},
+			{
+				"part": "spectrum-Rating-starInactive",
+				"top": -351,
+				"width": 0,
+				"height": 0
+			},
+			{
+				"part": "spectrum-Rating-icon",
+				"top": 0,
+				"width": 20,
+				"height": 36
+			},
+			{
+				"part": "spectrum-Rating-starActive",
+				"top": 8,
+				"width": 16,
+				"height": 16
+			},
+			{
+				"part": "spectrum-Rating-starInactive",
+				"top": -351,
+				"width": 0,
+				"height": 0
+			},
+			{
+				"part": "spectrum-Rating-icon",
+				"top": 0,
+				"width": 20,
+				"height": 36
+			},
+			{
+				"part": "spectrum-Rating-starActive",
+				"top": 8,
+				"width": 16,
+				"height": 16
+			},
+			{
+				"part": "spectrum-Rating-starInactive",
+				"top": -351,
+				"width": 0,
+				"height": 0
+			},
+			{
+				"part": "spectrum-Rating-icon",
+				"top": 0,
+				"width": 20,
+				"height": 36
+			},
+			{
+				"part": "spectrum-Rating-starActive",
+				"top": 8,
+				"width": 16,
+				"height": 16
+			},
+			{
+				"part": "spectrum-Rating-starInactive",
+				"top": -351,
+				"width": 0,
+				"height": 0
+			},
+			{
+				"part": "spectrum-Rating-icon",
+				"top": 0,
+				"width": 20,
+				"height": 36
+			},
+			{
+				"part": "spectrum-Rating-starActive",
+				"top": -351,
+				"width": 0,
+				"height": 0
+			},
+			{
+				"part": "spectrum-Rating-starInactive",
+				"top": 8,
+				"width": 16,
+				"height": 16
+			}
+		]
+	},
+	"Out of ten": {
+		"top": 0,
+		"width": 245,
+		"height": 36,
+		"parts": [
+			{
+				"part": "spectrum-Rating-input",
+				"top": -351,
+				"width": 0,
+				"height": 0
+			},
+			{
+				"part": "spectrum-Rating-icon",
+				"top": 0,
+				"width": 20,
+				"height": 36
+			},
+			{
+				"part": "spectrum-Rating-starActive",
+				"top": 8,
+				"width": 16,
+				"height": 16
+			},
+			{
+				"part": "spectrum-Rating-starInactive",
+				"top": -351,
+				"width": 0,
+				"height": 0
+			},
+			{
+				"part": "spectrum-Rating-icon",
+				"top": 0,
+				"width": 20,
+				"height": 36
+			},
+			{
+				"part": "spectrum-Rating-starActive",
+				"top": 8,
+				"width": 16,
+				"height": 16
+			},
+			{
+				"part": "spectrum-Rating-starInactive",
+				"top": -351,
+				"width": 0,
+				"height": 0
+			},
+			{
+				"part": "spectrum-Rating-icon",
+				"top": 0,
+				"width": 20,
+				"height": 36
+			},
+			{
+				"part": "spectrum-Rating-starActive",
+				"top": 8,
+				"width": 16,
+				"height": 16
+			},
+			{
+				"part": "spectrum-Rating-starInactive",
+				"top": -351,
+				"width": 0,
+				"height": 0
+			},
+			{
+				"part": "spectrum-Rating-icon",
+				"top": 0,
+				"width": 20,
+				"height": 36
+			},
+			{
+				"part": "spectrum-Rating-starActive",
+				"top": 8,
+				"width": 16,
+				"height": 16
+			},
+			{
+				"part": "spectrum-Rating-starInactive",
+				"top": -351,
+				"width": 0,
+				"height": 0
+			},
+			{
+				"part": "spectrum-Rating-icon",
+				"top": 0,
+				"width": 20,
+				"height": 36
+			},
+			{
+				"part": "spectrum-Rating-starActive",
+				"top": 8,
+				"width": 16,
+				"height": 16
+			},
+			{
+				"part": "spectrum-Rating-starInactive",
+				"top": -351,
+				"width": 0,
+				"height": 0
+			},
+			{
+				"part": "spectrum-Rating-icon",
+				"top": 0,
+				"width": 20,
+				"height": 36
+			},
+			{
+				"part": "spectrum-Rating-starActive",
+				"top": 8,
+				"width": 16,
+				"height": 16
+			},
+			{
+				"part": "spectrum-Rating-starInactive",
+				"top": -351,
+				"width": 0,
+				"height": 0
+			},
+			{
+				"part": "spectrum-Rating-icon",
+				"top": 0,
+				"width": 20,
+				"height": 36
+			},
+			{
+				"part": "spectrum-Rating-starActive",
+				"top": 8,
+				"width": 16,
+				"height": 16
+			},
+			{
+				"part": "spectrum-Rating-starInactive",
+				"top": -351,
+				"width": 0,
+				"height": 0
+			},
+			{
+				"part": "spectrum-Rating-icon",
+				"top": 0,
+				"width": 20,
+				"height": 36
+			},
+			{
+				"part": "spectrum-Rating-starActive",
+				"top": -351,
+				"width": 0,
+				"height": 0
+			},
+			{
+				"part": "spectrum-Rating-starInactive",
+				"top": 8,
+				"width": 16,
+				"height": 16
+			},
+			{
+				"part": "spectrum-Rating-icon",
+				"top": 0,
+				"width": 20,
+				"height": 36
+			},
+			{
+				"part": "spectrum-Rating-starActive",
+				"top": -351,
+				"width": 0,
+				"height": 0
+			},
+			{
+				"part": "spectrum-Rating-starInactive",
+				"top": 8,
+				"width": 16,
+				"height": 16
+			},
+			{
+				"part": "spectrum-Rating-icon",
+				"top": 0,
+				"width": 20,
+				"height": 36
+			},
+			{
+				"part": "spectrum-Rating-starActive",
+				"top": -351,
+				"width": 0,
+				"height": 0
+			},
+			{
+				"part": "spectrum-Rating-starInactive",
+				"top": 8,
+				"width": 16,
+				"height": 16
+			}
+		]
+	},
+	"Disabled": {
+		"top": 0,
+		"width": 125,
+		"height": 36,
+		"parts": [
+			{
+				"part": "spectrum-Rating-input",
+				"top": -351,
+				"width": 0,
+				"height": 0
+			},
+			{
+				"part": "spectrum-Rating-icon",
+				"top": 0,
+				"width": 20,
+				"height": 36
+			},
+			{
+				"part": "spectrum-Rating-starActive",
+				"top": 8,
+				"width": 16,
+				"height": 16
+			},
+			{
+				"part": "spectrum-Rating-starInactive",
+				"top": -351,
+				"width": 0,
+				"height": 0
+			},
+			{
+				"part": "spectrum-Rating-icon",
+				"top": 0,
+				"width": 20,
+				"height": 36
+			},
+			{
+				"part": "spectrum-Rating-starActive",
+				"top": 8,
+				"width": 16,
+				"height": 16
+			},
+			{
+				"part": "spectrum-Rating-starInactive",
+				"top": -351,
+				"width": 0,
+				"height": 0
+			},
+			{
+				"part": "spectrum-Rating-icon",
+				"top": 0,
+				"width": 20,
+				"height": 36
+			},
+			{
+				"part": "spectrum-Rating-starActive",
+				"top": -351,
+				"width": 0,
+				"height": 0
+			},
+			{
+				"part": "spectrum-Rating-starInactive",
+				"top": 8,
+				"width": 16,
+				"height": 16
+			},
+			{
+				"part": "spectrum-Rating-icon",
+				"top": 0,
+				"width": 20,
+				"height": 36
+			},
+			{
+				"part": "spectrum-Rating-starActive",
+				"top": -351,
+				"width": 0,
+				"height": 0
+			},
+			{
+				"part": "spectrum-Rating-starInactive",
+				"top": 8,
+				"width": 16,
+				"height": 16
+			},
+			{
+				"part": "spectrum-Rating-icon",
+				"top": 0,
+				"width": 20,
+				"height": 36
+			},
+			{
+				"part": "spectrum-Rating-starActive",
+				"top": -351,
+				"width": 0,
+				"height": 0
+			},
+			{
+				"part": "spectrum-Rating-starInactive",
+				"top": 8,
+				"width": 16,
+				"height": 16
+			}
+		]
+	}
+}

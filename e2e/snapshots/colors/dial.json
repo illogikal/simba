@@ -1,0 +1,87 @@
+{
+	"presets": [
+		"Default",
+		"With its value",
+		"In steps of five",
+		"Small",
+		"Disabled",
+		"Invalid"
+	],
+	"rows": {
+		"spectrum-Dial: rgba(0, 0, 0, 0) | rgb(41, 41, 41) | rgb(41, 41, 41) | rgb(0, 0, 0)": {
+			"every preset": "light, express"
+		},
+		"spectrum-Dial-labelContainer: rgba(0, 0, 0, 0) | rgb(80, 80, 80) | rgb(80, 80, 80) | rgb(0, 0, 0)": {
+			"every preset": "light, express"
+		},
+		"spectrum-Dial-label: rgba(0, 0, 0, 0) | rgb(80, 80, 80) | rgb(80, 80, 80) | rgb(0, 0, 0)": {
+			"every preset": "light, express"
+		},
+		"spectrum-Dial-controls: rgba(0, 0, 0, 0) | rgb(41, 41, 41) | rgb(41, 41, 41) | rgb(0, 0, 0)": {
+			"every preset": "light, express"
+		},
+		"spectrum-Dial-handle: rgba(0, 0, 0, 0) | rgb(80, 80, 80) | rgb(41, 41, 41) | rgb(0, 0, 0)": {
+			"Default": "light, express",
+			"With its value": "light, express",
+			"In steps of five": "light, express",
+			"Small": "light, express"
+		},
+		"spectrum-Dial-input: rgb(255, 255, 255) | rgb(157, 150, 142) | rgb(157, 150, 142) | rgb(0, 0, 0)": {
+			"Default": "light, express",
+			"With its value": "light, express",
+			"In steps of five": "light, express",
+			"Small": "light, express",
+			"Invalid": "light, express"
+		},
+		"spectrum-Dial: rgba(0, 0, 0, 0) | rgb(219, 219, 219) | rgb(219, 219, 219) | rgb(0, 0, 0)": {
+			"every preset": "dark"
+		},
+		"spectrum-Dial-labelContainer: rgba(0, 0, 0, 0) | rgb(175, 175, 175) | rgb(175, 175, 175) | rgb(0, 0, 0)": {
+			"every preset": "dark"
+		},
+		"spectrum-Dial-label: rgba(0, 0, 0, 0) | rgb(175, 175, 175) | rgb(175, 175, 175) | rgb(0, 0, 0)": {
+			"every preset": "dark"
+		},
+		"spectrum-Dial-controls: rgba(0, 0, 0, 0) | rgb(219, 219, 219) | rgb(219, 219, 219) | rgb(0, 0, 0)": {
+			"every preset": "dark"
+		},
+		"spectrum-Dial-handle: rgba(0, 0, 0, 0) | rgb(175, 175, 175) | rgb(219, 219, 219) | rgb(0, 0, 0)": {
+			"Default": "dark",
+			"With its value": "dark",
+			"In steps of five": "dark",
+			"Small": "dark"
+		},
+		"spectrum-Dial-input: rgb(59, 59, 59) | rgb(157, 150, 142) | rgb(157, 150, 142) | rgb(0, 0, 0)": {
+			"Default": "dark",
+			"With its value": "dark",
+			"In steps of five": "dark",
+			"Small": "dark",
+			"Invalid": "dark"
+		},
+		"spectrum-Dial-value: rgba(0, 0, 0, 0) | rgb(41, 41, 41) | rgb(41, 41, 41) | rgb(0, 0, 0)": {
+			"With its value": "light, express",
+			"In steps of five": "light, express",
+			"Invalid": "light, express"
+		},
+		"spectrum-Dial-value: rgba(0, 0, 0, 0) | rgb(219, 219, 219) | rgb(219, 219, 219) | rgb(0, 0, 0)": {
+			"With its value": "dark",
+			"In steps of five": "dark",
+			"Invalid": "dark"
+		},
+		"spectrum-Dial-handle: rgb(243, 243, 243) | rgb(198, 198, 198) | rgb(41, 41, 41) | rgb(0, 0, 0)": {
+			"Disabled": "light, express"
+		},
+		"spectrum-Dial-input: rgba(0, 0, 0, 0) | rgba(118, 118, 118, 0.3) | rgb(197, 197, 197) | rgb(0, 0, 0)": {
+			"Disabled": "light, dark, express"
+		},
+		"spectrum-Dial-handle: rgb(34, 34, 34) | rgb(68, 68, 68) | rgb(219, 219, 219) | rgb(0, 0, 0)": {
+			"Disabled": "dark"
+		},
+		"spectrum-Dial-handle: rgb(243, 243, 243) | rgb(215, 50, 32) | rgb(41, 41, 41) | rgb(0, 0, 0)": {
+			"Invalid": "light, express"
+		},
+		"spectrum-Dial-handle: rgb(34, 34, 34) | rgb(252, 67, 46) | rgb(219, 219, 219) | rgb(0, 0, 0)": {
+			"Invalid": "dark"
+		}
+	}
+}

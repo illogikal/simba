@@ -1,0 +1,79 @@
+{
+	"presets": [
+		"Default",
+		"On",
+		"A row of settings",
+		"Read-only",
+		"Disabled"
+	],
+	"rows": {
+		"spectrum-Switch: rgba(0, 0, 0, 0) | rgb(41, 41, 41) | rgb(41, 41, 41) | rgb(0, 0, 0)": {
+			"every preset": "light, express"
+		},
+		"spectrum-Switch-input: rgba(0, 0, 0, 0) | rgb(0, 0, 0) | rgb(0, 0, 0) | rgb(0, 0, 0)": {
+			"Default": "light, express",
+			"On": "light, express",
+			"A row of settings": "light, express",
+			"Read-only": "light, express"
+		},
+		"spectrum-Switch-switch: rgb(225, 225, 225) | rgb(41, 41, 41) | rgb(41, 41, 41) | rgb(0, 0, 0)": {
+			"Default": "light, express",
+			"A row of settings": "light, express"
+		},
+		"spectrum-Switch-label: rgba(0, 0, 0, 0) | rgb(41, 41, 41) | rgb(41, 41, 41) | rgb(0, 0, 0)": {
+			"Default": "light, express",
+			"On": "light, express",
+			"A row of settings": "light, express",
+			"Read-only": "light, express"
+		},
+		"spectrum-Switch: rgba(0, 0, 0, 0) | rgb(219, 219, 219) | rgb(219, 219, 219) | rgb(0, 0, 0)": {
+			"every preset": "dark"
+		},
+		"spectrum-Switch-input: rgba(0, 0, 0, 0) | rgb(255, 255, 255) | rgb(255, 255, 255) | rgb(0, 0, 0)": {
+			"Default": "dark",
+			"On": "dark",
+			"A row of settings": "dark",
+			"Read-only": "dark"
+		},
+		"spectrum-Switch-switch: rgb(50, 50, 50) | rgb(219, 219, 219) | rgb(219, 219, 219) | rgb(0, 0, 0)": {
+			"Default": "dark",
+			"A row of settings": "dark"
+		},
+		"spectrum-Switch-label: rgba(0, 0, 0, 0) | rgb(219, 219, 219) | rgb(219, 219, 219) | rgb(0, 0, 0)": {
+			"Default": "dark",
+			"On": "dark",
+			"A row of settings": "dark",
+			"Read-only": "dark"
+		},
+		"spectrum-Switch-switch: rgb(59, 99, 251) | rgb(41, 41, 41) | rgb(41, 41, 41) | rgb(0, 0, 0)": {
+			"On": "light, express"
+		},
+		"spectrum-Switch-switch: rgb(86, 129, 255) | rgb(219, 219, 219) | rgb(219, 219, 219) | rgb(0, 0, 0)": {
+			"On": "dark"
+		},
+		"spectrum-Switch-switch: rgb(41, 41, 41) | rgb(41, 41, 41) | rgb(41, 41, 41) | rgb(0, 0, 0)": {
+			"Read-only": "light, express"
+		},
+		"spectrum-Switch-switch: rgb(219, 219, 219) | rgb(219, 219, 219) | rgb(219, 219, 219) | rgb(0, 0, 0)": {
+			"Read-only": "dark"
+		},
+		"spectrum-Switch-input: rgba(0, 0, 0, 0) | rgb(84, 84, 84) | rgb(84, 84, 84) | rgb(0, 0, 0)": {
+			"Disabled": "light, express"
+		},
+		"spectrum-Switch-switch: rgb(198, 198, 198) | rgb(41, 41, 41) | rgb(41, 41, 41) | rgb(0, 0, 0)": {
+			"Disabled": "light, express"
+		},
+		"spectrum-Switch-label: rgba(0, 0, 0, 0) | rgb(198, 198, 198) | rgb(198, 198, 198) | rgb(0, 0, 0)": {
+			"Disabled": "light, express"
+		},
+		"spectrum-Switch-input: rgba(0, 0, 0, 0) | rgb(170, 170, 170) | rgb(170, 170, 170) | rgb(0, 0, 0)": {
+			"Disabled": "dark"
+		},
+		"spectrum-Switch-switch: rgb(68, 68, 68) | rgb(219, 219, 219) | rgb(219, 219, 219) | rgb(0, 0, 0)": {
+			"Disabled": "dark"
+		},
+		"spectrum-Switch-label: rgba(0, 0, 0, 0) | rgb(68, 68, 68) | rgb(68, 68, 68) | rgb(0, 0, 0)": {
+			"Disabled": "dark"
+		}
+	}
+}

@@ -1,0 +1,475 @@
+{
+	"Default": {
+		"top": 0,
+		"height": 38,
+		"parts": [
+			{
+				"part": "spectrum-Steplist-item",
+				"top": 38,
+				"height": 0
+			},
+			{
+				"part": "spectrum-Steplist-label",
+				"top": 12,
+				"height": 16
+			},
+			{
+				"part": "spectrum-Steplist-markerContainer",
+				"top": 28,
+				"width": 20,
+				"height": 20
+			},
+			{
+				"part": "spectrum-Steplist-marker",
+				"top": 34,
+				"width": 8,
+				"height": 8
+			},
+			{
+				"part": "spectrum-Steplist-segment",
+				"top": -352,
+				"width": 0,
+				"height": 0
+			},
+			{
+				"part": "spectrum-Steplist-item",
+				"top": 38,
+				"height": 0
+			},
+			{
+				"part": "spectrum-Steplist-label",
+				"top": 12,
+				"height": 16
+			},
+			{
+				"part": "spectrum-Steplist-markerContainer",
+				"top": 28,
+				"width": 20,
+				"height": 20
+			},
+			{
+				"part": "spectrum-Steplist-marker",
+				"top": 34,
+				"width": 8,
+				"height": 8
+			},
+			{
+				"part": "spectrum-Steplist-segment",
+				"top": 37,
+				"width": 104,
+				"height": 2
+			},
+			{
+				"part": "spectrum-Steplist-item",
+				"top": 38,
+				"height": 0
+			},
+			{
+				"part": "spectrum-Steplist-label",
+				"top": 12,
+				"height": 16
+			},
+			{
+				"part": "spectrum-Steplist-markerContainer",
+				"top": 28,
+				"width": 20,
+				"height": 20
+			},
+			{
+				"part": "spectrum-Steplist-marker",
+				"top": 34,
+				"width": 8,
+				"height": 8
+			},
+			{
+				"part": "spectrum-Steplist-segment",
+				"top": 37,
+				"width": 104,
+				"height": 2
+			},
+			{
+				"part": "spectrum-Steplist-item",
+				"top": 38,
+				"height": 0
+			},
+			{
+				"part": "spectrum-Steplist-label",
+				"top": 12,
+				"height": 16
+			},
+			{
+				"part": "spectrum-Steplist-markerContainer",
+				"top": 28,
+				"width": 20,
+				"height": 20
+			},
+			{
+				"part": "spectrum-Steplist-marker",
+				"top": 34,
+				"width": 8,
+				"height": 8
+			}
+		]
+	},
+	"Steps you can jump to": {
+		"top": 0,
+		"height": 38,
+		"parts": [
+			{
+				"part": "spectrum-Steplist-item",
+				"top": 38,
+				"height": 0
+			},
+			{
+				"part": "spectrum-Steplist-label",
+				"top": 12,
+				"height": 16
+			},
+			{
+				"part": "spectrum-Steplist-markerContainer",
+				"top": 28,
+				"width": 20,
+				"height": 20
+			},
+			{
+				"part": "spectrum-Steplist-marker",
+				"top": 34,
+				"width": 8,
+				"height": 8
+			},
+			{
+				"part": "spectrum-Steplist-segment",
+				"top": -352,
+				"width": 0,
+				"height": 0
+			},
+			{
+				"part": "spectrum-Steplist-item",
+				"top": 38,
+				"height": 0
+			},
+			{
+				"part": "spectrum-Steplist-label",
+				"top": 12,
+				"height": 16
+			},
+			{
+				"part": "spectrum-Steplist-markerContainer",
+				"top": 28,
+				"width": 20,
+				"height": 20
+			},
+			{
+				"part": "spectrum-Steplist-marker",
+				"top": 34,
+				"width": 8,
+				"height": 8
+			},
+			{
+				"part": "spectrum-Steplist-segment",
+				"top": 37,
+				"width": 104,
+				"height": 2
+			},
+			{
+				"part": "spectrum-Steplist-item",
+				"top": 38,
+				"height": 0
+			},
+			{
+				"part": "spectrum-Steplist-label",
+				"top": 12,
+				"height": 16
+			},
+			{
+				"part": "spectrum-Steplist-markerContainer",
+				"top": 28,
+				"width": 20,
+				"height": 20
+			},
+			{
+				"part": "spectrum-Steplist-marker",
+				"top": 34,
+				"width": 8,
+				"height": 8
+			},
+			{
+				"part": "spectrum-Steplist-segment",
+				"top": 37,
+				"width": 104,
+				"height": 2
+			},
+			{
+				"part": "spectrum-Steplist-item",
+				"top": 38,
+				"height": 0
+			},
+			{
+				"part": "spectrum-Steplist-label",
+				"top": 12,
+				"height": 16
+			},
+			{
+				"part": "spectrum-Steplist-markerContainer",
+				"top": 28,
+				"width": 20,
+				"height": 20
+			},
+			{
+				"part": "spectrum-Steplist-marker",
+				"top": 34,
+				"width": 8,
+				"height": 8
+			}
+		]
+	},
+	"Markers only": {
+		"top": 0,
+		"height": 38,
+		"parts": [
+			{
+				"part": "spectrum-Steplist-item",
+				"top": 38,
+				"height": 0
+			},
+			{
+				"part": "spectrum-Steplist-markerContainer",
+				"top": 28,
+				"height": 20
+			},
+			{
+				"part": "spectrum-Tooltip",
+				"top": -1,
+				"height": 25
+			},
+			{
+				"part": "spectrum-Tooltip-label",
+				"top": 3,
+				"height": 16
+			},
+			{
+				"part": "spectrum-Tooltip-tip",
+				"top": 24,
+				"width": 8,
+				"height": 8
+			},
+			{
+				"part": "spectrum-Steplist-marker",
+				"top": 34,
+				"width": 8,
+				"height": 8
+			},
+			{
+				"part": "spectrum-Steplist-segment",
+				"top": -352,
+				"width": 0,
+				"height": 0
+			},
+			{
+				"part": "spectrum-Steplist-item",
+				"top": 38,
+				"height": 0
+			},
+			{
+				"part": "spectrum-Steplist-markerContainer",
+				"top": 28,
+				"height": 20
+			},
+			{
+				"part": "spectrum-Tooltip",
+				"top": -1,
+				"height": 25
+			},
+			{
+				"part": "spectrum-Tooltip-label",
+				"top": 3,
+				"height": 16
+			},
+			{
+				"part": "spectrum-Tooltip-tip",
+				"top": 24,
+				"width": 8,
+				"height": 8
+			},
+			{
+				"part": "spectrum-Steplist-marker",
+				"top": 34,
+				"width": 8,
+				"height": 8
+			},
+			{
+				"part": "spectrum-Steplist-segment",
+				"top": 37,
+				"width": 104,
+				"height": 2
+			},
+			{
+				"part": "spectrum-Steplist-item",
+				"top": 38,
+				"height": 0
+			},
+			{
+				"part": "spectrum-Steplist-markerContainer",
+				"top": 28,
+				"height": 20
+			},
+			{
+				"part": "spectrum-Tooltip",
+				"top": -1,
+				"height": 25
+			},
+			{
+				"part": "spectrum-Tooltip-label",
+				"top": 3,
+				"height": 16
+			},
+			{
+				"part": "spectrum-Tooltip-tip",
+				"top": 24,
+				"width": 8,
+				"height": 8
+			},
+			{
+				"part": "spectrum-Steplist-marker",
+				"top": 34,
+				"width": 8,
+				"height": 8
+			},
+			{
+				"part": "spectrum-Steplist-segment",
+				"top": 37,
+				"width": 104,
+				"height": 2
+			},
+			{
+				"part": "spectrum-Steplist-item",
+				"top": 38,
+				"height": 0
+			},
+			{
+				"part": "spectrum-Steplist-markerContainer",
+				"top": 28,
+				"height": 20
+			},
+			{
+				"part": "spectrum-Tooltip",
+				"top": -1,
+				"height": 25
+			},
+			{
+				"part": "spectrum-Tooltip-label",
+				"top": 3,
+				"height": 16
+			},
+			{
+				"part": "spectrum-Tooltip-tip",
+				"top": 24,
+				"width": 8,
+				"height": 8
+			},
+			{
+				"part": "spectrum-Steplist-marker",
+				"top": 34,
+				"width": 8,
+				"height": 8
+			}
+		]
+	},
+	"Small": {
+		"top": 0,
+		"width": 360,
+		"height": 38,
+		"parts": [
+			{
+				"part": "spectrum-Steplist-item",
+				"top": 27,
+				"width": 60,
+				"height": 0
+			},
+			{
+				"part": "spectrum-Steplist-markerContainer",
+				"top": 17,
+				"width": 20,
+				"height": 20
+			},
+			{
+				"part": "spectrum-Steplist-marker",
+				"top": 23,
+				"width": 8,
+				"height": 8
+			},
+			{
+				"part": "spectrum-Steplist-segment",
+				"top": -352,
+				"width": 0,
+				"height": 0
+			},
+			{
+				"part": "spectrum-Steplist-item",
+				"top": 27,
+				"width": 120,
+				"height": 0
+			},
+			{
+				"part": "spectrum-Steplist-markerContainer",
+				"top": 17,
+				"width": 20,
+				"height": 20
+			},
+			{
+				"part": "spectrum-Steplist-marker",
+				"top": 23,
+				"width": 8,
+				"height": 8
+			},
+			{
+				"part": "spectrum-Steplist-segment",
+				"top": 26,
+				"width": 104,
+				"height": 2
+			},
+			{
+				"part": "spectrum-Steplist-item",
+				"top": 27,
+				"width": 120,
+				"height": 0
+			},
+			{
+				"part": "spectrum-Steplist-markerContainer",
+				"top": 17,
+				"width": 20,
+				"height": 20
+			},
+			{
+				"part": "spectrum-Steplist-marker",
+				"top": 23,
+				"width": 8,
+				"height": 8
+			},
+			{
+				"part": "spectrum-Steplist-segment",
+				"top": 26,
+				"width": 104,
+				"height": 2
+			},
+			{
+				"part": "spectrum-Steplist-item",
+				"top": 27,
+				"width": 60,
+				"height": 0
+			},
+			{
+				"part": "spectrum-Steplist-markerContainer",
+				"top": 17,
+				"width": 20,
+				"height": 20
+			},
+			{
+				"part": "spectrum-Steplist-marker",
+				"top": 23,
+				"width": 8,
+				"height": 8
+			}
+		]
+	}
+}

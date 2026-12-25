@@ -1,0 +1,341 @@
+{
+	"presets": [
+		"Default",
+		"Something picked",
+		"Multiple",
+		"With an all-row",
+		"As a picker button",
+		"Just the mark",
+		"Rows on their way",
+		"Quiet",
+		"Invalid"
+	],
+	"rows": {
+		"spectrum-Picker: rgb(233, 233, 233) | rgb(143, 143, 143) | rgb(41, 41, 41) | rgb(0, 0, 0)": {
+			"Default": "light, express",
+			"Something picked": "light, express",
+			"Multiple": "light, express",
+			"With an all-row": "light, express",
+			"Rows on their way": "light, express"
+		},
+		"spectrum-Picker-label: rgba(0, 0, 0, 0) | rgb(41, 41, 41) | rgb(41, 41, 41) | rgb(0, 0, 0)": {
+			"Default": "light, express",
+			"Something picked": "light, express",
+			"Multiple": "light, express",
+			"With an all-row": "light, express",
+			"Rows on their way": "light, express",
+			"Quiet": "light, express",
+			"Invalid": "light, express"
+		},
+		"spectrum-Picker-menuIcon: rgba(0, 0, 0, 0) | rgb(41, 41, 41) | rgb(41, 41, 41) | rgb(41, 41, 41)": {
+			"Default": "light, express",
+			"Something picked": "light, express",
+			"Multiple": "light, express",
+			"With an all-row": "light, express",
+			"Quiet": "light, express",
+			"Invalid": "light, express"
+		},
+		"spectrum-UIIcon--large: rgba(0, 0, 0, 0) | rgb(41, 41, 41) | rgb(41, 41, 41) | rgb(41, 41, 41)": {
+			"Default": "light, express",
+			"Something picked": "light, express",
+			"Multiple": "light, express",
+			"With an all-row": "light, express",
+			"As a picker button": "light, express",
+			"Just the mark": "light, express",
+			"Quiet": "light, express",
+			"Invalid": "light, express"
+		},
+		"spectrum-UIIcon--medium: rgba(0, 0, 0, 0) | rgb(41, 41, 41) | rgb(41, 41, 41) | rgb(41, 41, 41)": {
+			"Default": "light, express",
+			"Something picked": "light, express",
+			"Multiple": "light, express",
+			"With an all-row": "light, express",
+			"As a picker button": "light, express",
+			"Just the mark": "light, express",
+			"Quiet": "light, express",
+			"Invalid": "light, express"
+		},
+		"spectrum-Picker: rgb(44, 44, 44) | rgb(109, 109, 109) | rgb(219, 219, 219) | rgb(0, 0, 0)": {
+			"Default": "dark",
+			"Something picked": "dark",
+			"Multiple": "dark",
+			"With an all-row": "dark",
+			"Rows on their way": "dark"
+		},
+		"spectrum-Picker-label: rgba(0, 0, 0, 0) | rgb(219, 219, 219) | rgb(219, 219, 219) | rgb(0, 0, 0)": {
+			"Default": "dark",
+			"Something picked": "dark",
+			"Multiple": "dark",
+			"With an all-row": "dark",
+			"Rows on their way": "dark",
+			"Quiet": "dark",
+			"Invalid": "dark"
+		},
+		"spectrum-Picker-menuIcon: rgba(0, 0, 0, 0) | rgb(219, 219, 219) | rgb(219, 219, 219) | rgb(219, 219, 219)": {
+			"Default": "dark",
+			"Something picked": "dark",
+			"Multiple": "dark",
+			"With an all-row": "dark",
+			"Quiet": "dark",
+			"Invalid": "dark"
+		},
+		"spectrum-UIIcon--large: rgba(0, 0, 0, 0) | rgb(219, 219, 219) | rgb(219, 219, 219) | rgb(219, 219, 219)": {
+			"Default": "dark",
+			"Something picked": "dark",
+			"Multiple": "dark",
+			"With an all-row": "dark",
+			"As a picker button": "dark",
+			"Just the mark": "dark",
+			"Quiet": "dark",
+			"Invalid": "dark"
+		},
+		"spectrum-UIIcon--medium: rgba(0, 0, 0, 0) | rgb(219, 219, 219) | rgb(219, 219, 219) | rgb(219, 219, 219)": {
+			"Default": "dark",
+			"Something picked": "dark",
+			"Multiple": "dark",
+			"With an all-row": "dark",
+			"As a picker button": "dark",
+			"Just the mark": "dark",
+			"Quiet": "dark",
+			"Invalid": "dark"
+		},
+		"spectrum-Picker-host: rgba(0, 0, 0, 0) | rgb(41, 41, 41) | rgb(41, 41, 41) | rgb(0, 0, 0)": {
+			"As a picker button": "light, express",
+			"Just the mark": "light, express"
+		},
+		"spectrum-Picker-pickerButton: rgba(0, 0, 0, 0) | rgb(41, 41, 41) | rgb(41, 41, 41) | rgb(0, 0, 0)": {
+			"As a picker button": "light, express",
+			"Just the mark": "light, express"
+		},
+		"spectrum-PickerButton: rgba(0, 0, 0, 0) | rgb(0, 0, 0) | rgb(0, 0, 0) | rgb(0, 0, 0)": {
+			"As a picker button": "light, express",
+			"Just the mark": "light, express"
+		},
+		"spectrum-PickerButton-fill: rgb(233, 233, 233) | rgb(0, 0, 0) | rgb(0, 0, 0) | rgb(0, 0, 0)": {
+			"As a picker button": "light, express",
+			"Just the mark": "light, express"
+		},
+		"spectrum-PickerButton-label: rgba(0, 0, 0, 0) | rgb(41, 41, 41) | rgb(41, 41, 41) | rgb(0, 0, 0)": {
+			"As a picker button": "light, express"
+		},
+		"spectrum-PickerButton-icon: rgba(0, 0, 0, 0) | rgb(41, 41, 41) | rgb(41, 41, 41) | rgb(41, 41, 41)": {
+			"As a picker button": "light, express",
+			"Just the mark": "light, express"
+		},
+		"spectrum-Popover-host: rgba(0, 0, 0, 0) | rgb(41, 41, 41) | rgb(41, 41, 41) | rgb(0, 0, 0)": {
+			"As a picker button": "light, express",
+			"Just the mark": "light, express"
+		},
+		"spectrum-Popover-popup: rgba(0, 0, 0, 0) | rgb(41, 41, 41) | rgb(41, 41, 41) | rgb(0, 0, 0)": {
+			"As a picker button": "light, express",
+			"Just the mark": "light, express"
+		},
+		"spectrum-Popover: rgb(255, 255, 255) | rgb(198, 198, 198) | rgb(41, 41, 41) | rgb(0, 0, 0)": {
+			"As a picker button": "light, express",
+			"Just the mark": "light, express"
+		},
+		"spectrum-Picker-menu: rgba(0, 0, 0, 0) | rgb(41, 41, 41) | rgb(41, 41, 41) | rgb(0, 0, 0)": {
+			"As a picker button": "light, express",
+			"Just the mark": "light, express"
+		},
+		"spectrum-Menu-item: rgba(0, 0, 0, 0) | rgb(41, 41, 41) | rgb(41, 41, 41) | rgb(0, 0, 0)": {
+			"As a picker button": "light ×14, express ×14",
+			"Just the mark": "light ×14, express ×14"
+		},
+		"spectrum-Menu-itemCheckbox: rgba(0, 0, 0, 0) | rgb(41, 41, 41) | rgb(41, 41, 41) | rgb(0, 0, 0)": {
+			"As a picker button": "light ×14, express ×14",
+			"Just the mark": "light ×14, express ×14"
+		},
+		"spectrum-Checkbox-box: rgba(0, 0, 0, 0) | rgb(41, 41, 41) | rgb(41, 41, 41) | rgb(0, 0, 0)": {
+			"As a picker button": "light ×14, express ×14",
+			"Just the mark": "light ×14, express ×14"
+		},
+		"spectrum-Checkbox-checkmark: rgba(0, 0, 0, 0) | rgb(248, 248, 248) | rgb(248, 248, 248) | rgb(248, 248, 248)": {
+			"As a picker button": "light ×14, express ×14",
+			"Just the mark": "light ×14, express ×14"
+		},
+		"spectrum-UIIcon--large: rgba(0, 0, 0, 0) | rgb(248, 248, 248) | rgb(248, 248, 248) | rgb(248, 248, 248)": {
+			"As a picker button": "light ×14, express ×14",
+			"Just the mark": "light ×14, express ×14"
+		},
+		"spectrum-UIIcon--medium: rgba(0, 0, 0, 0) | rgb(248, 248, 248) | rgb(248, 248, 248) | rgb(248, 248, 248)": {
+			"As a picker button": "light ×14, express ×14",
+			"Just the mark": "light ×14, express ×14"
+		},
+		"spectrum-Menu-itemLabel: rgba(0, 0, 0, 0) | rgb(41, 41, 41) | rgb(41, 41, 41) | rgb(0, 0, 0)": {
+			"As a picker button": "light ×10, express ×10",
+			"Just the mark": "light ×10, express ×10"
+		},
+		"spectrum-Menu-itemLabel: rgba(0, 0, 0, 0) | rgb(198, 198, 198) | rgb(198, 198, 198) | rgb(0, 0, 0)": {
+			"As a picker button": "light ×4, express ×4",
+			"Just the mark": "light ×4, express ×4"
+		},
+		"spectrum-Menu-checkmark: rgba(0, 0, 0, 0) | rgb(59, 99, 251) | rgb(59, 99, 251) | rgb(59, 99, 251)": {
+			"As a picker button": "light, express"
+		},
+		"spectrum-UIIcon--large: rgba(0, 0, 0, 0) | rgb(59, 99, 251) | rgb(59, 99, 251) | rgb(59, 99, 251)": {
+			"As a picker button": "light, express"
+		},
+		"spectrum-UIIcon--medium: rgba(0, 0, 0, 0) | rgb(59, 99, 251) | rgb(59, 99, 251) | rgb(59, 99, 251)": {
+			"As a picker button": "light, express"
+		},
+		"spectrum-Picker-host: rgba(0, 0, 0, 0) | rgb(219, 219, 219) | rgb(219, 219, 219) | rgb(0, 0, 0)": {
+			"As a picker button": "dark",
+			"Just the mark": "dark"
+		},
+		"spectrum-Picker-pickerButton: rgba(0, 0, 0, 0) | rgb(219, 219, 219) | rgb(219, 219, 219) | rgb(0, 0, 0)": {
+			"As a picker button": "dark",
+			"Just the mark": "dark"
+		},
+		"spectrum-PickerButton: rgba(0, 0, 0, 0) | rgb(255, 255, 255) | rgb(255, 255, 255) | rgb(0, 0, 0)": {
+			"As a picker button": "dark",
+			"Just the mark": "dark"
+		},
+		"spectrum-PickerButton-fill: rgb(44, 44, 44) | rgb(255, 255, 255) | rgb(255, 255, 255) | rgb(0, 0, 0)": {
+			"As a picker button": "dark",
+			"Just the mark": "dark"
+		},
+		"spectrum-PickerButton-label: rgba(0, 0, 0, 0) | rgb(219, 219, 219) | rgb(219, 219, 219) | rgb(0, 0, 0)": {
+			"As a picker button": "dark"
+		},
+		"spectrum-PickerButton-icon: rgba(0, 0, 0, 0) | rgb(219, 219, 219) | rgb(219, 219, 219) | rgb(219, 219, 219)": {
+			"As a picker button": "dark",
+			"Just the mark": "dark"
+		},
+		"spectrum-Popover-host: rgba(0, 0, 0, 0) | rgb(219, 219, 219) | rgb(219, 219, 219) | rgb(0, 0, 0)": {
+			"As a picker button": "dark",
+			"Just the mark": "dark"
+		},
+		"spectrum-Popover-popup: rgba(0, 0, 0, 0) | rgb(219, 219, 219) | rgb(219, 219, 219) | rgb(0, 0, 0)": {
+			"As a picker button": "dark",
+			"Just the mark": "dark"
+		},
+		"spectrum-Popover: rgb(34, 34, 34) | rgb(68, 68, 68) | rgb(219, 219, 219) | rgb(0, 0, 0)": {
+			"As a picker button": "dark",
+			"Just the mark": "dark"
+		},
+		"spectrum-Picker-menu: rgba(0, 0, 0, 0) | rgb(219, 219, 219) | rgb(219, 219, 219) | rgb(0, 0, 0)": {
+			"As a picker button": "dark",
+			"Just the mark": "dark"
+		},
+		"spectrum-Menu-item: rgba(0, 0, 0, 0) | rgb(219, 219, 219) | rgb(219, 219, 219) | rgb(0, 0, 0)": {
+			"As a picker button": "dark ×14",
+			"Just the mark": "dark ×14"
+		},
+		"spectrum-Menu-itemCheckbox: rgba(0, 0, 0, 0) | rgb(219, 219, 219) | rgb(219, 219, 219) | rgb(0, 0, 0)": {
+			"As a picker button": "dark ×14",
+			"Just the mark": "dark ×14"
+		},
+		"spectrum-Checkbox-box: rgba(0, 0, 0, 0) | rgb(219, 219, 219) | rgb(219, 219, 219) | rgb(0, 0, 0)": {
+			"As a picker button": "dark ×14",
+			"Just the mark": "dark ×14"
+		},
+		"spectrum-Checkbox-checkmark: rgba(0, 0, 0, 0) | rgb(27, 27, 27) | rgb(27, 27, 27) | rgb(27, 27, 27)": {
+			"As a picker button": "dark ×14",
+			"Just the mark": "dark ×14"
+		},
+		"spectrum-UIIcon--large: rgba(0, 0, 0, 0) | rgb(27, 27, 27) | rgb(27, 27, 27) | rgb(27, 27, 27)": {
+			"As a picker button": "dark ×14",
+			"Just the mark": "dark ×14"
+		},
+		"spectrum-UIIcon--medium: rgba(0, 0, 0, 0) | rgb(27, 27, 27) | rgb(27, 27, 27) | rgb(27, 27, 27)": {
+			"As a picker button": "dark ×14",
+			"Just the mark": "dark ×14"
+		},
+		"spectrum-Menu-itemLabel: rgba(0, 0, 0, 0) | rgb(219, 219, 219) | rgb(219, 219, 219) | rgb(0, 0, 0)": {
+			"As a picker button": "dark ×10",
+			"Just the mark": "dark ×10"
+		},
+		"spectrum-Menu-itemLabel: rgba(0, 0, 0, 0) | rgb(68, 68, 68) | rgb(68, 68, 68) | rgb(0, 0, 0)": {
+			"As a picker button": "dark ×4",
+			"Just the mark": "dark ×4"
+		},
+		"spectrum-Menu-checkmark: rgba(0, 0, 0, 0) | rgb(86, 129, 255) | rgb(86, 129, 255) | rgb(86, 129, 255)": {
+			"As a picker button": "dark"
+		},
+		"spectrum-UIIcon--large: rgba(0, 0, 0, 0) | rgb(86, 129, 255) | rgb(86, 129, 255) | rgb(86, 129, 255)": {
+			"As a picker button": "dark"
+		},
+		"spectrum-UIIcon--medium: rgba(0, 0, 0, 0) | rgb(86, 129, 255) | rgb(86, 129, 255) | rgb(86, 129, 255)": {
+			"As a picker button": "dark"
+		},
+		"spectrum-Picker-loading: rgba(0, 0, 0, 0) | rgb(41, 41, 41) | rgb(41, 41, 41) | rgb(0, 0, 0)": {
+			"Rows on their way": "light, express"
+		},
+		"spectrum-Loading-box: rgba(0, 0, 0, 0) | rgb(41, 41, 41) | rgb(41, 41, 41) | rgb(0, 0, 0)": {
+			"Rows on their way": "light, express"
+		},
+		"spectrum-ProgressCircle: rgba(0, 0, 0, 0) | rgb(41, 41, 41) | rgb(41, 41, 41) | rgb(0, 0, 0)": {
+			"Rows on their way": "light, express"
+		},
+		"spectrum-ProgressCircle-track: rgba(0, 0, 0, 0) | rgb(218, 218, 218) | rgb(41, 41, 41) | rgb(0, 0, 0)": {
+			"Rows on their way": "light, express"
+		},
+		"spectrum-ProgressCircle-fills: rgba(0, 0, 0, 0) | rgb(41, 41, 41) | rgb(41, 41, 41) | rgb(0, 0, 0)": {
+			"Rows on their way": "light, express"
+		},
+		"spectrum-ProgressCircle-fillMask1: rgba(0, 0, 0, 0) | rgb(41, 41, 41) | rgb(41, 41, 41) | rgb(0, 0, 0)": {
+			"Rows on their way": "light, express"
+		},
+		"spectrum-ProgressCircle-fillSubMask1: rgba(0, 0, 0, 0) | rgb(41, 41, 41) | rgb(41, 41, 41) | rgb(0, 0, 0)": {
+			"Rows on their way": "light, express"
+		},
+		"spectrum-ProgressCircle-fill: rgba(0, 0, 0, 0) | rgb(59, 99, 251) | rgb(41, 41, 41) | rgb(0, 0, 0)": {
+			"Rows on their way": "light ×2, express ×2"
+		},
+		"spectrum-ProgressCircle-fillMask2: rgba(0, 0, 0, 0) | rgb(41, 41, 41) | rgb(41, 41, 41) | rgb(0, 0, 0)": {
+			"Rows on their way": "light, express"
+		},
+		"spectrum-ProgressCircle-fillSubMask2: rgba(0, 0, 0, 0) | rgb(41, 41, 41) | rgb(41, 41, 41) | rgb(0, 0, 0)": {
+			"Rows on their way": "light, express"
+		},
+		"spectrum-Picker-loading: rgba(0, 0, 0, 0) | rgb(219, 219, 219) | rgb(219, 219, 219) | rgb(0, 0, 0)": {
+			"Rows on their way": "dark"
+		},
+		"spectrum-Loading-box: rgba(0, 0, 0, 0) | rgb(219, 219, 219) | rgb(219, 219, 219) | rgb(0, 0, 0)": {
+			"Rows on their way": "dark"
+		},
+		"spectrum-ProgressCircle: rgba(0, 0, 0, 0) | rgb(219, 219, 219) | rgb(219, 219, 219) | rgb(0, 0, 0)": {
+			"Rows on their way": "dark"
+		},
+		"spectrum-ProgressCircle-track: rgba(0, 0, 0, 0) | rgb(57, 57, 57) | rgb(219, 219, 219) | rgb(0, 0, 0)": {
+			"Rows on their way": "dark"
+		},
+		"spectrum-ProgressCircle-fills: rgba(0, 0, 0, 0) | rgb(219, 219, 219) | rgb(219, 219, 219) | rgb(0, 0, 0)": {
+			"Rows on their way": "dark"
+		},
+		"spectrum-ProgressCircle-fillMask1: rgba(0, 0, 0, 0) | rgb(219, 219, 219) | rgb(219, 219, 219) | rgb(0, 0, 0)": {
+			"Rows on their way": "dark"
+		},
+		"spectrum-ProgressCircle-fillSubMask1: rgba(0, 0, 0, 0) | rgb(219, 219, 219) | rgb(219, 219, 219) | rgb(0, 0, 0)": {
+			"Rows on their way": "dark"
+		},
+		"spectrum-ProgressCircle-fill: rgba(0, 0, 0, 0) | rgb(86, 129, 255) | rgb(219, 219, 219) | rgb(0, 0, 0)": {
+			"Rows on their way": "dark ×2"
+		},
+		"spectrum-ProgressCircle-fillMask2: rgba(0, 0, 0, 0) | rgb(219, 219, 219) | rgb(219, 219, 219) | rgb(0, 0, 0)": {
+			"Rows on their way": "dark"
+		},
+		"spectrum-ProgressCircle-fillSubMask2: rgba(0, 0, 0, 0) | rgb(219, 219, 219) | rgb(219, 219, 219) | rgb(0, 0, 0)": {
+			"Rows on their way": "dark"
+		},
+		"spectrum-Picker: rgba(0, 0, 0, 0) | rgb(143, 143, 143) | rgb(41, 41, 41) | rgb(0, 0, 0)": {
+			"Quiet": "light, express"
+		},
+		"spectrum-Picker: rgba(0, 0, 0, 0) | rgb(109, 109, 109) | rgb(219, 219, 219) | rgb(0, 0, 0)": {
+			"Quiet": "dark"
+		},
+		"spectrum-Picker: rgb(233, 233, 233) | rgb(215, 50, 32) | rgb(41, 41, 41) | rgb(0, 0, 0)": {
+			"Invalid": "light, express"
+		},
+		"spectrum-Picker-validationIcon: rgba(0, 0, 0, 0) | rgb(240, 56, 35) | rgb(240, 56, 35) | rgb(240, 56, 35)": {
+			"Invalid": "light, express"
+		},
+		"spectrum-Picker: rgb(44, 44, 44) | rgb(252, 67, 46) | rgb(219, 219, 219) | rgb(0, 0, 0)": {
+			"Invalid": "dark"
+		},
+		"spectrum-Picker-validationIcon: rgba(0, 0, 0, 0) | rgb(252, 67, 46) | rgb(252, 67, 46) | rgb(252, 67, 46)": {
+			"Invalid": "dark"
+		}
+	}
+}

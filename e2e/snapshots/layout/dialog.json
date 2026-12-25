@@ -1,0 +1,472 @@
+{
+	"Default": {
+		"top": 0,
+		"height": 0,
+		"parts": [
+			{
+				"part": "spectrum-Dialog-grid",
+				"top": 0,
+				"height": 0
+			},
+			{
+				"part": "spectrum-Dialog-heading",
+				"top": 0,
+				"height": 0
+			},
+			{
+				"part": "spectrum-Dialog-header",
+				"top": 0,
+				"height": 0
+			},
+			{
+				"part": "spectrum-Dialog-divider",
+				"top": 0,
+				"width": 0,
+				"height": 0
+			},
+			{
+				"part": "spectrum-Divider",
+				"top": 0,
+				"width": 0,
+				"height": 0
+			},
+			{
+				"part": "spectrum-Dialog-content",
+				"top": 0,
+				"height": 0
+			},
+			{
+				"part": "spectrum-Dialog-footer",
+				"top": 0,
+				"height": 0
+			},
+			{
+				"part": "spectrum-Dialog-buttonGroup",
+				"top": 0,
+				"height": 0
+			},
+			{
+				"part": "spectrum-ButtonGroup-host",
+				"top": 0,
+				"height": 0
+			},
+			{
+				"part": "spectrum-ButtonGroup",
+				"top": 0,
+				"height": 0
+			},
+			{
+				"part": "spectrum-Button-host",
+				"top": 0,
+				"height": 0
+			},
+			{
+				"part": "spectrum-Button",
+				"top": 0,
+				"height": 0
+			},
+			{
+				"part": "spectrum-Button-content",
+				"top": 0,
+				"height": 0
+			},
+			{
+				"part": "spectrum-Button-label",
+				"top": 0,
+				"height": 0
+			},
+			{
+				"part": "spectrum-Button-status",
+				"top": 0,
+				"width": 0,
+				"height": 0
+			},
+			{
+				"part": "spectrum-Button-host",
+				"top": 0,
+				"height": 0
+			},
+			{
+				"part": "spectrum-Button",
+				"top": 0,
+				"height": 0
+			},
+			{
+				"part": "spectrum-Button-content",
+				"top": 0,
+				"height": 0
+			},
+			{
+				"part": "spectrum-Button-label",
+				"top": 0,
+				"height": 0
+			},
+			{
+				"part": "spectrum-Button-status",
+				"top": 0,
+				"width": 0,
+				"height": 0
+			}
+		]
+	},
+	"With a close cross": {
+		"top": 0,
+		"height": 0,
+		"parts": [
+			{
+				"part": "spectrum-Dialog-grid",
+				"top": 0,
+				"height": 0
+			},
+			{
+				"part": "spectrum-Dialog-heading",
+				"top": 0,
+				"height": 0
+			},
+			{
+				"part": "spectrum-Dialog-header",
+				"top": 0,
+				"height": 0
+			},
+			{
+				"part": "spectrum-Dialog-divider",
+				"top": 0,
+				"width": 0,
+				"height": 0
+			},
+			{
+				"part": "spectrum-Divider",
+				"top": 0,
+				"width": 0,
+				"height": 0
+			},
+			{
+				"part": "spectrum-Dialog-content",
+				"top": 0,
+				"height": 0
+			},
+			{
+				"part": "spectrum-Dialog-footer",
+				"top": 0,
+				"height": 0
+			},
+			{
+				"part": "spectrum-Dialog-buttonGroup",
+				"top": 0,
+				"height": 0
+			},
+			{
+				"part": "spectrum-ButtonGroup-host",
+				"top": 0,
+				"height": 0
+			},
+			{
+				"part": "spectrum-ButtonGroup",
+				"top": 0,
+				"height": 0
+			},
+			{
+				"part": "spectrum-Button-host",
+				"top": 0,
+				"height": 0
+			},
+			{
+				"part": "spectrum-Button",
+				"top": 0,
+				"height": 0
+			},
+			{
+				"part": "spectrum-Button-content",
+				"top": 0,
+				"height": 0
+			},
+			{
+				"part": "spectrum-Button-label",
+				"top": 0,
+				"height": 0
+			},
+			{
+				"part": "spectrum-Button-status",
+				"top": 0,
+				"width": 0,
+				"height": 0
+			},
+			{
+				"part": "spectrum-Button-host",
+				"top": 0,
+				"height": 0
+			},
+			{
+				"part": "spectrum-Button",
+				"top": 0,
+				"height": 0
+			},
+			{
+				"part": "spectrum-Button-content",
+				"top": 0,
+				"height": 0
+			},
+			{
+				"part": "spectrum-Button-label",
+				"top": 0,
+				"height": 0
+			},
+			{
+				"part": "spectrum-Button-status",
+				"top": 0,
+				"width": 0,
+				"height": 0
+			},
+			{
+				"part": "spectrum-Dialog-closeButton",
+				"top": 0,
+				"width": 0,
+				"height": 0
+			},
+			{
+				"part": "spectrum-CloseButton",
+				"top": 0,
+				"width": 0,
+				"height": 0
+			},
+			{
+				"part": "spectrum-CloseButton-UIIcon",
+				"top": 0,
+				"width": 0,
+				"height": 0
+			},
+			{
+				"part": "spectrum-UIIcon--large",
+				"top": 0,
+				"width": 0,
+				"height": 0
+			},
+			{
+				"part": "spectrum-UIIcon--medium",
+				"top": 0,
+				"width": 0,
+				"height": 0
+			}
+		]
+	},
+	"Small": {
+		"top": 0,
+		"height": 0,
+		"parts": [
+			{
+				"part": "spectrum-Dialog-grid",
+				"top": 0,
+				"height": 0
+			},
+			{
+				"part": "spectrum-Dialog-heading",
+				"top": 0,
+				"height": 0
+			},
+			{
+				"part": "spectrum-Dialog-header",
+				"top": 0,
+				"height": 0
+			},
+			{
+				"part": "spectrum-Dialog-divider",
+				"top": 0,
+				"width": 0,
+				"height": 0
+			},
+			{
+				"part": "spectrum-Divider",
+				"top": 0,
+				"width": 0,
+				"height": 0
+			},
+			{
+				"part": "spectrum-Dialog-content",
+				"top": 0,
+				"height": 0
+			},
+			{
+				"part": "spectrum-Dialog-footer",
+				"top": 0,
+				"height": 0
+			},
+			{
+				"part": "spectrum-Dialog-buttonGroup",
+				"top": 0,
+				"height": 0
+			},
+			{
+				"part": "spectrum-ButtonGroup-host",
+				"top": 0,
+				"height": 0
+			},
+			{
+				"part": "spectrum-ButtonGroup",
+				"top": 0,
+				"height": 0
+			},
+			{
+				"part": "spectrum-Button-host",
+				"top": 0,
+				"height": 0
+			},
+			{
+				"part": "spectrum-Button",
+				"top": 0,
+				"height": 0
+			},
+			{
+				"part": "spectrum-Button-content",
+				"top": 0,
+				"height": 0
+			},
+			{
+				"part": "spectrum-Button-label",
+				"top": 0,
+				"height": 0
+			},
+			{
+				"part": "spectrum-Button-status",
+				"top": 0,
+				"width": 0,
+				"height": 0
+			},
+			{
+				"part": "spectrum-Button-host",
+				"top": 0,
+				"height": 0
+			},
+			{
+				"part": "spectrum-Button",
+				"top": 0,
+				"height": 0
+			},
+			{
+				"part": "spectrum-Button-content",
+				"top": 0,
+				"height": 0
+			},
+			{
+				"part": "spectrum-Button-label",
+				"top": 0,
+				"height": 0
+			},
+			{
+				"part": "spectrum-Button-status",
+				"top": 0,
+				"width": 0,
+				"height": 0
+			}
+		]
+	},
+	"Filling the window": {
+		"top": 0,
+		"height": 0,
+		"parts": [
+			{
+				"part": "spectrum-Dialog-grid",
+				"top": 0,
+				"height": 0
+			},
+			{
+				"part": "spectrum-Dialog-heading",
+				"top": 0,
+				"height": 0
+			},
+			{
+				"part": "spectrum-Dialog-header",
+				"top": 0,
+				"height": 0
+			},
+			{
+				"part": "spectrum-Dialog-divider",
+				"top": 0,
+				"width": 0,
+				"height": 0
+			},
+			{
+				"part": "spectrum-Divider",
+				"top": 0,
+				"width": 0,
+				"height": 0
+			},
+			{
+				"part": "spectrum-Dialog-content",
+				"top": 0,
+				"height": 0
+			},
+			{
+				"part": "spectrum-Dialog-footer",
+				"top": 0,
+				"height": 0
+			},
+			{
+				"part": "spectrum-Dialog-buttonGroup",
+				"top": 0,
+				"height": 0
+			},
+			{
+				"part": "spectrum-ButtonGroup-host",
+				"top": 0,
+				"height": 0
+			},
+			{
+				"part": "spectrum-ButtonGroup",
+				"top": 0,
+				"height": 0
+			},
+			{
+				"part": "spectrum-Button-host",
+				"top": 0,
+				"height": 0
+			},
+			{
+				"part": "spectrum-Button",
+				"top": 0,
+				"height": 0
+			},
+			{
+				"part": "spectrum-Button-content",
+				"top": 0,
+				"height": 0
+			},
+			{
+				"part": "spectrum-Button-label",
+				"top": 0,
+				"height": 0
+			},
+			{
+				"part": "spectrum-Button-status",
+				"top": 0,
+				"width": 0,
+				"height": 0
+			},
+			{
+				"part": "spectrum-Button-host",
+				"top": 0,
+				"height": 0
+			},
+			{
+				"part": "spectrum-Button",
+				"top": 0,
+				"height": 0
+			},
+			{
+				"part": "spectrum-Button-content",
+				"top": 0,
+				"height": 0
+			},
+			{
+				"part": "spectrum-Button-label",
+				"top": 0,
+				"height": 0
+			},
+			{
+				"part": "spectrum-Button-status",
+				"top": 0,
+				"width": 0,
+				"height": 0
+			}
+		]
+	}
+}

@@ -1,0 +1,134 @@
+{
+	"presets": [
+		"Default",
+		"Invalid",
+		"With crosses",
+		"Multiple",
+		"Single",
+		"Small",
+		"Disabled"
+	],
+	"rows": {
+		"spectrum-TagGroup: rgba(0, 0, 0, 0) | rgb(41, 41, 41) | rgb(41, 41, 41) | rgb(0, 0, 0)": {
+			"every preset": "light, express"
+		},
+		"spectrum-TagGroup-item: rgb(248, 248, 248) | rgb(80, 80, 80) | rgb(80, 80, 80) | rgb(0, 0, 0)": {
+			"Default": "light ×3, express ×3",
+			"With crosses": "light ×3, express ×3",
+			"Multiple": "light ×2, express ×2",
+			"Small": "light ×5, express ×5"
+		},
+		"spectrum-Tag-itemLabel: rgba(0, 0, 0, 0) | rgb(80, 80, 80) | rgb(80, 80, 80) | rgb(0, 0, 0)": {
+			"Default": "light ×3, express ×3",
+			"With crosses": "light ×3, express ×3",
+			"Multiple": "light ×2, express ×2",
+			"Small": "light ×5, express ×5"
+		},
+		"spectrum-TagGroup: rgba(0, 0, 0, 0) | rgb(219, 219, 219) | rgb(219, 219, 219) | rgb(0, 0, 0)": {
+			"every preset": "dark"
+		},
+		"spectrum-TagGroup-item: rgb(27, 27, 27) | rgb(175, 175, 175) | rgb(175, 175, 175) | rgb(0, 0, 0)": {
+			"Default": "dark ×3",
+			"With crosses": "dark ×3",
+			"Multiple": "dark ×2",
+			"Small": "dark ×5"
+		},
+		"spectrum-Tag-itemLabel: rgba(0, 0, 0, 0) | rgb(175, 175, 175) | rgb(175, 175, 175) | rgb(0, 0, 0)": {
+			"Default": "dark ×3",
+			"With crosses": "dark ×3",
+			"Multiple": "dark ×2",
+			"Small": "dark ×5"
+		},
+		"spectrum-TagGroup-item: rgb(248, 248, 248) | rgb(215, 50, 32) | rgb(215, 50, 32) | rgb(0, 0, 0)": {
+			"Invalid": "light ×3, express ×3"
+		},
+		"spectrum-Tag-itemLabel: rgba(0, 0, 0, 0) | rgb(215, 50, 32) | rgb(215, 50, 32) | rgb(0, 0, 0)": {
+			"Invalid": "light ×3, express ×3"
+		},
+		"spectrum-TagGroup-item: rgb(27, 27, 27) | rgb(252, 67, 46) | rgb(252, 67, 46) | rgb(0, 0, 0)": {
+			"Invalid": "dark ×3"
+		},
+		"spectrum-Tag-itemLabel: rgba(0, 0, 0, 0) | rgb(252, 67, 46) | rgb(252, 67, 46) | rgb(0, 0, 0)": {
+			"Invalid": "dark ×3"
+		},
+		"spectrum-Tag-clearButton: rgba(0, 0, 0, 0) | rgb(80, 80, 80) | rgb(80, 80, 80) | rgb(0, 0, 0)": {
+			"With crosses": "light ×3, express ×3",
+			"Small": "light ×5, express ×5"
+		},
+		"spectrum-ClearButton: rgba(0, 0, 0, 0) | rgb(0, 0, 0) | rgb(41, 41, 41) | rgb(0, 0, 0)": {
+			"With crosses": "light ×3, express ×3",
+			"Small": "light ×5, express ×5"
+		},
+		"spectrum-ClearButton-fill: rgba(0, 0, 0, 0) | rgb(41, 41, 41) | rgb(41, 41, 41) | rgb(0, 0, 0)": {
+			"With crosses": "light ×3, express ×3",
+			"Small": "light ×5, express ×5"
+		},
+		"spectrum-ClearButton-icon: rgba(0, 0, 0, 0) | rgb(41, 41, 41) | rgb(41, 41, 41) | rgb(41, 41, 41)": {
+			"With crosses": "light ×3, express ×3",
+			"Small": "light ×5, express ×5"
+		},
+		"spectrum-UIIcon--large: rgba(0, 0, 0, 0) | rgb(41, 41, 41) | rgb(41, 41, 41) | rgb(41, 41, 41)": {
+			"With crosses": "light ×3, express ×3",
+			"Small": "light ×5, express ×5"
+		},
+		"spectrum-UIIcon--medium: rgba(0, 0, 0, 0) | rgb(41, 41, 41) | rgb(41, 41, 41) | rgb(41, 41, 41)": {
+			"With crosses": "light ×3, express ×3",
+			"Small": "light ×5, express ×5"
+		},
+		"spectrum-Tag-clearButton: rgba(0, 0, 0, 0) | rgb(175, 175, 175) | rgb(175, 175, 175) | rgb(0, 0, 0)": {
+			"With crosses": "dark ×3",
+			"Small": "dark ×5"
+		},
+		"spectrum-ClearButton: rgba(0, 0, 0, 0) | rgb(255, 255, 255) | rgb(219, 219, 219) | rgb(0, 0, 0)": {
+			"With crosses": "dark ×3",
+			"Small": "dark ×5"
+		},
+		"spectrum-ClearButton-fill: rgba(0, 0, 0, 0) | rgb(219, 219, 219) | rgb(219, 219, 219) | rgb(0, 0, 0)": {
+			"With crosses": "dark ×3",
+			"Small": "dark ×5"
+		},
+		"spectrum-ClearButton-icon: rgba(0, 0, 0, 0) | rgb(219, 219, 219) | rgb(219, 219, 219) | rgb(219, 219, 219)": {
+			"With crosses": "dark ×3",
+			"Small": "dark ×5"
+		},
+		"spectrum-UIIcon--large: rgba(0, 0, 0, 0) | rgb(219, 219, 219) | rgb(219, 219, 219) | rgb(219, 219, 219)": {
+			"With crosses": "dark ×3",
+			"Small": "dark ×5"
+		},
+		"spectrum-UIIcon--medium: rgba(0, 0, 0, 0) | rgb(219, 219, 219) | rgb(219, 219, 219) | rgb(219, 219, 219)": {
+			"With crosses": "dark ×3",
+			"Small": "dark ×5"
+		},
+		"spectrum-TagGroup-item: rgb(41, 41, 41) | rgb(80, 80, 80) | rgb(255, 255, 255) | rgb(0, 0, 0)": {
+			"Multiple": "light, express"
+		},
+		"spectrum-Tag-itemLabel: rgba(0, 0, 0, 0) | rgb(255, 255, 255) | rgb(255, 255, 255) | rgb(0, 0, 0)": {
+			"Multiple": "light, express",
+			"Single": "light ×3, dark ×3, express ×3"
+		},
+		"spectrum-TagGroup-item: rgb(219, 219, 219) | rgb(109, 109, 109) | rgb(17, 17, 17) | rgb(0, 0, 0)": {
+			"Multiple": "dark"
+		},
+		"spectrum-Tag-itemLabel: rgba(0, 0, 0, 0) | rgb(17, 17, 17) | rgb(17, 17, 17) | rgb(0, 0, 0)": {
+			"Multiple": "dark"
+		},
+		"spectrum-TagGroup-item: rgb(59, 99, 251) | rgb(59, 99, 251) | rgb(255, 255, 255) | rgb(0, 0, 0)": {
+			"Single": "light ×3, express ×3"
+		},
+		"spectrum-TagGroup-item: rgb(64, 105, 253) | rgb(64, 105, 253) | rgb(255, 255, 255) | rgb(0, 0, 0)": {
+			"Single": "dark ×3"
+		},
+		"spectrum-TagGroup-item: rgb(233, 233, 233) | rgba(0, 0, 0, 0) | rgb(198, 198, 198) | rgb(0, 0, 0)": {
+			"Disabled": "light ×3, express ×3"
+		},
+		"spectrum-Tag-itemLabel: rgba(0, 0, 0, 0) | rgb(198, 198, 198) | rgb(198, 198, 198) | rgb(0, 0, 0)": {
+			"Disabled": "light ×3, express ×3"
+		},
+		"spectrum-TagGroup-item: rgb(44, 44, 44) | rgba(0, 0, 0, 0) | rgb(68, 68, 68) | rgb(0, 0, 0)": {
+			"Disabled": "dark ×3"
+		},
+		"spectrum-Tag-itemLabel: rgba(0, 0, 0, 0) | rgb(68, 68, 68) | rgb(68, 68, 68) | rgb(0, 0, 0)": {
+			"Disabled": "dark ×3"
+		}
+	}
+}

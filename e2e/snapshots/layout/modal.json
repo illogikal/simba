@@ -1,0 +1,130 @@
+{
+	"Default": {
+		"top": 0,
+		"height": 0,
+		"parts": [
+			{
+				"part": "spectrum-Button-host",
+				"top": 0,
+				"height": 0
+			},
+			{
+				"part": "spectrum-Button",
+				"top": 0,
+				"height": 0
+			},
+			{
+				"part": "spectrum-Button-content",
+				"top": 0,
+				"height": 0
+			},
+			{
+				"part": "spectrum-Button-label",
+				"top": 0,
+				"height": 0
+			},
+			{
+				"part": "spectrum-Button-status",
+				"top": 0,
+				"width": 0,
+				"height": 0
+			}
+		]
+	},
+	"Large, dismissable": {
+		"top": 0,
+		"height": 0,
+		"parts": [
+			{
+				"part": "spectrum-Button-host",
+				"top": 0,
+				"height": 0
+			},
+			{
+				"part": "spectrum-Button",
+				"top": 0,
+				"height": 0
+			},
+			{
+				"part": "spectrum-Button-content",
+				"top": 0,
+				"height": 0
+			},
+			{
+				"part": "spectrum-Button-label",
+				"top": 0,
+				"height": 0
+			},
+			{
+				"part": "spectrum-Button-status",
+				"top": 0,
+				"width": 0,
+				"height": 0
+			}
+		]
+	},
+	"Filling the window": {
+		"top": 0,
+		"height": 0,
+		"parts": [
+			{
+				"part": "spectrum-Button-host",
+				"top": 0,
+				"height": 0
+			},
+			{
+				"part": "spectrum-Button",
+				"top": 0,
+				"height": 0
+			},
+			{
+				"part": "spectrum-Button-content",
+				"top": 0,
+				"height": 0
+			},
+			{
+				"part": "spectrum-Button-label",
+				"top": 0,
+				"height": 0
+			},
+			{
+				"part": "spectrum-Button-status",
+				"top": 0,
+				"width": 0,
+				"height": 0
+			}
+		]
+	},
+	"Escape will not close it": {
+		"top": 0,
+		"height": 0,
+		"parts": [
+			{
+				"part": "spectrum-Button-host",
+				"top": 0,
+				"height": 0
+			},
+			{
+				"part": "spectrum-Button",
+				"top": 0,
+				"height": 0
+			},
+			{
+				"part": "spectrum-Button-content",
+				"top": 0,
+				"height": 0
+			},
+			{
+				"part": "spectrum-Button-label",
+				"top": 0,
+				"height": 0
+			},
+			{
+				"part": "spectrum-Button-status",
+				"top": 0,
+				"width": 0,
+				"height": 0
+			}
+		]
+	}
+}

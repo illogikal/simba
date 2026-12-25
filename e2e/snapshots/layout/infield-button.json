@@ -1,0 +1,135 @@
+{
+	"Default": {
+		"top": 0,
+		"width": 32,
+		"height": 32,
+		"parts": [
+			{
+				"part": "spectrum-InfieldButton-fill",
+				"top": -1,
+				"width": 32,
+				"height": 34
+			},
+			{
+				"part": "spectrum-InfieldButton-icon",
+				"top": 6,
+				"width": 20,
+				"height": 20
+			}
+		]
+	},
+	"On its own": {
+		"top": 0,
+		"width": 32,
+		"height": 32,
+		"parts": [
+			{
+				"part": "spectrum-InfieldButton-fill",
+				"top": -1,
+				"width": 32,
+				"height": 34
+			},
+			{
+				"part": "spectrum-InfieldButton-icon",
+				"top": 6,
+				"width": 20,
+				"height": 20
+			}
+		]
+	},
+	"On the left": {
+		"top": 0,
+		"width": 32,
+		"height": 32,
+		"parts": [
+			{
+				"part": "spectrum-InfieldButton-fill",
+				"top": -1,
+				"width": 32,
+				"height": 34
+			},
+			{
+				"part": "spectrum-InfieldButton-icon",
+				"top": 6,
+				"width": 20,
+				"height": 20
+			}
+		]
+	},
+	"Half a stepper": {
+		"top": 0,
+		"width": 28,
+		"height": 16,
+		"parts": [
+			{
+				"part": "spectrum-InfieldButton-fill",
+				"top": 0,
+				"width": 28,
+				"height": 16
+			},
+			{
+				"part": "spectrum-InfieldButton-icon",
+				"top": -1,
+				"width": 16,
+				"height": 16
+			}
+		]
+	},
+	"Quiet": {
+		"top": 0,
+		"width": 32,
+		"height": 32,
+		"parts": [
+			{
+				"part": "spectrum-InfieldButton-fill",
+				"top": 0,
+				"width": 32,
+				"height": 32
+			},
+			{
+				"part": "spectrum-InfieldButton-icon",
+				"top": 6,
+				"width": 20,
+				"height": 20
+			}
+		]
+	},
+	"Large": {
+		"top": 0,
+		"width": 40,
+		"height": 40,
+		"parts": [
+			{
+				"part": "spectrum-InfieldButton-fill",
+				"top": -1,
+				"width": 40,
+				"height": 42
+			},
+			{
+				"part": "spectrum-InfieldButton-icon",
+				"top": 9,
+				"width": 22,
+				"height": 22
+			}
+		]
+	},
+	"Disabled": {
+		"top": 0,
+		"width": 32,
+		"height": 32,
+		"parts": [
+			{
+				"part": "spectrum-InfieldButton-fill",
+				"top": -1,
+				"width": 32,
+				"height": 34
+			},
+			{
+				"part": "spectrum-InfieldButton-icon",
+				"top": 6,
+				"width": 20,
+				"height": 20
+			}
+		]
+	}
+}

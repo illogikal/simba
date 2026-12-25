@@ -1,0 +1,130 @@
+{
+	"Default": {
+		"top": 0,
+		"width": 32,
+		"height": 32,
+		"parts": [
+			{
+				"part": "spectrum-Swatch-fill",
+				"top": 0,
+				"width": 32,
+				"height": 32
+			}
+		]
+	},
+	"Picked": {
+		"top": 0,
+		"width": 32,
+		"height": 32,
+		"parts": [
+			{
+				"part": "spectrum-Swatch-fill",
+				"top": 0,
+				"width": 32,
+				"height": 32
+			}
+		]
+	},
+	"A rectangle": {
+		"top": 0,
+		"width": 80,
+		"height": 40,
+		"parts": [
+			{
+				"part": "spectrum-Swatch-fill",
+				"top": 0,
+				"width": 80,
+				"height": 40
+			}
+		]
+	},
+	"Fully round": {
+		"top": 0,
+		"width": 32,
+		"height": 32,
+		"parts": [
+			{
+				"part": "spectrum-Swatch-fill",
+				"top": 0,
+				"width": 32,
+				"height": 32
+			}
+		]
+	},
+	"Light outline": {
+		"top": 0,
+		"width": 32,
+		"height": 32,
+		"parts": [
+			{
+				"part": "spectrum-Swatch-fill",
+				"top": 0,
+				"width": 32,
+				"height": 32
+			}
+		]
+	},
+	"No color": {
+		"top": 0,
+		"width": 32,
+		"height": 32,
+		"parts": [
+			{
+				"part": "spectrum-Swatch-fill",
+				"top": 0,
+				"width": 32,
+				"height": 32
+			}
+		]
+	},
+	"Multiple colors": {
+		"top": 0,
+		"width": 32,
+		"height": 32,
+		"parts": [
+			{
+				"part": "spectrum-Swatch-fill",
+				"top": 0,
+				"width": 32,
+				"height": 32
+			},
+			{
+				"part": "spectrum-Swatch-mixedValueIcon",
+				"top": 11,
+				"width": 10,
+				"height": 10
+			},
+			{
+				"part": "spectrum-UIIcon--large",
+				"top": -379,
+				"width": 0,
+				"height": 0
+			},
+			{
+				"part": "spectrum-UIIcon--medium",
+				"top": 15,
+				"width": 9,
+				"height": 2
+			}
+		]
+	},
+	"Disabled": {
+		"top": 0,
+		"width": 32,
+		"height": 32,
+		"parts": [
+			{
+				"part": "spectrum-Swatch-fill",
+				"top": 0,
+				"width": 32,
+				"height": 32
+			},
+			{
+				"part": "spectrum-Swatch-disabledIcon",
+				"top": 6,
+				"width": 20,
+				"height": 20
+			}
+		]
+	}
+}

@@ -12,6 +12,7 @@ import { resolve } from "node:path";
 import { type Browser, chromium, type Page } from "playwright";
 import { loadAllDocs } from "../apps/docs/src/docs/registry";
 import type { DocSpec } from "../apps/docs/src/docs/spec";
+import { groupColors, matchFileSnapshot, snapshotIds } from "./file-snapshot";
 
 const docs = await loadAllDocs();
 
@@ -107,6 +108,13 @@ describe("every picker reads its own pack", () => {
 		["BloodTypePicker", "O positive"],
 		["PrefixPicker", "Dr"],
 		["SuffixPicker", "PhD"],
+		["CurrencyPicker", "Euro"],
+		["LanguagePicker", "Japanese"],
+		["CalendarSystemPicker", "Buddhist Calendar"],
+		["NumberingSystemPicker", "arab — ٠١٢٣٤٥٦٧٨٩"],
+		["CollationPicker", "pinyin"],
+		["KeyboardKeyPicker", "ArrowUp"],
+		["DialingCodePicker", "United Kingdom (+44)"],
 	];
 
 	test("each one shows a row from the pack it is named for", async () => {
@@ -1151,7 +1159,8 @@ describe("accessibility (axe-core)", () => {
  * Every component's geometry in each of its presets: the component's size (its width only
  * when it holds no text) and, for each Spectrum part inside it, its offset from the top and
  * its size (left out for parts with text). Catches Spectrum or Imba upgrades that move things.
- * Update with `bun run e2e --update-snapshots` after checking the change is intended.
+ * Kept in `e2e/snapshots/layout/<id>.json`, one file per component (`file-snapshot.ts`).
+ * Update with `bun run e2e:focus <id> --update` after checking the change is intended.
  */
 /**
  * No attribute anywhere says `null` or `undefined`.
@@ -1215,14 +1224,19 @@ describe("component layout", () => {
 							: { top: Math.round(b.top - r.top), width: Math.round(b.width), height: Math.round(b.height) };
 					};
 					const parts = [...root.querySelectorAll("[class*='spectrum-']")].map((el) => ({
-						part: [...el.classList].find((c) => c.startsWith("spectrum-") && !c.includes("--")),
+						// the Spectrum part's own class; where an element has only a modifier class (a UI
+						// icon's per-size paths, `spectrum-UIIcon--medium`), that class; else its tag
+						part:
+							[...el.classList].find((c) => c.startsWith("spectrum-") && !c.includes("--")) ??
+							[...el.classList].find((c) => c.startsWith("spectrum-")) ??
+							el.tagName.toLowerCase(),
 						...box(el),
 					}));
 					return { ...box(root), parts };
 				}, spec.tag);
 			}
 			await page.close();
-			expect(layout).toMatchSnapshot();
+			matchFileSnapshot("layout", spec.id, layout);
 		});
 	}
 });
@@ -1231,7 +1245,9 @@ describe("component layout", () => {
  * Every component's presets in light, dark and Express: the colors the browser computes for
  * the component and each of its Spectrum parts. A new component is covered as soon as it
  * has presets; the Button's variants that no preset shows are in "Button colors" below.
- * Update with `bun run e2e --update-snapshots` after checking the change is intended.
+ * Kept in `e2e/snapshots/colors/<id>.json`, one file per component, each colour row once with
+ * the presets and themes it appears in (`groupColors` in `file-snapshot.ts`).
+ * Update with `bun run e2e:focus <id> --update` after checking the change is intended.
  */
 describe("component colors", () => {
 	for (const spec of docs as DocSpec[]) {
@@ -1264,7 +1280,11 @@ describe("component colors", () => {
 						html.classList.add(...classes);
 						out[theme] = parts.map((el) => {
 							const s = getComputedStyle(el);
-							const part = [...el.classList].find((c) => c.startsWith("spectrum-") && !c.includes("--"));
+							// as in the layout snapshot: the part's class, a modifier class, or the tag
+							const part =
+								[...el.classList].find((c) => c.startsWith("spectrum-") && !c.includes("--")) ??
+								[...el.classList].find((c) => c.startsWith("spectrum-")) ??
+								el.tagName.toLowerCase();
 							return `${part}: ${s.backgroundColor} | ${s.borderTopColor} | ${s.color} | ${s.fill}`;
 						});
 					}
@@ -1272,9 +1292,30 @@ describe("component colors", () => {
 				}, spec.tag);
 			}
 			await page.close();
-			expect(colors).toMatchSnapshot();
+			matchFileSnapshot(
+				"colors",
+				spec.id,
+				groupColors(
+					(spec.presets ?? []).map((preset) => preset.name),
+					colors as Record<string, Record<string, string[]>>,
+				),
+			);
 		});
 	}
+});
+
+/**
+ * A snapshot file whose component has no presets any more (it was renamed or removed) is never
+ * compared, so it would sit in the repo for ever, looking checked. Delete the ones named here.
+ */
+test("every snapshot file belongs to a component with presets", () => {
+	const ids = new Set((docs as DocSpec[]).filter((spec) => spec.presets?.length).map((spec) => spec.id));
+	const stray = ["layout", "colors"].flatMap((kind) =>
+		snapshotIds(kind)
+			.filter((id) => !ids.has(id))
+			.map((id) => `e2e/snapshots/${kind}/${id}.json`),
+	);
+	expect(stray).toEqual([]);
 });
 
 /**

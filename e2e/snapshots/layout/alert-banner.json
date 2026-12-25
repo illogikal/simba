@@ -1,0 +1,502 @@
+{
+	"Default": {
+		"top": 0,
+		"height": 48,
+		"parts": [
+			{
+				"part": "spectrum-AlertBanner-body",
+				"top": 0,
+				"height": 48
+			},
+			{
+				"part": "spectrum-AlertBanner-content",
+				"top": 0,
+				"height": 48
+			},
+			{
+				"part": "spectrum-AlertBanner-text",
+				"top": 14,
+				"height": 17
+			},
+			{
+				"part": "spectrum-Button-host",
+				"top": 0,
+				"height": 48
+			},
+			{
+				"part": "spectrum-Button",
+				"top": 8,
+				"height": 32
+			},
+			{
+				"part": "spectrum-Button-content",
+				"top": -371,
+				"height": 0
+			},
+			{
+				"part": "spectrum-Button-label",
+				"top": 10,
+				"height": 28
+			},
+			{
+				"part": "spectrum-Button-status",
+				"top": -1,
+				"width": 1,
+				"height": 1
+			},
+			{
+				"part": "spectrum-AlertBanner-end",
+				"top": 0,
+				"width": 49,
+				"height": 48
+			},
+			{
+				"part": "spectrum-Divider-host",
+				"top": 0,
+				"width": 1,
+				"height": 48
+			},
+			{
+				"part": "spectrum-Divider",
+				"top": 8,
+				"width": 1,
+				"height": 32
+			},
+			{
+				"part": "spectrum-CloseButton-host",
+				"top": 4,
+				"width": 48,
+				"height": 40
+			},
+			{
+				"part": "spectrum-CloseButton",
+				"top": 12,
+				"width": 32,
+				"height": 32
+			},
+			{
+				"part": "spectrum-CloseButton-UIIcon",
+				"top": 24,
+				"width": 8,
+				"height": 8
+			},
+			{
+				"part": "spectrum-UIIcon--large",
+				"top": -371,
+				"width": 0,
+				"height": 0
+			},
+			{
+				"part": "spectrum-UIIcon--medium",
+				"top": 24,
+				"width": 8,
+				"height": 8
+			}
+		]
+	},
+	"Info": {
+		"top": 0,
+		"height": 48,
+		"parts": [
+			{
+				"part": "spectrum-AlertBanner-body",
+				"top": 0,
+				"height": 48
+			},
+			{
+				"part": "spectrum-AlertBanner-content",
+				"top": 0,
+				"height": 48
+			},
+			{
+				"part": "spectrum-AlertBanner-icon",
+				"top": 15,
+				"width": 20,
+				"height": 20
+			},
+			{
+				"part": "spectrum-AlertBanner-text",
+				"top": 14,
+				"height": 17
+			},
+			{
+				"part": "spectrum-AlertBanner-end",
+				"top": 0,
+				"width": 49,
+				"height": 48
+			},
+			{
+				"part": "spectrum-Divider-host",
+				"top": 0,
+				"width": 1,
+				"height": 48
+			},
+			{
+				"part": "spectrum-Divider",
+				"top": 8,
+				"width": 1,
+				"height": 32
+			},
+			{
+				"part": "spectrum-CloseButton-host",
+				"top": 4,
+				"width": 48,
+				"height": 40
+			},
+			{
+				"part": "spectrum-CloseButton",
+				"top": 12,
+				"width": 32,
+				"height": 32
+			},
+			{
+				"part": "spectrum-CloseButton-UIIcon",
+				"top": 24,
+				"width": 8,
+				"height": 8
+			},
+			{
+				"part": "spectrum-UIIcon--large",
+				"top": -371,
+				"width": 0,
+				"height": 0
+			},
+			{
+				"part": "spectrum-UIIcon--medium",
+				"top": 24,
+				"width": 8,
+				"height": 8
+			}
+		]
+	},
+	"Positive": {
+		"top": 0,
+		"height": 48,
+		"parts": [
+			{
+				"part": "spectrum-AlertBanner-body",
+				"top": 0,
+				"height": 48
+			},
+			{
+				"part": "spectrum-AlertBanner-content",
+				"top": 0,
+				"height": 48
+			},
+			{
+				"part": "spectrum-AlertBanner-icon",
+				"top": 15,
+				"width": 20,
+				"height": 20
+			},
+			{
+				"part": "spectrum-AlertBanner-text",
+				"top": 14,
+				"height": 17
+			},
+			{
+				"part": "spectrum-Button-host",
+				"top": 0,
+				"height": 48
+			},
+			{
+				"part": "spectrum-Button",
+				"top": 8,
+				"height": 32
+			},
+			{
+				"part": "spectrum-Button-content",
+				"top": -371,
+				"height": 0
+			},
+			{
+				"part": "spectrum-Button-label",
+				"top": 10,
+				"height": 28
+			},
+			{
+				"part": "spectrum-Button-status",
+				"top": -1,
+				"width": 1,
+				"height": 1
+			},
+			{
+				"part": "spectrum-AlertBanner-end",
+				"top": 0,
+				"width": 49,
+				"height": 48
+			},
+			{
+				"part": "spectrum-Divider-host",
+				"top": 0,
+				"width": 1,
+				"height": 48
+			},
+			{
+				"part": "spectrum-Divider",
+				"top": 8,
+				"width": 1,
+				"height": 32
+			},
+			{
+				"part": "spectrum-CloseButton-host",
+				"top": 4,
+				"width": 48,
+				"height": 40
+			},
+			{
+				"part": "spectrum-CloseButton",
+				"top": 12,
+				"width": 32,
+				"height": 32
+			},
+			{
+				"part": "spectrum-CloseButton-UIIcon",
+				"top": 24,
+				"width": 8,
+				"height": 8
+			},
+			{
+				"part": "spectrum-UIIcon--large",
+				"top": -371,
+				"width": 0,
+				"height": 0
+			},
+			{
+				"part": "spectrum-UIIcon--medium",
+				"top": 24,
+				"width": 8,
+				"height": 8
+			}
+		]
+	},
+	"Warning": {
+		"top": 0,
+		"height": 48,
+		"parts": [
+			{
+				"part": "spectrum-AlertBanner-body",
+				"top": 0,
+				"height": 48
+			},
+			{
+				"part": "spectrum-AlertBanner-content",
+				"top": 0,
+				"height": 48
+			},
+			{
+				"part": "spectrum-AlertBanner-icon",
+				"top": 15,
+				"width": 20,
+				"height": 20
+			},
+			{
+				"part": "spectrum-AlertBanner-text",
+				"top": 14,
+				"height": 17
+			},
+			{
+				"part": "spectrum-Button-host",
+				"top": 0,
+				"height": 48
+			},
+			{
+				"part": "spectrum-Button",
+				"top": 8,
+				"height": 32
+			},
+			{
+				"part": "spectrum-Button-content",
+				"top": -371,
+				"height": 0
+			},
+			{
+				"part": "spectrum-Button-label",
+				"top": 10,
+				"height": 28
+			},
+			{
+				"part": "spectrum-Button-status",
+				"top": -1,
+				"width": 1,
+				"height": 1
+			},
+			{
+				"part": "spectrum-AlertBanner-end",
+				"top": 0,
+				"width": 49,
+				"height": 48
+			},
+			{
+				"part": "spectrum-Divider-host",
+				"top": 0,
+				"width": 1,
+				"height": 48
+			},
+			{
+				"part": "spectrum-Divider",
+				"top": 8,
+				"width": 1,
+				"height": 32
+			},
+			{
+				"part": "spectrum-CloseButton-host",
+				"top": 4,
+				"width": 48,
+				"height": 40
+			},
+			{
+				"part": "spectrum-CloseButton",
+				"top": 12,
+				"width": 32,
+				"height": 32
+			},
+			{
+				"part": "spectrum-CloseButton-UIIcon",
+				"top": 24,
+				"width": 8,
+				"height": 8
+			},
+			{
+				"part": "spectrum-UIIcon--large",
+				"top": -371,
+				"width": 0,
+				"height": 0
+			},
+			{
+				"part": "spectrum-UIIcon--medium",
+				"top": 24,
+				"width": 8,
+				"height": 8
+			}
+		]
+	},
+	"Negative": {
+		"top": 0,
+		"height": 48,
+		"parts": [
+			{
+				"part": "spectrum-AlertBanner-body",
+				"top": 0,
+				"height": 48
+			},
+			{
+				"part": "spectrum-AlertBanner-content",
+				"top": 0,
+				"height": 48
+			},
+			{
+				"part": "spectrum-AlertBanner-icon",
+				"top": 15,
+				"width": 20,
+				"height": 20
+			},
+			{
+				"part": "spectrum-AlertBanner-text",
+				"top": 14,
+				"height": 17
+			},
+			{
+				"part": "spectrum-Button-host",
+				"top": 0,
+				"height": 48
+			},
+			{
+				"part": "spectrum-Button",
+				"top": 8,
+				"height": 32
+			},
+			{
+				"part": "spectrum-Button-content",
+				"top": -371,
+				"height": 0
+			},
+			{
+				"part": "spectrum-Button-label",
+				"top": 10,
+				"height": 28
+			},
+			{
+				"part": "spectrum-Button-status",
+				"top": -1,
+				"width": 1,
+				"height": 1
+			},
+			{
+				"part": "spectrum-AlertBanner-end",
+				"top": 0,
+				"width": 49,
+				"height": 48
+			},
+			{
+				"part": "spectrum-Divider-host",
+				"top": 0,
+				"width": 1,
+				"height": 48
+			},
+			{
+				"part": "spectrum-Divider",
+				"top": 8,
+				"width": 1,
+				"height": 32
+			},
+			{
+				"part": "spectrum-CloseButton-host",
+				"top": 4,
+				"width": 48,
+				"height": 40
+			},
+			{
+				"part": "spectrum-CloseButton",
+				"top": 12,
+				"width": 32,
+				"height": 32
+			},
+			{
+				"part": "spectrum-CloseButton-UIIcon",
+				"top": 24,
+				"width": 8,
+				"height": 8
+			},
+			{
+				"part": "spectrum-UIIcon--large",
+				"top": -371,
+				"width": 0,
+				"height": 0
+			},
+			{
+				"part": "spectrum-UIIcon--medium",
+				"top": 24,
+				"width": 8,
+				"height": 8
+			}
+		]
+	},
+	"Not dismissable": {
+		"top": 0,
+		"height": 48,
+		"parts": [
+			{
+				"part": "spectrum-AlertBanner-body",
+				"top": 0,
+				"height": 48
+			},
+			{
+				"part": "spectrum-AlertBanner-content",
+				"top": 0,
+				"height": 48
+			},
+			{
+				"part": "spectrum-AlertBanner-icon",
+				"top": 15,
+				"width": 20,
+				"height": 20
+			},
+			{
+				"part": "spectrum-AlertBanner-text",
+				"top": 14,
+				"height": 17
+			}
+		]
+	}
+}

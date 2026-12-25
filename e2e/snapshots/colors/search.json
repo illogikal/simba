@@ -1,0 +1,223 @@
+{
+	"presets": [
+		"Default",
+		"With suggestions",
+		"Collecting chips",
+		"Searching",
+		"Waiting for suggestions",
+		"Quiet",
+		"Full height",
+		"Invalid",
+		"Disabled"
+	],
+	"rows": {
+		"spectrum-Search: rgba(0, 0, 0, 0) | rgb(41, 41, 41) | rgb(41, 41, 41) | rgb(0, 0, 0)": {
+			"every preset": "light, express"
+		},
+		"spectrum-Textfield: rgba(0, 0, 0, 0) | rgb(41, 41, 41) | rgb(41, 41, 41) | rgb(0, 0, 0)": {
+			"every preset": "light, express"
+		},
+		"spectrum-Search-icon: rgba(0, 0, 0, 0) | rgb(41, 41, 41) | rgb(41, 41, 41) | rgb(41, 41, 41)": {
+			"Default": "light, express",
+			"With suggestions": "light, express",
+			"Collecting chips": "light, express",
+			"Searching": "light, express",
+			"Waiting for suggestions": "light, express",
+			"Quiet": "light, express",
+			"Full height": "light, express",
+			"Invalid": "light, express"
+		},
+		"spectrum-Textfield-input: rgb(255, 255, 255) | rgb(143, 143, 143) | rgb(41, 41, 41) | rgb(0, 0, 0)": {
+			"Default": "light, express",
+			"With suggestions": "light, express",
+			"Collecting chips": "light, express",
+			"Searching": "light, express",
+			"Waiting for suggestions": "light, express",
+			"Full height": "light, express"
+		},
+		"spectrum-Search-clearButton: rgba(0, 0, 0, 0) | rgb(41, 41, 41) | rgb(41, 41, 41) | rgb(0, 0, 0)": {
+			"every preset": "light, express"
+		},
+		"spectrum-Search: rgba(0, 0, 0, 0) | rgb(219, 219, 219) | rgb(219, 219, 219) | rgb(0, 0, 0)": {
+			"every preset": "dark"
+		},
+		"spectrum-Textfield: rgba(0, 0, 0, 0) | rgb(219, 219, 219) | rgb(219, 219, 219) | rgb(0, 0, 0)": {
+			"every preset": "dark"
+		},
+		"spectrum-Search-icon: rgba(0, 0, 0, 0) | rgb(219, 219, 219) | rgb(219, 219, 219) | rgb(219, 219, 219)": {
+			"Default": "dark",
+			"With suggestions": "dark",
+			"Collecting chips": "dark",
+			"Searching": "dark",
+			"Waiting for suggestions": "dark",
+			"Quiet": "dark",
+			"Full height": "dark",
+			"Invalid": "dark"
+		},
+		"spectrum-Textfield-input: rgb(17, 17, 17) | rgb(109, 109, 109) | rgb(219, 219, 219) | rgb(0, 0, 0)": {
+			"Default": "dark",
+			"With suggestions": "dark",
+			"Collecting chips": "dark",
+			"Searching": "dark",
+			"Waiting for suggestions": "dark",
+			"Full height": "dark"
+		},
+		"spectrum-Search-clearButton: rgba(0, 0, 0, 0) | rgb(219, 219, 219) | rgb(219, 219, 219) | rgb(0, 0, 0)": {
+			"every preset": "dark"
+		},
+		"spectrum-Search-tags: rgba(0, 0, 0, 0) | rgb(41, 41, 41) | rgb(41, 41, 41) | rgb(0, 0, 0)": {
+			"Collecting chips": "light, express"
+		},
+		"spectrum-Search-tag: rgb(248, 248, 248) | rgb(80, 80, 80) | rgb(80, 80, 80) | rgb(0, 0, 0)": {
+			"Collecting chips": "light ×2, express ×2"
+		},
+		"spectrum-Tag-itemLabel: rgba(0, 0, 0, 0) | rgb(80, 80, 80) | rgb(80, 80, 80) | rgb(0, 0, 0)": {
+			"Collecting chips": "light ×2, express ×2"
+		},
+		"spectrum-Tag-clearButton: rgba(0, 0, 0, 0) | rgb(80, 80, 80) | rgb(80, 80, 80) | rgb(0, 0, 0)": {
+			"Collecting chips": "light ×2, express ×2"
+		},
+		"spectrum-ClearButton: rgba(0, 0, 0, 0) | rgb(0, 0, 0) | rgb(41, 41, 41) | rgb(0, 0, 0)": {
+			"Collecting chips": "light ×2, express ×2",
+			"Waiting for suggestions": "light, express",
+			"Invalid": "light, express"
+		},
+		"spectrum-ClearButton-fill: rgba(0, 0, 0, 0) | rgb(41, 41, 41) | rgb(41, 41, 41) | rgb(0, 0, 0)": {
+			"Collecting chips": "light ×2, express ×2",
+			"Waiting for suggestions": "light, express",
+			"Invalid": "light, express"
+		},
+		"spectrum-ClearButton-icon: rgba(0, 0, 0, 0) | rgb(41, 41, 41) | rgb(41, 41, 41) | rgb(41, 41, 41)": {
+			"Collecting chips": "light ×2, express ×2",
+			"Waiting for suggestions": "light, express",
+			"Invalid": "light, express"
+		},
+		"spectrum-UIIcon--large: rgba(0, 0, 0, 0) | rgb(41, 41, 41) | rgb(41, 41, 41) | rgb(41, 41, 41)": {
+			"Collecting chips": "light ×2, express ×2",
+			"Waiting for suggestions": "light, express",
+			"Invalid": "light, express"
+		},
+		"spectrum-UIIcon--medium: rgba(0, 0, 0, 0) | rgb(41, 41, 41) | rgb(41, 41, 41) | rgb(41, 41, 41)": {
+			"Collecting chips": "light ×2, express ×2",
+			"Waiting for suggestions": "light, express",
+			"Invalid": "light, express"
+		},
+		"spectrum-Search-tags: rgba(0, 0, 0, 0) | rgb(219, 219, 219) | rgb(219, 219, 219) | rgb(0, 0, 0)": {
+			"Collecting chips": "dark"
+		},
+		"spectrum-Search-tag: rgb(27, 27, 27) | rgb(175, 175, 175) | rgb(175, 175, 175) | rgb(0, 0, 0)": {
+			"Collecting chips": "dark ×2"
+		},
+		"spectrum-Tag-itemLabel: rgba(0, 0, 0, 0) | rgb(175, 175, 175) | rgb(175, 175, 175) | rgb(0, 0, 0)": {
+			"Collecting chips": "dark ×2"
+		},
+		"spectrum-Tag-clearButton: rgba(0, 0, 0, 0) | rgb(175, 175, 175) | rgb(175, 175, 175) | rgb(0, 0, 0)": {
+			"Collecting chips": "dark ×2"
+		},
+		"spectrum-ClearButton: rgba(0, 0, 0, 0) | rgb(255, 255, 255) | rgb(219, 219, 219) | rgb(0, 0, 0)": {
+			"Collecting chips": "dark ×2",
+			"Waiting for suggestions": "dark",
+			"Invalid": "dark"
+		},
+		"spectrum-ClearButton-fill: rgba(0, 0, 0, 0) | rgb(219, 219, 219) | rgb(219, 219, 219) | rgb(0, 0, 0)": {
+			"Collecting chips": "dark ×2",
+			"Waiting for suggestions": "dark",
+			"Invalid": "dark"
+		},
+		"spectrum-ClearButton-icon: rgba(0, 0, 0, 0) | rgb(219, 219, 219) | rgb(219, 219, 219) | rgb(219, 219, 219)": {
+			"Collecting chips": "dark ×2",
+			"Waiting for suggestions": "dark",
+			"Invalid": "dark"
+		},
+		"spectrum-UIIcon--large: rgba(0, 0, 0, 0) | rgb(219, 219, 219) | rgb(219, 219, 219) | rgb(219, 219, 219)": {
+			"Collecting chips": "dark ×2",
+			"Waiting for suggestions": "dark",
+			"Invalid": "dark"
+		},
+		"spectrum-UIIcon--medium: rgba(0, 0, 0, 0) | rgb(219, 219, 219) | rgb(219, 219, 219) | rgb(219, 219, 219)": {
+			"Collecting chips": "dark ×2",
+			"Waiting for suggestions": "dark",
+			"Invalid": "dark"
+		},
+		"spectrum-Search-spinner: rgba(0, 0, 0, 0) | rgb(41, 41, 41) | rgb(41, 41, 41) | rgb(0, 0, 0)": {
+			"Searching": "light, express"
+		},
+		"spectrum-ProgressCircle-track: rgba(0, 0, 0, 0) | rgb(218, 218, 218) | rgb(41, 41, 41) | rgb(0, 0, 0)": {
+			"Searching": "light, express"
+		},
+		"spectrum-ProgressCircle-fills: rgba(0, 0, 0, 0) | rgb(41, 41, 41) | rgb(41, 41, 41) | rgb(0, 0, 0)": {
+			"Searching": "light, express"
+		},
+		"spectrum-ProgressCircle-fillMask1: rgba(0, 0, 0, 0) | rgb(41, 41, 41) | rgb(41, 41, 41) | rgb(0, 0, 0)": {
+			"Searching": "light, express"
+		},
+		"spectrum-ProgressCircle-fillSubMask1: rgba(0, 0, 0, 0) | rgb(41, 41, 41) | rgb(41, 41, 41) | rgb(0, 0, 0)": {
+			"Searching": "light, express"
+		},
+		"spectrum-ProgressCircle-fill: rgba(0, 0, 0, 0) | rgb(59, 99, 251) | rgb(41, 41, 41) | rgb(0, 0, 0)": {
+			"Searching": "light ×2, express ×2"
+		},
+		"spectrum-ProgressCircle-fillMask2: rgba(0, 0, 0, 0) | rgb(41, 41, 41) | rgb(41, 41, 41) | rgb(0, 0, 0)": {
+			"Searching": "light, express"
+		},
+		"spectrum-ProgressCircle-fillSubMask2: rgba(0, 0, 0, 0) | rgb(41, 41, 41) | rgb(41, 41, 41) | rgb(0, 0, 0)": {
+			"Searching": "light, express"
+		},
+		"spectrum-Search-spinner: rgba(0, 0, 0, 0) | rgb(219, 219, 219) | rgb(219, 219, 219) | rgb(0, 0, 0)": {
+			"Searching": "dark"
+		},
+		"spectrum-ProgressCircle-track: rgba(0, 0, 0, 0) | rgb(57, 57, 57) | rgb(219, 219, 219) | rgb(0, 0, 0)": {
+			"Searching": "dark"
+		},
+		"spectrum-ProgressCircle-fills: rgba(0, 0, 0, 0) | rgb(219, 219, 219) | rgb(219, 219, 219) | rgb(0, 0, 0)": {
+			"Searching": "dark"
+		},
+		"spectrum-ProgressCircle-fillMask1: rgba(0, 0, 0, 0) | rgb(219, 219, 219) | rgb(219, 219, 219) | rgb(0, 0, 0)": {
+			"Searching": "dark"
+		},
+		"spectrum-ProgressCircle-fillSubMask1: rgba(0, 0, 0, 0) | rgb(219, 219, 219) | rgb(219, 219, 219) | rgb(0, 0, 0)": {
+			"Searching": "dark"
+		},
+		"spectrum-ProgressCircle-fill: rgba(0, 0, 0, 0) | rgb(86, 129, 255) | rgb(219, 219, 219) | rgb(0, 0, 0)": {
+			"Searching": "dark ×2"
+		},
+		"spectrum-ProgressCircle-fillMask2: rgba(0, 0, 0, 0) | rgb(219, 219, 219) | rgb(219, 219, 219) | rgb(0, 0, 0)": {
+			"Searching": "dark"
+		},
+		"spectrum-ProgressCircle-fillSubMask2: rgba(0, 0, 0, 0) | rgb(219, 219, 219) | rgb(219, 219, 219) | rgb(0, 0, 0)": {
+			"Searching": "dark"
+		},
+		"spectrum-ClearButton-host: rgba(0, 0, 0, 0) | rgb(41, 41, 41) | rgb(41, 41, 41) | rgb(0, 0, 0)": {
+			"Waiting for suggestions": "light, express",
+			"Invalid": "light, express"
+		},
+		"spectrum-ClearButton-host: rgba(0, 0, 0, 0) | rgb(219, 219, 219) | rgb(219, 219, 219) | rgb(0, 0, 0)": {
+			"Waiting for suggestions": "dark",
+			"Invalid": "dark"
+		},
+		"spectrum-Textfield-input: rgba(0, 0, 0, 0) | rgb(143, 143, 143) | rgb(41, 41, 41) | rgb(0, 0, 0)": {
+			"Quiet": "light, express"
+		},
+		"spectrum-Textfield-input: rgba(0, 0, 0, 0) | rgb(109, 109, 109) | rgb(219, 219, 219) | rgb(0, 0, 0)": {
+			"Quiet": "dark"
+		},
+		"spectrum-Textfield-input: rgb(255, 255, 255) | rgb(215, 50, 32) | rgb(41, 41, 41) | rgb(0, 0, 0)": {
+			"Invalid": "light, express"
+		},
+		"spectrum-Textfield-input: rgb(17, 17, 17) | rgb(252, 67, 46) | rgb(219, 219, 219) | rgb(0, 0, 0)": {
+			"Invalid": "dark"
+		},
+		"spectrum-Search-icon: rgba(0, 0, 0, 0) | rgb(198, 198, 198) | rgb(198, 198, 198) | rgb(198, 198, 198)": {
+			"Disabled": "light, express"
+		},
+		"spectrum-Textfield-input: rgb(255, 255, 255) | rgb(218, 218, 218) | rgb(198, 198, 198) | rgb(0, 0, 0)": {
+			"Disabled": "light, express"
+		},
+		"spectrum-Search-icon: rgba(0, 0, 0, 0) | rgb(68, 68, 68) | rgb(68, 68, 68) | rgb(68, 68, 68)": {
+			"Disabled": "dark"
+		},
+		"spectrum-Textfield-input: rgb(17, 17, 17) | rgb(57, 57, 57) | rgb(68, 68, 68) | rgb(0, 0, 0)": {
+			"Disabled": "dark"
+		}
+	}
+}

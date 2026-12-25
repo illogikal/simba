@@ -1,0 +1,1162 @@
+{
+	"Labels above": {
+		"top": 0,
+		"height": 213,
+		"parts": [
+			{
+				"part": "spectrum-Form-fieldset",
+				"top": -350,
+				"height": 0
+			},
+			{
+				"part": "spectrum-Form-itemHost",
+				"top": -350,
+				"height": 0
+			},
+			{
+				"part": "spectrum-Form-item",
+				"top": 0,
+				"height": 57
+			},
+			{
+				"part": "spectrum-Form-itemLabel",
+				"top": 0,
+				"height": 25
+			},
+			{
+				"part": "spectrum-FieldLabel",
+				"top": 0,
+				"height": 25
+			},
+			{
+				"part": "spectrum-FieldLabel-required",
+				"top": 4,
+				"width": 12,
+				"height": 15
+			},
+			{
+				"part": "spectrum-FieldLabel-requiredIcon",
+				"top": 8,
+				"width": 8,
+				"height": 8
+			},
+			{
+				"part": "spectrum-UIIcon--large",
+				"top": -350,
+				"width": 0,
+				"height": 0
+			},
+			{
+				"part": "spectrum-UIIcon--medium",
+				"top": 9,
+				"width": 6,
+				"height": 6
+			},
+			{
+				"part": "spectrum-Form-itemField",
+				"top": 25,
+				"width": 242,
+				"height": 32
+			},
+			{
+				"part": "spectrum-TextField",
+				"top": 25,
+				"width": 242,
+				"height": 32
+			},
+			{
+				"part": "spectrum-Textfield",
+				"top": 25,
+				"width": 242,
+				"height": 32
+			},
+			{
+				"part": "spectrum-Textfield-input",
+				"top": 25,
+				"width": 242,
+				"height": 32
+			},
+			{
+				"part": "spectrum-TextField-end",
+				"top": 41,
+				"width": 0,
+				"height": 0
+			},
+			{
+				"part": "spectrum-Form-itemHost",
+				"top": -350,
+				"height": 0
+			},
+			{
+				"part": "spectrum-Form-item",
+				"top": 69,
+				"height": 57
+			},
+			{
+				"part": "spectrum-Form-itemLabel",
+				"top": 69,
+				"height": 25
+			},
+			{
+				"part": "spectrum-FieldLabel",
+				"top": 69,
+				"height": 25
+			},
+			{
+				"part": "spectrum-Form-itemField",
+				"top": 93,
+				"width": 242,
+				"height": 32
+			},
+			{
+				"part": "spectrum-TextField",
+				"top": 93,
+				"width": 242,
+				"height": 32
+			},
+			{
+				"part": "spectrum-Textfield",
+				"top": 93,
+				"width": 242,
+				"height": 32
+			},
+			{
+				"part": "spectrum-Textfield-input",
+				"top": 93,
+				"width": 242,
+				"height": 32
+			},
+			{
+				"part": "spectrum-TextField-end",
+				"top": 109,
+				"width": 0,
+				"height": 0
+			},
+			{
+				"part": "spectrum-Form-itemHost",
+				"top": -350,
+				"height": 0
+			},
+			{
+				"part": "spectrum-Form-item",
+				"top": 137,
+				"height": 32
+			},
+			{
+				"part": "spectrum-Form-itemField",
+				"top": 137,
+				"height": 32
+			},
+			{
+				"part": "spectrum-Checkbox-host",
+				"top": 137,
+				"height": 32
+			},
+			{
+				"part": "spectrum-Checkbox",
+				"top": 137,
+				"height": 32
+			},
+			{
+				"part": "spectrum-Checkbox-input",
+				"top": 137,
+				"width": 140,
+				"height": 32
+			},
+			{
+				"part": "spectrum-Checkbox-box",
+				"top": 146,
+				"width": 14,
+				"height": 14
+			},
+			{
+				"part": "spectrum-Checkbox-checkmark",
+				"top": 153,
+				"width": 0,
+				"height": 0
+			},
+			{
+				"part": "spectrum-UIIcon--large",
+				"top": -350,
+				"width": 0,
+				"height": 0
+			},
+			{
+				"part": "spectrum-UIIcon--medium",
+				"top": 153,
+				"width": 0,
+				"height": 0
+			},
+			{
+				"part": "spectrum-Checkbox-partialCheckmark",
+				"top": -350,
+				"width": 0,
+				"height": 0
+			},
+			{
+				"part": "spectrum-UIIcon--large",
+				"top": -350,
+				"width": 0,
+				"height": 0
+			},
+			{
+				"part": "spectrum-UIIcon--medium",
+				"top": -350,
+				"width": 0,
+				"height": 0
+			},
+			{
+				"part": "spectrum-Checkbox-label",
+				"top": 143,
+				"height": 18
+			},
+			{
+				"part": "spectrum-Form-itemHost",
+				"top": -350,
+				"height": 0
+			},
+			{
+				"part": "spectrum-Form-item",
+				"top": 181,
+				"height": 32
+			},
+			{
+				"part": "spectrum-Form-itemField",
+				"top": 181,
+				"height": 32
+			},
+			{
+				"part": "spectrum-ButtonGroup-host",
+				"top": 181,
+				"height": 32
+			},
+			{
+				"part": "spectrum-ButtonGroup",
+				"top": 181,
+				"height": 32
+			},
+			{
+				"part": "spectrum-Button-host",
+				"top": 181,
+				"height": 32
+			},
+			{
+				"part": "spectrum-Button",
+				"top": 181,
+				"height": 32
+			},
+			{
+				"part": "spectrum-Button-content",
+				"top": -350,
+				"height": 0
+			},
+			{
+				"part": "spectrum-Button-label",
+				"top": 183,
+				"height": 28
+			},
+			{
+				"part": "spectrum-Button-status",
+				"top": 180,
+				"width": 1,
+				"height": 1
+			},
+			{
+				"part": "spectrum-Button-host",
+				"top": 181,
+				"height": 32
+			},
+			{
+				"part": "spectrum-Button",
+				"top": 181,
+				"height": 32
+			},
+			{
+				"part": "spectrum-Button-content",
+				"top": -350,
+				"height": 0
+			},
+			{
+				"part": "spectrum-Button-label",
+				"top": 183,
+				"height": 28
+			},
+			{
+				"part": "spectrum-Button-status",
+				"top": 180,
+				"width": 1,
+				"height": 1
+			}
+		]
+	},
+	"Labels beside": {
+		"top": 0,
+		"height": 176,
+		"parts": [
+			{
+				"part": "spectrum-Form-fieldset",
+				"top": -350,
+				"height": 0
+			},
+			{
+				"part": "spectrum-Form-itemHost",
+				"top": -350,
+				"height": 0
+			},
+			{
+				"part": "spectrum-Form-item",
+				"top": -350,
+				"height": 0
+			},
+			{
+				"part": "spectrum-Form-itemLabel",
+				"top": 0,
+				"height": 32
+			},
+			{
+				"part": "spectrum-FieldLabel",
+				"top": 4,
+				"height": 25
+			},
+			{
+				"part": "spectrum-FieldLabel-required",
+				"top": 8,
+				"width": 12,
+				"height": 15
+			},
+			{
+				"part": "spectrum-FieldLabel-requiredIcon",
+				"top": 12,
+				"width": 8,
+				"height": 8
+			},
+			{
+				"part": "spectrum-UIIcon--large",
+				"top": -350,
+				"width": 0,
+				"height": 0
+			},
+			{
+				"part": "spectrum-UIIcon--medium",
+				"top": 13,
+				"width": 6,
+				"height": 6
+			},
+			{
+				"part": "spectrum-Form-itemField",
+				"top": 0,
+				"width": 242,
+				"height": 32
+			},
+			{
+				"part": "spectrum-TextField",
+				"top": 0,
+				"width": 242,
+				"height": 32
+			},
+			{
+				"part": "spectrum-Textfield",
+				"top": 0,
+				"width": 242,
+				"height": 32
+			},
+			{
+				"part": "spectrum-Textfield-input",
+				"top": 0,
+				"width": 242,
+				"height": 32
+			},
+			{
+				"part": "spectrum-TextField-end",
+				"top": 16,
+				"width": 0,
+				"height": 0
+			},
+			{
+				"part": "spectrum-Form-itemHost",
+				"top": -350,
+				"height": 0
+			},
+			{
+				"part": "spectrum-Form-item",
+				"top": -350,
+				"height": 0
+			},
+			{
+				"part": "spectrum-Form-itemLabel",
+				"top": 48,
+				"height": 32
+			},
+			{
+				"part": "spectrum-FieldLabel",
+				"top": 52,
+				"height": 25
+			},
+			{
+				"part": "spectrum-Form-itemField",
+				"top": 48,
+				"width": 242,
+				"height": 32
+			},
+			{
+				"part": "spectrum-TextField",
+				"top": 48,
+				"width": 242,
+				"height": 32
+			},
+			{
+				"part": "spectrum-Textfield",
+				"top": 48,
+				"width": 242,
+				"height": 32
+			},
+			{
+				"part": "spectrum-Textfield-input",
+				"top": 48,
+				"width": 242,
+				"height": 32
+			},
+			{
+				"part": "spectrum-TextField-end",
+				"top": 64,
+				"width": 0,
+				"height": 0
+			},
+			{
+				"part": "spectrum-Form-itemHost",
+				"top": -350,
+				"height": 0
+			},
+			{
+				"part": "spectrum-Form-item",
+				"top": -350,
+				"height": 0
+			},
+			{
+				"part": "spectrum-Form-itemField",
+				"top": 96,
+				"height": 32
+			},
+			{
+				"part": "spectrum-Checkbox-host",
+				"top": 96,
+				"height": 32
+			},
+			{
+				"part": "spectrum-Checkbox",
+				"top": 96,
+				"height": 32
+			},
+			{
+				"part": "spectrum-Checkbox-input",
+				"top": 96,
+				"width": 140,
+				"height": 32
+			},
+			{
+				"part": "spectrum-Checkbox-box",
+				"top": 105,
+				"width": 14,
+				"height": 14
+			},
+			{
+				"part": "spectrum-Checkbox-checkmark",
+				"top": 112,
+				"width": 0,
+				"height": 0
+			},
+			{
+				"part": "spectrum-UIIcon--large",
+				"top": -350,
+				"width": 0,
+				"height": 0
+			},
+			{
+				"part": "spectrum-UIIcon--medium",
+				"top": 112,
+				"width": 0,
+				"height": 0
+			},
+			{
+				"part": "spectrum-Checkbox-partialCheckmark",
+				"top": -350,
+				"width": 0,
+				"height": 0
+			},
+			{
+				"part": "spectrum-UIIcon--large",
+				"top": -350,
+				"width": 0,
+				"height": 0
+			},
+			{
+				"part": "spectrum-UIIcon--medium",
+				"top": -350,
+				"width": 0,
+				"height": 0
+			},
+			{
+				"part": "spectrum-Checkbox-label",
+				"top": 102,
+				"height": 18
+			},
+			{
+				"part": "spectrum-Form-itemHost",
+				"top": -350,
+				"height": 0
+			},
+			{
+				"part": "spectrum-Form-item",
+				"top": -350,
+				"height": 0
+			},
+			{
+				"part": "spectrum-Form-itemField",
+				"top": 144,
+				"height": 32
+			},
+			{
+				"part": "spectrum-ButtonGroup-host",
+				"top": 144,
+				"height": 32
+			},
+			{
+				"part": "spectrum-ButtonGroup",
+				"top": 144,
+				"height": 32
+			},
+			{
+				"part": "spectrum-Button-host",
+				"top": 144,
+				"height": 32
+			},
+			{
+				"part": "spectrum-Button",
+				"top": 144,
+				"height": 32
+			},
+			{
+				"part": "spectrum-Button-content",
+				"top": -350,
+				"height": 0
+			},
+			{
+				"part": "spectrum-Button-label",
+				"top": 146,
+				"height": 28
+			},
+			{
+				"part": "spectrum-Button-status",
+				"top": 143,
+				"width": 1,
+				"height": 1
+			},
+			{
+				"part": "spectrum-Button-host",
+				"top": 144,
+				"height": 32
+			},
+			{
+				"part": "spectrum-Button",
+				"top": 144,
+				"height": 32
+			},
+			{
+				"part": "spectrum-Button-content",
+				"top": -350,
+				"height": 0
+			},
+			{
+				"part": "spectrum-Button-label",
+				"top": 146,
+				"height": 28
+			},
+			{
+				"part": "spectrum-Button-status",
+				"top": 143,
+				"width": 1,
+				"height": 1
+			}
+		]
+	},
+	"Labels beside, at the end": {
+		"top": 0,
+		"height": 176,
+		"parts": [
+			{
+				"part": "spectrum-Form-fieldset",
+				"top": -350,
+				"height": 0
+			},
+			{
+				"part": "spectrum-Form-itemHost",
+				"top": -350,
+				"height": 0
+			},
+			{
+				"part": "spectrum-Form-item",
+				"top": -350,
+				"height": 0
+			},
+			{
+				"part": "spectrum-Form-itemLabel",
+				"top": 0,
+				"height": 32
+			},
+			{
+				"part": "spectrum-FieldLabel",
+				"top": 4,
+				"height": 25
+			},
+			{
+				"part": "spectrum-FieldLabel-required",
+				"top": 8,
+				"width": 12,
+				"height": 15
+			},
+			{
+				"part": "spectrum-FieldLabel-requiredIcon",
+				"top": 12,
+				"width": 8,
+				"height": 8
+			},
+			{
+				"part": "spectrum-UIIcon--large",
+				"top": -350,
+				"width": 0,
+				"height": 0
+			},
+			{
+				"part": "spectrum-UIIcon--medium",
+				"top": 13,
+				"width": 6,
+				"height": 6
+			},
+			{
+				"part": "spectrum-Form-itemField",
+				"top": 0,
+				"width": 242,
+				"height": 32
+			},
+			{
+				"part": "spectrum-TextField",
+				"top": 0,
+				"width": 242,
+				"height": 32
+			},
+			{
+				"part": "spectrum-Textfield",
+				"top": 0,
+				"width": 242,
+				"height": 32
+			},
+			{
+				"part": "spectrum-Textfield-input",
+				"top": 0,
+				"width": 242,
+				"height": 32
+			},
+			{
+				"part": "spectrum-TextField-end",
+				"top": 16,
+				"width": 0,
+				"height": 0
+			},
+			{
+				"part": "spectrum-Form-itemHost",
+				"top": -350,
+				"height": 0
+			},
+			{
+				"part": "spectrum-Form-item",
+				"top": -350,
+				"height": 0
+			},
+			{
+				"part": "spectrum-Form-itemLabel",
+				"top": 48,
+				"height": 32
+			},
+			{
+				"part": "spectrum-FieldLabel",
+				"top": 52,
+				"height": 25
+			},
+			{
+				"part": "spectrum-Form-itemField",
+				"top": 48,
+				"width": 242,
+				"height": 32
+			},
+			{
+				"part": "spectrum-TextField",
+				"top": 48,
+				"width": 242,
+				"height": 32
+			},
+			{
+				"part": "spectrum-Textfield",
+				"top": 48,
+				"width": 242,
+				"height": 32
+			},
+			{
+				"part": "spectrum-Textfield-input",
+				"top": 48,
+				"width": 242,
+				"height": 32
+			},
+			{
+				"part": "spectrum-TextField-end",
+				"top": 64,
+				"width": 0,
+				"height": 0
+			},
+			{
+				"part": "spectrum-Form-itemHost",
+				"top": -350,
+				"height": 0
+			},
+			{
+				"part": "spectrum-Form-item",
+				"top": -350,
+				"height": 0
+			},
+			{
+				"part": "spectrum-Form-itemField",
+				"top": 96,
+				"height": 32
+			},
+			{
+				"part": "spectrum-Checkbox-host",
+				"top": 96,
+				"height": 32
+			},
+			{
+				"part": "spectrum-Checkbox",
+				"top": 96,
+				"height": 32
+			},
+			{
+				"part": "spectrum-Checkbox-input",
+				"top": 96,
+				"width": 140,
+				"height": 32
+			},
+			{
+				"part": "spectrum-Checkbox-box",
+				"top": 105,
+				"width": 14,
+				"height": 14
+			},
+			{
+				"part": "spectrum-Checkbox-checkmark",
+				"top": 112,
+				"width": 0,
+				"height": 0
+			},
+			{
+				"part": "spectrum-UIIcon--large",
+				"top": -350,
+				"width": 0,
+				"height": 0
+			},
+			{
+				"part": "spectrum-UIIcon--medium",
+				"top": 112,
+				"width": 0,
+				"height": 0
+			},
+			{
+				"part": "spectrum-Checkbox-partialCheckmark",
+				"top": -350,
+				"width": 0,
+				"height": 0
+			},
+			{
+				"part": "spectrum-UIIcon--large",
+				"top": -350,
+				"width": 0,
+				"height": 0
+			},
+			{
+				"part": "spectrum-UIIcon--medium",
+				"top": -350,
+				"width": 0,
+				"height": 0
+			},
+			{
+				"part": "spectrum-Checkbox-label",
+				"top": 102,
+				"height": 18
+			},
+			{
+				"part": "spectrum-Form-itemHost",
+				"top": -350,
+				"height": 0
+			},
+			{
+				"part": "spectrum-Form-item",
+				"top": -350,
+				"height": 0
+			},
+			{
+				"part": "spectrum-Form-itemField",
+				"top": 144,
+				"height": 32
+			},
+			{
+				"part": "spectrum-ButtonGroup-host",
+				"top": 144,
+				"height": 32
+			},
+			{
+				"part": "spectrum-ButtonGroup",
+				"top": 144,
+				"height": 32
+			},
+			{
+				"part": "spectrum-Button-host",
+				"top": 144,
+				"height": 32
+			},
+			{
+				"part": "spectrum-Button",
+				"top": 144,
+				"height": 32
+			},
+			{
+				"part": "spectrum-Button-content",
+				"top": -350,
+				"height": 0
+			},
+			{
+				"part": "spectrum-Button-label",
+				"top": 146,
+				"height": 28
+			},
+			{
+				"part": "spectrum-Button-status",
+				"top": 143,
+				"width": 1,
+				"height": 1
+			},
+			{
+				"part": "spectrum-Button-host",
+				"top": 144,
+				"height": 32
+			},
+			{
+				"part": "spectrum-Button",
+				"top": 144,
+				"height": 32
+			},
+			{
+				"part": "spectrum-Button-content",
+				"top": -350,
+				"height": 0
+			},
+			{
+				"part": "spectrum-Button-label",
+				"top": 146,
+				"height": 28
+			},
+			{
+				"part": "spectrum-Button-status",
+				"top": 143,
+				"width": 1,
+				"height": 1
+			}
+		]
+	},
+	"Disabled": {
+		"top": 0,
+		"height": 213,
+		"parts": [
+			{
+				"part": "spectrum-Form-fieldset",
+				"top": -350,
+				"height": 0
+			},
+			{
+				"part": "spectrum-Form-itemHost",
+				"top": -350,
+				"height": 0
+			},
+			{
+				"part": "spectrum-Form-item",
+				"top": 0,
+				"height": 57
+			},
+			{
+				"part": "spectrum-Form-itemLabel",
+				"top": 0,
+				"height": 25
+			},
+			{
+				"part": "spectrum-FieldLabel",
+				"top": 0,
+				"height": 25
+			},
+			{
+				"part": "spectrum-FieldLabel-required",
+				"top": 4,
+				"width": 12,
+				"height": 15
+			},
+			{
+				"part": "spectrum-FieldLabel-requiredIcon",
+				"top": 8,
+				"width": 8,
+				"height": 8
+			},
+			{
+				"part": "spectrum-UIIcon--large",
+				"top": -350,
+				"width": 0,
+				"height": 0
+			},
+			{
+				"part": "spectrum-UIIcon--medium",
+				"top": 9,
+				"width": 6,
+				"height": 6
+			},
+			{
+				"part": "spectrum-Form-itemField",
+				"top": 25,
+				"width": 242,
+				"height": 32
+			},
+			{
+				"part": "spectrum-TextField",
+				"top": 25,
+				"width": 242,
+				"height": 32
+			},
+			{
+				"part": "spectrum-Textfield",
+				"top": 25,
+				"width": 242,
+				"height": 32
+			},
+			{
+				"part": "spectrum-Textfield-input",
+				"top": 25,
+				"width": 242,
+				"height": 32
+			},
+			{
+				"part": "spectrum-TextField-end",
+				"top": 41,
+				"width": 0,
+				"height": 0
+			},
+			{
+				"part": "spectrum-Form-itemHost",
+				"top": -350,
+				"height": 0
+			},
+			{
+				"part": "spectrum-Form-item",
+				"top": 69,
+				"height": 57
+			},
+			{
+				"part": "spectrum-Form-itemLabel",
+				"top": 69,
+				"height": 25
+			},
+			{
+				"part": "spectrum-FieldLabel",
+				"top": 69,
+				"height": 25
+			},
+			{
+				"part": "spectrum-Form-itemField",
+				"top": 93,
+				"width": 242,
+				"height": 32
+			},
+			{
+				"part": "spectrum-TextField",
+				"top": 93,
+				"width": 242,
+				"height": 32
+			},
+			{
+				"part": "spectrum-Textfield",
+				"top": 93,
+				"width": 242,
+				"height": 32
+			},
+			{
+				"part": "spectrum-Textfield-input",
+				"top": 93,
+				"width": 242,
+				"height": 32
+			},
+			{
+				"part": "spectrum-TextField-end",
+				"top": 109,
+				"width": 0,
+				"height": 0
+			},
+			{
+				"part": "spectrum-Form-itemHost",
+				"top": -350,
+				"height": 0
+			},
+			{
+				"part": "spectrum-Form-item",
+				"top": 137,
+				"height": 32
+			},
+			{
+				"part": "spectrum-Form-itemField",
+				"top": 137,
+				"height": 32
+			},
+			{
+				"part": "spectrum-Checkbox-host",
+				"top": 137,
+				"height": 32
+			},
+			{
+				"part": "spectrum-Checkbox",
+				"top": 137,
+				"height": 32
+			},
+			{
+				"part": "spectrum-Checkbox-input",
+				"top": 137,
+				"width": 140,
+				"height": 32
+			},
+			{
+				"part": "spectrum-Checkbox-box",
+				"top": 146,
+				"width": 14,
+				"height": 14
+			},
+			{
+				"part": "spectrum-Checkbox-checkmark",
+				"top": 153,
+				"width": 0,
+				"height": 0
+			},
+			{
+				"part": "spectrum-UIIcon--large",
+				"top": -350,
+				"width": 0,
+				"height": 0
+			},
+			{
+				"part": "spectrum-UIIcon--medium",
+				"top": 153,
+				"width": 0,
+				"height": 0
+			},
+			{
+				"part": "spectrum-Checkbox-partialCheckmark",
+				"top": -350,
+				"width": 0,
+				"height": 0
+			},
+			{
+				"part": "spectrum-UIIcon--large",
+				"top": -350,
+				"width": 0,
+				"height": 0
+			},
+			{
+				"part": "spectrum-UIIcon--medium",
+				"top": -350,
+				"width": 0,
+				"height": 0
+			},
+			{
+				"part": "spectrum-Checkbox-label",
+				"top": 143,
+				"height": 18
+			},
+			{
+				"part": "spectrum-Form-itemHost",
+				"top": -350,
+				"height": 0
+			},
+			{
+				"part": "spectrum-Form-item",
+				"top": 181,
+				"height": 32
+			},
+			{
+				"part": "spectrum-Form-itemField",
+				"top": 181,
+				"height": 32
+			},
+			{
+				"part": "spectrum-ButtonGroup-host",
+				"top": 181,
+				"height": 32
+			},
+			{
+				"part": "spectrum-ButtonGroup",
+				"top": 181,
+				"height": 32
+			},
+			{
+				"part": "spectrum-Button-host",
+				"top": 181,
+				"height": 32
+			},
+			{
+				"part": "spectrum-Button",
+				"top": 181,
+				"height": 32
+			},
+			{
+				"part": "spectrum-Button-content",
+				"top": -350,
+				"height": 0
+			},
+			{
+				"part": "spectrum-Button-label",
+				"top": 183,
+				"height": 28
+			},
+			{
+				"part": "spectrum-Button-status",
+				"top": 180,
+				"width": 1,
+				"height": 1
+			},
+			{
+				"part": "spectrum-Button-host",
+				"top": 181,
+				"height": 32
+			},
+			{
+				"part": "spectrum-Button",
+				"top": 181,
+				"height": 32
+			},
+			{
+				"part": "spectrum-Button-content",
+				"top": -350,
+				"height": 0
+			},
+			{
+				"part": "spectrum-Button-label",
+				"top": 183,
+				"height": 28
+			},
+			{
+				"part": "spectrum-Button-status",
+				"top": 180,
+				"width": 1,
+				"height": 1
+			}
+		]
+	}
+}

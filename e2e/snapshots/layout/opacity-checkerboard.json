@@ -1,0 +1,20 @@
+{
+	"Default": {
+		"top": 0,
+		"width": 160,
+		"height": 160,
+		"parts": []
+	},
+	"Small squares": {
+		"top": 0,
+		"width": 160,
+		"height": 160,
+		"parts": []
+	},
+	"Shifted": {
+		"top": 0,
+		"width": 160,
+		"height": 160,
+		"parts": []
+	}
+}

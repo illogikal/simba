@@ -1,0 +1,833 @@
+{
+	"presets": [
+		"Default",
+		"Japan",
+		"Britain",
+		"No postal code",
+		"Short",
+		"Country known",
+		"EU only",
+		"One country",
+		"EU, minus the islands",
+		"Note under the form",
+		"With an error"
+	],
+	"rows": {
+		"spectrum-AddressForm: rgba(0, 0, 0, 0) | rgb(41, 41, 41) | rgb(41, 41, 41) | rgb(0, 0, 0)": {
+			"every preset": "light, express"
+		},
+		"spectrum-AddressForm-row: rgba(0, 0, 0, 0) | rgb(41, 41, 41) | rgb(41, 41, 41) | rgb(0, 0, 0)": {
+			"Default": "light ×6, express ×6",
+			"Japan": "light ×5, express ×5",
+			"Britain": "light ×7, express ×7",
+			"No postal code": "light ×7, express ×7",
+			"Short": "light ×5, express ×5",
+			"Country known": "light ×5, express ×5",
+			"EU only": "light ×6, express ×6",
+			"One country": "light ×5, express ×5",
+			"EU, minus the islands": "light ×6, express ×6",
+			"Note under the form": "light ×5, express ×5",
+			"With an error": "light ×6, express ×6"
+		},
+		"spectrum-DataPicker-host: rgba(0, 0, 0, 0) | rgb(41, 41, 41) | rgb(41, 41, 41) | rgb(0, 0, 0)": {
+			"Default": "light ×2, express ×2",
+			"Japan": "light, express",
+			"Britain": "light, express",
+			"No postal code": "light, express",
+			"Short": "light ×2, express ×2",
+			"EU only": "light, express",
+			"One country": "light, express",
+			"EU, minus the islands": "light, express",
+			"Note under the form": "light ×2, express ×2",
+			"With an error": "light ×2, express ×2"
+		},
+		"spectrum-ComboBox-host: rgba(0, 0, 0, 0) | rgb(41, 41, 41) | rgb(41, 41, 41) | rgb(0, 0, 0)": {
+			"Default": "light ×2, express ×2",
+			"Japan": "light, express",
+			"Britain": "light, express",
+			"No postal code": "light, express",
+			"Short": "light ×2, express ×2",
+			"EU only": "light, express",
+			"One country": "light, express",
+			"EU, minus the islands": "light, express",
+			"Note under the form": "light ×2, express ×2",
+			"With an error": "light ×2, express ×2"
+		},
+		"spectrum-FieldLabel: rgba(0, 0, 0, 0) | rgb(80, 80, 80) | rgb(80, 80, 80) | rgb(0, 0, 0)": {
+			"Default": "light ×9, express ×9",
+			"Japan": "light ×9, express ×9",
+			"Britain": "light ×8, express ×8",
+			"No postal code": "light ×8, express ×8",
+			"Short": "light ×8, express ×8",
+			"Country known": "light ×7, express ×7",
+			"EU only": "light ×8, express ×8",
+			"One country": "light ×8, express ×8",
+			"EU, minus the islands": "light ×8, express ×8",
+			"Note under the form": "light ×9, express ×9",
+			"With an error": "light ×9, express ×9"
+		},
+		"spectrum-Combobox: rgba(0, 0, 0, 0) | rgb(41, 41, 41) | rgb(41, 41, 41) | rgb(0, 0, 0)": {
+			"Default": "light ×2, express ×2",
+			"Japan": "light, express",
+			"Britain": "light, express",
+			"No postal code": "light, express",
+			"Short": "light ×2, express ×2",
+			"EU only": "light, express",
+			"One country": "light, express",
+			"EU, minus the islands": "light, express",
+			"Note under the form": "light ×2, express ×2",
+			"With an error": "light ×2, express ×2"
+		},
+		"spectrum-Textfield: rgba(0, 0, 0, 0) | rgb(41, 41, 41) | rgb(41, 41, 41) | rgb(0, 0, 0)": {
+			"Default": "light ×9, express ×9",
+			"Japan": "light ×9, express ×9",
+			"Britain": "light ×8, express ×8",
+			"No postal code": "light ×8, express ×8",
+			"Short": "light ×8, express ×8",
+			"Country known": "light ×7, express ×7",
+			"EU only": "light ×8, express ×8",
+			"One country": "light ×8, express ×8",
+			"EU, minus the islands": "light ×8, express ×8",
+			"Note under the form": "light ×9, express ×9",
+			"With an error": "light ×9, express ×9"
+		},
+		"spectrum-Textfield-input: rgb(255, 255, 255) | rgb(143, 143, 143) | rgb(41, 41, 41) | rgb(0, 0, 0)": {
+			"Default": "light ×9, express ×9",
+			"Japan": "light ×9, express ×9",
+			"Britain": "light ×8, express ×8",
+			"No postal code": "light ×8, express ×8",
+			"Short": "light ×8, express ×8",
+			"Country known": "light ×7, express ×7",
+			"EU only": "light ×8, express ×8",
+			"One country": "light ×8, express ×8",
+			"EU, minus the islands": "light ×8, express ×8",
+			"Note under the form": "light ×9, express ×9",
+			"With an error": "light, express"
+		},
+		"spectrum-ComboBox-button: rgba(0, 0, 0, 0) | rgb(41, 41, 41) | rgb(41, 41, 41) | rgb(0, 0, 0)": {
+			"Default": "light ×2, express ×2",
+			"Japan": "light, express",
+			"Britain": "light, express",
+			"No postal code": "light, express",
+			"Short": "light ×2, express ×2",
+			"EU only": "light, express",
+			"One country": "light, express",
+			"EU, minus the islands": "light, express",
+			"Note under the form": "light ×2, express ×2",
+			"With an error": "light ×2, express ×2"
+		},
+		"spectrum-PickerButton: rgba(0, 0, 0, 0) | rgb(0, 0, 0) | rgb(0, 0, 0) | rgb(0, 0, 0)": {
+			"Default": "light ×2, express ×2",
+			"Japan": "light, express",
+			"Britain": "light, express",
+			"No postal code": "light, express",
+			"Short": "light ×2, express ×2",
+			"EU only": "light, express",
+			"One country": "light, express",
+			"EU, minus the islands": "light, express",
+			"Note under the form": "light ×2, express ×2",
+			"With an error": "light ×2, express ×2"
+		},
+		"spectrum-PickerButton-fill: rgb(233, 233, 233) | rgb(143, 143, 143) | rgb(0, 0, 0) | rgb(0, 0, 0)": {
+			"Default": "light ×2, express ×2",
+			"Japan": "light, express",
+			"Britain": "light, express",
+			"No postal code": "light, express",
+			"Short": "light ×2, express ×2",
+			"EU only": "light, express",
+			"One country": "light, express",
+			"EU, minus the islands": "light, express",
+			"Note under the form": "light ×2, express ×2",
+			"With an error": "light, express"
+		},
+		"spectrum-PickerButton-icon: rgba(0, 0, 0, 0) | rgb(41, 41, 41) | rgb(41, 41, 41) | rgb(41, 41, 41)": {
+			"Default": "light ×2, express ×2",
+			"Japan": "light, express",
+			"Britain": "light, express",
+			"No postal code": "light, express",
+			"Short": "light ×2, express ×2",
+			"EU only": "light, express",
+			"One country": "light, express",
+			"EU, minus the islands": "light, express",
+			"Note under the form": "light ×2, express ×2",
+			"With an error": "light ×2, express ×2"
+		},
+		"spectrum-UIIcon--large: rgba(0, 0, 0, 0) | rgb(41, 41, 41) | rgb(41, 41, 41) | rgb(41, 41, 41)": {
+			"Default": "light ×2, express ×2",
+			"Japan": "light, express",
+			"Britain": "light, express",
+			"No postal code": "light, express",
+			"Short": "light ×2, express ×2",
+			"EU only": "light, express",
+			"One country": "light, express",
+			"EU, minus the islands": "light, express",
+			"Note under the form": "light ×2, express ×2",
+			"With an error": "light ×2, express ×2"
+		},
+		"spectrum-UIIcon--medium: rgba(0, 0, 0, 0) | rgb(41, 41, 41) | rgb(41, 41, 41) | rgb(41, 41, 41)": {
+			"Default": "light ×2, express ×2",
+			"Japan": "light, express",
+			"Britain": "light, express",
+			"No postal code": "light, express",
+			"Short": "light ×2, express ×2",
+			"EU only": "light, express",
+			"One country": "light, express",
+			"EU, minus the islands": "light, express",
+			"Note under the form": "light ×2, express ×2",
+			"With an error": "light ×2, express ×2"
+		},
+		"spectrum-Popover-host: rgba(0, 0, 0, 0) | rgb(41, 41, 41) | rgb(41, 41, 41) | rgb(0, 0, 0)": {
+			"Default": "light ×2, express ×2",
+			"Japan": "light, express",
+			"Britain": "light, express",
+			"No postal code": "light, express",
+			"Short": "light ×2, express ×2",
+			"EU only": "light, express",
+			"One country": "light, express",
+			"EU, minus the islands": "light, express",
+			"Note under the form": "light ×2, express ×2",
+			"With an error": "light ×2, express ×2"
+		},
+		"spectrum-Popover-popup: rgba(0, 0, 0, 0) | rgb(41, 41, 41) | rgb(41, 41, 41) | rgb(0, 0, 0)": {
+			"Default": "light ×2, express ×2",
+			"Japan": "light, express",
+			"Britain": "light, express",
+			"No postal code": "light, express",
+			"Short": "light ×2, express ×2",
+			"EU only": "light, express",
+			"One country": "light, express",
+			"EU, minus the islands": "light, express",
+			"Note under the form": "light ×2, express ×2",
+			"With an error": "light ×2, express ×2"
+		},
+		"spectrum-Popover: rgb(255, 255, 255) | rgb(198, 198, 198) | rgb(41, 41, 41) | rgb(0, 0, 0)": {
+			"Default": "light ×2, express ×2",
+			"Japan": "light, express",
+			"Britain": "light, express",
+			"No postal code": "light, express",
+			"Short": "light ×2, express ×2",
+			"EU only": "light, express",
+			"One country": "light, express",
+			"EU, minus the islands": "light, express",
+			"Note under the form": "light ×2, express ×2",
+			"With an error": "light ×2, express ×2"
+		},
+		"spectrum-Menu: rgba(0, 0, 0, 0) | rgb(41, 41, 41) | rgb(41, 41, 41) | rgb(0, 0, 0)": {
+			"Default": "light ×2, express ×2",
+			"Japan": "light, express",
+			"Britain": "light, express",
+			"No postal code": "light, express",
+			"Short": "light ×2, express ×2",
+			"EU only": "light, express",
+			"One country": "light, express",
+			"EU, minus the islands": "light, express",
+			"Note under the form": "light ×2, express ×2",
+			"With an error": "light ×2, express ×2"
+		},
+		"spectrum-Menu-item: rgba(0, 0, 0, 0) | rgb(41, 41, 41) | rgb(41, 41, 41) | rgb(0, 0, 0)": {
+			"Default": "light ×306, express ×306",
+			"Japan": "light ×250, express ×250",
+			"Britain": "light ×250, express ×250",
+			"No postal code": "light ×250, express ×250",
+			"Short": "light ×306, express ×306",
+			"EU only": "light ×27, express ×27",
+			"One country": "light ×56, express ×56",
+			"EU, minus the islands": "light ×25, express ×25",
+			"Note under the form": "light ×17, express ×17",
+			"With an error": "light ×306, express ×306"
+		},
+		"spectrum-Menu-itemCheckbox: rgba(0, 0, 0, 0) | rgb(41, 41, 41) | rgb(41, 41, 41) | rgb(0, 0, 0)": {
+			"Default": "light ×306, express ×306",
+			"Japan": "light ×250, express ×250",
+			"Britain": "light ×250, express ×250",
+			"No postal code": "light ×250, express ×250",
+			"Short": "light ×306, express ×306",
+			"EU only": "light ×27, express ×27",
+			"One country": "light ×56, express ×56",
+			"EU, minus the islands": "light ×25, express ×25",
+			"Note under the form": "light ×17, express ×17",
+			"With an error": "light ×306, express ×306"
+		},
+		"spectrum-Checkbox-box: rgba(0, 0, 0, 0) | rgb(41, 41, 41) | rgb(41, 41, 41) | rgb(0, 0, 0)": {
+			"Default": "light ×306, express ×306",
+			"Japan": "light ×250, express ×250",
+			"Britain": "light ×250, express ×250",
+			"No postal code": "light ×250, express ×250",
+			"Short": "light ×306, express ×306",
+			"EU only": "light ×27, express ×27",
+			"One country": "light ×56, express ×56",
+			"EU, minus the islands": "light ×25, express ×25",
+			"Note under the form": "light ×17, express ×17",
+			"With an error": "light ×306, express ×306"
+		},
+		"spectrum-Checkbox-checkmark: rgba(0, 0, 0, 0) | rgb(248, 248, 248) | rgb(248, 248, 248) | rgb(248, 248, 248)": {
+			"Default": "light ×306, express ×306",
+			"Japan": "light ×250, express ×250",
+			"Britain": "light ×250, express ×250",
+			"No postal code": "light ×250, express ×250",
+			"Short": "light ×306, express ×306",
+			"EU only": "light ×27, express ×27",
+			"One country": "light ×56, express ×56",
+			"EU, minus the islands": "light ×25, express ×25",
+			"Note under the form": "light ×17, express ×17",
+			"With an error": "light ×306, express ×306"
+		},
+		"spectrum-UIIcon--large: rgba(0, 0, 0, 0) | rgb(248, 248, 248) | rgb(248, 248, 248) | rgb(248, 248, 248)": {
+			"Default": "light ×306, express ×306",
+			"Japan": "light ×250, express ×250",
+			"Britain": "light ×250, express ×250",
+			"No postal code": "light ×250, express ×250",
+			"Short": "light ×306, express ×306",
+			"EU only": "light ×27, express ×27",
+			"One country": "light ×56, express ×56",
+			"EU, minus the islands": "light ×25, express ×25",
+			"Note under the form": "light ×17, express ×17",
+			"With an error": "light ×306, express ×306"
+		},
+		"spectrum-UIIcon--medium: rgba(0, 0, 0, 0) | rgb(248, 248, 248) | rgb(248, 248, 248) | rgb(248, 248, 248)": {
+			"Default": "light ×306, express ×306",
+			"Japan": "light ×250, express ×250",
+			"Britain": "light ×250, express ×250",
+			"No postal code": "light ×250, express ×250",
+			"Short": "light ×306, express ×306",
+			"EU only": "light ×27, express ×27",
+			"One country": "light ×56, express ×56",
+			"EU, minus the islands": "light ×25, express ×25",
+			"Note under the form": "light ×17, express ×17",
+			"With an error": "light ×306, express ×306"
+		},
+		"spectrum-Menu-itemLabel: rgba(0, 0, 0, 0) | rgb(41, 41, 41) | rgb(41, 41, 41) | rgb(0, 0, 0)": {
+			"Default": "light ×306, express ×306",
+			"Japan": "light ×250, express ×250",
+			"Britain": "light ×250, express ×250",
+			"No postal code": "light ×250, express ×250",
+			"Short": "light ×306, express ×306",
+			"EU only": "light ×27, express ×27",
+			"One country": "light ×56, express ×56",
+			"EU, minus the islands": "light ×25, express ×25",
+			"Note under the form": "light ×17, express ×17",
+			"With an error": "light ×306, express ×306"
+		},
+		"spectrum-Menu-checkmark: rgba(0, 0, 0, 0) | rgb(59, 99, 251) | rgb(59, 99, 251) | rgb(59, 99, 251)": {
+			"Default": "light, express",
+			"Japan": "light, express",
+			"Britain": "light, express",
+			"No postal code": "light, express",
+			"Short": "light, express",
+			"EU only": "light, express",
+			"EU, minus the islands": "light, express",
+			"Note under the form": "light, express",
+			"With an error": "light, express"
+		},
+		"spectrum-UIIcon--large: rgba(0, 0, 0, 0) | rgb(59, 99, 251) | rgb(59, 99, 251) | rgb(59, 99, 251)": {
+			"Default": "light, express",
+			"Japan": "light, express",
+			"Britain": "light, express",
+			"No postal code": "light, express",
+			"Short": "light, express",
+			"EU only": "light, express",
+			"EU, minus the islands": "light, express",
+			"Note under the form": "light, express",
+			"With an error": "light, express"
+		},
+		"spectrum-UIIcon--medium: rgba(0, 0, 0, 0) | rgb(59, 99, 251) | rgb(59, 99, 251) | rgb(59, 99, 251)": {
+			"Default": "light, express",
+			"Japan": "light, express",
+			"Britain": "light, express",
+			"No postal code": "light, express",
+			"Short": "light, express",
+			"EU only": "light, express",
+			"EU, minus the islands": "light, express",
+			"Note under the form": "light, express",
+			"With an error": "light, express"
+		},
+		"spectrum-TextField: rgba(0, 0, 0, 0) | rgb(41, 41, 41) | rgb(41, 41, 41) | rgb(0, 0, 0)": {
+			"Default": "light ×7, express ×7",
+			"Japan": "light ×8, express ×8",
+			"Britain": "light ×7, express ×7",
+			"No postal code": "light ×7, express ×7",
+			"Short": "light ×6, express ×6",
+			"Country known": "light ×7, express ×7",
+			"EU only": "light ×7, express ×7",
+			"One country": "light ×7, express ×7",
+			"EU, minus the islands": "light ×7, express ×7",
+			"Note under the form": "light ×7, express ×7",
+			"With an error": "light ×7, express ×7"
+		},
+		"spectrum-TextField-labelRow: rgba(0, 0, 0, 0) | rgb(41, 41, 41) | rgb(41, 41, 41) | rgb(0, 0, 0)": {
+			"Default": "light ×7, express ×7",
+			"Japan": "light ×8, express ×8",
+			"Britain": "light ×7, express ×7",
+			"No postal code": "light ×7, express ×7",
+			"Short": "light ×6, express ×6",
+			"Country known": "light ×7, express ×7",
+			"EU only": "light ×7, express ×7",
+			"One country": "light ×7, express ×7",
+			"EU, minus the islands": "light ×7, express ×7",
+			"Note under the form": "light ×7, express ×7",
+			"With an error": "light ×7, express ×7"
+		},
+		"spectrum-TextField-label: rgba(0, 0, 0, 0) | rgb(41, 41, 41) | rgb(41, 41, 41) | rgb(0, 0, 0)": {
+			"Default": "light ×7, express ×7",
+			"Japan": "light ×8, express ×8",
+			"Britain": "light ×7, express ×7",
+			"No postal code": "light ×7, express ×7",
+			"Short": "light ×6, express ×6",
+			"Country known": "light ×7, express ×7",
+			"EU only": "light ×7, express ×7",
+			"One country": "light ×7, express ×7",
+			"EU, minus the islands": "light ×7, express ×7",
+			"Note under the form": "light ×7, express ×7",
+			"With an error": "light ×7, express ×7"
+		},
+		"spectrum-TextField-end: rgba(0, 0, 0, 0) | rgb(41, 41, 41) | rgb(41, 41, 41) | rgb(0, 0, 0)": {
+			"Default": "light ×7, express ×7",
+			"Japan": "light ×8, express ×8",
+			"Britain": "light ×7, express ×7",
+			"No postal code": "light ×7, express ×7",
+			"Short": "light ×6, express ×6",
+			"Country known": "light ×7, express ×7",
+			"EU only": "light ×7, express ×7",
+			"One country": "light ×7, express ×7",
+			"EU, minus the islands": "light ×7, express ×7",
+			"Note under the form": "light ×7, express ×7",
+			"With an error": "light ×7, express ×7"
+		},
+		"spectrum-AddressForm: rgba(0, 0, 0, 0) | rgb(219, 219, 219) | rgb(219, 219, 219) | rgb(0, 0, 0)": {
+			"every preset": "dark"
+		},
+		"spectrum-AddressForm-row: rgba(0, 0, 0, 0) | rgb(219, 219, 219) | rgb(219, 219, 219) | rgb(0, 0, 0)": {
+			"Default": "dark ×6",
+			"Japan": "dark ×5",
+			"Britain": "dark ×7",
+			"No postal code": "dark ×7",
+			"Short": "dark ×5",
+			"Country known": "dark ×5",
+			"EU only": "dark ×6",
+			"One country": "dark ×5",
+			"EU, minus the islands": "dark ×6",
+			"Note under the form": "dark ×5",
+			"With an error": "dark ×6"
+		},
+		"spectrum-DataPicker-host: rgba(0, 0, 0, 0) | rgb(219, 219, 219) | rgb(219, 219, 219) | rgb(0, 0, 0)": {
+			"Default": "dark ×2",
+			"Japan": "dark",
+			"Britain": "dark",
+			"No postal code": "dark",
+			"Short": "dark ×2",
+			"EU only": "dark",
+			"One country": "dark",
+			"EU, minus the islands": "dark",
+			"Note under the form": "dark ×2",
+			"With an error": "dark ×2"
+		},
+		"spectrum-ComboBox-host: rgba(0, 0, 0, 0) | rgb(219, 219, 219) | rgb(219, 219, 219) | rgb(0, 0, 0)": {
+			"Default": "dark ×2",
+			"Japan": "dark",
+			"Britain": "dark",
+			"No postal code": "dark",
+			"Short": "dark ×2",
+			"EU only": "dark",
+			"One country": "dark",
+			"EU, minus the islands": "dark",
+			"Note under the form": "dark ×2",
+			"With an error": "dark ×2"
+		},
+		"spectrum-FieldLabel: rgba(0, 0, 0, 0) | rgb(175, 175, 175) | rgb(175, 175, 175) | rgb(0, 0, 0)": {
+			"Default": "dark ×9",
+			"Japan": "dark ×9",
+			"Britain": "dark ×8",
+			"No postal code": "dark ×8",
+			"Short": "dark ×8",
+			"Country known": "dark ×7",
+			"EU only": "dark ×8",
+			"One country": "dark ×8",
+			"EU, minus the islands": "dark ×8",
+			"Note under the form": "dark ×9",
+			"With an error": "dark ×9"
+		},
+		"spectrum-Combobox: rgba(0, 0, 0, 0) | rgb(219, 219, 219) | rgb(219, 219, 219) | rgb(0, 0, 0)": {
+			"Default": "dark ×2",
+			"Japan": "dark",
+			"Britain": "dark",
+			"No postal code": "dark",
+			"Short": "dark ×2",
+			"EU only": "dark",
+			"One country": "dark",
+			"EU, minus the islands": "dark",
+			"Note under the form": "dark ×2",
+			"With an error": "dark ×2"
+		},
+		"spectrum-Textfield: rgba(0, 0, 0, 0) | rgb(219, 219, 219) | rgb(219, 219, 219) | rgb(0, 0, 0)": {
+			"Default": "dark ×9",
+			"Japan": "dark ×9",
+			"Britain": "dark ×8",
+			"No postal code": "dark ×8",
+			"Short": "dark ×8",
+			"Country known": "dark ×7",
+			"EU only": "dark ×8",
+			"One country": "dark ×8",
+			"EU, minus the islands": "dark ×8",
+			"Note under the form": "dark ×9",
+			"With an error": "dark ×9"
+		},
+		"spectrum-Textfield-input: rgb(17, 17, 17) | rgb(109, 109, 109) | rgb(219, 219, 219) | rgb(0, 0, 0)": {
+			"Default": "dark ×9",
+			"Japan": "dark ×9",
+			"Britain": "dark ×8",
+			"No postal code": "dark ×8",
+			"Short": "dark ×8",
+			"Country known": "dark ×7",
+			"EU only": "dark ×8",
+			"One country": "dark ×8",
+			"EU, minus the islands": "dark ×8",
+			"Note under the form": "dark ×9",
+			"With an error": "dark"
+		},
+		"spectrum-ComboBox-button: rgba(0, 0, 0, 0) | rgb(219, 219, 219) | rgb(219, 219, 219) | rgb(0, 0, 0)": {
+			"Default": "dark ×2",
+			"Japan": "dark",
+			"Britain": "dark",
+			"No postal code": "dark",
+			"Short": "dark ×2",
+			"EU only": "dark",
+			"One country": "dark",
+			"EU, minus the islands": "dark",
+			"Note under the form": "dark ×2",
+			"With an error": "dark ×2"
+		},
+		"spectrum-PickerButton: rgba(0, 0, 0, 0) | rgb(255, 255, 255) | rgb(255, 255, 255) | rgb(0, 0, 0)": {
+			"Default": "dark ×2",
+			"Japan": "dark",
+			"Britain": "dark",
+			"No postal code": "dark",
+			"Short": "dark ×2",
+			"EU only": "dark",
+			"One country": "dark",
+			"EU, minus the islands": "dark",
+			"Note under the form": "dark ×2",
+			"With an error": "dark ×2"
+		},
+		"spectrum-PickerButton-fill: rgb(44, 44, 44) | rgb(109, 109, 109) | rgb(255, 255, 255) | rgb(0, 0, 0)": {
+			"Default": "dark ×2",
+			"Japan": "dark",
+			"Britain": "dark",
+			"No postal code": "dark",
+			"Short": "dark ×2",
+			"EU only": "dark",
+			"One country": "dark",
+			"EU, minus the islands": "dark",
+			"Note under the form": "dark ×2",
+			"With an error": "dark"
+		},
+		"spectrum-PickerButton-icon: rgba(0, 0, 0, 0) | rgb(219, 219, 219) | rgb(219, 219, 219) | rgb(219, 219, 219)": {
+			"Default": "dark ×2",
+			"Japan": "dark",
+			"Britain": "dark",
+			"No postal code": "dark",
+			"Short": "dark ×2",
+			"EU only": "dark",
+			"One country": "dark",
+			"EU, minus the islands": "dark",
+			"Note under the form": "dark ×2",
+			"With an error": "dark ×2"
+		},
+		"spectrum-UIIcon--large: rgba(0, 0, 0, 0) | rgb(219, 219, 219) | rgb(219, 219, 219) | rgb(219, 219, 219)": {
+			"Default": "dark ×2",
+			"Japan": "dark",
+			"Britain": "dark",
+			"No postal code": "dark",
+			"Short": "dark ×2",
+			"EU only": "dark",
+			"One country": "dark",
+			"EU, minus the islands": "dark",
+			"Note under the form": "dark ×2",
+			"With an error": "dark ×2"
+		},
+		"spectrum-UIIcon--medium: rgba(0, 0, 0, 0) | rgb(219, 219, 219) | rgb(219, 219, 219) | rgb(219, 219, 219)": {
+			"Default": "dark ×2",
+			"Japan": "dark",
+			"Britain": "dark",
+			"No postal code": "dark",
+			"Short": "dark ×2",
+			"EU only": "dark",
+			"One country": "dark",
+			"EU, minus the islands": "dark",
+			"Note under the form": "dark ×2",
+			"With an error": "dark ×2"
+		},
+		"spectrum-Popover-host: rgba(0, 0, 0, 0) | rgb(219, 219, 219) | rgb(219, 219, 219) | rgb(0, 0, 0)": {
+			"Default": "dark ×2",
+			"Japan": "dark",
+			"Britain": "dark",
+			"No postal code": "dark",
+			"Short": "dark ×2",
+			"EU only": "dark",
+			"One country": "dark",
+			"EU, minus the islands": "dark",
+			"Note under the form": "dark ×2",
+			"With an error": "dark ×2"
+		},
+		"spectrum-Popover-popup: rgba(0, 0, 0, 0) | rgb(219, 219, 219) | rgb(219, 219, 219) | rgb(0, 0, 0)": {
+			"Default": "dark ×2",
+			"Japan": "dark",
+			"Britain": "dark",
+			"No postal code": "dark",
+			"Short": "dark ×2",
+			"EU only": "dark",
+			"One country": "dark",
+			"EU, minus the islands": "dark",
+			"Note under the form": "dark ×2",
+			"With an error": "dark ×2"
+		},
+		"spectrum-Popover: rgb(34, 34, 34) | rgb(68, 68, 68) | rgb(219, 219, 219) | rgb(0, 0, 0)": {
+			"Default": "dark ×2",
+			"Japan": "dark",
+			"Britain": "dark",
+			"No postal code": "dark",
+			"Short": "dark ×2",
+			"EU only": "dark",
+			"One country": "dark",
+			"EU, minus the islands": "dark",
+			"Note under the form": "dark ×2",
+			"With an error": "dark ×2"
+		},
+		"spectrum-Menu: rgba(0, 0, 0, 0) | rgb(219, 219, 219) | rgb(219, 219, 219) | rgb(0, 0, 0)": {
+			"Default": "dark ×2",
+			"Japan": "dark",
+			"Britain": "dark",
+			"No postal code": "dark",
+			"Short": "dark ×2",
+			"EU only": "dark",
+			"One country": "dark",
+			"EU, minus the islands": "dark",
+			"Note under the form": "dark ×2",
+			"With an error": "dark ×2"
+		},
+		"spectrum-Menu-item: rgba(0, 0, 0, 0) | rgb(219, 219, 219) | rgb(219, 219, 219) | rgb(0, 0, 0)": {
+			"Default": "dark ×306",
+			"Japan": "dark ×250",
+			"Britain": "dark ×250",
+			"No postal code": "dark ×250",
+			"Short": "dark ×306",
+			"EU only": "dark ×27",
+			"One country": "dark ×56",
+			"EU, minus the islands": "dark ×25",
+			"Note under the form": "dark ×17",
+			"With an error": "dark ×306"
+		},
+		"spectrum-Menu-itemCheckbox: rgba(0, 0, 0, 0) | rgb(219, 219, 219) | rgb(219, 219, 219) | rgb(0, 0, 0)": {
+			"Default": "dark ×306",
+			"Japan": "dark ×250",
+			"Britain": "dark ×250",
+			"No postal code": "dark ×250",
+			"Short": "dark ×306",
+			"EU only": "dark ×27",
+			"One country": "dark ×56",
+			"EU, minus the islands": "dark ×25",
+			"Note under the form": "dark ×17",
+			"With an error": "dark ×306"
+		},
+		"spectrum-Checkbox-box: rgba(0, 0, 0, 0) | rgb(219, 219, 219) | rgb(219, 219, 219) | rgb(0, 0, 0)": {
+			"Default": "dark ×306",
+			"Japan": "dark ×250",
+			"Britain": "dark ×250",
+			"No postal code": "dark ×250",
+			"Short": "dark ×306",
+			"EU only": "dark ×27",
+			"One country": "dark ×56",
+			"EU, minus the islands": "dark ×25",
+			"Note under the form": "dark ×17",
+			"With an error": "dark ×306"
+		},
+		"spectrum-Checkbox-checkmark: rgba(0, 0, 0, 0) | rgb(27, 27, 27) | rgb(27, 27, 27) | rgb(27, 27, 27)": {
+			"Default": "dark ×306",
+			"Japan": "dark ×250",
+			"Britain": "dark ×250",
+			"No postal code": "dark ×250",
+			"Short": "dark ×306",
+			"EU only": "dark ×27",
+			"One country": "dark ×56",
+			"EU, minus the islands": "dark ×25",
+			"Note under the form": "dark ×17",
+			"With an error": "dark ×306"
+		},
+		"spectrum-UIIcon--large: rgba(0, 0, 0, 0) | rgb(27, 27, 27) | rgb(27, 27, 27) | rgb(27, 27, 27)": {
+			"Default": "dark ×306",
+			"Japan": "dark ×250",
+			"Britain": "dark ×250",
+			"No postal code": "dark ×250",
+			"Short": "dark ×306",
+			"EU only": "dark ×27",
+			"One country": "dark ×56",
+			"EU, minus the islands": "dark ×25",
+			"Note under the form": "dark ×17",
+			"With an error": "dark ×306"
+		},
+		"spectrum-UIIcon--medium: rgba(0, 0, 0, 0) | rgb(27, 27, 27) | rgb(27, 27, 27) | rgb(27, 27, 27)": {
+			"Default": "dark ×306",
+			"Japan": "dark ×250",
+			"Britain": "dark ×250",
+			"No postal code": "dark ×250",
+			"Short": "dark ×306",
+			"EU only": "dark ×27",
+			"One country": "dark ×56",
+			"EU, minus the islands": "dark ×25",
+			"Note under the form": "dark ×17",
+			"With an error": "dark ×306"
+		},
+		"spectrum-Menu-itemLabel: rgba(0, 0, 0, 0) | rgb(219, 219, 219) | rgb(219, 219, 219) | rgb(0, 0, 0)": {
+			"Default": "dark ×306",
+			"Japan": "dark ×250",
+			"Britain": "dark ×250",
+			"No postal code": "dark ×250",
+			"Short": "dark ×306",
+			"EU only": "dark ×27",
+			"One country": "dark ×56",
+			"EU, minus the islands": "dark ×25",
+			"Note under the form": "dark ×17",
+			"With an error": "dark ×306"
+		},
+		"spectrum-Menu-checkmark: rgba(0, 0, 0, 0) | rgb(86, 129, 255) | rgb(86, 129, 255) | rgb(86, 129, 255)": {
+			"Default": "dark",
+			"Japan": "dark",
+			"Britain": "dark",
+			"No postal code": "dark",
+			"Short": "dark",
+			"EU only": "dark",
+			"EU, minus the islands": "dark",
+			"Note under the form": "dark",
+			"With an error": "dark"
+		},
+		"spectrum-UIIcon--large: rgba(0, 0, 0, 0) | rgb(86, 129, 255) | rgb(86, 129, 255) | rgb(86, 129, 255)": {
+			"Default": "dark",
+			"Japan": "dark",
+			"Britain": "dark",
+			"No postal code": "dark",
+			"Short": "dark",
+			"EU only": "dark",
+			"EU, minus the islands": "dark",
+			"Note under the form": "dark",
+			"With an error": "dark"
+		},
+		"spectrum-UIIcon--medium: rgba(0, 0, 0, 0) | rgb(86, 129, 255) | rgb(86, 129, 255) | rgb(86, 129, 255)": {
+			"Default": "dark",
+			"Japan": "dark",
+			"Britain": "dark",
+			"No postal code": "dark",
+			"Short": "dark",
+			"EU only": "dark",
+			"EU, minus the islands": "dark",
+			"Note under the form": "dark",
+			"With an error": "dark"
+		},
+		"spectrum-TextField: rgba(0, 0, 0, 0) | rgb(219, 219, 219) | rgb(219, 219, 219) | rgb(0, 0, 0)": {
+			"Default": "dark ×7",
+			"Japan": "dark ×8",
+			"Britain": "dark ×7",
+			"No postal code": "dark ×7",
+			"Short": "dark ×6",
+			"Country known": "dark ×7",
+			"EU only": "dark ×7",
+			"One country": "dark ×7",
+			"EU, minus the islands": "dark ×7",
+			"Note under the form": "dark ×7",
+			"With an error": "dark ×7"
+		},
+		"spectrum-TextField-labelRow: rgba(0, 0, 0, 0) | rgb(219, 219, 219) | rgb(219, 219, 219) | rgb(0, 0, 0)": {
+			"Default": "dark ×7",
+			"Japan": "dark ×8",
+			"Britain": "dark ×7",
+			"No postal code": "dark ×7",
+			"Short": "dark ×6",
+			"Country known": "dark ×7",
+			"EU only": "dark ×7",
+			"One country": "dark ×7",
+			"EU, minus the islands": "dark ×7",
+			"Note under the form": "dark ×7",
+			"With an error": "dark ×7"
+		},
+		"spectrum-TextField-label: rgba(0, 0, 0, 0) | rgb(219, 219, 219) | rgb(219, 219, 219) | rgb(0, 0, 0)": {
+			"Default": "dark ×7",
+			"Japan": "dark ×8",
+			"Britain": "dark ×7",
+			"No postal code": "dark ×7",
+			"Short": "dark ×6",
+			"Country known": "dark ×7",
+			"EU only": "dark ×7",
+			"One country": "dark ×7",
+			"EU, minus the islands": "dark ×7",
+			"Note under the form": "dark ×7",
+			"With an error": "dark ×7"
+		},
+		"spectrum-TextField-end: rgba(0, 0, 0, 0) | rgb(219, 219, 219) | rgb(219, 219, 219) | rgb(0, 0, 0)": {
+			"Default": "dark ×7",
+			"Japan": "dark ×8",
+			"Britain": "dark ×7",
+			"No postal code": "dark ×7",
+			"Short": "dark ×6",
+			"Country known": "dark ×7",
+			"EU only": "dark ×7",
+			"One country": "dark ×7",
+			"EU, minus the islands": "dark ×7",
+			"Note under the form": "dark ×7",
+			"With an error": "dark ×7"
+		},
+		"spectrum-ComboBox-help: rgba(0, 0, 0, 0) | rgb(80, 80, 80) | rgb(80, 80, 80) | rgb(0, 0, 0)": {
+			"EU, minus the islands": "light, express"
+		},
+		"spectrum-HelpText-text: rgba(0, 0, 0, 0) | rgb(80, 80, 80) | rgb(80, 80, 80) | rgb(0, 0, 0)": {
+			"EU, minus the islands": "light, express",
+			"Note under the form": "light, express"
+		},
+		"spectrum-ComboBox-help: rgba(0, 0, 0, 0) | rgb(175, 175, 175) | rgb(175, 175, 175) | rgb(0, 0, 0)": {
+			"EU, minus the islands": "dark"
+		},
+		"spectrum-HelpText-text: rgba(0, 0, 0, 0) | rgb(175, 175, 175) | rgb(175, 175, 175) | rgb(0, 0, 0)": {
+			"EU, minus the islands": "dark",
+			"Note under the form": "dark"
+		},
+		"spectrum-AddressForm-note: rgba(0, 0, 0, 0) | rgb(80, 80, 80) | rgb(80, 80, 80) | rgb(0, 0, 0)": {
+			"Note under the form": "light, express"
+		},
+		"spectrum-AddressForm-note: rgba(0, 0, 0, 0) | rgb(175, 175, 175) | rgb(175, 175, 175) | rgb(0, 0, 0)": {
+			"Note under the form": "dark"
+		},
+		"spectrum-Textfield-validationIcon: rgba(0, 0, 0, 0) | rgb(240, 56, 35) | rgb(240, 56, 35) | rgb(240, 56, 35)": {
+			"With an error": "light ×8, express ×8"
+		},
+		"spectrum-Textfield-input: rgb(255, 255, 255) | rgb(215, 50, 32) | rgb(41, 41, 41) | rgb(0, 0, 0)": {
+			"With an error": "light ×8, express ×8"
+		},
+		"spectrum-PickerButton-fill: rgb(233, 233, 233) | rgb(215, 50, 32) | rgb(0, 0, 0) | rgb(0, 0, 0)": {
+			"With an error": "light, express"
+		},
+		"spectrum-TextField-help: rgba(0, 0, 0, 0) | rgb(215, 50, 32) | rgb(215, 50, 32) | rgb(0, 0, 0)": {
+			"With an error": "light, express"
+		},
+		"spectrum-HelpText-text: rgba(0, 0, 0, 0) | rgb(215, 50, 32) | rgb(215, 50, 32) | rgb(0, 0, 0)": {
+			"With an error": "light ×2, express ×2"
+		},
+		"spectrum-AddressForm-help: rgba(0, 0, 0, 0) | rgb(215, 50, 32) | rgb(215, 50, 32) | rgb(0, 0, 0)": {
+			"With an error": "light, express"
+		},
+		"spectrum-Textfield-validationIcon: rgba(0, 0, 0, 0) | rgb(252, 67, 46) | rgb(252, 67, 46) | rgb(252, 67, 46)": {
+			"With an error": "dark ×8"
+		},
+		"spectrum-Textfield-input: rgb(17, 17, 17) | rgb(252, 67, 46) | rgb(219, 219, 219) | rgb(0, 0, 0)": {
+			"With an error": "dark ×8"
+		},
+		"spectrum-PickerButton-fill: rgb(44, 44, 44) | rgb(252, 67, 46) | rgb(255, 255, 255) | rgb(0, 0, 0)": {
+			"With an error": "dark"
+		},
+		"spectrum-TextField-help: rgba(0, 0, 0, 0) | rgb(252, 67, 46) | rgb(252, 67, 46) | rgb(0, 0, 0)": {
+			"With an error": "dark"
+		},
+		"spectrum-HelpText-text: rgba(0, 0, 0, 0) | rgb(252, 67, 46) | rgb(252, 67, 46) | rgb(0, 0, 0)": {
+			"With an error": "dark ×2"
+		},
+		"spectrum-AddressForm-help: rgba(0, 0, 0, 0) | rgb(252, 67, 46) | rgb(252, 67, 46) | rgb(0, 0, 0)": {
+			"With an error": "dark"
+		}
+	}
+}

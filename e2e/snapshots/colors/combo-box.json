@@ -1,0 +1,292 @@
+{
+	"presets": [
+		"Multiple",
+		"Valid",
+		"Default",
+		"Matching the start",
+		"Quiet",
+		"Label beside it",
+		"Loading",
+		"Wrong"
+	],
+	"rows": {
+		"spectrum-ComboBox-host: rgba(0, 0, 0, 0) | rgb(41, 41, 41) | rgb(41, 41, 41) | rgb(0, 0, 0)": {
+			"every preset": "light, express"
+		},
+		"spectrum-FieldLabel: rgba(0, 0, 0, 0) | rgb(80, 80, 80) | rgb(80, 80, 80) | rgb(0, 0, 0)": {
+			"every preset": "light, express"
+		},
+		"spectrum-Combobox: rgba(0, 0, 0, 0) | rgb(41, 41, 41) | rgb(41, 41, 41) | rgb(0, 0, 0)": {
+			"every preset": "light, express"
+		},
+		"spectrum-Textfield: rgba(0, 0, 0, 0) | rgb(41, 41, 41) | rgb(41, 41, 41) | rgb(0, 0, 0)": {
+			"every preset": "light, express"
+		},
+		"spectrum-Textfield-input: rgb(255, 255, 255) | rgb(143, 143, 143) | rgb(41, 41, 41) | rgb(0, 0, 0)": {
+			"Multiple": "light, express",
+			"Valid": "light, express",
+			"Default": "light, express",
+			"Matching the start": "light, express",
+			"Label beside it": "light, express",
+			"Loading": "light, express"
+		},
+		"spectrum-ComboBox-button: rgba(0, 0, 0, 0) | rgb(41, 41, 41) | rgb(41, 41, 41) | rgb(0, 0, 0)": {
+			"every preset": "light, express"
+		},
+		"spectrum-PickerButton: rgba(0, 0, 0, 0) | rgb(0, 0, 0) | rgb(0, 0, 0) | rgb(0, 0, 0)": {
+			"every preset": "light, express"
+		},
+		"spectrum-PickerButton-fill: rgb(233, 233, 233) | rgb(143, 143, 143) | rgb(0, 0, 0) | rgb(0, 0, 0)": {
+			"Multiple": "light, express",
+			"Valid": "light, express",
+			"Default": "light, express",
+			"Matching the start": "light, express",
+			"Label beside it": "light, express",
+			"Loading": "light, express"
+		},
+		"spectrum-PickerButton-icon: rgba(0, 0, 0, 0) | rgb(41, 41, 41) | rgb(41, 41, 41) | rgb(41, 41, 41)": {
+			"every preset": "light, express"
+		},
+		"spectrum-UIIcon--large: rgba(0, 0, 0, 0) | rgb(41, 41, 41) | rgb(41, 41, 41) | rgb(41, 41, 41)": {
+			"every preset": "light, express"
+		},
+		"spectrum-UIIcon--medium: rgba(0, 0, 0, 0) | rgb(41, 41, 41) | rgb(41, 41, 41) | rgb(41, 41, 41)": {
+			"every preset": "light, express"
+		},
+		"spectrum-Popover-host: rgba(0, 0, 0, 0) | rgb(41, 41, 41) | rgb(41, 41, 41) | rgb(0, 0, 0)": {
+			"every preset": "light, express"
+		},
+		"spectrum-Popover-popup: rgba(0, 0, 0, 0) | rgb(41, 41, 41) | rgb(41, 41, 41) | rgb(0, 0, 0)": {
+			"every preset": "light, express"
+		},
+		"spectrum-Popover: rgb(255, 255, 255) | rgb(198, 198, 198) | rgb(41, 41, 41) | rgb(0, 0, 0)": {
+			"every preset": "light, express"
+		},
+		"spectrum-Menu: rgba(0, 0, 0, 0) | rgb(41, 41, 41) | rgb(41, 41, 41) | rgb(0, 0, 0)": {
+			"every preset": "light, express"
+		},
+		"spectrum-Menu-item: rgba(0, 0, 0, 0) | rgb(41, 41, 41) | rgb(41, 41, 41) | rgb(0, 0, 0)": {
+			"every preset": "light ×7, express ×7"
+		},
+		"spectrum-Menu-itemCheckbox: rgba(0, 0, 0, 0) | rgb(41, 41, 41) | rgb(41, 41, 41) | rgb(0, 0, 0)": {
+			"every preset": "light ×7, express ×7"
+		},
+		"spectrum-Checkbox-box: rgba(0, 0, 0, 0) | rgb(41, 41, 41) | rgb(41, 41, 41) | rgb(0, 0, 0)": {
+			"every preset": "light ×7, express ×7"
+		},
+		"spectrum-Checkbox-checkmark: rgba(0, 0, 0, 0) | rgb(248, 248, 248) | rgb(248, 248, 248) | rgb(248, 248, 248)": {
+			"every preset": "light ×7, express ×7"
+		},
+		"spectrum-UIIcon--large: rgba(0, 0, 0, 0) | rgb(248, 248, 248) | rgb(248, 248, 248) | rgb(248, 248, 248)": {
+			"every preset": "light ×7, express ×7"
+		},
+		"spectrum-UIIcon--medium: rgba(0, 0, 0, 0) | rgb(248, 248, 248) | rgb(248, 248, 248) | rgb(248, 248, 248)": {
+			"every preset": "light ×7, express ×7"
+		},
+		"spectrum-Menu-itemLabel: rgba(0, 0, 0, 0) | rgb(41, 41, 41) | rgb(41, 41, 41) | rgb(0, 0, 0)": {
+			"every preset": "light ×7, express ×7"
+		},
+		"spectrum-Menu-checkmark: rgba(0, 0, 0, 0) | rgb(59, 99, 251) | rgb(59, 99, 251) | rgb(59, 99, 251)": {
+			"Multiple": "light ×2, express ×2",
+			"Valid": "light, express"
+		},
+		"spectrum-UIIcon--large: rgba(0, 0, 0, 0) | rgb(59, 99, 251) | rgb(59, 99, 251) | rgb(59, 99, 251)": {
+			"Multiple": "light ×2, express ×2",
+			"Valid": "light, express"
+		},
+		"spectrum-UIIcon--medium: rgba(0, 0, 0, 0) | rgb(59, 99, 251) | rgb(59, 99, 251) | rgb(59, 99, 251)": {
+			"Multiple": "light ×2, express ×2",
+			"Valid": "light, express"
+		},
+		"spectrum-ComboBox-host: rgba(0, 0, 0, 0) | rgb(219, 219, 219) | rgb(219, 219, 219) | rgb(0, 0, 0)": {
+			"every preset": "dark"
+		},
+		"spectrum-FieldLabel: rgba(0, 0, 0, 0) | rgb(175, 175, 175) | rgb(175, 175, 175) | rgb(0, 0, 0)": {
+			"every preset": "dark"
+		},
+		"spectrum-Combobox: rgba(0, 0, 0, 0) | rgb(219, 219, 219) | rgb(219, 219, 219) | rgb(0, 0, 0)": {
+			"every preset": "dark"
+		},
+		"spectrum-Textfield: rgba(0, 0, 0, 0) | rgb(219, 219, 219) | rgb(219, 219, 219) | rgb(0, 0, 0)": {
+			"every preset": "dark"
+		},
+		"spectrum-Textfield-input: rgb(17, 17, 17) | rgb(109, 109, 109) | rgb(219, 219, 219) | rgb(0, 0, 0)": {
+			"Multiple": "dark",
+			"Valid": "dark",
+			"Default": "dark",
+			"Matching the start": "dark",
+			"Label beside it": "dark",
+			"Loading": "dark"
+		},
+		"spectrum-ComboBox-button: rgba(0, 0, 0, 0) | rgb(219, 219, 219) | rgb(219, 219, 219) | rgb(0, 0, 0)": {
+			"every preset": "dark"
+		},
+		"spectrum-PickerButton: rgba(0, 0, 0, 0) | rgb(255, 255, 255) | rgb(255, 255, 255) | rgb(0, 0, 0)": {
+			"every preset": "dark"
+		},
+		"spectrum-PickerButton-fill: rgb(44, 44, 44) | rgb(109, 109, 109) | rgb(255, 255, 255) | rgb(0, 0, 0)": {
+			"Multiple": "dark",
+			"Valid": "dark",
+			"Default": "dark",
+			"Matching the start": "dark",
+			"Label beside it": "dark",
+			"Loading": "dark"
+		},
+		"spectrum-PickerButton-icon: rgba(0, 0, 0, 0) | rgb(219, 219, 219) | rgb(219, 219, 219) | rgb(219, 219, 219)": {
+			"every preset": "dark"
+		},
+		"spectrum-UIIcon--large: rgba(0, 0, 0, 0) | rgb(219, 219, 219) | rgb(219, 219, 219) | rgb(219, 219, 219)": {
+			"every preset": "dark"
+		},
+		"spectrum-UIIcon--medium: rgba(0, 0, 0, 0) | rgb(219, 219, 219) | rgb(219, 219, 219) | rgb(219, 219, 219)": {
+			"every preset": "dark"
+		},
+		"spectrum-Popover-host: rgba(0, 0, 0, 0) | rgb(219, 219, 219) | rgb(219, 219, 219) | rgb(0, 0, 0)": {
+			"every preset": "dark"
+		},
+		"spectrum-Popover-popup: rgba(0, 0, 0, 0) | rgb(219, 219, 219) | rgb(219, 219, 219) | rgb(0, 0, 0)": {
+			"every preset": "dark"
+		},
+		"spectrum-Popover: rgb(34, 34, 34) | rgb(68, 68, 68) | rgb(219, 219, 219) | rgb(0, 0, 0)": {
+			"every preset": "dark"
+		},
+		"spectrum-Menu: rgba(0, 0, 0, 0) | rgb(219, 219, 219) | rgb(219, 219, 219) | rgb(0, 0, 0)": {
+			"every preset": "dark"
+		},
+		"spectrum-Menu-item: rgba(0, 0, 0, 0) | rgb(219, 219, 219) | rgb(219, 219, 219) | rgb(0, 0, 0)": {
+			"every preset": "dark ×7"
+		},
+		"spectrum-Menu-itemCheckbox: rgba(0, 0, 0, 0) | rgb(219, 219, 219) | rgb(219, 219, 219) | rgb(0, 0, 0)": {
+			"every preset": "dark ×7"
+		},
+		"spectrum-Checkbox-box: rgba(0, 0, 0, 0) | rgb(219, 219, 219) | rgb(219, 219, 219) | rgb(0, 0, 0)": {
+			"every preset": "dark ×7"
+		},
+		"spectrum-Checkbox-checkmark: rgba(0, 0, 0, 0) | rgb(27, 27, 27) | rgb(27, 27, 27) | rgb(27, 27, 27)": {
+			"every preset": "dark ×7"
+		},
+		"spectrum-UIIcon--large: rgba(0, 0, 0, 0) | rgb(27, 27, 27) | rgb(27, 27, 27) | rgb(27, 27, 27)": {
+			"every preset": "dark ×7"
+		},
+		"spectrum-UIIcon--medium: rgba(0, 0, 0, 0) | rgb(27, 27, 27) | rgb(27, 27, 27) | rgb(27, 27, 27)": {
+			"every preset": "dark ×7"
+		},
+		"spectrum-Menu-itemLabel: rgba(0, 0, 0, 0) | rgb(219, 219, 219) | rgb(219, 219, 219) | rgb(0, 0, 0)": {
+			"every preset": "dark ×7"
+		},
+		"spectrum-Menu-checkmark: rgba(0, 0, 0, 0) | rgb(86, 129, 255) | rgb(86, 129, 255) | rgb(86, 129, 255)": {
+			"Multiple": "dark ×2",
+			"Valid": "dark"
+		},
+		"spectrum-UIIcon--large: rgba(0, 0, 0, 0) | rgb(86, 129, 255) | rgb(86, 129, 255) | rgb(86, 129, 255)": {
+			"Multiple": "dark ×2",
+			"Valid": "dark"
+		},
+		"spectrum-UIIcon--medium: rgba(0, 0, 0, 0) | rgb(86, 129, 255) | rgb(86, 129, 255) | rgb(86, 129, 255)": {
+			"Multiple": "dark ×2",
+			"Valid": "dark"
+		},
+		"spectrum-Textfield-validationIcon: rgba(0, 0, 0, 0) | rgb(7, 147, 85) | rgb(7, 147, 85) | rgb(7, 147, 85)": {
+			"Valid": "light, express"
+		},
+		"spectrum-UIIcon--large: rgba(0, 0, 0, 0) | rgb(7, 147, 85) | rgb(7, 147, 85) | rgb(7, 147, 85)": {
+			"Valid": "light, express"
+		},
+		"spectrum-UIIcon--medium: rgba(0, 0, 0, 0) | rgb(7, 147, 85) | rgb(7, 147, 85) | rgb(7, 147, 85)": {
+			"Valid": "light, express"
+		},
+		"spectrum-Textfield-validationIcon: rgba(0, 0, 0, 0) | rgb(9, 157, 89) | rgb(9, 157, 89) | rgb(9, 157, 89)": {
+			"Valid": "dark"
+		},
+		"spectrum-UIIcon--large: rgba(0, 0, 0, 0) | rgb(9, 157, 89) | rgb(9, 157, 89) | rgb(9, 157, 89)": {
+			"Valid": "dark"
+		},
+		"spectrum-UIIcon--medium: rgba(0, 0, 0, 0) | rgb(9, 157, 89) | rgb(9, 157, 89) | rgb(9, 157, 89)": {
+			"Valid": "dark"
+		},
+		"spectrum-Textfield-input: rgba(0, 0, 0, 0) | rgb(143, 143, 143) | rgb(41, 41, 41) | rgb(0, 0, 0)": {
+			"Quiet": "light, express"
+		},
+		"spectrum-PickerButton-fill: rgba(0, 0, 0, 0) | rgba(0, 0, 0, 0) | rgb(0, 0, 0) | rgb(0, 0, 0)": {
+			"Quiet": "light, express"
+		},
+		"spectrum-Textfield-input: rgba(0, 0, 0, 0) | rgb(109, 109, 109) | rgb(219, 219, 219) | rgb(0, 0, 0)": {
+			"Quiet": "dark"
+		},
+		"spectrum-PickerButton-fill: rgba(0, 0, 0, 0) | rgba(0, 0, 0, 0) | rgb(255, 255, 255) | rgb(0, 0, 0)": {
+			"Quiet": "dark"
+		},
+		"spectrum-Combobox-progress-circle: rgba(0, 0, 0, 0) | rgb(41, 41, 41) | rgb(41, 41, 41) | rgb(0, 0, 0)": {
+			"Loading": "light, express"
+		},
+		"spectrum-ProgressCircle: rgba(0, 0, 0, 0) | rgb(41, 41, 41) | rgb(41, 41, 41) | rgb(0, 0, 0)": {
+			"Loading": "light, express"
+		},
+		"spectrum-ProgressCircle-track: rgba(0, 0, 0, 0) | rgb(218, 218, 218) | rgb(41, 41, 41) | rgb(0, 0, 0)": {
+			"Loading": "light, express"
+		},
+		"spectrum-ProgressCircle-fills: rgba(0, 0, 0, 0) | rgb(41, 41, 41) | rgb(41, 41, 41) | rgb(0, 0, 0)": {
+			"Loading": "light, express"
+		},
+		"spectrum-ProgressCircle-fillMask1: rgba(0, 0, 0, 0) | rgb(41, 41, 41) | rgb(41, 41, 41) | rgb(0, 0, 0)": {
+			"Loading": "light, express"
+		},
+		"spectrum-ProgressCircle-fillSubMask1: rgba(0, 0, 0, 0) | rgb(41, 41, 41) | rgb(41, 41, 41) | rgb(0, 0, 0)": {
+			"Loading": "light, express"
+		},
+		"spectrum-ProgressCircle-fill: rgba(0, 0, 0, 0) | rgb(59, 99, 251) | rgb(41, 41, 41) | rgb(0, 0, 0)": {
+			"Loading": "light ×2, express ×2"
+		},
+		"spectrum-ProgressCircle-fillMask2: rgba(0, 0, 0, 0) | rgb(41, 41, 41) | rgb(41, 41, 41) | rgb(0, 0, 0)": {
+			"Loading": "light, express"
+		},
+		"spectrum-ProgressCircle-fillSubMask2: rgba(0, 0, 0, 0) | rgb(41, 41, 41) | rgb(41, 41, 41) | rgb(0, 0, 0)": {
+			"Loading": "light, express"
+		},
+		"spectrum-Combobox-progress-circle: rgba(0, 0, 0, 0) | rgb(219, 219, 219) | rgb(219, 219, 219) | rgb(0, 0, 0)": {
+			"Loading": "dark"
+		},
+		"spectrum-ProgressCircle: rgba(0, 0, 0, 0) | rgb(219, 219, 219) | rgb(219, 219, 219) | rgb(0, 0, 0)": {
+			"Loading": "dark"
+		},
+		"spectrum-ProgressCircle-track: rgba(0, 0, 0, 0) | rgb(57, 57, 57) | rgb(219, 219, 219) | rgb(0, 0, 0)": {
+			"Loading": "dark"
+		},
+		"spectrum-ProgressCircle-fills: rgba(0, 0, 0, 0) | rgb(219, 219, 219) | rgb(219, 219, 219) | rgb(0, 0, 0)": {
+			"Loading": "dark"
+		},
+		"spectrum-ProgressCircle-fillMask1: rgba(0, 0, 0, 0) | rgb(219, 219, 219) | rgb(219, 219, 219) | rgb(0, 0, 0)": {
+			"Loading": "dark"
+		},
+		"spectrum-ProgressCircle-fillSubMask1: rgba(0, 0, 0, 0) | rgb(219, 219, 219) | rgb(219, 219, 219) | rgb(0, 0, 0)": {
+			"Loading": "dark"
+		},
+		"spectrum-ProgressCircle-fill: rgba(0, 0, 0, 0) | rgb(86, 129, 255) | rgb(219, 219, 219) | rgb(0, 0, 0)": {
+			"Loading": "dark ×2"
+		},
+		"spectrum-ProgressCircle-fillMask2: rgba(0, 0, 0, 0) | rgb(219, 219, 219) | rgb(219, 219, 219) | rgb(0, 0, 0)": {
+			"Loading": "dark"
+		},
+		"spectrum-ProgressCircle-fillSubMask2: rgba(0, 0, 0, 0) | rgb(219, 219, 219) | rgb(219, 219, 219) | rgb(0, 0, 0)": {
+			"Loading": "dark"
+		},
+		"spectrum-Textfield-validationIcon: rgba(0, 0, 0, 0) | rgb(240, 56, 35) | rgb(240, 56, 35) | rgb(240, 56, 35)": {
+			"Wrong": "light, express"
+		},
+		"spectrum-Textfield-input: rgb(255, 255, 255) | rgb(215, 50, 32) | rgb(41, 41, 41) | rgb(0, 0, 0)": {
+			"Wrong": "light, express"
+		},
+		"spectrum-PickerButton-fill: rgb(233, 233, 233) | rgb(215, 50, 32) | rgb(0, 0, 0) | rgb(0, 0, 0)": {
+			"Wrong": "light, express"
+		},
+		"spectrum-Textfield-validationIcon: rgba(0, 0, 0, 0) | rgb(252, 67, 46) | rgb(252, 67, 46) | rgb(252, 67, 46)": {
+			"Wrong": "dark"
+		},
+		"spectrum-Textfield-input: rgb(17, 17, 17) | rgb(252, 67, 46) | rgb(219, 219, 219) | rgb(0, 0, 0)": {
+			"Wrong": "dark"
+		},
+		"spectrum-PickerButton-fill: rgb(44, 44, 44) | rgb(252, 67, 46) | rgb(255, 255, 255) | rgb(0, 0, 0)": {
+			"Wrong": "dark"
+		}
+	}
+}

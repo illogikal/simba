@@ -1,0 +1,235 @@
+{
+	"presets": [
+		"Default",
+		"OKLCH",
+		"OKHSV",
+		"Rainbow",
+		"Rainbow by strength",
+		"Rainbow in OKLCH",
+		"A muted color",
+		"Disabled"
+	],
+	"rows": {
+		"spectrum-ColorArea: rgba(0, 0, 0, 0) | rgba(0, 0, 0, 0.1) | rgb(41, 41, 41) | rgb(0, 0, 0)": {
+			"Default": "light, express",
+			"OKLCH": "light, express",
+			"OKHSV": "light, express",
+			"Rainbow": "light, express",
+			"Rainbow by strength": "light, express",
+			"Rainbow in OKLCH": "light, express",
+			"A muted color": "light, express"
+		},
+		"spectrum-ColorArea-gradient: rgb(0, 128, 255) | rgb(41, 41, 41) | rgb(41, 41, 41) | rgb(0, 0, 0)": {
+			"Default": "light, express",
+			"Disabled": "light, express"
+		},
+		"spectrum-ColorArea-handle: rgb(255, 255, 255) | rgb(255, 255, 255) | rgb(41, 41, 41) | rgb(0, 0, 0)": {
+			"Default": "light, express",
+			"OKLCH": "light, express",
+			"OKHSV": "light, express",
+			"Rainbow": "light, express",
+			"Rainbow by strength": "light, express",
+			"Rainbow in OKLCH": "light, express",
+			"A muted color": "light, express"
+		},
+		"spectrum-ColorHandle-inner: rgb(0, 128, 255) | rgb(41, 41, 41) | rgb(41, 41, 41) | rgb(0, 0, 0)": {
+			"Default": "light, express",
+			"Rainbow": "light, express",
+			"Disabled": "light, express"
+		},
+		"spectrum-ColorLoupe: rgba(0, 0, 0, 0) | rgb(41, 41, 41) | rgb(41, 41, 41) | rgb(0, 0, 0)": {
+			"every preset": "light, express"
+		},
+		"spectrum-ColorLoupe-shape: rgba(0, 0, 0, 0) | rgb(41, 41, 41) | rgb(41, 41, 41) | rgb(0, 0, 0)": {
+			"every preset": "light, express"
+		},
+		"spectrum-ColorLoupe-checkerboard-background: rgba(0, 0, 0, 0) | rgb(41, 41, 41) | rgb(41, 41, 41) | rgb(255, 255, 255)": {
+			"every preset": "light, express"
+		},
+		"spectrum-ColorLoupe-checkerboard-pattern: rgba(0, 0, 0, 0) | rgb(41, 41, 41) | rgb(41, 41, 41) | rgb(225, 225, 225)": {
+			"every preset": "light ×2, express ×2"
+		},
+		"spectrum-ColorLoupe-inner-border: rgba(0, 0, 0, 0) | rgb(41, 41, 41) | rgb(41, 41, 41) | rgb(0, 128, 255)": {
+			"Default": "light, express",
+			"Rainbow": "light, express",
+			"Disabled": "light, express"
+		},
+		"spectrum-ColorLoupe-outer-border: rgba(0, 0, 0, 0) | rgb(41, 41, 41) | rgb(41, 41, 41) | none": {
+			"every preset": "light, express"
+		},
+		"spectrum-ColorArea-slider: rgb(255, 255, 255) | rgb(157, 150, 142) | rgb(157, 150, 142) | rgb(0, 0, 0)": {
+			"Default": "light ×2, express ×2",
+			"OKLCH": "light ×2, express ×2",
+			"OKHSV": "light ×2, express ×2",
+			"Rainbow": "light ×2, express ×2",
+			"Rainbow by strength": "light ×2, express ×2",
+			"Rainbow in OKLCH": "light ×2, express ×2",
+			"A muted color": "light ×2, express ×2"
+		},
+		"spectrum-ColorArea: rgba(0, 0, 0, 0) | rgba(0, 0, 0, 0.1) | rgb(219, 219, 219) | rgb(0, 0, 0)": {
+			"Default": "dark",
+			"OKLCH": "dark",
+			"OKHSV": "dark",
+			"Rainbow": "dark",
+			"Rainbow by strength": "dark",
+			"Rainbow in OKLCH": "dark",
+			"A muted color": "dark"
+		},
+		"spectrum-ColorArea-gradient: rgb(0, 128, 255) | rgb(219, 219, 219) | rgb(219, 219, 219) | rgb(0, 0, 0)": {
+			"Default": "dark",
+			"Disabled": "dark"
+		},
+		"spectrum-ColorArea-handle: rgb(255, 255, 255) | rgb(255, 255, 255) | rgb(219, 219, 219) | rgb(0, 0, 0)": {
+			"Default": "dark",
+			"OKLCH": "dark",
+			"OKHSV": "dark",
+			"Rainbow": "dark",
+			"Rainbow by strength": "dark",
+			"Rainbow in OKLCH": "dark",
+			"A muted color": "dark"
+		},
+		"spectrum-ColorHandle-inner: rgb(0, 128, 255) | rgb(219, 219, 219) | rgb(219, 219, 219) | rgb(0, 0, 0)": {
+			"Default": "dark",
+			"Rainbow": "dark",
+			"Disabled": "dark"
+		},
+		"spectrum-ColorLoupe: rgba(0, 0, 0, 0) | rgb(219, 219, 219) | rgb(219, 219, 219) | rgb(0, 0, 0)": {
+			"every preset": "dark"
+		},
+		"spectrum-ColorLoupe-shape: rgba(0, 0, 0, 0) | rgb(219, 219, 219) | rgb(219, 219, 219) | rgb(0, 0, 0)": {
+			"every preset": "dark"
+		},
+		"spectrum-ColorLoupe-checkerboard-background: rgba(0, 0, 0, 0) | rgb(219, 219, 219) | rgb(219, 219, 219) | rgb(255, 255, 255)": {
+			"every preset": "dark"
+		},
+		"spectrum-ColorLoupe-checkerboard-pattern: rgba(0, 0, 0, 0) | rgb(219, 219, 219) | rgb(219, 219, 219) | rgb(219, 219, 219)": {
+			"every preset": "dark ×2"
+		},
+		"spectrum-ColorLoupe-inner-border: rgba(0, 0, 0, 0) | rgb(219, 219, 219) | rgb(219, 219, 219) | rgb(0, 128, 255)": {
+			"Default": "dark",
+			"Rainbow": "dark",
+			"Disabled": "dark"
+		},
+		"spectrum-ColorLoupe-outer-border: rgba(0, 0, 0, 0) | rgb(219, 219, 219) | rgb(219, 219, 219) | none": {
+			"every preset": "dark"
+		},
+		"spectrum-ColorArea-slider: rgb(59, 59, 59) | rgb(157, 150, 142) | rgb(157, 150, 142) | rgb(0, 0, 0)": {
+			"Default": "dark ×2",
+			"OKLCH": "dark ×2",
+			"OKHSV": "dark ×2",
+			"Rainbow": "dark ×2",
+			"Rainbow by strength": "dark ×2",
+			"Rainbow in OKLCH": "dark ×2",
+			"A muted color": "dark ×2"
+		},
+		"spectrum-ColorArea-gradient: rgba(0, 0, 0, 0) | rgb(41, 41, 41) | rgb(41, 41, 41) | rgb(0, 0, 0)": {
+			"OKLCH": "light, express",
+			"OKHSV": "light, express",
+			"Rainbow": "light, express",
+			"Rainbow by strength": "light, express",
+			"Rainbow in OKLCH": "light, express"
+		},
+		"spectrum-ColorArea-canvas: rgba(0, 0, 0, 0) | rgb(41, 41, 41) | rgb(41, 41, 41) | rgb(0, 0, 0)": {
+			"OKLCH": "light, express",
+			"OKHSV": "light, express",
+			"Rainbow": "light, express",
+			"Rainbow by strength": "light, express",
+			"Rainbow in OKLCH": "light, express"
+		},
+		"spectrum-ColorHandle-inner: rgb(0, 178, 200) | rgb(41, 41, 41) | rgb(41, 41, 41) | rgb(0, 0, 0)": {
+			"OKLCH": "light, express"
+		},
+		"spectrum-ColorLoupe-inner-border: rgba(0, 0, 0, 0) | rgb(41, 41, 41) | rgb(41, 41, 41) | rgb(0, 178, 200)": {
+			"OKLCH": "light, express"
+		},
+		"spectrum-ColorArea-gradient: rgba(0, 0, 0, 0) | rgb(219, 219, 219) | rgb(219, 219, 219) | rgb(0, 0, 0)": {
+			"OKLCH": "dark",
+			"OKHSV": "dark",
+			"Rainbow": "dark",
+			"Rainbow by strength": "dark",
+			"Rainbow in OKLCH": "dark"
+		},
+		"spectrum-ColorArea-canvas: rgba(0, 0, 0, 0) | rgb(219, 219, 219) | rgb(219, 219, 219) | rgb(0, 0, 0)": {
+			"OKLCH": "dark",
+			"OKHSV": "dark",
+			"Rainbow": "dark",
+			"Rainbow by strength": "dark",
+			"Rainbow in OKLCH": "dark"
+		},
+		"spectrum-ColorHandle-inner: rgb(0, 178, 200) | rgb(219, 219, 219) | rgb(219, 219, 219) | rgb(0, 0, 0)": {
+			"OKLCH": "dark"
+		},
+		"spectrum-ColorLoupe-inner-border: rgba(0, 0, 0, 0) | rgb(219, 219, 219) | rgb(219, 219, 219) | rgb(0, 178, 200)": {
+			"OKLCH": "dark"
+		},
+		"spectrum-ColorHandle-inner: rgb(65, 205, 227) | rgb(41, 41, 41) | rgb(41, 41, 41) | rgb(0, 0, 0)": {
+			"OKHSV": "light, express"
+		},
+		"spectrum-ColorLoupe-inner-border: rgba(0, 0, 0, 0) | rgb(41, 41, 41) | rgb(41, 41, 41) | rgb(65, 205, 227)": {
+			"OKHSV": "light, express"
+		},
+		"spectrum-ColorHandle-inner: rgb(65, 205, 227) | rgb(219, 219, 219) | rgb(219, 219, 219) | rgb(0, 0, 0)": {
+			"OKHSV": "dark"
+		},
+		"spectrum-ColorLoupe-inner-border: rgba(0, 0, 0, 0) | rgb(219, 219, 219) | rgb(219, 219, 219) | rgb(65, 205, 227)": {
+			"OKHSV": "dark"
+		},
+		"spectrum-ColorHandle-inner: rgb(0, 115, 230) | rgb(41, 41, 41) | rgb(41, 41, 41) | rgb(0, 0, 0)": {
+			"Rainbow by strength": "light, express"
+		},
+		"spectrum-ColorLoupe-inner-border: rgba(0, 0, 0, 0) | rgb(41, 41, 41) | rgb(41, 41, 41) | rgb(0, 115, 230)": {
+			"Rainbow by strength": "light, express"
+		},
+		"spectrum-ColorHandle-inner: rgb(0, 115, 230) | rgb(219, 219, 219) | rgb(219, 219, 219) | rgb(0, 0, 0)": {
+			"Rainbow by strength": "dark"
+		},
+		"spectrum-ColorLoupe-inner-border: rgba(0, 0, 0, 0) | rgb(219, 219, 219) | rgb(219, 219, 219) | rgb(0, 115, 230)": {
+			"Rainbow by strength": "dark"
+		},
+		"spectrum-ColorHandle-inner: rgb(255, 255, 255) | rgb(41, 41, 41) | rgb(41, 41, 41) | rgb(0, 0, 0)": {
+			"Rainbow in OKLCH": "light, express"
+		},
+		"spectrum-ColorLoupe-inner-border: rgba(0, 0, 0, 0) | rgb(41, 41, 41) | rgb(41, 41, 41) | rgb(255, 255, 255)": {
+			"Rainbow in OKLCH": "light, express"
+		},
+		"spectrum-ColorHandle-inner: rgb(255, 255, 255) | rgb(219, 219, 219) | rgb(219, 219, 219) | rgb(0, 0, 0)": {
+			"Rainbow in OKLCH": "dark"
+		},
+		"spectrum-ColorLoupe-inner-border: rgba(0, 0, 0, 0) | rgb(219, 219, 219) | rgb(219, 219, 219) | rgb(255, 255, 255)": {
+			"Rainbow in OKLCH": "dark"
+		},
+		"spectrum-ColorArea-gradient: rgb(255, 119, 0) | rgb(41, 41, 41) | rgb(41, 41, 41) | rgb(0, 0, 0)": {
+			"A muted color": "light, express"
+		},
+		"spectrum-ColorHandle-inner: rgb(217, 182, 152) | rgb(41, 41, 41) | rgb(41, 41, 41) | rgb(0, 0, 0)": {
+			"A muted color": "light, express"
+		},
+		"spectrum-ColorLoupe-inner-border: rgba(0, 0, 0, 0) | rgb(41, 41, 41) | rgb(41, 41, 41) | rgb(217, 182, 152)": {
+			"A muted color": "light, express"
+		},
+		"spectrum-ColorArea-gradient: rgb(255, 119, 0) | rgb(219, 219, 219) | rgb(219, 219, 219) | rgb(0, 0, 0)": {
+			"A muted color": "dark"
+		},
+		"spectrum-ColorHandle-inner: rgb(217, 182, 152) | rgb(219, 219, 219) | rgb(219, 219, 219) | rgb(0, 0, 0)": {
+			"A muted color": "dark"
+		},
+		"spectrum-ColorLoupe-inner-border: rgba(0, 0, 0, 0) | rgb(219, 219, 219) | rgb(219, 219, 219) | rgb(217, 182, 152)": {
+			"A muted color": "dark"
+		},
+		"spectrum-ColorArea: rgb(233, 233, 233) | rgb(41, 41, 41) | rgb(41, 41, 41) | rgb(0, 0, 0)": {
+			"Disabled": "light, express"
+		},
+		"spectrum-ColorArea-handle: rgb(233, 233, 233) | rgb(198, 198, 198) | rgb(41, 41, 41) | rgb(0, 0, 0)": {
+			"Disabled": "light, express"
+		},
+		"spectrum-ColorArea-slider: rgba(0, 0, 0, 0) | rgba(118, 118, 118, 0.3) | rgb(197, 197, 197) | rgb(0, 0, 0)": {
+			"Disabled": "light ×2, dark ×2, express ×2"
+		},
+		"spectrum-ColorArea: rgb(44, 44, 44) | rgb(219, 219, 219) | rgb(219, 219, 219) | rgb(0, 0, 0)": {
+			"Disabled": "dark"
+		},
+		"spectrum-ColorArea-handle: rgb(44, 44, 44) | rgb(68, 68, 68) | rgb(219, 219, 219) | rgb(0, 0, 0)": {
+			"Disabled": "dark"
+		}
+	}
+}

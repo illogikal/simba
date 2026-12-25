@@ -1,0 +1,169 @@
+{
+	"presets": [
+		"Default",
+		"Open",
+		"Below",
+		"Beside",
+		"Info",
+		"Positive",
+		"Negative",
+		"Notice",
+		"Purple",
+		"Yellow",
+		"Accent",
+		"Clear",
+		"Custom color"
+	],
+	"rows": {
+		"spectrum-Tooltip: rgb(80, 80, 80) | rgb(255, 255, 255) | rgb(255, 255, 255) | rgb(0, 0, 0)": {
+			"Default": "light, express",
+			"Open": "light, express",
+			"Below": "light, express",
+			"Beside": "light, express"
+		},
+		"spectrum-Tooltip-label: rgba(0, 0, 0, 0) | rgb(255, 255, 255) | rgb(255, 255, 255) | rgb(0, 0, 0)": {
+			"Default": "light, dark, express",
+			"Open": "light, dark, express",
+			"Below": "light, dark, express",
+			"Beside": "light, dark, express",
+			"Info": "light, dark, express",
+			"Positive": "light, dark, express",
+			"Negative": "light, dark, express",
+			"Purple": "light, dark, express",
+			"Accent": "light, dark, express"
+		},
+		"spectrum-Tooltip-tip: rgb(80, 80, 80) | rgb(255, 255, 255) | rgb(255, 255, 255) | rgb(0, 0, 0)": {
+			"Default": "light, express",
+			"Open": "light, express",
+			"Below": "light, express",
+			"Beside": "light, express"
+		},
+		"spectrum-Tooltip: rgb(109, 109, 109) | rgb(255, 255, 255) | rgb(255, 255, 255) | rgb(0, 0, 0)": {
+			"Default": "dark",
+			"Open": "dark",
+			"Below": "dark",
+			"Beside": "dark"
+		},
+		"spectrum-Tooltip-tip: rgb(109, 109, 109) | rgb(255, 255, 255) | rgb(255, 255, 255) | rgb(0, 0, 0)": {
+			"Default": "dark",
+			"Open": "dark",
+			"Below": "dark",
+			"Beside": "dark"
+		},
+		"spectrum-Tooltip: rgb(59, 99, 251) | rgb(255, 255, 255) | rgb(255, 255, 255) | rgb(0, 0, 0)": {
+			"Info": "light, express",
+			"Accent": "light, express"
+		},
+		"spectrum-Tooltip-typeIcon: rgba(0, 0, 0, 0) | rgb(255, 255, 255) | rgb(255, 255, 255) | rgb(255, 255, 255)": {
+			"Info": "light, dark, express",
+			"Positive": "light, dark, express",
+			"Negative": "light, dark, express"
+		},
+		"spectrum-Tooltip-tip: rgb(59, 99, 251) | rgb(255, 255, 255) | rgb(255, 255, 255) | rgb(0, 0, 0)": {
+			"Info": "light, express",
+			"Accent": "light, express"
+		},
+		"spectrum-Tooltip: rgb(64, 105, 253) | rgb(255, 255, 255) | rgb(255, 255, 255) | rgb(0, 0, 0)": {
+			"Info": "dark",
+			"Accent": "dark"
+		},
+		"spectrum-Tooltip-tip: rgb(64, 105, 253) | rgb(255, 255, 255) | rgb(255, 255, 255) | rgb(0, 0, 0)": {
+			"Info": "dark",
+			"Accent": "dark"
+		},
+		"spectrum-Tooltip: rgb(5, 131, 78) | rgb(255, 255, 255) | rgb(255, 255, 255) | rgb(0, 0, 0)": {
+			"Positive": "light, express"
+		},
+		"spectrum-Tooltip-tip: rgb(5, 131, 78) | rgb(255, 255, 255) | rgb(255, 255, 255) | rgb(0, 0, 0)": {
+			"Positive": "light, express"
+		},
+		"spectrum-Tooltip: rgb(6, 136, 80) | rgb(255, 255, 255) | rgb(255, 255, 255) | rgb(0, 0, 0)": {
+			"Positive": "dark"
+		},
+		"spectrum-Tooltip-tip: rgb(6, 136, 80) | rgb(255, 255, 255) | rgb(255, 255, 255) | rgb(0, 0, 0)": {
+			"Positive": "dark"
+		},
+		"spectrum-Tooltip: rgb(215, 50, 32) | rgb(255, 255, 255) | rgb(255, 255, 255) | rgb(0, 0, 0)": {
+			"Negative": "light, express"
+		},
+		"spectrum-Tooltip-tip: rgb(215, 50, 32) | rgb(255, 255, 255) | rgb(255, 255, 255) | rgb(0, 0, 0)": {
+			"Negative": "light, express"
+		},
+		"spectrum-Tooltip: rgb(223, 52, 34) | rgb(255, 255, 255) | rgb(255, 255, 255) | rgb(0, 0, 0)": {
+			"Negative": "dark"
+		},
+		"spectrum-Tooltip-tip: rgb(223, 52, 34) | rgb(255, 255, 255) | rgb(255, 255, 255) | rgb(0, 0, 0)": {
+			"Negative": "dark"
+		},
+		"spectrum-Tooltip: rgb(252, 125, 0) | rgb(0, 0, 0) | rgb(0, 0, 0) | rgb(0, 0, 0)": {
+			"Notice": "light, express"
+		},
+		"spectrum-Tooltip-typeIcon: rgba(0, 0, 0, 0) | rgb(0, 0, 0) | rgb(0, 0, 0) | rgb(0, 0, 0)": {
+			"Notice": "light, dark, express"
+		},
+		"spectrum-Tooltip-label: rgba(0, 0, 0, 0) | rgb(0, 0, 0) | rgb(0, 0, 0) | rgb(0, 0, 0)": {
+			"Notice": "light, dark, express",
+			"Yellow": "light, dark, express"
+		},
+		"spectrum-Tooltip-tip: rgb(252, 125, 0) | rgb(0, 0, 0) | rgb(0, 0, 0) | rgb(0, 0, 0)": {
+			"Notice": "light, express"
+		},
+		"spectrum-Tooltip: rgb(224, 100, 0) | rgb(0, 0, 0) | rgb(0, 0, 0) | rgb(0, 0, 0)": {
+			"Notice": "dark"
+		},
+		"spectrum-Tooltip-tip: rgb(224, 100, 0) | rgb(0, 0, 0) | rgb(0, 0, 0) | rgb(0, 0, 0)": {
+			"Notice": "dark"
+		},
+		"spectrum-Tooltip: rgb(154, 71, 226) | rgb(255, 255, 255) | rgb(255, 255, 255) | rgb(0, 0, 0)": {
+			"Purple": "light, express"
+		},
+		"spectrum-Tooltip-tip: rgb(154, 71, 226) | rgb(255, 255, 255) | rgb(255, 255, 255) | rgb(0, 0, 0)": {
+			"Purple": "light, express"
+		},
+		"spectrum-Tooltip: rgb(157, 78, 228) | rgb(255, 255, 255) | rgb(255, 255, 255) | rgb(0, 0, 0)": {
+			"Purple": "dark"
+		},
+		"spectrum-Tooltip-tip: rgb(157, 78, 228) | rgb(255, 255, 255) | rgb(255, 255, 255) | rgb(0, 0, 0)": {
+			"Purple": "dark"
+		},
+		"spectrum-Tooltip: rgb(245, 199, 0) | rgb(0, 0, 0) | rgb(0, 0, 0) | rgb(0, 0, 0)": {
+			"Yellow": "light, express"
+		},
+		"spectrum-Tooltip-tip: rgb(245, 199, 0) | rgb(0, 0, 0) | rgb(0, 0, 0) | rgb(0, 0, 0)": {
+			"Yellow": "light, express"
+		},
+		"spectrum-Tooltip: rgb(218, 159, 0) | rgb(0, 0, 0) | rgb(0, 0, 0) | rgb(0, 0, 0)": {
+			"Yellow": "dark"
+		},
+		"spectrum-Tooltip-tip: rgb(218, 159, 0) | rgb(0, 0, 0) | rgb(0, 0, 0) | rgb(0, 0, 0)": {
+			"Yellow": "dark"
+		},
+		"spectrum-Tooltip: rgba(0, 0, 0, 0) | rgb(41, 41, 41) | rgb(41, 41, 41) | rgb(0, 0, 0)": {
+			"Clear": "light, express"
+		},
+		"spectrum-Tooltip-label: rgba(0, 0, 0, 0) | rgb(41, 41, 41) | rgb(41, 41, 41) | rgb(0, 0, 0)": {
+			"Clear": "light, express"
+		},
+		"spectrum-Tooltip-tip: rgba(0, 0, 0, 0) | rgb(41, 41, 41) | rgb(41, 41, 41) | rgb(0, 0, 0)": {
+			"Clear": "light, express"
+		},
+		"spectrum-Tooltip: rgba(0, 0, 0, 0) | rgb(219, 219, 219) | rgb(219, 219, 219) | rgb(0, 0, 0)": {
+			"Clear": "dark"
+		},
+		"spectrum-Tooltip-label: rgba(0, 0, 0, 0) | rgb(219, 219, 219) | rgb(219, 219, 219) | rgb(0, 0, 0)": {
+			"Clear": "dark"
+		},
+		"spectrum-Tooltip-tip: rgba(0, 0, 0, 0) | rgb(219, 219, 219) | rgb(219, 219, 219) | rgb(0, 0, 0)": {
+			"Clear": "dark"
+		},
+		"spectrum-Tooltip: rgb(255, 216, 77) | oklch(0 0 0) | oklch(0 0 0) | rgb(0, 0, 0)": {
+			"Custom color": "light, dark, express"
+		},
+		"spectrum-Tooltip-label: rgba(0, 0, 0, 0) | oklch(0 0 0) | oklch(0 0 0) | rgb(0, 0, 0)": {
+			"Custom color": "light, dark, express"
+		},
+		"spectrum-Tooltip-tip: rgb(255, 216, 77) | oklch(0 0 0) | oklch(0 0 0) | rgb(0, 0, 0)": {
+			"Custom color": "light, dark, express"
+		}
+	}
+}

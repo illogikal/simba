@@ -29,6 +29,8 @@ export const comboBoxDocs = defineDocs({
 		open: { type: "boolean", default: false, group: "state" },
 		active: { type: "number", default: -1, min: -1, max: 50, step: 1, group: "state", hidden: true },
 		helpText: { type: "string", default: "", group: "content" },
+		name: { type: "string", default: "", group: "form" },
+		autoComplete: { type: "string", default: "", group: "form" },
 		errorText: { type: "string", default: "", group: "content" },
 	},
 	events: ["input", "change", "open"],

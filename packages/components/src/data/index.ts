@@ -8,12 +8,19 @@
  */
 import * as bloodTypes from "./blood-types";
 import * as caProvinces from "./ca-provinces";
+import * as calendars from "./calendars";
+import * as collations from "./collations";
 import * as continents from "./continents";
 import * as countries from "./countries";
 import * as cssColors from "./css-colors";
 import * as cssUnits from "./css-units";
+import * as currencies from "./currencies";
+import * as dialingCodes from "./dialing-codes";
+import * as keyboardKeys from "./keyboard-keys";
+import * as languages from "./languages";
 import * as measures from "./measures";
 import * as natoAlphabet from "./nato-alphabet";
+import * as numberingSystems from "./numbering-systems";
 import type { DataSource, PackOptions } from "./pack";
 import * as salutations from "./salutations";
 import * as timeZones from "./time-zones";
@@ -95,7 +102,7 @@ export const PACKS: readonly Pack[] = [
 		about: "Units of measure, named in the page's language",
 		source: measures.source,
 		options: (o) => measures.measureOptions(o),
-		count: measures.MEASURES.length,
+		count: measures.MEASURES.length + measures.UNCONVERTIBLE.length,
 	},
 	{
 		id: "nato-alphabet",
@@ -125,6 +132,52 @@ export const PACKS: readonly Pack[] = [
 		options: (o) => salutations.suffixOptions(o),
 		count: salutations.SUFFIXES.length,
 	},
+	{
+		id: "currencies",
+		about: "Circulating currencies, named in the page's language",
+		source: currencies.source,
+		options: (o) => currencies.currencyOptions(o),
+		count: currencies.CODES.length,
+	},
+	{
+		id: "languages",
+		about: "Languages by ISO 639-1 code, nameable in any language including their own",
+		source: languages.source,
+		options: (o) => languages.languageOptions(o),
+		count: languages.CODES.length,
+	},
+	{
+		id: "calendars",
+		about: "Calendar systems the engine can format dates in",
+		source: calendars.source,
+		options: (o) => calendars.calendarOptions(o),
+	},
+	{
+		id: "numbering-systems",
+		about: "Numbering systems, each shown in its own digits",
+		source: numberingSystems.source,
+		options: (o) => numberingSystems.numberingSystemOptions(o),
+	},
+	{
+		id: "collations",
+		about: "Collations — the order a language sorts in",
+		source: collations.source,
+		options: (o) => collations.collationOptions(o),
+	},
+	{
+		id: "dialing-codes",
+		about: "International dialing codes, by country",
+		source: dialingCodes.source,
+		options: (o) => dialingCodes.dialingCodeOptions(o),
+		count: Object.keys(dialingCodes.CODES).length,
+	},
+	{
+		id: "keyboard-keys",
+		about: "Named keyboard keys, by their KeyboardEvent.key value",
+		source: keyboardKeys.source,
+		options: (o) => keyboardKeys.keyOptions(o),
+		count: keyboardKeys.KEYS.length,
+	},
 ];
 
 export const packFor = (id: string): Pack | undefined => PACKS.find((p) => p.id === id);
@@ -134,13 +187,20 @@ export const PACK_IDS = PACKS.map((p) => p.id);
 
 export {
 	bloodTypes,
+	calendars,
 	caProvinces,
+	collations,
 	continents,
 	countries,
 	cssColors,
 	cssUnits,
+	currencies,
+	dialingCodes,
+	keyboardKeys,
+	languages,
 	measures,
 	natoAlphabet,
+	numberingSystems,
 	salutations,
 	timeZones,
 	usStates,

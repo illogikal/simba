@@ -42,7 +42,19 @@ export * from './combo-box.store'
 #
 # `input` fires as the field is typed in, `change` when a row is picked, and `open` when the
 # list opens or shuts.
+# A combo box needs an id of its own for the same reason a text field does: its label has to point
+# at the *input*, not at the host element. `for` pointing at the host names nothing — the host is
+# not a labelable element — and a page that gave no `id` had `for=""`, which names nothing either.
+# Either way the input went unnamed whenever a label was set, because `ariaLabel` below stands down
+# as soon as there is one.
+let nextComboBoxId = 0
+
 export tag ComboBox
+	#inputId = "simba-combobox-{++nextComboBoxId}"
+
+	get inputId
+		self.id ? "{self.id}-input" : #inputId
+
 	get rows
 		store.shown
 
@@ -163,7 +175,7 @@ export tag ComboBox
 			<label$fieldLabel.spectrum-FieldLabel.spectrum-ComboBox-label
 				.spectrum-FieldLabel--left=store.sideLabel
 				.{"spectrum-FieldLabel--size{store.size}"}
-				for=(self.id or '')
+				for=inputId
 			> store.label
 		<div$field.spectrum-Combobox.{store.sizeClass}
 			.spectrum-Combobox--quiet=store.quiet
@@ -199,9 +211,11 @@ export tag ComboBox
 						decorative=yes
 					>
 				<input$input.spectrum-Textfield-input.spectrum-Combobox-input
+					id=inputId
 					type='text'
+					name=(store.name or '')
+					autocomplete=(store.autoComplete or 'off')
 					role='combobox'
-					autocomplete='off'
 					value=(store.multiple ? (store.text or store.summary) : store.text)
 					placeholder=(store.placeholder or '')
 					disabled=store.disabled
@@ -252,21 +266,38 @@ export tag ComboBox
 				>
 					# Grouped or not, the rows are the same rows: `groups` carries each one's place in
 					# the list, so the keyboard counts and the row ids do not change when headings
-					# appear. A list with no headings comes back as one nameless group, and
-					# <MenuSection> with no heading draws nothing of its own.
-					for group in store.groups
-						<MenuSection heading=group.name key=(group.name or '-')>
-							for row in group.rows
-								<MenuItem
-									label=row.item.label
-									value=row.item.value
-									itemRole='option'
-									selected=store.isPicked(row.item.value)
-									focused=(row.index == store.activeAt)
-									disabled=row.item.disabled
-									id="{self.id or 'combobox'}-row-{row.index}"
-									@pointerdown.prevent=(pick(row.item))
-								>
+					# appear.
+					#
+					# The two branches exist because a list with no headings is one nameless group,
+					# and wrapping that in a <MenuSection> put an empty section element inside every
+					# combo box in the library. Invisible, but real DOM, and it changed the layout
+					# snapshot of a component for a feature its lists do not use.
+					if store.hasSections
+						for group in store.groups
+							<MenuSection heading=group.name key=group.name>
+								for row in group.rows
+									<MenuItem
+										label=row.item.label
+										value=row.item.value
+										itemRole='option'
+										selected=store.isPicked(row.item.value)
+										focused=(row.index == store.activeAt)
+										disabled=row.item.disabled
+										id="{self.id or 'combobox'}-row-{row.index}"
+										@pointerdown.prevent=(pick(row.item))
+									>
+					else
+						for item, index in store.shown
+							<MenuItem
+								label=item.label
+								value=item.value
+								itemRole='option'
+								selected=store.isPicked(item.value)
+								focused=(index == store.activeAt)
+								disabled=item.disabled
+								id="{self.id or 'combobox'}-row-{index}"
+								@pointerdown.prevent=(pick(item))
+							>
 		if store.shownHelp
 			<HelpText.spectrum-ComboBox-help
 				label=store.shownHelp

@@ -1,0 +1,32 @@
+{
+	"Default": {
+		"top": 0,
+		"height": 20,
+		"parts": []
+	},
+	"In a block of text": {
+		"top": 0,
+		"height": 20,
+		"parts": []
+	},
+	"Quiet": {
+		"top": 0,
+		"height": 20,
+		"parts": []
+	},
+	"Another site": {
+		"top": 0,
+		"height": 20,
+		"parts": []
+	},
+	"The page you are on": {
+		"top": 0,
+		"height": 20,
+		"parts": []
+	},
+	"Disabled": {
+		"top": 0,
+		"height": 20,
+		"parts": []
+	}
+}

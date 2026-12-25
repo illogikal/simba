@@ -1,0 +1,43 @@
+{
+	"presets": [
+		"A color of its own",
+		"Default",
+		"Quiet",
+		"Danger",
+		"Light"
+	],
+	"rows": {
+		"spectrum-CoachIndicator: rgba(0, 0, 0, 0) | rgb(41, 41, 41) | rgb(41, 41, 41) | rgb(0, 0, 0)": {
+			"every preset": "light, express"
+		},
+		"spectrum-CoachIndicator-ring: rgba(0, 0, 0, 0) | rgb(109, 70, 255) | rgb(41, 41, 41) | rgb(0, 0, 0)": {
+			"A color of its own": "light ×3, express ×3"
+		},
+		"spectrum-CoachIndicator: rgba(0, 0, 0, 0) | rgb(219, 219, 219) | rgb(219, 219, 219) | rgb(0, 0, 0)": {
+			"every preset": "dark"
+		},
+		"spectrum-CoachIndicator-ring: rgba(0, 0, 0, 0) | rgb(109, 70, 255) | rgb(219, 219, 219) | rgb(0, 0, 0)": {
+			"A color of its own": "dark ×3"
+		},
+		"spectrum-CoachIndicator-ring: rgba(0, 0, 0, 0) | rgb(75, 117, 255) | rgb(41, 41, 41) | rgb(0, 0, 0)": {
+			"Default": "light ×3, express ×3",
+			"Quiet": "light, express"
+		},
+		"spectrum-CoachIndicator-ring: rgba(0, 0, 0, 0) | rgb(52, 91, 248) | rgb(219, 219, 219) | rgb(0, 0, 0)": {
+			"Default": "dark ×3",
+			"Quiet": "dark"
+		},
+		"spectrum-CoachIndicator-ring: rgba(0, 0, 0, 0) | rgb(215, 50, 32) | rgb(41, 41, 41) | rgb(0, 0, 0)": {
+			"Danger": "light ×3, express ×3"
+		},
+		"spectrum-CoachIndicator-ring: rgba(0, 0, 0, 0) | rgb(223, 52, 34) | rgb(219, 219, 219) | rgb(0, 0, 0)": {
+			"Danger": "dark ×3"
+		},
+		"spectrum-CoachIndicator-ring: rgba(0, 0, 0, 0) | rgb(255, 255, 255) | rgb(41, 41, 41) | rgb(0, 0, 0)": {
+			"Light": "light ×3, express ×3"
+		},
+		"spectrum-CoachIndicator-ring: rgba(0, 0, 0, 0) | rgb(255, 255, 255) | rgb(219, 219, 219) | rgb(0, 0, 0)": {
+			"Light": "dark ×3"
+		}
+	}
+}

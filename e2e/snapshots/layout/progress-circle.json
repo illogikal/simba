@@ -1,0 +1,277 @@
+{
+	"A color of its own": {
+		"top": 0,
+		"width": 32,
+		"height": 32,
+		"parts": [
+			{
+				"part": "spectrum-ProgressCircle-track",
+				"top": 0,
+				"width": 32,
+				"height": 32
+			},
+			{
+				"part": "spectrum-ProgressCircle-fills",
+				"top": 0,
+				"width": 32,
+				"height": 32
+			},
+			{
+				"part": "spectrum-ProgressCircle-fillMask1",
+				"top": 0,
+				"width": 16,
+				"height": 32
+			},
+			{
+				"part": "spectrum-ProgressCircle-fillSubMask1",
+				"top": 0,
+				"width": 16,
+				"height": 32
+			},
+			{
+				"part": "spectrum-ProgressCircle-fill",
+				"top": 0,
+				"width": 32,
+				"height": 32
+			},
+			{
+				"part": "spectrum-ProgressCircle-fillMask2",
+				"top": 0,
+				"width": 16,
+				"height": 32
+			},
+			{
+				"part": "spectrum-ProgressCircle-fillSubMask2",
+				"top": -4,
+				"width": 35,
+				"height": 25
+			},
+			{
+				"part": "spectrum-ProgressCircle-fill",
+				"top": -4,
+				"width": 40,
+				"height": 40
+			}
+		]
+	},
+	"Default": {
+		"top": 0,
+		"width": 32,
+		"height": 32,
+		"parts": [
+			{
+				"part": "spectrum-ProgressCircle-track",
+				"top": 0,
+				"width": 32,
+				"height": 32
+			},
+			{
+				"part": "spectrum-ProgressCircle-fills",
+				"top": 0,
+				"width": 32,
+				"height": 32
+			},
+			{
+				"part": "spectrum-ProgressCircle-fillMask1",
+				"top": 0,
+				"width": 16,
+				"height": 32
+			},
+			{
+				"part": "spectrum-ProgressCircle-fillSubMask1",
+				"top": 0,
+				"width": 16,
+				"height": 32
+			},
+			{
+				"part": "spectrum-ProgressCircle-fill",
+				"top": 0,
+				"width": 32,
+				"height": 32
+			},
+			{
+				"part": "spectrum-ProgressCircle-fillMask2",
+				"top": 0,
+				"width": 16,
+				"height": 32
+			},
+			{
+				"part": "spectrum-ProgressCircle-fillSubMask2",
+				"top": -6,
+				"width": 32,
+				"height": 35
+			},
+			{
+				"part": "spectrum-ProgressCircle-fill",
+				"top": -6,
+				"width": 45,
+				"height": 45
+			}
+		]
+	},
+	"Loading (indeterminate)": {
+		"top": 0,
+		"width": 32,
+		"height": 32,
+		"parts": [
+			{
+				"part": "spectrum-ProgressCircle-track",
+				"top": 0,
+				"width": 32,
+				"height": 32
+			},
+			{
+				"part": "spectrum-ProgressCircle-fills",
+				"top": 0,
+				"width": 32,
+				"height": 32
+			},
+			{
+				"part": "spectrum-ProgressCircle-fillMask1",
+				"top": 0,
+				"width": 16,
+				"height": 32
+			},
+			{
+				"part": "spectrum-ProgressCircle-fillSubMask1",
+				"top": 0,
+				"width": 16,
+				"height": 32
+			},
+			{
+				"part": "spectrum-ProgressCircle-fill",
+				"top": 0,
+				"width": 32,
+				"height": 32
+			},
+			{
+				"part": "spectrum-ProgressCircle-fillMask2",
+				"top": 0,
+				"width": 16,
+				"height": 32
+			},
+			{
+				"part": "spectrum-ProgressCircle-fillSubMask2",
+				"top": 0,
+				"width": 16,
+				"height": 32
+			},
+			{
+				"part": "spectrum-ProgressCircle-fill",
+				"top": 0,
+				"width": 32,
+				"height": 32
+			}
+		]
+	},
+	"Almost done": {
+		"top": 0,
+		"width": 64,
+		"height": 64,
+		"parts": [
+			{
+				"part": "spectrum-ProgressCircle-track",
+				"top": 0,
+				"width": 64,
+				"height": 64
+			},
+			{
+				"part": "spectrum-ProgressCircle-fills",
+				"top": 0,
+				"width": 64,
+				"height": 64
+			},
+			{
+				"part": "spectrum-ProgressCircle-fillMask1",
+				"top": 0,
+				"width": 32,
+				"height": 64
+			},
+			{
+				"part": "spectrum-ProgressCircle-fillSubMask1",
+				"top": 0,
+				"width": 32,
+				"height": 64
+			},
+			{
+				"part": "spectrum-ProgressCircle-fill",
+				"top": 0,
+				"width": 64,
+				"height": 64
+			},
+			{
+				"part": "spectrum-ProgressCircle-fillMask2",
+				"top": 0,
+				"width": 32,
+				"height": 64
+			},
+			{
+				"part": "spectrum-ProgressCircle-fillSubMask2",
+				"top": -13,
+				"width": 64,
+				"height": 71
+			},
+			{
+				"part": "spectrum-ProgressCircle-fill",
+				"top": -13,
+				"width": 89,
+				"height": 89
+			}
+		]
+	},
+	"Over an image": {
+		"top": 0,
+		"width": 32,
+		"height": 32,
+		"parts": [
+			{
+				"part": "spectrum-ProgressCircle-track",
+				"top": 0,
+				"width": 32,
+				"height": 32
+			},
+			{
+				"part": "spectrum-ProgressCircle-fills",
+				"top": 0,
+				"width": 32,
+				"height": 32
+			},
+			{
+				"part": "spectrum-ProgressCircle-fillMask1",
+				"top": 0,
+				"width": 16,
+				"height": 32
+			},
+			{
+				"part": "spectrum-ProgressCircle-fillSubMask1",
+				"top": 0,
+				"width": 16,
+				"height": 32
+			},
+			{
+				"part": "spectrum-ProgressCircle-fill",
+				"top": 0,
+				"width": 32,
+				"height": 32
+			},
+			{
+				"part": "spectrum-ProgressCircle-fillMask2",
+				"top": 0,
+				"width": 16,
+				"height": 32
+			},
+			{
+				"part": "spectrum-ProgressCircle-fillSubMask2",
+				"top": 0,
+				"width": 16,
+				"height": 32
+			},
+			{
+				"part": "spectrum-ProgressCircle-fill",
+				"top": 0,
+				"width": 32,
+				"height": 32
+			}
+		]
+	}
+}

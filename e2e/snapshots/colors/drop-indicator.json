@@ -1,0 +1,15 @@
+{
+	"presets": [
+		"Default",
+		"Vertical",
+		"Named for a screen reader"
+	],
+	"rows": {
+		"spectrum-DropIndicator: rgb(75, 117, 255) | rgb(41, 41, 41) | rgb(41, 41, 41) | rgb(0, 0, 0)": {
+			"every preset": "light, express"
+		},
+		"spectrum-DropIndicator: rgb(52, 91, 248) | rgb(219, 219, 219) | rgb(219, 219, 219) | rgb(0, 0, 0)": {
+			"every preset": "dark"
+		}
+	}
+}

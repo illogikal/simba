@@ -1,0 +1,110 @@
+{
+	"presets": [
+		"Default",
+		"Play and pause",
+		"Three views",
+		"Emphasized",
+		"Colored by state",
+		"Colored, quiet, with labels",
+		"Half on"
+	],
+	"rows": {
+		"spectrum-CycleButton: rgba(0, 0, 0, 0) | rgb(41, 41, 41) | rgb(41, 41, 41) | rgb(0, 0, 0)": {
+			"every preset": "light, express"
+		},
+		"spectrum-CycleButton-button: rgba(0, 0, 0, 0) | rgb(41, 41, 41) | rgb(41, 41, 41) | rgb(0, 0, 0)": {
+			"every preset": "light, express"
+		},
+		"spectrum-ActionButton: rgba(0, 0, 0, 0) | rgba(0, 0, 0, 0) | rgb(41, 41, 41) | rgb(0, 0, 0)": {
+			"Default": "light, express",
+			"Play and pause": "light, express",
+			"Three views": "light, express"
+		},
+		"spectrum-ActionButton-icon: rgba(0, 0, 0, 0) | rgb(41, 41, 41) | rgb(41, 41, 41) | rgb(41, 41, 41)": {
+			"Default": "light, express",
+			"Play and pause": "light, express",
+			"Three views": "light, express",
+			"Emphasized": "light, express"
+		},
+		"spectrum-ActionButton-status: rgba(0, 0, 0, 0) | rgb(41, 41, 41) | rgb(41, 41, 41) | rgb(0, 0, 0)": {
+			"every preset": "light, express"
+		},
+		"spectrum-CycleButton: rgba(0, 0, 0, 0) | rgb(219, 219, 219) | rgb(219, 219, 219) | rgb(0, 0, 0)": {
+			"every preset": "dark"
+		},
+		"spectrum-CycleButton-button: rgba(0, 0, 0, 0) | rgb(219, 219, 219) | rgb(219, 219, 219) | rgb(0, 0, 0)": {
+			"every preset": "dark"
+		},
+		"spectrum-ActionButton: rgba(0, 0, 0, 0) | rgba(0, 0, 0, 0) | rgb(219, 219, 219) | rgb(0, 0, 0)": {
+			"Default": "dark",
+			"Play and pause": "dark",
+			"Three views": "dark"
+		},
+		"spectrum-ActionButton-icon: rgba(0, 0, 0, 0) | rgb(219, 219, 219) | rgb(219, 219, 219) | rgb(219, 219, 219)": {
+			"Default": "dark",
+			"Play and pause": "dark",
+			"Three views": "dark",
+			"Emphasized": "dark"
+		},
+		"spectrum-ActionButton-status: rgba(0, 0, 0, 0) | rgb(219, 219, 219) | rgb(219, 219, 219) | rgb(0, 0, 0)": {
+			"every preset": "dark"
+		},
+		"spectrum-ActionButton-label: rgba(0, 0, 0, 0) | rgb(41, 41, 41) | rgb(41, 41, 41) | rgb(0, 0, 0)": {
+			"Three views": "light, express"
+		},
+		"spectrum-ActionButton-label: rgba(0, 0, 0, 0) | rgb(219, 219, 219) | rgb(219, 219, 219) | rgb(0, 0, 0)": {
+			"Three views": "dark"
+		},
+		"spectrum-ActionButton: rgb(233, 233, 233) | rgba(0, 0, 0, 0) | rgb(41, 41, 41) | rgb(0, 0, 0)": {
+			"Emphasized": "light, express"
+		},
+		"spectrum-ActionButton: rgb(44, 44, 44) | rgba(0, 0, 0, 0) | rgb(219, 219, 219) | rgb(0, 0, 0)": {
+			"Emphasized": "dark"
+		},
+		"spectrum-ActionButton: rgb(5, 131, 78) | rgba(0, 0, 0, 0) | rgb(255, 255, 255) | rgb(0, 0, 0)": {
+			"Colored by state": "light, express"
+		},
+		"spectrum-ActionButton-icon: rgba(0, 0, 0, 0) | rgb(255, 255, 255) | rgb(255, 255, 255) | rgb(255, 255, 255)": {
+			"Colored by state": "light, dark, express"
+		},
+		"spectrum-ActionButton: rgb(6, 136, 80) | rgba(0, 0, 0, 0) | rgb(255, 255, 255) | rgb(0, 0, 0)": {
+			"Colored by state": "dark"
+		},
+		"spectrum-ActionButton: rgba(0, 0, 0, 0) | rgba(0, 0, 0, 0) | rgb(5, 131, 78) | rgb(0, 0, 0)": {
+			"Colored, quiet, with labels": "light, express"
+		},
+		"spectrum-ActionButton-icon: rgba(0, 0, 0, 0) | rgb(5, 131, 78) | rgb(5, 131, 78) | rgb(5, 131, 78)": {
+			"Colored, quiet, with labels": "light, express"
+		},
+		"spectrum-ActionButton-label: rgba(0, 0, 0, 0) | rgb(5, 131, 78) | rgb(5, 131, 78) | rgb(0, 0, 0)": {
+			"Colored, quiet, with labels": "light, express"
+		},
+		"spectrum-ActionButton: rgba(0, 0, 0, 0) | rgba(0, 0, 0, 0) | rgb(9, 157, 89) | rgb(0, 0, 0)": {
+			"Colored, quiet, with labels": "dark"
+		},
+		"spectrum-ActionButton-icon: rgba(0, 0, 0, 0) | rgb(9, 157, 89) | rgb(9, 157, 89) | rgb(9, 157, 89)": {
+			"Colored, quiet, with labels": "dark"
+		},
+		"spectrum-ActionButton-label: rgba(0, 0, 0, 0) | rgb(9, 157, 89) | rgb(9, 157, 89) | rgb(0, 0, 0)": {
+			"Colored, quiet, with labels": "dark"
+		},
+		"spectrum-ActionButton: rgb(245, 199, 0) | rgba(0, 0, 0, 0) | rgb(0, 0, 0) | rgb(0, 0, 0)": {
+			"Half on": "light, express"
+		},
+		"spectrum-ActionButton-icon: rgba(0, 0, 0, 0) | rgb(0, 0, 0) | rgb(0, 0, 0) | rgb(0, 0, 0)": {
+			"Half on": "light, dark, express"
+		},
+		"spectrum-CycleButton-dash: rgba(0, 0, 0, 0) | rgb(0, 0, 0) | rgb(0, 0, 0) | rgb(0, 0, 0)": {
+			"Half on": "light, dark, express"
+		},
+		"spectrum-UIIcon--large: rgba(0, 0, 0, 0) | rgb(0, 0, 0) | rgb(0, 0, 0) | rgb(0, 0, 0)": {
+			"Half on": "light, dark, express"
+		},
+		"spectrum-UIIcon--medium: rgba(0, 0, 0, 0) | rgb(0, 0, 0) | rgb(0, 0, 0) | rgb(0, 0, 0)": {
+			"Half on": "light, dark, express"
+		},
+		"spectrum-ActionButton: rgb(249, 206, 0) | rgba(0, 0, 0, 0) | rgb(0, 0, 0) | rgb(0, 0, 0)": {
+			"Half on": "dark"
+		}
+	}
+}

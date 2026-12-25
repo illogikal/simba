@@ -1,0 +1,153 @@
+{
+	"presets": [
+		"Default",
+		"Type a page number",
+		"A button per page",
+		"Few enough to draw",
+		"Disabled"
+	],
+	"rows": {
+		"spectrum-Pagination: rgba(0, 0, 0, 0) | rgb(41, 41, 41) | rgb(41, 41, 41) | rgb(0, 0, 0)": {
+			"every preset": "light, express"
+		},
+		"spectrum-Pagination-prevButton: rgba(0, 0, 0, 0) | rgb(41, 41, 41) | rgb(41, 41, 41) | rgb(0, 0, 0)": {
+			"every preset": "light, express"
+		},
+		"spectrum-Button: rgba(0, 0, 0, 0) | rgb(218, 218, 218) | rgb(41, 41, 41) | rgb(0, 0, 0)": {
+			"Default": "light ×2, express ×2"
+		},
+		"spectrum-Button-content: rgba(0, 0, 0, 0) | rgb(41, 41, 41) | rgb(41, 41, 41) | rgb(0, 0, 0)": {
+			"Default": "light ×2, express ×2"
+		},
+		"spectrum-Button-label: rgba(0, 0, 0, 0) | rgb(41, 41, 41) | rgb(41, 41, 41) | rgb(0, 0, 0)": {
+			"Default": "light ×2, express ×2"
+		},
+		"spectrum-Button-status: rgba(0, 0, 0, 0) | rgb(41, 41, 41) | rgb(41, 41, 41) | rgb(0, 0, 0)": {
+			"Default": "light ×2, express ×2",
+			"Disabled": "light ×2, express ×2"
+		},
+		"spectrum-Pagination-nextButton: rgba(0, 0, 0, 0) | rgb(41, 41, 41) | rgb(41, 41, 41) | rgb(0, 0, 0)": {
+			"every preset": "light, express"
+		},
+		"spectrum-Pagination: rgba(0, 0, 0, 0) | rgb(219, 219, 219) | rgb(219, 219, 219) | rgb(0, 0, 0)": {
+			"every preset": "dark"
+		},
+		"spectrum-Pagination-prevButton: rgba(0, 0, 0, 0) | rgb(219, 219, 219) | rgb(219, 219, 219) | rgb(0, 0, 0)": {
+			"every preset": "dark"
+		},
+		"spectrum-Button: rgba(0, 0, 0, 0) | rgb(57, 57, 57) | rgb(219, 219, 219) | rgb(0, 0, 0)": {
+			"Default": "dark ×2"
+		},
+		"spectrum-Button-content: rgba(0, 0, 0, 0) | rgb(219, 219, 219) | rgb(219, 219, 219) | rgb(0, 0, 0)": {
+			"Default": "dark ×2"
+		},
+		"spectrum-Button-label: rgba(0, 0, 0, 0) | rgb(219, 219, 219) | rgb(219, 219, 219) | rgb(0, 0, 0)": {
+			"Default": "dark ×2"
+		},
+		"spectrum-Button-status: rgba(0, 0, 0, 0) | rgb(219, 219, 219) | rgb(219, 219, 219) | rgb(0, 0, 0)": {
+			"Default": "dark ×2",
+			"Disabled": "dark ×2"
+		},
+		"spectrum-Pagination-nextButton: rgba(0, 0, 0, 0) | rgb(219, 219, 219) | rgb(219, 219, 219) | rgb(0, 0, 0)": {
+			"every preset": "dark"
+		},
+		"spectrum-ActionButton: rgba(0, 0, 0, 0) | rgba(0, 0, 0, 0) | rgb(41, 41, 41) | rgb(0, 0, 0)": {
+			"Type a page number": "light ×2, express ×2",
+			"A button per page": "light ×8, express ×8",
+			"Few enough to draw": "light ×6, express ×6"
+		},
+		"spectrum-ActionButton-icon: rgba(0, 0, 0, 0) | rgb(41, 41, 41) | rgb(41, 41, 41) | rgb(41, 41, 41)": {
+			"Type a page number": "light ×2, express ×2",
+			"A button per page": "light ×2, express ×2",
+			"Few enough to draw": "light ×2, express ×2"
+		},
+		"spectrum-ActionButton-status: rgba(0, 0, 0, 0) | rgb(41, 41, 41) | rgb(41, 41, 41) | rgb(0, 0, 0)": {
+			"Type a page number": "light ×2, express ×2",
+			"A button per page": "light ×9, express ×9",
+			"Few enough to draw": "light ×7, express ×7"
+		},
+		"spectrum-Pagination-field: rgba(0, 0, 0, 0) | rgb(143, 143, 143) | rgb(41, 41, 41) | rgb(0, 0, 0)": {
+			"Type a page number": "light, express"
+		},
+		"spectrum-Pagination-counter: rgba(0, 0, 0, 0) | rgb(80, 80, 80) | rgb(80, 80, 80) | rgb(0, 0, 0)": {
+			"Type a page number": "light, express"
+		},
+		"spectrum-ActionButton: rgba(0, 0, 0, 0) | rgba(0, 0, 0, 0) | rgb(219, 219, 219) | rgb(0, 0, 0)": {
+			"Type a page number": "dark ×2",
+			"A button per page": "dark ×8",
+			"Few enough to draw": "dark ×6"
+		},
+		"spectrum-ActionButton-icon: rgba(0, 0, 0, 0) | rgb(219, 219, 219) | rgb(219, 219, 219) | rgb(219, 219, 219)": {
+			"Type a page number": "dark ×2",
+			"A button per page": "dark ×2",
+			"Few enough to draw": "dark ×2"
+		},
+		"spectrum-ActionButton-status: rgba(0, 0, 0, 0) | rgb(219, 219, 219) | rgb(219, 219, 219) | rgb(0, 0, 0)": {
+			"Type a page number": "dark ×2",
+			"A button per page": "dark ×9",
+			"Few enough to draw": "dark ×7"
+		},
+		"spectrum-Pagination-field: rgba(0, 0, 0, 0) | rgb(109, 109, 109) | rgb(219, 219, 219) | rgb(0, 0, 0)": {
+			"Type a page number": "dark"
+		},
+		"spectrum-Pagination-counter: rgba(0, 0, 0, 0) | rgb(175, 175, 175) | rgb(175, 175, 175) | rgb(0, 0, 0)": {
+			"Type a page number": "dark"
+		},
+		"spectrum-Pagination-page: rgba(0, 0, 0, 0) | rgb(41, 41, 41) | rgb(41, 41, 41) | rgb(0, 0, 0)": {
+			"A button per page": "light ×7, express ×7",
+			"Few enough to draw": "light ×5, express ×5"
+		},
+		"spectrum-ActionButton-label: rgba(0, 0, 0, 0) | rgb(41, 41, 41) | rgb(41, 41, 41) | rgb(0, 0, 0)": {
+			"A button per page": "light ×6, express ×6",
+			"Few enough to draw": "light ×4, express ×4"
+		},
+		"spectrum-Pagination-gap: rgba(0, 0, 0, 0) | rgb(80, 80, 80) | rgb(80, 80, 80) | rgb(0, 0, 0)": {
+			"A button per page": "light ×2, express ×2"
+		},
+		"spectrum-ActionButton: rgb(41, 41, 41) | rgba(0, 0, 0, 0) | rgb(248, 248, 248) | rgb(0, 0, 0)": {
+			"A button per page": "light, express",
+			"Few enough to draw": "light, express"
+		},
+		"spectrum-ActionButton-label: rgba(0, 0, 0, 0) | rgb(248, 248, 248) | rgb(248, 248, 248) | rgb(0, 0, 0)": {
+			"A button per page": "light, express",
+			"Few enough to draw": "light, express"
+		},
+		"spectrum-Pagination-page: rgba(0, 0, 0, 0) | rgb(219, 219, 219) | rgb(219, 219, 219) | rgb(0, 0, 0)": {
+			"A button per page": "dark ×7",
+			"Few enough to draw": "dark ×5"
+		},
+		"spectrum-ActionButton-label: rgba(0, 0, 0, 0) | rgb(219, 219, 219) | rgb(219, 219, 219) | rgb(0, 0, 0)": {
+			"A button per page": "dark ×6",
+			"Few enough to draw": "dark ×4"
+		},
+		"spectrum-Pagination-gap: rgba(0, 0, 0, 0) | rgb(175, 175, 175) | rgb(175, 175, 175) | rgb(0, 0, 0)": {
+			"A button per page": "dark ×2"
+		},
+		"spectrum-ActionButton: rgb(219, 219, 219) | rgba(0, 0, 0, 0) | rgb(27, 27, 27) | rgb(0, 0, 0)": {
+			"A button per page": "dark",
+			"Few enough to draw": "dark"
+		},
+		"spectrum-ActionButton-label: rgba(0, 0, 0, 0) | rgb(27, 27, 27) | rgb(27, 27, 27) | rgb(0, 0, 0)": {
+			"A button per page": "dark",
+			"Few enough to draw": "dark"
+		},
+		"spectrum-Button: rgba(0, 0, 0, 0) | rgb(218, 218, 218) | rgb(198, 198, 198) | rgb(0, 0, 0)": {
+			"Disabled": "light ×2, express ×2"
+		},
+		"spectrum-Button-content: rgba(0, 0, 0, 0) | rgb(198, 198, 198) | rgb(198, 198, 198) | rgb(0, 0, 0)": {
+			"Disabled": "light ×2, express ×2"
+		},
+		"spectrum-Button-label: rgba(0, 0, 0, 0) | rgb(198, 198, 198) | rgb(198, 198, 198) | rgb(0, 0, 0)": {
+			"Disabled": "light ×2, express ×2"
+		},
+		"spectrum-Button: rgba(0, 0, 0, 0) | rgb(57, 57, 57) | rgb(68, 68, 68) | rgb(0, 0, 0)": {
+			"Disabled": "dark ×2"
+		},
+		"spectrum-Button-content: rgba(0, 0, 0, 0) | rgb(68, 68, 68) | rgb(68, 68, 68) | rgb(0, 0, 0)": {
+			"Disabled": "dark ×2"
+		},
+		"spectrum-Button-label: rgba(0, 0, 0, 0) | rgb(68, 68, 68) | rgb(68, 68, 68) | rgb(0, 0, 0)": {
+			"Disabled": "dark ×2"
+		}
+	}
+}

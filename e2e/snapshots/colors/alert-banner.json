@@ -1,0 +1,195 @@
+{
+	"presets": [
+		"Default",
+		"Info",
+		"Positive",
+		"Warning",
+		"Negative",
+		"Not dismissable"
+	],
+	"rows": {
+		"spectrum-AlertBanner: rgb(80, 80, 80) | rgba(0, 0, 0, 0) | rgb(255, 255, 255) | rgb(0, 0, 0)": {
+			"Default": "light, express"
+		},
+		"spectrum-AlertBanner-body: rgba(0, 0, 0, 0) | rgb(255, 255, 255) | rgb(255, 255, 255) | rgb(0, 0, 0)": {
+			"Default": "light, dark, express",
+			"Info": "light, dark, express",
+			"Positive": "light, dark, express",
+			"Negative": "light, dark, express"
+		},
+		"spectrum-AlertBanner-content: rgba(0, 0, 0, 0) | rgb(255, 255, 255) | rgb(255, 255, 255) | rgb(0, 0, 0)": {
+			"Default": "light, dark, express",
+			"Info": "light, dark, express",
+			"Positive": "light, dark, express",
+			"Negative": "light, dark, express"
+		},
+		"spectrum-AlertBanner-text: rgba(0, 0, 0, 0) | rgb(255, 255, 255) | rgb(255, 255, 255) | rgb(0, 0, 0)": {
+			"Default": "light, dark, express",
+			"Info": "light, dark, express",
+			"Positive": "light, dark, express",
+			"Negative": "light, dark, express"
+		},
+		"spectrum-Button-host: rgba(0, 0, 0, 0) | rgb(255, 255, 255) | rgb(255, 255, 255) | rgb(0, 0, 0)": {
+			"Default": "light, dark, express",
+			"Positive": "light, dark, express",
+			"Negative": "light, dark, express"
+		},
+		"spectrum-Button: rgba(0, 0, 0, 0) | rgb(255, 255, 255) | rgb(255, 255, 255) | rgb(0, 0, 0)": {
+			"Default": "light, dark, express",
+			"Positive": "light, dark, express",
+			"Negative": "light, dark, express"
+		},
+		"spectrum-Button-content: rgba(0, 0, 0, 0) | rgb(255, 255, 255) | rgb(255, 255, 255) | rgb(0, 0, 0)": {
+			"Default": "light, dark, express",
+			"Positive": "light, dark, express",
+			"Negative": "light, dark, express"
+		},
+		"spectrum-Button-label: rgba(0, 0, 0, 0) | rgb(255, 255, 255) | rgb(255, 255, 255) | rgb(0, 0, 0)": {
+			"Default": "light, dark, express",
+			"Positive": "light, dark, express",
+			"Negative": "light, dark, express"
+		},
+		"spectrum-Button-status: rgba(0, 0, 0, 0) | rgb(255, 255, 255) | rgb(255, 255, 255) | rgb(0, 0, 0)": {
+			"Default": "light, dark, express",
+			"Positive": "light, dark, express",
+			"Negative": "light, dark, express"
+		},
+		"spectrum-AlertBanner-end: rgba(0, 0, 0, 0) | rgb(255, 255, 255) | rgb(255, 255, 255) | rgb(0, 0, 0)": {
+			"Default": "light, dark, express",
+			"Info": "light, dark, express",
+			"Positive": "light, dark, express",
+			"Negative": "light, dark, express"
+		},
+		"spectrum-Divider-host: rgba(0, 0, 0, 0) | rgb(255, 255, 255) | rgb(255, 255, 255) | rgb(0, 0, 0)": {
+			"Default": "light, dark, express",
+			"Info": "light, dark, express",
+			"Positive": "light, dark, express",
+			"Negative": "light, dark, express"
+		},
+		"spectrum-Divider: rgba(255, 255, 255, 0.14) | rgb(128, 128, 128) | rgb(128, 128, 128) | rgb(0, 0, 0)": {
+			"Default": "light, dark, express",
+			"Info": "light, dark, express",
+			"Positive": "light, dark, express",
+			"Negative": "light, dark, express"
+		},
+		"spectrum-CloseButton-host: rgba(0, 0, 0, 0) | rgb(255, 255, 255) | rgb(255, 255, 255) | rgb(0, 0, 0)": {
+			"Default": "light, dark, express",
+			"Info": "light, dark, express",
+			"Positive": "light, dark, express",
+			"Negative": "light, dark, express"
+		},
+		"spectrum-CloseButton: rgba(0, 0, 0, 0) | rgba(0, 0, 0, 0) | rgb(255, 255, 255) | rgb(0, 0, 0)": {
+			"Default": "light, dark, express",
+			"Info": "light, dark, express",
+			"Positive": "light, dark, express",
+			"Negative": "light, dark, express"
+		},
+		"spectrum-CloseButton-UIIcon: rgba(0, 0, 0, 0) | rgb(255, 255, 255) | rgb(255, 255, 255) | rgb(255, 255, 255)": {
+			"Default": "light, dark, express",
+			"Info": "light, dark, express",
+			"Positive": "light, dark, express",
+			"Negative": "light, dark, express"
+		},
+		"spectrum-UIIcon--large: rgba(0, 0, 0, 0) | rgb(255, 255, 255) | rgb(255, 255, 255) | rgb(255, 255, 255)": {
+			"Default": "light, dark, express",
+			"Info": "light, dark, express",
+			"Positive": "light, dark, express",
+			"Negative": "light, dark, express"
+		},
+		"spectrum-UIIcon--medium: rgba(0, 0, 0, 0) | rgb(255, 255, 255) | rgb(255, 255, 255) | rgb(255, 255, 255)": {
+			"Default": "light, dark, express",
+			"Info": "light, dark, express",
+			"Positive": "light, dark, express",
+			"Negative": "light, dark, express"
+		},
+		"spectrum-AlertBanner: rgb(109, 109, 109) | rgba(0, 0, 0, 0) | rgb(255, 255, 255) | rgb(0, 0, 0)": {
+			"Default": "dark"
+		},
+		"spectrum-AlertBanner: rgb(59, 99, 251) | rgba(0, 0, 0, 0) | rgb(255, 255, 255) | rgb(0, 0, 0)": {
+			"Info": "light, express"
+		},
+		"spectrum-AlertBanner-icon: rgba(0, 0, 0, 0) | rgb(255, 255, 255) | rgb(255, 255, 255) | rgb(255, 255, 255)": {
+			"Info": "light, dark, express",
+			"Positive": "light, dark, express",
+			"Negative": "light, dark, express"
+		},
+		"spectrum-AlertBanner: rgb(64, 105, 253) | rgba(0, 0, 0, 0) | rgb(255, 255, 255) | rgb(0, 0, 0)": {
+			"Info": "dark"
+		},
+		"spectrum-AlertBanner: rgb(5, 131, 78) | rgba(0, 0, 0, 0) | rgb(255, 255, 255) | rgb(0, 0, 0)": {
+			"Positive": "light, express"
+		},
+		"spectrum-AlertBanner: rgb(6, 136, 80) | rgba(0, 0, 0, 0) | rgb(255, 255, 255) | rgb(0, 0, 0)": {
+			"Positive": "dark"
+		},
+		"spectrum-AlertBanner: rgb(252, 125, 0) | rgba(0, 0, 0, 0) | rgb(0, 0, 0) | rgb(0, 0, 0)": {
+			"Warning": "light, express",
+			"Not dismissable": "light, express"
+		},
+		"spectrum-AlertBanner-body: rgba(0, 0, 0, 0) | rgb(0, 0, 0) | rgb(0, 0, 0) | rgb(0, 0, 0)": {
+			"Warning": "light, dark, express",
+			"Not dismissable": "light, dark, express"
+		},
+		"spectrum-AlertBanner-content: rgba(0, 0, 0, 0) | rgb(0, 0, 0) | rgb(0, 0, 0) | rgb(0, 0, 0)": {
+			"Warning": "light, dark, express",
+			"Not dismissable": "light, dark, express"
+		},
+		"spectrum-AlertBanner-icon: rgba(0, 0, 0, 0) | rgb(0, 0, 0) | rgb(0, 0, 0) | rgb(0, 0, 0)": {
+			"Warning": "light, dark, express",
+			"Not dismissable": "light, dark, express"
+		},
+		"spectrum-AlertBanner-text: rgba(0, 0, 0, 0) | rgb(0, 0, 0) | rgb(0, 0, 0) | rgb(0, 0, 0)": {
+			"Warning": "light, dark, express",
+			"Not dismissable": "light, dark, express"
+		},
+		"spectrum-Button-host: rgba(0, 0, 0, 0) | rgb(0, 0, 0) | rgb(0, 0, 0) | rgb(0, 0, 0)": {
+			"Warning": "light, dark, express"
+		},
+		"spectrum-Button: rgba(0, 0, 0, 0) | rgb(0, 0, 0) | rgb(0, 0, 0) | rgb(0, 0, 0)": {
+			"Warning": "light, dark, express"
+		},
+		"spectrum-Button-content: rgba(0, 0, 0, 0) | rgb(0, 0, 0) | rgb(0, 0, 0) | rgb(0, 0, 0)": {
+			"Warning": "light, dark, express"
+		},
+		"spectrum-Button-label: rgba(0, 0, 0, 0) | rgb(0, 0, 0) | rgb(0, 0, 0) | rgb(0, 0, 0)": {
+			"Warning": "light, dark, express"
+		},
+		"spectrum-Button-status: rgba(0, 0, 0, 0) | rgb(0, 0, 0) | rgb(0, 0, 0) | rgb(0, 0, 0)": {
+			"Warning": "light, dark, express"
+		},
+		"spectrum-AlertBanner-end: rgba(0, 0, 0, 0) | rgb(0, 0, 0) | rgb(0, 0, 0) | rgb(0, 0, 0)": {
+			"Warning": "light, dark, express"
+		},
+		"spectrum-Divider-host: rgba(0, 0, 0, 0) | rgb(0, 0, 0) | rgb(0, 0, 0) | rgb(0, 0, 0)": {
+			"Warning": "light, dark, express"
+		},
+		"spectrum-Divider: rgba(0, 0, 0, 0.12) | rgb(128, 128, 128) | rgb(128, 128, 128) | rgb(0, 0, 0)": {
+			"Warning": "light, dark, express"
+		},
+		"spectrum-CloseButton-host: rgba(0, 0, 0, 0) | rgb(0, 0, 0) | rgb(0, 0, 0) | rgb(0, 0, 0)": {
+			"Warning": "light, dark, express"
+		},
+		"spectrum-CloseButton: rgba(0, 0, 0, 0) | rgba(0, 0, 0, 0) | rgb(0, 0, 0) | rgb(0, 0, 0)": {
+			"Warning": "light, dark, express"
+		},
+		"spectrum-CloseButton-UIIcon: rgba(0, 0, 0, 0) | rgb(0, 0, 0) | rgb(0, 0, 0) | rgb(0, 0, 0)": {
+			"Warning": "light, dark, express"
+		},
+		"spectrum-UIIcon--large: rgba(0, 0, 0, 0) | rgb(0, 0, 0) | rgb(0, 0, 0) | rgb(0, 0, 0)": {
+			"Warning": "light, dark, express"
+		},
+		"spectrum-UIIcon--medium: rgba(0, 0, 0, 0) | rgb(0, 0, 0) | rgb(0, 0, 0) | rgb(0, 0, 0)": {
+			"Warning": "light, dark, express"
+		},
+		"spectrum-AlertBanner: rgb(224, 100, 0) | rgba(0, 0, 0, 0) | rgb(0, 0, 0) | rgb(0, 0, 0)": {
+			"Warning": "dark",
+			"Not dismissable": "dark"
+		},
+		"spectrum-AlertBanner: rgb(215, 50, 32) | rgba(0, 0, 0, 0) | rgb(255, 255, 255) | rgb(0, 0, 0)": {
+			"Negative": "light, express"
+		},
+		"spectrum-AlertBanner: rgb(223, 52, 34) | rgba(0, 0, 0, 0) | rgb(255, 255, 255) | rgb(0, 0, 0)": {
+			"Negative": "dark"
+		}
+	}
+}

@@ -1,0 +1,107 @@
+{
+	"presets": [
+		"Default",
+		"Emphasized",
+		"Read-only",
+		"Out of ten",
+		"Disabled"
+	],
+	"rows": {
+		"spectrum-Rating: rgba(0, 0, 0, 0) | rgb(41, 41, 41) | rgb(41, 41, 41) | rgb(0, 0, 0)": {
+			"every preset": "light, express"
+		},
+		"spectrum-Rating-input: rgba(0, 0, 0, 0) | rgb(0, 0, 0) | rgb(0, 0, 0) | rgb(0, 0, 0)": {
+			"Default": "light, express",
+			"Emphasized": "light, express",
+			"Read-only": "light, express",
+			"Out of ten": "light, express"
+		},
+		"spectrum-Rating-icon: rgba(0, 0, 0, 0) | rgb(80, 80, 80) | rgb(80, 80, 80) | rgb(0, 0, 0)": {
+			"Default": "light ×5, express ×5",
+			"Emphasized": "light, express",
+			"Read-only": "light ×5, express ×5",
+			"Out of ten": "light ×10, express ×10"
+		},
+		"spectrum-Rating-starActive: rgba(0, 0, 0, 0) | rgb(80, 80, 80) | rgb(80, 80, 80) | rgb(80, 80, 80)": {
+			"Default": "light ×5, express ×5",
+			"Emphasized": "light, express",
+			"Read-only": "light ×5, express ×5",
+			"Out of ten": "light ×10, express ×10"
+		},
+		"spectrum-Rating-starInactive: rgba(0, 0, 0, 0) | rgb(80, 80, 80) | rgb(80, 80, 80) | rgb(80, 80, 80)": {
+			"Default": "light ×5, express ×5",
+			"Emphasized": "light, express",
+			"Read-only": "light ×5, express ×5",
+			"Out of ten": "light ×10, express ×10"
+		},
+		"spectrum-Rating: rgba(0, 0, 0, 0) | rgb(219, 219, 219) | rgb(219, 219, 219) | rgb(0, 0, 0)": {
+			"every preset": "dark"
+		},
+		"spectrum-Rating-input: rgba(0, 0, 0, 0) | rgb(255, 255, 255) | rgb(255, 255, 255) | rgb(0, 0, 0)": {
+			"Default": "dark",
+			"Emphasized": "dark",
+			"Read-only": "dark",
+			"Out of ten": "dark"
+		},
+		"spectrum-Rating-icon: rgba(0, 0, 0, 0) | rgb(175, 175, 175) | rgb(175, 175, 175) | rgb(0, 0, 0)": {
+			"Default": "dark ×5",
+			"Emphasized": "dark",
+			"Read-only": "dark ×5",
+			"Out of ten": "dark ×10"
+		},
+		"spectrum-Rating-starActive: rgba(0, 0, 0, 0) | rgb(175, 175, 175) | rgb(175, 175, 175) | rgb(175, 175, 175)": {
+			"Default": "dark ×5",
+			"Emphasized": "dark",
+			"Read-only": "dark ×5",
+			"Out of ten": "dark ×10"
+		},
+		"spectrum-Rating-starInactive: rgba(0, 0, 0, 0) | rgb(175, 175, 175) | rgb(175, 175, 175) | rgb(175, 175, 175)": {
+			"Default": "dark ×5",
+			"Emphasized": "dark",
+			"Read-only": "dark ×5",
+			"Out of ten": "dark ×10"
+		},
+		"spectrum-Rating-icon: rgba(0, 0, 0, 0) | rgb(59, 99, 251) | rgb(59, 99, 251) | rgb(0, 0, 0)": {
+			"Emphasized": "light ×4, express ×4"
+		},
+		"spectrum-Rating-starActive: rgba(0, 0, 0, 0) | rgb(59, 99, 251) | rgb(59, 99, 251) | rgb(59, 99, 251)": {
+			"Emphasized": "light ×4, express ×4"
+		},
+		"spectrum-Rating-starInactive: rgba(0, 0, 0, 0) | rgb(59, 99, 251) | rgb(59, 99, 251) | rgb(59, 99, 251)": {
+			"Emphasized": "light ×4, express ×4"
+		},
+		"spectrum-Rating-icon: rgba(0, 0, 0, 0) | rgb(86, 129, 255) | rgb(86, 129, 255) | rgb(0, 0, 0)": {
+			"Emphasized": "dark ×4"
+		},
+		"spectrum-Rating-starActive: rgba(0, 0, 0, 0) | rgb(86, 129, 255) | rgb(86, 129, 255) | rgb(86, 129, 255)": {
+			"Emphasized": "dark ×4"
+		},
+		"spectrum-Rating-starInactive: rgba(0, 0, 0, 0) | rgb(86, 129, 255) | rgb(86, 129, 255) | rgb(86, 129, 255)": {
+			"Emphasized": "dark ×4"
+		},
+		"spectrum-Rating-input: rgba(0, 0, 0, 0) | rgba(118, 118, 118, 0.3) | rgb(84, 84, 84) | rgb(0, 0, 0)": {
+			"Disabled": "light, express"
+		},
+		"spectrum-Rating-icon: rgba(0, 0, 0, 0) | rgb(198, 198, 198) | rgb(198, 198, 198) | rgb(0, 0, 0)": {
+			"Disabled": "light ×5, express ×5"
+		},
+		"spectrum-Rating-starActive: rgba(0, 0, 0, 0) | rgb(198, 198, 198) | rgb(198, 198, 198) | rgb(198, 198, 198)": {
+			"Disabled": "light ×5, express ×5"
+		},
+		"spectrum-Rating-starInactive: rgba(0, 0, 0, 0) | rgb(198, 198, 198) | rgb(198, 198, 198) | rgb(198, 198, 198)": {
+			"Disabled": "light ×5, express ×5"
+		},
+		"spectrum-Rating-input: rgba(0, 0, 0, 0) | rgba(118, 118, 118, 0.3) | rgb(170, 170, 170) | rgb(0, 0, 0)": {
+			"Disabled": "dark"
+		},
+		"spectrum-Rating-icon: rgba(0, 0, 0, 0) | rgb(68, 68, 68) | rgb(68, 68, 68) | rgb(0, 0, 0)": {
+			"Disabled": "dark ×5"
+		},
+		"spectrum-Rating-starActive: rgba(0, 0, 0, 0) | rgb(68, 68, 68) | rgb(68, 68, 68) | rgb(68, 68, 68)": {
+			"Disabled": "dark ×5"
+		},
+		"spectrum-Rating-starInactive: rgba(0, 0, 0, 0) | rgb(68, 68, 68) | rgb(68, 68, 68) | rgb(68, 68, 68)": {
+			"Disabled": "dark ×5"
+		}
+	}
+}

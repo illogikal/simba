@@ -1,0 +1,131 @@
+{
+	"Up": {
+		"top": 0,
+		"width": 48,
+		"height": 64,
+		"parts": [
+			{
+				"part": "spectrum-ColorLoupe-shape",
+				"top": 0,
+				"width": 48,
+				"height": 64
+			},
+			{
+				"part": "spectrum-ColorLoupe-checkerboard-background",
+				"top": -322,
+				"width": 0,
+				"height": 0
+			},
+			{
+				"part": "spectrum-ColorLoupe-checkerboard-pattern",
+				"top": -322,
+				"width": 0,
+				"height": 0
+			},
+			{
+				"part": "spectrum-ColorLoupe-checkerboard-pattern",
+				"top": -322,
+				"width": 0,
+				"height": 0
+			},
+			{
+				"part": "spectrum-ColorLoupe-inner-border",
+				"top": 0,
+				"width": 48,
+				"height": 64
+			},
+			{
+				"part": "spectrum-ColorLoupe-outer-border",
+				"top": 0,
+				"width": 48,
+				"height": 64
+			}
+		]
+	},
+	"Down": {
+		"top": 0,
+		"width": 48,
+		"height": 64,
+		"parts": [
+			{
+				"part": "spectrum-ColorLoupe-shape",
+				"top": 0,
+				"width": 48,
+				"height": 64
+			},
+			{
+				"part": "spectrum-ColorLoupe-checkerboard-background",
+				"top": -330,
+				"width": 0,
+				"height": 0
+			},
+			{
+				"part": "spectrum-ColorLoupe-checkerboard-pattern",
+				"top": -330,
+				"width": 0,
+				"height": 0
+			},
+			{
+				"part": "spectrum-ColorLoupe-checkerboard-pattern",
+				"top": -330,
+				"width": 0,
+				"height": 0
+			},
+			{
+				"part": "spectrum-ColorLoupe-inner-border",
+				"top": 0,
+				"width": 48,
+				"height": 64
+			},
+			{
+				"part": "spectrum-ColorLoupe-outer-border",
+				"top": 0,
+				"width": 48,
+				"height": 64
+			}
+		]
+	},
+	"Turned over": {
+		"top": 0,
+		"width": 48,
+		"height": 64,
+		"parts": [
+			{
+				"part": "spectrum-ColorLoupe-shape",
+				"top": 0,
+				"width": 48,
+				"height": 64
+			},
+			{
+				"part": "spectrum-ColorLoupe-checkerboard-background",
+				"top": -356,
+				"width": 0,
+				"height": 0
+			},
+			{
+				"part": "spectrum-ColorLoupe-checkerboard-pattern",
+				"top": -356,
+				"width": 0,
+				"height": 0
+			},
+			{
+				"part": "spectrum-ColorLoupe-checkerboard-pattern",
+				"top": -356,
+				"width": 0,
+				"height": 0
+			},
+			{
+				"part": "spectrum-ColorLoupe-inner-border",
+				"top": 0,
+				"width": 48,
+				"height": 64
+			},
+			{
+				"part": "spectrum-ColorLoupe-outer-border",
+				"top": 0,
+				"width": 48,
+				"height": 64
+			}
+		]
+	}
+}

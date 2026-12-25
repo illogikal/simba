@@ -1,4 +1,4 @@
-import { DATA_SELECT_KINDS } from "simba/data-picker";
+import { DATA_PICKER_KINDS } from "simba/data-picker";
 import { defineDocs, enumOptions } from "../../docs/spec";
 import { comboBoxDocs } from "../combo-box/combo-box.docs";
 
@@ -14,7 +14,7 @@ export const dataPickerDocs = defineDocs({
 		kind: {
 			type: "enum",
 			default: "countries",
-			options: enumOptions(DATA_SELECT_KINDS, "raw"),
+			options: enumOptions(DATA_PICKER_KINDS, "raw"),
 			group: "content",
 		},
 		only: { type: "string", default: "", group: "content" },

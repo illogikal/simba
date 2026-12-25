@@ -1,0 +1,152 @@
+{
+	"presets": [
+		"Default",
+		"Extra large",
+		"Serif",
+		"Accent color, strong",
+		"Inline, no margins",
+		"Japanese"
+	],
+	"rows": {
+		"spectrum-Typography: rgba(0, 0, 0, 0) | rgb(41, 41, 41) | rgb(41, 41, 41) | rgb(0, 0, 0)": {
+			"every preset": "light, express"
+		},
+		"spectrum-Detail-host: rgba(0, 0, 0, 0) | rgb(41, 41, 41) | rgb(41, 41, 41) | rgb(0, 0, 0)": {
+			"every preset": "light, express"
+		},
+		"spectrum-Detail: rgba(0, 0, 0, 0) | rgb(19, 19, 19) | rgb(19, 19, 19) | rgb(0, 0, 0)": {
+			"Default": "light, express",
+			"Extra large": "light, express",
+			"Serif": "light, express",
+			"Inline, no margins": "light, express",
+			"Japanese": "light, express"
+		},
+		"spectrum-Heading-host: rgba(0, 0, 0, 0) | rgb(41, 41, 41) | rgb(41, 41, 41) | rgb(0, 0, 0)": {
+			"every preset": "light, express"
+		},
+		"spectrum-Heading: rgba(0, 0, 0, 0) | rgb(19, 19, 19) | rgb(19, 19, 19) | rgb(0, 0, 0)": {
+			"Default": "light, express",
+			"Extra large": "light, express",
+			"Serif": "light, express",
+			"Inline, no margins": "light, express",
+			"Japanese": "light, express"
+		},
+		"spectrum-Body-host: rgba(0, 0, 0, 0) | rgb(41, 41, 41) | rgb(41, 41, 41) | rgb(0, 0, 0)": {
+			"every preset": "light, express"
+		},
+		"spectrum-Body: rgba(0, 0, 0, 0) | rgb(41, 41, 41) | rgb(41, 41, 41) | rgb(0, 0, 0)": {
+			"Default": "light, express",
+			"Extra large": "light, express",
+			"Serif": "light, express",
+			"Inline, no margins": "light, express",
+			"Japanese": "light, express"
+		},
+		"spectrum-Code-host: rgba(0, 0, 0, 0) | rgb(41, 41, 41) | rgb(41, 41, 41) | rgb(0, 0, 0)": {
+			"every preset": "light, express"
+		},
+		"spectrum-Code-wrap: rgba(0, 0, 0, 0) | rgb(41, 41, 41) | rgb(41, 41, 41) | rgb(0, 0, 0)": {
+			"every preset": "light, express"
+		},
+		"spectrum-Code: rgba(0, 0, 0, 0) | rgb(41, 41, 41) | rgb(41, 41, 41) | rgb(0, 0, 0)": {
+			"Default": "light, express",
+			"Extra large": "light, express",
+			"Serif": "light, express",
+			"Inline, no margins": "light, express",
+			"Japanese": "light, express"
+		},
+		"spectrum-Typography: rgba(0, 0, 0, 0) | rgb(219, 219, 219) | rgb(219, 219, 219) | rgb(0, 0, 0)": {
+			"every preset": "dark"
+		},
+		"spectrum-Detail-host: rgba(0, 0, 0, 0) | rgb(219, 219, 219) | rgb(219, 219, 219) | rgb(0, 0, 0)": {
+			"every preset": "dark"
+		},
+		"spectrum-Detail: rgba(0, 0, 0, 0) | rgb(242, 242, 242) | rgb(242, 242, 242) | rgb(0, 0, 0)": {
+			"Default": "dark",
+			"Extra large": "dark",
+			"Serif": "dark",
+			"Inline, no margins": "dark",
+			"Japanese": "dark"
+		},
+		"spectrum-Heading-host: rgba(0, 0, 0, 0) | rgb(219, 219, 219) | rgb(219, 219, 219) | rgb(0, 0, 0)": {
+			"every preset": "dark"
+		},
+		"spectrum-Heading: rgba(0, 0, 0, 0) | rgb(242, 242, 242) | rgb(242, 242, 242) | rgb(0, 0, 0)": {
+			"Default": "dark",
+			"Extra large": "dark",
+			"Serif": "dark",
+			"Inline, no margins": "dark",
+			"Japanese": "dark"
+		},
+		"spectrum-Body-host: rgba(0, 0, 0, 0) | rgb(219, 219, 219) | rgb(219, 219, 219) | rgb(0, 0, 0)": {
+			"every preset": "dark"
+		},
+		"spectrum-Body: rgba(0, 0, 0, 0) | rgb(219, 219, 219) | rgb(219, 219, 219) | rgb(0, 0, 0)": {
+			"Default": "dark",
+			"Extra large": "dark",
+			"Serif": "dark",
+			"Inline, no margins": "dark",
+			"Japanese": "dark"
+		},
+		"spectrum-Code-host: rgba(0, 0, 0, 0) | rgb(219, 219, 219) | rgb(219, 219, 219) | rgb(0, 0, 0)": {
+			"every preset": "dark"
+		},
+		"spectrum-Code-wrap: rgba(0, 0, 0, 0) | rgb(219, 219, 219) | rgb(219, 219, 219) | rgb(0, 0, 0)": {
+			"every preset": "dark"
+		},
+		"spectrum-Code: rgba(0, 0, 0, 0) | rgb(219, 219, 219) | rgb(219, 219, 219) | rgb(0, 0, 0)": {
+			"Default": "dark",
+			"Extra large": "dark",
+			"Serif": "dark",
+			"Inline, no margins": "dark",
+			"Japanese": "dark"
+		},
+		"spectrum-Detail: rgba(0, 0, 0, 0) | rgb(59, 99, 251) | rgb(59, 99, 251) | rgb(0, 0, 0)": {
+			"Accent color, strong": "light, express"
+		},
+		"spectrum-Detail-strong: rgba(0, 0, 0, 0) | rgb(59, 99, 251) | rgb(59, 99, 251) | rgb(0, 0, 0)": {
+			"Accent color, strong": "light, express"
+		},
+		"spectrum-Heading: rgba(0, 0, 0, 0) | rgb(59, 99, 251) | rgb(59, 99, 251) | rgb(0, 0, 0)": {
+			"Accent color, strong": "light, express"
+		},
+		"spectrum-Heading-strong: rgba(0, 0, 0, 0) | rgb(59, 99, 251) | rgb(59, 99, 251) | rgb(0, 0, 0)": {
+			"Accent color, strong": "light, express"
+		},
+		"spectrum-Body: rgba(0, 0, 0, 0) | rgb(59, 99, 251) | rgb(59, 99, 251) | rgb(0, 0, 0)": {
+			"Accent color, strong": "light, express"
+		},
+		"spectrum-Body-strong: rgba(0, 0, 0, 0) | rgb(59, 99, 251) | rgb(59, 99, 251) | rgb(0, 0, 0)": {
+			"Accent color, strong": "light, express"
+		},
+		"spectrum-Code: rgba(0, 0, 0, 0) | rgb(59, 99, 251) | rgb(59, 99, 251) | rgb(0, 0, 0)": {
+			"Accent color, strong": "light, express"
+		},
+		"spectrum-Code-strong: rgba(0, 0, 0, 0) | rgb(59, 99, 251) | rgb(59, 99, 251) | rgb(0, 0, 0)": {
+			"Accent color, strong": "light, express"
+		},
+		"spectrum-Detail: rgba(0, 0, 0, 0) | rgb(86, 129, 255) | rgb(86, 129, 255) | rgb(0, 0, 0)": {
+			"Accent color, strong": "dark"
+		},
+		"spectrum-Detail-strong: rgba(0, 0, 0, 0) | rgb(86, 129, 255) | rgb(86, 129, 255) | rgb(0, 0, 0)": {
+			"Accent color, strong": "dark"
+		},
+		"spectrum-Heading: rgba(0, 0, 0, 0) | rgb(86, 129, 255) | rgb(86, 129, 255) | rgb(0, 0, 0)": {
+			"Accent color, strong": "dark"
+		},
+		"spectrum-Heading-strong: rgba(0, 0, 0, 0) | rgb(86, 129, 255) | rgb(86, 129, 255) | rgb(0, 0, 0)": {
+			"Accent color, strong": "dark"
+		},
+		"spectrum-Body: rgba(0, 0, 0, 0) | rgb(86, 129, 255) | rgb(86, 129, 255) | rgb(0, 0, 0)": {
+			"Accent color, strong": "dark"
+		},
+		"spectrum-Body-strong: rgba(0, 0, 0, 0) | rgb(86, 129, 255) | rgb(86, 129, 255) | rgb(0, 0, 0)": {
+			"Accent color, strong": "dark"
+		},
+		"spectrum-Code: rgba(0, 0, 0, 0) | rgb(86, 129, 255) | rgb(86, 129, 255) | rgb(0, 0, 0)": {
+			"Accent color, strong": "dark"
+		},
+		"spectrum-Code-strong: rgba(0, 0, 0, 0) | rgb(86, 129, 255) | rgb(86, 129, 255) | rgb(0, 0, 0)": {
+			"Accent color, strong": "dark"
+		}
+	}
+}

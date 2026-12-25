@@ -1,0 +1,16 @@
+{
+	"presets": [
+		"Default",
+		"Large",
+		"Light",
+		"Serif"
+	],
+	"rows": {
+		"spectrum-Detail: rgba(0, 0, 0, 0) | rgb(19, 19, 19) | rgb(19, 19, 19) | rgb(0, 0, 0)": {
+			"every preset": "light, express"
+		},
+		"spectrum-Detail: rgba(0, 0, 0, 0) | rgb(242, 242, 242) | rgb(242, 242, 242) | rgb(0, 0, 0)": {
+			"every preset": "dark"
+		}
+	}
+}

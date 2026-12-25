@@ -1,0 +1,76 @@
+{
+	"presets": [
+		"Default",
+		"With transparency",
+		"Cropped to fill",
+		"On a color",
+		"Selected",
+		"A selected layer",
+		"Large",
+		"Disabled"
+	],
+	"rows": {
+		"spectrum-Thumbnail: rgba(0, 0, 0, 0) | rgb(41, 41, 41) | rgb(41, 41, 41) | rgb(0, 0, 0)": {
+			"Default": "light, express",
+			"With transparency": "light, express",
+			"Cropped to fill": "light, express",
+			"On a color": "light, express",
+			"Selected": "light, express",
+			"Large": "light, express",
+			"Disabled": "light, express"
+		},
+		"spectrum-OpacityCheckerboard: rgba(0, 0, 0, 0) | rgb(41, 41, 41) | rgb(41, 41, 41) | rgb(0, 0, 0)": {
+			"Default": "light, express",
+			"With transparency": "light, express",
+			"Cropped to fill": "light, express",
+			"Selected": "light, express",
+			"A selected layer": "light, express",
+			"Large": "light, express",
+			"Disabled": "light, express"
+		},
+		"spectrum-Thumbnail-image: rgba(0, 0, 0, 0) | rgb(41, 41, 41) | rgb(41, 41, 41) | rgb(0, 0, 0)": {
+			"every preset": "light, express"
+		},
+		"spectrum-Thumbnail: rgba(0, 0, 0, 0) | rgb(219, 219, 219) | rgb(219, 219, 219) | rgb(0, 0, 0)": {
+			"Default": "dark",
+			"With transparency": "dark",
+			"Cropped to fill": "dark",
+			"On a color": "dark",
+			"Selected": "dark",
+			"Large": "dark",
+			"Disabled": "dark"
+		},
+		"spectrum-OpacityCheckerboard: rgba(0, 0, 0, 0) | rgb(219, 219, 219) | rgb(219, 219, 219) | rgb(0, 0, 0)": {
+			"Default": "dark",
+			"With transparency": "dark",
+			"Cropped to fill": "dark",
+			"Selected": "dark",
+			"A selected layer": "dark",
+			"Large": "dark",
+			"Disabled": "dark"
+		},
+		"spectrum-Thumbnail-image: rgba(0, 0, 0, 0) | rgb(219, 219, 219) | rgb(219, 219, 219) | rgb(0, 0, 0)": {
+			"every preset": "dark"
+		},
+		"spectrum-Thumbnail-background: rgb(243, 233, 210) | rgb(41, 41, 41) | rgb(41, 41, 41) | rgb(0, 0, 0)": {
+			"On a color": "light, express"
+		},
+		"spectrum-Thumbnail-image-wrapper: rgba(0, 0, 0, 0) | rgb(41, 41, 41) | rgb(41, 41, 41) | rgb(0, 0, 0)": {
+			"On a color": "light, express",
+			"A selected layer": "light, express"
+		},
+		"spectrum-Thumbnail-background: rgb(243, 233, 210) | rgb(219, 219, 219) | rgb(219, 219, 219) | rgb(0, 0, 0)": {
+			"On a color": "dark"
+		},
+		"spectrum-Thumbnail-image-wrapper: rgba(0, 0, 0, 0) | rgb(219, 219, 219) | rgb(219, 219, 219) | rgb(0, 0, 0)": {
+			"On a color": "dark",
+			"A selected layer": "dark"
+		},
+		"spectrum-Thumbnail: rgba(0, 0, 0, 0) | rgb(143, 143, 143) | rgb(41, 41, 41) | rgb(0, 0, 0)": {
+			"A selected layer": "light, express"
+		},
+		"spectrum-Thumbnail: rgba(0, 0, 0, 0) | rgb(109, 109, 109) | rgb(219, 219, 219) | rgb(0, 0, 0)": {
+			"A selected layer": "dark"
+		}
+	}
+}

@@ -1,0 +1,93 @@
+{
+	"Default": {
+		"top": 0,
+		"width": 40,
+		"height": 40,
+		"parts": [
+			{
+				"part": "spectrum-FloatingActionButton-icon",
+				"top": 9,
+				"width": 22,
+				"height": 22
+			}
+		]
+	},
+	"Secondary": {
+		"top": 0,
+		"width": 40,
+		"height": 40,
+		"parts": [
+			{
+				"part": "spectrum-FloatingActionButton-icon",
+				"top": 9,
+				"width": 22,
+				"height": 22
+			}
+		]
+	},
+	"Danger": {
+		"top": 0,
+		"width": 40,
+		"height": 40,
+		"parts": [
+			{
+				"part": "spectrum-FloatingActionButton-icon",
+				"top": 9,
+				"width": 22,
+				"height": 22
+			}
+		]
+	},
+	"Over a picture": {
+		"top": 0,
+		"width": 40,
+		"height": 40,
+		"parts": [
+			{
+				"part": "spectrum-FloatingActionButton-icon",
+				"top": 9,
+				"width": 22,
+				"height": 22
+			}
+		]
+	},
+	"Large": {
+		"top": 0,
+		"width": 48,
+		"height": 48,
+		"parts": [
+			{
+				"part": "spectrum-FloatingActionButton-icon",
+				"top": 11,
+				"width": 26,
+				"height": 26
+			}
+		]
+	},
+	"Small": {
+		"top": 0,
+		"width": 32,
+		"height": 32,
+		"parts": [
+			{
+				"part": "spectrum-FloatingActionButton-icon",
+				"top": 6,
+				"width": 20,
+				"height": 20
+			}
+		]
+	},
+	"Disabled": {
+		"top": 0,
+		"width": 40,
+		"height": 40,
+		"parts": [
+			{
+				"part": "spectrum-FloatingActionButton-icon",
+				"top": 9,
+				"width": 22,
+				"height": 22
+			}
+		]
+	}
+}

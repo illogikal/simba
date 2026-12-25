@@ -1,0 +1,200 @@
+{
+	"presets": [
+		"Default",
+		"Filled track",
+		"A fill color of its own",
+		"Filled from the middle",
+		"Range",
+		"Ramp",
+		"Ticks and labels",
+		"Label beside it",
+		"Disabled"
+	],
+	"rows": {
+		"spectrum-Slider: rgba(0, 0, 0, 0) | rgb(41, 41, 41) | rgb(41, 41, 41) | rgb(0, 0, 0)": {
+			"every preset": "light, express"
+		},
+		"spectrum-Slider-labelContainer: rgba(0, 0, 0, 0) | rgb(41, 41, 41) | rgb(41, 41, 41) | rgb(0, 0, 0)": {
+			"Default": "light, express",
+			"Filled track": "light, express",
+			"A fill color of its own": "light, express",
+			"Filled from the middle": "light, express",
+			"Range": "light, express",
+			"Ramp": "light, express",
+			"Ticks and labels": "light, express",
+			"Label beside it": "light, express"
+		},
+		"spectrum-Slider-label: rgba(0, 0, 0, 0) | rgb(41, 41, 41) | rgb(41, 41, 41) | rgb(0, 0, 0)": {
+			"Default": "light, express",
+			"Filled track": "light, express",
+			"A fill color of its own": "light, express",
+			"Filled from the middle": "light, express",
+			"Range": "light, express",
+			"Ramp": "light, express",
+			"Ticks and labels": "light, express",
+			"Label beside it": "light, express"
+		},
+		"spectrum-Slider-value: rgba(0, 0, 0, 0) | rgb(41, 41, 41) | rgb(41, 41, 41) | rgb(0, 0, 0)": {
+			"Default": "light, express",
+			"Filled track": "light, express",
+			"A fill color of its own": "light, express",
+			"Filled from the middle": "light, express",
+			"Range": "light, express",
+			"Ticks and labels": "light, express",
+			"Label beside it": "light, express"
+		},
+		"spectrum-Slider-controls: rgba(0, 0, 0, 0) | rgb(41, 41, 41) | rgb(41, 41, 41) | rgb(0, 0, 0)": {
+			"every preset": "light, express"
+		},
+		"spectrum-Slider-track: rgba(0, 0, 0, 0) | rgb(41, 41, 41) | rgb(41, 41, 41) | rgb(0, 0, 0)": {
+			"Default": "light ×2, express ×2",
+			"Filled track": "light ×2, express ×2",
+			"A fill color of its own": "light ×2, express ×2",
+			"Filled from the middle": "light ×2, express ×2",
+			"Range": "light ×3, express ×3",
+			"Ticks and labels": "light ×2, express ×2",
+			"Label beside it": "light ×2, express ×2",
+			"Disabled": "light ×2, express ×2"
+		},
+		"spectrum-Slider-handle: rgba(0, 0, 0, 0) | rgb(80, 80, 80) | rgb(41, 41, 41) | rgb(0, 0, 0)": {
+			"Default": "light, express",
+			"Filled track": "light, express",
+			"A fill color of its own": "light, express",
+			"Filled from the middle": "light, express",
+			"Range": "light ×2, express ×2",
+			"Label beside it": "light, express"
+		},
+		"spectrum-Slider-input: rgba(0, 0, 0, 0) | rgb(157, 150, 142) | rgb(157, 150, 142) | rgb(0, 0, 0)": {
+			"Default": "light, dark, express",
+			"Filled track": "light, dark, express",
+			"A fill color of its own": "light, dark, express",
+			"Filled from the middle": "light, dark, express",
+			"Range": "light ×2, dark ×2, express ×2",
+			"Ramp": "light, dark, express",
+			"Ticks and labels": "light, dark, express",
+			"Label beside it": "light, dark, express"
+		},
+		"spectrum-Slider: rgba(0, 0, 0, 0) | rgb(219, 219, 219) | rgb(219, 219, 219) | rgb(0, 0, 0)": {
+			"every preset": "dark"
+		},
+		"spectrum-Slider-labelContainer: rgba(0, 0, 0, 0) | rgb(219, 219, 219) | rgb(219, 219, 219) | rgb(0, 0, 0)": {
+			"Default": "dark",
+			"Filled track": "dark",
+			"A fill color of its own": "dark",
+			"Filled from the middle": "dark",
+			"Range": "dark",
+			"Ramp": "dark",
+			"Ticks and labels": "dark",
+			"Label beside it": "dark"
+		},
+		"spectrum-Slider-label: rgba(0, 0, 0, 0) | rgb(219, 219, 219) | rgb(219, 219, 219) | rgb(0, 0, 0)": {
+			"Default": "dark",
+			"Filled track": "dark",
+			"A fill color of its own": "dark",
+			"Filled from the middle": "dark",
+			"Range": "dark",
+			"Ramp": "dark",
+			"Ticks and labels": "dark",
+			"Label beside it": "dark"
+		},
+		"spectrum-Slider-value: rgba(0, 0, 0, 0) | rgb(219, 219, 219) | rgb(219, 219, 219) | rgb(0, 0, 0)": {
+			"Default": "dark",
+			"Filled track": "dark",
+			"A fill color of its own": "dark",
+			"Filled from the middle": "dark",
+			"Range": "dark",
+			"Ticks and labels": "dark",
+			"Label beside it": "dark"
+		},
+		"spectrum-Slider-controls: rgba(0, 0, 0, 0) | rgb(219, 219, 219) | rgb(219, 219, 219) | rgb(0, 0, 0)": {
+			"every preset": "dark"
+		},
+		"spectrum-Slider-track: rgba(0, 0, 0, 0) | rgb(219, 219, 219) | rgb(219, 219, 219) | rgb(0, 0, 0)": {
+			"Default": "dark ×2",
+			"Filled track": "dark ×2",
+			"A fill color of its own": "dark ×2",
+			"Filled from the middle": "dark ×2",
+			"Range": "dark ×3",
+			"Ticks and labels": "dark ×2",
+			"Label beside it": "dark ×2",
+			"Disabled": "dark ×2"
+		},
+		"spectrum-Slider-handle: rgba(0, 0, 0, 0) | rgb(175, 175, 175) | rgb(219, 219, 219) | rgb(0, 0, 0)": {
+			"Default": "dark",
+			"Filled track": "dark",
+			"A fill color of its own": "dark",
+			"Filled from the middle": "dark",
+			"Range": "dark ×2",
+			"Label beside it": "dark"
+		},
+		"spectrum-Slider-fill: rgba(0, 0, 0, 0) | rgb(41, 41, 41) | rgb(41, 41, 41) | rgb(0, 0, 0)": {
+			"Filled from the middle": "light, express"
+		},
+		"spectrum-Slider-fill: rgba(0, 0, 0, 0) | rgb(219, 219, 219) | rgb(219, 219, 219) | rgb(0, 0, 0)": {
+			"Filled from the middle": "dark"
+		},
+		"spectrum-Slider-ramp: rgba(0, 0, 0, 0) | rgb(41, 41, 41) | rgb(41, 41, 41) | rgb(0, 0, 0)": {
+			"Ramp": "light, express"
+		},
+		"spectrum-Slider-handle: rgb(243, 243, 243) | rgb(80, 80, 80) | rgb(41, 41, 41) | rgb(0, 0, 0)": {
+			"Ramp": "light, express"
+		},
+		"spectrum-Slider-ramp: rgba(0, 0, 0, 0) | rgb(219, 219, 219) | rgb(219, 219, 219) | rgb(0, 0, 0)": {
+			"Ramp": "dark"
+		},
+		"spectrum-Slider-handle: rgb(34, 34, 34) | rgb(175, 175, 175) | rgb(219, 219, 219) | rgb(0, 0, 0)": {
+			"Ramp": "dark"
+		},
+		"spectrum-Slider-ticks: rgba(0, 0, 0, 0) | rgb(41, 41, 41) | rgb(41, 41, 41) | rgb(0, 0, 0)": {
+			"Ticks and labels": "light, express"
+		},
+		"spectrum-Slider-tick: rgba(0, 0, 0, 0) | rgb(41, 41, 41) | rgb(41, 41, 41) | rgb(0, 0, 0)": {
+			"Ticks and labels": "light ×5, express ×5"
+		},
+		"spectrum-Slider-tickLabel: rgba(0, 0, 0, 0) | rgb(41, 41, 41) | rgb(41, 41, 41) | rgb(0, 0, 0)": {
+			"Ticks and labels": "light ×5, express ×5"
+		},
+		"spectrum-Slider-handle: rgb(233, 233, 233) | rgb(80, 80, 80) | rgb(41, 41, 41) | rgb(0, 0, 0)": {
+			"Ticks and labels": "light, express"
+		},
+		"spectrum-Slider-ticks: rgba(0, 0, 0, 0) | rgb(219, 219, 219) | rgb(219, 219, 219) | rgb(0, 0, 0)": {
+			"Ticks and labels": "dark"
+		},
+		"spectrum-Slider-tick: rgba(0, 0, 0, 0) | rgb(219, 219, 219) | rgb(219, 219, 219) | rgb(0, 0, 0)": {
+			"Ticks and labels": "dark ×5"
+		},
+		"spectrum-Slider-tickLabel: rgba(0, 0, 0, 0) | rgb(219, 219, 219) | rgb(219, 219, 219) | rgb(0, 0, 0)": {
+			"Ticks and labels": "dark ×5"
+		},
+		"spectrum-Slider-handle: rgb(44, 44, 44) | rgb(175, 175, 175) | rgb(219, 219, 219) | rgb(0, 0, 0)": {
+			"Ticks and labels": "dark"
+		},
+		"spectrum-Slider-labelContainer: rgba(0, 0, 0, 0) | rgb(198, 198, 198) | rgb(198, 198, 198) | rgb(0, 0, 0)": {
+			"Disabled": "light, express"
+		},
+		"spectrum-Slider-label: rgba(0, 0, 0, 0) | rgb(198, 198, 198) | rgb(198, 198, 198) | rgb(0, 0, 0)": {
+			"Disabled": "light, express"
+		},
+		"spectrum-Slider-value: rgba(0, 0, 0, 0) | rgb(198, 198, 198) | rgb(198, 198, 198) | rgb(0, 0, 0)": {
+			"Disabled": "light, express"
+		},
+		"spectrum-Slider-handle: rgb(243, 243, 243) | rgb(218, 218, 218) | rgb(41, 41, 41) | rgb(0, 0, 0)": {
+			"Disabled": "light, express"
+		},
+		"spectrum-Slider-input: rgba(0, 0, 0, 0) | rgba(118, 118, 118, 0.3) | rgb(197, 197, 197) | rgb(0, 0, 0)": {
+			"Disabled": "light, dark, express"
+		},
+		"spectrum-Slider-labelContainer: rgba(0, 0, 0, 0) | rgb(68, 68, 68) | rgb(68, 68, 68) | rgb(0, 0, 0)": {
+			"Disabled": "dark"
+		},
+		"spectrum-Slider-label: rgba(0, 0, 0, 0) | rgb(68, 68, 68) | rgb(68, 68, 68) | rgb(0, 0, 0)": {
+			"Disabled": "dark"
+		},
+		"spectrum-Slider-value: rgba(0, 0, 0, 0) | rgb(68, 68, 68) | rgb(68, 68, 68) | rgb(0, 0, 0)": {
+			"Disabled": "dark"
+		},
+		"spectrum-Slider-handle: rgb(34, 34, 34) | rgb(57, 57, 57) | rgb(219, 219, 219) | rgb(0, 0, 0)": {
+			"Disabled": "dark"
+		}
+	}
+}

@@ -1,0 +1,534 @@
+{
+	"Default": {
+		"top": 0,
+		"height": 40,
+		"parts": [
+			{
+				"part": "spectrum-Slider-labelContainer",
+				"top": 0,
+				"height": 16
+			},
+			{
+				"part": "spectrum-Slider-label",
+				"top": 0,
+				"height": 16
+			},
+			{
+				"part": "spectrum-Slider-value",
+				"top": 0,
+				"height": 16
+			},
+			{
+				"part": "spectrum-Slider-controls",
+				"top": 8,
+				"width": 304,
+				"height": 32
+			},
+			{
+				"part": "spectrum-Slider-track",
+				"top": 23,
+				"width": 91,
+				"height": 2
+			},
+			{
+				"part": "spectrum-Slider-track",
+				"top": 23,
+				"width": 213,
+				"height": 2
+			},
+			{
+				"part": "spectrum-Slider-handle",
+				"top": 16,
+				"width": 16,
+				"height": 16
+			},
+			{
+				"part": "spectrum-Slider-input",
+				"top": 16,
+				"width": 16,
+				"height": 16
+			}
+		]
+	},
+	"Filled track": {
+		"top": 0,
+		"height": 40,
+		"parts": [
+			{
+				"part": "spectrum-Slider-labelContainer",
+				"top": 0,
+				"height": 16
+			},
+			{
+				"part": "spectrum-Slider-label",
+				"top": 0,
+				"height": 16
+			},
+			{
+				"part": "spectrum-Slider-value",
+				"top": 0,
+				"height": 16
+			},
+			{
+				"part": "spectrum-Slider-controls",
+				"top": 8,
+				"width": 304,
+				"height": 32
+			},
+			{
+				"part": "spectrum-Slider-track",
+				"top": 23,
+				"width": 91,
+				"height": 2
+			},
+			{
+				"part": "spectrum-Slider-track",
+				"top": 23,
+				"width": 213,
+				"height": 2
+			},
+			{
+				"part": "spectrum-Slider-handle",
+				"top": 16,
+				"width": 16,
+				"height": 16
+			},
+			{
+				"part": "spectrum-Slider-input",
+				"top": 16,
+				"width": 16,
+				"height": 16
+			}
+		]
+	},
+	"A fill color of its own": {
+		"top": 0,
+		"height": 40,
+		"parts": [
+			{
+				"part": "spectrum-Slider-labelContainer",
+				"top": 0,
+				"height": 16
+			},
+			{
+				"part": "spectrum-Slider-label",
+				"top": 0,
+				"height": 16
+			},
+			{
+				"part": "spectrum-Slider-value",
+				"top": 0,
+				"height": 16
+			},
+			{
+				"part": "spectrum-Slider-controls",
+				"top": 8,
+				"width": 304,
+				"height": 32
+			},
+			{
+				"part": "spectrum-Slider-track",
+				"top": 23,
+				"width": 182,
+				"height": 2
+			},
+			{
+				"part": "spectrum-Slider-track",
+				"top": 23,
+				"width": 122,
+				"height": 2
+			},
+			{
+				"part": "spectrum-Slider-handle",
+				"top": 16,
+				"width": 16,
+				"height": 16
+			},
+			{
+				"part": "spectrum-Slider-input",
+				"top": 16,
+				"width": 16,
+				"height": 16
+			}
+		]
+	},
+	"Filled from the middle": {
+		"top": 0,
+		"height": 40,
+		"parts": [
+			{
+				"part": "spectrum-Slider-labelContainer",
+				"top": 0,
+				"height": 16
+			},
+			{
+				"part": "spectrum-Slider-label",
+				"top": 0,
+				"height": 16
+			},
+			{
+				"part": "spectrum-Slider-value",
+				"top": 0,
+				"height": 16
+			},
+			{
+				"part": "spectrum-Slider-controls",
+				"top": 8,
+				"width": 304,
+				"height": 32
+			},
+			{
+				"part": "spectrum-Slider-track",
+				"top": 23,
+				"width": 213,
+				"height": 2
+			},
+			{
+				"part": "spectrum-Slider-fill",
+				"top": 23,
+				"width": 61,
+				"height": 2
+			},
+			{
+				"part": "spectrum-Slider-track",
+				"top": 23,
+				"width": 91,
+				"height": 2
+			},
+			{
+				"part": "spectrum-Slider-handle",
+				"top": 16,
+				"width": 16,
+				"height": 16
+			},
+			{
+				"part": "spectrum-Slider-input",
+				"top": 16,
+				"width": 16,
+				"height": 16
+			}
+		]
+	},
+	"Range": {
+		"top": 0,
+		"height": 40,
+		"parts": [
+			{
+				"part": "spectrum-Slider-labelContainer",
+				"top": 0,
+				"height": 16
+			},
+			{
+				"part": "spectrum-Slider-label",
+				"top": 0,
+				"height": 16
+			},
+			{
+				"part": "spectrum-Slider-value",
+				"top": 0,
+				"height": 16
+			},
+			{
+				"part": "spectrum-Slider-controls",
+				"top": 8,
+				"width": 304,
+				"height": 32
+			},
+			{
+				"part": "spectrum-Slider-track",
+				"top": 23,
+				"width": 61,
+				"height": 2
+			},
+			{
+				"part": "spectrum-Slider-track",
+				"top": 23,
+				"width": 182,
+				"height": 2
+			},
+			{
+				"part": "spectrum-Slider-track",
+				"top": 23,
+				"width": 69,
+				"height": 2
+			},
+			{
+				"part": "spectrum-Slider-handle",
+				"top": 16,
+				"width": 16,
+				"height": 16
+			},
+			{
+				"part": "spectrum-Slider-input",
+				"top": 16,
+				"width": 16,
+				"height": 16
+			},
+			{
+				"part": "spectrum-Slider-handle",
+				"top": 16,
+				"width": 16,
+				"height": 16
+			},
+			{
+				"part": "spectrum-Slider-input",
+				"top": 16,
+				"width": 16,
+				"height": 16
+			}
+		]
+	},
+	"Ramp": {
+		"top": 0,
+		"height": 56,
+		"parts": [
+			{
+				"part": "spectrum-Slider-labelContainer",
+				"top": 0,
+				"height": 16
+			},
+			{
+				"part": "spectrum-Slider-label",
+				"top": 0,
+				"height": 16
+			},
+			{
+				"part": "spectrum-Slider-controls",
+				"top": 24,
+				"width": 304,
+				"height": 32
+			},
+			{
+				"part": "spectrum-Slider-ramp",
+				"top": 32,
+				"width": 320,
+				"height": 16
+			},
+			{
+				"part": "spectrum-Slider-handle",
+				"top": 32,
+				"width": 16,
+				"height": 16
+			},
+			{
+				"part": "spectrum-Slider-input",
+				"top": 32,
+				"width": 16,
+				"height": 16
+			}
+		]
+	},
+	"Ticks and labels": {
+		"top": 0,
+		"height": 47,
+		"parts": [
+			{
+				"part": "spectrum-Slider-labelContainer",
+				"top": 0,
+				"height": 16
+			},
+			{
+				"part": "spectrum-Slider-label",
+				"top": 0,
+				"height": 16
+			},
+			{
+				"part": "spectrum-Slider-value",
+				"top": 0,
+				"height": 16
+			},
+			{
+				"part": "spectrum-Slider-controls",
+				"top": 15,
+				"height": 32
+			},
+			{
+				"part": "spectrum-Slider-track",
+				"top": 30,
+				"width": 152,
+				"height": 2
+			},
+			{
+				"part": "spectrum-Slider-track",
+				"top": 30,
+				"width": 152,
+				"height": 2
+			},
+			{
+				"part": "spectrum-Slider-ticks",
+				"top": 15,
+				"height": 32
+			},
+			{
+				"part": "spectrum-Slider-tick",
+				"top": 26,
+				"height": 0
+			},
+			{
+				"part": "spectrum-Slider-tickLabel",
+				"top": 41,
+				"height": 16
+			},
+			{
+				"part": "spectrum-Slider-tick",
+				"top": 26,
+				"width": 2,
+				"height": 15
+			},
+			{
+				"part": "spectrum-Slider-tickLabel",
+				"top": 41,
+				"width": 2,
+				"height": 0
+			},
+			{
+				"part": "spectrum-Slider-tick",
+				"top": 26,
+				"width": 2,
+				"height": 15
+			},
+			{
+				"part": "spectrum-Slider-tickLabel",
+				"top": 41,
+				"width": 2,
+				"height": 0
+			},
+			{
+				"part": "spectrum-Slider-tick",
+				"top": 26,
+				"width": 2,
+				"height": 15
+			},
+			{
+				"part": "spectrum-Slider-tickLabel",
+				"top": 41,
+				"width": 2,
+				"height": 0
+			},
+			{
+				"part": "spectrum-Slider-tick",
+				"top": 26,
+				"height": 0
+			},
+			{
+				"part": "spectrum-Slider-tickLabel",
+				"top": 41,
+				"height": 16
+			},
+			{
+				"part": "spectrum-Slider-handle",
+				"top": 23,
+				"width": 16,
+				"height": 16
+			},
+			{
+				"part": "spectrum-Slider-input",
+				"top": 23,
+				"width": 16,
+				"height": 16
+			}
+		]
+	},
+	"Label beside it": {
+		"top": 0,
+		"height": 32,
+		"parts": [
+			{
+				"part": "spectrum-Slider-labelContainer",
+				"top": 8,
+				"height": 16
+			},
+			{
+				"part": "spectrum-Slider-label",
+				"top": 8,
+				"height": 16
+			},
+			{
+				"part": "spectrum-Slider-value",
+				"top": 8,
+				"height": 16
+			},
+			{
+				"part": "spectrum-Slider-controls",
+				"top": 0,
+				"width": 220,
+				"height": 32
+			},
+			{
+				"part": "spectrum-Slider-track",
+				"top": 15,
+				"width": 66,
+				"height": 2
+			},
+			{
+				"part": "spectrum-Slider-track",
+				"top": 15,
+				"width": 154,
+				"height": 2
+			},
+			{
+				"part": "spectrum-Slider-handle",
+				"top": 8,
+				"width": 16,
+				"height": 16
+			},
+			{
+				"part": "spectrum-Slider-input",
+				"top": 8,
+				"width": 16,
+				"height": 16
+			}
+		]
+	},
+	"Disabled": {
+		"top": 0,
+		"height": 40,
+		"parts": [
+			{
+				"part": "spectrum-Slider-labelContainer",
+				"top": 0,
+				"height": 16
+			},
+			{
+				"part": "spectrum-Slider-label",
+				"top": 0,
+				"height": 16
+			},
+			{
+				"part": "spectrum-Slider-value",
+				"top": 0,
+				"height": 16
+			},
+			{
+				"part": "spectrum-Slider-controls",
+				"top": 8,
+				"width": 304,
+				"height": 32
+			},
+			{
+				"part": "spectrum-Slider-track",
+				"top": 23,
+				"width": 91,
+				"height": 2
+			},
+			{
+				"part": "spectrum-Slider-track",
+				"top": 23,
+				"width": 213,
+				"height": 2
+			},
+			{
+				"part": "spectrum-Slider-handle",
+				"top": 16,
+				"width": 16,
+				"height": 16
+			},
+			{
+				"part": "spectrum-Slider-input",
+				"top": 16,
+				"width": 16,
+				"height": 16
+			}
+		]
+	}
+}

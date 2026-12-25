@@ -3,7 +3,7 @@ import { storeActions, storeFactory } from '../../lib/store-tag'
 import { ComboBoxStore } from '../combo-box/combo-box.store'
 import { PACK_IDS, packFor } from '../../data/index'
 
-export const DATA_SELECT_KINDS = PACK_IDS
+export const DATA_PICKER_KINDS = PACK_IDS
 
 # A combo box with a data pack already in it: countries, US states, time zones.
 #
@@ -19,7 +19,7 @@ export const DATA_SELECT_KINDS = PACK_IDS
 # written often enough that `kind=` would be noise.
 export const DataPickerStore = types.compose('DataPickerStore', ComboBoxStore, types.model({
 	# which pack the rows come from
-	kind: types.optional(types.enumeration('DataPickerKind', DATA_SELECT_KINDS), 'countries')
+	kind: types.optional(types.enumeration('DataPickerKind', DATA_PICKER_KINDS), 'countries')
 	# keep only these, by value: 'US,CA,MX'. Empty means all of them.
 	only: types.optional(types.string, '')
 	# drop these, by value. Applied after `only`, so it always wins.

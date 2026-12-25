@@ -1,0 +1,35 @@
+{
+	"presets": [
+		"A color of its own",
+		"Default",
+		"Positive",
+		"Notice",
+		"Negative",
+		"One of the colors",
+		"Disabled"
+	],
+	"rows": {
+		"spectrum-StatusLight: rgba(0, 0, 0, 0) | rgb(80, 80, 80) | rgb(80, 80, 80) | rgb(0, 0, 0)": {
+			"A color of its own": "light, express",
+			"Default": "light, express",
+			"Disabled": "light, express"
+		},
+		"spectrum-StatusLight: rgba(0, 0, 0, 0) | rgb(175, 175, 175) | rgb(175, 175, 175) | rgb(0, 0, 0)": {
+			"A color of its own": "dark",
+			"Default": "dark",
+			"Disabled": "dark"
+		},
+		"spectrum-StatusLight: rgba(0, 0, 0, 0) | rgb(41, 41, 41) | rgb(41, 41, 41) | rgb(0, 0, 0)": {
+			"Positive": "light, express",
+			"Notice": "light, express",
+			"Negative": "light, express",
+			"One of the colors": "light, express"
+		},
+		"spectrum-StatusLight: rgba(0, 0, 0, 0) | rgb(219, 219, 219) | rgb(219, 219, 219) | rgb(0, 0, 0)": {
+			"Positive": "dark",
+			"Notice": "dark",
+			"Negative": "dark",
+			"One of the colors": "dark"
+		}
+	}
+}

@@ -1,0 +1,206 @@
+{
+	"Default": {
+		"top": 0,
+		"height": 46,
+		"parts": [
+			{
+				"part": "spectrum-Countdown-part",
+				"top": 0,
+				"height": 46
+			},
+			{
+				"part": "spectrum-Countdown-value",
+				"top": 0,
+				"height": 29
+			},
+			{
+				"part": "spectrum-Countdown-label",
+				"top": 31,
+				"height": 16
+			},
+			{
+				"part": "spectrum-Countdown-part",
+				"top": 0,
+				"height": 46
+			},
+			{
+				"part": "spectrum-Countdown-value",
+				"top": 0,
+				"height": 29
+			},
+			{
+				"part": "spectrum-Countdown-label",
+				"top": 31,
+				"height": 16
+			},
+			{
+				"part": "spectrum-Countdown-part",
+				"top": 0,
+				"height": 46
+			},
+			{
+				"part": "spectrum-Countdown-value",
+				"top": 0,
+				"height": 29
+			},
+			{
+				"part": "spectrum-Countdown-label",
+				"top": 31,
+				"height": 16
+			},
+			{
+				"part": "spectrum-Countdown-part",
+				"top": 0,
+				"height": 46
+			},
+			{
+				"part": "spectrum-Countdown-value",
+				"top": 0,
+				"height": 29
+			},
+			{
+				"part": "spectrum-Countdown-label",
+				"top": 31,
+				"height": 16
+			}
+		]
+	},
+	"Hours, minutes, seconds": {
+		"top": 0,
+		"height": 46,
+		"parts": [
+			{
+				"part": "spectrum-Countdown-part",
+				"top": 0,
+				"height": 46
+			},
+			{
+				"part": "spectrum-Countdown-value",
+				"top": 0,
+				"height": 29
+			},
+			{
+				"part": "spectrum-Countdown-label",
+				"top": 31,
+				"height": 16
+			},
+			{
+				"part": "spectrum-Countdown-part",
+				"top": 0,
+				"height": 46
+			},
+			{
+				"part": "spectrum-Countdown-value",
+				"top": 0,
+				"height": 29
+			},
+			{
+				"part": "spectrum-Countdown-label",
+				"top": 31,
+				"height": 16
+			},
+			{
+				"part": "spectrum-Countdown-part",
+				"top": 0,
+				"height": 46
+			},
+			{
+				"part": "spectrum-Countdown-value",
+				"top": 0,
+				"height": 29
+			},
+			{
+				"part": "spectrum-Countdown-label",
+				"top": 31,
+				"height": 16
+			}
+		]
+	},
+	"Years and months": {
+		"top": 0,
+		"height": 46,
+		"parts": [
+			{
+				"part": "spectrum-Countdown-part",
+				"top": 0,
+				"height": 46
+			},
+			{
+				"part": "spectrum-Countdown-value",
+				"top": 0,
+				"height": 29
+			},
+			{
+				"part": "spectrum-Countdown-label",
+				"top": 31,
+				"height": 16
+			},
+			{
+				"part": "spectrum-Countdown-part",
+				"top": 0,
+				"height": 46
+			},
+			{
+				"part": "spectrum-Countdown-value",
+				"top": 0,
+				"height": 29
+			},
+			{
+				"part": "spectrum-Countdown-label",
+				"top": 31,
+				"height": 16
+			},
+			{
+				"part": "spectrum-Countdown-part",
+				"top": 0,
+				"height": 46
+			},
+			{
+				"part": "spectrum-Countdown-value",
+				"top": 0,
+				"height": 29
+			},
+			{
+				"part": "spectrum-Countdown-label",
+				"top": 31,
+				"height": 16
+			}
+		]
+	},
+	"Numbers only": {
+		"top": 0,
+		"height": 29,
+		"parts": [
+			{
+				"part": "spectrum-Countdown-part",
+				"top": 0,
+				"height": 29
+			},
+			{
+				"part": "spectrum-Countdown-value",
+				"top": 0,
+				"height": 29
+			},
+			{
+				"part": "spectrum-Countdown-part",
+				"top": 0,
+				"height": 29
+			},
+			{
+				"part": "spectrum-Countdown-value",
+				"top": 0,
+				"height": 29
+			},
+			{
+				"part": "spectrum-Countdown-part",
+				"top": 0,
+				"height": 29
+			},
+			{
+				"part": "spectrum-Countdown-value",
+				"top": 0,
+				"height": 29
+			}
+		]
+	}
+}

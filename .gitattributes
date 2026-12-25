@@ -4,3 +4,7 @@
 bun.lock linguist-generated=true
 *.d.imba.ts linguist-generated=true
 *.generated.* linguist-generated=true
+# Test snapshots: written by the e2e run (`bun run e2e:focus <id> --update`), never by hand.
+# Only collapsed on GitHub; `git diff` still shows them in full, which is how a change is checked.
+e2e/snapshots/** linguist-generated=true
+e2e/__snapshots__/*.snap linguist-generated=true

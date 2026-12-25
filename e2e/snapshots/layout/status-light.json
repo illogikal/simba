@@ -1,0 +1,37 @@
+{
+	"A color of its own": {
+		"top": 0,
+		"height": 33,
+		"parts": []
+	},
+	"Default": {
+		"top": 0,
+		"height": 33,
+		"parts": []
+	},
+	"Positive": {
+		"top": 0,
+		"height": 33,
+		"parts": []
+	},
+	"Notice": {
+		"top": 0,
+		"height": 33,
+		"parts": []
+	},
+	"Negative": {
+		"top": 0,
+		"height": 33,
+		"parts": []
+	},
+	"One of the colors": {
+		"top": 0,
+		"height": 33,
+		"parts": []
+	},
+	"Disabled": {
+		"top": 0,
+		"height": 33,
+		"parts": []
+	}
+}

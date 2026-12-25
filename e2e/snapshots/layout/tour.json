@@ -1,0 +1,556 @@
+{
+	"Default": {
+		"top": 0,
+		"height": 0,
+		"parts": [
+			{
+				"part": "spectrum-Popup",
+				"top": 0,
+				"height": 0
+			},
+			{
+				"part": "spectrum-CoachMark-host",
+				"top": 0,
+				"height": 0
+			},
+			{
+				"part": "spectrum-CoachMark-popover",
+				"top": 0,
+				"height": 0
+			},
+			{
+				"part": "spectrum-CoachMark",
+				"top": 0,
+				"height": 0
+			},
+			{
+				"part": "spectrum-CoachMark-header",
+				"top": 0,
+				"height": 0
+			},
+			{
+				"part": "spectrum-CoachMark-title",
+				"top": 0,
+				"height": 0
+			},
+			{
+				"part": "spectrum-CoachMark-action-menu",
+				"top": 0,
+				"width": 0,
+				"height": 0
+			},
+			{
+				"part": "spectrum-CoachMark-content",
+				"top": 0,
+				"height": 0
+			},
+			{
+				"part": "spectrum-CoachMark-footer",
+				"top": 0,
+				"height": 0
+			},
+			{
+				"part": "spectrum-CoachMark-step",
+				"top": 0,
+				"height": 0
+			},
+			{
+				"part": "spectrum-CoachMark-buttongroup",
+				"top": 0,
+				"height": 0
+			},
+			{
+				"part": "spectrum-Tour-buttons",
+				"top": 0,
+				"height": 0
+			},
+			{
+				"part": "spectrum-Button-host",
+				"top": 0,
+				"height": 0
+			},
+			{
+				"part": "spectrum-Button",
+				"top": 0,
+				"height": 0
+			},
+			{
+				"part": "spectrum-Button-content",
+				"top": 0,
+				"height": 0
+			},
+			{
+				"part": "spectrum-Button-label",
+				"top": 0,
+				"height": 0
+			},
+			{
+				"part": "spectrum-Button-status",
+				"top": 0,
+				"width": 0,
+				"height": 0
+			},
+			{
+				"part": "spectrum-Button-host",
+				"top": 0,
+				"height": 0
+			},
+			{
+				"part": "spectrum-Button",
+				"top": 0,
+				"height": 0
+			},
+			{
+				"part": "spectrum-Button-content",
+				"top": 0,
+				"height": 0
+			},
+			{
+				"part": "spectrum-Button-label",
+				"top": 0,
+				"height": 0
+			},
+			{
+				"part": "spectrum-Button-status",
+				"top": 0,
+				"width": 0,
+				"height": 0
+			},
+			{
+				"part": "spectrum-Button-host",
+				"top": 0,
+				"height": 0
+			},
+			{
+				"part": "spectrum-Button",
+				"top": 0,
+				"height": 0
+			},
+			{
+				"part": "spectrum-Button-content",
+				"top": 0,
+				"height": 0
+			},
+			{
+				"part": "spectrum-Button-label",
+				"top": 0,
+				"height": 0
+			},
+			{
+				"part": "spectrum-Button-status",
+				"top": 0,
+				"width": 0,
+				"height": 0
+			}
+		]
+	},
+	"Without the dim": {
+		"top": 0,
+		"height": 0,
+		"parts": [
+			{
+				"part": "spectrum-Popup",
+				"top": 0,
+				"height": 0
+			},
+			{
+				"part": "spectrum-CoachMark-host",
+				"top": 0,
+				"height": 0
+			},
+			{
+				"part": "spectrum-CoachMark-popover",
+				"top": 0,
+				"height": 0
+			},
+			{
+				"part": "spectrum-CoachMark",
+				"top": 0,
+				"height": 0
+			},
+			{
+				"part": "spectrum-CoachMark-header",
+				"top": 0,
+				"height": 0
+			},
+			{
+				"part": "spectrum-CoachMark-title",
+				"top": 0,
+				"height": 0
+			},
+			{
+				"part": "spectrum-CoachMark-action-menu",
+				"top": 0,
+				"width": 0,
+				"height": 0
+			},
+			{
+				"part": "spectrum-CoachMark-content",
+				"top": 0,
+				"height": 0
+			},
+			{
+				"part": "spectrum-CoachMark-footer",
+				"top": 0,
+				"height": 0
+			},
+			{
+				"part": "spectrum-CoachMark-step",
+				"top": 0,
+				"height": 0
+			},
+			{
+				"part": "spectrum-CoachMark-buttongroup",
+				"top": 0,
+				"height": 0
+			},
+			{
+				"part": "spectrum-Tour-buttons",
+				"top": 0,
+				"height": 0
+			},
+			{
+				"part": "spectrum-Button-host",
+				"top": 0,
+				"height": 0
+			},
+			{
+				"part": "spectrum-Button",
+				"top": 0,
+				"height": 0
+			},
+			{
+				"part": "spectrum-Button-content",
+				"top": 0,
+				"height": 0
+			},
+			{
+				"part": "spectrum-Button-label",
+				"top": 0,
+				"height": 0
+			},
+			{
+				"part": "spectrum-Button-status",
+				"top": 0,
+				"width": 0,
+				"height": 0
+			},
+			{
+				"part": "spectrum-Button-host",
+				"top": 0,
+				"height": 0
+			},
+			{
+				"part": "spectrum-Button",
+				"top": 0,
+				"height": 0
+			},
+			{
+				"part": "spectrum-Button-content",
+				"top": 0,
+				"height": 0
+			},
+			{
+				"part": "spectrum-Button-label",
+				"top": 0,
+				"height": 0
+			},
+			{
+				"part": "spectrum-Button-status",
+				"top": 0,
+				"width": 0,
+				"height": 0
+			},
+			{
+				"part": "spectrum-Button-host",
+				"top": 0,
+				"height": 0
+			},
+			{
+				"part": "spectrum-Button",
+				"top": 0,
+				"height": 0
+			},
+			{
+				"part": "spectrum-Button-content",
+				"top": 0,
+				"height": 0
+			},
+			{
+				"part": "spectrum-Button-label",
+				"top": 0,
+				"height": 0
+			},
+			{
+				"part": "spectrum-Button-status",
+				"top": 0,
+				"width": 0,
+				"height": 0
+			}
+		]
+	},
+	"A wider hole": {
+		"top": 0,
+		"height": 0,
+		"parts": [
+			{
+				"part": "spectrum-Popup",
+				"top": 0,
+				"height": 0
+			},
+			{
+				"part": "spectrum-CoachMark-host",
+				"top": 0,
+				"height": 0
+			},
+			{
+				"part": "spectrum-CoachMark-popover",
+				"top": 0,
+				"height": 0
+			},
+			{
+				"part": "spectrum-CoachMark",
+				"top": 0,
+				"height": 0
+			},
+			{
+				"part": "spectrum-CoachMark-header",
+				"top": 0,
+				"height": 0
+			},
+			{
+				"part": "spectrum-CoachMark-title",
+				"top": 0,
+				"height": 0
+			},
+			{
+				"part": "spectrum-CoachMark-action-menu",
+				"top": 0,
+				"width": 0,
+				"height": 0
+			},
+			{
+				"part": "spectrum-CoachMark-content",
+				"top": 0,
+				"height": 0
+			},
+			{
+				"part": "spectrum-CoachMark-footer",
+				"top": 0,
+				"height": 0
+			},
+			{
+				"part": "spectrum-CoachMark-step",
+				"top": 0,
+				"height": 0
+			},
+			{
+				"part": "spectrum-CoachMark-buttongroup",
+				"top": 0,
+				"height": 0
+			},
+			{
+				"part": "spectrum-Tour-buttons",
+				"top": 0,
+				"height": 0
+			},
+			{
+				"part": "spectrum-Button-host",
+				"top": 0,
+				"height": 0
+			},
+			{
+				"part": "spectrum-Button",
+				"top": 0,
+				"height": 0
+			},
+			{
+				"part": "spectrum-Button-content",
+				"top": 0,
+				"height": 0
+			},
+			{
+				"part": "spectrum-Button-label",
+				"top": 0,
+				"height": 0
+			},
+			{
+				"part": "spectrum-Button-status",
+				"top": 0,
+				"width": 0,
+				"height": 0
+			},
+			{
+				"part": "spectrum-Button-host",
+				"top": 0,
+				"height": 0
+			},
+			{
+				"part": "spectrum-Button",
+				"top": 0,
+				"height": 0
+			},
+			{
+				"part": "spectrum-Button-content",
+				"top": 0,
+				"height": 0
+			},
+			{
+				"part": "spectrum-Button-label",
+				"top": 0,
+				"height": 0
+			},
+			{
+				"part": "spectrum-Button-status",
+				"top": 0,
+				"width": 0,
+				"height": 0
+			},
+			{
+				"part": "spectrum-Button-host",
+				"top": 0,
+				"height": 0
+			},
+			{
+				"part": "spectrum-Button",
+				"top": 0,
+				"height": 0
+			},
+			{
+				"part": "spectrum-Button-content",
+				"top": 0,
+				"height": 0
+			},
+			{
+				"part": "spectrum-Button-label",
+				"top": 0,
+				"height": 0
+			},
+			{
+				"part": "spectrum-Button-status",
+				"top": 0,
+				"width": 0,
+				"height": 0
+			}
+		]
+	},
+	"No way to skip": {
+		"top": 0,
+		"height": 0,
+		"parts": [
+			{
+				"part": "spectrum-Popup",
+				"top": 0,
+				"height": 0
+			},
+			{
+				"part": "spectrum-CoachMark-host",
+				"top": 0,
+				"height": 0
+			},
+			{
+				"part": "spectrum-CoachMark-popover",
+				"top": 0,
+				"height": 0
+			},
+			{
+				"part": "spectrum-CoachMark",
+				"top": 0,
+				"height": 0
+			},
+			{
+				"part": "spectrum-CoachMark-header",
+				"top": 0,
+				"height": 0
+			},
+			{
+				"part": "spectrum-CoachMark-title",
+				"top": 0,
+				"height": 0
+			},
+			{
+				"part": "spectrum-CoachMark-action-menu",
+				"top": 0,
+				"width": 0,
+				"height": 0
+			},
+			{
+				"part": "spectrum-CoachMark-content",
+				"top": 0,
+				"height": 0
+			},
+			{
+				"part": "spectrum-CoachMark-footer",
+				"top": 0,
+				"height": 0
+			},
+			{
+				"part": "spectrum-CoachMark-step",
+				"top": 0,
+				"height": 0
+			},
+			{
+				"part": "spectrum-CoachMark-buttongroup",
+				"top": 0,
+				"height": 0
+			},
+			{
+				"part": "spectrum-Tour-buttons",
+				"top": 0,
+				"height": 0
+			},
+			{
+				"part": "spectrum-Button-host",
+				"top": 0,
+				"height": 0
+			},
+			{
+				"part": "spectrum-Button",
+				"top": 0,
+				"height": 0
+			},
+			{
+				"part": "spectrum-Button-content",
+				"top": 0,
+				"height": 0
+			},
+			{
+				"part": "spectrum-Button-label",
+				"top": 0,
+				"height": 0
+			},
+			{
+				"part": "spectrum-Button-status",
+				"top": 0,
+				"width": 0,
+				"height": 0
+			},
+			{
+				"part": "spectrum-Button-host",
+				"top": 0,
+				"height": 0
+			},
+			{
+				"part": "spectrum-Button",
+				"top": 0,
+				"height": 0
+			},
+			{
+				"part": "spectrum-Button-content",
+				"top": 0,
+				"height": 0
+			},
+			{
+				"part": "spectrum-Button-label",
+				"top": 0,
+				"height": 0
+			},
+			{
+				"part": "spectrum-Button-status",
+				"top": 0,
+				"width": 0,
+				"height": 0
+			}
+		]
+	}
+}

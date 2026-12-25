@@ -22,8 +22,8 @@ theme overrides, and the pitfalls hit there.
 - `bun run build && bun run e2e`: browser tests against the built site. Always rebuild first.
 - `bun run e2e:focus <component…>` / `--changed`: the browser tests for a few components and
   whatever imports them, which is a minute or two rather than twenty. `--update` writes their
-  snapshots back into the full file; `--full` runs the whole suite twice, updating and then
-  verifying. See the testing rules below.
+  snapshots back; `--full` runs the whole suite twice, updating and then verifying. See the
+  testing rules below.
 - `bun run test:package`: packs the library and builds a fresh app with it.
 - `bun run test:scaffold`: scaffolds a component in a copy of the repo and runs check, build
   and its browser tests.
@@ -50,12 +50,19 @@ theme overrides, and the pitfalls hit there.
 - **End the batch with the whole suite**: `bun run e2e:focus --full`. A focused run only sees the
   tests that name the components it was given, so it cannot see a new test that covers one
   without naming it. One full run before syncing is what covers that.
-- **Never filter a snapshot update.** `bun test e2e -t <pattern> --update-snapshots` rewrites the
-  snapshot file with only the tests that ran — 174 entries become 10, and the rest are gone.
-  `e2e:focus --update` exists because of this: it runs the filtered update against a copy and
-  splices the new entries back into the full file. Take a copy of the snapshot file before any
-  run that writes it; a run killed halfway (the kernel killed one for memory) truncates it the
-  same way.
+- **Snapshots live in two places.** Each component's layout and colours are one file per
+  component: `e2e/snapshots/layout/<id>.json` and `e2e/snapshots/colors/<id>.json`
+  (`e2e/file-snapshot.ts`). A run rewrites only the files of the tests it ran, so a filtered
+  update can't lose the others. Colour files list each colour row once, with the presets and
+  themes it appears in. The Button's two snapshots are still in bun's own
+  `e2e/__snapshots__/smoke.test.ts.snap`.
+- **Never filter an update of bun's snapshot file.** `bun test e2e -t <pattern>
+  --update-snapshots` rewrites `smoke.test.ts.snap` with only the tests that ran, and the rest
+  are gone. Use `bun run e2e:focus <id> --update`: it guards both kinds, and puts them back if
+  the run didn't cover what it should. Copy `e2e/__snapshots__/` and `e2e/snapshots/` before
+  any other run that writes snapshots; a run killed halfway leaves them half-written.
+- A snapshot file whose component has no presets any more fails "every snapshot file belongs
+  to a component with presets": delete the file it names.
 - `bun run check` is eight seconds for 824 tests — there is nothing to gain by narrowing it.
 - Read the pass and fail counts from a file, not through `tail`: a pipeline reports the exit code
   of the last command in it, so `bun test … | tail` says 0 while tests are failing.

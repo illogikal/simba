@@ -1,0 +1,236 @@
+{
+	"presets": [
+		"Every country",
+		"With the usual ones first",
+		"A few countries only",
+		"States, grouped",
+		"Time zones, grouped",
+		"More than one country"
+	],
+	"rows": {
+		"spectrum-DataPicker-host: rgba(0, 0, 0, 0) | rgb(41, 41, 41) | rgb(41, 41, 41) | rgb(0, 0, 0)": {
+			"every preset": "light, express"
+		},
+		"spectrum-ComboBox-host: rgba(0, 0, 0, 0) | rgb(41, 41, 41) | rgb(41, 41, 41) | rgb(0, 0, 0)": {
+			"every preset": "light, express"
+		},
+		"spectrum-FieldLabel: rgba(0, 0, 0, 0) | rgb(80, 80, 80) | rgb(80, 80, 80) | rgb(0, 0, 0)": {
+			"every preset": "light, express"
+		},
+		"spectrum-Combobox: rgba(0, 0, 0, 0) | rgb(41, 41, 41) | rgb(41, 41, 41) | rgb(0, 0, 0)": {
+			"every preset": "light, express"
+		},
+		"spectrum-Textfield: rgba(0, 0, 0, 0) | rgb(41, 41, 41) | rgb(41, 41, 41) | rgb(0, 0, 0)": {
+			"every preset": "light, express"
+		},
+		"spectrum-Textfield-input: rgb(255, 255, 255) | rgb(143, 143, 143) | rgb(41, 41, 41) | rgb(0, 0, 0)": {
+			"every preset": "light, express"
+		},
+		"spectrum-ComboBox-button: rgba(0, 0, 0, 0) | rgb(41, 41, 41) | rgb(41, 41, 41) | rgb(0, 0, 0)": {
+			"every preset": "light, express"
+		},
+		"spectrum-PickerButton: rgba(0, 0, 0, 0) | rgb(0, 0, 0) | rgb(0, 0, 0) | rgb(0, 0, 0)": {
+			"every preset": "light, express"
+		},
+		"spectrum-PickerButton-fill: rgb(233, 233, 233) | rgb(143, 143, 143) | rgb(0, 0, 0) | rgb(0, 0, 0)": {
+			"every preset": "light, express"
+		},
+		"spectrum-PickerButton-icon: rgba(0, 0, 0, 0) | rgb(41, 41, 41) | rgb(41, 41, 41) | rgb(41, 41, 41)": {
+			"every preset": "light, express"
+		},
+		"spectrum-UIIcon--large: rgba(0, 0, 0, 0) | rgb(41, 41, 41) | rgb(41, 41, 41) | rgb(41, 41, 41)": {
+			"every preset": "light, express"
+		},
+		"spectrum-UIIcon--medium: rgba(0, 0, 0, 0) | rgb(41, 41, 41) | rgb(41, 41, 41) | rgb(41, 41, 41)": {
+			"every preset": "light, express"
+		},
+		"spectrum-Popover-host: rgba(0, 0, 0, 0) | rgb(41, 41, 41) | rgb(41, 41, 41) | rgb(0, 0, 0)": {
+			"every preset": "light, express"
+		},
+		"spectrum-Popover-popup: rgba(0, 0, 0, 0) | rgb(41, 41, 41) | rgb(41, 41, 41) | rgb(0, 0, 0)": {
+			"every preset": "light, express"
+		},
+		"spectrum-Popover: rgb(255, 255, 255) | rgb(198, 198, 198) | rgb(41, 41, 41) | rgb(0, 0, 0)": {
+			"every preset": "light, express"
+		},
+		"spectrum-Menu: rgba(0, 0, 0, 0) | rgb(41, 41, 41) | rgb(41, 41, 41) | rgb(0, 0, 0)": {
+			"every preset": "light, express"
+		},
+		"spectrum-Menu-item: rgba(0, 0, 0, 0) | rgb(41, 41, 41) | rgb(41, 41, 41) | rgb(0, 0, 0)": {
+			"Every country": "light ×250, express ×250",
+			"With the usual ones first": "light ×250, express ×250",
+			"A few countries only": "light ×3, express ×3",
+			"States, grouped": "light ×56, express ×56",
+			"Time zones, grouped": "light ×418, express ×418",
+			"More than one country": "light ×250, express ×250"
+		},
+		"spectrum-Menu-itemCheckbox: rgba(0, 0, 0, 0) | rgb(41, 41, 41) | rgb(41, 41, 41) | rgb(0, 0, 0)": {
+			"Every country": "light ×250, express ×250",
+			"With the usual ones first": "light ×250, express ×250",
+			"A few countries only": "light ×3, express ×3",
+			"States, grouped": "light ×56, express ×56",
+			"Time zones, grouped": "light ×418, express ×418",
+			"More than one country": "light ×250, express ×250"
+		},
+		"spectrum-Checkbox-box: rgba(0, 0, 0, 0) | rgb(41, 41, 41) | rgb(41, 41, 41) | rgb(0, 0, 0)": {
+			"Every country": "light ×250, express ×250",
+			"With the usual ones first": "light ×250, express ×250",
+			"A few countries only": "light ×3, express ×3",
+			"States, grouped": "light ×56, express ×56",
+			"Time zones, grouped": "light ×418, express ×418",
+			"More than one country": "light ×250, express ×250"
+		},
+		"spectrum-Checkbox-checkmark: rgba(0, 0, 0, 0) | rgb(248, 248, 248) | rgb(248, 248, 248) | rgb(248, 248, 248)": {
+			"Every country": "light ×250, express ×250",
+			"With the usual ones first": "light ×250, express ×250",
+			"A few countries only": "light ×3, express ×3",
+			"States, grouped": "light ×56, express ×56",
+			"Time zones, grouped": "light ×418, express ×418",
+			"More than one country": "light ×250, express ×250"
+		},
+		"spectrum-UIIcon--large: rgba(0, 0, 0, 0) | rgb(248, 248, 248) | rgb(248, 248, 248) | rgb(248, 248, 248)": {
+			"Every country": "light ×250, express ×250",
+			"With the usual ones first": "light ×250, express ×250",
+			"A few countries only": "light ×3, express ×3",
+			"States, grouped": "light ×56, express ×56",
+			"Time zones, grouped": "light ×418, express ×418",
+			"More than one country": "light ×250, express ×250"
+		},
+		"spectrum-UIIcon--medium: rgba(0, 0, 0, 0) | rgb(248, 248, 248) | rgb(248, 248, 248) | rgb(248, 248, 248)": {
+			"Every country": "light ×250, express ×250",
+			"With the usual ones first": "light ×250, express ×250",
+			"A few countries only": "light ×3, express ×3",
+			"States, grouped": "light ×56, express ×56",
+			"Time zones, grouped": "light ×418, express ×418",
+			"More than one country": "light ×250, express ×250"
+		},
+		"spectrum-Menu-itemLabel: rgba(0, 0, 0, 0) | rgb(41, 41, 41) | rgb(41, 41, 41) | rgb(0, 0, 0)": {
+			"Every country": "light ×250, express ×250",
+			"With the usual ones first": "light ×250, express ×250",
+			"A few countries only": "light ×3, express ×3",
+			"States, grouped": "light ×56, express ×56",
+			"Time zones, grouped": "light ×418, express ×418",
+			"More than one country": "light ×250, express ×250"
+		},
+		"spectrum-DataPicker-host: rgba(0, 0, 0, 0) | rgb(219, 219, 219) | rgb(219, 219, 219) | rgb(0, 0, 0)": {
+			"every preset": "dark"
+		},
+		"spectrum-ComboBox-host: rgba(0, 0, 0, 0) | rgb(219, 219, 219) | rgb(219, 219, 219) | rgb(0, 0, 0)": {
+			"every preset": "dark"
+		},
+		"spectrum-FieldLabel: rgba(0, 0, 0, 0) | rgb(175, 175, 175) | rgb(175, 175, 175) | rgb(0, 0, 0)": {
+			"every preset": "dark"
+		},
+		"spectrum-Combobox: rgba(0, 0, 0, 0) | rgb(219, 219, 219) | rgb(219, 219, 219) | rgb(0, 0, 0)": {
+			"every preset": "dark"
+		},
+		"spectrum-Textfield: rgba(0, 0, 0, 0) | rgb(219, 219, 219) | rgb(219, 219, 219) | rgb(0, 0, 0)": {
+			"every preset": "dark"
+		},
+		"spectrum-Textfield-input: rgb(17, 17, 17) | rgb(109, 109, 109) | rgb(219, 219, 219) | rgb(0, 0, 0)": {
+			"every preset": "dark"
+		},
+		"spectrum-ComboBox-button: rgba(0, 0, 0, 0) | rgb(219, 219, 219) | rgb(219, 219, 219) | rgb(0, 0, 0)": {
+			"every preset": "dark"
+		},
+		"spectrum-PickerButton: rgba(0, 0, 0, 0) | rgb(255, 255, 255) | rgb(255, 255, 255) | rgb(0, 0, 0)": {
+			"every preset": "dark"
+		},
+		"spectrum-PickerButton-fill: rgb(44, 44, 44) | rgb(109, 109, 109) | rgb(255, 255, 255) | rgb(0, 0, 0)": {
+			"every preset": "dark"
+		},
+		"spectrum-PickerButton-icon: rgba(0, 0, 0, 0) | rgb(219, 219, 219) | rgb(219, 219, 219) | rgb(219, 219, 219)": {
+			"every preset": "dark"
+		},
+		"spectrum-UIIcon--large: rgba(0, 0, 0, 0) | rgb(219, 219, 219) | rgb(219, 219, 219) | rgb(219, 219, 219)": {
+			"every preset": "dark"
+		},
+		"spectrum-UIIcon--medium: rgba(0, 0, 0, 0) | rgb(219, 219, 219) | rgb(219, 219, 219) | rgb(219, 219, 219)": {
+			"every preset": "dark"
+		},
+		"spectrum-Popover-host: rgba(0, 0, 0, 0) | rgb(219, 219, 219) | rgb(219, 219, 219) | rgb(0, 0, 0)": {
+			"every preset": "dark"
+		},
+		"spectrum-Popover-popup: rgba(0, 0, 0, 0) | rgb(219, 219, 219) | rgb(219, 219, 219) | rgb(0, 0, 0)": {
+			"every preset": "dark"
+		},
+		"spectrum-Popover: rgb(34, 34, 34) | rgb(68, 68, 68) | rgb(219, 219, 219) | rgb(0, 0, 0)": {
+			"every preset": "dark"
+		},
+		"spectrum-Menu: rgba(0, 0, 0, 0) | rgb(219, 219, 219) | rgb(219, 219, 219) | rgb(0, 0, 0)": {
+			"every preset": "dark"
+		},
+		"spectrum-Menu-item: rgba(0, 0, 0, 0) | rgb(219, 219, 219) | rgb(219, 219, 219) | rgb(0, 0, 0)": {
+			"Every country": "dark ×250",
+			"With the usual ones first": "dark ×250",
+			"A few countries only": "dark ×3",
+			"States, grouped": "dark ×56",
+			"Time zones, grouped": "dark ×418",
+			"More than one country": "dark ×250"
+		},
+		"spectrum-Menu-itemCheckbox: rgba(0, 0, 0, 0) | rgb(219, 219, 219) | rgb(219, 219, 219) | rgb(0, 0, 0)": {
+			"Every country": "dark ×250",
+			"With the usual ones first": "dark ×250",
+			"A few countries only": "dark ×3",
+			"States, grouped": "dark ×56",
+			"Time zones, grouped": "dark ×418",
+			"More than one country": "dark ×250"
+		},
+		"spectrum-Checkbox-box: rgba(0, 0, 0, 0) | rgb(219, 219, 219) | rgb(219, 219, 219) | rgb(0, 0, 0)": {
+			"Every country": "dark ×250",
+			"With the usual ones first": "dark ×250",
+			"A few countries only": "dark ×3",
+			"States, grouped": "dark ×56",
+			"Time zones, grouped": "dark ×418",
+			"More than one country": "dark ×250"
+		},
+		"spectrum-Checkbox-checkmark: rgba(0, 0, 0, 0) | rgb(27, 27, 27) | rgb(27, 27, 27) | rgb(27, 27, 27)": {
+			"Every country": "dark ×250",
+			"With the usual ones first": "dark ×250",
+			"A few countries only": "dark ×3",
+			"States, grouped": "dark ×56",
+			"Time zones, grouped": "dark ×418",
+			"More than one country": "dark ×250"
+		},
+		"spectrum-UIIcon--large: rgba(0, 0, 0, 0) | rgb(27, 27, 27) | rgb(27, 27, 27) | rgb(27, 27, 27)": {
+			"Every country": "dark ×250",
+			"With the usual ones first": "dark ×250",
+			"A few countries only": "dark ×3",
+			"States, grouped": "dark ×56",
+			"Time zones, grouped": "dark ×418",
+			"More than one country": "dark ×250"
+		},
+		"spectrum-UIIcon--medium: rgba(0, 0, 0, 0) | rgb(27, 27, 27) | rgb(27, 27, 27) | rgb(27, 27, 27)": {
+			"Every country": "dark ×250",
+			"With the usual ones first": "dark ×250",
+			"A few countries only": "dark ×3",
+			"States, grouped": "dark ×56",
+			"Time zones, grouped": "dark ×418",
+			"More than one country": "dark ×250"
+		},
+		"spectrum-Menu-itemLabel: rgba(0, 0, 0, 0) | rgb(219, 219, 219) | rgb(219, 219, 219) | rgb(0, 0, 0)": {
+			"Every country": "dark ×250",
+			"With the usual ones first": "dark ×250",
+			"A few countries only": "dark ×3",
+			"States, grouped": "dark ×56",
+			"Time zones, grouped": "dark ×418",
+			"More than one country": "dark ×250"
+		},
+		"spectrum-Menu-section: rgba(0, 0, 0, 0) | rgb(41, 41, 41) | rgb(41, 41, 41) | rgb(0, 0, 0)": {
+			"States, grouped": "light ×2, express ×2",
+			"Time zones, grouped": "light ×10, express ×10"
+		},
+		"spectrum-Menu-sectionHeading: rgba(0, 0, 0, 0) | rgb(19, 19, 19) | rgb(19, 19, 19) | rgb(0, 0, 0)": {
+			"States, grouped": "light, express",
+			"Time zones, grouped": "light ×10, express ×10"
+		},
+		"spectrum-Menu-section: rgba(0, 0, 0, 0) | rgb(219, 219, 219) | rgb(219, 219, 219) | rgb(0, 0, 0)": {
+			"States, grouped": "dark ×2",
+			"Time zones, grouped": "dark ×10"
+		},
+		"spectrum-Menu-sectionHeading: rgba(0, 0, 0, 0) | rgb(242, 242, 242) | rgb(242, 242, 242) | rgb(0, 0, 0)": {
+			"States, grouped": "dark",
+			"Time zones, grouped": "dark ×10"
+		}
+	}
+}

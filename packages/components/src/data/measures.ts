@@ -38,8 +38,17 @@ export const UNLOCALISED: readonly string[] = ["milligram"];
 
 export type Measure = { readonly unit: string; readonly base: string; readonly factor: number };
 
+/**
+ * Every unit `Intl` sanctions that converts, with how many of the base one of it makes.
+ *
+ * Grouped by base, and a base is chosen for arithmetic rather than for elegance: digital sizes are
+ * all in **bits**, so a byte is 8 and a terabyte is 8e12, which keeps `byte → bit` honest instead
+ * of needing two scales. Months and years are in seconds at their *average* length (a Gregorian
+ * year is 365.2425 days); they are there so a duration converts, not so a calendar does — for
+ * calendar arithmetic use a date library, because "one month later" is not a fixed number of
+ * seconds.
+ */
 export const MEASURES: readonly Measure[] = [
-	// length, base metre
 	{ unit: "millimeter", base: "meter", factor: 0.001 },
 	{ unit: "centimeter", base: "meter", factor: 0.01 },
 	{ unit: "meter", base: "meter", factor: 1 },
@@ -48,21 +57,68 @@ export const MEASURES: readonly Measure[] = [
 	{ unit: "foot", base: "meter", factor: 0.3048 },
 	{ unit: "yard", base: "meter", factor: 0.9144 },
 	{ unit: "mile", base: "meter", factor: 1609.344 },
-	// mass, base gram
+	{ unit: "mile-scandinavian", base: "meter", factor: 10000 },
+	{ unit: "acre", base: "square-meter", factor: 4046.8564224 },
+	{ unit: "hectare", base: "square-meter", factor: 10000 },
 	{ unit: "milligram", base: "gram", factor: 0.001 },
 	{ unit: "gram", base: "gram", factor: 1 },
 	{ unit: "kilogram", base: "gram", factor: 1000 },
 	{ unit: "ounce", base: "gram", factor: 28.349523125 },
 	{ unit: "pound", base: "gram", factor: 453.59237 },
 	{ unit: "stone", base: "gram", factor: 6350.29318 },
-	// volume, base litre
 	{ unit: "milliliter", base: "liter", factor: 0.001 },
 	{ unit: "liter", base: "liter", factor: 1 },
 	{ unit: "gallon", base: "liter", factor: 3.785411784 },
 	{ unit: "fluid-ounce", base: "liter", factor: 0.0295735295625 },
+	{ unit: "nanosecond", base: "second", factor: 1e-9 },
+	{ unit: "microsecond", base: "second", factor: 1e-6 },
+	{ unit: "millisecond", base: "second", factor: 0.001 },
+	{ unit: "second", base: "second", factor: 1 },
+	{ unit: "minute", base: "second", factor: 60 },
+	{ unit: "hour", base: "second", factor: 3600 },
+	{ unit: "day", base: "second", factor: 86400 },
+	{ unit: "week", base: "second", factor: 604800 },
+	{ unit: "month", base: "second", factor: 2629746 },
+	{ unit: "year", base: "second", factor: 31556952 },
+	{ unit: "bit", base: "bit", factor: 1 },
+	{ unit: "kilobit", base: "bit", factor: 1000 },
+	{ unit: "megabit", base: "bit", factor: 1000000 },
+	{ unit: "gigabit", base: "bit", factor: 1000000000 },
+	{ unit: "terabit", base: "bit", factor: 1000000000000 },
+	{ unit: "byte", base: "bit", factor: 8 },
+	{ unit: "kilobyte", base: "bit", factor: 8000 },
+	{ unit: "megabyte", base: "bit", factor: 8000000 },
+	{ unit: "gigabyte", base: "bit", factor: 8000000000 },
+	{ unit: "terabyte", base: "bit", factor: 8000000000000 },
+	{ unit: "petabyte", base: "bit", factor: 8000000000000000.0 },
 ];
 
-const SECTION: Record<string, string> = { meter: "Length", gram: "Mass", liter: "Volume" };
+/**
+ * The four sanctioned units that have no factor, and why.
+ *
+ * `celsius` and `fahrenheit` have an offset between them, so a single multiplier cannot express
+ * the conversion — they have their own functions below. `degree` and `percent` have nothing to
+ * convert *to*: they are already ratios. They appear in the options list and are refused by
+ * `convert`, which is the honest behaviour.
+ */
+export const UNCONVERTIBLE: readonly string[] = ["celsius", "fahrenheit", "degree", "percent"];
+
+const SECTION: Record<string, string> = {
+	meter: "Length",
+	"square-meter": "Area",
+	gram: "Mass",
+	liter: "Volume",
+	second: "Duration",
+	bit: "Digital",
+};
+
+/** Sections for the four that have no base. */
+const LOOSE_SECTION: Record<string, string> = {
+	celsius: "Temperature",
+	fahrenheit: "Temperature",
+	degree: "Angle",
+	percent: "Proportion",
+};
 
 /** How many `to` one `from` makes. Throws on units that do not share a base. */
 export function convert(value: number, from: string, to: string): number {
@@ -89,11 +145,17 @@ export function unitName(unit: string, locale?: string): string {
 }
 
 export function entries(locale?: string): Entry[] {
-	return MEASURES.map((m) => ({
+	const converting = MEASURES.map((m) => ({
 		value: m.unit,
 		label: unitName(m.unit, locale),
 		section: SECTION[m.base] ?? "Other",
 	}));
+	const loose = UNCONVERTIBLE.map((unit) => ({
+		value: unit,
+		label: unitName(unit, locale),
+		section: LOOSE_SECTION[unit] ?? "Other",
+	}));
+	return [...converting, ...loose];
 }
 
 export function measureOptions(o: PackOptions = {}): string {
