@@ -12,6 +12,7 @@ export interface TextFieldProps {
 	clearLabel: string;
 	placeholder: string;
 	label: string;
+	ariaLabel: string;
 	type: "text" | "email" | "password" | "tel" | "url" | "number" | "date" | "time";
 	size: "S" | "M" | "L" | "XL";
 	quiet: boolean;

@@ -45,12 +45,19 @@ export tag Tab
 	# everything that is its own — its key, its icon, whether it is disabled — and the strip
 	# writes `aria-selected`, the tab order and the selected class onto it afterwards, in one
 	# place, where the answer is known (see `markTabs` in Tabs).
+	# `aria-controls` names the panel, and only where there is one: written in the markup it came
+	# out as `aria-controls=""` on every tab without a panel, an attribute pointing at nothing,
+	# which axe fails. It is dashed and set here because `ariaControls` is not a reflected DOM
+	# property (test/aria-names.test.ts): as a property it would never reach the element.
+	def rendered
+		if panel
+			setAttribute('aria-controls', panel)
+		else
+			removeAttribute('aria-controls')
+
 	<self.spectrum-Tabs-itemHost
 		role='tab'
 		ariaDisabled=(disabled ? 'true' : null)
-		# dashed: `ariaControls` is not a reflected DOM property (test/aria-names.test.ts), so
-		# written as a property the attribute would never reach the element
-		aria-controls=(panel or '')
 	>
 		# One flag per line: `.is-selected=selected.is-disabled=disabled` on one line parses as
 		# `selected.isDisabled = disabled`, which assigns to a boolean and throws at runtime.

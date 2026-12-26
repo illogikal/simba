@@ -26,6 +26,10 @@ export const TextFieldStore = types.model('TextFieldStore', {
 	# anything the reader still needs then belongs in the label or the help text.
 	placeholder: types.optional(types.string, '')
 	label: types.optional(types.string, '')
+	# What the field is called where it shows no label: read out instead, never drawn. A field
+	# whose name is plain from where it sits (a color's value, on the color itself) still needs
+	# one for a screen reader, which otherwise hears "Text field".
+	ariaLabel: types.optional(types.string, '')
 	# What kind of writing it takes, which decides the keyboard a phone offers and what the
 	# browser will fill in.
 	type: types.optional(types.enumeration('TextFieldType', TEXT_FIELD_TYPES), 'text')

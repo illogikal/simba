@@ -1,6 +1,8 @@
 import { PACKS } from 'simba/data'
 import { CodeBlock } from '../code-block'
 import { Rich } from '../rich'
+import { Link } from 'simba/link'
+import { Table, TableRow, TableCell } from 'simba/table'
 import { t } from '../../i18n/index'
 import {
 	BloodTypePicker
@@ -88,6 +90,10 @@ export tag DataPage
 	def cadence name
 		t("data.cadence.{name}")
 
+	# The packs table's columns, in the reader's language.
+	get packColumns
+		['kind', 'rows', 'source', 'checked'].map(do(k) "{k}=" + t("data.packs.columns.{k}")).join(', ')
+
 	<self.docs-DocPage>
 		<header>
 			<h1.docs-DocPage-title> t("data.title")
@@ -96,7 +102,7 @@ export tag DataPage
 		<nav.docs-DocPage-toc ariaLabel=t("data.onThisPage")>
 			<ul>
 				for id in SECTIONS
-					<li> <a href="#{id}"> t("data.sections.{id}")
+					<li> <Link href="#{id}" quiet> t("data.sections.{id}")
 
 		<section id='try'>
 			<h2.docs-H2> t("data.sections.try")
@@ -174,28 +180,23 @@ export tag DataPage
 		<section id='packs'>
 			<h2.docs-H2> t("data.sections.packs")
 			<p> t("data.packs.body", count: PACKS.length)
-			<table.docs-Data-table>
-				<caption.docs-Data-caption> t("data.packs.caption")
-				<thead>
-					<tr>
-						<th scope='col'> t("data.packs.columns.kind")
-						<th scope='col'> t("data.packs.columns.rows")
-						<th scope='col'> t("data.packs.columns.source")
-						<th scope='col'> t("data.packs.columns.checked")
-				<tbody>
-					for pack in PACKS
-						<tr>
-							<th scope='row'> <code> pack.id
-							# a pack that builds its rows from the engine has no count to give
-							<td> (pack.count ?? t("data.packs.fromEngine"))
-							<td>
-								if pack.source.url
-									<a href=pack.source.url target='_blank' rel='noopener'> pack.source.authority
-								else
-									pack.source.authority
-							<td>
-								<span.docs-Data-when> when(pack.source.retrieved)
-								<span.docs-Data-cadence> cadence(pack.source.cadence)
+			# A table to read (`plain`): the page writes the rows, since a source is a link. The
+			# caption is a note under the table, and names it.
+			<Table.docs-Data-table plain=yes columns=packColumns aria-labelledby='data-packs-caption'>
+				for pack in PACKS
+					<TableRow>
+						<TableCell.docs-Data-kind rowHeader=yes> <code> pack.id
+						# a pack that builds its rows from the engine has no count to give
+						<TableCell> (pack.count ?? t("data.packs.fromEngine"))
+						<TableCell>
+							if pack.source.url
+								<Link href=pack.source.url target='_blank'> pack.source.authority
+							else
+								pack.source.authority
+						<TableCell>
+							<span.docs-Data-when> when(pack.source.retrieved)
+							<span.docs-Data-cadence> cadence(pack.source.cadence)
+			<p#data-packs-caption.docs-Data-caption> t("data.packs.caption")
 
 		<section id='filtering'>
 			<h2.docs-H2> t("data.sections.filtering")

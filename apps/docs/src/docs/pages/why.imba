@@ -2,6 +2,9 @@ import { Button, createButtonStore, BUTTON_VARIANTS, BUTTON_TREATMENTS } from 's
 import { theme } from 'simba/theme'
 import { CodeBlock } from '../code-block'
 import { Rich } from '../rich'
+import { Picker } from 'simba/picker'
+import { Link } from 'simba/link'
+import { Table, TableRow, TableCell } from 'simba/table'
 import { t } from '../../i18n/index'
 import NUMBERS from './why.numbers.json'
 
@@ -106,6 +109,10 @@ export tag WhyPage
 	def unmount
 		demo.cancel!
 
+	# The table's columns, in the reader's language: 'what=What, imba=Imba + simba, …'
+	get whyColumns
+		['what=' + t("why.table.what")].concat(FRAMEWORKS.map(do(f) "{f}=" + t("why.table.frameworks.{f}"))).join(', ')
+
 	def render
 		# the demo button's words follow the page language
 		demo.update(
@@ -126,7 +133,7 @@ export tag WhyPage
 
 			<nav.docs-Guide-toc aria-label=t('why.toc')>
 				for id in SECTIONS
-					<a href="#{id}"> t("why.sections.{id}")
+					<Link href="#{id}" quiet> t("why.sections.{id}")
 
 			<section id='reasons'>
 				<h2.docs-H2> t("why.sections.reasons")
@@ -177,26 +184,32 @@ export tag WhyPage
 				<p> t("why.demo.intro")
 				<div.docs-Why-demo>
 					<div.docs-Why-demoControls>
-						<label.docs-Field>
-							<span.docs-Field-label> t("why.demo.outcome")
-							<select.docs-Select value=outcome @change=(outcome = e.target.value) disabled=demo.pending>
-								for id in OUTCOMES
-									<option value=id selected=(outcome == id)> t("why.demo.outcomes.{id}", seconds: TIMEOUT / 1000)
-						<label.docs-Field>
-							<span.docs-Field-label> t("why.demo.variant")
-							<select.docs-Select value=demo.variant @change=demo.set('variant', e.target.value)>
-								for v in BUTTON_VARIANTS
-									<option value=v selected=(demo.variant == v)> v
-						<label.docs-Field>
-							<span.docs-Field-label> t("why.demo.treatment")
-							<select.docs-Select value=demo.treatment @change=demo.set('treatment', e.target.value)>
-								for v in BUTTON_TREATMENTS
-									<option value=v selected=(demo.treatment == v)> v
+						# simba Pickers; `change` carries a detail, and the native events inside them,
+						# which bubble up after it without one, are passed over
+						<Picker
+							label=t("why.demo.outcome") size='M'
+							options=OUTCOMES.map(do(id) "{id}={t("why.demo.outcomes.{id}", seconds: TIMEOUT / 1000)}\n").join('')
+							value=outcome
+							disabled=demo.pending
+							@change=(outcome = e.detail.value if e.detail and e.detail.value)
+						>
+						<Picker
+							label=t("why.demo.variant") size='M'
+							options=BUTTON_VARIANTS.map(do "{$1}\n").join('')
+							value=demo.variant
+							@change=(demo.set('variant', e.detail.value) if e.detail and e.detail.value)
+						>
+						<Picker
+							label=t("why.demo.treatment") size='M'
+							options=BUTTON_TREATMENTS.map(do "{$1}\n").join('')
+							value=demo.treatment
+							@change=(demo.set('treatment', e.detail.value) if e.detail and e.detail.value)
+						>
 						<div.docs-Field role='group' aria-labelledby='why-theme'>
 							<span#why-theme.docs-Field-label> t("why.demo.theme")
 							<div.docs-Why-themeButtons>
 								for color in ['light', 'dark']
-									<Button size='S' variant=(theme.state.color == color ? 'accent' : 'secondary') treatment=(theme.state.color == color ? 'fill' : 'outline') aria-pressed=(theme.state.color == color ? 'true' : 'false') @click=theme.set('color', color)> t("theme.color.{color}")
+									<Button variant=(theme.state.color == color ? 'accent' : 'secondary') treatment=(theme.state.color == color ? 'fill' : 'outline') aria-pressed=(theme.state.color == color ? 'true' : 'false') @click=theme.set('color', color)> t("theme.color.{color}")
 					<div.docs-Why-stage>
 						<Button store=demo action=send.bind(self)>
 					<CodeBlock title=t('why.demo.code') language='imba' code=demoCode>
@@ -211,28 +224,24 @@ export tag WhyPage
 
 			<section id='table'>
 				<h2.docs-H2> t("why.sections.table")
+				# A table to read, not a grid to work in (`plain`): its cells hold links and rich text,
+				# so the page writes the rows. The caption is a note under the table, and names it.
 				<div.docs-Why-tableWrap tabindex='0' role='region' aria-labelledby='why-table-caption'>
-					<table.docs-Table.docs-Why-table>
-						<caption#why-table-caption.docs-Why-caption> <Rich text=t("why.table.caption")>
-						<thead>
-							<tr>
-								<th scope='col'> t("why.table.what")
+					<Table.docs-Why-table plain=yes columns=whyColumns aria-labelledby='why-table-caption'>
+						for row in TABLE_ROWS
+							<TableRow>
+								<TableCell rowHeader=yes> t("why.table.rows.{row}")
 								for f in FRAMEWORKS
-									<th scope='col' .is-us=(f == 'imba')> t("why.table.frameworks.{f}")
-						<tbody>
-							for row in TABLE_ROWS
-								<tr>
-									<th scope='row'> t("why.table.rows.{row}")
-									for f in FRAMEWORKS
-										<td .is-us=(f == 'imba')>
-											if row == 'size'
-												kb(NUMBERS.setups[f].js)
-											elif row == 'lines'
-												String(NUMBERS.setups[f].lines)
-											elif row == 'files'
-												String(NUMBERS.setups[f].files.length)
-											else
-												<Rich text=t("why.table.cells.{f}.{row}")>
+									<TableCell .is-us=(f == 'imba')>
+										if row == 'size'
+											kb(NUMBERS.setups[f].js)
+										elif row == 'lines'
+											String(NUMBERS.setups[f].lines)
+										elif row == 'files'
+											String(NUMBERS.setups[f].files.length)
+										else
+											<Rich text=t("why.table.cells.{f}.{row}")>
+				<p#why-table-caption.docs-Why-caption> <Rich text=t("why.table.caption")>
 
 			<section id='tradeoffs'>
 				<h2.docs-H2> t("why.sections.tradeoffs")
@@ -261,4 +270,4 @@ export tag WhyPage
 				<p> t("why.sources.docs", js: kb(NUMBERS.docs.js), css: kb(NUMBERS.docs.css))
 				<ul.docs-Why-sources>
 					for s in SOURCES
-						<li> <a href=s.url target='_blank' rel='noopener'> t("why.sources.links.{s.key}")
+						<li> <Link href=s.url target='_blank'> t("why.sources.links.{s.key}")

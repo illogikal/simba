@@ -10,7 +10,7 @@
 			},
 			{
 				"part": "spectrum-Illustration",
-				"top": -301,
+				"top": -294,
 				"width": 0,
 				"height": 0
 			},
@@ -54,7 +54,7 @@
 			},
 			{
 				"part": "spectrum-Illustration",
-				"top": -301,
+				"top": -294,
 				"width": 0,
 				"height": 0
 			},
@@ -98,7 +98,7 @@
 			},
 			{
 				"part": "spectrum-Illustration",
-				"top": -301,
+				"top": -294,
 				"width": 0,
 				"height": 0
 			},
@@ -137,39 +137,39 @@
 		"parts": [
 			{
 				"part": "spectrum-DropZone-message",
-				"top": -301,
+				"top": -294,
 				"height": 0
 			},
 			{
 				"part": "spectrum-Illustration",
-				"top": -301,
+				"top": -294,
 				"width": 0,
 				"height": 0
 			},
 			{
 				"part": "spectrum-IllustratedMessage-illustration",
-				"top": -301,
+				"top": -294,
 				"width": 0,
 				"height": 0
 			},
 			{
 				"part": "spectrum-IllustratedMessage-heading",
-				"top": -301,
+				"top": -294,
 				"height": 0
 			},
 			{
 				"part": "spectrum-IllustratedMessage-description",
-				"top": -301,
+				"top": -294,
 				"height": 0
 			},
 			{
 				"part": "spectrum-DropZone-pick",
-				"top": -301,
+				"top": -294,
 				"height": 0
 			},
 			{
 				"part": "spectrum-DropZone-input",
-				"top": -301,
+				"top": -294,
 				"width": 0,
 				"height": 0
 			},
@@ -209,7 +209,7 @@
 			},
 			{
 				"part": "spectrum-UIIcon--large",
-				"top": -301,
+				"top": -294,
 				"width": 0,
 				"height": 0
 			},
@@ -227,39 +227,39 @@
 		"parts": [
 			{
 				"part": "spectrum-DropZone-message",
-				"top": -301,
+				"top": -294,
 				"height": 0
 			},
 			{
 				"part": "spectrum-Illustration",
-				"top": -301,
+				"top": -294,
 				"width": 0,
 				"height": 0
 			},
 			{
 				"part": "spectrum-IllustratedMessage-illustration",
-				"top": -301,
+				"top": -294,
 				"width": 0,
 				"height": 0
 			},
 			{
 				"part": "spectrum-IllustratedMessage-heading",
-				"top": -301,
+				"top": -294,
 				"height": 0
 			},
 			{
 				"part": "spectrum-IllustratedMessage-description",
-				"top": -301,
+				"top": -294,
 				"height": 0
 			},
 			{
 				"part": "spectrum-DropZone-pick",
-				"top": -301,
+				"top": -294,
 				"height": 0
 			},
 			{
 				"part": "spectrum-DropZone-input",
-				"top": -301,
+				"top": -294,
 				"width": 0,
 				"height": 0
 			},
@@ -303,7 +303,7 @@
 			},
 			{
 				"part": "spectrum-UIIcon--large",
-				"top": -301,
+				"top": -294,
 				"width": 0,
 				"height": 0
 			},
@@ -343,7 +343,7 @@
 			},
 			{
 				"part": "spectrum-UIIcon--large",
-				"top": -301,
+				"top": -294,
 				"width": 0,
 				"height": 0
 			},
@@ -383,7 +383,7 @@
 			},
 			{
 				"part": "spectrum-UIIcon--large",
-				"top": -301,
+				"top": -294,
 				"width": 0,
 				"height": 0
 			},
@@ -424,7 +424,7 @@
 			},
 			{
 				"part": "spectrum-UIIcon--large",
-				"top": -301,
+				"top": -294,
 				"width": 0,
 				"height": 0
 			},
@@ -442,39 +442,39 @@
 		"parts": [
 			{
 				"part": "spectrum-DropZone-message",
-				"top": -301,
+				"top": -294,
 				"height": 0
 			},
 			{
 				"part": "spectrum-Illustration",
-				"top": -301,
+				"top": -294,
 				"width": 0,
 				"height": 0
 			},
 			{
 				"part": "spectrum-IllustratedMessage-illustration",
-				"top": -301,
+				"top": -294,
 				"width": 0,
 				"height": 0
 			},
 			{
 				"part": "spectrum-IllustratedMessage-heading",
-				"top": -301,
+				"top": -294,
 				"height": 0
 			},
 			{
 				"part": "spectrum-IllustratedMessage-description",
-				"top": -301,
+				"top": -294,
 				"height": 0
 			},
 			{
 				"part": "spectrum-DropZone-pick",
-				"top": -301,
+				"top": -294,
 				"height": 0
 			},
 			{
 				"part": "spectrum-DropZone-input",
-				"top": -301,
+				"top": -294,
 				"width": 0,
 				"height": 0
 			},
@@ -533,7 +533,7 @@
 			},
 			{
 				"part": "spectrum-UIIcon--large",
-				"top": -301,
+				"top": -294,
 				"width": 0,
 				"height": 0
 			},
@@ -587,7 +587,7 @@
 			},
 			{
 				"part": "spectrum-UIIcon--large",
-				"top": -301,
+				"top": -294,
 				"width": 0,
 				"height": 0
 			},
@@ -641,7 +641,7 @@
 			},
 			{
 				"part": "spectrum-UIIcon--large",
-				"top": -301,
+				"top": -294,
 				"width": 0,
 				"height": 0
 			},
@@ -695,7 +695,7 @@
 			},
 			{
 				"part": "spectrum-UIIcon--large",
-				"top": -301,
+				"top": -294,
 				"width": 0,
 				"height": 0
 			},
@@ -736,7 +736,7 @@
 			},
 			{
 				"part": "spectrum-UIIcon--large",
-				"top": -301,
+				"top": -294,
 				"width": 0,
 				"height": 0
 			},
@@ -754,39 +754,39 @@
 		"parts": [
 			{
 				"part": "spectrum-DropZone-message",
-				"top": -301,
+				"top": -294,
 				"height": 0
 			},
 			{
 				"part": "spectrum-Illustration",
-				"top": -301,
+				"top": -294,
 				"width": 0,
 				"height": 0
 			},
 			{
 				"part": "spectrum-IllustratedMessage-illustration",
-				"top": -301,
+				"top": -294,
 				"width": 0,
 				"height": 0
 			},
 			{
 				"part": "spectrum-IllustratedMessage-heading",
-				"top": -301,
+				"top": -294,
 				"height": 0
 			},
 			{
 				"part": "spectrum-IllustratedMessage-description",
-				"top": -301,
+				"top": -294,
 				"height": 0
 			},
 			{
 				"part": "spectrum-DropZone-pick",
-				"top": -301,
+				"top": -294,
 				"height": 0
 			},
 			{
 				"part": "spectrum-DropZone-input",
-				"top": -301,
+				"top": -294,
 				"width": 0,
 				"height": 0
 			},
@@ -845,7 +845,7 @@
 			},
 			{
 				"part": "spectrum-UIIcon--large",
-				"top": -301,
+				"top": -294,
 				"width": 0,
 				"height": 0
 			},
@@ -899,7 +899,7 @@
 			},
 			{
 				"part": "spectrum-UIIcon--large",
-				"top": -301,
+				"top": -294,
 				"width": 0,
 				"height": 0
 			},
@@ -944,7 +944,7 @@
 			},
 			{
 				"part": "spectrum-UIIcon--large",
-				"top": -301,
+				"top": -294,
 				"width": 0,
 				"height": 0
 			},
@@ -984,7 +984,7 @@
 			},
 			{
 				"part": "spectrum-UIIcon--large",
-				"top": -301,
+				"top": -294,
 				"width": 0,
 				"height": 0
 			},
@@ -1024,7 +1024,7 @@
 			},
 			{
 				"part": "spectrum-UIIcon--large",
-				"top": -301,
+				"top": -294,
 				"width": 0,
 				"height": 0
 			},
@@ -1064,7 +1064,7 @@
 			},
 			{
 				"part": "spectrum-UIIcon--large",
-				"top": -301,
+				"top": -294,
 				"width": 0,
 				"height": 0
 			},
@@ -1105,7 +1105,7 @@
 			},
 			{
 				"part": "spectrum-UIIcon--large",
-				"top": -301,
+				"top": -294,
 				"width": 0,
 				"height": 0
 			},
@@ -1128,7 +1128,7 @@
 			},
 			{
 				"part": "spectrum-Illustration",
-				"top": -301,
+				"top": -294,
 				"width": 0,
 				"height": 0
 			},
@@ -1177,7 +1177,7 @@
 			},
 			{
 				"part": "spectrum-Illustration",
-				"top": -301,
+				"top": -294,
 				"width": 0,
 				"height": 0
 			},

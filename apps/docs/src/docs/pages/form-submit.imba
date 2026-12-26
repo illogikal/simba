@@ -1,6 +1,11 @@
 import { Button, createButtonStore, namedError } from 'simba/button'
 import { CodeBlock } from '../code-block'
 import { Rich } from '../rich'
+import { Picker } from 'simba/picker'
+import { Checkbox } from 'simba/checkbox'
+import { TextField } from 'simba/text-field'
+import { Link } from 'simba/link'
+import { ActionButton } from 'simba/action-button'
 import { t } from '../../i18n/index'
 import { CODE } from './form-submit-code'
 
@@ -183,46 +188,52 @@ export tag FormSubmitPage
 
 			<nav.docs-Guide-toc aria-label=t('getStarted.toc')>
 				for id in SECTIONS
-					<a href="#{id}"> t("formSubmit.sections.{id}")
+					<Link href="#{id}" quiet> t("formSubmit.sections.{id}")
 
 			<section id='demo'>
 				<h2.docs-H2> t("formSubmit.sections.demo")
 				<p> t("formSubmit.demo.intro")
 				<div.docs-FormDemo>
 					<div.docs-FormDemo-server>
-						<label.docs-Field>
-							<span.docs-Field-label> t("formSubmit.demo.server")
-							<select.docs-Select value=mode @change=setMode(e.target.value) disabled=send.pending>
-								for id in MODES
-									<option value=id selected=(mode == id)> t("formSubmit.demo.modes.{id}")
-						<label.docs-Check>
-							<input type='checkbox' checked=offline @change=setOffline(e.target.checked)>
-							<span> t("formSubmit.demo.pretendOffline")
-					<form.docs-FormDemo-form novalidate @submit.prevent=submit>
+						# simba controls: their `change` carries a detail, and the native events inside
+						# them, which bubble up after it without one, are passed over
+						<Picker
+							label=t("formSubmit.demo.server")
+							options=MODES.map(do(id) "{id}={t("formSubmit.demo.modes.{id}")}\n").join('')
+							value=mode
+							disabled=send.pending
+							@change=(setMode(e.detail.value) if e.detail and e.detail.value)
+						>
+						<Checkbox
+							label=t("formSubmit.demo.pretendOffline")
+							checked=offline
+							@change=(setOffline(e.detail.checked) if e.detail)
+						>
+					<form.docs-FormDemo-form noValidate=yes @submit.prevent=submit>
 						<fieldset.docs-FormDemo-fields disabled=send.pending>
-							<div.docs-Field>
-								<label.docs-Field-label for='fs-name'> t("formSubmit.demo.name")
-								<input#fs-name.docs-Input
-									defaultValue="John Doe"
-									value=values.name
-									@input=edit('name', e.target.value)
-									autocomplete='name'
-									aria-invalid=(errors.name ? 'true' : 'false')
-									aria-describedby='fs-name-error'
-								>
-								<span#fs-name-error.docs-FormDemo-fieldError> errors.name
-							<div.docs-Field>
-								<label.docs-Field-label for='fs-email'> t("formSubmit.demo.email")
-								<input#fs-email.docs-Input
-									type='email'
-									defaultValue="john@example.com"
-									value=values.email
-									@input=edit('email', e.target.value)
-									autocomplete='email'
-									aria-invalid=(errors.email ? 'true' : 'false')
-									aria-describedby='fs-email-error'
-								>
-								<span#fs-email-error.docs-FormDemo-fieldError> errors.email
+							# TextField draws the label, and the error under the field in place of a span
+							# of our own, tied to it for a screen reader; its input is `fs-name-input`.
+							<TextField#fs-name.docs-FormDemo-field
+								label=t("formSubmit.demo.name")
+								value=values.name
+								autoComplete='name'
+								validation=(errors.name ? 'invalid' : 'neutral')
+								errorText=(errors.name or '')
+								clearable=no
+								fullWidth=yes
+								@input=(edit('name', e.detail.value) if e.detail)
+							>
+							<TextField#fs-email.docs-FormDemo-field
+								label=t("formSubmit.demo.email")
+								type='email'
+								value=values.email
+								autoComplete='email'
+								validation=(errors.email ? 'invalid' : 'neutral')
+								errorText=(errors.email or '')
+								clearable=no
+								fullWidth=yes
+								@input=(edit('email', e.detail.value) if e.detail)
+							>
 						<div.docs-FormDemo-actions>
 							<Button store=send>
 							if send.pending
@@ -237,7 +248,7 @@ export tag FormSubmitPage
 									message.text
 									if message.login
 										" "
-										<button.docs-FormDemo-link type='button' @click=logIn> t("formSubmit.demo.logIn")
+										<ActionButton quiet size='S' label=t("formSubmit.demo.logIn") @click=logIn>
 					<div.docs-FormDemo-log>
 						<h3.docs-FormDemo-logTitle> t("formSubmit.demo.logTitle")
 						if log.length

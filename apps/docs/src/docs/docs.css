@@ -60,15 +60,15 @@ body {
 	   second scroller beside a scrolling main. It sits under the header (which is sticky at 0
 	   and painted over it), and takes whatever is left of the window's height, scrolling its
 	   own list when the list is longer than that. The height comes from app.imba, which
-	   measures the header; 57px is what it is in English at the default scale, for the first
+	   measures the header; 50px is what it is in English at the default scale, for the first
 	   paint and for a browser with no ResizeObserver. */
 	position: sticky;
-	inset-block-start: var(--docs-site-header-height, 57px);
+	inset-block-start: var(--docs-site-header-height, 50px);
 	/* border-box, or the 16px of padding would be added to the height and the sidebar would
 	   be taller than the space it is stuck in — which a sticky box answers by riding up out
 	   of view at the end of the page */
 	box-sizing: border-box;
-	block-size: calc(100vh - var(--docs-site-header-height, 57px));
+	block-size: calc(100vh - var(--docs-site-header-height, 50px));
 	overflow-y: auto;
 	/* a flick that reaches the end of the list doesn't carry on into the page behind it */
 	overscroll-behavior: contain;
@@ -77,6 +77,9 @@ body {
 .docs-Site-navHeading {
 	margin: 12px 12px 6px;
 	font-size: var(--spectrum-font-size-75);
+	/* a heading for the landmark under it, but sized as a small label */
+	font-weight: var(--spectrum-regular-font-weight);
+	line-height: normal;
 	color: var(--spectrum-gray-700);
 	text-transform: uppercase;
 	letter-spacing: 0.06em;
@@ -99,30 +102,9 @@ body {
 	color: var(--spectrum-gray-700);
 }
 
-/* the part of a component's name the filter matched */
-.docs-Site-navMatch {
-	background: var(--spectrum-yellow-200);
-	color: inherit;
-	border-radius: 2px;
-}
-
-.docs-Site-navLink {
+/* the two SideNavs: the sidebar's own padding is their inset, so they keep none of their own */
+.docs-Site-sideNav {
 	display: block;
-	padding: 6px 12px;
-	border-radius: var(--spectrum-corner-radius-100);
-	color: var(--spectrum-gray-800);
-	text-decoration: none;
-	font-size: var(--spectrum-font-size-100);
-}
-
-.docs-Site-navLink:hover {
-	background: var(--spectrum-gray-200);
-}
-
-.docs-Site-navLink.is-selected {
-	background: var(--spectrum-gray-200);
-	color: var(--spectrum-gray-900);
-	font-weight: var(--spectrum-bold-font-weight);
 }
 
 .docs-Site-main {
@@ -142,9 +124,6 @@ body {
 	.docs-Site-nav {
 		border-inline-end: 0;
 		border-block-end: 1px solid var(--spectrum-gray-200);
-		display: flex;
-		flex-wrap: wrap;
-		gap: 4px;
 		/* on a narrow window the nav is a wrapping row above the page, not a column beside
 		   it, so it scrolls with the page like everything else */
 		position: static;
@@ -153,6 +132,18 @@ body {
 	}
 	.docs-Site-main {
 		padding: 20px 16px 48px;
+	}
+	/* each list's rows wrap along a line rather than standing one under another */
+	.docs-Site-nav .docs-Site-sideNav ul.spectrum-SideNav.spectrum-SideNav-list {
+		flex-direction: row;
+		flex-wrap: wrap;
+		gap: 4px;
+	}
+	/* and each row is as wide as its words, not Spectrum's sidebar width */
+	.docs-Site-nav .docs-Site-sideNav .spectrum-SideNav-item > .spectrum-SideNav-itemLink {
+		inline-size: auto;
+		min-inline-size: 0;
+		max-inline-size: none;
 	}
 }
 
@@ -283,6 +274,11 @@ body {
 	flex-wrap: wrap;
 	align-items: center;
 	gap: 12px 16px;
+}
+
+/* the header's Pickers fit their words, as its selects did */
+.docs-ThemeSwitcher-picker {
+	--mod-picker-inline-size: auto;
 }
 
 /* ---------- docs page ---------- */
@@ -2093,18 +2089,20 @@ button.docs-VarRow-name:hover {
 }
 
 .docs-Why-caption {
-	caption-side: bottom;
-	padding-block-start: 8px;
-	text-align: start;
+	/* the caption reads as a note about the table, so it sits under it rather than over */
+	margin-block: 8px 0;
 	color: var(--spectrum-gray-700);
 }
 
-.docs-Why-table th[scope="row"] {
+.docs-Why-table .spectrum-Table-rowHeader {
 	color: var(--spectrum-gray-800);
 	white-space: nowrap;
 }
 
-.docs-Why-table .is-us {
+/* our column: its head (the second, after "What") and its cells. Spelled out in full: the
+   table's own cell background is a rule of the library's, which outweighs a bare class. */
+.docs-Why-table .spectrum-Table-headRow .spectrum-Table-headCell:nth-child(2),
+.docs-Why-table .spectrum-Table-body .spectrum-Table-cell.is-us {
 	background: var(--spectrum-accent-color-100, var(--spectrum-gray-100));
 }
 
@@ -2487,38 +2485,18 @@ button.docs-VarRow-name:hover {
 }
 
 .docs-Data-table {
-	inline-size: 100%;
-	border-collapse: collapse;
-	margin-block: var(--spectrum-spacing-300);
-	font-size: var(--spectrum-font-size-75);
+	margin-block: var(--spectrum-spacing-300) 0;
 }
 
 .docs-Data-caption {
 	/* the caption reads as a note about the table, so it sits under it rather than over */
-	caption-side: bottom;
-	text-align: start;
-	padding-block-start: var(--spectrum-spacing-200);
+	margin-block: var(--spectrum-spacing-200) var(--spectrum-spacing-300);
 	color: var(--spectrum-gray-700);
+	font-size: var(--spectrum-font-size-75);
 }
 
-.docs-Data-table th,
-.docs-Data-table td {
-	text-align: start;
-	vertical-align: baseline;
-	padding: var(--spectrum-spacing-150) var(--spectrum-spacing-200);
-	border-block-end: 1px solid var(--spectrum-gray-300);
-}
-
-.docs-Data-table thead th {
-	color: var(--spectrum-gray-700);
-	font-weight: var(--spectrum-bold-font-weight);
-	white-space: nowrap;
-}
-
-.docs-Data-table tbody th {
-	font-family: var(--spectrum-code-font-family);
-	font-weight: var(--spectrum-regular-font-weight);
-	/* kind= is typed by hand, so it must not be broken across lines */
+/* kind= is typed by hand, so it must not be broken across lines */
+.docs-Data-table .docs-Data-kind {
 	white-space: nowrap;
 }
 

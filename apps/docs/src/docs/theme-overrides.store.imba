@@ -63,6 +63,9 @@ export const HistoryEntryModel = types.model('ThemeHistoryEntry', {
 export const ThemeOverridesStore = types.model('ThemeOverridesStore', {
 	themes: types.array(ThemeModel)
 	activeId: types.optional(types.string, '')
+	# Whether the page shows the active theme or simba's own look. Off compares the two without
+	# losing anything: the themes stay as they are, only the page stops showing them.
+	applied: types.optional(types.boolean, yes)
 	# The undo stack lives in the tree rather than beside it, so it is part of the snapshot and
 	# survives a reload with the themes it describes. UndoManager never records its own subtree,
 	# so holding it here does not make every undo a change worth undoing.
@@ -90,6 +93,10 @@ export const ThemeOverridesStore = types.model('ThemeOverridesStore', {
 				for item in store.active.items
 					out.push({ name: item.name, value: item.value, scope: item.scope })
 			out
+
+		# what the page shows: the active theme's overrides, or none while the theme is switched off
+		get shown
+			store.applied ? store.list : []
 
 		# what this variable is set to in this scope, or null. Not `valueOf`: that is a property
 		# of every object, and mobx-state-tree refuses to shadow one with a view.
@@ -142,8 +149,16 @@ export const ThemeOverridesStore = types.model('ThemeOverridesStore', {
 
 		# Writes `updatedAt`, and nothing else writes it. Kept out of the undo stack: an undo should
 		# put the variables back without claiming the theme was last edited at that older moment.
+		# Every edit, undo and redo runs through here, so it also switches the theme back on: an
+		# edit to a theme the page isn't showing would change nothing anyone can see.
 		stamp: do
 			store.active.updatedAt = Date.now! if store.active
+			store.applied = yes
+
+		# Shows the active theme on the page, or simba's own look in its place. Not an edit to the
+		# theme, so not a step in its history.
+		setApplied: do(on)
+			store.history.withoutUndo(do store.applied = !!on)
 
 		# The one road every edit to a theme's variables takes. It runs the change, then stamps the
 		# clock outside the history, so each public action below is exactly one undo step — an
@@ -404,7 +419,8 @@ export def themesFromSnapshot saved
 					count: stamped(entry..count)
 				}
 
-	{ themes: themes, activeId: activeId, history: history, entries: entries }
+	# a theme is shown unless it was switched off
+	{ themes: themes, activeId: activeId, applied: saved..applied !== false, history: history, entries: entries }
 
 # Creates the store from what is saved, keeps it saved, and keeps the page showing the active
 # theme. Pass `storage: null` to keep themes in memory (tests, embedded pages).
@@ -420,9 +436,9 @@ export def createThemeOverrides storage = pageStorage!
 	# Mirrors every change to the undo stack onto the labelled entries beside it.
 	onPatch(store.history) do(patch)
 		store.mirrorHistory(patch)
-	applyOverrides(store.list) if globalThis.document
+	applyOverrides(store.shown) if globalThis.document
 	onSnapshot(store) do(snapshot)
-		applyOverrides(store.list) if globalThis.document
+		applyOverrides(store.shown) if globalThis.document
 		try
 			storage..setItem(OVERRIDES_STORAGE_KEY, JSON.stringify(snapshot))
 		catch

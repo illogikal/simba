@@ -152,6 +152,8 @@ export default {
 			rtl: "RTL",
 		},
 		express: "Express",
+		// the switch that shows the custom theme or simba's own look; %{name} is the theme's name
+		custom: "Use “%{name}”",
 		language: "Language",
 	},
 	api: {
@@ -1152,6 +1154,10 @@ export default {
 				quiet: { description: "No outline around the whole table, for one that sits inside a panel of its own." },
 				emphasized: { description: "Draws ticked rows in the accent color rather than grey." },
 				striped: { description: "Shades every other row, so a wide row is easy to follow across the table." },
+				plain: {
+					description:
+						"A table of data to read rather than a grid to work in: a screen reader hears a table with cells and row headers, not a grid that expects arrow keys and ticking. Sorting still works; ticking rows doesn't.",
+				},
 				sortable: {
 					description:
 						"Lets the columns be sorted: pressing a column's head sorts the rows by it, and pressing it again turns them round.",
@@ -1178,6 +1184,7 @@ export default {
 				expandable: "Rows that open",
 				sticky: "Head stays put",
 				striped: "Striped rows",
+				plain: "A table to read",
 				compact: "Compact and quiet",
 				spacious: "Spacious",
 			},
@@ -1364,6 +1371,10 @@ export default {
 						'What that cross is called, for a reader who cannot see it. Empty, it is called "Clear the writing".',
 				},
 				label: { description: "The name of the field, read out with it." },
+				ariaLabel: {
+					description:
+						'What the field is called where it shows no label: read out instead, never drawn. Without it a screen reader hears "Text field".',
+				},
 				placeholder: {
 					description:
 						"Grey words in the empty field. They go when writing starts, so anything still needed belongs in the label or the help text.",
@@ -5070,7 +5081,7 @@ export default {
 				"When `task` resolves the button shows success (green, checkmark, `successLabel`) for `successDuration` ms, 2000 by default, then goes back to normal.",
 		},
 		validation: {
-			body: "Check the fields before sending, with `novalidate` on the form so your messages replace the browser's: put each message under its field, mark the field with `aria-invalid` and `aria-describedby`, move focus to the first bad one, and don't call `run`. The server can still reject a field (\"Rejects the email\"): throw an error with `fields` (or named `ValidationError`) and `run` puts the button back to normal instead of showing \"Failed\", so the message goes on the field where it belongs. Clear a field's message as soon as it's edited.",
+			body: "Check the fields before sending, with `noValidate=yes` on the form so your messages replace the browser's: put each message under its field, mark the field with `aria-invalid` and `aria-describedby`, move focus to the first bad one, and don't call `run`. The server can still reject a field (\"Rejects the email\"): throw an error with `fields` (or named `ValidationError`) and `run` puts the button back to normal instead of showing \"Failed\", so the message goes on the field where it belongs. Clear a field's message as soon as it's edited.",
 		},
 		errors: {
 			body: 'If `task` throws or its promise rejects, the button shows the error for `errorDuration` ms: red, an alert icon and `errorLabel`, and `run` passes the error on so you can say what went wrong (keep what was typed). With `retries` it first tries again, after `retryDelay` ms and then twice as long each time, but only for errors worth repeating: network failures and 5xx answers, or any error with `retryable: true`. A rejected request (4xx) fails at once, because it would fail the same way again. "Fails once, then answers" shows a retry that works; "Keeps failing" one that runs out.',

@@ -79,9 +79,14 @@ export async function buildApp({ dev = false } = {}) {
 	// Bun wrote the imported CSS (Spectrum packages, tokens) next to the JS; add Imba's css
 	// blocks after it and name the result by its content.
 	const js = result.outputs.find((o) => o.kind === "entry-point" && o.path.endsWith(".js"))!.path;
-	const bunCss = result.outputs.find((o) => o.path.endsWith(".css"))?.path;
-	const bundled = bunCss ? await Bun.file(bunCss).text() : "";
-	if (bunCss) rmSync(bunCss);
+	// With splitting, Bun can write the CSS as more than one file: CSS that only lazily loaded
+	// pages import (docs.css, since the guides and the showcase all reach it) lands in a file of
+	// its own. The page links one stylesheet, so all of them go into it, the entry's first.
+	const cssOutputs = result.outputs
+		.filter((o) => o.path.endsWith(".css"))
+		.sort((a, b) => Number(b.kind === "entry-point") - Number(a.kind === "entry-point"));
+	const bundled = (await Promise.all(cssOutputs.map((o) => Bun.file(o.path).text()))).join("\n");
+	for (const o of cssOutputs) rmSync(o.path);
 	// Bun compiles files in parallel, so collectedCss fills in no fixed order: sort it, the
 	// library before the app, so the output (and its name) only change when the CSS does and
 	// the app's own rules come after the components'

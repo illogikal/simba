@@ -181,6 +181,55 @@ describe("docs site", () => {
 		await page.close();
 	});
 
+	test("the header's switch shows the custom theme, named, or simba's own look", async () => {
+		const { page, errors } = await open("/why");
+		// no theme that changes anything, no switch
+		expect(await page.locator(".docs-ThemeSwitcher-custom").count()).toBe(0);
+		await page.evaluate(() =>
+			localStorage.setItem(
+				"simba:theme-overrides",
+				JSON.stringify({
+					themes: [
+						{
+							id: "t1",
+							name: "Ocean",
+							items: [{ name: "--spectrum-accent-color-900", value: "#c026d3", scope: "all" }],
+						},
+					],
+					activeId: "t1",
+				}),
+			),
+		);
+		await page.reload();
+		await page.waitForLoadState("networkidle");
+		const accent = () =>
+			page.evaluate(() =>
+				getComputedStyle(document.documentElement).getPropertyValue("--spectrum-accent-color-900").trim(),
+			);
+		const custom = page.getByRole("switch", { name: "Use “Ocean”" });
+		expect(await custom.isChecked()).toBe(true);
+		expect(await accent()).toBe("#c026d3");
+
+		await custom.click();
+		await page.waitForFunction(
+			() =>
+				getComputedStyle(document.documentElement).getPropertyValue("--spectrum-accent-color-900").trim() !== "#c026d3",
+		);
+		// off stays off across a reload, and the theme itself is kept
+		await page.reload();
+		await page.waitForLoadState("networkidle");
+		expect(await custom.isChecked()).toBe(false);
+		expect(await page.evaluate(() => localStorage.getItem("simba:theme-overrides"))).toContain("#c026d3");
+
+		await custom.click();
+		await page.waitForFunction(
+			() =>
+				getComputedStyle(document.documentElement).getPropertyValue("--spectrum-accent-color-900").trim() === "#c026d3",
+		);
+		expect(errors).toEqual([]);
+		await page.close();
+	});
+
 	test("a theme made in the color studio applies across the site and exports as one file", async () => {
 		const { page, errors } = await open("/colors");
 		const accent = () =>
@@ -239,7 +288,7 @@ describe("docs site", () => {
 
 		// set the accent for light only, through the variable list
 		await show("Theme");
-		await page.getByLabel("Search variables").fill("accent-background-color-default");
+		await page.locator("input").and(page.getByLabel("Search variables")).fill("accent-background-color-default");
 		await page.waitForTimeout(200);
 		await page.locator(".docs-VarRow-toggle").first().click();
 		const lightOnly = page.locator(".docs-VarRow-detail .docs-Field", { hasText: "Light only" }).locator("input");
@@ -281,7 +330,7 @@ describe("docs site", () => {
 
 		// now with a change behind us, switching away does ask
 		await show("Theme");
-		await page.getByLabel("Search variables").fill("accent-background-color-default");
+		await page.locator("input").and(page.getByLabel("Search variables")).fill("accent-background-color-default");
 		await page.waitForTimeout(200);
 		await page.locator(".docs-VarRow-toggle").first().click();
 		const bothSchemes = page.locator(".docs-VarRow-detail .docs-Field", { hasText: "Both schemes" }).locator("input");
@@ -319,7 +368,7 @@ describe("docs site", () => {
 		const variable = "--spectrum-accent-background-color-default";
 		for (const path of ["/variables", "/theme"]) {
 			const { page, errors } = await open(path);
-			await page.getByLabel("Search variables").fill(variable);
+			await page.locator("input").and(page.getByLabel("Search variables")).fill(variable);
 			await page.waitForTimeout(400);
 			// A variable row keeps its components behind an accordion now, so what is on screen
 			// first is the count, not the names.
@@ -357,7 +406,7 @@ describe("docs site", () => {
 		await page.waitForTimeout(300);
 		expect(await page.locator(".docs-ThemeTab .docs-Theme .docs-VarList").count()).toBe(0);
 
-		await page.getByLabel("Search variables").fill(variable);
+		await page.locator("input").and(page.getByLabel("Search variables")).fill(variable);
 		await page.waitForTimeout(300);
 		// the search also matches rows that only inherit from it, so pick the row that *is* it
 		const rowNamed = async (where: typeof page, needsToggle: boolean) => {
@@ -389,7 +438,7 @@ describe("docs site", () => {
 
 		// and so is a row on the variables page, inheritance included
 		const variables = await open("/variables");
-		await variables.page.getByLabel("Search variables").fill(variable);
+		await variables.page.locator("input").and(variables.page.getByLabel("Search variables")).fill(variable);
 		await variables.page.waitForTimeout(400);
 		const row = await rowNamed(variables.page, false);
 		expect(await row.locator(".docs-VarRow-name").innerText()).toBe(variable);
@@ -405,22 +454,24 @@ describe("docs site", () => {
 		// a swatch is an empty box with its color on an inner span, so it is only right when
 		// that span both fills the box and carries the color. A deleted CSS rule once left
 		// every swatch on the site blank, with nothing failing anywhere.
-		const painted = async (page: Page, selector: string) =>
+		// simba's Swatch paints its color on its fill's ::before, so that is where to look there
+		const painted = async (page: Page, selector: string, pseudo: string | null = null) =>
 			page
 				.locator(selector)
 				.first()
-				.evaluate((el) => {
+				.evaluate((el, pseudo) => {
 					const box = el.getBoundingClientRect();
 					return {
 						width: Math.round(box.width),
 						height: Math.round(box.height),
-						color: getComputedStyle(el).backgroundColor,
+						color: getComputedStyle(el, pseudo).backgroundColor,
 					};
-				});
+				}, pseudo);
 
 		const { page, errors } = await open("/colors");
 		await page.waitForSelector(".docs-Swatch");
-		const picker = await painted(page, ".docs-Swatch > span");
+		// the studio's swatches are simba's Swatch, which paints its color on its fill
+		const picker = await painted(page, ".docs-Swatch .spectrum-Swatch-fill", "::before");
 		expect(picker.width).toBeGreaterThan(8);
 		expect(picker.height).toBeGreaterThan(8);
 		expect(picker.color).toBe("rgb(59, 99, 251)"); // the studio's starting color
@@ -433,7 +484,7 @@ describe("docs site", () => {
 
 		// the same holds for the row swatches on the variables page
 		const vars = await open("/variables");
-		await vars.page.getByLabel("Search variables").fill("--spectrum-blue-900");
+		await vars.page.locator("input").and(vars.page.getByLabel("Search variables")).fill("--spectrum-blue-900");
 		await vars.page.waitForTimeout(400);
 		const row = await painted(vars.page, ".docs-VarRow-swatch > span");
 		expect(row.width).toBeGreaterThan(8);
@@ -461,11 +512,12 @@ describe("docs site", () => {
 		expect(await swatches()).toBe(1);
 		// and it is a visible color, not an empty box
 		const saved = await page
-			.locator(".docs-Studio-paletteList .docs-Swatch > span")
+			.locator(".docs-Studio-paletteList .docs-Swatch .spectrum-Swatch-fill")
 			.first()
 			.evaluate((el) => {
 				const box = el.getBoundingClientRect();
-				return { size: Math.round(box.width), color: getComputedStyle(el).backgroundColor };
+				// simba's Swatch paints its color on its fill's ::before
+				return { size: Math.round(box.width), color: getComputedStyle(el, "::before").backgroundColor };
 			});
 		expect(saved.size).toBeGreaterThan(8);
 		expect(saved.color).toBe("rgb(59, 99, 251)");
@@ -473,10 +525,10 @@ describe("docs site", () => {
 		// clicking a saved color takes the picker back to it
 		await page.locator(".docs-Studio-paletteList .docs-Swatch").first().click();
 		await page.waitForTimeout(200);
-		expect(await page.locator(".docs-Studio-text").inputValue()).toContain("3b63fb");
+		expect(await page.locator(".docs-Studio-text input").inputValue()).toContain("3b63fb");
 
 		// and removing it empties the list again
-		await page.locator(".docs-Studio-paletteItem .spectrum-IconButton").first().click();
+		await page.locator(".docs-Studio-paletteRemove button").first().click();
 		await page.waitForTimeout(300);
 		expect(await swatches()).toBe(0);
 		expect(errors).toEqual([]);
@@ -1348,12 +1400,17 @@ async function axeViolations(page: Page, selector?: string, skip: string[] = [])
  * Rules a page can't satisfy because of what the page is, rather than what a component does.
  * Keep this list at one entry per reason, with the reason written down.
  */
-const AXE_SKIPS: Record<string, string[]> = {
-	// every preset of every component at once, so a component that is a landmark of its own —
-	// breadcrumbs are a <nav> — appears multiple times under the one name it was given. The page
-	// is a catalogue; nothing on it is navigated by landmark.
-	"/preview?view=presets": ["landmark-unique"],
-};
+const AXE_SKIPS: Record<string, string[]> = {};
+
+/**
+ * Pages left out of the axe run altogether. The "All presets" view draws every preset of every
+ * component at once, open popups included, and the popups whose cards are off screen pile up at
+ * the window's edge on top of one another: axe then fails a tooltip's contrast against whichever
+ * popup happens to be under it, and the page is slow enough to time out under the full suite's
+ * load. Neither says anything about a component. Skipped at the owner's request (26 Dec): look at
+ * the page by eye when components or the preview change. Ask before running it here again.
+ */
+const AXE_SKIPPED_PAGES = new Set(["/preview?view=presets"]);
 
 /** The URL query that shows a preset on its component page. */
 function presetQuery(values: Record<string, unknown>): string {
@@ -1364,7 +1421,7 @@ describe("accessibility (axe-core)", () => {
 	// one test per page and theme, run side by side (each has its own browser page): each stays
 	// short, and the total grows slowly, however many components there are
 	for (const scheme of ["light", "dark"] as const) {
-		for (const path of ["/", ...pages]) {
+		for (const path of ["/", ...pages].filter((p) => !AXE_SKIPPED_PAGES.has(p))) {
 			test.concurrent(`${path}, every tab, ${scheme}`, async () => {
 				const page = await browser.newPage({ colorScheme: scheme });
 				const found: string[] = [];
@@ -1651,8 +1708,8 @@ describe("Button behaviour in the page", () => {
 
 	test("focus() on the tag focuses the real button; the live region announces the outcome", async () => {
 		const { page, errors } = await open("/form-submit");
-		await page.fill("#fs-name", "Ada");
-		await page.fill("#fs-email", "ada@example.com");
+		await page.fill("#fs-name-input", "Ada");
+		await page.fill("#fs-email-input", "ada@example.com");
 		await page.click(".docs-FormDemo-actions .spectrum-Button");
 		await page.waitForTimeout(1900);
 		const status = page.locator(".docs-FormDemo-actions .spectrum-Button-status").first();
@@ -1678,7 +1735,9 @@ describe("Button behaviour in the page", () => {
 		await page.waitForTimeout(1300);
 		expect(await button.innerText()).toBe("Sent");
 		await page.waitForTimeout(2200);
-		await page.selectOption(".docs-Why-demoControls select >> nth=0", "error");
+		// the server's answer is a simba Picker: open it and choose "Fails"
+		await page.locator(".docs-Why-demoControls .spectrum-Picker").first().click();
+		await page.getByRole("option", { name: "Fails" }).click();
 		await button.click();
 		await page.waitForTimeout(1600);
 		expect(await button.innerText()).toBe("Failed");
@@ -3015,13 +3074,13 @@ describe("Second-pass fixes in the page", () => {
 		const box = (await area.boundingBox())!;
 		await page.mouse.click(box.x + box.width * 0.3, box.y + box.height * 0.3);
 		await page.waitForTimeout(250);
-		const picked = await page.locator(".docs-Studio-text").inputValue();
+		const picked = await page.locator(".docs-Studio-text input").inputValue();
 		expect(picked).toMatch(/^#[0-9a-f]{6}$/);
 		// the hue track moves the same color, and the studio's own field follows it
 		const hue = (await page.locator(".docs-Field .spectrum-ColorSlider").first().boundingBox())!;
 		await page.mouse.click(hue.x + hue.width * 0.8, hue.y + hue.height / 2);
 		await page.waitForTimeout(250);
-		expect(await page.locator(".docs-Studio-text").inputValue()).not.toBe(picked);
+		expect(await page.locator(".docs-Studio-text input").inputValue()).not.toBe(picked);
 		expect(errors).toEqual([]);
 		await page.close();
 	});

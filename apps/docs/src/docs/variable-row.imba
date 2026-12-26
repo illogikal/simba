@@ -1,5 +1,6 @@
 import { UsedBy } from './used-by'
 import { Icon } from 'simba/icon'
+import { CloseButton } from 'simba/close-button'
 import { t } from '../i18n/index'
 
 # One row for a CSS variable, wherever one is listed: the variables page, the theme page's list,
@@ -83,11 +84,7 @@ export tag VariableRow
 					@click=onToggle(name)
 				> <Icon name=toggleIcon size='S'>
 			if onRemove
-				<button.docs-VarRow-remove
-					type='button'
-					aria-label=t("themeStudio.remove", name: name)
-					@click=onRemove!
-				> <Icon name='Close' size='S'>
+				<CloseButton.docs-VarRow-remove size='S' label=t("themeStudio.remove", name: name) @click=onRemove!>
 			# Its own line: `flex-basis` rather than a width, so the row's `gap` is never added to a
 			# full-width item, and the styling sits with the rest of the row's in docs.css.
 			<div.docs-VarRow-usedBy>

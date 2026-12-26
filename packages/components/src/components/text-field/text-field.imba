@@ -152,7 +152,7 @@ export tag TextField
 					required=store.required
 					disabled=store.disabled
 					readOnly=store.readOnly
-					ariaLabel=(store.label ? null : 'Text field')
+					ariaLabel=(store.label ? null : (store.ariaLabel or 'Text field'))
 					ariaInvalid=store.ariaInvalid
 					@input=handleInput
 					@change=handleChange

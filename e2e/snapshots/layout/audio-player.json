@@ -5,7 +5,7 @@
 		"parts": [
 			{
 				"part": "spectrum-AudioPlayer-audio",
-				"top": -335,
+				"top": -328,
 				"width": 0,
 				"height": 0
 			},
@@ -103,7 +103,7 @@
 		"parts": [
 			{
 				"part": "spectrum-AudioPlayer-audio",
-				"top": -335,
+				"top": -328,
 				"width": 0,
 				"height": 0
 			},
@@ -213,7 +213,7 @@
 		"parts": [
 			{
 				"part": "spectrum-AudioPlayer-audio",
-				"top": -330,
+				"top": -323,
 				"width": 0,
 				"height": 0
 			},
@@ -311,7 +311,7 @@
 		"parts": [
 			{
 				"part": "spectrum-AudioPlayer-audio",
-				"top": -335,
+				"top": -328,
 				"width": 0,
 				"height": 0
 			},

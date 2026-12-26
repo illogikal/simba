@@ -56,6 +56,29 @@ describe("the theme store", () => {
 		expect(reloaded.lookup("--spectrum-accent-color-900", "all")).toBe("#3b63fb");
 	});
 
+	test("switching the theme off shows simba's own look, keeps the theme, and survives a reload", () => {
+		const storage = memoryStorage();
+		const store = createThemeOverrides(storage);
+		store.set("--spectrum-accent-color-900", "#3b63fb");
+		expect(store.applied).toBe(true);
+		expect(store.shown).toHaveLength(1);
+		const steps = store.history.history.length;
+
+		store.setApplied(false);
+		expect(store.shown).toHaveLength(0); // the page shows nothing of it
+		expect(store.list).toHaveLength(1); // the theme is still there, and still exports
+		expect(store.history.history.length).toBe(steps); // and it is not an edit to undo
+
+		const reloaded = createThemeOverrides(
+			memoryStorage({ [OVERRIDES_STORAGE_KEY]: storage.items[OVERRIDES_STORAGE_KEY]! }),
+		);
+		expect(reloaded.applied).toBe(false);
+
+		// an edit to a theme the page isn't showing switches it back on, so the edit can be seen
+		store.set("--spectrum-accent-color-1000", "#2a4ed6");
+		expect(store.applied).toBe(true);
+	});
+
 	test("the single theme the first version saved is read as the first of many", () => {
 		const old = { name: "Ocean", items: [{ name: "--spectrum-gray-50", value: "#111", scope: "dark" }] };
 		const store = createThemeOverrides(memoryStorage({ [OVERRIDES_STORAGE_KEY]: JSON.stringify(old) }));

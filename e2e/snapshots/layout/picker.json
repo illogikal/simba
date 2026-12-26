@@ -16,7 +16,7 @@
 			},
 			{
 				"part": "spectrum-UIIcon--large",
-				"top": -377,
+				"top": -370,
 				"width": 0,
 				"height": 0
 			},
@@ -45,7 +45,7 @@
 			},
 			{
 				"part": "spectrum-UIIcon--large",
-				"top": -377,
+				"top": -370,
 				"width": 0,
 				"height": 0
 			},
@@ -74,7 +74,7 @@
 			},
 			{
 				"part": "spectrum-UIIcon--large",
-				"top": -377,
+				"top": -370,
 				"width": 0,
 				"height": 0
 			},
@@ -103,7 +103,7 @@
 			},
 			{
 				"part": "spectrum-UIIcon--large",
-				"top": -377,
+				"top": -370,
 				"width": 0,
 				"height": 0
 			},
@@ -126,22 +126,22 @@
 			},
 			{
 				"part": "spectrum-PickerButton",
-				"top": 379,
+				"top": 372,
 				"height": 32
 			},
 			{
 				"part": "spectrum-PickerButton-fill",
-				"top": 383,
+				"top": 376,
 				"height": 24
 			},
 			{
 				"part": "spectrum-PickerButton-label",
-				"top": 382,
+				"top": 374,
 				"height": 27
 			},
 			{
 				"part": "spectrum-PickerButton-icon",
-				"top": 390,
+				"top": 383,
 				"width": 10,
 				"height": 10
 			},
@@ -153,7 +153,7 @@
 			},
 			{
 				"part": "spectrum-UIIcon--medium",
-				"top": 392,
+				"top": 385,
 				"width": 10,
 				"height": 6
 			},
@@ -769,19 +769,19 @@
 			},
 			{
 				"part": "spectrum-PickerButton",
-				"top": 379,
+				"top": 372,
 				"width": 32,
 				"height": 32
 			},
 			{
 				"part": "spectrum-PickerButton-fill",
-				"top": 383,
+				"top": 376,
 				"width": 24,
 				"height": 24
 			},
 			{
 				"part": "spectrum-PickerButton-icon",
-				"top": 390,
+				"top": 383,
 				"width": 10,
 				"height": 10
 			},
@@ -793,7 +793,7 @@
 			},
 			{
 				"part": "spectrum-UIIcon--medium",
-				"top": 392,
+				"top": 385,
 				"width": 10,
 				"height": 6
 			},
@@ -1473,7 +1473,7 @@
 			},
 			{
 				"part": "spectrum-UIIcon--large",
-				"top": -373,
+				"top": -366,
 				"width": 0,
 				"height": 0
 			},
@@ -1508,7 +1508,7 @@
 			},
 			{
 				"part": "spectrum-UIIcon--large",
-				"top": -377,
+				"top": -370,
 				"width": 0,
 				"height": 0
 			},

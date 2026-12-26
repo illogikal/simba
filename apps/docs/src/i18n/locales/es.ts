@@ -154,6 +154,8 @@ const es: Messages = {
 			rtl: "RTL",
 		},
 		express: "Express",
+		// the switch that shows the custom theme or simba's own look; %{name} is the theme's name
+		custom: "Usar «%{name}»",
 		language: "Idioma",
 	},
 	api: {
@@ -1181,6 +1183,10 @@ const es: Messages = {
 				striped: {
 					description: "Sombrea una de cada dos filas, para seguir fácilmente una fila ancha a lo largo de la tabla.",
 				},
+				plain: {
+					description:
+						"Una tabla de datos para leer, no una cuadrícula para trabajar: un lector de pantalla oye una tabla con celdas y encabezados de fila, no una cuadrícula que espera flechas y marcas. Ordenar sigue funcionando; marcar filas no.",
+				},
 				sortable: {
 					description:
 						"Permite ordenar las columnas: pulsar la cabecera de una columna ordena las filas por ella, y pulsarla otra vez invierte el orden.",
@@ -1208,6 +1214,7 @@ const es: Messages = {
 				expandable: "Filas que se abren",
 				sticky: "Cabecera fija",
 				striped: "Filas alternas",
+				plain: "Una tabla para leer",
 				compact: "Compacta y discreta",
 				spacious: "Amplia",
 			},
@@ -1392,6 +1399,10 @@ const es: Messages = {
 					description: 'Cómo se llama esa cruz para quien no puede verla. Vacío, se llama "Clear the writing".',
 				},
 				label: { description: "El nombre del campo, que se lee junto a él." },
+				ariaLabel: {
+					description:
+						"Cómo se llama el campo cuando no muestra etiqueta: se lee en su lugar, nunca se dibuja. Sin ella, un lector de pantalla oye «Campo de texto».",
+				},
 				placeholder: {
 					description:
 						"Palabras grises en el campo vacío. Desaparecen al escribir, así que lo que siga haciendo falta va en el nombre o en la ayuda.",
@@ -5169,7 +5180,7 @@ const es: Messages = {
 				"Cuando `task` se resuelve, el botón muestra el éxito (verde, marca de verificación, `successLabel`) durante `successDuration` ms, 2000 por defecto, y vuelve a la normalidad.",
 		},
 		validation: {
-			body: "Compruebe los campos antes de enviar, con `novalidate` en el formulario para que sus mensajes sustituyan a los del navegador: ponga cada mensaje bajo su campo, marque el campo con `aria-invalid` y `aria-describedby`, lleve el foco al primero incorrecto y no llame a `run`. El servidor aún puede rechazar un campo («Rechaza el correo»): lance un error con `fields` (o llamado `ValidationError`) y `run` devuelve el botón a la normalidad en vez de mostrar «Error», para que el mensaje vaya al campo correspondiente. Borre el mensaje de un campo en cuanto se edite.",
+			body: "Compruebe los campos antes de enviar, con `noValidate=yes` en el formulario para que sus mensajes sustituyan a los del navegador: ponga cada mensaje bajo su campo, marque el campo con `aria-invalid` y `aria-describedby`, lleve el foco al primero incorrecto y no llame a `run`. El servidor aún puede rechazar un campo («Rechaza el correo»): lance un error con `fields` (o llamado `ValidationError`) y `run` devuelve el botón a la normalidad en vez de mostrar «Error», para que el mensaje vaya al campo correspondiente. Borre el mensaje de un campo en cuanto se edite.",
 		},
 		errors: {
 			body: "Si `task` lanza un error o su promesa se rechaza, el botón muestra el error durante `errorDuration` ms: rojo, un icono de alerta y `errorLabel`, y `run` pasa el error para que pueda decir qué falló (conserve lo escrito). Con `retries` primero lo vuelve a intentar, tras `retryDelay` ms y luego el doble cada vez, pero solo con errores que vale la pena repetir: fallos de red y respuestas 5xx, o cualquier error con `retryable: true`. Una petición rechazada (4xx) falla enseguida, porque volvería a fallar igual. «Falla una vez y luego responde» muestra un reintento que funciona; «Falla siempre», uno que se agota.",

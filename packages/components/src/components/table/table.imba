@@ -38,15 +38,22 @@ export tag TableArrow
 #
 #   <TableCell align='right'> "2 KB"
 #   <TableCell divider> <Badge label='New'>
+#
+# `rowHeader` marks the cell that names its row (the first column, usually): read out with every
+# other cell of that row.
 export tag TableCell
 	prop align = 'start'
 	prop divider = no
+	prop rowHeader = no
 
+	# `gridcell` until the table says otherwise: a plain table makes its cells `cell`, and a row
+	# header is `rowheader` in both (see `markCells` in Table).
 	<self.spectrum-Table-cell
 		.spectrum-Table-cell--alignCenter=(align == 'center')
 		.spectrum-Table-cell--alignRight=(align == 'right' or align == 'end')
 		.spectrum-Table-cell--divider=divider
-		role='gridcell'
+		.spectrum-Table-rowHeader=rowHeader
+		role=(rowHeader ? 'rowheader' : 'gridcell')
 	> <slot>
 
 # One row a page wrote itself, holding `<TableCell>` children.
@@ -91,6 +98,21 @@ export tag TableRow
 export tag Table
 	# column key → a function of two cells (then their rows) returning a number; see above
 	prop sorts = null
+
+	# **The cells' roles are the table's to say.** A cell a page writes is a child, and it renders
+	# before the table does, so it cannot know whether the table is a grid or a plain table. The
+	# table writes the role onto each of its own body cells afterwards, in one place: `cell` in a
+	# plain table, `gridcell` in a grid, and `rowheader` for a row header in either.
+	def rendered
+		markCells!
+
+	def markCells
+		return unless self.querySelectorAll
+		const role = store.plain ? 'cell' : 'gridcell'
+		for cell in self.querySelectorAll('.spectrum-Table-body .spectrum-Table-cell')
+			# not the cells of a table inside one of this table's cells
+			continue unless cell.closest('.spectrum-Table-host') == self
+			cell.setAttribute('role', cell.classList.contains('spectrum-Table-rowHeader') ? 'rowheader' : role)
 
 	def sortBy key
 		store.sortBy(key)
@@ -158,9 +180,9 @@ export tag Table
 	def render
 		<self.spectrum-Table-host
 			.spectrum-Table-host--scrolls=store.scrolls
-			role='grid'
+			role=(store.plain ? 'table' : 'grid')
 			ariaLabel=(store.label or null)
-			ariaMultiSelectable=(store.selection == 'multiple' ? 'true' : null)
+			ariaMultiSelectable=(store.picks and store.selection == 'multiple' ? 'true' : null)
 			ariaRowCount=(store.count > 0 ? String(store.count + 1) : null)
 		>
 			<div.spectrum-Table-frame
@@ -207,7 +229,7 @@ export tag Table
 													<TableArrow mark='disclosure'>
 									for cell, index in row.cells
 										<div.spectrum-Table-cell
-											role='gridcell'
+											role=(store.plain ? 'cell' : 'gridcell')
 											aria-colindex=String(index + 1 + store.extraColumns)
 										> cell
 								# The detail sits in a row of its own under the one it belongs to, across
@@ -216,7 +238,7 @@ export tag Table
 								if store.expandable and row.detail and store.isExpanded(row.key)
 									<div.spectrum-Table-row.spectrum-Table-detailRow role='row'>
 										<div.spectrum-Table-cell.spectrum-Table-collapseContent.spectrum-Table-detail
-											role='gridcell'
+											role=(store.plain ? 'cell' : 'gridcell')
 											aria-colindex='1'
 											aria-colspan=String(store.detailSpan)
 										>

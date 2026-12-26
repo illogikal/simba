@@ -154,6 +154,8 @@ const zh: Messages = {
 			rtl: "从右到左",
 		},
 		express: "Express",
+		// the switch that shows the custom theme or simba's own look; %{name} is the theme's name
+		custom: "使用“%{name}”",
 		language: "语言",
 	},
 	api: {
@@ -1082,6 +1084,10 @@ const zh: Messages = {
 				quiet: { description: "去掉整张表的外框，适合已经位于某个面板内的表格。" },
 				emphasized: { description: "已勾选的行用强调色而非灰色。" },
 				striped: { description: "隔行着色，便于横向阅读较宽的行。" },
+				plain: {
+					description:
+						"用于阅读的数据表，而不是用于操作的网格：屏幕阅读器读到的是带单元格和行标题的表格，而不是需要方向键和勾选的网格。排序仍然可用，勾选行则不可用。",
+				},
 				sortable: { description: "允许对列排序：按下列标题会按该列对行排序，再按一次则反转顺序。" },
 				sortRows: {
 					description:
@@ -1103,6 +1109,7 @@ const zh: Messages = {
 				expandable: "可展开的行",
 				sticky: "表头固定",
 				striped: "斑马纹行",
+				plain: "用于阅读的表格",
 				compact: "紧凑而简洁",
 				spacious: "宽松",
 			},
@@ -1265,6 +1272,9 @@ const zh: Messages = {
 				clearable: { description: "在字段末尾画出清空内容的叉号。" },
 				clearLabel: { description: '该叉号的名称，供看不见它的读者使用。留空时为 "Clear the writing"。' },
 				label: { description: "该字段的名称，朗读时一并读出。" },
+				ariaLabel: {
+					description: "字段不显示标签时的名称：只供朗读，不会显示。没有它，屏幕阅读器只会读出“文本字段”。",
+				},
 				placeholder: { description: "空白时显示的灰色文字。开始输入后便消失，之后仍需提示的内容应写在名称或说明里。" },
 				value: { description: "字段中的内容。" },
 				type: { description: "接受何种内容。" },
@@ -4537,7 +4547,7 @@ const zh: Messages = {
 			success: "`task` 完成后,按钮显示成功(绿色、对勾、`successLabel`)`successDuration` 毫秒(默认 2000),然后恢复正常。",
 		},
 		validation: {
-			body: "发送前先检查字段。在表单上加 `novalidate`,用你自己的提示代替浏览器的提示:把每条提示放在对应字段下方,用 `aria-invalid` 和 `aria-describedby` 标记该字段,把焦点移到第一个有问题的字段,并且不要调用 `run`。服务器仍可能拒绝某个字段(“拒绝该邮箱”):抛出带 `fields` 的错误(或名为 `ValidationError` 的错误),`run` 会让按钮恢复正常而不是显示“失败”,提示就能显示在对应的字段上。字段一被编辑,就清除它的提示。",
+			body: "发送前先检查字段。在表单上加 `noValidate=yes`,用你自己的提示代替浏览器的提示:把每条提示放在对应字段下方,用 `aria-invalid` 和 `aria-describedby` 标记该字段,把焦点移到第一个有问题的字段,并且不要调用 `run`。服务器仍可能拒绝某个字段(“拒绝该邮箱”):抛出带 `fields` 的错误(或名为 `ValidationError` 的错误),`run` 会让按钮恢复正常而不是显示“失败”,提示就能显示在对应的字段上。字段一被编辑,就清除它的提示。",
 		},
 		errors: {
 			body: "如果 `task` 抛出错误或其 Promise 被拒绝,按钮会显示错误 `errorDuration` 毫秒(红色、警告图标和 `errorLabel`),`run` 会把错误继续抛出,方便你说明出了什么问题(并保留已输入的内容)。设置了 `retries` 时,它会先重试:等待 `retryDelay` 毫秒,之后每次翻倍。但只重试值得再试的错误:网络故障和 5xx 响应,或带 `retryable: true` 的错误。被拒绝的请求(4xx)会立即失败,因为再试也会同样失败。“失败一次后响应”演示了成功的重试;“一直失败”演示了重试次数用完的情况。",

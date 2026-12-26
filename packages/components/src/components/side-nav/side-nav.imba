@@ -8,6 +8,13 @@ import '../../lib/press.styles'
 
 export * from './side-nav.store'
 
+# Letters as a row's `highlight` compares them: any case, and an accented letter matches the
+# letter without its accent, so "uber" marks "Über". Decomposing and dropping the accents keeps
+# one letter for one letter in a string written in its composed form, so a place found in this
+# text is the same place in the label as written.
+def plainLetters text
+	String(text or '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase!
+
 # One row of a SideNav: a link to a page, or a heading over a group of them.
 #
 #   <SideNavItem label='Overview' href='/overview'>
@@ -33,6 +40,16 @@ export tag SideNavItem
 	# Words over a group of rows rather than a row of its own. A heading is not a link and
 	# cannot be pressed.
 	prop heading = ''
+	# Text to mark in the label, where it first appears: what a filter over the list matched,
+	# so the reader sees why the row is still there. Any case, accents or not.
+	prop highlight = ''
+
+	# The label in three parts around the first place `highlight` appears, or null.
+	get labelParts
+		const text = String(label or '')
+		const at = highlight ? plainLetters(text).indexOf(plainLetters(highlight)) : -1
+		return null if at < 0
+		[text.slice(0, at), text.slice(at, at + highlight.length), text.slice(at + highlight.length)]
 
 	get pickedValue
 		value ?? (href or label)
@@ -79,7 +96,13 @@ export tag SideNavItem
 					>
 						if icon
 							<Icon.spectrum-SideNav-itemIcon name=icon size='S'>
-						<span.spectrum-SideNav-link-text> label
+						<span.spectrum-SideNav-link-text>
+							if labelParts
+								labelParts[0]
+								<mark.spectrum-SideNav-highlight> labelParts[1]
+								labelParts[2]
+							else
+								label
 				else
 					<button.spectrum-SideNav-itemLink.spectrum-Pressable
 						type='button'
@@ -89,7 +112,13 @@ export tag SideNavItem
 					>
 						if icon
 							<Icon.spectrum-SideNav-itemIcon name=icon size='S'>
-						<span.spectrum-SideNav-link-text> label
+						<span.spectrum-SideNav-link-text>
+							if labelParts
+								labelParts[0]
+								<mark.spectrum-SideNav-highlight> labelParts[1]
+								labelParts[2]
+							else
+								label
 				# rows written inside this one, drawn indented under it
 				<ul.spectrum-SideNav.spectrum-SideNav-itemList role='list'>
 					<slot>
