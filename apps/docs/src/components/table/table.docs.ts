@@ -9,6 +9,8 @@ const ROWS = [
 	"> Every dependency the project is built on.",
 	"index.imba | 14 KB | Imba",
 	"> Where the library starts.",
+	"logo.svg | 900 B | SVG",
+	"> The mark in the corner of every page.",
 ].join("\n");
 
 export const tableDocs = defineDocs({
@@ -27,7 +29,9 @@ export const tableDocs = defineDocs({
 		density: { type: "enum", default: "regular", group: "appearance", options: enumOptions(TABLE_DENSITY) },
 		quiet: { type: "boolean", default: false, group: "appearance" },
 		emphasized: { type: "boolean", default: false, group: "appearance" },
+		striped: { type: "boolean", default: false, group: "appearance" },
 		sortable: { type: "boolean", default: false, group: "behaviour" },
+		sortRows: { type: "boolean", default: true, group: "behaviour" },
 		sortColumn: { type: "string", default: "", group: "state" },
 		sortDirection: { type: "enum", default: "asc", group: "state", options: enumOptions(TABLE_SORT) },
 		selection: { type: "enum", default: "none", group: "behaviour", options: enumOptions(TABLE_SELECTION) },
@@ -62,6 +66,7 @@ export const tableDocs = defineDocs({
 			id: "sticky",
 			values: { label: "Files", columns: COLUMNS, rows: ROWS, stickyHeader: true, maxHeight: 160 },
 		},
+		{ id: "striped", values: { label: "Files", columns: COLUMNS, rows: ROWS, striped: true } },
 		{ id: "compact", values: { label: "Files", columns: COLUMNS, rows: ROWS, density: "compact", quiet: true } },
 		{ id: "spacious", values: { label: "Files", columns: COLUMNS, rows: ROWS, density: "spacious", size: "L" } },
 	],
@@ -70,9 +75,17 @@ export const tableDocs = defineDocs({
 		imports: ["import { TableRow, TableCell } from 'simba/table'"],
 		children: ["<TableRow key='readme.md'>", '\t<TableCell> "readme.md"', "\t<TableCell align='right'> \"2 KB\""],
 	},
+	// A column whose values mean more than their words sorts by a function of its own: a size by
+	// how big it is, so 900 B comes before 2 KB, where the words alone would put it after 14 KB.
 	binding: {
-		code: ["def reorder column, direction", "\tfiles = sortFiles(files, column, direction)"],
-		attribute: "@sort=(do reorder($1.detail.column, $1.detail.direction))",
+		code: [
+			"const UNITS = { B: 1, KB: 1024, MB: 1024 * 1024 }",
+			"const bytes = do(size)",
+			"\tconst [number, unit] = size.split(' ')",
+			"\tNumber(number) * (UNITS[unit] or 1)",
+			"const bySize = { size: do(a, b) bytes(a) - bytes(b) }",
+		],
+		attribute: "sorts=bySize",
 	},
 	events: ["sort", "change", "expand"],
 });

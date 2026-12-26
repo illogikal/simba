@@ -12,6 +12,7 @@
  *                                                      module ('simba/all')
  *
  *   bun run registry           write them
+ *   apps/docs/src/showcase/lines.generated.ts          how many lines each Showcase template takes
  *   bun run registry --check   fail when they are out of date (part of `bun run lint`)
  *
  * A component folder needs `export const <name>Docs = defineDocs({…})` in its docs file and
@@ -75,6 +76,44 @@ const libEntries = {
 const outputs: Record<string, string> = Object.fromEntries(
 	Object.entries(files).map(([file, text]) => [join(dir, file), text]),
 );
+
+// The Showcase page says how many lines each template took: every .imba file in its folder,
+// the template and its store, counted here so the number can never drift from the code.
+const showcaseDir = resolve(import.meta.dir, "../apps/docs/src/showcase");
+const lineCount = (text: string) => text.replace(/\n$/, "").split("\n").length;
+const showcase = readdirSync(showcaseDir, { withFileTypes: true })
+	.filter((d) => d.isDirectory())
+	.map((d) => d.name)
+	.sort()
+	.map((name) => {
+		const files = readdirSync(join(showcaseDir, name)).filter((f) => f.endsWith(".imba"));
+		const lines = files.reduce((sum, f) => sum + lineCount(readFileSync(join(showcaseDir, name, f), "utf8")), 0);
+		return { name, lines };
+	});
+outputs[join(showcaseDir, "lines.generated.ts")] =
+	`${header("//").replace("from the folders in this directory", "from the template folders in this directory")}
+/** Lines of Imba in each Showcase template's folder (the template and its store). */
+export const showcaseLines: Record<string, number> = {
+${showcase.map((e) => `\t${/^[a-z]\w*$/.test(e.name) ? e.name : `"${e.name}"`}: ${e.lines},`).join("\n")}
+};
+`;
+// and its Code view shows those same files, read here rather than at run time; the page loads
+// this module only when someone opens a Code view, so the text stays out of the first load
+const sources = Object.fromEntries(
+	showcase.map(({ name }) => [
+		name,
+		readdirSync(join(showcaseDir, name))
+			.filter((f) => f.endsWith(".imba"))
+			// the template first, then its store
+			.sort((a, b) => Number(a.includes(".store.")) - Number(b.includes(".store.")) || a.localeCompare(b))
+			.map((f) => ({ name: f, code: readFileSync(join(showcaseDir, name, f), "utf8") })),
+	]),
+);
+outputs[join(showcaseDir, "sources.generated.ts")] =
+	`${header("//").replace("from the folders in this directory", "from the template folders in this directory")}
+/** The Imba files of each Showcase template, template first, for its Code view. */
+export const showcaseSources: Record<string, { name: string; code: string }[]> = ${JSON.stringify(sources, null, "\t")};
+`;
 for (const [file, line] of Object.entries(libEntries)) {
 	const path = join(libDir, file);
 	const text = readFileSync(path, "utf8");

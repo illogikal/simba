@@ -70,6 +70,7 @@ import { createProgressCircleStore } from "../src/components/progress-circle/pro
 import { createScrollMenuStore } from "../src/components/scroll-menu/scroll-menu.imba";
 import { createSliderStore } from "../src/components/slider/slider.imba";
 import { createSpacingFieldStore, isSpacingValue } from "../src/components/spacing-field/spacing-field.imba";
+import { createTableStore, naturalSort } from "../src/components/table/table.imba";
 import { createTabsStore } from "../src/components/tabs/tabs.imba";
 import { createTagGroupStore } from "../src/components/tag-group/tag-group.imba";
 import { createThumbnailStore } from "../src/components/thumbnail/thumbnail.imba";
@@ -3587,5 +3588,82 @@ describe("Tooltip has every Badge color", () => {
 		expect(createTooltipStore({ variant: "notice" }).icon).toBe("AlertTriangle");
 		expect(createTooltipStore({ variant: "seafoam" }).variantClass).toBe("spectrum-Tooltip--seafoam");
 		expect(createTooltipStore({ variant: "seafoam" }).icon).toBeFalsy();
+	});
+});
+
+describe("Table sorts its own rows", () => {
+	const columns = "name=Name, size=Size";
+	const rows = ["readme.md | 2 KB", "> Detail", "package.json | 1 KB", "index.imba | 14 KB", "logo.svg | 900 B"].join(
+		"\n",
+	);
+	const names = (list: { cells: string[] }[]) => list.map((row) => row.cells[0]);
+	const sizes = (list: { cells: string[] }[]) => list.map((row) => row.cells[1]);
+
+	test("as written until a column is sorted, and when it can't sort", () => {
+		expect(names(createTableStore({ columns, rows }).sortedRows())).toEqual([
+			"readme.md",
+			"package.json",
+			"index.imba",
+			"logo.svg",
+		]);
+		// a sorted column on a table that isn't sortable is not a sort
+		expect(names(createTableStore({ columns, rows, sortColumn: "name" }).sortedRows())[0]).toBe("readme.md");
+		// nor is a column the table doesn't have
+		expect(names(createTableStore({ columns, rows, sortable: true, sortColumn: "nope" }).sortedRows())[0]).toBe(
+			"readme.md",
+		);
+	});
+
+	test("as people read: numbers in the text compare as numbers", () => {
+		const table = createTableStore({ columns, rows, sortable: true, sortColumn: "size" });
+		expect(sizes(table.sortedRows())).toEqual(["1 KB", "2 KB", "14 KB", "900 B"]);
+		table.sortBy("size");
+		expect(sizes(table.sortedRows())).toEqual(["900 B", "14 KB", "2 KB", "1 KB"]);
+		expect(naturalSort("File 9", "File 10")).toBeLessThan(0);
+		expect(naturalSort("apple", "Apple")).toBe(0);
+	});
+
+	test("by a column's own function, which gets the cells and then the rows", () => {
+		const units: Record<string, number> = { B: 1, KB: 1024 };
+		const bytes = (size: string) => {
+			const [number, unit] = size.split(" ");
+			return Number(number) * (units[unit ?? ""] ?? 1);
+		};
+		const seen: string[] = [];
+		const table = createTableStore({ columns, rows, sortable: true, sortColumn: "size" });
+		const sorts = {
+			size: (a: string, b: string, rowA: { key: string }, rowB: { key: string }) => {
+				seen.push(`${rowA.key}/${rowB.key}`);
+				return bytes(a) - bytes(b);
+			},
+		};
+		expect(sizes(table.sortedRows(sorts))).toEqual(["900 B", "1 KB", "2 KB", "14 KB"]);
+		expect(seen.length).toBeGreaterThan(0);
+		table.sortBy("size");
+		expect(sizes(table.sortedRows(sorts))).toEqual(["14 KB", "2 KB", "1 KB", "900 B"]);
+		// another column without a function of its own still sorts as people read
+		table.sortBy("name");
+		expect(names(table.sortedRows(sorts))).toEqual(["index.imba", "logo.svg", "package.json", "readme.md"]);
+	});
+
+	test("keeps the written order for rows it can't tell apart, and leaves rows alone with sortRows off", () => {
+		const same = createTableStore({
+			columns,
+			rows: "b | 1 KB\na | 1 KB\nc | 1 KB",
+			sortable: true,
+			sortColumn: "size",
+			sortDirection: "desc",
+		});
+		expect(names(same.sortedRows())).toEqual(["b", "a", "c"]);
+		const manual = createTableStore({ columns, rows, sortable: true, sortColumn: "name", sortRows: false });
+		expect(names(manual.sortedRows())[0]).toBe("readme.md");
+		// the detail stays with its row
+		const table = createTableStore({ columns, rows, sortable: true, sortColumn: "name" });
+		expect(table.sortedRows().find((row: { key: string }) => row.key === "readme.md")?.detail).toBe("Detail");
+	});
+
+	test("striped is a plain flag", () => {
+		expect(createTableStore({ striped: true }).striped).toBe(true);
+		expect(createTableStore({}).striped).toBe(false);
 	});
 });

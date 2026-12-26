@@ -82,6 +82,30 @@ body {
 	letter-spacing: 0.06em;
 }
 
+/* the filter above the component list, and what it says when nothing is left */
+.docs-Site-navSearch {
+	display: block;
+	margin: 4px 12px 8px;
+	/* as wide as the sidebar: the search and, inside it, the text field, which otherwise keeps
+	   Spectrum's own field width and ran out past the sidebar's edge */
+	--mod-search-inline-size: 100%;
+	--mod-search-min-inline-size: 0;
+	--mod-textfield-width: 100%;
+}
+
+.docs-Site-navEmpty {
+	margin: 4px 12px;
+	font-size: var(--spectrum-font-size-75);
+	color: var(--spectrum-gray-700);
+}
+
+/* the part of a component's name the filter matched */
+.docs-Site-navMatch {
+	background: var(--spectrum-yellow-200);
+	color: inherit;
+	border-radius: 2px;
+}
+
 .docs-Site-navLink {
 	display: block;
 	padding: 6px 12px;
@@ -980,14 +1004,18 @@ body {
 }
 
 .docs-Studio-tokenRow {
-	display: flex;
+	display: grid;
+	grid-template-columns: minmax(0, 1fr) auto;
 	align-items: center;
-	gap: 4px;
+	gap: 0 4px;
 }
 
-.docs-Studio-tokenRow .docs-Studio-token {
-	flex: 1;
-	min-inline-size: 0;
+/* the collapsible "Used by" goes under the copy and fill buttons, across the whole row */
+.docs-Studio-tokenUsers {
+	grid-column: 1 / -1;
+	order: 1;
+	display: block;
+	padding-inline-start: 28px;
 }
 
 .docs-Studio-tokenSet {
@@ -1013,6 +1041,215 @@ body {
 	}
 }
 
+/* ---------- theme page: the bar, the tabs, the history ---------- */
+
+/* The bar outlives the tab under it, so it is sticky rather than part of any panel. `top: 0`
+   against the page's own scroller; the shadow only appears once it has something to sit over. */
+.docs-ThemeBar {
+	position: sticky;
+	top: 0;
+	z-index: 2;
+	display: flex;
+	flex-wrap: wrap;
+	align-items: end;
+	justify-content: space-between;
+	gap: 16px;
+	padding: 12px 0;
+	margin-block-end: 8px;
+	background: var(--spectrum-background-layer-1-color, var(--spectrum-gray-100));
+	border-block-end: 1px solid var(--spectrum-gray-300);
+}
+
+.docs-ThemeBar-group {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: end;
+	gap: 8px;
+}
+
+.docs-ThemeBar-name {
+	min-inline-size: 12rem;
+}
+
+.docs-ThemeBar-count {
+	margin: 0;
+	padding-block-end: 4px;
+	font-size: var(--spectrum-font-size-50);
+	color: var(--spectrum-gray-700);
+}
+
+.docs-ThemeBar-saved {
+	color: var(--spectrum-gray-600);
+}
+
+.docs-ThemeBar-undo {
+	display: flex;
+	gap: 4px;
+}
+
+.docs-ThemeTab {
+	margin-block-start: 16px;
+}
+
+/* Oldest first, numbered, with the undone tail dimmed rather than hidden: a step you have gone
+   back past is still part of what happened, and hiding it would make redo look like it invents
+   changes out of nothing. */
+.docs-History {
+	display: flex;
+	flex-direction: column;
+	gap: 2px;
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+
+.docs-History-row {
+	display: flex;
+	align-items: baseline;
+	justify-content: space-between;
+	gap: 16px;
+	padding: 6px 8px;
+	border-radius: var(--spectrum-corner-radius-100, 4px);
+	font-size: var(--spectrum-font-size-75);
+}
+
+.docs-History-row:nth-child(odd) {
+	background: var(--spectrum-gray-100);
+}
+
+.docs-History-row.is-undone {
+	opacity: 0.45;
+	text-decoration: line-through;
+}
+
+.docs-History-what {
+	font-family: var(--spectrum-code-font-family, monospace);
+	overflow-wrap: anywhere;
+}
+
+.docs-History-when {
+	flex: none;
+	color: var(--spectrum-gray-600);
+	font-size: var(--spectrum-font-size-50);
+}
+
+@media (max-width: 700px) {
+	/* Stacked, and no longer sticky: a bar this tall pinned to the top of a phone screen would
+	   eat the panel it belongs to. The tabs become a picker at the same width (see `narrow`). */
+	.docs-ThemeBar {
+		position: static;
+		flex-direction: column;
+		align-items: stretch;
+		gap: 12px;
+	}
+
+	.docs-ThemeBar-group {
+		align-items: stretch;
+	}
+
+	.docs-ThemeBar-name {
+		min-inline-size: 0;
+	}
+
+	.docs-History-row {
+		flex-direction: column;
+		gap: 2px;
+	}
+}
+
+/* ---------- the theme editor's one card ---------- */
+
+/* One card now, so the seams between its parts are spacing rather than borders. */
+.docs-ThemeEditor > .docs-Theme {
+	padding-block-end: 16px;
+	margin-block-end: 16px;
+	border-block-end: 1px solid var(--spectrum-gray-300);
+}
+
+/* What the theme changes, above the full list and always on screen. Bordered off from the
+   filters below it, because the two lists would otherwise read as one list with a gap. */
+.docs-ThemeChanged {
+	padding-block-end: 16px;
+	margin-block-end: 16px;
+	border-block-end: 1px solid var(--spectrum-gray-300);
+}
+
+.docs-ThemeChanged-head {
+	display: flex;
+	align-items: center;
+	gap: 8px;
+	margin: 0 0 8px;
+	font-size: var(--spectrum-font-size-100);
+	font-weight: var(--spectrum-bold-font-weight, 700);
+}
+
+/* The count reads as a count rather than as part of the heading's sentence. */
+.docs-ThemeChanged-count {
+	padding: 0 8px;
+	font-size: var(--spectrum-font-size-50);
+	font-variant-numeric: tabular-nums;
+	font-weight: var(--spectrum-regular-font-weight, 400);
+	color: var(--spectrum-gray-700);
+	background: var(--spectrum-gray-200);
+	border-radius: 999px;
+}
+
+/* An editable override: the add-form's three fields again, at row scale. Grid rather than flex so
+   every row's fields line up down the list — with flex they would each size to their own content
+   and the columns would wander. */
+.docs-ChangedRow {
+	display: grid;
+	grid-template-columns: minmax(0, 2fr) minmax(0, 1.4fr) minmax(0, 1fr) auto;
+	align-items: center;
+	gap: 8px;
+	padding: 3px 8px;
+	border-radius: var(--spectrum-corner-radius-100, 4px);
+}
+
+.docs-ChangedRow:nth-child(odd) {
+	background: var(--spectrum-gray-100);
+}
+
+/* `min-inline-size: 0` on each: a grid item will not shrink below its content otherwise, and a
+   variable name is long enough to push the value and scope off the end of the row. */
+.docs-ChangedRow-field {
+	min-inline-size: 0;
+}
+
+.docs-ChangedRow-remove {
+	display: inline-flex;
+	align-items: center;
+	padding: 2px;
+	color: var(--spectrum-gray-700);
+	background: none;
+	border: 1px solid transparent;
+	border-radius: var(--spectrum-corner-radius-100, 4px);
+	cursor: pointer;
+}
+
+.docs-ChangedRow-remove:hover {
+	color: var(--spectrum-red-900);
+	border-color: var(--spectrum-gray-400);
+}
+
+.docs-ChangedRow-remove:focus-visible {
+	outline: 2px solid var(--spectrum-blue-900);
+	outline-offset: 1px;
+}
+
+@media (max-width: 700px) {
+	/* Two lines rather than four columns: four fields across a phone leaves each of them too
+	   narrow to read the value inside it. The remove button keeps the scope company on the
+	   second line, where there is room for it. */
+	.docs-ChangedRow {
+		grid-template-columns: minmax(0, 1fr) auto;
+	}
+
+	.docs-ChangedRow-name {
+		grid-column: 1 / -1;
+	}
+}
+
 /* ---------- "used by" labels ---------- */
 .docs-UsedBy {
 	display: inline-flex;
@@ -1029,6 +1266,42 @@ body {
 
 .docs-UsedBy-label:empty {
 	display: none;
+}
+
+/* the chips under a collapsible list's heading wrap as the inline list does */
+/* The component list sits on a line of its own under the row it belongs to. `flex-basis: 100%`
+   is what puts it there — a width of 100% would be measured against the content box and then
+   still have the row's `gap` added in front of it if anything shared the line. */
+.docs-VarRow-usedBy {
+	flex-basis: 100%;
+	min-inline-size: 0;
+}
+
+/* Spectrum's accordion sizes stop at S, whose header is 16px — larger than the 10.8px type of the
+   row it is summarising, so the summary shouted louder than the thing summarised. The `size` prop
+   cannot reach any lower, so the row sets the type and the spacing through the mod hooks the
+   component already exposes. `min-block-size` is computed from these three, so dropping all of
+   them together brings the header's height down rather than leaving small text in a tall box. */
+.docs-UsedBy--collapsible {
+	--mod-accordion-item-header-font-size: var(--spectrum-font-size-75);
+	--mod-accordion-item-header-top-to-text-space: 3px;
+	--mod-accordion-item-header-bottom-to-text-space: 3px;
+	--mod-accordion-edge-to-text-space: 0;
+	--mod-accordion-item-header-line-height: 1.3;
+	/* `min-block-size` is max(item-height, the calc above), so the type and padding hooks alone
+	   changed nothing: 24px won. This is the floor being lowered to meet them. */
+	--mod-accordion-item-height: 20px;
+}
+
+/* No divider above the first item either: inside a row the line read as a second row border. */
+.docs-UsedBy--collapsible .spectrum-Accordion-item {
+	--mod-accordion-divider-thickness: 0;
+}
+
+.docs-UsedBy-chips {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 4px;
 }
 
 .docs-UsedBy-chip {
@@ -1138,7 +1411,11 @@ body {
 .docs-VarRow-head {
 	display: flex;
 	align-items: center;
+	flex-wrap: wrap;
+	/* 10px between things on a line, 2px between the lines: the component list is a line of its
+	   own now, and a 10px row-gap made every row look like two rows with a space in it. */
 	gap: 10px;
+	row-gap: 2px;
 	padding: 6px 8px;
 	font-size: var(--spectrum-font-size-75);
 }
@@ -1287,8 +1564,23 @@ button.docs-VarRow-name:hover {
 	}
 
 	.docs-VarRow-value,
+	/* `100%`, not `none`: the cap comes off the 30% it has on a wide screen, but a flex box with
+	   no cap at all can still grow past the row it sits in, and two of these chains were pushing
+	   the whole page sideways. Wrapping as well, because `white-space` does nothing to a flex
+	   row — the names are flex items, and without `flex-wrap` they stay on one line whatever
+	   they measure. */
 	.docs-VarRow-chain {
-		max-inline-size: none;
+		max-inline-size: 100%;
+		min-inline-size: 0;
+		flex-wrap: wrap;
+		white-space: normal;
+	}
+
+	/* and the names themselves give up their ellipsis, so a long one breaks instead of being cut */
+	.docs-VarRow-chain code {
+		overflow: visible;
+		text-overflow: clip;
+		overflow-wrap: anywhere;
 	}
 }
 

@@ -86,10 +86,72 @@ export function applyOverrides(overrides: Override[], doc: Document = globalThis
 
 const HEADER = "simba theme — made in the docs' color studio";
 
+/**
+ * What a theme knows about itself, written into the file's comment and read back out of it.
+ *
+ * It travels in the comment rather than in a rule because it is not style: an app loading the
+ * file should get the variables and nothing else, and a comment is the one place a note can sit
+ * where every CSS and Imba parser already knows to ignore it.
+ */
+export interface ThemeMeta {
+	name: string;
+	/** epoch milliseconds, or 0 where the theme predates these fields */
+	createdAt: number;
+	updatedAt: number;
+	count: number;
+}
+
+/** `2026-12-25T18:42:11.004Z`, or "" for a time that was never recorded. */
+function asTime(ms: number): string {
+	return Number.isFinite(ms) && ms > 0 ? new Date(ms).toISOString() : "";
+}
+
+/**
+ * The meta lines, each prefixed for the file being written. One `key: value` per line so the
+ * reader below can be a two-line regex rather than a parser, and so a person opening the file
+ * can read it without being told how.
+ */
+function metaLines(meta: ThemeMeta | null, prefix: string): string[] {
+	if (!meta) return [];
+	const rows: string[] = [
+		`${prefix} name: ${meta.name}`,
+		`${prefix} created: ${asTime(meta.createdAt)}`,
+		`${prefix} updated: ${asTime(meta.updatedAt)}`,
+		`${prefix} count: ${meta.count}`,
+	];
+	return rows;
+}
+
+/**
+ * Reads back what `metaLines` wrote. Only the fields that are actually there: a file written by
+ * hand, or by an older version of this page, has no comment to read, and gets zeros rather than
+ * invented times.
+ *
+ * `createdAt` surviving a round trip is the point — a theme exported and re-imported is the same
+ * theme, and should not claim to have been made the day it came back.
+ */
+export function parseThemeMeta(text: string): Partial<ThemeMeta> {
+	const out: Partial<ThemeMeta> = {};
+	for (const line of text.split("\n")) {
+		const row = /^\s*(?:#|\/\*|\*)?\s*(name|created|updated|count)\s*:\s*(.*?)\s*$/.exec(line);
+		if (!row) continue;
+		const key = row[1] as string;
+		const value = row[2] ?? "";
+		if (key === "name" && value) out.name = value;
+		if (key === "count" && /^\d+$/.test(value)) out.count = Number(value);
+		if (key === "created" || key === "updated") {
+			const at = value ? Date.parse(value) : Number.NaN;
+			if (Number.isFinite(at)) out[key === "created" ? "createdAt" : "updatedAt"] = at;
+		}
+	}
+	return out;
+}
+
 /** The theme as a stylesheet, for an app that doesn't build Imba. */
-export function exportCss(overrides: Override[], date = new Date()): string {
+export function exportCss(overrides: Override[], date = new Date(), meta: ThemeMeta | null = null): string {
 	return [
 		`/* ${HEADER}, ${date.toISOString().slice(0, 10)}.`,
+		...metaLines(meta, "  "),
 		"   Outputting the css class twice, to outweigh Imba's `:not(._0)` framework styling.",
 		"   Load it after simba's own CSS; these rules win because they come later. */",
 		"",
@@ -102,13 +164,20 @@ export function exportCss(overrides: Override[], date = new Date()): string {
  * The theme as an Imba file: `import './<stem>.styles'` after `import 'simba/theme'`.
  * `stem` is the file's own name, so the instructions in it name the file being read.
  */
-export function exportImba(overrides: Override[], date = new Date(), stem = "simba-theme"): string {
+export function exportImba(
+	overrides: Override[],
+	date = new Date(),
+	stem = "simba-theme",
+	meta: ThemeMeta | null = null,
+): string {
 	const blocks = byScope(overrides).map(([scope, items]) =>
 		[`global css ${SELECTORS[scope]}`, ...items.map((o) => `\t${o.name}: ${o.value}`)].join("\n"),
 	);
 	return [
 		`# ${HEADER}, ${date.toISOString().slice(0, 10)}.`,
 		"#",
+		...metaLines(meta, "#"),
+		...(meta ? ["#"] : []),
 		"# Outputting the css class twice, to outweigh Imba's `:not(._0)` framework styling.",
 		"# Import it after simba's theme. These rules come later, so they win:",
 		"#",

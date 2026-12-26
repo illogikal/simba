@@ -3679,3 +3679,214 @@ palette doesn't hold yet, in order, and says how many that is; when there are no
 "All in the palette" and switches off. The count is of distinct colors: node-vibrant can name the
 same hex for two of its swatches, and a button that says 6 and adds 5 is wrong. Store actions
 `addAll(colors)` and `missingFrom(colors)`, with a unit test.
+
+## Grep the template, then read `mount` before calling a feature dead
+
+The theme panel's variable field offered a `<datalist>` of every Spectrum variable. Searching the
+template for `list=` found nothing: the `<datalist id='docs-theme-vars'>` was built and filled, and
+no input pointed at it. The obvious conclusion — suggestions that had never once reached a reader —
+was wrong. Four lines away, in `mount`:
+
+    # `list` is read-only on an input element, so Imba can't set it as a property
+    $variable.setAttribute('list', 'docs-theme-vars')
+
+It was wired imperatively, for the reason the comment gives: `list` is one of the DOM properties
+that is read-only, so `list=…` as an Imba attribute cannot work — the same family as the
+`attr=value` trap noted above. The feature worked.
+
+Two things to take from it. The smaller one is that a declarative search is not a search: anything
+a property assignment cannot express lives in `mount` or `rendered`, so those are part of the
+template, and `$ref` is the thread to pull. The larger one is that removing the element a `mount`
+refers to breaks the `mount` — swapping that input for a ComboBox deleted `$variable` and left the
+line behind, and every page carrying the panel threw `Cannot read properties of undefined` on load.
+It is a crash in a lifecycle hook, so the component simply never appears, and the page looks like a
+styling problem rather than an error.
+
+Replacing the datalist was still right — a ComboBox searches, takes the keyboard, sections its
+suggestions, and can mark the variables a theme already changes — but the note that justified it
+should have said "replace a working datalist", not "connect one that was never connected".
+
+## Two overlay components fail axe for the same reason, and both are fine
+
+`/preview` in dark reports `color-contrast` on `.spectrum-Toast-content`, and
+`/preview?view=presets` reports it on a Steplist tooltip's `.spectrum-Tooltip-label`. Which of the
+two shows up varies between runs, because it depends on whether that component happens to be on
+screen when axe reaches the tab.
+
+Both are false positives, and the measurements are:
+
+| element | text | painted background | ratio |
+| --- | --- | --- | --- |
+| `.spectrum-Toast-content` | `#ffffff` | `#6d6d6d` (on `.spectrum-Toast`) | 5.17:1 |
+| `.spectrum-Tooltip-label` | `#ffffff` | `#505050` | 8.06:1 |
+
+Both pass AA for body text. The cause is the same in each: the element axe names has
+`background-color: rgba(0,0,0,0)` and the colour is painted by an ancestor, so axe cannot resolve
+what the text sits on and reports the worst case instead of the real one.
+
+Worth measuring rather than assuming, though — an earlier pass through this put the Toast at 8:1,
+which is the tooltip's number and the wrong grey. It passes either way, but a remembered figure is
+not a measurement, and `contrastRatio` from `theme-insight` answers it in one line.
+
+## `pkill -f "bun server.ts"` kills the e2e harness's own server
+
+297 failures in one run, every one of them `net::ERR_CONNECTION_REFUSED at http://localhost:4499`,
+because a stray `pkill -f "bun server.ts"` — aimed at a preview server on another port — matched
+the server the running e2e suite had started for itself. The pattern matches the command line, and
+every one of these servers has the same command line.
+
+Kill by port instead, so a running suite is never in the blast radius:
+
+    pid=$(ss -ltnp | grep ':4457' | grep -o 'pid=[0-9]*' | head -1 | cut -d= -f2)
+    [ -n "$pid" ] && kill "$pid"
+
+The tell is the failure count: a few hundred failures that all name the same refused connection is
+infrastructure, not code, and re-running costs twenty minutes.
+
+## Table sorts its own rows
+
+The Table used to say which column and which way and leave the rows alone, for the page to
+reorder. Nothing in the docs did that properly: the preview sorted the cells as text (14 KB before
+2 KB), wrote the reordered rows back into the playground, so the URL and Options tab filled with
+them, and a table that started sorted (`sortColumn` in a preset) was drawn unsorted.
+
+- **`sortedRows(sorts)`** works out the order from the rows as written each time, so turning the
+  sort off puts them back. It is stable: rows the comparison can't tell apart keep their order,
+  descending too.
+- **The default order is natural**: `Intl.Collator` with `numeric: true`, so digits in the text
+  compare as numbers ("2 KB" < "14 KB", "File 9" < "File 10"), and case and accents only break ties.
+- **`sorts`** on the tag maps a column's key to a function of its two cells, then their two rows,
+  returning a number as `Array.sort` wants. Functions can't live in an MST model, so it is a tag
+  prop and `sortedRows` takes it as an argument.
+- **`sortRows=no`** keeps the old behaviour for a page that sorts elsewhere (a server, a page at a
+  time). Rows a page writes as `<TableRow>` children are still its own to order.
+- The docs' code window reads tag attributes back as values; `sorts=bySize` is code. The parser
+  now reads past any attribute the spec's own `binding` writes, as it already did for `onX=(…)`.
+- A `# type:` comment for a store view has to be on the line that defines it; one on the line
+  after the body is not seen, and the view's type comes out as `any`.
+
+## Table: striped rows
+
+Spectrum has no striped table. `striped` shades every other row in gray-75 (rows are gray-25)
+through `--mod-table-row-background-color-alternate`, by setting the same variable a row's hover,
+press and selection set. Two details:
+
+- **Weight.** The stripe has to lose to hover and selection. A class selector with one class
+  (`.spectrum-Table-row--stripe`, set by the tag from the row's place) does; Imba adds `:not(._0)`
+  to every global rule, so its rules all weigh one class more than they read, equally.
+- **Counting.** Detail rows sit between rows when one is open, so the table counts rows itself
+  rather than by `nth-child`. Rows a page writes have no detail rows, and are counted by
+  `nth-child(even)` inside `@where(…)` so the count adds no weight.
+- Imba's css parser takes `@where(…)` and `@nth-child(even of .x)`, but not a nested `@not` inside
+  the `of` inside `@where`: that is an internal compiler error.
+- Not fixed, and older than this: an open detail row spans only the first column. The table is
+  divs with `display: table-*`, and a CSS table cell can't span columns; `aria-colspan` only tells
+  a screen reader. It needs the detail drawn another way.
+
+## Steplist: interactive markers drew a box
+
+An interactive step's marker is a `<button>` (Spectrum wraps the step in a link), and it kept the
+browser's grey fill, raised border and padding: every marker sat in a little square. It is reset
+now. Two things Spectrum's own markup does that ours didn't: pressing the label goes to the step
+(it is inside the link there; here it has its own click, and the marker stays the one keyboard
+stop), and keyboard focus is visible. Spectrum's focus rule colors the marker key-focus blue, but
+it comes before the current step's rule, and the arrow keys make the focused step the current
+one, so focus never showed. A `:focus-visible` rule after it does, for the keyboard only.
+
+## Search labels its input
+
+`label` drew a `<label>` beside the field that pointed at nothing; the input's accessible name was
+its placeholder, and with no placeholder it had none. Search now mints an id for its input, as
+TextField does, and the label points at it.
+
+## Docs: the sidebar filter, and collapsible "Used by"
+
+- Above the component list, simba's Search filters it as you type, by the name in the page's
+  language or the id, ignoring case and accents; the match is marked, Enter opens the first one,
+  and the cross or Escape brings the list back. A Search keeps Spectrum's field width otherwise,
+  so it takes `--mod-search-inline-size`, `--mod-search-min-inline-size` and `--mod-textfield-width`.
+- Color studio's "nearest Spectrum colors" put each token's component list under it, shut, in a
+  one-item simba Accordion titled "Used by N components". It had been inside the copy button, where
+  a heading button can't go. `UsedBy` takes `collapsible` for this; elsewhere it is as it was.
+- Tests that look for a popup across the whole page (`.spectrum-Search-card`) now find the
+  sidebar's too; they look inside `.docs-Stage-canvas`.
+
+## A card inside a card is two borders around one job
+
+`ThemePanel`'s root element *is* `.docs-Panel-card`. Putting it inside the theme editor's own card
+drew two borders around what reads as one task — add a variable, then find the next one — and the
+seam made them look like separate errands.
+
+The fix is a `framed` prop rather than a second component: the colors page still wants the frame,
+because it is the only thing holding the panel apart from the picker above it, and a tag that draws
+its own container is fine until something wants to nest it. `.docs-Panel-card=framed` on the root
+switches the class rather than the element, so nothing else about the panel changes.
+
+Worth checking for whenever a panel moves inside another: the symptom is subtle, since two nested
+borders with padding between them look almost like one generous card.
+
+## Counting rendered rows measures the page size, not the filter
+
+A new "only root variables" filter looked dead: 40 rows before, 40 rows after. The filter was
+working perfectly — `PAGE_SIZE` is 40, and both numbers were the cap.
+
+The list already reports its real size in a `role="status"` line, which is the thing to read:
+
+    3507 variables → 2748 with roots only → 423 used by action-button
+
+So when testing a filter over a paged list, assert on the count the page states, never on
+`locator(…).count()` of the rows. The rows will tell you about the pager, no matter what the filter
+does.
+
+## Showcase batch: what the templates found
+
+Building eleven screens out of the components put them together in ways the previews don't.
+
+- **TextField, TextArea and Search let the native `input` bubble beside their own.** A page's
+  `@input=(store.set('email', $1.detail.value))` runs twice per keystroke: once with the value,
+  then for the browser's event, whose `detail` is `0`, so it writes `undefined` — which
+  `store.set` reads as "back to the default" and empties the field. Nothing shows until the
+  store is read, so typing looks fine. The same rule as for `change` (stop the native one before
+  emitting) would fix it in the components; the Showcase listens with `@input.self` meanwhile,
+  which only takes the event the tag itself sent.
+- **`fullWidth` on Search and TextArea widens the host, not the field.** Spectrum's
+  `.spectrum-Textfield` width rule and our `-field` rule have the same specificity, and the
+  bundle puts Spectrum's last, so the box stays at 240px inside a full-width host. TextField is
+  unaffected. The Showcase sets `--mod-textfield-width: 100%` on a wrapper (`.showcase-Fill`).
+- **Imba CSS: `:hover` in a selector crashes the compiler** ("undefined is not an object
+  (evaluating 'Z.length')", reported at line 1). Write `@hover`, like `@empty`.
+- **Imba CSS has no `@container`.** `@container (max-width: …)` is "Rule expected but "("
+  found". The templates use `@media` on the viewport instead.
+- **A bare flag on a component is still the string, not `yes`** (see above) — it bit again here,
+  silently, on `fullWidth`, `hideLabel` and `quiet`. Every flag in the templates is written
+  `=yes`.
+
+## Four traps in one editable row
+
+Making the theme editor's override list editable in place hit four separate things, all worth
+knowing before building another row of live fields.
+
+**A field bound to the store cannot be typed in.** Writing on every keystroke changes the store, the
+page's `onSnapshot` commits, the row re-renders, and the field's `value` is re-applied — putting the
+caret back and swallowing the next character. Typing `#0a7f3d` got as far as `#`. The fix for a plain
+input is to keep the typed text in the tag (`#edits[key].text`) and render *that*, with the store
+write debounced behind it. A ColorField cannot be rescued this way at all: it re-reads its text from
+`value` on every render, so it is driven on `change` — which is also the first moment half a colour
+has become a colour.
+
+**A recorded step needs a patch to invert.** Live writes that bypass the undo stack leave nothing
+for a later "commit" to record: setting the value to what it already is produces no patch, so no
+step, and the next undo jumps back past the whole edit. `commitEdit` therefore puts the old value
+back inside `withoutUndo` and then sets the new one for real.
+
+**`<select value=…>` in a loop does not show its value.** The property is assigned before the
+options exist, so every row came up reading the first option whatever it held. `selected` on the
+option fixes the first paint — but `selected` will not move a select the reader has already changed,
+and Imba will not re-assign `value` when the bound expression has not changed, so a *cancelled*
+change left the box showing what it had refused. All three are needed: `selected` for the first
+paint, `value` for later renders, and a nonce in the element's `key` to rebuild it on cancel.
+
+**`scope` is a reserved option in i18n-js.** A placeholder called `scope` is read as the namespace
+to look the key up in, and the string comes back as
+`[missing "en.Light only.themePage.moveBody" translation]`. Renaming it to `applies` fixed it. Worth
+remembering for `count` too, and anything else the library reads for itself.

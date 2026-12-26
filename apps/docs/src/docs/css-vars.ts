@@ -6,6 +6,7 @@
 // `referenceOf` and `referenceChain` live in the library: the color field needs them too, and
 // two copies of a var() parser is one more than anybody can keep correct.
 import { referenceChain, referenceOf } from "simba/css-vars";
+import { componentsUsing } from "./component-usage";
 
 export { referenceChain, referenceOf };
 
@@ -109,6 +110,21 @@ export interface VarFilter {
 	kinds: VarKind[];
 	group: string;
 	onlyReferences: boolean;
+	/**
+	 * Only the variables that resolve to a value rather than to another variable — the base of a
+	 * chain, such as `--spectrum-border-width-100: 1px`, as against the component token that
+	 * points at it. The exact inverse of `onlyReferences`, and setting both leaves nothing: a
+	 * variable cannot be both an alias and the thing aliased.
+	 *
+	 * This is the useful end of the chain for theming. Changing a root changes everything built on
+	 * it; changing an alias changes one component, and only until something re-points it.
+	 */
+	onlyRoots?: boolean;
+	/**
+	 * Only the variables a given component reads, by the id `componentsUsing` reports (`button`,
+	 * `combo-box`). Empty means every variable, whatever reads it.
+	 */
+	usedBy?: string;
 }
 
 export interface ResolvedVar extends CssVar {
@@ -122,6 +138,8 @@ export function filterVariables(vars: ResolvedVar[], filter: VarFilter): Resolve
 		if (filter.group !== "all" && v.group !== filter.group) return false;
 		if (filter.kinds.length && !filter.kinds.includes(v.kind)) return false;
 		if (filter.onlyReferences && !referenceOf(v.raw)) return false;
+		if (filter.onlyRoots && referenceOf(v.raw)) return false;
+		if (filter.usedBy && !componentsUsing(v.name).includes(filter.usedBy)) return false;
 		if (!words.length) return true;
 		const haystack = `${v.name} ${v.raw} ${v.resolved}`.toLowerCase();
 		return words.every((w) => haystack.includes(w));

@@ -68,8 +68,12 @@ export tag Steplist
 					aria-setsize=String(store.count)
 					aria-current=(state == 'current' ? 'step' : 'false')
 				>
+					# In Spectrum's interactive steplist the label is inside the link with the marker,
+					# so pressing the words goes to the step too, and its pointer says so. Here the
+					# marker is the button, the one stop for the keyboard; the label is a second,
+					# larger target for a pointer.
 					if store.showLabels
-						<span.spectrum-Steplist-label> item.label
+						<span.spectrum-Steplist-label @click=(store.interactive and !item.disabled and goTo(item.at))> item.label
 					# The marker is a button only where the steps can be jumped to; everywhere
 					# else it is a mark, and a button nobody can press is a button that lies.
 					if store.interactive

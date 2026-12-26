@@ -88,6 +88,16 @@ describe("css variables", () => {
 		expect(filterVariables(vars, { ...base, kinds: ["size"] })).toHaveLength(1);
 		expect(filterVariables(vars, { ...base, group: "light" })).toHaveLength(1);
 		expect(filterVariables(vars, { ...base, onlyReferences: true }).map((v) => v.name)).toEqual(["--spectrum-x"]);
+
+		// onlyRoots is the exact inverse: the base of a chain, not the alias pointing at it
+		expect(filterVariables(vars, { ...base, onlyRoots: true }).map((v) => v.name)).toEqual([
+			"--spectrum-gray-800",
+			"--spectrum-gap",
+		]);
+		// and asking for both leaves nothing, because nothing is both an alias and the thing aliased
+		expect(filterVariables(vars, { ...base, onlyRoots: true, onlyReferences: true })).toHaveLength(0);
+		// an empty usedBy means every variable, rather than none
+		expect(filterVariables(vars, { ...base, usedBy: "" })).toHaveLength(3);
 	});
 
 	test("VariablesStore: filters, paging and the URL", () => {

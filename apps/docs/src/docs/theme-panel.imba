@@ -16,6 +16,16 @@ import { t } from '../i18n/index'
 export tag ThemePanel
 	prop studio = null
 	prop names = []
+	# What the panel draws besides the form. The theme page turns both off: it shows one merged
+	# list of its own, and keeps the export in a bar that stays put across its tabs. The colors
+	# page leaves them on and gets the panel it has always had.
+	prop showList = yes
+	prop showExport = yes
+	# Whether the panel draws its own card. The theme page now puts the form inside a card of its
+	# own, with the variable list under it, and a card inside a card is two borders around one job.
+	# The colors page keeps the frame, which is the only thing holding its panel apart from the
+	# picker above it.
+	prop framed = yes
 	copied = no
 	# The overrides are read straight from the singleton, with no `theme` field of our own:
 	# this module imports `theme` from simba/theme, and inside a method that import shadows a
@@ -71,8 +81,18 @@ export tag ThemePanel
 	get fileName
 		format == 'imba' ? "{fileStem}.styles.imba" : "{fileStem}.css"
 
+	# What the theme knows about itself, written into the file's comment. Read back on import, so
+	# a theme that leaves and comes home keeps the day it was made.
+	get fileMeta
+		{
+			name: themeOverrides.name
+			createdAt: themeOverrides.active ? themeOverrides.active.createdAt : 0
+			updatedAt: themeOverrides.active ? themeOverrides.active.updatedAt : 0
+			count: themeOverrides.count
+		}
+
 	get fileText
-		format == 'imba' ? exportImba(themeOverrides.list, new Date, fileStem) : exportCss(themeOverrides.list)
+		format == 'imba' ? exportImba(themeOverrides.list, new Date, fileStem, fileMeta) : exportCss(themeOverrides.list, new Date, fileMeta)
 
 	def add
 		themeOverrides.set(draftName.trim!, draftValue, draftScope)
@@ -92,13 +112,19 @@ export tag ThemePanel
 		globalThis.URL.revokeObjectURL(url)
 
 	def render
-		<self.docs-Panel-card.docs-Theme aria-label=t('themeStudio.title')>
+		<self.docs-Theme .docs-Panel-card=framed aria-label=t('themeStudio.title')>
 			<h2.docs-H2> t("themeStudio.title")
 			<p.docs-Help> t("themeStudio.help")
 
 			<div.docs-Theme-form>
-				<label.docs-Field>
+				<label.docs-Field.docs-Theme-variable>
 					<span.docs-Field-label> t("themeStudio.variable")
+					# A plain box with the browser's own completion, not a ComboBox: a variable name
+					# is typed far more often than it is picked from 3,500, and the box takes a
+					# half-remembered fragment without the list opening over the form each time.
+					#
+					# The `list` is attached in `mount`, not here: it is read-only as a DOM
+					# property, so Imba cannot assign it and the attribute has to be set by hand.
 					<input$variable.docs-Input
 						placeholder='--spectrum-accent-color-900'
 						value=draftName
@@ -128,7 +154,7 @@ export tag ThemePanel
 						<Button variant='secondary' treatment='outline' @click=(self.draftValue = studio.formatted)> t("themeStudio.useCurrent")
 					<Button icon='Add' disabled=(not draftName.trim!) @click=add!> t("themeStudio.add")
 
-			if themeOverrides.count
+			if showList and themeOverrides.count
 				<ul.docs-VarList>
 					for item, index in themeOverrides.list
 						const referenced = referenceOf(item.value)
@@ -141,26 +167,27 @@ export tag ThemePanel
 								chain=(referenced ? [item.name, referenced] : [])
 								onRemove=(do themeOverrides.removeAt(index))
 							>
-			else
+			elif showList
 				<p.docs-Help> t("themeStudio.empty")
 
-			<div.docs-Theme-export>
-				<label.docs-Field>
-					<span.docs-Field-label> t("themeStudio.name")
-					<input.docs-Input value=themeOverrides.name @change=themeOverrides.rename(e.target.value)>
-				<div.docs-Segmented role='group' aria-label=t('themeStudio.format')>
-					for f in ['imba', 'css']
-						<button.docs-Segmented-item
-							type='button'
-							aria-pressed=(format == f ? 'true' : 'false')
-							.is-selected=(format == f)
-							@click=(self.format = f)
-						> f == 'imba' ? t('themeStudio.formatImba') : t('themeStudio.formatCss')
-				<div.docs-Theme-exportActions>
-					<Button icon='Download' disabled=(not themeOverrides.count) @click=download!> t("themeStudio.download")
-					<Button variant='secondary' treatment='outline' icon='Copy' disabled=(not themeOverrides.count) @click=copy>
-						copied ? t('colorStudio.copied') : t('colorStudio.copy')
-					<Button variant='danger' treatment='outline' icon='Delete' disabled=(not themeOverrides.count) @click=themeOverrides.clear!> t("themeStudio.clear")
-			if themeOverrides.count
+			if showExport
+				<div.docs-Theme-export>
+					<label.docs-Field>
+						<span.docs-Field-label> t("themeStudio.name")
+						<input.docs-Input value=themeOverrides.name @change=themeOverrides.rename(e.target.value)>
+					<div.docs-Segmented role='group' aria-label=t('themeStudio.format')>
+						for f in ['imba', 'css']
+							<button.docs-Segmented-item
+								type='button'
+								aria-pressed=(format == f ? 'true' : 'false')
+								.is-selected=(format == f)
+								@click=(self.format = f)
+							> f == 'imba' ? t('themeStudio.formatImba') : t('themeStudio.formatCss')
+					<div.docs-Theme-exportActions>
+						<Button icon='Download' disabled=(not themeOverrides.count) @click=download!> t("themeStudio.download")
+						<Button variant='secondary' treatment='outline' icon='Copy' disabled=(not themeOverrides.count) @click=copy>
+							copied ? t('colorStudio.copied') : t('colorStudio.copy')
+						<Button variant='danger' treatment='outline' icon='Delete' disabled=(not themeOverrides.count) @click=themeOverrides.clear!> t("themeStudio.clear")
+			if showExport and themeOverrides.count
 				# no `language`: the file name says which it is
 				<CodeBlock title=fileName code=fileText>

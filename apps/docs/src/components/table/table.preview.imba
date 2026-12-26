@@ -12,20 +12,25 @@ export tag TablePreview
 
 	store = TableStore.create!
 
+	# the same function as the code sample's `bySize`
+	bySize = {
+		size: do(a, b) bytes(a) - bytes(b)
+	}
+
+	def bytes size
+		const units = { B: 1, KB: 1024, MB: 1024 * 1024 }
+		const [number, unit] = String(size).split(' ')
+		Number(number) * (units[unit] or 1)
+
 	#applied = {}
 
-	# The page does its own sorting (the table only says which column and which way), so the
-	# rows are reordered here as well, to show what that looks like.
+	# Sorting goes back to the playground as which column and which way; the Table puts the rows
+	# in order itself. The size column sorts by how big a size is, as the code sample shows:
+	# by its words alone, 900 B would come after 14 KB.
 	def sorted e
 		return unless change
 		change('sortColumn', e.detail.column)
 		change('sortDirection', e.detail.direction)
-		const at = store.columnItems.findIndex(do $1.key == e.detail.column)
-		return if at < 0
-		const rows = store.rowItems.slice!
-		const way = e.detail.direction == 'asc' ? 1 : -1
-		rows.sort(do(a, b) (a.cells[at] or '').localeCompare(b.cells[at] or '') * way)
-		change('rows', rows.map(do(row) row.detail ? "{row.cells.join(' | ')}\n> {row.detail}" : row.cells.join(' | ')).join('\n'))
 
 	def picked e
 		change and change('selected', e.detail.selected.join(','))
@@ -39,4 +44,4 @@ export tag TablePreview
 			#applied = { ...values }
 			store.update(changed)
 		<self>
-			<Table store=store style=styleText @sort=sorted @change=picked @expand=opened>
+			<Table store=store sorts=bySize style=styleText @sort=sorted @change=picked @expand=opened>

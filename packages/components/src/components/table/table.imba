@@ -57,7 +57,7 @@ export tag TableCell
 export tag TableRow
 	prop selected = no
 
-	<self.spectrum-Table-row
+	<self.spectrum-Table-row.spectrum-Table-row--written
 		.is-selected=selected
 		role='row'
 		ariaSelected=(selected ? 'true' : null)
@@ -79,10 +79,19 @@ export tag TableRow
 # badges cannot flatten them into text, and the table then draws the head and leaves the body
 # to the page.
 #
-# Sorting says which column and which way; it does not reorder the rows. The page knows what
-# its values mean — a date column sorts by date, not by the words in it — so it does the
-# sorting and hands back the rows in their new order.
+# Sorting puts the rows in order by the column pressed, as people read: numbers in the text
+# compare as numbers, so "2 KB" comes before "14 KB". A column whose values mean more than
+# their words gets a function of its own through `sorts`, keyed by the column:
+#
+#   <Table store=files sortable sorts={ size: do(a, b) bytes(a) - bytes(b) }>
+#
+# The function is given the two cells, then their two rows, and returns a number as
+# `Array.sort` wants. A page that sorts its rows itself (on a server, say) sets `sortRows=no`
+# and listens for `sort`. Rows the page writes as children are its own to order, as before.
 export tag Table
+	# column key → a function of two cells (then their rows) returning a number; see above
+	prop sorts = null
+
 	def sortBy key
 		store.sortBy(key)
 		emit('sort', { column: store.sortColumn, direction: store.sortDirection })
@@ -163,12 +172,14 @@ export tag Table
 					.spectrum-Table-main=store.scrolls
 					.spectrum-Table--quiet=store.quiet
 					.spectrum-Table--emphasized=store.emphasized
+					.spectrum-Table--striped=store.striped
 				>
 					head!
 					<div.spectrum-Table-body role='rowgroup'>
 						<slot>
-							for row in store.rowItems
+							for row, place in store.sortedRows(sorts)
 								<div.spectrum-Table-row
+									.spectrum-Table-row--stripe=(store.striped and place % 2 == 1)
 									.is-selected=store.isSelected(row.key)
 									role='row'
 									ariaSelected=(store.picks ? (store.isSelected(row.key) ? 'true' : 'false') : null)

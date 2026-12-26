@@ -35,6 +35,12 @@ const parseRows = do(text)
 		out.push({ key: cells[0] or String(out.length), cells: cells, detail: '' })
 	out
 
+# The order a column sorts in when the page gives it no function of its own: as people read,
+# with the numbers in the text compared as numbers, so "2 KB" comes before "14 KB" and "File 9"
+# before "File 10", and case and accents only break ties.
+const natural = new Intl.Collator(undefined, { numeric: yes, sensitivity: 'base' })
+export const naturalSort = do(a\string, b\string) natural.compare(a or '', b or '')
+
 # A list written as one string: one per line, or separated by commas.
 const asList = do(text)
 	return [] unless text and text.length > 0
@@ -60,10 +66,15 @@ export const TableStore = types.model('TableStore', {
 	quiet: types.optional(types.boolean, no)
 	# Picked rows in the accent color rather than grey.
 	emphasized: types.optional(types.boolean, no)
-	# Whether the columns can be sorted. The table says which column and which way; it does not
-	# sort the rows itself, because the page knows what its values mean — a date column sorts by
-	# date, not by the words in it.
+	# Every other row shaded, so a wide row is easy to follow across the table.
+	striped: types.optional(types.boolean, no)
+	# Whether the columns can be sorted: a press on a column's head sorts by it, a second press
+	# turns it round. The table puts its own rows in that order, by `sorts` where the page gave a
+	# column a function, and as people read otherwise (`naturalSort`).
 	sortable: types.optional(types.boolean, no)
+	# Whether the table reorders its own rows when sorted. Off for a page that sorts them itself —
+	# on a server, say, a page at a time — and only wants to hear which column and which way.
+	sortRows: types.optional(types.boolean, yes)
 	# which column is sorted, by its key
 	sortColumn: types.optional(types.string, '')
 	sortDirection: types.optional(types.enumeration('TableSort', TABLE_SORT), 'asc')
@@ -96,6 +107,23 @@ export const TableStore = types.model('TableStore', {
 
 		get rowItems # type: { key: string, cells: string[], detail: string }[]
 			parseRows(store.rows)
+
+		# The rows in the order they are shown: sorted by the sorted column when the table sorts
+		# its own, and as written otherwise. Worked out from the rows as written each time, so
+		# turning the sort off puts them back. `sorts` maps a column's key to a function of two
+		# of its cells, then their rows, that returns a number as `Array.sort` wants; a descending
+		# sort turns its answer round. Rows the sort can't tell apart keep their written order.
+		sortedRows: do(sorts = null) # type: (sorts?: Record<string, Function> | null) => { key: string, cells: string[], detail: string }[]
+			const rows = store.rowItems
+			return rows unless store.sortable and store.sortRows and store.sortColumn
+			const at = store.columnItems.findIndex(do $1.key == store.sortColumn)
+			return rows if at < 0
+			const own = sorts and sorts[store.sortColumn]
+			const compare = typeof own == 'function' ? own : naturalSort
+			const way = store.sortDirection == 'desc' ? -1 : 1
+			const placed = rows.map(do(row, index) { row: row, index: index })
+			placed.sort(do(a, b) ((compare(a.row.cells[at] or '', b.row.cells[at] or '', a.row, b.row) or 0) * way) or a.index - b.index)
+			placed.map(do $1.row)
 
 		get selectedItems # type: string[]
 			asList(store.selected)
@@ -161,7 +189,7 @@ export const TableStore = types.model('TableStore', {
 		...storeActions(store)
 
 		# Sorts by a column: the first press sorts up, a second press on the same column turns
-		# it around. The rows themselves are the page's to reorder.
+		# it around. `sortedRows` is what puts the rows in that order.
 		sortBy: do(key)
 			return unless store.sortable and key
 			if store.sortColumn == key

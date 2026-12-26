@@ -5,6 +5,7 @@
 		"Rows can be ticked",
 		"Rows that open",
 		"Head stays put",
+		"Striped rows",
 		"Compact and quiet",
 		"Spacious"
 	],
@@ -24,6 +25,7 @@
 			"Rows can be ticked": "light ×4, express ×4",
 			"Rows that open": "light ×4, express ×4",
 			"Head stays put": "light ×3, express ×3",
+			"Striped rows": "light ×3, express ×3",
 			"Compact and quiet": "light ×3, express ×3",
 			"Spacious": "light ×3, express ×3"
 		},
@@ -31,8 +33,9 @@
 			"Default": "light ×3, express ×3",
 			"Sortable columns": "light ×3, express ×3",
 			"Rows can be ticked": "light ×3, express ×3",
-			"Rows that open": "light ×6, express ×6",
+			"Rows that open": "light ×7, express ×7",
 			"Head stays put": "light ×3, express ×3",
+			"Striped rows": "light ×3, express ×3",
 			"Compact and quiet": "light ×3, express ×3",
 			"Spacious": "light ×3, express ×3"
 		},
@@ -40,8 +43,9 @@
 			"Default": "light ×3, express ×3",
 			"Sortable columns": "light ×3, express ×3",
 			"Rows can be ticked": "light ×3, express ×3",
-			"Rows that open": "light ×6, express ×6",
+			"Rows that open": "light ×7, express ×7",
 			"Head stays put": "light ×3, express ×3",
+			"Striped rows": "light ×3, express ×3",
 			"Compact and quiet": "light ×3, express ×3",
 			"Spacious": "light ×3, express ×3"
 		},
@@ -49,8 +53,9 @@
 			"Default": "light ×3, express ×3",
 			"Sortable columns": "light ×3, express ×3",
 			"Rows can be ticked": "light ×3, express ×3",
-			"Rows that open": "light ×6, express ×6",
+			"Rows that open": "light ×7, express ×7",
 			"Head stays put": "light ×3, express ×3",
+			"Striped rows": "light ×3, express ×3",
 			"Compact and quiet": "light ×3, express ×3",
 			"Spacious": "light ×3, express ×3"
 		},
@@ -58,8 +63,9 @@
 			"Default": "light ×3, express ×3",
 			"Sortable columns": "light ×3, express ×3",
 			"Rows can be ticked": "light ×3, express ×3",
-			"Rows that open": "light ×6, express ×6",
+			"Rows that open": "light ×7, express ×7",
 			"Head stays put": "light ×3, express ×3",
+			"Striped rows": "light ×3, express ×3",
 			"Compact and quiet": "light ×3, express ×3",
 			"Spacious": "light ×3, express ×3"
 		},
@@ -70,21 +76,23 @@
 			"every preset": "light, express"
 		},
 		"spectrum-Table-row: rgba(0, 0, 0, 0) | rgb(41, 41, 41) | rgb(41, 41, 41) | rgb(0, 0, 0)": {
-			"Default": "light ×3, express ×3",
-			"Sortable columns": "light ×3, express ×3",
-			"Rows can be ticked": "light ×3, express ×3",
-			"Rows that open": "light ×4, express ×4",
-			"Head stays put": "light ×3, express ×3",
-			"Compact and quiet": "light ×3, express ×3",
-			"Spacious": "light ×3, express ×3"
+			"Default": "light ×4, express ×4",
+			"Sortable columns": "light ×4, express ×4",
+			"Rows can be ticked": "light ×4, express ×4",
+			"Rows that open": "light ×5, express ×5",
+			"Head stays put": "light ×4, express ×4",
+			"Striped rows": "light ×4, express ×4",
+			"Compact and quiet": "light ×4, express ×4",
+			"Spacious": "light ×4, express ×4"
 		},
 		"spectrum-Table-cell: rgb(248, 248, 248) | rgb(218, 218, 218) | rgb(41, 41, 41) | rgb(0, 0, 0)": {
-			"Default": "light ×9, express ×9",
-			"Sortable columns": "light ×9, express ×9",
-			"Rows can be ticked": "light ×8, express ×8",
-			"Rows that open": "light ×13, express ×13",
-			"Head stays put": "light ×6, express ×6",
-			"Spacious": "light ×9, express ×9"
+			"Default": "light ×12, express ×12",
+			"Sortable columns": "light ×12, express ×12",
+			"Rows can be ticked": "light ×12, express ×12",
+			"Rows that open": "light ×17, express ×17",
+			"Head stays put": "light ×9, express ×9",
+			"Striped rows": "light ×6, express ×6",
+			"Spacious": "light ×12, express ×12"
 		},
 		"spectrum-Table: rgba(0, 0, 0, 0) | rgb(219, 219, 219) | rgb(219, 219, 219) | rgb(0, 0, 0)": {
 			"every preset": "dark"
@@ -101,6 +109,7 @@
 			"Rows can be ticked": "dark ×4",
 			"Rows that open": "dark ×4",
 			"Head stays put": "dark ×3",
+			"Striped rows": "dark ×3",
 			"Compact and quiet": "dark ×3",
 			"Spacious": "dark ×3"
 		},
@@ -108,8 +117,9 @@
 			"Default": "dark ×3",
 			"Sortable columns": "dark ×3",
 			"Rows can be ticked": "dark ×3",
-			"Rows that open": "dark ×6",
+			"Rows that open": "dark ×7",
 			"Head stays put": "dark ×3",
+			"Striped rows": "dark ×3",
 			"Compact and quiet": "dark ×3",
 			"Spacious": "dark ×3"
 		},
@@ -117,8 +127,9 @@
 			"Default": "dark ×3",
 			"Sortable columns": "dark ×3",
 			"Rows can be ticked": "dark ×3",
-			"Rows that open": "dark ×6",
+			"Rows that open": "dark ×7",
 			"Head stays put": "dark ×3",
+			"Striped rows": "dark ×3",
 			"Compact and quiet": "dark ×3",
 			"Spacious": "dark ×3"
 		},
@@ -126,8 +137,9 @@
 			"Default": "dark ×3",
 			"Sortable columns": "dark ×3",
 			"Rows can be ticked": "dark ×3",
-			"Rows that open": "dark ×6",
+			"Rows that open": "dark ×7",
 			"Head stays put": "dark ×3",
+			"Striped rows": "dark ×3",
 			"Compact and quiet": "dark ×3",
 			"Spacious": "dark ×3"
 		},
@@ -135,8 +147,9 @@
 			"Default": "dark ×3",
 			"Sortable columns": "dark ×3",
 			"Rows can be ticked": "dark ×3",
-			"Rows that open": "dark ×6",
+			"Rows that open": "dark ×7",
 			"Head stays put": "dark ×3",
+			"Striped rows": "dark ×3",
 			"Compact and quiet": "dark ×3",
 			"Spacious": "dark ×3"
 		},
@@ -147,49 +160,51 @@
 			"every preset": "dark"
 		},
 		"spectrum-Table-row: rgba(0, 0, 0, 0) | rgb(219, 219, 219) | rgb(219, 219, 219) | rgb(0, 0, 0)": {
-			"Default": "dark ×3",
-			"Sortable columns": "dark ×3",
-			"Rows can be ticked": "dark ×3",
-			"Rows that open": "dark ×4",
-			"Head stays put": "dark ×3",
-			"Compact and quiet": "dark ×3",
-			"Spacious": "dark ×3"
+			"Default": "dark ×4",
+			"Sortable columns": "dark ×4",
+			"Rows can be ticked": "dark ×4",
+			"Rows that open": "dark ×5",
+			"Head stays put": "dark ×4",
+			"Striped rows": "dark ×4",
+			"Compact and quiet": "dark ×4",
+			"Spacious": "dark ×4"
 		},
 		"spectrum-Table-cell: rgb(27, 27, 27) | rgb(57, 57, 57) | rgb(219, 219, 219) | rgb(0, 0, 0)": {
-			"Default": "dark ×9",
-			"Sortable columns": "dark ×9",
-			"Rows can be ticked": "dark ×8",
-			"Rows that open": "dark ×13",
-			"Head stays put": "dark ×6",
-			"Spacious": "dark ×9"
+			"Default": "dark ×12",
+			"Sortable columns": "dark ×12",
+			"Rows can be ticked": "dark ×12",
+			"Rows that open": "dark ×17",
+			"Head stays put": "dark ×9",
+			"Striped rows": "dark ×6",
+			"Spacious": "dark ×12"
 		},
 		"spectrum-Table-hiddenTitle: rgba(0, 0, 0, 0) | rgb(41, 41, 41) | rgb(41, 41, 41) | rgb(0, 0, 0)": {
 			"Rows can be ticked": "light, express",
 			"Rows that open": "light, express"
 		},
 		"spectrum-Table-checkbox: rgba(0, 0, 0, 0) | rgb(41, 41, 41) | rgb(41, 41, 41) | rgb(0, 0, 0)": {
-			"Rows can be ticked": "light ×4, express ×4"
+			"Rows can be ticked": "light ×5, express ×5"
 		},
 		"spectrum-Checkbox: rgba(0, 0, 0, 0) | rgb(41, 41, 41) | rgb(41, 41, 41) | rgb(0, 0, 0)": {
-			"Rows can be ticked": "light ×4, express ×4"
+			"Rows can be ticked": "light ×5, express ×5"
 		},
 		"spectrum-Checkbox-input: rgba(0, 0, 0, 0) | rgb(41, 41, 41) | rgb(41, 41, 41) | rgb(0, 0, 0)": {
-			"Rows can be ticked": "light ×4, express ×4"
+			"Rows can be ticked": "light ×5, express ×5"
 		},
 		"spectrum-Checkbox-box: rgba(0, 0, 0, 0) | rgb(41, 41, 41) | rgb(41, 41, 41) | rgb(0, 0, 0)": {
-			"Rows can be ticked": "light ×4, express ×4"
+			"Rows can be ticked": "light ×5, express ×5"
 		},
 		"spectrum-Checkbox-checkmark: rgba(0, 0, 0, 0) | rgb(248, 248, 248) | rgb(248, 248, 248) | rgb(248, 248, 248)": {
-			"Rows can be ticked": "light ×4, express ×4"
+			"Rows can be ticked": "light ×5, express ×5"
 		},
 		"spectrum-UIIcon--large: rgba(0, 0, 0, 0) | rgb(248, 248, 248) | rgb(248, 248, 248) | rgb(248, 248, 248)": {
-			"Rows can be ticked": "light ×8, express ×8"
+			"Rows can be ticked": "light ×10, express ×10"
 		},
 		"spectrum-UIIcon--medium: rgba(0, 0, 0, 0) | rgb(248, 248, 248) | rgb(248, 248, 248) | rgb(248, 248, 248)": {
-			"Rows can be ticked": "light ×8, express ×8"
+			"Rows can be ticked": "light ×10, express ×10"
 		},
 		"spectrum-Checkbox-partialCheckmark: rgba(0, 0, 0, 0) | rgb(248, 248, 248) | rgb(248, 248, 248) | rgb(248, 248, 248)": {
-			"Rows can be ticked": "light ×4, express ×4"
+			"Rows can be ticked": "light ×5, express ×5"
 		},
 		"spectrum-Table-cell: rgba(59, 99, 251, 0.1) | rgb(218, 218, 218) | rgb(41, 41, 41) | rgb(0, 0, 0)": {
 			"Rows can be ticked": "light ×4, express ×4"
@@ -199,40 +214,40 @@
 			"Rows that open": "dark"
 		},
 		"spectrum-Table-checkbox: rgba(0, 0, 0, 0) | rgb(219, 219, 219) | rgb(219, 219, 219) | rgb(0, 0, 0)": {
-			"Rows can be ticked": "dark ×4"
+			"Rows can be ticked": "dark ×5"
 		},
 		"spectrum-Checkbox: rgba(0, 0, 0, 0) | rgb(219, 219, 219) | rgb(219, 219, 219) | rgb(0, 0, 0)": {
-			"Rows can be ticked": "dark ×4"
+			"Rows can be ticked": "dark ×5"
 		},
 		"spectrum-Checkbox-input: rgba(0, 0, 0, 0) | rgb(219, 219, 219) | rgb(219, 219, 219) | rgb(0, 0, 0)": {
-			"Rows can be ticked": "dark ×4"
+			"Rows can be ticked": "dark ×5"
 		},
 		"spectrum-Checkbox-box: rgba(0, 0, 0, 0) | rgb(219, 219, 219) | rgb(219, 219, 219) | rgb(0, 0, 0)": {
-			"Rows can be ticked": "dark ×4"
+			"Rows can be ticked": "dark ×5"
 		},
 		"spectrum-Checkbox-checkmark: rgba(0, 0, 0, 0) | rgb(27, 27, 27) | rgb(27, 27, 27) | rgb(27, 27, 27)": {
-			"Rows can be ticked": "dark ×4"
+			"Rows can be ticked": "dark ×5"
 		},
 		"spectrum-UIIcon--large: rgba(0, 0, 0, 0) | rgb(27, 27, 27) | rgb(27, 27, 27) | rgb(27, 27, 27)": {
-			"Rows can be ticked": "dark ×8"
+			"Rows can be ticked": "dark ×10"
 		},
 		"spectrum-UIIcon--medium: rgba(0, 0, 0, 0) | rgb(27, 27, 27) | rgb(27, 27, 27) | rgb(27, 27, 27)": {
-			"Rows can be ticked": "dark ×8"
+			"Rows can be ticked": "dark ×10"
 		},
 		"spectrum-Checkbox-partialCheckmark: rgba(0, 0, 0, 0) | rgb(27, 27, 27) | rgb(27, 27, 27) | rgb(27, 27, 27)": {
-			"Rows can be ticked": "dark ×4"
+			"Rows can be ticked": "dark ×5"
 		},
 		"spectrum-Table-cell: rgba(86, 129, 255, 0.1) | rgb(57, 57, 57) | rgb(219, 219, 219) | rgb(0, 0, 0)": {
 			"Rows can be ticked": "dark ×4"
 		},
 		"spectrum-Table-open: rgba(0, 0, 0, 0) | rgb(0, 0, 0) | rgb(41, 41, 41) | rgb(0, 0, 0)": {
-			"Rows that open": "light ×3, express ×3"
+			"Rows that open": "light ×4, express ×4"
 		},
 		"spectrum-Table-collapseInner: rgba(0, 0, 0, 0) | rgb(41, 41, 41) | rgb(41, 41, 41) | rgb(0, 0, 0)": {
 			"Rows that open": "light, express"
 		},
 		"spectrum-Table-open: rgba(0, 0, 0, 0) | rgb(255, 255, 255) | rgb(219, 219, 219) | rgb(0, 0, 0)": {
-			"Rows that open": "dark ×3"
+			"Rows that open": "dark ×4"
 		},
 		"spectrum-Table-collapseInner: rgba(0, 0, 0, 0) | rgb(219, 219, 219) | rgb(219, 219, 219) | rgb(0, 0, 0)": {
 			"Rows that open": "dark"
@@ -243,11 +258,17 @@
 		"spectrum-Table-cell: rgb(27, 27, 27) | rgb(219, 219, 219) | rgb(219, 219, 219) | rgb(0, 0, 0)": {
 			"Head stays put": "dark ×3"
 		},
+		"spectrum-Table-cell: rgb(243, 243, 243) | rgb(218, 218, 218) | rgb(41, 41, 41) | rgb(0, 0, 0)": {
+			"Striped rows": "light ×6, express ×6"
+		},
+		"spectrum-Table-cell: rgb(34, 34, 34) | rgb(57, 57, 57) | rgb(219, 219, 219) | rgb(0, 0, 0)": {
+			"Striped rows": "dark ×6"
+		},
 		"spectrum-Table-cell: rgba(255, 255, 255, 0.11) | rgb(218, 218, 218) | rgb(41, 41, 41) | rgb(0, 0, 0)": {
-			"Compact and quiet": "light ×9, express ×9"
+			"Compact and quiet": "light ×12, express ×12"
 		},
 		"spectrum-Table-cell: rgba(255, 255, 255, 0.11) | rgb(57, 57, 57) | rgb(219, 219, 219) | rgb(0, 0, 0)": {
-			"Compact and quiet": "dark ×9"
+			"Compact and quiet": "dark ×12"
 		}
 	}
 }
