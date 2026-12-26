@@ -2,15 +2,19 @@ import { connectStore } from 'simba/store-tag'
 import { ActionButton } from 'simba/action-button'
 import { ActionGroup } from 'simba/action-group'
 import { Avatar } from 'simba/avatar'
+import { Box } from 'simba/box'
 import { Button } from 'simba/button'
 import { Counter } from 'simba/counter'
 import { DatePicker } from 'simba/date-picker'
+import { Flex } from 'simba/flex'
+import { Grid } from 'simba/grid'
 import { Detail } from 'simba/detail'
 import { Heading } from 'simba/heading'
 import { Icon } from 'simba/icon'
 import { Meter } from 'simba/meter'
 import { Picker } from 'simba/picker'
 import { Search } from 'simba/search'
+import { Spacer } from 'simba/spacer'
 import { StatusLight } from 'simba/status-light'
 import { Table } from 'simba/table'
 import { Tab, Tabs } from 'simba/tabs'
@@ -41,12 +45,13 @@ tag DashboardKpi
 	prop icon = ''
 	prop change = ''
 
-	<self.showcase-Kpi>
-		<div.showcase-Row>
-			<Detail.showcase-Grow noMargin=yes> label
-			<Icon name=icon size='S'>
-		<div.showcase-Kpi-value> <slot>
-		<p.showcase-Muted> change
+	<self>
+		<Box.showcase-Kpi>
+			<Flex align='center'>
+				<Detail.showcase-Grow noMargin=yes> label
+				<Icon name=icon size='S'>
+			<div.showcase-Kpi-value> <slot>
+			<p.showcase-Muted> change
 
 # Where a chart goes once simba has one (TODO.md): the box keeps the layout honest meanwhile.
 tag ChartPlaceholder
@@ -73,7 +78,7 @@ export tag DashboardTemplate
 		store.setRange(e.detail.value, e.detail.end)
 
 	<self.showcase-Window.showcase-Dashboard>
-		<header.showcase-Row.showcase-Dashboard-bar>
+		<Flex.showcase-Dashboard-bar align='center' wrap=yes padding='200 300'>
 			<Picker label=say('team') quiet=yes value=store.team
 				options="acme={say('teams.acme')},monsters={say('teams.monsters')}"
 				@change.self=(store.set('team', $1.detail.value))>
@@ -81,20 +86,20 @@ export tag DashboardTemplate
 				for section in SECTIONS
 					<ActionButton item=yes quiet=yes selected=(store.section == section)
 						label=say("sections.{section}") @click=store.set('section', section)>
-			<span.showcase-Grow>
+			<Spacer>
 			<Search label=say('search') placeholder=say('search')>
 			<Avatar size='M' name=say('people.you') src='/images/showcase/person.jpg'>
-		<div.showcase-Panel.showcase-Stack>
-			<div.showcase-Row.showcase-Dashboard-title>
+		<Flex direction='column' padding='300'>
+			<Flex align='end' wrap=yes>
 				<Heading.showcase-Grow level=2 size='L' noMargin=yes> say('title')
 				<DatePicker range=yes label=say('range') value=store.from end=store.to @change.self=rangePicked>
 				<Button icon='Download' variant='accent'> say('download')
 			<Tabs quiet=yes label=say('title') selected=store.tab @change.self=(store.set('tab', $1.detail.key))>
 				for tab in TABS
 					<Tab value=tab panel="dashboard-{tab}"> say("tabs.{tab}")
-			<section.showcase-Stack id="dashboard-{store.tab}" role='tabpanel' aria-label=say("tabs.{store.tab}")>
+			<Flex direction='column' id="dashboard-{store.tab}" role='tabpanel' aria-label=say("tabs.{store.tab}")>
 				if store.tab == 'overview'
-					<div.showcase-Kpis>
+					<Grid columns='auto' minItemWidth='12rem'>
 						<DashboardKpi label=say('kpi.revenue') icon='ChartTrend' change=say('kpi.revenueChange')>
 							<Counter value=store.revenue format='currency' currency='USD' decimals=2 locale=i18n.locale>
 						<DashboardKpi label=say('kpi.subscriptions') icon='UserGroup' change=say('kpi.subscriptionsChange')>
@@ -103,74 +108,54 @@ export tag DashboardTemplate
 							<Counter value=store.sales prefix='+' locale=i18n.locale>
 						<DashboardKpi label=say('kpi.active') icon='Visibility' change=say('kpi.activeChange')>
 							<Counter value=573 prefix='+' locale=i18n.locale>
-					<div.showcase-Dashboard-split>
-						<div.showcase-Card>
+					<Grid columns='4fr 3fr' stackBelow='720'>
+						<Box>
 							<Heading level=3 size='S'> say('chart.title')
 							<ChartPlaceholder label=say('chart.title')>
-						<div.showcase-Card>
+						<Box>
 							<Heading level=3 size='S' noMargin=yes> say('recent.title')
 							<p.showcase-Muted> say('recent.subtitle', count: 265)
-							<ul.showcase-Dashboard-sales>
+							<Flex.showcase-Dashboard-sales direction='column' gap='300' list=yes>
 								for sale in SALES
-									<li.showcase-Row>
+									<Flex align='center'>
 										<Avatar size='M' name=say("people.{sale.id}")>
 										<div.showcase-Grow>
 											<div> say("people.{sale.id}")
 											<div.showcase-Muted> say("emails.{sale.id}")
 										<strong> "+{money(sale.amount, i18n.locale)}"
 				elif store.tab == 'analytics'
-					<div.showcase-Card.showcase-Stack>
-						<Heading level=3 size='S' noMargin=yes> say('sources.title')
-						for source in SOURCES
-							<Meter fullWidth=yes label=say("sources.{source.id}") value=source.share>
+					<Box>
+						<Flex direction='column'>
+							<Heading level=3 size='S' noMargin=yes> say('sources.title')
+							for source in SOURCES
+								<Meter fullWidth=yes label=say("sources.{source.id}") value=source.share>
 				elif store.tab == 'reports'
 					<Table label=say('reports.title') sortable=yes
 						columns="name={say('reports.name')}, period={say('reports.period')}, size={say('reports.size')}"
 						rows=reportRows>
 				else
-					<ul.showcase-Stack.showcase-Dashboard-notes>
+					<Flex.showcase-Dashboard-notes direction='column' list=yes>
 						for note in NOTIFICATIONS
-							<li.showcase-Row .is-read=store.isRead(note.id)>
-								<StatusLight variant=note.variant label=say("notes.{note.id}.title")>
-								<span.showcase-Grow.showcase-Muted> say("notes.{note.id}.text")
-								<Button size='S' variant='secondary' treatment='outline' disabled=store.isRead(note.id) @click=store.markRead(note.id)>
-									say(store.isRead(note.id) ? 'notes.done' : 'notes.markRead')
+							<Box.showcase-Dashboard-note padding='200' layer='none' .is-read=store.isRead(note.id)>
+								<Flex align='center'>
+									<StatusLight variant=note.variant label=say("notes.{note.id}.title")>
+									<span.showcase-Grow.showcase-Muted> say("notes.{note.id}.text")
+									<Button size='S' variant='secondary' treatment='outline' disabled=store.isRead(note.id) @click=store.markRead(note.id)>
+										say(store.isRead(note.id) ? 'notes.done' : 'notes.markRead')
 
 connectStore(DashboardTemplate, DashboardStore)
 
+# The layout is simba's Flex, Grid and Box; what is left is what is particular to a dashboard.
 global css .showcase-Dashboard
 	align-content: start
 
 global css .showcase-Dashboard-bar
-	flex-wrap: wrap
-	padding: var(--spectrum-spacing-200) var(--spectrum-spacing-300)
 	border-block-end: var(--spectrum-border-width-100) solid var(--spectrum-gray-300)
-
-global css .showcase-Dashboard-title
-	flex-wrap: wrap
-	align-items: flex-end
-
-global css .showcase-Kpis
-	display: grid
-	grid-template-columns: repeat(auto-fit, minmax(12rem, 1fr))
-	gap: var(--spectrum-spacing-300)
-
-global css .showcase-Card, .showcase-Kpi
-	padding: var(--spectrum-spacing-300)
-	border: var(--spectrum-border-width-100) solid var(--spectrum-gray-300)
-	border-radius: var(--spectrum-corner-radius-200)
-	background-color: var(--spectrum-background-layer-1-color)
-	min-inline-size: 0
 
 global css .showcase-Kpi-value
 	font-size: var(--spectrum-font-size-700)
 	font-weight: var(--spectrum-bold-font-weight)
 	margin-block: var(--spectrum-spacing-100)
-
-global css .showcase-Dashboard-split
-	display: grid
-	grid-template-columns: minmax(0, 4fr) minmax(0, 3fr)
-	gap: var(--spectrum-spacing-300)
 
 global css .showcase-Chart
 	display: flex
@@ -185,22 +170,5 @@ global css .showcase-Chart
 global css .showcase-Chart p
 	margin: 0
 
-global css .showcase-Dashboard-sales, .showcase-Dashboard-notes
-	list-style: none
-	margin: 0
-	padding: 0
-	display: flex
-	flex-direction: column
-	gap: var(--spectrum-spacing-300)
-
-global css .showcase-Dashboard-notes li
-	padding: var(--spectrum-spacing-200)
-	border: var(--spectrum-border-width-100) solid var(--spectrum-gray-300)
-	border-radius: var(--spectrum-corner-radius-200)
-
-global css .showcase-Dashboard-notes li.is-read
+global css .showcase-Dashboard-note.is-read
 	opacity: 0.6
-
-global css @media(max-width: 1100px)
-	.showcase-Dashboard-split
-		grid-template-columns: minmax(0, 1fr)

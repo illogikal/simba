@@ -16,6 +16,61 @@ const de: Messages = {
 		formSubmit: "Formular absenden",
 		why: "Warum simba",
 		showcase: "Showcase",
+		layouts: "Layouts",
+	},
+	layouts: {
+		title: "Layouts",
+		description:
+			"Die Komponenten, die die anderen anordnen: Zeilen und Spalten, Raster, Flächen, Kopf und Werkzeugleiste einer Seite und der Rahmen einer ganzen App. Sie nutzen die Abstände von Spectrum, richten sich nach ihrem eigenen Platz statt nach dem Fenster und kosten etwa so viel wie ein div.",
+		onThisPage: "Auf dieser Seite",
+		sections: {
+			rows: "Zeilen und Spalten",
+			grids: "Raster",
+			surfaces: "Flächen und Breite",
+			pages: "Kopf, Werkzeugleiste und Scrollen einer Seite",
+			frame: "Der Rahmen einer App",
+			values: "Abstandswerte",
+		},
+		rows: {
+			body: "[Flex](/components/flex) legt seine Kinder in eine Zeile oder Spalte mit Abstand dazwischen, und [Spacer](/components/spacer) nimmt den restlichen Platz ein und schiebt Folgendes ans Ende. Mit `list` ist ein Flex eine Liste, die ein Screenreader mitzählt. `reverse` oder `order` gibt es nicht: Beide zeigen Dinge in einer Reihenfolge, der die Tastatur nicht folgt.",
+		},
+		grids: {
+			body: "[Grid](/components/grid) setzt seine Kinder in Spalten: eine feste Anzahl, so viele wie bei einer Mindestbreite passen, oder selbst bemessene. `stackBelow` macht daraus eine Spalte, wo das Raster selbst zu schmal wird – ein Raster in einer schmalen Karte stapelt also, auch wenn das Fenster breit ist. Spalten dürfen immer schrumpfen, sodass eine lange Zeile in ihrer Zelle scrollt, statt die Seite zu verbreitern.",
+		},
+		surfaces: {
+			body: "[Box](/components/box) ist eine Fläche: eine der Hintergrundebenen von Spectrum, mit Innenabstand und meist einem Rand. Card fügt Überschrift und Aktionen hinzu, Well ist der vertiefte Rahmen. [Container](/components/container) hält Inhalte auf lesbarer Breite, mit Abstand zu beiden Seiten.",
+		},
+		pages: {
+			body: "[PageHeader](/components/page-header) ist der Titel einer Seite, eine Zeile, wozu sie dient, und ihre Aktionen, die unter den Titel rutschen, wenn der Kopf zu schmal wird. [Toolbar](/components/toolbar) macht eine Reihe von Bedienelementen zu einem Tab-Stopp, in dem die Pfeiltasten wechseln, und [ScrollArea](/components/scroll-area) ist ein Bereich, der für sich scrollt und sich benannt auch mit der Tastatur scrollen lässt.",
+		},
+		frame: {
+			body: "[AppFrame](/components/app-frame) ist das Gerüst einer App: Kopf, Navigation neben der Seite, die Seite selbst und bei Bedarf Seitenleiste und Fußzeile, jeweils die Landmarke, die ein Screenreader erwartet. Ist der Rahmen schmal, wird die Navigation zu einem Panel hinter einer Menüschaltfläche. Diese Website ist eine; das Beispiel unten ist eingebettet und füllt daher seinen Kasten statt des Fensters.",
+		},
+		values: {
+			body: "Abstände und Innenabstände nehmen eine Stufe aus der Abstandsskala von Spectrum – `'300'` ist `--spectrum-spacing-300`, ein Theme, das das Token ändert, verschiebt also jedes Layout, das es nutzt – oder einen beliebigen CSS-Abstandswert, und beides lässt sich in einem Wert mischen. Alles andere, eine Farbe oder eine Zahl ohne Einheit, wird abgelehnt, in der Entwicklung mit einer Warnung.",
+		},
+		demo: {
+			inbox: "Posteingang",
+			markRead: "Alle gelesen",
+			compose: "Verfassen",
+			card: "Karte %{n}",
+			wide: "Zwei Teile des Platzes",
+			narrow: "Ein Teil",
+			layer1: "Ebene 1, mit Rand",
+			layer2: "Ebene 2",
+			elevated: "Erhöht",
+			files: "Dateien",
+			filesDescription: "Alles, was dein Team geteilt hat.",
+			upload: "Hochladen",
+			tiles: "Kacheln",
+			list: "Liste",
+			find: "Datei suchen",
+			file: "Datei %{n}",
+			folders: "Ordner",
+			menu: "Menü",
+			brand: "Simba Mail",
+			sent: "Gesendet",
+		},
 	},
 	data: {
 		title: "Statische Daten",
@@ -77,6 +132,8 @@ const de: Messages = {
 		components: "Komponenten",
 		guides: "Anleitungen",
 		siteNav: "Navigation",
+		// the button that opens the navigation on a narrow window
+		menu: "Menü",
 		filterComponents: "Komponenten filtern",
 		noComponentsMatch: "Keine Komponente passt zu „%{query}“",
 		home: {
@@ -193,6 +250,17 @@ const de: Messages = {
 			progress: "Fortschritt",
 		},
 		values: {
+			elevated: "Erhöht",
+			"2": "Ebene 2",
+			"1": "Ebene 1",
+			base: "Basis",
+			evenly: "Gleichmäßig verteilt",
+			around: "Abstand ringsum",
+			between: "Abstand dazwischen",
+			baseline: "Grundlinie",
+			stretch: "Strecken",
+			column: "Spalte",
+			row: "Zeile",
 			clear: "Transparent",
 			heading: "Überschrift",
 			body: "Fließtext",
@@ -391,6 +459,267 @@ const de: Messages = {
 		},
 	},
 	components: {
+		"app-frame": {
+			name: "App-Rahmen",
+			description:
+				"Das Gerüst einer App: Kopf, Navigation an der Seite, die Seite selbst und bei Bedarf Seitenleiste und Fußzeile – jeweils als Landmarke, die ein Screenreader erwartet. Wird der Rahmen – nicht das Fenster – schmal, wird die Navigation zu einem Panel hinter einer Menüschaltfläche.",
+			props: {
+				stickyHeader: { description: "Der Kopf bleibt beim Scrollen oben, die Navigation daneben." },
+				navWidth: { description: "Wie breit die Navigation neben der Seite ist: eine CSS-Länge oder Pixel." },
+				asideWidth: { description: "Wie breit die Seitenleiste ist, falls es eine gibt." },
+				narrowAt: {
+					description:
+						"Unter dieser Breite – der des Rahmens – wird die Navigation zu einem Panel hinter einer Menüschaltfläche. Leer: nie.",
+				},
+				navOpen: { description: "Das Panel ist offen (nur schmal)." },
+				contained: {
+					description:
+						"Füllt den umgebenden Bereich statt des Fensters – für eine App innerhalb einer Seite; das Panel gleitet nur über den Rahmen.",
+				},
+				navLabel: { description: "Wie die Navigation heißt; wird als Name der Landmarke vorgelesen." },
+				menuLabel: { description: "Wie die Menüschaltfläche heißt, die sie öffnet." },
+			},
+			presets: {
+				default: "Breit",
+				narrow: "Schmal",
+				narrowOpen: "Schmal, Menü offen",
+			},
+			slots: {
+				header: "Was oben quer steht: die Marke, Steuerelemente für die ganze App.",
+				nav: "Die Navigation an der Seite, meist eine SideNav.",
+				default: "Die Seite.",
+				aside: "Etwas neben der Seite: Details, Hilfe, Aktivität.",
+				footer: "Was unten steht.",
+			},
+			demo: {
+				brand: "Simba Mail",
+				sections: "Ordner",
+				inbox: "Posteingang",
+				sent: "Gesendet",
+				drafts: "Entwürfe",
+				page: "Hier steht die Seite.",
+				footer: "Eine Fußzeile",
+			},
+		},
+		"scroll-area": {
+			name: "Scrollbereich",
+			description:
+				"Ein Bereich, der für sich scrollt und das Scrollen bei sich behält. Benannt ist er eine Region mit eigenem Tab-Stopp, damit auch die Tastatur scrollen kann.",
+			props: {
+				direction: { description: "In welche Richtung er scrollt." },
+				maxHeight: { description: "Wie hoch er höchstens wird, bevor er scrollt: eine CSS-Länge oder Pixel." },
+				label: {
+					description: "Was er enthält; wird als Name einer Region vorgelesen. Benannt bekommt er einen Tab-Stopp.",
+				},
+				contain: { description: "Ein Wischen, das das Ende erreicht, scrollt nicht die Seite dahinter weiter." },
+			},
+			presets: {
+				default: "Nach unten",
+				horizontal: "Quer",
+			},
+			slots: {
+				default: "Was gescrollt wird.",
+			},
+			demo: {
+				row: "Zeile %{n}",
+			},
+		},
+		toolbar: {
+			name: "Werkzeugleiste",
+			description:
+				"Eine Reihe von Bedienelementen, die die Tastatur als einen Stopp behandelt: Tab führt zum zuletzt benutzten, die Pfeiltasten wechseln zwischen ihnen, Tab verlässt die Leiste. Textfelder behalten ihre Pfeiltasten.",
+			props: {
+				label: { description: "Wofür die Bedienelemente sind; wird als Name vorgelesen. Nötig, wenn es mehrere gibt." },
+				wrap: {
+					description: "Bedienelemente, die nicht passen, kommen in eine neue Zeile, statt abgeschnitten zu werden.",
+				},
+				gap: {
+					description: "Der Abstand zwischen den Bedienelementen: eine Spectrum-Abstandsstufe oder ein CSS-Wert.",
+				},
+				plainTabbing: { description: "Schaltet die Pfeiltasten ab; jedes Bedienelement bleibt ein eigener Tab-Stopp." },
+			},
+			presets: {
+				default: "Pfeiltasten",
+				plainTabbing: "Jedes Element ein Tab-Stopp",
+			},
+			slots: {
+				default: "Die Bedienelemente, der Reihe nach.",
+			},
+			demo: {
+				bold: "Fett",
+				italic: "Kursiv",
+				underline: "Unterstrichen",
+				style: "Stil",
+				body: "Fließtext",
+				heading: "Überschrift",
+				find: "Suchen",
+			},
+		},
+		container: {
+			name: "Container",
+			description:
+				"Hält Inhalte auf lesbarer Breite, mit Abstand zu beiden Seiten. S ist eine Lesespalte, M eine Seite mit Formularen, L eine Seite mit Tabellen – oder eine eigene Breite.",
+			props: {
+				size: { description: "Wie breit der Inhalt werden darf." },
+				maxWidth: { description: "Eine eigene Breite statt der Größe: eine CSS-Länge oder Pixel." },
+				padding: { description: "Abstand zu beiden Seiten – alles, was ein schmales Fenster bekommt." },
+				centered: { description: "In der Mitte statt am Anfang." },
+			},
+			presets: {
+				default: "Breite Seite",
+				reading: "Lesespalte",
+				own: "Eigene Breite",
+			},
+			slots: {
+				default: "Der Seiteninhalt.",
+			},
+			demo: {
+				content: "Inhalt",
+			},
+		},
+		"page-header": {
+			name: "Seitenkopf",
+			description:
+				"Der Titel einer Seite, eine Zeile, wozu sie dient, und ihre Aktionen in derselben Zeile. Die Aktionen rutschen unter den Titel, wenn der Kopf – nicht das Fenster – zu schmal wird.",
+			props: {
+				heading: { description: "Der Titel der Seite." },
+				description: { description: "Ein, zwei Sätze unter dem Titel." },
+				level: { description: "Welche Überschriftenebene sie in der Gliederung ist; der Titel der Seite ist ihre h1." },
+				size: { description: "Wie groß der Titel ist, in der Überschriftenskala von Spectrum." },
+				divider: { description: "Eine Linie unter dem ganzen Kopf, zwischen ihm und der Seite." },
+			},
+			presets: {
+				default: "Mit Aktion",
+				divider: "Mit Trennlinie",
+				small: "Abschnittsgröße",
+			},
+			slots: {
+				actions: "Schaltflächen für das, was auf der Seite möglich ist, am Ende der Titelzeile.",
+				default: "Alles unter dem ganzen Kopf: Brotkrumen, Tabs.",
+			},
+			demo: {
+				action: "Verfassen",
+			},
+		},
+		"visually-hidden": {
+			name: "Visuell verborgen",
+			description:
+				"Text, den ein Screenreader vorliest und die Seite nicht zeigt: der Name einer Spalte über Kästchen, was ein Symbol tut. Mit focusable erscheint er, sobald Tab ihn erreicht – wie ein Sprunglink.",
+			props: {
+				focusable: {
+					description: "Sichtbar, solange etwas darin den Tastaturfokus hat: ein Link „Zum Inhalt springen“.",
+				},
+			},
+			slots: { default: "Der zu verbergende Text oder Link." },
+			presets: {
+				default: "Verborgener Text",
+				skipLink: "Sprunglink",
+			},
+			demo: {
+				note: "Hier ist nichts zu sehen, aber ein Screenreader liest „Drei neue Nachrichten“.",
+				hidden: "Drei neue Nachrichten",
+				tab: "Drücke Tab: Der Link darunter erscheint, solange er den Fokus hat.",
+				skip: "Zum Inhalt springen",
+			},
+		},
+		box: {
+			name: "Box",
+			description:
+				"Eine Fläche für Inhalte: eine der Hintergrundebenen von Spectrum, mit Innenabstand und meist einem Rand. Card bringt Überschrift und Aktionen mit; Well ist der vertiefte Rahmen.",
+			props: {
+				layer: {
+					description:
+						"Welcher Spectrum-Hintergrund sie füllt: die Seite (Basis), ein Panel darauf (1), etwas darauf (2) oder keiner.",
+				},
+				padding: { description: "Innenabstand: eine Spectrum-Abstandsstufe oder ein CSS-Abstandswert." },
+				bordered: { description: "Eine Linie um den Rand, im Grau einer Spectrum-Karte." },
+				radius: { description: "Wie rund die Ecken sind." },
+				label: {
+					description:
+						"Was die Box enthält; wird als Name eines Bereichs vorgelesen, zu dem ein Screenreader springen kann.",
+				},
+			},
+			slots: { default: "Was die Box enthält." },
+			presets: {
+				default: "Panel",
+				layer2: "Auf einem Panel",
+				elevated: "Erhöht",
+				region: "Benannter Bereich",
+			},
+			demo: {
+				text: "Auf einer Box kann alles Mögliche liegen.",
+			},
+		},
+		spacer: {
+			name: "Spacer",
+			description:
+				"Platz in einem Flex: der ganze Rest, der Folgendes ans andere Ende schiebt, oder eine feste Menge. Ein Screenreader überspringt ihn.",
+			props: {
+				size: {
+					description:
+						"Leer: der ganze restliche Platz. Gesetzt: genau so viel, als Spectrum-Abstandsstufe oder CSS-Wert.",
+				},
+			},
+			presets: {
+				default: "Der ganze Rest",
+				fixed: "Eine feste Menge",
+			},
+		},
+		grid: {
+			name: "Grid",
+			description:
+				"Legt seine Kinder in Spalten: eine feste Anzahl, so viele wie passen, oder selbst bemessene. Es kann zu einer Spalte werden, wenn es selbst – nicht das Fenster – zu schmal wird.",
+			props: {
+				columns: {
+					description:
+						"Wie viele Spalten ('3'), 'auto' für so viele, wie bei minItemWidth passen, oder die Spalten selbst ('2fr 1fr').",
+				},
+				minItemWidth: { description: "Die kleinste Spaltenbreite bei columns 'auto': eine CSS-Länge oder Pixel." },
+				gap: { description: "Der Abstand zwischen den Zellen, wie bei Flex." },
+				rowGap: { description: "Der Abstand zwischen Zeilen, wenn er von gap abweicht." },
+				align: { description: "Wie die Zellen in ihren Zeilen ausgerichtet sind." },
+				stackBelow: {
+					description:
+						"Unter dieser Breite – der eigenen, nicht der des Fensters – wird es einspaltig. Eine CSS-Länge oder Pixel.",
+				},
+				list: { description: "Die Kinder sind die Einträge einer Liste, die ein Screenreader mitzählt." },
+				label: { description: "Wie das Grid oder die Liste heißt; wird als Name vorgelesen." },
+			},
+			slots: { default: "Die in Spalten anzuordnenden Kinder." },
+			presets: {
+				default: "So viele wie passen",
+				three: "Drei Spalten",
+				split: "Teilung, die stapelt",
+				sidebar: "Fest und flexibel",
+			},
+		},
+		flex: {
+			name: "Flex",
+			description:
+				"Legt seine Kinder in eine Zeile oder Spalte, mit Abstand dazwischen. Es hat keinen eigenen Store und kostet daher etwa so viel wie ein div.",
+			props: {
+				direction: { description: "Ob die Kinder in einer Zeile oder einer Spalte stehen." },
+				gap: {
+					description:
+						"Der Abstand zwischen den Kindern: eine Spectrum-Abstandsstufe ('300') oder ein beliebiger CSS-Abstandswert ('1rem', 'clamp(…)').",
+				},
+				align: { description: "Wie die Kinder quer zur Richtung ausgerichtet sind." },
+				justify: { description: "Wie die Kinder den Platz entlang der Richtung aufteilen." },
+				wrap: { description: "Kinder, die nicht passen, kommen in eine neue Zeile." },
+				inline: { description: "Steht im Textfluss, so breit wie seine Kinder, statt eine eigene Zeile einzunehmen." },
+				padding: { description: "Abstand zum Rand, wie bei gap; bis zu vier Werte wie bei CSS-padding." },
+				list: { description: "Die Kinder sind die Einträge einer Liste, die ein Screenreader mitzählt." },
+				label: { description: "Wie die Gruppe oder Liste heißt; wird als Name vorgelesen." },
+			},
+			slots: { default: "Die anzuordnenden Kinder." },
+			presets: {
+				default: "Standard",
+				column: "Spalte",
+				toolbar: "Enden auseinander",
+				wrapping: "Umbrechend",
+				css: "CSS-Werte",
+			},
+		},
 		"time-field": {
 			name: "Zeitfeld",
 			description:
@@ -1542,6 +1871,10 @@ const de: Messages = {
 			description:
 				"Ein Feld mit Lupe und einem Kreuz zum Leeren. Es kann beim Tippen Vorschläge anbieten und bereits Gesuchtes als Chips behalten.",
 			props: {
+				ariaLabel: {
+					description:
+						"Wie das Feld heißt, wenn kein sichtbares Label da ist; wird als Name vorgelesen – etwa in einer Werkzeugleiste.",
+				},
 				clearable: { description: "Zeichnet das Kreuz, das die Suche leert." },
 				value: { description: "Was im Feld steht." },
 				placeholder: { description: "Die grauen Worte im leeren Feld." },
@@ -4385,6 +4718,10 @@ const de: Messages = {
 			description:
 				"Aktionsschaltflächen sind die kleinen Schaltflächen in Symbolleisten und Aktionsgruppen. Anders als ein Button haben sie einen eigenen Zustand – ausgewählt oder nicht – passend für „Fett“, „Listenansicht“, „Raster anzeigen“.",
 			props: {
+				controls: {
+					description:
+						"Die id dessen, was die Schaltfläche ein- und ausblendet. Gesetzt wird selected als auf- oder zugeklappt statt als gedrückt vorgelesen.",
+				},
 				hasPopup: {
 					description:
 						"Was der Button öffnet, für Screenreader (`aria-haspopup`): `menu`, `listbox`, `tree`, `grid` oder `dialog`, oder `true` für ein Menü. Sichtbar ändert sich nichts; das Eckzeichen zeichnet `hold`.",

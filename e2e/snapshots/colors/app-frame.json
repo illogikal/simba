@@ -1,0 +1,155 @@
+{
+	"presets": [
+		"Wide",
+		"Narrow",
+		"Narrow, menu open"
+	],
+	"rows": {
+		"spectrum-AppFrame: rgb(255, 255, 255) | rgb(41, 41, 41) | rgb(41, 41, 41) | rgb(0, 0, 0)": {
+			"every preset": "light, express"
+		},
+		"spectrum-AppFrame-header: rgb(255, 255, 255) | rgb(41, 41, 41) | rgb(41, 41, 41) | rgb(0, 0, 0)": {
+			"every preset": "light, express"
+		},
+		"spectrum-AppFrame-headerContent: rgba(0, 0, 0, 0) | rgb(41, 41, 41) | rgb(41, 41, 41) | rgb(0, 0, 0)": {
+			"every preset": "light, express"
+		},
+		"spectrum-AppFrame-body: rgba(0, 0, 0, 0) | rgb(41, 41, 41) | rgb(41, 41, 41) | rgb(0, 0, 0)": {
+			"every preset": "light, express"
+		},
+		"spectrum-AppFrame-nav: rgba(0, 0, 0, 0) | rgb(41, 41, 41) | rgb(41, 41, 41) | rgb(0, 0, 0)": {
+			"Wide": "light, express"
+		},
+		"spectrum-SideNav-host: rgba(0, 0, 0, 0) | rgb(41, 41, 41) | rgb(41, 41, 41) | rgb(0, 0, 0)": {
+			"every preset": "light, express"
+		},
+		"spectrum-SideNav: rgba(0, 0, 0, 0) | rgb(41, 41, 41) | rgb(41, 41, 41) | rgb(0, 0, 0)": {
+			"every preset": "light ×4, express ×4"
+		},
+		"spectrum-SideNav-item: rgba(0, 0, 0, 0) | rgb(41, 41, 41) | rgb(41, 41, 41) | rgb(0, 0, 0)": {
+			"every preset": "light ×3, express ×3"
+		},
+		"spectrum-SideNav-itemLink: rgb(233, 233, 233) | rgb(0, 0, 0) | rgb(41, 41, 41) | rgb(0, 0, 0)": {
+			"every preset": "light, express"
+		},
+		"spectrum-SideNav-link-text: rgba(0, 0, 0, 0) | rgb(41, 41, 41) | rgb(41, 41, 41) | rgb(0, 0, 0)": {
+			"every preset": "light ×3, express ×3"
+		},
+		"spectrum-SideNav-itemLink: rgba(0, 0, 0, 0) | rgb(0, 0, 0) | rgb(41, 41, 41) | rgb(0, 0, 0)": {
+			"every preset": "light ×2, express ×2"
+		},
+		"spectrum-AppFrame-underlay: rgba(0, 0, 0, 0.4) | rgb(41, 41, 41) | rgb(41, 41, 41) | rgb(0, 0, 0)": {
+			"every preset": "light, express"
+		},
+		"spectrum-AppFrame-main: rgba(0, 0, 0, 0) | rgb(41, 41, 41) | rgb(41, 41, 41) | rgb(0, 0, 0)": {
+			"every preset": "light, express"
+		},
+		"spectrum-AppFrame-aside: rgba(0, 0, 0, 0) | rgb(41, 41, 41) | rgb(41, 41, 41) | rgb(0, 0, 0)": {
+			"Wide": "light, express"
+		},
+		"spectrum-AppFrame-footer: rgba(0, 0, 0, 0) | rgb(225, 225, 225) | rgb(41, 41, 41) | rgb(0, 0, 0)": {
+			"every preset": "light, express"
+		},
+		"spectrum-AppFrame: rgb(17, 17, 17) | rgb(219, 219, 219) | rgb(219, 219, 219) | rgb(0, 0, 0)": {
+			"every preset": "dark"
+		},
+		"spectrum-AppFrame-header: rgb(34, 34, 34) | rgb(219, 219, 219) | rgb(219, 219, 219) | rgb(0, 0, 0)": {
+			"every preset": "dark"
+		},
+		"spectrum-AppFrame-headerContent: rgba(0, 0, 0, 0) | rgb(219, 219, 219) | rgb(219, 219, 219) | rgb(0, 0, 0)": {
+			"every preset": "dark"
+		},
+		"spectrum-AppFrame-body: rgba(0, 0, 0, 0) | rgb(219, 219, 219) | rgb(219, 219, 219) | rgb(0, 0, 0)": {
+			"every preset": "dark"
+		},
+		"spectrum-AppFrame-nav: rgba(0, 0, 0, 0) | rgb(219, 219, 219) | rgb(219, 219, 219) | rgb(0, 0, 0)": {
+			"Wide": "dark"
+		},
+		"spectrum-SideNav-host: rgba(0, 0, 0, 0) | rgb(219, 219, 219) | rgb(219, 219, 219) | rgb(0, 0, 0)": {
+			"every preset": "dark"
+		},
+		"spectrum-SideNav: rgba(0, 0, 0, 0) | rgb(219, 219, 219) | rgb(219, 219, 219) | rgb(0, 0, 0)": {
+			"every preset": "dark ×4"
+		},
+		"spectrum-SideNav-item: rgba(0, 0, 0, 0) | rgb(219, 219, 219) | rgb(219, 219, 219) | rgb(0, 0, 0)": {
+			"every preset": "dark ×3"
+		},
+		"spectrum-SideNav-itemLink: rgb(44, 44, 44) | rgb(255, 255, 255) | rgb(219, 219, 219) | rgb(0, 0, 0)": {
+			"every preset": "dark"
+		},
+		"spectrum-SideNav-link-text: rgba(0, 0, 0, 0) | rgb(219, 219, 219) | rgb(219, 219, 219) | rgb(0, 0, 0)": {
+			"every preset": "dark ×3"
+		},
+		"spectrum-SideNav-itemLink: rgba(0, 0, 0, 0) | rgb(255, 255, 255) | rgb(219, 219, 219) | rgb(0, 0, 0)": {
+			"every preset": "dark ×2"
+		},
+		"spectrum-AppFrame-underlay: rgba(0, 0, 0, 0.6) | rgb(219, 219, 219) | rgb(219, 219, 219) | rgb(0, 0, 0)": {
+			"every preset": "dark"
+		},
+		"spectrum-AppFrame-main: rgba(0, 0, 0, 0) | rgb(219, 219, 219) | rgb(219, 219, 219) | rgb(0, 0, 0)": {
+			"every preset": "dark"
+		},
+		"spectrum-AppFrame-aside: rgba(0, 0, 0, 0) | rgb(219, 219, 219) | rgb(219, 219, 219) | rgb(0, 0, 0)": {
+			"Wide": "dark"
+		},
+		"spectrum-AppFrame-footer: rgba(0, 0, 0, 0) | rgb(50, 50, 50) | rgb(219, 219, 219) | rgb(0, 0, 0)": {
+			"every preset": "dark"
+		},
+		"spectrum-AppFrame-menu: rgba(0, 0, 0, 0) | rgb(41, 41, 41) | rgb(41, 41, 41) | rgb(0, 0, 0)": {
+			"Narrow": "light, express",
+			"Narrow, menu open": "light, express"
+		},
+		"spectrum-ActionButton: rgba(0, 0, 0, 0) | rgba(0, 0, 0, 0) | rgb(41, 41, 41) | rgb(0, 0, 0)": {
+			"Narrow": "light, express"
+		},
+		"spectrum-ActionButton-icon: rgba(0, 0, 0, 0) | rgb(41, 41, 41) | rgb(41, 41, 41) | rgb(41, 41, 41)": {
+			"Narrow": "light, express"
+		},
+		"spectrum-ActionButton-status: rgba(0, 0, 0, 0) | rgb(41, 41, 41) | rgb(41, 41, 41) | rgb(0, 0, 0)": {
+			"Narrow": "light, express",
+			"Narrow, menu open": "light, express"
+		},
+		"spectrum-AppFrame-nav: rgb(255, 255, 255) | rgb(41, 41, 41) | rgb(41, 41, 41) | rgb(0, 0, 0)": {
+			"Narrow": "light, express",
+			"Narrow, menu open": "light, express"
+		},
+		"spectrum-AppFrame-aside: rgba(0, 0, 0, 0) | rgb(225, 225, 225) | rgb(41, 41, 41) | rgb(0, 0, 0)": {
+			"Narrow": "light, express",
+			"Narrow, menu open": "light, express"
+		},
+		"spectrum-AppFrame-menu: rgba(0, 0, 0, 0) | rgb(219, 219, 219) | rgb(219, 219, 219) | rgb(0, 0, 0)": {
+			"Narrow": "dark",
+			"Narrow, menu open": "dark"
+		},
+		"spectrum-ActionButton: rgba(0, 0, 0, 0) | rgba(0, 0, 0, 0) | rgb(219, 219, 219) | rgb(0, 0, 0)": {
+			"Narrow": "dark"
+		},
+		"spectrum-ActionButton-icon: rgba(0, 0, 0, 0) | rgb(219, 219, 219) | rgb(219, 219, 219) | rgb(219, 219, 219)": {
+			"Narrow": "dark"
+		},
+		"spectrum-ActionButton-status: rgba(0, 0, 0, 0) | rgb(219, 219, 219) | rgb(219, 219, 219) | rgb(0, 0, 0)": {
+			"Narrow": "dark",
+			"Narrow, menu open": "dark"
+		},
+		"spectrum-AppFrame-nav: rgb(34, 34, 34) | rgb(219, 219, 219) | rgb(219, 219, 219) | rgb(0, 0, 0)": {
+			"Narrow": "dark",
+			"Narrow, menu open": "dark"
+		},
+		"spectrum-AppFrame-aside: rgba(0, 0, 0, 0) | rgb(50, 50, 50) | rgb(219, 219, 219) | rgb(0, 0, 0)": {
+			"Narrow": "dark",
+			"Narrow, menu open": "dark"
+		},
+		"spectrum-ActionButton: rgb(41, 41, 41) | rgba(0, 0, 0, 0) | rgb(248, 248, 248) | rgb(0, 0, 0)": {
+			"Narrow, menu open": "light, express"
+		},
+		"spectrum-ActionButton-icon: rgba(0, 0, 0, 0) | rgb(248, 248, 248) | rgb(248, 248, 248) | rgb(248, 248, 248)": {
+			"Narrow, menu open": "light, express"
+		},
+		"spectrum-ActionButton: rgb(219, 219, 219) | rgba(0, 0, 0, 0) | rgb(27, 27, 27) | rgb(0, 0, 0)": {
+			"Narrow, menu open": "dark"
+		},
+		"spectrum-ActionButton-icon: rgba(0, 0, 0, 0) | rgb(27, 27, 27) | rgb(27, 27, 27) | rgb(27, 27, 27)": {
+			"Narrow, menu open": "dark"
+		}
+	}
+}

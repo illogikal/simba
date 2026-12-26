@@ -2,15 +2,15 @@
 
 /** Lines of Imba in each Showcase template's folder (the template and its store). */
 export const showcaseLines: Record<string, number> = {
-	admin: 185,
-	cards: 237,
-	checkout: 282,
-	dashboard: 283,
-	files: 318,
-	forms: 268,
-	login: 165,
-	mail: 315,
-	music: 168,
-	playground: 164,
-	settings: 233,
+	admin: 186,
+	cards: 232,
+	checkout: 279,
+	dashboard: 251,
+	files: 315,
+	forms: 265,
+	login: 166,
+	mail: 317,
+	music: 169,
+	playground: 160,
+	settings: 225,
 };

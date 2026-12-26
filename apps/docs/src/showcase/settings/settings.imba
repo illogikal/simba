@@ -12,6 +12,8 @@ import { Slider } from 'simba/slider'
 import { SpacingField } from 'simba/spacing-field'
 import { Switch } from 'simba/switch'
 import { TextField } from 'simba/text-field'
+import { Flex } from 'simba/flex'
+import { Grid } from 'simba/grid'
 import { t } from '../../i18n/index'
 import { lookup, pause } from '../pretend'
 import { SettingsStore, PAGES, CHANNELS } from './settings.store'
@@ -46,13 +48,13 @@ tag SettingsPreview
 
 	<self.showcase-Settings-preview style=settings.previewStyle .is-compact=settings.compact aria-label=say('appearance.preview') role='img'>
 		<div.showcase-Settings-sample>
-			<div.showcase-Row>
+			<Flex align='center'>
 				<Avatar size='M' name=say('appearance.sampleName')>
 				<div>
 					<strong> say('appearance.sampleName')
 					<div.showcase-Muted> say('appearance.sampleRole')
 			<p> say('appearance.sampleText')
-			<div.showcase-Row>
+			<Flex align='center'>
 				<span.showcase-Settings-button> say('appearance.sampleAction')
 				<span.showcase-Settings-button.is-outline> say('appearance.sampleSecondary')
 
@@ -68,7 +70,7 @@ export tag SettingsTemplate
 			<SideNav hasIcon=yes label=say('title') value=store.page @select=(store.set('page', $1.detail.value))>
 				for page in PAGES
 					<SideNavItem value=page icon=PAGE_ICONS[page] label=say("{page}.title")>
-		<div.showcase-Panel.showcase-Stack.showcase-Settings-main>
+		<Flex.showcase-Settings-main direction='column' padding='300'>
 			<div>
 				<Heading level=3 size='M' noMargin=yes> say("{store.page}.title")
 				<p.showcase-Muted> say("{store.page}.subtitle")
@@ -78,8 +80,8 @@ export tag SettingsTemplate
 					@input.self=(store.set('name', $1.detail.value))>
 				<Picker fullWidth=yes label=say('general.timezone') value=store.timezone options=zones! @change.self=(store.set('timezone', $1.detail.value))>
 			elif store.page == 'appearance'
-				<div.showcase-Settings-look>
-					<div.showcase-Stack>
+				<Grid.showcase-Settings-look columns='2' gap='500' align='start' stackBelow='560'>
+					<Flex direction='column'>
 						<SettingsField title=say('appearance.accent') help=say('appearance.accentHelp')>
 							<ColorField fullWidth=yes label=say('appearance.accent') value=store.accent palette=['#3b63fb', '#7e4bff', '#e8833a', '#2d9d78', '#d7373f']
 								@change.self=(store.set('accent', $1.detail.value))>
@@ -94,7 +96,7 @@ export tag SettingsTemplate
 								@input.self=(store.set('radius', $1.detail.value))>
 						<Switch label=say('appearance.compact') checked=store.compact @change.self=(store.set('compact', $1.detail.checked))>
 						<Switch label=say('appearance.motion') checked=store.reduceMotion @change.self=(store.set('reduceMotion', $1.detail.checked))>
-					<div.showcase-Stack>
+					<Flex direction='column'>
 						<p.showcase-Muted> say('appearance.preview')
 						<SettingsPreview settings=store>
 						<div> <Button variant='secondary' treatment='outline' disabled=!store.changed @click=store.resetLook!> say('appearance.reset')
@@ -107,7 +109,7 @@ export tag SettingsTemplate
 				<Slider range=yes label=say('notifications.hours') min=0 max=24 step=1 value=store.dayStart secondValue=store.dayEnd showValue=yes
 					@input.self=(store.update({ dayStart: $1.detail.value, dayEnd: $1.detail.secondValue }))>
 				<p.showcase-Muted> say('notifications.hoursText', from: store.dayStart, to: store.dayEnd)
-			<div.showcase-Row.showcase-Settings-actions>
+			<Flex.showcase-Settings-actions align='center'>
 				<Button variant='accent' action=save.bind(self) successLabel=say('saved')> say('save')
 
 connectStore(SettingsTemplate, SettingsStore)
@@ -120,12 +122,6 @@ global css .showcase-Settings-nav
 
 global css .showcase-Settings-main
 	max-inline-size: 60rem
-
-global css .showcase-Settings-look
-	display: grid
-	grid-template-columns: minmax(0, 1fr) minmax(0, 1fr)
-	gap: var(--spectrum-spacing-500)
-	align-items: start
 
 global css .showcase-Settings-field
 	align-items: flex-end
@@ -169,7 +165,3 @@ global css .showcase-Settings-button.is-outline
 	background-color: transparent
 	color: var(--showcase-accent)
 	box-shadow: inset 0 0 0 2px var(--showcase-accent)
-
-global css @media(max-width: 1100px)
-	.showcase-Settings-look
-		grid-template-columns: minmax(0, 1fr)

@@ -177,4 +177,4 @@ export tag TextField
 					disabled=store.disabled
 				>
 
-connectStore(TextField, TextFieldStore)
+connectStore(TextField, TextFieldStore, ['value'])

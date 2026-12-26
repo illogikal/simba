@@ -1,0 +1,413 @@
+{
+	"Wide": {
+		"top": 0,
+		"height": 770,
+		"parts": [
+			{
+				"part": "spectrum-AppFrame-header",
+				"top": 0,
+				"height": 45
+			},
+			{
+				"part": "spectrum-AppFrame-headerContent",
+				"top": 12,
+				"height": 20
+			},
+			{
+				"part": "spectrum-AppFrame-body",
+				"top": 45,
+				"height": 675
+			},
+			{
+				"part": "spectrum-AppFrame-nav",
+				"top": 45,
+				"height": 675
+			},
+			{
+				"part": "spectrum-SideNav-host",
+				"top": 61,
+				"height": 120
+			},
+			{
+				"part": "spectrum-SideNav",
+				"top": 61,
+				"height": 120
+			},
+			{
+				"part": "spectrum-SideNav-item",
+				"top": 61,
+				"height": 40
+			},
+			{
+				"part": "spectrum-SideNav-itemLink",
+				"top": 61,
+				"height": 36
+			},
+			{
+				"part": "spectrum-SideNav-link-text",
+				"top": 68,
+				"height": 20
+			},
+			{
+				"part": "spectrum-SideNav",
+				"top": 101,
+				"width": 195,
+				"height": 0
+			},
+			{
+				"part": "spectrum-SideNav-item",
+				"top": 101,
+				"height": 40
+			},
+			{
+				"part": "spectrum-SideNav-itemLink",
+				"top": 101,
+				"height": 36
+			},
+			{
+				"part": "spectrum-SideNav-link-text",
+				"top": 108,
+				"height": 20
+			},
+			{
+				"part": "spectrum-SideNav",
+				"top": 141,
+				"width": 195,
+				"height": 0
+			},
+			{
+				"part": "spectrum-SideNav-item",
+				"top": 141,
+				"height": 40
+			},
+			{
+				"part": "spectrum-SideNav-itemLink",
+				"top": 141,
+				"height": 36
+			},
+			{
+				"part": "spectrum-SideNav-link-text",
+				"top": 148,
+				"height": 20
+			},
+			{
+				"part": "spectrum-SideNav",
+				"top": 181,
+				"width": 195,
+				"height": 0
+			},
+			{
+				"part": "spectrum-AppFrame-underlay",
+				"top": 0,
+				"width": 928,
+				"height": 770
+			},
+			{
+				"part": "spectrum-AppFrame-main",
+				"top": 45,
+				"height": 675
+			},
+			{
+				"part": "spectrum-AppFrame-aside",
+				"top": -319,
+				"width": 0,
+				"height": 0
+			},
+			{
+				"part": "spectrum-AppFrame-footer",
+				"top": 720,
+				"height": 50
+			}
+		]
+	},
+	"Narrow": {
+		"top": 0,
+		"height": 320,
+		"parts": [
+			{
+				"part": "spectrum-AppFrame-header",
+				"top": 0,
+				"height": 57
+			},
+			{
+				"part": "spectrum-AppFrame-menu",
+				"top": 12,
+				"width": 32,
+				"height": 32
+			},
+			{
+				"part": "spectrum-ActionButton",
+				"top": 12,
+				"width": 32,
+				"height": 32
+			},
+			{
+				"part": "spectrum-ActionButton-icon",
+				"top": 18,
+				"width": 20,
+				"height": 20
+			},
+			{
+				"part": "spectrum-ActionButton-status",
+				"top": 11,
+				"width": 1,
+				"height": 1
+			},
+			{
+				"part": "spectrum-AppFrame-headerContent",
+				"top": 18,
+				"height": 20
+			},
+			{
+				"part": "spectrum-AppFrame-body",
+				"top": 57,
+				"height": 213
+			},
+			{
+				"part": "spectrum-AppFrame-nav",
+				"top": 0,
+				"height": 663
+			},
+			{
+				"part": "spectrum-SideNav-host",
+				"top": 16,
+				"height": 120
+			},
+			{
+				"part": "spectrum-SideNav",
+				"top": 16,
+				"height": 120
+			},
+			{
+				"part": "spectrum-SideNav-item",
+				"top": 16,
+				"height": 40
+			},
+			{
+				"part": "spectrum-SideNav-itemLink",
+				"top": 16,
+				"height": 36
+			},
+			{
+				"part": "spectrum-SideNav-link-text",
+				"top": 23,
+				"height": 20
+			},
+			{
+				"part": "spectrum-SideNav",
+				"top": 56,
+				"width": 255,
+				"height": 0
+			},
+			{
+				"part": "spectrum-SideNav-item",
+				"top": 56,
+				"height": 40
+			},
+			{
+				"part": "spectrum-SideNav-itemLink",
+				"top": 56,
+				"height": 36
+			},
+			{
+				"part": "spectrum-SideNav-link-text",
+				"top": 63,
+				"height": 20
+			},
+			{
+				"part": "spectrum-SideNav",
+				"top": 96,
+				"width": 255,
+				"height": 0
+			},
+			{
+				"part": "spectrum-SideNav-item",
+				"top": 96,
+				"height": 40
+			},
+			{
+				"part": "spectrum-SideNav-itemLink",
+				"top": 96,
+				"height": 36
+			},
+			{
+				"part": "spectrum-SideNav-link-text",
+				"top": 103,
+				"height": 20
+			},
+			{
+				"part": "spectrum-SideNav",
+				"top": 136,
+				"width": 255,
+				"height": 0
+			},
+			{
+				"part": "spectrum-AppFrame-underlay",
+				"top": 0,
+				"width": 928,
+				"height": 320
+			},
+			{
+				"part": "spectrum-AppFrame-main",
+				"top": 57,
+				"height": 213
+			},
+			{
+				"part": "spectrum-AppFrame-aside",
+				"top": -319,
+				"width": 0,
+				"height": 0
+			},
+			{
+				"part": "spectrum-AppFrame-footer",
+				"top": 270,
+				"height": 50
+			}
+		]
+	},
+	"Narrow, menu open": {
+		"top": 0,
+		"height": 320,
+		"parts": [
+			{
+				"part": "spectrum-AppFrame-header",
+				"top": 0,
+				"height": 57
+			},
+			{
+				"part": "spectrum-AppFrame-menu",
+				"top": 12,
+				"width": 32,
+				"height": 32
+			},
+			{
+				"part": "spectrum-ActionButton",
+				"top": 12,
+				"width": 32,
+				"height": 32
+			},
+			{
+				"part": "spectrum-ActionButton-icon",
+				"top": 18,
+				"width": 20,
+				"height": 20
+			},
+			{
+				"part": "spectrum-ActionButton-status",
+				"top": 11,
+				"width": 1,
+				"height": 1
+			},
+			{
+				"part": "spectrum-AppFrame-headerContent",
+				"top": 18,
+				"height": 20
+			},
+			{
+				"part": "spectrum-AppFrame-body",
+				"top": 57,
+				"height": 213
+			},
+			{
+				"part": "spectrum-AppFrame-nav",
+				"top": 0,
+				"height": 663
+			},
+			{
+				"part": "spectrum-SideNav-host",
+				"top": 16,
+				"height": 120
+			},
+			{
+				"part": "spectrum-SideNav",
+				"top": 16,
+				"height": 120
+			},
+			{
+				"part": "spectrum-SideNav-item",
+				"top": 16,
+				"height": 40
+			},
+			{
+				"part": "spectrum-SideNav-itemLink",
+				"top": 16,
+				"height": 36
+			},
+			{
+				"part": "spectrum-SideNav-link-text",
+				"top": 23,
+				"height": 20
+			},
+			{
+				"part": "spectrum-SideNav",
+				"top": 56,
+				"width": 255,
+				"height": 0
+			},
+			{
+				"part": "spectrum-SideNav-item",
+				"top": 56,
+				"height": 40
+			},
+			{
+				"part": "spectrum-SideNav-itemLink",
+				"top": 56,
+				"height": 36
+			},
+			{
+				"part": "spectrum-SideNav-link-text",
+				"top": 63,
+				"height": 20
+			},
+			{
+				"part": "spectrum-SideNav",
+				"top": 96,
+				"width": 255,
+				"height": 0
+			},
+			{
+				"part": "spectrum-SideNav-item",
+				"top": 96,
+				"height": 40
+			},
+			{
+				"part": "spectrum-SideNav-itemLink",
+				"top": 96,
+				"height": 36
+			},
+			{
+				"part": "spectrum-SideNav-link-text",
+				"top": 103,
+				"height": 20
+			},
+			{
+				"part": "spectrum-SideNav",
+				"top": 136,
+				"width": 255,
+				"height": 0
+			},
+			{
+				"part": "spectrum-AppFrame-underlay",
+				"top": 0,
+				"width": 928,
+				"height": 320
+			},
+			{
+				"part": "spectrum-AppFrame-main",
+				"top": 57,
+				"height": 213
+			},
+			{
+				"part": "spectrum-AppFrame-aside",
+				"top": -319,
+				"width": 0,
+				"height": 0
+			},
+			{
+				"part": "spectrum-AppFrame-footer",
+				"top": 270,
+				"height": 50
+			}
+		]
+	}
+}

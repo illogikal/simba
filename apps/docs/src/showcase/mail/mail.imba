@@ -13,6 +13,8 @@ import { SideNav, SideNavItem } from 'simba/side-nav'
 import { SplitView } from 'simba/split-view'
 import { Switch } from 'simba/switch'
 import { TextArea } from 'simba/text-area'
+import { Flex } from 'simba/flex'
+import { Spacer } from 'simba/spacer'
 import { i18n, t } from '../../i18n/index'
 import { lookup, pause } from '../pretend'
 import { MailStore, FOLDERS, CATEGORIES } from './mail.store'
@@ -42,12 +44,12 @@ tag MailRow
 
 	<self>
 		<button.showcase-MailRow .is-current=current .is-unread=!message.read type='button'>
-			<span.showcase-Row>
+			<Flex align='center' inline=yes>
 				<strong.showcase-Grow> words(message.id, 'from')
 				<span.showcase-Muted> ago(message.minutesAgo)
 			<span.showcase-MailRow-subject> words(message.id, 'subject')
 			<span.showcase-MailRow-preview> words(message.id, 'body')
-			<span.showcase-Row.showcase-MailRow-tags>
+			<Flex.showcase-MailRow-tags align='center' inline=yes>
 				for tagName in message.tags
 					<Badge size='S' variant=TAG_COLORS[tagName]> t("showcase.mail.tags.{tagName}")
 
@@ -61,20 +63,20 @@ tag MailReader
 
 	<self.showcase-MailReader>
 		const message = mail.open
-		<div.showcase-Row.showcase-MailReader-tools>
+		<Flex.showcase-MailReader-tools align='center'>
 			<ActionGroup quiet=yes label=t("showcase.mail.actions.label")>
 				<ActionButton item=yes quiet=yes icon='Archive' label=t("showcase.mail.actions.archive") hideLabel=yes disabled=!message @click=mail.move('archive')>
 				<ActionButton item=yes quiet=yes icon='ReportAbuse' label=t("showcase.mail.actions.junk") hideLabel=yes disabled=!message @click=mail.move('junk')>
 				<ActionButton item=yes quiet=yes icon='Delete' label=t("showcase.mail.actions.trash") hideLabel=yes disabled=!message @click=mail.move('trash')>
 				<ActionButton item=yes quiet=yes icon='Clock' label=t("showcase.mail.actions.snooze") hideLabel=yes disabled=!message>
-			<span.showcase-Grow>
+			<Spacer>
 			<ActionGroup quiet=yes label=t("showcase.mail.actions.respond")>
 				<ActionButton item=yes quiet=yes icon='Comment' label=t("showcase.mail.actions.reply") hideLabel=yes disabled=!message>
 				<ActionButton item=yes quiet=yes icon='Share' label=t("showcase.mail.actions.forward") hideLabel=yes disabled=!message>
 				<ActionButton item=yes quiet=yes icon='Email' label=t("showcase.mail.actions.unread") hideLabel=yes disabled=!message @click=mail.markUnread!>
 		<Divider size='S'>
 		if message
-			<div.showcase-Row.showcase-MailReader-head>
+			<Flex.showcase-MailReader-head align='center'>
 				<Avatar size='L' name=words(message.id, 'from') src=(PHOTOS[message.id] or '')>
 				<div.showcase-Grow>
 					<Heading level=3 size='S' noMargin=yes> words(message.id, 'from')
@@ -89,9 +91,9 @@ tag MailReader
 			<form.showcase-Stack.showcase-Fill.showcase-MailReader-reply @submit.prevent>
 				<TextArea fullWidth=yes rows=4 label=t("showcase.mail.replyLabel", name: words(message.id, 'from'))
 					value=mail.reply @input.self=(mail.set('reply', $1.detail.value))>
-				<div.showcase-Row>
+				<Flex align='center'>
 					<Switch label=t("showcase.mail.mute") checked=mail.muted @change.self=(mail.set('muted', $1.detail.checked))>
-					<span.showcase-Grow>
+					<Spacer>
 					<Button variant='accent' size='S' disabled=!mail.reply.trim! action=send.bind(self) successLabel=t("showcase.mail.sent")>
 						t("showcase.mail.send")
 		else
@@ -105,7 +107,7 @@ export tag MailTemplate
 	<self.showcase-Window.showcase-Mail>
 		const list = store.listFor(textOf)
 		<SplitView sizes=[20, 34, 46] min=14 label=t("showcase.mail.panes")>
-			<div.showcase-Panel.showcase-Stack.showcase-Mail-nav>
+			<Flex.showcase-Mail-nav direction='column' padding='300'>
 				<Picker label=t("showcase.mail.account") fullWidth=yes quiet=yes value=store.account
 					options="work={t('showcase.mail.accounts.work')},personal={t('showcase.mail.accounts.personal')}"
 					@change.self=(store.set('account', $1.detail.value))>
@@ -116,8 +118,8 @@ export tag MailTemplate
 					<SideNavItem heading=t("showcase.mail.categories.label")>
 						for category in CATEGORIES
 							<SideNavItem value=category icon=CATEGORY_ICONS[category] label=t("showcase.mail.categories.{category}")>
-			<div.showcase-Panel.showcase-Stack.showcase-Fill.showcase-Mail-list>
-				<div.showcase-Row>
+			<Flex.showcase-Fill.showcase-Mail-list direction='column' padding='300'>
+				<Flex align='center'>
 					<Heading.showcase-Grow level=2 size='M' noMargin=yes> t("showcase.mail.folders.{store.folder}")
 					if store.unreadIn(store.folder)
 						<Badge size='S' variant='accent'> t("showcase.mail.unreadCount", count: store.unreadIn(store.folder))

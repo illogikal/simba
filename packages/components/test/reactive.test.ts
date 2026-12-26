@@ -1,0 +1,308 @@
+import { afterEach, describe, expect, test } from "bun:test";
+import { types } from "mobx-state-tree";
+import { connectStore, reactive, storeActions, storeWarnings } from "../src/lib/store-tag";
+
+/**
+ * `reactive` and `connectStore` replace `render` and `unmount` on a prototype. Applied twice they
+ * would wrap their own wrapper, so each marks the prototype and refuses the second time — the
+ * failure that guard prevents is a tag rendering twice for one change, which looks like a
+ * performance problem rather than a bug.
+ */
+
+const Counter = types
+	.model("ReactiveTestStore", { n: types.optional(types.number, 0) })
+	.actions((store) => ({ ...storeActions(store) }));
+
+/** Stands in for an Imba tag: a prototype with `render` and `unmount`, nothing else. */
+function fakeTag(name: string, render: () => unknown) {
+	// Only counters as fields: a field named `render` would shadow the prototype's method on
+	// every instance, and the wrapping would never be reached.
+	const Tag = class {
+		renders = 0;
+		unmounts = 0;
+	} as unknown as {
+		new (): unknown;
+		prototype: Record<string, unknown>;
+		name: string;
+	};
+	Object.defineProperty(Tag, "name", { value: name });
+	Tag.prototype.render = function (this: { renders: number }) {
+		this.renders += 1;
+		return render.call(this);
+	};
+	Tag.prototype.unmount = function (this: { unmounts: number }) {
+		this.unmounts += 1;
+	};
+	return Tag;
+}
+
+/** Counts `imba.commit()` calls while `body` runs, then puts back whatever was there. */
+function commits(body: () => void): number {
+	const had = (globalThis as { imba?: unknown }).imba;
+	let count = 0;
+	(globalThis as { imba?: unknown }).imba = { commit: () => (count += 1) };
+	try {
+		body();
+	} finally {
+		(globalThis as { imba?: unknown }).imba = had;
+	}
+	return count;
+}
+
+afterEach(() => {
+	delete (globalThis as { imba?: unknown }).imba;
+});
+
+describe("reactive", () => {
+	test("applying it twice leaves the first wrapping in place", () => {
+		const Tag = fakeTag("Twice", () => "x");
+		reactive(Tag);
+		const wrapped = Tag.prototype.render;
+		const wrappedUnmount = Tag.prototype.unmount;
+		reactive(Tag);
+		expect(Tag.prototype.render).toBe(wrapped);
+		expect(Tag.prototype.unmount).toBe(wrappedUnmount);
+	});
+
+	test("the tag's own render still runs, once per call", () => {
+		const Tag = fakeTag("Once", () => "x");
+		reactive(Tag);
+		reactive(Tag);
+		const tag = new Tag() as { render(): unknown; renders: number };
+		expect(tag.render()).toBe("x");
+		expect(tag.renders).toBe(1);
+	});
+
+	test("a change to something the render read asks for one redraw", () => {
+		const store = Counter.create({});
+		const Tag = fakeTag("Reads", function (this: unknown) {
+			return store.n;
+		});
+		reactive(Tag);
+		const tag = new Tag() as { render(): unknown };
+		const drawn = commits(() => {
+			tag.render();
+			store.set("n", 1);
+		});
+		expect(drawn).toBe(1);
+	});
+
+	test("applied twice, one change is still one redraw", () => {
+		const store = Counter.create({});
+		const Tag = fakeTag("ReadsTwice", function (this: unknown) {
+			return store.n;
+		});
+		reactive(Tag);
+		reactive(Tag);
+		const tag = new Tag() as { render(): unknown };
+		const drawn = commits(() => {
+			tag.render();
+			store.set("n", 1);
+		});
+		expect(drawn).toBe(1);
+	});
+
+	test("a change to something it did not read asks for nothing", () => {
+		const read = Counter.create({});
+		const ignored = Counter.create({});
+		const Tag = fakeTag("ReadsOne", function (this: unknown) {
+			return read.n;
+		});
+		reactive(Tag);
+		const tag = new Tag() as { render(): unknown };
+		const drawn = commits(() => {
+			tag.render();
+			ignored.set("n", 1);
+		});
+		expect(drawn).toBe(0);
+	});
+
+	test("the tag's own unmount still runs, and stops the watching", () => {
+		const store = Counter.create({});
+		const Tag = fakeTag("Unmounts", function (this: unknown) {
+			return store.n;
+		});
+		reactive(Tag);
+		const tag = new Tag() as { render(): unknown; unmount(): void; unmounts: number };
+		const drawn = commits(() => {
+			tag.render();
+			tag.unmount();
+			store.set("n", 1);
+		});
+		expect(tag.unmounts).toBe(1);
+		expect(drawn).toBe(0);
+	});
+
+	test("it adds no properties of the store's own", () => {
+		const Tag = fakeTag("Bare", () => "x");
+		const before = Object.getOwnPropertyNames(Tag.prototype).sort();
+		reactive(Tag);
+		expect(Object.getOwnPropertyNames(Tag.prototype).sort()).toEqual(before);
+		expect("store" in Tag.prototype).toBe(false);
+		expect("n" in Tag.prototype).toBe(false);
+	});
+
+	test("a tag with no render of its own is left alone", () => {
+		const Tag = class {};
+		expect(() => reactive(Tag)).not.toThrow();
+		expect(Object.hasOwn(Tag.prototype, "render")).toBe(false);
+	});
+
+	// A subclass declaring its own render shadows the base's wrapped one, so it must still be
+	// wrapped; the mark is read as an own property for exactly this reason.
+	test("a subclass with its own render is wrapped too", () => {
+		const Base = fakeTag("Base", () => "base");
+		reactive(Base);
+		const Sub = { prototype: Object.create(Base.prototype) as Record<string, unknown>, name: "Sub" };
+		Sub.prototype.render = function (this: { renders: number }) {
+			this.renders += 1;
+			return "sub";
+		};
+		const own = Sub.prototype.render;
+		reactive(Sub);
+		expect(Sub.prototype.render).not.toBe(own);
+		// the base's mark is visible through the chain, but only its own stops a class
+		expect(Object.hasOwn(Sub.prototype, "render")).toBe(true);
+	});
+});
+
+describe("connectStore keeps its own guard", () => {
+	test("applying it twice leaves the first wrapping in place", () => {
+		const Tag = fakeTag("Connected", function (this: { store: { n: number } }) {
+			return this.store.n;
+		});
+		connectStore(Tag, Counter);
+		const render = Tag.prototype.render;
+		const mount = Tag.prototype.mount;
+		connectStore(Tag, Counter);
+		expect(Tag.prototype.render).toBe(render);
+		expect(Tag.prototype.mount).toBe(mount);
+	});
+
+	test("it still gives the tag a store and a property per field", () => {
+		const Tag = fakeTag("WithStore", function (this: { store: { n: number } }) {
+			return this.store.n;
+		});
+		connectStore(Tag, Counter);
+		const tag = new Tag() as { store: { n: number }; n: number };
+		expect(tag.store.n).toBe(0);
+		tag.n = 4;
+		expect(tag.store.n).toBe(4);
+	});
+
+	test("reactive before connectStore does not stop the store being added", () => {
+		const Tag = fakeTag("BothWays", function (this: { store: { n: number } }) {
+			return this.store.n;
+		});
+		reactive(Tag);
+		connectStore(Tag, Counter);
+		const tag = new Tag() as { store: { n: number }; n: number };
+		expect(tag.store.n).toBe(0);
+		tag.n = 2;
+		expect(tag.store.n).toBe(2);
+	});
+});
+
+describe("the value-field guard", () => {
+	/**
+	 * Collects what `storeWarnings` would print while `body` runs.
+	 *
+	 * It turns the warnings on itself rather than trusting the setting it finds: `stores.test.ts`
+	 * and `server-render.test.ts` both switch them off at module level, and one `bun test` run
+	 * shares the module between every file, so this read `false` in a full run and passed only
+	 * when the file was run alone.
+	 */
+	function warnings(body: () => void): string[] {
+		const said: string[] = [];
+		const wasEnabled = storeWarnings.enabled;
+		const had = console.warn;
+		storeWarnings.enabled = true;
+		console.warn = (message: string) => said.push(message);
+		try {
+			body();
+		} finally {
+			console.warn = had;
+			storeWarnings.enabled = wasEnabled;
+		}
+		return said;
+	}
+
+	function guardedTag(name: string) {
+		const Tag = fakeTag(name, function (this: { store: { n: number } }) {
+			return this.store.n;
+		});
+		connectStore(Tag, Counter, ["n"]);
+		return new Tag() as { n: number; store: { n: number; set(k: string, v: unknown): boolean } };
+	}
+
+	test("the first value from a prop is not a clobber", () => {
+		const said = warnings(() => {
+			guardedTag("First").n = 7;
+		});
+		expect(said).toEqual([]);
+	});
+
+	test("a prop re-applying what it already applied says nothing", () => {
+		const tag = guardedTag("Same");
+		const said = warnings(() => {
+			tag.n = 3;
+			tag.n = 3;
+			tag.n = 3;
+		});
+		expect(said).toEqual([]);
+	});
+
+	// The controlled pattern: the component writes, the page hears about it and passes the same
+	// value back. The store has moved on from what the prop last wrote, but it agrees with what
+	// the prop is writing now, so page and component do not actually disagree.
+	test("the page echoing back what the component reported says nothing", () => {
+		const tag = guardedTag("Echo");
+		const said = warnings(() => {
+			tag.n = 0; // the page's first render
+			tag.store.set("n", 5); // the component, because someone used it
+			tag.n = 5; // the page, having heard about it
+		});
+		expect(said).toEqual([]);
+	});
+
+	test("a prop overwriting what the component put there is reported", () => {
+		const tag = guardedTag("Clobber");
+		const said = warnings(() => {
+			tag.n = 0;
+			tag.store.set("n", 5); // someone typed
+			tag.n = 9; // the page disagrees, and wins
+		});
+		expect(said.length).toBe(1);
+		expect(said[0]).toContain("Clobber.n");
+		expect(said[0]).toContain("9");
+		expect(said[0]).toContain("5");
+	});
+
+	test("a field the component never declared is nobody's business", () => {
+		const Tag = fakeTag("Unguarded", function (this: { store: { n: number } }) {
+			return this.store.n;
+		});
+		connectStore(Tag, Counter); // no values named
+		const tag = new Tag() as { n: number; store: { set(k: string, v: unknown): boolean } };
+		const said = warnings(() => {
+			tag.n = 0;
+			tag.store.set("n", 5);
+			tag.n = 9;
+		});
+		expect(said).toEqual([]);
+	});
+
+	test("two tags do not share what their props wrote", () => {
+		const Tag = fakeTag("Shared", function (this: { store: { n: number } }) {
+			return this.store.n;
+		});
+		connectStore(Tag, Counter, ["n"]);
+		const one = new Tag() as { n: number };
+		const two = new Tag() as { n: number };
+		const said = warnings(() => {
+			one.n = 1;
+			two.n = 2; // its own first write, not a clobber of one's
+		});
+		expect(said).toEqual([]);
+	});
+});

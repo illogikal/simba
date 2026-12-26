@@ -1,0 +1,15 @@
+{
+	"presets": [
+		"Wide page",
+		"Reading column",
+		"A width of its own"
+	],
+	"rows": {
+		"spectrum-Container: rgba(0, 0, 0, 0) | rgb(41, 41, 41) | rgb(41, 41, 41) | rgb(0, 0, 0)": {
+			"every preset": "light, express"
+		},
+		"spectrum-Container: rgba(0, 0, 0, 0) | rgb(219, 219, 219) | rgb(219, 219, 219) | rgb(0, 0, 0)": {
+			"every preset": "dark"
+		}
+	}
+}

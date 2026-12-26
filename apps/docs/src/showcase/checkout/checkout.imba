@@ -13,6 +13,9 @@ import { Stepper } from 'simba/stepper'
 import { TextField } from 'simba/text-field'
 import { Thumbnail } from 'simba/thumbnail'
 import { format } from 'simba/data/iban'
+import { Box } from 'simba/box'
+import { Flex } from 'simba/flex'
+import { Spacer } from 'simba/spacer'
 import { i18n, t } from '../../i18n/index'
 import { money, pause } from '../pretend'
 import { CheckoutStore, STEPS, FREE_SHIPPING } from './checkout.store'
@@ -27,26 +30,28 @@ def cost value
 tag CheckoutSummary
 	prop checkout
 
-	<self.showcase-Card.showcase-Stack.showcase-Checkout-summary>
-		<Heading level=3 size='S' noMargin=yes> say('summary.title')
-		<div.showcase-Row>
-			<span.showcase-Grow> say('summary.items', count: checkout.count)
-			<span> cost(checkout.subtotal)
-		<div.showcase-Row>
-			<span.showcase-Grow> say('summary.shipping')
-			<span> checkout.shipping ? cost(checkout.shipping) : say('summary.free')
-		<div.showcase-Row>
-			<span.showcase-Grow> say('summary.tax')
-			<span> cost(checkout.tax)
-		<Divider size='S'>
-		<div.showcase-Row.showcase-Checkout-total>
-			<span.showcase-Grow> say('summary.total')
-			<span> cost(checkout.total)
-		if checkout.toFreeShipping
-			<Meter fullWidth=yes size='S' variant='informative' label=say('summary.freeShipping') value=checkout.subtotal max=FREE_SHIPPING
-				valueLabel=say('summary.toGo', amount: cost(checkout.toFreeShipping))>
-		else
-			<p.showcase-Muted> say('summary.freeShippingDone')
+	<self.showcase-Checkout-summary>
+		<Box>
+			<Flex direction='column'>
+				<Heading level=3 size='S' noMargin=yes> say('summary.title')
+				<Flex align='center'>
+					<span.showcase-Grow> say('summary.items', count: checkout.count)
+					<span> cost(checkout.subtotal)
+				<Flex align='center'>
+					<span.showcase-Grow> say('summary.shipping')
+					<span> checkout.shipping ? cost(checkout.shipping) : say('summary.free')
+				<Flex align='center'>
+					<span.showcase-Grow> say('summary.tax')
+					<span> cost(checkout.tax)
+				<Divider size='S'>
+				<Flex.showcase-Checkout-total align='center'>
+					<span.showcase-Grow> say('summary.total')
+					<span> cost(checkout.total)
+				if checkout.toFreeShipping
+					<Meter fullWidth=yes size='S' variant='informative' label=say('summary.freeShipping') value=checkout.subtotal max=FREE_SHIPPING
+						valueLabel=say('summary.toGo', amount: cost(checkout.toFreeShipping))>
+				else
+					<p.showcase-Muted> say('summary.freeShippingDone')
 
 # A checkout in four steps — basket, delivery, payment, review — with the total kept beside
 # them. Each step decides whether Continue goes on; placing the order goes through a Button
@@ -64,7 +69,7 @@ export tag CheckoutTemplate
 		STEPS.map(do(step) say("steps.{step}")).join(',')
 
 	<self.showcase-Window.showcase-Checkout.showcase-Fill>
-		<div.showcase-Panel.showcase-Stack>
+		<Flex direction='column' padding='300'>
 			<Steplist steps=steps at=store.at interactive=yes label=say('title') @change.self=store.goTo($1.detail.at)>
 			if store.order
 				<InLineAlert variant='positive' header=say('done.title')>
@@ -73,9 +78,9 @@ export tag CheckoutTemplate
 			elif store.at == 0
 				<Heading level=2 size='M' noMargin=yes> say('cart.title')
 				if store.lines.length
-					<ul.showcase-Checkout-lines>
+					<Flex.showcase-Checkout-lines direction='column' gap='300' list=yes>
 						for line in store.lines
-							<li.showcase-Row>
+							<Flex align='center'>
 								<Thumbnail src="/images/showcase/album-{line.image}.jpg" size=700 cover=yes alt=''>
 								<div.showcase-Grow>
 									<strong> say("products.{line.id}.name")
@@ -116,9 +121,9 @@ export tag CheckoutTemplate
 					<dt> say('review.payment')
 					<dd> store.pay == 'iban' ? "{say('payment.iban')} · {format(store.iban)}" : say('payment.card')
 			unless store.order
-				<div.showcase-Row.showcase-Checkout-nav>
+				<Flex.showcase-Checkout-nav align='center'>
 					<Button variant='secondary' treatment='outline' disabled=(store.at == 0) @click=store.back!> say('back')
-					<span.showcase-Grow>
+					<Spacer>
 					if store.at < STEPS.length - 1
 						<Button variant='accent' disabled=(store.at == 0 and !store.count) @click=store.next!> say('continue')
 					else
@@ -130,14 +135,6 @@ connectStore(CheckoutTemplate, CheckoutStore)
 
 global css .showcase-Checkout
 	grid-template-columns: minmax(0, 1fr) 20rem
-
-global css .showcase-Checkout-lines
-	list-style: none
-	margin: 0
-	padding: 0
-	display: flex
-	flex-direction: column
-	gap: var(--spectrum-spacing-300)
 
 global css .showcase-Checkout-price
 	inline-size: 5rem

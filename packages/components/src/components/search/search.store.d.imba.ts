@@ -12,6 +12,7 @@ export interface SearchProps {
 	placeholder: string;
 	defaultValue: string;
 	label: string;
+	ariaLabel: string;
 	size: "S" | "M" | "L" | "XL";
 	quiet: boolean;
 	disabled: boolean;

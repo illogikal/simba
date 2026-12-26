@@ -1,4 +1,4 @@
-import { onSnapshot } from 'mobx-state-tree'
+import { reactive } from 'simba/store-tag'
 import tinycolor from 'tinycolor2'
 import { themeOverrides } from '../theme-overrides.store'
 import { ThemePanel } from '../theme-panel'
@@ -69,10 +69,8 @@ export tag ThemePage
 	draggingFile = no
 	importMessage = null
 	expanded = null
-	#off = null
 
 	def mount
-		#off = onSnapshot(themeOverrides) do imba.commit!
 		# 700px rather than the 480px most of this site breaks at: a strip of four tabs plus the
 		# bar's buttons runs out of room well before a phone's width, and the picker Spectrum
 		# swaps in is the better control from the moment the strip would wrap.
@@ -86,7 +84,6 @@ export tag ThemePage
 			imba.commit!
 
 	def unmount
-		#off..call!
 		#media..removeEventListener('change', onWidth)
 
 	def onWidth e
@@ -284,10 +281,11 @@ export tag ThemePage
 
 	# Every keystroke: keep what was typed, and write it through a beat later.
 	#
-	# The beat is the point. Writing inside the keystroke changes the store, the page's own
-	# `onSnapshot` commits, the row re-renders, and the field's `value` is re-applied from the
-	# store — which put the caret back and swallowed every character after the first, so typing
-	# `#0a7f3d` into a colour field got as far as `#`. Writing after a short idle lets the field
+	# The beat is the point. Writing inside the keystroke changes the store, the page redraws
+	# because it reads that store and is `reactive`, the row re-renders, and the field's `value`
+	# is re-applied from the store — which put the caret back and swallowed every character after
+	# the first, so typing `#0a7f3d` into a colour field got as far as `#`. Writing after a short
+	# idle lets the field
 	# hold the caret while it is being typed in, and the page still repaints as you type.
 	def liveTyped item, value
 		const key = keyFor(item)
@@ -745,3 +743,6 @@ export tag ThemePage
 					@cancel=(self.pendingTheme = null)
 				>
 					t("themePage.switchBody", name: pendingThemeName, count: themeOverrides.entries.length)
+
+# The render reads `themeOverrides` throughout; `reactive` redraws the page when they change.
+reactive(ThemePage)

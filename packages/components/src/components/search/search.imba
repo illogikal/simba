@@ -235,7 +235,7 @@ export tag Search
 						placeholder=(store.shownPlaceholder or '')
 						disabled=store.disabled
 						readOnly=store.readOnly
-						ariaLabel=(store.label ? null : 'Search')
+						ariaLabel=(store.label ? null : (store.ariaLabel or 'Search'))
 						ariaExpanded=(store.isOpen ? 'true' : 'false')
 						ariaAutoComplete='list'
 						ariaInvalid=store.ariaInvalid
@@ -313,4 +313,4 @@ export tag Search
 					disabled=store.disabled
 				>
 
-connectStore(Search, SearchStore)
+connectStore(Search, SearchStore, ['value'])

@@ -8,26 +8,13 @@ body {
  * theme (light/dark, medium/large, Express). Components themselves don't use this file.
  */
 
-/* ---------- site shell ---------- */
-.docs-Site {
-	display: grid;
-	grid-template-columns: 220px minmax(0, 1fr);
-	grid-template-rows: auto 1fr;
-	min-block-size: 100vh;
-}
-
-.docs-Site-header {
-	grid-column: 1 / -1;
-	display: flex;
-	align-items: center;
-	justify-content: space-between;
-	gap: 16px;
-	padding: 12px 24px;
-	border-block-end: 1px solid var(--spectrum-gray-200);
-	background: var(--spectrum-background-layer-2-color);
-	position: sticky;
-	inset-block-start: 0;
-	z-index: 2;
+/* ---------- site shell ----------
+   The shell is simba's AppFrame (app.imba): it lays out the header, the navigation and the page,
+   keeps the header and navigation in place, and turns the navigation into a panel on a narrow
+   window. What is left here is the docs' own: the brand, the navigation's headings and filter,
+   and the room above and below the page. */
+.docs-Site-main {
+	padding-block: 32px 64px;
 }
 
 .docs-Site-brand {
@@ -44,34 +31,6 @@ body {
 	width: 24px;
 	height: 24px;
 	object-fit: contain;
-}
-
-.docs-Site-brand small {
-	color: var(--spectrum-gray-700);
-	font-weight: var(--spectrum-regular-font-weight);
-	margin-inline-start: 6px;
-}
-
-.docs-Site-nav {
-	padding: 16px 12px;
-	border-inline-end: 1px solid var(--spectrum-gray-200);
-	/* The page itself is what scrolls — anchors, scroll-margin and every popover's placement
-	   are written against the window — so the sidebar is stuck to the top rather than made a
-	   second scroller beside a scrolling main. It sits under the header (which is sticky at 0
-	   and painted over it), and takes whatever is left of the window's height, scrolling its
-	   own list when the list is longer than that. The height comes from app.imba, which
-	   measures the header; 50px is what it is in English at the default scale, for the first
-	   paint and for a browser with no ResizeObserver. */
-	position: sticky;
-	inset-block-start: var(--docs-site-header-height, 50px);
-	/* border-box, or the 16px of padding would be added to the height and the sidebar would
-	   be taller than the space it is stuck in — which a sticky box answers by riding up out
-	   of view at the end of the page */
-	box-sizing: border-box;
-	block-size: calc(100vh - var(--docs-site-header-height, 50px));
-	overflow-y: auto;
-	/* a flick that reaches the end of the list doesn't carry on into the page behind it */
-	overscroll-behavior: contain;
 }
 
 .docs-Site-navHeading {
@@ -100,51 +59,6 @@ body {
 	margin: 4px 12px;
 	font-size: var(--spectrum-font-size-75);
 	color: var(--spectrum-gray-700);
-}
-
-/* the two SideNavs: the sidebar's own padding is their inset, so they keep none of their own */
-.docs-Site-sideNav {
-	display: block;
-}
-
-.docs-Site-main {
-	padding: 32px 40px 64px;
-	max-inline-size: 1100px;
-}
-
-@media (max-width: 760px) {
-	.docs-Site {
-		/* minmax(0, …): a wide code line or table scrolls in its box instead of widening the page */
-		grid-template-columns: minmax(0, 1fr);
-	}
-	.docs-Site-header {
-		flex-wrap: wrap;
-		padding: 12px 16px;
-	}
-	.docs-Site-nav {
-		border-inline-end: 0;
-		border-block-end: 1px solid var(--spectrum-gray-200);
-		/* on a narrow window the nav is a wrapping row above the page, not a column beside
-		   it, so it scrolls with the page like everything else */
-		position: static;
-		block-size: auto;
-		overflow: visible;
-	}
-	.docs-Site-main {
-		padding: 20px 16px 48px;
-	}
-	/* each list's rows wrap along a line rather than standing one under another */
-	.docs-Site-nav .docs-Site-sideNav ul.spectrum-SideNav.spectrum-SideNav-list {
-		flex-direction: row;
-		flex-wrap: wrap;
-		gap: 4px;
-	}
-	/* and each row is as wide as its words, not Spectrum's sidebar width */
-	.docs-Site-nav .docs-Site-sideNav .spectrum-SideNav-item > .spectrum-SideNav-itemLink {
-		inline-size: auto;
-		min-inline-size: 0;
-		max-inline-size: none;
-	}
 }
 
 /* ---------- typography ---------- */

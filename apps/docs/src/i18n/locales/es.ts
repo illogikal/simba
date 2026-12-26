@@ -16,6 +16,61 @@ const es: Messages = {
 		formSubmit: "Envío de formulario",
 		why: "Por qué simba",
 		showcase: "Showcase",
+		layouts: "Diseños",
+	},
+	layouts: {
+		title: "Diseños",
+		description:
+			"Los componentes que ordenan a los demás: filas y columnas, cuadrículas, superficies, el encabezado y la barra de herramientas de una página y el marco de toda una aplicación. Usan el espaciado de Spectrum, responden al espacio que tienen y no a la ventana, y cuestan lo mismo que un div.",
+		onThisPage: "En esta página",
+		sections: {
+			rows: "Filas y columnas",
+			grids: "Cuadrículas",
+			surfaces: "Superficies y ancho",
+			pages: "Encabezado, barra y desplazamiento de una página",
+			frame: "El marco de una aplicación",
+			values: "Valores de espaciado",
+		},
+		rows: {
+			body: "[Flex](/components/flex) coloca sus hijos en una fila o columna con espacio entre ellos, y [Spacer](/components/spacer) ocupa el espacio que queda y empuja lo siguiente al final. Con `list`, un Flex es una lista que cuenta un lector de pantalla. No hay `reverse` ni `order`: ambos muestran las cosas en un orden que el teclado no sigue.",
+		},
+		grids: {
+			body: "[Grid](/components/grid) coloca sus hijos en columnas: un número fijo, tantas como quepan con un ancho mínimo, o columnas que tú midas. `stackBelow` la convierte en una sola columna donde la propia cuadrícula se queda sin espacio, así que una cuadrícula en una tarjeta estrecha se apila aunque la ventana sea ancha. Las columnas siempre pueden encogerse, de modo que una línea larga se desplaza en su celda en lugar de ensanchar la página.",
+		},
+		surfaces: {
+			body: "[Box](/components/box) es una superficie: una de las capas de fondo de Spectrum, con espacio interior y normalmente un borde. Card le añade título y acciones, y Well es el marco hundido. [Container](/components/container) mantiene el contenido a un ancho legible, con espacio a cada lado.",
+		},
+		pages: {
+			body: "[PageHeader](/components/page-header) es el título de una página, una línea sobre para qué sirve y sus acciones, que pasan debajo del título cuando el encabezado se queda sin espacio. [Toolbar](/components/toolbar) convierte una fila de controles en una sola parada de Tab dentro de la cual se mueven las flechas, y [ScrollArea](/components/scroll-area) es una caja que se desplaza por sí sola y, con nombre, se puede desplazar con el teclado.",
+		},
+		frame: {
+			body: "[AppFrame](/components/app-frame) es el armazón de una aplicación: encabezado, navegación junto a la página, la página y, si los hay, un panel lateral y un pie, cada uno con el punto de referencia que espera un lector de pantalla. Cuando el marco es estrecho, la navegación pasa a un panel detrás de un botón de menú. Este sitio es uno; el ejemplo de abajo está contenido, así que enmarca su caja y no la ventana.",
+		},
+		values: {
+			body: "Los huecos y el relleno aceptan un número de la escala de espaciado de Spectrum —`'300'` es `--spectrum-spacing-300`, así que un tema que cambie el token mueve todos los diseños que lo usan— o cualquier valor de espaciado CSS, y ambos se mezclan en un mismo valor. Cualquier otra cosa, un color o un número sin unidad, se rechaza, con un aviso en desarrollo.",
+		},
+		demo: {
+			inbox: "Recibidos",
+			markRead: "Marcar todo leído",
+			compose: "Redactar",
+			card: "Tarjeta %{n}",
+			wide: "Dos partes del espacio",
+			narrow: "Una parte",
+			layer1: "Capa 1, con borde",
+			layer2: "Capa 2",
+			elevated: "Elevada",
+			files: "Archivos",
+			filesDescription: "Todo lo que ha compartido tu equipo.",
+			upload: "Subir",
+			tiles: "Mosaico",
+			list: "Lista",
+			find: "Buscar un archivo",
+			file: "Archivo %{n}",
+			folders: "Carpetas",
+			menu: "Menú",
+			brand: "Simba Mail",
+			sent: "Enviados",
+		},
 	},
 	data: {
 		title: "Datos estáticos",
@@ -77,6 +132,8 @@ const es: Messages = {
 		components: "Componentes",
 		guides: "Guías",
 		siteNav: "Sitio",
+		// the button that opens the navigation on a narrow window
+		menu: "Menú",
 		filterComponents: "Filtrar componentes",
 		noComponentsMatch: "Ningún componente coincide con «%{query}»",
 		home: {
@@ -193,6 +250,17 @@ const es: Messages = {
 			progress: "Progreso",
 		},
 		values: {
+			elevated: "Elevada",
+			"2": "Capa 2",
+			"1": "Capa 1",
+			base: "Base",
+			evenly: "Espacio uniforme",
+			around: "Espacio alrededor",
+			between: "Espacio entre",
+			baseline: "Línea base",
+			stretch: "Estirar",
+			column: "Columna",
+			row: "Fila",
 			clear: "Transparente",
 			heading: "Título",
 			body: "Cuerpo",
@@ -391,6 +459,267 @@ const es: Messages = {
 		},
 	},
 	components: {
+		"app-frame": {
+			name: "Marco de aplicación",
+			description:
+				"El armazón de una aplicación: encabezado, navegación lateral, la página y, si los hay, un panel lateral y un pie, cada uno con el punto de referencia que espera un lector de pantalla. Cuando el marco, no la ventana, es estrecho, la navegación pasa a un panel que abre un botón de menú.",
+			props: {
+				stickyHeader: { description: "El encabezado se queda arriba al desplazarse, y la navegación a su lado." },
+				navWidth: { description: "El ancho de la navegación junto a la página: una longitud CSS o píxeles." },
+				asideWidth: { description: "El ancho del panel lateral, si lo hay." },
+				narrowAt: {
+					description:
+						"Por debajo de este ancho —el del marco— la navegación pasa a un panel que abre un botón de menú. Vacío: nunca.",
+				},
+				navOpen: { description: "El panel está abierto (solo en estrecho)." },
+				contained: {
+					description:
+						"Llena lo que lo contiene en vez de la ventana, para una aplicación dentro de una página; el panel se desliza solo sobre el marco.",
+				},
+				navLabel: { description: "Cómo se llama la navegación; se lee como nombre del punto de referencia." },
+				menuLabel: { description: "Cómo se llama el botón de menú que la abre." },
+			},
+			presets: {
+				default: "Ancho",
+				narrow: "Estrecho",
+				narrowOpen: "Estrecho, menú abierto",
+			},
+			slots: {
+				header: "Lo que va arriba: la marca, los controles de toda la aplicación.",
+				nav: "La navegación lateral, normalmente un SideNav.",
+				default: "La página.",
+				aside: "Algo junto a la página: detalles, ayuda, actividad.",
+				footer: "Lo que va abajo.",
+			},
+			demo: {
+				brand: "Simba Mail",
+				sections: "Carpetas",
+				inbox: "Recibidos",
+				sent: "Enviados",
+				drafts: "Borradores",
+				page: "Aquí va la página.",
+				footer: "Un pie de página",
+			},
+		},
+		"scroll-area": {
+			name: "Área de desplazamiento",
+			description:
+				"Una caja que se desplaza por sí sola y no arrastra la página. Con nombre, es una región con su propia parada de Tab, para que el teclado también pueda desplazarla.",
+			props: {
+				direction: { description: "En qué sentido se desplaza." },
+				maxHeight: { description: "Lo máximo que crece antes de desplazarse: una longitud CSS o píxeles." },
+				label: { description: "Lo que contiene; se lee como nombre de una región. Con nombre, tiene parada de Tab." },
+				contain: { description: "Un desplazamiento que llega al final no sigue con la página de detrás." },
+			},
+			presets: {
+				default: "Hacia abajo",
+				horizontal: "De lado",
+			},
+			slots: {
+				default: "Lo que se desplaza.",
+			},
+			demo: {
+				row: "Fila %{n}",
+			},
+		},
+		toolbar: {
+			name: "Barra de herramientas",
+			description:
+				"Una fila de controles que el teclado trata como una sola parada: Tab entra en el último usado, las flechas se mueven entre ellos y Tab sale. Los campos de texto conservan sus flechas.",
+			props: {
+				label: {
+					description: "Para qué son los controles; se lee como nombre de la barra. Necesario si hay más de una.",
+				},
+				wrap: { description: "Los controles que no caben pasan a otra línea en lugar de cortarse." },
+				gap: { description: "El espacio entre controles: un número de Spectrum o un valor CSS." },
+				plainTabbing: { description: "Desactiva las flechas y deja cada control con su propia parada de Tab." },
+			},
+			presets: {
+				default: "Flechas",
+				plainTabbing: "Cada control, una parada de Tab",
+			},
+			slots: {
+				default: "Los controles, en orden.",
+			},
+			demo: {
+				bold: "Negrita",
+				italic: "Cursiva",
+				underline: "Subrayado",
+				style: "Estilo",
+				body: "Cuerpo",
+				heading: "Encabezado",
+				find: "Buscar",
+			},
+		},
+		container: {
+			name: "Contenedor",
+			description:
+				"Mantiene el contenido a un ancho legible, con espacio a ambos lados. S es una columna de lectura, M una página de formularios, L una página con tablas; o un ancho propio.",
+			props: {
+				size: { description: "Hasta qué ancho puede llegar el contenido." },
+				maxWidth: { description: "Un ancho propio en lugar del del tamaño: una longitud CSS o píxeles." },
+				padding: { description: "Espacio a cada lado, que es lo único que tiene una ventana estrecha." },
+				centered: { description: "En el centro en lugar de al principio." },
+			},
+			presets: {
+				default: "Página ancha",
+				reading: "Columna de lectura",
+				own: "Ancho propio",
+			},
+			slots: {
+				default: "El contenido de la página.",
+			},
+			demo: {
+				content: "Contenido",
+			},
+		},
+		"page-header": {
+			name: "Encabezado de página",
+			description:
+				"El título de una página, una línea sobre para qué sirve y sus acciones en la misma fila. Las acciones pasan debajo del título cuando el encabezado, no la ventana, se queda sin espacio.",
+			props: {
+				heading: { description: "El título de la página." },
+				description: { description: "Una o dos frases bajo el título." },
+				level: { description: "Qué nivel de encabezado es en el esquema; el título de la página es su h1." },
+				size: { description: "El tamaño del título, en la escala de encabezados de Spectrum." },
+				divider: { description: "Una línea bajo todo el encabezado, entre él y la página." },
+			},
+			presets: {
+				default: "Con una acción",
+				divider: "Con separador",
+				small: "Tamaño de sección",
+			},
+			slots: {
+				actions: "Botones para lo que se puede hacer en la página, al final de la fila del título.",
+				default: "Lo que va bajo todo el encabezado: migas de pan, pestañas.",
+			},
+			demo: {
+				action: "Redactar",
+			},
+		},
+		"visually-hidden": {
+			name: "Oculto visualmente",
+			description:
+				"Texto que lee un lector de pantalla y la página no muestra: el nombre de una columna de casillas, lo que hace un icono. Con focusable aparece al llegar con Tab, como un enlace para saltar.",
+			props: {
+				focusable: {
+					description: "Visible mientras algo dentro tiene el foco del teclado: un enlace «Saltar al contenido».",
+				},
+			},
+			slots: { default: "El texto o el enlace que se oculta." },
+			presets: {
+				default: "Texto oculto",
+				skipLink: "Enlace para saltar",
+			},
+			demo: {
+				note: "Aquí no se ve nada, pero un lector de pantalla lee «Tres mensajes nuevos».",
+				hidden: "Tres mensajes nuevos",
+				tab: "Pulsa Tab: el enlace de abajo aparece mientras tiene el foco.",
+				skip: "Saltar al contenido",
+			},
+		},
+		box: {
+			name: "Box",
+			description:
+				"Una superficie sobre la que poner cosas: una de las capas de fondo de Spectrum, con espacio interior y, normalmente, un borde. Card añade título y acciones; Well es el marco hundido.",
+			props: {
+				layer: {
+					description:
+						"Qué fondo de Spectrum la pinta: la página (base), un panel sobre ella (1), algo sobre eso (2) o ninguno.",
+				},
+				padding: { description: "Espacio interior: un número de Spectrum o cualquier valor de espaciado CSS." },
+				bordered: { description: "Una línea alrededor del borde, en el gris de las tarjetas de Spectrum." },
+				radius: { description: "Lo redondeadas que son las esquinas." },
+				label: {
+					description:
+						"Lo que contiene la caja; se lee como nombre de una región a la que puede saltar un lector de pantalla.",
+				},
+			},
+			slots: { default: "Lo que contiene la caja." },
+			presets: {
+				default: "Panel",
+				layer2: "Sobre un panel",
+				elevated: "Elevada",
+				region: "Región con nombre",
+			},
+			demo: {
+				text: "Sobre una caja puede ir cualquier cosa.",
+			},
+		},
+		spacer: {
+			name: "Spacer",
+			description:
+				"Espacio en un Flex: todo el que queda, que empuja lo siguiente al otro extremo, o una cantidad fija. Un lector de pantalla lo omite.",
+			props: {
+				size: {
+					description:
+						"Vacío: todo el espacio restante. Con valor: exactamente eso, un número de Spectrum o un valor CSS.",
+				},
+			},
+			presets: {
+				default: "Todo lo que queda",
+				fixed: "Una cantidad fija",
+			},
+		},
+		grid: {
+			name: "Grid",
+			description:
+				"Coloca sus hijos en columnas: un número fijo, tantas como quepan o las que tú midas. Puede apilarse en una sola columna cuando él, no la ventana, se queda sin espacio.",
+			props: {
+				columns: {
+					description:
+						"Cuántas columnas ('3'), 'auto' para tantas como quepan con minItemWidth, o las propias columnas ('2fr 1fr').",
+				},
+				minItemWidth: {
+					description: "El ancho mínimo de una columna cuando columns es 'auto': una longitud CSS o píxeles.",
+				},
+				gap: { description: "El espacio entre celdas, como en Flex." },
+				rowGap: { description: "El espacio entre filas, si difiere de gap." },
+				align: { description: "Cómo se alinean las celdas en sus filas." },
+				stackBelow: {
+					description:
+						"Por debajo de este ancho —el suyo, no el de la ventana— pasa a una sola columna. Una longitud CSS o píxeles.",
+				},
+				list: { description: "Los hijos son los elementos de una lista, que un lector de pantalla cuenta." },
+				label: { description: "Cómo se llama la cuadrícula o la lista; se lee como su nombre." },
+			},
+			slots: { default: "Los hijos que se colocan en columnas." },
+			presets: {
+				default: "Tantas como quepan",
+				three: "Tres columnas",
+				split: "División que se apila",
+				sidebar: "Fija y flexible",
+			},
+		},
+		flex: {
+			name: "Flex",
+			description:
+				"Coloca sus hijos en una fila o una columna, con espacio entre ellos. No tiene store propio, así que cuesta lo mismo que un div.",
+			props: {
+				direction: { description: "Si los hijos van en fila o en columna." },
+				gap: {
+					description:
+						"El espacio entre los hijos: un número de la escala de Spectrum ('300') o cualquier valor de espaciado CSS ('1rem', 'clamp(…)').",
+				},
+				align: { description: "Cómo se alinean los hijos en el sentido transversal." },
+				justify: { description: "Cómo reparten los hijos el espacio a lo largo de la dirección." },
+				wrap: { description: "Los hijos que no caben pasan a otra línea." },
+				inline: {
+					description: "Se coloca en la línea de texto, tan ancho como sus hijos, en vez de ocupar una línea propia.",
+				},
+				padding: { description: "Espacio dentro del borde, como gap; hasta cuatro valores, como el padding de CSS." },
+				list: { description: "Los hijos son los elementos de una lista, que un lector de pantalla cuenta." },
+				label: { description: "Cómo se llama el grupo o la lista; se lee como su nombre." },
+			},
+			slots: { default: "Los hijos que se colocan." },
+			presets: {
+				default: "Predeterminado",
+				column: "Columna",
+				toolbar: "Extremos separados",
+				wrapping: "Con salto de línea",
+				css: "Valores CSS",
+			},
+		},
 		"time-field": {
 			name: "Campo de hora",
 			description:
@@ -1527,6 +1856,10 @@ const es: Messages = {
 			description:
 				"Un campo con una lupa y una cruz para vaciarlo. Puede ofrecer sugerencias mientras se escribe y guardar lo ya buscado como fichas.",
 			props: {
+				ariaLabel: {
+					description:
+						"Cómo se llama el campo cuando no hay etiqueta visible; se lee como su nombre, por ejemplo en una barra de herramientas.",
+				},
 				clearable: { description: "Dibuja la cruz que vacía la búsqueda." },
 				value: { description: "Lo que hay en el campo." },
 				placeholder: { description: "Las palabras grises del campo vacío." },
@@ -4352,6 +4685,10 @@ const es: Messages = {
 			description:
 				"Los botones de acción son los botones pequeños de las barras de herramientas y los grupos de acciones. A diferencia de un botón, tienen un estado propio —seleccionado o no—, ideal para «negrita», «vista de lista» o «mostrar cuadrícula».",
 			props: {
+				controls: {
+					description:
+						"El id de lo que el botón muestra y oculta. Con valor, selected se lee como expandido o contraído en lugar de pulsado.",
+				},
 				hasPopup: {
 					description:
 						"Qué abre el botón, para lectores de pantalla (`aria-haspopup`): `menu`, `listbox`, `tree`, `grid` o `dialog`, o `true` para un menú. No cambia nada en pantalla; la marca de la esquina la dibuja `hold`.",

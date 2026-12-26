@@ -1,4 +1,4 @@
-import { onSnapshot } from 'mobx-state-tree'
+import { reactive } from 'simba/store-tag'
 import { themeOverrides } from './theme-overrides.store'
 import { exportCss, exportImba, OVERRIDE_SCOPES } from './theme-overrides'
 import { CodeBlock } from './code-block'
@@ -34,7 +34,6 @@ export tag ThemePanel
 	draftValue = ''
 	draftScope = 'all'
 	format = 'imba'
-	#off = null
 	#timer = null
 
 	# Whether the variable being given a new value is a color one. Decided by what it comes
@@ -49,13 +48,13 @@ export tag ThemePanel
 		!!parseColor(resolve(self, name) or draftValue, 'hsv')
 
 	def mount
-		#off = onSnapshot(themeOverrides) do imba.commit!
 		draftValue = studio ? studio.formatted : '#3b63fb'
 		# `list` is read-only on an input element, so Imba can't set it as a property
 		$variable.setAttribute('list', 'docs-theme-vars')
 
+	# A value still waiting to be written through goes with the panel, rather than landing a
+	# moment after it has closed.
 	def unmount
-		#off..call!
 		globalThis.clearTimeout(#timer)
 
 	# the scope names are looked up by name, not built from it, so every t() key stays greppable
@@ -191,3 +190,6 @@ export tag ThemePanel
 			if showExport and themeOverrides.count
 				# no `language`: the file name says which it is
 				<CodeBlock title=fileName code=fileText>
+
+# The render reads `themeOverrides` throughout; `reactive` redraws the panel when they change.
+reactive(ThemePanel)

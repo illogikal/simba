@@ -1,0 +1,188 @@
+{
+	"With an action": {
+		"top": 0,
+		"height": 95,
+		"parts": [
+			{
+				"part": "spectrum-PageHeader-row",
+				"top": 0,
+				"height": 79
+			},
+			{
+				"part": "spectrum-PageHeader-titles",
+				"top": 0,
+				"height": 79
+			},
+			{
+				"part": "spectrum-PageHeader-heading",
+				"top": -316,
+				"height": 0
+			},
+			{
+				"part": "spectrum-Heading",
+				"top": 0,
+				"height": 47
+			},
+			{
+				"part": "spectrum-PageHeader-description",
+				"top": 55,
+				"height": 24
+			},
+			{
+				"part": "spectrum-PageHeader-actions",
+				"top": 0,
+				"height": 32
+			},
+			{
+				"part": "spectrum-Button-host",
+				"top": 0,
+				"height": 32
+			},
+			{
+				"part": "spectrum-Button",
+				"top": 0,
+				"height": 32
+			},
+			{
+				"part": "spectrum-Button-content",
+				"top": -316,
+				"height": 0
+			},
+			{
+				"part": "spectrum-Button-label",
+				"top": 2,
+				"height": 28
+			},
+			{
+				"part": "spectrum-Button-status",
+				"top": -1,
+				"width": 1,
+				"height": 1
+			}
+		]
+	},
+	"With a divider": {
+		"top": 0,
+		"height": 96,
+		"parts": [
+			{
+				"part": "spectrum-PageHeader-row",
+				"top": 0,
+				"height": 79
+			},
+			{
+				"part": "spectrum-PageHeader-titles",
+				"top": 0,
+				"height": 79
+			},
+			{
+				"part": "spectrum-PageHeader-heading",
+				"top": -308,
+				"height": 0
+			},
+			{
+				"part": "spectrum-Heading",
+				"top": 0,
+				"height": 47
+			},
+			{
+				"part": "spectrum-PageHeader-description",
+				"top": 55,
+				"height": 24
+			},
+			{
+				"part": "spectrum-PageHeader-actions",
+				"top": 0,
+				"height": 32
+			},
+			{
+				"part": "spectrum-Button-host",
+				"top": 0,
+				"height": 32
+			},
+			{
+				"part": "spectrum-Button",
+				"top": 0,
+				"height": 32
+			},
+			{
+				"part": "spectrum-Button-content",
+				"top": -308,
+				"height": 0
+			},
+			{
+				"part": "spectrum-Button-label",
+				"top": 2,
+				"height": 28
+			},
+			{
+				"part": "spectrum-Button-status",
+				"top": -1,
+				"width": 1,
+				"height": 1
+			}
+		]
+	},
+	"Section-sized": {
+		"top": 0,
+		"height": 77,
+		"parts": [
+			{
+				"part": "spectrum-PageHeader-row",
+				"top": 0,
+				"height": 61
+			},
+			{
+				"part": "spectrum-PageHeader-titles",
+				"top": 0,
+				"height": 61
+			},
+			{
+				"part": "spectrum-PageHeader-heading",
+				"top": -325,
+				"height": 0
+			},
+			{
+				"part": "spectrum-Heading",
+				"top": 0,
+				"height": 29
+			},
+			{
+				"part": "spectrum-PageHeader-description",
+				"top": 37,
+				"height": 24
+			},
+			{
+				"part": "spectrum-PageHeader-actions",
+				"top": 0,
+				"height": 32
+			},
+			{
+				"part": "spectrum-Button-host",
+				"top": 0,
+				"height": 32
+			},
+			{
+				"part": "spectrum-Button",
+				"top": 0,
+				"height": 32
+			},
+			{
+				"part": "spectrum-Button-content",
+				"top": -325,
+				"height": 0
+			},
+			{
+				"part": "spectrum-Button-label",
+				"top": 2,
+				"height": 28
+			},
+			{
+				"part": "spectrum-Button-status",
+				"top": -1,
+				"width": 1,
+				"height": 1
+			}
+		]
+	}
+}

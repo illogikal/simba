@@ -16,6 +16,61 @@ const zh: Messages = {
 		formSubmit: "表单提交",
 		why: "为什么选 simba",
 		showcase: "示例",
+		layouts: "布局",
+	},
+	layouts: {
+		title: "布局",
+		description:
+			"用来排列其他组件的组件：行和列、网格、面、页面的标题栏和工具栏，以及整个应用的框架。它们使用 Spectrum 的间距，根据自身空间而非窗口来调整，开销与 div 相当。",
+		onThisPage: "本页内容",
+		sections: {
+			rows: "行与列",
+			grids: "网格",
+			surfaces: "面与宽度",
+			pages: "页面标题栏、工具栏与滚动",
+			frame: "应用框架",
+			values: "间距值",
+		},
+		rows: {
+			body: "[Flex](/components/flex) 将子元素排成一行或一列并留出间距，[Spacer](/components/spacer) 占据剩余空间，把后面的内容推到末端。加上 `list` 后，Flex 就是屏幕阅读器会计数的列表。没有 `reverse` 和 `order`：两者都会让显示顺序与键盘顺序不一致。",
+		},
+		grids: {
+			body: "[Grid](/components/grid) 将子元素排成多列：固定列数、按最小宽度尽量多排，或自定义列宽。`stackBelow` 会在网格自身空间不足时变为一列，因此窄卡片中的网格即使窗口很宽也会堆叠。列总是允许收缩，长行会在单元格内滚动，而不会撑宽页面。",
+		},
+		surfaces: {
+			body: "[Box](/components/box) 是一个面：Spectrum 背景层之一，带内边距，通常还有边框。Card 在此基础上加了标题和操作，Well 是凹陷的框。[Container](/components/container) 把内容限制在易读的宽度，两侧留白。",
+		},
+		pages: {
+			body: "[PageHeader](/components/page-header) 包含页面标题、一句用途说明和操作；标题栏空间不足时，操作会移到标题下方。[Toolbar](/components/toolbar) 把一排控件变成一个 Tab 停留点，用方向键在其中移动；[ScrollArea](/components/scroll-area) 是独立滚动的区域，命名后也能用键盘滚动。",
+		},
+		frame: {
+			body: "[AppFrame](/components/app-frame) 是应用的外壳：页眉、页面旁的导航、页面本身，以及可选的侧栏和页脚，每个都是屏幕阅读器预期的地标。框架变窄时，导航会变成菜单按钮后的面板。本站就是一个例子；下面的示例是嵌入式的，所以它填满自己的框而不是窗口。",
+		},
+		values: {
+			body: "间距和内边距可以使用 Spectrum 间距刻度中的编号（`'300'` 即 `--spectrum-spacing-300`，主题修改该 token 时，所有使用它的布局都会随之变化），也可以使用任意 CSS 间距值，两者还能在一个值里混用。其他值（颜色、不带单位的数字）会被拒绝，开发时会给出警告。",
+		},
+		demo: {
+			inbox: "收件箱",
+			markRead: "全部标为已读",
+			compose: "写邮件",
+			card: "卡片 %{n}",
+			wide: "占两份空间",
+			narrow: "占一份",
+			layer1: "第 1 层，带边框",
+			layer2: "第 2 层",
+			elevated: "浮起",
+			files: "文件",
+			filesDescription: "团队共享的所有内容。",
+			upload: "上传",
+			tiles: "平铺",
+			list: "列表",
+			find: "查找文件",
+			file: "文件 %{n}",
+			folders: "文件夹",
+			menu: "菜单",
+			brand: "Simba 邮件",
+			sent: "已发送",
+		},
 	},
 	data: {
 		title: "静态数据",
@@ -77,6 +132,8 @@ const zh: Messages = {
 		components: "组件",
 		guides: "指南",
 		siteNav: "站点",
+		// the button that opens the navigation on a narrow window
+		menu: "菜单",
 		filterComponents: "筛选组件",
 		noComponentsMatch: "没有与“%{query}”匹配的组件",
 		home: {
@@ -193,6 +250,17 @@ const zh: Messages = {
 			progress: "进度",
 		},
 		values: {
+			elevated: "浮起",
+			"2": "第 2 层",
+			"1": "第 1 层",
+			base: "底层",
+			evenly: "均匀分布",
+			around: "环绕分布",
+			between: "两端对齐",
+			baseline: "基线",
+			stretch: "拉伸",
+			column: "列",
+			row: "行",
 			clear: "透明",
 			heading: "标题",
 			body: "正文",
@@ -391,6 +459,231 @@ const zh: Messages = {
 		},
 	},
 	components: {
+		"app-frame": {
+			name: "应用框架",
+			description:
+				"应用的外壳：页眉、侧边导航、页面本身，以及可选的侧栏和页脚，每个都是屏幕阅读器预期的地标。当框架自身（而不是窗口）变窄时，导航会变成由菜单按钮打开的面板。",
+			props: {
+				stickyHeader: { description: "页面滚动时页眉固定在顶部，导航固定在旁边。" },
+				navWidth: { description: "页面旁导航的宽度：CSS 长度或像素数。" },
+				asideWidth: { description: "侧栏（如有）的宽度。" },
+				narrowAt: { description: "低于这个宽度（框架自身的）时，导航变为由菜单按钮打开的面板。留空：从不。" },
+				navOpen: { description: "面板已打开（仅窄时）。" },
+				contained: { description: "填满容器而不是窗口，用于嵌在页面中的应用；面板只在框架内滑出。" },
+				navLabel: { description: "导航的名称，作为地标名称朗读。" },
+				menuLabel: { description: "打开它的菜单按钮的名称。" },
+			},
+			presets: {
+				default: "宽",
+				narrow: "窄",
+				narrowOpen: "窄，菜单已打开",
+			},
+			slots: {
+				header: "顶部内容：品牌、整个应用的控件。",
+				nav: "侧边导航，通常是 SideNav。",
+				default: "页面本身。",
+				aside: "页面旁的内容：详情、帮助、动态。",
+				footer: "底部内容。",
+			},
+			demo: {
+				brand: "Simba 邮件",
+				sections: "文件夹",
+				inbox: "收件箱",
+				sent: "已发送",
+				drafts: "草稿",
+				page: "页面内容在这里。",
+				footer: "页脚",
+			},
+		},
+		"scroll-area": {
+			name: "滚动区域",
+			description: "独立滚动、不带动页面的区域。命名后成为有独立 Tab 停留点的区域，键盘也能滚动它。",
+			props: {
+				direction: { description: "滚动方向。" },
+				maxHeight: { description: "开始滚动前的最大高度：CSS 长度或像素数。" },
+				label: { description: "内容名称，作为区域名称朗读；命名后可用 Tab 停留。" },
+				contain: { description: "滚到尽头时不会带动后面的页面。" },
+			},
+			presets: {
+				default: "纵向",
+				horizontal: "横向",
+			},
+			slots: {
+				default: "滚动的内容。",
+			},
+			demo: {
+				row: "第 %{n} 行",
+			},
+		},
+		toolbar: {
+			name: "工具栏",
+			description:
+				"键盘视为一个停留点的一排控件：Tab 进入上次使用的控件，方向键在控件间移动，Tab 离开。文本框保留自己的方向键。",
+			props: {
+				label: { description: "控件的用途，作为工具栏名称朗读；页面有多个工具栏时必需。" },
+				wrap: { description: "放不下的控件换行，而不是被截断。" },
+				gap: { description: "控件间距：Spectrum 间距编号或 CSS 值。" },
+				plainTabbing: { description: "关闭方向键移动，每个控件都是独立的 Tab 停留点。" },
+			},
+			presets: {
+				default: "方向键",
+				plainTabbing: "每个控件一个 Tab",
+			},
+			slots: {
+				default: "按顺序排列的控件。",
+			},
+			demo: {
+				bold: "加粗",
+				italic: "斜体",
+				underline: "下划线",
+				style: "样式",
+				body: "正文",
+				heading: "标题",
+				find: "查找",
+			},
+		},
+		container: {
+			name: "容器",
+			description: "把内容限制在易读的宽度，两侧留白。S 适合阅读栏，M 适合表单页，L 适合带表格的页面；也可自定宽度。",
+			props: {
+				size: { description: "内容最多可以多宽。" },
+				maxWidth: { description: "代替 size 的自定宽度：CSS 长度或像素数。" },
+				padding: { description: "两侧留白，窄窗口时只剩这部分。" },
+				centered: { description: "居中，而不是靠起始边。" },
+			},
+			presets: {
+				default: "宽页面",
+				reading: "阅读栏",
+				own: "自定宽度",
+			},
+			slots: {
+				default: "页面内容。",
+			},
+			demo: {
+				content: "内容",
+			},
+		},
+		"page-header": {
+			name: "页面标题栏",
+			description:
+				"页面标题、一句用途说明，以及同一行的操作。当标题栏自身（而不是窗口）空间不足时，操作会移到标题下方。",
+			props: {
+				heading: { description: "页面标题。" },
+				description: { description: "标题下的一两句话。" },
+				level: { description: "在页面大纲中的标题级别；页面标题即 h1。" },
+				size: { description: "标题大小，采用 Spectrum 的标题字号。" },
+				divider: { description: "整个标题栏下方、与页面之间的一条线。" },
+			},
+			presets: {
+				default: "带操作",
+				divider: "带分隔线",
+				small: "章节大小",
+			},
+			slots: {
+				actions: "页面可执行操作的按钮，位于标题行末尾。",
+				default: "标题栏下方的内容：面包屑、标签页。",
+			},
+			demo: {
+				action: "写邮件",
+			},
+		},
+		"visually-hidden": {
+			name: "视觉隐藏",
+			description:
+				"屏幕阅读器会读、页面不显示的文字：复选框列的名称、图标的作用。设置 focusable 后，Tab 到达时会显示，就像跳转链接那样。",
+			props: {
+				focusable: { description: "内部有键盘焦点时显示，例如“跳到正文”链接。" },
+			},
+			slots: { default: "要隐藏的文字或链接。" },
+			presets: {
+				default: "隐藏文字",
+				skipLink: "跳转链接",
+			},
+			demo: {
+				note: "这里什么也看不到，但屏幕阅读器会读出“三条新消息”。",
+				hidden: "三条新消息",
+				tab: "按 Tab：下面的链接在获得焦点时出现。",
+				skip: "跳到正文",
+			},
+		},
+		box: {
+			name: "Box",
+			description:
+				"用来承载内容的面：Spectrum 背景层之一，带内边距，通常还有边框。需要标题和操作用 Card；凹陷的框用 Well。",
+			props: {
+				layer: { description: "用哪层 Spectrum 背景绘制：页面（底层）、其上的面板（1）、再上一层（2），或无。" },
+				padding: { description: "内边距：Spectrum 间距编号或任意 CSS 间距值。" },
+				bordered: { description: "边缘一圈线，用 Spectrum 卡片的灰色。" },
+				radius: { description: "圆角大小。" },
+				label: { description: "盒子内容的名称，作为屏幕阅读器可跳转区域的名称朗读。" },
+			},
+			slots: { default: "盒子里的内容。" },
+			presets: {
+				default: "面板",
+				layer2: "面板之上",
+				elevated: "浮起",
+				region: "命名区域",
+			},
+			demo: {
+				text: "盒子上可以放任何东西。",
+			},
+		},
+		spacer: {
+			name: "Spacer",
+			description: "Flex 中的空白：占满剩余空间，把后面的内容推到另一端；或占固定大小。屏幕阅读器会跳过它。",
+			props: {
+				size: { description: "留空：占满剩余空间。设置：正好这么多，可用 Spectrum 间距编号或 CSS 值。" },
+			},
+			presets: {
+				default: "剩余全部",
+				fixed: "固定大小",
+			},
+		},
+		grid: {
+			name: "Grid",
+			description:
+				"将子元素排成多列：固定列数、尽量多列，或自定义列宽。当它自身（而不是窗口）空间不足时，可以堆叠成一列。",
+			props: {
+				columns: { description: "列数（'3'）、按 minItemWidth 尽量多排的 'auto'，或直接写列（'2fr 1fr'）。" },
+				minItemWidth: { description: "columns 为 'auto' 时每列的最小宽度：CSS 长度或像素数。" },
+				gap: { description: "单元格之间的间距，写法同 Flex。" },
+				rowGap: { description: "行间距，与 gap 不同时才设置。" },
+				align: { description: "单元格在行内的对齐方式。" },
+				stackBelow: { description: "低于这个宽度（网格自身的，而非窗口的）时变为一列。CSS 长度或像素数。" },
+				list: { description: "子元素成为列表项，屏幕阅读器会计数。" },
+				label: { description: "网格或列表的名称，会被朗读。" },
+			},
+			slots: { default: "要分列排列的子元素。" },
+			presets: {
+				default: "尽量多列",
+				three: "三列",
+				split: "会堆叠的分栏",
+				sidebar: "固定加弹性",
+			},
+		},
+		flex: {
+			name: "Flex",
+			description: "将子元素排成一行或一列，并在其间留出间距。它没有自己的 store，开销与 div 相当。",
+			props: {
+				direction: { description: "子元素排成一行还是一列。" },
+				gap: { description: "子元素之间的间距：Spectrum 间距编号（'300'）或任意 CSS 间距值（'1rem'、'clamp(…)'）。" },
+				align: { description: "子元素在交叉方向上的对齐方式。" },
+				justify: { description: "子元素沿主方向如何分配空间。" },
+				wrap: { description: "放不下的子元素换到下一行。" },
+				inline: { description: "嵌在一行文字中，宽度随子元素，而不是独占一行。" },
+				padding: { description: "边缘内侧的间距，写法同 gap；可写最多四个值，如 CSS padding。" },
+				list: { description: "子元素成为列表项，屏幕阅读器会计数。" },
+				label: { description: "组或列表的名称，会被朗读。" },
+			},
+			slots: { default: "要排列的子元素。" },
+			presets: {
+				default: "默认",
+				column: "列",
+				toolbar: "两端分开",
+				wrapping: "换行",
+				css: "CSS 值",
+			},
+		},
 		"time-field": {
 			name: "时间字段",
 			description:
@@ -1383,6 +1676,7 @@ const zh: Messages = {
 			name: "搜索",
 			description: "带放大镜和清空叉号的输入框。它可以在输入时给出候选，并把已搜索过的词保留为标签。",
 			props: {
+				ariaLabel: { description: "没有可见标签时字段的名称，会作为名称朗读，例如在工具栏中。" },
 				clearable: { description: "画出清空搜索内容的叉号。" },
 				value: { description: "输入框中的内容。" },
 				placeholder: { description: "输入框为空时显示的灰色文字。" },
@@ -3765,6 +4059,7 @@ const zh: Messages = {
 			description:
 				"操作按钮是工具栏和操作组里的小按钮。与普通按钮不同，它自身带有选中状态，适合“加粗”“列表视图”“显示网格”这类用途。",
 			props: {
+				controls: { description: "按钮显示和隐藏的元素的 id。设置后，selected 会被读作展开或折叠，而不是按下。" },
 				hasPopup: {
 					description:
 						"按钮会打开什么，供屏幕阅读器使用（`aria-haspopup`）：`menu`、`listbox`、`tree`、`grid` 或 `dialog`，或用 `true` 表示菜单。屏幕上不会有任何变化；角标由 `hold` 绘制。",

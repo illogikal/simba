@@ -11,9 +11,23 @@ import { loadAllDocs } from "../src/docs/registry";
 
 const docs = await loadAllDocs();
 
+/**
+ * A refinement (the layout components' spacing fields: a string that has to be a spacing value)
+ * describes itself by its name; it is checked as the type it refines.
+ */
+function refined(type: { describe(): string }): { describe(): string } {
+	for (let t: any = type; t; t = t._subtype) {
+		if (t._predicate && t._subtype) return t._subtype;
+		// a size takes a string or a number of pixels: documented, and edited, as the string
+		if (Array.isArray(t._types) && t._types.length && t._types.every((u: any) => u._predicate && u._subtype))
+			return t._types[0]._subtype;
+	}
+	return type;
+}
+
 /** `("accent" | "primary")?` → { kind: "enum", values: ["accent", "primary"] }; `(number | null?)` → number */
 function fieldKind(type: { describe(): string }): { kind: string; values?: string[] } {
-	let text = type.describe();
+	let text = refined(type).describe();
 	// drop the optional mark, the wrapping parentheses and a maybeNull's `| null`, in any order
 	for (let prev = ""; prev !== text; ) {
 		prev = text;
