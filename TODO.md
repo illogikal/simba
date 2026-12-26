@@ -2,11 +2,12 @@
 
 ## Pages
 - [ ] Showcase page
-- [ ] Layouts page
+- [x] Layouts page
 - [ ] Icon Studio page — don't do now
 - [ ] Github link
 
 ## Components
+- [ ] **Toolbar keyboard shortcuts** — let a page bind a key (e.g. `mod+s`) to a toolbar action, shown in its tooltip and announced, and run from anywhere on the page while the toolbar is there. The Toolbar's arrow-key movement inside one Tab stop is built; shortcuts are not.
 - [ ] **Chart** — line, bar and area charts in Spectrum's data-viz colors, with an accessible
   table behind them. The Showcase dashboard has a placeholder where one goes
   (`ChartPlaceholder` in `apps/docs/src/showcase/dashboard/dashboard.imba`); swap it in there.
