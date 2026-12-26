@@ -73,6 +73,17 @@ async function open(path: string): Promise<{ page: Page; errors: string[] }> {
 	return { page, errors };
 }
 
+// Picks a preset from the docs page's toolbar, a simba Picker: its button is named by the
+// "Preset" label beside it, and its rows are options in the list it opens.
+async function pickPreset(page: Page, label: string): Promise<void> {
+	await page.getByRole("button", { name: /^Preset / }).click();
+	await page
+		.locator(".spectrum-Picker-popup [role=listbox]:visible")
+		.getByRole("option", { name: label, exact: true })
+		.click();
+	await page.waitForTimeout(200);
+}
+
 const pages = [
 	"/get-started",
 	"/preview",
@@ -594,7 +605,7 @@ describe("docs site", () => {
 		// the buttons are each wrapped in their own element, so Spectrum's :first-child and +
 		// rules land on the wrapper and the button takes its shape from it
 		return open("/components/action-group").then(async ({ page, errors }) => {
-			await page.locator(".docs-Field", { hasText: "Preset" }).locator("select").selectOption({ label: "Compact" });
+			await pickPreset(page, "Compact");
 			await page.waitForTimeout(250);
 			const radii = await page.locator(".docs-Stage-canvas .spectrum-ActionGroup").evaluate((el) =>
 				[...el.querySelectorAll(".spectrum-ActionButton")].map((button) => {
@@ -672,11 +683,11 @@ describe("docs site", () => {
 			// options form says open while the stage shows nothing, and the URL is wrong too
 			await page.getByRole("tab", { name: /option/i }).click();
 			await page.waitForTimeout(200);
-			expect(await page.locator("#prop-action-bar-open").isChecked()).toBe(false);
+			expect(await page.locator(".docs-PropsForm").getByRole("checkbox", { name: /^open/ }).isChecked()).toBe(false);
 			expect(new URL(page.url()).searchParams.get("open")).toBe("false");
 
 			// and the control opens it again
-			await page.locator("#prop-action-bar-open").check();
+			await page.locator(".docs-PropsForm").getByRole("checkbox", { name: /^open/ }).check({ force: true });
 			await page.waitForTimeout(400);
 			expect((await bar.boundingBox())?.height).toBeGreaterThan(0);
 			expect(errors).toEqual([]);
@@ -722,7 +733,7 @@ describe("docs site", () => {
 		// above the component sets one. Declaring them in the styles files would shadow exactly
 		// this, which is why those files list the hooks instead of declaring them.
 		return open("/components/avatar").then(async ({ page, errors }) => {
-			await page.locator(".docs-Field", { hasText: "Preset" }).locator("select").selectOption({ label: "Online" });
+			await pickPreset(page, "Online");
 			await page.waitForSelector(".docs-Stage-canvas .spectrum-Avatar-status");
 			const duration = () =>
 				page
@@ -799,10 +810,7 @@ describe("docs site", () => {
 		// the shake is a second channel for what the color, the icon and the live region
 		// already say, so it has to run when they change and stop when they do
 		const { page, errors } = await open("/components/action-button");
-		await page
-			.locator(".docs-Field", { hasText: "Preset" })
-			.locator("select")
-			.selectOption({ label: "Saving, with an error" });
+		await pickPreset(page, "Saving, with an error");
 		await page.waitForTimeout(300);
 		const button = page.locator(".docs-Stage-canvas .spectrum-ActionButton");
 		const animation = () => button.evaluate((el) => getComputedStyle(el).animationName);
@@ -824,7 +832,7 @@ describe("docs site", () => {
 
 	test("an action button runs the same click → pending → saved flow as a button", async () => {
 		const { page, errors } = await open("/components/action-button");
-		await page.locator(".docs-Field", { hasText: "Preset" }).locator("select").selectOption({ label: "Saving" });
+		await pickPreset(page, "Saving");
 		await page.waitForTimeout(300);
 		const button = page.locator(".docs-Stage-canvas .spectrum-ActionButton");
 		expect(await page.locator(".docs-Stage-canvas .spectrum-ProgressCircle").count()).toBe(0);
@@ -936,32 +944,49 @@ describe("docs site", () => {
 
 	test("the icon field suggests icons as you type and picks one with the keyboard", async () => {
 		const { page, errors } = await open("/components/button");
-		const field = page.getByRole("combobox", { name: "icon" });
+		// simba's own ComboBox, named by the field's label
+		const field = page.getByRole("combobox", { name: /^icon/ });
 		await field.click();
 		await field.fill("ad");
-		const options = page.locator(".spectrum-IconPicker").getByRole("option");
+		const options = page.locator(".spectrum-ComboBox-popup [role=listbox]:visible").getByRole("option");
 		await options.first().waitFor();
-		expect(await options.first().innerText()).toContain("Add"); // names starting with "ad" come first
+		expect(await options.first().innerText()).toContain("Add");
 		expect(await field.getAttribute("aria-expanded")).toBe("true");
 		await field.press("ArrowDown");
 		await field.press("ArrowDown");
-		// Imba re-renders on the next frame
-		await page.waitForFunction(() =>
-			document.querySelector("[role=combobox]")?.getAttribute("aria-activedescendant")?.endsWith("-1"),
-		);
-		const second = (await options.nth(1).innerText()).trim();
+		// the row the keys are on is named by aria-activedescendant (Imba draws on the next frame)
+		await page.waitForFunction(() => !!document.activeElement?.getAttribute("aria-activedescendant"), undefined, {
+			timeout: 5000,
+		});
+		const activeId = (await field.getAttribute("aria-activedescendant"))!;
+		const second = (await page.locator(`[id="${activeId}"]`).innerText()).trim();
+		expect(second).not.toBe("");
 		await field.press("Enter");
-		await page.waitForFunction(
-			(name) => (document.querySelector("[role=combobox]") as HTMLInputElement | null)?.value === name,
-			second,
-		);
-		await page.waitForFunction(
-			() => document.querySelector("[role=combobox]")?.getAttribute("aria-expanded") === "false",
-		);
-		// the preview's Button shows the picked icon
+		await page.waitForFunction((name) => new URL(location.href).searchParams.get("icon") === name, second);
+		await page.waitForFunction((name) => (document.activeElement as HTMLInputElement | null)?.value === name, second, {
+			timeout: 5000,
+		});
+		expect(await field.getAttribute("aria-expanded")).toBe("false");
+		// the preview's Button shows the picked icon, and so does the field
 		const icon = page.locator(".docs-Stage-canvas .spectrum-Button .spectrum-Icon svg");
 		await icon.waitFor({ timeout: 3000 });
-		expect(page.url()).toContain(`icon=${second}`);
+		expect(await page.locator(".docs-IconPicker-current svg").count()).toBe(1);
+		expect(errors).toEqual([]);
+		await page.close();
+	});
+
+	test("typing a whole icon name sets it, and Reset empties the icon field", async () => {
+		const { page, errors } = await open("/components/button?icon=Edit");
+		const field = page.getByRole("combobox", { name: /^icon/ });
+		expect(await field.inputValue()).toBe("Edit");
+		await field.fill("delete");
+		await page.waitForFunction(() => new URL(location.href).searchParams.get("icon") === "Delete", undefined, {
+			timeout: 5000,
+		});
+		await page.getByRole("button", { name: "Reset", exact: true }).click();
+		await page.waitForTimeout(300);
+		expect(await field.inputValue()).toBe("");
+		expect(new URL(page.url()).searchParams.get("icon")).toBe(null);
 		expect(errors).toEqual([]);
 		await page.close();
 	});
@@ -983,13 +1008,11 @@ describe("docs site", () => {
 
 	test("pressing in the icon list (its padding, its scrollbar) keeps it open", async () => {
 		const { page } = await open("/components/button");
-		const field = page.getByRole("combobox", { name: "icon" });
-		await field.click();
-		const list = page.locator(".spectrum-IconPicker-list");
+		const field = page.getByRole("combobox", { name: /^icon/ });
+		await field.fill("a");
+		const list = page.locator(".spectrum-ComboBox-popup [role=listbox]:visible");
 		await list.getByRole("option").first().waitFor();
-		// on screen first: with a help button beside each field's label the form is taller, and
-		// at 720px the list can open below the fold, where a press would land on the page
-		await list.scrollIntoViewIfNeeded();
+		await page.waitForTimeout(300);
 		const box = (await list.boundingBox())!;
 		await page.mouse.click(box.x + box.width / 2, box.y + 2); // the list's own padding, not an option
 		await page.waitForTimeout(300);
@@ -1128,18 +1151,28 @@ describe("accessibility (axe-core)", () => {
 		}
 	}
 
+	// A whole docs page is loaded for each preset, so the time this takes grows with the presets:
+	// about 1.3 seconds each on a quiet machine, and up to 5.7 with the rest of the suite's pages
+	// loading alongside (Color field group, measured). Action button (11), Button (10) and the
+	// color fields outgrew 30 seconds once every Options field became a simba component. So the
+	// limit grows with them: 10 seconds a preset, never under 30.
 	for (const spec of docs) {
-		test.concurrent(`every preset of ${spec.id}`, async () => {
-			const page = await browser.newPage();
-			const found: string[] = [];
-			for (const preset of spec.presets ?? []) {
-				await page.goto(`${base}/components/${spec.id}?${presetQuery(preset.values)}`);
-				await page.waitForLoadState("networkidle");
-				for (const v of await axeViolations(page, ".docs-Stage-canvas")) found.push(`"${preset.name}" ${v}`);
-			}
-			expect(found).toEqual([]);
-			await page.close();
-		});
+		const timeout = Math.max(30_000, (spec.presets?.length ?? 0) * 10_000);
+		test.concurrent(
+			`every preset of ${spec.id}`,
+			async () => {
+				const page = await browser.newPage();
+				const found: string[] = [];
+				for (const preset of spec.presets ?? []) {
+					await page.goto(`${base}/components/${spec.id}?${presetQuery(preset.values)}`);
+					await page.waitForLoadState("networkidle");
+					for (const v of await axeViolations(page, ".docs-Stage-canvas")) found.push(`"${preset.name}" ${v}`);
+				}
+				expect(found).toEqual([]);
+				await page.close();
+			},
+			timeout,
+		);
 	}
 
 	test("a pending button keeps its name", async () => {
@@ -1487,26 +1520,28 @@ describe("Picker behaviour in the page", () => {
 		await page.waitForTimeout(250);
 		expect(
 			await page
-				.locator(".spectrum-Picker-popup")
+				.locator(".docs-Stage-canvas .spectrum-Picker-popup")
 				.first()
 				.evaluate((el) => el.matches(":popover-open")),
 		).toBe(true);
-		expect(await page.locator(".spectrum-Picker-popup [role=option]").count()).toBe(3);
-		await page.locator(".spectrum-Picker-popup [role=option]", { hasText: "France" }).click();
+		expect(await page.locator(".docs-Stage-canvas .spectrum-Picker-popup [role=option]").count()).toBe(3);
+		await page.locator(".docs-Stage-canvas .spectrum-Picker-popup [role=option]", { hasText: "France" }).click();
 		await page.waitForTimeout(250);
 		expect((await button.innerText()).trim()).toBe("France");
 		// the list shuts behind the pick, and the row that was picked is the ticked one
 		expect(
 			await page
-				.locator(".spectrum-Picker-popup")
+				.locator(".docs-Stage-canvas .spectrum-Picker-popup")
 				.first()
 				.evaluate((el) => el.matches(":popover-open")),
 		).toBe(false);
 		await button.click();
 		await page.waitForTimeout(250);
-		expect(await page.locator(".spectrum-Picker-popup [role=option][aria-selected=true]").allTextContents()).toEqual([
-			"France",
-		]);
+		expect(
+			await page
+				.locator(".docs-Stage-canvas .spectrum-Picker-popup [role=option][aria-selected=true]")
+				.allTextContents(),
+		).toEqual(["France"]);
 		expect(errors).toEqual([]);
 		await page.close();
 	});
@@ -1516,7 +1551,7 @@ describe("Picker behaviour in the page", () => {
 			"/components/picker?label=Food&multiple=true&options=a%3DApple%2Cb%3DBanana%2Cc%3DCherry",
 		);
 		const button = page.locator(".docs-Stage-canvas .spectrum-Picker");
-		const rows = page.locator(".spectrum-Picker-popup [role=option]");
+		const rows = page.locator(".docs-Stage-canvas .spectrum-Picker-popup [role=option]");
 		await button.click();
 		await page.waitForTimeout(250);
 		await rows.filter({ hasText: "Cherry" }).click();
@@ -1525,7 +1560,7 @@ describe("Picker behaviour in the page", () => {
 		// five times
 		expect(
 			await page
-				.locator(".spectrum-Picker-popup")
+				.locator(".docs-Stage-canvas .spectrum-Picker-popup")
 				.first()
 				.evaluate((el) => el.matches(":popover-open")),
 		).toBe(true);
@@ -1534,10 +1569,11 @@ describe("Picker behaviour in the page", () => {
 		await page.waitForTimeout(200);
 		expect((await button.innerText()).trim()).toBe("2 selected");
 		// ticked in the order the options are written, whatever order they were pressed in
-		expect(await page.locator(".spectrum-Picker-popup [role=option][aria-selected=true]").allTextContents()).toEqual([
-			"Apple",
-			"Cherry",
-		]);
+		expect(
+			await page
+				.locator(".docs-Stage-canvas .spectrum-Picker-popup [role=option][aria-selected=true]")
+				.allTextContents(),
+		).toEqual(["Apple", "Cherry"]);
 		await rows.filter({ hasText: "Apple" }).click();
 		await page.waitForTimeout(200);
 		expect((await button.innerText()).trim()).toBe("Cherry");
@@ -1550,7 +1586,7 @@ describe("Picker behaviour in the page", () => {
 			"/components/picker?label=Food&multiple=true&allSelector=true&allSelectorText=Everything&options=a%3DApple%2Cb%3DBanana",
 		);
 		const button = page.locator(".docs-Stage-canvas .spectrum-Picker");
-		const rows = page.locator(".spectrum-Picker-popup [role=option]");
+		const rows = page.locator(".docs-Stage-canvas .spectrum-Picker-popup [role=option]");
 		expect((await button.innerText()).trim()).toBe("Everything");
 		await button.click();
 		await page.waitForTimeout(250);
@@ -1586,7 +1622,7 @@ describe("Picker behaviour in the page", () => {
 		await page.waitForTimeout(250);
 		expect(
 			await page
-				.locator(".spectrum-Picker-popup")
+				.locator(".docs-Stage-canvas .spectrum-Picker-popup")
 				.first()
 				.evaluate((el) => el.matches(":popover-open")),
 		).toBe(true);
@@ -1613,7 +1649,7 @@ describe("Picker behaviour in the page", () => {
 		await page.waitForTimeout(250);
 		expect(
 			await page
-				.locator(".spectrum-Picker-popup")
+				.locator(".docs-Stage-canvas .spectrum-Picker-popup")
 				.first()
 				.evaluate((el) => el.matches(":popover-open")),
 		).toBe(false);
@@ -1642,7 +1678,7 @@ describe("Picker behaviour in the page", () => {
 		await page.waitForTimeout(250);
 		expect(
 			await page
-				.locator(".spectrum-Picker-popup")
+				.locator(".docs-Stage-canvas .spectrum-Picker-popup")
 				.first()
 				.evaluate((el) => el.matches(":popover-open")),
 		).toBe(false);
@@ -2999,7 +3035,9 @@ describe("Combo box behaviour in the page", () => {
 		await field.click();
 		await field.type("fra");
 		await page.waitForTimeout(250);
-		expect(await page.locator(".spectrum-ComboBox-popup [role=option]").allTextContents()).toEqual(["France"]);
+		expect(await page.locator(".docs-Stage-canvas .spectrum-ComboBox-popup [role=option]").allTextContents()).toEqual([
+			"France",
+		]);
 		// the arrows walk the rows without taking the focus out of the field
 		await page.keyboard.press("ArrowDown");
 		expect(await field.evaluate((el) => document.activeElement === el)).toBe(true);
@@ -3007,7 +3045,7 @@ describe("Combo box behaviour in the page", () => {
 		await page.keyboard.press("Enter");
 		await page.waitForTimeout(200);
 		expect(await field.inputValue()).toBe("France");
-		expect(await page.locator(".spectrum-ComboBox-popup [role=listbox]:visible").count()).toBe(0);
+		expect(await page.locator(".docs-Stage-canvas .spectrum-ComboBox-popup [role=listbox]:visible").count()).toBe(0);
 		expect(errors).toEqual([]);
 		await page.close();
 	});
@@ -3019,10 +3057,13 @@ describe("Combo box behaviour in the page", () => {
 		await field.type("e");
 		await page.waitForTimeout(250);
 		// "one" matches too, but it cannot be picked, so the keyboard passes over it
-		expect(await page.locator(".spectrum-ComboBox-popup [role=option]").allTextContents()).toEqual(["one", "three"]);
-		expect(await page.locator(".spectrum-ComboBox-popup [role=option].is-focused").allTextContents()).toEqual([
+		expect(await page.locator(".docs-Stage-canvas .spectrum-ComboBox-popup [role=option]").allTextContents()).toEqual([
+			"one",
 			"three",
 		]);
+		expect(
+			await page.locator(".docs-Stage-canvas .spectrum-ComboBox-popup [role=option].is-focused").allTextContents(),
+		).toEqual(["three"]);
 		await page.keyboard.press("Enter");
 		await page.waitForTimeout(200);
 		expect(await field.inputValue()).toBe("three");
@@ -3047,10 +3088,10 @@ describe("Combo box behaviour in the page", () => {
 		);
 		await page.locator(".docs-Stage-canvas .spectrum-Combobox-button").click();
 		await page.waitForTimeout(250);
-		expect(await page.locator(".spectrum-ComboBox-popup [role=option]").count()).toBeGreaterThan(3);
+		expect(await page.locator(".docs-Stage-canvas .spectrum-ComboBox-popup [role=option]").count()).toBeGreaterThan(3);
 		await page.keyboard.press("Escape");
 		await page.waitForTimeout(200);
-		expect(await page.locator(".spectrum-ComboBox-popup [role=listbox]:visible").count()).toBe(0);
+		expect(await page.locator(".docs-Stage-canvas .spectrum-ComboBox-popup [role=listbox]:visible").count()).toBe(0);
 		expect(
 			await page.locator(".docs-Stage-canvas .spectrum-Combobox-input").evaluate((el) => document.activeElement === el),
 		).toBe(true);
@@ -3278,19 +3319,25 @@ describe("A combo box that takes multiple", () => {
 		const { page, errors } = await open(MANY);
 		await page.locator(".docs-Stage-canvas .spectrum-Combobox-button").click();
 		await page.waitForTimeout(300);
-		expect(await page.locator(".spectrum-ComboBox-popup [role=listbox]").getAttribute("aria-multiselectable")).toBe(
-			"true",
-		);
-		await page.locator(".spectrum-ComboBox-popup [role=option]").nth(1).click();
+		expect(
+			await page
+				.locator(".docs-Stage-canvas .spectrum-ComboBox-popup [role=listbox]")
+				.getAttribute("aria-multiselectable"),
+		).toBe("true");
+		await page.locator(".docs-Stage-canvas .spectrum-ComboBox-popup [role=option]").nth(1).click();
 		await page.waitForTimeout(200);
 		// still open, because picking multiple means picking again
-		expect(await page.locator(".spectrum-ComboBox-popup [role=option]:visible").count()).toBe(3);
-		await page.locator(".spectrum-ComboBox-popup [role=option]").nth(2).click();
+		expect(await page.locator(".docs-Stage-canvas .spectrum-ComboBox-popup [role=option]:visible").count()).toBe(3);
+		await page.locator(".docs-Stage-canvas .spectrum-ComboBox-popup [role=option]").nth(2).click();
 		await page.waitForTimeout(250);
-		expect(await page.locator(".spectrum-ComboBox-popup [role=option][aria-selected=true]").count()).toBe(2);
+		expect(
+			await page.locator(".docs-Stage-canvas .spectrum-ComboBox-popup [role=option][aria-selected=true]").count(),
+		).toBe(2);
 		expect(await page.locator(".docs-Stage-canvas .spectrum-Combobox-input").inputValue()).toBe("2 selected");
 		// and the ticks are drawn on the rows that were picked
-		expect(await page.locator(".spectrum-ComboBox-popup [role=option] .spectrum-Menu-checkmark").count()).toBe(2);
+		expect(
+			await page.locator(".docs-Stage-canvas .spectrum-ComboBox-popup [role=option] .spectrum-Menu-checkmark").count(),
+		).toBe(2);
 		expect(errors).toEqual([]);
 		await page.close();
 	});
@@ -3300,7 +3347,7 @@ describe("A combo box that takes multiple", () => {
 		expect(await page.locator(".docs-Stage-canvas .spectrum-Combobox-input").inputValue()).toBe("2 selected");
 		await page.locator(".docs-Stage-canvas .spectrum-Combobox-button").click();
 		await page.waitForTimeout(300);
-		await page.locator(".spectrum-ComboBox-popup [role=option]").nth(2).click();
+		await page.locator(".docs-Stage-canvas .spectrum-ComboBox-popup [role=option]").nth(2).click();
 		await page.waitForTimeout(250);
 		expect(await page.locator(".docs-Stage-canvas .spectrum-Combobox-input").inputValue()).toBe("France");
 		expect(errors).toEqual([]);
@@ -3399,7 +3446,12 @@ describe("What a control reports reaches the page around it", () => {
 		await page.waitForTimeout(300);
 		expect((await page.locator(".docs-Stage-canvas .spectrum-Dial-value").innerText()).trim()).toBe("100");
 		// the options form and the shareable link follow the control, not the other way round
-		expect(await page.locator(".docs-Panel input[type=number]").first().inputValue()).toBe("100");
+		expect(
+			await page
+				.locator(".docs-PropsForm")
+				.getByRole("spinbutton", { name: /^value( •)?$/ })
+				.inputValue(),
+		).toBe("100");
 		expect(page.url()).toContain("value=100");
 		expect(errors).toEqual([]);
 		await page.close();
@@ -3891,10 +3943,12 @@ describe("Batch 13 behaviour in the page", () => {
 		const { page, errors } = await open("/components/combo-box?label=Country&multiple=true&values=fr");
 		await page.click(".docs-Stage-canvas .spectrum-ComboBox-button");
 		await page.waitForTimeout(350);
-		const rows = page.locator(".spectrum-Menu-item");
+		const rows = page.locator(".docs-Stage-canvas .spectrum-Menu-item");
 		// every row keeps a box, picked or not, so nothing shifts as rows are ticked
 		expect(await rows.count()).toBeGreaterThan(2);
-		expect(await page.locator(".spectrum-Menu-item .spectrum-Menu-itemBox").count()).toBe(await rows.count());
+		expect(await page.locator(".docs-Stage-canvas .spectrum-Menu-item .spectrum-Menu-itemBox").count()).toBe(
+			await rows.count(),
+		);
 		const lefts = await rows.evaluateAll((els) =>
 			els.map((el) =>
 				Math.round((el.querySelector(".spectrum-Menu-itemLabel") as HTMLElement).getBoundingClientRect().x),
@@ -3917,7 +3971,7 @@ describe("Batch 13 behaviour in the page", () => {
 		// and the tick a single-pick menu uses is not drawn as well
 		expect(
 			await page
-				.locator(".spectrum-Menu-item .spectrum-Menu-checkmark")
+				.locator(".docs-Stage-canvas .spectrum-Menu-item .spectrum-Menu-checkmark")
 				.evaluateAll((els) => els.every((el) => getComputedStyle(el).display === "none")),
 		).toBe(true);
 		expect(errors).toEqual([]);
@@ -3930,10 +3984,12 @@ describe("Batch 13 behaviour in the page", () => {
 		await page.waitForTimeout(350);
 		expect(
 			await page
-				.locator(".spectrum-Menu-item .spectrum-Menu-itemBox")
+				.locator(".docs-Stage-canvas .spectrum-Menu-item .spectrum-Menu-itemBox")
 				.evaluateAll((els) => els.every((el) => getComputedStyle(el).display === "none")),
 		).toBe(true);
-		expect(await page.locator(".spectrum-Menu-item.is-selected .spectrum-Menu-checkmark").count()).toBe(1);
+		expect(
+			await page.locator(".docs-Stage-canvas .spectrum-Menu-item.is-selected .spectrum-Menu-checkmark").count(),
+		).toBe(1);
 		expect(errors).toEqual([]);
 		await page.close();
 	});

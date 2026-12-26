@@ -25,6 +25,10 @@ let helps = 0
 # of its own.
 export tag ContextualHelp
 	#id = "spectrum-ContextualHelp-{++helps}"
+	# The card is drawn the first time it opens, not before: a page of forms can carry dozens of
+	# these, nearly all of them never opened, and each card is a popover with a store of its own.
+	# Once drawn it stays, so it can animate shut and open again like any popover.
+	#drawn = no
 
 	def toggle
 		store.setOpen(!store.open)
@@ -68,22 +72,24 @@ export tag ContextualHelp
 					size='XS'
 					toggles=no
 				>
-			# `card=no`: the card is Spectrum's contextual help card, drawn here
-			<Popover$popup
-				anchor=$trigger
-				placement=store.placement
-				alignment=store.alignment
-				card=no
-				open=store.open
-				@open.stop=handlePopover
-				@dismiss.stop=handleDismiss
-			>
-				<section$card.spectrum-Popover.is-open.spectrum-ContextualHelp-popover role='dialog'>
-					if store.heading
-						<h2.spectrum-ContextualHelp-heading id="{#id}-heading"> store.heading
-					<div.spectrum-ContextualHelp-body>
-						<slot> store.body
-					if store.showsLink
-						<Link.spectrum-ContextualHelp-link label=store.linkLabel href=store.linkHref>
+			#drawn ||= store.open
+			if #drawn
+				# `card=no`: the card is Spectrum's contextual help card, drawn here
+				<Popover$popup
+					anchor=$trigger
+					placement=store.placement
+					alignment=store.alignment
+					card=no
+					open=store.open
+					@open.stop=handlePopover
+					@dismiss.stop=handleDismiss
+				>
+					<section$card.spectrum-Popover.is-open.spectrum-ContextualHelp-popover role='dialog'>
+						if store.heading
+							<h2.spectrum-ContextualHelp-heading id="{#id}-heading"> store.heading
+						<div.spectrum-ContextualHelp-body>
+							<slot> store.body
+						if store.showsLink
+							<Link.spectrum-ContextualHelp-link label=store.linkLabel href=store.linkHref>
 
 connectStore(ContextualHelp, ContextualHelpStore)

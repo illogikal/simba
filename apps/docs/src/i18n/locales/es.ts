@@ -4864,10 +4864,6 @@ const es: Messages = {
 		states: "%{count} estados",
 		collapse: "Ocultar estados",
 	},
-	iconPicker: {
-		none: "Ningún icono coincide",
-		loading: "Cargando iconos…",
-	},
 	editor: {
 		notBuilt: "El editor de código aún no está compilado: ejecute `bun run build`",
 		failed: "El editor no se pudo cargar: %{error}",
@@ -5016,6 +5012,8 @@ const es: Messages = {
 		imageAlt: "Imagen de la que extraer colores",
 		drop: "Suelte una imagen aquí, o haga clic para elegir una",
 		removeImage: "Quitar imagen",
+		addAllFromImage: "Añadir todos a la paleta (%{count})",
+		allInPalette: "Todos en la paleta",
 		paletteTitle: "Paleta",
 		palette: "Paleta (%{count})",
 		copyList: "Copiar lista",

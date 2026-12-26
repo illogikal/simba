@@ -7,6 +7,7 @@ import { ApiTable } from './api-table'
 import { VisionFilters, VISION_MODES } from './vision'
 import { CodeEditor } from '../editor/code-editor'
 import { Button } from 'simba/button'
+import { Picker } from 'simba/picker'
 import { t } from '../i18n/index'
 
 # labels: t("docPage.tabs.<id>"), t("docPage.backgrounds.<value>")
@@ -133,6 +134,25 @@ export tag DocPage
 		next.showMenu = yes if props.showMenu and props.showMenu.type == 'boolean'
 		next
 
+	get presetOptions
+		# the line break at the end keeps a lone preset whose name holds a comma in one piece
+		(spec.presets or []).map(do(p) "{p.id}={p.name}\n").join('')
+
+	get backgroundOptions
+		BACKGROUNDS.map(do(b) "{b.value}={t("docPage.backgrounds.{b.value}")}").join('\n')
+
+	get visionOptions
+		VISION_MODES.map(do(m) "{m.value}={t("vision.{m.value}")}").join('\n')
+
+	# Names each toolbar Picker by the label beside it and the value it shows, the way a
+	# native select inside its label was named.
+	def rendered
+		for label in querySelectorAll('.docs-Stage-toolbar .docs-Field-label[id]')
+			const button = label.parentElement.querySelector('button.spectrum-Picker')
+			continue unless button
+			button.id ||= "{label.id}-button"
+			button.setAttribute('aria-labelledby', "{label.id} {button.id}")
+
 	def render
 		setupPlayground!
 		const Preview = preview
@@ -149,29 +169,39 @@ export tag DocPage
 
 			<section.docs-Stage aria-label=t("docPage.previewRegion", name: spec.name)>
 				<div.docs-Stage-toolbar>
-					<label.docs-Field.docs-Field--inline>
-						<span.docs-Field-label> t("docPage.preset")
-						<select.docs-Select
+					# The toolbar's three Pickers keep the docs' own labels beside them; `rendered` names
+					# each Picker's button by its label and its value. Options are one per line, since a
+					# preset's name may hold a comma. Size M is 32px, as tall as the selects they
+					# replaced, so the stage sits where it did.
+					<div.docs-Field.docs-Field--inline>
+						<span.docs-Field-label#docs-toolbar-preset-label> t("docPage.preset")
+						<Picker.docs-ToolbarPicker
+							options=presetOptions
 							value=(playground.preset or '')
-							@change=(playground.applyPreset(e.target.value) if e.target.value)
+							placeholder=t("docPage.custom")
+							size='M'
+							@change=(playground.applyPreset(e.detail.value) if e.detail and e.detail.value)
 						>
-							<option value='' selected=!playground.preset> t("docPage.custom")
-							for p in (spec.presets or [])
-								<option value=p.id selected=(playground.preset == p.id)> p.name
-					<label.docs-Field.docs-Field--inline>
-						<span.docs-Field-label> t("docPage.background")
-						<select.docs-Select value=background @change=(background = e.target.value)>
-							for b in BACKGROUNDS
-								<option value=b.value selected=(background == b.value)> t("docPage.backgrounds.{b.value}")
-					<label.docs-Field.docs-Field--inline>
-						<span.docs-Field-label> t("docPage.vision")
-						<select.docs-Select value=vision @change=(vision = e.target.value)>
-							for m in VISION_MODES
-								<option value=m.value selected=(vision == m.value)> t("vision.{m.value}")
+					<div.docs-Field.docs-Field--inline>
+						<span.docs-Field-label#docs-toolbar-background-label> t("docPage.background")
+						<Picker.docs-ToolbarPicker
+							options=backgroundOptions
+							value=background
+							size='M'
+							@change=(background = e.detail.value if e.detail and e.detail.value)
+						>
+					<div.docs-Field.docs-Field--inline>
+						<span.docs-Field-label#docs-toolbar-vision-label> t("docPage.vision")
+						<Picker.docs-ToolbarPicker
+							options=visionOptions
+							value=vision
+							size='M'
+							@change=(vision = e.detail.value if e.detail and e.detail.value)
+						>
 					<span.docs-Stage-spacer>
-					<Button size='S' variant='secondary' treatment='outline' icon='Link' @click=copy(globalThis.location.href, 'link')>
+					<Button variant='secondary' treatment='outline' icon='Link' @click=copy(globalThis.location.href, 'link')>
 						copied == 'link' ? t('docPage.linkCopied') : t('docPage.copyLink')
-					<Button size='S' variant='secondary' treatment='outline' @click=playground.reset!> t('docPage.reset')
+					<Button variant='secondary' treatment='outline' @click=playground.reset!> t('docPage.reset')
 				<div$stage.docs-Stage-canvas.docs-Stage-canvas--{stageBackground}
 					style=(vision == 'none' ? '' : "filter: url(#docs-vision-{vision})")
 				>
@@ -220,7 +250,7 @@ export tag DocPage
 									playground.warnings[0].message
 								else
 									t("docPage.code.hint")
-							<Button size='S' variant='secondary' treatment='outline' icon='Copy' @click=copy(playground.code, 'code')>
+							<Button variant='secondary' treatment='outline' icon='Copy' @click=copy(playground.code, 'code')>
 								copied == 'code' ? t('docPage.code.copied') : t('docPage.code.copy')
 						<CodeEditor.docs-CodePanel-editor value=playground.code issues=issues @change=applyCode(e.detail)>
 						if playground.errors.length

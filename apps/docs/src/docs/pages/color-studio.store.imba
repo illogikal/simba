@@ -59,6 +59,13 @@ export const ColorStudioStore = types.model('ColorStudioStore', {
 			})
 
 		inPalette: do(color) store.palette.includes(toHex8(color))
+		# how many of these colors the palette doesn't hold yet, each counted once
+		missingFrom: do(colors)
+			const missing = new Set
+			for c in colors
+				const hex = toHex8(String(c or ''))
+				missing.add(hex) if hex and !store.palette.includes(hex)
+			missing.size
 
 		formatOf: do(color) formatColor(color, store.format)
 
@@ -97,6 +104,10 @@ export const ColorStudioStore = types.model('ColorStudioStore', {
 		add: do(value)
 			const hex = toHex8(String(value or ''))
 			store.palette.push(hex) if hex and !store.palette.includes(hex)
+		# every color in the list, in its order, skipping those the palette already holds
+		addAll: do(values)
+			for value in values
+				store.add(value)
 		remove: do(value) store.palette.remove(value)
 		clearPalette: do store.palette.clear!
 		setImage: do(url, colors)

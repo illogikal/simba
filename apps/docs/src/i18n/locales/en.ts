@@ -4768,10 +4768,6 @@ export default {
 		states: "%{count} states",
 		collapse: "Hide states",
 	},
-	iconPicker: {
-		none: "No icon matches",
-		loading: "Loading icons…",
-	},
 	editor: {
 		notBuilt: "The code editor isn't built yet: run `bun run build`",
 		failed: "The editor could not load: %{error}",
@@ -4919,6 +4915,8 @@ export default {
 		imageAlt: "Image to take colors from",
 		drop: "Drop an image here, or click to choose one",
 		removeImage: "Remove image",
+		addAllFromImage: "Add all to the palette (%{count})",
+		allInPalette: "All in the palette",
 		paletteTitle: "Palette",
 		palette: "Palette (%{count})",
 		copyList: "Copy list",

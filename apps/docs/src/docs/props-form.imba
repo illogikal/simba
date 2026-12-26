@@ -4,9 +4,18 @@ import { ColorFieldGroup } from 'simba/color-field-group'
 import { TagGroup } from 'simba/tag-group'
 import { ContextualHelp } from 'simba/contextual-help'
 import { ComboBox } from 'simba/combo-box'
+import { Checkbox } from 'simba/checkbox'
+import { TextField } from 'simba/text-field'
+import { Stepper } from 'simba/stepper'
+import { Picker } from 'simba/picker'
 import { t } from '../i18n/index'
 
-# One control for one prop: checkbox, select or text field, by the prop's type.
+# One control for one prop, by the prop's type, and every one of them a simba component: a
+# Checkbox, a TextField, a Stepper, a Picker, a TagGroup, a ColorField, a ComboBox.
+#
+# Each of those lets its own input's native event (`input`, `change`) bubble past it after its
+# own, with no detail. The handlers here go by the component's event and pass the native one by:
+# taken for the component's, it would set the prop to nothing.
 tag PropControl
 	prop playground
 	prop name
@@ -98,16 +107,50 @@ tag PropControl
 	# pointed at it once it is there.
 	# (A combo box's input has no id at all: the label gets one, and names the input through
 	# `aria-labelledby`, which outranks the "Combo box" it calls itself otherwise.)
+	# what a component's event says, or nothing for the native event that bubbles after it
+	def detailOf e
+		e and e.detail and typeof e.detail == 'object' ? e.detail : null
+
+	def setFrom e, field
+		const detail = detailOf(e)
+		playground.set(name, detail[field]) if detail and Object.hasOwn(detail, field)
+
+	# An enum's choices as a Picker reads them: one `value=label` a line, so a label with a comma
+	# in it ("Labels beside, at the end") stays one choice.
+	get pickerOptions
+		(specProp.options or []).map(do "{$1.value}={$1.label}").join('\n')
+
+	# A number prop's range for the Stepper, which clamps to one: the prop's own bounds, or wide
+	# ones for a prop with none (finite, as `aria-valuemin` has to be). With no step of its own it
+	# is not rounded to one, so 0.5 stays 0.5; the arrows still move it by 1.
+	get numberMin
+		specProp.min ?? -1000000000
+
+	get numberMax
+		specProp.max ?? 1000000000
+
+	get numberStep
+		specProp.step ?? 0
+
 	def rendered
-		for label in querySelectorAll('label.docs-Field-label[for=""]')
+		# Every label, whether or not it already has a `for`: a TextField's or a Stepper's input
+		# calls itself "Text field" or "Stepper" through `aria-label`, which outranks a <label
+		# for>, so each control is named through `aria-labelledby` as well, which outranks that.
+		for label in querySelectorAll('label.docs-Field-label')
 			const field = label.closest('.docs-Field')
+			# a Picker's control is a button, which a <label for> doesn't name: it is named by
+			# the label and by what it shows, the way a select is read out
+			const button = field and field.querySelector('button.spectrum-Picker')
+			if button
+				label.id ||= "prop-{playground.spec.id}-{name}-label"
+				button.id ||= "prop-{playground.spec.id}-{name}-control"
+				button.setAttribute('aria-labelledby', "{label.id} {button.id}")
+				continue
 			const input = field and field.querySelector('input')
 			continue unless input
-			if input.id
-				label.htmlFor = input.id
-			else
-				label.id ||= "prop-{playground.spec.id}-{name}-label"
-				input.setAttribute('aria-labelledby', label.id)
+			label.htmlFor = input.id if input.id and !label.htmlFor
+			label.id ||= "prop-{playground.spec.id}-{name}-label"
+			input.setAttribute('aria-labelledby', label.id)
 
 	def render
 		const key = name
@@ -121,20 +164,17 @@ tag PropControl
 		<self[d:contents]>
 			if p.type == 'boolean'
 				<div.docs-CheckRow>
-					<label.docs-Check>
-						<input id=id type='checkbox' checked=value @change=playground.set(key, e.target.checked)>
-						<span> key
-						<span.docs-Changed> (playground.isDefault(key) ? '' : '•')
+					<Checkbox.docs-PropCheck id=id label=key checked=!!value @change=setFrom(e, 'checked')>
+					<span.docs-Changed> (playground.isDefault(key) ? '' : '•')
 					<ContextualHelp.docs-Field-help heading=key body=p.description label=t('docs.aboutProp', { name: key }) placement='bottom' alignment='start'>
 			elif p.type == 'icon'
 				<div.docs-Field>
 					<div.docs-Field-head>
-						<label.docs-Field-label for=id>
+						<label.docs-Field-label for=''>
 							key
 							<span.docs-Changed> (playground.isDefault(key) ? '' : ' •')
 						<ContextualHelp.docs-Field-help heading=key body=p.description label=t('docs.aboutProp', { name: key }) placement='bottom' alignment='start'>
 					<IconPicker
-						inputId=id
 						value=value
 						iconSet=(p.iconSetFrom ? (playground.value(p.iconSetFrom) or 'workflow') : 'workflow')
 						placeholder=(p.placeholder or '')
@@ -199,7 +239,6 @@ tag PropControl
 						tags=(p.options.map(do $1.label).join(','))
 						selected=manySelected
 						selection='multiple'
-						size='S'
 						label=key
 						@change=pickMany
 					>
@@ -246,38 +285,53 @@ tag PropControl
 						tags=tagLabels
 						selected=tagForValue
 						selection='single'
-						size='S'
 						label=key
 						@change=pickTag
 					>
 			elif p.type == 'enum'
 				<div.docs-Field>
 					<div.docs-Field-head>
-						<label.docs-Field-label for=id>
+						<label.docs-Field-label for=''>
 							key
 							<span.docs-Changed> (playground.isDefault(key) ? '' : ' •')
 						<ContextualHelp.docs-Field-help heading=key body=p.description label=t('docs.aboutProp', { name: key }) placement='bottom' alignment='start'>
-					<select.docs-Select id=id value=value @change=playground.set(key, e.target.value)>
-						for o in p.options
-							<option value=o.value selected=(o.value == value)> o.label
-			else
+					<Picker.docs-Picker
+						options=pickerOptions
+						value=String(value ?? '')
+						fullWidth=yes
+						@change=setFrom(e, 'value')
+					>
+			elif p.type == 'number' and p.default != null
+				# a number: the Stepper, with its arrows and the arrow keys. A number that may be
+				# empty (a progress bar's `value`, where empty is indeterminate) is a TextField
+				# instead, below: a stepper always holds a number.
 				<div.docs-Field>
 					<div.docs-Field-head>
-						<label.docs-Field-label for=id>
+						<label.docs-Field-label for=''>
 							key
 							<span.docs-Changed> (playground.isDefault(key) ? '' : ' •')
 						<ContextualHelp.docs-Field-help heading=key body=p.description label=t('docs.aboutProp', { name: key }) placement='bottom' alignment='start'>
-					<input.docs-Input
+					<Stepper.docs-Stepper
+						value=(Number(value) or 0)
+						min=numberMin
+						max=numberMax
+						step=numberStep
+						@change=setFrom(e, 'value')
+					>
+			else
+				# words: the TextField. Its input's id is `{id}-input`, as the label says.
+				<div.docs-Field>
+					<div.docs-Field-head>
+						<label.docs-Field-label for="{id}-input">
+							key
+							<span.docs-Changed> (playground.isDefault(key) ? '' : ' •')
+						<ContextualHelp.docs-Field-help heading=key body=p.description label=t('docs.aboutProp', { name: key }) placement='bottom' alignment='start'>
+					<TextField.docs-TextField
 						id=id
-						type=(p.type == 'number' ? 'number' : 'text')
-						value=value
+						value=String(value ?? '')
 						placeholder=(p.placeholder or '')
-						# `?? null` would write the word: Imba assigns these as properties, and a
-						# number input turns `null` into "null" — which makes the box invalid.
-						min=(p.min ?? '')
-						max=(p.max ?? '')
-						step=(p.step ?? '')
-						@input=playground.set(key, e.target.value)
+						fullWidth=yes
+						@input=setFrom(e, 'value')
 					>
 
 # The Options tab: one control per prop of the doc spec, grouped by `group` (a key of docs.groups).

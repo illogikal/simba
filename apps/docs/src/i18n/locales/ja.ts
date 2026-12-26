@@ -4497,10 +4497,6 @@ const ja: Messages = {
 		states: "%{count} 個の状態",
 		collapse: "状態を隠す",
 	},
-	iconPicker: {
-		none: "一致するアイコンがありません",
-		loading: "アイコンを読み込み中…",
-	},
 	editor: {
 		notBuilt: "コードエディタはまだビルドされていません: `bun run build` を実行してください",
 		failed: "エディタを読み込めませんでした: %{error}",
@@ -4649,6 +4645,8 @@ const ja: Messages = {
 		imageAlt: "色を抽出する画像",
 		drop: "ここに画像をドロップするか、クリックして選択してください",
 		removeImage: "画像を削除",
+		addAllFromImage: "すべてパレットに追加 (%{count})",
+		allInPalette: "すべてパレットにあります",
 		paletteTitle: "パレット",
 		palette: "パレット (%{count})",
 		copyList: "リストをコピー",

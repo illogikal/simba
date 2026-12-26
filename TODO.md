@@ -8,7 +8,7 @@
 
 ## Components
 - [ ] Static data components
-- [ ] Icon field autocomplete — the docs icon picker is a text field with a list under it;
+- [x] Icon field autocomplete — the docs icon picker is a text field with a list under it;
   **ComboBox** is now built, so move it onto that (`apps/docs/src/docs/icon-picker.imba`).
 
 ## Spectrum components not built yet

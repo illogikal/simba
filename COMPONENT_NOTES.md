@@ -3301,6 +3301,12 @@ detail (`typeof e.detail.text == 'string'`) before reading it.
 With `fullWidth`, the field stretches and the dropdown button stays where it was, with a gap
 between them. The docs' `lang` field doesn't set it.
 
+The cause: the Text field inside keeps Spectrum's own width (`--spectrum-textfield-width`, 240px),
+because `.spectrum-Textfield`'s `inline-size` wins over `.spectrum-Combobox-textfield`'s 100%.
+The button is placed at the end of the wider combo box, so it no longer overlaps the input's end.
+The docs icon field works around it with `--mod-textfield-width: 100%` on the ComboBox; the
+component itself is still to be fixed.
+
 ## A token that points at another is worked out where it is declared
 
 Spectrum's theme declares `--spectrum-code-cjk-font-family: var(--spectrum-code-font-family)`
@@ -3592,3 +3598,84 @@ Address form and Data picker were most of it, since their shut menus draw every 
   what the run wrote"), leaving a hand splice or `--full` (two whole runs, over an hour), and
   now takes 59 s and writes the file.
 
+## Every docs Options field is a simba component now
+
+The Options tab draws Checkbox (booleans), TextField (strings, and the one number that may be
+empty: Progress bar's `value`), Stepper (numbers, with the spec's `min`/`max`/`step`, or a wide
+range when it gives none: Stepper's own default range is 0 to 100), Picker (more than three
+options) and ComboBox (icon names); the toolbar's Preset, Background and Vision are Pickers.
+What came up on the way:
+
+- **A component's `aria-label` beats a `<label for>`.** TextField's and Stepper's inputs call
+  themselves "Text field" and "Stepper" through `aria-label`, so a label pointing at them is
+  not read out. The form names every input through `aria-labelledby`, which outranks both.
+- **A Picker is named by its label and its value**: its button gets
+  `aria-labelledby="<label id> <button id>"`, which reads "size Medium", as a native select
+  inside its label did.
+- **A Picker's options are one per line only when the text has a line break.** A lone preset
+  whose name holds a comma would be split on the comma, so each option ends in `\n`: blank
+  lines are skipped.
+- **ComboBox takes its text from `value` only when it mounts.** A field whose value is changed
+  from outside (Reset, a preset) passes `text` too, kept from the last `input` until a pick or
+  a blur — as the `lang` field already did.
+- **Picker's default width is Spectrum's field width.** The toolbar sets
+  `--mod-picker-inline-size: auto` so its Pickers fit their words.
+- ComboBox rows draw a label only (MenuItem has no icon), so the icon field lists names and
+  shows the chosen icon beside the field. Opening it empty draws all 401 workflow names, in
+  about 280 ms.
+- **ComboBox draws all its rows while shut.** With some 400 icon names that was about 1,700
+  elements on every page with an icon field, so the icon field gives it the full list only while
+  focused or pressed. The list has to be there before the first keystroke (a paste or a test's
+  `fill` types straight after the focus), so the field redraws at once on focus, with `render!`.
+- **Contextual help now draws its card on first open.** A docs page carries about 30, and their
+  cards were the biggest cost of loading one. A shut help's layout snapshot no longer has the card.
+- **Leftover browsers skew every measurement.** A crashed e2e run leaves Chromium processes
+  running (26 of them once), which halves the speed of everything after. `pkill -f
+  chrome-headless-shell` before timing anything or starting a run.
+- **One test timing out can take the whole run down.** A timed-out test never closes its page or
+  context; enough of them and Chromium refuses new contexts, and every test after fails in a
+  millisecond. Look for the first timeout, not the hundreds of failures behind it.
+
+## NANPA moved to nanpa.com
+
+`tools/area-codes.ts` asked `nationalnanpa.com` for its report, and that address is gone: NANPA
+now publish the "NPA Database" CSV at `https://reports.nanpa.com/public/npa_report.csv`, linked
+from https://nanpa.com/reports/npa-reports. Neither the sandbox nor the device shell can reach
+nanpa.com, so the file couldn't be looked at when the script was fixed. The parser therefore
+reads what it is likely to get rather than one known shape: gzip, UTF-16 or UTF-8; title or date
+lines above the header; columns found by name (`NPA_ID` reads as `npa id`); and only the codes
+the database marks as in service, when it has that column, since it lists unassigned codes too.
+It still refuses to write fewer than 300. Tried on made-up files in each form, not on the real one.
+
+## Canada's provinces in French
+
+The pack said three names differ in French; it is seven of the thirteen (Colombie-Britannique,
+Nouveau-Brunswick, Terre-Neuve-et-Labrador, Nouvelle-Écosse, Île-du-Prince-Édouard, Québec,
+Territoires du Nord-Ouest), plus the "Territoires" heading. `provinceOptions` and the new
+`entries(locale)` give French for a French locale (or a French page, with none given), like the
+packs that name things through CLDR. The abbreviations are bilingual and stay as they are.
+
+## `data:check` in CI
+
+`.github/workflows/data-check.yml` runs it every Monday, on pull requests that touch the packs,
+and by hand. A pack falls due because time passes, so a schedule is what catches it; the run's
+summary lists the packs. A scheduled run's failure is reported to whoever last changed its cron.
+
+
+## Font field: the buttons fill the box
+
+The facet buttons were `flex: 0 1 auto`, each only as wide as its label. In a field wider than its
+buttons, such as a single-part row in the Mods panel stretched to its column, the rest of the box
+looked like part of the field but did nothing when pressed. They are now `flex: 1 1 auto`: each
+starts from its label and they share the spare room, so "Line height" still isn't cut short.
+A single-part field's label sits at the start of its button, the way an input's text does. The
+stage's own presets don't change (the field there is only as wide as its buttons), so no
+snapshot moved.
+
+## Colors page: add every color from an image
+
+"Add all to the palette (n)" sits under the swatches taken from an image. It adds the ones the
+palette doesn't hold yet, in order, and says how many that is; when there are none left it reads
+"All in the palette" and switches off. The count is of distinct colors: node-vibrant can name the
+same hex for two of its swatches, and a button that says 6 and adds 5 is wrong. Store actions
+`addAll(colors)` and `missingFrom(colors)`, with a unit test.

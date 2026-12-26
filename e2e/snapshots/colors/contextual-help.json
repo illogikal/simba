@@ -24,21 +24,6 @@
 		"spectrum-ActionButton-status: rgba(0, 0, 0, 0) | rgb(41, 41, 41) | rgb(41, 41, 41) | rgb(0, 0, 0)": {
 			"every preset": "light, express"
 		},
-		"spectrum-Popover-host: rgba(0, 0, 0, 0) | rgb(41, 41, 41) | rgb(41, 41, 41) | rgb(0, 0, 0)": {
-			"every preset": "light, express"
-		},
-		"spectrum-Popover-popup: rgba(0, 0, 0, 0) | rgb(41, 41, 41) | rgb(41, 41, 41) | rgb(0, 0, 0)": {
-			"every preset": "light, express"
-		},
-		"spectrum-Popover: rgb(255, 255, 255) | rgb(198, 198, 198) | rgb(41, 41, 41) | rgb(0, 0, 0)": {
-			"every preset": "light, express"
-		},
-		"spectrum-ContextualHelp-heading: rgba(0, 0, 0, 0) | rgb(19, 19, 19) | rgb(19, 19, 19) | rgb(0, 0, 0)": {
-			"every preset": "light, express"
-		},
-		"spectrum-ContextualHelp-body: rgba(0, 0, 0, 0) | rgb(41, 41, 41) | rgb(41, 41, 41) | rgb(0, 0, 0)": {
-			"every preset": "light, express"
-		},
 		"spectrum-ContextualHelp: rgba(0, 0, 0, 0) | rgb(219, 219, 219) | rgb(219, 219, 219) | rgb(0, 0, 0)": {
 			"every preset": "dark"
 		},
@@ -57,20 +42,55 @@
 		"spectrum-ActionButton-status: rgba(0, 0, 0, 0) | rgb(219, 219, 219) | rgb(219, 219, 219) | rgb(0, 0, 0)": {
 			"every preset": "dark"
 		},
+		"spectrum-Popover-host: rgba(0, 0, 0, 0) | rgb(41, 41, 41) | rgb(41, 41, 41) | rgb(0, 0, 0)": {
+			"Open": "light, express",
+			"With a link": "light, express",
+			"Above": "light, express"
+		},
+		"spectrum-Popover-popup: rgba(0, 0, 0, 0) | rgb(41, 41, 41) | rgb(41, 41, 41) | rgb(0, 0, 0)": {
+			"Open": "light, express",
+			"With a link": "light, express",
+			"Above": "light, express"
+		},
+		"spectrum-Popover: rgb(255, 255, 255) | rgb(198, 198, 198) | rgb(41, 41, 41) | rgb(0, 0, 0)": {
+			"Open": "light, express",
+			"With a link": "light, express",
+			"Above": "light, express"
+		},
+		"spectrum-ContextualHelp-heading: rgba(0, 0, 0, 0) | rgb(19, 19, 19) | rgb(19, 19, 19) | rgb(0, 0, 0)": {
+			"Open": "light, express",
+			"With a link": "light, express",
+			"Above": "light, express"
+		},
+		"spectrum-ContextualHelp-body: rgba(0, 0, 0, 0) | rgb(41, 41, 41) | rgb(41, 41, 41) | rgb(0, 0, 0)": {
+			"Open": "light, express",
+			"With a link": "light, express",
+			"Above": "light, express"
+		},
 		"spectrum-Popover-host: rgba(0, 0, 0, 0) | rgb(219, 219, 219) | rgb(219, 219, 219) | rgb(0, 0, 0)": {
-			"every preset": "dark"
+			"Open": "dark",
+			"With a link": "dark",
+			"Above": "dark"
 		},
 		"spectrum-Popover-popup: rgba(0, 0, 0, 0) | rgb(219, 219, 219) | rgb(219, 219, 219) | rgb(0, 0, 0)": {
-			"every preset": "dark"
+			"Open": "dark",
+			"With a link": "dark",
+			"Above": "dark"
 		},
 		"spectrum-Popover: rgb(34, 34, 34) | rgb(68, 68, 68) | rgb(219, 219, 219) | rgb(0, 0, 0)": {
-			"every preset": "dark"
+			"Open": "dark",
+			"With a link": "dark",
+			"Above": "dark"
 		},
 		"spectrum-ContextualHelp-heading: rgba(0, 0, 0, 0) | rgb(242, 242, 242) | rgb(242, 242, 242) | rgb(0, 0, 0)": {
-			"every preset": "dark"
+			"Open": "dark",
+			"With a link": "dark",
+			"Above": "dark"
 		},
 		"spectrum-ContextualHelp-body: rgba(0, 0, 0, 0) | rgb(219, 219, 219) | rgb(219, 219, 219) | rgb(0, 0, 0)": {
-			"every preset": "dark"
+			"Open": "dark",
+			"With a link": "dark",
+			"Above": "dark"
 		},
 		"spectrum-ContextualHelp-link: rgba(0, 0, 0, 0) | rgb(41, 41, 41) | rgb(41, 41, 41) | rgb(0, 0, 0)": {
 			"With a link": "light, express"

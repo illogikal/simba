@@ -1,33 +1,31 @@
 import { Icon, loadIconNames, ICON_UI_NAMES } from 'simba/icon'
-import { t } from '../i18n/index'
+import { ComboBox } from 'simba/combo-box'
 
-# Most icons shown at once: the list is filtered as you type, so this is plenty.
-const MAX_RESULTS = 80
-let pickers = 0
-
-# A text field for a Spectrum workflow icon name, with a dropdown of matching icons, each
-# shown next to its name. Names that start with what you typed come first. With
-# `iconSet='ui'` it offers Spectrum's UI icons instead (`ChevronDown100`), the names an
-# `<Icon iconSet='ui'>` takes.
+# The field for an icon name on a docs page: simba's own ComboBox, offering every icon of the
+# set by name, with the chosen icon drawn beside the field. With `iconSet='ui'` it offers
+# Spectrum's UI icons instead (`ChevronDown100`), the names an `<Icon iconSet='ui'>` takes.
 #
-#   <IconPicker inputId='prop-button-icon' value=name placeholder='e.g. Edit' @pick=(set e.detail)>
+#   <IconPicker value=name placeholder='e.g. Edit' @pick=(set e.detail)>
 #
-# `pick` fires with an icon name when one is chosen (a click, Enter on the highlighted one,
-# or typing a whole name, in any case), and with '' when the field is emptied. Keys: ↓/↑ move through the list, Enter picks, Escape
-# closes the list (or clears the field when it is already closed).
-# The field is an ARIA 1.2 combobox with a listbox popup (list autocomplete).
+# `pick` fires with an icon name when one is chosen from the list, or as soon as the field
+# holds a whole name (in any case), so the preview follows the typing; and with '' when the
+# field is emptied. A half-typed name is not passed on: it would ask for an icon that does
+# not exist. The rows are names only: a ComboBox row draws a label, not an icon.
 export tag IconPicker
 	prop value = ''
 	prop placeholder = ''
-	prop inputId = ''
 	prop iconSet = 'workflow'
 	# the workflow pack's names, once they have loaded
 	workflowNames = []
-	open = no
-	active = -1
-	# what the user typed since the last pick; null shows `value`
+	# what was typed since the last pick; null shows `value`. The ComboBox reads its text
+	# from `value` only when it mounts, so the field's text is passed down here: a Reset or a
+	# preset that changes the icon then shows in the field too.
 	typed = null
-	#listId = "spectrum-IconPicker-{++pickers}"
+	# A ComboBox draws all its rows even while the list is shut, and the workflow set has some
+	# 400 names: drawn on every page with an icon field, that made each page load slower by about
+	# 1,700 elements. So the whole list is handed over only while the field is in use (focused, or
+	# being pressed), and otherwise just the one name it shows.
+	using = no
 
 	def mount
 		workflowNames = await loadIconNames!
@@ -37,112 +35,53 @@ export tag IconPicker
 	get names
 		iconSet == 'ui' ? ICON_UI_NAMES : workflowNames
 
-	get text
-		typed ?? (value or '')
+	# one per line: the ComboBox reads its options that way when the text holds a line break
+	get options
+		return names.map(do(name) "{name}\n").join('') if using
+		known ? "{value}\n" : ''
+
+	# drawn at once, not on the next frame: typing straight into the field (a paste, a test's
+	# fill) sends its first `input` right after the focus, and the ComboBox, finding no rows
+	# yet, would shut the list
+	def startUsing
+		return if using
+		using = yes
+		render!
+
+	def stopUsing
+		typed = null
+		using = no
 
 	get known
 		names.includes(value)
 
-	get matches
-		const query = text.trim!.toLowerCase!
-		return names.slice(0, MAX_RESULTS) unless query
-		const starts = []
-		const contains = []
-		for name in names
-			const lower = name.toLowerCase!
-			if lower.startsWith(query)
-				starts.push(name)
-			elif lower.includes(query)
-				contains.push(name)
-		[...starts, ...contains].slice(0, MAX_RESULTS)
-
-	def close
-		open = no
-		active = -1
-
-	def pick name
+	# The ComboBox's own `change` (a row picked) and `input` (typing) carry a detail; the
+	# native events of the input inside it bubble up as well, without one, and are skipped.
+	def picked e
+		const detail = e.detail
+		return unless detail and typeof detail.value == 'string'
 		typed = null
-		close!
-		emit('pick', name)
+		emit('pick', detail.value)
 
 	def typing e
-		typed = e.target.value
-		open = yes
-		active = -1
-		# pass on only a whole icon name (or nothing): a half-typed one would load a missing icon
-		const exact = names.find(do $1.toLowerCase! == typed.trim!.toLowerCase!)
-		emit('pick', exact) if exact
-		emit('pick', '') unless typed.trim!
+		const detail = e.detail
+		return unless detail and typeof detail.text == 'string'
+		typed = detail.text
+		const text = typed.trim!.toLowerCase!
+		return emit('pick', '') unless text
+		const exact = names.find(do(name) name.toLowerCase! == text)
+		emit('pick', exact) if exact and exact != value
 
-	def keydown e
-		const count = matches.length
-		if e.key == 'ArrowDown'
-			e.preventDefault!
-			open = yes
-			active = count ? (active + 1) % count : -1
-		elif e.key == 'ArrowUp'
-			e.preventDefault!
-			open = yes
-			active = count ? (active <= 0 ? count - 1 : active - 1) : -1
-		elif e.key == 'Enter' and open and active >= 0
-			e.preventDefault!
-			pick(matches[active])
-		elif e.key == 'Escape'
-			if open
-				e.preventDefault!
-				close!
-			elif text
-				pick('')
-
-	def blur
-		typed = null
-		close!
-
-	# aria-activedescendant has no plain DOM property, and `=null` would write "null"
-	def rendered
-		const input = $input
-		return unless input
-		if open and active >= 0
-			input.setAttribute('aria-activedescendant', "{#listId}-{active}")
-			$list..querySelector('.is-active')..scrollIntoView(block: 'nearest')
-		else
-			input.removeAttribute('aria-activedescendant')
-
-	<self.spectrum-IconPicker .is-known=known>
-		if known
-			<span.spectrum-IconPicker-current aria-hidden='true'>
-				<Icon name=value size='S' iconSet=iconSet>
-		<input$input.docs-Input
-			id=inputId
-			type='text'
-			role='combobox'
-			autocomplete='off'
-			spellcheck='false'
-			value=text
+	<self.docs-IconPicker .is-known=known @focusin=startUsing @pointerdown.capture=startUsing @focusout=stopUsing>
+		<ComboBox.docs-IconPicker-field
+			options=options
+			value=(value or '')
+			text=(typed ?? (value or ''))
 			placeholder=placeholder
-			ariaAutoComplete='list'
-			ariaExpanded=(open ? 'true' : 'false')
-			aria-controls=#listId
+			loading=(iconSet != 'ui' and !workflowNames.length)
+			@change=picked
 			@input=typing
-			@keydown=keydown
-			@pointerdown=(open = yes)
-			@blur=blur
 		>
-		# tabindex -1: the list scrolls, but focus stays in the field (aria-activedescendant)
-		# mousedown.prevent: pressing in the list (its scrollbar too) must not move focus out of
-		# the field, which would close the list
-		<ul$list.spectrum-IconPicker-list id=#listId role='listbox' ariaLabel='Icons' tabindex='-1' hidden=!open @mousedown.prevent>
-			if open
-				for name, i in matches
-					# pointerdown, not click: picking must happen before the field's blur closes the list
-					<li.spectrum-IconPicker-option
-						id="{#listId}-{i}"
-						role='option'
-						ariaSelected=(i == active ? 'true' : 'false')
-						.is-active=(i == active)
-						@pointerdown.prevent=pick(name)
-					>
-						<Icon name=name size='S' iconSet=iconSet>
-						<span> name
-				unless matches.length
-					<li.spectrum-IconPicker-empty role='presentation'> names.length ? t('iconPicker.none') : t('iconPicker.loading')
+		if known
+			<span.docs-IconPicker-current aria-hidden='true'>
+				<Icon name=value size='S' iconSet=iconSet>

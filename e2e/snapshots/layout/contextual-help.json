@@ -1,6 +1,7 @@
 {
 	"Default": {
 		"top": 0,
+		"width": 20,
 		"height": 21,
 		"parts": [
 			{
@@ -32,31 +33,6 @@
 				"top": -1,
 				"width": 1,
 				"height": 1
-			},
-			{
-				"part": "spectrum-Popover-host",
-				"top": -384,
-				"height": 0
-			},
-			{
-				"part": "spectrum-Popover-popup",
-				"top": -384,
-				"height": 0
-			},
-			{
-				"part": "spectrum-Popover",
-				"top": -384,
-				"height": 0
-			},
-			{
-				"part": "spectrum-ContextualHelp-heading",
-				"top": -384,
-				"height": 0
-			},
-			{
-				"part": "spectrum-ContextualHelp-body",
-				"top": -384,
-				"height": 0
 			}
 		]
 	},

@@ -223,7 +223,6 @@ export tag ModsPanel
 		const options = keywordsFor(name)
 		if options
 			<Picker
-				size='S'
 				value=(playground.mods.get(name) or '')
 				options=options.join('\n')
 				placeholder=(resolved[name] or t('mods.value'))
@@ -233,7 +232,6 @@ export tag ModsPanel
 		elif isColor(name)
 			<ColorField
 				value=(playground.mods.get(name) or '')
-				size='S'
 				variables=yes
 				fullWidth=yes
 				placeholder=(resolved[name] or t('mods.value'))
@@ -255,7 +253,6 @@ export tag ModsPanel
 				fontSize=(facet == 'size' ? held : '')
 				fontStyle=(facet == 'style' ? held : '')
 				lineHeight=(facet == 'lineHeight' ? held : '')
-				size='S'
 				variables=yes
 				fullWidth=yes
 				showSample=no
@@ -266,7 +263,6 @@ export tag ModsPanel
 		elif isLengthHook(name)
 			<SpacingField
 				value=(playground.mods.get(name) or '')
-				size='S'
 				variables=yes
 				fullWidth=yes
 				placeholder=(resolved[name] or t('mods.value'))
