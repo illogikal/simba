@@ -129,11 +129,18 @@ global css .spectrum-FontField-frame .spectrum-ActionGroup
 	display: flex
 	inline-size: 100%
 
-# Each button is as wide as its own label, sharing what is left over rather than taking an equal
-# share of the whole: six equal shares cut "Line height" to "Line …", which is the one label on
-# the row that has to be read.
+# Each button starts from the width of its own label and then shares out what is left over, rather
+# than taking an equal share of the whole: six equal shares cut "Line height" to "Line …", which is
+# the one label on the row that has to be read. Growing into the spare room matters most when the
+# field is wider than its buttons: a single-part field (one row of the Mods panel) used to leave
+# its one button at the width of "Family", with the rest of the box dead to a click.
 global css .spectrum-FontField-frame .spectrum-ActionGroup-item
-	flex: 0 1 auto
+	flex: 1 1 auto
+
+# A single-part field reads as an input, so its one button's label sits at the start, where an
+# input's text would, rather than floating in the middle of the box.
+global css .spectrum-FontField-host.spectrum-FontField--single .spectrum-FontField-frame .spectrum-ActionButton
+	justify-content: flex-start
 
 # A line between each button. The buttons themselves are quiet, which means their own borders are
 # transparent, so the line is drawn on the item that holds them — and not after the last one,

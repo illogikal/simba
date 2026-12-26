@@ -212,69 +212,25 @@ body {
 }
 
 /* ---------- icon picker (icon-picker.imba) ---------- */
-.spectrum-IconPicker {
-	position: relative;
-	display: flex;
-}
-
-.spectrum-IconPicker .docs-Input {
-	inline-size: 100%;
-}
-
-.spectrum-IconPicker.is-known .docs-Input {
-	padding-inline-start: 30px;
-}
-
-.spectrum-IconPicker-current {
-	position: absolute;
-	inset-block: 0;
-	inset-inline-start: 8px;
-	display: flex;
-	align-items: center;
-	color: var(--spectrum-gray-800);
-	pointer-events: none;
-}
-
-.spectrum-IconPicker-list {
-	position: absolute;
-	z-index: 20;
-	inset-inline: 0;
-	inset-block-start: calc(100% + 4px);
-	max-block-size: 280px;
-	overflow-y: auto;
-	margin: 0;
-	padding: 4px;
-	list-style: none;
-	background: var(--spectrum-gray-50);
-	border: 1px solid var(--spectrum-gray-400);
-	border-radius: var(--spectrum-corner-radius-100);
-	box-shadow: 0 4px 16px rgb(0 0 0 / 0.16);
-}
-
-.spectrum-IconPicker-list[hidden] {
-	display: none;
-}
-
-.spectrum-IconPicker-option {
+/* simba's ComboBox, with the chosen icon beside it */
+.docs-IconPicker {
 	display: flex;
 	align-items: center;
 	gap: 8px;
-	padding: 4px 8px;
-	border-radius: var(--spectrum-corner-radius-75);
-	font-size: var(--spectrum-font-size-100);
-	color: var(--spectrum-gray-900);
-	cursor: pointer;
 }
 
-.spectrum-IconPicker-option:hover,
-.spectrum-IconPicker-option.is-active {
-	background: var(--spectrum-gray-200);
+.docs-IconPicker-field {
+	flex: 1;
+	min-inline-size: 0;
+	/* the text field inside keeps Spectrum's own width otherwise, and the button comes away
+	   from it: the ComboBox's own `fullWidth` has the same fault (COMPONENT_NOTES.md) */
+	--mod-combobox-inline-size: 100%;
+	--mod-textfield-width: 100%;
 }
 
-.spectrum-IconPicker-empty {
-	padding: 4px 8px;
-	font-size: var(--spectrum-font-size-75);
-	color: var(--spectrum-gray-700);
+.docs-IconPicker-current {
+	display: flex;
+	color: var(--spectrum-gray-800);
 }
 
 .docs-Check {
@@ -329,6 +285,12 @@ body {
 	padding: 8px 12px;
 	background: var(--spectrum-background-layer-2-color);
 	border-block-end: 1px solid var(--spectrum-gray-300);
+}
+
+/* The toolbar's Pickers fit their words, as the selects there did, through the Picker's own
+   width hook, so the row of them and the buttons keeps to one line. */
+.docs-ToolbarPicker {
+	--mod-picker-inline-size: auto;
 }
 
 .docs-Stage-spacer {

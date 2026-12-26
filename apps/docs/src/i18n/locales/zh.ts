@@ -4242,10 +4242,6 @@ const zh: Messages = {
 		states: "%{count} 个状态",
 		collapse: "隐藏状态",
 	},
-	iconPicker: {
-		none: "没有匹配的图标",
-		loading: "正在加载图标…",
-	},
 	editor: {
 		notBuilt: "代码编辑器尚未构建:请运行 `bun run build`",
 		failed: "编辑器加载失败: %{error}",
@@ -4392,6 +4388,8 @@ const zh: Messages = {
 		imageAlt: "用于提取颜色的图片",
 		drop: "将图片拖放到此处,或点击选择一张图片",
 		removeImage: "移除图片",
+		addAllFromImage: "全部添加到调色板 (%{count})",
+		allInPalette: "已全部在调色板中",
 		paletteTitle: "调色板",
 		palette: "调色板 (%{count})",
 		copyList: "复制列表",

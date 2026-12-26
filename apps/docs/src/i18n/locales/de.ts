@@ -4894,10 +4894,6 @@ const de: Messages = {
 		states: "%{count} Zustände",
 		collapse: "Zustände ausblenden",
 	},
-	iconPicker: {
-		none: "Keine Symbole gefunden",
-		loading: "Symbole werden geladen…",
-	},
 	editor: {
 		notBuilt: "Der Code-Editor ist noch nicht gebaut: `bun run build` ausführen",
 		failed: "Der Editor konnte nicht geladen werden: %{error}",
@@ -5046,6 +5042,8 @@ const de: Messages = {
 		imageAlt: "Bild, aus dem Farben entnommen werden",
 		drop: "Ein Bild hier ablegen oder klicken, um eines auszuwählen",
 		removeImage: "Bild entfernen",
+		addAllFromImage: "Alle zur Palette hinzufügen (%{count})",
+		allInPalette: "Alle in der Palette",
 		paletteTitle: "Palette",
 		palette: "Palette (%{count})",
 		copyList: "Liste kopieren",

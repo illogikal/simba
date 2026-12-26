@@ -2,11 +2,27 @@
  * Canada: ten provinces and three territories, by Canada Post abbreviation.
  *
  * Unchanged since Nunavut was carved out of the Northwest Territories in 1999, and the
- * abbreviations have not moved since the 1980s. Names are in English; the French ones differ for
- * only three (Québec, Nouveau-Brunswick, Nouvelle-Écosse) and a half-translated list reads worse
- * than an untranslated one — pass `only` and your own labels if a form needs French.
+ * abbreviations have not moved since the 1980s.
+ *
+ * Names come in Canada's two official languages: French for a `locale` that is French (`fr`,
+ * `fr-CA`, and the page's own language when no locale is given), English otherwise. Seven of the
+ * thirteen differ — Colombie-Britannique, Nouveau-Brunswick, Terre-Neuve-et-Labrador,
+ * Nouvelle-Écosse, Île-du-Prince-Édouard, Québec and Territoires du Nord-Ouest — and the
+ * territories' heading is "Territoires". The abbreviations are the same in both: Canada Post's
+ * symbols are bilingual.
  */
 import { type DataSource, type Entry, type PackOptions, toOptions } from "./pack";
+
+/** The provinces' and territories' official French names, where they differ from the English. */
+const FRENCH: Record<string, string> = {
+	BC: "Colombie-Britannique",
+	NB: "Nouveau-Brunswick",
+	NL: "Terre-Neuve-et-Labrador",
+	NS: "Nouvelle-Écosse",
+	PE: "Île-du-Prince-Édouard",
+	QC: "Québec",
+	NT: "Territoires du Nord-Ouest",
+};
 
 export const source: DataSource = {
 	authority: "Canada Post province and territory symbols",
@@ -38,6 +54,22 @@ export const TERRITORIES: readonly Entry[] = [
 
 export const ALL: readonly Entry[] = [...PROVINCES, ...TERRITORIES];
 
+/** Whether a locale, or the page's own language when none is given, is French. */
+function isFrench(locale?: string): boolean {
+	const tag = locale || new Intl.Collator().resolvedOptions().locale;
+	return /^fr\b/i.test(tag);
+}
+
+/** The thirteen, named in English or, for a French `locale`, in French. */
+export function entries(locale?: string): Entry[] {
+	if (!isFrench(locale)) return [...ALL];
+	return ALL.map((e) => ({
+		...e,
+		label: FRENCH[e.value] ?? e.label,
+		...(e.section ? { section: "Territoires" } : {}),
+	}));
+}
+
 export function provinceOptions(o: PackOptions = {}): string {
-	return toOptions(ALL, o);
+	return toOptions(entries(o.locale), o);
 }

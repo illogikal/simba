@@ -114,7 +114,7 @@ export tag ThemePanel
 					# the field keeps `var(--spectrum-blue-900)` as written. A size or a duration gets the
 					# plain box it has always had.
 					if draftIsColor
-						<ColorField value=draftValue size='S' variables=yes @change=(self.draftValue = e.detail.value)>
+						<ColorField value=draftValue variables=yes @change=(self.draftValue = e.detail.value)>
 					else
 						<input.docs-Input value=draftValue @input=(self.draftValue = e.target.value) @keydown.enter=add!>
 				<label.docs-Field>
@@ -125,8 +125,8 @@ export tag ThemePanel
 				<div.docs-Theme-formActions>
 					# only where there is a color to take: the theme page has no color picker
 					if studio
-						<Button size='S' variant='secondary' treatment='outline' @click=(self.draftValue = studio.formatted)> t("themeStudio.useCurrent")
-					<Button size='S' icon='Add' disabled=(not draftName.trim!) @click=add!> t("themeStudio.add")
+						<Button variant='secondary' treatment='outline' @click=(self.draftValue = studio.formatted)> t("themeStudio.useCurrent")
+					<Button icon='Add' disabled=(not draftName.trim!) @click=add!> t("themeStudio.add")
 
 			if themeOverrides.count
 				<ul.docs-VarList>
@@ -157,10 +157,10 @@ export tag ThemePanel
 							@click=(self.format = f)
 						> f == 'imba' ? t('themeStudio.formatImba') : t('themeStudio.formatCss')
 				<div.docs-Theme-exportActions>
-					<Button size='S' icon='Download' disabled=(not themeOverrides.count) @click=download!> t("themeStudio.download")
-					<Button size='S' variant='secondary' treatment='outline' icon='Copy' disabled=(not themeOverrides.count) @click=copy>
+					<Button icon='Download' disabled=(not themeOverrides.count) @click=download!> t("themeStudio.download")
+					<Button variant='secondary' treatment='outline' icon='Copy' disabled=(not themeOverrides.count) @click=copy>
 						copied ? t('colorStudio.copied') : t('colorStudio.copy')
-					<Button size='S' variant='danger' treatment='outline' icon='Delete' disabled=(not themeOverrides.count) @click=themeOverrides.clear!> t("themeStudio.clear")
+					<Button variant='danger' treatment='outline' icon='Delete' disabled=(not themeOverrides.count) @click=themeOverrides.clear!> t("themeStudio.clear")
 			if themeOverrides.count
 				# no `language`: the file name says which it is
 				<CodeBlock title=fileName code=fileText>

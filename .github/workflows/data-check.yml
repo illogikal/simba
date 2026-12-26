@@ -1,0 +1,45 @@
+# Says which data packs are due a look (`bun run data:check`), and fails when one is overdue.
+#
+# A pack falls due because time passes, not because code changed, so the check runs on a
+# schedule as well as on pull requests that touch the data. A scheduled run that fails is
+# reported by GitHub to whoever last changed this file's schedule, and shows a red mark on the
+# repository's Actions tab. The overdue packs are listed in the run's summary.
+#
+# It does not go to the network: it compares each pack's `source.retrieved` date with its
+# cadence. Refreshing a pack is still done by hand (or by its tool, such as tools/area-codes.ts).
+name: data-check
+
+on:
+  schedule:
+    - cron: "17 13 * * 1" # Mondays, 13:17 UTC
+  pull_request:
+    paths:
+      - "packages/components/src/data/**"
+      - "scripts/data-check.ts"
+      - ".github/workflows/data-check.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  data-check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: oven-sh/setup-bun@v2
+        with:
+          bun-version-file: package.json # the "packageManager" field
+      - run: bun install --frozen-lockfile
+      - name: Data packs due a look
+        run: |
+          set -o pipefail
+          {
+            echo '## Data packs'
+            echo
+            echo '```'
+          } >> "$GITHUB_STEP_SUMMARY"
+          status=0
+          bun run data:check 2>&1 | tee -a "$GITHUB_STEP_SUMMARY" || status=$?
+          echo '```' >> "$GITHUB_STEP_SUMMARY"
+          exit $status

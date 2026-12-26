@@ -30,7 +30,7 @@ export tag CodeBlock
 	<self.docs-CodeBlock>
 		<div.docs-CodeBlock-bar>
 			<span.docs-CodeBlock-title> title
-			<Button size='S' variant='secondary' treatment='outline' icon='Copy' @click=copy>
+			<Button variant='secondary' treatment='outline' icon='Copy' @click=copy>
 				copied ? t('codeBlock.copied') : t('codeBlock.copy')
 		# the tokens join back into exactly `code`, so what is copied is what is shown;
 		# focusable, so long lines can be scrolled from the keyboard

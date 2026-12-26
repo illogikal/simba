@@ -168,6 +168,18 @@ describe("color studio", () => {
 		expect(studio.analogousResults).toBe(60);
 		expect(PALETTE_STORAGE_KEY).toContain("palette");
 	});
+
+	test("store: adding every color from an image, skipping those already in the palette", () => {
+		const studio = createColorStudio({ getItem: () => JSON.stringify(["#ff0000"]), setItem: () => {} });
+		const fromImage = ["#ff0000", "#00ff00", "#0000ff", "#00ff00"];
+		// green is listed twice but added once, so the count is two, not three
+		expect(studio.missingFrom(fromImage)).toBe(2);
+		studio.addAll(fromImage);
+		expect(studio.palette.slice()).toEqual(["#ff0000ff", "#00ff00ff", "#0000ffff"]);
+		expect(studio.missingFrom(fromImage)).toBe(0);
+		studio.addAll([]);
+		expect(studio.palette.length).toBe(3);
+	});
 });
 
 describe("preview page", () => {

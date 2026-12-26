@@ -177,8 +177,8 @@ export tag ColorStudioPage
 							@click=studio.setFormat(f)
 						> f
 				<div.docs-Studio-actions>
-					<Button size='S' icon='Add' @click=studio.add(studio.color)> t("colorStudio.add")
-					<Button size='S' variant='secondary' treatment='outline' icon='Copy' @click=copy(studio.formatted, 'color')>
+					<Button icon='Add' @click=studio.add(studio.color)> t("colorStudio.add")
+					<Button variant='secondary' treatment='outline' icon='Copy' @click=copy(studio.formatted, 'color')>
 						copied == 'color' ? t('colorStudio.copied') : t('colorStudio.copy')
 
 			<section.docs-Panel-card aria-label=t('colorStudio.harmoniesTitle')>
@@ -230,18 +230,30 @@ export tag ColorStudioPage
 						<span> t("colorStudio.drop")
 				if studio.imageUrl
 					<SwatchRow colors=studio.imageColors studio=studio>
-					<Button size='S' variant='secondary' treatment='outline' icon='Close' @click=studio.clearImage!> t("colorStudio.removeImage")
+					<div.docs-Studio-actions>
+						# adds the colors the palette doesn't have yet; off when it has them all,
+						# or while the image is still being read
+						<Button
+							icon='Add'
+							disabled=(studio.missingFrom(studio.imageColors) == 0)
+							@click=studio.addAll(studio.imageColors)
+						>
+							if studio.missingFrom(studio.imageColors)
+								t("colorStudio.addAllFromImage", count: studio.missingFrom(studio.imageColors))
+							else
+								t("colorStudio.allInPalette")
+						<Button variant='secondary' treatment='outline' icon='Close' @click=studio.clearImage!> t("colorStudio.removeImage")
 
 
 		<section.docs-Panel-card.docs-Studio-palette aria-label=t('colorStudio.paletteTitle')>
 			<div.docs-Studio-paletteHead>
 				<h2.docs-H2> t("colorStudio.palette", count: studio.palette.length)
 				if studio.palette.length
-					<Button size='S' variant='secondary' treatment='outline' icon='Copy' @click=copy(studio.paletteText, 'palette')>
+					<Button variant='secondary' treatment='outline' icon='Copy' @click=copy(studio.paletteText, 'palette')>
 						copied == 'palette' ? t('colorStudio.copied') : t('colorStudio.copyList')
-					<Button size='S' variant='secondary' treatment='outline' icon='Code' @click=copy(studio.paletteCss, 'css')>
+					<Button variant='secondary' treatment='outline' icon='Code' @click=copy(studio.paletteCss, 'css')>
 						copied == 'css' ? t('colorStudio.copied') : t('colorStudio.copyCss')
-					<Button size='S' variant='danger' treatment='outline' icon='Delete' @click=studio.clearPalette!> t("colorStudio.clear")
+					<Button variant='danger' treatment='outline' icon='Delete' @click=studio.clearPalette!> t("colorStudio.clear")
 			if studio.palette.length
 				<ul.docs-Studio-paletteList>
 					for color in studio.palette

@@ -67,7 +67,7 @@ tag PreviewCard
 			<header.docs-PreviewCard-head>
 				<h2.docs-H3> <a route-to="/components/{spec.id}"> spec.name
 				# a show/hide toggle: aria-expanded/-controls go to the real button
-				<Button size='S' variant='secondary' treatment=(showCode ? 'fill' : 'outline') icon='Code'
+				<Button variant='secondary' treatment=(showCode ? 'fill' : 'outline') icon='Code'
 					aria-expanded=(showCode ? 'true' : 'false')
 					aria-controls="preview-code-{spec.id}"
 					@click=(showCode = !showCode)

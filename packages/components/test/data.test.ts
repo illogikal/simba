@@ -37,6 +37,7 @@ import {
 } from "../src/components/data-picker/data-picker.imba";
 import { PACKS } from "../src/data";
 import { FORMATS, formatFor } from "../src/data/address-formats";
+import * as caProvinces from "../src/data/ca-provinces";
 import * as countries from "../src/data/countries";
 import { GROUP_IDS, GROUPS, resolveCountries } from "../src/data/country-groups";
 import { CODES as DIAL, dialFor } from "../src/data/dialing-codes";
@@ -279,6 +280,41 @@ describe("each picker points at its own pack", () => {
 		// The e2e group "every picker reads its own pack" checks the rendered result.
 		const src = await Bun.file(new URL("../src/components/data-picker/data-picker.imba", import.meta.url)).text();
 		expect(src).not.toMatch(/^\tstore = /m);
+	});
+});
+
+describe("Canada's provinces in both official languages", () => {
+	const labels = (locale: string) => new Map(caProvinces.entries(locale).map((e) => [e.value, e.label]));
+
+	test("a French locale gets the French names; the abbreviations stay", () => {
+		const fr = labels("fr-CA");
+		expect(fr.get("QC")).toBe("Québec");
+		expect(fr.get("BC")).toBe("Colombie-Britannique");
+		expect(fr.get("NL")).toBe("Terre-Neuve-et-Labrador");
+		expect(fr.get("PE")).toBe("Île-du-Prince-Édouard");
+		expect(fr.get("NT")).toBe("Territoires du Nord-Ouest");
+		expect(fr.get("ON")).toBe("Ontario");
+		expect([...fr.keys()].sort()).toEqual([...labels("en").keys()].sort());
+	});
+
+	test("seven of the thirteen names differ", () => {
+		const en = labels("en");
+		const fr = labels("fr");
+		expect([...en].filter(([code, name]) => fr.get(code) !== name).map(([code]) => code)).toEqual([
+			"BC",
+			"NB",
+			"NL",
+			"NS",
+			"PE",
+			"QC",
+			"NT",
+		]);
+	});
+
+	test("the territories' heading is translated too, and English is unchanged", () => {
+		expect(caProvinces.provinceOptions({ locale: "fr", sections: true })).toContain("[Territoires]");
+		expect(caProvinces.provinceOptions({ locale: "en", sections: true })).toContain("[Territories]");
+		expect(labels("en-CA").get("QC")).toBe("Quebec");
 	});
 });
 
