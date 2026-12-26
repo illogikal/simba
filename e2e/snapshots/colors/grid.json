@@ -1,0 +1,16 @@
+{
+	"presets": [
+		"As many as fit",
+		"Three columns",
+		"Split that stacks",
+		"Fixed and flexible"
+	],
+	"rows": {
+		"spectrum-Grid: rgba(0, 0, 0, 0) | rgb(41, 41, 41) | rgb(41, 41, 41) | rgb(0, 0, 0)": {
+			"every preset": "light, express"
+		},
+		"spectrum-Grid: rgba(0, 0, 0, 0) | rgb(219, 219, 219) | rgb(219, 219, 219) | rgb(0, 0, 0)": {
+			"every preset": "dark"
+		}
+	}
+}

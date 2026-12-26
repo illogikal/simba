@@ -37,8 +37,23 @@ function resolveTarget(from: string, specifier: string): { file: string; ts: str
 	throw new Error(`${relative(root, from)}: can't resolve ${specifier}`);
 }
 
+/**
+ * A refinement (the layout components' spacing and size fields) describes itself by its name,
+ * which is no TypeScript type: it is typed as what it refines, and a union of them as the union.
+ */
+function refinedType(type: any): string | null {
+	let t = type;
+	while (t?._subtype && !t._predicate) t = t._subtype;
+	if (t?._predicate && t._subtype) return String(t._subtype.describe());
+	if (Array.isArray(t?._types) && t._types.length && t._types.every((u: any) => u._predicate && u._subtype))
+		return [...new Set(t._types.map((u: any) => String(u._subtype.describe())))].join(" | ");
+	return null;
+}
+
 /** `variant ("accent" | "primary")?` → `"accent" | "primary"`. */
 function fieldType(type: any): string {
+	const refined = refinedType(type);
+	if (refined) return refined;
 	const text = String(type.describe())
 		.replace(/\?$/, "")
 		.replace(/^\((.*)\)$/, "$1");

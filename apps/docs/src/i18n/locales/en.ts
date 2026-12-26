@@ -14,6 +14,61 @@ export default {
 		formSubmit: "Form submit",
 		why: "Why simba",
 		showcase: "Showcase",
+		layouts: "Layouts",
+	},
+	layouts: {
+		title: "Layouts",
+		description:
+			"The components that arrange the others: rows and columns, grids, surfaces, a page's header and toolbar, and the frame of a whole app. They take Spectrum's spacing, answer to the room they have rather than the window, and cost about what a div does.",
+		onThisPage: "On this page",
+		sections: {
+			rows: "Rows and columns",
+			grids: "Grids",
+			surfaces: "Surfaces and width",
+			pages: "A page's header, toolbar and scrolling",
+			frame: "An app's frame",
+			values: "Spacing values",
+		},
+		rows: {
+			body: "[Flex](/components/flex) lays its children out in a row or a column with room between them, and [Spacer](/components/spacer) takes the room that is left, pushing what follows to the end. With `list`, a Flex is a list a screen reader counts. There is no `reverse` or `order`: both show things in an order the keyboard does not follow.",
+		},
+		grids: {
+			body: "[Grid](/components/grid) puts its children in columns: a number of them, as many as fit at a least width, or columns you size. `stackBelow` turns it into one column where the grid itself runs out of room, so a grid in a narrow card stacks while the window is still wide. Columns are always allowed to shrink, so a long line scrolls in its cell instead of widening the page.",
+		},
+		surfaces: {
+			body: "[Box](/components/box) is a surface: one of Spectrum's background layers, with room inside and usually an edge. Card adds a heading and actions to that, and Well is the sunken frame. [Container](/components/container) keeps content to a readable width, with room either side.",
+		},
+		pages: {
+			body: "[PageHeader](/components/page-header) is a page's title, a line on what it is for, and its actions, which move under the title when the header runs out of room. [Toolbar](/components/toolbar) makes a row of controls one Tab stop that the arrow keys move inside, and [ScrollArea](/components/scroll-area) is a box that scrolls by itself and, when named, can be scrolled from the keyboard.",
+		},
+		frame: {
+			body: "[AppFrame](/components/app-frame) is the shell of an app: a header, a navigation beside the page, the page, and an aside and a footer if it has them, each the landmark a screen reader expects. When the frame is narrow the navigation becomes a panel behind a menu button. This site is one; the example below is contained, so it frames its box rather than the window.",
+		},
+		values: {
+			body: "Gaps and padding take a number from Spectrum's spacing scale — `'300'` is `--spectrum-spacing-300`, so a theme that changes the token moves every layout using it — or any CSS spacing value, and the two mix in one value. Anything else, a colour or a number without a unit, is refused, with a warning in development.",
+		},
+		demo: {
+			inbox: "Inbox",
+			markRead: "Mark all read",
+			compose: "Compose",
+			card: "Card %{n}",
+			wide: "Two parts of the room",
+			narrow: "One part",
+			layer1: "Layer 1, bordered",
+			layer2: "Layer 2",
+			elevated: "Elevated",
+			files: "Files",
+			filesDescription: "Everything your team has shared.",
+			upload: "Upload",
+			tiles: "Tiles",
+			list: "List",
+			find: "Find a file",
+			file: "File %{n}",
+			folders: "Folders",
+			menu: "Menu",
+			brand: "Simba Mail",
+			sent: "Sent",
+		},
 	},
 	data: {
 		title: "Static data",
@@ -75,6 +130,8 @@ export default {
 		components: "Components",
 		guides: "Guides",
 		siteNav: "Site",
+		// the button that opens the navigation on a narrow window
+		menu: "Menu",
 		filterComponents: "Filter components",
 		noComponentsMatch: "No component matches “%{query}”",
 		home: {
@@ -191,6 +248,17 @@ export default {
 			progress: "Progress",
 		},
 		values: {
+			elevated: "Elevated",
+			"2": "Layer 2",
+			"1": "Layer 1",
+			base: "Base",
+			evenly: "Space evenly",
+			around: "Space around",
+			between: "Space between",
+			baseline: "Baseline",
+			stretch: "Stretch",
+			column: "Column",
+			row: "Row",
 			clear: "Clear",
 			heading: "Heading",
 			body: "Body",
@@ -389,6 +457,262 @@ export default {
 		},
 	},
 	components: {
+		"app-frame": {
+			name: "App frame",
+			description:
+				"The shell of an app: a header, a navigation down the side, the page, and an aside and footer if it has them, each the landmark a screen reader expects. When the frame, not the window, is narrow, the navigation becomes a panel opened from a menu button.",
+			props: {
+				stickyHeader: {
+					description: "The header stays at the top while the page scrolls, and the navigation beside it.",
+				},
+				navWidth: { description: "How wide the navigation is beside the page: any CSS length, or pixels." },
+				asideWidth: { description: "How wide the aside is, when there is one." },
+				narrowAt: {
+					description:
+						"Below this width – the frame's own – the navigation becomes a panel opened by a menu button. Empty: never.",
+				},
+				navOpen: { description: "The panel is open (narrow only)." },
+				contained: {
+					description:
+						"Fills what holds it rather than the window, for an app shown inside a page; the panel slides over the frame alone.",
+				},
+				navLabel: { description: "What the navigation is called, read out as its landmark's name." },
+				menuLabel: { description: "What the menu button that opens it is called." },
+			},
+			presets: {
+				default: "Wide",
+				narrow: "Narrow",
+				narrowOpen: "Narrow, menu open",
+			},
+			slots: {
+				header: "What goes across the top: the brand, the controls for the whole app.",
+				nav: "The navigation down the side, usually a SideNav.",
+				default: "The page.",
+				aside: "Something beside the page: details, help, activity.",
+				footer: "What goes along the bottom.",
+			},
+			demo: {
+				brand: "Simba Mail",
+				sections: "Folders",
+				inbox: "Inbox",
+				sent: "Sent",
+				drafts: "Drafts",
+				page: "The page goes here.",
+				footer: "A footer",
+			},
+		},
+		"scroll-area": {
+			name: "Scroll area",
+			description:
+				"A box that scrolls by itself and keeps the scroll to itself. Named, it is a region with its own Tab stop, so the keyboard can scroll it too.",
+			props: {
+				direction: { description: "Which way it scrolls." },
+				maxHeight: { description: "The most it grows before it scrolls: any CSS length, or pixels." },
+				label: { description: "What it holds, read out as the name of a region; a named one takes a Tab stop." },
+				contain: { description: "A flick that reaches the end doesn't carry on into the page behind." },
+			},
+			presets: {
+				default: "Down",
+				horizontal: "Across",
+			},
+			slots: {
+				default: "What scrolls.",
+			},
+			demo: {
+				row: "Row %{n}",
+			},
+		},
+		toolbar: {
+			name: "Toolbar",
+			description:
+				"A row of controls the keyboard treats as one stop: Tab comes in on the control last used, the arrow keys move between them, and Tab leaves. Text fields keep their arrow keys.",
+			props: {
+				label: {
+					description:
+						"What the controls are for, read out as the toolbar's name; needed when a page has more than one.",
+				},
+				wrap: { description: "Controls that don't fit go onto another line, rather than being cut off." },
+				gap: { description: "The room between controls: a Spectrum spacing number or any CSS spacing value." },
+				plainTabbing: { description: "Turns the arrow keys off and leaves every control its own Tab stop." },
+			},
+			presets: {
+				default: "Arrow keys",
+				plainTabbing: "Every control a Tab stop",
+			},
+			slots: {
+				default: "The controls, in order.",
+			},
+			demo: {
+				bold: "Bold",
+				italic: "Italic",
+				underline: "Underline",
+				style: "Style",
+				body: "Body",
+				heading: "Heading",
+				find: "Find",
+			},
+		},
+		container: {
+			name: "Container",
+			description:
+				"Keeps content to a readable width, with room either side. S is a column of reading, M a page of forms, L a page with tables; or a width of its own.",
+			props: {
+				size: { description: "How wide the content may get." },
+				maxWidth: { description: "A width of its own instead of the size's: any CSS length, or pixels." },
+				padding: { description: "Room either side, which is all a narrow window gets." },
+				centered: { description: "In the middle of the room rather than at its start." },
+			},
+			presets: {
+				default: "Wide page",
+				reading: "Reading column",
+				own: "A width of its own",
+			},
+			slots: {
+				default: "The page content.",
+			},
+			demo: {
+				content: "Content",
+			},
+		},
+		"page-header": {
+			name: "Page header",
+			description:
+				"A page's title, a line on what it is for, and its actions in the same row. The actions move under the title when the header, not the window, runs out of room.",
+			props: {
+				heading: { description: "The page's title." },
+				description: { description: "A sentence or two under the title." },
+				level: { description: "Which heading it is in the page's outline; a page's own title is its h1." },
+				size: { description: "How big the title is drawn, in Spectrum's heading scale." },
+				divider: { description: "A line under the whole header, between it and the page." },
+			},
+			presets: {
+				default: "With an action",
+				divider: "With a divider",
+				small: "Section-sized",
+			},
+			slots: {
+				actions: "Buttons for what can be done on the page, at the end of the title's row.",
+				default: "Anything under the whole header: breadcrumbs, tabs.",
+			},
+			demo: {
+				action: "Compose",
+			},
+		},
+		"visually-hidden": {
+			name: "Visually hidden",
+			description:
+				"Words a screen reader reads and the page doesn't show: a column's name over its tick boxes, what an icon does. With focusable it shows once Tab reaches it, as a skip link should.",
+			props: {
+				focusable: { description: 'Shown while something inside it has keyboard focus: a "Skip to content" link.' },
+			},
+			slots: { default: "The words, or the link, to hide." },
+			presets: {
+				default: "Hidden words",
+				skipLink: "Skip link",
+			},
+			demo: {
+				note: "Nothing shows here, but a screen reader reads “Three new messages”.",
+				hidden: "Three new messages",
+				tab: "Press Tab: the link below appears while it has focus.",
+				skip: "Skip to content",
+			},
+		},
+		box: {
+			name: "Box",
+			description:
+				"A surface to put things on: one of Spectrum's background layers, with room inside and, usually, an edge. Card adds a heading and actions; Well is the sunken frame.",
+			props: {
+				layer: {
+					description:
+						"Which of Spectrum's backgrounds paints it: the page (base), a panel on it (1), something on that (2), or none.",
+				},
+				padding: { description: "Room inside the edge: a Spectrum spacing number or any CSS spacing value." },
+				bordered: { description: "A line round the edge, in the gray Spectrum draws a card's." },
+				radius: { description: "How round the corners are." },
+				label: { description: "What the box holds, read out as the name of a region a screen reader can jump to." },
+			},
+			slots: { default: "What the box holds." },
+			presets: {
+				default: "Panel",
+				layer2: "On a panel",
+				elevated: "Elevated",
+				region: "Named region",
+			},
+			demo: {
+				text: "Anything at all can sit on a box.",
+			},
+		},
+		spacer: {
+			name: "Spacer",
+			description:
+				"Room in a Flex: all that is left, which pushes what follows to the far end, or a set amount. A screen reader passes over it.",
+			props: {
+				size: {
+					description: "Empty: all the room left. Set: exactly this much, a Spectrum spacing number or a CSS value.",
+				},
+			},
+			presets: {
+				default: "All the room left",
+				fixed: "A set amount",
+			},
+		},
+		grid: {
+			name: "Grid",
+			description:
+				"Lays its children out in columns: a number of them, as many as fit, or ones you size. It can stack into one column when it, not the window, runs out of room.",
+			props: {
+				columns: {
+					description:
+						"How many columns ('3'), 'auto' for as many as fit at minItemWidth, or the columns themselves ('2fr 1fr').",
+				},
+				minItemWidth: { description: "The least width of a column when columns is 'auto': any CSS length, or pixels." },
+				gap: { description: "The room between cells, as Flex takes it." },
+				rowGap: { description: "The room between rows, when it differs from gap." },
+				align: { description: "How the cells line up in their rows." },
+				stackBelow: {
+					description:
+						"Below this width – the grid's own, not the window's – the columns become one. Any CSS length, or pixels.",
+				},
+				list: { description: "The children are the items of a list, which a screen reader counts." },
+				label: { description: "What the grid or list is called, read out as its name." },
+			},
+			slots: { default: "The children to lay out in columns." },
+			presets: {
+				default: "As many as fit",
+				three: "Three columns",
+				split: "Split that stacks",
+				sidebar: "Fixed and flexible",
+			},
+		},
+		flex: {
+			name: "Flex",
+			description:
+				"Lays its children out in a row or a column, with room between them. It keeps no store of its own, so it costs about what a div does.",
+			props: {
+				direction: { description: "Whether the children run in a row or a column." },
+				gap: {
+					description:
+						"The room between children: a Spectrum spacing number ('300') or any CSS spacing value ('1rem', 'clamp(…)').",
+				},
+				align: { description: "How the children line up across the direction." },
+				justify: { description: "How the children share the room along the direction." },
+				wrap: { description: "Children that don't fit go onto another line." },
+				inline: {
+					description: "Sits in a line of text, as wide as its children, rather than taking a line of its own.",
+				},
+				padding: { description: "Room inside the edge, as gap takes it; up to four values, as CSS padding." },
+				list: { description: "The children are the items of a list, which a screen reader counts." },
+				label: { description: "What the group or list is called, read out as its name." },
+			},
+			slots: { default: "The children to lay out." },
+			presets: {
+				default: "Default",
+				column: "Column",
+				toolbar: "Ends apart",
+				wrapping: "Wrapping",
+				css: "CSS values",
+			},
+		},
 		"time-field": {
 			name: "Time field",
 			description:
@@ -1496,6 +1820,10 @@ export default {
 			description:
 				"A field with a magnifier in it and a cross for emptying it. It can offer what can be searched for as you type, and hold what has already been searched for as chips.",
 			props: {
+				ariaLabel: {
+					description:
+						"What the field is called when there is no visible label, read out as its name: in a toolbar, say.",
+				},
 				clearable: { description: "Draws the cross that empties the search." },
 				value: { description: "What is in the field." },
 				placeholder: { description: "The grey words in an empty field." },
@@ -4262,6 +4590,10 @@ export default {
 			description:
 				"Action buttons are the small buttons of toolbars and action groups. Unlike a button, one has a state of its own — selected or not — which suits “bold”, “list view”, “show grid”.",
 			props: {
+				controls: {
+					description:
+						"The id of what the button shows and hides. Set, selected is read out as expanded or collapsed rather than pressed.",
+				},
 				hasPopup: {
 					description:
 						"What the button opens, for screen readers (`aria-haspopup`): `menu`, `listbox`, `tree`, `grid` or `dialog`, or `true` for a menu. Nothing changes on screen; `hold` draws the corner mark.",

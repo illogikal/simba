@@ -47,6 +47,7 @@ export interface ActionButtonProps {
 	static: "none" | "white" | "black";
 	toggles: boolean;
 	hasPopup: "none" | "true" | "menu" | "listbox" | "tree" | "grid" | "dialog";
+	controls: string;
 }
 
 export interface ActionButtonInstance extends ActionButtonProps, StoreActions<ActionButtonProps>, IStateTreeNode {
@@ -82,6 +83,7 @@ export interface ActionButtonInstance extends ActionButtonProps, StoreActions<Ac
 	readonly accessibleLabel: unknown;
 	readonly buttonLabel: string;
 	readonly pressed: string;
+	readonly expanded: unknown;
 	setPending: (value: boolean) => void;
 	setDisabled: (value: boolean) => void;
 	setSucceeded: (value: boolean) => void;

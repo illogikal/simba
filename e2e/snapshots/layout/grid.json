@@ -1,0 +1,22 @@
+{
+	"As many as fit": {
+		"top": 0,
+		"height": 80,
+		"parts": []
+	},
+	"Three columns": {
+		"top": 0,
+		"height": 80,
+		"parts": []
+	},
+	"Split that stacks": {
+		"top": 0,
+		"height": 272,
+		"parts": []
+	},
+	"Fixed and flexible": {
+		"top": 0,
+		"height": 120,
+		"parts": []
+	}
+}

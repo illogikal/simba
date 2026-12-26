@@ -1,0 +1,29 @@
+/* The numbered blocks the layout components' previews arrange (Flex, Grid, Spacer). Plain
+   shapes and numbers, so there is nothing for a reader of another language to miss. */
+.docs-LayoutDemo {
+	display: block;
+	inline-size: 100%;
+	max-inline-size: 420px;
+}
+
+.docs-LayoutDemo-frame {
+	outline: 1px dashed var(--spectrum-gray-400);
+	outline-offset: 2px;
+}
+
+.docs-LayoutDemo-cell {
+	display: grid;
+	place-items: center;
+	min-inline-size: 40px;
+	min-block-size: 32px;
+	padding: 4px 8px;
+	box-sizing: border-box;
+	border-radius: var(--spectrum-corner-radius-75);
+	background: var(--spectrum-accent-background-color-default);
+	color: var(--spectrum-white);
+	font: var(--spectrum-bold-font-weight) var(--spectrum-font-size-75) / 1 var(--spectrum-sans-font-family-stack);
+}
+
+.docs-LayoutDemo-cell--tall {
+	min-block-size: 56px;
+}

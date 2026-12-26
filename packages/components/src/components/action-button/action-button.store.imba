@@ -68,6 +68,10 @@ export const ActionButtonStore = types.compose('ActionButtonStore', ActionRunner
 	# says the button opens something (aria-haspopup): a menu, a listbox, a dialog. It changes
 	# nothing that can be seen; `hold` draws the corner mark.
 	hasPopup: types.optional(types.enumeration('ActionButtonPopup', ACTION_BUTTON_POPUPS), 'none')
+	# The id of what the button shows and hides — a panel, a section, a menu of links. Set, the
+	# button is a disclosure: `selected` is read out as expanded or collapsed (aria-expanded) rather
+	# than pressed, and the button points at what it opens (aria-controls).
+	controls: types.optional(types.string, '')
 }).volatile(do
 	# The store of the <ActionGroup> this button is an item of, set by the tag when it mounts.
 	# Its quiet, emphasized, disabled, static and iconOnly add to the button's own.
@@ -146,7 +150,12 @@ export const ActionButtonStore = types.compose('ActionButtonStore', ActionRunner
 
 		# `aria-pressed` for a toggle; a button that only triggers something gets neither
 		get pressed
+			return null if store.controls
 			store.toggles ? (store.selected ? 'true' : 'false') : null
+
+		# a disclosure's state, or null for a button that discloses nothing
+		get expanded
+			store.controls ? (store.selected ? 'true' : 'false') : null
 	}
 ).actions(do(store)
 	Object.assign(storeActions(store), {

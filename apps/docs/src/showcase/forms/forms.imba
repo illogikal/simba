@@ -11,6 +11,7 @@ import { ScrollMenu } from 'simba/scroll-menu'
 import { Switch } from 'simba/switch'
 import { TextArea } from 'simba/text-area'
 import { TextField } from 'simba/text-field'
+import { Flex } from 'simba/flex'
 import { t } from '../../i18n/index'
 import { pause } from '../pretend'
 import { FormsStore, SECTIONS, EMAIL_TOPICS, SIDEBAR } from './forms.store'
@@ -68,7 +69,7 @@ export tag FormsTemplate
 			<p.showcase-Muted> say('subtitle')
 		<Divider size='S'>
 		<ScrollMenu.showcase-Fill label=say('title') offset=80 sections=menu>
-			<section.showcase-Stack.showcase-Forms-section id='forms-profile' @focusout=touched>
+			<Flex.showcase-Forms-section direction='column' id='forms-profile' @focusout=touched>
 				<FormsHeading section='profile'>
 				<TextField name='username' fullWidth=yes label=say('profile.username') helpText=say('profile.usernameHelp')
 					value=store.username validation=field('username') errorText=problem('username')
@@ -78,14 +79,14 @@ export tag FormsTemplate
 					helpText=say('profile.emailHelp') @change.self=(store.set('email', $1.detail.value))>
 				<TextArea fullWidth=yes rows=4 label=say('profile.bio') placeholder=say('profile.bioPlaceholder') maxLength=160 showCount=yes
 					value=store.bio @input.self=(store.set('bio', $1.detail.value))>
-				<div.showcase-Stack>
+				<Flex direction='column'>
 					for url, i in store.urls
 						<TextField name="url{i}" type='url' fullWidth=yes label=(i == 0 ? say('profile.urls') : say('profile.urlNumber', number: i + 1))
 							value=url validation=field("url{i}") errorText=problem("url{i}") @input.self=(store.setUrl(i, $1.detail.value))>
 					<div> <ActionButton icon='Add' size='S' label=say('profile.addUrl') @click=store.addUrl!>
 				<div> <Button variant='accent' action=saver('profile') successLabel=say('saved')> say('profile.save')
 
-			<section.showcase-Stack.showcase-Forms-section id='forms-account' @focusout=touched>
+			<Flex.showcase-Forms-section direction='column' id='forms-account' @focusout=touched>
 				<FormsHeading section='account'>
 				<TextField name='name' fullWidth=yes label=say('account.name') value=store.name validation=field('name') errorText=problem('name')
 					@input.self=(store.set('name', $1.detail.value))>
@@ -95,14 +96,14 @@ export tag FormsTemplate
 					@change.self=(store.set('language', $1.detail.value))>
 				<div> <Button variant='accent' action=saver('account') successLabel=say('saved')> say('account.save')
 
-			<section.showcase-Stack.showcase-Forms-section id='forms-appearance'>
+			<Flex.showcase-Forms-section direction='column' id='forms-appearance'>
 				<FormsHeading section='appearance'>
 				<Picker label=say('appearance.font') value=store.font options=choices('fonts', ['inter', 'manrope', 'system'])
 					helpText=say('appearance.fontHelp') @change.self=(store.set('font', $1.detail.value))>
 				<RadioGroup label=say('appearance.theme') horizontal=yes value=store.theme @change.self=(store.set('theme', $1.detail.value))>
 					<Radio value='light' label=say('appearance.light')>
 					<Radio value='dark' label=say('appearance.dark')>
-				<div.showcase-Forms-themes>
+				<Flex.showcase-Forms-themes gap='300'>
 					for theme in ['light', 'dark']
 						<button.showcase-Forms-theme .is-picked=(store.theme == theme) type='button' aria-pressed=String(store.theme == theme) @click=store.set('theme', theme)>
 							<span.showcase-Forms-swatch .is-dark=(theme == 'dark')>
@@ -112,7 +113,7 @@ export tag FormsTemplate
 							<span> say("appearance.{theme}")
 				<div> <Button variant='accent' action=saver('appearance') successLabel=say('saved')> say('appearance.save')
 
-			<section.showcase-Stack.showcase-Forms-section id='forms-notifications'>
+			<Flex.showcase-Forms-section direction='column' id='forms-notifications'>
 				<FormsHeading section='notifications'>
 				<RadioGroup label=say('notifications.notifyAbout') value=store.notify @change.self=(store.set('notify', $1.detail.value))>
 					for id in ['all', 'mentions', 'nothing']
@@ -126,7 +127,7 @@ export tag FormsTemplate
 				<Checkbox label=say('notifications.mobile') checked=store.mobile @change.self=(store.set('mobile', $1.detail.checked))>
 				<div> <Button variant='accent' action=saver('notifications') successLabel=say('saved')> say('notifications.save')
 
-			<section.showcase-Stack.showcase-Forms-section id='forms-display'>
+			<Flex.showcase-Forms-section direction='column' id='forms-display'>
 				<FormsHeading section='display'>
 				<p> say('display.sidebar')
 				for item in SIDEBAR
@@ -151,10 +152,6 @@ global css .showcase-Forms-switch
 	padding: var(--spectrum-spacing-200) var(--spectrum-spacing-300)
 	border: var(--spectrum-border-width-100) solid var(--spectrum-gray-300)
 	border-radius: var(--spectrum-corner-radius-200)
-
-global css .showcase-Forms-themes
-	display: flex
-	gap: var(--spectrum-spacing-300)
 
 global css .showcase-Forms-theme
 	display: flex

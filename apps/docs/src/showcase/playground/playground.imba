@@ -9,6 +9,8 @@ import { Picker } from 'simba/picker'
 import { Slider } from 'simba/slider'
 import { TextArea } from 'simba/text-area'
 import { TextField } from 'simba/text-field'
+import { Flex } from 'simba/flex'
+import { Grid } from 'simba/grid'
 import { t } from '../../i18n/index'
 import { lookup, pause } from '../pretend'
 import { PlaygroundStore, MODES, MODELS, PRESETS } from './playground.store'
@@ -54,7 +56,7 @@ export tag PlaygroundTemplate
 		store.set(e.detail.name, e.detail.value)
 
 	<self.showcase-Window.showcase-Playground>
-		<header.showcase-Row.showcase-Playground-bar>
+		<Flex.showcase-Playground-bar align='center'>
 			<Heading.showcase-Grow level=2 size='M' noMargin=yes> say('title')
 			<Picker label=say('preset') placeholder=say('presetPlaceholder') value=store.preset options=choices('presetNames', PRESETS) @change.self=setPreset>
 			<Button variant='secondary'> say('save')
@@ -63,14 +65,14 @@ export tag PlaygroundTemplate
 			<ActionMenu label=say('more') quiet=yes>
 				<ActionMenuItem label=say('menu.filters')>
 				<ActionMenuItem label=say('menu.delete')>
-		<div.showcase-Playground-body.showcase-Fill>
-			<div.showcase-Panel.showcase-Stack>
+		<Grid.showcase-Playground-body.showcase-Fill columns='1fr 18rem' gap='0' stackBelow='640'>
+			<Flex direction='column' padding='300'>
 				if store.mode != 'complete'
 					<TextField fullWidth=yes label=say('instruction') placeholder=say("instructionPlaceholder.{store.mode}")
 						value=store.instruction @input.self=(store.set('instruction', $1.detail.value))>
 				<TextArea.showcase-Playground-text fullWidth=yes rows=16 label=say('text') placeholder=say('textPlaceholder')
 					value=store.text @input.self=(store.set('text', $1.detail.value))>
-				<div.showcase-Row>
+				<Flex align='center'>
 					<Button variant='accent' action=run.bind(self) timeout=60000 successLabel=say('done')> say('submit')
 					<ActionButton icon='History' label=say('undo') hideLabel=yes disabled=!store.canUndo @click=store.undo!>
 			<aside.showcase-Panel.showcase-Stack.showcase-Playground-side>
@@ -92,10 +94,6 @@ global css .showcase-Playground-bar
 	padding: var(--spectrum-spacing-300)
 	border-block-end: var(--spectrum-border-width-100) solid var(--spectrum-gray-300)
 
-global css .showcase-Playground-body
-	display: grid
-	grid-template-columns: minmax(0, 1fr) 18rem
-
 global css .showcase-Playground-side
 	border-inline-start: var(--spectrum-border-width-100) solid var(--spectrum-gray-300)
 	gap: var(--spectrum-spacing-300)
@@ -106,9 +104,7 @@ global css .showcase-Playground-side p
 global css .showcase-Playground-setting
 	align-items: flex-end
 
-global css @media(max-width: 1000px)
-	.showcase-Playground-body
-		grid-template-columns: minmax(0, 1fr)
-	.showcase-Playground-side
-		border-inline-start: none
-		border-block-start: var(--spectrum-border-width-100) solid var(--spectrum-gray-300)
+# once the Grid has stacked (its own width, not the window's), the side panel is under the page
+global css .showcase-Playground-body.is-stacked .showcase-Playground-side
+	border-inline-start: none
+	border-block-start: var(--spectrum-border-width-100) solid var(--spectrum-gray-300)

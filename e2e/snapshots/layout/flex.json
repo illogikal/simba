@@ -1,0 +1,27 @@
+{
+	"Default": {
+		"top": 0,
+		"height": 56,
+		"parts": []
+	},
+	"Column": {
+		"top": 0,
+		"height": 136,
+		"parts": []
+	},
+	"Ends apart": {
+		"top": 0,
+		"height": 56,
+		"parts": []
+	},
+	"Wrapping": {
+		"top": 0,
+		"height": 56,
+		"parts": []
+	},
+	"CSS values": {
+		"top": 0,
+		"height": 80,
+		"parts": []
+	}
+}

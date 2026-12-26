@@ -170,4 +170,4 @@ export tag TextArea
 					disabled=store.disabled
 				>
 
-connectStore(TextArea, TextAreaStore)
+connectStore(TextArea, TextAreaStore, ['value'])

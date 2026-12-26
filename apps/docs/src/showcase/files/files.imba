@@ -13,6 +13,8 @@ import { MillerColumns } from 'simba/miller-columns'
 import { Search } from 'simba/search'
 import { Thumbnail } from 'simba/thumbnail'
 import { TreeView } from 'simba/tree-view'
+import { Flex } from 'simba/flex'
+import { Grid } from 'simba/grid'
 import { i18n, t } from '../../i18n/index'
 import { lookup } from '../pretend'
 import { FilesStore, TREE, VIEWS } from './files.store'
@@ -84,7 +86,7 @@ tag FilesDetails
 				<dd> sizeOf(item)
 				<dt> say('changed')
 				<dd> changed(item)
-			<div.showcase-Row>
+			<Flex align='center'>
 				<Button variant='accent' size='S' icon='Download'> say('download')
 				<Button variant='secondary' size='S' icon='Share'> say('share')
 		else
@@ -108,7 +110,7 @@ export tag FilesTemplate
 			store.set('picked', node.value)
 
 	<self.showcase-Window.showcase-Files.showcase-Fill>
-		<header.showcase-Row.showcase-Files-bar>
+		<Flex.showcase-Files-bar align='center'>
 			<Breadcrumbs.showcase-Grow label=say('where')>
 				# a folder up the trail is a button that opens it; the router would take a link
 				<BreadcrumbItem current=!store.path.length>
@@ -125,13 +127,13 @@ export tag FilesTemplate
 		<nav.showcase-Panel.showcase-Files-tree>
 			<TreeView label=say('folders.label') items=tree selection='single' selected=[store.path[store.path.length - 1] or '']
 				expanded=store.path.slice! @select=store.open(pathTo($1.detail.key) or [])>
-		<div.showcase-Panel.showcase-Stack.showcase-Files-main>
+		<Flex.showcase-Files-main direction='column' padding='300'>
 			if store.view == 'columns'
 				<MillerColumns label=say('folders.label') items=columns path=[...store.path, store.picked].filter(Boolean) height=360 @choose=choose>
 			elif !store.items.length
 				<IllustratedMessage illustration='noSearchResults' heading=say('empty') description=say('emptyHint')>
 			elif store.view == 'grid'
-				<div.showcase-Files-grid>
+				<Grid.showcase-Files-grid columns='auto' minItemWidth='9rem'>
 					for item in store.items
 						<div key=item.value @click=store.pick(item.value)>
 							<AssetCard title=nameOf(item) detail=sizeOf(item) kind=(item.kind == 'folder' ? 'folder' : (item.src ? 'image' : 'file'))
@@ -173,11 +175,6 @@ global css .showcase-Files-tree
 
 global css .showcase-Files-main
 	min-block-size: 30rem
-
-global css .showcase-Files-grid
-	display: grid
-	grid-template-columns: repeat(auto-fill, minmax(9rem, 1fr))
-	gap: var(--spectrum-spacing-300)
 
 global css .showcase-Files-grid > div
 	cursor: pointer

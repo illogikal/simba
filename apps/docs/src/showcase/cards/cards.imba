@@ -10,6 +10,9 @@ import { StatusLight } from 'simba/status-light'
 import { Switch } from 'simba/switch'
 import { TextArea } from 'simba/text-area'
 import { TextField } from 'simba/text-field'
+import { Box } from 'simba/box'
+import { Flex } from 'simba/flex'
+import { Grid } from 'simba/grid'
 import { i18n, t } from '../../i18n/index'
 import { pause } from '../pretend'
 import { CardsStore, MEMBERS, SHARED, COOKIES } from './cards.store'
@@ -48,22 +51,25 @@ tag ShowcaseCard
 	prop title = ''
 	prop subtitle = ''
 
-	<self.showcase-Card.showcase-Stack>
-		<div>
-			<Heading level=2 size='S' noMargin=yes> title
-			<p.showcase-Muted> subtitle if subtitle
-		<slot>
+	<self>
+		<Box>
+			<Flex direction='column'>
+				<div>
+					<Heading level=2 size='S' noMargin=yes> title
+					<p.showcase-Muted> subtitle if subtitle
+				<slot>
 
 # A person in a list: their face, name and address, and whatever goes at the end of the row.
 tag PersonRow
 	prop who = ''
 
-	<self.showcase-Row>
-		<Avatar size='M' name=say("people.{who}") src=(who == 'sofia' ? '/images/showcase/person.jpg' : '')>
-		<div.showcase-Grow>
-			<div> say("people.{who}")
-			<div.showcase-Muted> say("emails.{who}")
-		<slot>
+	<self>
+		<Flex align='center'>
+			<Avatar size='M' name=say("people.{who}") src=(who == 'sofia' ? '/images/showcase/person.jpg' : '')>
+			<div.showcase-Grow>
+				<div> say("people.{who}")
+				<div.showcase-Muted> say("emails.{who}")
+			<slot>
 
 # Eight cards of the kind every app has somewhere: sign-up, payment, team, sharing, a report,
 # cookies, notifications and a repository.
@@ -78,7 +84,7 @@ export tag CardsTemplate
 
 	<self.showcase-Cards.showcase-Fill>
 		<ShowcaseCard title=say('signup.title') subtitle=say('signup.subtitle')>
-			<div.showcase-Cards-pair>
+			<Grid columns='2'>
 				<Button variant='secondary' treatment='outline' fullWidth=yes> say('signup.github')
 				<Button variant='secondary' treatment='outline' fullWidth=yes> say('signup.google')
 			<p.showcase-Cards-or> say('signup.or')
@@ -94,7 +100,7 @@ export tag CardsTemplate
 				<Radio value='apple' label=say('payment.apple')>
 			<TextField fullWidth=yes label=say('payment.name') autoComplete='cc-name'>
 			<TextField fullWidth=yes label=say('payment.number') autoComplete='cc-number' placeholder='0000 0000 0000 0000'>
-			<div.showcase-Cards-trio>
+			<Grid columns='3' align='end'>
 				<Picker fullWidth=yes label=say('payment.month') placeholder=say('payment.month') options=months! value=store.month @change.self=(store.set('month', $1.detail.value))>
 				<Picker fullWidth=yes label=say('payment.year') placeholder=say('payment.year') options=years! value=store.year @change.self=(store.set('year', $1.detail.value))>
 				<TextField fullWidth=yes label=say('payment.cvc') autoComplete='cc-csc' placeholder='123'>
@@ -107,7 +113,7 @@ export tag CardsTemplate
 						@change.self=(store.setRole(who, $1.detail.value))>
 
 		<ShowcaseCard title=say('share.title') subtitle=say('share.subtitle')>
-			<div.showcase-Row.showcase-Cards-link>
+			<Flex.showcase-Cards-link align='center'>
 				<TextField.showcase-Grow fullWidth=yes readOnly=yes label=say('share.link') value=DOC_LINK>
 				<Button variant='secondary' noWrap=yes action=copyLink.bind(self) successLabel=say('share.copied')> say('share.copy')
 			<Divider size='S'>
@@ -118,7 +124,7 @@ export tag CardsTemplate
 						@change.self=(store.setAccess(who, $1.detail.value))>
 
 		<ShowcaseCard title=say('issue.title') subtitle=say('issue.subtitle')>
-			<div.showcase-Cards-pair>
+			<Grid columns='2'>
 				<Picker fullWidth=yes label=say('issue.area') value=store.area options=options('areas', ['team', 'billing', 'account', 'deployments', 'support'])
 					@change.self=(store.set('area', $1.detail.value))>
 				<Picker fullWidth=yes label=say('issue.level') value=store.level options=options('levels', ['1', '2', '3', '4'])
@@ -126,7 +132,7 @@ export tag CardsTemplate
 			<TextField fullWidth=yes label=say('issue.subject') placeholder=say('issue.subjectPlaceholder')
 				value=store.subject @input.self=(store.set('subject', $1.detail.value))>
 			<TextArea fullWidth=yes rows=4 label=say('issue.description') placeholder=say('issue.descriptionPlaceholder')>
-			<div.showcase-Row.showcase-Cards-end>
+			<Flex.showcase-Cards-end align='center'>
 				<Button variant='secondary' treatment='outline'> say('cancel')
 				<Button variant='accent' disabled=!store.subject.trim! action=report.bind(self) successLabel=say('issue.sent')> say('issue.submit')
 
@@ -145,9 +151,9 @@ export tag CardsTemplate
 			<p.showcase-Muted> say("notify.{store.notify}.text")
 
 		<ShowcaseCard title=say('repo.title') subtitle=say('repo.subtitle')>
-			<div.showcase-Row.showcase-Cards-repo>
+			<Flex.showcase-Cards-repo align='center'>
 				<StatusLight variant='seafoam' label=say('repo.language')>
-				<span.showcase-Row>
+				<Flex align='center' inline=yes>
 					<Counter value=store.stars locale=i18n.locale>
 					<span> say('repo.stars')
 				<span.showcase-Muted> say('repo.updated')
@@ -164,17 +170,6 @@ global css .showcase-Cards
 global css .showcase-Cards > *
 	break-inside: avoid
 	margin-block-end: var(--spectrum-spacing-300)
-
-global css .showcase-Cards-pair
-	display: grid
-	grid-template-columns: 1fr 1fr
-	gap: var(--spectrum-spacing-200)
-
-global css .showcase-Cards-trio
-	display: grid
-	grid-template-columns: 1fr 1fr 1fr
-	gap: var(--spectrum-spacing-200)
-	align-items: end
 
 global css .showcase-Cards-or
 	margin: 0

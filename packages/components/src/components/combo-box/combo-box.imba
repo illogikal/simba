@@ -306,4 +306,4 @@ export tag ComboBox
 				disabled=store.disabled
 			>
 
-connectStore(ComboBox, ComboBoxStore)
+connectStore(ComboBox, ComboBoxStore, ['text'])

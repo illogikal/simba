@@ -95,6 +95,12 @@ export const MOD_HOOKS: Record<string, ModHook[]> = {
 		{ name: "--mod-line-height-100", section: "global", kind: "size", base: "--mod-line-height-100", state: "" },
 		{ name: "--mod-sans-font-family-stack", section: "global", kind: "type", base: "--mod-sans-font-family-stack", state: "" },
 	],
+	"app-frame": [
+		{ name: "--mod-app-frame-background-color", section: "own", kind: "color", base: "--mod-app-frame-background-color", state: "" },
+		{ name: "--mod-app-frame-header-background-color", section: "own", kind: "color", base: "--mod-app-frame-header-background-color", state: "" },
+		{ name: "--mod-app-frame-header-padding", section: "own", kind: "spacing", base: "--mod-app-frame-header-padding", state: "" },
+		{ name: "--mod-app-frame-nav-padding", section: "own", kind: "spacing", base: "--mod-app-frame-nav-padding", state: "" },
+	],
 	"split-view": [
 		{ name: "--mod-splitview-background-color", section: "own", kind: "color", base: "--mod-splitview-background-color", state: "" },
 		{ name: "--mod-splitview-content-color", section: "own", kind: "color", base: "--mod-splitview-content-color", state: "" },
@@ -1462,6 +1468,9 @@ export const MOD_HOOKS: Record<string, ModHook[]> = {
 	],
 	"gallery-card": [
 		{ name: "--mod-gallery-card-ratio", section: "own", kind: "layout", base: "--mod-gallery-card-ratio", state: "" },
+	],
+	"page-header": [
+		{ name: "--mod-page-header-padding-bottom", section: "own", kind: "spacing", base: "--mod-page-header-padding-bottom", state: "" },
 	],
 	"tabs": [
 		{ name: "--mod-tabs-animation-duration", section: "own", kind: "motion", base: "--mod-tabs-animation-duration", state: "" },
@@ -3095,6 +3104,9 @@ export const MOD_HOOKS: Record<string, ModHook[]> = {
 	"text-area": [
 		{ name: "--mod-text-area-clear-size", section: "own", kind: "size", base: "--mod-text-area-clear-size", state: "" },
 		{ name: "--mod-textfield-end-offset", section: "other", kind: "spacing", base: "--mod-textfield-end-offset", state: "" },
+	],
+	"box": [
+		{ name: "--mod-box-border-color", section: "own", kind: "color", base: "--mod-box-border-color", state: "" },
 	],
 	"progress-bar": [
 		{ name: "--mod-progressbar-animation-duration-indeterminate", section: "own", kind: "motion", base: "--mod-progressbar-animation-duration-indeterminate", state: "" },

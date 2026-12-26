@@ -1,0 +1,12 @@
+{
+	"Down": {
+		"top": 0,
+		"height": 160,
+		"parts": []
+	},
+	"Across": {
+		"top": 0,
+		"height": 32,
+		"parts": []
+	}
+}

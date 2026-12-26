@@ -8,6 +8,7 @@ import { Heading } from 'simba/heading'
 import { SideNav, SideNavItem } from 'simba/side-nav'
 import { Tab, Tabs } from 'simba/tabs'
 import { Thumbnail } from 'simba/thumbnail'
+import { Flex } from 'simba/flex'
 import { t } from '../../i18n/index'
 import { lookup } from '../pretend'
 import { MusicStore, TABS, DISCOVER, LIBRARY, PLAYLISTS, ALBUMS, MADE_FOR_YOU } from './music.store'
@@ -49,13 +50,13 @@ export tag MusicTemplate
 				<SideNavItem heading=say('playlists')>
 					for id in PLAYLISTS
 						<SideNavItem value=id icon='MusicNote' label=say("lists.{id}")>
-		<div.showcase-Panel.showcase-Stack.showcase-Music-main>
-			<div.showcase-Row>
+		<Flex.showcase-Music-main direction='column' padding='300'>
+			<Flex align='center'>
 				<Tabs.showcase-Grow quiet=yes label=say('tabsLabel') selected=store.tab @change.self=(store.set('tab', $1.detail.key))>
 					for tab in TABS
 						<Tab value=tab panel="music-{tab}"> say("tabs.{tab}")
 				<Button variant='secondary' icon='Add'> say('add')
-			<section.showcase-Stack id="music-{store.tab}" role='tabpanel' aria-label=say("tabs.{store.tab}")>
+			<Flex direction='column' id="music-{store.tab}" role='tabpanel' aria-label=say("tabs.{store.tab}")>
 				<div>
 					<Heading level=2 size='M' noMargin=yes> say('listenNow')
 					<p.showcase-Muted> say('topPicks')
@@ -70,7 +71,7 @@ export tag MusicTemplate
 				<div.showcase-Music-shelf tabIndex=0 aria-label=say('madeForYou')>
 					for id in MADE_FOR_YOU
 						<MusicItem id=id group='mixes' playing=(store.nowPlaying == id) @play=store.play(id)>
-		<footer.showcase-Row.showcase-Music-player>
+		<Flex.showcase-Music-player align='center'>
 			<Thumbnail src=cover(store.nowPlaying) size=800 cover=yes alt=''>
 			<div.showcase-Music-track>
 				<strong> say("{ALBUMS.includes(store.nowPlaying) ? 'albums' : 'mixes'}.{store.nowPlaying}.title")

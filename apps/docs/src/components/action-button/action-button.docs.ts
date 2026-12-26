@@ -33,6 +33,7 @@ export const actionButtonDocs = defineDocs({
 		selected: { type: "boolean", default: false, group: "state" },
 		hold: { type: "boolean", default: false, group: "state" },
 		toggles: { type: "boolean", default: true, group: "accessibility" },
+		controls: { type: "string", default: "", group: "accessibility" },
 		hasPopup: {
 			type: "enum",
 			default: "none",

@@ -166,4 +166,4 @@ export tag Stepper
 					disabled=store.disabled
 				>
 
-connectStore(Stepper, StepperStore)
+connectStore(Stepper, StepperStore, ['value'])

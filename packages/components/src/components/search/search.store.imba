@@ -23,6 +23,9 @@ export const SearchStore = types.model('SearchStore', {
 	# if they search for nothing.
 	defaultValue: types.optional(types.string, '')
 	label: types.optional(types.string, '')
+	# what the field is called when there is no visible label: in a toolbar, say, where a label
+	# above would take a row of its own
+	ariaLabel: types.optional(types.string, '')
 	size: types.optional(types.enumeration('SearchSize', SEARCH_SIZES), 'M')
 	quiet: types.optional(types.boolean, no)
 	disabled: types.optional(types.boolean, no)

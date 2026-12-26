@@ -2,7 +2,7 @@
 import type { DocSpec } from "../docs/spec";
 
 /** Every documented component, in folder order. */
-export const docIds: string[] = ["accordion", "action-bar", "action-button", "action-group", "action-menu", "address-form", "alert-banner", "alert-dialog", "asset", "asset-card", "asset-list", "audio-player", "avatar", "badge", "body", "breadcrumbs", "button", "button-group", "calendar", "card", "card-container", "carousel", "checkbox", "clear-button", "clickout", "close-button", "coach-indicator", "coach-mark", "code", "color-area", "color-field", "color-field-group", "color-handle", "color-loupe", "color-slider", "color-wheel", "combo-box", "contextual-help", "countdown", "counter", "cycle-button", "data-picker", "date-picker", "detail", "device-mockup", "dial", "dialog", "divider", "drawer", "drop-indicator", "drop-zone", "field-group", "field-label", "floating-action-button", "font-field", "form", "gallery-card", "heading", "help-text", "highlight-text", "icon", "illustrated-message", "in-line-alert", "infield-button", "link", "loading", "logic-button", "menu", "meter", "miller-columns", "modal", "opacity-checkerboard", "pagination", "picker", "picker-button", "popover", "progress-bar", "progress-circle", "quick-actions", "radio", "rating", "scroll-menu", "search", "side-nav", "slider", "spacing-field", "split-button", "split-view", "status-light", "steplist", "stepper", "swatch", "swatch-group", "switch", "table", "tabs", "tag", "tag-group", "text-area", "text-field", "thumbnail", "time-field", "toast", "tooltip", "tour", "tray", "tree-view", "typography", "underlay", "well"];
+export const docIds: string[] = ["accordion", "action-bar", "action-button", "action-group", "action-menu", "address-form", "alert-banner", "alert-dialog", "app-frame", "asset", "asset-card", "asset-list", "audio-player", "avatar", "badge", "body", "box", "breadcrumbs", "button", "button-group", "calendar", "card", "card-container", "carousel", "checkbox", "clear-button", "clickout", "close-button", "coach-indicator", "coach-mark", "code", "color-area", "color-field", "color-field-group", "color-handle", "color-loupe", "color-slider", "color-wheel", "combo-box", "container", "contextual-help", "countdown", "counter", "cycle-button", "data-picker", "date-picker", "detail", "device-mockup", "dial", "dialog", "divider", "drawer", "drop-indicator", "drop-zone", "field-group", "field-label", "flex", "floating-action-button", "font-field", "form", "gallery-card", "grid", "heading", "help-text", "highlight-text", "icon", "illustrated-message", "in-line-alert", "infield-button", "link", "loading", "logic-button", "menu", "meter", "miller-columns", "modal", "opacity-checkerboard", "page-header", "pagination", "picker", "picker-button", "popover", "progress-bar", "progress-circle", "quick-actions", "radio", "rating", "scroll-area", "scroll-menu", "search", "side-nav", "slider", "spacer", "spacing-field", "split-button", "split-view", "status-light", "steplist", "stepper", "swatch", "swatch-group", "switch", "table", "tabs", "tag", "tag-group", "text-area", "text-field", "thumbnail", "time-field", "toast", "toolbar", "tooltip", "tour", "tray", "tree-view", "typography", "underlay", "visually-hidden", "well"];
 
 /** Each component's spec, loaded with its page (src/docs/registry.ts caches them). */
 export const docLoaders: Record<string, () => Promise<DocSpec>> = {
@@ -14,6 +14,7 @@ export const docLoaders: Record<string, () => Promise<DocSpec>> = {
 	"address-form": () => import("./address-form/address-form.docs").then((m) => m.addressFormDocs),
 	"alert-banner": () => import("./alert-banner/alert-banner.docs").then((m) => m.alertBannerDocs),
 	"alert-dialog": () => import("./alert-dialog/alert-dialog.docs").then((m) => m.alertDialogDocs),
+	"app-frame": () => import("./app-frame/app-frame.docs").then((m) => m.appFrameDocs),
 	asset: () => import("./asset/asset.docs").then((m) => m.assetDocs),
 	"asset-card": () => import("./asset-card/asset-card.docs").then((m) => m.assetCardDocs),
 	"asset-list": () => import("./asset-list/asset-list.docs").then((m) => m.assetListDocs),
@@ -21,6 +22,7 @@ export const docLoaders: Record<string, () => Promise<DocSpec>> = {
 	avatar: () => import("./avatar/avatar.docs").then((m) => m.avatarDocs),
 	badge: () => import("./badge/badge.docs").then((m) => m.badgeDocs),
 	body: () => import("./body/body.docs").then((m) => m.bodyDocs),
+	box: () => import("./box/box.docs").then((m) => m.boxDocs),
 	breadcrumbs: () => import("./breadcrumbs/breadcrumbs.docs").then((m) => m.breadcrumbsDocs),
 	button: () => import("./button/button.docs").then((m) => m.buttonDocs),
 	"button-group": () => import("./button-group/button-group.docs").then((m) => m.buttonGroupDocs),
@@ -43,6 +45,7 @@ export const docLoaders: Record<string, () => Promise<DocSpec>> = {
 	"color-slider": () => import("./color-slider/color-slider.docs").then((m) => m.colorSliderDocs),
 	"color-wheel": () => import("./color-wheel/color-wheel.docs").then((m) => m.colorWheelDocs),
 	"combo-box": () => import("./combo-box/combo-box.docs").then((m) => m.comboBoxDocs),
+	container: () => import("./container/container.docs").then((m) => m.containerDocs),
 	"contextual-help": () => import("./contextual-help/contextual-help.docs").then((m) => m.contextualHelpDocs),
 	countdown: () => import("./countdown/countdown.docs").then((m) => m.countdownDocs),
 	counter: () => import("./counter/counter.docs").then((m) => m.counterDocs),
@@ -59,10 +62,12 @@ export const docLoaders: Record<string, () => Promise<DocSpec>> = {
 	"drop-zone": () => import("./drop-zone/drop-zone.docs").then((m) => m.dropZoneDocs),
 	"field-group": () => import("./field-group/field-group.docs").then((m) => m.fieldGroupDocs),
 	"field-label": () => import("./field-label/field-label.docs").then((m) => m.fieldLabelDocs),
+	flex: () => import("./flex/flex.docs").then((m) => m.flexDocs),
 	"floating-action-button": () => import("./floating-action-button/floating-action-button.docs").then((m) => m.floatingActionButtonDocs),
 	"font-field": () => import("./font-field/font-field.docs").then((m) => m.fontFieldDocs),
 	form: () => import("./form/form.docs").then((m) => m.formDocs),
 	"gallery-card": () => import("./gallery-card/gallery-card.docs").then((m) => m.galleryCardDocs),
+	grid: () => import("./grid/grid.docs").then((m) => m.gridDocs),
 	heading: () => import("./heading/heading.docs").then((m) => m.headingDocs),
 	"help-text": () => import("./help-text/help-text.docs").then((m) => m.helpTextDocs),
 	"highlight-text": () => import("./highlight-text/highlight-text.docs").then((m) => m.highlightTextDocs),
@@ -78,6 +83,7 @@ export const docLoaders: Record<string, () => Promise<DocSpec>> = {
 	"miller-columns": () => import("./miller-columns/miller-columns.docs").then((m) => m.millerColumnsDocs),
 	modal: () => import("./modal/modal.docs").then((m) => m.modalDocs),
 	"opacity-checkerboard": () => import("./opacity-checkerboard/opacity-checkerboard.docs").then((m) => m.opacityCheckerboardDocs),
+	"page-header": () => import("./page-header/page-header.docs").then((m) => m.pageHeaderDocs),
 	pagination: () => import("./pagination/pagination.docs").then((m) => m.paginationDocs),
 	picker: () => import("./picker/picker.docs").then((m) => m.pickerDocs),
 	"picker-button": () => import("./picker-button/picker-button.docs").then((m) => m.pickerButtonDocs),
@@ -87,10 +93,12 @@ export const docLoaders: Record<string, () => Promise<DocSpec>> = {
 	"quick-actions": () => import("./quick-actions/quick-actions.docs").then((m) => m.quickActionsDocs),
 	radio: () => import("./radio/radio.docs").then((m) => m.radioDocs),
 	rating: () => import("./rating/rating.docs").then((m) => m.ratingDocs),
+	"scroll-area": () => import("./scroll-area/scroll-area.docs").then((m) => m.scrollAreaDocs),
 	"scroll-menu": () => import("./scroll-menu/scroll-menu.docs").then((m) => m.scrollMenuDocs),
 	search: () => import("./search/search.docs").then((m) => m.searchDocs),
 	"side-nav": () => import("./side-nav/side-nav.docs").then((m) => m.sideNavDocs),
 	slider: () => import("./slider/slider.docs").then((m) => m.sliderDocs),
+	spacer: () => import("./spacer/spacer.docs").then((m) => m.spacerDocs),
 	"spacing-field": () => import("./spacing-field/spacing-field.docs").then((m) => m.spacingFieldDocs),
 	"split-button": () => import("./split-button/split-button.docs").then((m) => m.splitButtonDocs),
 	"split-view": () => import("./split-view/split-view.docs").then((m) => m.splitViewDocs),
@@ -109,11 +117,13 @@ export const docLoaders: Record<string, () => Promise<DocSpec>> = {
 	thumbnail: () => import("./thumbnail/thumbnail.docs").then((m) => m.thumbnailDocs),
 	"time-field": () => import("./time-field/time-field.docs").then((m) => m.timeFieldDocs),
 	toast: () => import("./toast/toast.docs").then((m) => m.toastDocs),
+	toolbar: () => import("./toolbar/toolbar.docs").then((m) => m.toolbarDocs),
 	tooltip: () => import("./tooltip/tooltip.docs").then((m) => m.tooltipDocs),
 	tour: () => import("./tour/tour.docs").then((m) => m.tourDocs),
 	tray: () => import("./tray/tray.docs").then((m) => m.trayDocs),
 	"tree-view": () => import("./tree-view/tree-view.docs").then((m) => m.treeViewDocs),
 	typography: () => import("./typography/typography.docs").then((m) => m.typographyDocs),
 	underlay: () => import("./underlay/underlay.docs").then((m) => m.underlayDocs),
+	"visually-hidden": () => import("./visually-hidden/visually-hidden.docs").then((m) => m.visuallyHiddenDocs),
 	well: () => import("./well/well.docs").then((m) => m.wellDocs),
 };

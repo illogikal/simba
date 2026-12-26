@@ -3975,3 +3975,192 @@ Off shows simba's own look without touching the theme: the store keeps an `appli
 with the themes, outside the undo history), and the page is given `shown` — the overrides, or none —
 while `list` stays the whole theme for the exporters. Any edit, undo or redo switches it back on,
 since an edit to a theme the page isn't showing would change nothing anyone can see.
+
+## `reactive` is `connectStore` without the properties
+
+`connectStore` did two separable things: it rendered the tag under a mobx `Reaction`, and it gave
+the tag a `store` plus one accessor per model field. The first is generic — a `Reaction` tracks
+*anything* observable read during the render, not just that tag's own store — so it is now
+`reactive(Tag)`, exported from `simba/store-tag`, and `connectStore` calls it.
+
+A tag that reads a store rather than standing for one wants `reactive` alone: it adds no
+properties, so an app-wide store's fields do not land on the tag.
+
+    import { reactive } from 'simba/store-tag'
+    export tag ThemePage
+        def render
+            <self> app.nav.query
+    reactive(ThemePage)
+
+Both functions now refuse a second application to the same class, which retires the old trap about
+never calling `connectStore` on a subclass of a connected tag: the wrapping reads `proto.render`
+and replaces it, so applying it twice wrapped the wrapper and the tag rendered twice per change.
+The mark is read with `Object.hasOwn`, not inherited, so a subclass that declares its own `render`
+is still wrapped once — only re-wrapping the same class is refused.
+
+## A hand-written `onSnapshot` misses views and volatile state
+
+`onSnapshot(store) do imba.commit!` fires on **snapshot** changes only. A change to a view, or to
+volatile state such as a loaded icon, does not produce a snapshot, so the tag did not redraw. Every
+such subscription was a latent instance of that; `reactive` catches both because it tracks the
+reads rather than the snapshots. The subscriptions that do something else as well — writing the
+URL in `doc-page` and `variables`, saving the palette in `color-studio` — stay, because the work
+is theirs; only the `imba.commit!` half was replaceable.
+
+## A dashed tag name is not an identifier
+
+`tag app-root` compiles to `class AppRootComponent`, and `app-root` cannot be written as a value
+(it parses as subtraction). `reactive(AppRootComponent)` is how to reach it — Imba's generated name
+is the only handle. Renaming the tag to `AppRoot` would give a plain name but registers a different
+custom element (`AppRoot`, not `app-root`), and `main.imba` mounts `<app-root>`.
+
+## Moving a tag field into a store removes Imba's own redraw
+
+Imba redraws a tag when one of its fields is assigned. `navQuery` was such a field; moving it to
+`app.nav.query` meant nothing redrew the sidebar as you typed, because Imba no longer saw an
+assignment. `reactive` is what puts the redraw back. Any field moved into a store takes this with
+it, and the symptom — a control that will not update while everything else works — looks nothing
+like the cause.
+
+## Grepping `apps/docs/src` without excluding generated files
+
+`showcase/sources.generated.ts` inlines the whole source of every showcase template as string
+literals, so a grep for an ordinary identifier there returns tens of kilobytes of unrelated code.
+Exclude `*.generated.*`.
+
+## Layout primitives: Flex, Grid, Spacer, Box, VisuallyHidden
+
+- **Plain props, no store per instance (`connectProps` in lib/store-tag).** A layout tag can be on
+  a page hundreds of times, and `connectStore` gives each one a store and a mobx reaction. These
+  keep a model (`FlexStore` …) as their description — the docs, the generated types and the
+  specs-match-stores check read it — but the tag holds its values itself, checked against the
+  model's types, with the model's defaults. `store=` still works: then the fields read and write
+  that store, and the tag re-renders when it changes. Without one, `store` is null, so their
+  renders read `self.gap`, never `store.gap`.
+- **The playground drives them as plain props**: their previews pass `values.x` straight in, the
+  way a page writes them, so the docs exercise the path pages use.
+- **Spacing values** (lib/layout): a Spectrum spacing number (`'300'` → `var(--spectrum-spacing-300)`)
+  or any CSS spacing value the spacing field's rules accept, mixed within one value
+  (`'300 12px'`). Store fields are `types.refinement`s, which describe themselves by name; the
+  specs test unwraps them (`refined`).
+- **Two CSS weights.** `display: flex/grid/block` is at the library's weight, to beat the
+  `display: block` Imba gives every tag (and `[hidden]` is restated, which that would overrule).
+  Everything a page tunes — gap, padding, direction, alignment, columns — is in `@where`, which
+  weighs nothing, so a page's own class wins. Values go on the host as custom properties, set one
+  by one in `rendered`, so a page's own `style` is left alone.
+- **Imba can't compile container queries.** `global css @container(…)` comes out as a
+  `:container(…)` *selector*, which matches nothing; with a space it is a compiler error. So the
+  layouts respond to their own width without them: `repeat(auto-fill, minmax(min(100%, X), 1fr))`
+  for "as many columns as fit", and one shared ResizeObserver (`watchWidth`) for a Grid's
+  `stackBelow`, which measures the Grid itself, not the window.
+- **Lists without `<ul>`.** A slot can't wrap each child in an `<li>`, so `list` makes the layout
+  `role='list'` and its children `role='listitem'` — only children with no role of their own, and
+  only ones it marked are unmarked again.
+- No `reverse` or `order` on Flex: both show children in an order the keyboard doesn't follow.
+
+## PageHeader, Container, Toolbar, ScrollArea
+
+- **Toolbar** is ARIA's toolbar pattern: one Tab stop (`tabindex` 0 on the control last used, -1
+  on the rest, each marked `data-simba-toolbar` so plainTabbing can give them back), arrow keys
+  between controls (reversed in RTL), Home/End to the ends. In a text field the left, right, Home
+  and End keys stay the field's, for its caret — so once in a search, Tab is how you leave it.
+  Controls inside an open popover or list aren't stops, and neither are disabled ones. The roving
+  is redone after every render (`rendered`), since children come and go. Keyboard shortcuts bound
+  to actions are not built (TODO.md).
+- **Search took `ariaLabel`**, as TextField did: a toolbar's search has no room for a label
+  above it, and without one it was named "Search" in English whatever the page's language.
+- **ScrollArea** takes a Tab stop when named, so the keyboard can scroll it (axe's
+  scrollable-region-focusable). The stop is set in `rendered`, not as `tabIndex=null`, which
+  Imba would set as 0.
+- **PageHeader**'s actions wrap under the title by flex-wrap, so they move when the header runs
+  out of room, not the window. Container and the primitives keep no store; PageHeader, Toolbar
+  and ScrollArea have one each, as they are a few per page.
+
+## AppFrame, and the docs site on it
+
+- **One frame, five landmarks**: header (banner), nav, main, aside, footer. A part nobody gave
+  is `hidden`, so there is no empty landmark. A `contained` frame (an app shown inside a page:
+  the docs preview, a Showcase screen) draws its page part as a plain box, since the page around
+  it already has its `main` (axe: landmark-no-duplicate-main, landmark-main-is-top-level).
+- **The page scrolls, not the frame**: the header is sticky, and the navigation is sticky below
+  it at `100dvh` minus the header's measured height (a ResizeObserver writes
+  `--spectrum-app-frame-header-height` on the frame — what app.imba used to do by hand).
+- **Narrow is the frame's width** (`narrowAt`, watched like Grid's `stackBelow`). The navigation
+  becomes a panel from the start edge with an Underlay behind; shut, it is `inert` and
+  `visibility: hidden`. The menu button opens it and focus goes to its first link; Escape, the
+  underlay or following a link closes it and focus returns to the button. The link click is
+  caught on the way down (`@click.capture`): Imba's router stops the click at the link.
+- **ActionButton took `controls`** for this: set, the button is a disclosure — `selected` is
+  aria-expanded rather than aria-pressed, and aria-controls points at the panel. `ariaControls`
+  isn't a DOM property, so the attribute is set in `rendered`. This also covers the variable
+  rows' native details toggle (still native; it could move now).
+- Imba rewrites the `transition` shorthand into its own easing variables (`--e_rest`), so the
+  panel's slide is written in longhands.
+- **The docs site** is an AppFrame now: brand, Spacer and ThemeSwitcher in the header slot, the
+  guides/filter/components in the nav slot, the page in a Container (L, not centered, side
+  padding `clamp(16px, 4vw, 40px)`). On a narrow window the navigation is the panel behind a
+  menu button, where it used to be a long wrapping row above the page. Its previews keep state
+  the frame changes itself (the panel opened by its own button) with `changedValues`.
+
+## The Showcase on the layout components, and the Layouts page
+
+- The templates' utility rows, stacks, panels and cards are Flex, Spacer, Box and Grid now
+  (`tools`-free: a one-off script did the mechanical part; the rest by hand). What stays as the
+  shared `.showcase-Stack`/`.showcase-Panel` classes is on elements that must keep their own tag
+  — a `form`, a `nav`, an `aside`, a template's `self` — which a Flex can't be.
+- The grids that collapsed at a window width (`@media`) collapse at their own now (`stackBelow`),
+  so a template in a narrow pane stacks too. Playground's side border follows `.is-stacked`.
+- **Two bugs found on the way.** The sign-in form had the bare `novalidate` that sets nothing in
+  Imba (as Form submit did); it is `noValidate=yes`. And its e2e test "waited" with
+  `expect(locator).toBeTruthy()`, which a locator always is, then counted invalid fields before
+  they had redrawn — the flaky failure under load. It waits for the message now.
+- **Sizes take numbers.** `stackBelow=520`, `maxHeight=120` and `narrowAt=600` are how a page
+  writes them in Imba, and a string-only field refused them without a word in production. Size
+  fields are a union of the string refinement and a number of pixels; the specs test and
+  `bun run types` type a refinement (or a union of them) as what it refines.
+- `/layouts` is a guide: each layout component's purpose, a live example and its code, and how
+  spacing values work.
+
+## The value-field guard, and the one place it cries wolf
+
+`connectStore` takes a third argument naming the fields the component writes itself when someone
+uses it — `['value']` on TextField, TextArea, Search and Stepper, `['text']` on ComboBox. A prop
+that overwrites one of those, after the component has put something there, warns through
+`storeWarnings` in development. Components that name nothing are unguarded, which is the right
+default: Checkbox, Switch and Rating never write their own store (the page drives `checked`), so
+there is no disagreement to report.
+
+The check compares against **what that prop last wrote**, not against the store's current value,
+and the three quiet cases are the reason:
+
+- `<TextField value='hello'>` with no store of its own. The fresh store holds `''`, so comparing
+  with the current value would warn on the most ordinary usage there is.
+- A prop re-applying the value it already applied. `storeActions.set` drops that write anyway —
+  re-passing the same `label` a hundred times produces zero snapshots and zero patches — and the
+  warning is dropped with it.
+- The controlled pattern, `value=store.x` with `@input` writing `store.x`. The store has moved on
+  from what the prop last wrote, but it agrees with what the prop is writing now, so page and
+  component do not actually disagree. This is most of the showcase, and it stays silent.
+
+What is left is the real one: the prop wrote A, the component has since made it B, and the prop
+now wants C. Whoever renders last wins, which is how a field swallows what is typed into it —
+see `liveTyped` in the theme page for the version of this bug that cost a debounce.
+
+### Known false positive: the checkout's IBAN field
+
+`<TextField value=format(store.iban) …>` in `showcase/checkout` is correct and warns anyway. The
+page deliberately reformats as you type, so the prop ("GB29 N") differs from what the component
+stored ("GB29N"), which is exactly the shape the guard looks for. It fires **once**, when the
+formatter first changes the shape, not on every keystroke.
+
+Any field whose page transforms the value on the way back in will do the same. It is not a bug in
+the field and it should not be "fixed" by removing the formatting; if the noise ever matters, the
+honest fix is for the page to hold the formatted value and the component to hold what was typed.
+
+## `storeWarnings.enabled` is shared across every test file in a run
+
+`stores.test.ts` and `server-render.test.ts` both set `storeWarnings.enabled = false` at module
+level, and one `bun test` run shares the module between all of them. A test that asserts on a
+warning therefore passes when its file is run alone and fails in the full suite, with the warning
+simply never printed. Turn it on in the test and put back what was there, rather than trusting what
+you find. Anything else module-level and mutable in `lib/` has the same hazard.

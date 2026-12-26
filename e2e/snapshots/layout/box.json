@@ -1,0 +1,22 @@
+{
+	"Panel": {
+		"top": 0,
+		"height": 52,
+		"parts": []
+	},
+	"On a panel": {
+		"top": 0,
+		"height": 52,
+		"parts": []
+	},
+	"Elevated": {
+		"top": 0,
+		"height": 68,
+		"parts": []
+	},
+	"Named region": {
+		"top": 0,
+		"height": 52,
+		"parts": []
+	}
+}

@@ -3,23 +3,20 @@ import { t } from '../i18n/index'
 import { LanguageSwitcher } from './language-switcher'
 import { Picker } from 'simba/picker'
 import { Switch } from 'simba/switch'
-import { onSnapshot } from 'mobx-state-tree'
+import { reactive } from 'simba/store-tag'
 import { themeOverrides } from './theme-overrides.store'
 
 # Color scheme, scale, direction and Express switches for the whole page, plus the language picker.
 export tag ThemeSwitcher
 	#unsubscribe = null
-	#offThemes = null
 
-	# Redrawn when the theme changes, and when the custom themes do: the switch below carries the
-	# active one's name, and shows only while it changes something.
+	# Redrawn when the theme changes. The custom themes need no subscription: the render reads
+	# `themeOverrides` and the tag is `reactive`, so a change to the themes redraws it.
 	def mount
 		#unsubscribe = theme.subscribe do imba.commit!
-		#offThemes = onSnapshot(themeOverrides) do imba.commit!
 
 	def unmount
 		#unsubscribe..call!
-		#offThemes..call!
 
 	# The options for a Picker, one per line, each `value=label` in the page's language.
 	def optionsFor key
@@ -57,3 +54,6 @@ export tag ThemeSwitcher
 				@change=(themeOverrides.setApplied(e.detail.checked) if e.detail)
 			>
 		<LanguageSwitcher>
+
+# Reads `themeOverrides` in the render; `reactive` is what redraws it when they change.
+reactive(ThemeSwitcher)

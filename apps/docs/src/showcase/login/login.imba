@@ -6,6 +6,7 @@ import { Icon } from 'simba/icon'
 import { InLineAlert } from 'simba/in-line-alert'
 import { Link } from 'simba/link'
 import { TextField } from 'simba/text-field'
+import { Flex } from 'simba/flex'
 import { t } from '../../i18n/index'
 import { pause } from '../pretend'
 import { LoginStore } from './login.store'
@@ -35,12 +36,12 @@ export tag LoginTemplate
 			<p.showcase-Login-author> t("showcase.login.brandAuthor")
 		<div.showcase-Panel.showcase-Login-form>
 			if store.signedInAs
-				<div.showcase-Stack>
+				<Flex direction='column'>
 					<InLineAlert variant='positive' header=t("showcase.login.welcomeTitle")>
 						t("showcase.login.welcome", email: store.signedInAs)
 					<Button variant='secondary' treatment='outline' @click=store.signOut!> t("showcase.login.signOut")
 			else
-				<form.showcase-Stack novalidate @submit.prevent @focusout=(store.touch($1.target.name) if $1.target.name)>
+				<form.showcase-Stack noValidate=yes @submit.prevent @focusout=(store.touch($1.target.name) if $1.target.name)>
 					<Heading level=3 size='M'> t("showcase.login.title")
 					<p.showcase-Muted> t("showcase.login.subtitle")
 					<TextField name='email' type='email' autoComplete='email' fullWidth=yes required=yes
@@ -51,7 +52,7 @@ export tag LoginTemplate
 						label=t("showcase.login.password") helpText=t("showcase.login.passwordHelp")
 						value=store.password validation=field('password') errorText=problem('password')
 						@input.self=(store.set('password', $1.detail.value))>
-					<div.showcase-Row.showcase-Login-options>
+					<Flex.showcase-Login-options align='center'>
 						<Checkbox label=t("showcase.login.remember") checked=store.remember
 							@change.self=(store.set('remember', $1.detail.checked))>
 						<span.showcase-Muted> <Link href='#' quiet> t("showcase.login.forgot")

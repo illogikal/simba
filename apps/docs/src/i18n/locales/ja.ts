@@ -16,6 +16,61 @@ const ja: Messages = {
 		formSubmit: "フォーム送信",
 		why: "simba を選ぶ理由",
 		showcase: "ショーケース",
+		layouts: "レイアウト",
+	},
+	layouts: {
+		title: "レイアウト",
+		description:
+			"ほかのコンポーネントを配置するためのコンポーネント。行と列、グリッド、面、ページのヘッダーとツールバー、そしてアプリ全体の枠。Spectrum の余白を使い、ウィンドウではなく自分の幅に応じて形を変え、div とほぼ同じコストで動きます。",
+		onThisPage: "このページの内容",
+		sections: {
+			rows: "行と列",
+			grids: "グリッド",
+			surfaces: "面と幅",
+			pages: "ページのヘッダー、ツールバー、スクロール",
+			frame: "アプリの枠",
+			values: "余白の値",
+		},
+		rows: {
+			body: "[Flex](/components/flex) は子要素を行か列に並べて間に余白を取り、[Spacer](/components/spacer) は残りの幅を取って後続を端へ押し出します。`list` を付けると、スクリーンリーダーが数えるリストになります。`reverse` や `order` はありません。どちらもキーボードの順序と違う順に表示してしまうからです。",
+		},
+		grids: {
+			body: "[Grid](/components/grid) は子要素を列に並べます。列数を指定するか、最小幅で入るだけ並べるか、列幅を指定します。`stackBelow` を付けると、グリッド自身の幅が足りなくなったところで 1 列になります。狭いカードの中のグリッドは、ウィンドウが広くても積み重なります。列は常に縮められるので、長い行はページを広げずにセルの中でスクロールします。",
+		},
+		surfaces: {
+			body: "[Box](/components/box) は面です。Spectrum の背景レイヤーのひとつで、内側に余白があり、たいてい枠線があります。そこに見出しと操作を加えたのが Card、くぼんだ枠が Well です。[Container](/components/container) はコンテンツを読みやすい幅に保ち、左右に余白を取ります。",
+		},
+		pages: {
+			body: "[PageHeader](/components/page-header) はページのタイトル、その説明、操作をまとめたもので、ヘッダーの幅が足りなくなると操作はタイトルの下に回ります。[Toolbar](/components/toolbar) は操作の並びを 1 つの Tab 停止点にし、その中を矢印キーで移動させます。[ScrollArea](/components/scroll-area) は単独でスクロールする領域で、名前を付けるとキーボードでもスクロールできます。",
+		},
+		frame: {
+			body: "[AppFrame](/components/app-frame) はアプリの骨組みです。ヘッダー、ページ横のナビゲーション、ページ本体、必要ならサイドとフッター。それぞれスクリーンリーダーが期待するランドマークになります。フレームが狭いと、ナビゲーションはメニューボタンの奥のパネルになります。このサイトもそのひとつです。下の例は contained なので、ウィンドウではなく自分の枠を埋めます。",
+		},
+		values: {
+			body: "gap と padding には Spectrum の余白スケールの番号（`'300'` は `--spectrum-spacing-300`。テーマでトークンを変えると、それを使うレイアウトがすべて追従します）か、CSS の余白値を指定でき、ひとつの値の中で混ぜることもできます。色や単位のない数など、それ以外の値は受け付けず、開発時には警告が出ます。",
+		},
+		demo: {
+			inbox: "受信トレイ",
+			markRead: "すべて既読",
+			compose: "作成",
+			card: "カード %{n}",
+			wide: "幅の 2 つ分",
+			narrow: "1 つ分",
+			layer1: "レイヤー 1・枠線あり",
+			layer2: "レイヤー 2",
+			elevated: "浮き上がり",
+			files: "ファイル",
+			filesDescription: "チームが共有したすべて。",
+			upload: "アップロード",
+			tiles: "タイル",
+			list: "リスト",
+			find: "ファイルを検索",
+			file: "ファイル %{n}",
+			folders: "フォルダー",
+			menu: "メニュー",
+			brand: "Simba メール",
+			sent: "送信済み",
+		},
 	},
 	data: {
 		title: "静的データ",
@@ -77,6 +132,8 @@ const ja: Messages = {
 		components: "コンポーネント",
 		guides: "ガイド",
 		siteNav: "サイト",
+		// the button that opens the navigation on a narrow window
+		menu: "メニュー",
 		filterComponents: "コンポーネントを絞り込む",
 		noComponentsMatch: "「%{query}」に一致するコンポーネントはありません",
 		home: {
@@ -193,6 +250,17 @@ const ja: Messages = {
 			progress: "進行状況",
 		},
 		values: {
+			elevated: "浮き上がり",
+			"2": "レイヤー 2",
+			"1": "レイヤー 1",
+			base: "ベース",
+			evenly: "均等",
+			around: "周囲に均等",
+			between: "間に均等",
+			baseline: "ベースライン",
+			stretch: "引き伸ばす",
+			column: "列",
+			row: "行",
 			clear: "透明",
 			heading: "見出し",
 			body: "本文",
@@ -391,6 +459,249 @@ const ja: Messages = {
 		},
 	},
 	components: {
+		"app-frame": {
+			name: "アプリフレーム",
+			description:
+				"アプリの骨組み。ヘッダー、横のナビゲーション、ページ本体、必要ならサイドとフッター。それぞれスクリーンリーダーが期待するランドマークになります。ウィンドウではなくフレーム自身が狭くなると、ナビゲーションはメニューボタンで開くパネルになります。",
+			props: {
+				stickyHeader: { description: "ページをスクロールしてもヘッダーは上に、ナビゲーションは横に留まります。" },
+				navWidth: { description: "ページ横のナビゲーションの幅。CSS の長さかピクセル数。" },
+				asideWidth: { description: "サイドがあるときのその幅。" },
+				narrowAt: {
+					description:
+						"この幅（フレーム自身の幅）を下回ると、ナビゲーションはメニューボタンで開くパネルになります。空なら切り替えません。",
+				},
+				navOpen: { description: "パネルが開いている（狭いときのみ）。" },
+				contained: {
+					description:
+						"ウィンドウではなく親要素を満たします。ページ内に表示するアプリ向けで、パネルもフレームの上だけに出ます。",
+				},
+				navLabel: { description: "ナビゲーションの名前。ランドマーク名として読み上げられます。" },
+				menuLabel: { description: "それを開くメニューボタンの名前。" },
+			},
+			presets: {
+				default: "広い",
+				narrow: "狭い",
+				narrowOpen: "狭い・メニューを開く",
+			},
+			slots: {
+				header: "上部に並べるもの。ブランドやアプリ全体の操作。",
+				nav: "横のナビゲーション。たいてい SideNav。",
+				default: "ページ本体。",
+				aside: "ページの横に置くもの。詳細、ヘルプ、アクティビティ。",
+				footer: "下部に置くもの。",
+			},
+			demo: {
+				brand: "Simba メール",
+				sections: "フォルダー",
+				inbox: "受信トレイ",
+				sent: "送信済み",
+				drafts: "下書き",
+				page: "ここにページが入ります。",
+				footer: "フッター",
+			},
+		},
+		"scroll-area": {
+			name: "スクロール領域",
+			description:
+				"単独でスクロールし、ページ全体には波及しない領域です。名前を付けると Tab で止まる領域になり、キーボードでもスクロールできます。",
+			props: {
+				direction: { description: "スクロールする向き。" },
+				maxHeight: { description: "スクロールが始まるまでの最大の高さ。CSS の長さかピクセル数。" },
+				label: { description: "中身の名前。領域の名前として読み上げられ、名前があると Tab で止まります。" },
+				contain: { description: "端まで達したスクロールが背後のページに伝わりません。" },
+			},
+			presets: {
+				default: "縦",
+				horizontal: "横",
+			},
+			slots: {
+				default: "スクロールする内容。",
+			},
+			demo: {
+				row: "%{n} 行目",
+			},
+		},
+		toolbar: {
+			name: "ツールバー",
+			description:
+				"キーボードでは 1 つの停止点として扱う操作の並び。Tab で最後に使った操作に入り、矢印キーで移動し、Tab で抜けます。テキスト入力欄では矢印キーは入力欄のものです。",
+			props: {
+				label: { description: "操作の用途。ツールバーの名前として読み上げられます。ページに複数あるときは必須です。" },
+				wrap: { description: "収まらない操作は切れずに次の行に回ります。" },
+				gap: { description: "操作間の余白。Spectrum の余白番号か CSS の値。" },
+				plainTabbing: { description: "矢印キー移動をやめ、すべての操作を個別の Tab 停止点にします。" },
+			},
+			presets: {
+				default: "矢印キー",
+				plainTabbing: "操作ごとに Tab",
+			},
+			slots: {
+				default: "並び順どおりの操作。",
+			},
+			demo: {
+				bold: "太字",
+				italic: "斜体",
+				underline: "下線",
+				style: "スタイル",
+				body: "本文",
+				heading: "見出し",
+				find: "検索",
+			},
+		},
+		container: {
+			name: "コンテナ",
+			description:
+				"コンテンツを読みやすい幅に保ち、左右に余白を取ります。S は読み物の段、M はフォームのページ、L は表のあるページ。独自の幅も指定できます。",
+			props: {
+				size: { description: "コンテンツの最大幅。" },
+				maxWidth: { description: "サイズの代わりに使う独自の幅。CSS の長さかピクセル数。" },
+				padding: { description: "左右の余白。狭いウィンドウではこれだけになります。" },
+				centered: { description: "先頭ではなく中央に置きます。" },
+			},
+			presets: {
+				default: "広いページ",
+				reading: "読み物の段",
+				own: "独自の幅",
+			},
+			slots: {
+				default: "ページの内容。",
+			},
+			demo: {
+				content: "内容",
+			},
+		},
+		"page-header": {
+			name: "ページヘッダー",
+			description:
+				"ページのタイトル、その説明、同じ行に並ぶ操作。ウィンドウではなくヘッダー自身の幅が足りなくなると、操作はタイトルの下に回ります。",
+			props: {
+				heading: { description: "ページのタイトル。" },
+				description: { description: "タイトルの下の 1〜2 文。" },
+				level: { description: "ページ構造での見出しレベル。ページ自体のタイトルなら h1。" },
+				size: { description: "Spectrum の見出しスケールでのタイトルの大きさ。" },
+				divider: { description: "ヘッダー全体の下、ページとの間に引く線。" },
+			},
+			presets: {
+				default: "操作あり",
+				divider: "区切り線あり",
+				small: "セクションの大きさ",
+			},
+			slots: {
+				actions: "ページでできる操作のボタン。タイトル行の末尾に置かれます。",
+				default: "ヘッダー全体の下に置くもの。パンくずやタブ。",
+			},
+			demo: {
+				action: "作成",
+			},
+		},
+		"visually-hidden": {
+			name: "視覚的に非表示",
+			description:
+				"スクリーンリーダーは読み上げるが画面には出ない言葉。チェックボックス列の名前やアイコンの役割など。focusable にすると、スキップリンクのように Tab で到達したときに表示されます。",
+			props: {
+				focusable: {
+					description: "中の何かがキーボードフォーカスを持つ間は表示されます。「本文へスキップ」リンクなど。",
+				},
+			},
+			slots: { default: "隠す言葉やリンク。" },
+			presets: {
+				default: "隠れた言葉",
+				skipLink: "スキップリンク",
+			},
+			demo: {
+				note: "ここには何も見えませんが、スクリーンリーダーは「新着メッセージ 3 件」と読み上げます。",
+				hidden: "新着メッセージ 3 件",
+				tab: "Tab を押してください。下のリンクはフォーカスがある間だけ表示されます。",
+				skip: "本文へスキップ",
+			},
+		},
+		box: {
+			name: "Box",
+			description:
+				"ものを載せる面です。Spectrum の背景レイヤーのひとつで、内側に余白があり、たいてい枠線があります。見出しと操作が必要なら Card、くぼんだ枠なら Well を使います。",
+			props: {
+				layer: {
+					description:
+						"どの Spectrum の背景で塗るか。ページ（ベース）、その上のパネル（1）、さらにその上（2）、またはなし。",
+				},
+				padding: { description: "内側の余白。Spectrum の余白番号か CSS の余白値。" },
+				bordered: { description: "Spectrum のカードと同じグレーの枠線。" },
+				radius: { description: "角の丸み。" },
+				label: { description: "中身の名前。スクリーンリーダーが移動できる領域の名前として読み上げられます。" },
+			},
+			slots: { default: "Box に入れる内容。" },
+			presets: {
+				default: "パネル",
+				layer2: "パネルの上",
+				elevated: "浮き上がり",
+				region: "名前付き領域",
+			},
+			demo: {
+				text: "Box の上には何でも置けます。",
+			},
+		},
+		spacer: {
+			name: "Spacer",
+			description:
+				"Flex の中の余白。残りすべてを取って後続を反対端へ押し出すか、決まった量を取ります。スクリーンリーダーは読み飛ばします。",
+			props: {
+				size: { description: "空なら残りすべて。指定すればその量だけ。Spectrum の余白番号か CSS の値。" },
+			},
+			presets: {
+				default: "残りすべて",
+				fixed: "決まった量",
+			},
+		},
+		grid: {
+			name: "Grid",
+			description:
+				"子要素を列に並べます。列数を指定するか、入るだけ並べるか、列幅を指定します。ウィンドウではなく自身の幅が足りなくなると 1 列に積み重ねられます。",
+			props: {
+				columns: { description: "列数（'3'）、minItemWidth で入るだけ並べる 'auto'、または列そのもの（'2fr 1fr'）。" },
+				minItemWidth: { description: "columns が 'auto' のときの列の最小幅。CSS の長さかピクセル数。" },
+				gap: { description: "セル間の余白。Flex と同じ書き方です。" },
+				rowGap: { description: "行間の余白。gap と違うときだけ指定します。" },
+				align: { description: "行の中でのセルの揃え方。" },
+				stackBelow: {
+					description:
+						"この幅（ウィンドウではなくグリッド自身の幅）を下回ると 1 列になります。CSS の長さかピクセル数。",
+				},
+				list: { description: "子要素をリストの項目にします。スクリーンリーダーが数えます。" },
+				label: { description: "グリッドやリストの名前として読み上げられます。" },
+			},
+			slots: { default: "列に並べる子要素。" },
+			presets: {
+				default: "入るだけ",
+				three: "3 列",
+				split: "積み重なる分割",
+				sidebar: "固定と可変",
+			},
+		},
+		flex: {
+			name: "Flex",
+			description:
+				"子要素を行または列に並べ、間に余白を取ります。専用のストアを持たないため、div とほぼ同じコストです。",
+			props: {
+				direction: { description: "子要素を行に並べるか列に並べるか。" },
+				gap: { description: "子要素の間の余白。Spectrum の余白番号（'300'）か、CSS の余白値（'1rem'、'clamp(…)'）。" },
+				align: { description: "並ぶ方向と直交する向きでの揃え方。" },
+				justify: { description: "並ぶ方向に沿った余白の分け方。" },
+				wrap: { description: "収まらない子要素を次の行に送ります。" },
+				inline: { description: "独立した行を取らず、子要素の幅で文中に置かれます。" },
+				padding: { description: "内側の余白。gap と同じ書き方で、CSS の padding のように最大 4 つの値。" },
+				list: { description: "子要素をリストの項目にします。スクリーンリーダーが数えます。" },
+				label: { description: "グループやリストの名前として読み上げられます。" },
+			},
+			slots: { default: "並べる子要素。" },
+			presets: {
+				default: "デフォルト",
+				column: "列",
+				toolbar: "両端に配置",
+				wrapping: "折り返し",
+				css: "CSS の値",
+			},
+		},
 		"time-field": {
 			name: "時刻フィールド",
 			description:
@@ -1440,6 +1751,9 @@ const ja: Messages = {
 			description:
 				"虫眼鏡と、中身を消すバツ印を備えた入力欄。入力に応じて候補を出したり、すでに検索した語をチップとして保持したりできます。",
 			props: {
+				ariaLabel: {
+					description: "見えるラベルがないときのフィールド名。名前として読み上げられます（ツールバーの中など）。",
+				},
 				clearable: { description: "検索を空にする×印を描きます。" },
 				value: { description: "入力欄の中身。" },
 				placeholder: { description: "空のときに出る薄い文字。" },
@@ -3999,6 +4313,10 @@ const ja: Messages = {
 			description:
 				"アクションボタンはツールバーやアクショングループに並ぶ小さなボタンです。ボタンと違って選択状態を持つため、「太字」「リスト表示」「グリッド表示」などに向いています。",
 			props: {
+				controls: {
+					description:
+						"ボタンが表示・非表示を切り替える要素の id。指定すると selected は「押された」ではなく「展開／折りたたみ」として読み上げられます。",
+				},
 				hasPopup: {
 					description:
 						"ボタンが開くもの（スクリーンリーダー向けの `aria-haspopup`）：`menu`、`listbox`、`tree`、`grid`、`dialog`、またはメニューを表す `true`。画面上は何も変わりません。角のマークは `hold` が描きます。",

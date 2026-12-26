@@ -1,4 +1,4 @@
-import { onSnapshot } from 'mobx-state-tree'
+import { reactive } from 'simba/store-tag'
 import { docIds } from '../registry'
 import { loadComponent, loadedComponent } from '../component-loader'
 import { createPlayground } from '../playground'
@@ -50,7 +50,6 @@ tag PreviewCard
 	prop preview
 	playground = null
 	showCode = no
-	#off = null
 
 	def initPlayground
 		playground = createPlayground(spec)
@@ -58,10 +57,6 @@ tag PreviewCard
 
 	def mount
 		initPlayground! unless playground
-		#off = onSnapshot(playground) do imba.commit!
-
-	def unmount
-		#off..call!
 
 	def render
 		initPlayground! unless playground
@@ -147,3 +142,6 @@ export tag PreviewPage
 						const loaded = loadedComponent(id)
 						if loaded
 							<PreviewCard key="card-{id}" spec=loaded.spec preview=loaded.preview>
+
+# Each card reads its own playground in the render; `reactive` redraws it when that changes.
+reactive(PreviewCard)

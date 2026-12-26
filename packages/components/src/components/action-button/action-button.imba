@@ -75,8 +75,16 @@ export tag ActionButton
 	def mount
 		attachGroup!
 
+	# `aria-controls` has no DOM property to set (only `ariaControlsElements`, which takes
+	# elements), and a dashed attribute given null would be written as "null"; so it is set here.
 	def rendered
 		attachGroup!
+		const button = $button
+		if button
+			if store.controls
+				button.setAttribute('aria-controls', store.controls) unless button.getAttribute('aria-controls') == store.controls
+			elif button.hasAttribute('aria-controls')
+				button.removeAttribute('aria-controls')
 
 	<self.spectrum-ActionButton-host.{store.itemClass} @click.capture=guard @click=runAction>
 		<button$button.spectrum-ActionButton.spectrum-Pressable.{store.sizeClass}.{store.staticClass}
@@ -93,6 +101,7 @@ export tag ActionButton
 			ariaDisabled=(store.pending or store.waiting ? 'true' : null)
 			ariaBusy=(store.pending ? 'true' : null)
 			ariaPressed=store.pressed
+			ariaExpanded=store.expanded
 			ariaHasPopup=store.ariaHasPopup
 			ariaLabel=store.accessibleLabel
 		>

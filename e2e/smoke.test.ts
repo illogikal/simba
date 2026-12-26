@@ -109,6 +109,7 @@ const pages = [
 	"/form-submit",
 	"/why",
 	"/showcase",
+	"/layouts",
 	...docs.map((d) => `/components/${d.id}`),
 ];
 
@@ -177,6 +178,33 @@ describe("docs site", () => {
 		expect(labels.filter((l) => l.trim().length > 0).length).toBe(await cells.count());
 		// nothing is left empty: every stage drew its component
 		expect(await page.locator(".docs-PresetCell-stage:empty").count()).toBe(0);
+		expect(errors).toEqual([]);
+		await page.close();
+	});
+
+	test("a toolbar is one Tab stop; the arrow keys move inside it, and leave a text field's caret alone", async () => {
+		const { page, errors } = await open("/components/toolbar");
+		const toolbar = page.locator(".docs-Stage-canvas [role=toolbar]");
+		const stops = () => toolbar.locator('[tabindex="0"]').count();
+		expect(await stops()).toBe(1);
+		const active = () => page.evaluate(() => document.activeElement?.getAttribute("aria-label") ?? "");
+		await toolbar.locator("[data-simba-toolbar]").first().focus();
+		expect(await active()).toBe("Bold");
+		await page.keyboard.press("ArrowRight");
+		expect(await active()).toBe("Italic");
+		await page.keyboard.press("End");
+		expect(await page.evaluate(() => document.activeElement?.tagName)).toBe("INPUT");
+		// in the search field the arrows move the caret, not the focus
+		await page.keyboard.type("abc");
+		await page.keyboard.press("ArrowLeft");
+		expect(await page.evaluate(() => (document.activeElement as HTMLInputElement).selectionStart)).toBe(2);
+		await page.keyboard.press("Home");
+		expect(await page.evaluate(() => document.activeElement?.tagName)).toBe("INPUT");
+		// still one stop, now the last one used
+		expect(await stops()).toBe(1);
+		await page.keyboard.press("Shift+Tab");
+		await page.keyboard.press("Tab");
+		expect(await page.evaluate(() => document.activeElement?.tagName)).toBe("INPUT");
 		expect(errors).toEqual([]);
 		await page.close();
 	});
@@ -1223,7 +1251,9 @@ describe("showcase", () => {
 		const { page, errors } = await open("/showcase?tab=login");
 		const form = page.locator(".showcase-Login-form");
 		await form.getByRole("button", { name: "Sign in", exact: true }).click();
-		await expect(form.getByText("Enter your email address.")).toBeTruthy();
+		// the button runs its action first and the fields redraw after it: wait for them rather
+		// than counting at once, which raced the redraw and failed under load
+		await form.getByText("Enter your email address.").waitFor();
 		expect(await form.locator(".is-invalid, [aria-invalid=true]").count()).toBeGreaterThan(0);
 		await form.locator("input[type=email]").click();
 		await page.keyboard.type("ada@example.com");

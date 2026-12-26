@@ -19,6 +19,7 @@ export const searchDocs = defineDocs({
 		placeholder: { type: "string", default: "", example: "Search fruit", group: "content" },
 		defaultValue: { type: "string", default: "", group: "content" },
 		label: { type: "string", default: "", example: "Find", group: "content" },
+		ariaLabel: { type: "string", default: "", group: "accessibility" },
 		size: { type: "enum", default: "M", group: "appearance", options: enumOptions(SEARCH_SIZES) },
 		quiet: { type: "boolean", default: false, group: "appearance" },
 		disabled: { type: "boolean", default: false, group: "state" },

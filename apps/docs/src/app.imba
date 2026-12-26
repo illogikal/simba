@@ -1,4 +1,7 @@
-import { docIds, docIdForPath } from './docs/registry'
+import { docIds } from './docs/registry'
+import { GUIDES } from './docs/guides'
+import { app } from './app.store'
+import { reactive } from 'simba/store-tag'
 import { DocPage } from './docs/doc-page'
 import { loadComponent, loadedComponent } from './docs/component-loader'
 import { ThemeSwitcher } from './docs/theme-switcher'
@@ -9,19 +12,25 @@ import { Button } from 'simba/button'
 import { Search } from 'simba/search'
 import { SideNav, SideNavItem } from 'simba/side-nav'
 import { Link } from 'simba/link'
+import { AppFrame } from 'simba/app-frame'
+import { Container } from 'simba/container'
+import { Spacer } from 'simba/spacer'
 
-# Pages that aren't a component, in sidebar order. Each page's code loads when it opens.
-const GUIDES = [
-	{ path: '/why', key: 'guides.why', load: do import('./docs/pages/why').then(do $1.WhyPage) }
-	{ path: '/get-started', key: 'guides.getStarted', load: do import('./docs/pages/get-started').then(do $1.GetStartedPage) }
-	{ path: '/preview', key: 'guides.preview', load: do import('./docs/pages/preview').then(do $1.PreviewPage) }
-	{ path: '/showcase', key: 'guides.showcase', load: do import('./docs/pages/showcase').then(do $1.ShowcasePage) }
-	{ path: '/variables', key: 'guides.variables', load: do import('./docs/pages/variables').then(do $1.VariablesPage) }
-	{ path: '/colors', key: 'guides.colors', load: do import('./docs/pages/color-studio').then(do $1.ColorStudioPage) }
-	{ path: '/theme', key: 'guides.theme', load: do import('./docs/pages/theme').then(do $1.ThemePage) }
-	{ path: '/form-submit', key: 'guides.formSubmit', load: do import('./docs/pages/form-submit').then(do $1.FormSubmitPage) }
-	{ path: '/data', key: 'guides.data', load: do import('./docs/pages/data').then(do $1.DataPage) }
-]
+# Each guide page's code, by path; it loads when the page opens. The list of guides — where they
+# are and what they are called — is in `docs/guides`, which `app.store` reads too; only the
+# loading lives here, because a dynamic `import()` is a closure and a store holds values.
+const LOADERS = {
+	'/why': do import('./docs/pages/why').then(do $1.WhyPage)
+	'/get-started': do import('./docs/pages/get-started').then(do $1.GetStartedPage)
+	'/preview': do import('./docs/pages/preview').then(do $1.PreviewPage)
+	'/showcase': do import('./docs/pages/showcase').then(do $1.ShowcasePage)
+	'/layouts': do import('./docs/pages/layouts').then(do $1.LayoutsPage)
+	'/variables': do import('./docs/pages/variables').then(do $1.VariablesPage)
+	'/colors': do import('./docs/pages/color-studio').then(do $1.ColorStudioPage)
+	'/theme': do import('./docs/pages/theme').then(do $1.ThemePage)
+	'/form-submit': do import('./docs/pages/form-submit').then(do $1.FormSubmitPage)
+	'/data': do import('./docs/pages/data').then(do $1.DataPage)
+}
 
 # loaded guide page tags, by path
 const guidePages = {}
@@ -50,7 +59,7 @@ tag HomePage
 tag NotFound
 	<self>
 		<h1.docs-H1> t("app.notFound.title")
-		<p.docs-DocPage-description> t("app.notFound.body", path: imba.router.pathname)
+		<p.docs-DocPage-description> t("app.notFound.body", path: app.route.path)
 		<Link href='/'> t("app.notFound.back")
 
 # Letters as the sidebar filter compares them: any case, and an accent matches the letter
@@ -58,22 +67,23 @@ tag NotFound
 def plainText text
 	String(text or '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase!
 
-# The browser tab's title for a path: the page's own name first.
-def pageTitle path
-	const guide = GUIDES.find(do $1.path == path)
-	const id = docIdForPath(path)
+# The browser tab's title for the page now open: the page's own name first. It reads the store's
+# views rather than working the path out again, but stays here rather than becoming a view
+# itself: it needs `t`, and the translations are not observable (see `app.store`).
+def pageTitle
+	const id = app.route.docId
+	const guide = app.route.guide
 	const title = id ? t("components.{id}.name") : (guide ? t(guide.key) : null)
 	title ? t("app.pageTitle", name: title) : 'simba'
 
 export tag app-root
 	#loading = {}
 	#failed = {}
-	# what the sidebar's filter holds; the component list shows the ones it matches
-	navQuery = ''
 
-	# The components whose name, in the page's language, or whose id holds what was typed.
+	# The components whose name, in the page's language, or whose id holds what was typed. A
+	# getter here, not a view on the store, for the i18n reason above.
 	get navMatches
-		const query = plainText(navQuery.trim!)
+		const query = plainText(app.nav.highlight)
 		return docIds unless query
 		docIds.filter(do(id) plainText(t("components.{id}.name")).includes(query) or id.includes(query))
 
@@ -81,13 +91,13 @@ export tag app-root
 	# detail, is passed over.
 	def filterNav e
 		return unless e.detail and typeof e.detail.value == 'string'
-		navQuery = e.detail.value
+		app.nav.typed(e.detail.value)
 
 	# Enter opens the first component left in the list.
 	def openFirstMatch e
 		return unless e.detail
 		const first = navMatches[0]
-		imba.router.go("/components/{first}") if first and navQuery.trim!
+		imba.router.go("/components/{first}") if first and app.nav.highlight
 
 	# Starts loading a page's code once and renders nothing meanwhile (chunks are small and
 	# local, so this is a blink). If the chunk can't be fetched — a flaky connection, or a
@@ -110,81 +120,76 @@ export tag app-root
 		imba.commit!
 
 	def mount
-		imba.router.on('change') do imba.commit!
-		watchHeader!
-
-	# The sidebar is stuck below the header and scrolls on its own, which needs the header's
-	# height as a number. It is not a constant — the header wraps on a narrow window, and a
-	# longer brand name or a taller control in another language changes it — so it is measured
-	# and written to the root as `--docs-site-header-height`, with a sensible default in the CSS
-	# for the first paint and for a browser without ResizeObserver.
-	def watchHeader
-		return unless $header
-		const write = do
-			const root = globalThis.document.documentElement
-			root.style.setProperty('--docs-site-header-height', "{Math.round($header.offsetHeight)}px")
-		write()
-		return unless globalThis.ResizeObserver
-		#headerWatch = new globalThis.ResizeObserver(write)
-		#headerWatch.observe($header)
-
-	def unmount
-		#headerWatch.disconnect() if #headerWatch
+		# The router remains the navigator; the store follows it. The re-render comes from the
+		# store being read in the render, so there is no `imba.commit!` here any more.
+		imba.router.on('change') do app.route.went(imba.router.pathname)
 
 	def rendered
 		# screen readers announce the new title after a route change
-		globalThis.document.title = pageTitle(imba.router.pathname)
+		globalThis.document.title = pageTitle()
 
-	<self.docs-Site>
-		<header$header.docs-Site-header>
-			<a.docs-Site-brand route-to='/'>
+	# The site's shell is simba's AppFrame: the header across the top, the navigation beside the
+	# page (a panel behind a menu button when the window is narrow), and the page. It measures
+	# its own header for the sticky navigation, and gives each part its landmark.
+	<self>
+		<AppFrame.docs-Site navLabel=t('app.siteNav') menuLabel=t('app.menu') navWidth='220' narrowAt='760'>
+			<a.docs-Site-brand slot='header' route-to='/'>
 				<img.docs-Site-brandLogo src=lion alt="">
 				t("app.brandName")
-			<ThemeSwitcher>
-		# The sidebar is the site's navigation landmark, and in it two of simba's SideNavs, guides
-		# and components, each a navigation of its own named like the heading over it; the filter
-		# sits between them, over the list it narrows. The headings and the filter are inside the
-		# outer landmark, so nothing on the page sits outside one (axe: region). The rows are plain
-		# links, which the router takes over, and the row whose href is the page's path is the
-		# current one.
-		<nav.docs-Site-nav aria-label=t('app.siteNav')>
-			<h2.docs-Site-navHeading> t("app.guides")
-			<SideNav.docs-Site-sideNav label=t("app.guides") value=imba.router.pathname>
-				for g in GUIDES
-					<SideNavItem label=t(g.key) href=g.path>
-			<h2.docs-Site-navHeading> t("app.components")
-			# simba's own Search: typing narrows the list below to what matches, Enter opens the
-			# first of them, and the cross (or Escape) brings the whole list back.
-			<Search.docs-Site-navSearch
-				size='S'
-				label=t('app.filterComponents')
-				value=navQuery
-				@input=filterNav
-				@search=openFirstMatch
-				@clear=(navQuery = '')
-			>
-			<SideNav.docs-Site-sideNav label=t("app.components") value=imba.router.pathname>
-				for id in navMatches
-					<SideNavItem label=t("components.{id}.name") href="/components/{id}" highlight=navQuery.trim!>
-			if navMatches.length == 0
-				<p.docs-Site-navEmpty role='status'> t("app.noComponentsMatch", query: navQuery.trim!)
-		<main.docs-Site-main>
-			const path = imba.router.pathname
-			const id = docIdForPath(path)
-			const guide = GUIDES.find(do $1.path == path)
-			if id
-				const loaded = loadedComponent(id)
-				if loaded
-					<DocPage key=id spec=loaded.spec preview=loaded.preview>
+			<Spacer slot='header'>
+			<ThemeSwitcher slot='header'>
+			# In the navigation, two of simba's SideNavs, guides and components, each a navigation of
+			# its own named like the heading over it; the filter sits between them, over the list it
+			# narrows. The rows are plain links, which the router takes over, and the row whose href
+			# is the page's path is the current one.
+			<div.docs-Site-nav slot='nav'>
+				<h2.docs-Site-navHeading> t("app.guides")
+				<SideNav.docs-Site-sideNav label=t("app.guides") value=app.route.path>
+					for g in GUIDES
+						<SideNavItem label=t(g.key) href=g.path>
+				<h2.docs-Site-navHeading> t("app.components")
+				# simba's own Search: typing narrows the list below to what matches, Enter opens the
+				# first of them, and the cross (or Escape) brings the whole list back.
+				<Search.docs-Site-navSearch
+					size='S'
+					label=t('app.filterComponents')
+					value=app.nav.query
+					@input=filterNav
+					@search=openFirstMatch
+					@clear=app.nav.clear!
+				>
+				<SideNav.docs-Site-sideNav label=t("app.components") value=app.route.path>
+					for id in navMatches
+						<SideNavItem label=t("components.{id}.name") href="/components/{id}" highlight=app.nav.highlight>
+				if navMatches.length == 0
+					<p.docs-Site-navEmpty role='status'> t("app.noComponentsMatch", query: app.nav.highlight)
+			# the page, kept to a readable width
+			<Container.docs-Site-main size='L' centered=no padding='clamp(16px, 4vw, 40px)'>
+				const path = app.route.path
+				const id = app.route.docId
+				if id
+					const loaded = loadedComponent(id)
+					if loaded
+						<DocPage key=id spec=loaded.spec preview=loaded.preview>
+					else
+						load(id, do loadComponent(id))
+				elif app.route.guide
+					const Page = guidePages[path]
+					if Page
+						<{Page} key=path>
+					else
+						load(path, do LOADERS[path]!.then(do(page) guidePages[path] = page))
+				elif app.route.isHome
+					<HomePage>
 				else
-					load(id, do loadComponent(id))
-			elif guide
-				const Page = guidePages[path]
-				if Page
-					<{Page} key=path>
-				else
-					load(path, do guide.load!.then(do(page) guidePages[path] = page))
-			elif path == '/' or path == ''
-				<HomePage>
-			else
-				<NotFound>
+					<NotFound>
+
+# Renders under a Reaction, so reading `app.route.path` and `app.nav.query` above is all the
+# wiring there is: the store changes, the site redraws. It replaces the `imba.commit!` that the
+# router's 'change' used to call, and the redraw Imba gave a tag field when `navQuery` was one.
+#
+# `AppRootComponent` is what Imba names the class for `tag app-root` — a dashed tag name is not
+# an identifier, so the generated name is the only way to reach the class from here. Renaming the
+# tag would give a plain name but also change the custom element, and `main.imba` mounts
+# `<app-root>`.
+reactive(AppRootComponent)
