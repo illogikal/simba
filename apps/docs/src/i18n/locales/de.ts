@@ -154,6 +154,8 @@ const de: Messages = {
 			rtl: "RTL",
 		},
 		express: "Express",
+		// the switch that shows the custom theme or simba's own look; %{name} is the theme's name
+		custom: "„%{name}“ verwenden",
 		language: "Sprache",
 	},
 	api: {
@@ -1195,6 +1197,10 @@ const de: Messages = {
 					description:
 						"Schattiert jede zweite Zeile, damit sich eine breite Zeile leicht über die Tabelle verfolgen lässt.",
 				},
+				plain: {
+					description:
+						"Eine Tabelle zum Lesen statt eines Rasters zum Arbeiten: Ein Screenreader hört eine Tabelle mit Zellen und Zeilenköpfen, kein Raster, das Pfeiltasten und Ankreuzen erwartet. Sortieren geht weiterhin, Ankreuzen nicht.",
+				},
 				sortable: {
 					description:
 						"Erlaubt das Sortieren der Spalten: Ein Druck auf den Kopf einer Spalte sortiert die Zeilen danach, ein weiterer kehrt die Reihenfolge um.",
@@ -1222,6 +1228,7 @@ const de: Messages = {
 				expandable: "Zeilen, die sich öffnen",
 				sticky: "Kopf bleibt stehen",
 				striped: "Gestreifte Zeilen",
+				plain: "Eine Tabelle zum Lesen",
 				compact: "Kompakt und leise",
 				spacious: "Weit",
 			},
@@ -1411,6 +1418,10 @@ const de: Messages = {
 					description: 'Wie dieses Kreuz heißt, für Lesende, die es nicht sehen. Leer heißt es "Clear the writing".',
 				},
 				label: { description: "Der Name des Feldes, der mit vorgelesen wird." },
+				ariaLabel: {
+					description:
+						"Wie das Feld heißt, wenn es keine Beschriftung zeigt: wird vorgelesen, nie angezeigt. Ohne sie hört ein Screenreader „Textfeld“.",
+				},
 				placeholder: {
 					description:
 						"Graue Wörter im leeren Feld. Sie verschwinden, sobald getippt wird; was weiter gebraucht wird, gehört in den Namen oder die Hilfe.",
@@ -5201,7 +5212,7 @@ const de: Messages = {
 				"Wenn `task` erfüllt ist, zeigt der Button Erfolg (grün, Häkchen, `successLabel`) für `successDuration` ms, standardmäßig 2000, und wird dann wieder normal.",
 		},
 		validation: {
-			body: "Prüfe die Felder vor dem Senden, mit `novalidate` am Formular, damit deine Meldungen die des Browsers ersetzen: Setze jede Meldung unter ihr Feld, markiere das Feld mit `aria-invalid` und `aria-describedby`, setze den Fokus auf das erste fehlerhafte Feld und rufe `run` nicht auf. Der Server kann ein Feld trotzdem ablehnen („Lehnt die E-Mail ab“): Wirf einen Fehler mit `fields` (oder namens `ValidationError`), dann setzt `run` den Button zurück, statt „Fehlgeschlagen“ zu zeigen, und die Meldung erscheint am richtigen Feld. Lösche die Meldung eines Felds, sobald es bearbeitet wird.",
+			body: "Prüfe die Felder vor dem Senden, mit `noValidate=yes` am Formular, damit deine Meldungen die des Browsers ersetzen: Setze jede Meldung unter ihr Feld, markiere das Feld mit `aria-invalid` und `aria-describedby`, setze den Fokus auf das erste fehlerhafte Feld und rufe `run` nicht auf. Der Server kann ein Feld trotzdem ablehnen („Lehnt die E-Mail ab“): Wirf einen Fehler mit `fields` (oder namens `ValidationError`), dann setzt `run` den Button zurück, statt „Fehlgeschlagen“ zu zeigen, und die Meldung erscheint am richtigen Feld. Lösche die Meldung eines Felds, sobald es bearbeitet wird.",
 		},
 		errors: {
 			body: "Wirft `task` einen Fehler oder wird sein Promise abgelehnt, zeigt der Button den Fehler für `errorDuration` ms: rot, ein Warnsymbol und `errorLabel`, und `run` gibt den Fehler weiter, damit du sagen kannst, was schiefging (behalte die Eingaben). Mit `retries` versucht er es vorher erneut, nach `retryDelay` ms und danach jeweils doppelt so lange, aber nur bei Fehlern, bei denen sich ein neuer Versuch lohnt: Netzwerkfehler und 5xx-Antworten oder jeder Fehler mit `retryable: true`. Eine abgelehnte Anfrage (4xx) scheitert sofort, denn sie würde wieder genauso scheitern. „Scheitert einmal, dann antwortet er“ zeigt eine Wiederholung, die klappt; „Scheitert immer wieder“ eine, die aufgibt.",

@@ -5,6 +5,11 @@ import { theme } from 'simba/theme'
 import { VariableRow } from '../variable-row'
 import { themeOverrides } from '../theme-overrides.store'
 import { Button } from 'simba/button'
+import { Search } from 'simba/search'
+import { Picker } from 'simba/picker'
+import { TagGroup } from 'simba/tag-group'
+import { Checkbox } from 'simba/checkbox'
+import { ActionButton } from 'simba/action-button'
 import { t } from '../../i18n/index'
 
 # Every --spectrum-* variable the page loaded (from the tokens in tokens.styles.imba),
@@ -59,6 +64,21 @@ export tag VariablesPage
 		$probes.innerHTML = ''
 		store.load(resolved)
 
+	# "all=All" then each group, one per line, for the Picker
+	get groupOptions
+		["all={t("variables.all")}", ...GROUPS.map(do(g) "{g.value}={t("variables.groups.{g.value}")}")].map(do "{$1}\n").join('')
+
+	# the kinds by their names in the page's language, for the TagGroup
+	get kindTags
+		KINDS.map(do(k) t("variables.kinds.{k.value}")).join(',')
+
+	get selectedKindTags
+		KINDS.filter(do(k) store.kindSelected(k.value)).map(do(k) t("variables.kinds.{k.value}")).join(',')
+
+	def kindNamed name
+		const kind = KINDS.find(do(k) t("variables.kinds.{k.value}") == name)
+		kind ? kind.value : ''
+
 	def copy name
 		try
 			await globalThis.navigator.clipboard.writeText("var({name})")
@@ -80,39 +100,46 @@ export tag VariablesPage
 		<p.docs-Help> t("usedBy.help")
 
 		<div.docs-Vars-filters>
-			<input.docs-Input.docs-Vars-search
-				type='search'
+			# simba's own controls. Each one's `change`/`input` carries a detail; the native events
+			# of the elements inside them bubble up after it without one, and are passed over.
+			<Search.docs-Vars-search
+				label=t('variables.searchLabel')
 				placeholder=t('variables.search')
-				aria-label=t('variables.searchLabel')
 				value=store.search
-				@input=store.setSearch(e.target.value)
+				@input=(store.setSearch(e.detail.value) if e.detail)
+				@clear=store.setSearch('')
 			>
-			<label.docs-Field.docs-Field--inline>
-				<span.docs-Field-label> t("variables.definedIn")
-				<select.docs-Select @change=store.set('group', e.target.value)>
-					<option value='all' selected=(store.group == 'all')> t("variables.all")
-					for g in GROUPS
-						<option value=g.value selected=(store.group == g.value)> t("variables.groups.{g.value}")
-			<div.docs-Chips role='group' aria-label=t('variables.kindsLabel')>
-				for k in KINDS
-					<button.docs-Chip
-						type='button'
-						aria-pressed=(store.kindSelected(k.value) ? 'true' : 'false')
-						.is-selected=store.kindSelected(k.value)
-						@click=store.toggleKind(k.value)
-					> t("variables.kinds.{k.value}")
-			<label.docs-Check>
-				<input type='checkbox' checked=store.onlyReferences @change=store.set('onlyReferences', e.target.checked)>
-				<span> t("variables.onlyReferences")
-			<label.docs-Check>
-				<input type='checkbox' checked=store.showChain @change=store.set('showChain', e.target.checked)>
-				<span> t("variables.showChain")
+			<Picker.docs-Vars-group
+				label=t("variables.definedIn")
+				options=groupOptions value=store.group
+				@change=(store.set('group', e.detail.value) if e.detail and e.detail.value)
+			>
+			# the kinds as tags to tick, several at once; the tags carry their names in the
+			# page's language, which `kindNamed` turns back into the kind
+			<TagGroup
+				label=t('variables.kindsLabel')
+				tags=kindTags
+				selection='multiple'
+				selected=selectedKindTags
+				@change=(store.toggleKind(kindNamed(e.detail.value)) if e.detail and e.detail.value)
+			>
+			<Checkbox
+				label=t("variables.onlyReferences")
+				checked=store.onlyReferences
+				@change=(store.set('onlyReferences', e.detail.checked) if e.detail)
+			>
+			<Checkbox
+				label=t("variables.showChain")
+				checked=store.showChain
+				@change=(store.set('showChain', e.detail.checked) if e.detail)
+			>
 
 		<p.docs-Help aria-live='polite'>
 			t("variables.count", count: store.filtered.length, total: store.total)
 			if store.search or store.kinds.length or store.group != 'all' or store.onlyReferences
 				" · "
-				<a href='#' @click.prevent=store.clearFilters!> t("variables.clear")
+				# an action, not somewhere to go: a quiet button rather than a link to "#"
+				<ActionButton.docs-Vars-clear quiet size='S' label=t("variables.clear") @click=store.clearFilters!>
 
 		for [group, items] in store.sections
 			<section.docs-Vars-section>

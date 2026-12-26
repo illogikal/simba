@@ -14,6 +14,7 @@ export const textFieldDocs = defineDocs({
 		clearable: { type: "boolean", default: true, group: "behaviour" },
 		clearLabel: { type: "string", default: "", group: "accessibility" },
 		label: { type: "string", default: "", example: "Email", group: "content" },
+		ariaLabel: { type: "string", default: "", group: "content" },
 		placeholder: { type: "string", default: "", example: "name@example.com", group: "content" },
 		value: { type: "string", default: "", group: "content" },
 		type: { type: "enum", default: "text", group: "content", options: enumOptions(TEXT_FIELD_TYPES) },

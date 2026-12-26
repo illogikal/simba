@@ -9,6 +9,13 @@ import { UsedBy } from '../used-by'
 import { theme } from 'simba/theme'
 import { Button } from 'simba/button'
 import { Icon } from 'simba/icon'
+import { Swatch } from 'simba/swatch'
+import { ActionGroup } from 'simba/action-group'
+import { ActionButton } from 'simba/action-button'
+import { CloseButton } from 'simba/close-button'
+import { Stepper } from 'simba/stepper'
+import { TextField } from 'simba/text-field'
+import { DropZone, createDropZoneStore } from 'simba/drop-zone'
 import { ColorArea, createColorAreaStore } from 'simba/color-area'
 import { ColorSlider, createColorSliderStore } from 'simba/color-slider'
 import { t } from '../../i18n/index'
@@ -29,13 +36,14 @@ tag SwatchRow
 	prop studio
 	<self.docs-Swatches>
 		for color in colors
-			<button.docs-Swatch
-				type='button'
-				title=t("colorStudio.addColor", color: studio.formatOf(color))
-				aria-label=t("colorStudio.addColor", color: studio.formatOf(color))
-				.is-saved=studio.inPalette(color)
+			# simba's Swatch, a button of its own; selected while the palette holds the color
+			<Swatch.docs-Swatch
+				color=color
+				size='M'
+				label=t("colorStudio.addColor", color: studio.formatOf(color))
+				selected=studio.inPalette(color)
 				@click=studio.add(color)
-			> <span style="background: {color}">
+			>
 
 # Pick colors, see their harmonies, collect a palette, and match them to Spectrum tokens.
 export tag ColorStudioPage
@@ -48,7 +56,8 @@ export tag ColorStudioPage
 	alphaTrack = createColorSliderStore({ channel: 'alpha', length: '100%' })
 	tokens = []
 	copied = null
-	draggingFile = no
+	# the image zone's own store, so "Remove image" can empty it too
+	imageZone = createDropZoneStore!
 	#off = []
 	#timer = null
 	#names = null
@@ -136,9 +145,9 @@ export tag ColorStudioPage
 		catch e
 			console.warn 'Could not read colors from the image', e
 
-	def drop e
-		draggingFile = no
-		readImage(e.dataTransfer.files[0])
+	def removeImage
+		studio.clearImage!
+		imageZone.clear!
 
 	<self.docs-Studio>
 		<h1.docs-H1> t("guides.colors")
@@ -157,25 +166,23 @@ export tag ColorStudioPage
 					<span.docs-Field-label> t("colorStudio.opacity", value: Math.round(studio.alpha * 100))
 					<ColorSlider store=alphaTrack @input=pickAlpha @change=pickAlpha>
 				<div.docs-Studio-current style="background: {studio.color}; color: {readableOn(studio.color)}">
-					<input.docs-Studio-text
-						.is-invalid=studio.draftInvalid
-						aria-label=t('colorStudio.value')
-						ariaInvalid=(studio.draftInvalid ? 'true' : null)
+					# typed in any form CSS takes; the color follows as it is typed, and the text is
+					# written back in the chosen format when the field is left or Enter is pressed
+					<TextField.docs-Studio-text
+						ariaLabel=t('colorStudio.value')
 						value=studio.text
-						@input=studio.type(e.target.value)
-						@blur=studio.finishTyping!
+						validation=(studio.draftInvalid ? 'invalid' : 'neutral')
+						clearable=no
+						fullWidth=yes
+						@input=(studio.type(e.detail.value) if e.detail)
+						@change=(studio.finishTyping! if e.detail)
 						@keydown.enter=studio.finishTyping!
 					>
 					if studio.draftInvalid
 						<span.docs-Studio-invalid> t("colorStudio.invalid")
-				<div.docs-Segmented role='group' aria-label=t('colorStudio.format')>
+				<ActionGroup.docs-Studio-formats role='group' compact=yes label=t('colorStudio.format')>
 					for f in FORMATS
-						<button.docs-Segmented-item
-							type='button'
-							aria-pressed=(studio.format == f ? 'true' : 'false')
-							.is-selected=(studio.format == f)
-							@click=studio.setFormat(f)
-						> f
+						<ActionButton label=f selected=(studio.format == f) @click=studio.setFormat(f)>
 				<div.docs-Studio-actions>
 					<Button icon='Add' @click=studio.add(studio.color)> t("colorStudio.add")
 					<Button variant='secondary' treatment='outline' icon='Copy' @click=copy(studio.formatted, 'color')>
@@ -188,13 +195,14 @@ export tag ColorStudioPage
 						<div.docs-Studio-harmonyHead>
 							<h3.docs-H4> t("colorStudio.harmonies.{h.key}")
 							for key in h.counts
-								<label.docs-Field.docs-Field--inline>
-									<span.docs-Field-label> t("colorStudio.counts.{key}")
-									<input.docs-Input.docs-Input--number
-										type='number' min=1 max=60
-										value=studio[key]
-										@change=studio.setCount(key, e.target.valueAsNumber)
-									>
+								<Stepper.docs-Studio-count
+									label=t("colorStudio.counts.{key}")
+									size='S'
+									min=1
+									max=60
+									value=studio[key]
+									@change=(studio.setCount(key, e.detail.value) if e.detail)
+								>
 						<SwatchRow colors=studio.harmonies[h.key] studio=studio>
 
 			<section.docs-Panel-card aria-label=t('colorStudio.tokensAndImage')>
@@ -211,25 +219,25 @@ export tag ColorStudioPage
 							# Under the row, not inside the copy button: its heading is a button of
 							# its own, and a button can't hold another one.
 							<UsedBy.docs-Studio-tokenUsers name=token.name collapsible headingLevel=3>
-							<button.docs-Studio-tokenSet
-								type='button'
-								aria-label=t("themeStudio.setToken", name: token.name)
-								title=t("themeStudio.setToken", name: token.name)
+							<ActionButton.docs-Studio-tokenSet
+								quiet=yes
+								size='S'
+								icon='ColorFill'
+								hideLabel=yes
+								label=t("themeStudio.setToken", name: token.name)
 								@click=themeOverrides.set(token.name, studio.formatted)
-							> <Icon name='ColorFill' size='S'>
+							>
 				<h2.docs-H2> t("colorStudio.fromImage")
-				<label.docs-Drop
-					.is-dragging=draggingFile
-					@dragover.prevent=(draggingFile = yes)
-					@dragleave=(draggingFile = no)
-					@drop.prevent=drop
+				# simba's DropZone: a file dropped or picked; the picture it shows is the page's own
+				<DropZone.docs-Studio-drop
+					store=imageZone
+					accept='image/*'
+					heading=t("colorStudio.drop")
+					preview=(studio.imageUrl or '')
+					previewLabel=t('colorStudio.imageAlt')
+					@change=(readImage(e.detail.added[0]) if e.detail and e.detail.added and e.detail.added.length)
+					@clear=studio.clearImage!
 				>
-					<input.docs-Drop-input type='file' accept='image/*' @change=readImage(e.target.files[0])>
-					if studio.imageUrl
-						<img.docs-Drop-image src=studio.imageUrl alt=t('colorStudio.imageAlt')>
-					else
-						<Icon name='Image' size='L'>
-						<span> t("colorStudio.drop")
 				if studio.imageUrl
 					<SwatchRow colors=studio.imageColors studio=studio>
 					<div.docs-Studio-actions>
@@ -244,7 +252,7 @@ export tag ColorStudioPage
 								t("colorStudio.addAllFromImage", count: studio.missingFrom(studio.imageColors))
 							else
 								t("colorStudio.allInPalette")
-						<Button variant='secondary' treatment='outline' icon='Close' @click=studio.clearImage!> t("colorStudio.removeImage")
+						<Button variant='secondary' treatment='outline' icon='Close' @click=removeImage!> t("colorStudio.removeImage")
 
 
 		<section.docs-Panel-card.docs-Studio-palette aria-label=t('colorStudio.paletteTitle')>
@@ -260,11 +268,9 @@ export tag ColorStudioPage
 				<ul.docs-Studio-paletteList>
 					for color in studio.palette
 						<li.docs-Studio-paletteItem>
-							<button.docs-Swatch.docs-Swatch--large type='button' title=t("colorStudio.editTitle") aria-label=t("colorStudio.edit", color: studio.formatOf(color)) @click=studio.setColor(color)>
-								<span style="background: {color}">
+							<Swatch.docs-Swatch.docs-Swatch--large color=color size='L' label=t("colorStudio.edit", color: studio.formatOf(color)) @click=studio.setColor(color)>
 							<code> studio.formatOf(color)
-							<button.spectrum-IconButton type='button' aria-label=t("colorStudio.remove", color: studio.formatOf(color)) @click=studio.remove(color)>
-								<Icon name='Close' size='S'>
+							<CloseButton.docs-Studio-paletteRemove size='S' label=t("colorStudio.remove", color: studio.formatOf(color)) @click=studio.remove(color)>
 			else
 				<p.docs-Help> t("colorStudio.empty")
 

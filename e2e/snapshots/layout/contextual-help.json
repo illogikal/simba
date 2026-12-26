@@ -72,27 +72,27 @@
 			},
 			{
 				"part": "spectrum-Popover-host",
-				"top": -384,
+				"top": -377,
 				"height": 0
 			},
 			{
 				"part": "spectrum-Popover-popup",
-				"top": 25,
+				"top": 24,
 				"height": 129
 			},
 			{
 				"part": "spectrum-Popover",
-				"top": 25,
+				"top": 24,
 				"height": 129
 			},
 			{
 				"part": "spectrum-ContextualHelp-heading",
-				"top": 50,
+				"top": 49,
 				"height": 20
 			},
 			{
 				"part": "spectrum-ContextualHelp-body",
-				"top": 78,
+				"top": 77,
 				"height": 51
 			}
 		]
@@ -133,37 +133,37 @@
 			},
 			{
 				"part": "spectrum-Popover-host",
-				"top": -384,
+				"top": -377,
 				"height": 0
 			},
 			{
 				"part": "spectrum-Popover-popup",
-				"top": 25,
+				"top": 24,
 				"height": 145
 			},
 			{
 				"part": "spectrum-Popover",
-				"top": 25,
+				"top": 24,
 				"height": 145
 			},
 			{
 				"part": "spectrum-ContextualHelp-heading",
-				"top": 50,
+				"top": 49,
 				"height": 20
 			},
 			{
 				"part": "spectrum-ContextualHelp-body",
-				"top": 78,
+				"top": 77,
 				"height": 34
 			},
 			{
 				"part": "spectrum-ContextualHelp-link",
-				"top": 128,
+				"top": 127,
 				"height": 17
 			},
 			{
 				"part": "spectrum-Link",
-				"top": 128,
+				"top": 127,
 				"height": 17
 			}
 		]
@@ -204,27 +204,27 @@
 			},
 			{
 				"part": "spectrum-Popover-host",
-				"top": -384,
+				"top": -377,
 				"height": 0
 			},
 			{
 				"part": "spectrum-Popover-popup",
-				"top": -115,
+				"top": -116,
 				"height": 112
 			},
 			{
 				"part": "spectrum-Popover",
-				"top": -115,
+				"top": -116,
 				"height": 112
 			},
 			{
 				"part": "spectrum-ContextualHelp-heading",
-				"top": -90,
+				"top": -91,
 				"height": 20
 			},
 			{
 				"part": "spectrum-ContextualHelp-body",
-				"top": -62,
+				"top": -63,
 				"height": 34
 			}
 		]

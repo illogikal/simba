@@ -30,6 +30,7 @@ export const tableDocs = defineDocs({
 		quiet: { type: "boolean", default: false, group: "appearance" },
 		emphasized: { type: "boolean", default: false, group: "appearance" },
 		striped: { type: "boolean", default: false, group: "appearance" },
+		plain: { type: "boolean", default: false, group: "behaviour" },
 		sortable: { type: "boolean", default: false, group: "behaviour" },
 		sortRows: { type: "boolean", default: true, group: "behaviour" },
 		sortColumn: { type: "string", default: "", group: "state" },
@@ -67,6 +68,10 @@ export const tableDocs = defineDocs({
 			values: { label: "Files", columns: COLUMNS, rows: ROWS, stickyHeader: true, maxHeight: 160 },
 		},
 		{ id: "striped", values: { label: "Files", columns: COLUMNS, rows: ROWS, striped: true } },
+		{
+			id: "plain",
+			values: { label: "Files", columns: COLUMNS, rows: ROWS, plain: true, sortable: true, striped: true },
+		},
 		{ id: "compact", values: { label: "Files", columns: COLUMNS, rows: ROWS, density: "compact", quiet: true } },
 		{ id: "spacious", values: { label: "Files", columns: COLUMNS, rows: ROWS, density: "spacious", size: "L" } },
 	],

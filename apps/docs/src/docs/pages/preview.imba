@@ -4,6 +4,9 @@ import { loadComponent, loadedComponent } from '../component-loader'
 import { createPlayground } from '../playground'
 import { CodeBlock } from '../code-block'
 import { Button } from 'simba/button'
+import { Link } from 'simba/link'
+import { ActionGroup } from 'simba/action-group'
+import { ActionButton } from 'simba/action-button'
 import { t } from '../../i18n/index'
 
 # One component, every preset at once: a labelled stage each, so a whole component's range is
@@ -31,7 +34,7 @@ tag PresetGrid
 	def render
 		const Preview = preview
 		<self.docs-PresetGrid>
-			<h2.docs-H3> <a route-to="/components/{spec.id}"> spec.name
+			<h2.docs-H3> <Link href="/components/{spec.id}" quiet> spec.name
 			<p.docs-Help> spec.description
 			<div.docs-PresetGrid-items>
 				for preset in presets
@@ -65,9 +68,9 @@ tag PreviewCard
 		const Preview = preview
 		<self.docs-PreviewCard>
 			<header.docs-PreviewCard-head>
-				<h2.docs-H3> <a route-to="/components/{spec.id}"> spec.name
+				<h2.docs-H3> <Link href="/components/{spec.id}" quiet> spec.name
 				# a show/hide toggle: aria-expanded/-controls go to the real button
-				<Button variant='secondary' treatment=(showCode ? 'fill' : 'outline') icon='Code'
+				<Button variant='secondary' size='S' treatment=(showCode ? 'fill' : 'outline') icon='Code'
 					aria-expanded=(showCode ? 'true' : 'false')
 					aria-controls="preview-code-{spec.id}"
 					@click=(showCode = !showCode)
@@ -77,14 +80,15 @@ tag PreviewCard
 				if Preview
 					<{Preview} values=playground.valueMap styleText=''>
 			if spec.presets and spec.presets.length > 1
-				<div.docs-Chips role='group' aria-label=t("preview.presets", name: spec.name)>
+				# one of them is on at a time: a group of buttons, the pressed one selected
+				<ActionGroup.docs-PreviewCard-presets role='group' size='S' label=t("preview.presets", name: spec.name)>
 					for p in spec.presets
-						<button.docs-Chip
-							type='button'
-							aria-pressed=(playground.preset == p.id ? 'true' : 'false')
-							.is-selected=(playground.preset == p.id)
+						<ActionButton
+							size='S'
+							label=p.name
+							selected=(playground.preset == p.id)
 							@click=playground.applyPreset(p.id)
-						> p.name
+						>
 			<div id="preview-code-{spec.id}">
 				if showCode
 					<CodeBlock title="{spec.name}.imba" code=playground.code>
@@ -121,14 +125,14 @@ export tag PreviewPage
 			<h1.docs-H1> t("guides.preview")
 			<p.docs-DocPage-description>
 				t("preview.description")
-			<div.docs-Chips.docs-PreviewPage-views role='group' aria-label=t("preview.view")>
+			<ActionGroup.docs-PreviewPage-views role='group' size='S' label=t("preview.view")>
 				for name in VIEWS
-					<button.docs-Chip
-						type='button'
-						aria-pressed=(view == name ? 'true' : 'false')
-						.is-selected=(view == name)
+					<ActionButton
+						size='S'
+						label=viewLabel(name)
+						selected=(view == name)
 						@click=show(name)
-					> viewLabel(name)
+					>
 			# the two views are separate branches, not one keyed loop: sharing the loop let Imba
 			# reuse a card's cached tag where a grid belonged
 			if view == 'presets'

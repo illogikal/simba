@@ -7,6 +7,9 @@
 - [ ] Github link
 
 ## Components
+- [ ] **Chart** — line, bar and area charts in Spectrum's data-viz colors, with an accessible
+  table behind them. The Showcase dashboard has a placeholder where one goes
+  (`ChartPlaceholder` in `apps/docs/src/showcase/dashboard/dashboard.imba`); swap it in there.
 - [ ] Static data components
 - [x] Icon field autocomplete — the docs icon picker is a text field with a list under it;
   **ComboBox** is now built, so move it onto that (`apps/docs/src/docs/icon-picker.imba`).
@@ -186,8 +189,7 @@ add the example to its page at the same time.
   and the variables page (`/variables`) are what to re-run afterwards.
 
 add extra icons from imba-spectrum and loading indicators for loading indicator too
-steplist interactive doesn't look right
-table sortable doesn't work
 expandable button icon doesn't look right 
-review all component preview page form components and use the ones that are defined in this components project as much as possible
-
+line height in mods panel should not become a color field
+table expandable detail row only spans the first column — the table is divs with display: table-*, and a CSS table cell cannot span columns (aria-colspan only tells screen readers); draw the open detail another way so it runs across the whole table
+card has no href, so the home page's cards stay hand-built links — give Card an `href` (the whole card a link, as Spectrum's quiet cards are) and move the home cards onto it

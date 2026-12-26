@@ -6,6 +6,7 @@
 		"Rows that open",
 		"Head stays put",
 		"Striped rows",
+		"A table to read",
 		"Compact and quiet",
 		"Spacious"
 	],
@@ -26,6 +27,7 @@
 			"Rows that open": "light ×4, express ×4",
 			"Head stays put": "light ×3, express ×3",
 			"Striped rows": "light ×3, express ×3",
+			"A table to read": "light ×3, express ×3",
 			"Compact and quiet": "light ×3, express ×3",
 			"Spacious": "light ×3, express ×3"
 		},
@@ -36,6 +38,7 @@
 			"Rows that open": "light ×7, express ×7",
 			"Head stays put": "light ×3, express ×3",
 			"Striped rows": "light ×3, express ×3",
+			"A table to read": "light ×3, express ×3",
 			"Compact and quiet": "light ×3, express ×3",
 			"Spacious": "light ×3, express ×3"
 		},
@@ -46,6 +49,7 @@
 			"Rows that open": "light ×7, express ×7",
 			"Head stays put": "light ×3, express ×3",
 			"Striped rows": "light ×3, express ×3",
+			"A table to read": "light ×3, express ×3",
 			"Compact and quiet": "light ×3, express ×3",
 			"Spacious": "light ×3, express ×3"
 		},
@@ -56,6 +60,7 @@
 			"Rows that open": "light ×7, express ×7",
 			"Head stays put": "light ×3, express ×3",
 			"Striped rows": "light ×3, express ×3",
+			"A table to read": "light ×3, express ×3",
 			"Compact and quiet": "light ×3, express ×3",
 			"Spacious": "light ×3, express ×3"
 		},
@@ -66,6 +71,7 @@
 			"Rows that open": "light ×7, express ×7",
 			"Head stays put": "light ×3, express ×3",
 			"Striped rows": "light ×3, express ×3",
+			"A table to read": "light ×3, express ×3",
 			"Compact and quiet": "light ×3, express ×3",
 			"Spacious": "light ×3, express ×3"
 		},
@@ -82,6 +88,7 @@
 			"Rows that open": "light ×5, express ×5",
 			"Head stays put": "light ×4, express ×4",
 			"Striped rows": "light ×4, express ×4",
+			"A table to read": "light ×4, express ×4",
 			"Compact and quiet": "light ×4, express ×4",
 			"Spacious": "light ×4, express ×4"
 		},
@@ -92,6 +99,7 @@
 			"Rows that open": "light ×17, express ×17",
 			"Head stays put": "light ×9, express ×9",
 			"Striped rows": "light ×6, express ×6",
+			"A table to read": "light ×6, express ×6",
 			"Spacious": "light ×12, express ×12"
 		},
 		"spectrum-Table: rgba(0, 0, 0, 0) | rgb(219, 219, 219) | rgb(219, 219, 219) | rgb(0, 0, 0)": {
@@ -110,6 +118,7 @@
 			"Rows that open": "dark ×4",
 			"Head stays put": "dark ×3",
 			"Striped rows": "dark ×3",
+			"A table to read": "dark ×3",
 			"Compact and quiet": "dark ×3",
 			"Spacious": "dark ×3"
 		},
@@ -120,6 +129,7 @@
 			"Rows that open": "dark ×7",
 			"Head stays put": "dark ×3",
 			"Striped rows": "dark ×3",
+			"A table to read": "dark ×3",
 			"Compact and quiet": "dark ×3",
 			"Spacious": "dark ×3"
 		},
@@ -130,6 +140,7 @@
 			"Rows that open": "dark ×7",
 			"Head stays put": "dark ×3",
 			"Striped rows": "dark ×3",
+			"A table to read": "dark ×3",
 			"Compact and quiet": "dark ×3",
 			"Spacious": "dark ×3"
 		},
@@ -140,6 +151,7 @@
 			"Rows that open": "dark ×7",
 			"Head stays put": "dark ×3",
 			"Striped rows": "dark ×3",
+			"A table to read": "dark ×3",
 			"Compact and quiet": "dark ×3",
 			"Spacious": "dark ×3"
 		},
@@ -150,6 +162,7 @@
 			"Rows that open": "dark ×7",
 			"Head stays put": "dark ×3",
 			"Striped rows": "dark ×3",
+			"A table to read": "dark ×3",
 			"Compact and quiet": "dark ×3",
 			"Spacious": "dark ×3"
 		},
@@ -166,6 +179,7 @@
 			"Rows that open": "dark ×5",
 			"Head stays put": "dark ×4",
 			"Striped rows": "dark ×4",
+			"A table to read": "dark ×4",
 			"Compact and quiet": "dark ×4",
 			"Spacious": "dark ×4"
 		},
@@ -176,6 +190,7 @@
 			"Rows that open": "dark ×17",
 			"Head stays put": "dark ×9",
 			"Striped rows": "dark ×6",
+			"A table to read": "dark ×6",
 			"Spacious": "dark ×12"
 		},
 		"spectrum-Table-hiddenTitle: rgba(0, 0, 0, 0) | rgb(41, 41, 41) | rgb(41, 41, 41) | rgb(0, 0, 0)": {
@@ -259,10 +274,12 @@
 			"Head stays put": "dark ×3"
 		},
 		"spectrum-Table-cell: rgb(243, 243, 243) | rgb(218, 218, 218) | rgb(41, 41, 41) | rgb(0, 0, 0)": {
-			"Striped rows": "light ×6, express ×6"
+			"Striped rows": "light ×6, express ×6",
+			"A table to read": "light ×6, express ×6"
 		},
 		"spectrum-Table-cell: rgb(34, 34, 34) | rgb(57, 57, 57) | rgb(219, 219, 219) | rgb(0, 0, 0)": {
-			"Striped rows": "dark ×6"
+			"Striped rows": "dark ×6",
+			"A table to read": "dark ×6"
 		},
 		"spectrum-Table-cell: rgba(255, 255, 255, 0.11) | rgb(218, 218, 218) | rgb(41, 41, 41) | rgb(0, 0, 0)": {
 			"Compact and quiet": "light ×12, express ×12"

@@ -3890,3 +3890,88 @@ paint, `value` for later renders, and a nonce in the element's `key` to rebuild 
 to look the key up in, and the string comes back as
 `[missing "en.Light only.themePage.moveBody" translation]`. Renaming it to `applies` fixed it. Worth
 remembering for `count` too, and anything else the library reads for itself.
+
+## Docs pages use simba's own controls
+
+The non-component pages (header, Variables, Why, Form submit, Data, Get started, Preview, Colors,
+not-found, rich text) now draw simba components where they drew native or hand-built ones:
+Pickers, Switch, TagGroup, Checkbox, ActionButton, ActionGroup, Tabs, Link, TextField, Stepper,
+Swatch, DropZone, CloseButton, Table and SideNav. What turned up on the way:
+
+- **Picker's label named nothing.** The `<label>` had no `for`, and the button had no
+  `aria-labelledby`. Picker now mints an id (`simba-picker-N`), gives the label and the button ids
+  from it, and in `rendered` sets the button's `aria-labelledby` to "label button" (name, then the
+  value). It removes it again only if it set it itself, so a page that names an unlabelled picker
+  keeps its own. Pressing the label focuses the button.
+- **TextField takes `ariaLabel`**: the input's name when there is no visible label. Before, an
+  unlabelled field was called "Text field".
+- **Tab wrote `aria-controls=""`** when it had no panel, which points at nothing (axe). It is set
+  in `rendered` when `panel` is given and removed otherwise.
+- **The Form submit demo's `novalidate` never reached the form.** In Imba a bare `novalidate` sets
+  nothing; it has to be `noValidate=yes`. The browser's own email bubble was showing instead of the
+  field's error. The code sample and the prose (5 locales) say `noValidate=yes` now.
+- **The language picker lost its per-option `lang`**: a Picker option is "value=label" text. A
+  screen reader reads "Deutsch" in the page's language now. Worth an option attribute some day.
+- **Left native on purpose**: a variable row's details toggle (ActionButton has no
+  `aria-expanded`/`aria-controls`), its copy-name button (150 rows would be 150 more stores, and the
+  name is text-styled with an ellipsis), and the token copy button in Colors (it holds a swatch and
+  the name). The Mods panel passes `ariaLabel` to ComboBox and FontField, where it only lands on
+  the host and names nothing.
+- **Home's cards stay hand-built**: Card has no `href`. Noted in TODO.md.
+- Selectors that changed for tests: TextField's input is `#<id>-input` and `.<class> input`;
+  Swatch paints `.spectrum-Swatch-fill`; CloseButton's button is inside the tag.
+
+## Table: `plain`, a table to read
+
+`role='grid'` tells a screen reader to expect arrow keys, ticking and editing. A table of facts
+(Why's comparison, Data's packs) is `role='table'` with cells and row headers, which `plain` gives.
+Ticking is off in a plain table (`picks` is false, so no checkbox column); sorting still works.
+
+- `TableCell rowHeader` makes a cell `rowheader` and bold, read out with every other cell of its row.
+- A cell a page writes renders before the table, so it can't know which kind of table it is in.
+  The table writes the body cells' roles in its own `rendered` (`markCells`), skipping cells of a
+  table nested in one of its cells. The cells the table draws from its store get the right role
+  directly.
+- There is no caption prop: a page names the table with `aria-labelledby` pointing at a visible
+  note under it, as both docs pages do. Columns are a comma list, so a column name can't hold a
+  comma (none of the 5 locales' do).
+- A docs rule meant for a cell needs the library's weight: `.docs-Why-table .is-us` lost to the
+  table's own cell background, so it is spelled out in full.
+
+## Docs sidebar on SideNav
+
+The sidebar is the site's `<nav>`, holding two SideNavs (Guides, Components), each a navigation
+landmark named like the heading over it; the filter sits between them. The headings and the filter
+must stay inside the outer landmark: as a plain `<div>` around them, axe failed `region` on every
+page. The rows are plain links: Imba's router takes over a click on any relative `<a href>`, so
+there is no page load. `value=imba.router.pathname` marks the current row.
+
+- **SideNavItem takes `highlight`**: text to mark in the label where it first appears, any case,
+  accents or not (the sidebar's filter match, which NavLink used to draw).
+- On a narrow window the rows wrap along a line, as before. Spectrum's list is a column flexbox and
+  its links are a fixed width, so both are overridden there.
+- **The header is about 7px shorter**: S Pickers instead of native selects. Every component's
+  layout snapshot moved up by that much.
+
+## The "All presets" page is out of the axe run: check it by eye
+
+`/preview?view=presets` draws every preset at once, open popups included. Popups whose cards are
+off screen are kept in the window, so they pile up at its edge over one another, and axe failed a
+tooltip's contrast against whatever popup landed under it; the page also timed out under the full
+suite's load. It is skipped in the axe tests (`AXE_SKIPPED_PAGES`), at the owner's request. When
+components or the preview change, look at the page by eye, and ask before putting it back in the run.
+
+## The docs build joins every CSS file Bun writes
+
+With code splitting, Bun writes CSS that only lazily loaded modules import into a file of its own
+(`docs.css`, once the Showcase made every guide lazy and shared). `tools/build.ts` kept the first
+CSS output and deleted the others, so the site lost all its docs styles. It joins them now, the
+entry's first. If the site ever renders as an unstyled column with a huge lion, look here.
+
+## The header switches the custom theme on and off
+
+Once the active theme changes something, the header carries a switch named for it ("Use “Ocean”").
+Off shows simba's own look without touching the theme: the store keeps an `applied` flag (saved
+with the themes, outside the undo history), and the page is given `shown` — the overrides, or none —
+while `list` stays the whole theme for the exporters. Any edit, undo or redo switches it back on,
+since an edit to a theme the page isn't showing would change nothing anyone can see.

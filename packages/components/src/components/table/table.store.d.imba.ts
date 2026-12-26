@@ -19,6 +19,7 @@ export interface TableProps {
 	quiet: boolean;
 	emphasized: boolean;
 	striped: boolean;
+	plain: boolean;
 	sortable: boolean;
 	sortRows: boolean;
 	sortColumn: string;

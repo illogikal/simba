@@ -3662,6 +3662,21 @@ describe("Table sorts its own rows", () => {
 		expect(table.sortedRows().find((row: { key: string }) => row.key === "readme.md")?.detail).toBe("Detail");
 	});
 
+	test("a plain table reads as a table: no ticking, and sorting still works", () => {
+		const table = createTableStore({
+			columns,
+			rows,
+			plain: true,
+			selection: "multiple",
+			sortable: true,
+			sortColumn: "name",
+		});
+		expect(table.plain).toBe(true);
+		expect(table.picks).toBe(false);
+		expect(table.extraColumns).toBe(0);
+		expect(names(table.sortedRows())[0]).toBe("index.imba");
+	});
+
 	test("striped is a plain flag", () => {
 		expect(createTableStore({ striped: true }).striped).toBe(true);
 		expect(createTableStore({}).striped).toBe(false);

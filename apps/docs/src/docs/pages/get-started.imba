@@ -1,5 +1,7 @@
 import { CodeBlock } from '../code-block'
 import { Rich } from '../rich'
+import { Link } from 'simba/link'
+import { Tabs, Tab } from 'simba/tabs'
 import { t } from '../../i18n/index'
 
 # The package is on GitHub Packages as @illogikal/simba; it is installed under
@@ -38,20 +40,20 @@ export tag GetStartedPage
 
 		<nav.docs-Guide-toc aria-label=t('getStarted.toc')>
 			for s in SECTIONS
-				<a href="#{s.id}"> t("getStarted.sections.{s.id}")
+				<Link href="#{s.id}" quiet> t("getStarted.sections.{s.id}")
 
 		<section id='install'>
 			<h2.docs-H2> t("getStarted.sections.install")
 			<p> <Rich text=t("getStarted.install.registry")>
-			<div.docs-DocTabs.docs-DocTabs--compact role='tablist' aria-label=t('getStarted.install.manager')>
+			# simba Tabs; the code under them is what each one shows, so they have no panel of their own
+			<Tabs.docs-GetStarted-managers
+				label=t('getStarted.install.manager')
+				selected=manager
+				compact=yes
+				@change=(manager = e.detail.key if e.detail and e.detail.key)
+			>
 				for m in MANAGERS
-					<button.docs-DocTab
-						type='button'
-						role='tab'
-						aria-selected=(manager == m.id ? 'true' : 'false')
-						.is-selected=(manager == m.id)
-						@click=(manager = m.id)
-					> m.label
+					<Tab value=m.id> m.label
 			<CodeBlock title=current.configFile code=current.config>
 			<p> <Rich text=t("getStarted.install.alias")>
 			<CodeBlock title=t('getStarted.terminal') language='shell' code=current.install>

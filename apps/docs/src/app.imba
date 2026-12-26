@@ -7,6 +7,8 @@ import { t } from './i18n/index'
 import lion from './assets/lion.png'
 import { Button } from 'simba/button'
 import { Search } from 'simba/search'
+import { SideNav, SideNavItem } from 'simba/side-nav'
+import { Link } from 'simba/link'
 
 # Pages that aren't a component, in sidebar order. Each page's code loads when it opens.
 const GUIDES = [
@@ -49,39 +51,12 @@ tag NotFound
 	<self>
 		<h1.docs-H1> t("app.notFound.title")
 		<p.docs-DocPage-description> t("app.notFound.body", path: imba.router.pathname)
-		<a route-to='/'> t("app.notFound.back")
+		<Link href='/'> t("app.notFound.back")
 
 # Letters as the sidebar filter compares them: any case, and an accent matches the letter
 # without one, so "uber" finds "Über".
 def plainText text
 	String(text or '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase!
-
-tag NavLink
-	prop path
-	prop title
-	# what the sidebar filter has typed: the part of the title it matched is marked
-	prop match = ''
-
-	# The title in three parts around the first place `match` appears. Compared letter for letter
-	# through plainText, which keeps the length of a string it is given in its composed form, so
-	# the positions line up with the title as written.
-	get parts
-		const at = match ? plainText(title).indexOf(plainText(match)) : -1
-		return null if at < 0
-		[title.slice(0, at), title.slice(at, at + match.length), title.slice(at + match.length)]
-
-	<self[d:contents]>
-		<a.docs-Site-navLink
-			route-to=path
-			.is-selected=(imba.router.pathname == path)
-			ariaCurrent=(imba.router.pathname == path ? 'page' : null)
-		>
-			if parts
-				parts[0]
-				<mark.docs-Site-navMatch> parts[1]
-				parts[2]
-			else
-				title
 
 # The browser tab's title for a path: the page's own name first.
 def pageTitle path
@@ -166,11 +141,18 @@ export tag app-root
 				<img.docs-Site-brandLogo src=lion alt="">
 				t("app.brandName")
 			<ThemeSwitcher>
+		# The sidebar is the site's navigation landmark, and in it two of simba's SideNavs, guides
+		# and components, each a navigation of its own named like the heading over it; the filter
+		# sits between them, over the list it narrows. The headings and the filter are inside the
+		# outer landmark, so nothing on the page sits outside one (axe: region). The rows are plain
+		# links, which the router takes over, and the row whose href is the page's path is the
+		# current one.
 		<nav.docs-Site-nav aria-label=t('app.siteNav')>
-			<p.docs-Site-navHeading> t("app.guides")
-			for g in GUIDES
-				<NavLink path=g.path title=t(g.key)>
-			<p.docs-Site-navHeading> t("app.components")
+			<h2.docs-Site-navHeading> t("app.guides")
+			<SideNav.docs-Site-sideNav label=t("app.guides") value=imba.router.pathname>
+				for g in GUIDES
+					<SideNavItem label=t(g.key) href=g.path>
+			<h2.docs-Site-navHeading> t("app.components")
 			# simba's own Search: typing narrows the list below to what matches, Enter opens the
 			# first of them, and the cross (or Escape) brings the whole list back.
 			<Search.docs-Site-navSearch
@@ -181,8 +163,9 @@ export tag app-root
 				@search=openFirstMatch
 				@clear=(navQuery = '')
 			>
-			for id in navMatches
-				<NavLink path="/components/{id}" title=t("components.{id}.name") match=navQuery.trim!>
+			<SideNav.docs-Site-sideNav label=t("app.components") value=imba.router.pathname>
+				for id in navMatches
+					<SideNavItem label=t("components.{id}.name") href="/components/{id}" highlight=navQuery.trim!>
 			if navMatches.length == 0
 				<p.docs-Site-navEmpty role='status'> t("app.noComponentsMatch", query: navQuery.trim!)
 		<main.docs-Site-main>

@@ -193,6 +193,21 @@ export tag DropZone
 	# right after every render as well.
 	def rendered
 		sweepPictures!
+		nameInputs!
+
+	# A file input is named by the <label> around it, which holds the description (or what the
+	# page wrote inside the zone). A zone given only a heading has nothing in that label, and the
+	# input had no name at all (axe: label). Then it is called by the heading, or "Choose a file".
+	# Done after render, since the page's own words in the label are only there once it is drawn.
+	def nameInputs
+		return unless self.querySelectorAll
+		for input in self.querySelectorAll('.spectrum-DropZone-input')
+			const label = input.closest('label')
+			const said = label ? label.textContent.trim! : ''
+			if said
+				input.removeAttribute('aria-label')
+			else
+				input.setAttribute('aria-label', store.heading or 'Choose a file')
 
 	def unmount
 		dropPicture!

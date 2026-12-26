@@ -63,7 +63,7 @@
 			},
 			{
 				"part": "spectrum-Button-content",
-				"top": -342,
+				"top": -335,
 				"height": 0
 			},
 			{
@@ -89,7 +89,7 @@
 			},
 			{
 				"part": "spectrum-Button-content",
-				"top": -342,
+				"top": -335,
 				"height": 0
 			},
 			{
@@ -169,7 +169,7 @@
 			},
 			{
 				"part": "spectrum-Button-content",
-				"top": -338,
+				"top": -331,
 				"height": 0
 			},
 			{
@@ -195,7 +195,7 @@
 			},
 			{
 				"part": "spectrum-Button-content",
-				"top": -338,
+				"top": -331,
 				"height": 0
 			},
 			{
@@ -275,7 +275,7 @@
 			},
 			{
 				"part": "spectrum-Button-content",
-				"top": -342,
+				"top": -335,
 				"height": 0
 			},
 			{
@@ -301,7 +301,7 @@
 			},
 			{
 				"part": "spectrum-Button-content",
-				"top": -342,
+				"top": -335,
 				"height": 0
 			},
 			{
@@ -376,7 +376,7 @@
 			},
 			{
 				"part": "spectrum-Button-content",
-				"top": -342,
+				"top": -335,
 				"height": 0
 			},
 			{
@@ -402,7 +402,7 @@
 			},
 			{
 				"part": "spectrum-Button-content",
-				"top": -342,
+				"top": -335,
 				"height": 0
 			},
 			{
@@ -446,7 +446,7 @@
 			},
 			{
 				"part": "spectrum-CoachMark-action-menu",
-				"top": -342,
+				"top": -335,
 				"width": 0,
 				"height": 0
 			},
@@ -467,58 +467,58 @@
 			},
 			{
 				"part": "spectrum-CoachMark-buttongroup",
-				"top": -342,
+				"top": -335,
 				"height": 0
 			},
 			{
 				"part": "spectrum-Button-host",
-				"top": -342,
+				"top": -335,
 				"height": 0
 			},
 			{
 				"part": "spectrum-Button",
-				"top": -342,
+				"top": -335,
 				"height": 0
 			},
 			{
 				"part": "spectrum-Button-content",
-				"top": -342,
+				"top": -335,
 				"height": 0
 			},
 			{
 				"part": "spectrum-Button-label",
-				"top": -342,
+				"top": -335,
 				"height": 0
 			},
 			{
 				"part": "spectrum-Button-status",
-				"top": -342,
+				"top": -335,
 				"width": 0,
 				"height": 0
 			},
 			{
 				"part": "spectrum-Button-host",
-				"top": -342,
+				"top": -335,
 				"height": 0
 			},
 			{
 				"part": "spectrum-Button",
-				"top": -342,
+				"top": -335,
 				"height": 0
 			},
 			{
 				"part": "spectrum-Button-content",
-				"top": -342,
+				"top": -335,
 				"height": 0
 			},
 			{
 				"part": "spectrum-Button-label",
-				"top": -342,
+				"top": -335,
 				"height": 0
 			},
 			{
 				"part": "spectrum-Button-status",
-				"top": -342,
+				"top": -335,
 				"width": 0,
 				"height": 0
 			}

@@ -1,3 +1,4 @@
+import { Link } from 'simba/link'
 # Locale text with inline markup, so a translation keeps code and links inside its sentence:
 #   "Point the `@illogikal` scope at …"      `…` becomes <code>
 #   "the [CSS variables](/variables) page"   [text](/path) becomes a route link
@@ -23,6 +24,6 @@ export tag Rich
 			if part.code
 				<code> part.code
 			elif part.link
-				<a route-to=part.to> part.link
+				<Link href=part.to> part.link
 			else
 				<span> part.text

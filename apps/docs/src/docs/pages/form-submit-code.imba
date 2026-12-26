@@ -66,7 +66,7 @@ tag ContactForm
 		send.cancel!                           # leaving mid-send stops the request
 
 	<self>
-		<form novalidate @submit.prevent=submit>
+		<form noValidate=yes @submit.prevent=submit>
 			<fieldset disabled=send.pending>
 				<label> "Name"
 					<input value=values.name @input=edit('name', e.target.value) aria-invalid=!!errors.name aria-describedby='name-error'>

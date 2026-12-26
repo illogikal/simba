@@ -68,6 +68,10 @@ export const TableStore = types.model('TableStore', {
 	emphasized: types.optional(types.boolean, no)
 	# Every other row shaded, so a wide row is easy to follow across the table.
 	striped: types.optional(types.boolean, no)
+	# A table of data to read rather than a grid to work in: `role='table'` with cells and row
+	# headers, the way a <table> reads, rather than `grid`, which tells a screen reader to expect
+	# arrow keys, ticking and editing. Sorting still works; ticking rows doesn't belong in one.
+	plain: types.optional(types.boolean, no)
 	# Whether the columns can be sorted: a press on a column's head sorts by it, a second press
 	# turns it round. The table puts its own rows in that order, by `sorts` where the page gave a
 	# column a function, and as people read otherwise (`naturalSort`).
@@ -132,7 +136,7 @@ export const TableStore = types.model('TableStore', {
 			asList(store.expanded)
 
 		get picks
-			store.selection != 'none'
+			store.selection != 'none' and !store.plain
 
 		get count
 			store.rowItems.length

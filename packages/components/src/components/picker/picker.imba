@@ -46,7 +46,21 @@ export * from './picker.store'
 # that cannot be picked and scrolling a long list as they go; Home and End jump to the ends;
 # Enter or Space picks; Escape or Tab shuts it and hands the button back. Typing a letter jumps
 # to the next row that starts with it, the way a native select does.
+# Each picker's label and button need ids of their own, for the button to say which label is its
+# name. Without them the label was text beside the field that named nothing, and the button was
+# read out by its value alone: "Light", where "Theme, Light" was meant.
+let nextPickerId = 0
+
 export tag Picker
+	#pickerId = "simba-picker-{++nextPickerId}"
+
+	# The page's id when it gave one, this instance's otherwise.
+	get fieldId
+		self.id ? "{self.id}-button" : "{#pickerId}-button"
+
+	get labelId
+		self.id ? "{self.id}-label" : "{#pickerId}-label"
+
 	# how far the list sits from the button, matching Spectrum's own popover offset
 	static GAP = 6
 
@@ -144,6 +158,17 @@ export tag Picker
 		pick(store.rows.find(do(item) item.value == value))
 
 	def rendered
+		# Named by the label and then what it shows, Spectrum's way: "Theme, Light". Set and taken
+		# off here: a dashed attribute given null is written out as the word "null".
+		# Only its own is taken off: a page that names an unlabelled picker by a label of its own
+		# (the docs' Options form does) sets the attribute itself, and keeps it.
+		if $field
+			if store.label and !store.asButton
+				$field.setAttribute('aria-labelledby', "{labelId} {fieldId}")
+				#namedByLabel = yes
+			elif #namedByLabel
+				$field.removeAttribute('aria-labelledby')
+				#namedByLabel = no
 		# `aria-haspopup` and `aria-expanded` go on as attributes rather than properties: a
 		# property on the tag is not something an attribute selector or a reader can see.
 		const button = trigger
@@ -166,8 +191,11 @@ export tag Picker
 			# The button form is named by its own label or by the page around it; the field form
 			# draws the label itself, above the button or beside it.
 			if store.label and !store.asButton
+				# Pressing the label goes to the button, as pressing a field's label does.
 				<label.spectrum-FieldLabel.spectrum-Picker-fieldLabel
+					id=labelId
 					.spectrum-FieldLabel--left=store.sideLabel
+					@click=($field and $field.focus!)
 					.{"spectrum-FieldLabel--size{store.size}"}
 				> store.label
 			if store.asButton
@@ -193,8 +221,10 @@ export tag Picker
 					.is-placeholder=store.isPlaceholder
 					.is-loading=store.loading
 					.is-disabled=store.disabled
+					id=fieldId
 					type='button'
 					disabled=store.disabled
+					# with a label, named by it and then what it shows (`rendered`)
 					ariaLabel=(store.label ? null : store.shownLabel)
 					ariaInvalid=store.ariaInvalid
 					@click=handleClick
