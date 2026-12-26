@@ -41,7 +41,18 @@ export * from './search.store'
 #
 # The field is a `combobox` with the list named by `aria-controls` and the row the arrows are
 # on named by `aria-activedescendant`, so focus never leaves the field and typing carries on.
+# Each search needs an id of its own for its label to point at, as a TextField does. Without one
+# the label was text beside the field and named nothing: the input's only name was its
+# placeholder, and with no placeholder it had none.
+let nextSearchId = 0
+
 export tag Search
+	#inputId = "simba-search-{++nextSearchId}"
+
+	# The page's id when it gave one, this instance's otherwise.
+	get inputId
+		self.id ? "{self.id}-input" : #inputId
+
 	def focus
 		$input and $input.focus!
 
@@ -195,7 +206,7 @@ export tag Search
 			.is-full-width=store.fullWidth
 		>
 			if store.label
-				<label.spectrum-FieldLabel.spectrum-Search-label> store.label
+				<label.spectrum-FieldLabel.spectrum-Search-label for=inputId> store.label
 			<div$field.spectrum-Search.spectrum-Search-field.{store.sizeClass}
 				.spectrum-Search--quiet=store.quiet
 				.spectrum-Search-host--fullHeight=store.fullHeight
@@ -214,6 +225,7 @@ export tag Search
 					# Spectrum's own magnifier, by name from the icon set.
 					<Icon.spectrum-Search-icon name='Search' size='S' decorative=yes>
 					<input$input.spectrum-Textfield-input.spectrum-Search-input
+						id=inputId
 						.has-tags=(store.tagItems.length > 0)
 						type=store.inputType
 						role='combobox'

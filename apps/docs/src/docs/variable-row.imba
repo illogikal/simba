@@ -47,6 +47,12 @@ export tag VariableRow
 	prop detailId = null
 
 	# written long so the icon names aren't mistaken for page text that should be translated
+	# The page-level 'show which components use this' switch. Off by default, so each row keeps
+	# its own accordion and stays one line until asked; on, the collapsing is simply turned off and
+	# every row shows its chips at once — which is what a reader scanning usage across the whole
+	# list wants, and what an accordion per row makes tedious.
+	prop showsUsedBy = no
+
 	get toggleIcon
 		if expanded then 'ChevronUp' else 'ChevronDown'
 
@@ -66,7 +72,6 @@ export tag VariableRow
 					for link, at in chain when at > 0
 						<span.docs-VarRow-arrow> "→"
 						<code> link
-			<UsedBy name=name compact>
 			if badge
 				<span.docs-VarRow-badge> badge
 			if onToggle
@@ -83,3 +88,8 @@ export tag VariableRow
 					aria-label=t("themeStudio.remove", name: name)
 					@click=onRemove!
 				> <Icon name='Close' size='S'>
+			# Its own line: `flex-basis` rather than a width, so the row's `gap` is never added to a
+			# full-width item, and the styling sits with the rest of the row's in docs.css.
+			<div.docs-VarRow-usedBy>
+				<UsedBy name=name compact=(not showsUsedBy) collapsible=(not showsUsedBy)>
+

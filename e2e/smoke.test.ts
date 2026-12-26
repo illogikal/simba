@@ -84,6 +84,21 @@ async function pickPreset(page: Page, label: string): Promise<void> {
 	await page.waitForTimeout(200);
 }
 
+/** The Showcase page's templates, by the key its tabs (and `?tab=`) use. */
+const SHOWCASE_TABS = [
+	"login",
+	"mail",
+	"dashboard",
+	"cards",
+	"playground",
+	"forms",
+	"music",
+	"checkout",
+	"files",
+	"admin",
+	"settings",
+];
+
 const pages = [
 	"/get-started",
 	"/preview",
@@ -93,6 +108,7 @@ const pages = [
 	"/theme",
 	"/form-submit",
 	"/why",
+	"/showcase",
 	...docs.map((d) => `/components/${d.id}`),
 ];
 
@@ -206,12 +222,23 @@ describe("docs site", () => {
 	test("the theme page: a scoped override reaches one scheme, and the variable list explains it", async () => {
 		const { page, errors } = await open("/theme");
 		await page.waitForSelector(".docs-VarRow");
+
+		// The page is in tabs now: the samples and the variable list are never on screen together,
+		// so setting an override and seeing what it did are two different panels.
+		const show = async (name: string) => {
+			await page.getByRole("tab", { name, exact: true }).click();
+			await page.waitForTimeout(250);
+		};
 		const button = (scheme: string) =>
 			page.locator(`.docs-ThemeSample.spectrum--${scheme} .spectrum-Button--accent`).first();
-		const color = (scheme: string) => button(scheme).evaluate((el) => getComputedStyle(el).backgroundColor);
+		const color = async (scheme: string) => {
+			await show("How it looks");
+			return button(scheme).evaluate((el) => getComputedStyle(el).backgroundColor);
+		};
 		const [lightBefore, darkBefore] = [await color("light"), await color("dark")];
 
 		// set the accent for light only, through the variable list
+		await show("Theme");
 		await page.getByLabel("Search variables").fill("accent-background-color-default");
 		await page.waitForTimeout(200);
 		await page.locator(".docs-VarRow-toggle").first().click();
@@ -222,19 +249,66 @@ describe("docs site", () => {
 
 		expect(await color("light")).toBe("rgb(192, 38, 211)");
 		expect(await color("dark")).toBe(darkBefore);
+		await show("Theme");
 		expect(await page.locator(".docs-VarRow.is-overridden").count()).toBeGreaterThan(0);
 
 		// the detail says what the variable is built from and which components it reaches
 		const detail = await page.locator(".docs-VarRow-detail").first().innerText();
 		expect(detail).toContain("button");
 
+		// the change is one undo step, and the bar can walk it back and forward again
+		expect(await page.getByRole("button", { name: "Undo" }).isEnabled()).toBe(true);
+		await page.getByRole("button", { name: "Undo" }).click();
+		await page.waitForTimeout(300);
+		expect(await color("light")).toBe(lightBefore);
+		await page.getByRole("button", { name: "Redo" }).click();
+		await page.waitForTimeout(300);
+		expect(await color("light")).toBe("rgb(192, 38, 211)");
+
 		// a second theme leaves the first alone, and switching back brings it back
+		await show("Themes");
 		await page.getByRole("button", { name: "New theme" }).click();
 		await page.waitForTimeout(300);
 		expect(await color("light")).toBe(lightBefore);
+
+		// Switching asks first only when there is a history to lose, and a new theme has none —
+		// so this one goes straight through, and the next one has to be earned.
+		await show("Themes");
 		await page.locator(".docs-ThemeManager select").selectOption({ index: 0 });
 		await page.waitForTimeout(300);
+		expect(await page.locator("dialog[open]").count()).toBe(0);
 		expect(await color("light")).toBe("rgb(192, 38, 211)");
+
+		// now with a change behind us, switching away does ask
+		await show("Theme");
+		await page.getByLabel("Search variables").fill("accent-background-color-default");
+		await page.waitForTimeout(200);
+		await page.locator(".docs-VarRow-toggle").first().click();
+		const bothSchemes = page.locator(".docs-VarRow-detail .docs-Field", { hasText: "Both schemes" }).locator("input");
+		// no Enter: filling the field fires its change, the override lands, and the row re-renders —
+		// the keypress would be aimed at an input that has already been replaced
+		await bothSchemes.fill("rgb(21, 128, 61)");
+		await page.waitForTimeout(400);
+		await show("Themes");
+		await page.locator(".docs-ThemeManager select").selectOption({ index: 1 });
+		await page.waitForTimeout(400);
+		expect(await page.locator("dialog[open]").count()).toBe(1);
+		await page.getByRole("button", { name: "Switch and lose history" }).click();
+		await page.waitForTimeout(400);
+		// the switch went through, and the theme we left keeps its overrides
+		expect(await color("light")).toBe(lightBefore);
+		await show("Themes");
+		await page.locator(".docs-ThemeManager select").selectOption({ index: 0 });
+		await page.waitForTimeout(400);
+		if (await page.locator("dialog[open]").count()) {
+			await page.getByRole("button", { name: "Switch and lose history" }).click();
+			await page.waitForTimeout(300);
+		}
+		// Both overrides came back with the theme. Light shows the light-only one rather than the
+		// both-schemes one, because `.spectrum--light.spectrum--light` outranks `.spectrum.spectrum`
+		// — which is the whole point of having a scope.
+		expect(await color("light")).toBe("rgb(192, 38, 211)");
+		expect(await color("dark")).toBe("rgb(21, 128, 61)");
 
 		expect(errors).toEqual([]);
 		await page.close();
@@ -247,9 +321,16 @@ describe("docs site", () => {
 			const { page, errors } = await open(path);
 			await page.getByLabel("Search variables").fill(variable);
 			await page.waitForTimeout(400);
-			const labels = await page.locator(".docs-UsedBy:not([hidden])").allInnerTexts();
-			expect(labels.length).toBeGreaterThan(0);
-			expect(labels.every((text) => text.includes("button"))).toBe(true);
+			// A variable row keeps its components behind an accordion now, so what is on screen
+			// first is the count, not the names.
+			const summaries = await page.locator(".docs-UsedBy:not([hidden])").allInnerTexts();
+			expect(summaries.length).toBeGreaterThan(0);
+			expect(summaries.every((text) => /Used by \d+ component/.test(text))).toBe(true);
+
+			// and the names are one press away
+			await page.locator(".docs-UsedBy .spectrum-Accordion-itemHeader").first().click();
+			await page.waitForTimeout(250);
+			expect(await page.locator(".docs-UsedBy .docs-UsedBy-chip").first().innerText()).toContain("button");
 			expect(errors).toEqual([]);
 			await page.close();
 		}
@@ -267,15 +348,14 @@ describe("docs site", () => {
 		const { page, errors } = await open("/theme");
 		await page.waitForSelector(".docs-VarRow");
 
-		// an override in the panel and a variable in the list are the same kind of row
+		// The theme page's panel no longer keeps a list of its own — its overrides and every other
+		// variable are one list now, which is the strongest form of "the same kind of row". The
+		// colors page still has both, so that is where the two are compared.
 		await page.locator(".docs-Theme-form input").first().click();
 		await page.keyboard.type(variable);
 		await page.getByRole("button", { name: "Add to theme" }).click();
 		await page.waitForTimeout(300);
-		const panelRow = page.locator(".docs-Theme .docs-VarRow").first();
-		expect(await panelRow.locator(".docs-VarRow-preview").count()).toBe(1);
-		expect(await panelRow.locator(".docs-VarRow-name").innerText()).toBe(variable);
-		expect(await panelRow.locator(".docs-UsedBy:not([hidden])").count()).toBe(1);
+		expect(await page.locator(".docs-ThemeTab .docs-Theme .docs-VarList").count()).toBe(0);
 
 		await page.getByLabel("Search variables").fill(variable);
 		await page.waitForTimeout(300);
@@ -294,6 +374,18 @@ describe("docs site", () => {
 		}
 		expect(await listRow.locator(".docs-VarRow-badge").count()).toBe(1); // it is overridden
 		await page.close();
+
+		// the panel's own override rows, on the page that still shows them
+		const colors = await open("/colors");
+		await colors.page.locator(".docs-Theme-form input").first().click();
+		await colors.page.keyboard.type(variable);
+		await colors.page.getByRole("button", { name: "Add to theme" }).click();
+		await colors.page.waitForTimeout(300);
+		const panelRow = colors.page.locator(".docs-Theme .docs-VarRow").first();
+		expect(await panelRow.locator(".docs-VarRow-preview").count()).toBe(1);
+		expect(await panelRow.locator(".docs-VarRow-name").innerText()).toBe(variable);
+		expect(await panelRow.locator(".docs-UsedBy:not([hidden])").count()).toBe(1);
+		await colors.page.close();
 
 		// and so is a row on the variables page, inheritance included
 		const variables = await open("/variables");
@@ -1028,6 +1120,154 @@ describe("docs site", () => {
 			expect(await link.getAttribute("class")).toContain("external");
 			await page.close();
 		}
+	});
+});
+
+/**
+ * The Showcase page: whole screens built from the components. Each template is driven the way
+ * a person would — typed into, pressed, ticked — and checked by what it shows afterwards.
+ */
+describe("showcase", () => {
+	test("every tab opens its template, says how many lines it took, and keeps itself in the address", async () => {
+		const { page, errors } = await open("/showcase");
+		const lines = readFileSync(resolve(import.meta.dir, "../apps/docs/src/showcase/lines.generated.ts"), "utf8");
+		for (const tab of SHOWCASE_TABS) {
+			await page.locator(`.docs-Showcase .spectrum-Tabs [role=tab]`).nth(SHOWCASE_TABS.indexOf(tab)).click();
+			await page.waitForTimeout(150);
+			expect(await page.locator(`#showcase-${tab} .showcase-Window, #showcase-${tab} .showcase-Cards`).count()).toBe(1);
+			const count = new RegExp(`\\b${tab}: (\\d+)`).exec(lines)?.[1];
+			expect(await page.locator(".docs-Showcase-lines").textContent()).toContain(` ${count} `);
+			expect(new URL(page.url()).searchParams.get("tab")).toBe(tab === "login" ? null : tab);
+		}
+		expect(errors).toEqual([]);
+		await page.close();
+	});
+
+	test("the Code tab shows the template's own files, read-only, and keeps itself in the address", async () => {
+		const { page, errors } = await open("/showcase?tab=mail");
+		await page.getByRole("tab", { name: "Code", exact: true }).click();
+		await page.waitForSelector(".docs-Showcase-editor .monaco-editor .view-lines", { timeout: 15000 });
+		await page.waitForTimeout(300);
+		expect(new URL(page.url()).searchParams.get("view")).toBe("code");
+		// Monaco draws spaces as no-break spaces
+		const text = async () =>
+			((await page.locator(".docs-Showcase-editor .view-lines").textContent()) ?? "").replace(/\u00a0/g, " ");
+		expect(await text()).toContain("import { connectStore } from 'simba/store-tag'");
+		await page.getByRole("button", { name: "mail.store.imba", exact: true }).click();
+		await page.waitForTimeout(500);
+		expect(await text()).toContain("import { types } from 'mobx-state-tree'");
+		await page.locator(".docs-Showcase-editor .view-lines").click();
+		await page.keyboard.type("xyz");
+		expect(await text()).not.toContain("xyz");
+		await page.getByRole("tab", { name: "Preview", exact: true }).click();
+		await page.waitForTimeout(150);
+		expect(await page.locator(".showcase-Mail").count()).toBe(1);
+		expect(new URL(page.url()).searchParams.get("view")).toBe(null);
+		expect(errors).toEqual([]);
+		await page.close();
+	});
+
+	test("login: the form says what is wrong, then signs in through a pending button", async () => {
+		const { page, errors } = await open("/showcase?tab=login");
+		const form = page.locator(".showcase-Login-form");
+		await form.getByRole("button", { name: "Sign in", exact: true }).click();
+		await expect(form.getByText("Enter your email address.")).toBeTruthy();
+		expect(await form.locator(".is-invalid, [aria-invalid=true]").count()).toBeGreaterThan(0);
+		await form.locator("input[type=email]").click();
+		await page.keyboard.type("ada@example.com");
+		await form.locator("input[type=password]").click();
+		await page.keyboard.type("correct horse");
+		await form.getByRole("button", { name: "Sign in", exact: true }).click();
+		await page.waitForSelector(".showcase-Login-form .spectrum-InLineAlert", { timeout: 5000 });
+		expect(await form.textContent()).toContain("ada@example.com");
+		expect(errors).toEqual([]);
+		await page.close();
+	});
+
+	test("mail: a message opens when pressed, and archiving it takes it off the list", async () => {
+		const { page, errors } = await open("/showcase?tab=mail");
+		const rows = page.locator(".showcase-MailRow");
+		const before = await rows.count();
+		await rows.nth(1).click();
+		await page.waitForTimeout(100);
+		expect(await page.locator(".showcase-MailReader-subject").textContent()).toBe("Re: Project update");
+		await page.locator(".showcase-MailReader").getByRole("button", { name: "Archive", exact: true }).click();
+		await page.waitForTimeout(100);
+		expect(await rows.count()).toBe(before - 1);
+		expect(await page.locator(".showcase-MailReader .spectrum-IllustratedMessage").count()).toBe(1);
+		expect(errors).toEqual([]);
+		await page.close();
+	});
+
+	test("dashboard: the reports tab lists its reports in a table", async () => {
+		const { page, errors } = await open("/showcase?tab=dashboard");
+		await page.locator(".showcase-Dashboard [role=tab]", { hasText: "Reports" }).click();
+		await page.waitForTimeout(150);
+		expect(await page.locator(".showcase-Dashboard .spectrum-Table-body [role=row]").count()).toBe(4);
+		expect(errors).toEqual([]);
+		await page.close();
+	});
+
+	test("checkout: removing a line changes the total, and an emptied basket says so", async () => {
+		const { page, errors } = await open("/showcase?tab=checkout");
+		const total = () => page.locator(".showcase-Checkout-total").textContent();
+		const first = await total();
+		await page.getByRole("button", { name: "Remove from the basket" }).first().click();
+		await page.waitForTimeout(100);
+		expect(await total()).not.toBe(first);
+		const remove = page.getByRole("button", { name: "Remove from the basket" });
+		for (let left = await remove.count(); left > 0; left--) {
+			await remove.first().click();
+			await page.waitForTimeout(100);
+		}
+		expect(await page.getByText("Your basket is empty").count()).toBe(1);
+		expect(errors).toEqual([]);
+		await page.close();
+	});
+
+	test("files: the folder can be shown as a list, a grid or columns, and the trail goes back up", async () => {
+		const { page, errors } = await open("/showcase?tab=files");
+		expect(
+			await page
+				.locator(".showcase-Files-main .spectrum-AssetList-item, .showcase-Files-main [class*=AssetListItem]")
+				.count(),
+		).toBeGreaterThan(0);
+		await page.getByRole("button", { name: "Grid", exact: true }).click();
+		await page.waitForTimeout(150);
+		expect(await page.locator(".showcase-Files-grid .spectrum-AssetCard").count()).toBe(3);
+		await page.getByRole("button", { name: "Columns", exact: true }).click();
+		await page.waitForTimeout(150);
+		expect(
+			await page
+				.locator(".showcase-Files-main .spectrum-MillerColumns, .showcase-Files-main [class*=MillerColumns]")
+				.count(),
+		).toBeGreaterThan(0);
+		await page.getByRole("button", { name: "Grid", exact: true }).click();
+		await page.waitForTimeout(150);
+		await page.locator(".showcase-Files-bar").getByRole("button", { name: "Files", exact: true }).click();
+		await page.waitForTimeout(100);
+		expect(await page.locator(".showcase-Files-grid .spectrum-AssetCard").count()).toBe(4);
+		expect(errors).toEqual([]);
+		await page.close();
+	});
+
+	test("admin table: ticking a row brings in the bulk actions, which act on it", async () => {
+		const { page, errors } = await open("/showcase?tab=admin");
+		const bar = page.locator(".showcase-Admin .spectrum-ActionBar");
+		await page
+			.locator(".showcase-Admin .spectrum-Table-body [role=row]")
+			.first()
+			.locator("input[type=checkbox]")
+			.check();
+		await page.waitForTimeout(150);
+		expect(await bar.textContent()).toContain("1 selected");
+		await page.getByRole("button", { name: "Suspend", exact: true }).click();
+		await page.waitForTimeout(150);
+		expect(await page.locator(".showcase-Admin .spectrum-Table-body [role=row]").first().textContent()).toContain(
+			"Suspended",
+		);
+		expect(errors).toEqual([]);
+		await page.close();
 	});
 });
 
@@ -3637,7 +3877,7 @@ describe("Batch 13 behaviour in the page", () => {
 		await input.type("ap", { delay: 40 });
 		await page.waitForTimeout(350);
 		// matched anywhere in the word, not only at its start
-		expect(await page.locator(".spectrum-Search-card [role=option]").allTextContents()).toEqual([
+		expect(await page.locator(".docs-Stage-canvas .spectrum-Search-card [role=option]").allTextContents()).toEqual([
 			"Apple",
 			"Apricot",
 			"Grape",
@@ -3659,7 +3899,7 @@ describe("Batch 13 behaviour in the page", () => {
 		await input.click({ position: { x: 20, y: 10 } });
 		await input.type("gra", { delay: 40 });
 		await page.waitForTimeout(350);
-		await page.locator(".spectrum-Search-card [role=option]", { hasText: "Grape" }).click();
+		await page.locator(".docs-Stage-canvas .spectrum-Search-card [role=option]", { hasText: "Grape" }).click();
 		await page.waitForTimeout(350);
 		expect(await page.locator(".docs-Stage-canvas .spectrum-Tag-itemLabel").allTextContents()).toEqual([
 			"Pear",
@@ -3679,7 +3919,9 @@ describe("Batch 13 behaviour in the page", () => {
 			"/components/search?label=Find&external=true&suggestionsLoading=true&open=true",
 		);
 		await page.waitForTimeout(400);
-		expect((await page.locator(".spectrum-Search-card [role=option]").first().innerText()).trim()).toContain("Loading");
+		expect(
+			(await page.locator(".docs-Stage-canvas .spectrum-Search-card [role=option]").first().innerText()).trim(),
+		).toContain("Loading");
 		expect(errors).toEqual([]);
 		await page.close();
 	});

@@ -208,7 +208,9 @@ export tag ColorStudioPage
 								<span.docs-Swatch.docs-Swatch--static> <span style="background: {token.color}">
 								<span.docs-Studio-tokenName>
 									copied == token.name ? t('colorStudio.copiedVar') : token.name
-									<UsedBy name=token.name compact>
+							# Under the row, not inside the copy button: its heading is a button of
+							# its own, and a button can't hold another one.
+							<UsedBy.docs-Studio-tokenUsers name=token.name collapsible headingLevel=3>
 							<button.docs-Studio-tokenSet
 								type='button'
 								aria-label=t("themeStudio.setToken", name: token.name)

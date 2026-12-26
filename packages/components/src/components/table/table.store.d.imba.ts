@@ -18,7 +18,9 @@ export interface TableProps {
 	density: "compact" | "regular" | "spacious";
 	quiet: boolean;
 	emphasized: boolean;
+	striped: boolean;
 	sortable: boolean;
+	sortRows: boolean;
 	sortColumn: string;
 	sortDirection: "asc" | "desc";
 	selection: "none" | "single" | "multiple";
@@ -44,6 +46,7 @@ export interface TableInstance extends TableProps, StoreActions<TableProps>, ISt
 	readonly someSelected: boolean;
 	readonly scrolls: boolean;
 	readonly scrollStyle: string;
+	sortedRows: (sorts?: Record<string, Function> | null) => { key: string, cells: string[], detail: string }[];
 	isSelected: (...args: any[]) => any;
 	isExpanded: (...args: any[]) => any;
 	sortOf: (...args: any[]) => any;
@@ -57,3 +60,5 @@ export interface TableInstance extends TableProps, StoreActions<TableProps>, ISt
 export declare const TableStore: StoreModel<TableProps, TableInstance>;
 
 export declare function createTableStore(values?: { [K in keyof TableProps]?: unknown } & Record<string, unknown>): TableInstance;
+
+export declare function naturalSort(...args: any[]): any;

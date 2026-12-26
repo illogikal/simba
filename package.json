@@ -66,7 +66,8 @@
 			"@spectrum-css/tokens": "^16.0.2",
 			"imba": "2.0.0-alpha.254",
 			"mobx": "^7.1.8",
-			"mobx-state-tree": "^9.0.4"
+			"mobx-state-tree": "^9.0.4",
+			"mst-middlewares": "^6.1.0"
 		}
 	},
 	"scripts": {

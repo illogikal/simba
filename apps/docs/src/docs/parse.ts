@@ -166,6 +166,11 @@ export function parseCode(spec: DocSpec, code: string): ParseResult {
 		}
 	}
 
+	// the attributes the sample's binding hangs on the tag, other than event handlers
+	const bindingNames = new Set(
+		[...(spec.binding?.attribute ?? "").matchAll(/(?:^|\s)([A-Za-z][\w-]*)=/g)].map((m) => m[1]!),
+	);
+
 	// 2. the tag: its style block, and attributes or text content written by hand
 	const tagMatch = new RegExp(`<${spec.tag}(?=[\\s>\\[])`).exec(code);
 	if (!tagMatch) {
@@ -247,6 +252,21 @@ export function parseCode(spec: DocSpec, code: string): ParseResult {
 				return result();
 			}
 			i = end;
+			continue;
+		}
+		// An attribute the sample's own binding writes (`sorts=bySize`, Table's): the page's code,
+		// as a handler is, naming something defined above the tag. Read past the name or the
+		// bracketed expression it is given.
+		if (bindingNames.has(name)) {
+			const open = code[j];
+			if (open === "(" || open === "{" || open === "[") {
+				const end = readBalanced(code, j, open, open === "(" ? ")" : open === "{" ? "}" : "]");
+				i = end < 0 ? code.length : end;
+			} else {
+				const variable = /[A-Za-z_$][\w$.]*/y;
+				variable.lastIndex = j;
+				i = variable.exec(code) ? variable.lastIndex : j;
+			}
 			continue;
 		}
 		if (name === "store") {

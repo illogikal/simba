@@ -2707,6 +2707,7 @@ export const MOD_HOOKS: Record<string, ModHook[]> = {
 		{ name: "--mod-table-row-active-color", section: "own", kind: "color", base: "--mod-table-row-active-color", state: "" },
 		{ name: "--mod-table-row-background-color", section: "own", kind: "color", base: "--mod-table-row-background-color", state: "" },
 		{ name: "--mod-table-row-background-color--quiet", section: "own", kind: "color", base: "--mod-table-row-background-color--quiet", state: "" },
+		{ name: "--mod-table-row-background-color-alternate", section: "own", kind: "color", base: "--mod-table-row-background-color-alternate", state: "" },
 		{ name: "--mod-table-row-background-color-hover", section: "own", kind: "color", base: "--mod-table-row-background-color", state: "hover" },
 		{ name: "--mod-table-row-bottom-to-text", section: "own", kind: "spacing", base: "--mod-table-row-bottom-to-text", state: "" },
 		{ name: "--mod-table-row-bottom-to-text--compact", section: "own", kind: "spacing", base: "--mod-table-row-bottom-to-text--compact", state: "" },

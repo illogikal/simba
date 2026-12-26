@@ -6,6 +6,7 @@ import {
 	isValidOverride,
 	type Override,
 	parseTheme,
+	parseThemeMeta,
 	STYLE_ELEMENT_ID,
 	toCss,
 } from "../src/docs/theme-overrides";
@@ -119,5 +120,39 @@ describe("theme overrides", () => {
 
 		applyOverrides([], doc);
 		expect(doc.getElementById(STYLE_ELEMENT_ID)).toBeNull();
+	});
+});
+
+describe("what a theme file says about itself", () => {
+	const items = [{ name: "--spectrum-accent-color-900", value: "#111111", scope: "all" as const }];
+	const meta = {
+		name: "Midnight",
+		createdAt: Date.parse("2026-01-02T03:04:05.000Z"),
+		updatedAt: Date.parse("2026-12-25T18:00:00.000Z"),
+		count: 1,
+	};
+
+	test("both exporters write the note, and it reads back", () => {
+		for (const text of [exportImba(items, new Date(), "midnight", meta), exportCss(items, new Date(), meta)]) {
+			const back = parseThemeMeta(text);
+			expect(back.name).toBe("Midnight");
+			// the day it was made survives the round trip, which is the whole reason it travels
+			expect(back.createdAt).toBe(meta.createdAt);
+			expect(back.updatedAt).toBe(meta.updatedAt);
+			expect(back.count).toBe(1);
+			// and the note does not disturb the variables underneath it
+			expect(parseTheme(text)).toHaveLength(1);
+		}
+	});
+
+	test("a file with no note gives nothing rather than invented times", () => {
+		expect(parseThemeMeta(exportImba(items))).toEqual({});
+		expect(parseThemeMeta("global css .spectrum\n\t--spectrum-gray-50: red")).toEqual({});
+	});
+
+	test("a time that was never recorded is written blank, not as 1970", () => {
+		const text = exportImba(items, new Date(), "x", { name: "N", createdAt: 0, updatedAt: 0, count: 1 });
+		expect(text).toContain("# created: \n");
+		expect(parseThemeMeta(text).createdAt).toBeUndefined();
 	});
 });

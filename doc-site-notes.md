@@ -192,3 +192,41 @@ uses Imba's own grammar through Monaco. Don't try to share them.
   `preset.values` directly.
 - **`/preview` keeps its view in the URL** (`?view=presets`), and the default view deletes the
   parameter instead of writing `view=cards`, so a plain link stays plain.
+
+## The Showcase page
+
+`/showcase` is eleven whole screens, one tab each: the seven templates from the old
+imba-spectrum site (Login, Mail, Dashboard, Cards, Playground, Forms, Music) and four newer ones
+(Checkout, File browser, Admin table, Settings). Each lives in its own folder under
+`src/showcase/<name>/` as `<name>.imba` and `<name>.store.imba`, wired with `connectStore`
+like a component, so a template can be read and copied on its own. The page itself
+(`docs/pages/showcase.imba`) holds nothing but which tab is open, kept in `?tab=`, and turns its
+strip into the overflow picker below 1100px.
+
+- **Each template has a Preview and a Code tab** (`?view=code`). The Code tab shows the
+  template's own `.imba` files in the site's Monaco editor, read-only, one file at a time, with a
+  Copy button. The text comes from `src/showcase/sources.generated.ts`, written by
+  `bun run registry` next to the line counts, and the page imports it only when a Code tab first
+  opens, so the ~110 KB stays out of the page's own chunk. In tests, Monaco draws spaces as
+  no-break spaces: normalise before comparing text.
+- **"Implemented in N lines" is generated.** `bun run registry` counts the `.imba` lines in each
+  template folder into `src/showcase/lines.generated.ts`, and `registry --check` in lint keeps it
+  fresh. The folder has to exist before the registry runs.
+- **Every word is in the locale files, demo data included** — names, subjects, album titles.
+  `tools/showcase-locales.ts` writes `tools/showcase-locales/<lang>.ts` into the five locale
+  files; edit the words there and re-run it. The other languages take names, addresses and album
+  titles from `en.ts` rather than repeating them.
+- **Icon names trip the "no page text" check** when written as `{ inbox: 'Email' }` or
+  `cond ? 'Star' : 'StarFilled'`: a capitalised word after `: ` or `? ` reads as untranslated
+  text. Write maps as `lookup('inbox=Email, drafts=FileText')` (`src/showcase/pretend.ts`) and
+  pairs as `['Star', 'StarFilled'][+on]`.
+- **A save that finds a problem throws a `ValidationError`.** Returning early from a Button's
+  `action` counts as success, so the button says "Saved" over a form full of errors; the named
+  error puts it back as it was while the fields say what to fix.
+- **A breadcrumb that opens a folder in place is a button, not `href='#'`.** The router takes
+  the link's click before the crumb's `@click.prevent` sees it.
+- **Paging a sortable Table is the page's job.** The Table sorts the rows it was given, which is
+  one page of them; the admin template sets `sortRows=no`, reads `sortColumn` and
+  `sortDirection` from the Table's store, and sorts everything before slicing a page.
+- **The pictures** are in `public/images/showcase/`, resized from the old site's assets; the
+  Dashboard's chart is a placeholder until simba has a Chart (TODO.md).

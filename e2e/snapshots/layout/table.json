@@ -1,7 +1,7 @@
 {
 	"Default": {
 		"top": 0,
-		"height": 158,
+		"height": 199,
 		"parts": [
 			{
 				"part": "spectrum-Table-head",
@@ -118,7 +118,7 @@
 			{
 				"part": "spectrum-Table-body",
 				"top": 33,
-				"height": 125
+				"height": 166
 			},
 			{
 				"part": "spectrum-Table-row",
@@ -163,28 +163,48 @@
 			{
 				"part": "spectrum-Table-row",
 				"top": 116,
-				"height": 42
+				"height": 41
 			},
 			{
 				"part": "spectrum-Table-cell",
 				"top": 116,
-				"height": 42
+				"height": 41
 			},
 			{
 				"part": "spectrum-Table-cell",
 				"top": 116,
-				"height": 42
+				"height": 41
 			},
 			{
 				"part": "spectrum-Table-cell",
 				"top": 116,
+				"height": 41
+			},
+			{
+				"part": "spectrum-Table-row",
+				"top": 157,
+				"height": 42
+			},
+			{
+				"part": "spectrum-Table-cell",
+				"top": 157,
+				"height": 42
+			},
+			{
+				"part": "spectrum-Table-cell",
+				"top": 157,
+				"height": 42
+			},
+			{
+				"part": "spectrum-Table-cell",
+				"top": 157,
 				"height": 42
 			}
 		]
 	},
 	"Sortable columns": {
 		"top": 0,
-		"height": 158,
+		"height": 199,
 		"parts": [
 			{
 				"part": "spectrum-Table-head",
@@ -301,7 +321,7 @@
 			{
 				"part": "spectrum-Table-body",
 				"top": 33,
-				"height": 125
+				"height": 166
 			},
 			{
 				"part": "spectrum-Table-row",
@@ -346,28 +366,48 @@
 			{
 				"part": "spectrum-Table-row",
 				"top": 116,
-				"height": 42
+				"height": 41
 			},
 			{
 				"part": "spectrum-Table-cell",
 				"top": 116,
-				"height": 42
+				"height": 41
 			},
 			{
 				"part": "spectrum-Table-cell",
 				"top": 116,
-				"height": 42
+				"height": 41
 			},
 			{
 				"part": "spectrum-Table-cell",
 				"top": 116,
+				"height": 41
+			},
+			{
+				"part": "spectrum-Table-row",
+				"top": 157,
+				"height": 42
+			},
+			{
+				"part": "spectrum-Table-cell",
+				"top": 157,
+				"height": 42
+			},
+			{
+				"part": "spectrum-Table-cell",
+				"top": 157,
+				"height": 42
+			},
+			{
+				"part": "spectrum-Table-cell",
+				"top": 157,
 				"height": 42
 			}
 		]
 	},
 	"Rows can be ticked": {
 		"top": 0,
-		"height": 169,
+		"height": 213,
 		"parts": [
 			{
 				"part": "spectrum-Table-head",
@@ -554,7 +594,7 @@
 			{
 				"part": "spectrum-Table-body",
 				"top": 35,
-				"height": 134
+				"height": 178
 			},
 			{
 				"part": "spectrum-Table-row",
@@ -731,13 +771,13 @@
 			{
 				"part": "spectrum-Table-row",
 				"top": 124,
-				"height": 45
+				"height": 44
 			},
 			{
 				"part": "spectrum-Table-cell",
 				"top": 124,
 				"width": 36,
-				"height": 45
+				"height": 44
 			},
 			{
 				"part": "spectrum-Table-checkbox",
@@ -802,23 +842,109 @@
 			{
 				"part": "spectrum-Table-cell",
 				"top": 124,
-				"height": 45
+				"height": 44
 			},
 			{
 				"part": "spectrum-Table-cell",
 				"top": 124,
-				"height": 45
+				"height": 44
 			},
 			{
 				"part": "spectrum-Table-cell",
 				"top": 124,
+				"height": 44
+			},
+			{
+				"part": "spectrum-Table-row",
+				"top": 168,
+				"height": 45
+			},
+			{
+				"part": "spectrum-Table-cell",
+				"top": 168,
+				"width": 36,
+				"height": 45
+			},
+			{
+				"part": "spectrum-Table-checkbox",
+				"top": 181,
+				"width": 12,
+				"height": 18
+			},
+			{
+				"part": "spectrum-Checkbox",
+				"top": 181,
+				"width": 12,
+				"height": 12
+			},
+			{
+				"part": "spectrum-Checkbox-input",
+				"top": 181,
+				"width": 12,
+				"height": 12
+			},
+			{
+				"part": "spectrum-Checkbox-box",
+				"top": 181,
+				"width": 12,
+				"height": 12
+			},
+			{
+				"part": "spectrum-Checkbox-checkmark",
+				"top": 187,
+				"width": 0,
+				"height": 0
+			},
+			{
+				"part": "spectrum-UIIcon--large",
+				"top": -325,
+				"width": 0,
+				"height": 0
+			},
+			{
+				"part": "spectrum-UIIcon--medium",
+				"top": 187,
+				"width": 0,
+				"height": 0
+			},
+			{
+				"part": "spectrum-Checkbox-partialCheckmark",
+				"top": -325,
+				"width": 0,
+				"height": 0
+			},
+			{
+				"part": "spectrum-UIIcon--large",
+				"top": -325,
+				"width": 0,
+				"height": 0
+			},
+			{
+				"part": "spectrum-UIIcon--medium",
+				"top": -325,
+				"width": 0,
+				"height": 0
+			},
+			{
+				"part": "spectrum-Table-cell",
+				"top": 168,
+				"height": 45
+			},
+			{
+				"part": "spectrum-Table-cell",
+				"top": 168,
+				"height": 45
+			},
+			{
+				"part": "spectrum-Table-cell",
+				"top": 168,
 				"height": 45
 			}
 		]
 	},
 	"Rows that open": {
 		"top": 0,
-		"height": 248,
+		"height": 289,
 		"parts": [
 			{
 				"part": "spectrum-Table-head",
@@ -945,7 +1071,7 @@
 			{
 				"part": "spectrum-Table-body",
 				"top": 33,
-				"height": 214
+				"height": 256
 			},
 			{
 				"part": "spectrum-Table-row",
@@ -1077,13 +1203,13 @@
 			{
 				"part": "spectrum-Table-row",
 				"top": 205,
-				"height": 42
+				"height": 41
 			},
 			{
 				"part": "spectrum-Table-cell",
 				"top": 205,
 				"width": 103,
-				"height": 42
+				"height": 41
 			},
 			{
 				"part": "spectrum-Table-open",
@@ -1118,23 +1244,79 @@
 			{
 				"part": "spectrum-Table-cell",
 				"top": 205,
-				"height": 42
+				"height": 41
 			},
 			{
 				"part": "spectrum-Table-cell",
 				"top": 205,
-				"height": 42
+				"height": 41
 			},
 			{
 				"part": "spectrum-Table-cell",
 				"top": 205,
+				"height": 41
+			},
+			{
+				"part": "spectrum-Table-row",
+				"top": 247,
+				"height": 42
+			},
+			{
+				"part": "spectrum-Table-cell",
+				"top": 247,
+				"width": 103,
+				"height": 42
+			},
+			{
+				"part": "spectrum-Table-open",
+				"top": 248,
+				"width": 32,
+				"height": 40
+			},
+			{
+				"part": "spectrum-Table-arrowHost",
+				"top": -325,
+				"width": 0,
+				"height": 0
+			},
+			{
+				"part": "spectrum-UIIcon",
+				"top": 263,
+				"width": 10,
+				"height": 10
+			},
+			{
+				"part": "spectrum-UIIcon--large",
+				"top": -325,
+				"width": 0,
+				"height": 0
+			},
+			{
+				"part": "spectrum-UIIcon--medium",
+				"top": 263,
+				"width": 6,
+				"height": 10
+			},
+			{
+				"part": "spectrum-Table-cell",
+				"top": 247,
+				"height": 42
+			},
+			{
+				"part": "spectrum-Table-cell",
+				"top": 247,
+				"height": 42
+			},
+			{
+				"part": "spectrum-Table-cell",
+				"top": 247,
 				"height": 42
 			}
 		]
 	},
 	"Head stays put": {
 		"top": 0,
-		"height": 157,
+		"height": 198,
 		"parts": [
 			{
 				"part": "spectrum-Table-head",
@@ -1251,7 +1433,7 @@
 			{
 				"part": "spectrum-Table-body",
 				"top": 34,
-				"height": 123
+				"height": 164
 			},
 			{
 				"part": "spectrum-Table-row",
@@ -1312,12 +1494,235 @@
 				"part": "spectrum-Table-cell",
 				"top": 116,
 				"height": 41
+			},
+			{
+				"part": "spectrum-Table-row",
+				"top": 157,
+				"height": 41
+			},
+			{
+				"part": "spectrum-Table-cell",
+				"top": 157,
+				"height": 41
+			},
+			{
+				"part": "spectrum-Table-cell",
+				"top": 157,
+				"height": 41
+			},
+			{
+				"part": "spectrum-Table-cell",
+				"top": 157,
+				"height": 41
+			}
+		]
+	},
+	"Striped rows": {
+		"top": 0,
+		"height": 199,
+		"parts": [
+			{
+				"part": "spectrum-Table-head",
+				"top": 0,
+				"height": 33
+			},
+			{
+				"part": "spectrum-Table-headRow",
+				"top": 0,
+				"height": 33
+			},
+			{
+				"part": "spectrum-Table-headCell",
+				"top": 0,
+				"height": 33
+			},
+			{
+				"part": "spectrum-Table-arrowHost",
+				"top": -325,
+				"width": 0,
+				"height": 0
+			},
+			{
+				"part": "spectrum-UIIcon",
+				"top": -325,
+				"width": 0,
+				"height": 0
+			},
+			{
+				"part": "spectrum-UIIcon--large",
+				"top": -325,
+				"width": 0,
+				"height": 0
+			},
+			{
+				"part": "spectrum-UIIcon--medium",
+				"top": -325,
+				"width": 0,
+				"height": 0
+			},
+			{
+				"part": "spectrum-Table-columnTitle",
+				"top": 7,
+				"height": 18
+			},
+			{
+				"part": "spectrum-Table-headCell",
+				"top": 0,
+				"height": 33
+			},
+			{
+				"part": "spectrum-Table-arrowHost",
+				"top": -325,
+				"width": 0,
+				"height": 0
+			},
+			{
+				"part": "spectrum-UIIcon",
+				"top": -325,
+				"width": 0,
+				"height": 0
+			},
+			{
+				"part": "spectrum-UIIcon--large",
+				"top": -325,
+				"width": 0,
+				"height": 0
+			},
+			{
+				"part": "spectrum-UIIcon--medium",
+				"top": -325,
+				"width": 0,
+				"height": 0
+			},
+			{
+				"part": "spectrum-Table-columnTitle",
+				"top": 7,
+				"height": 18
+			},
+			{
+				"part": "spectrum-Table-headCell",
+				"top": 0,
+				"height": 33
+			},
+			{
+				"part": "spectrum-Table-arrowHost",
+				"top": -325,
+				"width": 0,
+				"height": 0
+			},
+			{
+				"part": "spectrum-UIIcon",
+				"top": -325,
+				"width": 0,
+				"height": 0
+			},
+			{
+				"part": "spectrum-UIIcon--large",
+				"top": -325,
+				"width": 0,
+				"height": 0
+			},
+			{
+				"part": "spectrum-UIIcon--medium",
+				"top": -325,
+				"width": 0,
+				"height": 0
+			},
+			{
+				"part": "spectrum-Table-columnTitle",
+				"top": 7,
+				"height": 18
+			},
+			{
+				"part": "spectrum-Table-body",
+				"top": 33,
+				"height": 166
+			},
+			{
+				"part": "spectrum-Table-row",
+				"top": 33,
+				"height": 41
+			},
+			{
+				"part": "spectrum-Table-cell",
+				"top": 33,
+				"height": 41
+			},
+			{
+				"part": "spectrum-Table-cell",
+				"top": 33,
+				"height": 41
+			},
+			{
+				"part": "spectrum-Table-cell",
+				"top": 33,
+				"height": 41
+			},
+			{
+				"part": "spectrum-Table-row",
+				"top": 74,
+				"height": 41
+			},
+			{
+				"part": "spectrum-Table-cell",
+				"top": 74,
+				"height": 41
+			},
+			{
+				"part": "spectrum-Table-cell",
+				"top": 74,
+				"height": 41
+			},
+			{
+				"part": "spectrum-Table-cell",
+				"top": 74,
+				"height": 41
+			},
+			{
+				"part": "spectrum-Table-row",
+				"top": 116,
+				"height": 41
+			},
+			{
+				"part": "spectrum-Table-cell",
+				"top": 116,
+				"height": 41
+			},
+			{
+				"part": "spectrum-Table-cell",
+				"top": 116,
+				"height": 41
+			},
+			{
+				"part": "spectrum-Table-cell",
+				"top": 116,
+				"height": 41
+			},
+			{
+				"part": "spectrum-Table-row",
+				"top": 157,
+				"height": 42
+			},
+			{
+				"part": "spectrum-Table-cell",
+				"top": 157,
+				"height": 42
+			},
+			{
+				"part": "spectrum-Table-cell",
+				"top": 157,
+				"height": 42
+			},
+			{
+				"part": "spectrum-Table-cell",
+				"top": 157,
+				"height": 42
 			}
 		]
 	},
 	"Compact and quiet": {
 		"top": 0,
-		"height": 134,
+		"height": 167,
 		"parts": [
 			{
 				"part": "spectrum-Table-head",
@@ -1336,25 +1741,25 @@
 			},
 			{
 				"part": "spectrum-Table-arrowHost",
-				"top": -326,
+				"top": -325,
 				"width": 0,
 				"height": 0
 			},
 			{
 				"part": "spectrum-UIIcon",
-				"top": -326,
+				"top": -325,
 				"width": 0,
 				"height": 0
 			},
 			{
 				"part": "spectrum-UIIcon--large",
-				"top": -326,
+				"top": -325,
 				"width": 0,
 				"height": 0
 			},
 			{
 				"part": "spectrum-UIIcon--medium",
-				"top": -326,
+				"top": -325,
 				"width": 0,
 				"height": 0
 			},
@@ -1370,25 +1775,25 @@
 			},
 			{
 				"part": "spectrum-Table-arrowHost",
-				"top": -326,
+				"top": -325,
 				"width": 0,
 				"height": 0
 			},
 			{
 				"part": "spectrum-UIIcon",
-				"top": -326,
+				"top": -325,
 				"width": 0,
 				"height": 0
 			},
 			{
 				"part": "spectrum-UIIcon--large",
-				"top": -326,
+				"top": -325,
 				"width": 0,
 				"height": 0
 			},
 			{
 				"part": "spectrum-UIIcon--medium",
-				"top": -326,
+				"top": -325,
 				"width": 0,
 				"height": 0
 			},
@@ -1404,25 +1809,25 @@
 			},
 			{
 				"part": "spectrum-Table-arrowHost",
-				"top": -326,
+				"top": -325,
 				"width": 0,
 				"height": 0
 			},
 			{
 				"part": "spectrum-UIIcon",
-				"top": -326,
+				"top": -325,
 				"width": 0,
 				"height": 0
 			},
 			{
 				"part": "spectrum-UIIcon--large",
-				"top": -326,
+				"top": -325,
 				"width": 0,
 				"height": 0
 			},
 			{
 				"part": "spectrum-UIIcon--medium",
-				"top": -326,
+				"top": -325,
 				"width": 0,
 				"height": 0
 			},
@@ -1434,7 +1839,7 @@
 			{
 				"part": "spectrum-Table-body",
 				"top": 33,
-				"height": 101
+				"height": 134
 			},
 			{
 				"part": "spectrum-Table-row",
@@ -1479,28 +1884,48 @@
 			{
 				"part": "spectrum-Table-row",
 				"top": 100,
-				"height": 34
+				"height": 33
 			},
 			{
 				"part": "spectrum-Table-cell",
 				"top": 100,
-				"height": 34
+				"height": 33
 			},
 			{
 				"part": "spectrum-Table-cell",
 				"top": 100,
-				"height": 34
+				"height": 33
 			},
 			{
 				"part": "spectrum-Table-cell",
 				"top": 100,
+				"height": 33
+			},
+			{
+				"part": "spectrum-Table-row",
+				"top": 133,
+				"height": 34
+			},
+			{
+				"part": "spectrum-Table-cell",
+				"top": 133,
+				"height": 34
+			},
+			{
+				"part": "spectrum-Table-cell",
+				"top": 133,
+				"height": 34
+			},
+			{
+				"part": "spectrum-Table-cell",
+				"top": 133,
 				"height": 34
 			}
 		]
 	},
 	"Spacious": {
 		"top": 0,
-		"height": 212,
+		"height": 269,
 		"parts": [
 			{
 				"part": "spectrum-Table-head",
@@ -1617,7 +2042,7 @@
 			{
 				"part": "spectrum-Table-body",
 				"top": 41,
-				"height": 171
+				"height": 228
 			},
 			{
 				"part": "spectrum-Table-row",
@@ -1662,21 +2087,41 @@
 			{
 				"part": "spectrum-Table-row",
 				"top": 154,
-				"height": 58
+				"height": 57
 			},
 			{
 				"part": "spectrum-Table-cell",
 				"top": 154,
-				"height": 58
+				"height": 57
 			},
 			{
 				"part": "spectrum-Table-cell",
 				"top": 154,
-				"height": 58
+				"height": 57
 			},
 			{
 				"part": "spectrum-Table-cell",
 				"top": 154,
+				"height": 57
+			},
+			{
+				"part": "spectrum-Table-row",
+				"top": 211,
+				"height": 58
+			},
+			{
+				"part": "spectrum-Table-cell",
+				"top": 211,
+				"height": 58
+			},
+			{
+				"part": "spectrum-Table-cell",
+				"top": 211,
+				"height": 58
+			},
+			{
+				"part": "spectrum-Table-cell",
+				"top": 211,
 				"height": 58
 			}
 		]
