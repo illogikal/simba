@@ -1,0 +1,43 @@
+// The files Showcase template in zh. Keys follow files.en.ts.
+export default {
+	where: "当前位置",
+	root: "文件",
+	search: "在此文件夹中搜索",
+	view: "视图",
+	views: {
+		list: "列表",
+		grid: "网格",
+		columns: "分栏",
+	},
+	contents: "此文件夹中的内容",
+	folders: {
+		label: "文件夹",
+		projects: "项目",
+		brand: "品牌",
+		website: "网站",
+		photos: "照片",
+		music: "音乐",
+		documents: "文稿",
+	},
+	items: {
+		one: "%{count} 项",
+		other: "%{count} 项",
+	},
+	kind: "种类",
+	kinds: {
+		folder: "文件夹",
+		file: "文稿",
+		image: "图像",
+		sound: "音频",
+	},
+	size: "大小",
+	changed: "修改时间",
+	download: "下载",
+	share: "分享",
+	nothingPicked: "未选择",
+	nothingPickedHint: "选择一个文件查看详情。",
+	empty: "这里什么都没有",
+	emptyHint: "此文件夹是空的，或者没有符合搜索的内容。",
+	drop: "把文件拖到这里",
+	dropHint: "或点按来选择。文件会添加到当前文件夹。",
+};

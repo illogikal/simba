@@ -1,0 +1,86 @@
+// The checkout Showcase template in de. Keys follow checkout.en.ts.
+export default {
+	title: "Checkout",
+	steps: {
+		cart: "Warenkorb",
+		shipping: "Lieferung",
+		payment: "Zahlung",
+		review: "Prüfen",
+	},
+	back: "Zurück",
+	continue: "Weiter",
+	products: {
+		vinyl: {
+			name: "Moonlit Serenade auf Vinyl",
+			detail: "Luna Melody · 180-g-Pressung",
+		},
+		headphones: {
+			name: "Studiokopfhörer",
+			detail: "Geschlossen · Kabel inklusive",
+		},
+		poster: {
+			name: "Tourplakat",
+			detail: "A2 · von der Band signiert",
+		},
+	},
+	cart: {
+		title: "Dein Warenkorb",
+		quantity: "Menge",
+		remove: "Aus dem Warenkorb entfernen",
+		empty: "Dein Warenkorb ist leer",
+		emptyHint: "Was du hinzufügst, wartet hier auf dich.",
+	},
+	shipping: {
+		title: "Wohin soll es gehen?",
+		address: "Lieferadresse",
+		delivery: "Lieferung",
+		standard: "Standard, 3–5 Werktage",
+		express: "Express, nächster Werktag",
+	},
+	payment: {
+		title: "Wie möchtest du bezahlen?",
+		with: "Bezahlen mit",
+		iban: "Überweisung (IBAN)",
+		card: "Karte",
+		holder: "Kontoinhaber",
+		ibanLabel: "IBAN",
+		ibanPlaceholder: "DE89 3704 0044 0532 0130 00",
+		ibanHelp: "Wird beim Tippen geprüft; Leerzeichen sind egal.",
+		ibanErrors: {
+			empty: "Gib deine IBAN ein.",
+			country: "Die IBAN beginnt mit einem Ländercode, den dieses Formular nicht kennt.",
+			length: "Für eine IBAN aus diesem Land ist die Länge nicht richtig.",
+			shape: "Ein Teil dieser IBAN hat nicht die Form, die das Land verwendet.",
+			checksum: "Die Prüfziffern passen nicht: Vermutlich ist ein Zeichen vertippt.",
+		},
+		cardTitle: "Die Kartendaten kommen als Nächstes",
+		cardText: "Du gibst sie nach der Bestellung auf der Seite deiner Bank ein.",
+	},
+	review: {
+		title: "Bestellung prüfen",
+		shipTo: "Lieferung an",
+		delivery: "Lieferung",
+		payment: "Zahlung",
+		place: "Bestellen · %{total}",
+		placed: "Bestellt",
+	},
+	summary: {
+		title: "Bestellübersicht",
+		items: {
+			one: "%{count} Artikel",
+			other: "%{count} Artikel",
+		},
+		shipping: "Lieferung",
+		free: "Kostenlos",
+		tax: "Steuer",
+		total: "Gesamt",
+		freeShipping: "Kostenlose Lieferung",
+		toGo: "noch %{amount}",
+		freeShippingDone: "Deine Lieferung ist kostenlos.",
+	},
+	done: {
+		title: "Danke für deine Bestellung",
+		text: "Bestellung %{number} ist bestätigt. Wir schreiben dir, sobald sie verschickt wird.",
+		again: "Von vorn beginnen",
+	},
+};

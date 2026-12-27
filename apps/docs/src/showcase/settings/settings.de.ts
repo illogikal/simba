@@ -1,0 +1,48 @@
+// The settings Showcase template in de. Keys follow settings.en.ts.
+export default {
+	title: "Arbeitsbereich",
+	save: "Änderungen speichern",
+	saved: "Gespeichert",
+	general: {
+		title: "Allgemein",
+		subtitle: "Der Name des Arbeitsbereichs und die Zeitzone, in der Daten angezeigt werden.",
+		name: "Name des Arbeitsbereichs",
+		namePlaceholder: "Acme Studio",
+		timezone: "Zeitzone",
+	},
+	appearance: {
+		title: "Darstellung",
+		subtitle: "Wie der Arbeitsbereich für alle darin aussieht. Die Vorschau folgt deinen Änderungen.",
+		accent: "Akzentfarbe",
+		accentHelp: "Schaltflächen, Links und der ausgewählte Eintrag einer Liste erscheinen in dieser Farbe.",
+		font: "Schrift",
+		fontHelp:
+			"Die Schriftfamilie für den Text im Arbeitsbereich. Wähle ein Design-Token oder gib einen beliebigen CSS-Font-Stack ein.",
+		spacing: "Abstände",
+		spacingHelp: "Der Platz zwischen den Dingen auf einer Seite. Mehr wirkt ruhiger, weniger zeigt mehr auf einmal.",
+		radius: "Eckenradius",
+		radiusHelp: "Wie rund die Ecken von Karten und Schaltflächen sind, in Pixeln.",
+		compact: "Kompaktes Layout",
+		motion: "Bewegung reduzieren",
+		preview: "Vorschau",
+		reset: "Auf Standard zurücksetzen",
+		sampleName: "Sofia Davis",
+		sampleRole: "Leitung Design",
+		sampleText: "Die Frühjahrskampagne ist bereit zur Durchsicht. Schaust du sie dir vor Freitag an?",
+		sampleAction: "Ansehen",
+		sampleSecondary: "Später",
+	},
+	notifications: {
+		title: "Benachrichtigungen",
+		subtitle: "Worüber dich der Arbeitsbereich informiert, und wann.",
+		channels: {
+			email: "Per E-Mail über Aktivitäten informieren",
+			push: "Push-Mitteilungen auf diesem Gerät",
+			digest: "Eine wöchentliche Zusammenfassung",
+			mentions: "Mitteilen, wenn mich jemand erwähnt",
+		},
+		quiet: "Ruhezeiten",
+		hours: "Benachrichtigungen senden zwischen",
+		hoursText: "Außerhalb von %{from}:00–%{to}:00 warten sie bis zum Morgen.",
+	},
+};

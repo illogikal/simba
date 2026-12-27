@@ -1,0 +1,48 @@
+// The settings Showcase template in es. Keys follow settings.en.ts.
+export default {
+	title: "Espacio de trabajo",
+	save: "Guardar cambios",
+	saved: "Guardado",
+	general: {
+		title: "General",
+		subtitle: "El nombre del espacio de trabajo y la zona horaria de sus fechas.",
+		name: "Nombre del espacio de trabajo",
+		namePlaceholder: "Acme Studio",
+		timezone: "Zona horaria",
+	},
+	appearance: {
+		title: "Apariencia",
+		subtitle: "Cómo ven el espacio de trabajo todos los que están en él. La vista previa sigue tus cambios.",
+		accent: "Color de acento",
+		accentHelp: "Los botones, los enlaces y el elemento elegido de una lista se dibujan en este color.",
+		font: "Tipo de letra",
+		fontHelp:
+			"La familia en la que se compone el texto. Elige un token de diseño o escribe cualquier pila de fuentes CSS.",
+		spacing: "Espaciado",
+		spacingHelp: "El espacio entre las cosas de una página. Más da calma; menos cabe más en pantalla.",
+		radius: "Radio de las esquinas",
+		radiusHelp: "Lo redondeadas que son las esquinas de tarjetas y botones, en píxeles.",
+		compact: "Diseño compacto",
+		motion: "Reducir el movimiento",
+		preview: "Vista previa",
+		reset: "Volver a los valores por defecto",
+		sampleName: "Sofia Davis",
+		sampleRole: "Responsable de diseño",
+		sampleText: "La campaña de primavera está lista para revisar. ¿Le echas un vistazo antes del viernes?",
+		sampleAction: "Revisar",
+		sampleSecondary: "Luego",
+	},
+	notifications: {
+		title: "Notificaciones",
+		subtitle: "Sobre qué te avisa el espacio de trabajo, y cuándo.",
+		channels: {
+			email: "Avisarme por correo de la actividad",
+			push: "Notificaciones push en este dispositivo",
+			digest: "Un resumen semanal",
+			mentions: "Avisarme cuando alguien me mencione",
+		},
+		quiet: "Horas de silencio",
+		hours: "Enviar notificaciones entre",
+		hoursText: "Fuera de %{from}:00–%{to}:00 esperan hasta la mañana.",
+	},
+};

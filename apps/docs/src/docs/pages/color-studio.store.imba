@@ -2,6 +2,7 @@ import { types } from 'mobx-state-tree'
 import tinycolor from 'tinycolor2'
 import { storeActions } from 'simba/store-tag'
 import { FORMATS, formatColor, harmonies as colorHarmonies, toHex8 } from '../color-tools'
+import { pageStorage } from '../storage'
 
 export const PALETTE_STORAGE_KEY = 'simba:palette'
 
@@ -120,11 +121,6 @@ export const ColorStudioStore = types.model('ColorStudioStore', {
 )
 
 # The page's localStorage, or null where reading it throws (sandboxed frames, blocked storage).
-def pageStorage
-	try
-		globalThis.localStorage or null
-	catch
-		null
 
 # Creates the store with the palette saved in localStorage (when there is one).
 export def createColorStudio storage = pageStorage!

@@ -1,0 +1,43 @@
+// The files Showcase template in ja. Keys follow files.en.ts.
+export default {
+	where: "現在の場所",
+	root: "ファイル",
+	search: "このフォルダーを検索",
+	view: "表示",
+	views: {
+		list: "リスト",
+		grid: "グリッド",
+		columns: "カラム",
+	},
+	contents: "このフォルダーの中身",
+	folders: {
+		label: "フォルダー",
+		projects: "プロジェクト",
+		brand: "ブランド",
+		website: "ウェブサイト",
+		photos: "写真",
+		music: "ミュージック",
+		documents: "書類",
+	},
+	items: {
+		one: "%{count} 項目",
+		other: "%{count} 項目",
+	},
+	kind: "種類",
+	kinds: {
+		folder: "フォルダー",
+		file: "書類",
+		image: "画像",
+		sound: "オーディオ",
+	},
+	size: "サイズ",
+	changed: "変更日",
+	download: "ダウンロード",
+	share: "共有",
+	nothingPicked: "選択されていません",
+	nothingPickedHint: "ファイルを選ぶと詳しい情報が表示されます。",
+	empty: "何もありません",
+	emptyHint: "フォルダーが空か、検索に合うものがありません。",
+	drop: "ここにファイルをドロップ",
+	dropHint: "または押して選択します。今いるフォルダーに追加されます。",
+};

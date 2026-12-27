@@ -1,0 +1,86 @@
+// The checkout Showcase template in ja. Keys follow checkout.en.ts.
+export default {
+	title: "購入手続き",
+	steps: {
+		cart: "カート",
+		shipping: "配送",
+		payment: "支払い",
+		review: "確認",
+	},
+	back: "戻る",
+	continue: "次へ",
+	products: {
+		vinyl: {
+			name: "Moonlit Serenade（アナログ盤）",
+			detail: "Luna Melody · 180 g 重量盤",
+		},
+		headphones: {
+			name: "スタジオヘッドホン",
+			detail: "密閉型 · ケーブル付き",
+		},
+		poster: {
+			name: "ツアーポスター",
+			detail: "A2 · バンドのサイン入り",
+		},
+	},
+	cart: {
+		title: "カート",
+		quantity: "数量",
+		remove: "カートから削除",
+		empty: "カートは空です",
+		emptyHint: "追加した商品はここに入ります。",
+	},
+	shipping: {
+		title: "お届け先はどこですか？",
+		address: "お届け先の住所",
+		delivery: "配送方法",
+		standard: "通常配送（3〜5 営業日）",
+		express: "お急ぎ便（翌営業日）",
+	},
+	payment: {
+		title: "お支払い方法を選んでください",
+		with: "支払い方法",
+		iban: "銀行振込（IBAN）",
+		card: "カード",
+		holder: "口座名義",
+		ibanLabel: "IBAN",
+		ibanPlaceholder: "DE89 3704 0044 0532 0130 00",
+		ibanHelp: "入力中に確認します。空白はあってもなくても構いません。",
+		ibanErrors: {
+			empty: "IBAN を入力してください。",
+			country: "IBAN の国コードがこのフォームで扱えないものです。",
+			length: "この国の IBAN としては長さが合いません。",
+			shape: "この IBAN の一部が、その国の形式になっていません。",
+			checksum: "チェック番号が一致しません。どこかの文字を打ち間違えているようです。",
+		},
+		cardTitle: "カード情報は次に入力します",
+		cardText: "注文後、カード会社のページで入力します。",
+	},
+	review: {
+		title: "ご注文の確認",
+		shipTo: "お届け先",
+		delivery: "配送方法",
+		payment: "支払い",
+		place: "注文する · %{total}",
+		placed: "注文しました",
+	},
+	summary: {
+		title: "注文内容",
+		items: {
+			one: "%{count} 点",
+			other: "%{count} 点",
+		},
+		shipping: "送料",
+		free: "無料",
+		tax: "税",
+		total: "合計",
+		freeShipping: "送料無料",
+		toGo: "あと %{amount}",
+		freeShippingDone: "送料は無料です。",
+	},
+	done: {
+		title: "ご注文ありがとうございます",
+		text: "注文番号 %{number} を承りました。発送したらメールでお知らせします。",
+		again: "最初からやり直す",
+	},
+};

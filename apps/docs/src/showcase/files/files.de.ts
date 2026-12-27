@@ -1,0 +1,43 @@
+// The files Showcase template in de. Keys follow files.en.ts.
+export default {
+	where: "Wo du bist",
+	root: "Dateien",
+	search: "In diesem Ordner suchen",
+	view: "Ansicht",
+	views: {
+		list: "Liste",
+		grid: "Raster",
+		columns: "Spalten",
+	},
+	contents: "Inhalt dieses Ordners",
+	folders: {
+		label: "Ordner",
+		projects: "Projekte",
+		brand: "Marke",
+		website: "Website",
+		photos: "Fotos",
+		music: "Musik",
+		documents: "Dokumente",
+	},
+	items: {
+		one: "%{count} Objekt",
+		other: "%{count} Objekte",
+	},
+	kind: "Art",
+	kinds: {
+		folder: "Ordner",
+		file: "Dokument",
+		image: "Bild",
+		sound: "Audio",
+	},
+	size: "Größe",
+	changed: "Geändert",
+	download: "Herunterladen",
+	share: "Teilen",
+	nothingPicked: "Nichts ausgewählt",
+	nothingPickedHint: "Wähle eine Datei, um mehr über sie zu sehen.",
+	empty: "Hier ist nichts",
+	emptyHint: "Der Ordner ist leer, oder nichts darin passt zur Suche.",
+	drop: "Dateien hier ablegen",
+	dropHint: "Oder klicken, um sie auszuwählen. Sie landen im Ordner, in dem du bist.",
+};

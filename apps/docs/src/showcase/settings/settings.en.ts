@@ -1,0 +1,48 @@
+// The words the settings Showcase template shows. Beside the template rather than in
+// locales/en.ts; assembled into `showcase.settings` by tools/docs-registry.ts.
+export default {
+	title: "Workspace",
+	save: "Save changes",
+	saved: "Saved",
+	general: {
+		title: "General",
+		subtitle: "The workspace's name and the time zone its dates are shown in.",
+		name: "Workspace name",
+		namePlaceholder: "Acme Studio",
+		timezone: "Time zone",
+	},
+	appearance: {
+		title: "Appearance",
+		subtitle: "How the workspace looks to everyone in it. The preview follows as you change things.",
+		accent: "Accent color",
+		accentHelp: "Buttons, links and the selected item in a list are drawn in this color.",
+		font: "Typeface",
+		fontHelp: "The family the workspace's text is set in. Pick a design token or type any CSS font stack.",
+		spacing: "Spacing",
+		spacingHelp: "The room between things on a page. Bigger feels calmer; smaller fits more on the screen.",
+		radius: "Corner radius",
+		radiusHelp: "How round the corners of cards and buttons are, in pixels.",
+		compact: "Compact layout",
+		motion: "Reduce motion",
+		preview: "Preview",
+		reset: "Back to the defaults",
+		sampleName: "Sofia Davis",
+		sampleRole: "Design lead",
+		sampleText: "The spring campaign is ready for review. Have a look before Friday?",
+		sampleAction: "Review",
+		sampleSecondary: "Later",
+	},
+	notifications: {
+		title: "Notifications",
+		subtitle: "What the workspace tells you about, and when.",
+		channels: {
+			email: "Email me about activity",
+			push: "Push notifications on this device",
+			digest: "A weekly digest",
+			mentions: "Tell me when someone mentions me",
+		},
+		quiet: "Quiet hours",
+		hours: "Send notifications between",
+		hoursText: "Outside %{from}:00–%{to}:00 they wait until morning.",
+	},
+};

@@ -1,0 +1,86 @@
+// The checkout Showcase template in zh. Keys follow checkout.en.ts.
+export default {
+	title: "结账",
+	steps: {
+		cart: "购物车",
+		shipping: "配送",
+		payment: "付款",
+		review: "确认",
+	},
+	back: "返回",
+	continue: "继续",
+	products: {
+		vinyl: {
+			name: "Moonlit Serenade 黑胶唱片",
+			detail: "Luna Melody · 180 克压制",
+		},
+		headphones: {
+			name: "录音室耳机",
+			detail: "封闭式 · 附线缆",
+		},
+		poster: {
+			name: "巡演海报",
+			detail: "A2 · 乐队签名",
+		},
+	},
+	cart: {
+		title: "你的购物车",
+		quantity: "数量",
+		remove: "从购物车中移除",
+		empty: "购物车是空的",
+		emptyHint: "你添加的商品会在这里等你。",
+	},
+	shipping: {
+		title: "寄到哪里？",
+		address: "收货地址",
+		delivery: "配送方式",
+		standard: "标准配送，3–5 个工作日",
+		express: "快递，下一个工作日",
+	},
+	payment: {
+		title: "你想怎么付款？",
+		with: "付款方式",
+		iban: "银行转账（IBAN）",
+		card: "银行卡",
+		holder: "账户持有人",
+		ibanLabel: "IBAN",
+		ibanPlaceholder: "DE89 3704 0044 0532 0130 00",
+		ibanHelp: "输入时即检查；空格可有可无。",
+		ibanErrors: {
+			empty: "请输入你的 IBAN。",
+			country: "这个 IBAN 的国家代码本表单无法识别。",
+			length: "对这个国家的 IBAN 来说长度不对。",
+			shape: "这个 IBAN 有一部分不符合该国使用的格式。",
+			checksum: "校验位不匹配：可能有一个字符输错了。",
+		},
+		cardTitle: "接下来填写银行卡信息",
+		cardText: "下单后你会在银行自己的页面上填写。",
+	},
+	review: {
+		title: "确认你的订单",
+		shipTo: "寄往",
+		delivery: "配送方式",
+		payment: "付款",
+		place: "下单 · %{total}",
+		placed: "已下单",
+	},
+	summary: {
+		title: "订单摘要",
+		items: {
+			one: "%{count} 件商品",
+			other: "%{count} 件商品",
+		},
+		shipping: "运费",
+		free: "免费",
+		tax: "税费",
+		total: "合计",
+		freeShipping: "免运费",
+		toGo: "还差 %{amount}",
+		freeShippingDone: "本单免运费。",
+	},
+	done: {
+		title: "感谢你的订单",
+		text: "订单 %{number} 已确认。发货后我们会发邮件通知你。",
+		again: "重新开始",
+	},
+};

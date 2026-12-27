@@ -7,7 +7,7 @@
  * placeholders, preset names, slot and event text) live in the locale files under
  * `components.<id>`; `defineDocs` reads them through getters, so they follow the language.
  */
-import { i18n, t } from "../i18n/index";
+import { t } from "../i18n/index";
 import { MOD_HOOK_NAMES } from "./mod-hooks.generated";
 
 /** `list` is a field holding multiple strings (`values`, `disabledDays`): the playground
@@ -202,8 +202,11 @@ export interface DocSpec extends Omit<DocSource, "props" | "slots" | "events" | 
 export function defineDocs(source: DocSource): DocSpec {
 	const base = `components.${source.id}`;
 	const text = (path: string) => ({ get: () => t(`${base}.${path}`), enumerable: true });
+	// Through `t`, not `i18n.t`: `t` is where an edit made on the page is preferred and where the
+	// key is noted as having been read. Going straight to the engine meant a placeholder could not
+	// be edited like every other string, and that nothing knew it had been asked for.
 	const optional = (path: string) => ({
-		get: () => i18n.t(`${base}.${path}`, { defaultValue: "" }) as string,
+		get: () => t(`${base}.${path}`, { defaultValue: "" }),
 		enumerable: true,
 	});
 	const props: Record<string, PropSpec> = {};
