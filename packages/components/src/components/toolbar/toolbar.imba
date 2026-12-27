@@ -55,7 +55,7 @@ def pressShortcut e
 
 export tag Toolbar
 	#current = null
-	# the buttons moved into the "More" menu, in their order: { el, label, disabled }
+	# the buttons moved into the "More" menu, in their order: { el, label, shortcut, disabled }
 	#moved = []
 	#fitting = no
 
@@ -130,6 +130,12 @@ export tag Toolbar
 			return yes
 		no
 
+	# The keys bound to a control, as the platform writes them, or '' — for its row in the "More"
+	# menu, where a moved button still answers to them.
+	def shortcutOf control
+		const binding = store.shortcutList.find(do controlFor($1.action) == control)
+		binding ? comboLabel(binding.combo, isMacPlatform!) : ''
+
 	# Each bound control says its shortcut: `aria-keyshortcuts` on the element that takes focus,
 	# and the keys in its tooltip, if it has one (a Tooltip around it whose `shortcut` the page
 	# didn't set itself).
@@ -191,7 +197,7 @@ export tag Toolbar
 				const el = list[at]
 				el.setAttribute('data-simba-moved', '')
 				el.style.setProperty('display', 'none')
-				moved.unshift({ el: el, label: nameOf(el), disabled: !!el.querySelector('button[disabled], [aria-disabled="true"]') })
+				moved.unshift({ el: el, label: nameOf(el), shortcut: shortcutOf(el), disabled: !!el.querySelector('button[disabled], [aria-disabled="true"]') })
 				at -= 1
 			more.style.setProperty('display', 'none') if more and !moved.length
 		#fitting = no
@@ -278,6 +284,8 @@ export tag Toolbar
 				@select=pickMoved
 			>
 				for item, i in #moved
-					<ActionMenuItem label=item.label value=String(i) disabled=item.disabled>
+					# the keys at the end of the row, in the menu's greyed `detail`, as a desktop app's
+					# menus show them
+					<ActionMenuItem label=item.label value=String(i) detail=item.shortcut disabled=item.disabled>
 
 connectStore(Toolbar, ToolbarStore)

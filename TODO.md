@@ -7,7 +7,7 @@
 - [ ] Github link
 
 ## Components
-- [ ] **Toolbar keyboard shortcuts** — let a page bind a key (e.g. `mod+s`) to a toolbar action, shown in its tooltip and announced, and run from anywhere on the page while the toolbar is there. The Toolbar's arrow-key movement inside one Tab stop is built; shortcuts are not.
+- [x] **Toolbar keyboard shortcuts** — let a page bind a key (e.g. `mod+s`) to a toolbar action, shown in its tooltip and announced, and run from anywhere on the page while the toolbar is there. The Toolbar's arrow-key movement inside one Tab stop is built; shortcuts are not. *Done: `shortcuts` on the ToolbarStore (`mod+b=bold`), `aria-keyshortcuts`, the keys in a Tooltip's new `shortcut` field and in the More menu; never while typing.*
 - [ ] **Chart** — line, bar and area charts in Spectrum's data-viz colors, with an accessible
   table behind them. The Showcase dashboard has a placeholder where one goes
   (`ChartPlaceholder` in `apps/docs/src/showcase/dashboard/dashboard.imba`); swap it in there.
@@ -61,11 +61,15 @@ sample still matches what the component renders.
   **Well** (the frame) and **Link** (the download); the old `imba-spectrum` one used all four,
   plus WaveSurfer for the waveform. **Dial** has landed, so the volume is the first to go, and
   the scrubber follows when Slider does.
-- [ ] **AssetCard**, **GalleryCard**, **AssetList** — the selection tick is a hand-drawn mark
+- [x] **AssetCard**, **GalleryCard**, **AssetList** — the selection tick is a hand-drawn mark
   (`asset-card.imba`, `gallery-card.imba`) and a bare `<input type='checkbox'>` on a list row
   (`asset-list.imba`, around the `ticked` handler), because Spectrum's checkbox lives in a
   package simba doesn't carry. Now that **Checkbox** is built, move all three onto it and drop
   the `role='checkbox'` the card carries by hand.
+  *Done: AssetList's rows and AssetCard's badge use simba's Checkbox. AssetCard keeps
+  `role='checkbox'` on the card — its badge is hidden until hover, so a checkbox inside could
+  never be reached by Tab — and the Checkbox in the badge only shows the state. GalleryCard
+  keeps its round mark, simba's own design, already drawn from the UI icon set.*
 - [ ] **ActionMenu** (`action-menu.imba`) — owns its popup: `ensurePopover`, `showPopover`,
   the roving focus and the outside-click close, ~90 lines. Wants **Popover** (the surface and
   its placement) and **Menu** / **MenuItem** (the list, the roles and the keyboard); keep
@@ -198,6 +202,6 @@ add the example to its page at the same time.
 
 add extra icons from imba-spectrum and loading indicators for loading indicator too
 expandable button icon doesn't look right 
-line height in mods panel should not become a color field
+- [x] line height in mods panel should not become a color field
 - [x] table expandable detail row only spans the first column — the table is divs with display: table-*, and a CSS table cell cannot span columns (aria-colspan only tells screen readers); draw the open detail another way so it runs across the whole table
 - [x] card has no href, so the home page's cards stay hand-built links — give Card an `href` (the whole card a link, as Spectrum's quiet cards are) and move the home cards onto it

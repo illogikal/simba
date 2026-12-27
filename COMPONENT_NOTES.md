@@ -4522,6 +4522,9 @@ than one language, where the label changes; the docs demo uses it.
 - The parsing, matching and both ways of writing a combo are in `lib/shortcuts.ts`, with unit
   tests in `test/shortcuts.test.ts`.
 
+A button the toolbar moves into its "More" menu keeps its shortcut, and its row shows the keys
+at the end, in the menu row's greyed `detail` (`Ctrl+U`), as a desktop app's menus do.
+
 A first version matched the label against every element with a store, and found the Tooltip
 around a button (it has the same label) before the button: the press still worked, but the
 tooltip never showed the keys. Tooltip hosts are now skipped, and `data-action` and id matches
