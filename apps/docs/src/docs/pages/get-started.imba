@@ -97,9 +97,10 @@ imba.mount <app>
 			<CodeBlock title='public/index.html' code='<html lang="en" dir="ltr" class="spectrum spectrum--light spectrum--medium">'>
 			<p> <Rich text=t("getStarted.theme.strings")>
 			<CodeBlock title='src/main.imba' code="""
-import \{ setStrings \} from 'simba'
+import \{ setStrings, stringsIn \} from 'simba'
 
-setStrings(loading: 'Wird geladen …', pending: 'läuft')
+setStrings(stringsIn('de')) # simba's own German
+setStrings(loading: 'Wird geladen …', pending: 'läuft') # or your own words
 """
 			>
 

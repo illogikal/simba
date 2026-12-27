@@ -141,5 +141,5 @@ export { registerIconPack, unregisterIconPack, setDefaultIconPack, defaultIconPa
 # Spectrum's own UI marks (chevron, cross, checkmark, dash, asterisk), which ship with the library
 export { uiIcon, UI_ICONS, UI_ICON_NAMES } from './lib/ui-icons.generated'
 export * from './theme/theme'
-export { strings, setStrings } from './lib/strings'
+export { strings, setStrings, stringsIn, stringLocales, englishStrings, stringTranslations } from './lib/strings'
 export { connectStore, storeActions, storeFactory, storeWarnings, watchStore, unwatchStore } from './lib/store-tag'

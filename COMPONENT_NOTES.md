@@ -1244,7 +1244,9 @@ or drop one without a thought for the people using it.
   `connectStore`: call them from `mount` and `unmount` to re-render on store changes.
   `connectStore` does this itself, so a component made by `bun run new` never needs them.
 - `setStrings({ loading, pending })` replaces the components' own English words. Call it once,
-  before creating stores; stores already made keep the words they have.
+  before creating stores; stores already made keep the words they have. simba's own
+  translations are in `lib/strings-translations.ts`: `setStrings(stringsIn('de'))`;
+  `englishStrings` is the English as shipped (setStrings never changes it).
 
 ## Bun / build gotchas
 
@@ -4349,6 +4351,12 @@ check then reported 1,201 references with no key. An ask carrying a `defaultValu
 one that may legitimately not exist (`seenOptional`), and the missing check skips those.
 
 ## simba translates 14 of its own 55 strings
+
+_Since then:_ the translations moved from the docs' `library` keys into the library itself
+(`packages/components/src/lib/strings-translations.ts`, exported from `simba/strings` as
+`stringTranslations`, `stringsIn`, `stringLocales`, `englishStrings`), so an app gets them without
+the docs site. German now has all 55 (taken from the framework, which had translated them); the
+other languages still have 14. The docs site and `strings:export` both read them from there.
 
 `bun run strings:export` writes the component library's own words — a ProgressCircle's label, a
 Pagination's "next", an AddressForm's field names — for another project to drop in, as a record per

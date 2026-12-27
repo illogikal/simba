@@ -20,7 +20,7 @@
  * test/i18n.test.ts checks every locale has exactly English's keys and placeholders.
  */
 import { I18n, type TranslateOptions } from "i18n-js";
-import { setStrings } from "simba";
+import { setStrings, stringsIn } from "simba";
 import { applyLanguage } from "simba/theme";
 // @ts-expect-error Imba module
 import { app } from "../app.store.imba";
@@ -150,24 +150,9 @@ export async function setLocale(code: string): Promise<boolean> {
 	return true;
 }
 
-/** The words simba's components use by default (a ProgressCircle's label, "Save pending"), in this language. */
+/** The words simba's components use by default (a ProgressCircle's label, "Save pending"), in this language: simba's own translations. */
 function setLibraryStrings(): void {
-	setStrings({
-		loading: i18n.t("library.loading"),
-		pending: i18n.t("library.pending"),
-		selected: i18n.t("library.selected"),
-		ago: i18n.t("library.ago"),
-		close: i18n.t("library.close"),
-		clear: i18n.t("library.clear"),
-		rejected: i18n.t("library.rejected"),
-		today: i18n.t("library.today"),
-		goToSelection: i18n.t("library.goToSelection"),
-		previousMonth: i18n.t("library.previousMonth"),
-		nextMonth: i18n.t("library.nextMonth"),
-		previousYear: i18n.t("library.previousYear"),
-		nextYear: i18n.t("library.nextYear"),
-		skip: i18n.t("library.skip"),
-	});
+	setStrings(stringsIn(i18n.locale));
 }
 
 /** The saved choice, else the browser's first language we have (exact, then by base: de-AT → de), else English. */
