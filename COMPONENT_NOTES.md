@@ -4418,3 +4418,15 @@ shared `watchWidth` observer) over empty, `aria-hidden` cells that carry the row
 shading. `contain: inline-size` on the cell was the first try and does nothing: size containment
 does not apply to table cells — and with the width observer it fed back, the column growing on
 every resize.
+
+## Dialog: the × and the buttons together
+
+Spectrum CSS hides `.spectrum-Dialog-buttonGroup` in a `--dismissable` dialog, as if the × were
+the only way out. A dialog with a form in it (framework-folder's "Change password") wants both, so
+a dismissable dialog now keeps its buttons whenever the page put some in `slot='buttons'`, and one
+without stays exactly as Spectrum draws it. The rules are in the Local styles of
+`dialog.styles.imba`. Imba's CSS parser has no `:has()` (`:has(> *)` is a compile error), so the
+tag reads after each render whether the slot holds an element and keeps that as the panel's
+`isn-Dialog--withButtons` class; a change renders once more. With buttons there the footer goes back
+to its own area beside them rather than the whole row. The × stays in Spectrum's `closeButton`
+area, top right, and the buttons bottom right; e2e "Dialog behaviour in the page" checks both.

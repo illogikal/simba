@@ -23,7 +23,8 @@ export default {
 			description: "Die Zeile unten, neben den Schaltflächen.",
 		},
 		dismissable: {
-			description: "Fügt das Schließkreuz hinzu und lässt einen Druck außerhalb des Dialogs schließen.",
+			description:
+				"Fügt das Schließkreuz hinzu und lässt einen Druck außerhalb des Dialogs schließen. Knöpfe im Slot „buttons“ bleiben dabei sichtbar.",
 		},
 		divider: {
 			description: "Zeichnet die Linie unter der Überschrift.",

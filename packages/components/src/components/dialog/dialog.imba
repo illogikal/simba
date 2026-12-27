@@ -14,6 +14,8 @@ export * from './dialog.store'
 #     <ButtonGroup slot='buttons'>…
 #
 #   <Dialog store=info dismissable heading='Release notes'>…       # a cross, no question
+#   <Dialog store=form dismissable heading='New password'>        # a cross *and* buttons:
+#     <ButtonGroup slot='buttons'>…                                 # Cancel / Save stay shown
 #   <Dialog store=sheet size='fullscreenTakeover'>…                # every pixel, for a phone
 #   <Dialog store=note modal=no>…                                  # the page stays live
 #
@@ -38,6 +40,7 @@ export tag Dialog
 
 	def rendered
 		reconcile!
+		markButtons!
 
 	# The store and the element can disagree — a page sets `open`, the reader presses Esc —
 	# and the element is the one that knows what the browser thinks. This settles the two in
@@ -83,6 +86,19 @@ export tag Dialog
 		store.hide!
 		emit('close')
 
+	# Whether the page put buttons in `slot='buttons'`. Only the DOM knows (a slot's content is
+	# the page's), so it is read after each render, and a change renders once more so the panel's
+	# `isn-Dialog--withButtons` class follows. The styles use it to show the buttons of a
+	# dismissable dialog beside its × (dialog.styles.imba).
+	#withButtons = no
+
+	def markButtons
+		return unless $buttons
+		const has = !!$buttons.firstElementChild
+		return if has == #withButtons
+		#withButtons = has
+		render!
+
 	def render
 		<self.spectrum-Dialog-host>
 			<dialog$dialog.spectrum-Dialog-element
@@ -93,6 +109,7 @@ export tag Dialog
 				@pointerdown=handlePointerdown
 			>
 				<div.spectrum-Dialog.spectrum-Dialog-panel.{store.sizeClass}
+					.isn-Dialog--withButtons=#withButtons
 					.spectrum-Dialog--dismissable=store.dismissable
 					.spectrum-Dialog--noDivider=(!store.showsDivider)
 				>
@@ -110,7 +127,7 @@ export tag Dialog
 							<slot> store.content
 						if store.footer
 							<div.spectrum-Dialog-footer> store.footer
-						<div.spectrum-Dialog-buttonGroup
+						<div$buttons.spectrum-Dialog-buttonGroup
 							.spectrum-Dialog-buttonGroup--noFooter=(!store.footer)
 						>
 							<slot name='buttons'>

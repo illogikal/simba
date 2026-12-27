@@ -91,7 +91,7 @@ function pickExport(entry: unknown, conditions: string[]): string | undefined {
 export function resolveForBrowser(specifier: string, root: string): string | undefined {
 	const match = /^((?:@[^/]+\/)?[^/]+)(\/.*)?$/.exec(specifier);
 	if (!match) return undefined;
-	const [, name, rest = ""] = match;
+	const [, name = "", rest = ""] = match;
 	let dir = root;
 	let pkgDir: string | undefined;
 	for (;;) {
@@ -172,7 +172,7 @@ export function imbaPlugin(platform: "node" | "browser" = "node", options: ImbaP
 		setup(build) {
 			if (appRoot) {
 				build.onResolve({ filter: PACKAGE_IMPORT }, ({ path, importer }) => {
-					if (!importer || !importer.startsWith(sep)) return undefined;
+					if (!importer?.startsWith(sep)) return undefined;
 					let real: string;
 					try {
 						real = realpathSync(importer);
