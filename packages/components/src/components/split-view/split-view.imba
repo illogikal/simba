@@ -3,6 +3,7 @@
 import './split-view.styles'
 import { SplitViewStore } from './split-view.store'
 import { connectStore } from '../../lib/store-tag'
+import { tabStop } from '../../lib/tab-stop'
 
 export * from './split-view.store'
 
@@ -111,6 +112,9 @@ export tag SplitView
 	# rendered after the panes, because that is where a slot puts whatever came with the tag, and
 	# `order` puts them back between the panes where they are looked at.
 	def rendered
+		# a bar that can't be dragged is no tab stop
+		for bar in (self.children or [])
+			tabStop(bar, store.canDrag) if bar.classList and bar.classList.contains('spectrum-SplitView-splitter')
 		const panes = paneElements
 		const found = Math.min(4, panes.length)
 		if found != #count and found > 0
@@ -147,7 +151,7 @@ export tag SplitView
 					.is-collapsed-end=(foldedAt(index) == 'end')
 					.is-dragged=(#dragging == index)
 					role='separator'
-					tabIndex=(store.canDrag ? '0' : null)
+					tabIndex=(store.canDrag ? 0 : -1)
 					ariaOrientation=store.orientation
 					ariaValueNow=String(Math.round(store.boundariesFor(#count)[index] or 0))
 					ariaValueMin=String(store.min)

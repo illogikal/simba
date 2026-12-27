@@ -75,10 +75,52 @@
 		"spectrum-AssetList-itemSelector: rgba(0, 0, 0, 0) | rgb(41, 41, 41) | rgb(41, 41, 41) | rgb(0, 0, 0)": {
 			"Selectable": "light ×4, express ×4"
 		},
+		"spectrum-Checkbox: rgba(0, 0, 0, 0) | rgb(41, 41, 41) | rgb(41, 41, 41) | rgb(0, 0, 0)": {
+			"Selectable": "light ×4, express ×4"
+		},
+		"spectrum-Checkbox-input: rgba(0, 0, 0, 0) | rgb(41, 41, 41) | rgb(41, 41, 41) | rgb(0, 0, 0)": {
+			"Selectable": "light ×4, express ×4"
+		},
+		"spectrum-Checkbox-box: rgba(0, 0, 0, 0) | rgb(41, 41, 41) | rgb(41, 41, 41) | rgb(0, 0, 0)": {
+			"Selectable": "light ×4, express ×4"
+		},
+		"spectrum-Checkbox-checkmark: rgba(0, 0, 0, 0) | rgb(248, 248, 248) | rgb(248, 248, 248) | rgb(248, 248, 248)": {
+			"Selectable": "light ×4, express ×4"
+		},
+		"spectrum-UIIcon--large: rgba(0, 0, 0, 0) | rgb(248, 248, 248) | rgb(248, 248, 248) | rgb(248, 248, 248)": {
+			"Selectable": "light ×8, express ×8"
+		},
+		"spectrum-UIIcon--medium: rgba(0, 0, 0, 0) | rgb(248, 248, 248) | rgb(248, 248, 248) | rgb(248, 248, 248)": {
+			"Selectable": "light ×8, express ×8"
+		},
+		"spectrum-Checkbox-partialCheckmark: rgba(0, 0, 0, 0) | rgb(248, 248, 248) | rgb(248, 248, 248) | rgb(248, 248, 248)": {
+			"Selectable": "light ×4, express ×4"
+		},
 		"spectrum-AssetList-item: rgba(59, 99, 251, 0.1) | rgb(41, 41, 41) | rgb(41, 41, 41) | rgb(0, 0, 0)": {
 			"Selectable": "light, express"
 		},
 		"spectrum-AssetList-itemSelector: rgba(0, 0, 0, 0) | rgb(219, 219, 219) | rgb(219, 219, 219) | rgb(0, 0, 0)": {
+			"Selectable": "dark ×4"
+		},
+		"spectrum-Checkbox: rgba(0, 0, 0, 0) | rgb(219, 219, 219) | rgb(219, 219, 219) | rgb(0, 0, 0)": {
+			"Selectable": "dark ×4"
+		},
+		"spectrum-Checkbox-input: rgba(0, 0, 0, 0) | rgb(219, 219, 219) | rgb(219, 219, 219) | rgb(0, 0, 0)": {
+			"Selectable": "dark ×4"
+		},
+		"spectrum-Checkbox-box: rgba(0, 0, 0, 0) | rgb(219, 219, 219) | rgb(219, 219, 219) | rgb(0, 0, 0)": {
+			"Selectable": "dark ×4"
+		},
+		"spectrum-Checkbox-checkmark: rgba(0, 0, 0, 0) | rgb(27, 27, 27) | rgb(27, 27, 27) | rgb(27, 27, 27)": {
+			"Selectable": "dark ×4"
+		},
+		"spectrum-UIIcon--large: rgba(0, 0, 0, 0) | rgb(27, 27, 27) | rgb(27, 27, 27) | rgb(27, 27, 27)": {
+			"Selectable": "dark ×8"
+		},
+		"spectrum-UIIcon--medium: rgba(0, 0, 0, 0) | rgb(27, 27, 27) | rgb(27, 27, 27) | rgb(27, 27, 27)": {
+			"Selectable": "dark ×8"
+		},
+		"spectrum-Checkbox-partialCheckmark: rgba(0, 0, 0, 0) | rgb(27, 27, 27) | rgb(27, 27, 27) | rgb(27, 27, 27)": {
 			"Selectable": "dark ×4"
 		},
 		"spectrum-AssetList-item: rgba(64, 105, 253, 0.15) | rgb(219, 219, 219) | rgb(219, 219, 219) | rgb(0, 0, 0)": {

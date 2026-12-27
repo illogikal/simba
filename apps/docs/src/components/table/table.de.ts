@@ -36,7 +36,7 @@ export default {
 		},
 		sortable: {
 			description:
-				"Erlaubt das Sortieren der Spalten: Ein Druck auf den Kopf einer Spalte sortiert die Zeilen danach, ein weiterer kehrt die Reihenfolge um.",
+				"Erlaubt das Sortieren der Spalten: Ein Druck auf den Kopf einer Spalte sortiert die Zeilen danach, ein weiterer kehrt die Reihenfolge um. Mit den Schlüsseln einiger Spalten (`sortable='name, size'`) sortieren nur diese; die anderen Köpfe bleiben schlicht.",
 		},
 		sortRows: {
 			description:

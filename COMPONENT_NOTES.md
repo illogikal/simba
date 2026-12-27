@@ -4472,3 +4472,66 @@ host, not on the host the test finds.
 Full runs, same machine (two cores): 33m40s before, 27m20s and 26m00s with `settle` at six
 tests at a time, 25m42s at four. Four is as fast as six on two cores and puts less load on the
 heavy pages, so `bun run e2e` now runs four at a time.
+
+## Mods panel: a line height set to a variable stayed a font field
+
+`isColor` counted any `var(--…)` override as a color, so that a color hook set to another
+variable keeps the color field. A line height set to `var(--spectrum-line-height-100)` matched
+that rule first and turned into a color field. A typeface part or a length is now never a
+color, whatever its override reads as (`mods-panel.imba`).
+
+## AssetCard and AssetList on simba's Checkbox
+
+- **AssetList:** the row's tick was the browser's bare `<input type='checkbox'>`, styled down.
+  It is simba's Checkbox now (size M), which is also the `.spectrum-Checkbox` Spectrum's list
+  rules expect in the row; its hidden label is the row's name, and its click stops at it, since
+  ticking a row is not opening it.
+- **AssetCard:** the corner badge draws simba's Checkbox, as Spectrum's own markup does, in
+  place of a lone checkmark icon. The card stays the control (`role='checkbox'`, the click and
+  the keys), as Spectrum Web Components' card does, so the Checkbox only shows the state: its
+  badge is `aria-hidden` and the Checkbox is `inert`, which keeps it out of the tab order and
+  lets a click on it land on the card. Making the inner Checkbox the control instead does not
+  work with Spectrum's CSS: an unpicked card's badge is `display: none` until hover, so its
+  checkbox could never be reached by Tab.
+- **GalleryCard** is unchanged: its mark is a round ring of simba's own design (there is no
+  Spectrum gallery card), and its tick was already the UI icon set's `Checkmark100`. A square
+  checkbox would be a different design, not the same one built better.
+
+None of the three draws an icon by hand any more; TODO's "hand-drawn mark" was already out of
+date for the cards.
+
+## Toolbar: keyboard shortcuts
+
+`shortcuts` on the ToolbarStore: `mod+s=Save, mod+shift+z=Redo`, one per line or
+comma-separated. `mod` is ⌘ on a Mac and Ctrl elsewhere. The right-hand side names a control by
+its `data-action`, its id, or its label (any case). `data-action` is the one for a page in more
+than one language, where the label changes; the docs demo uses it.
+
+- **One listener for every toolbar**, on the document, added while some toolbar on the page has
+  shortcuts. A toolbar answers only while it is drawn, not inert, and not behind a modal dialog
+  it is not in.
+- **Never while typing:** nothing fires while focus is in a text field, whatever the modifiers
+  (the owner's call). A disabled control is not pressed. A control moved into the "More" menu
+  still is: its button is pressed where it is hidden.
+- **Said, not only done:** the control's focusable element gets `aria-keyshortcuts` (in ARIA's
+  words: `Control+B`, `Meta+Shift+Z`), and a Tooltip around it gets a new `shortcut` field,
+  shown after the label (`⌘B` on a Mac, `Ctrl+B` elsewhere) in an `aria-hidden` `<kbd>`, since
+  a screen reader already has the keys from `aria-keyshortcuts`.
+- **Letters and digits match by key position** (`KeyS`, `Digit1`), other keys by name: Option
+  on a Mac turns `s` into `ß`, and Shift turns `1` into `!`.
+- The parsing, matching and both ways of writing a combo are in `lib/shortcuts.ts`, with unit
+  tests in `test/shortcuts.test.ts`.
+
+A first version matched the label against every element with a store, and found the Tooltip
+around a button (it has the same label) before the button: the press still worked, but the
+tooltip never showed the keys. Tooltip hosts are now skipped, and `data-action` and id matches
+are tried before labels.
+
+## TextArea's `fullWidth` widened only its host
+
+`.spectrum-TextArea.is-full-width` set the host to the full width, but the box inside
+(`.spectrum-TextArea-field` and its textarea) kept Spectrum's 240 px, so nothing a person could
+see got wider. TextField never had this: its field is `inline-size: 100%` always. The box now
+follows the host when `fullWidth` is set, which widens the Showcase's Forms and Mail text areas
+(both asked for it). Found while putting a text area under the Toolbar demo, whose buttons now
+toggle bold, italic and underline on it.

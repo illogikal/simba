@@ -72,10 +72,12 @@ export const TableStore = types.model('TableStore', {
 	# headers, the way a <table> reads, rather than `grid`, which tells a screen reader to expect
 	# arrow keys, ticking and editing. Sorting still works; ticking rows doesn't belong in one.
 	plain: types.optional(types.boolean, no)
-	# Whether the columns can be sorted: a press on a column's head sorts by it, a second press
-	# turns it round. The table puts its own rows in that order, by `sorts` where the page gave a
-	# column a function, and as people read otherwise (`naturalSort`).
-	sortable: types.optional(types.boolean, no)
+	# Which columns can be sorted: `yes` for every one, or the keys of some, as a list
+	# ('name, size'); the others' heads are plain, and a press on them does nothing. A press on a
+	# sortable column's head sorts by it, a second press turns it round. The table puts its own
+	# rows in that order, by `sorts` where the page gave a column a function, and as people read
+	# otherwise (`naturalSort`).
+	sortable: types.optional(types.union(types.boolean, types.string), '')
 	# Whether the table reorders its own rows when sorted. Off for a page that sorts them itself —
 	# on a server, say, a page at a time — and only wants to hear which column and which way.
 	sortRows: types.optional(types.boolean, yes)
@@ -109,6 +111,27 @@ export const TableStore = types.model('TableStore', {
 		get columnItems # type: { key: string, name: string }[]
 			parseColumns(store.columns)
 
+		# Every column sorts: `yes`, or the word 'true' as an address or an attribute gives it.
+		get sortsAll # type: boolean
+			store.sortable == yes or store.sortable == 'true'
+
+		# The keys `sortable` names, or null when it is every column or none.
+		get sortableKeys # type: string[] | null
+			return null if store.sortsAll or typeof store.sortable != 'string'
+			asList(store.sortable)
+
+		# Whether any column sorts, which makes the head a row of buttons.
+		get anySortable # type: boolean
+			const keys = store.sortableKeys
+			keys ? keys.length > 0 : store.sortsAll
+
+		# Whether this column's head sorts the table.
+		canSort: do(key)
+			return no unless key and store.anySortable
+			const keys = store.sortableKeys
+			keys ? keys.includes(key) : yes
+		# type: (key: string) => boolean
+
 		get rowItems # type: { key: string, cells: string[], detail: string }[]
 			parseRows(store.rows)
 
@@ -119,7 +142,7 @@ export const TableStore = types.model('TableStore', {
 		# sort turns its answer round. Rows the sort can't tell apart keep their written order.
 		sortedRows: do(sorts = null) # type: (sorts?: Record<string, Function> | null) => { key: string, cells: string[], detail: string }[]
 			const rows = store.rowItems
-			return rows unless store.sortable and store.sortRows and store.sortColumn
+			return rows unless store.sortRows and store.canSort(store.sortColumn)
 			const at = store.columnItems.findIndex(do $1.key == store.sortColumn)
 			return rows if at < 0
 			const own = sorts and sorts[store.sortColumn]
@@ -181,13 +204,14 @@ export const TableStore = types.model('TableStore', {
 
 		# What a column's head says about the sort: 'asc', 'desc', or nothing at all.
 		sortOf: do(key)
-			return '' unless store.sortable and store.sortColumn == key
+			return '' unless store.canSort(key) and store.sortColumn == key
 			store.sortDirection
 		# type: (key: string) => string
 
-		# What `aria-sort` should be for a column, which is what a screen reader reads out.
+		# What `aria-sort` should be for a column, which is what a screen reader reads out: nothing
+		# for a column that doesn't sort.
 		ariaSortOf: do(key)
-			return null unless store.sortable
+			return null unless store.canSort(key)
 			return 'none' unless store.sortColumn == key
 			store.sortDirection == 'asc' ? 'ascending' : 'descending'
 		# type: (key: string) => string | null
@@ -199,7 +223,7 @@ export const TableStore = types.model('TableStore', {
 		# Sorts by a column: the first press sorts up, a second press on the same column turns
 		# it around. `sortedRows` is what puts the rows in that order.
 		sortBy: do(key)
-			return unless store.sortable and key
+			return unless store.canSort(key)
 			if store.sortColumn == key
 				store.set('sortDirection', store.sortDirection == 'asc' ? 'desc' : 'asc')
 			else

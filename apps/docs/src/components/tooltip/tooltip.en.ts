@@ -35,6 +35,10 @@ export default {
 		open: {
 			description: "Whether it is showing. Set it to keep a tooltip up for a tour or a screenshot.",
 		},
+		shortcut: {
+			description:
+				"The keys that press the trigger, shown after the label. A Toolbar with shortcuts fills this in for the controls it binds.",
+		},
 	},
 	presets: {
 		notice: "Notice",
@@ -50,6 +54,7 @@ export default {
 		info: "Info",
 		positive: "Positive",
 		negative: "Negative",
+		shortcut: "With a shortcut",
 	},
 	slots: {
 		default: "The control it is for: its first child, which it describes with aria-describedby.",

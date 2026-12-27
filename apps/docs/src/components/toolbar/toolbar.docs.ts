@@ -14,20 +14,26 @@ export const toolbarDocs = defineDocs({
 		size: { type: "enum", default: "auto", example: "S", group: "appearance", options: enumOptions(TOOLBAR_SIZES) },
 		overflow: { type: "boolean", default: false, group: "behaviour" },
 		moreLabel: { type: "string", default: "More", group: "accessibility" },
+		shortcuts: { type: "string", default: "", group: "behaviour" },
 	},
 	presets: [
 		{ id: "default", values: { label: "Formatting" } },
 		{ id: "plainTabbing", values: { label: "Formatting", plainTabbing: true } },
 		{ id: "small", values: { label: "Formatting", size: "S" } },
 		{ id: "overflow", values: { label: "Formatting", overflow: true } },
+		{ id: "shortcuts", values: { label: "Formatting", shortcuts: "mod+b=bold, mod+i=italic, mod+u=underline" } },
 	],
 	slots: ["default"],
 	sample: {
-		imports: ["import { ActionButton } from 'simba/action-button'"],
+		imports: ["import { ActionButton } from 'simba/action-button'", "import { Tooltip } from 'simba/tooltip'"],
+		// each icon-only button in a tooltip, which is where a shortcut is shown
 		children: [
-			"<ActionButton icon='TextBold' label='Bold' hideLabel quiet>",
-			"<ActionButton icon='TextItalic' label='Italic' hideLabel quiet>",
-			"<ActionButton icon='TextUnderline' label='Underline' hideLabel quiet>",
+			"<Tooltip label='Bold'>",
+			"\t<ActionButton icon='TextBold' label='Bold' hideLabel quiet data-action='bold'>",
+			"<Tooltip label='Italic'>",
+			"\t<ActionButton icon='TextItalic' label='Italic' hideLabel quiet data-action='italic'>",
+			"<Tooltip label='Underline'>",
+			"\t<ActionButton icon='TextUnderline' label='Underline' hideLabel quiet data-action='underline'>",
 		],
 	},
 });

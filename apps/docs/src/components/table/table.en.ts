@@ -37,7 +37,7 @@ export default {
 		},
 		sortable: {
 			description:
-				"Lets the columns be sorted: pressing a column's head sorts the rows by it, and pressing it again turns them round.",
+				"Lets the columns be sorted: pressing a column's head sorts the rows by it, and pressing it again turns them round. Give the keys of some columns instead (`sortable='name, size'`) and only those sort; the other heads stay plain.",
 		},
 		sortRows: {
 			description:

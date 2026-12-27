@@ -243,5 +243,27 @@
 				"height": 8
 			}
 		]
+	},
+	"With a shortcut": {
+		"top": 0,
+		"height": 25,
+		"parts": [
+			{
+				"part": "spectrum-Tooltip-label",
+				"top": 4,
+				"height": 16
+			},
+			{
+				"part": "spectrum-Tooltip-shortcut",
+				"top": 5,
+				"height": 16
+			},
+			{
+				"part": "spectrum-Tooltip-tip",
+				"top": 25,
+				"width": 8,
+				"height": 8
+			}
+		]
 	}
 }

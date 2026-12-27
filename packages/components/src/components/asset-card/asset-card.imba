@@ -5,7 +5,8 @@ import '../../lib/press.styles'
 import { AssetCardStore } from './asset-card.store'
 import { Asset, createAssetStore } from '../asset/asset'
 import { connectStore } from '../../lib/store-tag'
-import { uiIcon, uiIconBox } from '../../lib/ui-icons.generated'
+import { tabStop } from '../../lib/tab-stop'
+import { Checkbox } from '../checkbox/checkbox'
 
 export * from './asset-card.store'
 
@@ -20,19 +21,6 @@ export * from './asset-card.store'
 # `select` with the new state. The card does not decide what being picked means — it says so
 # and leaves the rest to the app, the same way the action bar does with its close button.
 export tag AssetCard
-	# Spectrum's own checkbox lives in a package simba doesn't carry, and a card needs one mark
-	# rather than a whole control: the indicator is a box with a checkmark drawn in it.
-	def checkmark
-		<svg.spectrum-UIIcon.spectrum-UIIcon-Checkmark75
-			viewBox=uiIconBox('Checkmark75')
-			aria-hidden='true'
-			focusable='false'
-		>
-			for part in uiIcon('Checkmark75')
-				<path d=part.d transform=part.transform
-					.spectrum-UIIcon--medium=(part.scale == 'medium')
-					.spectrum-UIIcon--large=(part.scale == 'large')
-				>
 	def pick
 		return unless store.selectable
 		store.toggle!
@@ -43,6 +31,10 @@ export tag AssetCard
 		if e.key == 'Enter' or e.key == ' '
 			e.preventDefault!
 			pick!
+
+	# A card that can't be picked is a picture with words, not a control: no tab stop at all.
+	def rendered
+		tabStop(self, store.selectable)
 
 	get assetStore
 		# one store, kept in step with the card's own fields
@@ -57,7 +49,7 @@ export tag AssetCard
 		role=(store.selectable ? 'checkbox' : null)
 		ariaChecked=(store.selectable ? String(store.selected) : null)
 		ariaLabel=(store.selectable ? store.accessibleLabel : null)
-		tabIndex=(store.selectable ? 0 : null)
+		tabIndex=(store.selectable ? 0 : -1)
 		@click=pick
 		@keydown=onkeydown
 	>
@@ -68,7 +60,17 @@ export tag AssetCard
 					if store.selection == 'ordered'
 						<span.spectrum-AssetCard-selectionOrder> store.shownOrder
 					else
-						checkmark!
+						# Spectrum's own markup: a checkbox in the corner badge. The card is the
+						# control (it is the checkbox to a screen reader, and takes the click and
+						# the keys), so this one only shows the state — out of the tab order and
+						# the reading, and `inert` lets a click on it land on the card.
+						<Checkbox.spectrum-AssetCard-checkbox
+							checked=store.selected
+							emphasized=yes
+							hideLabel=yes
+							label=store.accessibleLabel
+							inert=yes
+						>
 			<Asset.spectrum-AssetCard-asset store=assetStore>
 		<div.spectrum-AssetCard-header>
 			<div.spectrum-AssetCard-title> store.title

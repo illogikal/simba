@@ -19,6 +19,11 @@ global css .spectrum-TextArea.is-full-width
 	display: flex
 	inline-size: 100%
 
+# and the box itself across that width: without this the host grew and the box inside it kept
+# Spectrum's own width (240px), so `fullWidth` widened nothing a person could see
+global css .spectrum-TextArea.is-full-width .spectrum-TextArea-field, .spectrum-TextArea.is-full-width .spectrum-TextArea-input
+	inline-size: 100%
+
 # The name and what is left of the character limit share a row, the limit at the end.
 global css .spectrum-TextArea-labelRow
 	display: flex

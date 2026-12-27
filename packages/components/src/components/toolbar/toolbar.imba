@@ -5,6 +5,7 @@ import { ToolbarStore } from './toolbar.store'
 import { connectStore, setByProp } from '../../lib/store-tag'
 import { applyLayoutVars, layoutSpacing, unwatchWidth, watchWidth } from '../../lib/layout'
 import { ActionMenu, ActionMenuItem } from '../action-menu/action-menu'
+import { comboAria, comboLabel, isMacPlatform, matchesCombo } from '../../lib/shortcuts'
 
 export * from './toolbar.store'
 
@@ -42,6 +43,16 @@ def nameOf el
 	const button = el.querySelector('button, a')
 	(button and button.getAttribute('aria-label')) or el.textContent.trim!
 
+# The toolbars on the page with shortcuts, and the one listener that serves them all.
+const withShortcuts = new Set
+let listening = no
+def pressShortcut e
+	return if e.defaultPrevented or e.repeat or e.isComposing
+	# never while someone is typing: their keys are theirs, modifier or not
+	return if typesText(globalThis.document.activeElement) or typesText(e.target)
+	for toolbar of withShortcuts
+		return if toolbar.runShortcut(e)
+
 export tag Toolbar
 	#current = null
 	# the buttons moved into the "More" menu, in their order: { el, label, disabled }
@@ -64,15 +75,85 @@ export tag Toolbar
 	# toolbar so it can be given back.
 	def mount
 		watchWidth(self) do fit!
+		syncShortcuts!
 
 	def unmount
 		unwatchWidth(self)
+		withShortcuts.delete(self)
+		if !withShortcuts.size and listening
+			globalThis.document.removeEventListener('keydown', pressShortcut)
+			listening = no
+
+	# Shortcuts: the toolbar listens on the page only while it has some, and only while it is on
+	# the page — one listener for every toolbar, added once.
+	def syncShortcuts
+		if store.shortcutList.length and self.isConnected
+			withShortcuts.add(self)
+			unless listening
+				globalThis.document.addEventListener('keydown', pressShortcut)
+				listening = yes
+		else
+			withShortcuts.delete(self)
+
+	# Whether this toolbar can be reached at all: drawn, not inert, and not behind a modal dialog
+	# it is not in.
+	get reachable
+		return no unless self.isConnected and self.getClientRects().length > 0
+		return no if self.closest('[inert]')
+		const modal = globalThis.document.querySelector('dialog[open]:modal')
+		!modal or modal.contains(self)
+
+	# The control a binding names: by its `data-action`, its id, or its label (as the "More" menu
+	# shows it, any case). `data-action` is for a page in more than one language, where the label
+	# changes with it and an id has to be unique on the page.
+	def controlFor action
+		const wanted = action.toLowerCase!
+		# the controls only: not a Tooltip around one (it has a label too), nor anything in a popup
+		const controls = Array.from(self.querySelectorAll('*')).filter do(el)
+			el.store and !el.classList.contains('spectrum-Tooltip-host') and el.closest('.spectrum-Toolbar') == self and !el.closest('[popover], .spectrum-Popover, .spectrum-Toolbar-more')
+		controls.find(do $1.getAttribute('data-action') == action or $1.id == action) or controls.find(do String(nameOf($1) or '').toLowerCase! == wanted) or null
+
+	# The element that takes the press and the focus inside a control.
+	def pressable control
+		return null unless control
+		control.matches(FOCUSABLE) ? control : control.querySelector(FOCUSABLE)
+
+	def runShortcut e
+		return no unless reachable
+		const mac = isMacPlatform!
+		for binding in store.shortcutList when matchesCombo(binding.combo, e, mac)
+			const target = pressable(controlFor(binding.action))
+			continue unless target
+			return no if target.disabled or target.getAttribute('aria-disabled') == 'true'
+			e.preventDefault!
+			target.click!
+			return yes
+		no
+
+	# Each bound control says its shortcut: `aria-keyshortcuts` on the element that takes focus,
+	# and the keys in its tooltip, if it has one (a Tooltip around it whose `shortcut` the page
+	# didn't set itself).
+	def labelShortcuts
+		const mac = isMacPlatform!
+		for binding in store.shortcutList
+			const control = controlFor(binding.action)
+			const target = pressable(control)
+			continue unless target
+			const aria = comboAria(binding.combo, mac)
+			target.setAttribute('aria-keyshortcuts', aria) unless target.getAttribute('aria-keyshortcuts') == aria
+			const tip = control.closest('.spectrum-Tooltip-host')
+			continue unless tip and tip.store and tip.closest('.spectrum-Toolbar') == self
+			continue if setByProp(tip, 'shortcut')
+			const shown = comboLabel(binding.combo, mac)
+			tip.store.set('shortcut', shown) unless tip.store.shortcut == shown
 
 	def rendered
 		applyLayoutVars(self, { '--spectrum-toolbar-gap': layoutSpacing(store.gap) })
 		sizeControls!
 		fit!
 		rove!
+		syncShortcuts!
+		labelShortcuts!
 
 	# The toolbar's size, for every control in it that was given none (a control that was keeps
 	# its own). Written to the control's store rather than through its prop, so it isn't taken

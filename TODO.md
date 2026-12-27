@@ -199,5 +199,5 @@ add the example to its page at the same time.
 add extra icons from imba-spectrum and loading indicators for loading indicator too
 expandable button icon doesn't look right 
 line height in mods panel should not become a color field
-table expandable detail row only spans the first column — the table is divs with display: table-*, and a CSS table cell cannot span columns (aria-colspan only tells screen readers); draw the open detail another way so it runs across the whole table
-card has no href, so the home page's cards stay hand-built links — give Card an `href` (the whole card a link, as Spectrum's quiet cards are) and move the home cards onto it
+- [x] table expandable detail row only spans the first column — the table is divs with display: table-*, and a CSS table cell cannot span columns (aria-colspan only tells screen readers); draw the open detail another way so it runs across the whole table
+- [x] card has no href, so the home page's cards stay hand-built links — give Card an `href` (the whole card a link, as Spectrum's quiet cards are) and move the home cards onto it

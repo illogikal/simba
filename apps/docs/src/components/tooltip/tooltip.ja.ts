@@ -33,6 +33,10 @@ export default {
 		open: {
 			description: "表示中かどうか。ツアーやスクリーンショットのために表示したままにするときに設定します。",
 		},
+		shortcut: {
+			description:
+				"トリガーを押すキー。ラベルの後に表示されます。ショートカットを持つツールバーは、割り当てた操作にこれを自動で入れます。",
+		},
 	},
 	presets: {
 		notice: "注意",
@@ -48,6 +52,7 @@ export default {
 		info: "情報",
 		positive: "成功",
 		negative: "エラー",
+		shortcut: "ショートカット付き",
 	},
 	slots: {
 		default: "対象のコントロール。最初の子要素で、aria-describedby で説明を関連付けます。",

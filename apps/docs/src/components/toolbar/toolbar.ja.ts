@@ -26,12 +26,17 @@ export default {
 		plainTabbing: {
 			description: "矢印キー移動をやめ、すべての操作を個別の Tab 停止点にします。",
 		},
+		shortcuts: {
+			description:
+				"ツールバーがある間、ページのどこからでも操作を押すキー：mod+s=Save、1行に1つかカンマ区切り。右側は操作の data-action、id、またはラベル。mod は Mac では ⌘、それ以外では Ctrl。テキスト欄に入力中は動きません。",
+		},
 	},
 	presets: {
 		small: "小さい操作",
 		overflow: "その他メニュー",
 		default: "矢印キー",
 		plainTabbing: "操作ごとに Tab",
+		shortcuts: "キーボードショートカット",
 	},
 	slots: {
 		default: "並び順どおりの操作。",
@@ -44,5 +49,7 @@ export default {
 		body: "本文",
 		heading: "見出し",
 		find: "検索",
+		text: "サンプルテキスト",
+		sample: "上の太字・斜体・下線を押すと、この文字が変わります。",
 	},
 };

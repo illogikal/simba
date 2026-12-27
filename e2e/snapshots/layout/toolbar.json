@@ -4,28 +4,9 @@
 		"height": 25,
 		"parts": [
 			{
-				"part": "spectrum-ActionButton-host",
-				"top": 0,
-				"width": 24,
-				"height": 24
-			},
-			{
-				"part": "spectrum-ActionButton",
-				"top": 0,
-				"width": 24,
-				"height": 24
-			},
-			{
-				"part": "spectrum-ActionButton-icon",
-				"top": 4,
-				"width": 16,
-				"height": 16
-			},
-			{
-				"part": "spectrum-ActionButton-status",
-				"top": -1,
-				"width": 1,
-				"height": 1
+				"part": "spectrum-Tooltip-host",
+				"top": -296,
+				"height": 0
 			},
 			{
 				"part": "spectrum-ActionButton-host",
@@ -52,6 +33,32 @@
 				"height": 1
 			},
 			{
+				"part": "spectrum-Tooltip-popup",
+				"top": -296,
+				"height": 0
+			},
+			{
+				"part": "spectrum-Tooltip",
+				"top": -296,
+				"height": 0
+			},
+			{
+				"part": "spectrum-Tooltip-label",
+				"top": -296,
+				"height": 0
+			},
+			{
+				"part": "spectrum-Tooltip-tip",
+				"top": -296,
+				"width": 0,
+				"height": 0
+			},
+			{
+				"part": "spectrum-Tooltip-host",
+				"top": -296,
+				"height": 0
+			},
+			{
 				"part": "spectrum-ActionButton-host",
 				"top": 0,
 				"width": 24,
@@ -74,6 +81,77 @@
 				"top": -1,
 				"width": 1,
 				"height": 1
+			},
+			{
+				"part": "spectrum-Tooltip-popup",
+				"top": -296,
+				"height": 0
+			},
+			{
+				"part": "spectrum-Tooltip",
+				"top": -296,
+				"height": 0
+			},
+			{
+				"part": "spectrum-Tooltip-label",
+				"top": -296,
+				"height": 0
+			},
+			{
+				"part": "spectrum-Tooltip-tip",
+				"top": -296,
+				"width": 0,
+				"height": 0
+			},
+			{
+				"part": "spectrum-Tooltip-host",
+				"top": -296,
+				"height": 0
+			},
+			{
+				"part": "spectrum-ActionButton-host",
+				"top": 0,
+				"width": 24,
+				"height": 24
+			},
+			{
+				"part": "spectrum-ActionButton",
+				"top": 0,
+				"width": 24,
+				"height": 24
+			},
+			{
+				"part": "spectrum-ActionButton-icon",
+				"top": 4,
+				"width": 16,
+				"height": 16
+			},
+			{
+				"part": "spectrum-ActionButton-status",
+				"top": -1,
+				"width": 1,
+				"height": 1
+			},
+			{
+				"part": "spectrum-Tooltip-popup",
+				"top": -296,
+				"height": 0
+			},
+			{
+				"part": "spectrum-Tooltip",
+				"top": -296,
+				"height": 0
+			},
+			{
+				"part": "spectrum-Tooltip-label",
+				"top": -296,
+				"height": 0
+			},
+			{
+				"part": "spectrum-Tooltip-tip",
+				"top": -296,
+				"width": 0,
+				"height": 0
 			},
 			{
 				"part": "spectrum-Picker-host",
@@ -103,7 +181,7 @@
 			},
 			{
 				"part": "spectrum-UIIcon--large",
-				"top": -351,
+				"top": -296,
 				"width": 0,
 				"height": 0
 			},
@@ -115,120 +193,120 @@
 			},
 			{
 				"part": "spectrum-Popover-host",
-				"top": -351,
+				"top": -296,
 				"height": 0
 			},
 			{
 				"part": "spectrum-Popover-popup",
-				"top": -351,
+				"top": -296,
 				"height": 0
 			},
 			{
 				"part": "spectrum-Popover",
-				"top": -351,
+				"top": -296,
 				"height": 0
 			},
 			{
 				"part": "spectrum-Picker-menu",
-				"top": -351,
+				"top": -296,
 				"height": 0
 			},
 			{
 				"part": "spectrum-Menu-item",
-				"top": -351,
+				"top": -296,
 				"height": 0
 			},
 			{
 				"part": "spectrum-Menu-itemCheckbox",
-				"top": -351,
+				"top": -296,
 				"width": 0,
 				"height": 0
 			},
 			{
 				"part": "spectrum-Checkbox-box",
-				"top": -351,
+				"top": -296,
 				"width": 0,
 				"height": 0
 			},
 			{
 				"part": "spectrum-Checkbox-checkmark",
-				"top": -351,
+				"top": -296,
 				"width": 0,
 				"height": 0
 			},
 			{
 				"part": "spectrum-UIIcon--large",
-				"top": -351,
+				"top": -296,
 				"width": 0,
 				"height": 0
 			},
 			{
 				"part": "spectrum-UIIcon--medium",
-				"top": -351,
+				"top": -296,
 				"width": 0,
 				"height": 0
 			},
 			{
 				"part": "spectrum-Menu-checkmark",
-				"top": -351,
+				"top": -296,
 				"width": 0,
 				"height": 0
 			},
 			{
 				"part": "spectrum-UIIcon--large",
-				"top": -351,
+				"top": -296,
 				"width": 0,
 				"height": 0
 			},
 			{
 				"part": "spectrum-UIIcon--medium",
-				"top": -351,
+				"top": -296,
 				"width": 0,
 				"height": 0
 			},
 			{
 				"part": "spectrum-Menu-itemLabel",
-				"top": -351,
+				"top": -296,
 				"height": 0
 			},
 			{
 				"part": "spectrum-Menu-item",
-				"top": -351,
+				"top": -296,
 				"height": 0
 			},
 			{
 				"part": "spectrum-Menu-itemCheckbox",
-				"top": -351,
+				"top": -296,
 				"width": 0,
 				"height": 0
 			},
 			{
 				"part": "spectrum-Checkbox-box",
-				"top": -351,
+				"top": -296,
 				"width": 0,
 				"height": 0
 			},
 			{
 				"part": "spectrum-Checkbox-checkmark",
-				"top": -351,
+				"top": -296,
 				"width": 0,
 				"height": 0
 			},
 			{
 				"part": "spectrum-UIIcon--large",
-				"top": -351,
+				"top": -296,
 				"width": 0,
 				"height": 0
 			},
 			{
 				"part": "spectrum-UIIcon--medium",
-				"top": -351,
+				"top": -296,
 				"width": 0,
 				"height": 0
 			},
 			{
 				"part": "spectrum-Menu-itemLabel",
-				"top": -351,
+				"top": -296,
 				"height": 0
 			},
 			{
@@ -274,62 +352,62 @@
 			},
 			{
 				"part": "spectrum-Popover-host",
-				"top": -351,
+				"top": -296,
 				"height": 0
 			},
 			{
 				"part": "spectrum-Popover-popup",
-				"top": -351,
+				"top": -296,
 				"height": 0
 			},
 			{
 				"part": "spectrum-Popover",
-				"top": -351,
+				"top": -296,
 				"height": 0
 			},
 			{
 				"part": "spectrum-Menu",
-				"top": -351,
+				"top": -296,
 				"height": 0
 			},
 			{
 				"part": "spectrum-Menu-item",
-				"top": -351,
+				"top": -296,
 				"height": 0
 			},
 			{
 				"part": "spectrum-Menu-itemCheckbox",
-				"top": -351,
+				"top": -296,
 				"width": 0,
 				"height": 0
 			},
 			{
 				"part": "spectrum-Checkbox-box",
-				"top": -351,
+				"top": -296,
 				"width": 0,
 				"height": 0
 			},
 			{
 				"part": "spectrum-Checkbox-checkmark",
-				"top": -351,
+				"top": -296,
 				"width": 0,
 				"height": 0
 			},
 			{
 				"part": "spectrum-UIIcon--large",
-				"top": -351,
+				"top": -296,
 				"width": 0,
 				"height": 0
 			},
 			{
 				"part": "spectrum-UIIcon--medium",
-				"top": -351,
+				"top": -296,
 				"width": 0,
 				"height": 0
 			},
 			{
 				"part": "spectrum-Menu-itemLabel",
-				"top": -351,
+				"top": -296,
 				"height": 0
 			}
 		]
@@ -339,28 +417,9 @@
 		"height": 25,
 		"parts": [
 			{
-				"part": "spectrum-ActionButton-host",
-				"top": 0,
-				"width": 24,
-				"height": 24
-			},
-			{
-				"part": "spectrum-ActionButton",
-				"top": 0,
-				"width": 24,
-				"height": 24
-			},
-			{
-				"part": "spectrum-ActionButton-icon",
-				"top": 4,
-				"width": 16,
-				"height": 16
-			},
-			{
-				"part": "spectrum-ActionButton-status",
-				"top": -1,
-				"width": 1,
-				"height": 1
+				"part": "spectrum-Tooltip-host",
+				"top": -296,
+				"height": 0
 			},
 			{
 				"part": "spectrum-ActionButton-host",
@@ -387,6 +446,32 @@
 				"height": 1
 			},
 			{
+				"part": "spectrum-Tooltip-popup",
+				"top": -296,
+				"height": 0
+			},
+			{
+				"part": "spectrum-Tooltip",
+				"top": -296,
+				"height": 0
+			},
+			{
+				"part": "spectrum-Tooltip-label",
+				"top": -296,
+				"height": 0
+			},
+			{
+				"part": "spectrum-Tooltip-tip",
+				"top": -296,
+				"width": 0,
+				"height": 0
+			},
+			{
+				"part": "spectrum-Tooltip-host",
+				"top": -296,
+				"height": 0
+			},
+			{
 				"part": "spectrum-ActionButton-host",
 				"top": 0,
 				"width": 24,
@@ -409,6 +494,77 @@
 				"top": -1,
 				"width": 1,
 				"height": 1
+			},
+			{
+				"part": "spectrum-Tooltip-popup",
+				"top": -296,
+				"height": 0
+			},
+			{
+				"part": "spectrum-Tooltip",
+				"top": -296,
+				"height": 0
+			},
+			{
+				"part": "spectrum-Tooltip-label",
+				"top": -296,
+				"height": 0
+			},
+			{
+				"part": "spectrum-Tooltip-tip",
+				"top": -296,
+				"width": 0,
+				"height": 0
+			},
+			{
+				"part": "spectrum-Tooltip-host",
+				"top": -296,
+				"height": 0
+			},
+			{
+				"part": "spectrum-ActionButton-host",
+				"top": 0,
+				"width": 24,
+				"height": 24
+			},
+			{
+				"part": "spectrum-ActionButton",
+				"top": 0,
+				"width": 24,
+				"height": 24
+			},
+			{
+				"part": "spectrum-ActionButton-icon",
+				"top": 4,
+				"width": 16,
+				"height": 16
+			},
+			{
+				"part": "spectrum-ActionButton-status",
+				"top": -1,
+				"width": 1,
+				"height": 1
+			},
+			{
+				"part": "spectrum-Tooltip-popup",
+				"top": -296,
+				"height": 0
+			},
+			{
+				"part": "spectrum-Tooltip",
+				"top": -296,
+				"height": 0
+			},
+			{
+				"part": "spectrum-Tooltip-label",
+				"top": -296,
+				"height": 0
+			},
+			{
+				"part": "spectrum-Tooltip-tip",
+				"top": -296,
+				"width": 0,
+				"height": 0
 			},
 			{
 				"part": "spectrum-Picker-host",
@@ -438,7 +594,7 @@
 			},
 			{
 				"part": "spectrum-UIIcon--large",
-				"top": -351,
+				"top": -296,
 				"width": 0,
 				"height": 0
 			},
@@ -450,120 +606,120 @@
 			},
 			{
 				"part": "spectrum-Popover-host",
-				"top": -351,
+				"top": -296,
 				"height": 0
 			},
 			{
 				"part": "spectrum-Popover-popup",
-				"top": -351,
+				"top": -296,
 				"height": 0
 			},
 			{
 				"part": "spectrum-Popover",
-				"top": -351,
+				"top": -296,
 				"height": 0
 			},
 			{
 				"part": "spectrum-Picker-menu",
-				"top": -351,
+				"top": -296,
 				"height": 0
 			},
 			{
 				"part": "spectrum-Menu-item",
-				"top": -351,
+				"top": -296,
 				"height": 0
 			},
 			{
 				"part": "spectrum-Menu-itemCheckbox",
-				"top": -351,
+				"top": -296,
 				"width": 0,
 				"height": 0
 			},
 			{
 				"part": "spectrum-Checkbox-box",
-				"top": -351,
+				"top": -296,
 				"width": 0,
 				"height": 0
 			},
 			{
 				"part": "spectrum-Checkbox-checkmark",
-				"top": -351,
+				"top": -296,
 				"width": 0,
 				"height": 0
 			},
 			{
 				"part": "spectrum-UIIcon--large",
-				"top": -351,
+				"top": -296,
 				"width": 0,
 				"height": 0
 			},
 			{
 				"part": "spectrum-UIIcon--medium",
-				"top": -351,
+				"top": -296,
 				"width": 0,
 				"height": 0
 			},
 			{
 				"part": "spectrum-Menu-checkmark",
-				"top": -351,
+				"top": -296,
 				"width": 0,
 				"height": 0
 			},
 			{
 				"part": "spectrum-UIIcon--large",
-				"top": -351,
+				"top": -296,
 				"width": 0,
 				"height": 0
 			},
 			{
 				"part": "spectrum-UIIcon--medium",
-				"top": -351,
+				"top": -296,
 				"width": 0,
 				"height": 0
 			},
 			{
 				"part": "spectrum-Menu-itemLabel",
-				"top": -351,
+				"top": -296,
 				"height": 0
 			},
 			{
 				"part": "spectrum-Menu-item",
-				"top": -351,
+				"top": -296,
 				"height": 0
 			},
 			{
 				"part": "spectrum-Menu-itemCheckbox",
-				"top": -351,
+				"top": -296,
 				"width": 0,
 				"height": 0
 			},
 			{
 				"part": "spectrum-Checkbox-box",
-				"top": -351,
+				"top": -296,
 				"width": 0,
 				"height": 0
 			},
 			{
 				"part": "spectrum-Checkbox-checkmark",
-				"top": -351,
+				"top": -296,
 				"width": 0,
 				"height": 0
 			},
 			{
 				"part": "spectrum-UIIcon--large",
-				"top": -351,
+				"top": -296,
 				"width": 0,
 				"height": 0
 			},
 			{
 				"part": "spectrum-UIIcon--medium",
-				"top": -351,
+				"top": -296,
 				"width": 0,
 				"height": 0
 			},
 			{
 				"part": "spectrum-Menu-itemLabel",
-				"top": -351,
+				"top": -296,
 				"height": 0
 			},
 			{
@@ -609,62 +765,62 @@
 			},
 			{
 				"part": "spectrum-Popover-host",
-				"top": -351,
+				"top": -296,
 				"height": 0
 			},
 			{
 				"part": "spectrum-Popover-popup",
-				"top": -351,
+				"top": -296,
 				"height": 0
 			},
 			{
 				"part": "spectrum-Popover",
-				"top": -351,
+				"top": -296,
 				"height": 0
 			},
 			{
 				"part": "spectrum-Menu",
-				"top": -351,
+				"top": -296,
 				"height": 0
 			},
 			{
 				"part": "spectrum-Menu-item",
-				"top": -351,
+				"top": -296,
 				"height": 0
 			},
 			{
 				"part": "spectrum-Menu-itemCheckbox",
-				"top": -351,
+				"top": -296,
 				"width": 0,
 				"height": 0
 			},
 			{
 				"part": "spectrum-Checkbox-box",
-				"top": -351,
+				"top": -296,
 				"width": 0,
 				"height": 0
 			},
 			{
 				"part": "spectrum-Checkbox-checkmark",
-				"top": -351,
+				"top": -296,
 				"width": 0,
 				"height": 0
 			},
 			{
 				"part": "spectrum-UIIcon--large",
-				"top": -351,
+				"top": -296,
 				"width": 0,
 				"height": 0
 			},
 			{
 				"part": "spectrum-UIIcon--medium",
-				"top": -351,
+				"top": -296,
 				"width": 0,
 				"height": 0
 			},
 			{
 				"part": "spectrum-Menu-itemLabel",
-				"top": -351,
+				"top": -296,
 				"height": 0
 			}
 		]
@@ -674,28 +830,9 @@
 		"height": 25,
 		"parts": [
 			{
-				"part": "spectrum-ActionButton-host",
-				"top": 0,
-				"width": 24,
-				"height": 24
-			},
-			{
-				"part": "spectrum-ActionButton",
-				"top": 0,
-				"width": 24,
-				"height": 24
-			},
-			{
-				"part": "spectrum-ActionButton-icon",
-				"top": 4,
-				"width": 16,
-				"height": 16
-			},
-			{
-				"part": "spectrum-ActionButton-status",
-				"top": -1,
-				"width": 1,
-				"height": 1
+				"part": "spectrum-Tooltip-host",
+				"top": -296,
+				"height": 0
 			},
 			{
 				"part": "spectrum-ActionButton-host",
@@ -722,6 +859,32 @@
 				"height": 1
 			},
 			{
+				"part": "spectrum-Tooltip-popup",
+				"top": -296,
+				"height": 0
+			},
+			{
+				"part": "spectrum-Tooltip",
+				"top": -296,
+				"height": 0
+			},
+			{
+				"part": "spectrum-Tooltip-label",
+				"top": -296,
+				"height": 0
+			},
+			{
+				"part": "spectrum-Tooltip-tip",
+				"top": -296,
+				"width": 0,
+				"height": 0
+			},
+			{
+				"part": "spectrum-Tooltip-host",
+				"top": -296,
+				"height": 0
+			},
+			{
 				"part": "spectrum-ActionButton-host",
 				"top": 0,
 				"width": 24,
@@ -744,6 +907,77 @@
 				"top": -1,
 				"width": 1,
 				"height": 1
+			},
+			{
+				"part": "spectrum-Tooltip-popup",
+				"top": -296,
+				"height": 0
+			},
+			{
+				"part": "spectrum-Tooltip",
+				"top": -296,
+				"height": 0
+			},
+			{
+				"part": "spectrum-Tooltip-label",
+				"top": -296,
+				"height": 0
+			},
+			{
+				"part": "spectrum-Tooltip-tip",
+				"top": -296,
+				"width": 0,
+				"height": 0
+			},
+			{
+				"part": "spectrum-Tooltip-host",
+				"top": -296,
+				"height": 0
+			},
+			{
+				"part": "spectrum-ActionButton-host",
+				"top": 0,
+				"width": 24,
+				"height": 24
+			},
+			{
+				"part": "spectrum-ActionButton",
+				"top": 0,
+				"width": 24,
+				"height": 24
+			},
+			{
+				"part": "spectrum-ActionButton-icon",
+				"top": 4,
+				"width": 16,
+				"height": 16
+			},
+			{
+				"part": "spectrum-ActionButton-status",
+				"top": -1,
+				"width": 1,
+				"height": 1
+			},
+			{
+				"part": "spectrum-Tooltip-popup",
+				"top": -296,
+				"height": 0
+			},
+			{
+				"part": "spectrum-Tooltip",
+				"top": -296,
+				"height": 0
+			},
+			{
+				"part": "spectrum-Tooltip-label",
+				"top": -296,
+				"height": 0
+			},
+			{
+				"part": "spectrum-Tooltip-tip",
+				"top": -296,
+				"width": 0,
+				"height": 0
 			},
 			{
 				"part": "spectrum-Picker-host",
@@ -773,7 +1007,7 @@
 			},
 			{
 				"part": "spectrum-UIIcon--large",
-				"top": -351,
+				"top": -296,
 				"width": 0,
 				"height": 0
 			},
@@ -785,120 +1019,120 @@
 			},
 			{
 				"part": "spectrum-Popover-host",
-				"top": -351,
+				"top": -296,
 				"height": 0
 			},
 			{
 				"part": "spectrum-Popover-popup",
-				"top": -351,
+				"top": -296,
 				"height": 0
 			},
 			{
 				"part": "spectrum-Popover",
-				"top": -351,
+				"top": -296,
 				"height": 0
 			},
 			{
 				"part": "spectrum-Picker-menu",
-				"top": -351,
+				"top": -296,
 				"height": 0
 			},
 			{
 				"part": "spectrum-Menu-item",
-				"top": -351,
+				"top": -296,
 				"height": 0
 			},
 			{
 				"part": "spectrum-Menu-itemCheckbox",
-				"top": -351,
+				"top": -296,
 				"width": 0,
 				"height": 0
 			},
 			{
 				"part": "spectrum-Checkbox-box",
-				"top": -351,
+				"top": -296,
 				"width": 0,
 				"height": 0
 			},
 			{
 				"part": "spectrum-Checkbox-checkmark",
-				"top": -351,
+				"top": -296,
 				"width": 0,
 				"height": 0
 			},
 			{
 				"part": "spectrum-UIIcon--large",
-				"top": -351,
+				"top": -296,
 				"width": 0,
 				"height": 0
 			},
 			{
 				"part": "spectrum-UIIcon--medium",
-				"top": -351,
+				"top": -296,
 				"width": 0,
 				"height": 0
 			},
 			{
 				"part": "spectrum-Menu-checkmark",
-				"top": -351,
+				"top": -296,
 				"width": 0,
 				"height": 0
 			},
 			{
 				"part": "spectrum-UIIcon--large",
-				"top": -351,
+				"top": -296,
 				"width": 0,
 				"height": 0
 			},
 			{
 				"part": "spectrum-UIIcon--medium",
-				"top": -351,
+				"top": -296,
 				"width": 0,
 				"height": 0
 			},
 			{
 				"part": "spectrum-Menu-itemLabel",
-				"top": -351,
+				"top": -296,
 				"height": 0
 			},
 			{
 				"part": "spectrum-Menu-item",
-				"top": -351,
+				"top": -296,
 				"height": 0
 			},
 			{
 				"part": "spectrum-Menu-itemCheckbox",
-				"top": -351,
+				"top": -296,
 				"width": 0,
 				"height": 0
 			},
 			{
 				"part": "spectrum-Checkbox-box",
-				"top": -351,
+				"top": -296,
 				"width": 0,
 				"height": 0
 			},
 			{
 				"part": "spectrum-Checkbox-checkmark",
-				"top": -351,
+				"top": -296,
 				"width": 0,
 				"height": 0
 			},
 			{
 				"part": "spectrum-UIIcon--large",
-				"top": -351,
+				"top": -296,
 				"width": 0,
 				"height": 0
 			},
 			{
 				"part": "spectrum-UIIcon--medium",
-				"top": -351,
+				"top": -296,
 				"width": 0,
 				"height": 0
 			},
 			{
 				"part": "spectrum-Menu-itemLabel",
-				"top": -351,
+				"top": -296,
 				"height": 0
 			},
 			{
@@ -944,62 +1178,62 @@
 			},
 			{
 				"part": "spectrum-Popover-host",
-				"top": -351,
+				"top": -296,
 				"height": 0
 			},
 			{
 				"part": "spectrum-Popover-popup",
-				"top": -351,
+				"top": -296,
 				"height": 0
 			},
 			{
 				"part": "spectrum-Popover",
-				"top": -351,
+				"top": -296,
 				"height": 0
 			},
 			{
 				"part": "spectrum-Menu",
-				"top": -351,
+				"top": -296,
 				"height": 0
 			},
 			{
 				"part": "spectrum-Menu-item",
-				"top": -351,
+				"top": -296,
 				"height": 0
 			},
 			{
 				"part": "spectrum-Menu-itemCheckbox",
-				"top": -351,
+				"top": -296,
 				"width": 0,
 				"height": 0
 			},
 			{
 				"part": "spectrum-Checkbox-box",
-				"top": -351,
+				"top": -296,
 				"width": 0,
 				"height": 0
 			},
 			{
 				"part": "spectrum-Checkbox-checkmark",
-				"top": -351,
+				"top": -296,
 				"width": 0,
 				"height": 0
 			},
 			{
 				"part": "spectrum-UIIcon--large",
-				"top": -351,
+				"top": -296,
 				"width": 0,
 				"height": 0
 			},
 			{
 				"part": "spectrum-UIIcon--medium",
-				"top": -351,
+				"top": -296,
 				"width": 0,
 				"height": 0
 			},
 			{
 				"part": "spectrum-Menu-itemLabel",
-				"top": -351,
+				"top": -296,
 				"height": 0
 			}
 		]
@@ -1009,28 +1243,9 @@
 		"height": 25,
 		"parts": [
 			{
-				"part": "spectrum-ActionButton-host",
-				"top": 0,
-				"width": 24,
-				"height": 24
-			},
-			{
-				"part": "spectrum-ActionButton",
-				"top": 0,
-				"width": 24,
-				"height": 24
-			},
-			{
-				"part": "spectrum-ActionButton-icon",
-				"top": 4,
-				"width": 16,
-				"height": 16
-			},
-			{
-				"part": "spectrum-ActionButton-status",
-				"top": -1,
-				"width": 1,
-				"height": 1
+				"part": "spectrum-Tooltip-host",
+				"top": -296,
+				"height": 0
 			},
 			{
 				"part": "spectrum-ActionButton-host",
@@ -1057,6 +1272,32 @@
 				"height": 1
 			},
 			{
+				"part": "spectrum-Tooltip-popup",
+				"top": -296,
+				"height": 0
+			},
+			{
+				"part": "spectrum-Tooltip",
+				"top": -296,
+				"height": 0
+			},
+			{
+				"part": "spectrum-Tooltip-label",
+				"top": -296,
+				"height": 0
+			},
+			{
+				"part": "spectrum-Tooltip-tip",
+				"top": -296,
+				"width": 0,
+				"height": 0
+			},
+			{
+				"part": "spectrum-Tooltip-host",
+				"top": -296,
+				"height": 0
+			},
+			{
 				"part": "spectrum-ActionButton-host",
 				"top": 0,
 				"width": 24,
@@ -1079,6 +1320,77 @@
 				"top": -1,
 				"width": 1,
 				"height": 1
+			},
+			{
+				"part": "spectrum-Tooltip-popup",
+				"top": -296,
+				"height": 0
+			},
+			{
+				"part": "spectrum-Tooltip",
+				"top": -296,
+				"height": 0
+			},
+			{
+				"part": "spectrum-Tooltip-label",
+				"top": -296,
+				"height": 0
+			},
+			{
+				"part": "spectrum-Tooltip-tip",
+				"top": -296,
+				"width": 0,
+				"height": 0
+			},
+			{
+				"part": "spectrum-Tooltip-host",
+				"top": -296,
+				"height": 0
+			},
+			{
+				"part": "spectrum-ActionButton-host",
+				"top": 0,
+				"width": 24,
+				"height": 24
+			},
+			{
+				"part": "spectrum-ActionButton",
+				"top": 0,
+				"width": 24,
+				"height": 24
+			},
+			{
+				"part": "spectrum-ActionButton-icon",
+				"top": 4,
+				"width": 16,
+				"height": 16
+			},
+			{
+				"part": "spectrum-ActionButton-status",
+				"top": -1,
+				"width": 1,
+				"height": 1
+			},
+			{
+				"part": "spectrum-Tooltip-popup",
+				"top": -296,
+				"height": 0
+			},
+			{
+				"part": "spectrum-Tooltip",
+				"top": -296,
+				"height": 0
+			},
+			{
+				"part": "spectrum-Tooltip-label",
+				"top": -296,
+				"height": 0
+			},
+			{
+				"part": "spectrum-Tooltip-tip",
+				"top": -296,
+				"width": 0,
+				"height": 0
 			},
 			{
 				"part": "spectrum-Picker-host",
@@ -1108,7 +1420,7 @@
 			},
 			{
 				"part": "spectrum-UIIcon--large",
-				"top": -351,
+				"top": -296,
 				"width": 0,
 				"height": 0
 			},
@@ -1120,120 +1432,120 @@
 			},
 			{
 				"part": "spectrum-Popover-host",
-				"top": -351,
+				"top": -296,
 				"height": 0
 			},
 			{
 				"part": "spectrum-Popover-popup",
-				"top": -351,
+				"top": -296,
 				"height": 0
 			},
 			{
 				"part": "spectrum-Popover",
-				"top": -351,
+				"top": -296,
 				"height": 0
 			},
 			{
 				"part": "spectrum-Picker-menu",
-				"top": -351,
+				"top": -296,
 				"height": 0
 			},
 			{
 				"part": "spectrum-Menu-item",
-				"top": -351,
+				"top": -296,
 				"height": 0
 			},
 			{
 				"part": "spectrum-Menu-itemCheckbox",
-				"top": -351,
+				"top": -296,
 				"width": 0,
 				"height": 0
 			},
 			{
 				"part": "spectrum-Checkbox-box",
-				"top": -351,
+				"top": -296,
 				"width": 0,
 				"height": 0
 			},
 			{
 				"part": "spectrum-Checkbox-checkmark",
-				"top": -351,
+				"top": -296,
 				"width": 0,
 				"height": 0
 			},
 			{
 				"part": "spectrum-UIIcon--large",
-				"top": -351,
+				"top": -296,
 				"width": 0,
 				"height": 0
 			},
 			{
 				"part": "spectrum-UIIcon--medium",
-				"top": -351,
+				"top": -296,
 				"width": 0,
 				"height": 0
 			},
 			{
 				"part": "spectrum-Menu-checkmark",
-				"top": -351,
+				"top": -296,
 				"width": 0,
 				"height": 0
 			},
 			{
 				"part": "spectrum-UIIcon--large",
-				"top": -351,
+				"top": -296,
 				"width": 0,
 				"height": 0
 			},
 			{
 				"part": "spectrum-UIIcon--medium",
-				"top": -351,
+				"top": -296,
 				"width": 0,
 				"height": 0
 			},
 			{
 				"part": "spectrum-Menu-itemLabel",
-				"top": -351,
+				"top": -296,
 				"height": 0
 			},
 			{
 				"part": "spectrum-Menu-item",
-				"top": -351,
+				"top": -296,
 				"height": 0
 			},
 			{
 				"part": "spectrum-Menu-itemCheckbox",
-				"top": -351,
+				"top": -296,
 				"width": 0,
 				"height": 0
 			},
 			{
 				"part": "spectrum-Checkbox-box",
-				"top": -351,
+				"top": -296,
 				"width": 0,
 				"height": 0
 			},
 			{
 				"part": "spectrum-Checkbox-checkmark",
-				"top": -351,
+				"top": -296,
 				"width": 0,
 				"height": 0
 			},
 			{
 				"part": "spectrum-UIIcon--large",
-				"top": -351,
+				"top": -296,
 				"width": 0,
 				"height": 0
 			},
 			{
 				"part": "spectrum-UIIcon--medium",
-				"top": -351,
+				"top": -296,
 				"width": 0,
 				"height": 0
 			},
 			{
 				"part": "spectrum-Menu-itemLabel",
-				"top": -351,
+				"top": -296,
 				"height": 0
 			},
 			{
@@ -1279,140 +1591,568 @@
 			},
 			{
 				"part": "spectrum-Popover-host",
-				"top": -351,
+				"top": -296,
 				"height": 0
 			},
 			{
 				"part": "spectrum-Popover-popup",
-				"top": -351,
+				"top": -296,
 				"height": 0
 			},
 			{
 				"part": "spectrum-Popover",
-				"top": -351,
+				"top": -296,
 				"height": 0
 			},
 			{
 				"part": "spectrum-Menu",
-				"top": -351,
+				"top": -296,
 				"height": 0
 			},
 			{
 				"part": "spectrum-Menu-item",
-				"top": -351,
+				"top": -296,
 				"height": 0
 			},
 			{
 				"part": "spectrum-Menu-itemCheckbox",
-				"top": -351,
+				"top": -296,
 				"width": 0,
 				"height": 0
 			},
 			{
 				"part": "spectrum-Checkbox-box",
-				"top": -351,
+				"top": -296,
 				"width": 0,
 				"height": 0
 			},
 			{
 				"part": "spectrum-Checkbox-checkmark",
-				"top": -351,
+				"top": -296,
 				"width": 0,
 				"height": 0
 			},
 			{
 				"part": "spectrum-UIIcon--large",
-				"top": -351,
+				"top": -296,
 				"width": 0,
 				"height": 0
 			},
 			{
 				"part": "spectrum-UIIcon--medium",
-				"top": -351,
+				"top": -296,
 				"width": 0,
 				"height": 0
 			},
 			{
 				"part": "spectrum-Menu-itemLabel",
-				"top": -351,
+				"top": -296,
 				"height": 0
 			},
 			{
 				"part": "spectrum-Toolbar-more",
-				"top": -351,
+				"top": -296,
 				"width": 0,
 				"height": 0
 			},
 			{
 				"part": "spectrum-ActionMenu-trigger",
-				"top": -351,
+				"top": -296,
 				"width": 0,
 				"height": 0
 			},
 			{
 				"part": "spectrum-ActionButton-host",
-				"top": -351,
+				"top": -296,
 				"width": 0,
 				"height": 0
 			},
 			{
 				"part": "spectrum-ActionButton",
-				"top": -351,
+				"top": -296,
 				"width": 0,
 				"height": 0
 			},
 			{
 				"part": "spectrum-ActionButton-hold",
-				"top": -351,
+				"top": -296,
 				"width": 0,
 				"height": 0
 			},
 			{
 				"part": "spectrum-UIIcon--large",
-				"top": -351,
+				"top": -296,
 				"width": 0,
 				"height": 0
 			},
 			{
 				"part": "spectrum-UIIcon--medium",
-				"top": -351,
+				"top": -296,
 				"width": 0,
 				"height": 0
 			},
 			{
 				"part": "spectrum-ActionButton-icon",
-				"top": -351,
+				"top": -296,
 				"width": 0,
 				"height": 0
 			},
 			{
 				"part": "spectrum-ActionButton-status",
-				"top": -351,
+				"top": -296,
 				"width": 0,
 				"height": 0
 			},
 			{
 				"part": "spectrum-Popover-host",
-				"top": -351,
+				"top": -296,
 				"width": 0,
 				"height": 0
 			},
 			{
 				"part": "spectrum-Popover-popup",
-				"top": -351,
+				"top": -296,
 				"width": 0,
 				"height": 0
 			},
 			{
 				"part": "spectrum-Popover",
-				"top": -351,
+				"top": -296,
 				"width": 0,
 				"height": 0
 			},
 			{
 				"part": "spectrum-Menu",
-				"top": -351,
+				"top": -296,
 				"width": 0,
+				"height": 0
+			}
+		]
+	},
+	"Keyboard shortcuts": {
+		"top": 0,
+		"height": 25,
+		"parts": [
+			{
+				"part": "spectrum-Tooltip-host",
+				"top": -296,
+				"height": 0
+			},
+			{
+				"part": "spectrum-ActionButton-host",
+				"top": 0,
+				"width": 24,
+				"height": 24
+			},
+			{
+				"part": "spectrum-ActionButton",
+				"top": 0,
+				"width": 24,
+				"height": 24
+			},
+			{
+				"part": "spectrum-ActionButton-icon",
+				"top": 4,
+				"width": 16,
+				"height": 16
+			},
+			{
+				"part": "spectrum-ActionButton-status",
+				"top": -1,
+				"width": 1,
+				"height": 1
+			},
+			{
+				"part": "spectrum-Tooltip-popup",
+				"top": -296,
+				"height": 0
+			},
+			{
+				"part": "spectrum-Tooltip",
+				"top": -296,
+				"height": 0
+			},
+			{
+				"part": "spectrum-Tooltip-label",
+				"top": -296,
+				"height": 0
+			},
+			{
+				"part": "spectrum-Tooltip-shortcut",
+				"top": -296,
+				"height": 0
+			},
+			{
+				"part": "spectrum-Tooltip-tip",
+				"top": -296,
+				"width": 0,
+				"height": 0
+			},
+			{
+				"part": "spectrum-Tooltip-host",
+				"top": -296,
+				"height": 0
+			},
+			{
+				"part": "spectrum-ActionButton-host",
+				"top": 0,
+				"width": 24,
+				"height": 24
+			},
+			{
+				"part": "spectrum-ActionButton",
+				"top": 0,
+				"width": 24,
+				"height": 24
+			},
+			{
+				"part": "spectrum-ActionButton-icon",
+				"top": 4,
+				"width": 16,
+				"height": 16
+			},
+			{
+				"part": "spectrum-ActionButton-status",
+				"top": -1,
+				"width": 1,
+				"height": 1
+			},
+			{
+				"part": "spectrum-Tooltip-popup",
+				"top": -296,
+				"height": 0
+			},
+			{
+				"part": "spectrum-Tooltip",
+				"top": -296,
+				"height": 0
+			},
+			{
+				"part": "spectrum-Tooltip-label",
+				"top": -296,
+				"height": 0
+			},
+			{
+				"part": "spectrum-Tooltip-shortcut",
+				"top": -296,
+				"height": 0
+			},
+			{
+				"part": "spectrum-Tooltip-tip",
+				"top": -296,
+				"width": 0,
+				"height": 0
+			},
+			{
+				"part": "spectrum-Tooltip-host",
+				"top": -296,
+				"height": 0
+			},
+			{
+				"part": "spectrum-ActionButton-host",
+				"top": 0,
+				"width": 24,
+				"height": 24
+			},
+			{
+				"part": "spectrum-ActionButton",
+				"top": 0,
+				"width": 24,
+				"height": 24
+			},
+			{
+				"part": "spectrum-ActionButton-icon",
+				"top": 4,
+				"width": 16,
+				"height": 16
+			},
+			{
+				"part": "spectrum-ActionButton-status",
+				"top": -1,
+				"width": 1,
+				"height": 1
+			},
+			{
+				"part": "spectrum-Tooltip-popup",
+				"top": -296,
+				"height": 0
+			},
+			{
+				"part": "spectrum-Tooltip",
+				"top": -296,
+				"height": 0
+			},
+			{
+				"part": "spectrum-Tooltip-label",
+				"top": -296,
+				"height": 0
+			},
+			{
+				"part": "spectrum-Tooltip-shortcut",
+				"top": -296,
+				"height": 0
+			},
+			{
+				"part": "spectrum-Tooltip-tip",
+				"top": -296,
+				"width": 0,
+				"height": 0
+			},
+			{
+				"part": "spectrum-Picker-host",
+				"top": 0,
+				"height": 25
+			},
+			{
+				"part": "spectrum-FieldLabel",
+				"top": 0,
+				"height": 25
+			},
+			{
+				"part": "spectrum-Picker",
+				"top": 0,
+				"height": 24
+			},
+			{
+				"part": "spectrum-Picker-label",
+				"top": 0,
+				"height": 24
+			},
+			{
+				"part": "spectrum-Picker-menuIcon",
+				"top": 7,
+				"width": 10,
+				"height": 10
+			},
+			{
+				"part": "spectrum-UIIcon--large",
+				"top": -296,
+				"width": 0,
+				"height": 0
+			},
+			{
+				"part": "spectrum-UIIcon--medium",
+				"top": 9,
+				"width": 10,
+				"height": 6
+			},
+			{
+				"part": "spectrum-Popover-host",
+				"top": -296,
+				"height": 0
+			},
+			{
+				"part": "spectrum-Popover-popup",
+				"top": -296,
+				"height": 0
+			},
+			{
+				"part": "spectrum-Popover",
+				"top": -296,
+				"height": 0
+			},
+			{
+				"part": "spectrum-Picker-menu",
+				"top": -296,
+				"height": 0
+			},
+			{
+				"part": "spectrum-Menu-item",
+				"top": -296,
+				"height": 0
+			},
+			{
+				"part": "spectrum-Menu-itemCheckbox",
+				"top": -296,
+				"width": 0,
+				"height": 0
+			},
+			{
+				"part": "spectrum-Checkbox-box",
+				"top": -296,
+				"width": 0,
+				"height": 0
+			},
+			{
+				"part": "spectrum-Checkbox-checkmark",
+				"top": -296,
+				"width": 0,
+				"height": 0
+			},
+			{
+				"part": "spectrum-UIIcon--large",
+				"top": -296,
+				"width": 0,
+				"height": 0
+			},
+			{
+				"part": "spectrum-UIIcon--medium",
+				"top": -296,
+				"width": 0,
+				"height": 0
+			},
+			{
+				"part": "spectrum-Menu-checkmark",
+				"top": -296,
+				"width": 0,
+				"height": 0
+			},
+			{
+				"part": "spectrum-UIIcon--large",
+				"top": -296,
+				"width": 0,
+				"height": 0
+			},
+			{
+				"part": "spectrum-UIIcon--medium",
+				"top": -296,
+				"width": 0,
+				"height": 0
+			},
+			{
+				"part": "spectrum-Menu-itemLabel",
+				"top": -296,
+				"height": 0
+			},
+			{
+				"part": "spectrum-Menu-item",
+				"top": -296,
+				"height": 0
+			},
+			{
+				"part": "spectrum-Menu-itemCheckbox",
+				"top": -296,
+				"width": 0,
+				"height": 0
+			},
+			{
+				"part": "spectrum-Checkbox-box",
+				"top": -296,
+				"width": 0,
+				"height": 0
+			},
+			{
+				"part": "spectrum-Checkbox-checkmark",
+				"top": -296,
+				"width": 0,
+				"height": 0
+			},
+			{
+				"part": "spectrum-UIIcon--large",
+				"top": -296,
+				"width": 0,
+				"height": 0
+			},
+			{
+				"part": "spectrum-UIIcon--medium",
+				"top": -296,
+				"width": 0,
+				"height": 0
+			},
+			{
+				"part": "spectrum-Menu-itemLabel",
+				"top": -296,
+				"height": 0
+			},
+			{
+				"part": "spectrum-Spacer",
+				"top": 12,
+				"width": 91,
+				"height": 0
+			},
+			{
+				"part": "spectrum-Search-host",
+				"top": 0,
+				"height": 24
+			},
+			{
+				"part": "spectrum-Search",
+				"top": 0,
+				"width": 240,
+				"height": 24
+			},
+			{
+				"part": "spectrum-Textfield",
+				"top": 0,
+				"width": 240,
+				"height": 24
+			},
+			{
+				"part": "spectrum-Search-icon",
+				"top": 4,
+				"width": 16,
+				"height": 16
+			},
+			{
+				"part": "spectrum-Textfield-input",
+				"top": 0,
+				"width": 240,
+				"height": 24
+			},
+			{
+				"part": "spectrum-Search-clearButton",
+				"top": 12,
+				"width": 0,
+				"height": 0
+			},
+			{
+				"part": "spectrum-Popover-host",
+				"top": -296,
+				"height": 0
+			},
+			{
+				"part": "spectrum-Popover-popup",
+				"top": -296,
+				"height": 0
+			},
+			{
+				"part": "spectrum-Popover",
+				"top": -296,
+				"height": 0
+			},
+			{
+				"part": "spectrum-Menu",
+				"top": -296,
+				"height": 0
+			},
+			{
+				"part": "spectrum-Menu-item",
+				"top": -296,
+				"height": 0
+			},
+			{
+				"part": "spectrum-Menu-itemCheckbox",
+				"top": -296,
+				"width": 0,
+				"height": 0
+			},
+			{
+				"part": "spectrum-Checkbox-box",
+				"top": -296,
+				"width": 0,
+				"height": 0
+			},
+			{
+				"part": "spectrum-Checkbox-checkmark",
+				"top": -296,
+				"width": 0,
+				"height": 0
+			},
+			{
+				"part": "spectrum-UIIcon--large",
+				"top": -296,
+				"width": 0,
+				"height": 0
+			},
+			{
+				"part": "spectrum-UIIcon--medium",
+				"top": -296,
+				"width": 0,
+				"height": 0
+			},
+			{
+				"part": "spectrum-Menu-itemLabel",
+				"top": -296,
 				"height": 0
 			}
 		]

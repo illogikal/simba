@@ -12,14 +12,16 @@
 		"Yellow",
 		"Accent",
 		"Clear",
-		"Custom color"
+		"Custom color",
+		"With a shortcut"
 	],
 	"rows": {
 		"spectrum-Tooltip: rgb(80, 80, 80) | rgb(255, 255, 255) | rgb(255, 255, 255) | rgb(0, 0, 0)": {
 			"Default": "light, express",
 			"Open": "light, express",
 			"Below": "light, express",
-			"Beside": "light, express"
+			"Beside": "light, express",
+			"With a shortcut": "light, express"
 		},
 		"spectrum-Tooltip-label: rgba(0, 0, 0, 0) | rgb(255, 255, 255) | rgb(255, 255, 255) | rgb(0, 0, 0)": {
 			"Default": "light, dark, express",
@@ -30,25 +32,29 @@
 			"Positive": "light, dark, express",
 			"Negative": "light, dark, express",
 			"Purple": "light, dark, express",
-			"Accent": "light, dark, express"
+			"Accent": "light, dark, express",
+			"With a shortcut": "light, dark, express"
 		},
 		"spectrum-Tooltip-tip: rgb(80, 80, 80) | rgb(255, 255, 255) | rgb(255, 255, 255) | rgb(0, 0, 0)": {
 			"Default": "light, express",
 			"Open": "light, express",
 			"Below": "light, express",
-			"Beside": "light, express"
+			"Beside": "light, express",
+			"With a shortcut": "light, express"
 		},
 		"spectrum-Tooltip: rgb(109, 109, 109) | rgb(255, 255, 255) | rgb(255, 255, 255) | rgb(0, 0, 0)": {
 			"Default": "dark",
 			"Open": "dark",
 			"Below": "dark",
-			"Beside": "dark"
+			"Beside": "dark",
+			"With a shortcut": "dark"
 		},
 		"spectrum-Tooltip-tip: rgb(109, 109, 109) | rgb(255, 255, 255) | rgb(255, 255, 255) | rgb(0, 0, 0)": {
 			"Default": "dark",
 			"Open": "dark",
 			"Below": "dark",
-			"Beside": "dark"
+			"Beside": "dark",
+			"With a shortcut": "dark"
 		},
 		"spectrum-Tooltip: rgb(59, 99, 251) | rgb(255, 255, 255) | rgb(255, 255, 255) | rgb(0, 0, 0)": {
 			"Info": "light, express",
@@ -164,6 +170,9 @@
 		},
 		"spectrum-Tooltip-tip: rgb(255, 216, 77) | oklch(0 0 0) | oklch(0 0 0) | rgb(0, 0, 0)": {
 			"Custom color": "light, dark, express"
+		},
+		"spectrum-Tooltip-shortcut: rgba(0, 0, 0, 0) | rgb(255, 255, 255) | rgb(255, 255, 255) | rgb(0, 0, 0)": {
+			"With a shortcut": "light, dark, express"
 		}
 	}
 }

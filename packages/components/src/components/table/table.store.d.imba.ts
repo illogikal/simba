@@ -20,7 +20,7 @@ export interface TableProps {
 	emphasized: boolean;
 	striped: boolean;
 	plain: boolean;
-	sortable: boolean;
+	sortable: boolean | string;
 	sortRows: boolean;
 	sortColumn: string;
 	sortDirection: "asc" | "desc";
@@ -36,6 +36,9 @@ export interface TableInstance extends TableProps, StoreActions<TableProps>, ISt
 	readonly sizeClass: string;
 	readonly densityClass: string;
 	readonly columnItems: { key: string, name: string }[];
+	readonly sortsAll: boolean;
+	readonly sortableKeys: string[] | null;
+	readonly anySortable: boolean;
 	readonly rowItems: { key: string, cells: string[], detail: string }[];
 	readonly selectedItems: string[];
 	readonly expandedItems: string[];
@@ -48,6 +51,7 @@ export interface TableInstance extends TableProps, StoreActions<TableProps>, ISt
 	readonly someSelected: boolean;
 	readonly scrolls: boolean;
 	readonly scrollStyle: string;
+	canSort: (...args: any[]) => any;
 	sortedRows: (sorts?: Record<string, Function> | null) => { key: string, cells: string[], detail: string }[];
 	isSelected: (...args: any[]) => any;
 	isExpanded: (...args: any[]) => any;
