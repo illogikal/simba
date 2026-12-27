@@ -12,7 +12,7 @@
   table behind them. The Showcase dashboard has a placeholder where one goes
   (`ChartPlaceholder` in `apps/docs/src/showcase/dashboard/dashboard.imba`); swap it in there.
 - [ ] Static data components
-- [ ] **Dialog: close button together with buttons.** Spectrum CSS hides
+- [x] **Dialog: close button together with buttons.** Spectrum CSS hides
   `.spectrum-Dialog-buttonGroup` inside `.spectrum-Dialog--dismissable`, so a Dialog can have the
   × or `slot='buttons'`, not both. Add a way to have both (a prop such as `closeButton`, or
   showing the × whenever `dismissable` is set while buttons stay visible), with the grid areas

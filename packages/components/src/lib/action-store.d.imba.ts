@@ -58,8 +58,10 @@ export declare const OUTCOME_ICONS: unknown;
 
 export declare const OUTCOME_VARIANTS: unknown;
 
+export declare const isExplainedError: (error: any) => boolean;
+
 export declare const isQuietError: (error: any) => boolean;
 
 export declare const isRetryable: (error: any) => boolean;
 
-export declare const namedError: (name: string, message: string) => Error;
+export declare const namedError: (name: string, message: string, extra?: Record<string, unknown>) => Error;

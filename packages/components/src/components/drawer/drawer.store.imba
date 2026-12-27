@@ -28,7 +28,7 @@ export const DrawerStore = types.model('DrawerStore', {
 	modal: types.optional(types.boolean, yes)
 	dismissOnEscape: types.optional(types.boolean, yes)
 	label: types.optional(types.string, '')
-	closeLabel: types.optional(types.string, strings.close)
+	closeLabel: types.optional(types.string, do strings.close)
 }).views(do(store)
 	{
 		get sideClass

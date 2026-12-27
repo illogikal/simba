@@ -13,10 +13,19 @@ import { preloadIcons } from '../components/icon/icon-loader'
 
 # An Error with a name, the way `run` reports why it stopped: 'TimeoutError', 'AbortError'
 # (cancelled), 'OfflineError'.
-export def namedError name, message # type: (name: string, message: string) => Error
+#
+# `extra` goes onto the error, e.g. `namedError('FormError', 'invalid', explained: yes)`.
+export def namedError name, message, extra = {} # type: (name: string, message: string, extra?: Record<string, unknown>) => Error
 	const error = new Error(message)
 	error.name = name
+	Object.assign(error, extra)
 	error
+
+# Whether the page has already told the reader what went wrong (under a field, in an alert):
+# the button still shows the failure, but doesn't pass the error on to the console as well.
+# The error says so itself with `explained: true` (see namedError).
+export def isExplainedError error # type: (error: any) => boolean
+	!!(error and error.explained)
 
 # Whether `run` tries a failed attempt again: an error can say so itself (`retryable`);
 # otherwise network failures (fetch throws a TypeError) and server errors (`status` 5xx) are

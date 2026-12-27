@@ -4430,3 +4430,20 @@ tag reads after each render whether the slot holds an element and keeps that as 
 `isn-Dialog--withButtons` class; a change renders once more. With buttons there the footer goes back
 to its own area beside them rather than the whole row. The × stays in Spectrum's `closeButton`
 area, top right, and the buttons bottom right; e2e "Dialog behaviour in the page" checks both.
+
+## Words that follow the language, and errors the page has explained
+
+Three small changes for an app that runs in more than one language (framework-folder):
+
+- `simba/strings` is exported on its own (`src/lib/strings.ts`), so an app can call `setStrings`
+  without importing every component through `simba`.
+- Dialog's and Drawer's `closeLabel` and Countdown's `agoWord` defaulted to `strings.close` /
+  `strings.ago` without `do`: read once, when the store's file loaded, so `setStrings` never
+  reached them. They are `do strings.…` now, like every other default; `test/strings.test.ts`
+  checks that no store default reads a word only once.
+- `namedError(name, message, extra)` puts `extra` on the error, and an error with
+  `explained: true` (`isExplainedError`) is shown on the Button or ActionButton but not thrown on
+  to the console. That is for a failure the page already explains under a field or in an alert:
+  until now the only way to keep it out of the console was a quiet error, which doesn't turn
+  the button red. `test/explained-error.test.ts`.
+

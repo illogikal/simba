@@ -19,6 +19,7 @@
 		"./data": "./src/data/index.ts",
 		"./data/*": "./src/data/*.ts",
 		"./icons/*": "./icons/*",
+		"./strings": "./src/lib/strings.ts",
 		"./*": "./src/components/*/*.imba"
 	},
 	"files": [
