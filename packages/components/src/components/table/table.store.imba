@@ -150,6 +150,10 @@ export const TableStore = types.model('TableStore', {
 		get detailSpan
 			store.columnItems.length + store.extraColumns
 
+		# One entry per empty cell beside an open detail, which keeps the row's lines and shading.
+		get detailFills # type: number[]
+			Array.from({ length: Math.max(0, store.detailSpan - 1) }, do(_, i) i + 1)
+
 		# Whether every row is ticked, which is what the head's own box shows. A table with no
 		# rows is not "all ticked".
 		get allSelected

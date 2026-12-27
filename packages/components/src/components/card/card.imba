@@ -26,6 +26,13 @@ export * from './card.store'
 #
 # A card that is not selectable is a panel, and whatever is inside it — a link, a button — is
 # what a person interacts with.
+#
+# A card with an `href` is a link, drawn the way a block link usually is: the title is the
+# `<a>`, and the link's box is stretched over the whole card, so a click anywhere follows it
+# while the link's name stays the title alone. Buttons in the `actions` slot sit above the
+# stretched box and keep their own clicks. The card wears the focus ring when the link has it.
+#
+#   <Card title='Get started' description='Install and render a button' href='/get-started'>
 export tag Card
 	def pick e
 		return unless store.selectable
@@ -41,6 +48,10 @@ export tag Card
 		else
 			$card.removeAttribute('tabindex')
 
+	# the ring goes on the card, which is what a person sees as the link
+	def linkFocus e
+		$card.classList.toggle('is-linkFocused', e.type == 'focusin' and e.target.matches(':focus-visible'))
+
 	def handleKeydown e
 		return unless store.selectable
 		return unless e.key == 'Enter' or e.key == ' '
@@ -54,10 +65,13 @@ export tag Card
 			.is-selected=store.selected
 			.is-drop-target=store.dropTarget
 			.spectrum-Card-pickable=store.selectable
+			.spectrum-Card--link=store.isLink
 			role=(store.selectable ? 'button' : null)
 			ariaPressed=(store.selectable ? (store.selected ? 'true' : 'false') : null)
 			@click=pick
 			@keydown=handleKeydown
+			@focusin=linkFocus
+			@focusout=linkFocus
 		>
 			# the preview takes the place of the cover photo: a card has one picture, however
 			# it is drawn
@@ -69,7 +83,11 @@ export tag Card
 				<div.spectrum-Card-body>
 					<div.spectrum-Card-header>
 						if store.title
-							<div.spectrum-Card-title> store.title
+							<{store.titleTag}.spectrum-Card-title>
+								if store.isLink
+									<a.spectrum-Card-link href=store.href> store.title
+								else
+									store.title
 						<div.spectrum-Card-actionButton>
 							<slot name='actions'>
 					if store.subtitle

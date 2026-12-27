@@ -4358,3 +4358,63 @@ Building it turned up that the docs translate **14 of the 55**. The other 41 fal
 German, Spanish, Japanese and Chinese: every `address_*` field label, `previous`, `next`, `page`,
 `of`, `showOptions`, `noResults`, and all the validation messages. Easy not to notice in a language
 you do not read. The export fills them with English and says which they were.
+
+## The code editor's comments failed contrast, and only sometimes
+
+The intermittent `[Code] color-contrast .mtkN` failures in the axe run were real, not timing. The
+light editor theme drew comments in `#7a7a7a` (4.3:1 on its white) and the dark one in `#5D6E7A`
+(2.8:1 on `#202732`); the `.mtkN` number is just the slot Monaco gave that color, so it changes
+from page to page. It failed only some of the time because axe gives up ("incomplete", not a
+violation) on text it cannot place against one background, which with Monaco's stacked layers
+depends on timing. Comments are now `#757575` (light) and `#80919d` (dark), and the dark theme's
+other colors under 4.5:1 (the dim delimiter, `invalid`, `annotation`, HTML/XML delimiters, SQL
+operators) were lifted to it too. A first guess — that axe ran before Monaco's theme had settled —
+was wrong: waiting for the theme changed nothing, so that wait is not in the test.
+
+`axeViolations` now prints a contrast failure's colors and ratio, so one seen once in a 35-minute
+run can be judged from the log without catching it again.
+
+## Two slow tests get more time; the theme test polls instead of sleeping
+
+`/preview` and `/theme` draw a great deal at once. They pass in seconds alone, but share two cores
+with five other pages in the full run, so their axe tests (`AXE_SLOW_PAGES`) and the theme page's
+scoped-override test get 90 s. The override test also read a color a fixed 300–400 ms after each
+click; under load the page had not redrawn yet. It now reads the color again until it is the one
+expected (up to 10 s), and waits for the "lose history" dialog rather than counting it after a
+sleep.
+
+## Where the e2e time goes
+
+Measured with `bun test e2e --reporter=junit --reporter-outfile=/tmp/e2e.xml` (1049 tests, 34 min
+wall, 5071 test-seconds on two cores): the axe tests are two thirds of it — 260 page tests at
+2153 s and 120 preset tests at 1236 s. Component colors (504 s) and layout (487 s) come next. The
+slowest single tests are `every preset of address-form` (42 s) and `/preview` (23 s).
+
+The page tests checked the whole document again on every tab, though only the tab's panel
+changes. Tabs after the first now check their own panel: a run of eight component pages went from
+27.3 s to 22.1 s, and across the full run the page tests fell from 2153 to 1651 test-seconds. The
+wall clock barely moved (34m06s to 33m40s): with six tests at a time on two cores the CPU is the
+limit, so the time saved went to the tests running alongside.
+
+## Card: `href` and `headingLevel`
+
+A card with an `href` is a block link: the title is the `<a>`, and its `::before` is stretched over
+the card (the positioned box), so a click anywhere follows it while the link's name stays the
+title. The actions slot sits above the stretched box and keeps its clicks. The card shows the
+focus ring (`is-linkFocused`, set on `focusin` when the link matches `:focus-visible`) since the
+card is what a person sees as the link. A selectable card is already a button and ignores `href`.
+`headingLevel` (2–6) makes the title a heading, which the home page needs: its guide cards are
+h2s and its component cards h3s under "Components".
+
+The docs spec's `example` is where the playground *starts*, so `href` has none: with one, every
+preset — Default included — became a link card.
+
+## Table: the open detail runs across the whole table
+
+A CSS table cell cannot span columns, and `aria-colspan` only tells a screen reader, so the detail
+sat in the first column and widened it. Now its words sit in a box of no width inside the first
+cell, and are drawn as wide as the table (`--simba-table-width`, kept by the table through the
+shared `watchWidth` observer) over empty, `aria-hidden` cells that carry the row's line and
+shading. `contain: inline-size` on the cell was the first try and does nothing: size containment
+does not apply to table cells — and with the width observer it fed back, the column growing on
+every resize.

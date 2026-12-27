@@ -4,6 +4,7 @@ import './table.styles'
 import '../../lib/press.styles'
 import { TableStore } from './table.store'
 import { connectStore } from '../../lib/store-tag'
+import { unwatchWidth, watchWidth } from '../../lib/layout'
 import { Checkbox } from '../checkbox/checkbox'
 import { uiIcon, uiIconBox } from '../../lib/ui-icons.generated'
 import '../../lib/chevron.styles'
@@ -106,12 +107,25 @@ export tag Table
 	def rendered
 		markCells!
 
+	# An open row's detail runs across the whole table, but a CSS table cell cannot span
+	# columns (`aria-colspan` only tells a screen reader). So the detail's first cell holds a box
+	# of no width, and the words inside it are drawn as wide as the table,
+	# over the empty cells beside it — which needs the table's width, kept here as a variable.
+	def mount
+		watchWidth($table) do
+			$table.style.setProperty('--simba-table-width', "{$table.offsetWidth}px")
+
+	def unmount
+		unwatchWidth($table)
+
 	def markCells
 		return unless self.querySelectorAll
 		const role = store.plain ? 'cell' : 'gridcell'
 		for cell in self.querySelectorAll('.spectrum-Table-body .spectrum-Table-cell')
 			# not the cells of a table inside one of this table's cells
 			continue unless cell.closest('.spectrum-Table-host') == self
+			# the empty cells beside an open detail are hidden, and are not cells to a reader
+			continue if cell.classList.contains('spectrum-Table-detailFill')
 			cell.setAttribute('role', cell.classList.contains('spectrum-Table-rowHeader') ? 'rowheader' : role)
 
 	def sortBy key
@@ -190,7 +204,7 @@ export tag Table
 				.spectrum-Table--quiet=(store.scrolls and store.quiet)
 				style=store.scrollStyle
 			>
-				<div.spectrum-Table.spectrum-Table-element.{store.sizeClass}.{store.densityClass}
+				<div$table.spectrum-Table.spectrum-Table-element.{store.sizeClass}.{store.densityClass}
 					.spectrum-Table-main=store.scrolls
 					.spectrum-Table--quiet=store.quiet
 					.spectrum-Table--emphasized=store.emphasized
@@ -242,6 +256,11 @@ export tag Table
 											aria-colindex='1'
 											aria-colspan=String(store.detailSpan)
 										>
-											<div.spectrum-Table-collapseInner.spectrum-Table-detailInner> row.detail
+											<div.spectrum-Table-detailBox>
+												<div.spectrum-Table-collapseInner.spectrum-Table-detailInner> row.detail
+										# the rest of the row's cells, empty: they carry the row's
+										# background and line, and the detail is drawn over them
+										for fill in store.detailFills
+											<div.spectrum-Table-cell.spectrum-Table-detailFill ariaHidden='true'>
 
 connectStore(Table, TableStore)

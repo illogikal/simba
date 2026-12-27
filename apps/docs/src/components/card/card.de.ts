@@ -34,12 +34,21 @@ export default {
 		dropTarget: {
 			description: "Etwas wird über die Karte gezogen.",
 		},
+		href: {
+			description:
+				"Wohin die Karte führt. Die ganze Karte wird zu einem Link, der den Titel als Namen trägt; eine auswählbare Karte lässt ihn außer Acht.",
+		},
+		headingLevel: {
+			description:
+				"Macht den Titel zu einer Überschrift dieser Ebene (2 bis 6), damit die Karten in der Gliederung der Seite stehen. 0 lässt ihn als einfachen Text.",
+		},
 	},
 	presets: {
 		default: "Standard",
 		quiet: "Leise",
 		horizontal: "Liegend",
 		selectable: "Ausgewählt",
+		link: "Ein Link",
 	},
 	slots: {
 		preview: "Das Bild, anstelle eines Titelbilds.",

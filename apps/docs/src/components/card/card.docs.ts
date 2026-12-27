@@ -25,12 +25,15 @@ export const cardDocs = defineDocs({
 		selectable: { type: "boolean", default: false, group: "state" },
 		selected: { type: "boolean", default: false, group: "state" },
 		dropTarget: { type: "boolean", default: false, group: "state" },
+		href: { type: "string", default: "", group: "link" },
+		headingLevel: { type: "number", default: 0, group: "content" },
 	},
 	presets: [
 		{ id: "default", values: {} },
 		{ id: "quiet", values: { quiet: true } },
 		{ id: "horizontal", values: { orientation: "horizontal" } },
 		{ id: "selectable", values: { selectable: true, selected: true } },
+		{ id: "link", values: { href: "/get-started" } },
 	],
 	slots: ["preview", "actions", "default"],
 	sample: {

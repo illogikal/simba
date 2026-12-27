@@ -43,6 +43,7 @@ export interface TableInstance extends TableProps, StoreActions<TableProps>, ISt
 	readonly count: number;
 	readonly extraColumns: number;
 	readonly detailSpan: number;
+	readonly detailFills: number[];
 	readonly allSelected: boolean;
 	readonly someSelected: boolean;
 	readonly scrolls: boolean;

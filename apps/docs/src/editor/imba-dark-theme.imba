@@ -8,13 +8,13 @@ export const theme =
 		keyword: 'ff9696'
 		operator: 'ff9696'
 		# string: 'B7DE95'
-		dimdelimiter: '6d829b'
+		dimdelimiter: '7c91aa' # was 6d829b, 3.8:1 on the background; now 4.6:1
 		number: '#29a7e4' # 598DA6
 		bool: '29a7e4'
 		symbol: 'B7DE95'
 		regex: 'FD9231'
 		regexgroup: 'FFB26D'
-		comment: '5D6E7A'
+		comment: '80919d' # was 5D6E7A, 2.8:1 on the background; now 4.6:1
 		constant: 'c1a5d6'
 		identifier: '9dcbeb' # 'd4d4d4'
 		xml: 'e9e19b'
@@ -80,7 +80,7 @@ export const theme =
 
 	rules: [
 		{ token: '', foreground: '@foreground', background: '@background' },
-		{ token: 'invalid', foreground: 'f44747' },
+		{ token: 'invalid', foreground: 'fd5050' },
 		{ token: 'emphasis', fontStyle: 'italic' },
 		{ token: 'strong', fontStyle: 'bold' },
 
@@ -125,7 +125,7 @@ export const theme =
 		{ token: 'numeric.css', foreground: '@number' },
 		{ token: 'regexp', foreground: '@regex' },
 		{ token: 'regexp.escape', foreground: '@regexgroup' },
-		{ token: 'annotation', foreground: 'cc6666' },
+		{ token: 'annotation', foreground: 'd77171' },
 		{ token: 'type', foreground: '3DC9B0' },
 		{ token: 'boolean', foreground: '@bool' },
 		{ token: 'unit', foreground: '@cssunit'},
@@ -135,8 +135,8 @@ export const theme =
 
 		{ token: 'delimiter', foreground: 'DCDCDC' },
 		{ token: 'delimiter.access.imba', foreground: 'DCDCDB' },
-		{ token: 'delimiter.html', foreground: '808080' },
-		{ token: 'delimiter.xml', foreground: '808080' },
+		{ token: 'delimiter.html', foreground: '8f8f8f' },
+		{ token: 'delimiter.xml', foreground: '8f8f8f' },
 		{ token: 'delimiter.eq.tag', foreground: 'ea9b7c'},
 
 		{ token: 'tag', foreground: '@tagbase' },
@@ -180,7 +180,7 @@ export const theme =
 		{ token: 'keyword.flow.scss', foreground: '@keyword' },
 
 		{ token: 'operator.scss', foreground: '909090' },
-		{ token: 'operator.sql', foreground: '778899' },
+		{ token: 'operator.sql', foreground: '8091a2' },
 		{ token: 'operator.swift', foreground: '909090' },
 		{ token: 'predefined.sql', foreground: 'FF00FF' },
 

@@ -33,12 +33,19 @@ export default {
 		dropTarget: {
 			description: "有东西正被拖到卡片上。",
 		},
+		href: {
+			description: "卡片指向的地方。整张卡片变成一个链接，链接的名称就是标题；可选择的卡片不使用它。",
+		},
+		headingLevel: {
+			description: "把标题变成这一级（2 到 6）的标题，让卡片进入页面的大纲。0 表示保持普通文字。",
+		},
 	},
 	presets: {
 		default: "默认",
 		quiet: "安静",
 		horizontal: "横放",
 		selectable: "已选中",
+		link: "链接",
 	},
 	slots: {
 		preview: "用来代替封面图的图。",

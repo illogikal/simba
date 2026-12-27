@@ -10,6 +10,7 @@ import { afterAll, beforeAll, describe, expect, test } from "bun:test";
 import { existsSync, readFileSync } from "node:fs";
 import { resolve } from "node:path";
 import { type Browser, chromium, type Page } from "playwright";
+import { GUIDES } from "../apps/docs/src/docs/guides";
 import { loadAllDocs } from "../apps/docs/src/docs/registry";
 import type { DocSpec } from "../apps/docs/src/docs/spec";
 import { groupColors, matchFileSnapshot, snapshotIds } from "./file-snapshot";
@@ -362,6 +363,16 @@ describe("docs site", () => {
 			return button(scheme).evaluate((el) => getComputedStyle(el).backgroundColor);
 		};
 		const [lightBefore, darkBefore] = [await color("light"), await color("dark")];
+		// the page answers a click within a frame or two alone, but much later under the full
+		// suite's load: read the color again until it is the one expected (or 10 s pass)
+		const colorBecomes = async (scheme: string, want: string) => {
+			let got = "";
+			for (const end = Date.now() + 10_000; Date.now() < end; await page.waitForTimeout(150)) {
+				got = await color(scheme);
+				if (got === want) break;
+			}
+			expect(got).toBe(want);
+		};
 
 		// set the accent for light only, through the variable list
 		await show("Theme");
@@ -373,8 +384,8 @@ describe("docs site", () => {
 		await lightOnly.press("Enter");
 		await page.waitForTimeout(400);
 
-		expect(await color("light")).toBe("rgb(192, 38, 211)");
-		expect(await color("dark")).toBe(darkBefore);
+		await colorBecomes("light", "rgb(192, 38, 211)");
+		await colorBecomes("dark", darkBefore);
 		await show("Theme");
 		expect(await page.locator(".docs-VarRow.is-overridden").count()).toBeGreaterThan(0);
 
@@ -386,16 +397,16 @@ describe("docs site", () => {
 		expect(await page.getByRole("button", { name: "Undo" }).isEnabled()).toBe(true);
 		await page.getByRole("button", { name: "Undo" }).click();
 		await page.waitForTimeout(300);
-		expect(await color("light")).toBe(lightBefore);
+		await colorBecomes("light", lightBefore);
 		await page.getByRole("button", { name: "Redo" }).click();
 		await page.waitForTimeout(300);
-		expect(await color("light")).toBe("rgb(192, 38, 211)");
+		await colorBecomes("light", "rgb(192, 38, 211)");
 
 		// a second theme leaves the first alone, and switching back brings it back
 		await show("Themes");
 		await page.getByRole("button", { name: "New theme" }).click();
 		await page.waitForTimeout(300);
-		expect(await color("light")).toBe(lightBefore);
+		await colorBecomes("light", lightBefore);
 
 		// Switching asks first only when there is a history to lose, and a new theme has none —
 		// so this one goes straight through, and the next one has to be earned.
@@ -403,13 +414,15 @@ describe("docs site", () => {
 		await page.locator(".docs-ThemeManager select").selectOption({ index: 0 });
 		await page.waitForTimeout(300);
 		expect(await page.locator("dialog[open]").count()).toBe(0);
-		expect(await color("light")).toBe("rgb(192, 38, 211)");
+		await colorBecomes("light", "rgb(192, 38, 211)");
 
 		// now with a change behind us, switching away does ask
 		await show("Theme");
 		await page.locator("input").and(page.getByLabel("Search variables")).fill("accent-background-color-default");
 		await page.waitForTimeout(200);
-		await page.locator(".docs-VarRow-toggle").first().click();
+		// the row opened earlier may still be open: the theme page keeps its state across tabs
+		const toggle = page.locator(".docs-VarRow-toggle").first();
+		if ((await toggle.getAttribute("aria-expanded")) !== "true") await toggle.click();
 		const bothSchemes = page.locator(".docs-VarRow-detail .docs-Field", { hasText: "Both schemes" }).locator("input");
 		// no Enter: filling the field fires its change, the override lands, and the row re-renders —
 		// the keypress would be aimed at an input that has already been replaced
@@ -417,12 +430,12 @@ describe("docs site", () => {
 		await page.waitForTimeout(400);
 		await show("Themes");
 		await page.locator(".docs-ThemeManager select").selectOption({ index: 1 });
-		await page.waitForTimeout(400);
+		await page.locator("dialog[open]").waitFor({ timeout: 10_000 });
 		expect(await page.locator("dialog[open]").count()).toBe(1);
 		await page.getByRole("button", { name: "Switch and lose history" }).click();
 		await page.waitForTimeout(400);
 		// the switch went through, and the theme we left keeps its overrides
-		expect(await color("light")).toBe(lightBefore);
+		await colorBecomes("light", lightBefore);
 		await show("Themes");
 		await page.locator(".docs-ThemeManager select").selectOption({ index: 0 });
 		await page.waitForTimeout(400);
@@ -433,12 +446,12 @@ describe("docs site", () => {
 		// Both overrides came back with the theme. Light shows the light-only one rather than the
 		// both-schemes one, because `.spectrum--light.spectrum--light` outranks `.spectrum.spectrum`
 		// — which is the whole point of having a scope.
-		expect(await color("light")).toBe("rgb(192, 38, 211)");
-		expect(await color("dark")).toBe("rgb(21, 128, 61)");
+		await colorBecomes("light", "rgb(192, 38, 211)");
+		await colorBecomes("dark", "rgb(21, 128, 61)");
 
 		expect(errors).toEqual([]);
 		await page.close();
-	});
+	}, 90_000);
 
 	test("every page that lists variables says which components a variable reaches", async () => {
 		// the button claims this one through an alias: no button rule names it
@@ -1085,6 +1098,37 @@ describe("docs site", () => {
 		await page.close();
 	});
 
+	test("the home page's cards are Cards with an href: one link each, named by the title", async () => {
+		const GUIDE_COUNT = GUIDES.length;
+		const { page, errors } = await open("/");
+		const cards = page.locator(".docs-Card");
+		const count = await cards.count();
+		expect(count).toBeGreaterThan(100);
+		// one link per card, named by its title alone, and the titles are the page's outline
+		expect(await page.locator(".docs-Card a.spectrum-Card-link").count()).toBe(count);
+		expect(await page.locator(".docs-Card h2.spectrum-Card-title").count()).toBe(GUIDE_COUNT);
+		const link = cards.nth(GUIDE_COUNT).locator("a");
+		expect(await link.innerText()).toBe(await cards.nth(GUIDE_COUNT).locator("h3").innerText());
+		// the focus ring is on the card, which is what a person sees as the link
+		await link.focus();
+		await page.keyboard.press("Shift+Tab");
+		await page.keyboard.press("Tab");
+		expect(await cards.nth(GUIDE_COUNT).locator(".spectrum-Card").getAttribute("class")).toContain("is-linkFocused");
+		// a click anywhere on the card, not only on its title, goes there in the same document
+		await page.evaluate(() => {
+			(window as any).__sameDocument = true;
+		});
+		const card = cards.nth(GUIDE_COUNT);
+		await card.scrollIntoViewIfNeeded();
+		const box = await card.boundingBox();
+		if (!box) throw new Error("no card box");
+		await page.mouse.click(box.x + box.width - 8, box.y + box.height - 8);
+		await page.waitForFunction(() => location.pathname.startsWith("/components/"));
+		expect(await page.evaluate(() => (window as any).__sameDocument)).toBe(true);
+		expect(errors).toEqual([]);
+		await page.close();
+	});
+
 	test("the code editor highlights Imba (the grammar from the imba package)", async () => {
 		const { page, errors } = await open("/components/button?icon=Edit");
 		await page.getByRole("tab", { name: "Code" }).click();
@@ -1469,7 +1513,15 @@ async function axeViolations(page: Page, selector?: string, skip: string[] = [])
 			const result = await (window as any).axe.run(within ?? document, {
 				rules: Object.fromEntries(skip.map((rule) => [rule, { enabled: false }])),
 			});
-			return result.violations.map((v: any) => `${v.id}: ${v.nodes[0].target.join(" ")} (${v.nodes.length}x)`);
+			// a contrast failure says which colors and how far short, so one seen once in a long
+			// run can be judged without catching it again
+			const colors = (v: any) => {
+				const d = v.id === "color-contrast" && v.nodes[0].any[0]?.data;
+				return d ? ` ${d.fgColor} on ${d.bgColor}, ${d.contrastRatio}:1` : "";
+			};
+			return result.violations.map(
+				(v: any) => `${v.id}: ${v.nodes[0].target.join(" ")} (${v.nodes.length}x)${colors(v)}`,
+			);
 		},
 		{ within: selector, skip },
 	);
@@ -1491,6 +1543,13 @@ const AXE_SKIPS: Record<string, string[]> = {};
  */
 const AXE_SKIPPED_PAGES = new Set(["/preview?view=presets"]);
 
+/**
+ * Pages that draw a great deal at once (/preview shows a card for every component; the theme
+ * page lists every variable). They pass in a few seconds alone, but share two cores with five
+ * other pages in the full suite, so they get longer than the suite's 30 s.
+ */
+const AXE_SLOW_PAGES = new Set(["/preview", "/theme"]);
+
 /** The URL query that shows a preset on its component page. */
 function presetQuery(values: Record<string, unknown>): string {
 	return new URLSearchParams(Object.entries(values).map(([k, v]) => [k, String(v)])).toString();
@@ -1501,29 +1560,37 @@ describe("accessibility (axe-core)", () => {
 	// short, and the total grows slowly, however many components there are
 	for (const scheme of ["light", "dark"] as const) {
 		for (const path of ["/", ...pages].filter((p) => !AXE_SKIPPED_PAGES.has(p))) {
-			test.concurrent(`${path}, every tab, ${scheme}`, async () => {
-				const page = await browser.newPage({ colorScheme: scheme });
-				const found: string[] = [];
-				await page.goto(base + path);
-				await page.waitForLoadState("networkidle");
-				const skip = AXE_SKIPS[path] ?? [];
-				for (const v of await axeViolations(page, undefined, skip)) found.push(v);
-				// the docs page's own section tabs (Options / Code / API / Mods), not any tabs a
-				// component on the page happens to draw: those belong to the preview, one of
-				// them is disabled on purpose, and clicking it would wait for ever
-				for (const tab of await page.locator('.docs-DocTabs [role="tab"]').all()) {
-					if ((await tab.getAttribute("aria-selected")) === "true") continue;
-					await tab.click();
-					// the tab's panel is there once the tab is selected; its code (the editor) once the network is quiet
-					await page.waitForFunction((el) => el?.getAttribute("aria-selected") === "true", await tab.elementHandle());
-					const panel = await tab.getAttribute("aria-controls");
-					if (panel) await page.locator(`#${panel}`).waitFor();
+			test.concurrent(
+				`${path}, every tab, ${scheme}`,
+				async () => {
+					const page = await browser.newPage({ colorScheme: scheme });
+					const found: string[] = [];
+					await page.goto(base + path);
 					await page.waitForLoadState("networkidle");
-					for (const v of await axeViolations(page, undefined, skip)) found.push(`[${await tab.innerText()}] ${v}`);
-				}
-				expect(found).toEqual([]);
-				await page.close();
-			});
+					const skip = AXE_SKIPS[path] ?? [];
+					for (const v of await axeViolations(page, undefined, skip)) found.push(v);
+					// the docs page's own section tabs (Options / Code / API / Mods), not any tabs a
+					// component on the page happens to draw: those belong to the preview, one of
+					// them is disabled on purpose, and clicking it would wait for ever
+					for (const tab of await page.locator('.docs-DocTabs [role="tab"]').all()) {
+						if ((await tab.getAttribute("aria-selected")) === "true") continue;
+						await tab.click();
+						// the tab's panel is there once the tab is selected; its code (the editor) once the network is quiet
+						await page.waitForFunction((el) => el?.getAttribute("aria-selected") === "true", await tab.elementHandle());
+						const panel = await tab.getAttribute("aria-controls");
+						if (panel) await page.locator(`#${panel}`).waitFor();
+						await page.waitForLoadState("networkidle");
+						// The page around the tabs (header, sidebar, landmarks) was checked whole on
+						// the first tab and does not change with the tab, so the others check their
+						// own panel only.
+						const within = panel ? `#${panel}` : undefined;
+						for (const v of await axeViolations(page, within, skip)) found.push(`[${await tab.innerText()}] ${v}`);
+					}
+					expect(found).toEqual([]);
+					await page.close();
+				},
+				AXE_SLOW_PAGES.has(path) ? 90_000 : undefined,
+			);
 		}
 	}
 
@@ -4296,6 +4363,23 @@ describe("Batch 13 behaviour in the page", () => {
 		expect(await open2.page.locator(".docs-Stage-canvas .spectrum-Table-detail").innerText()).toContain(
 			"Written at the top.",
 		);
+		// the detail runs across the whole table, and the first column stays as narrow as before:
+		// a CSS table cell can't span columns, so the words are drawn over the empty cells
+		const sizes = await open2.page.evaluate(() => {
+			const table = document.querySelector(".docs-Stage-canvas .spectrum-Table") as HTMLElement;
+			const inner = table.querySelector(".spectrum-Table-detailInner") as HTMLElement;
+			const openCell = table.querySelector(".spectrum-Table-head .spectrum-Table-openCell") as HTMLElement;
+			return {
+				table: table.getBoundingClientRect().width,
+				inner: inner.getBoundingClientRect().width,
+				openColumn: openCell.getBoundingClientRect().width,
+				fills: table.querySelectorAll(".spectrum-Table-detailFill").length,
+			};
+		});
+		expect(sizes.inner).toBeGreaterThan(sizes.table * 0.8);
+		expect(sizes.inner).toBeLessThanOrEqual(sizes.table);
+		expect(sizes.openColumn).toBeLessThan(80);
+		expect(sizes.fills).toBe(2); // the opener's column and Size, beside the detail's own cell
 		expect(errors).toEqual([]);
 		expect(open2.errors).toEqual([]);
 		await page.close();
