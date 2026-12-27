@@ -37,6 +37,9 @@ export const TooltipStore = types.model('TooltipStore', {
 	# Never shows: for a trigger whose own words already say it all, at some sizes.
 	disabled: types.optional(types.boolean, no)
 	open: types.optional(types.boolean, no)
+	# The keys that press the trigger, shown after the label (`⌘S`). A Toolbar with `shortcuts`
+	# fills it in for the controls it binds.
+	shortcut: types.optional(types.string, '')
 }).volatile(do
 	{
 		# The side it actually landed on — the placement, unless there was no room there and it

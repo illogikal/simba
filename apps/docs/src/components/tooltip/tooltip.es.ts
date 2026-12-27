@@ -34,6 +34,10 @@ export default {
 		open: {
 			description: "Si se está mostrando. Actívalo para mantenerla visible en un recorrido o una captura.",
 		},
+		shortcut: {
+			description:
+				"Las teclas que pulsan el disparador, tras la etiqueta. Una barra de herramientas con atajos lo rellena para los controles que asocia.",
+		},
 	},
 	presets: {
 		notice: "Aviso",
@@ -49,6 +53,7 @@ export default {
 		info: "Información",
 		positive: "Positiva",
 		negative: "Negativa",
+		shortcut: "Con atajo",
 	},
 	slots: {
 		default: "El control al que acompaña: su primer hijo, que describe con aria-describedby.",

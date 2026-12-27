@@ -4,6 +4,7 @@ import './table.styles'
 import '../../lib/press.styles'
 import { TableStore } from './table.store'
 import { connectStore } from '../../lib/store-tag'
+import { tabStop } from '../../lib/tab-stop'
 import { unwatchWidth, watchWidth } from '../../lib/layout'
 import { Checkbox } from '../checkbox/checkbox'
 import { uiIcon, uiIconBox } from '../../lib/ui-icons.generated'
@@ -93,6 +94,11 @@ export tag TableRow
 #
 #   <Table store=files sortable sorts={ size: do(a, b) bytes(a) - bytes(b) }>
 #
+# `sortable` takes the keys of the columns that sort, where only some do; the rest keep plain
+# heads that a press leaves alone:
+#
+#   <Table columns='name=Name, size=Size, actions= ' sortable='name, size'>
+#
 # The function is given the two cells, then their two rows, and returns a number as
 # `Array.sort` wants. A page that sorts its rows itself (on a server, say) sets `sortRows=no`
 # and listens for `sort`. Rows the page writes as children are its own to order, as before.
@@ -106,6 +112,13 @@ export tag Table
 	# plain table, `gridcell` in a grid, and `rowheader` for a row header in either.
 	def rendered
 		markCells!
+		# A head that doesn't sort is no tab stop. But a table that scrolls needs one somewhere, so
+		# it can be scrolled with the keys: where no head sorts, its first column's head is it.
+		const heads = (self.querySelectorAll ? [...self.querySelectorAll('.spectrum-Table-headCell[role=columnheader]')] : [])
+			.filter(do $1.closest('.spectrum-Table-host') == self)
+		const keep = store.scrolls and !store.anySortable and !store.picks
+		for cell, index in heads
+			tabStop(cell, cell.classList.contains('is-sortable') or (keep and index == 0))
 
 	# An open row's detail runs across the whole table, but a CSS table cell cannot span
 	# columns (`aria-colspan` only tells a screen reader). So the detail's first cell holds a box
@@ -179,14 +192,15 @@ export tag Table
 						<span.spectrum-Table-hiddenTitle> 'More'
 				for column in store.columnItems
 					<div.spectrum-Table-headCell
-						.is-sortable=store.sortable
+						.is-sortable=store.canSort(column.key)
 						.is-sorted-asc=(store.sortOf(column.key) == 'asc')
 						.is-sorted-desc=(store.sortOf(column.key) == 'desc')
 						role='columnheader'
-						tabIndex=(store.sortable ? 0 : null)
+						# -1 here, and no tab stop at all once rendered (lib/tab-stop.ts)
+						tabIndex=(store.canSort(column.key) ? 0 : -1)
 						ariaSort=store.ariaSortOf(column.key)
-						@click=(store.sortable and sortBy(column.key))
-						@keydown=(store.sortable and handleHeadKeydown(column.key, e))
+						@click=(store.canSort(column.key) and sortBy(column.key))
+						@keydown=(store.canSort(column.key) and handleHeadKeydown(column.key, e))
 					>
 						<TableArrow mark='sorted'>
 						<span.spectrum-Table-columnTitle.spectrum-Table-title> column.name

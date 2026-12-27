@@ -25,12 +25,17 @@ export default {
 		plainTabbing: {
 			description: "关闭方向键移动，每个控件都是独立的 Tab 停留点。",
 		},
+		shortcuts: {
+			description:
+				"工具栏在页面上时，从页面任何位置按下其控件的按键：mod+s=Save，每行一个或用逗号分隔。右边是控件的 data-action、id 或标签；mod 在 Mac 上是 ⌘，其他系统是 Ctrl。在文本框中输入时不会触发。",
+		},
 	},
 	presets: {
 		small: "小号控件",
 		overflow: "“更多”菜单",
 		default: "方向键",
 		plainTabbing: "每个控件一个 Tab",
+		shortcuts: "键盘快捷键",
 	},
 	slots: {
 		default: "按顺序排列的控件。",
@@ -43,5 +48,7 @@ export default {
 		body: "正文",
 		heading: "标题",
 		find: "查找",
+		text: "示例文本",
+		sample: "按上面的加粗、斜体或下划线，看看这些文字如何变化。",
 	},
 };

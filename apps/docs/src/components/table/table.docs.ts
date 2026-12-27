@@ -1,6 +1,9 @@
 import { TABLE_DENSITY, TABLE_SELECTION, TABLE_SIZES, TABLE_SORT } from "simba/table";
 import { defineDocs, enumOptions } from "../../docs/spec";
 
+/** The demo's columns by key, for the `sortable` control: tick the ones that sort. */
+const COLUMN_KEYS = ["name", "size", "kind"];
+
 const COLUMNS = "name=Name, size=Size, kind=Kind";
 const ROWS = [
 	"readme.md | 2 KB | Markdown",
@@ -31,7 +34,14 @@ export const tableDocs = defineDocs({
 		emphasized: { type: "boolean", default: false, group: "appearance" },
 		striped: { type: "boolean", default: false, group: "appearance" },
 		plain: { type: "boolean", default: false, group: "behaviour" },
-		sortable: { type: "boolean", default: false, group: "behaviour" },
+		// The columns that sort, ticked from the demo's keys (`sortable=yes` in code is all of them).
+		sortable: {
+			type: "string",
+			default: "",
+			group: "behaviour",
+			multiple: true,
+			options: enumOptions(COLUMN_KEYS, "raw"),
+		},
 		sortRows: { type: "boolean", default: true, group: "behaviour" },
 		sortColumn: { type: "string", default: "", group: "state" },
 		sortDirection: { type: "enum", default: "asc", group: "state", options: enumOptions(TABLE_SORT) },
@@ -46,7 +56,8 @@ export const tableDocs = defineDocs({
 		{ id: "default", values: { label: "Files", columns: COLUMNS, rows: ROWS } },
 		{
 			id: "sortable",
-			values: { label: "Files", columns: COLUMNS, rows: ROWS, sortable: true, sortColumn: "name" },
+			// Name and Size sort; Kind keeps a plain head
+			values: { label: "Files", columns: COLUMNS, rows: ROWS, sortable: "name,size", sortColumn: "name" },
 		},
 		{
 			id: "picking",
@@ -70,7 +81,14 @@ export const tableDocs = defineDocs({
 		{ id: "striped", values: { label: "Files", columns: COLUMNS, rows: ROWS, striped: true } },
 		{
 			id: "plain",
-			values: { label: "Files", columns: COLUMNS, rows: ROWS, plain: true, sortable: true, striped: true },
+			values: {
+				label: "Files",
+				columns: COLUMNS,
+				rows: ROWS,
+				plain: true,
+				sortable: COLUMN_KEYS.join(","),
+				striped: true,
+			},
 		},
 		{ id: "compact", values: { label: "Files", columns: COLUMNS, rows: ROWS, density: "compact", quiet: true } },
 		{ id: "spacious", values: { label: "Files", columns: COLUMNS, rows: ROWS, density: "spacious", size: "L" } },

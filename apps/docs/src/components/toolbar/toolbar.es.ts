@@ -27,12 +27,17 @@ export default {
 		plainTabbing: {
 			description: "Desactiva las flechas y deja cada control con su propia parada de Tab.",
 		},
+		shortcuts: {
+			description:
+				"Teclas que pulsan sus controles desde cualquier parte de la página mientras la barra está: mod+s=Save, una por línea o separadas por comas. A la derecha va el data-action, el id o la etiqueta del control; mod es ⌘ en Mac y Ctrl en otros. Nunca mientras se escribe en un campo de texto.",
+		},
 	},
 	presets: {
 		small: "Controles pequeños",
 		overflow: "Menú Más",
 		default: "Flechas",
 		plainTabbing: "Cada control, una parada de Tab",
+		shortcuts: "Atajos de teclado",
 	},
 	slots: {
 		default: "Los controles, en orden.",
@@ -45,5 +50,7 @@ export default {
 		body: "Cuerpo",
 		heading: "Encabezado",
 		find: "Buscar",
+		text: "Texto de ejemplo",
+		sample: "Pulsa Negrita, Cursiva o Subrayado arriba y mira cómo cambian estas palabras.",
 	},
 };

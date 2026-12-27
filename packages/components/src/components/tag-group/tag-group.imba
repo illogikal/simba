@@ -3,6 +3,7 @@
 import './tag-group.styles'
 import { TagGroupStore } from './tag-group.store'
 import { connectStore } from '../../lib/store-tag'
+import { tabStop } from '../../lib/tab-stop'
 import { Tag } from '../tag/tag'
 
 export * from './tag-group.store'
@@ -67,11 +68,15 @@ export tag TagGroup
 		return if store.selectedItems.join(',') == was and store.selection != 'single'
 		emit('change', { value: name, selected: store.selectedItems })
 
+	# An empty group has nothing to move between: no tab stop.
+	def rendered
+		tabStop(self, store.count > 0)
+
 	def render
 		<self.spectrum-TagGroup.{store.sizeClass}
 			.is-disabled=store.disabled
 			role=store.listRole
-			tabIndex=(store.count > 0 ? 0 : null)
+			tabIndex=(store.count > 0 ? 0 : -1)
 			ariaLabel=(store.label or null)
 			ariaMultiSelectable=(store.selection == 'multiple' ? 'true' : null)
 			@keydown=handleKeydown

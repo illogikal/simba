@@ -1,6 +1,7 @@
 import { types } from 'mobx-state-tree'
 import { storeActions, storeFactory } from '../../lib/store-tag'
 import { spacingField } from '../../lib/layout'
+import { parseShortcuts } from '../../lib/shortcuts'
 
 export const TOOLBAR_SIZES = ['auto', 'S', 'M', 'L']
 
@@ -23,7 +24,18 @@ export const ToolbarStore = types.model('ToolbarStore', {
 	overflow: types.optional(types.boolean, no)
 	# what the "More" menu's button is called
 	moreLabel: types.optional(types.string, 'More')
-}).actions(do(store)
+	# Keys that press its controls from anywhere on the page while the toolbar is there, one to a
+	# line or separated by commas: `mod+s=Save, mod+shift+z=Redo`. The right-hand side is a
+	# control's `data-action`, id or label; `mod` is ⌘ on a Mac and Ctrl elsewhere. They never fire while
+	# someone is typing in a text field, and a control that is disabled is not pressed.
+	shortcuts: types.optional(types.string, '')
+}).views(do(store)
+	{
+		# the bindings, read: { combo, action, text }
+		get shortcutList # type: import('../../lib/shortcuts').Shortcut[]
+			parseShortcuts(store.shortcuts)
+	}
+).actions(do(store)
 	{
 		...storeActions(store)
 	}

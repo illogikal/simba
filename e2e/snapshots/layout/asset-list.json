@@ -133,9 +133,63 @@
 			},
 			{
 				"part": "spectrum-AssetList-itemSelector",
+				"top": 4,
+				"width": 14,
+				"height": 32
+			},
+			{
+				"part": "spectrum-Checkbox",
+				"top": 4,
+				"width": 14,
+				"height": 32
+			},
+			{
+				"part": "spectrum-Checkbox-input",
+				"top": 4,
+				"width": 14,
+				"height": 32
+			},
+			{
+				"part": "spectrum-Checkbox-box",
 				"top": 13,
 				"width": 14,
 				"height": 14
+			},
+			{
+				"part": "spectrum-Checkbox-checkmark",
+				"top": 20,
+				"width": 0,
+				"height": 0
+			},
+			{
+				"part": "spectrum-UIIcon--large",
+				"top": -294,
+				"width": 0,
+				"height": 0
+			},
+			{
+				"part": "spectrum-UIIcon--medium",
+				"top": 20,
+				"width": 0,
+				"height": 0
+			},
+			{
+				"part": "spectrum-Checkbox-partialCheckmark",
+				"top": -294,
+				"width": 0,
+				"height": 0
+			},
+			{
+				"part": "spectrum-UIIcon--large",
+				"top": -294,
+				"width": 0,
+				"height": 0
+			},
+			{
+				"part": "spectrum-UIIcon--medium",
+				"top": -294,
+				"width": 0,
+				"height": 0
 			},
 			{
 				"part": "spectrum-AssetList-itemThumbnail",
@@ -160,9 +214,63 @@
 			},
 			{
 				"part": "spectrum-AssetList-itemSelector",
+				"top": 48,
+				"width": 14,
+				"height": 32
+			},
+			{
+				"part": "spectrum-Checkbox",
+				"top": 48,
+				"width": 14,
+				"height": 32
+			},
+			{
+				"part": "spectrum-Checkbox-input",
+				"top": 48,
+				"width": 14,
+				"height": 32
+			},
+			{
+				"part": "spectrum-Checkbox-box",
 				"top": 57,
 				"width": 14,
 				"height": 14
+			},
+			{
+				"part": "spectrum-Checkbox-checkmark",
+				"top": 64,
+				"width": 0,
+				"height": 0
+			},
+			{
+				"part": "spectrum-UIIcon--large",
+				"top": -294,
+				"width": 0,
+				"height": 0
+			},
+			{
+				"part": "spectrum-UIIcon--medium",
+				"top": 64,
+				"width": 0,
+				"height": 0
+			},
+			{
+				"part": "spectrum-Checkbox-partialCheckmark",
+				"top": -294,
+				"width": 0,
+				"height": 0
+			},
+			{
+				"part": "spectrum-UIIcon--large",
+				"top": -294,
+				"width": 0,
+				"height": 0
+			},
+			{
+				"part": "spectrum-UIIcon--medium",
+				"top": -294,
+				"width": 0,
+				"height": 0
 			},
 			{
 				"part": "spectrum-AssetList-itemThumbnail",
@@ -215,9 +323,63 @@
 			},
 			{
 				"part": "spectrum-AssetList-itemSelector",
+				"top": 92,
+				"width": 14,
+				"height": 32
+			},
+			{
+				"part": "spectrum-Checkbox",
+				"top": 92,
+				"width": 14,
+				"height": 32
+			},
+			{
+				"part": "spectrum-Checkbox-input",
+				"top": 92,
+				"width": 14,
+				"height": 32
+			},
+			{
+				"part": "spectrum-Checkbox-box",
 				"top": 101,
 				"width": 14,
 				"height": 14
+			},
+			{
+				"part": "spectrum-Checkbox-checkmark",
+				"top": 108,
+				"width": 0,
+				"height": 0
+			},
+			{
+				"part": "spectrum-UIIcon--large",
+				"top": -294,
+				"width": 0,
+				"height": 0
+			},
+			{
+				"part": "spectrum-UIIcon--medium",
+				"top": 108,
+				"width": 0,
+				"height": 0
+			},
+			{
+				"part": "spectrum-Checkbox-partialCheckmark",
+				"top": -294,
+				"width": 0,
+				"height": 0
+			},
+			{
+				"part": "spectrum-UIIcon--large",
+				"top": -294,
+				"width": 0,
+				"height": 0
+			},
+			{
+				"part": "spectrum-UIIcon--medium",
+				"top": -294,
+				"width": 0,
+				"height": 0
 			},
 			{
 				"part": "spectrum-AssetList-itemThumbnail",
@@ -242,9 +404,63 @@
 			},
 			{
 				"part": "spectrum-AssetList-itemSelector",
+				"top": 136,
+				"width": 14,
+				"height": 32
+			},
+			{
+				"part": "spectrum-Checkbox",
+				"top": 136,
+				"width": 14,
+				"height": 32
+			},
+			{
+				"part": "spectrum-Checkbox-input",
+				"top": 136,
+				"width": 14,
+				"height": 32
+			},
+			{
+				"part": "spectrum-Checkbox-box",
 				"top": 145,
 				"width": 14,
 				"height": 14
+			},
+			{
+				"part": "spectrum-Checkbox-checkmark",
+				"top": 145,
+				"width": 14,
+				"height": 14
+			},
+			{
+				"part": "spectrum-UIIcon--large",
+				"top": -294,
+				"width": 0,
+				"height": 0
+			},
+			{
+				"part": "spectrum-UIIcon--medium",
+				"top": 146,
+				"width": 14,
+				"height": 13
+			},
+			{
+				"part": "spectrum-Checkbox-partialCheckmark",
+				"top": -294,
+				"width": 0,
+				"height": 0
+			},
+			{
+				"part": "spectrum-UIIcon--large",
+				"top": -294,
+				"width": 0,
+				"height": 0
+			},
+			{
+				"part": "spectrum-UIIcon--medium",
+				"top": -294,
+				"width": 0,
+				"height": 0
 			},
 			{
 				"part": "spectrum-AssetList-itemThumbnail",

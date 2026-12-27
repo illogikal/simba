@@ -37,6 +37,9 @@ function fieldKind(type: { describe(): string }): { kind: string; values?: strin
 			.replace(/ \| null\??$/, "");
 	}
 	if (["string", "number", "boolean"].includes(text)) return { kind: text };
+	// a list of keys that also takes `yes` for all of them (Table's `sortable`): documented, and
+	// edited, as the list
+	if (text === "boolean | string") return { kind: "string" };
 	const values = text.split(" | ");
 	if (values.every((v) => /^".*"$/.test(v))) return { kind: "enum", values: values.map((v) => JSON.parse(v)) };
 	return { kind: text };

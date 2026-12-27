@@ -19,6 +19,7 @@ export const tooltipDocs = defineDocs({
 		delay: { type: "number", default: 500, min: 0, max: 2000, step: 50, group: "behaviour" },
 		disabled: { type: "boolean", default: false, group: "state" },
 		open: { type: "boolean", default: false, group: "state" },
+		shortcut: { type: "string", default: "", group: "content" },
 	},
 	presets: [
 		{ id: "default", values: { label: "Copy the link" } },
@@ -34,6 +35,7 @@ export const tooltipDocs = defineDocs({
 		{ id: "accent", values: { label: "New: links last a week", open: true, variant: "accent" } },
 		{ id: "clear", values: { label: "Copy the link", open: true, variant: "clear" } },
 		{ id: "custom", values: { label: "Copy the link", open: true, color: "#ffd84d" } },
+		{ id: "shortcut", values: { label: "Copy the link", open: true, shortcut: "⌘C" } },
 	],
 	slots: ["default"],
 	sample: {

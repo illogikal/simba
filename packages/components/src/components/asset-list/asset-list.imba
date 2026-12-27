@@ -4,6 +4,7 @@ import './asset-list.styles'
 import { AssetListStore } from './asset-list.store'
 import { connectStore } from '../../lib/store-tag'
 import { Icon } from '../icon/icon'
+import { Checkbox } from '../checkbox/checkbox'
 import { uiIcon, uiIconBox } from '../../lib/ui-icons.generated'
 import '../../lib/chevron.styles'
 
@@ -53,14 +54,9 @@ export tag AssetListItem
 				decorative=yes
 			>
 
-	# `indeterminate` is a property of the input rather than an attribute of it, so there is
-	# nowhere in the markup to put it and it is set once the row is drawn.
-	def rendered
-		$tick.indeterminate = !!indeterminate if $tick
-
 	def ticked e
 		e.stopPropagation!
-		selected = e.target.checked
+		selected = e.detail.checked
 		emit('select', selected)
 
 	def act
@@ -92,12 +88,20 @@ export tag AssetListItem
 			@keydown=onkeydown
 		>
 			if selectable
-				# Spectrum's own checkbox lives in a package simba doesn't carry, so the row uses
-				# the browser's, styled down to the mark itself.
-				<label.spectrum-AssetList-itemSelector.spectrum-AssetList-itemTick>
-					# the tick is beside the row's own words, but a screen reader reads a checkbox on its
-					# own, so it says what it picks
-					<input$tick type='checkbox' ariaLabel=label checked=selected disabled=disabled @click.stop @change=ticked>
+				# simba's own Checkbox, which is the `.spectrum-Checkbox` Spectrum's list rules
+				# expect in the row. The tick is beside the row's own words, but a screen reader
+				# reads a checkbox on its own, so its hidden label says what it picks. The click
+				# stops here: ticking a row is not opening it.
+				<Checkbox.spectrum-AssetList-itemSelector.spectrum-AssetList-itemTick
+					size='M'
+					label=label
+					hideLabel=yes
+					checked=!!selected
+					indeterminate=!!indeterminate
+					disabled=!!disabled
+					@click.stop
+					@change=ticked
+				>
 			thumbnail!
 			<span.spectrum-AssetList-itemLabel> label
 			if isFolder

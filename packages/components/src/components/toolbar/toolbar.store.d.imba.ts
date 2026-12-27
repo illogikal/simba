@@ -12,10 +12,11 @@ export interface ToolbarProps {
 	size: "auto" | "S" | "M" | "L";
 	overflow: boolean;
 	moreLabel: string;
+	shortcuts: string;
 }
 
 export interface ToolbarInstance extends ToolbarProps, StoreActions<ToolbarProps>, IStateTreeNode {
-
+	readonly shortcutList: import('../../lib/shortcuts').Shortcut[];
 }
 
 export declare const ToolbarStore: StoreModel<ToolbarProps, ToolbarInstance>;

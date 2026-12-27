@@ -22,6 +22,7 @@ export interface TooltipProps {
 	delay: number;
 	disabled: boolean;
 	open: boolean;
+	shortcut: string;
 }
 
 export interface TooltipInstance extends TooltipProps, StoreActions<TooltipProps>, IStateTreeNode {

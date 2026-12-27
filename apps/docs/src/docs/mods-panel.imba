@@ -159,6 +159,10 @@ export tag ModsPanel
 		kind == 'spacing' or kind == 'size' or kind == 'corner'
 
 	def isColor name
+		# A typeface part or a length is never a color, whatever its override reads as: a line
+		# height set to `var(--spectrum-line-height-100)` is a reference like any other, and the
+		# rule below would otherwise hand the row the color field the moment one was chosen.
+		return no if fontFacetFor(name) or isLengthHook(name)
 		const override = playground.mods.get(name) or ''
 		# A reference is a color here even though it does not read as one: the whole point of
 		# the field is that it keeps `var(--spectrum-red-900)` as written, and judging the row

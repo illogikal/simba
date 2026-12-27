@@ -35,7 +35,7 @@ export default {
 		},
 		sortable: {
 			description:
-				"Permite ordenar las columnas: pulsar la cabecera de una columna ordena las filas por ella, y pulsarla otra vez invierte el orden.",
+				"Permite ordenar las columnas: pulsar la cabecera de una columna ordena las filas por ella, y pulsarla otra vez invierte el orden. Con las claves de algunas columnas (`sortable='name, size'`) solo esas ordenan; las demás cabeceras quedan simples.",
 		},
 		sortRows: {
 			description:

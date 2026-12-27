@@ -34,6 +34,10 @@ export default {
 			description:
 				"Ob er angezeigt wird. Setzen, um einen Tooltip für eine Tour oder einen Screenshot offen zu halten.",
 		},
+		shortcut: {
+			description:
+				"Die Tasten, die den Auslöser drücken, hinter der Beschriftung gezeigt. Eine Werkzeugleiste mit Tastenkürzeln trägt sie für die Elemente ein, die sie bindet.",
+		},
 	},
 	presets: {
 		notice: "Hinweis",
@@ -49,6 +53,7 @@ export default {
 		info: "Info",
 		positive: "Positiv",
 		negative: "Negativ",
+		shortcut: "Mit Tastenkürzel",
 	},
 	slots: {
 		default: "Das Element, zu dem er gehört: sein erstes Kind, das er mit aria-describedby beschreibt.",

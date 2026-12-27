@@ -27,12 +27,17 @@ export default {
 		plainTabbing: {
 			description: "Schaltet die Pfeiltasten ab; jedes Bedienelement bleibt ein eigener Tab-Stopp.",
 		},
+		shortcuts: {
+			description:
+				"Tasten, die ihre Elemente von überall auf der Seite drücken, solange die Leiste da ist: mod+s=Save, eins pro Zeile oder durch Kommas getrennt. Rechts steht data-action, ID oder Beschriftung eines Elements; mod ist ⌘ auf dem Mac, sonst Strg. Nie beim Tippen in ein Textfeld.",
+		},
 	},
 	presets: {
 		small: "Kleine Elemente",
 		overflow: "Mehr-Menü",
 		default: "Pfeiltasten",
 		plainTabbing: "Jedes Element ein Tab-Stopp",
+		shortcuts: "Tastenkürzel",
 	},
 	slots: {
 		default: "Die Bedienelemente, der Reihe nach.",
@@ -45,5 +50,7 @@ export default {
 		body: "Fließtext",
 		heading: "Überschrift",
 		find: "Suchen",
+		text: "Beispieltext",
+		sample: "Drücke oben Fett, Kursiv oder Unterstrichen und sieh zu, wie sich diese Wörter ändern.",
 	},
 };

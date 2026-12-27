@@ -179,6 +179,10 @@ export tag Tooltip
 					if store.icon
 						<Icon.spectrum-Tooltip-typeIcon name=store.icon size='S'>
 					<span.spectrum-Tooltip-label> store.label
+					if store.shortcut
+						# the keys, for the eye: a screen reader has them from the trigger's own
+						# `aria-keyshortcuts`, and "command S" read after the description says nothing more
+						<kbd.spectrum-Tooltip-shortcut aria-hidden='true'> store.shortcut
 					if store.tip
 						<span.spectrum-Tooltip-tip>
 

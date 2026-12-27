@@ -32,6 +32,9 @@ export default {
 		open: {
 			description: "是否正在显示。为导览或截图保持显示时设置。",
 		},
+		shortcut: {
+			description: "按下触发器的按键，显示在标签之后。带快捷键的工具栏会为它绑定的控件自动填写。",
+		},
 	},
 	presets: {
 		notice: "提示",
@@ -47,6 +50,7 @@ export default {
 		info: "信息",
 		positive: "成功",
 		negative: "错误",
+		shortcut: "带快捷键",
 	},
 	slots: {
 		default: "它所说明的控件：其第一个子元素，通过 aria-describedby 关联。",

@@ -271,6 +271,59 @@ describe("docs site", () => {
 		await page.close();
 	});
 
+	test("a toolbar's shortcuts press its buttons from the page, never while typing, and say so", async () => {
+		const shortcuts = encodeURIComponent("mod+b=bold, mod+i=italic, mod+u=underline");
+		const { page, errors } = await open(`/components/toolbar?label=Formatting&shortcuts=${shortcuts}`);
+		const canvas = page.locator(".docs-Stage-canvas");
+		// the keys are announced on the buttons themselves; Chromium here is not on a Mac
+		expect(
+			await canvas
+				.locator("[aria-keyshortcuts]")
+				.evaluateAll((els) =>
+					els.map((el) => `${el.getAttribute("aria-label")} ${el.getAttribute("aria-keyshortcuts")}`),
+				),
+		).toEqual(["Bold Control+B", "Italic Control+I", "Underline Control+U"]);
+		await page.evaluate(() => {
+			const w = window as any;
+			w.__pressed = [];
+			for (const b of document.querySelectorAll(".docs-Stage-canvas .spectrum-ActionButton-host button"))
+				b.addEventListener("click", () => w.__pressed.push(b.getAttribute("aria-label")));
+		});
+		// from anywhere on the page
+		await page.locator("h1").first().click();
+		await page.keyboard.press("Control+b");
+		await page.keyboard.press("Control+i");
+		// a key without its modifier is not the shortcut
+		await page.keyboard.press("u");
+		expect(await page.evaluate(() => (window as any).__pressed)).toEqual(["Bold", "Italic"]);
+		// the demo's buttons are toggles, and the sample text under the toolbar shows what they did
+		// (once the page has drawn the press: wait for it rather than read at once)
+		await page.waitForFunction(
+			() =>
+				[...document.querySelectorAll(".docs-Stage-canvas .spectrum-ActionButton-host button")]
+					.map((el) => el.getAttribute("aria-pressed"))
+					.join() === "true,true,false",
+			undefined,
+			{ timeout: 5000 },
+		);
+		expect(
+			await canvas.locator("textarea").evaluate((el) => {
+				const s = getComputedStyle(el);
+				return [s.fontWeight, s.fontStyle, s.textDecorationLine];
+			}),
+		).toEqual(["700", "italic", "none"]);
+		// not while typing, even in the toolbar's own search
+		await canvas.locator(".spectrum-Search input").focus();
+		await page.keyboard.press("Control+u");
+		expect(await page.evaluate(() => (window as any).__pressed)).toEqual(["Bold", "Italic"]);
+		// the tooltip shows the keys after the label
+		await canvas.locator("[data-action=bold] button").focus();
+		await page.locator(".spectrum-Tooltip-shortcut:visible").first().waitFor();
+		expect(await page.locator(".spectrum-Tooltip-shortcut:visible").first().innerText()).toBe("Ctrl+B");
+		expect(errors).toEqual([]);
+		await page.close();
+	});
+
 	test("a toolbar fills in its controls' size, and moves buttons that don't fit into a More menu", async () => {
 		const { page, errors } = await open("/components/toolbar?size=L&overflow=true");
 		const toolbar = page.locator(".docs-Stage-canvas [role=toolbar]");
@@ -1189,6 +1242,23 @@ describe("docs site", () => {
 		await page.mouse.click(box.x + box.width - 8, box.y + box.height - 8);
 		await page.waitForFunction(() => location.pathname.startsWith("/components/"));
 		expect(await page.evaluate(() => (window as any).__sameDocument)).toBe(true);
+		expect(errors).toEqual([]);
+		await page.close();
+	});
+
+	test("a line height set to a variable keeps its font field in the Mods panel", async () => {
+		// a variable reference counts as a color for a color hook (the field keeps it as written),
+		// and that rule used to catch a line height set to one too
+		const mod = encodeURIComponent("--mod-card-body-line-height");
+		const { page, errors } = await open(
+			`/components/card?${mod}=${encodeURIComponent("var(--spectrum-line-height-100)")}`,
+		);
+		await page.getByRole("tab", { name: "Mods" }).click();
+		await page.getByPlaceholder("Filter, e.g. radius").fill("body-line-height");
+		const row = page.locator("tr").filter({ hasText: "--mod-card-body-line-height" }).first();
+		await row.waitFor();
+		expect(await row.locator(".spectrum-FontField-host").count()).toBe(1);
+		expect(await row.locator(".spectrum-ColorField-host").count()).toBe(0);
 		expect(errors).toEqual([]);
 		await page.close();
 	});
@@ -4420,6 +4490,40 @@ describe("Batch 13 behaviour in the page", () => {
 		await page.keyboard.press("ArrowRight");
 		await page.waitForTimeout(200);
 		expect(await page.evaluate(() => document.activeElement?.getAttribute("aria-label"))).toBe("#0af");
+		expect(errors).toEqual([]);
+		await page.close();
+	});
+
+	test("a table sorts only the columns `sortable` names; the other heads are plain and not tab stops", async () => {
+		const { page, errors } = await open(
+			"/components/table?label=Files&columns=name%3DName%2C+size%3DSize&rows=readme.md+%7C+2+KB%0Apackage.json+%7C+1+KB%0Aindex.imba+%7C+14+KB&sortable=name",
+		);
+		const heads = page.locator(".docs-Stage-canvas .spectrum-Table-headCell");
+		expect(await heads.evaluateAll((els) => els.map((el) => el.getAttribute("tabindex")))).toEqual(["0", null]);
+		await heads.nth(1).click();
+		await page.waitForTimeout(350);
+		expect(await heads.evaluateAll((els) => els.map((el) => el.getAttribute("aria-sort")))).toEqual(["none", null]);
+		await heads.nth(0).click();
+		await page.waitForTimeout(350);
+		expect(await heads.nth(0).getAttribute("aria-sort")).toBe("ascending");
+		expect(errors).toEqual([]);
+		await page.close();
+	});
+
+	test("a card, a tag group and a split view that can't be used take no tab stop", async () => {
+		const { page, errors } = await open("/components/asset-card");
+		expect(await page.locator(".docs-Stage-canvas .spectrum-AssetCard").first().getAttribute("tabindex")).toBeNull();
+		await page.goto(`${base}/components/asset-card?selection=checkbox`);
+		await page.waitForTimeout(350);
+		expect(await page.locator(".docs-Stage-canvas .spectrum-AssetCard").first().getAttribute("tabindex")).toBe("0");
+		await page.goto(`${base}/components/tag-group?tags=`);
+		await page.waitForTimeout(350);
+		expect(await page.locator(".docs-Stage-canvas .spectrum-TagGroup").first().getAttribute("tabindex")).toBeNull();
+		await page.goto(`${base}/components/split-view?disabled=true`);
+		await page.waitForTimeout(350);
+		expect(
+			await page.locator(".docs-Stage-canvas .spectrum-SplitView-splitter").first().getAttribute("tabindex"),
+		).toBeNull();
 		expect(errors).toEqual([]);
 		await page.close();
 	});

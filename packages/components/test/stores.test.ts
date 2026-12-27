@@ -3646,6 +3646,28 @@ describe("Table sorts its own rows", () => {
 		expect(names(table.sortedRows(sorts))).toEqual(["index.imba", "logo.svg", "package.json", "readme.md"]);
 	});
 
+	test("only the columns sortable names sort, when it names some", () => {
+		const table = createTableStore({ columns, rows, sortable: "size", sortColumn: "size" });
+		expect(table.canSort("size")).toBe(true);
+		expect(table.canSort("name")).toBe(false);
+		expect(table.ariaSortOf("size")).toBe("ascending");
+		expect(table.ariaSortOf("name")).toBeNull(); // no aria-sort on a plain head
+		expect(sizes(table.sortedRows())).toEqual(["1 KB", "2 KB", "14 KB", "900 B"]);
+		table.sortBy("name"); // a press on a plain head changes nothing
+		expect(table.sortColumn).toBe("size");
+		expect(table.sortDirection).toBe("asc");
+		expect(table.sortOf("name")).toBe("");
+		// a sort set on a column that doesn't sort is no sort
+		const off = createTableStore({ columns, rows, sortable: "size", sortColumn: "name" });
+		expect(names(off.sortedRows())[0]).toBe("readme.md");
+		// yes is every column, and an empty list none
+		expect(createTableStore({ columns, sortable: true }).canSort("name")).toBe(true);
+		expect(createTableStore({ columns, sortable: "" }).canSort("name")).toBe(false);
+		expect(createTableStore({ columns, sortable: " name ,size " }).canSort("size")).toBe(true);
+		// 'true' as a link or an attribute writes it is every column too
+		expect(createTableStore({ columns, sortable: "true" }).canSort("name")).toBe(true);
+	});
+
 	test("keeps the written order for rows it can't tell apart, and leaves rows alone with sortRows off", () => {
 		const same = createTableStore({
 			columns,
