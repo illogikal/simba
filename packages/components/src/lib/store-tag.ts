@@ -139,6 +139,22 @@ const TRACKER = Symbol("store-render-tracker");
 const REACTIVE = Symbol("store-reactive");
 const CONNECTED = Symbol("store-connected");
 const FROM_PROP = Symbol("store-last-prop-write");
+const PROPS = Symbol("plain-props");
+const SET_BY_PROP = Symbol("store-set-by-prop");
+
+/**
+ * Whether a page gave this field to the tag as a prop (`<ActionButton size='S'>`), as against it
+ * holding its default or a value something else put in its store. A Toolbar asks this before
+ * giving its controls its own size: a control that was given one keeps it.
+ */
+export function setByProp(el: unknown, key: string): boolean {
+	return !!(el as any)?.[SET_BY_PROP]?.has(key);
+}
+
+function markSetByProp(el: any, key: string) {
+	if (!el[SET_BY_PROP]) el[SET_BY_PROP] = new Set();
+	el[SET_BY_PROP].add(key);
+}
 
 function commit() {
 	(globalThis as { imba?: { commit(): void } }).imba?.commit();
@@ -194,66 +210,53 @@ export function reactive(Tag: { prototype: any; name?: string }) {
 	}
 }
 
+/** A value a field's type won't take: a typo, a removed option, a number where a string goes. */
+function warnAboutValue(modelName: string, key: string, given: unknown, kept: unknown, type: unknown) {
+	const allowed = allowedValues(type);
+	warn(
+		`${modelName}.${key} can't be ${JSON.stringify(given)}` +
+			(allowed ? ` (one of ${allowed.map((v) => JSON.stringify(v)).join(", ")})` : "") +
+			`; it stays ${JSON.stringify(kept)}.`,
+	);
+}
+
+/** The three `storeActions` puts on every store, which are not the model's own doing. */
+const STORE_ACTIONS = new Set(["set", "update", "reset"]);
+
 /**
- * Adds `store` and one accessor per model field to a tag class, and re-renders the tag
- * (`imba.commit`) whenever its store changes while it is mounted. The tag's own `mount` and
- * `unmount` still run. A tag can define `createStore()` to build its default store
- * differently; by default it is `Model.create()`.
+ * Reports a `connectProps` component whose model defines views.
  *
- * Also makes the tag `reactive`, so the render tracks whatever it reads. Applying this twice to
- * one class does nothing the second time, for the reason given on `reactive`.
+ * A view is only reachable through `store`, and a `connectProps` tag has no store until a page
+ * hands one in — so its render cannot use the view, and whoever wrote the component had to repeat
+ * the view's logic inline to get the same answer. Box and Flex both did exactly that: each has a
+ * `role` view in its store and the same rule written again in its render. Two copies of one rule,
+ * free to drift, and nothing to say so.
  *
- * `values` names the fields the component writes itself when someone uses it — `value` on a text
- * field, `checked` on a switch. A prop that overwrites one of those after the component has put
- * something there is reported in development (see `warnIfClobbering`); every other field is a
- * page's to set as often as it likes. A component that names none is simply unguarded, which is
- * the right default: the warning is worth having only where it would catch a real disagreement.
+ * The warning does not presume the fix. Either give the component a store with `connectStore` and
+ * let the render read the view, or drop the view and keep the rule in the render alone. What
+ * should not stand is both.
  */
-export function connectStore(Tag: { prototype: any; name?: string }, model: IAnyModelType, values: string[] = []) {
-	// a server render needs role/aria* properties to become attributes (see server-dom.ts)
-	reflectAria();
-	const proto = Tag.prototype;
-	if (Object.hasOwn(proto, CONNECTED)) return;
-	proto[CONNECTED] = true;
-	// Render under a Reaction. Done first so the unmount wrapped below runs `unwatchStore`
-	// before the tracker is disposed, as it did when both lived in one function.
-	reactive(Tag);
-	const ownMount = proto.mount;
-	const ownUnmount = proto.unmount;
-	proto.mount = function (this: any, ...args: unknown[]) {
-		watchStore(this, commit);
-		return ownMount?.apply(this, args);
-	};
-	proto.unmount = function (this: any, ...args: unknown[]) {
-		unwatchStore(this);
-		return ownUnmount?.apply(this, args);
-	};
-	Object.defineProperty(proto, "store", {
-		configurable: true,
-		get() {
-			if (!this[STORE]) this[STORE] = this.createStore ? this.createStore() : model.create({});
-			return this[STORE];
-		},
-		set(store) {
-			if (store == null || store === this[STORE]) return;
-			const onChange = this[OFF] ? this[ON_CHANGE] : null;
-			this[STORE] = store;
-			if (onChange) watchStore(this, onChange);
-		},
-	});
-	const guarded = new Set(values);
-	for (const key of Object.keys((model as any).properties)) {
-		Object.defineProperty(proto, key, {
-			configurable: true,
-			get() {
-				return this.store[key];
-			},
-			set(value) {
-				if (guarded.has(key)) warnIfClobbering(this, Tag.name, key, value);
-				this.store.set(key, value);
-			},
-		});
+function warnAboutViews(tagName: string | undefined, model: IAnyModelType) {
+	if (!storeWarnings.enabled) return;
+	const one = model.create({}) as Record<string, unknown>;
+	const fields = new Set(Object.keys((model as any).properties));
+	const views: string[] = [];
+	for (let at: object | null = one; at && at !== Object.prototype; at = Object.getPrototypeOf(at)) {
+		for (const key of Object.getOwnPropertyNames(at)) {
+			if (key.startsWith("$") || key.startsWith("_") || key === "constructor") continue;
+			if (fields.has(key) || STORE_ACTIONS.has(key) || views.includes(key)) continue;
+			if (typeof one[key] === "function") continue; // an action, which a page can still call
+			views.push(key);
+		}
 	}
+	if (!views.length) return;
+	warn(
+		`${tagName || "tag"} is connected with connectProps, so it has no store of its own, but ` +
+			`${model.name} defines ${views.map((v) => JSON.stringify(v)).join(", ")}. A view is only ` +
+			`readable through \`store\`, which is null here, so the render can't use it and the same ` +
+			`logic ends up written twice. Either use connectStore, or drop the view and keep the rule ` +
+			`in the render.`,
+	);
 }
 
 /**
@@ -278,7 +281,7 @@ export function connectStore(Tag: { prototype: any; name?: string }, model: IAny
 function warnIfClobbering(tag: any, tagName: string | undefined, key: string, value: unknown) {
 	if (!tag[FROM_PROP]) tag[FROM_PROP] = {};
 	const last = tag[FROM_PROP];
-	const had = tag.store[key];
+	const had = tag.store ? tag.store[key] : tag[key];
 	if (key in last && had !== last[key] && had !== value) {
 		warn(
 			`${tagName || "tag"}.${key} is being set to ${JSON.stringify(value)} from a prop, over ` +
@@ -289,20 +292,113 @@ function warnIfClobbering(tag: any, tagName: string | undefined, key: string, va
 	last[key] = value;
 }
 
-/** Calls `onChange` (usually `imba.commit!`) whenever the element's store changes. Call from `mount`. */
-export function watchStore(el: any, onChange: () => void) {
-	unwatchStore(el);
-	el[ON_CHANGE] = onChange;
-	el[OFF] = onSnapshot(el.store, () => onChange());
+/**
+ * The shared body of `connectStore` and `connectProps`. Both give a tag a `store` property and one
+ * accessor per field of the model; `own` is the whole difference between them.
+ *
+ * - `own: true` — the tag stands for a store and makes one on first use. Every field reads and
+ *   writes it, and the render goes under a Reaction, so a view or volatile state redraws the tag
+ *   as a field does.
+ * - `own: false` — the tag is plain unless a page hands it a store. Fields are kept on the tag
+ *   itself, type-checked against the model, and there is no Reaction, which is what makes a tag
+ *   drawn hundreds of times on a page cheap.
+ *
+ * They stay two exported names rather than one with a flag, because whether `store` exists at all
+ * is too big a difference to hide behind a word — but one implementation, because the warning
+ * about a value a field cannot take, the accessor loop and the mount wrapping were copied between
+ * them, and a fix to one would not have reached the other.
+ */
+function connectFields(
+	Tag: { prototype: any; name?: string },
+	model: IAnyModelType,
+	{ own, values }: { own: boolean; values: string[] },
+) {
+	// a server render needs role/aria* properties to become attributes (see server-dom.ts)
+	reflectAria();
+	const proto = Tag.prototype;
+	if (Object.hasOwn(proto, CONNECTED)) return;
+	proto[CONNECTED] = true;
+	if (own) {
+		// Render under a Reaction. Done first so the unmount wrapped below runs `unwatchStore`
+		// before the tracker is disposed, as it did when both lived in one function.
+		reactive(Tag);
+	} else {
+		warnAboutViews(Tag.name, model);
+	}
+	const ownMount = proto.mount;
+	const ownUnmount = proto.unmount;
+	proto.mount = function (this: any, ...args: unknown[]) {
+		// without a store of its own there is nothing to watch until a page hands one over
+		if (own || this[STORE]) watchStore(this, commit);
+		return ownMount?.apply(this, args);
+	};
+	proto.unmount = function (this: any, ...args: unknown[]) {
+		unwatchStore(this);
+		return ownUnmount?.apply(this, args);
+	};
+	Object.defineProperty(proto, "store", {
+		configurable: true,
+		get() {
+			if (!own) return this[STORE] ?? null;
+			if (!this[STORE]) this[STORE] = this.createStore ? this.createStore() : model.create({});
+			return this[STORE];
+		},
+		set(store) {
+			if (store == null || store === this[STORE]) return;
+			const watching = !!this[OFF];
+			const onChange = watching ? this[ON_CHANGE] : null;
+			this[STORE] = store;
+			if (onChange) watchStore(this, onChange);
+			else if (!own && (watching || this.isConnected)) watchStore(this, commit);
+		},
+	});
+	const guarded = new Set(values);
+	for (const key of Object.keys((model as any).properties)) {
+		Object.defineProperty(proto, key, {
+			configurable: true,
+			get() {
+				if (own || this[STORE]) return this.store[key];
+				const held = this[PROPS];
+				return held && key in held ? held[key] : storeDefaults(model)[key];
+			},
+			set(value) {
+				if (guarded.has(key)) warnIfClobbering(this, Tag.name, key, value);
+				markSetByProp(this, key);
+				if (own || this[STORE]) {
+					this.store.set(key, value);
+					return;
+				}
+				const next = value == null ? storeDefaults(model)[key] : value;
+				const type = fieldType(model, key);
+				if (type && !type.is(next)) {
+					warnAboutValue(model.name, key, value, this[key], type);
+					return;
+				}
+				if (!this[PROPS]) this[PROPS] = {};
+				this[PROPS][key] = next;
+			},
+		});
+	}
 }
 
-/** Stops watching (call from `unmount`). */
-export function unwatchStore(el: any) {
-	el[OFF]?.();
-	el[OFF] = null;
+/**
+ * Adds `store` and one accessor per model field to a tag class, and re-renders the tag
+ * (`imba.commit`) whenever its store changes while it is mounted. The tag's own `mount` and
+ * `unmount` still run. A tag can define `createStore()` to build its default store differently;
+ * by default it is `Model.create()`.
+ *
+ * Also makes the tag `reactive`, so the render tracks whatever it reads. Applying this twice to
+ * one class does nothing the second time, for the reason given on `reactive`.
+ *
+ * `values` names the fields the component writes itself when someone uses it — `value` on a text
+ * field, `checked` on a switch. A prop that overwrites one of those after the component has put
+ * something there is reported in development (see `warnIfClobbering`); every other field is a
+ * page's to set as often as it likes. A component that names none is simply unguarded, which is
+ * the right default: the warning is worth having only where it would catch a real disagreement.
+ */
+export function connectStore(Tag: { prototype: any; name?: string }, model: IAnyModelType, values: string[] = []) {
+	connectFields(Tag, model, { own: true, values });
 }
-
-const PROPS = Symbol("plain-props");
 
 /**
  * Like `connectStore`, for a tag that is cheap enough to be used hundreds of times on a page —
@@ -314,59 +410,24 @@ const PROPS = Symbol("plain-props");
  * A page that wants one can still hand a store in (`<Flex store=s>`); then the fields read and
  * write that store, and the tag re-renders when it changes, as with `connectStore`. Without one,
  * `store` is null, so the tag's render reads its fields (`self.gap`), not `store.gap`.
+ *
+ * Which is why a model with views is reported here: a view can only be read through `store`, and
+ * `store` is null until someone hands one in, so the render cannot use it. See `warnAboutViews`.
  */
 export function connectProps(Tag: { prototype: any; name?: string }, model: IAnyModelType) {
-	reflectAria();
-	const proto = Tag.prototype;
-	const ownMount = proto.mount;
-	const ownUnmount = proto.unmount;
-	proto.mount = function (this: any, ...args: unknown[]) {
-		if (this[STORE]) watchStore(this, commit);
-		return ownMount?.apply(this, args);
-	};
-	proto.unmount = function (this: any, ...args: unknown[]) {
-		unwatchStore(this);
-		return ownUnmount?.apply(this, args);
-	};
-	Object.defineProperty(proto, "store", {
-		configurable: true,
-		get() {
-			return this[STORE] ?? null;
-		},
-		set(store) {
-			if (store == null || store === this[STORE]) return;
-			const watching = !!this[OFF];
-			this[STORE] = store;
-			if (watching || this.isConnected) watchStore(this, commit);
-		},
-	});
-	for (const key of Object.keys((model as any).properties)) {
-		Object.defineProperty(proto, key, {
-			configurable: true,
-			get() {
-				if (this[STORE]) return this[STORE][key];
-				const own = this[PROPS];
-				return own && key in own ? own[key] : storeDefaults(model)[key];
-			},
-			set(value) {
-				if (this[STORE]) {
-					this[STORE].set(key, value);
-					return;
-				}
-				const next = value == null ? storeDefaults(model)[key] : value;
-				const type = fieldType(model, key);
-				if (type && !type.is(next)) {
-					const allowed = allowedValues(type);
-					warn(
-						`${model.name}.${key} can't be ${JSON.stringify(value)}` +
-							(allowed ? ` (one of ${allowed.map((v) => JSON.stringify(v)).join(", ")})` : "") +
-							`; it stays ${JSON.stringify(this[key])}.`,
-					);
-					return;
-				}
-				if (!this[PROPS]) this[PROPS] = {};
-				this[PROPS][key] = next;
-			},
-		});
-	}
+	connectFields(Tag, model, { own: false, values: [] });
+}
+
+/** Calls `onChange` (usually `imba.commit!`) whenever the element's store changes. Call from `mount`. */
+export function watchStore(el: any, onChange: () => void) {
+	unwatchStore(el);
+	if (!el.store) return; // a connectProps tag with no store handed in has nothing to watch
+	el[ON_CHANGE] = onChange;
+	el[OFF] = onSnapshot(el.store, () => onChange());
+}
+
+/** Stops watching (call from `unmount`). */
+export function unwatchStore(el: any) {
+	el[OFF]?.();
+	el[OFF] = null;
 }

@@ -1,5 +1,5 @@
 import { UsedBy } from './used-by'
-import { Icon } from 'simba/icon'
+import { ActionButton } from 'simba/action-button'
 import { CloseButton } from 'simba/close-button'
 import { t } from '../i18n/index'
 
@@ -76,13 +76,19 @@ export tag VariableRow
 			if badge
 				<span.docs-VarRow-badge> badge
 			if onToggle
-				<button.docs-VarRow-toggle
-					type='button'
-					aria-expanded=(expanded ? 'true' : 'false')
-					aria-controls=detailId
-					aria-label=t("variables.details", name: name)
+				# a disclosure: `controls` makes the ActionButton say expanded or collapsed and point at
+				# the details it opens; the row owns the state, so the button doesn't flip its own
+				<ActionButton.docs-VarRow-toggle
+					quiet=yes
+					size='S'
+					icon=toggleIcon
+					hideLabel=yes
+					label=t("variables.details", name: name)
+					controls=detailId
+					toggles=no
+					selected=expanded
 					@click=onToggle(name)
-				> <Icon name=toggleIcon size='S'>
+				>
 			if onRemove
 				<CloseButton.docs-VarRow-remove size='S' label=t("themeStudio.remove", name: name) @click=onRemove!>
 			# Its own line: `flex-basis` rather than a width, so the row's `gap` is never added to a

@@ -21,7 +21,7 @@ export interface FlexProps {
 }
 
 export interface FlexInstance extends FlexProps, StoreActions<FlexProps>, IStateTreeNode {
-	readonly role: unknown;
+
 }
 
 export declare const FlexStore: StoreModel<FlexProps, FlexInstance>;

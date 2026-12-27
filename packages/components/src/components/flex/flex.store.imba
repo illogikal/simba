@@ -33,13 +33,7 @@ export const FlexStore = types.model('FlexStore', {
 	list: types.optional(types.boolean, no)
 	# what the group (or the list) is called, read out as its name; empty leaves it unnamed
 	label: types.optional(types.string, '')
-}).views(do(store)
-	{
-		# a list, a named group, or nothing for a screen reader to stop at
-		get role
-			store.list ? 'list' : (store.label ? 'group' : null)
-	}
-).actions(do(store)
+}).actions(do(store)
 	{
 		...storeActions(store)
 	}

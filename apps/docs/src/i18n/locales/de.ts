@@ -250,6 +250,7 @@ const de: Messages = {
 			progress: "Fortschritt",
 		},
 		values: {
+			auto: "Automatisch",
 			elevated: "Erhöht",
 			"2": "Ebene 2",
 			"1": "Ebene 1",
@@ -492,6 +493,7 @@ const de: Messages = {
 				footer: "Was unten steht.",
 			},
 			demo: {
+				aside: "Details zur geöffneten Nachricht",
 				brand: "Simba Mail",
 				sections: "Ordner",
 				inbox: "Posteingang",
@@ -529,6 +531,15 @@ const de: Messages = {
 			description:
 				"Eine Reihe von Bedienelementen, die die Tastatur als einen Stopp behandelt: Tab führt zum zuletzt benutzten, die Pfeiltasten wechseln zwischen ihnen, Tab verlässt die Leiste. Textfelder behalten ihre Pfeiltasten.",
 			props: {
+				size: {
+					description:
+						"Eine Größe für die Bedienelemente darin: Jedes ohne eigene Größe übernimmt sie. Auto lässt sie, wie sie sind.",
+				},
+				overflow: {
+					description:
+						"Schaltflächen, die nicht passen, kommen in ein Mehr-Menü am Ende statt in eine neue Zeile. Nur Schaltflächen wandern; Auswahl und Suche bleiben.",
+				},
+				moreLabel: { description: "Wie die Schaltfläche des Mehr-Menüs heißt." },
 				label: { description: "Wofür die Bedienelemente sind; wird als Name vorgelesen. Nötig, wenn es mehrere gibt." },
 				wrap: {
 					description: "Bedienelemente, die nicht passen, kommen in eine neue Zeile, statt abgeschnitten zu werden.",
@@ -539,6 +550,8 @@ const de: Messages = {
 				plainTabbing: { description: "Schaltet die Pfeiltasten ab; jedes Bedienelement bleibt ein eigener Tab-Stopp." },
 			},
 			presets: {
+				small: "Kleine Elemente",
+				overflow: "Mehr-Menü",
 				default: "Pfeiltasten",
 				plainTabbing: "Jedes Element ein Tab-Stopp",
 			},

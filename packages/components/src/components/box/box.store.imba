@@ -20,12 +20,7 @@ export const BoxStore = types.model('BoxStore', {
 	# What the box holds, read out as the name of a region a screen reader can jump to. Empty
 	# leaves it as a surface and nothing more, which is what most boxes are.
 	label: types.optional(types.string, '')
-}).views(do(store)
-	{
-		get role
-			store.label ? 'region' : null
-	}
-).actions(do(store)
+}).actions(do(store)
 	{
 		...storeActions(store)
 	}

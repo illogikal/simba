@@ -4164,3 +4164,74 @@ level, and one `bun test` run shares the module between all of them. A test that
 warning therefore passes when its file is run alone and fails in the full suite, with the warning
 simply never printed. Turn it on in the test and put back what was there, rather than trusting what
 you find. Anything else module-level and mutable in `lib/` has the same hazard.
+
+## Layout follow-ups: Toolbar size and overflow, AppFrame focus, Showcase frames
+
+- **`setByProp(el, key)`** (lib/store-tag): whether a page gave a tag a field as a prop.
+  `connectStore` and `connectProps` mark each field their setters are given. The Toolbar asks it
+  before handing its `size` to a control, and writes the size to the control's *store*, not
+  through the prop, so it isn't mistaken for the page's choice and the page's next render leaves
+  it. `size='auto'` (the default) touches nothing — and leaves a size an earlier setting wrote.
+- **Toolbar `overflow`**: one line; buttons (ActionButton, Button) that don't fit are hidden
+  (`display: none`, marked `data-simba-moved`) from the end, and listed in an ActionMenu at the
+  end of the row, which presses the real button when a row is chosen. Only buttons move: a
+  picker or a search can't be a menu row. Overflow is measured from the children's edges, not
+  `scrollWidth` — a growing Spacer fills the row exactly and rounding read a fitting row as two
+  pixels too wide — and without `overflow: hidden`, which would clip every focus ring.
+- **AppFrame**: following a link in the narrow panel sends focus to the new page's first heading
+  (looked for frame by frame for a second, since a router may load the page late; the page area
+  if none). The underlay is the frame's child now, over the header as well (z-index 4, under the
+  panel's 5 — spelled `.spectrum-AppFrame > …` to outweigh Underlay's own z-index rule). A `$ref`
+  on a tag whose name is chosen at render time (`<{x ? 'div' : 'main'}$main>`) is not kept: the
+  page part is found by class. Contained, the aside is a plain box too (axe:
+  landmark-complementary-is-top-level).
+- **The variable rows' details toggle** is an ActionButton with `controls` (and `toggles=no`, as
+  the row owns the state).
+- **Showcase**: Mail, Files and Settings are contained AppFrames (navigation on the side, a menu
+  button when the frame is narrow); Admin, which has no navigation to frame, uses a PageHeader,
+  as Settings does for its sections. The frames paint nothing over the window
+  (`--mod-app-frame-background-color: transparent` on `.showcase-Window > .spectrum-AppFrame`).
+  Mail's folders are no longer a resizable pane: the list and the message still are.
+
+## `connectStore` and `connectProps` share one body
+
+Both give a tag a `store` property and one accessor per field of the model. `own` is the entire
+difference: `connectStore` makes a store on first use, routes every field through it and wraps the
+render in a Reaction; `connectProps` makes none, keeps the fields on the tag itself, and wraps
+nothing — which is what makes a tag drawn hundreds of times on a page cheap.
+
+They stay **two exported names rather than one with a flag**, because whether `store` exists at all
+is too large a difference to hide behind a word, and a flag invites someone to flip the default and
+quietly give every Flex on a page a Reaction. But they are **one implementation**, because the
+accessor loop, the mount wrapping and the "can't be … it stays …" warning had been copied between
+them — and a fix to one copy would never have reached the other.
+
+Two things fell out of merging them: `connectProps` had no clobber guard, so a value prop
+overwriting a handed-in store was never reported there; and `watchStore` now returns early when
+there is no store, which a `connectProps` tag without one relies on.
+
+## A view on a `connectProps` model cannot be reached
+
+A view is only readable through `store`, and a `connectProps` tag has no store until a page hands
+one in. So the render cannot use the view, and whoever writes the component ends up repeating the
+view's logic inline to get the same answer.
+
+Box and Flex both did this. Each has a `role` view in its store, and each render computes the same
+rule again:
+
+| | the store's view | the render |
+| --- | --- | --- |
+| Box | `store.label ? 'region' : null` | `role=(self.label ? 'region' : null)` |
+| Flex | `store.list ? 'list' : (store.label ? 'group' : null)` | `const role = self.list ? 'list' : (self.label ? 'group' : null)` |
+
+Two copies of one rule, free to drift, with nothing to say so. `connectProps` now reports it at
+module load, once per class, in development only — and only for models that actually have a view,
+so Grid, Container, Spacer and VisuallyHidden are silent.
+
+The warning does not presume the fix, because there are two and they trade differently. Give the
+component a store with `connectStore` and let the render read the view — correct, but it pays for a
+store and a Reaction on every instance, which is the cost `connectProps` exists to avoid. Or drop
+the view and keep the rule in the render alone — which is almost certainly right for a layout
+component, since nothing else reads it. What should not stand is both.
+- Flex and Box had a `role` view on their models, never read (their renders work it out from the
+  props). `connectProps` now warns about a view on a store-less tag's model, so both are gone.

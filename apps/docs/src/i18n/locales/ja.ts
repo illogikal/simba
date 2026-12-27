@@ -250,6 +250,7 @@ const ja: Messages = {
 			progress: "進行状況",
 		},
 		values: {
+			auto: "自動",
 			elevated: "浮き上がり",
 			"2": "レイヤー 2",
 			"1": "レイヤー 1",
@@ -492,6 +493,7 @@ const ja: Messages = {
 				footer: "下部に置くもの。",
 			},
 			demo: {
+				aside: "開いているメッセージの詳細",
 				brand: "Simba メール",
 				sections: "フォルダー",
 				inbox: "受信トレイ",
@@ -527,12 +529,22 @@ const ja: Messages = {
 			description:
 				"キーボードでは 1 つの停止点として扱う操作の並び。Tab で最後に使った操作に入り、矢印キーで移動し、Tab で抜けます。テキスト入力欄では矢印キーは入力欄のものです。",
 			props: {
+				size: {
+					description: "中の操作の共通サイズ。サイズを指定していない操作がこのサイズになります。Auto ならそのまま。",
+				},
+				overflow: {
+					description:
+						"収まらないボタンを、次の行ではなく末尾の「その他」メニューに入れます。移るのはボタンだけで、ピッカーや検索はそのままです。",
+				},
+				moreLabel: { description: "「その他」メニューのボタン名。" },
 				label: { description: "操作の用途。ツールバーの名前として読み上げられます。ページに複数あるときは必須です。" },
 				wrap: { description: "収まらない操作は切れずに次の行に回ります。" },
 				gap: { description: "操作間の余白。Spectrum の余白番号か CSS の値。" },
 				plainTabbing: { description: "矢印キー移動をやめ、すべての操作を個別の Tab 停止点にします。" },
 			},
 			presets: {
+				small: "小さい操作",
+				overflow: "その他メニュー",
 				default: "矢印キー",
 				plainTabbing: "操作ごとに Tab",
 			},

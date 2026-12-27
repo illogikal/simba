@@ -250,6 +250,7 @@ const es: Messages = {
 			progress: "Progreso",
 		},
 		values: {
+			auto: "Automático",
 			elevated: "Elevada",
 			"2": "Capa 2",
 			"1": "Capa 1",
@@ -492,6 +493,7 @@ const es: Messages = {
 				footer: "Lo que va abajo.",
 			},
 			demo: {
+				aside: "Detalles del mensaje abierto",
 				brand: "Simba Mail",
 				sections: "Carpetas",
 				inbox: "Recibidos",
@@ -527,6 +529,15 @@ const es: Messages = {
 			description:
 				"Una fila de controles que el teclado trata como una sola parada: Tab entra en el último usado, las flechas se mueven entre ellos y Tab sale. Los campos de texto conservan sus flechas.",
 			props: {
+				size: {
+					description:
+						"Un tamaño para sus controles: cada uno que no tenga tamaño propio toma este. Auto los deja como están.",
+				},
+				overflow: {
+					description:
+						"Los botones que no caben van a un menú Más al final en lugar de a otra línea. Solo se mueven botones; un selector o una búsqueda se quedan.",
+				},
+				moreLabel: { description: "Cómo se llama el botón del menú Más." },
 				label: {
 					description: "Para qué son los controles; se lee como nombre de la barra. Necesario si hay más de una.",
 				},
@@ -535,6 +546,8 @@ const es: Messages = {
 				plainTabbing: { description: "Desactiva las flechas y deja cada control con su propia parada de Tab." },
 			},
 			presets: {
+				small: "Controles pequeños",
+				overflow: "Menú Más",
 				default: "Flechas",
 				plainTabbing: "Cada control, una parada de Tab",
 			},

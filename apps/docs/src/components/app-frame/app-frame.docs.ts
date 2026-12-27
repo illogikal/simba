@@ -15,7 +15,7 @@ export const appFrameDocs = defineDocs({
 		menuLabel: { type: "string", default: "Menu", group: "accessibility" },
 	},
 	presets: [
-		{ id: "default", values: { contained: true } },
+		{ id: "default", values: { contained: true, asideWidth: "180" } },
 		{ id: "narrow", values: { contained: true, narrowAt: "2000" } },
 		{ id: "narrowOpen", values: { contained: true, narrowAt: "2000", navOpen: true } },
 	],

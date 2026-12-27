@@ -248,6 +248,7 @@ export default {
 			progress: "Progress",
 		},
 		values: {
+			auto: "Auto",
 			elevated: "Elevated",
 			"2": "Layer 2",
 			"1": "Layer 1",
@@ -492,6 +493,7 @@ export default {
 				footer: "What goes along the bottom.",
 			},
 			demo: {
+				aside: "Details of the open message",
 				brand: "Simba Mail",
 				sections: "Folders",
 				inbox: "Inbox",
@@ -527,6 +529,15 @@ export default {
 			description:
 				"A row of controls the keyboard treats as one stop: Tab comes in on the control last used, the arrow keys move between them, and Tab leaves. Text fields keep their arrow keys.",
 			props: {
+				size: {
+					description:
+						"One size for the controls in it: each control that wasn't given a size of its own takes this. Auto leaves them as they are.",
+				},
+				overflow: {
+					description:
+						"Buttons that don't fit go into a More menu at the end instead of onto another line. Only buttons move; a picker or a search stays.",
+				},
+				moreLabel: { description: "What the More menu’s button is called." },
 				label: {
 					description:
 						"What the controls are for, read out as the toolbar's name; needed when a page has more than one.",
@@ -536,6 +547,8 @@ export default {
 				plainTabbing: { description: "Turns the arrow keys off and leaves every control its own Tab stop." },
 			},
 			presets: {
+				small: "Small controls",
+				overflow: "More menu",
 				default: "Arrow keys",
 				plainTabbing: "Every control a Tab stop",
 			},

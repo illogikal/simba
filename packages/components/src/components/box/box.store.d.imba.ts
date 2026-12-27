@@ -15,7 +15,7 @@ export interface BoxProps {
 }
 
 export interface BoxInstance extends BoxProps, StoreActions<BoxProps>, IStateTreeNode {
-	readonly role: unknown;
+
 }
 
 export declare const BoxStore: StoreModel<BoxProps, BoxInstance>;

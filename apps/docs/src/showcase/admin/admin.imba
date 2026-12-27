@@ -11,6 +11,7 @@ import { Search } from 'simba/search'
 import { Table } from 'simba/table'
 import { TagGroup } from 'simba/tag-group'
 import { Flex } from 'simba/flex'
+import { PageHeader } from 'simba/page-header'
 import { i18n, t } from '../../i18n/index'
 import { AdminStore, ROLES, STATUSES, PAGE_SIZE } from './admin.store'
 
@@ -45,11 +46,8 @@ export tag AdminTemplate
 		const page = Math.min(store.page, pages)
 		const shown = list.slice((page - 1) * PAGE_SIZE, page * PAGE_SIZE)
 		<Flex direction='column' padding='300'>
-			<Flex.showcase-Admin-head align='center'>
-				<div.showcase-Grow>
-					<Heading level=2 size='M' noMargin=yes> say('title')
-					<p.showcase-Muted> say('subtitle', count: store.users.length)
-				<Button variant='accent' icon='UserAdd'> say('invite')
+			<PageHeader heading=say('title') description=say('subtitle', count: store.users.length) level=2 size='M'>
+				<Button slot='actions' variant='accent' icon='UserAdd'> say('invite')
 			<Flex.showcase-Admin-filters align='center'>
 				<Search label=say('search') placeholder=say('searchPlaceholder') value=store.query
 					@input.self=store.filter('query', $1.detail.value) @clear=store.filter('query', '')>
@@ -79,9 +77,6 @@ connectStore(AdminTemplate, AdminStore)
 
 global css .showcase-Admin .spectrum-Table-host
 	inline-size: 100%
-
-global css .showcase-Admin-head
-	align-items: flex-start
 
 global css .showcase-Admin-filters
 	flex-wrap: wrap

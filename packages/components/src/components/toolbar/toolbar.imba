@@ -2,8 +2,9 @@
 # "Local styles" section.
 import './toolbar.styles'
 import { ToolbarStore } from './toolbar.store'
-import { connectStore } from '../../lib/store-tag'
-import { applyLayoutVars, layoutSpacing } from '../../lib/layout'
+import { connectStore, setByProp } from '../../lib/store-tag'
+import { applyLayoutVars, layoutSpacing, unwatchWidth, watchWidth } from '../../lib/layout'
+import { ActionMenu, ActionMenuItem } from '../action-menu/action-menu'
 
 export * from './toolbar.store'
 
@@ -31,8 +32,21 @@ def typesText el
 # In a text field the left and right keys stay the field's, for its caret; Home and End too.
 # Controls with lists of their own (a picker's, a menu's) keep their up and down keys.
 # `plainTabbing` turns all of this off, for a bar whose every control should be its own stop.
+# The buttons a toolbar can move into its "More" menu: its own ActionButtons and Buttons.
+const MOVABLE = '.spectrum-ActionButton-host, .spectrum-Button-host'
+
+# What a moved button is called in the menu: its label, or its words, or its accessible name.
+def nameOf el
+	const store = el.store
+	return store.label if store and store.label
+	const button = el.querySelector('button, a')
+	(button and button.getAttribute('aria-label')) or el.textContent.trim!
+
 export tag Toolbar
 	#current = null
+	# the buttons moved into the "More" menu, in their order: { el, label, disabled }
+	#moved = []
+	#fitting = no
 
 	# The controls, in order: the focusable things inside, not the ones inside a popover of one
 	# of them (a picker's open list), and not disabled ones.
@@ -48,9 +62,77 @@ export tag Toolbar
 
 	# One stop: the current control has tabindex 0, the rest -1, each marked as set by the
 	# toolbar so it can be given back.
+	def mount
+		watchWidth(self) do fit!
+
+	def unmount
+		unwatchWidth(self)
+
 	def rendered
 		applyLayoutVars(self, { '--spectrum-toolbar-gap': layoutSpacing(store.gap) })
+		sizeControls!
+		fit!
 		rove!
+
+	# The toolbar's size, for every control in it that was given none (a control that was keeps
+	# its own). Written to the control's store rather than through its prop, so it isn't taken
+	# for the page's choice, and the page's next render leaves it be.
+	def sizeControls
+		return if store.size == 'auto'
+		for el in self.querySelectorAll('*')
+			const own = el.store
+			continue unless own and typeof own.set == 'function' and own.size !== undefined
+			continue if el.closest('.spectrum-Toolbar') != self or el.closest('[popover], .spectrum-Popover')
+			continue if setByProp(el, 'size')
+			el.store.set('size', store.size) unless el.store.size == store.size
+
+	# The buttons this toolbar may move, in order: its own, not ones inside another control.
+	get movable
+		Array.from(self.querySelectorAll(MOVABLE)).filter do(el)
+			el.closest('.spectrum-Toolbar') == self and !el.closest('.spectrum-Toolbar-more') and el.parentElement..closest(MOVABLE) == null
+
+	# Puts every button back, then moves buttons from the end into the "More" menu until the row
+	# fits. Measured, not guessed: the words in each button depend on the language.
+	def fit
+		return if #fitting
+		#fitting = yes
+		const before = #moved.map(do $1.el)
+		for el in movable when el.hasAttribute('data-simba-moved')
+			el.removeAttribute('data-simba-moved')
+			el.style.removeProperty('display')
+		const moved = []
+		if store.overflow
+			const more = $more
+			more.style.removeProperty('display') if more
+			const list = movable
+			let at = list.length - 1
+			while overflowing! and at >= 0
+				const el = list[at]
+				el.setAttribute('data-simba-moved', '')
+				el.style.setProperty('display', 'none')
+				moved.unshift({ el: el, label: nameOf(el), disabled: !!el.querySelector('button[disabled], [aria-disabled="true"]') })
+				at -= 1
+			more.style.setProperty('display', 'none') if more and !moved.length
+		#fitting = no
+		const changed = moved.length != before.length or moved.some(do(item, i) item.el != before[i])
+		#moved = moved
+		imba.commit! if changed
+
+	# Whether something in the row sticks out past the toolbar's edge. The edges of what is in it,
+	# not `scrollWidth`: a growing Spacer fills the row exactly, and rounding then made a row that
+	# fits read a pixel or two too wide.
+	def overflowing
+		const box = self.getBoundingClientRect!
+		Array.from(self.children).some do(el)
+			const r = el.getBoundingClientRect!
+			r.width > 0 and (r.right > box.right + 1 or r.left < box.left - 1)
+
+	# A row chosen in the "More" menu presses the button it stands for.
+	def pickMoved e
+		const item = #moved[Number(e.detail and e.detail.value)]
+		return unless item
+		const button = item.el.querySelector('button, a')
+		button..click!
 
 	def rove
 		const list = items
@@ -97,7 +179,8 @@ export tag Toolbar
 		focusOn(list[next])
 
 	<self.spectrum-Toolbar
-		.spectrum-Toolbar--wrap=store.wrap
+		.spectrum-Toolbar--wrap=(store.wrap and !store.overflow)
+		.spectrum-Toolbar--overflow=store.overflow
 		role='toolbar'
 		ariaLabel=(store.label or null)
 		ariaOrientation='horizontal'
@@ -105,5 +188,15 @@ export tag Toolbar
 		@keydown=handleKeydown
 	>
 		<slot>
+		if store.overflow
+			<ActionMenu$more.spectrum-Toolbar-more
+				label=store.moreLabel
+				quiet=yes
+				alignment='end'
+				size=(store.size == 'auto' ? 'M' : store.size)
+				@select=pickMoved
+			>
+				for item, i in #moved
+					<ActionMenuItem label=item.label value=String(i) disabled=item.disabled>
 
 connectStore(Toolbar, ToolbarStore)

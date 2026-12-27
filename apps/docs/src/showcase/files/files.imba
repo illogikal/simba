@@ -15,6 +15,7 @@ import { Thumbnail } from 'simba/thumbnail'
 import { TreeView } from 'simba/tree-view'
 import { Flex } from 'simba/flex'
 import { Grid } from 'simba/grid'
+import { AppFrame } from 'simba/app-frame'
 import { i18n, t } from '../../i18n/index'
 import { lookup } from '../pretend'
 import { FilesStore, TREE, VIEWS } from './files.store'
@@ -109,55 +110,54 @@ export tag FilesTemplate
 			store.open(e.detail.path.slice(0, -1))
 			store.set('picked', node.value)
 
+	# A contained AppFrame: the bar across the top, the folders down the side, the files, and the
+	# details beside them. Narrower than 900px — the frame's own width — the folders become a
+	# panel behind a menu button and the details go under the files.
 	<self.showcase-Window.showcase-Files.showcase-Fill>
-		<Flex.showcase-Files-bar align='center'>
-			<Breadcrumbs.showcase-Grow label=say('where')>
-				# a folder up the trail is a button that opens it; the router would take a link
-				<BreadcrumbItem current=!store.path.length>
-					<FilesCrumb label=say('root') depth=0 open=(store.path.length > 0) @up=store.up(0)>
-				for key, i in store.path
-					<BreadcrumbItem current=(i == store.path.length - 1)>
-						<FilesCrumb label=say("folders.{key}") depth=(i + 1) open=(i < store.path.length - 1) @up=store.up(i + 1)>
-			<Search label=say('search') placeholder=say('search') value=store.query
-				@input.self=(store.set('query', $1.detail.value)) @clear=(store.set('query', ''))>
-			<ActionGroup compact=yes label=say('view')>
-				for view in VIEWS
-					<ActionButton item=yes icon=VIEW_ICONS[view] hideLabel=yes label=say("views.{view}")
-						selected=(store.view == view) @click=store.set('view', view)>
-		<nav.showcase-Panel.showcase-Files-tree>
-			<TreeView label=say('folders.label') items=tree selection='single' selected=[store.path[store.path.length - 1] or '']
-				expanded=store.path.slice! @select=store.open(pathTo($1.detail.key) or [])>
-		<Flex.showcase-Files-main direction='column' padding='300'>
-			if store.view == 'columns'
-				<MillerColumns label=say('folders.label') items=columns path=[...store.path, store.picked].filter(Boolean) height=360 @choose=choose>
-			elif !store.items.length
-				<IllustratedMessage illustration='noSearchResults' heading=say('empty') description=say('emptyHint')>
-			elif store.view == 'grid'
-				<Grid.showcase-Files-grid columns='auto' minItemWidth='9rem'>
-					for item in store.items
-						<div key=item.value @click=store.pick(item.value)>
-							<AssetCard title=nameOf(item) detail=sizeOf(item) kind=(item.kind == 'folder' ? 'folder' : (item.src ? 'image' : 'file'))
-								src=(item.src or '') selection='highlight' selected=(item.value == store.picked)>
-			else
-				<AssetList label=say('contents')>
-					for item in store.items
-						<AssetListItem key=item.value label=nameOf(item) kind=item.kind src=(item.src or '') selected=(item.value == store.picked)
-							@toggle=store.pick(item.value) @open=store.pick(item.value)>
-			<DropZone illustration='upload' heading=say('drop') description=say('dropHint') multiple=yes
-				@change.self=store.add($1.detail.added)>
-		<aside.showcase-Panel> <FilesDetails item=store.pickedItem>
+		<AppFrame contained=yes stickyHeader=no navWidth='14rem' asideWidth='16rem' narrowAt=900
+			navLabel=say('folders.label') menuLabel=t('app.menu')>
+			<Flex.showcase-Files-bar slot='header' align='center' wrap=yes>
+				<Breadcrumbs.showcase-Grow label=say('where')>
+					# a folder up the trail is a button that opens it; the router would take a link
+					<BreadcrumbItem current=!store.path.length>
+						<FilesCrumb label=say('root') depth=0 open=(store.path.length > 0) @up=store.up(0)>
+					for key, i in store.path
+						<BreadcrumbItem current=(i == store.path.length - 1)>
+							<FilesCrumb label=say("folders.{key}") depth=(i + 1) open=(i < store.path.length - 1) @up=store.up(i + 1)>
+				<Search label=say('search') placeholder=say('search') value=store.query
+					@input.self=(store.set('query', $1.detail.value)) @clear=(store.set('query', ''))>
+				<ActionGroup compact=yes label=say('view')>
+					for view in VIEWS
+						<ActionButton item=yes icon=VIEW_ICONS[view] hideLabel=yes label=say("views.{view}")
+							selected=(store.view == view) @click=store.set('view', view)>
+			<div.showcase-Files-tree slot='nav'>
+				<TreeView label=say('folders.label') items=tree selection='single' selected=[store.path[store.path.length - 1] or '']
+					expanded=store.path.slice! @select=store.open(pathTo($1.detail.key) or [])>
+			<Flex.showcase-Files-main direction='column' padding='300'>
+				if store.view == 'columns'
+					<MillerColumns label=say('folders.label') items=columns path=[...store.path, store.picked].filter(Boolean) height=360 @choose=choose>
+				elif !store.items.length
+					<IllustratedMessage illustration='noSearchResults' heading=say('empty') description=say('emptyHint')>
+				elif store.view == 'grid'
+					<Grid.showcase-Files-grid columns='auto' minItemWidth='9rem'>
+						for item in store.items
+							<div key=item.value @click=store.pick(item.value)>
+								<AssetCard title=nameOf(item) detail=sizeOf(item) kind=(item.kind == 'folder' ? 'folder' : (item.src ? 'image' : 'file'))
+									src=(item.src or '') selection='highlight' selected=(item.value == store.picked)>
+				else
+					<AssetList label=say('contents')>
+						for item in store.items
+							<AssetListItem key=item.value label=nameOf(item) kind=item.kind src=(item.src or '') selected=(item.value == store.picked)
+								@toggle=store.pick(item.value) @open=store.pick(item.value)>
+				<DropZone illustration='upload' heading=say('drop') description=say('dropHint') multiple=yes
+					@change.self=store.add($1.detail.added)>
+			<div slot='aside'> <FilesDetails item=store.pickedItem>
 
 connectStore(FilesTemplate, FilesStore)
 
-global css .showcase-Files
-	grid-template-columns: 14rem minmax(0, 1fr) 16rem
-	grid-template-rows: auto 1fr
-
 global css .showcase-Files-bar
-	grid-column: 1 / -1
-	flex-wrap: wrap
-	padding: var(--spectrum-spacing-200) var(--spectrum-spacing-300)
-	border-block-end: var(--spectrum-border-width-100) solid var(--spectrum-gray-300)
+	flex: 1 1 auto
+	min-inline-size: 0
 
 global css .showcase-Files-crumb
 	padding: 0
@@ -169,9 +169,6 @@ global css .showcase-Files-crumb
 
 global css .showcase-Files-crumb@hover
 	text-decoration: underline
-
-global css .showcase-Files-tree
-	border-inline-end: var(--spectrum-border-width-100) solid var(--spectrum-gray-300)
 
 global css .showcase-Files-main
 	min-block-size: 30rem
@@ -211,8 +208,8 @@ global css .showcase-Files-facts dt
 global css .showcase-Files-facts dd
 	margin: 0
 
-global css @media(max-width: 1100px)
-	.showcase-Files
-		grid-template-columns: minmax(0, 1fr)
-	.showcase-Files-tree
-		display: none
+
+# Narrow, the details go under the files; their picture keeps to a card's width there rather
+# than filling the frame.
+global css .showcase-Files .spectrum-AppFrame.is-narrow .spectrum-AppFrame-aside > *
+	max-inline-size: 22rem

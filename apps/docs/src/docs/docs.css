@@ -1445,7 +1445,10 @@ button.docs-VarRow-name:hover {
 	font-size: var(--spectrum-font-size-50);
 }
 
-.docs-VarRow-toggle,
+.docs-VarRow-toggle {
+	flex: none;
+}
+
 .docs-VarRow-remove {
 	display: inline-flex;
 	flex: none;
@@ -1458,7 +1461,6 @@ button.docs-VarRow-name:hover {
 	cursor: pointer;
 }
 
-.docs-VarRow-toggle:hover,
 .docs-VarRow-remove:hover {
 	background: var(--spectrum-gray-200);
 	color: var(--spectrum-gray-900);

@@ -97,21 +97,20 @@
 				"height": 0
 			},
 			{
-				"part": "spectrum-AppFrame-underlay",
-				"top": 0,
-				"width": 928,
-				"height": 770
-			},
-			{
 				"part": "spectrum-AppFrame-main",
 				"top": 45,
 				"height": 675
 			},
 			{
 				"part": "spectrum-AppFrame-aside",
-				"top": -319,
-				"width": 0,
-				"height": 0
+				"top": 45,
+				"height": 675
+			},
+			{
+				"part": "spectrum-AppFrame-underlay",
+				"top": 0,
+				"width": 928,
+				"height": 770
 			},
 			{
 				"part": "spectrum-AppFrame-footer",
@@ -242,21 +241,20 @@
 				"height": 0
 			},
 			{
+				"part": "spectrum-AppFrame-main",
+				"top": 57,
+				"height": 163
+			},
+			{
+				"part": "spectrum-AppFrame-aside",
+				"top": 220,
+				"height": 50
+			},
+			{
 				"part": "spectrum-AppFrame-underlay",
 				"top": 0,
 				"width": 928,
 				"height": 320
-			},
-			{
-				"part": "spectrum-AppFrame-main",
-				"top": 57,
-				"height": 213
-			},
-			{
-				"part": "spectrum-AppFrame-aside",
-				"top": -319,
-				"width": 0,
-				"height": 0
 			},
 			{
 				"part": "spectrum-AppFrame-footer",
@@ -387,21 +385,20 @@
 				"height": 0
 			},
 			{
+				"part": "spectrum-AppFrame-main",
+				"top": 57,
+				"height": 163
+			},
+			{
+				"part": "spectrum-AppFrame-aside",
+				"top": 220,
+				"height": 50
+			},
+			{
 				"part": "spectrum-AppFrame-underlay",
 				"top": 0,
 				"width": 928,
 				"height": 320
-			},
-			{
-				"part": "spectrum-AppFrame-main",
-				"top": 57,
-				"height": 213
-			},
-			{
-				"part": "spectrum-AppFrame-aside",
-				"top": -319,
-				"width": 0,
-				"height": 0
 			},
 			{
 				"part": "spectrum-AppFrame-footer",

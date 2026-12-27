@@ -1,4 +1,5 @@
-import { defineDocs } from "../../docs/spec";
+import { TOOLBAR_SIZES } from "simba/toolbar";
+import { defineDocs, enumOptions } from "../../docs/spec";
 import { SPACING_SUGGESTIONS } from "../flex/flex.docs";
 
 export const toolbarDocs = defineDocs({
@@ -10,10 +11,15 @@ export const toolbarDocs = defineDocs({
 		wrap: { type: "boolean", default: true, group: "appearance" },
 		gap: { type: "string", default: "100", group: "appearance", suggestions: SPACING_SUGGESTIONS },
 		plainTabbing: { type: "boolean", default: false, group: "behaviour" },
+		size: { type: "enum", default: "auto", example: "S", group: "appearance", options: enumOptions(TOOLBAR_SIZES) },
+		overflow: { type: "boolean", default: false, group: "behaviour" },
+		moreLabel: { type: "string", default: "More", group: "accessibility" },
 	},
 	presets: [
 		{ id: "default", values: { label: "Formatting" } },
 		{ id: "plainTabbing", values: { label: "Formatting", plainTabbing: true } },
+		{ id: "small", values: { label: "Formatting", size: "S" } },
+		{ id: "overflow", values: { label: "Formatting", overflow: true } },
 	],
 	slots: ["default"],
 	sample: {
