@@ -12,6 +12,8 @@ export interface BreadcrumbsProps {
 	multiline: boolean;
 	size: "S" | "M" | "L" | "XL";
 	separator: "chevron" | "slash" | "dot" | "none";
+	overflow: boolean;
+	moreLabel: string;
 }
 
 export interface BreadcrumbsInstance extends BreadcrumbsProps, StoreActions<BreadcrumbsProps>, IStateTreeNode {

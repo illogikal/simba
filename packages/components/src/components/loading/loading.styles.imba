@@ -68,6 +68,26 @@ global css .spectrum-Loading-icon
 global css .spectrum-Loading-icon@media(prefers-reduced-motion: reduce)
 	animation-duration: 3s
 
+# An animated spinner: the progress circle's size, and the color the circle's fill has (or the
+# text's, with `current`). It moves by itself, so it is not turned.
+global css .spectrum-Loading-spinner
+	display: inline-flex
+	color: var(--spectrum-accent-content-color-default)
+	--simba-loading-spinner-size: var(--spectrum-progress-circle-size-medium)
+
+global css .spectrum-Loading-spinner.spectrum-Loading-spinner--current
+	color: currentColor
+
+global css .spectrum-Loading-spinner.spectrum-Loading--sizeS
+	--simba-loading-spinner-size: var(--spectrum-progress-circle-size-small)
+
+global css .spectrum-Loading-spinner.spectrum-Loading--sizeL
+	--simba-loading-spinner-size: var(--spectrum-progress-circle-size-large)
+
+# through Icon's own size hook, which its rules read before their own size
+global css .spectrum-Loading-spinner
+	--mod-icon-size: var(--simba-loading-spinner-size)
+
 global css @keyframes spectrum-loading-turn
 	from
 		transform: rotate(0deg)

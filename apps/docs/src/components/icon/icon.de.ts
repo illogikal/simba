@@ -36,5 +36,9 @@ export default {
 		largeLabelled: "Groß, mit Label",
 		directionAware: "Richtungsbewusst",
 		small: "Klein",
+		lucide: "Aus Lucide",
+		tabler: "Aus Tabler",
+		phosphor: "Aus Phosphor, zweifarbig",
+		spinner: "Ein animierter Spinner",
 	},
 };

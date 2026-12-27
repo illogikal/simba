@@ -9,6 +9,9 @@ import { Icon } from '../icon/icon'
 
 export * from './loading.store'
 
+let spinnersLoaded = no
+let spinnersLoading = null
+
 # A wait, drawn: the ProgressCircle (or an icon of your own, turning) put where the wait is —
 # in the line, in the middle of a panel, over a panel, or over the page. Its own data lives in
 # a LoadingStore (loading.store.imba).
@@ -53,6 +56,24 @@ export tag Loading
 	get shown
 		store.active and #ready
 
+	# The spinners' pack, loaded the first time a spinner is wanted, by any Loading on the page.
+	get spinnersReady
+		return yes if spinnersLoaded
+		spinnersLoading ||= import('../../lib/spinners').then do(m)
+			m.registerSpinners!
+			spinnersLoaded = yes
+			imba.commit!
+		no
+
+	# A spinner's motion is SMIL, inside the SVG, which `prefers-reduced-motion` in CSS cannot
+	# reach: with reduced motion asked for it is paused, a still drawing that still says
+	# "loading" to a screen reader.
+	def rendered
+		const svg = $spinner..querySelector('svg')
+		return unless svg and typeof svg.pauseAnimations == 'function'
+		const still = !!(globalThis.matchMedia and globalThis.matchMedia('(prefers-reduced-motion: reduce)').matches)
+		still ? svg.pauseAnimations! : svg.unpauseAnimations!
+
 	def mount
 		arm!
 
@@ -72,7 +93,17 @@ export tag Loading
 		>
 			if shown
 				<div.spectrum-Loading-box>
-					if store.usesIcon
+					if store.usesSpinner
+						# drawn once the spinners' pack has loaded (a chunk of its own, asked for the
+						# first time one is wanted); the circle stands in until then
+						if spinnersReady
+							<Icon$spinner.spectrum-Loading-spinner.{store.sizeClass}.spectrum-Loading-spinner--current=store.current
+								name="spinners:{store.spinner}"
+								label=store.label
+							>
+						else
+							<ProgressCircle size=store.size color=store.circleColor label=store.label indeterminate=yes>
+					elif store.usesIcon
 						<Icon.spectrum-Loading-icon
 							name=store.icon
 							size=store.size

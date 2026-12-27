@@ -34,6 +34,10 @@ export default {
 		current: {
 			description: "Draw it in the color of the text around it, for a picture or a colored panel.",
 		},
+		spinner: {
+			description:
+				"One of the animated spinners in place of the progress circle (ring-resize, 3-dots-bounce, …): 58 from svg-spinners and SVG Loaders. It moves by itself, and stands still when reduced motion is asked for.",
+		},
 	},
 	presets: {
 		partWayThrough: "Part of the way through",
@@ -43,6 +47,7 @@ export default {
 		overAPanel: "Over a panel",
 		anIcon: "An icon of your own",
 		delayed: "After a delay",
+		aSpinner: "An animated spinner",
 	},
 	demo: {
 		panel: "What the panel is for",

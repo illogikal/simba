@@ -25,10 +25,15 @@ export tag BreadcrumbsPreview
 		store.update(values)
 		const names = crumbs
 		<self>
-			<Breadcrumbs store=store style=styleText>
+			# a trail that folds needs too little room to show: narrowed for the demo, so the
+			# middle crumbs go into the menu
+			<Breadcrumbs.docs-BreadcrumbsDemo store=store style=styleText .is-narrow=store.overflow>
 				for name, index in names
 					<BreadcrumbItem
 						key=index
 						href=(index < names.length - 1 ? "#crumb-{index}" : '')
 						current=(index == names.length - 1)
 					> name
+
+global css .docs-BreadcrumbsDemo.is-narrow
+	max-inline-size: 220px

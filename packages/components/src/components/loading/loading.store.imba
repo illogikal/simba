@@ -28,12 +28,23 @@ export const LoadingStore = types.model('LoadingStore', {
 	value: types.maybeNull(types.number)
 	# a workflow icon's name to turn in place of the progress circle
 	icon: types.optional(types.string, '')
+	# one of the animated spinners (`ring-resize`, `3-dots-bounce`, … SPINNER_NAMES in
+	# simba/spinners) in place of the progress circle: it moves by itself, so it isn't turned.
+	# Wins over `icon`.
+	spinner: types.optional(types.string, '')
 	# the spinner takes the color of the text around it, for a photo or a colored panel
 	current: types.optional(types.boolean, no)
 }).views(do(store)
 	{
+		get usesSpinner
+			!!store.spinner
+
+		# the spinner's size, the progress circle's at the same setting
+		get sizeClass
+			"spectrum-Loading--size{store.size}"
+
 		get usesIcon
-			!!store.icon
+			!!store.icon and !store.spinner
 
 		get isOverlay
 			store.placement == 'fill' or store.placement == 'screen'

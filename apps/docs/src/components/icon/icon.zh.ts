@@ -35,5 +35,9 @@ export default {
 		largeLabelled: "大号,带标签",
 		directionAware: "方向感知",
 		small: "小号",
+		lucide: "来自 Lucide",
+		tabler: "来自 Tabler",
+		phosphor: "来自 Phosphor，双色",
+		spinner: "动画加载图标",
 	},
 };

@@ -1,4 +1,5 @@
 import { LOADING_PLACEMENTS, LOADING_SIZES } from "simba/loading";
+import { SPINNER_NAMES } from "simba/spinners";
 import { defineDocs, enumOptions } from "../../docs/spec";
 
 export const loadingDocs = defineDocs({
@@ -38,6 +39,12 @@ export const loadingDocs = defineDocs({
 			default: "",
 			group: "content",
 		},
+		spinner: {
+			type: "string",
+			default: "",
+			group: "content",
+			suggestions: enumOptions(SPINNER_NAMES, "raw"),
+		},
 		delay: {
 			type: "number",
 			default: 0,
@@ -67,6 +74,7 @@ export const loadingDocs = defineDocs({
 		{ id: "inAPanel", values: { placement: "center", showLabel: true } },
 		{ id: "overAPanel", values: { placement: "fill" } },
 		{ id: "anIcon", values: { icon: "Refresh", size: "L" } },
+		{ id: "aSpinner", values: { spinner: "ring-resize", size: "L" } },
 		{ id: "delayed", values: { delay: 400 } },
 	],
 });

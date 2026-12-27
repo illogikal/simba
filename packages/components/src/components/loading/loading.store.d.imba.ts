@@ -15,10 +15,13 @@ export interface LoadingProps {
 	delay: number;
 	value: number | null?;
 	icon: string;
+	spinner: string;
 	current: boolean;
 }
 
 export interface LoadingInstance extends LoadingProps, StoreActions<LoadingProps>, IStateTreeNode {
+	readonly usesSpinner: boolean;
+	readonly sizeClass: string;
 	readonly usesIcon: boolean;
 	readonly isOverlay: boolean;
 	readonly isCentered: boolean;

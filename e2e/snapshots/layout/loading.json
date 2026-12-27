@@ -359,6 +359,25 @@
 			}
 		]
 	},
+	"An animated spinner": {
+		"top": 0,
+		"width": 64,
+		"height": 64,
+		"parts": [
+			{
+				"part": "spectrum-Loading-box",
+				"top": 0,
+				"width": 64,
+				"height": 64
+			},
+			{
+				"part": "spectrum-Loading-spinner",
+				"top": 0,
+				"width": 64,
+				"height": 64
+			}
+		]
+	},
 	"After a delay": {
 		"top": 0,
 		"width": 32,

@@ -22,6 +22,13 @@ export default {
 		separator: {
 			description: "What stands between two crumbs. Simba's own; Spectrum draws a chevron.",
 		},
+		overflow: {
+			description:
+				"Crumbs that don't fit fold into a menu after the first one; the root and the page you are on stay, and picking a folded crumb follows its link.",
+		},
+		moreLabel: {
+			description: "What the button for the folded crumbs is called.",
+		},
 	},
 	presets: {
 		default: "Default",
@@ -29,6 +36,7 @@ export default {
 		multiline: "Multiline",
 		large: "Large",
 		slash: "Slash separators",
+		overflow: "Folded into a menu",
 	},
 	demo: {
 		home: "Home",

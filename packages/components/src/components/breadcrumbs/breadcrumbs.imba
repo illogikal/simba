@@ -4,6 +4,8 @@ import './breadcrumbs.styles'
 import { BreadcrumbsStore } from './breadcrumbs.store'
 import { connectStore } from '../../lib/store-tag'
 import { uiIcon, uiIconBox } from '../../lib/ui-icons.generated'
+import { unwatchWidth, watchWidth } from '../../lib/layout'
+import { ActionMenu, ActionMenuItem } from '../action-menu/action-menu'
 
 export * from './breadcrumbs.store'
 
@@ -66,10 +68,95 @@ export tag BreadcrumbItem
 # It is a <nav> with a name of its own, holding a list of crumbs. The last crumb is the page
 # you are on: mark it `current` so it is announced that way, and Spectrum will give it the
 # weight it gives the end of a trail.
+#
+# With `overflow`, crumbs that don't fit fold into a menu after the first one, the steps nearest
+# the root first: the root and the page you are on always stay. Picking a folded crumb in the
+# menu follows its link. The menu is a crumb of its own, moved in among the others in the page
+# (not only drawn there), so the order a screen reader reads is the order on screen.
+#
+#   <Breadcrumbs overflow>
 export tag Breadcrumbs
+	#folded = [] # the crumbs in the menu, in order: { el, label, disabled }
+	#fitting = no
+
+	def mount
+		watchWidth(self) do fit!
+
+	def unmount
+		unwatchWidth(self)
+
+	def rendered
+		fit!
+
+	get crumbs
+		Array.from($trail.children).filter do(el) el.classList.contains('spectrum-Breadcrumbs-item') and el != $more
+
+	# Whether the trail sticks out past its own edge: by its crumbs' edges, as Toolbar measures.
+	def overflowing
+		const box = $trail.getBoundingClientRect!
+		crumbs.some do(el)
+			const r = el.getBoundingClientRect!
+			r.width > 0 and (r.right > box.right + 1 or r.left < box.left - 1)
+
+	# Puts every crumb back, then folds from the second onwards until the trail fits, keeping
+	# the first and the last.
+	def fit
+		return if #fitting or !$trail
+		#fitting = yes
+		const before = #folded.map(do $1.el)
+		for el in crumbs when el.hasAttribute('data-simba-folded')
+			el.removeAttribute('data-simba-folded')
+			el.style.removeProperty('display')
+		const folded = []
+		const list = crumbs
+		if store.overflow and list.length > 2
+			# the menu crumb sits right after the first, in the page's own order
+			list[0].after($more) unless $more.previousElementSibling == list[0]
+			$more.hidden = no
+			let at = 1
+			while overflowing! and at < list.length - 1
+				const el = list[at]
+				el.setAttribute('data-simba-folded', '')
+				el.style.setProperty('display', 'none')
+				folded.push({ el: el, label: el.textContent.trim!, disabled: !el.querySelector('a[href]') })
+				at += 1
+		$more.hidden = !folded.length
+		#fitting = no
+		const changed = folded.length != before.length or folded.some(do(item, i) item.el != before[i])
+		#folded = folded
+		imba.commit! if changed
+
+	# A crumb picked in the menu: its link is followed, as if it had been pressed where it was.
+	def pickFolded e
+		const item = #folded[Number(e.detail and e.detail.value)]
+		item..el.querySelector('a[href]')..click!
+
 	<self.spectrum-Breadcrumbs-host>
 		<nav ariaLabel=(store.label or null)>
-			<div.spectrum-Breadcrumbs.{store.trailClass}.{store.sizeClass}.{store.separatorClass} role='list'>
+			<div$trail.spectrum-Breadcrumbs.{store.trailClass}.{store.sizeClass}.{store.separatorClass} role='list'>
 				<slot>
+				# always in the page, and hidden while nothing is folded: `fit` moves it to sit after
+				# the first crumb, and a crumb drawn only now and then would be put back at the end
+				<div$more.spectrum-Breadcrumbs-item.spectrum-Breadcrumbs-more role='listitem' hidden>
+					<ActionMenu
+						label=store.moreLabel
+						icon='FolderBreadcrumb'
+						quiet=yes
+						size='S'
+						@select=pickFolded
+					>
+						for item, i in #folded
+							<ActionMenuItem label=item.label value=String(i) disabled=item.disabled>
+					<span.spectrum-Breadcrumbs-itemSeparator aria-hidden='true'>
+						<svg.spectrum-Breadcrumbs-chevron.spectrum-UIIcon.spectrum-UIIcon-ChevronRight100
+							viewBox=uiIconBox('ChevronRight100')
+							focusable='false'
+							aria-hidden='true'
+						>
+							for part in uiIcon('ChevronRight100')
+								<path d=part.d transform=part.transform
+									.spectrum-UIIcon--medium=(part.scale == 'medium')
+									.spectrum-UIIcon--large=(part.scale == 'large')
+								>
 
 connectStore(Breadcrumbs, BreadcrumbsStore)

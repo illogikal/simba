@@ -7,6 +7,8 @@
  *                        chunks/, monaco-<hash>/) are cached for a year; anything else is revalidated.
  *   /icons/<Name>.svg    Spectrum workflow icons (20px) from @adobe/spectrum-css-workflow-icons
  *   /icons/index.json    names of all icons
+ *   /icon-sets/<set>/…   Lucide, Tabler and Phosphor, laid out as in their packages
+ *                        (simba/icon-sets), and /icon-sets/<set>/index.json, their names
  *   /__dev               (development) server-sent events with the current build id
  *   anything else        public/index.html with the current asset names from
  *                        public/assets/manifest.json (the Imba router handles the path)
@@ -28,6 +30,42 @@ const iconNames = existsSync(iconDir)
 			.filter((name): name is string => !!name)
 			.sort()
 	: [];
+
+/**
+ * The icon sets the docs register (simba/icon-sets), served from their npm packages the way a
+ * CDN would: `/icon-sets/tabler/outline/rocket.svg`. Each one's names, for the picker, are the
+ * files' names with the weight or style written the way the set's pack reads it.
+ */
+const ICON_SET_DIRS: Record<string, { dir: string; names(): string[] }> = {
+	lucide: {
+		dir: resolve(root, "node_modules/lucide-static/icons"),
+		names() {
+			return svgNames(this.dir);
+		},
+	},
+	tabler: {
+		dir: resolve(root, "node_modules/@tabler/icons/icons"),
+		names() {
+			return [...svgNames(join(this.dir, "outline")), ...svgNames(join(this.dir, "filled")).map((n) => `${n}-filled`)];
+		},
+	},
+	phosphor: {
+		dir: resolve(root, "node_modules/@phosphor-icons/core/assets"),
+		names() {
+			return ["regular", "thin", "light", "bold", "fill", "duotone"].flatMap((w) => svgNames(join(this.dir, w)));
+		},
+	},
+};
+const iconSetNames = new Map<string, string[]>();
+
+function svgNames(dir: string): string[] {
+	return existsSync(dir)
+		? readdirSync(dir)
+				.filter((f) => f.endsWith(".svg"))
+				.map((f) => f.slice(0, -4))
+				.sort()
+		: [];
+}
 
 /** Resolves `rel` inside `base`, or null if it would leave it. */
 function inside(base: string, rel: string): string | null {
@@ -135,6 +173,21 @@ export const server = Bun.serve({
 		if (icon) {
 			const file = join(iconDir, `S2_Icon_${icon[1]}_20_N.svg`);
 			if (!existsSync(file)) return new Response("Unknown icon", { status: 404 });
+			return new Response(Bun.file(file), {
+				headers: { "content-type": "image/svg+xml", "cache-control": "public, max-age=86400" },
+			});
+		}
+
+		const setFile = /^\/icon-sets\/(\w+)\/(.+)$/.exec(pathname);
+		if (setFile) {
+			const set = ICON_SET_DIRS[setFile[1] ?? ""];
+			if (!set) return new Response("Unknown icon set", { status: 404 });
+			if (setFile[2] === "index.json") {
+				if (!iconSetNames.has(setFile[1]!)) iconSetNames.set(setFile[1]!, set.names());
+				return Response.json(iconSetNames.get(setFile[1]!));
+			}
+			const file = /^[\w/-]+\.svg$/.test(setFile[2] ?? "") ? inside(set.dir, setFile[2]!) : null;
+			if (!file || !existsSync(file)) return new Response("Unknown icon", { status: 404 });
 			return new Response(Bun.file(file), {
 				headers: { "content-type": "image/svg+xml", "cache-control": "public, max-age=86400" },
 			});

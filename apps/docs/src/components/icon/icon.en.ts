@@ -37,5 +37,9 @@ export default {
 		largeLabelled: "Large, labelled",
 		directionAware: "Direction-aware",
 		small: "Small",
+		lucide: "From Lucide",
+		tabler: "From Tabler",
+		phosphor: "From Phosphor, duotone",
+		spinner: "An animated spinner",
 	},
 };

@@ -108,6 +108,7 @@
 		"imba": "catalog:",
 		"mobx-state-tree": "catalog:",
 		"playwright": "1.65.2",
+		"svg-loaders": "0.2.0",
 		"typescript": "^7.0.2"
 	}
 }
