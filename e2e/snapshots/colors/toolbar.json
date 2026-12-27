@@ -1,23 +1,37 @@
 {
 	"presets": [
 		"Arrow keys",
-		"Every control a Tab stop"
+		"Every control a Tab stop",
+		"Small controls",
+		"More menu"
 	],
 	"rows": {
 		"spectrum-Toolbar: rgba(0, 0, 0, 0) | rgb(41, 41, 41) | rgb(41, 41, 41) | rgb(0, 0, 0)": {
 			"every preset": "light, express"
 		},
 		"spectrum-ActionButton-host: rgba(0, 0, 0, 0) | rgb(41, 41, 41) | rgb(41, 41, 41) | rgb(0, 0, 0)": {
-			"every preset": "light ×3, express ×3"
+			"Arrow keys": "light ×3, express ×3",
+			"Every control a Tab stop": "light ×3, express ×3",
+			"Small controls": "light ×3, express ×3",
+			"More menu": "light ×4, express ×4"
 		},
 		"spectrum-ActionButton: rgba(0, 0, 0, 0) | rgba(0, 0, 0, 0) | rgb(41, 41, 41) | rgb(0, 0, 0)": {
-			"every preset": "light ×3, express ×3"
+			"Arrow keys": "light ×3, express ×3",
+			"Every control a Tab stop": "light ×3, express ×3",
+			"Small controls": "light ×3, express ×3",
+			"More menu": "light ×4, express ×4"
 		},
 		"spectrum-ActionButton-icon: rgba(0, 0, 0, 0) | rgb(41, 41, 41) | rgb(41, 41, 41) | rgb(41, 41, 41)": {
-			"every preset": "light ×3, express ×3"
+			"Arrow keys": "light ×3, express ×3",
+			"Every control a Tab stop": "light ×3, express ×3",
+			"Small controls": "light ×3, express ×3",
+			"More menu": "light ×4, express ×4"
 		},
 		"spectrum-ActionButton-status: rgba(0, 0, 0, 0) | rgb(41, 41, 41) | rgb(41, 41, 41) | rgb(0, 0, 0)": {
-			"every preset": "light ×3, express ×3"
+			"Arrow keys": "light ×3, express ×3",
+			"Every control a Tab stop": "light ×3, express ×3",
+			"Small controls": "light ×3, express ×3",
+			"More menu": "light ×4, express ×4"
 		},
 		"spectrum-Picker-host: rgba(0, 0, 0, 0) | rgb(41, 41, 41) | rgb(41, 41, 41) | rgb(0, 0, 0)": {
 			"every preset": "light, express"
@@ -35,19 +49,34 @@
 			"every preset": "light, express"
 		},
 		"spectrum-UIIcon--large: rgba(0, 0, 0, 0) | rgb(41, 41, 41) | rgb(41, 41, 41) | rgb(41, 41, 41)": {
-			"every preset": "light, express"
+			"Arrow keys": "light, express",
+			"Every control a Tab stop": "light, express",
+			"Small controls": "light, express",
+			"More menu": "light ×2, express ×2"
 		},
 		"spectrum-UIIcon--medium: rgba(0, 0, 0, 0) | rgb(41, 41, 41) | rgb(41, 41, 41) | rgb(41, 41, 41)": {
-			"every preset": "light, express"
+			"Arrow keys": "light, express",
+			"Every control a Tab stop": "light, express",
+			"Small controls": "light, express",
+			"More menu": "light ×2, express ×2"
 		},
 		"spectrum-Popover-host: rgba(0, 0, 0, 0) | rgb(41, 41, 41) | rgb(41, 41, 41) | rgb(0, 0, 0)": {
-			"every preset": "light ×2, express ×2"
+			"Arrow keys": "light ×2, express ×2",
+			"Every control a Tab stop": "light ×2, express ×2",
+			"Small controls": "light ×2, express ×2",
+			"More menu": "light ×3, express ×3"
 		},
 		"spectrum-Popover-popup: rgba(0, 0, 0, 0) | rgb(41, 41, 41) | rgb(41, 41, 41) | rgb(0, 0, 0)": {
-			"every preset": "light ×2, express ×2"
+			"Arrow keys": "light ×2, express ×2",
+			"Every control a Tab stop": "light ×2, express ×2",
+			"Small controls": "light ×2, express ×2",
+			"More menu": "light ×3, express ×3"
 		},
 		"spectrum-Popover: rgb(255, 255, 255) | rgb(198, 198, 198) | rgb(41, 41, 41) | rgb(0, 0, 0)": {
-			"every preset": "light ×2, express ×2"
+			"Arrow keys": "light ×2, express ×2",
+			"Every control a Tab stop": "light ×2, express ×2",
+			"Small controls": "light ×2, express ×2",
+			"More menu": "light ×3, express ×3"
 		},
 		"spectrum-Picker-menu: rgba(0, 0, 0, 0) | rgb(41, 41, 41) | rgb(41, 41, 41) | rgb(0, 0, 0)": {
 			"every preset": "light, express"
@@ -104,7 +133,10 @@
 			"every preset": "light, express"
 		},
 		"spectrum-Menu: rgba(0, 0, 0, 0) | rgb(41, 41, 41) | rgb(41, 41, 41) | rgb(0, 0, 0)": {
-			"every preset": "light, express"
+			"Arrow keys": "light, express",
+			"Every control a Tab stop": "light, express",
+			"Small controls": "light, express",
+			"More menu": "light ×2, express ×2"
 		},
 		"spectrum-Menu-itemLabel: rgba(0, 0, 0, 0) | rgb(198, 198, 198) | rgb(198, 198, 198) | rgb(0, 0, 0)": {
 			"every preset": "light, express"
@@ -113,16 +145,28 @@
 			"every preset": "dark"
 		},
 		"spectrum-ActionButton-host: rgba(0, 0, 0, 0) | rgb(219, 219, 219) | rgb(219, 219, 219) | rgb(0, 0, 0)": {
-			"every preset": "dark ×3"
+			"Arrow keys": "dark ×3",
+			"Every control a Tab stop": "dark ×3",
+			"Small controls": "dark ×3",
+			"More menu": "dark ×4"
 		},
 		"spectrum-ActionButton: rgba(0, 0, 0, 0) | rgba(0, 0, 0, 0) | rgb(219, 219, 219) | rgb(0, 0, 0)": {
-			"every preset": "dark ×3"
+			"Arrow keys": "dark ×3",
+			"Every control a Tab stop": "dark ×3",
+			"Small controls": "dark ×3",
+			"More menu": "dark ×4"
 		},
 		"spectrum-ActionButton-icon: rgba(0, 0, 0, 0) | rgb(219, 219, 219) | rgb(219, 219, 219) | rgb(219, 219, 219)": {
-			"every preset": "dark ×3"
+			"Arrow keys": "dark ×3",
+			"Every control a Tab stop": "dark ×3",
+			"Small controls": "dark ×3",
+			"More menu": "dark ×4"
 		},
 		"spectrum-ActionButton-status: rgba(0, 0, 0, 0) | rgb(219, 219, 219) | rgb(219, 219, 219) | rgb(0, 0, 0)": {
-			"every preset": "dark ×3"
+			"Arrow keys": "dark ×3",
+			"Every control a Tab stop": "dark ×3",
+			"Small controls": "dark ×3",
+			"More menu": "dark ×4"
 		},
 		"spectrum-Picker-host: rgba(0, 0, 0, 0) | rgb(219, 219, 219) | rgb(219, 219, 219) | rgb(0, 0, 0)": {
 			"every preset": "dark"
@@ -140,19 +184,34 @@
 			"every preset": "dark"
 		},
 		"spectrum-UIIcon--large: rgba(0, 0, 0, 0) | rgb(219, 219, 219) | rgb(219, 219, 219) | rgb(219, 219, 219)": {
-			"every preset": "dark"
+			"Arrow keys": "dark",
+			"Every control a Tab stop": "dark",
+			"Small controls": "dark",
+			"More menu": "dark ×2"
 		},
 		"spectrum-UIIcon--medium: rgba(0, 0, 0, 0) | rgb(219, 219, 219) | rgb(219, 219, 219) | rgb(219, 219, 219)": {
-			"every preset": "dark"
+			"Arrow keys": "dark",
+			"Every control a Tab stop": "dark",
+			"Small controls": "dark",
+			"More menu": "dark ×2"
 		},
 		"spectrum-Popover-host: rgba(0, 0, 0, 0) | rgb(219, 219, 219) | rgb(219, 219, 219) | rgb(0, 0, 0)": {
-			"every preset": "dark ×2"
+			"Arrow keys": "dark ×2",
+			"Every control a Tab stop": "dark ×2",
+			"Small controls": "dark ×2",
+			"More menu": "dark ×3"
 		},
 		"spectrum-Popover-popup: rgba(0, 0, 0, 0) | rgb(219, 219, 219) | rgb(219, 219, 219) | rgb(0, 0, 0)": {
-			"every preset": "dark ×2"
+			"Arrow keys": "dark ×2",
+			"Every control a Tab stop": "dark ×2",
+			"Small controls": "dark ×2",
+			"More menu": "dark ×3"
 		},
 		"spectrum-Popover: rgb(34, 34, 34) | rgb(68, 68, 68) | rgb(219, 219, 219) | rgb(0, 0, 0)": {
-			"every preset": "dark ×2"
+			"Arrow keys": "dark ×2",
+			"Every control a Tab stop": "dark ×2",
+			"Small controls": "dark ×2",
+			"More menu": "dark ×3"
 		},
 		"spectrum-Picker-menu: rgba(0, 0, 0, 0) | rgb(219, 219, 219) | rgb(219, 219, 219) | rgb(0, 0, 0)": {
 			"every preset": "dark"
@@ -209,10 +268,31 @@
 			"every preset": "dark"
 		},
 		"spectrum-Menu: rgba(0, 0, 0, 0) | rgb(219, 219, 219) | rgb(219, 219, 219) | rgb(0, 0, 0)": {
-			"every preset": "dark"
+			"Arrow keys": "dark",
+			"Every control a Tab stop": "dark",
+			"Small controls": "dark",
+			"More menu": "dark ×2"
 		},
 		"spectrum-Menu-itemLabel: rgba(0, 0, 0, 0) | rgb(68, 68, 68) | rgb(68, 68, 68) | rgb(0, 0, 0)": {
 			"every preset": "dark"
+		},
+		"spectrum-Toolbar-more: rgba(0, 0, 0, 0) | rgb(41, 41, 41) | rgb(41, 41, 41) | rgb(0, 0, 0)": {
+			"More menu": "light, express"
+		},
+		"spectrum-ActionMenu-trigger: rgba(0, 0, 0, 0) | rgb(41, 41, 41) | rgb(41, 41, 41) | rgb(0, 0, 0)": {
+			"More menu": "light, express"
+		},
+		"spectrum-ActionButton-hold: rgba(0, 0, 0, 0) | rgb(41, 41, 41) | rgb(41, 41, 41) | rgb(41, 41, 41)": {
+			"More menu": "light, express"
+		},
+		"spectrum-Toolbar-more: rgba(0, 0, 0, 0) | rgb(219, 219, 219) | rgb(219, 219, 219) | rgb(0, 0, 0)": {
+			"More menu": "dark"
+		},
+		"spectrum-ActionMenu-trigger: rgba(0, 0, 0, 0) | rgb(219, 219, 219) | rgb(219, 219, 219) | rgb(0, 0, 0)": {
+			"More menu": "dark"
+		},
+		"spectrum-ActionButton-hold: rgba(0, 0, 0, 0) | rgb(219, 219, 219) | rgb(219, 219, 219) | rgb(219, 219, 219)": {
+			"More menu": "dark"
 		}
 	}
 }

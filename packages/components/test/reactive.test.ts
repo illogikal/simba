@@ -1,6 +1,6 @@
 import { afterEach, describe, expect, test } from "bun:test";
 import { types } from "mobx-state-tree";
-import { connectStore, reactive, storeActions, storeWarnings } from "../src/lib/store-tag";
+import { connectProps, connectStore, reactive, storeActions, storeWarnings } from "../src/lib/store-tag";
 
 /**
  * `reactive` and `connectStore` replace `render` and `unmount` on a prototype. Applied twice they
@@ -304,5 +304,109 @@ describe("the value-field guard", () => {
 			two.n = 2; // its own first write, not a clobber of one's
 		});
 		expect(said).toEqual([]);
+	});
+});
+
+describe("connectProps, sharing connectStore's body", () => {
+	function warnings(body: () => void): string[] {
+		const said: string[] = [];
+		const wasEnabled = storeWarnings.enabled;
+		const had = console.warn;
+		storeWarnings.enabled = true;
+		console.warn = (message: string) => said.push(message);
+		try {
+			body();
+		} finally {
+			console.warn = had;
+			storeWarnings.enabled = wasEnabled;
+		}
+		return said;
+	}
+
+	const Plain = types
+		.model("PlainStore", { gap: types.optional(types.number, 0) })
+		.actions((s) => ({ ...storeActions(s) }));
+	const WithView = types
+		.model("ViewStore", { label: types.optional(types.string, "") })
+		.views((s) => ({
+			get role() {
+				return s.label ? "region" : null;
+			},
+		}))
+		.actions((s) => ({ ...storeActions(s) }));
+
+	test("no store is made, and fields are kept on the tag", () => {
+		const Tag = fakeTag("Plain", function (this: { gap: number }) {
+			return this.gap;
+		});
+		connectProps(Tag, Plain);
+		const tag = new Tag() as { gap: number; store: unknown };
+		expect(tag.store).toBe(null);
+		expect(tag.gap).toBe(0);
+		tag.gap = 4;
+		expect(tag.gap).toBe(4);
+		expect(tag.store).toBe(null); // reading or writing a field must not conjure one
+	});
+
+	test("a value the field's type won't take is still reported", () => {
+		const Tag = fakeTag("BadValue", function (this: { gap: number }) {
+			return this.gap;
+		});
+		connectProps(Tag, Plain);
+		const tag = new Tag() as { gap: unknown };
+		const said = warnings(() => {
+			tag.gap = "wide";
+		});
+		expect(said.length).toBe(1);
+		expect(said[0]).toContain("PlainStore.gap");
+		expect(tag.gap).toBe(0);
+	});
+
+	test("a store handed in takes over the fields", () => {
+		const Tag = fakeTag("Given", function (this: { gap: number }) {
+			return this.gap;
+		});
+		connectProps(Tag, Plain);
+		const tag = new Tag() as { gap: number; store: { gap: number } | null };
+		tag.gap = 2;
+		const given = Plain.create({ gap: 9 });
+		tag.store = given;
+		expect(tag.gap).toBe(9); // the store's value, not the one kept on the tag
+		tag.gap = 5;
+		expect(given.gap).toBe(5); // and writing goes to the store
+	});
+
+	test("a model with no views says nothing", () => {
+		const Tag = fakeTag("Quiet", () => "x");
+		const said = warnings(() => {
+			connectProps(Tag, Plain);
+		});
+		expect(said).toEqual([]);
+	});
+
+	// Box and Flex each had a `role` view their render could not reach, so the rule was written
+	// twice in each. This is what says so.
+	test("a model with a view the render cannot reach is reported", () => {
+		const Tag = fakeTag("HasView", () => "x");
+		const said = warnings(() => {
+			connectProps(Tag, WithView);
+		});
+		expect(said.length).toBe(1);
+		expect(said[0]).toContain("HasView");
+		expect(said[0]).toContain("connectProps");
+		expect(said[0]).toContain('"role"');
+	});
+
+	test("the same view through connectStore is fine, because the render can read it", () => {
+		const Tag = fakeTag("ViewWithStore", function (this: { store: { role: string | null } }) {
+			return this.store.role;
+		});
+		const said = warnings(() => {
+			connectStore(Tag, WithView);
+		});
+		expect(said).toEqual([]);
+		const tag = new Tag() as { label: string; store: { role: string | null } };
+		tag.label = "Sidebar";
+		expect(tag.store.role).toBe("region");
 	});
 });

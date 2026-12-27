@@ -114,8 +114,15 @@ global css .spectrum-AppFrame.is-narrow .spectrum-AppFrame-aside
 	border-inline-start: 0
 	border-block-start: var(--spectrum-border-width-100) solid var(--spectrum-gray-200)
 
-global css .spectrum-AppFrame-underlay
+# above the sticky header (3), under the panel (5); spelled out, as the Underlay's own z-index
+# rule weighs the same and would otherwise win by coming later
+global css .spectrum-AppFrame > .spectrum-AppFrame-underlay
 	z-index: 4
+
+# a page heading given focus after a link in the panel shows no ring of its own: it is a place,
+# not a control, and the reader's next Tab goes on from it
+global css .spectrum-AppFrame-main [tabindex="-1"]@focus
+	outline: none
 
 # Contained: as tall as what holds it, and the panel slides over the frame alone.
 global css .spectrum-AppFrame--contained

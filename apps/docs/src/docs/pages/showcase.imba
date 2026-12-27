@@ -177,6 +177,11 @@ global css
 		border-radius: var(--spectrum-corner-radius-300)
 		overflow: hidden
 		box-shadow: 0 4px 16px rgb(0 0 0 / 8%)
+	# A screen that is a whole app is a contained AppFrame inside the window: the window is the
+	# surface, so the frame and its header paint nothing of their own over it.
+	.showcase-Window > .spectrum-AppFrame
+		--mod-app-frame-background-color: transparent
+		--mod-app-frame-header-background-color: transparent
 	.showcase-Panel
 		padding: var(--spectrum-spacing-300)
 		min-inline-size: 0

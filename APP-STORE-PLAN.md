@@ -240,3 +240,114 @@ to 7 are tidying that can wait if something more interesting appears.
 - **Absorbing too much.** The point is state that must outlive navigation. A page's transient state
   — a dialog being open, a hovered row — belongs on the tag, and moving it into the app store makes
   navigation leak state between visits rather than preserving anything useful.
+
+---
+
+# Agreed after stages 1–4, not yet built
+
+Stages 1 to 4 landed (`reactive`, the store with `route` and `nav`, the pages reading it). What
+follows was decided in conversation and is recorded here so it survives; nothing below is written.
+
+**The order changed.** Stage 8, per-slice persistence, is now a **prerequisite** rather than a
+tidy-up, because the i18n slice makes a tree-wide `onSnapshot` untenable — see the measurement
+below.
+
+## 5. Per-slice persistence (do this first)
+
+As described above: the factory takes which slices persist and under which key, and wires one
+watcher per persisted slice. Not one watcher over the tree.
+
+`pageStorage` is currently defined privately in both `theme-overrides.store` and
+`color-studio.store`; that duplication resolves here.
+
+## 6. The i18n slice
+
+A slice of the app store holding **`locale`, which languages have loaded, and an override map** —
+deliberately *not* the dictionaries.
+
+**Why not the dictionaries.** `locales/en.ts` is **223 KB as JSON**, and the five locale files are
+237–291 KB of source each. A tree-wide snapshot would serialise a quarter-megabyte on every
+keystroke in the sidebar filter, which is what makes stage 5 a prerequisite. Holding them would
+also duplicate them: i18n-js keeps its own copy to do the formatting, so the words would exist
+twice per loaded language.
+
+**Reactivity does not need them.** The dependency is the *read*, not the data. A render that
+reads `locale` or the loaded set is tracked exactly as one reading the whole dictionary would be.
+Measured with a probe: a reactive tag rendering `t('greet')`, an async locale load, and **one
+commit that nobody asked for** — the store write triggered the Reaction by itself.
+
+**So `t` keeps working as it does.** It stays the function every call site imports; inside, it
+reads the store before delegating to i18n-js. That one read is the whole mechanism — every
+existing `t(…)` becomes reactive with no migration, and the store is still the source of truth for
+which language is current. i18n-js keeps doing pluralisation, `%{…}` interpolation and fallback
+(the probe confirmed "3 cosas" after a switch).
+
+**Loading needs no `flow`.** MST actions must be synchronous, but a plain async function that
+awaits the chunk and *then* calls a synchronous action is the ordinary pattern. It needs no
+`imba.commit` either, for the reason above.
+
+### Overrides: translations edited on the page, ported back
+
+The store holds **what was edited**, not what shipped — the same shape as theme overrides, which
+is worth leaning on deliberately:
+
+| | Themes | Translations |
+| --- | --- | --- |
+| Base | Spectrum's CSS variables | `locales/*.ts`, held by i18n-js |
+| The store holds | only what changed | only what was edited |
+| Lookup | the override, else the base | the override, else `i18n.t` |
+| Out | `exportCss` / `exportImba` | back into the locale files |
+
+Overrides are small, so unlike the dictionaries they *can* be persisted.
+
+Each override carries its value, **a hash of the source string it was written against**,
+`createdAt` and `updatedAt`; each locale carries the same three times.
+
+**The source hash is the point, not the locale hash.** If someone translates a key and the English
+later changes, the translation is silently stale — the hash is what catches it. This is what
+gettext calls a fuzzy match. A per-locale hash answers only "has anything moved", which cannot say
+*which* strings went stale.
+
+**Any language can be overridden, English included.** English is the source and the fallback, so
+editing it is editing the source text — which is the point if the page is where copy gets written.
+
+## 7. The page field structure
+
+A page declares its fields as a model whose fields **are component stores**, bound with `store=`:
+
+```imba
+const CheckoutFields = types.model('CheckoutFields', {
+	iban: field(TextFieldStore, { label: 'IBAN', required: yes })
+})
+```
+
+```imba
+<TextField store=fields.iban validation=fields.ibanValidation errorText=fields.ibanError>
+```
+
+**Why `store=` carries it all.** `TextFieldStore` already holds `value`, `disabled`, `validation`,
+`errorText`, `helpText`, `required`, `readOnly`, `label` and `name` — everything a field's state
+needs. And **Imba has no spread attributes**: `<TextField ...props>` is a parse error ("Unexpected
+'T.'"), so `store=` is the only way to hand over many fields in one attribute.
+
+**Derived state is views plus explicit props.** `validation` and `errorText` depend on the value
+and on whether the field was touched, so the page computes them as views and passes them as props
+— the checkout's existing pattern, formalised. They are not in any component's declared value
+fields, so the clobber guard never fires on them.
+
+**Only what was entered persists**, via `types.snapshotProcessor`:
+
+- Derived fields are recomputed and re-applied on the first render anyway, so persisting them buys
+  a flash of stale error text and nothing else.
+- A persisted `disabled: true`, left over from a request that finished days ago, restores as a
+  permanently dead control. That is a bug, not noise.
+- Measured: **29 bytes per field instead of 346** — twelve times smaller.
+
+**The whitelist already exists.** "What the person entered" is exactly the list in `connectStore`'s
+third argument (`['value']`, `['text']`). One list, two uses, so they cannot drift apart.
+
+**One trap, found the hard way.** `types.optional(Entered, { label: 'IBAN' })` applies that object
+only when the field is *absent*. After a reload the field is present — it has a `value` — so the
+declared defaults are skipped and `label` comes back `''`. A `preProcessor` that merges the
+declared defaults in on the way through fixes it, and `field()` should carry that from the start
+rather than have it discovered after a reload.

@@ -2,11 +2,16 @@
 import type { IStateTreeNode } from "mobx-state-tree";
 import type { StoreActions, StoreModel } from "../../lib/store-tag";
 
+export declare const TOOLBAR_SIZES: readonly ["auto", "S", "M", "L"];
+
 export interface ToolbarProps {
 	label: string;
 	wrap: boolean;
 	gap: string;
 	plainTabbing: boolean;
+	size: "auto" | "S" | "M" | "L";
+	overflow: boolean;
+	moreLabel: string;
 }
 
 export interface ToolbarInstance extends ToolbarProps, StoreActions<ToolbarProps>, IStateTreeNode {

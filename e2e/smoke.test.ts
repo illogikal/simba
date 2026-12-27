@@ -209,6 +209,55 @@ describe("docs site", () => {
 		await page.close();
 	});
 
+	test("a toolbar fills in its controls' size, and moves buttons that don't fit into a More menu", async () => {
+		const { page, errors } = await open("/components/toolbar?size=L&overflow=true");
+		const toolbar = page.locator(".docs-Stage-canvas [role=toolbar]");
+		// every control that was given no size of its own takes the toolbar's
+		const sizes = await toolbar.evaluate((el) =>
+			[...el.querySelectorAll(".spectrum-ActionButton, .spectrum-Search")].map(
+				(x) => /size(\w+)/.exec(x.className)?.[1],
+			),
+		);
+		expect(new Set(sizes)).toEqual(new Set(["L"]));
+		// narrow the toolbar: the last buttons move into the menu, in their order
+		await toolbar.evaluate((el) => {
+			(el.parentElement as HTMLElement).style.maxInlineSize = "600px";
+		});
+		await page.waitForTimeout(400);
+		const moved = await toolbar.locator("[data-simba-moved]").count();
+		expect(moved).toBeGreaterThan(0);
+		await toolbar.locator(".spectrum-Toolbar-more button").click();
+		await page.waitForTimeout(300);
+		const rows = await page.getByRole("menuitem").allTextContents();
+		expect(rows.length).toBe(moved);
+		expect(rows.at(-1)?.trim()).toBe("Underline");
+		// and nothing sticks out past the toolbar's edge
+		expect(
+			await toolbar.evaluate((el) => {
+				const box = el.getBoundingClientRect();
+				return [...el.children].every((c) => c.getBoundingClientRect().right <= box.right + 1);
+			}),
+		).toBe(true);
+		expect(errors).toEqual([]);
+		await page.close();
+	});
+
+	test("following a link in the narrow site menu moves focus to the new page's heading", async () => {
+		const context = await browser.newContext({ viewport: { width: 420, height: 800 } });
+		const page = await context.newPage();
+		await page.goto(`${base}/components/button`);
+		await page.waitForLoadState("networkidle");
+		const menu = page.getByRole("banner").getByRole("button", { name: "Menu" });
+		await menu.click();
+		await page.waitForTimeout(300);
+		expect(await menu.getAttribute("aria-expanded")).toBe("true");
+		await page.getByRole("link", { name: "Badge" }).click();
+		await page.waitForFunction(() => document.activeElement?.tagName === "H1");
+		expect(await page.evaluate(() => document.activeElement?.textContent?.trim())).toBe("Badge");
+		expect(await menu.getAttribute("aria-expanded")).toBe("false");
+		await context.close();
+	});
+
 	test("the header's switch shows the custom theme, named, or simba's own look", async () => {
 		const { page, errors } = await open("/why");
 		// no theme that changes anything, no switch

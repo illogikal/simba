@@ -13,6 +13,7 @@ import { SideNav, SideNavItem } from 'simba/side-nav'
 import { SplitView } from 'simba/split-view'
 import { Switch } from 'simba/switch'
 import { TextArea } from 'simba/text-area'
+import { AppFrame } from 'simba/app-frame'
 import { Flex } from 'simba/flex'
 import { Spacer } from 'simba/spacer'
 import { i18n, t } from '../../i18n/index'
@@ -106,8 +107,12 @@ export tag MailTemplate
 
 	<self.showcase-Window.showcase-Mail>
 		const list = store.listFor(textOf)
-		<SplitView sizes=[20, 34, 46] min=14 label=t("showcase.mail.panes")>
-			<Flex.showcase-Mail-nav direction='column' padding='300'>
+		# A contained AppFrame: the account and folders down the side, and the list and the open
+		# message side by side, resizable, as the page. Narrower than 800px — the frame's own width
+		# — the folders become a panel behind a menu button.
+		<AppFrame contained=yes stickyHeader=no navWidth='13rem' narrowAt=800
+			navLabel=t("showcase.mail.folders.label") menuLabel=t('app.menu')>
+			<Flex.showcase-Mail-nav slot='nav' direction='column'>
 				<Picker label=t("showcase.mail.account") fullWidth=yes quiet=yes value=store.account
 					options="work={t('showcase.mail.accounts.work')},personal={t('showcase.mail.accounts.personal')}"
 					@change.self=(store.set('account', $1.detail.value))>
@@ -118,32 +123,46 @@ export tag MailTemplate
 					<SideNavItem heading=t("showcase.mail.categories.label")>
 						for category in CATEGORIES
 							<SideNavItem value=category icon=CATEGORY_ICONS[category] label=t("showcase.mail.categories.{category}")>
-			<Flex.showcase-Fill.showcase-Mail-list direction='column' padding='300'>
-				<Flex align='center'>
-					<Heading.showcase-Grow level=2 size='M' noMargin=yes> t("showcase.mail.folders.{store.folder}")
-					if store.unreadIn(store.folder)
-						<Badge size='S' variant='accent'> t("showcase.mail.unreadCount", count: store.unreadIn(store.folder))
-				<ActionGroup compact=yes label=t("showcase.mail.show")>
-					<ActionButton item=yes size='S' selected=!store.unreadOnly label=t("showcase.mail.all") @click=store.set('unreadOnly', no)>
-					<ActionButton item=yes size='S' selected=store.unreadOnly label=t("showcase.mail.unread") @click=store.set('unreadOnly', yes)>
-				<Search fullWidth=yes label=t("showcase.mail.search") placeholder=t("showcase.mail.search") value=store.query
-					@input.self=(store.set('query', $1.detail.value)) @clear=(store.set('query', ''))>
-				<div.showcase-Mail-rows role='list' tabIndex=0 aria-label=t("showcase.mail.folders.{store.folder}")>
-					for message in list
-						<MailRow role='listitem' key=message.id message=message current=(message.id == store.openId) @click=store.pick(message.id)>
-					if !list.length
-						<p.showcase-Muted> t("showcase.mail.empty")
-			<MailReader.showcase-Panel mail=store>
+			<SplitView sizes=[42, 58] min=25 label=t("showcase.mail.panes")>
+				<Flex.showcase-Fill.showcase-Mail-list direction='column' padding='300'>
+					<Flex align='center'>
+						<Heading.showcase-Grow level=2 size='M' noMargin=yes> t("showcase.mail.folders.{store.folder}")
+						if store.unreadIn(store.folder)
+							<Badge size='S' variant='accent'> t("showcase.mail.unreadCount", count: store.unreadIn(store.folder))
+					<ActionGroup compact=yes label=t("showcase.mail.show")>
+						<ActionButton item=yes size='S' selected=!store.unreadOnly label=t("showcase.mail.all") @click=store.set('unreadOnly', no)>
+						<ActionButton item=yes size='S' selected=store.unreadOnly label=t("showcase.mail.unread") @click=store.set('unreadOnly', yes)>
+					<Search fullWidth=yes label=t("showcase.mail.search") placeholder=t("showcase.mail.search") value=store.query
+						@input.self=(store.set('query', $1.detail.value)) @clear=(store.set('query', ''))>
+					<div.showcase-Mail-rows role='list' tabIndex=0 aria-label=t("showcase.mail.folders.{store.folder}")>
+						for message in list
+							<MailRow role='listitem' key=message.id message=message current=(message.id == store.openId) @click=store.pick(message.id)>
+						if !list.length
+							<p.showcase-Muted> t("showcase.mail.empty")
+				<MailReader.showcase-Panel mail=store>
 
 connectStore(MailTemplate, MailStore)
 
 global css .showcase-Mail
 	block-size: 44rem
 
-global css .showcase-Mail .spectrum-SplitView-host, .showcase-Mail .spectrum-SplitView
+# The frame fills the window, and its page part is a column the split view fills, so the list and
+# the open message each scroll in their own pane.
+global css .showcase-Mail .spectrum-AppFrame
 	block-size: 100%
 
-global css .showcase-Mail-nav, .showcase-Mail-list, .showcase-MailReader
+global css .showcase-Mail .spectrum-AppFrame-main
+	display: flex
+	flex-direction: column
+
+global css .showcase-Mail .spectrum-SplitView-host
+	flex: 1 1 auto
+	min-block-size: 0
+
+global css .showcase-Mail .spectrum-SplitView
+	block-size: 100%
+
+global css .showcase-Mail-list, .showcase-MailReader
 	block-size: 100%
 	box-sizing: border-box
 	overflow: hidden

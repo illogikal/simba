@@ -30,6 +30,7 @@ export tag AppFramePreview
 					<SideNavItem label=t("components.app-frame.demo.drafts") value='drafts'>
 				<div.docs-AppFrameDemo-page>
 					<p> t("components.app-frame.demo.page")
+				<p slot='aside'> t("components.app-frame.demo.aside")
 				<p slot='footer'> t("components.app-frame.demo.footer")
 
 global css .docs-AppFrameDemo

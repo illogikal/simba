@@ -38,14 +38,14 @@
 		"spectrum-SideNav-itemLink: rgba(0, 0, 0, 0) | rgb(0, 0, 0) | rgb(41, 41, 41) | rgb(0, 0, 0)": {
 			"every preset": "light ×2, express ×2"
 		},
-		"spectrum-AppFrame-underlay: rgba(0, 0, 0, 0.4) | rgb(41, 41, 41) | rgb(41, 41, 41) | rgb(0, 0, 0)": {
-			"every preset": "light, express"
-		},
 		"spectrum-AppFrame-main: rgba(0, 0, 0, 0) | rgb(41, 41, 41) | rgb(41, 41, 41) | rgb(0, 0, 0)": {
 			"every preset": "light, express"
 		},
 		"spectrum-AppFrame-aside: rgba(0, 0, 0, 0) | rgb(41, 41, 41) | rgb(41, 41, 41) | rgb(0, 0, 0)": {
 			"Wide": "light, express"
+		},
+		"spectrum-AppFrame-underlay: rgba(0, 0, 0, 0.4) | rgb(41, 41, 41) | rgb(41, 41, 41) | rgb(0, 0, 0)": {
+			"every preset": "light, express"
 		},
 		"spectrum-AppFrame-footer: rgba(0, 0, 0, 0) | rgb(225, 225, 225) | rgb(41, 41, 41) | rgb(0, 0, 0)": {
 			"every preset": "light, express"
@@ -83,14 +83,14 @@
 		"spectrum-SideNav-itemLink: rgba(0, 0, 0, 0) | rgb(255, 255, 255) | rgb(219, 219, 219) | rgb(0, 0, 0)": {
 			"every preset": "dark ×2"
 		},
-		"spectrum-AppFrame-underlay: rgba(0, 0, 0, 0.6) | rgb(219, 219, 219) | rgb(219, 219, 219) | rgb(0, 0, 0)": {
-			"every preset": "dark"
-		},
 		"spectrum-AppFrame-main: rgba(0, 0, 0, 0) | rgb(219, 219, 219) | rgb(219, 219, 219) | rgb(0, 0, 0)": {
 			"every preset": "dark"
 		},
 		"spectrum-AppFrame-aside: rgba(0, 0, 0, 0) | rgb(219, 219, 219) | rgb(219, 219, 219) | rgb(0, 0, 0)": {
 			"Wide": "dark"
+		},
+		"spectrum-AppFrame-underlay: rgba(0, 0, 0, 0.6) | rgb(219, 219, 219) | rgb(219, 219, 219) | rgb(0, 0, 0)": {
+			"every preset": "dark"
 		},
 		"spectrum-AppFrame-footer: rgba(0, 0, 0, 0) | rgb(50, 50, 50) | rgb(219, 219, 219) | rgb(0, 0, 0)": {
 			"every preset": "dark"
