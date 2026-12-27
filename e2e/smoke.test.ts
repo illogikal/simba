@@ -325,7 +325,8 @@ describe("docs site", () => {
 	});
 
 	test("a toolbar fills in its controls' size, and moves buttons that don't fit into a More menu", async () => {
-		const { page, errors } = await open("/components/toolbar?size=L&overflow=true");
+		const keys = encodeURIComponent("mod+u=underline");
+		const { page, errors } = await open(`/components/toolbar?size=L&overflow=true&shortcuts=${keys}`);
 		const toolbar = page.locator(".docs-Stage-canvas [role=toolbar]");
 		// every control that was given no size of its own takes the toolbar's
 		const sizes = await toolbar.evaluate((el) =>
@@ -345,7 +346,10 @@ describe("docs site", () => {
 		await page.waitForTimeout(300);
 		const rows = await page.getByRole("menuitem").allTextContents();
 		expect(rows.length).toBe(moved);
-		expect(rows.at(-1)?.trim()).toBe("Underline");
+		// the row names the button, and a bound one shows its keys at the end of the row
+		const last = page.getByRole("menuitem").last();
+		expect(await last.locator(".spectrum-Menu-itemLabel").innerText()).toBe("Underline");
+		expect(await last.locator(".spectrum-Menu-itemValue").innerText()).toBe("Ctrl+U");
 		// and nothing sticks out past the toolbar's edge
 		expect(
 			await toolbar.evaluate((el) => {
