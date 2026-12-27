@@ -1,3 +1,5 @@
+import { stringTranslations } from "./strings-translations";
+
 /**
  * The words components use when an app doesn't give its own: the ProgressCircle's label and
  * the word a pending Button adds to its name ("Save pending"). They're English; an app in
@@ -7,6 +9,7 @@
  *   setStrings(loading: 'Wird geladen …', pending: 'läuft', selected: 'ausgewählt', ago: 'her')
  *
  * A store created afterwards starts with the new words; one created before keeps its own.
+ * simba has its own translations of them (strings-translations.ts): `setStrings(stringsIn('de'))`.
  */
 export const strings = {
 	/** ProgressCircle's default `label` */
@@ -123,6 +126,23 @@ export const strings = {
 };
 
 export type Strings = typeof strings;
+
+/** The English words as shipped, untouched by setStrings (which changes `strings` itself). */
+export const englishStrings: Readonly<Strings> = Object.freeze({ ...strings });
+
+export { stringTranslations };
+
+/** The languages simba has words in: "en" first, then each in strings-translations.ts. */
+export const stringLocales: string[] = ["en", ...Object.keys(stringTranslations)];
+
+/**
+ * Every word in one language: its translations over the English ("de-AT" uses "de"). A
+ * language simba doesn't have is all English.
+ */
+export function stringsIn(locale: string): Strings {
+	const words = stringTranslations[locale] ?? stringTranslations[locale.split("-")[0] ?? ""] ?? {};
+	return { ...englishStrings, ...words };
+}
 
 export function setStrings(next: Partial<Strings>): void {
 	Object.assign(strings, next);

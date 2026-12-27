@@ -292,7 +292,7 @@ To add a language:
 1. Copy `apps/docs/src/i18n/locales/en.ts` to `locales/<code>.ts`, type it `const de: Messages = {…}` and translate the values. Keep the keys, the `%{…}` placeholders, `one`/`other` plural forms, and the `code` and [link](/path) markup.
 2. Add it to `LOCALES` in `i18n/index.ts`: `de: { name: "Deutsch", messages: de }`.
 
-A language picker appears in the header once there are two. The choice is saved in localStorage; the first visit follows the browser's languages. The library itself has no dependency on this: its few words of its own (a ProgressCircle's label, the Button's `pending`) are English defaults an app replaces with `setStrings` (see Get started); the docs site does that for its language.
+A language picker appears in the header once there are two. The choice is saved in localStorage; the first visit follows the browser's languages. The library itself has no dependency on this: its few words of its own (a ProgressCircle's label, the Button's `pending`) are English defaults an app replaces with `setStrings` (see Get started). simba has its own translations of them (`stringsIn('de')`, from `packages/components/src/lib/strings-translations.ts`); the docs site uses those for its language.
 
 ## Installing and publishing the library
 

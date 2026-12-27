@@ -1,5 +1,5 @@
 /**
- * simba's own words, in every language the docs have, for another project to drop in.
+ * simba's own words, in every language it has, for another project to drop in.
  *
  *   bun run strings:export                 # print the module
  *   bun run strings:export --out <path>    # write it
@@ -14,28 +14,32 @@
  * language to `setStrings` directly, or keep the whole record in a store and call `setStrings` when
  * the language changes, as `apps/docs/src/i18n/index.ts` does.
  *
- * **It reports what has no translation.** The docs translate 14 of the 55; the rest fall back to
- * English in every language, which is easy not to notice in a language you do not read. The export
- * fills those with English so the file is complete, and says which they were.
+ * The translations live in `packages/components/src/lib/strings-translations.ts` (an app can also
+ * import them: `stringTranslations`, `stringsIn` from 'simba/strings').
+ *
+ * **It reports what has no translation.** A word a language leaves out stays English, which is
+ * easy not to notice in a language you do not read. The export fills those with English so the
+ * file is complete, and says which they were, per language.
  */
 import { writeFileSync } from "node:fs";
 import { relative, resolve } from "node:path";
 
 const root = resolve(import.meta.dir, "..");
-const LOCALES = ["en", "de", "es", "ja", "zh"] as const;
 const out = process.argv.includes("--out") ? process.argv[process.argv.indexOf("--out") + 1] : null;
 const asJson = process.argv.includes("--json");
 
-const { strings } = await import(`${root}/packages/components/src/lib/strings.ts`);
+const {
+	englishStrings: strings,
+	stringLocales,
+	stringTranslations,
+} = await import(`${root}/packages/components/src/lib/strings.ts`);
+const LOCALES = stringLocales as string[];
 const keys = Object.keys(strings) as (keyof typeof strings)[];
 
 const byLocale: Record<string, Record<string, string>> = {};
 const untranslated = new Map<string, string[]>();
 for (const code of LOCALES) {
-	const messages = (await import(`${root}/apps/docs/src/i18n/locales/${code}.ts`)).default as {
-		library?: Record<string, string>;
-	};
-	const library = messages.library ?? {};
+	const library: Record<string, string> = code === "en" ? { ...strings } : (stringTranslations[code] ?? {});
 	const row: Record<string, string> = {};
 	const missing: string[] = [];
 	for (const key of keys) {
@@ -75,11 +79,11 @@ if (out) {
 	process.stdout.write(text);
 }
 
-const never = untranslated.get("de") ?? [];
+const report = LOCALES.filter((code) => code !== "en").map((code) => {
+	const missing = untranslated.get(code) ?? [];
+	return `  ${code}: ${keys.length - missing.length} of ${keys.length}${missing.length ? ` (English: ${missing.slice(0, 4).join(", ")}${missing.length > 4 ? ", …" : ""})` : ""}`;
+});
 console.error(
-	`\nsimba has ${keys.length} strings of its own; the docs translate ${keys.length - never.length}.` +
-		(never.length
-			? `\n${never.length} fall back to English in every language: ${never.slice(0, 6).join(", ")}${never.length > 6 ? `, …` : ""}` +
-				`\nThey are in the export, in English. Add them under \`library\` in each locale to translate them.`
-			: ""),
+	`\nsimba has ${keys.length} strings of its own, translated:\n${report.join("\n")}` +
+		`\nWhat a language leaves out is in the export, in English. Add it in packages/components/src/lib/strings-translations.ts.`,
 );
