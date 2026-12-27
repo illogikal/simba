@@ -171,7 +171,7 @@
     "@spectrum-css/well": "^7.2.0",
     "imba": "2.0.0-alpha.254",
     "mobx": "^7.1.8",
-    "mobx-state-tree": "^9.0.4",
+    "mobx-state-tree": "^9.0.5",
     "mst-middlewares": "^6.1.0",
   },
   "packages": {
@@ -555,7 +555,7 @@
 
     "mobx": ["mobx@7.1.8", "", {}, "sha512-jKBLu8+6ok7eNuN4mmUT29VsSUnAsK+vNPzXF8uJ1qmlaiUGTgHo2CFGfRoNUsDhq5ctKVZhV0R3S7elrEDZww=="],
 
-    "mobx-state-tree": ["mobx-state-tree@9.0.4", "", { "dependencies": { "ts-essentials": "^9.4.1" }, "peerDependencies": { "mobx": "^7.0.0" } }, "sha512-G7si419Kv6vxLJ2O3W3RzNsR3oInIXnvjMjfTNjqekEcLlV56D+v1dYxxK7pUxczlxBHdFBe4+9Mp8lOsQcvwg=="],
+    "mobx-state-tree": ["mobx-state-tree@9.0.5", "", { "dependencies": { "ts-essentials": "^9.4.1" }, "peerDependencies": { "mobx": "^7.0.0" } }, "sha512-mrFf2Ii/LC+dD5AdCEyJoceTcHzDUMhmkgH0fdw05zANMu+aomRL/aABltDUoQCM6FpOg1H3VGtpZqZgoVf0hg=="],
 
     "monaco-editor": ["monaco-editor@0.58.0", "", { "dependencies": { "@vscode/diff": "0.0.2-145", "dompurify": "3.4.17", "marked": "14.0.0" } }, "sha512-Lj5hlfT4zdM5GSG9VxTHslWnwibGBvO6d9Mq/+9zmb1CkTZnib4+uAZUKl1zg+tMHRgY2OGax6hHKZNBtldR1g=="],
 
