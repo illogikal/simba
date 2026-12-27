@@ -46,7 +46,68 @@ beforeAll(async () => {
 	// — which looks like a broken test rather than a full disk, and lands on whichever test
 	// happens to be running when the run has opened enough pages.
 	browser = await chromium.launch({ args: ["--disable-dev-shm-usage"] });
+	// every page the tests open counts its requests, for `settle`
+	const newPage = browser.newPage.bind(browser);
+	browser.newPage = async (options) => {
+		const page = await newPage(options);
+		track(page);
+		return page;
+	};
+	const newContext = browser.newContext.bind(browser);
+	browser.newContext = async (options) => {
+		const context = await newContext(options);
+		context.on("page", track);
+		return context;
+	};
 });
+
+/** Requests each page has open, and how many it has started, for `settle`. */
+const traffic = new WeakMap<Page, { open: number; started: number }>();
+
+function track(page: Page): void {
+	if (traffic.has(page)) return;
+	const count = { open: 0, started: 0 };
+	traffic.set(page, count);
+	page.on("request", () => {
+		count.open++;
+		count.started++;
+	});
+	const done = () => {
+		count.open = Math.max(0, count.open - 1);
+	};
+	page.on("requestfinished", done);
+	page.on("requestfailed", done);
+}
+
+/**
+ * Waits until the page has nothing loading and nothing left to do: no request open, then the
+ * main thread idle and a frame drawn, with no new request started meanwhile.
+ *
+ * Playwright's "networkidle" waits for 500 ms with no traffic, every time — about 1,400 times
+ * a run. This waits only as long as the page is actually busy. The idle callback is what
+ * stands in for the half second: a lazily loaded chunk that is still being run, and will ask
+ * for the next one when it is done, keeps the main thread busy, so the callback waits for it.
+ */
+async function settle(page: Page, timeout = 15_000): Promise<void> {
+	const count = traffic.get(page);
+	if (!count) return page.waitForLoadState("networkidle");
+	const end = Date.now() + timeout;
+	while (Date.now() < end) {
+		if (count.open > 0) {
+			await Bun.sleep(20);
+			continue;
+		}
+		const started = count.started;
+		await page.evaluate(
+			() =>
+				new Promise<void>((done) =>
+					requestIdleCallback(() => requestAnimationFrame(() => setTimeout(done, 30)), { timeout: 2000 }),
+				),
+		);
+		if (count.open === 0 && count.started === started) return;
+	}
+	throw new Error(`the page was still loading after ${timeout} ms`);
+}
 
 afterAll(async () => {
 	await browser?.close();
@@ -70,7 +131,7 @@ async function open(path: string): Promise<{ page: Page; errors: string[] }> {
 		if (m.type() === "error") errors.push(m.text());
 	});
 	await page.goto(base + path);
-	await page.waitForLoadState("networkidle");
+	await settle(page);
 	return { page, errors };
 }
 
@@ -247,7 +308,7 @@ describe("docs site", () => {
 		const context = await browser.newContext({ viewport: { width: 420, height: 800 } });
 		const page = await context.newPage();
 		await page.goto(`${base}/components/button`);
-		await page.waitForLoadState("networkidle");
+		await settle(page);
 		const menu = page.getByRole("banner").getByRole("button", { name: "Menu" });
 		await menu.click();
 		await page.waitForTimeout(300);
@@ -279,7 +340,7 @@ describe("docs site", () => {
 			),
 		);
 		await page.reload();
-		await page.waitForLoadState("networkidle");
+		await settle(page);
 		const accent = () =>
 			page.evaluate(() =>
 				getComputedStyle(document.documentElement).getPropertyValue("--spectrum-accent-color-900").trim(),
@@ -295,7 +356,7 @@ describe("docs site", () => {
 		);
 		// off stays off across a reload, and the theme itself is kept
 		await page.reload();
-		await page.waitForLoadState("networkidle");
+		await settle(page);
 		expect(await custom.isChecked()).toBe(false);
 		expect(await page.evaluate(() => localStorage.getItem("simba:theme-overrides"))).toContain("#c026d3");
 
@@ -331,11 +392,11 @@ describe("docs site", () => {
 		// the file holds it, and so does another page of the site
 		expect(await page.locator("pre").last().textContent()).toContain("--spectrum-accent-color-900: #c026d3");
 		await page.goto(`${base}/preview`);
-		await page.waitForLoadState("networkidle");
+		await settle(page);
 		expect(await accent()).toBe("#c026d3");
 
 		await page.goto(`${base}/colors`);
-		await page.waitForLoadState("networkidle");
+		await settle(page);
 		await page.getByRole("button", { name: "Clear theme" }).click();
 		await page.waitForFunction(
 			(was) =>
@@ -420,14 +481,17 @@ describe("docs site", () => {
 		await show("Theme");
 		await page.locator("input").and(page.getByLabel("Search variables")).fill("accent-background-color-default");
 		await page.waitForTimeout(200);
-		// the row opened earlier may still be open: the theme page keeps its state across tabs
-		const toggle = page.locator(".docs-VarRow-toggle").first();
-		if ((await toggle.getAttribute("aria-expanded")) !== "true") await toggle.click();
+		// the row opened earlier may still be open: the theme page keeps its state across tabs.
+		// (The toggle's host is not the button: `aria-expanded` is on the button inside it, so
+		// the detail being there is what says the row is open.)
+		if (!(await page.locator(".docs-VarRow-detail").count())) await page.locator(".docs-VarRow-toggle").first().click();
 		const bothSchemes = page.locator(".docs-VarRow-detail .docs-Field", { hasText: "Both schemes" }).locator("input");
 		// no Enter: filling the field fires its change, the override lands, and the row re-renders —
 		// the keypress would be aimed at an input that has already been replaced
 		await bothSchemes.fill("rgb(21, 128, 61)");
-		await page.waitForTimeout(400);
+		// under load the row can be redrawn while the field is being filled, and the value lost
+		// with the old input: wait for it to reach the dark scheme, which only this override sets
+		await colorBecomes("dark", "rgb(21, 128, 61)");
 		await show("Themes");
 		await page.locator(".docs-ThemeManager select").selectOption({ index: 1 });
 		await page.locator("dialog[open]").waitFor({ timeout: 10_000 });
@@ -597,7 +661,7 @@ describe("docs site", () => {
 
 		// it survives a reload, which is the point of saving it
 		await page.reload();
-		await page.waitForLoadState("networkidle");
+		await settle(page);
 		await page.waitForSelector(".docs-Studio-paletteList");
 		expect(await swatches()).toBe(1);
 		// and it is a visible color, not an empty box
@@ -766,7 +830,7 @@ describe("docs site", () => {
 
 		// the same on an action button, which is a different component
 		await page.goto(`${base}/components/action-button`);
-		await page.waitForLoadState("networkidle");
+		await settle(page);
 		const action = page.locator(".docs-Stage-canvas .spectrum-ActionButton").first();
 		const actionBox = (await action.boundingBox())!;
 		await page.mouse.move(actionBox.x + actionBox.width / 2, actionBox.y + actionBox.height / 2);
@@ -794,7 +858,7 @@ describe("docs site", () => {
 
 		const reduced = await browser.newPage({ reducedMotion: "reduce" });
 		await reduced.goto(`${base}/components/button`);
-		await reduced.waitForLoadState("networkidle");
+		await settle(reduced);
 		const button = reduced.locator(".docs-Stage-canvas .spectrum-Button").first();
 		const b2 = (await button.boundingBox())!;
 		await reduced.mouse.move(b2.x + b2.width / 2, b2.y + b2.height / 2);
@@ -1152,7 +1216,7 @@ describe("docs site", () => {
 		const context = await browser.newContext(); // cold: Monaco not loaded yet
 		const page = await context.newPage();
 		await page.goto(`${base}/components/button`);
-		await page.waitForLoadState("networkidle");
+		await settle(page);
 		const code = page.getByRole("tab", { name: "Code" });
 		await code.click();
 		await page.getByRole("tab", { name: "Options" }).click();
@@ -1471,7 +1535,7 @@ describe("Button layout", () => {
 		const page = await browser.newPage();
 		for (const query of BUTTON_CONFIGS) {
 			await page.goto(`${base}/components/button?${query}`);
-			await page.waitForLoadState("networkidle");
+			await settle(page);
 			layout[query || "default"] = await page.evaluate(() => {
 				const button = document.querySelector(".docs-Stage-canvas .spectrum-Button")!;
 				const b = button.getBoundingClientRect();
@@ -1550,6 +1614,15 @@ const AXE_SKIPPED_PAGES = new Set(["/preview?view=presets"]);
  */
 const AXE_SLOW_PAGES = new Set(["/preview", "/theme"]);
 
+/**
+ * `settle`, and then whatever wait the preset asks for itself: a Loading with a `delay` shows
+ * nothing until it has passed. "networkidle"'s half second used to cover it without saying so.
+ */
+async function settlePreset(page: Page, values: Record<string, unknown>): Promise<void> {
+	await settle(page);
+	if (typeof values.delay === "number" && values.delay > 0) await page.waitForTimeout(values.delay + 100);
+}
+
 /** The URL query that shows a preset on its component page. */
 function presetQuery(values: Record<string, unknown>): string {
 	return new URLSearchParams(Object.entries(values).map(([k, v]) => [k, String(v)])).toString();
@@ -1566,7 +1639,7 @@ describe("accessibility (axe-core)", () => {
 					const page = await browser.newPage({ colorScheme: scheme });
 					const found: string[] = [];
 					await page.goto(base + path);
-					await page.waitForLoadState("networkidle");
+					await settle(page);
 					const skip = AXE_SKIPS[path] ?? [];
 					for (const v of await axeViolations(page, undefined, skip)) found.push(v);
 					// the docs page's own section tabs (Options / Code / API / Mods), not any tabs a
@@ -1579,7 +1652,7 @@ describe("accessibility (axe-core)", () => {
 						await page.waitForFunction((el) => el?.getAttribute("aria-selected") === "true", await tab.elementHandle());
 						const panel = await tab.getAttribute("aria-controls");
 						if (panel) await page.locator(`#${panel}`).waitFor();
-						await page.waitForLoadState("networkidle");
+						await settle(page);
 						// The page around the tabs (header, sidebar, landmarks) was checked whole on
 						// the first tab and does not change with the tab, so the others check their
 						// own panel only.
@@ -1608,7 +1681,7 @@ describe("accessibility (axe-core)", () => {
 				const found: string[] = [];
 				for (const preset of spec.presets ?? []) {
 					await page.goto(`${base}/components/${spec.id}?${presetQuery(preset.values)}`);
-					await page.waitForLoadState("networkidle");
+					await settlePreset(page, preset.values);
 					for (const v of await axeViolations(page, ".docs-Stage-canvas")) found.push(`"${preset.name}" ${v}`);
 				}
 				expect(found).toEqual([]);
@@ -1654,7 +1727,7 @@ describe("attributes carry values, not words", () => {
 		test.concurrent(`${spec.id} writes no "null" or "undefined" attribute`, async () => {
 			const page = await browser.newPage();
 			await page.goto(`${base}/components/${spec.id}`);
-			await page.waitForLoadState("networkidle");
+			await settle(page);
 			const bad = await page.evaluate(() => {
 				const out: string[] = [];
 				for (const el of document.querySelectorAll("*")) {
@@ -1679,7 +1752,7 @@ describe("component layout", () => {
 			const layout: Record<string, unknown> = {};
 			for (const preset of spec.presets ?? []) {
 				await page.goto(`${base}/components/${spec.id}?${presetQuery(preset.values)}`);
-				await page.waitForLoadState("networkidle");
+				await settlePreset(page, preset.values);
 				// stop animations (an indeterminate spinner rotates its parts) so every run measures the same
 				await page.addStyleTag({
 					content: "*, *::before, *::after { animation: none !important; transition: none !important; }",
@@ -1732,7 +1805,7 @@ describe("component colors", () => {
 			const colors: Record<string, unknown> = {};
 			for (const preset of spec.presets ?? []) {
 				await page.goto(`${base}/components/${spec.id}?${presetQuery(preset.values)}`);
-				await page.waitForLoadState("networkidle");
+				await settlePreset(page, preset.values);
 				await page.addStyleTag({
 					content: "*, *::before, *::after { animation: none !important; transition: none !important; }",
 				});
@@ -2600,7 +2673,7 @@ describe("Asset list behaviour in the page", () => {
 		const still = await browser.newContext({ reducedMotion: "reduce" });
 		const quiet = await still.newPage();
 		await quiet.goto(`${base}/components/asset-list`);
-		await quiet.waitForLoadState("networkidle");
+		await settle(quiet);
 		expect(
 			await quiet
 				.locator(".spectrum-AssetList-itemChildrenWrap")
@@ -2924,7 +2997,7 @@ describe("Second-pass fixes in the page", () => {
 		const still = await browser.newContext({ reducedMotion: "reduce" });
 		const quiet = await still.newPage();
 		await quiet.goto(`${base}/components/accordion`);
-		await quiet.waitForLoadState("networkidle");
+		await settle(quiet);
 		expect(
 			await quiet
 				.locator(".docs-Stage-canvas .spectrum-Accordion-itemContentHost")
