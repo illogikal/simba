@@ -23,7 +23,8 @@ export default {
 			description: "La línea de abajo, junto a los botones.",
 		},
 		dismissable: {
-			description: "Añade la cruz de cerrar y deja que un toque fuera del diálogo lo cierre.",
+			description:
+				"Añade la cruz de cerrar y deja que un toque fuera del diálogo lo cierre. Los botones del slot «buttons» siguen visibles.",
 		},
 		divider: {
 			description: "Dibuja la raya bajo el título.",

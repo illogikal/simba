@@ -22,7 +22,8 @@ export default {
 			description: "下端の行。ボタンの横に置く。",
 		},
 		dismissable: {
-			description: "閉じる十字を出し、ダイアログの外を押すと閉じられるようにする。",
+			description:
+				"閉じる十字を出し、ダイアログの外を押すと閉じられるようにする。buttons スロットのボタンも表示されたまま。",
 		},
 		divider: {
 			description: "見出しの下に区切り線を引く。",

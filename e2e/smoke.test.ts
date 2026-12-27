@@ -2712,6 +2712,40 @@ describe("Card container behaviour in the page", () => {
 	});
 });
 
+describe("Dialog behaviour in the page", () => {
+	// Spectrum hides a dismissable dialog's buttons; simba keeps them when the page gave some, so
+	// a form in a dialog has both the × and its Cancel / Save (dialog.styles.imba, Local styles).
+	test("a dismissable dialog shows its × and its buttons together", async () => {
+		const { page, errors } = await open("/components/dialog?dismissable=true");
+		await page.getByRole("button", { name: "Show the dialog" }).click();
+		const dialog = page.locator("dialog[open]");
+		await dialog.waitFor();
+		expect(await dialog.locator(".spectrum-Dialog-closeButton").count()).toBe(1);
+		const group = dialog.locator(".spectrum-Dialog-buttonGroup");
+		expect(await group.evaluate((e) => getComputedStyle(e).display)).toBe("flex");
+		expect(await dialog.locator(".spectrum-Dialog.isn-Dialog--withButtons").count()).toBe(1);
+		// the × sits above the buttons, at the top right
+		const close = (await dialog.locator(".spectrum-Dialog-closeButton").boundingBox())!;
+		const buttons = (await group.boundingBox())!;
+		expect(close.y + close.height).toBeLessThan(buttons.y);
+		expect(close.x).toBeGreaterThan(buttons.x);
+		await dialog.getByRole("button", { name: "Cancel" }).click();
+		await page.waitForTimeout(200);
+		expect(await page.locator("dialog[open]").count()).toBe(0);
+		expect(errors).toEqual([]);
+	});
+
+	test("without dismissable there is no ×, and the buttons are there as before", async () => {
+		const { page, errors } = await open("/components/dialog");
+		await page.getByRole("button", { name: "Show the dialog" }).click();
+		const dialog = page.locator("dialog[open]");
+		await dialog.waitFor();
+		expect(await dialog.locator(".spectrum-Dialog-closeButton").count()).toBe(0);
+		expect(await dialog.getByRole("button", { name: "Confirm" }).isVisible()).toBe(true);
+		expect(errors).toEqual([]);
+	});
+});
+
 describe("Button group behaviour in the page", () => {
 	test("the children are marked as items of the group", async () => {
 		const { page, errors } = await open("/components/button-group");

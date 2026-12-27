@@ -22,7 +22,7 @@ export default {
 			description: "底部那行，挨着按钮。",
 		},
 		dismissable: {
-			description: "加上关闭叉号，并允许按框外处关掉。",
+			description: "加上关闭叉号，并允许按框外处关掉。buttons 插槽里的按钮也照样显示。",
 		},
 		divider: {
 			description: "在标题下画一条横线。",

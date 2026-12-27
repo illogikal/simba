@@ -25,7 +25,8 @@ export default {
 			description: "The line at the bottom, beside the buttons.",
 		},
 		dismissable: {
-			description: "Adds the close cross, and lets a press outside the dialog shut it.",
+			description:
+				"Adds the close cross, and lets a press outside the dialog shut it. Buttons in the buttons slot stay as well.",
 		},
 		divider: {
 			description: "Draws the rule under the heading.",
