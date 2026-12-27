@@ -37,7 +37,7 @@ monaco.editor.defineTheme("imba-light", {
 		{ token: "tag.attribute", foreground: "0b5cad" },
 		{ token: "string", foreground: "1f7a3d" },
 		{ token: "keyword", foreground: "b4232a" },
-		{ token: "comment", foreground: "7a7a7a" },
+		{ token: "comment", foreground: "757575" }, // 7a7a7a was 4.3:1 on white, under the 4.5 axe asks for
 		{ token: "number", foreground: "8a3ffc" },
 		{ token: "boolean", foreground: "8a3ffc" },
 	],

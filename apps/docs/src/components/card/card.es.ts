@@ -34,12 +34,21 @@ export default {
 		dropTarget: {
 			description: "Se está arrastrando algo sobre la tarjeta.",
 		},
+		href: {
+			description:
+				"Adónde lleva la tarjeta. Toda la tarjeta pasa a ser un enlace cuyo nombre es el título; una tarjeta seleccionable no lo usa.",
+		},
+		headingLevel: {
+			description:
+				"Convierte el título en un encabezado de este nivel, del 2 al 6, para que las tarjetas entren en el esquema de la página. 0 lo deja como texto.",
+		},
 	},
 	presets: {
 		default: "Predeterminado",
 		quiet: "Discreta",
 		horizontal: "Tumbada",
 		selectable: "Elegida",
+		link: "Un enlace",
 	},
 	slots: {
 		preview: "La imagen, en lugar de una foto de portada.",

@@ -9,6 +9,7 @@ import { CodeBlock } from './docs/code-block'
 import { t } from './i18n/index'
 import lion from './assets/lion.png'
 import { Button } from 'simba/button'
+import { Card } from 'simba/card'
 import { Search } from 'simba/search'
 import { SideNav, SideNavItem } from 'simba/side-nav'
 import { Link } from 'simba/link'
@@ -44,17 +45,14 @@ tag HomePage
 			<Button variant='accent' size='L' href='/why'> t("app.home.why")
 			<Button variant='secondary' treatment='outline' size='L' href='/get-started'> t("guides.getStarted")
 		<CodeBlock title=t('app.home.useComponent') language='imba' code="import \{ theme \} from 'simba/theme'\nimport \{ Button \} from 'simba/button'\n\ntheme.apply!\n\n<Button variant='accent' @click=save> \"Save\"">
+		# the guides' titles are h2s: they come before the "Components" heading
 		<div.docs-Cards>
 			for g in GUIDES
-				<a.docs-Card route-to=g.path>
-					# h2: the guides come before the "Components" heading
-					<h2> t(g.key)
+				<Card.docs-Card title=t(g.key) href=g.path headingLevel=2>
 		<h2.docs-H2> t("app.components")
 		<div.docs-Cards>
 			for id in docIds
-				<a.docs-Card route-to="/components/{id}">
-					<h3> t("components.{id}.name")
-					<p> t("components.{id}.description")
+				<Card.docs-Card title=t("components.{id}.name") description=t("components.{id}.description") href="/components/{id}" headingLevel=3>
 
 tag NotFound
 	<self>

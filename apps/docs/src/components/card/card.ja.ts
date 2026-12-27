@@ -33,12 +33,21 @@ export default {
 		dropTarget: {
 			description: "カードの上に何かがドラッグされている。",
 		},
+		href: {
+			description:
+				"カードのリンク先。カード全体がリンクになり、その名前はタイトルになります。選択できるカードでは使われません。",
+		},
+		headingLevel: {
+			description:
+				"タイトルをこのレベル（2〜6）の見出しにして、カードがページの見出し構造に入るようにします。0 ならただのテキストのままです。",
+		},
 	},
 	presets: {
 		default: "既定",
 		quiet: "控えめ",
 		horizontal: "横向き",
 		selectable: "選択済み",
+		link: "リンク",
 	},
 	slots: {
 		preview: "カバー写真の代わりの絵。",

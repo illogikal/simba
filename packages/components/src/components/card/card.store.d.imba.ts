@@ -15,6 +15,8 @@ export interface CardProps {
 	selectable: boolean;
 	selected: boolean;
 	dropTarget: boolean;
+	href: string;
+	headingLevel: number;
 }
 
 export interface CardInstance extends CardProps, StoreActions<CardProps>, IStateTreeNode {
@@ -22,6 +24,8 @@ export interface CardInstance extends CardProps, StoreActions<CardProps>, IState
 	readonly orientationClass: string;
 	readonly horizontal: boolean;
 	readonly hasBody: boolean;
+	readonly isLink: boolean;
+	readonly titleTag: string;
 	readonly coverPhotoStyle: string;
 	toggle: (...args: any[]) => any;
 }

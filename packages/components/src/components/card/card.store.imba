@@ -24,6 +24,13 @@ export const CardStore = types.model('CardStore', {
 	selected: types.optional(types.boolean, no)
 	# Something is being dragged over it.
 	dropTarget: types.optional(types.boolean, no)
+	# Where the card goes: the whole card is then a link. The title is the link's text, so a
+	# screen reader says the name rather than every word on the card, and a click anywhere on
+	# the card follows it. A selectable card is a button already, and leaves this alone.
+	href: types.optional(types.string, '')
+	# Makes the title a heading of this level (2–6), so a grid of cards sits in the page's
+	# outline under its own heading. 0 leaves the title as plain text.
+	headingLevel: types.optional(types.refinement(types.number, do(n) n == 0 or (Number.isInteger(n) and n >= 2 and n <= 6)), 0)
 }).views(do(store)
 	{
 		get variantClass
@@ -39,6 +46,13 @@ export const CardStore = types.model('CardStore', {
 
 		get hasBody
 			!!(store.title or store.subtitle or store.description)
+
+		# a link only when it has somewhere to go, a title to be read out, and is not a button
+		get isLink
+			!!(store.href and store.title and !store.selectable)
+
+		get titleTag
+			store.headingLevel ? "h{store.headingLevel}" : 'div'
 
 		get coverPhotoStyle
 			store.coverPhoto ? "background-image: url('{store.coverPhoto}')" : ''

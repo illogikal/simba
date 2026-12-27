@@ -36,12 +36,21 @@ export default {
 		dropTarget: {
 			description: "Something is being dragged over the card.",
 		},
+		href: {
+			description:
+				"Where the card goes. The whole card becomes a link whose name is the title; a selectable card leaves it alone.",
+		},
+		headingLevel: {
+			description:
+				"Makes the title a heading of this level, 2 to 6, so the cards sit in the page's outline. 0 keeps it plain text.",
+		},
 	},
 	presets: {
 		default: "Default",
 		quiet: "Quiet",
 		horizontal: "Horizontal",
 		selectable: "Picked",
+		link: "A link",
 	},
 	slots: {
 		preview: "The picture, in place of a cover photo.",

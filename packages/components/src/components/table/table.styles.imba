@@ -782,8 +782,19 @@ global css .spectrum-Table-detailRow
 global css .spectrum-Table-detail
 	padding-block: var(--spectrum-spacing-100)
 
+# A cell cannot span columns, so the detail's words sit in a box of no width — which would
+# otherwise widen the first column to fit them (size containment does not apply to a table
+# cell) — and run on over the empty cells beside it, as wide as the table less the cell's own
+# padding on both sides (table.imba keeps --simba-table-width).
+global css .spectrum-Table-detailBox
+	inline-size: 0
+
 global css .spectrum-Table-detailInner
 	color: var(--spectrum-body-color)
+	position: relative
+	z-index: 1
+	box-sizing: border-box
+	inline-size: calc(var(--simba-table-width, 100%) - 2 * var(--mod-table-edge-to-content, var(--spectrum-table-edge-to-content)))
 
 # Every other row shaded (`striped`). Spectrum has no striped table, so the shade is the next step
 # up the gray scale from a row's own (gray-25 under gray-75; quiet rows are transparent, and the

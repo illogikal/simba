@@ -477,28 +477,10 @@ body {
 	margin-block-start: 24px;
 }
 
-.docs-Card {
-	display: block;
-	padding: 16px;
-	border: 1px solid var(--spectrum-gray-300);
-	border-radius: var(--spectrum-corner-radius-200, 8px);
-	color: inherit;
-	text-decoration: none;
-}
-
-.docs-Card:hover {
-	border-color: var(--spectrum-gray-500);
-}
-
-.docs-Card :is(h2, h3) {
-	margin: 0 0 6px;
-}
-
-.docs-Card p {
-	margin: 0;
-	color: var(--spectrum-gray-700);
-	font-size: var(--spectrum-font-size-75);
-	line-height: 1.5;
+/* the home page's cards are simba Cards; the grid lets them grow to its column's width */
+.docs-Card .spectrum-Card {
+	inline-size: 100%;
+	block-size: 100%;
 }
 
 .docs-Pre {
