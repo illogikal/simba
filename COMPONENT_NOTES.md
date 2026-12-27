@@ -4447,3 +4447,28 @@ Three small changes for an app that runs in more than one language (framework-fo
   until now the only way to keep it out of the console was a quiet error, which doesn't turn
   the button red. `test/explained-error.test.ts`.
 
+
+## `settle` in place of "networkidle", and four tests at a time
+
+Every page the e2e tests opened waited for Playwright's `networkidle`: 500 ms with no request,
+however quiet the page already was, about 1,400 times a run. `settle(page)` waits only as long
+as the page is busy: every page counts its own open requests (the browser's `newPage` and
+`newContext` are wrapped in `beforeAll` so no test has to remember), and `settle` waits for
+none to be open, then for an idle callback and a frame, and checks that nothing new started
+meanwhile. The idle callback is what stands in for the half second: a chunk still being run,
+which will ask for the next one when it is done, keeps the main thread busy, so the callback
+waits for it.
+
+The half second had been hiding one wait: Loading's "After a delay" preset draws nothing for
+its 400 ms, and the layout and color snapshots measured it empty. `settlePreset` also waits
+for a preset's own `delay`.
+
+The theme page's override test also read the "lose history" dialog's absence wrong under load
+(a field filled while its row was being redrawn loses the value); it now waits for the
+override's color to reach the dark scheme before switching themes, and checks whether the row
+is open by its detail being there — `aria-expanded` is on the button inside the ActionButton's
+host, not on the host the test finds.
+
+Full runs, same machine (two cores): 33m40s before, 27m20s and 26m00s with `settle` at six
+tests at a time, 25m42s at four. Four is as fast as six on two cores and puts less load on the
+heavy pages, so `bun run e2e` now runs four at a time.
