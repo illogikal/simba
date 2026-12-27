@@ -4235,3 +4235,126 @@ the view and keep the rule in the render alone — which is almost certainly rig
 component, since nothing else reads it. What should not stand is both.
 - Flex and Box had a `role` view on their models, never read (their renders work it out from the
   props). `connectProps` now warns about a view on a store-less tag's model, so both are gone.
+
+## The app store persists per slice, never over the tree
+
+`keep(node, storage, key)` in `docs/storage.ts` watches one slice and writes one key. A watcher on
+the root would fire for every change anywhere in it and serialise all of it — a keystroke in the
+sidebar filter would write out the language slice too, and `locales/en.ts` is 223 KB as JSON. Each
+slice watching itself means a change only pays for its own.
+
+`route` and `nav` persist nothing: the address is the browser's to remember, and nobody wants a
+sidebar filter back a day later. `STORAGE_KEYS` in `app.store.imba` is the list of what does.
+
+`pageStorage` had been written out privately and identically in `theme-overrides.store` and
+`color-studio.store`; it lives in `docs/storage.ts` now, with `read` and `keep` beside it.
+
+## `loaded` is volatile, and that is not an optimisation
+
+The i18n slice knows which languages have been fetched. That is **this page's memory, not the
+visitor's choice**, so it is MST volatile state and never reaches a snapshot. Saved and restored it
+would claim a language was ready that i18n-js had never been given: `hasLocale` would answer yes,
+`tIn` would quietly fall back to English, and nothing would say why. Volatile state is still
+observable, so a render that reads it is redrawn when a language arrives.
+
+The persisted slice is `{ locale, overrides }`, confirmed in the browser.
+
+## `t()` reads the store, and that read is the whole mechanism
+
+`t` is still the function every call site imports. Inside, it asks the store for this key's
+override before delegating to i18n-js — and that read is what makes the render depend on the
+language and on that key. Every existing `t(…)` became reactive with no migration.
+
+Two things follow that are worth knowing. `i18n.onChange do imba.commit!` is gone from
+`main.imba`: a language change redraws what shows text because the store changed, not because a
+hook fired. And the dependency is **per key**: editing a string a tag does not show produces no
+commit for that tag, measured. An editing panel therefore does not redraw the whole site per
+keystroke, which was the obvious worry.
+
+The words stay with i18n-js, which keeps doing plurals, `%{…}` and the fallback chain. An edit is
+pushed into it as well as into the store, so the lookup keeps all of that: the store is the
+authority, the engine is the formatter.
+
+## An edit made against nothing must store an empty hash, not a hash of nothing
+
+`hashSource('')` is a real hash — the FNV offset basis, `811c9dc5` — not an empty string. Storing
+it would make "we do not know what this was written against" indistinguishable from "this was
+written against an empty string", and every such edit would be reported stale the moment its key
+had any text at all. The store keeps `''` for those, and the staleness check skips them.
+
+## A language change needs no `flow`, and no `imba.commit`
+
+`loadLocale` fetches a language's chunk and then calls a synchronous action. MST actions cannot
+await, but a plain async function that awaits and *then* calls one is the ordinary pattern —
+`flow` is only sugar for keeping it inside the model. It needs no `imba.commit` either: the action
+writes to the store, which is what redraws anything reading the language. Measured as one commit,
+unasked for.
+
+The language used to be saved twice over — by `setLocale` under `docs-docs-locale`, and now by the
+slice. The slice owns it; `initialLocale` reads the old key once so a visitor who already chose a
+language keeps it, and never writes it.
+
+## The component and Showcase strings live beside what they describe
+
+`components.*` and `showcase.<template>.*` were 3,156 of the locale files' 3,986 strings — four
+fifths of the site's text, sitting in the middle of five files. They are now one file per component
+per language (`components/button/button.de.ts`) and one per Showcase template, and
+`tools/docs-registry.ts` gathers them into `locales/parts.<code>.generated.ts`, which each
+`locales/<code>.ts` spreads back in.
+
+The assembled tree is identical to the old one, so i18n-js, the `Messages` type and the key-parity
+test all see exactly what they saw before. `en.ts` went from 249 KB to 46 KB.
+
+The point is lifetime, not findability: deleting a component used to leave its 28 strings behind in
+five files with nothing to say so. Now they go with it.
+
+Two things to know. The non-English files declare `const de: Messages = {`, not
+`export default {`, so anything editing all five has to match both. And a long string is wrapped by
+the formatter onto the line after its key — `description:` then the value — which a line-based
+splitter reads as a key with no value; the split dropped `showcase.description` in all five
+languages that way, silently, and the file stayed valid. Rebuild such a block from the parsed data
+rather than slicing text.
+
+## `bun run locale:check`
+
+Reports keys nothing references and references no locale has.
+
+**It derives the dynamic families instead of keeping a list.** Around sixty call sites build their
+key — `t("components.{id}.name")` — and a hand-kept allowlist would be one more thing to forget.
+Each interpolated call becomes a pattern. A placeholder in the middle stands for one path segment;
+a **trailing** one stands for any depth, because a page often wraps `t` in a prefixing helper
+(`say("columns.{key}")` → `showcase.admin.columns.email`). The cost is that every key under such a
+prefix counts as reachable.
+
+**The component keys are resolved by running the specs, not by reading them.** `defineDocs` builds
+keys with a template literal from the spec's own prop, slot, event and preset names; no scan can
+resolve that, and a pattern broad enough to cover it would excuse every dead component key. So the
+check loads every spec, touches every field carrying words, and reads back what `t` noted. A prop
+removed from a spec leaves its description genuinely unreachable, and this says so.
+
+It found 2,797 "dead" keys before those two mechanisms were right, and 15 after — of which about
+five are the one case it cannot resolve, a key held in a variable (`t(key)` in the typography
+preview). Only a missing reference fails `--check`: a dead key is something to tidy, and failing a
+build over one would make deleting a page a two-step job.
+
+## A prop's placeholder went straight to the engine
+
+`defineDocs`'s `optional()` called `i18n.t(key, { defaultValue: "" })` rather than `t`. Two
+consequences, both invisible: a placeholder could not be edited like every other string, because the
+store's override lookup lives in `t`; and nothing recorded that the key had been asked for, so the
+locale check called every placeholder dead. It goes through `t` now.
+
+That exposed the mirror problem. Every prop is *asked* for a placeholder and most have none, so the
+check then reported 1,201 references with no key. An ask carrying a `defaultValue` is recorded as
+one that may legitimately not exist (`seenOptional`), and the missing check skips those.
+
+## simba translates 14 of its own 55 strings
+
+`bun run strings:export` writes the component library's own words — a ProgressCircle's label, a
+Pagination's "next", an AddressForm's field names — for another project to drop in, as a record per
+language that suits either `setStrings` directly or a store.
+
+Building it turned up that the docs translate **14 of the 55**. The other 41 fall back to English in
+German, Spanish, Japanese and Chinese: every `address_*` field label, `previous`, `next`, `page`,
+`of`, `showOptions`, `noResults`, and all the validation messages. Easy not to notice in a language
+you do not read. The export fills them with English and says which they were.

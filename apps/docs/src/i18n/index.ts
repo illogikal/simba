@@ -22,7 +22,11 @@
 import { I18n, type TranslateOptions } from "i18n-js";
 import { setStrings } from "simba";
 import { applyLanguage } from "simba/theme";
+// @ts-expect-error Imba module
+import { app } from "../app.store.imba";
 import en from "./locales/en";
+import { asMessages } from "./overrides";
+import { note } from "./seen";
 
 /** A locale file: the same keys as English, every value a string. */
 export type Messages = { [K in keyof typeof en]: (typeof en)[K] extends string ? string : DeepStrings<(typeof en)[K]> };
@@ -45,15 +49,54 @@ export const LOCALES: Record<string, Locale> = {
 };
 
 export const DEFAULT_LOCALE = "en";
-const STORAGE_KEY = "docs-docs-locale";
+/**
+ * Where the language used to be saved on its own. The store keeps it now, under its own slice —
+ * this is read once so a visitor who already chose a language does not lose it, and never written.
+ */
+const LEGACY_STORAGE_KEY = "docs-docs-locale";
 
 export const i18n = new I18n({ en });
 i18n.defaultLocale = DEFAULT_LOCALE;
 i18n.enableFallback = true;
 
-/** The text for `key` in the current language. */
+/**
+ * The text for `key` in the current language.
+ *
+ * It reads the store before asking i18n-js, and **that read is the whole mechanism**: a render
+ * calling `t` thereby depends on the language and on this key's edit, so a `reactive` tag redraws
+ * when either changes. Every call site keeps working unchanged; none of them had to learn about a
+ * store. The words themselves stay with i18n-js, which does the plurals, the `%{…}` and the
+ * fallback — an edit is pushed into it too (see `editText`), so this can simply delegate.
+ */
 export function t(key: string, options?: TranslateOptions): string {
+	app.i18n.textFor(key); // the dependency: this language, and this key's edit
+	// Which page showed which string, so the text studio can open on the sixty keys this page
+	// used rather than all 3,986. The build replaces this with a literal, so production drops it.
+	if (process.env.NODE_ENV === "development") note(key, app.route.path, options?.defaultValue !== undefined);
 	return i18n.t(key, options);
+}
+
+/**
+ * Replaces one string in one language, as an editor on the page does.
+ *
+ * It goes to both places on purpose. The store is the authority — it persists, it carries when
+ * the edit was made and a hash of the text it was made against, and it is what gets written back
+ * into `locales/*.ts`. i18n-js is given the same string so that reading it keeps every one of its
+ * conveniences: a `%{name}` still interpolates, a plural still picks.
+ */
+export function editText(locale: string, key: string, value: string): void {
+	app.i18n.edit(locale, key, value, sourceOf(key));
+	i18n.store({ [locale]: asMessages([{ locale, key, value, source: "", createdAt: 0, updatedAt: 0 }]) });
+}
+
+/** What a key says in English, which is the text an edit is measured against. */
+export function sourceOf(key: string): string {
+	return i18n.t(key, { locale: DEFAULT_LOCALE, defaultValue: "" });
+}
+
+/** The edits for a language whose English has changed since they were written. */
+export function staleEdits(locale: string) {
+	return app.i18n.staleIn(locale, sourceOf);
 }
 
 /**
@@ -85,6 +128,10 @@ export async function loadLocale(code: string): Promise<boolean> {
 	if (code === DEFAULT_LOCALE || i18n.translations[code]) return true;
 	try {
 		i18n.store({ [code]: (await locale.load?.())?.default });
+		// A plain async function, then a synchronous action: MST actions cannot await, and a
+		// `flow` would only be sugar for this. It needs no `imba.commit` either — the write
+		// is what redraws anything reading the language.
+		app.i18n.arrived(code);
 		return true;
 	} catch {
 		return false;
@@ -95,9 +142,9 @@ export async function loadLocale(code: string): Promise<boolean> {
 export async function setLocale(code: string): Promise<boolean> {
 	if (!(await loadLocale(code))) return false;
 	i18n.locale = code;
-	try {
-		globalThis.localStorage?.setItem(STORAGE_KEY, code);
-	} catch {} // storage blocked: the choice lasts for this visit only
+	// The store saves this, in its own slice: there is no `setItem` here any more. One fact, one
+	// place — it used to be written both here and, now, by the slice.
+	app.i18n.wentTo(code);
 	applyLanguage(code);
 	setLibraryStrings();
 	return true;
@@ -125,9 +172,12 @@ function setLibraryStrings(): void {
 
 /** The saved choice, else the browser's first language we have (exact, then by base: de-AT → de), else English. */
 export function initialLocale(): string {
+	// What the store restored from its own slice, which is where the choice lives now.
+	const kept = app.i18n.locale;
+	if (kept && kept !== DEFAULT_LOCALE && LOCALES[kept]) return kept;
 	let saved: string | null = null;
 	try {
-		saved = globalThis.localStorage?.getItem(STORAGE_KEY) ?? null;
+		saved = globalThis.localStorage?.getItem(LEGACY_STORAGE_KEY) ?? null;
 	} catch {}
 	if (saved && LOCALES[saved]) return saved;
 	for (const wanted of globalThis.navigator?.languages ?? []) {
@@ -143,6 +193,7 @@ export async function startLocale(): Promise<void> {
 	const code = initialLocale();
 	if (code !== DEFAULT_LOCALE && !(await loadLocale(code))) return; // keep English
 	i18n.locale = code;
+	app.i18n.wentTo(code);
 	applyLanguage(code);
 	setLibraryStrings();
 }

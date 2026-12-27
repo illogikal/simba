@@ -1,0 +1,48 @@
+// The settings Showcase template in ja. Keys follow settings.en.ts.
+export default {
+	title: "ワークスペース",
+	save: "変更を保存",
+	saved: "保存しました",
+	general: {
+		title: "一般",
+		subtitle: "ワークスペースの名前と、日付を表示するタイムゾーン。",
+		name: "ワークスペース名",
+		namePlaceholder: "Acme Studio",
+		timezone: "タイムゾーン",
+	},
+	appearance: {
+		title: "外観",
+		subtitle: "メンバー全員に見えるワークスペースの見た目です。変更するとプレビューも変わります。",
+		accent: "アクセントカラー",
+		accentHelp: "ボタン、リンク、リストで選択中の項目がこの色で表示されます。",
+		font: "書体",
+		fontHelp:
+			"ワークスペースの文章に使うフォントファミリー。デザイントークンを選ぶか、CSS のフォント指定を入力します。",
+		spacing: "余白",
+		spacingHelp: "ページ上の要素の間隔。広いと落ち着いた印象に、狭いと一度に多く表示できます。",
+		radius: "角の丸み",
+		radiusHelp: "カードやボタンの角の丸み（ピクセル）。",
+		compact: "コンパクト表示",
+		motion: "動きを減らす",
+		preview: "プレビュー",
+		reset: "初期設定に戻す",
+		sampleName: "Sofia Davis",
+		sampleRole: "デザインリード",
+		sampleText: "春のキャンペーンの確認準備ができました。金曜日までに見てもらえますか？",
+		sampleAction: "確認する",
+		sampleSecondary: "あとで",
+	},
+	notifications: {
+		title: "通知",
+		subtitle: "ワークスペースが何を、いつ知らせるか。",
+		channels: {
+			email: "アクティビティをメールで知らせる",
+			push: "この端末にプッシュ通知",
+			digest: "週 1 回のまとめ",
+			mentions: "メンションされたら知らせる",
+		},
+		quiet: "おやすみ時間",
+		hours: "通知を送る時間帯",
+		hoursText: "%{from}:00–%{to}:00 以外の通知は朝まで待ちます。",
+	},
+};

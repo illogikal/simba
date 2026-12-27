@@ -2,6 +2,7 @@ import { types, onPatch, onSnapshot } from 'mobx-state-tree'
 import { UndoManager } from 'mst-middlewares'
 import { storeActions } from 'simba/store-tag'
 import { applyOverrides, isValidOverride, OVERRIDE_SCOPES, parseTheme, parseThemeMeta } from './theme-overrides'
+import { pageStorage } from './storage'
 
 export const OVERRIDES_STORAGE_KEY = 'simba:theme-overrides'
 
@@ -365,11 +366,6 @@ export const ThemeOverridesStore = types.model('ThemeOverridesStore', {
 )
 
 # The page's localStorage, or null where reading it throws (sandboxed frames, blocked storage).
-def pageStorage
-	try
-		globalThis.localStorage or null
-	catch
-		null
 
 # A stored number, or 0 where it is missing or nonsense. A theme written before these fields
 # existed reads as "no time recorded", which the page shows as nothing rather than as 1970.

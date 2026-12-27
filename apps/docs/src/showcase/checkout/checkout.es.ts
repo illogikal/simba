@@ -1,0 +1,86 @@
+// The checkout Showcase template in es. Keys follow checkout.en.ts.
+export default {
+	title: "Compra",
+	steps: {
+		cart: "Cesta",
+		shipping: "Envío",
+		payment: "Pago",
+		review: "Revisión",
+	},
+	back: "Atrás",
+	continue: "Continuar",
+	products: {
+		vinyl: {
+			name: "Moonlit Serenade en vinilo",
+			detail: "Luna Melody · prensado de 180 g",
+		},
+		headphones: {
+			name: "Auriculares de estudio",
+			detail: "Cerrados · cable incluido",
+		},
+		poster: {
+			name: "Póster de la gira",
+			detail: "A2 · firmado por el grupo",
+		},
+	},
+	cart: {
+		title: "Tu cesta",
+		quantity: "Cantidad",
+		remove: "Quitar de la cesta",
+		empty: "Tu cesta está vacía",
+		emptyHint: "Lo que añadas te esperará aquí.",
+	},
+	shipping: {
+		title: "¿Adónde lo enviamos?",
+		address: "Dirección de envío",
+		delivery: "Envío",
+		standard: "Estándar, de 3 a 5 días laborables",
+		express: "Exprés, el siguiente día laborable",
+	},
+	payment: {
+		title: "¿Cómo quieres pagar?",
+		with: "Pagar con",
+		iban: "Transferencia (IBAN)",
+		card: "Tarjeta",
+		holder: "Titular de la cuenta",
+		ibanLabel: "IBAN",
+		ibanPlaceholder: "ES91 2100 0418 4502 0005 1332",
+		ibanHelp: "Se comprueba mientras escribes; los espacios son opcionales.",
+		ibanErrors: {
+			empty: "Escribe tu IBAN.",
+			country: "El IBAN empieza por un código de país que este formulario no conoce.",
+			length: "La longitud no es la de un IBAN de ese país.",
+			shape: "Una parte de este IBAN no tiene la forma que usa su país.",
+			checksum: "Los dígitos de control no coinciden: probablemente hay un carácter mal escrito.",
+		},
+		cardTitle: "Los datos de la tarjeta vienen después",
+		cardText: "Los escribirás en la página de tu banco después de hacer el pedido.",
+	},
+	review: {
+		title: "Revisa tu pedido",
+		shipTo: "Enviar a",
+		delivery: "Envío",
+		payment: "Pago",
+		place: "Hacer el pedido · %{total}",
+		placed: "Pedido hecho",
+	},
+	summary: {
+		title: "Resumen del pedido",
+		items: {
+			one: "%{count} artículo",
+			other: "%{count} artículos",
+		},
+		shipping: "Envío",
+		free: "Gratis",
+		tax: "Impuestos",
+		total: "Total",
+		freeShipping: "Envío gratis",
+		toGo: "faltan %{amount}",
+		freeShippingDone: "Tu envío es gratis.",
+	},
+	done: {
+		title: "Gracias por tu pedido",
+		text: "El pedido %{number} está confirmado. Te escribiremos cuando salga.",
+		again: "Empezar de nuevo",
+	},
+};

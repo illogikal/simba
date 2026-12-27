@@ -1,0 +1,26 @@
+// The login Showcase template in zh. Keys follow login.en.ts.
+export default {
+	brandTitle: "Acme Studio",
+	brandQuote: "“这个库为我节省了无数工作时间，让我比以往任何时候都更快地为客户交付出色的设计。”",
+	brandAuthor: "Sofia Davis",
+	title: "登录",
+	subtitle: "输入邮箱和密码登录你的账户。",
+	email: "邮箱",
+	emailPlaceholder: "name@example.com",
+	password: "密码",
+	passwordHelp: "至少 8 个字符。",
+	remember: "保持登录",
+	forgot: "忘记密码？",
+	signIn: "登录",
+	signedIn: "已登录",
+	noAccount: "还没有账户？",
+	signUp: "注册",
+	welcomeTitle: "欢迎回来",
+	welcome: "你已以 %{email} 的身份登录。",
+	signOut: "退出登录",
+	errors: {
+		emailEmpty: "请输入邮箱地址。",
+		emailInvalid: "这看起来不像邮箱地址。",
+		passwordShort: "密码至少需要 8 个字符。",
+	},
+};

@@ -1,0 +1,43 @@
+// The files Showcase template in es. Keys follow files.en.ts.
+export default {
+	where: "Dónde estás",
+	root: "Archivos",
+	search: "Buscar en esta carpeta",
+	view: "Vista",
+	views: {
+		list: "Lista",
+		grid: "Cuadrícula",
+		columns: "Columnas",
+	},
+	contents: "Lo que hay en esta carpeta",
+	folders: {
+		label: "Carpetas",
+		projects: "Proyectos",
+		brand: "Marca",
+		website: "Sitio web",
+		photos: "Fotos",
+		music: "Música",
+		documents: "Documentos",
+	},
+	items: {
+		one: "%{count} elemento",
+		other: "%{count} elementos",
+	},
+	kind: "Tipo",
+	kinds: {
+		folder: "Carpeta",
+		file: "Documento",
+		image: "Imagen",
+		sound: "Audio",
+	},
+	size: "Tamaño",
+	changed: "Modificado",
+	download: "Descargar",
+	share: "Compartir",
+	nothingPicked: "Nada seleccionado",
+	nothingPickedHint: "Elige un archivo para ver qué es.",
+	empty: "Aquí no hay nada",
+	emptyHint: "La carpeta está vacía o nada coincide con la búsqueda.",
+	drop: "Suelta los archivos aquí",
+	dropHint: "O pulsa para elegirlos. Se añaden a la carpeta en la que estás.",
+};

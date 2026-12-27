@@ -95,7 +95,9 @@
 		"package:publish": "bun run tools/package.ts --publish",
 		"test:package": "bun run tools/test-package.ts",
 		"why:numbers": "bun run tools/why-numbers.ts",
-		"data:check": "bun scripts/data-check.ts"
+		"data:check": "bun scripts/data-check.ts",
+		"locale:check": "bun run tools/locale-check.ts",
+		"strings:export": "bun run tools/export-strings.ts"
 	},
 	"devDependencies": {
 		"@biomejs/biome": "^2.3.0",

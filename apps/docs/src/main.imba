@@ -10,8 +10,8 @@ theme.apply!
 # the visitor's language is fetched before the first render, so no English flashes first
 await startLocale()
 globalThis.document.documentElement.lang = i18n.locale
-# a language change re-renders the whole site with the new texts
-i18n.onChange do imba.commit!
+# A language change needs no hook here: `t` reads the store, and every page that shows text is
+# `reactive`, so the change redraws what shows it.
 imba.mount <app-root>
 
 # Development: reload when tools/dev.ts rebuilds (server.ts sends the build id over SSE).
