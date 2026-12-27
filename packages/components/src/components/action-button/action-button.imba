@@ -2,7 +2,7 @@
 # `bun run styles`, and the tag's own rules in the file's "Local styles" section.
 import './action-button.styles'
 import '../../lib/press.styles'
-import { ActionButtonStore, isQuietError } from './action-button.store'
+import { ActionButtonStore, isExplainedError, isQuietError } from './action-button.store'
 import { connectStore } from '../../lib/store-tag'
 import { Icon } from '../icon/icon'
 import { ProgressCircle } from '../progress-circle/progress-circle'
@@ -46,15 +46,16 @@ export tag ActionButton
 			e.preventDefault!
 			e.stopImmediatePropagation!
 
-	# runs `action` (store.run); a cancel or a "fix the form" error ends quietly, others
-	# still reach the console after the button has shown them
+	# runs `action` (store.run); a cancel or a "fix the form" error ends quietly, and an error the
+	# page has explained (`explained: true`) is only shown; others still reach the console after
+	# the button has shown them
 	def runAction
 		return unless action and !store.inert
 		#running = yes
 		try
 			await store.run(action)
 		catch error
-			throw error unless isQuietError(error)
+			throw error unless isQuietError(error) or isExplainedError(error)
 		finally
 			#running = no
 

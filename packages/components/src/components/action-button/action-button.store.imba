@@ -4,7 +4,7 @@ import { ActionRunner, OUTCOME_ICONS, OUTCOME_VARIANTS } from '../../lib/action-
 
 # Everything about running an action — pending, success, failure, retries, rate limits,
 # cancel — comes from ActionRunner, the same model Button composes.
-export { isQuietError, isRetryable, namedError } from '../../lib/action-store'
+export { isExplainedError, isQuietError, isRetryable, namedError } from '../../lib/action-store'
 
 export const ACTION_BUTTON_SIZES = ['XS', 'S', 'M', 'L', 'XL']
 

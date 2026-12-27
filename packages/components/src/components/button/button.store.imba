@@ -9,7 +9,7 @@ import { ActionRunner, OUTCOME_ICONS, OUTCOME_VARIANTS } from '../../lib/action-
 # What a button can run — pending, success, failure, retries, rate limits, cancel — lives in
 # ActionRunner (lib/action-store.imba), which ActionButton composes as well. These are
 # re-exported because they were part of this module's API before the two shared it.
-export { isQuietError, isRetryable, namedError } from '../../lib/action-store'
+export { isExplainedError, isQuietError, isRetryable, namedError } from '../../lib/action-store'
 
 export const BUTTON_VARIANTS = ['accent', 'primary', 'secondary', 'success', 'danger', 'warning', 'info', 'light', 'dark']
 export const BUTTON_TREATMENTS = ['fill', 'outline']

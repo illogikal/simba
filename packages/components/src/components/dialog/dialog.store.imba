@@ -33,7 +33,7 @@ export const DialogStore = types.model('DialogStore', {
 	dismissOnEscape: types.optional(types.boolean, yes)
 	label: types.optional(types.string, '')
 	# what the cross is called; `setStrings` translates it for a whole app at once
-	closeLabel: types.optional(types.string, strings.close)
+	closeLabel: types.optional(types.string, do strings.close)
 }).views(do(store)
 	{
 		get sizeClass

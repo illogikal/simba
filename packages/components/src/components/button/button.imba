@@ -2,7 +2,7 @@
 # and the tag's own rules in the file's "Local styles" section.
 import './button.styles'
 import '../../lib/press.styles'
-import { ButtonStore, isQuietError } from './button.store'
+import { ButtonStore, isExplainedError, isQuietError } from './button.store'
 import { findByClass } from '../../lib/server-dom'
 import { connectStore, storeWarnings } from '../../lib/store-tag'
 import { Icon } from '../icon/icon'
@@ -200,8 +200,9 @@ export tag Button
 
 	#running = no
 
-	# runs `action` (store.run); a cancel or a "fix the form" error ends quietly, others
-	# still reach the console after the button has shown them
+	# runs `action` (store.run); a cancel or a "fix the form" error ends quietly, and an error the
+	# page has explained (`explained: true`) is only shown; others still reach the console after
+	# the button has shown them
 	def runAction
 		return unless action and !store.inert
 		if store.type == 'submit' and storeWarnings.enabled and !#warnedSubmit
@@ -211,7 +212,7 @@ export tag Button
 		try
 			await store.run(action)
 		catch error
-			throw error unless isQuietError(error)
+			throw error unless isQuietError(error) or isExplainedError(error)
 		finally
 			#running = no
 

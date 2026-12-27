@@ -54,7 +54,7 @@ export const CountdownStore = types.model('CountdownStore', {
 	# the word that marks the numbers as past, once `countUp` is on and the moment has gone.
 	# It is drawn after them, which is where English wants it; a language that marks the past
 	# with a preposition wants whichever of its words goes last.
-	agoWord: types.optional(types.string, strings.ago)
+	agoWord: types.optional(types.string, do strings.ago)
 	# pad every number to two digits (09 rather than 9)
 	pad: types.optional(types.boolean, no)
 	# show each number's unit under it
