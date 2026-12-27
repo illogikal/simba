@@ -1,0 +1,17 @@
+{
+	"presets": [
+		"Japan",
+		"Large",
+		"Square",
+		"A region (Scotland)",
+		"With its own name"
+	],
+	"rows": {
+		"spectrum-Flag: rgb(225, 225, 225) | rgb(41, 41, 41) | rgb(41, 41, 41) | rgb(0, 0, 0)": {
+			"every preset": "light, express"
+		},
+		"spectrum-Flag: rgb(50, 50, 50) | rgb(219, 219, 219) | rgb(219, 219, 219) | rgb(0, 0, 0)": {
+			"every preset": "dark"
+		}
+	}
+}

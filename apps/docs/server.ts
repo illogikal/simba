@@ -7,7 +7,7 @@
  *                        chunks/, monaco-<hash>/) are cached for a year; anything else is revalidated.
  *   /icons/<Name>.svg    Spectrum workflow icons (20px) from @adobe/spectrum-css-workflow-icons
  *   /icons/index.json    names of all icons
- *   /icon-sets/<set>/…   Lucide, Tabler and Phosphor, laid out as in their packages
+ *   /icon-sets/<set>/…   Lucide, Tabler, Phosphor and the flags, laid out as in their packages
  *                        (simba/icon-sets), and /icon-sets/<set>/index.json, their names
  *   /__dev               (development) server-sent events with the current build id
  *   anything else        public/index.html with the current asset names from
@@ -47,6 +47,18 @@ const ICON_SET_DIRS: Record<string, { dir: string; names(): string[] }> = {
 		dir: resolve(root, "node_modules/@tabler/icons/icons"),
 		names() {
 			return [...svgNames(join(this.dir, "outline")), ...svgNames(join(this.dir, "filled")).map((n) => `${n}-filled`)];
+		},
+	},
+	flags: {
+		dir: resolve(root, "node_modules/flag-icons/flags/4x3"),
+		names() {
+			return svgNames(this.dir);
+		},
+	},
+	"flags-square": {
+		dir: resolve(root, "node_modules/flag-icons/flags/1x1"),
+		names() {
+			return svgNames(this.dir);
 		},
 	},
 	phosphor: {
@@ -178,7 +190,7 @@ export const server = Bun.serve({
 			});
 		}
 
-		const setFile = /^\/icon-sets\/(\w+)\/(.+)$/.exec(pathname);
+		const setFile = /^\/icon-sets\/([\w-]+)\/(.+)$/.exec(pathname);
 		if (setFile) {
 			const set = ICON_SET_DIRS[setFile[1] ?? ""];
 			if (!set) return new Response("Unknown icon set", { status: 404 });

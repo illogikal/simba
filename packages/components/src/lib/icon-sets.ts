@@ -1,6 +1,7 @@
 /**
  * Icon sets beyond Spectrum's own, as packs: Lucide, Tabler and Phosphor, all free to use
- * (ISC, MIT, MIT), and the animated spinners Loading can show.
+ * (ISC, MIT, MIT), and lipis's country flags (MIT), 4:3 as `flags:gb` and square as
+ * `flags-square:gb`, in their own colors. (The animated spinners are simba/spinners.)
  *
  *   import { registerIconSets } from 'simba/icon-sets'
  *   registerIconSets()                                  # all three, from the jsDelivr CDN
@@ -33,12 +34,16 @@ export interface IconSet {
 	license: string;
 	/** The file for an icon's name, inside `path`. */
 	file(icon: string): string;
+	/** Pictures in their own colors (flags), rather than marks in the text's. */
+	colors?: boolean;
 }
 
 /** Phosphor's weights: a name ending in one of these is that weight (`rocket-bold`). */
 const PHOSPHOR_WEIGHTS = ["thin", "light", "bold", "fill", "duotone"];
 
-export const ICON_SETS: Record<"lucide" | "tabler" | "phosphor", IconSet> = {
+export type IconSetName = "lucide" | "tabler" | "phosphor" | "flags" | "flagsSquare";
+
+export const ICON_SETS: Record<IconSetName, IconSet> = {
 	lucide: {
 		name: "lucide",
 		package: "lucide-static",
@@ -67,6 +72,27 @@ export const ICON_SETS: Record<"lucide" | "tabler" | "phosphor", IconSet> = {
 			return `${weight ?? "regular"}/${icon}.svg`;
 		},
 	},
+	// Country and region flags by lipis, named by ISO 3166 code (`gb`, `jp`, `gb-sct`, `eu`), in
+	// their own colors: 4:3, and square. <Flag> (simba/flag) draws them at their shape and says
+	// the country's name.
+	flags: {
+		name: "flags",
+		package: "flag-icons",
+		version: "7.10.0",
+		path: "flags/4x3",
+		license: "MIT",
+		colors: true,
+		file: (icon) => `${icon.toLowerCase()}.svg`,
+	},
+	flagsSquare: {
+		name: "flags-square",
+		package: "flag-icons",
+		version: "7.10.0",
+		path: "flags/1x1",
+		license: "MIT",
+		colors: true,
+		file: (icon) => `${icon.toLowerCase()}.svg`,
+	},
 };
 
 /** Where a set's files are on jsDelivr, at the version the names were checked against. */
@@ -83,17 +109,18 @@ export function iconSetPack(set: IconSet, options: { baseUrl?: string; name?: st
 		name: options.name ?? set.name,
 		baseUrl: options.baseUrl ?? iconSetCdn(set),
 		file: (icon) => set.file(icon),
+		colors: set.colors,
 	});
 }
 
 /**
- * Registers Lucide, Tabler and Phosphor. With `baseUrl`, each set is fetched from
+ * Registers Lucide, Tabler, Phosphor and the flags. With `baseUrl`, each set is fetched from
  * `<baseUrl>/<set>/` (a server of your own, which can also serve `<set>/index.json` for
  * pickers); without it, from jsDelivr.
  */
-export function registerIconSets(options: { baseUrl?: string; sets?: (keyof typeof ICON_SETS)[] } = {}): void {
+export function registerIconSets(options: { baseUrl?: string; sets?: IconSetName[] } = {}): void {
 	const base = options.baseUrl?.replace(/\/$/, "");
-	for (const key of options.sets ?? (Object.keys(ICON_SETS) as (keyof typeof ICON_SETS)[])) {
+	for (const key of options.sets ?? (Object.keys(ICON_SETS) as IconSetName[])) {
 		const set = ICON_SETS[key];
 		registerIconPack(iconSetPack(set, base ? { baseUrl: `${base}/${set.name}` } : {}));
 	}

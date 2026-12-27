@@ -1347,6 +1347,29 @@ describe("docs site", () => {
 		await page.close();
 	});
 
+	test("a flag keeps its own colors and shape, and says the country's name", async () => {
+		const { page, errors } = await open("/components/flag?country=jp&size=XL");
+		const flag = page.locator(".docs-Stage-canvas .spectrum-Flag");
+		await flag.locator("svg path, svg circle").first().waitFor({ state: "attached" });
+		expect(await flag.getAttribute("role")).toBe("img");
+		expect(await flag.getAttribute("aria-label")).toBe("Japan");
+		// its own colors survive: Japan's red disc, not the text's color
+		const fills = await flag.locator("svg [fill]").evaluateAll((els) => els.map((el) => el.getAttribute("fill")));
+		expect(fills.some((f) => /^#bc002d$/i.test(f ?? ""))).toBe(true);
+		const box = await flag.boundingBox();
+		expect(Math.round(((box?.width ?? 0) / (box?.height ?? 1)) * 3)).toBe(4); // 4:3
+		// a drawing that draws a shape again from its own defs: its ids are made its own, so two
+		// flags on one page that both name an id `a` keep their own
+		await page.goto(`${base}/components/flag?country=al&square=true&size=XL`);
+		await flag.locator("svg use").first().waitFor({ state: "attached" });
+		const ids = await flag.locator("svg [id]").evaluateAll((els) => els.map((el) => el.id));
+		expect(ids.every((id) => id.startsWith("flags-square-al-"))).toBe(true);
+		const square = await flag.boundingBox();
+		expect(Math.round(square?.width ?? 0)).toBe(Math.round(square?.height ?? 0));
+		expect(errors).toEqual([]);
+		await page.close();
+	});
+
 	test("the code editor highlights Imba (the grammar from the imba package)", async () => {
 		const { page, errors } = await open("/components/button?icon=Edit");
 		await page.getByRole("tab", { name: "Code" }).click();

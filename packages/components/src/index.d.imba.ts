@@ -55,6 +55,7 @@ export * from "./components/drop-indicator/drop-indicator.store.imba";
 export * from "./components/drop-zone/drop-zone.store.imba";
 export * from "./components/field-group/field-group.store.imba";
 export * from "./components/field-label/field-label.store.imba";
+export * from "./components/flag/flag.store.imba";
 export * from "./components/flex/flex.store.imba";
 export * from "./components/floating-action-button/floating-action-button.store.imba";
 export * from "./components/font-field/font-field.store.imba";

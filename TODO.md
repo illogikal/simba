@@ -207,6 +207,8 @@ add the example to its page at the same time.
   *Done in part: Lucide, Tabler and Phosphor as icon packs (`simba/icon-sets`), and the old
   project's 58 animated spinners as the `spinners` pack, used by `<Loading spinner=…>`. More
   sets proposed in COMPONENT_NOTES ("Icon sets: what to add next").*
+- [ ] **Address form: flags in the country picker** — `<Flag country=… decorative>` beside each
+  country's name, now that Flag exists.
 - [ ] **Keep the icons a site uses close to it.** Icon sets are fetched one icon at a time from
   jsDelivr unless a `baseUrl` says otherwise. Decide how a site keeps the ones it actually
   draws: (a) its own server fetches an icon from the CDN the first time it's asked for, saves

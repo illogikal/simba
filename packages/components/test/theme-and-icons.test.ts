@@ -124,6 +124,23 @@ describe("icons", () => {
 		expect(parseSvg("not svg")).toBeNull();
 	});
 
+	test("parseSvg keeps a flag's own colors when asked, and makes its ids its own", () => {
+		const svg =
+			'<svg viewBox="0 0 640 480"><defs><linearGradient id="a"><stop stop-color="#fff"/></linearGradient>' +
+			'<path id="s" d="M0 0h1v1z"/></defs><path fill="#012169" d="M0 0h640v480H0z"/>' +
+			'<path fill="url(#a)" d="M1 1"/><use href="#s"/><use href="https://evil.test/x.svg#s"/>' +
+			'<path fill="url(https://evil.test/#a)" d="M2 2"/><path fill="red;x" d="M3 3"/></svg>';
+		// by default, colors go: the text's color draws it
+		expect(parseSvg(svg)?.body).not.toContain("#012169");
+		const flag = parseSvg(svg, { colors: true, ids: "flags-gb" });
+		expect(flag?.body).toBe(
+			'<defs><linearGradient id="flags-gb-a"><stop stop-color="#fff"/></linearGradient>' +
+				'<path id="flags-gb-s" d="M0 0h1v1z"/></defs><path fill="#012169" d="M0 0h640v480H0z"/>' +
+				'<path fill="url(#flags-gb-a)" d="M1 1"/><use href="#flags-gb-s"/>' +
+				'<path d="M2 2"/><path d="M3 3"/>',
+		);
+	});
+
 	test("parseSvg keeps only drawing elements and safe attributes, whatever the quoting", () => {
 		const icon = parseSvg(
 			`<svg viewBox='0 0 20 20'><g onclick='x()' onmouseover=x><path d='M1 1' fill='none' stroke="#000"/></g>` +
