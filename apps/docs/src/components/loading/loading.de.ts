@@ -32,6 +32,10 @@ export default {
 		current: {
 			description: "In der Farbe des umgebenden Textes zeichnen, für ein Bild oder einen farbigen Bereich.",
 		},
+		spinner: {
+			description:
+				"Einer der animierten Spinner statt des Fortschrittskreises (ring-resize, 3-dots-bounce, …): 58 aus svg-spinners und SVG Loaders. Er bewegt sich von selbst und steht still, wenn weniger Bewegung gewünscht ist.",
+		},
 	},
 	presets: {
 		partWayThrough: "Teilweise erledigt",
@@ -41,6 +45,7 @@ export default {
 		overAPanel: "Über einem Bereich",
 		anIcon: "Eigenes Symbol",
 		delayed: "Mit Verzögerung",
+		aSpinner: "Ein animierter Spinner",
 	},
 	demo: {
 		panel: "Wofür der Bereich da ist",

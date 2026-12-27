@@ -30,6 +30,10 @@ export default {
 		current: {
 			description: "用周围文字的颜色来画，用于图片或有色面板。",
 		},
+		spinner: {
+			description:
+				"用动画加载图标代替进度圆（ring-resize、3-dots-bounce 等）：来自 svg-spinners 和 SVG Loaders 的 58 个。它自己会动，在要求减少动效时静止不动。",
+		},
 	},
 	presets: {
 		partWayThrough: "进行到一半",
@@ -39,6 +43,7 @@ export default {
 		overAPanel: "在面板之上",
 		anIcon: "自备图标",
 		delayed: "延迟之后",
+		aSpinner: "动画加载图标",
 	},
 	demo: {
 		panel: "这个面板的内容",

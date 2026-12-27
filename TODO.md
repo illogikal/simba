@@ -80,8 +80,11 @@ sample still matches what the component renders.
 - [ ] **Breadcrumbs** (`breadcrumbs.imba`), **Avatar** (`avatar.imba`), **Button**'s link form
   (`button.imba`) — all render a bare `<a>`. Wants **Link**, so the external-link mark, the
   focus ring and `rel`/`target` handling live in one place.
-- [ ] **Breadcrumbs** overflow — the collapsed crumbs need **ActionMenu** (built) rather than
+- [x] **Breadcrumbs** overflow — the collapsed crumbs need **ActionMenu** (built) rather than
   being dropped; wire it once the above is done.
+  *Done: `overflow` folds the crumbs that don't fit into an ActionMenu after the first (Spectrum's
+  FolderBreadcrumb icon); the root and the current page stay; picking one follows its link. The
+  bare-`<a>`-to-Link item above is still open.*
 - [ ] **ColorPicker**, **SwatchGroup** — the field and the swatches around ColorArea,
   ColorSlider and ColorWheel. Until they exist, `/colors` (the color studio page) is the only
   place the three are shown working together.
@@ -200,7 +203,17 @@ add the example to its page at the same time.
   versions live in the root `package.json` under `workspaces.catalog`. `bun run styles --check`
   and the variables page (`/variables`) are what to re-run afterwards.
 
-add extra icons from imba-spectrum and loading indicators for loading indicator too
+- [x] add extra icons from imba-spectrum and loading indicators for loading indicator too
+  *Done in part: Lucide, Tabler and Phosphor as icon packs (`simba/icon-sets`), and the old
+  project's 58 animated spinners as the `spinners` pack, used by `<Loading spinner=…>`. More
+  sets proposed in COMPONENT_NOTES ("Icon sets: what to add next").*
+- [ ] **Keep the icons a site uses close to it.** Icon sets are fetched one icon at a time from
+  jsDelivr unless a `baseUrl` says otherwise. Decide how a site keeps the ones it actually
+  draws: (a) its own server fetches an icon from the CDN the first time it's asked for, saves
+  it, and serves it from then on (a read-through cache behind `/icon-sets/`), or (b) a service
+  worker caches each icon in the browser as it's drawn. (a) helps every visitor and removes the
+  run-time dependency on the CDN; (b) needs no server work but helps only the visitor who has
+  already been.
 expandable button icon doesn't look right 
 - [x] line height in mods panel should not become a color field
 - [x] table expandable detail row only spans the first column — the table is divs with display: table-*, and a CSS table cell cannot span columns (aria-colspan only tells screen readers); draw the open detail another way so it runs across the whole table

@@ -31,6 +31,10 @@ export default {
 		current: {
 			description: "Dibujarlo del color del texto que lo rodea, para una imagen o un panel de color.",
 		},
+		spinner: {
+			description:
+				"Uno de los indicadores animados en lugar del círculo de progreso (ring-resize, 3-dots-bounce, …): 58 de svg-spinners y SVG Loaders. Se mueve solo, y se queda quieto si se pide menos movimiento.",
+		},
 	},
 	presets: {
 		partWayThrough: "A medio camino",
@@ -40,6 +44,7 @@ export default {
 		overAPanel: "Sobre un panel",
 		anIcon: "Icono propio",
 		delayed: "Con retardo",
+		aSpinner: "Un indicador animado",
 	},
 	demo: {
 		panel: "Para qué sirve el panel",

@@ -130,6 +130,11 @@ export tag Toolbar
 			return yes
 		no
 
+	# Whether a moved button is a toggle: an ActionButton that stays pressed (Button never does).
+	def isToggle el
+		const own = el and el.store
+		!!(own and own.toggles and own.selected !== undefined and el.classList.contains('spectrum-ActionButton-host'))
+
 	# The keys bound to a control, as the platform writes them, or '' — for its row in the "More"
 	# menu, where a moved button still answers to them.
 	def shortcutOf control
@@ -286,6 +291,15 @@ export tag Toolbar
 				for item, i in #moved
 					# the keys at the end of the row, in the menu's greyed `detail`, as a desktop app's
 					# menus show them
-					<ActionMenuItem label=item.label value=String(i) detail=item.shortcut disabled=item.disabled>
+					# a toggle (an ActionButton that stays pressed) keeps saying whether it is on: its row is
+					# checkable and ticked while it is, read from the button each time
+					<ActionMenuItem
+						label=item.label
+						value=String(i)
+						detail=item.shortcut
+						disabled=item.disabled
+						checkable=isToggle(item.el)
+						selected=(isToggle(item.el) and !!item.el.store.selected)
+					>
 
 connectStore(Toolbar, ToolbarStore)

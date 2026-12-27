@@ -20,6 +20,13 @@ export default {
 		separator: {
 			description: "Lo que va entre dos migas. Propio de simba; Spectrum dibuja un galón.",
 		},
+		overflow: {
+			description:
+				"Las migas que no caben se pliegan en un menú tras la primera; el inicio y la página actual se quedan, y elegir una miga plegada sigue su enlace.",
+		},
+		moreLabel: {
+			description: "Cómo se llama el botón de las migas plegadas.",
+		},
 	},
 	presets: {
 		default: "Predeterminado",
@@ -27,6 +34,7 @@ export default {
 		multiline: "Varias líneas",
 		large: "Grande",
 		slash: "Barras",
+		overflow: "Plegadas en un menú",
 	},
 	demo: {
 		home: "Inicio",

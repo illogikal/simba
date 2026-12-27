@@ -36,5 +36,9 @@ export default {
 		largeLabelled: "Grande, con etiqueta",
 		directionAware: "Consciente de la dirección",
 		small: "Pequeño",
+		lucide: "De Lucide",
+		tabler: "De Tabler",
+		phosphor: "De Phosphor, a dos tonos",
+		spinner: "Un indicador animado",
 	},
 };

@@ -20,6 +20,13 @@ export default {
 		separator: {
 			description: "Was zwischen zwei Krumen steht. Simbas eigene Ergänzung; Spectrum zeichnet ein Winkelzeichen.",
 		},
+		overflow: {
+			description:
+				"Brotkrumen, die nicht passen, werden nach der ersten in ein Menü eingeklappt; der Anfang und die aktuelle Seite bleiben, und ein eingeklappter Eintrag führt zu seinem Link.",
+		},
+		moreLabel: {
+			description: "Wie die Schaltfläche für die eingeklappten Einträge heißt.",
+		},
 	},
 	presets: {
 		default: "Standard",
@@ -27,6 +34,7 @@ export default {
 		multiline: "Mehrzeilig",
 		large: "Groß",
 		slash: "Schrägstriche",
+		overflow: "In ein Menü eingeklappt",
 	},
 	demo: {
 		home: "Start",

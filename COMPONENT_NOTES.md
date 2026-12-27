@@ -4538,3 +4538,79 @@ see got wider. TextField never had this: its field is `inline-size: 100%` always
 follows the host when `fullWidth` is set, which widens the Showcase's Forms and Mail text areas
 (both asked for it). Found while putting a text area under the Toolbar demo, whose buttons now
 toggle bold, italic and underline on it.
+
+## Toolbar: a toggle in the "More" menu says whether it is on
+
+A button the toolbar moves into "More" that is a toggle (an ActionButton, which toggles by
+default) gets a checkable row, ticked while the button is pressed. The row reads the button's
+own `selected` each time the menu draws, so it follows a press made with the shortcut or the
+row itself. Its role is `menuitemcheckbox`, so a test that counted `menuitem`s now counts those.
+
+## Icon sets: Lucide, Tabler, Phosphor (`simba/icon-sets`)
+
+- `registerIconSets()` registers three packs, each fetched one icon at a time the first time a
+  page draws it (`urlIconPack`): `lucide:rocket`, `tabler:rocket` / `tabler:heart-filled`,
+  `phosphor:rocket` / `phosphor:rocket-bold` (and `-thin`, `-light`, `-fill`, `-duotone`). The
+  names are the sets' own file names. By default from jsDelivr at a pinned version;
+  `registerIconSets({ baseUrl })` points them at a server laid out as the packages are. The
+  docs serve them from their npm packages under `/icon-sets/<set>/`, with an `index.json` of
+  names each, and register them in `main.imba`.
+- **The sanitiser dropped the paint on `<svg>` itself.** Lucide and Tabler write
+  `fill="none" stroke="currentColor" stroke-width="2"` on the root and nothing on the paths, so
+  their icons came out as filled blobs with no outline. `parseSvg` now keeps the root's paint
+  attributes (through the same allowlist) on a `<g>` around the drawing, and `currentColor` is
+  an allowed value for `fill` and `stroke`.
+- **Licences:** Lucide ISC, Tabler MIT, Phosphor MIT; the docs' copies come from
+  `lucide-static`, `@tabler/icons` and `@phosphor-icons/core`.
+- Caching the icons a site uses (server or service worker) is a TODO.md item, undecided.
+
+## Spinners: the old project's 58 loaders (`simba/spinners`, `<Loading spinner=…>`)
+
+- 46 from svg-spinners (Utkarsh Verma, MIT; GitHub only, not on npm) and 12 from SVG Loaders
+  (Sam Herbert, MIT; the `svg-loaders` npm package), in their SMIL form, so the animation is in
+  the SVG and needs no stylesheet. `tools/spinners.ts <svg-spinners checkout>` writes
+  `lib/spinners.generated.ts`: cut down at build time to drawing, filter and SMIL elements, with
+  colors turned into `currentColor`. `fill` on an `<animate>` is "freeze", not a color, and is
+  left alone.
+- They are trusted data from that file, so the pack (`inlineIconPack`) skips the runtime
+  sanitiser, which would drop the `<animate>` elements.
+- Loading loads the pack as a chunk of its own the first time a `spinner` is wanted (the circle
+  stands in meanwhile), sizes it like the progress circle through Icon's `--mod-icon-size`, and
+  colors it like the circle's fill (`current` for the text's color).
+- **Reduced motion:** CSS can't reach SMIL, so with `prefers-reduced-motion: reduce` Loading
+  calls `pauseAnimations()` on the SVG: a still drawing, still announced as loading.
+- Two copies of a spinner whose parts start each other (`begin="spinner_qFRN.end"`) share those
+  ids and run in step. That's harmless, but unique ids per copy would be the tidy fix.
+
+## Icon sets: what to add next
+
+These are suggestions, for the owner to choose from. All load the same way, a pack per set.
+
+| Set | Icons | Licence | Why |
+|---|---|---|---|
+| **flag-icons** (lipis) | ~270 country flags, 4×3 and 1×1 | MIT | country pickers, the address form, language menus |
+| **Material Symbols** | ~3,000 × 3 styles | Apache 2.0 | the broadest general set |
+| **Simple Icons** | ~3,000 brand logos | CC0 (logos are trademarks) | "sign in with", social links, tech stacks |
+| **Remix Icon** | ~2,800 | Apache 2.0 | line and fill pairs, like Tabler |
+| **Heroicons** | ~300 × 4 | MIT | small, well drawn, Tailwind's |
+| **Bootstrap Icons** | ~2,000 | MIT | familiar to many teams |
+| **Fluent UI System** | ~16,000 | MIT | Microsoft's, many sizes |
+| **game-icons** | ~4,000 | CC BY 3.0 (credit needed) | games, illustrations |
+
+Left out: the old project's unattributed sets ("detain", "free", "vlz", "unis"), payment and
+bank logos (trademarks, to be used under each brand's rules), and Font Awesome free (its icons
+need attribution).
+
+## Breadcrumbs: `overflow` folds crumbs into a menu
+
+- With `overflow`, crumbs that don't fit fold, from the second onwards, into an ActionMenu crumb
+  right after the first one (Spectrum's `FolderBreadcrumb` icon, labelled by `moreLabel`). The
+  root and the page you are on always stay. Picking a folded crumb clicks its own link, so the
+  app's router sees the same click it would have seen on the crumb.
+- Measured like Toolbar's overflow, by the crumbs' edges, through the shared `watchWidth`.
+- **The menu crumb is moved in the DOM, not only drawn in place**, so a screen reader meets it
+  where the eye does. It is always rendered and only `hidden` while nothing is folded: a crumb
+  drawn now and then would be put back at the end by Imba, after `fit` had moved it.
+- It is a `<div>` among the crumbs' own tags, so Spectrum's `:last-of-type` rules (no separator,
+  the current page's type) found it alone and took its separator; a local rule gives it back,
+  and says `hidden` again over the crumbs' `display: flex`.

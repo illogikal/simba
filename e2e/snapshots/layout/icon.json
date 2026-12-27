@@ -47,5 +47,29 @@
 				"height": 6
 			}
 		]
+	},
+	"From Lucide": {
+		"top": 0,
+		"width": 26,
+		"height": 26,
+		"parts": []
+	},
+	"From Tabler": {
+		"top": 0,
+		"width": 26,
+		"height": 26,
+		"parts": []
+	},
+	"From Phosphor, duotone": {
+		"top": 0,
+		"width": 26,
+		"height": 26,
+		"parts": []
+	},
+	"An animated spinner": {
+		"top": 0,
+		"width": 26,
+		"height": 26,
+		"parts": []
 	}
 }

@@ -5,7 +5,11 @@
 		"Direction-aware",
 		"Small",
 		"A color of its own",
-		"A UI icon"
+		"A UI icon",
+		"From Lucide",
+		"From Tabler",
+		"From Phosphor, duotone",
+		"An animated spinner"
 	],
 	"rows": {
 		"spectrum-Icon: rgba(0, 0, 0, 0) | rgb(41, 41, 41) | rgb(41, 41, 41) | rgb(41, 41, 41)": {

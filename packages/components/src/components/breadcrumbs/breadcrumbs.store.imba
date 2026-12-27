@@ -19,6 +19,11 @@ export const BreadcrumbsStore = types.model('BreadcrumbsStore', {
 	multiline: types.optional(types.boolean, no)
 	size: types.optional(types.enumeration('BreadcrumbsSize', BREADCRUMBS_SIZES), 'M')
 	separator: types.optional(types.enumeration('BreadcrumbsSeparator', BREADCRUMBS_SEPARATORS), 'chevron')
+	# Crumbs that don't fit fold into a menu after the first one, as Spectrum's trails do: the
+	# root and the page you are on stay, and the steps between can still be reached.
+	overflow: types.optional(types.boolean, no)
+	# what the folded crumbs' button is called
+	moreLabel: types.optional(types.string, 'Show more')
 }).views(do(store)
 	{
 		get trailClass

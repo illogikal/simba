@@ -35,5 +35,9 @@ export default {
 		largeLabelled: "大、ラベル付き",
 		directionAware: "方向対応",
 		small: "小",
+		lucide: "Lucide から",
+		tabler: "Tabler から",
+		phosphor: "Phosphor から、デュオトーン",
+		spinner: "アニメーションのスピナー",
 	},
 };

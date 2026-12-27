@@ -947,6 +947,8 @@ describe("BreadcrumbsStore", () => {
 			multiline: false,
 			size: "M",
 			separator: "chevron",
+			overflow: false,
+			moreLabel: "Show more",
 		});
 	});
 

@@ -6,6 +6,7 @@
 		"In a panel",
 		"Over a panel",
 		"An icon of your own",
+		"An animated spinner",
 		"After a delay"
 	],
 	"rows": {
@@ -15,6 +16,7 @@
 			"Part of the way through": "light, express",
 			"In a panel": "light, express",
 			"An icon of your own": "light, express",
+			"An animated spinner": "light, express",
 			"After a delay": "light, express"
 		},
 		"spectrum-Loading-box: rgba(0, 0, 0, 0) | rgb(41, 41, 41) | rgb(41, 41, 41) | rgb(0, 0, 0)": {
@@ -90,6 +92,7 @@
 			"Part of the way through": "dark",
 			"In a panel": "dark",
 			"An icon of your own": "dark",
+			"An animated spinner": "dark",
 			"After a delay": "dark"
 		},
 		"spectrum-Loading-box: rgba(0, 0, 0, 0) | rgb(219, 219, 219) | rgb(219, 219, 219) | rgb(0, 0, 0)": {
@@ -178,6 +181,12 @@
 		},
 		"spectrum-Loading-icon: rgba(0, 0, 0, 0) | rgb(219, 219, 219) | rgb(219, 219, 219) | rgb(219, 219, 219)": {
 			"An icon of your own": "dark"
+		},
+		"spectrum-Loading-spinner: rgba(0, 0, 0, 0) | rgb(59, 99, 251) | rgb(59, 99, 251) | rgb(59, 99, 251)": {
+			"An animated spinner": "light, express"
+		},
+		"spectrum-Loading-spinner: rgba(0, 0, 0, 0) | rgb(86, 129, 255) | rgb(86, 129, 255) | rgb(86, 129, 255)": {
+			"An animated spinner": "dark"
 		}
 	}
 }

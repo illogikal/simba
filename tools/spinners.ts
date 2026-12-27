@@ -1,0 +1,183 @@
+/**
+ * Writes packages/components/src/lib/spinners.generated.ts: the animated loading spinners
+ * Loading can show (`<Loading spinner='ring-resize'>`), as icon data for the `spinners` pack.
+ *
+ *   bun run tools/spinners.ts <svg-spinners checkout>
+ *
+ * Two MIT-licensed collections, their SMIL versions (the animation lives in the SVG, so no
+ * stylesheet goes with it):
+ *
+ * - svg-spinners by Utkarsh Verma (https://github.com/n3r4zzurr0/svg-spinners): 46 spinners,
+ *   from a checkout of the repository (it is not on npm), `svg-smil/`.
+ * - SVG Loaders by Sam Herbert (https://github.com/SamHerbert/SVG-Loaders), the `svg-loaders`
+ *   npm package: 12 more, `svg-smil-loaders/`.
+ *
+ * These are trusted files rather than whatever a page fetches, but they are still cut down to
+ * an allowlist here, once, at build time: drawing and SMIL elements, and their geometry,
+ * timing and paint attributes. Colors become `currentColor`, so a spinner takes the color of
+ * the text around it as every simba icon does. (`fill` on an <animate> is not a color: it is
+ * "freeze" or "remove", and is kept as written.)
+ */
+import { readdirSync, readFileSync, writeFileSync } from "node:fs";
+import { basename, join, resolve } from "node:path";
+
+const root = resolve(import.meta.dir, "..");
+const spinnersDir = process.argv[2];
+if (!spinnersDir) {
+	console.error("usage: bun run tools/spinners.ts <path to a checkout of n3r4zzurr0/svg-spinners>");
+	process.exit(1);
+}
+const loadersDir = resolve(root, "node_modules/svg-loaders/svg-smil-loaders");
+
+const ELEMENTS = new Set([
+	"g",
+	"circle",
+	"ellipse",
+	"rect",
+	"path",
+	"line",
+	"polyline",
+	"polygon",
+	"defs",
+	"lineargradient",
+	"radialgradient",
+	"stop",
+	"filter",
+	"fegaussianblur",
+	"fecolormatrix",
+	"feblend",
+	"animate",
+	"animatetransform",
+]);
+
+const ATTRIBUTES = new Set([
+	// geometry
+	"d",
+	"cx",
+	"cy",
+	"r",
+	"rx",
+	"ry",
+	"x",
+	"y",
+	"x1",
+	"y1",
+	"x2",
+	"y2",
+	"width",
+	"height",
+	"points",
+	"transform",
+	"offset",
+	// paint
+	"fill",
+	"stroke",
+	"opacity",
+	"fill-opacity",
+	"fill-rule",
+	"stroke-width",
+	"stroke-linecap",
+	"stroke-opacity",
+	"stop-color",
+	"stop-opacity",
+	"filter",
+	// filters
+	"in",
+	"in2",
+	"result",
+	"stddeviation",
+	"mode",
+	"values",
+	// SMIL: what is animated, how and when
+	"id",
+	"attributename",
+	"type",
+	"from",
+	"to",
+	"by",
+	"dur",
+	"begin",
+	"calcmode",
+	"keysplines",
+	"keytimes",
+	"repeatcount",
+	"additive",
+]);
+
+const ANIMATIONS = new Set(["animate", "animatetransform"]);
+
+function clean(svg: string, name: string): { viewBox: string; body: string } {
+	const open = /<svg\b[^>]*>/i.exec(svg);
+	const close = svg.lastIndexOf("</svg>");
+	if (!open || close < 0) throw new Error(`${name}: no <svg>`);
+	const viewBox = /viewBox="([^"]+)"/.exec(open[0])?.[1] ?? "0 0 24 24";
+	// the root's own paint (`stroke="#000"`), kept on a group around the drawing
+	const rootPaint = [...open[0].matchAll(/\s(fill|stroke|stroke-width)="([^"]*)"/g)]
+		.map(([, attr, value]) => [attr, paint(attr ?? "", value ?? "")])
+		.map(([attr, value]) => ` ${attr}="${value}"`)
+		.join("");
+	const inner = svg
+		.slice(open.index + open[0].length, close)
+		.replace(/<!--[\s\S]*?-->/g, "")
+		.replace(
+			/<(\/?)([a-zA-Z][\w:-]*)([^>]*?)(\/?)>/g,
+			(_, closing: string, tag: string, rest: string, self: string) => {
+				const element = tag.toLowerCase();
+				if (!ELEMENTS.has(element)) throw new Error(`${name}: <${tag}> is not on the list`);
+				if (closing) return `</${tag}>`;
+				const attrs: string[] = [];
+				for (const m of rest.matchAll(/([\w:-]+)\s*=\s*"([^"]*)"/g)) {
+					const attr = (m[1] ?? "").toLowerCase();
+					let value = m[2] ?? "";
+					if (!ATTRIBUTES.has(attr)) continue;
+					if (/[<>]|javascript:|url\((?!#)/i.test(value)) continue;
+					// an animation's `fill` is freeze/remove; a shape's is a color
+					if (!ANIMATIONS.has(element)) value = paint(attr, value);
+					attrs.push(` ${m[1]}="${value}"`);
+				}
+				return `<${tag}${attrs.join("")}${self ? "/" : ""}>`;
+			},
+		)
+		.replace(/>\s+</g, "><")
+		.trim();
+	return { viewBox, body: rootPaint ? `<g${rootPaint}>${inner}</g>` : inner };
+}
+
+/** A color written into the file becomes the text's color; `none` stays a shape's absence. */
+function paint(attr: string, value: string): string {
+	if ((attr === "fill" || attr === "stroke") && value !== "none" && !value.startsWith("url(#")) return "currentColor";
+	return value;
+}
+
+const out: Record<string, { viewBox: string; body: string }> = {};
+const sources: [string, string][] = [
+	[join(spinnersDir, "svg-smil"), "svg-spinners"],
+	[loadersDir, "svg-loaders"],
+];
+for (const [dir] of sources) {
+	for (const file of readdirSync(dir)
+		.filter((f) => f.endsWith(".svg"))
+		.sort()) {
+		const name = basename(file, ".svg");
+		if (out[name]) throw new Error(`${name} is in both collections`);
+		out[name] = clean(readFileSync(join(dir, file), "utf8"), name);
+	}
+}
+
+const names = Object.keys(out).sort();
+const text = `// Generated by \`bun run tools/spinners.ts\` from svg-spinners (Utkarsh Verma, MIT) and
+// SVG Loaders (Sam Herbert, MIT). Don't edit: change the tool and run it again.
+import type { IconData } from "./icon-packs";
+
+export const SPINNER_NAMES = ${JSON.stringify(names, null, "\t")} as const;
+
+export type SpinnerName = (typeof SPINNER_NAMES)[number];
+
+export const SPINNERS: Record<SpinnerName, IconData> = ${JSON.stringify(
+	Object.fromEntries(names.map((n) => [n, out[n]])),
+	null,
+	"\t",
+)};
+`;
+writeFileSync(resolve(root, "packages/components/src/lib/spinners.generated.ts"), text);
+console.log(`spinners: ${names.length} written`);

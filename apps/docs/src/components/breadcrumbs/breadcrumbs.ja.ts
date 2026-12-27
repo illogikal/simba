@@ -20,6 +20,13 @@ export default {
 		separator: {
 			description: "項目と項目の間に置くもの。simba の独自拡張で、Spectrum は山形を描きます。",
 		},
+		overflow: {
+			description:
+				"入りきらないパンくずは最初の項目の後のメニューにまとめられます。先頭と現在のページは残り、まとめた項目を選ぶとそのリンクへ移動します。",
+		},
+		moreLabel: {
+			description: "まとめたパンくずのボタンの名前。",
+		},
 	},
 	presets: {
 		default: "既定",
@@ -27,6 +34,7 @@ export default {
 		multiline: "複数行",
 		large: "大",
 		slash: "スラッシュ区切り",
+		overflow: "メニューにまとめる",
 	},
 	demo: {
 		home: "ホーム",

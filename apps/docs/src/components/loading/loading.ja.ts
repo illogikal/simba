@@ -31,6 +31,10 @@ export default {
 		current: {
 			description: "周りの文字と同じ色で描く。画像や色のついた面のために。",
 		},
+		spinner: {
+			description:
+				"進行状況の円の代わりに使うアニメーションのスピナー（ring-resize、3-dots-bounce など）。svg-spinners と SVG Loaders の 58 種類。自分で動き、動きを減らす設定では止まります。",
+		},
 	},
 	presets: {
 		partWayThrough: "途中まで",
@@ -40,6 +44,7 @@ export default {
 		overAPanel: "面の上",
 		anIcon: "自前のアイコン",
 		delayed: "少し待ってから",
+		aSpinner: "アニメーションのスピナー",
 	},
 	demo: {
 		panel: "この面の中身",

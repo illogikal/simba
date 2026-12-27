@@ -130,8 +130,9 @@ const ATTRIBUTES = new Set([
 /** An attribute value as written, or null where it must go (scripts, outside links, colors). */
 function keepAttribute(name: string, value: string): boolean {
 	if (!ATTRIBUTES.has(name)) return false;
-	// fills follow currentColor (see above); "none" is part of the shape
-	if ((name === "fill" || name === "stroke") && value !== "none") return false;
+	// fills follow currentColor (see above); "none" is part of the shape, and currentColor is
+	// what a stroked set (Lucide, Tabler) writes to say "the text's color"
+	if ((name === "fill" || name === "stroke") && !/^(none|currentColor)$/i.test(value.trim())) return false;
 	// references only inside the icon: url(#clip)
 	if (/url\(/i.test(value) && !/^url\(#[\w-]+\)$/i.test(value.trim())) return false;
 	return !/[<>]|javascript:|expression\(/i.test(value);
@@ -162,7 +163,20 @@ export function parseSvg(svg: string): IconData | null {
 	const close = svg.lastIndexOf("</svg>");
 	if (!open || close < 0) return null;
 	const viewBox = /viewBox\s*=\s*["']([\d.\s,-]+)["']/i.exec(open[0])?.[1] ?? "0 0 20 20";
-	const body = svg
+	// What the <svg> itself says about painting, which a line-drawn set relies on: Lucide and
+	// Tabler put `fill="none" stroke="currentColor" stroke-width="2"` there and nothing on the
+	// paths. Kept on a group around the drawing, through the same allowlist; without it their
+	// icons were filled shapes with no outline.
+	const paint = [
+		...open[0].matchAll(
+			/\s(fill|stroke|stroke-width|stroke-linecap|stroke-linejoin|fill-rule)\s*=\s*(?:"([^"]*)"|'([^']*)')/gi,
+		),
+	]
+		.map((m) => [(m[1] ?? "").toLowerCase(), m[2] ?? m[3] ?? ""] as const)
+		.filter(([name, value]) => keepAttribute(name, value))
+		.map(([name, value]) => ` ${name}="${value.replace(/"/g, "&quot;")}"`)
+		.join("");
+	const drawing = svg
 		.slice(open.index + open[0].length, close)
 		.replace(/<!--[\s\S]*?-->/g, "")
 		.replace(/<!\[CDATA\[[\s\S]*?\]\]>/g, "")
@@ -173,6 +187,7 @@ export function parseSvg(svg: string): IconData | null {
 		// text between tags is whitespace in an icon; anything else is dropped
 		.replace(/>[^<]+</g, "><")
 		.trim();
+	const body = paint ? `<g${paint}>${drawing}</g>` : drawing;
 	return { viewBox, body };
 }
 

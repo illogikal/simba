@@ -19,6 +19,12 @@ export default {
 		separator: {
 			description: "两个面包屑之间放什么。simba 自有的扩展；Spectrum 画的是尖角符号。",
 		},
+		overflow: {
+			description: "放不下的面包屑会收进第一个之后的菜单；起点和当前页面保留，选择收起的面包屑会打开它的链接。",
+		},
+		moreLabel: {
+			description: "收起的面包屑所在按钮的名称。",
+		},
 	},
 	presets: {
 		default: "默认",
@@ -26,6 +32,7 @@ export default {
 		multiline: "多行",
 		large: "大",
 		slash: "斜杠分隔",
+		overflow: "收进菜单",
 	},
 	demo: {
 		home: "首页",

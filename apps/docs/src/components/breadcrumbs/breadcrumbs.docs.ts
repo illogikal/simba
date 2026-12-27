@@ -37,6 +37,16 @@ export const breadcrumbsDocs = defineDocs({
 			group: "appearance",
 			options: enumOptions(BREADCRUMBS_SEPARATORS),
 		},
+		overflow: {
+			type: "boolean",
+			default: false,
+			group: "behaviour",
+		},
+		moreLabel: {
+			type: "string",
+			default: "Show more",
+			group: "accessibility",
+		},
 	},
 	presets: [
 		{ id: "default", values: {} },
@@ -44,6 +54,7 @@ export const breadcrumbsDocs = defineDocs({
 		{ id: "multiline", values: { multiline: true } },
 		{ id: "large", values: { size: "L" } },
 		{ id: "slash", values: { separator: "slash" } },
+		{ id: "overflow", values: { overflow: true } },
 	],
 	slots: ["default"],
 	sample: {

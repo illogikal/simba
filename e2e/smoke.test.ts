@@ -344,12 +344,27 @@ describe("docs site", () => {
 		expect(moved).toBeGreaterThan(0);
 		await toolbar.locator(".spectrum-Toolbar-more button").click();
 		await page.waitForTimeout(300);
-		const rows = await page.getByRole("menuitem").allTextContents();
+		// the demo's buttons are toggles, so their rows are checkboxes in the menu
+		const rows = await page.getByRole("menuitemcheckbox").allTextContents();
 		expect(rows.length).toBe(moved);
 		// the row names the button, and a bound one shows its keys at the end of the row
-		const last = page.getByRole("menuitem").last();
+		const last = page.getByRole("menuitemcheckbox").last();
 		expect(await last.locator(".spectrum-Menu-itemLabel").innerText()).toBe("Underline");
 		expect(await last.locator(".spectrum-Menu-itemValue").innerText()).toBe("Ctrl+U");
+		// the demo's buttons are toggles: the row says whether its button is on, and follows it
+		expect(await last.getAttribute("aria-checked")).toBe("false");
+		await last.click();
+		await page.waitForFunction(
+			() =>
+				document.querySelector(".docs-Stage-canvas [data-action=underline] button")?.getAttribute("aria-pressed") ===
+				"true",
+		);
+		// picking a row closes the menu; open it again once it has gone, and the row is ticked
+		await page.getByRole("menuitemcheckbox").first().waitFor({ state: "hidden" });
+		await toolbar.locator(".spectrum-Toolbar-more button").click();
+		const ticked = page.getByRole("menuitemcheckbox").last();
+		await ticked.waitFor();
+		expect(await ticked.getAttribute("aria-checked")).toBe("true");
 		// and nothing sticks out past the toolbar's edge
 		expect(
 			await toolbar.evaluate((el) => {
@@ -985,7 +1000,9 @@ describe("docs site", () => {
 		return open("/components/breadcrumbs").then(async ({ page, errors }) => {
 			await page.waitForSelector(".docs-Stage-canvas .spectrum-Breadcrumbs");
 			const trail = await page.locator(".docs-Stage-canvas .spectrum-Breadcrumbs").evaluate((el) => {
-				const items = [...el.children] as HTMLElement[];
+				// the crumbs; not the folded-crumbs menu, which is in the list but hidden until a
+				// trail with `overflow` runs out of room
+				const items = ([...el.children] as HTMLElement[]).filter((item) => !item.hidden);
 				return {
 					role: el.getAttribute("role"),
 					named: el.closest("nav")?.hasAttribute("aria-label") ?? false,
@@ -1263,6 +1280,69 @@ describe("docs site", () => {
 		await row.waitFor();
 		expect(await row.locator(".spectrum-FontField-host").count()).toBe(1);
 		expect(await row.locator(".spectrum-ColorField-host").count()).toBe(0);
+		expect(errors).toEqual([]);
+		await page.close();
+	});
+
+	test("icons from Lucide, Tabler and Phosphor draw as lines and shapes, and a spinner moves", async () => {
+		const { page, errors } = await open("/components/icon?name=lucide%3Arocket&size=XL&label=Rocket");
+		const svg = page.locator(".docs-Stage-canvas .spectrum-Icon svg");
+		await svg.locator("path").first().waitFor();
+		// Lucide's paint is on its <svg>, kept on a group: outlined, not filled
+		expect(
+			await svg.evaluate((el) => {
+				const s = getComputedStyle(el.querySelector("path")!);
+				return [s.fill, s.stroke !== "none"];
+			}),
+		).toEqual(["none", true]);
+		for (const name of ["tabler:heart-filled", "phosphor:rocket-duotone"]) {
+			await page.goto(`${base}/components/icon?name=${encodeURIComponent(name)}&size=XL&label=Rocket`);
+			// Tabler's first path is an empty frame, drawn as nothing: attached, not visible
+			await page.locator(".docs-Stage-canvas .spectrum-Icon svg path").first().waitFor({ state: "attached" });
+		}
+		// a spinner in Loading, the progress circle's size, animated by SMIL inside the SVG
+		await page.goto(`${base}/components/loading?spinner=ring-resize&size=L`);
+		const spinner = page.locator(".docs-Stage-canvas .spectrum-Loading-spinner svg");
+		await spinner.locator("animate").first().waitFor({ state: "attached" });
+		expect(await spinner.evaluate((el) => Math.round(el.getBoundingClientRect().width))).toBe(64);
+		expect(await spinner.evaluate((el) => (el as SVGSVGElement).animationsPaused())).toBe(false);
+		expect(errors).toEqual([]);
+		await page.close();
+
+		// asked for less motion, the spinner stands still
+		const still = await browser.newContext({ reducedMotion: "reduce" });
+		const quiet = await still.newPage();
+		await quiet.goto(`${base}/components/loading?spinner=ring-resize`);
+		const paused = quiet.locator(".docs-Stage-canvas .spectrum-Loading-spinner svg");
+		await paused.locator("animate").first().waitFor({ state: "attached" });
+		await quiet.waitForFunction(() =>
+			(document.querySelector(".docs-Stage-canvas .spectrum-Loading-spinner svg") as SVGSVGElement)?.animationsPaused(),
+		);
+		await still.close();
+	});
+
+	test("a narrow trail folds its middle crumbs into a menu after the first, and the menu follows them", async () => {
+		const { page, errors } = await open("/components/breadcrumbs?overflow=true");
+		const trail = page.locator(".docs-Stage-canvas [role=list]");
+		await trail.locator(".spectrum-Breadcrumbs-more").waitFor();
+		// in the page's own order: Home, the menu, then what still fits; the page you are on stays
+		const shown = await trail.evaluate((el) =>
+			[...el.children]
+				.filter((c) => getComputedStyle(c).display !== "none")
+				.map((c) => (c.classList.contains("spectrum-Breadcrumbs-more") ? "…" : c.textContent?.trim())),
+		);
+		expect(shown[0]).toBe("Home");
+		expect(shown[1]).toBe("…");
+		expect(shown.at(-1)).toBe("Q3");
+		await trail.locator(".spectrum-Breadcrumbs-more button").click();
+		const row = page.getByRole("menuitem", { name: "Reports" });
+		await row.waitFor();
+		await row.click();
+		await page.waitForFunction(() => location.hash === "#crumb-1");
+		// a trail without `overflow` has no menu
+		await page.goto(`${base}/components/breadcrumbs`);
+		await settle(page);
+		expect(await trail.locator(".spectrum-Breadcrumbs-more").evaluate((el) => (el as HTMLElement).hidden)).toBe(true);
 		expect(errors).toEqual([]);
 		await page.close();
 	});
