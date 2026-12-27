@@ -98,6 +98,11 @@ export function urlIconPack(options: {
 	sizes?: number[];
 	/** Where the pack's list of names lives, for pickers. Default `index.json`. */
 	index?: string;
+	/**
+	 * The drawings keep their own colors (flags, logos) instead of taking the text's, and each
+	 * one's ids are made its own, so two on a page can't borrow each other's gradients.
+	 */
+	colors?: boolean;
 }): IconPack {
 	const base = options.baseUrl.replace(/\/$/, "");
 	const sizes = options.sizes?.slice().sort((a, b) => a - b);
@@ -124,7 +129,9 @@ export function urlIconPack(options: {
 				entry = globalThis
 					.fetch(`${base}/${path}`)
 					.then((res) => (res.ok ? res.text() : ""))
-					.then((svg) => (svg ? parseSvg(svg) : null))
+					.then((svg) =>
+						svg ? parseSvg(svg, options.colors ? { colors: true, ids: `${options.name}-${icon}` } : {}) : null,
+					)
 					.catch(() => {
 						cache.delete(path); // a network error: try again next time
 						return null;

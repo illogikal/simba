@@ -13,6 +13,7 @@
 		"@adobe/spectrum-css-workflow-icons": "catalog:",
 		"@phosphor-icons/core": "2.1.1",
 		"@tabler/icons": "3.62.0",
+		"flag-icons": "7.10.0",
 		"i18n-js": "4.5.4",
 		"imba": "catalog:",
 		"lucide-static": "1.96.0",

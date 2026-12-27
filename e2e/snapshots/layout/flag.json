@@ -1,0 +1,32 @@
+{
+	"Japan": {
+		"top": 0,
+		"width": 27,
+		"height": 20,
+		"parts": []
+	},
+	"Large": {
+		"top": 0,
+		"width": 53,
+		"height": 40,
+		"parts": []
+	},
+	"Square": {
+		"top": 0,
+		"width": 28,
+		"height": 28,
+		"parts": []
+	},
+	"A region (Scotland)": {
+		"top": 0,
+		"width": 37,
+		"height": 28,
+		"parts": []
+	},
+	"With its own name": {
+		"top": 0,
+		"width": 37,
+		"height": 28,
+		"parts": []
+	}
+}

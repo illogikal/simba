@@ -46,6 +46,7 @@ import { createDrawerStore } from "../src/components/drawer/drawer.imba";
 import { createDropZoneStore } from "../src/components/drop-zone/drop-zone.imba";
 import { createFieldGroupStore } from "../src/components/field-group/field-group.imba";
 import { createFieldLabelStore } from "../src/components/field-label/field-label.imba";
+import { createFlagStore } from "../src/components/flag/flag.imba";
 import { createFloatingActionButtonStore } from "../src/components/floating-action-button/floating-action-button.imba";
 import { createFormStore } from "../src/components/form/form.imba";
 import { createHeadingStore } from "../src/components/heading/heading.imba";
@@ -936,6 +937,31 @@ describe("an action button as an item of a group", () => {
 		expect(store.itemClass).toBe("");
 		store.set("item", true);
 		expect(store.itemClass).toBe("spectrum-ActionGroup-item");
+	});
+});
+
+describe("FlagStore", () => {
+	test("defaults", () => {
+		expect(getSnapshot(createFlagStore({}))).toEqual({
+			country: "",
+			square: false,
+			size: "M",
+			label: "",
+			decorative: false,
+		});
+	});
+
+	test("the pack and name follow the shape, in any case", () => {
+		expect(createFlagStore({ country: "JP" }).iconName).toBe("flags:jp");
+		expect(createFlagStore({ country: "gb", square: true }).iconName).toBe("flags-square:gb");
+		expect(createFlagStore({}).iconName).toBe("");
+	});
+
+	test("says the country's name in the page's language, a region's in English, or its own label", () => {
+		expect(createFlagStore({ country: "jp" }).nameIn("ja")).toBe("日本");
+		expect(createFlagStore({ country: "gb" }).nameIn("de")).toBe("Vereinigtes Königreich");
+		expect(createFlagStore({ country: "gb-sct" }).nameIn("de")).toBe("Scotland");
+		expect(createFlagStore({ country: "ua", label: "Україна" }).nameIn("en")).toBe("Україна");
 	});
 });
 

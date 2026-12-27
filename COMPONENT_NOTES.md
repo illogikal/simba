@@ -4596,7 +4596,7 @@ These are suggestions, for the owner to choose from. All load the same way, a pa
 
 | Set | Icons | Licence | Why |
 |---|---|---|---|
-| **flag-icons** (lipis) | ~270 country flags, 4×3 and 1×1 | MIT | country pickers, the address form, language menus |
+| ~~flag-icons~~ (lipis) | added: see "Flag" below | MIT | |
 | **Material Symbols** | ~3,000 × 3 styles | Apache 2.0 | the broadest general set |
 | **Simple Icons** | ~3,000 brand logos | CC0 (logos are trademarks) | "sign in with", social links, tech stacks |
 | **Remix Icon** | ~2,800 | Apache 2.0 | line and fill pairs, like Tabler |
@@ -4622,3 +4622,29 @@ need attribution).
 - It is a `<div>` among the crumbs' own tags, so Spectrum's `:last-of-type` rules (no separator,
   the current page's type) found it alone and took its separator; a local rule gives it back,
   and says `hidden` again over the crumbs' `display: flex`.
+
+## Flag: country flags in their own colors (`simba/flag`, `flags:` packs)
+
+- lipis's flag-icons (MIT), 278 flags by ISO 3166 code (and a few regions: `gb-sct`, `eu`,
+  `nato`), as two packs in simba/icon-sets: `flags` (4:3) and `flags-square` (1:1). The docs
+  serve them from the `flag-icons` package under `/icon-sets/flags/` and `/icon-sets/flags-square/`.
+- **Colored packs.** Every icon is drawn in the text's color: `parseSvg` drops the file's own
+  fills. A flag drawn that way is a silhouette. `urlIconPack({ colors: true })` (and
+  `parseSvg(svg, { colors: true })`) keeps fills and strokes that are colors — a hex,
+  `rgb()`/`hsl()`, a color's name, or `url(#…)` inside the drawing — while everything else the
+  sanitiser does still applies. Brand logos would use the same.
+- **Ids made the drawing's own.** flag-icons' files all call their gradients and shapes `a`,
+  `b`…: two flags on one page would draw each other's. A colored pack prefixes every id and
+  every reference to one with the pack and icon (`flags-al-a`), so they can't meet.
+- **`<use>` is allowed now, in every pack, but only pointing inside the drawing**
+  (`href="#a"`): flags repeat their stars that way. A `<use>` whose outside link was dropped
+  goes with it, so a hostile `<use href="https://…">` still leaves nothing behind.
+- **`<Flag>`** draws a flag at its own shape (`aspect-ratio` 4:3 or 1:1), its height from the
+  type scale (`size` XS–XL), the box there before the drawing arrives so nothing moves. A
+  hairline inside keeps a white flag from melting into a white page.
+- **Its name for a screen reader** is the country's, in the page's language, from the
+  browser's `Intl.DisplayNames` (`jp` is "Japan", "日本", "Japon"…), found from the nearest
+  `lang`. The 21 flags that are not a country's are named from flag-icons' own country.json, in
+  English; `label` overrides both, and `decorative` says nothing (beside a name already written).
+- `<Icon name='flags:se'>` works too, letterboxed in the icon's square.
+- Not done: the address form's country picker could show the flag beside each country.

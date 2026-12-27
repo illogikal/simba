@@ -55,6 +55,7 @@ import drop_indicator_en from "../../components/drop-indicator/drop-indicator.en
 import drop_zone_en from "../../components/drop-zone/drop-zone.en";
 import field_group_en from "../../components/field-group/field-group.en";
 import field_label_en from "../../components/field-label/field-label.en";
+import flag_en from "../../components/flag/flag.en";
 import flex_en from "../../components/flex/flex.en";
 import floating_action_button_en from "../../components/floating-action-button/floating-action-button.en";
 import font_field_en from "../../components/font-field/font-field.en";
@@ -189,6 +190,7 @@ export const components = {
 		"drop-zone": drop_zone_en,
 		"field-group": field_group_en,
 		"field-label": field_label_en,
+		flag: flag_en,
 		flex: flex_en,
 		"floating-action-button": floating_action_button_en,
 		"font-field": font_field_en,

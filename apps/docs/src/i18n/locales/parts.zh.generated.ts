@@ -55,6 +55,7 @@ import drop_indicator_zh from "../../components/drop-indicator/drop-indicator.zh
 import drop_zone_zh from "../../components/drop-zone/drop-zone.zh";
 import field_group_zh from "../../components/field-group/field-group.zh";
 import field_label_zh from "../../components/field-label/field-label.zh";
+import flag_zh from "../../components/flag/flag.zh";
 import flex_zh from "../../components/flex/flex.zh";
 import floating_action_button_zh from "../../components/floating-action-button/floating-action-button.zh";
 import font_field_zh from "../../components/font-field/font-field.zh";
@@ -189,6 +190,7 @@ export const components = {
 		"drop-zone": drop_zone_zh,
 		"field-group": field_group_zh,
 		"field-label": field_label_zh,
+		flag: flag_zh,
 		flex: flex_zh,
 		"floating-action-button": floating_action_button_zh,
 		"font-field": font_field_zh,

@@ -58,6 +58,7 @@ export const previewLoaders = {
 	'drop-zone': do import('./drop-zone/drop-zone.preview').then(do $1.DropZonePreview)
 	'field-group': do import('./field-group/field-group.preview').then(do $1.FieldGroupPreview)
 	'field-label': do import('./field-label/field-label.preview').then(do $1.FieldLabelPreview)
+	'flag': do import('./flag/flag.preview').then(do $1.FlagPreview)
 	'flex': do import('./flex/flex.preview').then(do $1.FlexPreview)
 	'floating-action-button': do import('./floating-action-button/floating-action-button.preview').then(do $1.FloatingActionButtonPreview)
 	'font-field': do import('./font-field/font-field.preview').then(do $1.FontFieldPreview)
