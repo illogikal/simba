@@ -4648,3 +4648,84 @@ need attribution).
   English; `label` overrides both, and `decorative` says nothing (beside a name already written).
 - `<Icon name='flags:se'>` works too, letterboxed in the icon's square.
 - Not done: the address form's country picker could show the flag beside each country.
+
+## Docs: the icon field reaches every icon library
+
+The icon field on a docs page (`docs/icon-picker.imba`, used by every prop of type `icon`, so
+Icon, Button, ActionButton and the rest) offered only Spectrum's own names. It now has an
+"Icon library" menu above the name: Spectrum (the workflow icons, or the UI icons where the
+component has `iconSet='ui'`), then each other pack the page has registered — Lucide, Tabler,
+Phosphor, the two flag packs, the spinners. Picking a name from another library passes it on
+with its pack (`lucide:rocket`); a name given with a pack (a preset, a link) opens the menu on
+that library and shows the bare name in the field.
+
+- The list shows only the names that match what's typed, 200 at most: a ComboBox draws every
+  row it's given, and Phosphor has some 9,000.
+- The library names are page text, so they go through `t()` (`docs.iconLibrary.packs`).
+- **The field's label was going to the menu.** The props form names each field's control
+  through `aria-labelledby`, and looked for a Picker before an input; the library menu is a
+  Picker, so the name's own input lost its label ("icon") and became "Combo box". The form
+  skips the library menu, which has a label of its own.
+
+## Icon fields: icons in the list, and Spectrum's two sets as libraries
+
+- **MenuItem `icon`**: an icon's name, drawn before the label in Spectrum's own place for one
+  (`.spectrum-Menu-itemIcon`). **ComboBox `optionIcon`** (was the boolean
+  `optionIcons`): a pattern for each row's icon, `{value}` standing for the row's value — `{value}`
+  when the values are icon names, `flags:{value}` for countries by code. The docs' icon field uses
+  both, so the list shows every icon it offers.
+- **`ui:` names a Spectrum UI icon** (`ui:ChevronDown100`), the same as `iconSet='ui'` with the
+  bare name. Any prop that takes one icon name (a button's `icon`, a menu row's) can now take a
+  UI icon. `iconSet` stays on the Icon for code that uses it.
+- The docs' library menu lists **Spectrum workflow** and **Spectrum UI** first, then the other
+  packs. The Icon page no longer shows an `iconSet` field (`hidden` in its spec: still in the
+  API table); the "UI icon" preset is `name: "ui:ChevronDown100"`.
+- **An attribute set to nothing is written as the word.** Some UI icons' parts have no
+  transform; `transform=part.transform` wrote `transform="undefined"` and the browser logged an
+  error for each. `(… or null)` writes "null" just the same. Icon now draws such a part without
+  the attribute.
+
+## ComboBox `icon`: an icon inside the field
+
+`icon` draws an icon's name inside the field, before the text, placed the way Spectrum's Search
+places its magnifier (the field's edge-to-text spacing, the icon, then the text's gap to it),
+and the input makes room for it. It shows the value rather than adding to it, so it is
+decorative: a screen reader is told the text, not the icon. Spectrum's combo box has no such
+place, so the rules are simba's own (`.spectrum-ComboBox-icon`,
+`.spectrum-ComboBox-textfield--icon`).
+
+The docs' icon field uses it for the picked icon, in place of the icon it drew beside the field.
+The ComboBox page has a "With an icon inside" preset, France's flag beside "France" — Japan's
+white ground vanished into the white field.
+
+## Flags on the country and dialing-code pickers, and none on languages
+
+- A pack can name an icon for its rows: `optionIcon: 'flags:{value}'` on **countries** and
+  **dialing-codes** in `data/index.ts`. The DataPicker draws it on every row and, through the
+  ComboBox, inside the field for the chosen country. So CountryPicker, DialingCodePicker and the
+  AddressForm's country field all show flags with nothing passed.
+- **`icons=false`** turns them off; a ComboBox `optionIcon` of the page's own wins over the pack's.
+- **Only once the flag pack is registered.** simba itself doesn't register `flags` (a page does,
+  with `registerIconSets()` from simba/icon-sets), and an Icon with no pack leaves a blank square.
+  So the store's `optionIconPattern` checks `getIconPack('flags')` and draws nothing until then.
+- **With no `icon` of its own, the ComboBox shows the chosen row's icon in the field**
+  (`fieldIcon`): not when `multiple`, where the field holds no single value.
+- **Two dialing codes have no flag file under their own code**: Ascension (`AC`) and Tristan da
+  Cunha (`TA`) are filed under Saint Helena as `sh-ac` and `sh-ta` in flag-icons; `icon-sets.ts`
+  maps them.
+- **Currencies show the issuing country's flag.** ISO 4217 puts the issuer's region code in a
+  currency's first two letters (`JPY` → `JP`), so `currencies.flagFor` takes those, and the EU's
+  flag for the euro. Money several countries share with none of them its issuer gets no flag —
+  the CFA francs (`XAF`, `XOF`), `XCD`, `XCG`, `XPF` — and so does `ANG`, whose country is gone.
+  A pack maps a row's value to its icon's with `optionIconValue` (`''` draws none); the ComboBox's
+  `rowIconValue` view is the hook the DataPicker store overrides. Rows without a flag start at
+  the left edge rather than under the other names; Spectrum's menu does the same for icon-less
+  items.
+- **No flags on languages.** A language isn't a country: Spanish, English, Arabic and Portuguese
+  are each the language of many countries, and a flag picks one of them for everyone else (a
+  Mexican reader choosing Spain's flag for Spanish). The usual way is each language's name in
+  itself (Español, Deutsch, 日本語), which a reader finds without knowing the page's language.
+  A unit test and the e2e test both check languages get no icon.
+- **A docs prop's `example` is where the playground starts**, not a hint. `example:
+  "flags:{value}"` on ComboBox's `optionIcon` put flags on every combo box page — and on
+  DataPicker, which inherits ComboBox's props, it overrode `icons=false`. Use a preset instead.

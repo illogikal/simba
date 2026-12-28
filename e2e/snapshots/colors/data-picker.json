@@ -5,7 +5,10 @@
 		"A few countries only",
 		"States, grouped",
 		"Time zones, grouped",
-		"More than one country"
+		"More than one country",
+		"Phone country code",
+		"Currency",
+		"Without flags"
 	],
 	"rows": {
 		"spectrum-DataPicker-host: rgba(0, 0, 0, 0) | rgb(41, 41, 41) | rgb(41, 41, 41) | rgb(0, 0, 0)": {
@@ -62,7 +65,10 @@
 			"A few countries only": "light ×3, express ×3",
 			"States, grouped": "light ×56, express ×56",
 			"Time zones, grouped": "light ×418, express ×418",
-			"More than one country": "light ×250, express ×250"
+			"More than one country": "light ×250, express ×250",
+			"Phone country code": "light ×245, express ×245",
+			"Currency": "light ×156, express ×156",
+			"Without flags": "light ×250, express ×250"
 		},
 		"spectrum-Menu-itemCheckbox: rgba(0, 0, 0, 0) | rgb(41, 41, 41) | rgb(41, 41, 41) | rgb(0, 0, 0)": {
 			"Every country": "light ×250, express ×250",
@@ -70,7 +76,10 @@
 			"A few countries only": "light ×3, express ×3",
 			"States, grouped": "light ×56, express ×56",
 			"Time zones, grouped": "light ×418, express ×418",
-			"More than one country": "light ×250, express ×250"
+			"More than one country": "light ×250, express ×250",
+			"Phone country code": "light ×245, express ×245",
+			"Currency": "light ×156, express ×156",
+			"Without flags": "light ×250, express ×250"
 		},
 		"spectrum-Checkbox-box: rgba(0, 0, 0, 0) | rgb(41, 41, 41) | rgb(41, 41, 41) | rgb(0, 0, 0)": {
 			"Every country": "light ×250, express ×250",
@@ -78,7 +87,10 @@
 			"A few countries only": "light ×3, express ×3",
 			"States, grouped": "light ×56, express ×56",
 			"Time zones, grouped": "light ×418, express ×418",
-			"More than one country": "light ×250, express ×250"
+			"More than one country": "light ×250, express ×250",
+			"Phone country code": "light ×245, express ×245",
+			"Currency": "light ×156, express ×156",
+			"Without flags": "light ×250, express ×250"
 		},
 		"spectrum-Checkbox-checkmark: rgba(0, 0, 0, 0) | rgb(248, 248, 248) | rgb(248, 248, 248) | rgb(248, 248, 248)": {
 			"Every country": "light ×250, express ×250",
@@ -86,7 +98,10 @@
 			"A few countries only": "light ×3, express ×3",
 			"States, grouped": "light ×56, express ×56",
 			"Time zones, grouped": "light ×418, express ×418",
-			"More than one country": "light ×250, express ×250"
+			"More than one country": "light ×250, express ×250",
+			"Phone country code": "light ×245, express ×245",
+			"Currency": "light ×156, express ×156",
+			"Without flags": "light ×250, express ×250"
 		},
 		"spectrum-UIIcon--large: rgba(0, 0, 0, 0) | rgb(248, 248, 248) | rgb(248, 248, 248) | rgb(248, 248, 248)": {
 			"Every country": "light ×250, express ×250",
@@ -94,7 +109,10 @@
 			"A few countries only": "light ×3, express ×3",
 			"States, grouped": "light ×56, express ×56",
 			"Time zones, grouped": "light ×418, express ×418",
-			"More than one country": "light ×250, express ×250"
+			"More than one country": "light ×250, express ×250",
+			"Phone country code": "light ×245, express ×245",
+			"Currency": "light ×156, express ×156",
+			"Without flags": "light ×250, express ×250"
 		},
 		"spectrum-UIIcon--medium: rgba(0, 0, 0, 0) | rgb(248, 248, 248) | rgb(248, 248, 248) | rgb(248, 248, 248)": {
 			"Every country": "light ×250, express ×250",
@@ -102,7 +120,18 @@
 			"A few countries only": "light ×3, express ×3",
 			"States, grouped": "light ×56, express ×56",
 			"Time zones, grouped": "light ×418, express ×418",
-			"More than one country": "light ×250, express ×250"
+			"More than one country": "light ×250, express ×250",
+			"Phone country code": "light ×245, express ×245",
+			"Currency": "light ×156, express ×156",
+			"Without flags": "light ×250, express ×250"
+		},
+		"spectrum-Menu-itemIcon: rgba(0, 0, 0, 0) | rgb(41, 41, 41) | rgb(41, 41, 41) | rgb(41, 41, 41)": {
+			"Every country": "light ×250, express ×250",
+			"With the usual ones first": "light ×250, express ×250",
+			"A few countries only": "light ×3, express ×3",
+			"More than one country": "light ×250, express ×250",
+			"Phone country code": "light ×245, express ×245",
+			"Currency": "light ×150, express ×150"
 		},
 		"spectrum-Menu-itemLabel: rgba(0, 0, 0, 0) | rgb(41, 41, 41) | rgb(41, 41, 41) | rgb(0, 0, 0)": {
 			"Every country": "light ×250, express ×250",
@@ -110,7 +139,10 @@
 			"A few countries only": "light ×3, express ×3",
 			"States, grouped": "light ×56, express ×56",
 			"Time zones, grouped": "light ×418, express ×418",
-			"More than one country": "light ×250, express ×250"
+			"More than one country": "light ×250, express ×250",
+			"Phone country code": "light ×245, express ×245",
+			"Currency": "light ×156, express ×156",
+			"Without flags": "light ×250, express ×250"
 		},
 		"spectrum-DataPicker-host: rgba(0, 0, 0, 0) | rgb(219, 219, 219) | rgb(219, 219, 219) | rgb(0, 0, 0)": {
 			"every preset": "dark"
@@ -166,7 +198,10 @@
 			"A few countries only": "dark ×3",
 			"States, grouped": "dark ×56",
 			"Time zones, grouped": "dark ×418",
-			"More than one country": "dark ×250"
+			"More than one country": "dark ×250",
+			"Phone country code": "dark ×245",
+			"Currency": "dark ×156",
+			"Without flags": "dark ×250"
 		},
 		"spectrum-Menu-itemCheckbox: rgba(0, 0, 0, 0) | rgb(219, 219, 219) | rgb(219, 219, 219) | rgb(0, 0, 0)": {
 			"Every country": "dark ×250",
@@ -174,7 +209,10 @@
 			"A few countries only": "dark ×3",
 			"States, grouped": "dark ×56",
 			"Time zones, grouped": "dark ×418",
-			"More than one country": "dark ×250"
+			"More than one country": "dark ×250",
+			"Phone country code": "dark ×245",
+			"Currency": "dark ×156",
+			"Without flags": "dark ×250"
 		},
 		"spectrum-Checkbox-box: rgba(0, 0, 0, 0) | rgb(219, 219, 219) | rgb(219, 219, 219) | rgb(0, 0, 0)": {
 			"Every country": "dark ×250",
@@ -182,7 +220,10 @@
 			"A few countries only": "dark ×3",
 			"States, grouped": "dark ×56",
 			"Time zones, grouped": "dark ×418",
-			"More than one country": "dark ×250"
+			"More than one country": "dark ×250",
+			"Phone country code": "dark ×245",
+			"Currency": "dark ×156",
+			"Without flags": "dark ×250"
 		},
 		"spectrum-Checkbox-checkmark: rgba(0, 0, 0, 0) | rgb(27, 27, 27) | rgb(27, 27, 27) | rgb(27, 27, 27)": {
 			"Every country": "dark ×250",
@@ -190,7 +231,10 @@
 			"A few countries only": "dark ×3",
 			"States, grouped": "dark ×56",
 			"Time zones, grouped": "dark ×418",
-			"More than one country": "dark ×250"
+			"More than one country": "dark ×250",
+			"Phone country code": "dark ×245",
+			"Currency": "dark ×156",
+			"Without flags": "dark ×250"
 		},
 		"spectrum-UIIcon--large: rgba(0, 0, 0, 0) | rgb(27, 27, 27) | rgb(27, 27, 27) | rgb(27, 27, 27)": {
 			"Every country": "dark ×250",
@@ -198,7 +242,10 @@
 			"A few countries only": "dark ×3",
 			"States, grouped": "dark ×56",
 			"Time zones, grouped": "dark ×418",
-			"More than one country": "dark ×250"
+			"More than one country": "dark ×250",
+			"Phone country code": "dark ×245",
+			"Currency": "dark ×156",
+			"Without flags": "dark ×250"
 		},
 		"spectrum-UIIcon--medium: rgba(0, 0, 0, 0) | rgb(27, 27, 27) | rgb(27, 27, 27) | rgb(27, 27, 27)": {
 			"Every country": "dark ×250",
@@ -206,7 +253,18 @@
 			"A few countries only": "dark ×3",
 			"States, grouped": "dark ×56",
 			"Time zones, grouped": "dark ×418",
-			"More than one country": "dark ×250"
+			"More than one country": "dark ×250",
+			"Phone country code": "dark ×245",
+			"Currency": "dark ×156",
+			"Without flags": "dark ×250"
+		},
+		"spectrum-Menu-itemIcon: rgba(0, 0, 0, 0) | rgb(219, 219, 219) | rgb(219, 219, 219) | rgb(219, 219, 219)": {
+			"Every country": "dark ×250",
+			"With the usual ones first": "dark ×250",
+			"A few countries only": "dark ×3",
+			"More than one country": "dark ×250",
+			"Phone country code": "dark ×245",
+			"Currency": "dark ×150"
 		},
 		"spectrum-Menu-itemLabel: rgba(0, 0, 0, 0) | rgb(219, 219, 219) | rgb(219, 219, 219) | rgb(0, 0, 0)": {
 			"Every country": "dark ×250",
@@ -214,7 +272,10 @@
 			"A few countries only": "dark ×3",
 			"States, grouped": "dark ×56",
 			"Time zones, grouped": "dark ×418",
-			"More than one country": "dark ×250"
+			"More than one country": "dark ×250",
+			"Phone country code": "dark ×245",
+			"Currency": "dark ×156",
+			"Without flags": "dark ×250"
 		},
 		"spectrum-Menu-section: rgba(0, 0, 0, 0) | rgb(41, 41, 41) | rgb(41, 41, 41) | rgb(0, 0, 0)": {
 			"States, grouped": "light ×2, express ×2",
@@ -231,6 +292,38 @@
 		"spectrum-Menu-sectionHeading: rgba(0, 0, 0, 0) | rgb(242, 242, 242) | rgb(242, 242, 242) | rgb(0, 0, 0)": {
 			"States, grouped": "dark",
 			"Time zones, grouped": "dark ×10"
+		},
+		"spectrum-ComboBox-icon: rgba(0, 0, 0, 0) | rgb(41, 41, 41) | rgb(41, 41, 41) | rgb(41, 41, 41)": {
+			"Phone country code": "light, express",
+			"Currency": "light, express"
+		},
+		"spectrum-Menu-checkmark: rgba(0, 0, 0, 0) | rgb(59, 99, 251) | rgb(59, 99, 251) | rgb(59, 99, 251)": {
+			"Phone country code": "light, express",
+			"Currency": "light, express"
+		},
+		"spectrum-UIIcon--large: rgba(0, 0, 0, 0) | rgb(59, 99, 251) | rgb(59, 99, 251) | rgb(59, 99, 251)": {
+			"Phone country code": "light, express",
+			"Currency": "light, express"
+		},
+		"spectrum-UIIcon--medium: rgba(0, 0, 0, 0) | rgb(59, 99, 251) | rgb(59, 99, 251) | rgb(59, 99, 251)": {
+			"Phone country code": "light, express",
+			"Currency": "light, express"
+		},
+		"spectrum-ComboBox-icon: rgba(0, 0, 0, 0) | rgb(219, 219, 219) | rgb(219, 219, 219) | rgb(219, 219, 219)": {
+			"Phone country code": "dark",
+			"Currency": "dark"
+		},
+		"spectrum-Menu-checkmark: rgba(0, 0, 0, 0) | rgb(86, 129, 255) | rgb(86, 129, 255) | rgb(86, 129, 255)": {
+			"Phone country code": "dark",
+			"Currency": "dark"
+		},
+		"spectrum-UIIcon--large: rgba(0, 0, 0, 0) | rgb(86, 129, 255) | rgb(86, 129, 255) | rgb(86, 129, 255)": {
+			"Phone country code": "dark",
+			"Currency": "dark"
+		},
+		"spectrum-UIIcon--medium: rgba(0, 0, 0, 0) | rgb(86, 129, 255) | rgb(86, 129, 255) | rgb(86, 129, 255)": {
+			"Phone country code": "dark",
+			"Currency": "dark"
 		}
 	}
 }

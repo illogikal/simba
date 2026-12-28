@@ -78,6 +78,14 @@ export default {
 		errorText: {
 			description: "Lo que se pone ahí mientras el valor no es válido.",
 		},
+		optionIcon: {
+			description:
+				"Un icono para cada fila, antes de su etiqueta: el nombre del icono, donde {value} es el valor de la fila. {value} solo cuando los valores son nombres de iconos; flags:{value} para países por código. El campo también muestra el icono de la fila elegida.",
+		},
+		icon: {
+			description:
+				"El nombre de un icono, dibujado dentro del campo antes del texto, como un campo de búsqueda dibuja su lupa: lo que contiene el campo, de un vistazo. No se anuncia.",
+		},
 	},
 	presets: {
 		sideLabel: "Etiqueta al lado",
@@ -88,6 +96,8 @@ export default {
 		invalid: "Erróneo",
 		valid: "Comprobado y correcto",
 		multiple: "Varios a la vez",
+		withIcon: "Con un icono dentro",
+		rowIcons: "Una bandera en cada fila",
 	},
 	events: {
 		input: "Se escribió en el campo. El detalle lleva el texto.",

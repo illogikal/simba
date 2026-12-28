@@ -21,6 +21,10 @@ export default {
 		locale: {
 			description: "用哪种语言显示名称。留空表示页面所用的语言。",
 		},
+		icons: {
+			description:
+				"在每一行和字段中显示数据包自带的图标（如有）：国家和国际区号显示国旗，货币显示发行国的国旗。国旗需要调用 simba/icon-sets 的 registerIconSets()。",
+		},
 	},
 	presets: {
 		default: "所有国家",
@@ -29,6 +33,9 @@ export default {
 		states: "各州（分组）",
 		zones: "时区（分组）",
 		multiple: "多个国家",
+		dialing: "电话国家代码",
+		plain: "不显示旗帜",
+		money: "货币",
 	},
 	events: {
 		input: "在字段中输入时。",

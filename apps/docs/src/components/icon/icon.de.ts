@@ -14,8 +14,7 @@ export default {
 		},
 		name: {
 			description:
-				"Workflow-Symbolname (`Edit`, `Delete`, `Star` …). Das Symbole-Feld schlägt jeden verfügbaren Namen vor — die UI-Symbole von Spectrum (`ChevronDown100`, `Cross100` …), wenn `iconSet` UI ist.",
-			placeholder: "z. B. Edit",
+				"Der Name des Icons. Ein Workflow-Icon allein (`Edit`, `Star`); eines aus einem anderen Set mit dem Paket davor: `ui:ChevronDown100` für die UI-Icons von Spectrum, `lucide:rocket`, `flags:jp`. Das Bibliotheksmenü des Felds wählt das Set, und seine Liste zeigt jedes Icon.",
 		},
 		size: {
 			description: "Spectrum-Symbolgröße.",

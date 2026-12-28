@@ -187,10 +187,14 @@ export tag ComboBox
 		>
 			<div.spectrum-Textfield.spectrum-Combobox-textfield.{store.textfieldSizeClass}
 				.spectrum-Textfield--quiet=store.quiet
+				.spectrum-ComboBox-textfield--icon=!!store.fieldIcon
 				.is-valid=store.isValid
 				.is-invalid=store.isInvalid
 				.is-disabled=store.disabled
 			>
+				# the field's own icon, before the text (the input makes room for it)
+				if store.fieldIcon
+					<Icon.spectrum-ComboBox-icon name=store.fieldIcon size='S' decorative=yes>
 				# Spectrum's own field marks: its Checkmark UI icon when a page says the value
 				# is good, its workflow alert when it says it isn't.
 				if store.isValid
@@ -279,6 +283,7 @@ export tag ComboBox
 									<MenuItem
 										label=row.item.label
 										value=row.item.value
+										icon=store.rowIcon(row.item.value)
 										itemRole='option'
 										selected=store.isPicked(row.item.value)
 										focused=(row.index == store.activeAt)
@@ -291,6 +296,7 @@ export tag ComboBox
 							<MenuItem
 								label=item.label
 								value=item.value
+								icon=store.rowIcon(item.value)
 								itemRole='option'
 								selected=store.isPicked(item.value)
 								focused=(index == store.activeAt)

@@ -24,6 +24,8 @@ export interface DataPickerProps {
 	errorText: string;
 	fullWidth: boolean;
 	loading: boolean;
+	optionIcon: string;
+	icon: string;
 	disabled: boolean;
 	readOnly: boolean;
 	open: boolean;
@@ -34,9 +36,11 @@ export interface DataPickerProps {
 	first: string;
 	sections: boolean;
 	locale: string;
+	icons: boolean;
 }
 
 export interface DataPickerInstance extends DataPickerProps, StoreActions<DataPickerProps>, IStateTreeNode {
+	readonly fieldIcon: string;
 	readonly items: { value: string, label: string, disabled: boolean, section: string }[];
 	readonly selected: { value: string, label: string, disabled: boolean, section: string } | null;
 	readonly selectedLabel: string;
@@ -61,7 +65,9 @@ export interface DataPickerInstance extends DataPickerProps, StoreActions<DataPi
 	readonly detail: { value: string, label: string, text: string, values: string[], multiple: boolean };
 	readonly pack: unknown;
 	readonly packOptions: string;
+	readonly optionIconPattern: string;
 	readonly about: string;
+	rowIcon: (...args: any[]) => any;
 	isPicked: (...args: any[]) => any;
 	setText: (...args: any[]) => any;
 	setOpen: (...args: any[]) => any;
@@ -70,6 +76,7 @@ export interface DataPickerInstance extends DataPickerProps, StoreActions<DataPi
 	moveActive: (...args: any[]) => any;
 	select: (...args: any[]) => any;
 	clear: (...args: any[]) => any;
+	rowIconValue: (...args: any[]) => any;
 }
 
 export declare const DataPickerStore: StoreModel<DataPickerProps, DataPickerInstance>;

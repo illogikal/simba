@@ -232,6 +232,23 @@ const de: Messages = {
 	},
 	docs: {
 		aboutProp: "Über %{name}",
+		iconName: {
+			label: "Icon",
+		},
+		iconLibrary: {
+			label: "Icon-Bibliothek",
+			spectrum: "Spectrum-Workflow",
+			search: "%{library} durchsuchen",
+			packs: {
+				ui: "Spectrum-UI",
+				lucide: "Lucide",
+				tabler: "Tabler",
+				phosphor: "Phosphor",
+				flags: "Flaggen (4:3)",
+				"flags-square": "Flaggen (quadratisch)",
+				spinners: "Spinner",
+			},
+		},
 		coerce: {
 			boolean: "ja oder nein erwartet",
 			number: "eine Zahl erwartet",

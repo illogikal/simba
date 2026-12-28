@@ -141,8 +141,15 @@ body {
 }
 
 /* ---------- icon picker (icon-picker.imba) ---------- */
-/* simba's ComboBox, with the chosen icon beside it */
+/* the library menu above; below it simba's ComboBox, with the chosen icon inside it */
 .docs-IconPicker {
+	display: flex;
+	flex-direction: column;
+	align-items: stretch;
+	gap: 8px;
+}
+
+.docs-IconPicker-row {
 	display: flex;
 	align-items: center;
 	gap: 8px;
@@ -155,11 +162,6 @@ body {
 	   from it: the ComboBox's own `fullWidth` has the same fault (COMPONENT_NOTES.md) */
 	--mod-combobox-inline-size: 100%;
 	--mod-textfield-width: 100%;
-}
-
-.docs-IconPicker-current {
-	display: flex;
-	color: var(--spectrum-gray-800);
 }
 
 .docs-Check {

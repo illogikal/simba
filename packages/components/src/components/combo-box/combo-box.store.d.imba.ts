@@ -26,6 +26,8 @@ export interface ComboBoxProps {
 	errorText: string;
 	fullWidth: boolean;
 	loading: boolean;
+	optionIcon: string;
+	icon: string;
 	disabled: boolean;
 	readOnly: boolean;
 	open: boolean;
@@ -33,6 +35,8 @@ export interface ComboBoxProps {
 }
 
 export interface ComboBoxInstance extends ComboBoxProps, StoreActions<ComboBoxProps>, IStateTreeNode {
+	readonly optionIconPattern: string;
+	readonly fieldIcon: string;
 	readonly items: { value: string, label: string, disabled: boolean, section: string }[];
 	readonly selected: { value: string, label: string, disabled: boolean, section: string } | null;
 	readonly selectedLabel: string;
@@ -55,6 +59,8 @@ export interface ComboBoxInstance extends ComboBoxProps, StoreActions<ComboBoxPr
 	readonly buttonSizeClass: string;
 	readonly inert: boolean;
 	readonly detail: { value: string, label: string, text: string, values: string[], multiple: boolean };
+	rowIconValue: (...args: any[]) => any;
+	rowIcon: (...args: any[]) => any;
 	isPicked: (...args: any[]) => any;
 	setText: (...args: any[]) => any;
 	setOpen: (...args: any[]) => any;

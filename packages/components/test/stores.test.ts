@@ -378,6 +378,15 @@ describe("IconStore", () => {
 		setIconBaseUrl("/icons");
 	});
 
+	test("`ui:` names one of Spectrum's UI icons, as iconSet='ui' does, and is never fetched", () => {
+		const store = createIconStore({ name: "ui:ChevronDown100" });
+		expect(store.isUi).toBe(true);
+		expect(store.uiName).toBe("ChevronDown100");
+		expect(store.sizeClass).toBe("spectrum-UIIcon-ChevronDown100");
+		expect(store.needsLoad).toBe(false);
+		expect(createIconStore({ name: "ChevronDown100", iconSet: "ui" }).uiName).toBe("ChevronDown100");
+	});
+
 	test("loads the SVG for its name into volatile state", async () => {
 		const requested: string[] = [];
 		globalThis.fetch = (async (url: string) => {

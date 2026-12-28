@@ -79,6 +79,14 @@ export default {
 		errorText: {
 			description: "Was dort stattdessen steht, solange der Wert ungültig ist.",
 		},
+		optionIcon: {
+			description:
+				"Ein Icon für jede Zeile, vor ihrer Beschriftung: der Icon-Name, in dem {value} für den Wert der Zeile steht. {value} allein, wenn die Werte Icon-Namen sind; flags:{value} für Länder nach Code. Das Feld zeigt dann auch das Icon der gewählten Zeile.",
+		},
+		icon: {
+			description:
+				"Ein Icon-Name, im Feld vor dem Text gezeichnet, wie ein Suchfeld seine Lupe zeichnet: was das Feld enthält, auf einen Blick. Es wird nicht vorgelesen.",
+		},
 	},
 	presets: {
 		sideLabel: "Beschriftung daneben",
@@ -89,6 +97,8 @@ export default {
 		invalid: "Falsch",
 		valid: "Geprüft und richtig",
 		multiple: "Mehrere auf einmal",
+		withIcon: "Mit Icon im Feld",
+		rowIcons: "Eine Flagge in jeder Zeile",
 	},
 	events: {
 		input: "Im Feld wurde getippt. Das Detail trägt den Text.",

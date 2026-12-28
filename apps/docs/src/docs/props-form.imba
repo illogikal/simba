@@ -141,7 +141,9 @@ tag PropControl
 			# a Picker's control is a button, which a <label for> doesn't name: it is named by
 			# the label and by what it shows, the way a select is read out
 			const button = field and field.querySelector('button.spectrum-Picker')
-			if button
+			# the icon field's library menu is a Picker with a label of its own; the field's label
+			# names the name's input, below
+			if button and !button.closest('.docs-IconPicker-library')
 				label.id ||= "prop-{playground.spec.id}-{name}-label"
 				button.id ||= "prop-{playground.spec.id}-{name}-control"
 				button.setAttribute('aria-labelledby', "{label.id} {button.id}")
@@ -176,7 +178,6 @@ tag PropControl
 						<ContextualHelp.docs-Field-help heading=key body=p.description label=t('docs.aboutProp', { name: key }) placement='bottom' alignment='start'>
 					<IconPicker
 						value=value
-						iconSet=(p.iconSetFrom ? (playground.value(p.iconSetFrom) or 'workflow') : 'workflow')
 						placeholder=(p.placeholder or '')
 						@pick=playground.set(key, e.detail)
 					>

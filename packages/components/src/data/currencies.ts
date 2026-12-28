@@ -200,3 +200,20 @@ export function entries(locale?: string): Entry[] {
 export function currencyOptions(o: PackOptions = {}): string {
 	return toOptions(entries(o.locale), o);
 }
+
+/**
+ * The flag a currency's row shows: the country that issues it, which ISO 4217 puts in the code's
+ * first two letters (`JPY` → `JP`), and the EU's for the euro. `""` for money that several
+ * countries share with none of them its issuer — the CFA francs (`XAF`, `XOF`), the East
+ * Caribbean dollar (`XCD`), the Caribbean guilder (`XCG`), the CFP franc (`XPF`) — and for the
+ * Netherlands Antillean guilder (`ANG`), whose country no longer exists: one flag would say the
+ * money belonged to one of them, the same reason a language gets no flag.
+ */
+const NO_FLAG = new Set(["ANG", "XAF", "XCD", "XCG", "XOF", "XPF"]);
+
+export function flagFor(code: string): string {
+	const c = code.toUpperCase();
+	if (NO_FLAG.has(c)) return "";
+	if (c === "EUR") return "EU";
+	return c.slice(0, 2);
+}

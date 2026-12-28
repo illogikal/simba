@@ -22,6 +22,10 @@ export default {
 		locale: {
 			description: "En qué idioma se nombran las cosas. Vacío significa el de la página.",
 		},
+		icons: {
+			description:
+				"Dibujar el icono propio del paquete en cada fila y en el campo, donde lo tenga: la bandera del país para países y prefijos telefónicos, y la del país emisor para monedas. Las banderas necesitan registerIconSets() de simba/icon-sets.",
+		},
 	},
 	presets: {
 		default: "Todos los países",
@@ -30,6 +34,9 @@ export default {
 		states: "Estados, agrupados",
 		zones: "Zonas horarias, agrupadas",
 		multiple: "Más de un país",
+		dialing: "Prefijo telefónico del país",
+		plain: "Sin banderas",
+		money: "Moneda",
 	},
 	events: {
 		input: "Mientras se escribe en el campo.",

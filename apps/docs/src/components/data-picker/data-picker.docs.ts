@@ -22,6 +22,7 @@ export const dataPickerDocs = defineDocs({
 		first: { type: "string", default: "", group: "content" },
 		sections: { type: "boolean", default: false, group: "appearance" },
 		locale: { type: "string", default: "", group: "content" },
+		icons: { type: "boolean", default: true, group: "appearance" },
 	},
 	events: ["input", "change"],
 	presets: [
@@ -31,6 +32,11 @@ export const dataPickerDocs = defineDocs({
 		{ id: "states", values: { kind: "us-states", label: "State", sections: true } },
 		{ id: "zones", values: { kind: "time-zones", label: "Time zone", sections: true } },
 		{ id: "multiple", values: { kind: "countries", label: "Countries", multiple: true } },
+		// a phone number's country code: each row and the field show the country's flag
+		{ id: "dialing", values: { kind: "dialing-codes", label: "Country code", value: "GB" } },
+		// each currency shows the flag of the country that issues it; shared ones show none
+		{ id: "money", values: { kind: "currencies", label: "Currency", value: "EUR" } },
+		{ id: "plain", values: { kind: "countries", label: "Country", icons: false } },
 	],
 	spectrum: { package: "combobox", docs: "combobox" },
 });

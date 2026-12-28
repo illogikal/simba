@@ -13,8 +13,7 @@ export default {
 		},
 		name: {
 			description:
-				"ワークフローアイコン名(`Edit`、`Delete`、`Star` など)。アイコンフィールドは利用可能なすべての名前を提案します。`iconSet` が UI のときは Spectrum の UI アイコン(`ChevronDown100`、`Cross100` など)です。",
-			placeholder: "例: Edit",
+				"アイコンの名前。ワークフローアイコンはそのまま（`Edit`、`Star`）、ほかのセットはパック名を前に付けます：Spectrum の UI アイコンは `ui:ChevronDown100`、`lucide:rocket`、`flags:jp`。欄のライブラリメニューでセットを選び、一覧に各アイコンが表示されます。",
 		},
 		size: {
 			description: "Spectrumアイコンのサイズ。",

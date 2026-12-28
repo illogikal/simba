@@ -22,6 +22,10 @@ export default {
 		locale: {
 			description: "何語で名前を出すか。空のときはページの言語です。",
 		},
+		icons: {
+			description:
+				"パックに独自のアイコンがあれば各行と欄の中に描きます：国と国際電話番号では国旗、通貨では発行国の国旗。国旗には simba/icon-sets の registerIconSets() が必要です。",
+		},
 	},
 	presets: {
 		default: "すべての国",
@@ -30,6 +34,9 @@ export default {
 		states: "州（見出し付き）",
 		zones: "タイムゾーン（見出し付き）",
 		multiple: "複数の国",
+		dialing: "電話の国番号",
+		plain: "国旗なし",
+		money: "通貨",
 	},
 	events: {
 		input: "フィールドに入力している間。",

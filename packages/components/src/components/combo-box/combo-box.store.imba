@@ -104,6 +104,15 @@ export const ComboBoxStore = types.model('ComboBoxStore', {
 	# Fill the column the field is in, rather than Spectrum's own fixed width.
 	fullWidth: types.optional(types.boolean, no)
 	loading: types.optional(types.boolean, no)
+	# An icon for each row, drawn before its label: the icon's name, with `{value}` standing for
+	# the row's value. `{value}` alone when the values are icon names (an icon field);
+	# `flags:{value}` for rows of countries by code. With no `icon` of its own, the field draws the
+	# chosen row's icon inside it too.
+	optionIcon: types.optional(types.string, '')
+	# An icon's name, drawn inside the field before the text, as a Search draws its magnifier:
+	# what the field holds, at a glance (the icon an icon field has picked, a country's flag).
+	# It shows the value rather than adding to it, so a screen reader is not told about it.
+	icon: types.optional(types.string, '')
 	disabled: types.optional(types.boolean, no)
 	readOnly: types.optional(types.boolean, no)
 	# the list is open
@@ -112,6 +121,28 @@ export const ComboBoxStore = types.model('ComboBoxStore', {
 	active: types.optional(types.number, -1)
 }).views(do(store)
 	{
+		# the pattern rows' icons come from: `optionIcon` here; a DataPicker adds its pack's own
+		get optionIconPattern
+			store.optionIcon
+
+		# what stands in for `{value}` in a row's icon: the value itself here; a DataPicker's pack
+		# can map it (a currency to its country), or answer '' for a row with no icon
+		def rowIconValue value
+			String(value)
+
+		# the icon for a row with this value, or '' (see `optionIcon`)
+		def rowIcon value
+			const pattern = store.optionIconPattern
+			return '' unless pattern and value
+			const fill = store.rowIconValue(value)
+			fill ? pattern.replace(/\{value\}/g, fill) : ''
+
+		# what the field draws inside it: its own `icon`, else the chosen row's
+		get fieldIcon
+			return store.icon if store.icon
+			return '' if store.multiple or !store.value
+			store.rowIcon(store.value)
+
 		get items # type: { value: string, label: string, disabled: boolean, section: string }[]
 			parseOptions(store.options)
 

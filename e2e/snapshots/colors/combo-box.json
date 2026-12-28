@@ -2,6 +2,8 @@
 	"presets": [
 		"Multiple",
 		"Valid",
+		"With an icon inside",
+		"A flag on every row",
 		"Default",
 		"Matching the start",
 		"Quiet",
@@ -25,6 +27,8 @@
 		"spectrum-Textfield-input: rgb(255, 255, 255) | rgb(143, 143, 143) | rgb(41, 41, 41) | rgb(0, 0, 0)": {
 			"Multiple": "light, express",
 			"Valid": "light, express",
+			"With an icon inside": "light, express",
+			"A flag on every row": "light, express",
 			"Default": "light, express",
 			"Matching the start": "light, express",
 			"Label beside it": "light, express",
@@ -39,6 +43,8 @@
 		"spectrum-PickerButton-fill: rgb(233, 233, 233) | rgb(143, 143, 143) | rgb(0, 0, 0) | rgb(0, 0, 0)": {
 			"Multiple": "light, express",
 			"Valid": "light, express",
+			"With an icon inside": "light, express",
+			"A flag on every row": "light, express",
 			"Default": "light, express",
 			"Matching the start": "light, express",
 			"Label beside it": "light, express",
@@ -88,15 +94,21 @@
 		},
 		"spectrum-Menu-checkmark: rgba(0, 0, 0, 0) | rgb(59, 99, 251) | rgb(59, 99, 251) | rgb(59, 99, 251)": {
 			"Multiple": "light ×2, express ×2",
-			"Valid": "light, express"
+			"Valid": "light, express",
+			"With an icon inside": "light, express",
+			"A flag on every row": "light, express"
 		},
 		"spectrum-UIIcon--large: rgba(0, 0, 0, 0) | rgb(59, 99, 251) | rgb(59, 99, 251) | rgb(59, 99, 251)": {
 			"Multiple": "light ×2, express ×2",
-			"Valid": "light, express"
+			"Valid": "light, express",
+			"With an icon inside": "light, express",
+			"A flag on every row": "light, express"
 		},
 		"spectrum-UIIcon--medium: rgba(0, 0, 0, 0) | rgb(59, 99, 251) | rgb(59, 99, 251) | rgb(59, 99, 251)": {
 			"Multiple": "light ×2, express ×2",
-			"Valid": "light, express"
+			"Valid": "light, express",
+			"With an icon inside": "light, express",
+			"A flag on every row": "light, express"
 		},
 		"spectrum-ComboBox-host: rgba(0, 0, 0, 0) | rgb(219, 219, 219) | rgb(219, 219, 219) | rgb(0, 0, 0)": {
 			"every preset": "dark"
@@ -113,6 +125,8 @@
 		"spectrum-Textfield-input: rgb(17, 17, 17) | rgb(109, 109, 109) | rgb(219, 219, 219) | rgb(0, 0, 0)": {
 			"Multiple": "dark",
 			"Valid": "dark",
+			"With an icon inside": "dark",
+			"A flag on every row": "dark",
 			"Default": "dark",
 			"Matching the start": "dark",
 			"Label beside it": "dark",
@@ -127,6 +141,8 @@
 		"spectrum-PickerButton-fill: rgb(44, 44, 44) | rgb(109, 109, 109) | rgb(255, 255, 255) | rgb(0, 0, 0)": {
 			"Multiple": "dark",
 			"Valid": "dark",
+			"With an icon inside": "dark",
+			"A flag on every row": "dark",
 			"Default": "dark",
 			"Matching the start": "dark",
 			"Label beside it": "dark",
@@ -176,15 +192,21 @@
 		},
 		"spectrum-Menu-checkmark: rgba(0, 0, 0, 0) | rgb(86, 129, 255) | rgb(86, 129, 255) | rgb(86, 129, 255)": {
 			"Multiple": "dark ×2",
-			"Valid": "dark"
+			"Valid": "dark",
+			"With an icon inside": "dark",
+			"A flag on every row": "dark"
 		},
 		"spectrum-UIIcon--large: rgba(0, 0, 0, 0) | rgb(86, 129, 255) | rgb(86, 129, 255) | rgb(86, 129, 255)": {
 			"Multiple": "dark ×2",
-			"Valid": "dark"
+			"Valid": "dark",
+			"With an icon inside": "dark",
+			"A flag on every row": "dark"
 		},
 		"spectrum-UIIcon--medium: rgba(0, 0, 0, 0) | rgb(86, 129, 255) | rgb(86, 129, 255) | rgb(86, 129, 255)": {
 			"Multiple": "dark ×2",
-			"Valid": "dark"
+			"Valid": "dark",
+			"With an icon inside": "dark",
+			"A flag on every row": "dark"
 		},
 		"spectrum-Textfield-validationIcon: rgba(0, 0, 0, 0) | rgb(7, 147, 85) | rgb(7, 147, 85) | rgb(7, 147, 85)": {
 			"Valid": "light, express"
@@ -203,6 +225,20 @@
 		},
 		"spectrum-UIIcon--medium: rgba(0, 0, 0, 0) | rgb(9, 157, 89) | rgb(9, 157, 89) | rgb(9, 157, 89)": {
 			"Valid": "dark"
+		},
+		"spectrum-ComboBox-icon: rgba(0, 0, 0, 0) | rgb(41, 41, 41) | rgb(41, 41, 41) | rgb(41, 41, 41)": {
+			"With an icon inside": "light, express",
+			"A flag on every row": "light, express"
+		},
+		"spectrum-ComboBox-icon: rgba(0, 0, 0, 0) | rgb(219, 219, 219) | rgb(219, 219, 219) | rgb(219, 219, 219)": {
+			"With an icon inside": "dark",
+			"A flag on every row": "dark"
+		},
+		"spectrum-Menu-itemIcon: rgba(0, 0, 0, 0) | rgb(41, 41, 41) | rgb(41, 41, 41) | rgb(41, 41, 41)": {
+			"A flag on every row": "light ×7, express ×7"
+		},
+		"spectrum-Menu-itemIcon: rgba(0, 0, 0, 0) | rgb(219, 219, 219) | rgb(219, 219, 219) | rgb(219, 219, 219)": {
+			"A flag on every row": "dark ×7"
 		},
 		"spectrum-Textfield-input: rgba(0, 0, 0, 0) | rgb(143, 143, 143) | rgb(41, 41, 41) | rgb(0, 0, 0)": {
 			"Quiet": "light, express"

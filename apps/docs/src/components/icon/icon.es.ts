@@ -14,8 +14,7 @@ export default {
 		},
 		name: {
 			description:
-				"Nombre del icono de flujo de trabajo (`Edit`, `Delete`, `Star` …). El campo Iconos sugiere todos los nombres disponibles: los iconos de interfaz de Spectrum (`ChevronDown100`, `Cross100` …) cuando `iconSet` es Interfaz.",
-			placeholder: "p. ej. Edit",
+				"El nombre del icono. Un icono de flujo de trabajo solo (`Edit`, `Star`); uno de otro conjunto con su paquete delante: `ui:ChevronDown100` para los iconos de interfaz de Spectrum, `lucide:rocket`, `flags:jp`. El menú de bibliotecas del campo elige el conjunto y su lista muestra cada icono.",
 		},
 		size: {
 			description: "Tamaño del icono de Spectrum.",

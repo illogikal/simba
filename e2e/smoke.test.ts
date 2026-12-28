@@ -1370,6 +1370,57 @@ describe("docs site", () => {
 		await page.close();
 	});
 
+	test("the icon field's library menu reaches the other icon sets, and follows a name from one", async () => {
+		const { page, errors } = await open("/components/icon");
+		const library = page.locator(".docs-IconPicker-library button").first();
+		expect(await library.innerText()).toBe("Spectrum workflow");
+		await library.click();
+		await page.locator(".spectrum-Menu-item:visible", { hasText: "Lucide" }).first().click();
+		const field = page.locator(".docs-IconPicker-field input").first();
+		// once the page has drawn the choice (on the next frame, later under load)
+		await page.waitForFunction(
+			() => document.querySelector(".docs-IconPicker-field input")?.getAttribute("placeholder") === "Search Lucide",
+			undefined,
+			{ timeout: 5000 },
+		);
+		await field.click();
+		await field.fill("rocket");
+		// each row draws its icon before its name
+		await page.locator(".spectrum-ComboBox-popup [role=option] .spectrum-Menu-itemIcon svg").first().waitFor({
+			state: "attached",
+		});
+		await field.press("ArrowDown");
+		await field.press("Enter");
+		// the name goes on with its pack, and the stage draws it
+		await page.waitForFunction(() => new URLSearchParams(location.search).get("name") === "lucide:rocket");
+		await page.locator(".docs-Stage-canvas .spectrum-Icon svg path").first().waitFor({ state: "attached" });
+		// a name from another set opens the menu on that set
+		await page.goto(`${base}/components/icon?name=${encodeURIComponent("phosphor:rocket-bold")}`);
+		await settle(page);
+		await page.waitForFunction(
+			() =>
+				(document.querySelector(".docs-IconPicker-library button") as HTMLElement | null)?.innerText.trim() ===
+				"Phosphor",
+			undefined,
+			{ timeout: 5000 },
+		);
+		expect(await field.inputValue()).toBe("rocket-bold");
+		// Spectrum's UI icons are a library of the menu too, written `ui:`; there is no iconSet field
+		await page.goto(`${base}/components/icon?name=${encodeURIComponent("ui:ChevronDown100")}`);
+		await settle(page);
+		await page.waitForFunction(
+			() =>
+				(document.querySelector(".docs-IconPicker-library button") as HTMLElement | null)?.innerText.trim() ===
+				"Spectrum UI",
+			undefined,
+			{ timeout: 5000 },
+		);
+		expect(await page.locator(".docs-Stage-canvas .spectrum-UIIcon svg path").count()).toBeGreaterThan(0);
+		expect(await page.getByText("iconSet", { exact: true }).count()).toBe(0);
+		expect(errors).toEqual([]);
+		await page.close();
+	});
+
 	test("the code editor highlights Imba (the grammar from the imba package)", async () => {
 		const { page, errors } = await open("/components/button?icon=Edit");
 		await page.getByRole("tab", { name: "Code" }).click();
@@ -1476,7 +1527,39 @@ describe("docs site", () => {
 		// the preview's Button shows the picked icon, and so does the field
 		const icon = page.locator(".docs-Stage-canvas .spectrum-Button .spectrum-Icon svg");
 		await icon.waitFor({ timeout: 3000 });
-		expect(await page.locator(".docs-IconPicker-current svg").count()).toBe(1);
+		// the field shows the picked icon inside it, before the name
+		expect(await page.locator(".docs-IconPicker-field .spectrum-ComboBox-icon svg").count()).toBe(1);
+		expect(errors).toEqual([]);
+		await page.close();
+	});
+
+	test("the country, dialing-code and currency pickers show each country's flag, in the rows and the field", async () => {
+		const { page, errors } = await open("/components/data-picker?kind=dialing-codes&label=Code&value=GB");
+		const stage = page.locator(".docs-Stage-canvas");
+		// the chosen country's flag sits inside the field
+		await stage.locator(".spectrum-ComboBox-icon svg").first().waitFor({ timeout: 5000 });
+		const field = stage.getByRole("combobox", { name: "Code" });
+		await field.click();
+		await field.press("ArrowDown");
+		const options = page.locator(".spectrum-ComboBox-popup [role=listbox]:visible").getByRole("option");
+		await options.first().waitFor();
+		// every row draws a flag before its name
+		await options.first().locator(".spectrum-Icon svg").first().waitFor({ timeout: 5000 });
+		// and `icons=false` turns them off
+		await page.goto(`${base}/components/data-picker?kind=countries&label=Country&value=FR&icons=false`);
+		await page.locator(".docs-Stage-canvas [role=combobox]").first().waitFor();
+		expect(await page.locator(".docs-Stage-canvas .spectrum-ComboBox-icon").count()).toBe(0);
+		// a currency shows its issuer's flag; the euro the EU's
+		await page.goto(`${base}/components/data-picker?kind=currencies&label=Currency&value=EUR`);
+		await page.locator(".docs-Stage-canvas .spectrum-ComboBox-icon svg").first().waitFor({ timeout: 5000 });
+		// and money shared by several countries shows none
+		await page.goto(`${base}/components/data-picker?kind=currencies&label=Currency&value=XOF`);
+		await page.locator(".docs-Stage-canvas [role=combobox]").first().waitFor();
+		expect(await page.locator(".docs-Stage-canvas .spectrum-ComboBox-icon").count()).toBe(0);
+		// a language has no flag: one language is spoken in many countries
+		await page.goto(`${base}/components/data-picker?kind=languages&label=Language&value=es`);
+		await page.locator(".docs-Stage-canvas [role=combobox]").first().waitFor();
+		expect(await page.locator(".docs-Stage-canvas .spectrum-ComboBox-icon").count()).toBe(0);
 		expect(errors).toEqual([]);
 		await page.close();
 	});

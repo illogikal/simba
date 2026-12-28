@@ -2,6 +2,7 @@ import { types } from 'mobx-state-tree'
 import { storeActions, storeFactory } from '../../lib/store-tag'
 import { ComboBoxStore } from '../combo-box/combo-box.store'
 import { PACK_IDS, packFor } from '../../data/index'
+import { getIconPack } from '../../lib/icon-packs'
 
 export const DATA_PICKER_KINDS = PACK_IDS
 
@@ -30,6 +31,9 @@ export const DataPickerStore = types.compose('DataPickerStore', ComboBoxStore, t
 	sections: types.optional(types.boolean, no)
 	# what language to name things in. Empty means the page's own.
 	locale: types.optional(types.string, '')
+	# Draw the pack's own icon on each row and in the field, where it has one: the country's
+	# flag for countries and dialing codes. Off for a plain list. (`optionIcon` still wins.)
+	icons: types.optional(types.boolean, yes)
 }))
 	.views(do(store)
 		{
@@ -47,6 +51,23 @@ export const DataPickerStore = types.compose('DataPickerStore', ComboBoxStore, t
 					sections: store.sections
 					locale: store.locale or undefined
 				})
+
+			# The rows' icons: the combo box's own `optionIcon` if it has one, else the pack's (a
+			# country's flag) unless `icons` is off — and only once a page has registered the icon
+			# pack it names (`registerIconSets()` from simba/icon-sets), so a page without the flags
+			# doesn't get a gap where each one would be.
+			get optionIconPattern
+				return store.optionIcon if store.optionIcon
+				const pattern = (store.icons and store.pack and store.pack.optionIcon) or ''
+				return '' unless pattern
+				const pack = pattern.includes(':') ? pattern.split(':')[0] : ''
+				!pack or getIconPack(pack) ? pattern : ''
+
+			# the pack's own mapping from a row's value to its icon's, where it has one (a currency
+			# to the country that issues it); only for the pack's icons, not a page's `optionIcon`
+			def rowIconValue value
+				const map = !store.optionIcon and store.pack and store.pack.optionIconValue
+				map ? map(String(value)) : String(value)
 
 			# What the pack is, for a reader who wants to know what they are picking from.
 			get about
