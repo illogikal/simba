@@ -3,7 +3,9 @@ import { CodeBlock } from '../code-block'
 import { Rich } from '../rich'
 import { Picker } from 'simba/picker'
 import { Checkbox } from 'simba/checkbox'
-import { TextField } from 'simba/text-field'
+import { TextField, TextFieldStore } from 'simba/text-field'
+import { field } from 'simba/store-tag'
+import { types } from 'mobx-state-tree'
 import { Link } from 'simba/link'
 import { ActionButton } from 'simba/action-button'
 import { t } from '../../i18n/index'
@@ -33,6 +35,27 @@ def httpError status, extra = {}
 # one meets (sent, partly sent, field errors, retries, failure, timeout, rate limit,
 # expired session, offline, cancel), against a pretend server you pick, with a log of what
 # that server received.
+# The demo's two fields, as one model whose fields are TextField stores.
+#
+# `field()` rather than two plain objects — one for values, one for errors — which had to be kept
+# in step by hand. Each field now holds its own value, validation state and error text, and
+# `store=` hands the whole lot to the component in one attribute, which is the only way to hand
+# over many values at once: Imba has no spread attributes.
+#
+# Two things this page settled about `field()`, both worth knowing before using it elsewhere:
+#
+# **A translated label cannot be a declared default.** The defaults are evaluated once, when this
+# module loads, and `t()` answers in whatever language was active then. So `label=` stays a prop,
+# written into the store on each render — which is what makes it follow a language change.
+#
+# **Nothing here persists**, hence the empty list. The usual reason to reach for `field()` is that
+# a half-filled form should survive a reload, but this page is a demonstration of a submit button:
+# a name and an email left in it from last week would be a puzzle, not a convenience.
+const DemoFields = types.model('FormSubmitFields', {
+	name: field(TextFieldStore, { autoComplete: 'name', clearable: no, fullWidth: yes }, [])
+	email: field(TextFieldStore, { type: 'email', autoComplete: 'email', clearable: no, fullWidth: yes }, [])
+})
+
 export tag FormSubmitPage
 	send = createButtonStore(
 		type: 'submit'
@@ -43,8 +66,7 @@ export tag FormSubmitPage
 		retries: 2
 		retryDelay: 1000
 	)
-	values = { name: '', email: '' }
-	errors = {}
+	fields = DemoFields.create({})
 	mode = 'ok'
 	offline = no
 	loggedIn = yes
@@ -72,7 +94,7 @@ export tag FormSubmitPage
 	# waiting (a timeout or a cancel): a slow request can still be stored later.
 	def pretendSend signal, info
 		throw namedError('OfflineError', 'offline') if offline
-		const name = values.name
+		const name = fields.name.value
 		const m = mode
 		new Promise do(resolve, reject)
 			signal.addEventListener('abort') do reject(signal.reason)
@@ -96,19 +118,34 @@ export tag FormSubmitPage
 
 	# --- the form ----------------------------------------------------------------------
 
-	def edit field, value
-		values[field] = value
-		errors[field] = null
+	# `name` rather than `field`: `field` is the imported helper now, and a parameter of that name
+	# would shadow it inside this method.
+	def edit name, value
+		fields[name].update(value: value, validation: 'neutral', errorText: '')
 		key = null # a changed message is a new message
 
+	# What is wrong with what has been entered, by field name. Reads the stores rather than a
+	# second object kept in step with them by hand, which is the point of the model.
 	def check
 		const found = {}
-		found.name = t("formSubmit.demo.errors.nameRequired") unless values.name.trim!
-		if !values.email.trim!
+		found.name = t("formSubmit.demo.errors.nameRequired") unless fields.name.value.trim!
+		if !fields.email.value.trim!
 			found.email = t("formSubmit.demo.errors.emailRequired")
-		elif !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(values.email.trim!)
+		elif !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(fields.email.value.trim!)
 			found.email = t("formSubmit.demo.errors.emailInvalid")
 		found
+
+	# Puts what `check` — or the server — found onto the fields themselves, so each component draws
+	# its own error instead of the page passing one in beside it. Answers how many there were.
+	def showErrors found
+		for own name of fields
+			const problem = found[name] or ''
+			fields[name].update(validation: (problem ? 'invalid' : 'neutral'), errorText: problem)
+		Object.keys(found).length
+
+	def clearFields
+		for own name of fields
+			fields[name].update(value: '', validation: 'neutral', errorText: '')
 
 	# after the next render, so the field is marked first
 	def focusFirstError
@@ -118,18 +155,17 @@ export tag FormSubmitPage
 	def submit
 		message = null
 		queued = no
-		errors = check!
-		return focusFirstError! if Object.keys(errors).length
+		return focusFirstError! if showErrors(check!)
 		key ||= globalThis.crypto..randomUUID ? globalThis.crypto.randomUUID! : String(Math.random!)
-		const name = values.name
+		const name = fields.name.value
 		try
 			const result = await send.run(pretendSend.bind(self), key: key)
 			message = { kind: 'status', text: result..warning ? t("formSubmit.demo.partial", name: name, why: result.warning) : t("formSubmit.demo.thanks", name: name) }
-			values = { name: '', email: '' }
+			clearFields!
 			key = null
 		catch e
 			if e.fields
-				errors = e.fields
+				showErrors(e.fields)
 				focusFirstError!
 			elif e.name == 'AbortError'
 				message = { kind: 'status', text: t("formSubmit.demo.cancelled") }
@@ -161,7 +197,7 @@ export tag FormSubmitPage
 
 	def mount
 		#leave = do(e)
-			if send.pending or values.name or values.email
+			if send.pending or fields.name.value or fields.email.value
 				e.preventDefault!
 				e.returnValue = ''
 		globalThis.addEventListener('beforeunload', #leave)
@@ -213,25 +249,18 @@ export tag FormSubmitPage
 						<fieldset.docs-FormDemo-fields disabled=send.pending>
 							# TextField draws the label, and the error under the field in place of a span
 							# of our own, tied to it for a screen reader; its input is `fs-name-input`.
+							# `store=` carries the value, the validation state and the error text together.
+							# `label=` stays a prop because it is translated: a declared default is
+							# evaluated once when this module loads, so it would not follow a language
+							# change, while a prop is written into the store on every render.
 							<TextField#fs-name.docs-FormDemo-field
+								store=fields.name
 								label=t("formSubmit.demo.name")
-								value=values.name
-								autoComplete='name'
-								validation=(errors.name ? 'invalid' : 'neutral')
-								errorText=(errors.name or '')
-								clearable=no
-								fullWidth=yes
 								@input=(edit('name', e.detail.value) if e.detail)
 							>
 							<TextField#fs-email.docs-FormDemo-field
+								store=fields.email
 								label=t("formSubmit.demo.email")
-								type='email'
-								value=values.email
-								autoComplete='email'
-								validation=(errors.email ? 'invalid' : 'neutral')
-								errorText=(errors.email or '')
-								clearable=no
-								fullWidth=yes
 								@input=(edit('email', e.detail.value) if e.detail)
 							>
 						<div.docs-FormDemo-actions>

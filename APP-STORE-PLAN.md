@@ -225,6 +225,75 @@ by accident.
 Stages 1 to 3 are the valuable half: they remove a bug class and give the IDE its mechanism. Stages 5
 to 7 are tidying that can wait if something more interesting appears.
 
+### Stage 4 was not done, and the reason is here rather than in a commit message
+
+Everything except `theme.activeId` has landed. That one was left, and it should not be picked up
+again without reading this first.
+
+What moving it would cost:
+
+- **A migration of everyone's saved themes.** `activeId` is part of the payload under the theme
+  key — `{ themes, activeId, applied, history, entries }` — so taking it out means a reader's saved
+  themes either lose which one was open or need `loadThemes` to understand a third shape. It
+  already understands two.
+- **Splitting one document across two trees.** `active`, `name` and `count` are views over
+  `themes` *and* `activeId` together. With the pointer in the app store, each of them reads one
+  tree to index into another, which is the sort of thing that works until an edge case where it
+  does not.
+- **The same test-isolation problem the palette had**, which cost `createColorStudio` an injected
+  slice. `createThemeOverrides(null)` is relied on by seven tests.
+
+What it would buy, today: nothing. `activeId` is already persisted, already excluded from undo
+(`withoutUndo` around every write to it), and already has exactly one reader. The argument for
+moving it is consistency with an IDE that does not exist yet.
+
+So the boundary this plan draws — **documents stay outside the app store** — is better served by
+leaving the pointer with the document it points into, until there is a second kind of document to
+be consistent *with*. When the IDE arrives and projects need the same treatment, do both at once,
+with one migration rather than two.
+
+## What landed, and what the text studio turned up
+
+Everything in the order of work above except stage 4, plus the studio itself:
+
+- `tools`, `colors` and `specs` slices, with per-slice persistence. `colors` took over the key the
+  color studio already wrote to, in the shape it already wrote — a bare array — so a palette
+  collected before the slice existed is still there after it.
+- `ColorStudioStore` no longer holds the palette; it delegates to `app.colors`, injected rather
+  than imported so a test can pass its own and not share one palette with every other test.
+- `specs`, with the load order fixed and tested: URL, then the remembered snapshot, then the
+  spec's defaults. Only what differs from a default is remembered, so changing a default still
+  reaches someone who opened that page once.
+- `field()` in `simba/store-tag`, and `form-submit` converted to it.
+- The text studio, as a tab on the theme page.
+
+Four things worth carrying forward, each of which cost something to find:
+
+**A `field()` default cannot be a translated string.** The defaults are evaluated once, when the
+module loads, so `t()` answers in whatever language was active then and never follows a change.
+Labels stay props. In `form-submit.imba`.
+
+**An edit to the source language is never stale.** `sourceOf` reads the English that the edit has
+just become, so its own hash stops matching the moment it is typed — every English edit reported
+itself as stale instantly. `staleEdits` now answers nothing for the default locale.
+
+**Taking an edit back is two things, and the second does not show.** Removing the record leaves
+i18n-js still holding the merged edit, so the page goes on showing an edit nothing remembers
+making. `forgetText` puts the shipped word back, from what it kept before the first edit, or by
+re-fetching the language's chunk when the edit came from an earlier visit.
+
+**A debounce modifier on a simba component's event silently never fires.** See COMPONENT_NOTES.md;
+the short version is that the component's detailed event is followed by the native one bubbling up,
+a debounce delivers only the last event in the window, and so the handler gets the detail-less one.
+
+### Still to do
+
+The export is a **fragment to paste**, not a rewritten `locales/<code>.ts`. The whole-file rewrite
+has to preserve key order, the `Messages` typing and the comments or the diff is unreadable, and it
+is worth doing once the studio has been used on live copy and the shape of what comes out has
+settled. `editsAsFragment` and `editsAsJson` are in `i18n/export.ts`; a `editsAsLocaleFile` would
+join them.
+
 ## What could go wrong
 
 - **Double-wrapping.** The idempotency guard is the fix, and it needs a test that applies `reactive`

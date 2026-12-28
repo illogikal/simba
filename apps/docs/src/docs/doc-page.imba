@@ -8,8 +8,13 @@ import { VisionFilters, VISION_MODES } from './vision'
 import { CodeEditor } from '../editor/code-editor'
 import { Button } from 'simba/button'
 import { Picker } from 'simba/picker'
+import { VisuallyHidden } from 'simba/visually-hidden'
+import { reactive } from 'simba/store-tag'
 import { t } from '../i18n/index'
 import { inPageLanguage } from './page-words'
+import { app } from '../app.store'
+import { docIds } from './registry'
+import { markComponents, clearComponentMarks, elementAt, measure, stepUp, anyEdge } from './stage-tools'
 
 # labels: t("docPage.tabs.<id>"), t("docPage.backgrounds.<value>")
 const TABS = [
@@ -41,22 +46,84 @@ export tag DocPage
 	background = 'auto'
 	vision = 'none'
 	copied = null
+	# What measure is reporting, or null when the cursor is not over anything in the stage.
+	box = null
 	#specId = null
 	#dispose = null
 	#copyTimer = null
+	# The element measure last reported on, kept so the up key can re-measure from the same place
+	# without the cursor having to move.
+	#at = null
+	#keys = null
 
 	def setupPlayground
 		return if #specId == spec.id
 		#dispose..call!
 		#specId = spec.id
-		playground = createPlayground(spec, globalThis.location.search)
+		playground = createPlayground(spec, globalThis.location.search, app.specs.at(spec.id))
 		#dispose = onSnapshot(playground) do
 			writeUrl!
+			# What the reader left this component set to, so opening it again next week starts
+			# where they were. Only the values that differ from the spec's defaults — see
+			# `remembered` in playground.ts.
+			app.specs.remember(spec.id, playground.remembered)
 			imba.commit!
+		# Hydrating from a remembered snapshot changes what the page shows without going through a
+		# snapshot handler, so the address would still read `/components/button` while the stage
+		# showed something else — and Copy link, which is right there in the toolbar, would hand
+		# someone a link that does not show what the sender is looking at.
+		writeUrl! if playground.query
+
+	def mount
+		#keys = do(e) pageKeydown(e)
+		globalThis.document.addEventListener('keydown', #keys)
 
 	def unmount
 		#dispose..call!
 		#specId = null
+		globalThis.document.removeEventListener('keydown', #keys) if #keys
+		#keys = null
+		# Leaving the page leaves nothing drawn over the next one. The toggles themselves stay on,
+		# deliberately: the whole reason they live on the app store is to survive navigation.
+		box = null
+		#at = null
+
+	# `o` and `m`, as Storybook binds them, listened for on the document rather than the stage:
+	# the stage is not focusable and a reader pressing `o` is almost never pointing at it.
+	#
+	# The guard is the part that matters. This page holds a Monaco editor, a code window, the
+	# options form and the mods filter, so a bare letter has to be ignored whenever it is being
+	# typed into something — otherwise writing "model" into a field flickers the stage three times.
+	def pageKeydown e
+		return if e.metaKey or e.ctrlKey or e.altKey
+		return if typingIn(e.target)
+		if e.key == 'o'
+			app.tools.toggleOutline!
+			markOutline!
+			imba.commit!
+		elif e.key == 'm'
+			app.tools.toggleMeasure!
+			box = null unless app.tools.measure
+			imba.commit!
+		# While measuring, the arrow keys walk up and back down the tree from whatever the cursor
+		# is over — the thing Storybook has no answer for, and the components where measure is
+		# most useful are exactly the nested ones.
+		elif app.tools.measure and #at and (e.key == 'ArrowUp' or e.key == 'ArrowDown')
+			e.preventDefault!
+			e.key == 'ArrowUp' ? app.tools.upOne! : app.tools.downOne!
+			remeasure!
+			imba.commit!
+
+	# Whether a keystroke is going into something the reader is writing in. Monaco renders a real
+	# textarea, so it is caught by the first test; the `contenteditable` and role checks are for
+	# anything that is editable without being an input.
+	def typingIn target
+		return no unless target and target.tagName
+		const tag = target.tagName.toLowerCase()
+		return yes if tag == 'input' or tag == 'textarea' or tag == 'select'
+		return yes if target.isContentEditable
+		return yes if target.closest and target.closest('[contenteditable="true"], .monaco-editor, [role="textbox"]')
+		no
 
 	def writeUrl
 		const query = playground.query
@@ -153,6 +220,73 @@ export tag DocPage
 			continue unless button
 			button.id ||= "{label.id}-button"
 			button.setAttribute('aria-labelledby', "{label.id} {button.id}")
+		markOutline!
+
+	# Puts `.is-component` on simba's own roots in the stage, and takes it off when the toggle goes
+	# off. Runs after every render because the preview rebuilds whenever a prop changes — and
+	# returns early when the toggle is off, so a Table with many rows is not walked for nothing.
+	def markOutline
+		return unless $stage
+		return clearComponentMarks($stage) unless app.tools.outline
+		markComponents($stage, docIds)
+
+	# ---- measure ----------------------------------------------------------------
+	#
+	# Hover-only, as Storybook's is: nothing is selected and nothing persists. `pointermove`
+	# rather than `mouseover`, so moving within one element still re-reads it — a component that
+	# resizes under the cursor should report its new size, not the one it had on entry.
+
+	def measureAt x, y
+		return unless $stage and app.tools.measure
+		const found = elementAt(x, y, $stage)
+		unless found
+			#at = null
+			box = null
+			return
+		#at = found
+		box = measure(stepUp(found, app.tools.up, $stage), $stage, docIds)
+
+	def stageMove e
+		# A new element under the cursor starts again from the innermost, so the up key's depth
+		# never sticks to something the reader has already moved away from.
+		app.tools.atInnermost! if #at and elementAt(e.x, e.y, $stage) != #at
+		measureAt(e.x, e.y)
+
+	def stageLeave
+		#at = null
+		box = null
+
+	# Re-measures the element already under the cursor, for when the depth changes rather than
+	# the cursor.
+	def remeasure
+		return unless $stage and app.tools.measure and #at
+		box = measure(stepUp(#at, app.tools.up, $stage), $stage, docIds)
+
+	# One of the overlay's rectangles, placed where `stage-tools` measured it.
+	def boxStyle at
+		"inset-block-start: {at.top}px; inset-inline-start: {at.left}px; inline-size: {at.width}px; block-size: {at.height}px"
+
+	# A value label against one edge, centred in the gap between the two boxes it measures: the
+	# margin value sits between the margin box and the border box, the padding value between the
+	# border box and the content box.
+	def edgeStyle outer, inner, side
+		if side == 'top'
+			"inset-block-start: {outer.top}px; inset-inline-start: {inner.left}px; inline-size: {inner.width}px; block-size: {inner.top - outer.top}px"
+		elif side == 'bottom'
+			"inset-block-start: {inner.top + inner.height}px; inset-inline-start: {inner.left}px; inline-size: {inner.width}px; block-size: {outer.top + outer.height - inner.top - inner.height}px"
+		elif side == 'left'
+			"inset-block-start: {inner.top}px; inset-inline-start: {outer.left}px; inline-size: {inner.left - outer.left}px; block-size: {inner.height}px"
+		else
+			"inset-block-start: {inner.top}px; inset-inline-start: {inner.left + inner.width}px; inline-size: {outer.left + outer.width - inner.left - inner.width}px; block-size: {inner.height}px"
+
+	# The chip, above or below the element depending which stage edge it is nearest, and never
+	# off the left of the stage — the one direction a long component name can push it.
+	def chipStyle at
+		const left = Math.max(0, at.margin.left)
+		if at.side == 'top'
+			"inset-block-end: {Math.max(0, $stage.clientHeight - at.margin.top)}px; inset-inline-start: {left}px"
+		else
+			"inset-block-start: {at.margin.top + at.margin.height}px; inset-inline-start: {left}px"
 
 	def render
 		setupPlayground!
@@ -200,11 +334,41 @@ export tag DocPage
 							@change=(vision = e.detail.value if e.detail and e.detail.value)
 						>
 					<span.docs-Stage-spacer>
+					# The two inspection aids. `aria-pressed` rather than a label that changes, so a
+					# screen reader hears one name and its state instead of two different buttons.
+					# Two notes, both learned here:
+					#
+					# `ariaPressed`, not `aria-pressed`: on a component tag a dashed attribute compiles
+					# to a property assignment and never reaches the DOM. Button declares the camelCase
+					# name and passes it through to the real <button>. See COMPONENT_NOTES.md.
+					#
+					# And the pressed look is Spectrum's filled treatment rather than CSS of our own.
+					# An outline button is transparent until hover by design, and overriding that from
+					# docs.css means outranking `.spectrum-Button--secondary.spectrum-Button--outline`
+					# — a fight the design system should win. Switching the prop asks for the state
+					# Spectrum already draws.
+					<Button.docs-Stage-tool
+						variant='secondary'
+						treatment=(app.tools.outline ? 'fill' : 'outline')
+						icon='ViewGrid'
+						ariaPressed=(app.tools.outline ? 'true' : 'false')
+						@click=app.tools.toggleOutline!
+					> t('docPage.tools.outline')
+					<Button.docs-Stage-tool
+						variant='secondary'
+						treatment=(app.tools.measure ? 'fill' : 'outline')
+						icon='Ruler'
+						ariaPressed=(app.tools.measure ? 'true' : 'false')
+						@click=app.tools.toggleMeasure!
+					> t('docPage.tools.measure')
 					<Button variant='secondary' treatment='outline' icon='Link' @click=copy(globalThis.location.href, 'link')>
 						copied == 'link' ? t('docPage.linkCopied') : t('docPage.copyLink')
 					<Button variant='secondary' treatment='outline' @click=playground.reset!> t('docPage.reset')
 				<div$stage.docs-Stage-canvas.docs-Stage-canvas--{stageBackground}
+					.docs-Stage-canvas--outlined=app.tools.outline
 					style=(vision == 'none' ? '' : "filter: url(#docs-vision-{vision})")
+					@pointermove=stageMove(e)
+					@pointerleave=stageLeave!
 				>
 					if Preview
 						<{Preview} values=inPageLanguage(spec, playground.valueMap) styleText=styleText change=(do(key, value) changeValue(key, value))>
@@ -222,8 +386,46 @@ export tag DocPage
 					# Only while the Mods tab is showing: it is a second render tree of the whole
 					# component, and no other tab asks anything of it.
 					if Preview and tab == 'mods'
-						<div.docs-Stage-measure aria-hidden='true' inert=yes>
+						<div.docs-Stage-probe aria-hidden='true' inert=yes>
 							<{Preview} values=inPageLanguage(spec, openedValues) styleText=styleText change=(do(key, value) yes)>
+
+				# The box model, drawn over the stage rather than inside the canvas: the canvas can
+				# carry a vision filter, which would both recolour these numbers and make the canvas
+				# the containing block for anything positioned inside it. A sibling avoids both.
+				if box
+					<div.docs-Stage-overlay aria-hidden='true'>
+						# Outermost ring first, so each box draws over the one around it.
+						if anyEdge(box.margins)
+							<div.docs-Measure.docs-Measure--margin style=boxStyle(box.margin)>
+						<div.docs-Measure.docs-Measure--border style=boxStyle(box.border)>
+						if anyEdge(box.paddings)
+							<div.docs-Measure.docs-Measure--padding style=boxStyle(box.padding)>
+						<div.docs-Measure.docs-Measure--content style=boxStyle(box.content)>
+						# Each non-zero margin and padding value against the edge it belongs to.
+						for side in ['top', 'right', 'bottom', 'left']
+							if box.margins[side]
+								<span.docs-Measure-edge.docs-Measure-edge--margin
+									style=edgeStyle(box.margin, box.border, side)
+								> box.margins[side]
+							if box.paddings[side]
+								<span.docs-Measure-edge.docs-Measure-edge--padding
+									style=edgeStyle(box.border, box.content, side)
+								> box.paddings[side]
+						<span.docs-Measure-chip.docs-Measure-chip--{box.side}
+							.is-component=(box.componentId isnt null)
+							style=chipStyle(box)
+						>
+							<span.docs-Measure-name> box.name
+							<span.docs-Measure-size> "{box.width} × {box.height}"
+
+				# Said once per element rather than on every pointer move, so a screen reader is
+				# told what is being measured without being read a stream of numbers.
+				<VisuallyHidden role='status' aria-live='polite'>
+					if box
+						if app.tools.up > 0
+							t('docPage.tools.parent', name: box.name, depth: app.tools.up)
+						else
+							t('docPage.tools.reading', name: box.name, width: box.width, height: box.height)
 
 			<div.docs-DocTabs role='tablist' aria-label=t('docPage.sections') @keydown=tabKeydown>
 				for item in TABS
@@ -262,3 +464,5 @@ export tag DocPage
 					<ApiTable spec=spec>
 				elif tab == 'mods'
 					<ModsPanel playground=playground previewRoot=$stage>
+
+reactive(DocPage)

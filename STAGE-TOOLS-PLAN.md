@@ -225,3 +225,32 @@ One to three are a morning and stand on their own. Four and five are the real wo
 - **Should the two toggles show in the URL?** The stage already round-trips preset, background and
   vision through the query, so a link can carry a broken layout to someone else. These are a habit
   rather than a state of the component, which is the argument against.
+
+## Built
+
+All six stages. `app.tools` holds `outline`, `measure` and `up`; `stage-tools.ts` holds the walking
+and the arithmetic, tested without a browser; `doc-page.imba` draws it.
+
+Both open questions were answered by building it:
+
+**Measure steps up the tree**, with the arrow keys rather than a modifier, and only through Imba's
+own elements — stepping through a component's wrapper divs one at a time is not what "up" means to
+someone looking at a component. The depth resets whenever the cursor moves to a different element,
+so it never sticks to a stale depth. `stepUp` clamps to what is actually there, so holding the key
+parks at the outermost element.
+
+**The toggles are not in the URL.** They are a habit rather than a state of the component, which is
+the argument the plan already made; nothing found while building it argued the other way.
+
+Two things changed from the plan:
+
+- **The hidden preview was renamed** from `.docs-Stage-measure` to `.docs-Stage-probe`. Two things
+  called measure, one of which must never be measured, is a trap worth not laying.
+- **The pressed look is Spectrum's filled treatment**, asked for by switching the prop, not CSS of
+  our own. An outline button is transparent until hover by design, and overriding that from
+  docs.css means outranking `.spectrum-Button--secondary.spectrum-Button--outline` — a fight the
+  design system should win. Setting the component's `--spectrum-button-background-color-*` hooks
+  does not work either: the outline treatment does not read them for its resting state.
+
+And one Imba trap, recorded in COMPONENT_NOTES.md: `ariaPressed`, not `aria-pressed`. On a component
+tag a dashed attribute compiles to a property assignment and never reaches the DOM.

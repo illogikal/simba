@@ -1,6 +1,8 @@
 import { describe, expect, test } from "bun:test";
 import { readdirSync } from "node:fs";
 import { join } from "node:path";
+// @ts-expect-error Imba module
+import { ColorsModel } from "../src/app.store.imba";
 import { colorDistance, formatColor, harmonies, nearestColors, toHex8 } from "../src/docs/color-tools";
 import {
 	collectVariables,
@@ -151,8 +153,9 @@ describe("color studio", () => {
 	});
 
 	test("store: picking, typing, formats and the palette", () => {
-		const storage = { getItem: () => JSON.stringify(["#ff0000", "not a color"]), setItem: () => {} };
-		const studio = createColorStudio(storage);
+		// The palette is a slice of the app store now, passed in rather than loaded here: the
+		// studio reads and writes it and no longer knows about localStorage at all.
+		const studio = createColorStudio(ColorsModel.create({ palette: ["#ff0000ff"] }));
 		expect(studio.palette.slice()).toEqual(["#ff0000ff"]);
 
 		studio.setHsv(120, 1, 1);
@@ -180,7 +183,7 @@ describe("color studio", () => {
 	});
 
 	test("store: adding every color from an image, skipping those already in the palette", () => {
-		const studio = createColorStudio({ getItem: () => JSON.stringify(["#ff0000"]), setItem: () => {} });
+		const studio = createColorStudio(ColorsModel.create({ palette: ["#ff0000ff"] }));
 		const fromImage = ["#ff0000", "#00ff00", "#0000ff", "#00ff00"];
 		// green is listed twice but added once, so the count is two, not three
 		expect(studio.missingFrom(fromImage)).toBe(2);
@@ -212,20 +215,20 @@ describe("preview page", () => {
 	});
 });
 
-describe("color studio without storage", () => {
-	test("starts with an empty palette where reading localStorage throws (sandboxed frames)", () => {
-		const original = Object.getOwnPropertyDescriptor(globalThis, "localStorage");
-		Object.defineProperty(globalThis, "localStorage", {
-			configurable: true,
-			get() {
-				throw new DOMException("denied", "SecurityError");
-			},
-		});
-		try {
-			expect(createColorStudio().palette.length).toBe(0);
-		} finally {
-			if (original) Object.defineProperty(globalThis, "localStorage", original);
-			else delete (globalThis as { localStorage?: unknown }).localStorage;
-		}
+describe("color studio with no palette attached", () => {
+	// Loading a saved palette is the app store's job now, and `app.store.test.ts` covers reading
+	// it — including from storage that throws. What is left here is the studio's own behaviour
+	// when it has no slice at all: a page that renders before one is attached should draw an
+	// empty palette rather than throw.
+	test("an empty palette, and nothing thrown", () => {
+		const studio = createColorStudio(null);
+		expect(studio.palette.length).toBe(0);
+		expect(studio.inPalette("#ff0000")).toBe(false);
+		expect(studio.paletteText).toBe("");
+		// and the actions are no-ops rather than crashes
+		expect(() => studio.add("#ff0000")).not.toThrow();
+		expect(() => studio.remove("#ff0000")).not.toThrow();
+		expect(() => studio.clearPalette()).not.toThrow();
+		expect(studio.palette.length).toBe(0);
 	});
 });

@@ -46,10 +46,22 @@ export function read<T>(storage: Keeper | null, key: string): T | null {
  * Storage that is full or blocked is passed over rather than thrown: what the page shows is right
  * either way, and the next visit simply starts from the defaults.
  */
-export function keep(node: IAnyStateTreeNode, storage: Keeper | null, key: string, after?: () => void): () => void {
+export function keep(
+	node: IAnyStateTreeNode,
+	storage: Keeper | null,
+	key: string,
+	after?: () => void,
+	/**
+	 * What to write, when it is not the snapshot itself. For a slice that took over a key some
+	 * other store already wrote to, in a shape of its own: the palette was a bare array of colors
+	 * under `simba:palette` before it was a slice, and is still written that way so a reader who
+	 * moves between builds keeps their colors either way.
+	 */
+	shape?: (snapshot: unknown) => unknown,
+): () => void {
 	return onSnapshot(node, (snapshot) => {
 		try {
-			storage?.setItem(key, JSON.stringify(snapshot));
+			storage?.setItem(key, JSON.stringify(shape ? shape(snapshot) : snapshot));
 		} catch {
 			// full, or blocked: nothing to do about it here
 		}

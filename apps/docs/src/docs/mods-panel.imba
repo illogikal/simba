@@ -181,9 +181,9 @@ export tag ModsPanel
 	# The copy doc-page renders off-screen with everything open, which sits inside the stage; the
 	# stage itself when there is no copy. Found rather than passed: a `$ref` declared in one
 	# branch of that page's render and read from another does not come back as an element.
-	def measureRootNow
+	def probeRootNow
 		return previewRoot unless previewRoot
-		previewRoot.querySelector('.docs-Stage-measure') or previewRoot
+		previewRoot.querySelector('.docs-Stage-probe') or previewRoot
 
 	# Every Spectrum element in the tree, the component's own first.
 	#
@@ -200,7 +200,7 @@ export tag ModsPanel
 		ordered.slice(0, 400)
 
 	def measure
-		const root = measureRootNow!
+		const root = probeRootNow!
 		return unless root
 		const elements = measurable(root)
 		return unless elements.length

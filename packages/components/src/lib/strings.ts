@@ -164,7 +164,7 @@ export const strings = {
 	soundFailed: "This sound could not be loaded.",
 	/** what a Dial is called when the page gives it no label */
 	dial: "Dial",
-	/** the menu an ActionGroup with `overflow` folds the buttons that don't fit into */
+	/** what folds away what does not fit: an ActionGroup's `overflow` menu, FontField's extra facets */
 	more: "More",
 };
 

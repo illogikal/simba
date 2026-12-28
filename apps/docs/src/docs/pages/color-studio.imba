@@ -1,6 +1,6 @@
 import { onSnapshot } from 'mobx-state-tree'
 import tinycolor from 'tinycolor2'
-import { createColorStudio, PALETTE_STORAGE_KEY } from './color-studio.store'
+import { createColorStudio } from './color-studio.store'
 import { FORMATS, nearestColors, readableOn } from '../color-tools'
 import { collectVariables, isScaleColorToken } from '../css-vars'
 import { themeOverrides } from '../theme-overrides.store'
@@ -10,6 +10,7 @@ import { theme } from 'simba/theme'
 import { Button } from 'simba/button'
 import { Icon } from 'simba/icon'
 import { Swatch } from 'simba/swatch'
+import { reactive } from 'simba/store-tag'
 import { ActionGroup } from 'simba/action-group'
 import { ActionButton } from 'simba/action-button'
 import { CloseButton } from 'simba/close-button'
@@ -83,11 +84,10 @@ export tag ColorStudioPage
 	def mount
 		readTokens!
 		syncPickers!
-		#off.push onSnapshot(studio) do(snapshot)
-			try
-				globalThis.localStorage.setItem(PALETTE_STORAGE_KEY, JSON.stringify(snapshot.palette))
-			catch
-				null
+		# No localStorage write here any more: the palette is `app.colors`, and the app store keeps
+		# it saved under the same key this page used to write to. What is left is the page's own
+		# business — keeping the three pickers in step with the color.
+		#off.push onSnapshot(studio) do
 			syncPickers!
 			imba.commit!
 		#off.push theme.subscribe do
@@ -275,3 +275,8 @@ export tag ColorStudioPage
 				<p.docs-Help> t("colorStudio.empty")
 
 		<ThemePanel studio=studio names=tokenNames>
+
+# The palette now lives on the app store, in a tree of its own, so `onSnapshot(studio)` no longer
+# hears it change. Reactive instead: it re-renders on any observable this page reads, whichever
+# store it belongs to.
+reactive(ColorStudioPage)

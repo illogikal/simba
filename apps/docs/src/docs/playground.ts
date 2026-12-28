@@ -86,6 +86,24 @@ export function playgroundModel(spec: DocSpec) {
 			get stage() {
 				return spec.stage ? spec.stage(self.valueMap) : "default";
 			},
+			/**
+			 * What is worth remembering between visits: the values that differ from the spec's
+			 * defaults, and the mods, under a key of their own.
+			 *
+			 * Only the differences, deliberately. A snapshot of everything would freeze today's
+			 * defaults into a reader's browser, so changing a default here would never reach
+			 * anyone who had opened that page once. Empty when nothing has been touched, which
+			 * `app.specs.remember` treats as "forget this".
+			 */
+			get remembered(): Record<string, unknown> {
+				const kept: Record<string, unknown> = {};
+				for (const [key, value] of Object.entries(self.valueMap)) {
+					if (!self.isDefault(key)) kept[key] = value;
+				}
+				const mods = Object.fromEntries(self.mods.entries());
+				if (Object.keys(mods).length) kept["--mods"] = mods;
+				return kept;
+			},
 		}))
 		.actions((self) => ({
 			/** Sets one prop from a raw value. Returns false (and changes nothing) if the value doesn't fit. */
@@ -138,6 +156,30 @@ export function playgroundModel(spec: DocSpec) {
 				self.errors = [];
 				self.warnings = [];
 			},
+			/**
+			 * Applies a snapshot saved by `remembered`.
+			 *
+			 * Each value is coerced and checked first, rather than applied as a snapshot: one saved
+			 * months ago may name a prop this component no longer has, or hold a value no longer
+			 * allowed, and `applySnapshot` would throw on the first of those and take the whole
+			 * page down with it. Here a value that no longer fits is passed over, so a stale
+			 * snapshot costs the props that changed rather than the page.
+			 */
+			loadRemembered(saved: Record<string, unknown>) {
+				for (const [key, value] of Object.entries(saved)) {
+					if (key === "--mods") {
+						for (const [name, mod] of Object.entries(value as Record<string, string>)) {
+							if (typeof mod === "string" && mod.trim()) self.mods.set(name, mod.trim());
+						}
+						continue;
+					}
+					const prop = spec.props[key];
+					const result = prop && coerce(prop, value);
+					if (result?.ok) (self.values as any)[key] = result.value;
+				}
+				// Hydrating is not the reader choosing a preset.
+				self.preset = null;
+			},
 			loadQuery(search: string) {
 				for (const [key, value] of new URLSearchParams(search)) {
 					if (key.startsWith("--")) {
@@ -154,8 +196,20 @@ export function playgroundModel(spec: DocSpec) {
 
 export type Playground = Instance<ReturnType<typeof playgroundModel>>;
 
-export function createPlayground(spec: DocSpec, search = ""): Playground {
+/**
+ * A playground for one component, hydrated in a fixed order.
+ *
+ * 1. the spec's own defaults, which the model starts at
+ * 2. `remembered`, what this reader last left the page set to
+ * 3. the URL's query, when there is one
+ *
+ * The URL last, so a shared link always wins: a link that showed something other than what it
+ * said would make every link to this site untrustworthy, which is worth more than anyone's
+ * remembered state. See APP-STORE-PLAN.md.
+ */
+export function createPlayground(spec: DocSpec, search = "", remembered?: Record<string, unknown> | null): Playground {
 	const playground = playgroundModel(spec).create({});
+	if (remembered) playground.loadRemembered(remembered);
 	if (search) playground.loadQuery(search);
 	return playground;
 }

@@ -5,6 +5,7 @@ import '../../lib/press.styles'
 import '../text-field/text-field.styles'
 import { FONT_EXTRA_FACETS, FONT_FACET_MORE, FONT_FACET_NONE, FontFieldStore } from './font-field.store'
 import { connectStore } from '../../lib/store-tag'
+import { strings } from '../../lib/strings'
 import { TextField } from '../text-field/text-field'
 import { ClearButton } from '../clear-button/clear-button'
 import { Popover, createPopoverStore } from '../popover/popover'
@@ -274,7 +275,7 @@ export tag FontField
 								key='more'
 								item=yes
 								icon='More'
-								label=(store.extraSet.length ? "More ({store.extraSet.length})" : 'More')
+								label=(store.extraSet.length ? "{strings.more} ({store.extraSet.length})" : strings.more)
 								@click=toggleList(FONT_FACET_MORE)
 							>
 					# The five parts are only worth setting together because of what they add up to,

@@ -1,4 +1,7 @@
-import { describe, expect, test } from "bun:test";
+import { afterEach, describe, expect, test } from "bun:test";
+// @ts-expect-error Imba module
+import { app } from "../src/app.store.imba";
+import { editText, forgetText, loadLocale, staleEdits, t } from "../src/i18n/index";
 import { asMessages, asTime, fromOverrideKey, hashSource, merge, nest, overrideKey } from "../src/i18n/overrides";
 
 describe("hashing the text an edit was made against", () => {
@@ -85,5 +88,61 @@ describe("times for a file comment", () => {
 
 	test("a real time is a date and a clock, in UTC", () => {
 		expect(asTime(Date.UTC(2026, 11, 26, 18, 30))).toBe("2026-12-26 18:30 UTC");
+	});
+});
+
+describe("editing text, and taking the edit back", () => {
+	const KEY = "app.components";
+
+	afterEach(async () => {
+		await forgetText("en", KEY);
+		await forgetText("de", KEY);
+		app.i18n.clear();
+	});
+
+	test("an edit shows through `t` straight away", () => {
+		const before = t(KEY);
+		editText("en", KEY, "Bits and pieces");
+		expect(t(KEY)).toBe("Bits and pieces");
+		expect(t(KEY)).not.toBe(before);
+	});
+
+	// Taking the record out is only half of it: the edit was merged into i18n-js's own messages,
+	// so without putting the shipped word back the page shows an edit nothing remembers making.
+	test("reverting puts the shipped word back, not just the record", async () => {
+		const before = t(KEY);
+		editText("en", KEY, "Bits and pieces");
+		await forgetText("en", KEY);
+		expect(app.i18n.at("en", KEY)).toBe(null);
+		expect(t(KEY)).toBe(before);
+	});
+
+	test("reverting one edit leaves the others standing", async () => {
+		editText("en", KEY, "One");
+		editText("en", "app.guides", "Two");
+		await forgetText("en", KEY);
+		expect(t("app.guides")).toBe("Two");
+		await forgetText("en", "app.guides");
+	});
+
+	// The source hash is the point of the whole design: a translation written against English that
+	// later changed is quietly wrong, and only a per-string hash can say which ones.
+	test("a translation goes stale when its English changes", async () => {
+		await loadLocale("de");
+		editText("de", KEY, "Bausteine");
+		expect(staleEdits("de").length).toBe(0);
+		// the English it was written against now says something else
+		editText("en", KEY, "Bits and pieces");
+		const stale = staleEdits("de");
+		expect(stale.length).toBe(1);
+		expect(stale[0].override.key).toBe(KEY);
+		expect(stale[0].now).toBe("Bits and pieces");
+	});
+
+	// An edit to the source text *is* the source text, so it cannot be stale against itself —
+	// without this, every English edit reported as stale the instant it was typed.
+	test("an English edit is never stale against itself", () => {
+		editText("en", KEY, "Bits and pieces");
+		expect(staleEdits("en")).toEqual([]);
 	});
 });

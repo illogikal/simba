@@ -12,6 +12,7 @@ import { ColorField } from 'simba/color-field'
 import { Button } from 'simba/button'
 import { Icon } from 'simba/icon'
 import { Tab, Tabs } from 'simba/tabs'
+import { TextPanel } from '../text-panel'
 import { exportCss, exportImba } from '../theme-overrides'
 import { ProgressCircle } from 'simba/progress-circle'
 import { t } from '../../i18n/index'
@@ -481,6 +482,7 @@ export tag ThemePage
 				<Tab value='themes' panel='docs-theme-themes'> t("themePage.themes")
 				<Tab value='theme' panel='docs-theme-theme'> t("themeStudio.title")
 				<Tab value='look' panel='docs-theme-look'> t("themePage.preview")
+				<Tab value='text' panel='docs-theme-text'> t("textStudio.title")
 				<Tab value='history' panel='docs-theme-history'> t("themePage.history")
 
 			if tab == 'themes'
@@ -699,6 +701,16 @@ export tag ThemePage
 					<div.docs-ThemeSamples>
 						<ThemeSamples scheme='light'>
 						<ThemeSamples scheme='dark'>
+
+			if tab == 'text'
+				<div.docs-ThemeTab id='docs-theme-text' role='tabpanel'>
+					# The same base-plus-overrides-plus-export shape as the theme itself, which is
+					# why it lives here rather than on a page of its own: a theme holds what was
+					# changed about Spectrum's variables, this holds what was changed about the
+					# site's words, and both come back out as something to paste into a file.
+					<section.docs-Panel-card aria-label=t('textStudio.title')>
+						<p.docs-Help> t("textStudio.help")
+						<TextPanel>
 
 			if tab == 'history'
 				<div.docs-ThemeTab id='docs-theme-history' role='tabpanel'>

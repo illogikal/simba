@@ -1,6 +1,6 @@
 import { afterEach, describe, expect, test } from "bun:test";
-import { types } from "mobx-state-tree";
-import { connectProps, connectStore, reactive, storeActions, storeWarnings } from "../src/lib/store-tag";
+import { getSnapshot, types } from "mobx-state-tree";
+import { connectProps, connectStore, field, reactive, storeActions, storeWarnings } from "../src/lib/store-tag";
 
 /**
  * `reactive` and `connectStore` replace `render` and `unmount` on a prototype. Applied twice they
@@ -408,5 +408,109 @@ describe("connectProps, sharing connectStore's body", () => {
 		const tag = new Tag() as { label: string; store: { role: string | null } };
 		tag.label = "Sidebar";
 		expect(tag.store.role).toBe("region");
+	});
+});
+
+describe("a component store as a page's field", () => {
+	const TextLike = types
+		.model("TextLike", {
+			value: types.optional(types.string, ""),
+			label: types.optional(types.string, ""),
+			required: types.optional(types.boolean, false),
+			disabled: types.optional(types.boolean, false),
+			validation: types.optional(types.string, "neutral"),
+			errorText: types.optional(types.string, ""),
+		})
+		.actions((self) => ({ ...storeActions(self) }));
+
+	const Fields = types.model("Fields", {
+		iban: field(TextLike, { label: "IBAN", required: true }),
+		memo: field(TextLike, { label: "Memo" }),
+	});
+
+	test("the declared defaults are there from the start", () => {
+		const fields = Fields.create({});
+		expect(fields.iban.label).toBe("IBAN");
+		expect(fields.iban.required).toBe(true);
+		expect(fields.memo.label).toBe("Memo");
+		expect(fields.memo.required).toBe(false);
+	});
+
+	test("only what was entered reaches a snapshot", () => {
+		const fields = Fields.create({});
+		fields.iban.set("value", "GB33BUKB20201555555555");
+		fields.iban.set("disabled", true);
+		fields.iban.set("errorText", "that is not an IBAN");
+		expect(getSnapshot(fields).iban).toEqual({ value: "GB33BUKB20201555555555" });
+	});
+
+	// The trap this helper exists to carry: `types.optional(M, defaults)` applies its defaults only
+	// when the field is ABSENT. After a reload the field is present — it has a value — so without
+	// the preProcessor the declared label comes back empty.
+	test("the defaults survive a round trip, though the field is present in the snapshot", () => {
+		const fields = Fields.create({});
+		fields.iban.set("value", "GB33");
+		const saved = getSnapshot(fields);
+		const again = Fields.create(saved);
+		expect(again.iban.value).toBe("GB33");
+		expect(again.iban.label).toBe("IBAN");
+		expect(again.iban.required).toBe(true);
+	});
+
+	test("what was derived is not restored, so no stale error text flashes", () => {
+		const fields = Fields.create({});
+		fields.iban.set("value", "nope");
+		fields.iban.set("validation", "invalid");
+		fields.iban.set("errorText", "that is not an IBAN");
+		const again = Fields.create(getSnapshot(fields));
+		expect(again.iban.validation).toBe("neutral");
+		expect(again.iban.errorText).toBe("");
+	});
+
+	// A persisted `disabled: true` left over from a request that finished days ago would come back
+	// as a permanently dead control.
+	test("a field disabled mid-request is not disabled after a reload", () => {
+		const fields = Fields.create({});
+		fields.iban.set("disabled", true);
+		expect(Fields.create(getSnapshot(fields)).iban.disabled).toBe(false);
+	});
+
+	test("the list of what persists is the caller's", () => {
+		const Both = types.model("Both", { pair: field(TextLike, {}, ["value", "label"]) });
+		const both = Both.create({});
+		both.pair.set("value", "v");
+		both.pair.set("label", "l");
+		both.pair.set("disabled", true);
+		expect(getSnapshot(both).pair).toEqual({ value: "v", label: "l" });
+	});
+
+	test("a field nobody touched is a snapshot of just its empty value", () => {
+		// `value` is in the list of what persists and it is present, so it is kept — at its
+		// default, which is twelve bytes rather than the whole store
+		expect(getSnapshot(Fields.create({})).memo).toEqual({ value: "" });
+	});
+
+	// Measured, because the twelve-times claim in the doc comment should be checkable. Note that
+	// `getSnapshot` on the field itself is already the processed form, so the comparison has to be
+	// against a bare store in the same state rather than against the same node twice.
+	test("it is much smaller than the whole store", () => {
+		const fields = Fields.create({});
+		const entered = { value: "GB33BUKB20201555555555", validation: "invalid", errorText: "that is not an IBAN" };
+		for (const [key, value] of Object.entries(entered)) fields.iban.set(key, value);
+		const kept = JSON.stringify(getSnapshot(fields).iban).length;
+		const whole = JSON.stringify(getSnapshot(TextLike.create({ label: "IBAN", required: true, ...entered }))).length;
+		expect(kept).toBeLessThan(whole / 2);
+	});
+
+	// Better than throwing, and the reason this is worth a test: a snapshot saved months ago may
+	// name a prop that has since been renamed or removed. It loads, the unknown key is passed over,
+	// and the declared defaults still apply — so a stale save costs that key rather than the page.
+	test("a snapshot naming a field the model no longer has still loads", () => {
+		let fields: ReturnType<typeof Fields.create> | undefined;
+		expect(() => {
+			fields = Fields.create({ iban: { noSuchFieldAnyMore: 1 } } as never);
+		}).not.toThrow();
+		expect(fields?.iban.label).toBe("IBAN");
+		expect(fields?.iban.value).toBe("");
 	});
 });

@@ -4828,6 +4828,30 @@ read `555` at rest, so `=== 555` looks right and breaks the moment something is 
 It does **not** tell a component from its own parts: `button-content-…` carries `__F` as surely as
 `button-…` does, and so does a docs preview tag. See STAGE-TOOLS-PLAN.md for the second half.
 
+## `ariaPressed`, not `aria-pressed`, on a component tag
+
+A dashed attribute on a **component** tag compiles to a property assignment, not `setAttribute`, so
+`<Button aria-pressed=…>` sets a property nothing reads and the attribute never reaches the DOM.
+Button declares the camelCase name and passes it through to the real `<button>` inside:
+
+```imba
+<Button ariaPressed=(on ? 'true' : 'false')>      # reaches the DOM
+<Button aria-pressed=(on ? 'true' : 'false')>     # does nothing, silently
+```
+
+On a **native** element the dashed form is right — `<button aria-selected=…>` works, which is why
+this is easy to get wrong: the same spelling behaves differently either side of a capital letter.
+Card and Swatch already used `ariaPressed`; the stage tools' toggles did not, and the attribute was
+simply absent until a browser check looked for it.
+
+Two consequences worth knowing. The attribute lands on the inner `<button>`, not on the host the
+class is on, so a stylesheet wanting it needs a descendant selector. And where a component has a
+real state for what you are drawing — a pressed toggle is Spectrum's filled treatment — ask for it
+with the prop instead: overriding `.spectrum-Button--secondary.spectrum-Button--outline` from a
+docs stylesheet is a specificity fight the design system should win, and setting the component's
+own `--spectrum-button-background-color-*` hooks does not help, because the outline treatment does
+not read them for its resting state.
+
 ## `fn.debounce(ms)` is not Imba; `@event.debounce(ms)` is
 
 Imba's runtime defines `debounce(t=250)`, `cooldown(t=250)` and `throttle(t=250)` as **event handler
@@ -4848,6 +4872,33 @@ the modifiers, which is why they are all still hand-rolled:
 
 A new handler that genuinely wants one timing should use the modifier rather than a field and a
 `clearTimeout`.
+
+### …but not on a simba component's own event, which the text studio found the hard way
+
+`@input.debounce(200ms)=(change(key, e.detail.value) if e.detail)` on a `<TextField>` **silently
+never runs its body.** It compiles correctly — `{debounce: [200], $_: [fn]}`, with the handler
+state cached on the element, so a loop is not the problem — and the component does emit its event.
+What goes wrong is the order of events.
+
+A simba component re-emits a detailed event of its own, and the browser's native event then bubbles
+up through the same host **after** it. So one keystroke in a TextField delivers two `input` events:
+
+```
+input  detail: { value: "CSS colors, comma Zseparated" }   the component's
+input  detail: 0                                           the native one, bubbling
+```
+
+A debounce delivers **only the last event in the window** — which is the native one, whose `detail`
+is `0`. Every guard of the `if e.detail` kind is then false, and nothing happens. No error, no
+warning: the handler runs and returns immediately.
+
+This is not a reason to avoid the modifier on a plain `<input>`, where there is only one event. On a
+simba component, either leave it undebounced (the text studio writes on every keystroke, which is
+what the store is for) or debounce a method that is called from an undebounced handler, so the
+guard sees the detailed event and only the timing is deferred.
+
+Found in `text-panel.imba`. The symptom to recognise: an editable row that draws correctly, emits
+its events, and changes nothing.
 
 ## `t()` returning an element: measured, and half of it works
 

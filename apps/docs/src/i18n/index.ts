@@ -85,8 +85,45 @@ export function t(key: string, options?: TranslateOptions): string {
  * conveniences: a `%{name}` still interpolates, a plural still picks.
  */
 export function editText(locale: string, key: string, value: string): void {
+	// What it said before the first edit, kept so the edit can be taken back without re-fetching
+	// the language: `i18n.store` merges, so once an edit is in there the shipped word is gone from
+	// i18n-js and there is nothing left to restore from.
+	const at = `${locale}\u0000${key}`;
+	if (!shipped.has(at)) shipped.set(at, i18n.t(key, { locale, defaultValue: "" }));
 	app.i18n.edit(locale, key, value, sourceOf(key));
 	i18n.store({ [locale]: asMessages([{ locale, key, value, source: "", createdAt: 0, updatedAt: 0 }]) });
+}
+
+/** What each edited key said before its first edit this session, by locale and key. */
+const shipped = new Map<string, string>();
+
+/**
+ * Takes an edit back: out of the store, and out of i18n-js so the page shows the shipped word
+ * again rather than the edit it no longer has.
+ *
+ * The second half is the part that is easy to leave out. `app.i18n.forget` removes the record, but
+ * `i18n.store` merged the edit into i18n-js's own messages, so without putting the original back
+ * the page would go on showing an edit that nothing remembers making.
+ *
+ * An edit made in an earlier visit has no remembered original — the store persists, this map does
+ * not — so for that case the language's own chunk is fetched again, which restores every shipped
+ * word in one go. English is the bundled module rather than a chunk, and is restored from it.
+ */
+export async function forgetText(locale: string, key: string): Promise<void> {
+	app.i18n.forget(locale, key);
+	const at = `${locale}\u0000${key}`;
+	const was = shipped.get(at);
+	if (was !== undefined) {
+		shipped.delete(at);
+		i18n.store({ [locale]: asMessages([{ locale, key, value: was, source: "", createdAt: 0, updatedAt: 0 }]) });
+		return;
+	}
+	const fresh = locale === DEFAULT_LOCALE ? en : (await LOCALES[locale]?.load?.())?.default;
+	if (fresh) i18n.store({ [locale]: fresh });
+	// and the edits that are still standing go back on top of it
+	for (const made of app.i18n.forLocale(locale)) {
+		i18n.store({ [locale]: asMessages([made]) });
+	}
 }
 
 /** What a key says in English, which is the text an edit is measured against. */
@@ -94,8 +131,15 @@ export function sourceOf(key: string): string {
 	return i18n.t(key, { locale: DEFAULT_LOCALE, defaultValue: "" });
 }
 
-/** The edits for a language whose English has changed since they were written. */
+/**
+ * The edits for a language whose English has changed since they were written.
+ *
+ * Nothing for English itself. An edit to the source text *is* the source text, so the moment it is
+ * made `sourceOf` answers with the edit and its own hash no longer matches — which would report
+ * every English edit as stale against itself the instant it was typed.
+ */
 export function staleEdits(locale: string) {
+	if (locale === DEFAULT_LOCALE) return [];
 	return app.i18n.staleIn(locale, sourceOf);
 }
 
