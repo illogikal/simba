@@ -54,17 +54,8 @@ global css .spectrum-ColorField-card.spectrum-Popover
 	padding: var(--spectrum-spacing-200)
 	inline-size: max-content
 
-global css .spectrum-ColorField-palette
-	max-inline-size: 192px
-
-global css .spectrum-ColorField-area
-	align-self: center
-
 global css .spectrum-ColorField-track
 	align-self: center
-
-global css .spectrum-ColorField-space
-	inline-size: 192px
 
 global css .spectrum-ColorField-vars
 	display: flex

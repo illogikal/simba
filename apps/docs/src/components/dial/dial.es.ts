@@ -38,6 +38,13 @@ export default {
 		errorText: {
 			description: "Lo que se pone ahí mientras el valor no es válido.",
 		},
+		hideLabel: {
+			description:
+				"La etiqueta da nombre al dial para un lector de pantalla, pero no se muestra, como en el volumen de un reproductor.",
+		},
+		unit: {
+			description: "Se escribe tras el número, se muestra y se lee: % hace que un volumen diga 80 %, no 80.",
+		},
 	},
 	presets: {
 		default: "Por defecto",

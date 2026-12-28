@@ -56,7 +56,17 @@ export type Entry = {
 	readonly label: string;
 	readonly section?: string;
 	readonly disabled?: boolean;
+	/** What the row sorts by, when not its label: a language shown as "Deutsch — German" sorts by German. */
+	readonly sortKey?: string;
 };
+
+/**
+ * Which language a pack that can name things in several names them in: the page's (`page`), each
+ * thing's own (`own`: Deutsch, español, 日本語), or both (`both`: "Deutsch — German"). Only the
+ * languages pack has anything to name in itself; the others take `page` whatever is asked.
+ */
+export const NAME_STYLES = ["page", "own", "both"] as const;
+export type NameStyle = (typeof NAME_STYLES)[number];
 
 export type PackOptions = {
 	/** Which language to name things in. Defaults to the page's. */
@@ -71,6 +81,8 @@ export type PackOptions = {
 	sections?: boolean;
 	/** Sort by label in the locale's own order. On by default; off keeps the pack's order. */
 	sort?: boolean;
+	/** How a pack that can name things in themselves names them (see `NameStyle`). */
+	names?: NameStyle;
 };
 
 const list = (v: string | readonly string[] | undefined): string[] =>
@@ -104,7 +116,7 @@ export function toOptions(entries: readonly Entry[], o: PackOptions = {}): strin
 
 	const collator = new Intl.Collator(o.locale, { sensitivity: "base" });
 	const sorted = (of: Entry[]) =>
-		o.sort === false ? of : of.slice().sort((a, b) => collator.compare(a.label, b.label));
+		o.sort === false ? of : of.slice().sort((a, b) => collator.compare(a.sortKey ?? a.label, b.sortKey ?? b.label));
 
 	// Pinned rows come out in the order they were asked for, not the order they sort in: a page
 	// that writes `first='US,GB'` means US then GB. They are lifted clear of their sections too —

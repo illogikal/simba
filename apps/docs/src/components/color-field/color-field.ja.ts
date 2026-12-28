@@ -82,6 +82,19 @@ export default {
 		open: {
 			description: "ピッカーが開いているかどうか。",
 		},
+		variant: {
+			description: "ピッカーで色相を選ぶ方法：正方形の下のスライダー（area）、または周りのリング（wheel）。",
+		},
+		eyedropper: {
+			description:
+				"画面上のどこからでも色を取るピッカー内のボタン。ブラウザが対応している場合のみ表示されます（Chrome と Edge）。",
+		},
+		recent: {
+			description: "ここで選んだ色を覚えて、新しい順にもう一度表示します。メモリ内のみ。",
+		},
+		recentColors: {
+			description: "覚えている色（新しい順）。ページが値を入れて引き継ぐこともできます。",
+		},
 	},
 	events: {
 		change: "色が決まった（入力し終えた、または選んだ）。",
@@ -99,5 +112,7 @@ export default {
 		invalid: "色ではないもの",
 		sideLabel: "ラベルを横に",
 		disabled: "無効",
+		wheel: "色相をリングで",
+		recent: "最近の色",
 	},
 };

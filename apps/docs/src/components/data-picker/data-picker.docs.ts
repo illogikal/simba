@@ -23,6 +23,7 @@ export const dataPickerDocs = defineDocs({
 		sections: { type: "boolean", default: false, group: "appearance" },
 		locale: { type: "string", default: "", group: "content" },
 		icons: { type: "boolean", default: true, group: "appearance" },
+		names: { type: "enum", options: enumOptions(["page", "own", "both"], "raw"), default: "both", group: "content" },
 	},
 	events: ["input", "change"],
 	presets: [
@@ -36,6 +37,8 @@ export const dataPickerDocs = defineDocs({
 		{ id: "dialing", values: { kind: "dialing-codes", label: "Country code", value: "GB" } },
 		// each currency shows the flag of the country that issues it; shared ones show none
 		{ id: "money", values: { kind: "currencies", label: "Currency", value: "EUR" } },
+		// each language in itself, then in the page's language
+		{ id: "languages", values: { kind: "languages", label: "Language", value: "es" } },
 		{ id: "plain", values: { kind: "countries", label: "Country", icons: false } },
 	],
 	spectrum: { package: "combobox", docs: "combobox" },

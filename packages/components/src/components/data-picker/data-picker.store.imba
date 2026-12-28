@@ -2,6 +2,7 @@ import { types } from 'mobx-state-tree'
 import { storeActions, storeFactory } from '../../lib/store-tag'
 import { ComboBoxStore } from '../combo-box/combo-box.store'
 import { PACK_IDS, packFor } from '../../data/index'
+import { NAME_STYLES } from '../../data/pack'
 import { getIconPack } from '../../lib/icon-packs'
 
 export const DATA_PICKER_KINDS = PACK_IDS
@@ -34,6 +35,10 @@ export const DataPickerStore = types.compose('DataPickerStore', ComboBoxStore, t
 	# Draw the pack's own icon on each row and in the field, where it has one: the country's
 	# flag for countries and dialing codes. Off for a plain list. (`optionIcon` still wins.)
 	icons: types.optional(types.boolean, yes)
+	# How languages are named: in the page's language ('page'), each in itself ('own': Deutsch,
+	# 日本語), or both ('both', the default: "Deutsch — German"), always in the page's order.
+	# Only languages have names of their own; other packs ignore it.
+	names: types.optional(types.enumeration('DataPickerNames', NAME_STYLES), 'both')
 }))
 	.views(do(store)
 		{
@@ -50,6 +55,7 @@ export const DataPickerStore = types.compose('DataPickerStore', ComboBoxStore, t
 					first: store.first
 					sections: store.sections
 					locale: store.locale or undefined
+					names: store.names
 				})
 
 			# The rows' icons: the combo box's own `optionIcon` if it has one, else the pack's (a

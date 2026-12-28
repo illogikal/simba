@@ -7,12 +7,10 @@ import { ColorFieldStore } from './color-field.store'
 import { connectStore } from '../../lib/store-tag'
 import { TextField } from '../text-field/text-field'
 import { Swatch } from '../swatch/swatch'
-import { SwatchGroup } from '../swatch-group/swatch-group'
-import { ColorArea } from '../color-area/color-area'
 import { ColorSlider } from '../color-slider/color-slider'
+import { ColorEditor } from '../color-editor/color-editor'
 import { Popover } from '../popover/popover'
-import { Picker } from '../picker/picker'
-import { COLOR_SPACES, parseColor } from '../../lib/color'
+import { parseColor } from '../../lib/color'
 import { declared, names, referenceChain, resolve, variableNameIn } from '../../lib/css-vars'
 
 export * from './color-field.store'
@@ -23,6 +21,7 @@ export * from './color-field.store'
 #   <ColorField label='Brand' value='#663399'>
 #   <ColorField label='Tint' alpha palette=['#663399', '#2680eb', '#e8833a']>
 #   <ColorField label='Ink' colorSpace='oklch' format='oklch' spacePicker>
+#   <ColorField label='Fill' variant='wheel' recent>
 #
 # All of its data lives in a ColorFieldStore (color-field.store.imba).
 #
@@ -34,18 +33,17 @@ export * from './color-field.store'
 # cursor cannot be typed in.
 #
 # **The swatch at the end is the picker.** It is a real Swatch, pressed like any other, and it
-# opens a popover holding the colors the page offers and a color area with its sliders. The
-# text field and the picker are two ways at the same value, and either can be ignored.
+# opens a popover holding a ColorEditor: the colors the page offers, the recent ones, a color
+# area with a hue slider or a ring (`variant`), an alpha slider, an eyedropper and the space
+# picker. The text field and the picker are two ways at the same value, and either can be
+# ignored. A page that wants the picker always open uses a ColorEditor on its own.
 #
 # `change` carries the color and what it is in every format (`lib/color.ts`'s `colorDetail`);
 # `input` carries the same while a slider is still moving; `open` says the picker went up or
 # came down.
 export tag ColorField
-	# The picker's pieces are told what to show from the field's own value every time it is
-	# drawn, so there is one color here and not four that drift apart.
-	#area = null
-	#hue = null
-	#alpha = null
+	# The picker is told what to show from the field's own value every time it is drawn, so
+	# there is one color here and not two that drift apart.
 	# Whether the space picker's own menu is up. That menu is put at the end of the page, not
 	# inside this popover, so a press on one of its options looks to the popover like a press
 	# outside itself — and choosing a color space would shut the picker the reader is using.
@@ -91,10 +89,6 @@ export tag ColorField
 	# Where each one comes out, for the swatch beside its name.
 	def colorOfVariable name
 		resolve(self, name)
-
-	# The spaces the picker offers, as the Picker takes them: one per line, `value=label`.
-	get spaceOptions
-		COLOR_SPACES.map(do(space) "{space}={space.toUpperCase!}").join('\n')
 
 	# The color the picker should be sitting on: whatever the field holds, or Spectrum's blue
 	# when it holds nothing yet, so the area opens somewhere rather than black.
@@ -221,10 +215,15 @@ export tag ColorField
 		lookUpVariable!
 		emit('change', store.detail)
 
-	def handleSwatchPick e
+	# From the ColorEditor in the popover: a color, and with it the space the reader may have
+	# changed and the recent colors it remembers, which the field keeps so a page can read them.
+	def handleEditor e
 		e.stopPropagation!
-		const color = e.detail and (e.detail.color or e.detail.value)
-		takeColor(color)
+		const detail = e.detail
+		return unless detail and typeof detail == 'object'
+		store.set('colorSpace', detail.colorSpace) if detail.colorSpace and detail.colorSpace != store.colorSpace
+		store.set('recentColors', detail.recent.join('\n')) if Array.isArray(detail.recent)
+		takeColor(detail.color, e.type == 'change') if detail.color
 
 	# Back to an empty field. The focus goes to the writing rather than staying on a button
 	# that has just disappeared, so the next thing typed lands where it is expected.
@@ -237,11 +236,6 @@ export tag ColorField
 	def handleSpaceOpen e
 		e.stopPropagation!
 		#spaceMenuOpen = !!e.detail
-
-	def handleSpace e
-		e.stopPropagation!
-		store.set('colorSpace', e.detail and e.detail.value ? e.detail.value : store.colorSpace)
-		emit('change', store.detail)
 
 	def render
 		const picked = pickedOrDefault
@@ -352,61 +346,21 @@ export tag ColorField
 										<code.spectrum-ColorField-chainStep> step
 									<span.spectrum-ColorField-chainArrow> '→'
 									<code.spectrum-ColorField-chainStep> (store.resolved or 'nothing')
-							if store.showsPalette
-								# The page's own colors first: the ones it uses over and over are
-								# worth one press, and mixing is for the color it has not got.
-								<SwatchGroup.spectrum-ColorField-palette
-									colors=store.palette
-									selected=store.normalised
-									size='M'
-									@change=handleSwatchPick
-								>
-							<ColorArea$area.spectrum-ColorField-area
-								hue=picked.hue
-								x=picked.x
-								y=picked.y
-								alpha=picked.alpha
+							<ColorEditor.spectrum-ColorField-editor
+								value=(store.isVariable ? store.resolved : (store.isColor ? store.value : store.placeholderColor))
+								label=(store.label or 'Color')
 								colorSpace=store.colorSpace
 								format=store.format
-								size='192px'
-								@input=handleArea
-								@change=handleArea
+								variant=store.variant
+								alpha=store.alpha
+								palette=store.palette
+								spacePicker=store.spacePicker
+								eyedropper=store.eyedropper
+								recent=store.recent
+								recentColors=store.recentColors
+								@menu=handleSpaceOpen
+								@input=handleEditor
+								@change=handleEditor
 							>
-							<ColorSlider$hue.spectrum-ColorField-track
-								channel='hue'
-								hue=picked.hue
-								x=picked.x
-								y=picked.y
-								alpha=picked.alpha
-								colorSpace=store.colorSpace
-								format=store.format
-								length='192px'
-								@input=handleArea
-								@change=handleArea
-							>
-							if store.alpha
-								<ColorSlider$alpha.spectrum-ColorField-track
-									channel='alpha'
-									hue=picked.hue
-									x=picked.x
-									y=picked.y
-									alpha=picked.alpha
-									colorSpace=store.colorSpace
-									format=store.format
-									length='192px'
-									@input=handleArea
-									@change=handleArea
-								>
-							if store.spacePicker
-								# Which space the area works in. A page that has decided keeps this
-								# off and sets `colorSpace` itself.
-								<Picker.spectrum-ColorField-space
-									label='Color space'
-									value=store.colorSpace
-									options=spaceOptions
-									size='S'
-									@open=handleSpaceOpen
-									@change=handleSpace
-								>
 
 connectStore(ColorField, ColorFieldStore)

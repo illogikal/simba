@@ -84,6 +84,19 @@ export default {
 		open: {
 			description: "Whether the picker is up.",
 		},
+		variant: {
+			description: "How the picker picks the hue: a slider under the square (area), or a ring around it (wheel).",
+		},
+		eyedropper: {
+			description:
+				"A button in the picker that takes a color from anywhere on the screen. Only drawn where the browser has one (Chrome and Edge).",
+		},
+		recent: {
+			description: "Remember the colors picked here and offer them again, newest first. Kept in memory only.",
+		},
+		recentColors: {
+			description: "The remembered colors, newest first. A page can fill it to carry them over.",
+		},
 	},
 	events: {
 		change: "The color settled: typed and finished with, or picked.",
@@ -101,5 +114,7 @@ export default {
 		invalid: "Not a color",
 		sideLabel: "Label beside it",
 		disabled: "Disabled",
+		wheel: "A ring for the hue",
+		recent: "Recent colors",
 	},
 };

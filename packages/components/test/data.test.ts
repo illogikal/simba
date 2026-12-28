@@ -755,3 +755,34 @@ describe("flags on the country and dialing-code pickers", () => {
 		expect(money.rowIcon("XOF")).toBe("");
 	});
 });
+
+describe("languages named in themselves", () => {
+	test("by default each language is in itself, then in the page's language, in the page's order", async () => {
+		const { languageOptions } = await import("../src/data/languages");
+		const rows = languageOptions({ locale: "en" }).split("\n");
+		expect(rows).toContain("de=Deutsch — German");
+		expect(rows).toContain("ja=日本語 — Japanese");
+		expect(rows).toContain("es=Español — Spanish");
+		// English on an English page says it once
+		expect(rows).toContain("en=English");
+		// sorted by the page's names: German before Japanese before Spanish
+		const at = (v: string) => rows.findIndex((r) => r.startsWith(`${v}=`));
+		expect(at("de")).toBeLessThan(at("ja"));
+		expect(at("ja")).toBeLessThan(at("es"));
+	});
+
+	test("`own` and `page` name them one way only", async () => {
+		const { languageOptions } = await import("../src/data/languages");
+		expect(languageOptions({ locale: "en", names: "own" }).split("\n")).toContain("fr=Français");
+		expect(languageOptions({ locale: "en", names: "page" }).split("\n")).toContain("fr=French");
+		expect(languageOptions({ locale: "de", names: "both" }).split("\n")).toContain("fr=Français — Französisch");
+	});
+
+	test("the DataPicker passes `names` on, and the other packs don't mind it", async () => {
+		const { DataPickerStore } = await import("../src/components/data-picker/data-picker.store.imba");
+		const own = DataPickerStore.create({ kind: "languages", names: "own", locale: "en" });
+		expect(own.packOptions.split("\n")).toContain("ja=日本語");
+		const countries = DataPickerStore.create({ kind: "countries", names: "own", locale: "en" });
+		expect(countries.packOptions.split("\n")).toContain("FR=France");
+	});
+});

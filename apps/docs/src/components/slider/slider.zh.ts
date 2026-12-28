@@ -58,6 +58,12 @@ export default {
 		name: {
 			description: "表单提交该数值（范围模式下为两个数值）时使用的名称。",
 		},
+		hideLabel: {
+			description: "标签为屏幕阅读器命名滑块，但不显示，例如播放器的进度条。",
+		},
+		valueText: {
+			description: "用文字代替数字显示并朗读数值：例如“1:12 / 3:40”而不是“33”。不适用于范围。",
+		},
 	},
 	presets: {
 		fillColor: "自定填充色",

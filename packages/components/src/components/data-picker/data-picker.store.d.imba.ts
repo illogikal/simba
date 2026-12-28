@@ -37,6 +37,7 @@ export interface DataPickerProps {
 	sections: boolean;
 	locale: string;
 	icons: boolean;
+	names: "page" | "own" | "both";
 }
 
 export interface DataPickerInstance extends DataPickerProps, StoreActions<DataPickerProps>, IStateTreeNode {

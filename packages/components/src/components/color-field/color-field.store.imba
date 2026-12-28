@@ -3,6 +3,7 @@ import { storeActions, storeFactory } from '../../lib/store-tag'
 import { COLOR_FORMATS, COLOR_SPACES, colorDetail, formatColor, parseColor } from '../../lib/color'
 import { VALIDATION_STATES } from '../../lib/field'
 import { variableNameIn } from '../../lib/css-vars'
+import { COLOR_EDITOR_VARIANTS } from '../color-editor/color-editor.store'
 
 export const COLOR_FIELD_SIZES = ['S', 'M', 'L', 'XL']
 
@@ -58,6 +59,17 @@ export const ColorFieldStore = types.model('ColorFieldStore', {
 	palette: types.optional(types.string, '')
 	# Whether the reader may change the space in the picker, or it is the page's to decide.
 	spacePicker: types.optional(types.boolean, yes)
+	# How the picker picks the hue: a slider under the square ('area'), or a ring around it
+	# ('wheel'), as Adobe's own apps do.
+	variant: types.optional(types.enumeration('ColorFieldVariant', COLOR_EDITOR_VARIANTS), 'area')
+	# A button in the picker that takes a color from anywhere on the screen, where the browser
+	# has one (Chrome and Edge; elsewhere it isn't drawn).
+	eyedropper: types.optional(types.boolean, yes)
+	# Remember the colors picked here and offer them again in the picker, newest first. Kept in
+	# the store only, so a page decides for itself whether to save them anywhere.
+	recent: types.optional(types.boolean, no)
+	# The remembered colors, newest first, one per line. A page can fill it to carry them over.
+	recentColors: types.optional(types.string, '')
 	# Whether a CSS variable may stand in for a color here. On, `var(--spectrum-blue-900)` is
 	# a value this field accepts and keeps: the swatch shows what it comes out as on the page,
 	# but the text stays the reference, because a page that writes one is asking to follow the

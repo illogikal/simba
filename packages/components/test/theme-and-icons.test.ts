@@ -227,3 +227,37 @@ describe("theme store conventions", () => {
 		expect(theme.state).toEqual({ color: "system", scale: "medium", dir: "ltr", express: false });
 	});
 });
+
+describe("each Icon's ids are its own", () => {
+	test("ids, url() and href references, and SMIL timings all get the prefix", async () => {
+		const { scopeIds } = await import("../src/components/icon/icon-loader");
+		const body =
+			'<circle id="a" fill="url(#g)"/><linearGradient id="g"/><use href="#a"/>' +
+			'<animate id="spinner_x" begin="0;spinner_y.end-0.5s"/><animate id="spinner_y" begin="spinner_x.end"/>';
+		const out = scopeIds(body, "i7");
+		expect(out).toContain('id="i7-a"');
+		expect(out).toContain("url(#i7-g)");
+		expect(out).toContain('href="#i7-a"');
+		expect(out).toContain('begin="0;i7-spinner_y.end-0.5s"');
+		expect(out).toContain('begin="i7-spinner_x.end"');
+		expect(out).not.toMatch(/\sid="(a|g|spinner_x|spinner_y)"/);
+	});
+
+	test("a reference to an id the drawing doesn't have is left alone, and a drawing with no ids is unchanged", async () => {
+		const { scopeIds } = await import("../src/components/icon/icon-loader");
+		expect(scopeIds('<path d="M0 0"/>', "i1")).toBe('<path d="M0 0"/>');
+		expect(scopeIds('<g id="a" fill="url(#elsewhere)"/>', "i1")).toContain("url(#elsewhere)");
+	});
+
+	test("every spinner's timings name only its own ids, so the prefix reaches them all", async () => {
+		const { SPINNERS } = await import("../src/lib/spinners.generated");
+		const { scopeIds } = await import("../src/components/icon/icon-loader");
+		for (const [name, icon] of Object.entries(SPINNERS)) {
+			const out = scopeIds(icon.body, "i9");
+			const ids = new Set([...out.matchAll(/\sid="([\w-]+)"/g)].map((m) => m[1]));
+			for (const m of out.matchAll(/(?:^|[;\s"])([\w-]+)\.(?:begin|end)\b/g)) {
+				expect({ name, ref: m[1], known: ids.has(m[1] as string) }).toEqual({ name, ref: m[1], known: true });
+			}
+		}
+	});
+});

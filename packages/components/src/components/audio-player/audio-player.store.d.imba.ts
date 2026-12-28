@@ -21,6 +21,7 @@ export interface AudioPlayerProps {
 export interface AudioPlayerInstance extends AudioPlayerProps, StoreActions<AudioPlayerProps>, IStateTreeNode {
 	readonly sizeClass: string;
 	readonly buttonSize: string;
+	readonly sliderSize: string;
 	readonly volumeIcon: string;
 	readonly playIcon: string;
 	readonly rateLabel: string;

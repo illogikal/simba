@@ -19,6 +19,10 @@ export const DialStore = types.model('DialStore', {
 	max: types.optional(types.number, 100)
 	step: types.optional(types.number, 1)
 	label: types.optional(types.string, '')
+	# The label names the dial for a screen reader but isn't drawn: a volume knob in a player.
+	hideLabel: types.optional(types.boolean, no)
+	# Written after the number, shown and read out: '%' makes a volume say "80%", not "80".
+	unit: types.optional(types.string, '')
 	# show the number beside the label
 	showValue: types.optional(types.boolean, no)
 	size: types.optional(types.enumeration('DialSize', DIAL_SIZES), 'M')
@@ -74,7 +78,7 @@ export const DialStore = types.model('DialStore', {
 			at < 0 ? 0 : text.length - at - 1
 
 		get valueText
-			store.picked.toFixed(store.decimals)
+			"{store.picked.toFixed(store.decimals)}{store.unit}"
 
 		get accessibleLabel
 			store.label or 'Dial'

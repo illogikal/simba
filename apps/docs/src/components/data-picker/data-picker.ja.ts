@@ -26,6 +26,10 @@ export default {
 			description:
 				"パックに独自のアイコンがあれば各行と欄の中に描きます：国と国際電話番号では国旗、通貨では発行国の国旗。国旗には simba/icon-sets の registerIconSets() が必要です。",
 		},
+		names: {
+			description:
+				"言語の名前の表し方：ページの言語（page）、それぞれの言語自身（own：Deutsch、日本語）、または両方（both：Deutsch — ドイツ語）。並び順は常にページの言語の順です。ほかのリストでは無視されます。",
+		},
 	},
 	presets: {
 		default: "すべての国",
@@ -37,6 +41,7 @@ export default {
 		dialing: "電話の国番号",
 		plain: "国旗なし",
 		money: "通貨",
+		languages: "言語をその言語の名前で",
 	},
 	events: {
 		input: "フィールドに入力している間。",

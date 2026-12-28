@@ -64,6 +64,13 @@ export default {
 		name: {
 			description: "What a form would send the number, or the two numbers, under.",
 		},
+		hideLabel: {
+			description: "The label names the handle for a screen reader but isn't drawn, as on a player's scrubber.",
+		},
+		valueText: {
+			description:
+				"What the value says in words, shown and read out in place of the number: 1:12 of 3:40 rather than 33. Not for a range.",
+		},
 	},
 	presets: {
 		fillColor: "A fill color of its own",

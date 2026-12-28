@@ -83,6 +83,21 @@ export default {
 		open: {
 			description: "Si el selector está abierto.",
 		},
+		variant: {
+			description:
+				"Cómo elige el tono el selector: un control deslizante bajo el cuadrado (area) o un anillo a su alrededor (wheel).",
+		},
+		eyedropper: {
+			description:
+				"Un botón en el selector que toma un color de cualquier parte de la pantalla. Solo aparece donde el navegador lo admite (Chrome y Edge).",
+		},
+		recent: {
+			description:
+				"Recordar los colores elegidos aquí y volver a ofrecerlos, el más reciente primero. Solo en memoria.",
+		},
+		recentColors: {
+			description: "Los colores recordados, el más reciente primero. Una página puede rellenarlo para conservarlos.",
+		},
 	},
 	events: {
 		change: "El color quedó fijado: escrito y terminado, o elegido.",
@@ -100,5 +115,7 @@ export default {
 		invalid: "No es un color",
 		sideLabel: "Etiqueta al lado",
 		disabled: "Desactivado",
+		wheel: "Un anillo para el tono",
+		recent: "Colores recientes",
 	},
 };

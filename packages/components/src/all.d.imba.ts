@@ -31,6 +31,7 @@ export * from "./components/coach-indicator/coach-indicator.imba";
 export * from "./components/coach-mark/coach-mark.imba";
 export * from "./components/code/code.imba";
 export * from "./components/color-area/color-area.imba";
+export * from "./components/color-editor/color-editor.imba";
 export * from "./components/color-field/color-field.imba";
 export * from "./components/color-field-group/color-field-group.imba";
 export * from "./components/color-handle/color-handle.imba";

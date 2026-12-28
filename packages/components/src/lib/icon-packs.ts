@@ -26,7 +26,7 @@
  * 18px and at 24px rather than scaling one drawing. A pack that has one drawing ignores it.
  */
 
-import { parseSvg } from "../components/icon/icon-loader";
+import { parseSvg } from "../components/icon/icon-svg";
 
 export interface IconData {
 	viewBox: string;

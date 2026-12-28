@@ -85,8 +85,14 @@ export tag Tooltip
 	def handleBlur
 		hide!
 
+	# Escape puts an open tooltip away and goes no further: a tooltip inside a popover or a
+	# dialog (the eyedropper's, in a ColorField's picker) would otherwise shut that as well, and
+	# the first Escape should only take away the thing that appeared last. The listener is on the
+	# document in the capture phase (`mount`), so it hears the key before the popover does,
+	# wherever the focus is.
 	def handleKeydown e
 		if e.key == 'Escape' and store.open
+			e.stopPropagation!
 			hide!
 
 	def place
@@ -143,7 +149,7 @@ export tag Tooltip
 	def mount
 		asPopover($popup)
 		#keys = do(e) handleKeydown(e)
-		document.addEventListener('keydown', #keys)
+		document.addEventListener('keydown', #keys, { capture: yes })
 		#reposition = do place! if store.open
 		window.addEventListener('resize', #reposition)
 		window.addEventListener('scroll', #reposition, { capture: yes, passive: yes })
@@ -153,7 +159,7 @@ export tag Tooltip
 		clearTimeout(#timer)
 		clearTimeout(#hideTimer)
 		forget!
-		document.removeEventListener('keydown', #keys)
+		document.removeEventListener('keydown', #keys, { capture: yes })
 		window.removeEventListener('resize', #reposition)
 		window.removeEventListener('scroll', #reposition, { capture: yes })
 

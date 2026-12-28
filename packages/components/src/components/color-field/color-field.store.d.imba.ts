@@ -27,6 +27,10 @@ export interface ColorFieldProps {
 	alpha: boolean;
 	palette: string;
 	spacePicker: boolean;
+	variant: "area" | "wheel";
+	eyedropper: boolean;
+	recent: boolean;
+	recentColors: string;
 	mode: "color" | "hue" | "opacity";
 	variables: boolean;
 	placeholderColor: string;
@@ -49,7 +53,7 @@ export interface ColorFieldInstance extends ColorFieldProps, StoreActions<ColorF
 	readonly isVariable: boolean;
 	readonly chainSteps: string[];
 	readonly showsChain: boolean;
-	readonly picked: unknown;
+	readonly picked: import("../../lib/color").PickedColor;
 	readonly isColor: boolean;
 	readonly isEmpty: boolean;
 	readonly isInvalid: boolean;
@@ -62,7 +66,7 @@ export interface ColorFieldInstance extends ColorFieldProps, StoreActions<ColorF
 	readonly showsClear: boolean;
 	readonly paletteColors: string[];
 	readonly showsPalette: boolean;
-	readonly detail: unknown;
+	readonly detail: import("../../lib/color").ColorDetail & { value: string, color: string, colorSpace: string, recent: string[] };
 	clear: (...args: any[]) => any;
 	typed: (...args: any[]) => any;
 	settle: (...args: any[]) => any;

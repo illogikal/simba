@@ -26,6 +26,10 @@ export default {
 			description:
 				"Dibujar el icono propio del paquete en cada fila y en el campo, donde lo tenga: la bandera del país para países y prefijos telefónicos, y la del país emisor para monedas. Las banderas necesitan registerIconSets() de simba/icon-sets.",
 		},
+		names: {
+			description:
+				"Cómo se nombran los idiomas: en el idioma de la página (page), cada uno en el suyo (own: Deutsch, 日本語) o ambos (both: Deutsch — alemán). Siempre en el orden de la página. Las demás listas lo ignoran.",
+		},
 	},
 	presets: {
 		default: "Todos los países",
@@ -37,6 +41,7 @@ export default {
 		dialing: "Prefijo telefónico del país",
 		plain: "Sin banderas",
 		money: "Moneda",
+		languages: "Idiomas con su propio nombre",
 	},
 	events: {
 		input: "Mientras se escribe en el campo.",

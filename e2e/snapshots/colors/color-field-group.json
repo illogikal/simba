@@ -207,7 +207,14 @@
 			"From the theme": "light ×2, express ×2",
 			"With help text": "light ×2, express ×2"
 		},
-		"spectrum-ColorField-area: rgba(0, 0, 0, 0) | rgb(41, 41, 41) | rgb(41, 41, 41) | rgb(0, 0, 0)": {
+		"spectrum-ColorField-editor: rgba(0, 0, 0, 0) | rgb(41, 41, 41) | rgb(41, 41, 41) | rgb(0, 0, 0)": {
+			"Default": "light ×3, express ×3",
+			"Compact": "light ×4, express ×4",
+			"Up to a limit": "light ×3, express ×3",
+			"From the theme": "light ×2, express ×2",
+			"With help text": "light ×2, express ×2"
+		},
+		"spectrum-ColorEditor-area: rgba(0, 0, 0, 0) | rgb(41, 41, 41) | rgb(41, 41, 41) | rgb(0, 0, 0)": {
 			"Default": "light ×3, express ×3",
 			"Compact": "light ×4, express ×4",
 			"Up to a limit": "light ×3, express ×3",
@@ -288,7 +295,7 @@
 			"From the theme": "light ×4, express ×4",
 			"With help text": "light ×4, express ×4"
 		},
-		"spectrum-ColorField-track: rgba(0, 0, 0, 0) | rgb(41, 41, 41) | rgb(41, 41, 41) | rgb(0, 0, 0)": {
+		"spectrum-ColorEditor-track: rgba(0, 0, 0, 0) | rgb(41, 41, 41) | rgb(41, 41, 41) | rgb(0, 0, 0)": {
 			"Default": "light ×6, express ×6",
 			"Compact": "light ×8, express ×8",
 			"Up to a limit": "light ×6, express ×6",
@@ -341,6 +348,76 @@
 			"Up to a limit": "light ×6, express ×6",
 			"From the theme": "light ×4, express ×4",
 			"With help text": "light ×4, express ×4"
+		},
+		"spectrum-ColorEditor-tools: rgba(0, 0, 0, 0) | rgb(41, 41, 41) | rgb(41, 41, 41) | rgb(0, 0, 0)": {
+			"Default": "light ×3, express ×3",
+			"Compact": "light ×4, express ×4",
+			"Up to a limit": "light ×3, express ×3",
+			"From the theme": "light ×2, express ×2",
+			"With help text": "light ×2, express ×2"
+		},
+		"spectrum-ColorEditor-eyedropperTip: rgba(0, 0, 0, 0) | rgb(41, 41, 41) | rgb(41, 41, 41) | rgb(0, 0, 0)": {
+			"Default": "light ×3, express ×3",
+			"Compact": "light ×4, express ×4",
+			"Up to a limit": "light ×3, express ×3",
+			"From the theme": "light ×2, express ×2",
+			"With help text": "light ×2, express ×2"
+		},
+		"spectrum-ColorEditor-eyedropper: rgba(0, 0, 0, 0) | rgb(41, 41, 41) | rgb(41, 41, 41) | rgb(0, 0, 0)": {
+			"Default": "light ×3, express ×3",
+			"Compact": "light ×4, express ×4",
+			"Up to a limit": "light ×3, express ×3",
+			"From the theme": "light ×2, express ×2",
+			"With help text": "light ×2, express ×2"
+		},
+		"spectrum-ActionButton: rgba(0, 0, 0, 0) | rgba(0, 0, 0, 0) | rgb(41, 41, 41) | rgb(0, 0, 0)": {
+			"Default": "light ×3, express ×3",
+			"Compact": "light ×4, express ×4",
+			"Up to a limit": "light ×3, express ×3",
+			"From the theme": "light ×2, express ×2",
+			"With help text": "light ×2, express ×2"
+		},
+		"spectrum-ActionButton-icon: rgba(0, 0, 0, 0) | rgb(41, 41, 41) | rgb(41, 41, 41) | rgb(41, 41, 41)": {
+			"Default": "light ×3, express ×3",
+			"Compact": "light ×4, express ×4",
+			"Up to a limit": "light ×3, express ×3",
+			"From the theme": "light ×2, express ×2",
+			"With help text": "light ×2, express ×2"
+		},
+		"spectrum-ActionButton-status: rgba(0, 0, 0, 0) | rgb(41, 41, 41) | rgb(41, 41, 41) | rgb(0, 0, 0)": {
+			"Default": "light ×3, express ×3",
+			"Compact": "light ×4, express ×4",
+			"Up to a limit": "light ×3, express ×3",
+			"From the theme": "light ×2, express ×2",
+			"With help text": "light ×2, express ×2"
+		},
+		"spectrum-Tooltip-popup: rgba(0, 0, 0, 0) | rgb(41, 41, 41) | rgb(41, 41, 41) | rgb(0, 0, 0)": {
+			"Default": "light ×3, express ×3",
+			"Compact": "light ×4, express ×4",
+			"Up to a limit": "light ×3, express ×3",
+			"From the theme": "light ×2, express ×2",
+			"With help text": "light ×2, express ×2"
+		},
+		"spectrum-Tooltip: rgb(80, 80, 80) | rgb(255, 255, 255) | rgb(255, 255, 255) | rgb(0, 0, 0)": {
+			"Default": "light ×3, express ×3",
+			"Compact": "light ×4, express ×4",
+			"Up to a limit": "light ×3, express ×3",
+			"From the theme": "light ×2, express ×2",
+			"With help text": "light ×2, express ×2"
+		},
+		"spectrum-Tooltip-label: rgba(0, 0, 0, 0) | rgb(255, 255, 255) | rgb(255, 255, 255) | rgb(0, 0, 0)": {
+			"Default": "light ×3, dark ×3, express ×3",
+			"Compact": "light ×4, dark ×4, express ×4",
+			"Up to a limit": "light ×3, dark ×3, express ×3",
+			"From the theme": "light ×2, dark ×2, express ×2",
+			"With help text": "light ×2, dark ×2, express ×2"
+		},
+		"spectrum-Tooltip-tip: rgb(80, 80, 80) | rgb(255, 255, 255) | rgb(255, 255, 255) | rgb(0, 0, 0)": {
+			"Default": "light ×3, express ×3",
+			"Compact": "light ×4, express ×4",
+			"Up to a limit": "light ×3, express ×3",
+			"From the theme": "light ×2, express ×2",
+			"With help text": "light ×2, express ×2"
 		},
 		"spectrum-ColorFieldGroup-remove: rgba(0, 0, 0, 0) | rgb(41, 41, 41) | rgb(41, 41, 41) | rgb(0, 0, 0)": {
 			"Default": "light ×3, express ×3",
@@ -619,7 +696,14 @@
 			"From the theme": "dark ×2",
 			"With help text": "dark ×2"
 		},
-		"spectrum-ColorField-area: rgba(0, 0, 0, 0) | rgb(219, 219, 219) | rgb(219, 219, 219) | rgb(0, 0, 0)": {
+		"spectrum-ColorField-editor: rgba(0, 0, 0, 0) | rgb(219, 219, 219) | rgb(219, 219, 219) | rgb(0, 0, 0)": {
+			"Default": "dark ×3",
+			"Compact": "dark ×4",
+			"Up to a limit": "dark ×3",
+			"From the theme": "dark ×2",
+			"With help text": "dark ×2"
+		},
+		"spectrum-ColorEditor-area: rgba(0, 0, 0, 0) | rgb(219, 219, 219) | rgb(219, 219, 219) | rgb(0, 0, 0)": {
 			"Default": "dark ×3",
 			"Compact": "dark ×4",
 			"Up to a limit": "dark ×3",
@@ -700,7 +784,7 @@
 			"From the theme": "dark ×4",
 			"With help text": "dark ×4"
 		},
-		"spectrum-ColorField-track: rgba(0, 0, 0, 0) | rgb(219, 219, 219) | rgb(219, 219, 219) | rgb(0, 0, 0)": {
+		"spectrum-ColorEditor-track: rgba(0, 0, 0, 0) | rgb(219, 219, 219) | rgb(219, 219, 219) | rgb(0, 0, 0)": {
 			"Default": "dark ×6",
 			"Compact": "dark ×8",
 			"Up to a limit": "dark ×6",
@@ -753,6 +837,69 @@
 			"Up to a limit": "dark ×6",
 			"From the theme": "dark ×4",
 			"With help text": "dark ×4"
+		},
+		"spectrum-ColorEditor-tools: rgba(0, 0, 0, 0) | rgb(219, 219, 219) | rgb(219, 219, 219) | rgb(0, 0, 0)": {
+			"Default": "dark ×3",
+			"Compact": "dark ×4",
+			"Up to a limit": "dark ×3",
+			"From the theme": "dark ×2",
+			"With help text": "dark ×2"
+		},
+		"spectrum-ColorEditor-eyedropperTip: rgba(0, 0, 0, 0) | rgb(219, 219, 219) | rgb(219, 219, 219) | rgb(0, 0, 0)": {
+			"Default": "dark ×3",
+			"Compact": "dark ×4",
+			"Up to a limit": "dark ×3",
+			"From the theme": "dark ×2",
+			"With help text": "dark ×2"
+		},
+		"spectrum-ColorEditor-eyedropper: rgba(0, 0, 0, 0) | rgb(219, 219, 219) | rgb(219, 219, 219) | rgb(0, 0, 0)": {
+			"Default": "dark ×3",
+			"Compact": "dark ×4",
+			"Up to a limit": "dark ×3",
+			"From the theme": "dark ×2",
+			"With help text": "dark ×2"
+		},
+		"spectrum-ActionButton: rgba(0, 0, 0, 0) | rgba(0, 0, 0, 0) | rgb(219, 219, 219) | rgb(0, 0, 0)": {
+			"Default": "dark ×3",
+			"Compact": "dark ×4",
+			"Up to a limit": "dark ×3",
+			"From the theme": "dark ×2",
+			"With help text": "dark ×2"
+		},
+		"spectrum-ActionButton-icon: rgba(0, 0, 0, 0) | rgb(219, 219, 219) | rgb(219, 219, 219) | rgb(219, 219, 219)": {
+			"Default": "dark ×3",
+			"Compact": "dark ×4",
+			"Up to a limit": "dark ×3",
+			"From the theme": "dark ×2",
+			"With help text": "dark ×2"
+		},
+		"spectrum-ActionButton-status: rgba(0, 0, 0, 0) | rgb(219, 219, 219) | rgb(219, 219, 219) | rgb(0, 0, 0)": {
+			"Default": "dark ×3",
+			"Compact": "dark ×4",
+			"Up to a limit": "dark ×3",
+			"From the theme": "dark ×2",
+			"With help text": "dark ×2"
+		},
+		"spectrum-Tooltip-popup: rgba(0, 0, 0, 0) | rgb(219, 219, 219) | rgb(219, 219, 219) | rgb(0, 0, 0)": {
+			"Default": "dark ×3",
+			"Compact": "dark ×4",
+			"Up to a limit": "dark ×3",
+			"From the theme": "dark ×2",
+			"With help text": "dark ×2"
+		},
+		"spectrum-Tooltip: rgb(109, 109, 109) | rgb(255, 255, 255) | rgb(255, 255, 255) | rgb(0, 0, 0)": {
+			"Default": "dark ×3",
+			"Compact": "dark ×4",
+			"Up to a limit": "dark ×3",
+			"From the theme": "dark ×2",
+			"With help text": "dark ×2"
+		},
+		"spectrum-Tooltip-tip: rgb(109, 109, 109) | rgb(255, 255, 255) | rgb(255, 255, 255) | rgb(0, 0, 0)": {
+			"Default": "dark ×3",
+			"Compact": "dark ×4",
+			"Up to a limit": "dark ×3",
+			"From the theme": "dark ×2",
+			"With help text": "dark ×2"
 		},
 		"spectrum-ColorFieldGroup-remove: rgba(0, 0, 0, 0) | rgb(219, 219, 219) | rgb(219, 219, 219) | rgb(0, 0, 0)": {
 			"Default": "dark ×3",

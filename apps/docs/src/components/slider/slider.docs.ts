@@ -22,6 +22,8 @@ export const sliderDocs = defineDocs({
 		fillColor: { type: "color", default: "", group: "appearance" },
 		label: { type: "string", default: "", example: "Volume", group: "content" },
 		showValue: { type: "boolean", default: true, group: "content" },
+		hideLabel: { type: "boolean", default: false, group: "appearance" },
+		valueText: { type: "string", default: "", group: "content" },
 		sideLabel: { type: "boolean", default: false, group: "appearance" },
 		ticks: { type: "number", default: 0, min: 0, max: 11, step: 1, group: "appearance" },
 		tickLabels: { type: "string", default: "", example: "Low, , , , High", group: "content" },

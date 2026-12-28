@@ -56,11 +56,13 @@ file to change. **Add a line here whenever a component ships with a stand-in, an
 in the same PR that lands the component it was waiting for** — then check the docs page's code
 sample still matches what the component renders.
 
-- [ ] **AudioPlayer** (`audio-player.imba`) — an ActionButton, two native `<input type='range'>`
+- [x] **AudioPlayer** (`audio-player.imba`) — an ActionButton, two native `<input type='range'>`
   and a plain `<button>` for the speed. Wants **Slider** (the scrubber), **Dial** (volume),
   **Well** (the frame) and **Link** (the download); the old `imba-spectrum` one used all four,
   plus WaveSurfer for the waveform. **Dial** has landed, so the volume is the first to go, and
-  the scrubber follows when Slider does.
+  the scrubber follows when Slider does. *(Done: the frame is a Well, the scrubber a Slider
+  (new `hideLabel`, `valueText`), the volume a Dial (new `hideLabel`, `unit`), the download a
+  Link. The speed stays a small text button. The waveform is still to do.)*
 - [x] **AssetCard**, **GalleryCard**, **AssetList** — the selection tick is a hand-drawn mark
   (`asset-card.imba`, `gallery-card.imba`) and a bare `<input type='checkbox'>` on a list row
   (`asset-list.imba`, around the `ticked` handler), because Spectrum's checkbox lives in a
@@ -85,9 +87,13 @@ sample still matches what the component renders.
   *Done: `overflow` folds the crumbs that don't fit into an ActionMenu after the first (Spectrum's
   FolderBreadcrumb icon); the root and the current page stay; picking one follows its link. The
   bare-`<a>`-to-Link item above is still open.*
-- [ ] **ColorPicker**, **SwatchGroup** — the field and the swatches around ColorArea,
+- [x] **ColorPicker**, **SwatchGroup** — the field and the swatches around ColorArea,
   ColorSlider and ColorWheel. Until they exist, `/colors` (the color studio page) is the only
-  place the three are shown working together.
+  place the three are shown working together. *(Done differently: SwatchGroup had already
+  landed, and ColorField already was the picker. Its popover's contents are now
+  **ColorEditor**, which a page can also put on the page itself, always open; ColorField and
+  ColorEditor gained `variant='wheel'`, an eyedropper and recent colors. No separate
+  ColorPicker. `/colors` could move onto ColorEditor.)*
 - [ ] **ActionBar**, **ActionGroup** — the overflow and the tooltips on icon-only buttons wait
   on **Tooltip**; today an icon-only ActionButton carries `aria-label` and nothing visible.
 - [ ] **ComboBox** (`combo-box.imba`) and **DatePicker** (`date-picker.imba`) — each hangs its
@@ -151,8 +157,8 @@ add the example to its page at the same time.
   and `{ hue, color }`. All three take `colorSpace` (hsv or oklch) and `format` (hex, rgb,
   hsl, oklch), and `setColor(text)` takes a color back in, in any CSS syntax. ColorSlider also
   takes `colors` + `position` for a ramp of its own.
-- [ ] **Color picker**, **Swatch group** — the field and the swatches around the three above;
-  also listed under "Swap in components as they land".
+- [x] **Color picker**, **Swatch group** — the field and the swatches around the three above;
+  also listed under "Swap in components as they land". *(ColorField and ColorEditor; see above.)*
 - [ ] **Rating**
 - [ ] **Tags** (removable set)
 - [ ] **File drop zone** — the value is the files.
@@ -207,15 +213,21 @@ add the example to its page at the same time.
   *Done in part: Lucide, Tabler and Phosphor as icon packs (`simba/icon-sets`), and the old
   project's 58 animated spinners as the `spinners` pack, used by `<Loading spinner=…>`. More
   sets proposed in COMPONENT_NOTES ("Icon sets: what to add next").*
-- [ ] **Address form: flags in the country picker** — `<Flag country=… decorative>` beside each
-  country's name, now that Flag exists.
-- [ ] **Keep the icons a site uses close to it.** Icon sets are fetched one icon at a time from
+- [x] **Address form: flags in the country picker** — `<Flag country=… decorative>` beside each
+  country's name, now that Flag exists. *(Done: the countries and dialing-codes packs draw each
+  country's flag on its row and in the field, via ComboBox `optionIcon`, and currencies their
+  issuing country's (none for shared money such as the CFA francs); `icons=false` turns
+  them off. Languages get none on purpose: see COMPONENT_NOTES.)*
+- [x] **Keep the icons a site uses close to it.** Icon sets are fetched one icon at a time from
   jsDelivr unless a `baseUrl` says otherwise. Decide how a site keeps the ones it actually
   draws: (a) its own server fetches an icon from the CDN the first time it's asked for, saves
   it, and serves it from then on (a read-through cache behind `/icon-sets/`), or (b) a service
   worker caches each icon in the browser as it's drawn. (a) helps every visitor and removes the
   run-time dependency on the CDN; (b) needs no server work but helps only the visitor who has
-  already been.
+  already been. *(Done as (a): `simba/icon-cache`, a handler a site's server mounts at
+  `/icon-sets`, with `registerIconSets({ baseUrl: '/icon-sets' })` in the page. (b) is still
+  open if a site without a server wants it. The docs server keeps serving the sets straight
+  from node_modules.)*
 expandable button icon doesn't look right 
 - [x] line height in mods panel should not become a color field
 - [x] table expandable detail row only spans the first column — the table is divs with display: table-*, and a CSS table cell cannot span columns (aria-colspan only tells screen readers); draw the open detail another way so it runs across the whole table

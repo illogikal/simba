@@ -85,6 +85,19 @@ export default {
 		open: {
 			description: "Ob der Wähler offen ist.",
 		},
+		variant: {
+			description: "Wie der Wähler den Farbton wählt: ein Regler unter dem Quadrat (area) oder ein Ring darum (wheel).",
+		},
+		eyedropper: {
+			description:
+				"Eine Schaltfläche im Wähler, die eine Farbe von irgendwo auf dem Bildschirm übernimmt. Nur dort gezeigt, wo der Browser das kann (Chrome und Edge).",
+		},
+		recent: {
+			description: "Die hier gewählten Farben merken und erneut anbieten, die neueste zuerst. Nur im Speicher.",
+		},
+		recentColors: {
+			description: "Die gemerkten Farben, die neueste zuerst. Eine Seite kann sie füllen, um sie mitzunehmen.",
+		},
 	},
 	events: {
 		change: "Die Farbe steht fest: fertig getippt oder ausgewählt.",
@@ -102,5 +115,7 @@ export default {
 		invalid: "Keine Farbe",
 		sideLabel: "Beschriftung daneben",
 		disabled: "Deaktiviert",
+		wheel: "Ein Ring für den Farbton",
+		recent: "Zuletzt verwendete Farben",
 	},
 };
