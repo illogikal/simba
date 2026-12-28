@@ -79,4 +79,8 @@ export default {
 		input: "打鍵ごとに、そのときの中身とともに。",
 		change: "入力が終わったときに、中身とともに。",
 	},
+	slots: {
+		contextualHelp:
+			"ラベルの後ろ（ラベルの外）に表示される ContextualHelp（ⓘ）。そのボタンがフィールド名の一部として読み上げられないようにします。",
+	},
 };

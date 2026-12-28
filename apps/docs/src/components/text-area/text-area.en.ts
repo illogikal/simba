@@ -81,4 +81,8 @@ export default {
 		input: "Every keystroke, with what the area now holds.",
 		change: "When writing stops, with what the area holds.",
 	},
+	slots: {
+		contextualHelp:
+			"A ContextualHelp (the ⓘ) shown after the label, outside it, so its button isn't read as part of the field's name.",
+	},
 };

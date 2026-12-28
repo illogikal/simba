@@ -105,4 +105,8 @@ export default {
 		change: "Eine Zeile wurde gewählt. Das Detail trägt Wert, Beschriftung und Text.",
 		open: "Die Liste hat sich geöffnet oder geschlossen.",
 	},
+	slots: {
+		contextualHelp:
+			"Eine ContextualHelp (das ⓘ) hinter der Beschriftung, außerhalb von ihr, damit ihre Schaltfläche nicht als Teil des Feldnamens vorgelesen wird.",
+	},
 };

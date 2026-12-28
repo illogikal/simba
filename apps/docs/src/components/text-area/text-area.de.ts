@@ -80,4 +80,8 @@ export default {
 		input: "Bei jedem Tastendruck, mit dem jetzigen Inhalt.",
 		change: "Wenn das Tippen endet, mit dem Inhalt des Bereichs.",
 	},
+	slots: {
+		contextualHelp:
+			"Eine ContextualHelp (das ⓘ) hinter der Beschriftung, außerhalb von ihr, damit ihre Schaltfläche nicht als Teil des Feldnamens vorgelesen wird.",
+	},
 };

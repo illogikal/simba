@@ -111,4 +111,8 @@ export default {
 		tags: "Se añadió, quitó o movió una ficha, con toda la fila tal como queda.",
 		open: "La lista se abrió o se cerró.",
 	},
+	slots: {
+		contextualHelp:
+			"Una ContextualHelp (la ⓘ) que aparece tras la etiqueta, fuera de ella, para que su botón no se lea como parte del nombre del campo.",
+	},
 };

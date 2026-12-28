@@ -102,4 +102,8 @@ export default {
 		change: "行が選ばれました。detail に値、表示名、文字が入ります。",
 		open: "リストが開いた、または閉じました。",
 	},
+	slots: {
+		contextualHelp:
+			"ラベルの後ろ（ラベルの外）に表示される ContextualHelp（ⓘ）。そのボタンがフィールド名の一部として読み上げられないようにします。",
+	},
 };

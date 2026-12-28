@@ -32,5 +32,7 @@ export default {
 	},
 	slots: {
 		default: "文字列に代わるラベルの内容。",
+		contextualHelp:
+			"ラベルの後ろ（ラベルの外）に表示される ContextualHelp（ⓘ）。そのボタンがフィールド名の一部として読み上げられないようにします。",
 	},
 };

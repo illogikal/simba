@@ -106,6 +106,8 @@ export tag TextArea
 							disabled=store.disabled
 							forId=inputId
 						>
+							# a ContextualHelp the page gives the area goes beside its name
+							<slot name='contextualHelp' slot='contextualHelp'>
 					if store.countsDown
 						# what is left of the limit, not read out: the area carries `maxlength`,
 						# which a screen reader announces, and a number that changes on every

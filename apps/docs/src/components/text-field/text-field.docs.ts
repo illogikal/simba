@@ -56,7 +56,7 @@ export const textFieldDocs = defineDocs({
 		{ id: "readOnly", values: { label: "Account id", value: "AC-4821", readOnly: true } },
 		{ id: "disabled", values: { label: "Email", value: "ada@example.com", disabled: true } },
 	],
-	slots: [],
+	slots: ["contextualHelp"],
 	binding: {
 		code: ["def save text", "\tform.email = text"],
 		attribute: "@input=(do save($1.detail.value))",

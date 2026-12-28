@@ -8,6 +8,7 @@ import '../../lib/popover.styles'
 import '../calendar/calendar.styles'
 import { DatePickerStore } from './date-picker.store'
 import { connectStore } from '../../lib/store-tag'
+import { markFieldHelp } from '../../lib/field'
 import { HelpText } from '../help-text/help-text'
 import { todayDay } from '../../lib/calendar'
 import { Calendar } from '../calendar/calendar'
@@ -134,6 +135,9 @@ export tag DatePicker
 	def mount
 		store.setToday(todayDay()) unless store.today
 
+	def rendered
+		markFieldHelp($help, $labelRow)
+
 	<self.spectrum-DatePicker-host
 		.is-full-width=store.fullWidth
 		.is-range=store.range
@@ -142,8 +146,14 @@ export tag DatePicker
 		# A required field's label carries Spectrum's asterisk, which is the FieldLabel's to draw.
 		if store.label and store.required
 			<FieldLabel label=store.label size=store.size required=yes forId=(self.id or '')>
+				<slot name='contextualHelp' slot='contextualHelp'>
 		elif store.label
-			<label.spectrum-FieldLabel.spectrum-DatePicker-label for=(self.id or '')> store.label
+			# the name and its help: no box of its own until there is help, then a row (lib/field.ts)
+			<span$labelRow.isn-FieldLabel-row>
+				<label$fieldLabel.spectrum-FieldLabel.spectrum-DatePicker-label for=(self.id or '')> store.label
+				# a ContextualHelp the page gives the picker goes beside its name (lib/field.ts)
+				<span$help.isn-FieldLabel-help>
+					<slot name='contextualHelp'>
 		<div$wrapper.spectrum-DatePicker.{store.sizeClass}
 			.spectrum-DatePicker--quiet=store.quiet
 			.spectrum-DatePicker--range=store.range

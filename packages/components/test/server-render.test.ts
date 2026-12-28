@@ -3,9 +3,10 @@ import { storeWarnings } from "../src/lib/store-tag";
 import * as fixture from "./server-render.imba";
 
 // the fixture is Imba: no types for it
-const { renderAll, renderSlotted } = fixture as unknown as {
+const { renderAll, renderSlotted, renderFieldHelp } = fixture as unknown as {
 	renderAll(): string;
 	renderSlotted(): string;
+	renderFieldHelp(): string;
 };
 
 storeWarnings.enabled = false;
@@ -57,5 +58,46 @@ describe("a slot passed on to a component inside another one", () => {
 		// and its shapes are real elements: markup set through innerHTML never reaches a page
 		// rendered on a server
 		expect(html).toMatch(/<path d="[^"]+" fill="none" stroke="currentColor"/);
+	});
+});
+
+describe("a field's contextual help (the `contextualHelp` slot)", () => {
+	test("comes after the label, outside it, and the label keeps its words", () => {
+		const html = renderFieldHelp();
+		const fields: Array<[string, string]> = [
+			["app-help-field", "Email"],
+			["app-help-picker", "Country"],
+		];
+		for (const [cls, name] of fields) {
+			const at = html.indexOf(cls);
+			expect(at).toBeGreaterThan(0);
+			const before = html.slice(0, at);
+			// the label is closed before the help starts: the help isn't part of the field's name
+			const label = before.lastIndexOf("<label");
+			expect(before.indexOf("</label>", label)).toBeGreaterThan(label);
+			expect(before.slice(label)).toContain(name);
+			// and it sits in the help wrapper, which the field marks filled
+			const wrapper = before.lastIndexOf('<span class="isn-FieldLabel-help');
+			expect(wrapper).toBeGreaterThan(label);
+			expect(before.slice(wrapper)).toContain("is-filled");
+			expect(before.slice(wrapper)).not.toContain("</span>");
+			// label and help share a row, marked as having help (a row with a box only then)
+			// (a FieldLabel is its own row; Picker, ComboBox and Search wrap theirs in a span)
+			const row = Math.max(
+				before.lastIndexOf('<span class="isn-FieldLabel-row'),
+				before.lastIndexOf("spectrum-FieldLabel-host"),
+			);
+			expect(row).toBeGreaterThan(-1);
+			expect(row).toBeLessThan(label);
+			expect(before.slice(row, label)).toContain("isn-FieldLabel--withHelp");
+		}
+	});
+
+	test("a label without help still has its (empty) wrapper, which CSS hides", () => {
+		const html = renderFieldHelp();
+		const plain = html.slice(html.lastIndexOf("<label", html.indexOf("Plain")));
+		expect(plain).toContain('class="isn-FieldLabel-help');
+		expect(plain).not.toContain("is-filled");
+		expect(plain).not.toContain("withHelp");
 	});
 });

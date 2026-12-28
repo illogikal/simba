@@ -72,4 +72,5 @@ export const searchDocs = defineDocs({
 		attribute: "@search=changed",
 	},
 	events: ["input", "search", "select", "clear", "tags", "open"],
+	slots: ["contextualHelp"],
 });

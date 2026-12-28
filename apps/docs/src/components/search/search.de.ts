@@ -112,4 +112,8 @@ export default {
 		tags: "Ein Chip kam hinzu, fiel weg oder wurde verschoben — mit der ganzen Reihe, wie sie jetzt ist.",
 		open: "Die Liste ging auf oder zu.",
 	},
+	slots: {
+		contextualHelp:
+			"Eine ContextualHelp (das ⓘ) hinter der Beschriftung, außerhalb von ihr, damit ihre Schaltfläche nicht als Teil des Feldnamens vorgelesen wird.",
+	},
 };

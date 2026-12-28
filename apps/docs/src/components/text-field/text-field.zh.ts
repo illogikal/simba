@@ -84,4 +84,7 @@ export default {
 		input: "每次按键时，附带字段当前的内容。",
 		change: "输入结束时，附带字段的内容。",
 	},
+	slots: {
+		contextualHelp: "显示在标签之后（标签之外）的 ContextualHelp（ⓘ），这样它的按钮不会被当作字段名称的一部分读出。",
+	},
 };

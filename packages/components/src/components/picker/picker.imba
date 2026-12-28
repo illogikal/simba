@@ -6,6 +6,7 @@ import '../../lib/press.styles'
 import '../../lib/validation.styles'
 import { PickerStore } from './picker.store'
 import { connectStore } from '../../lib/store-tag'
+import { markFieldHelp } from '../../lib/field'
 import { HelpText } from '../help-text/help-text'
 import { Icon } from '../icon/icon'
 import { Loading } from '../loading/loading'
@@ -158,6 +159,7 @@ export tag Picker
 		pick(store.rows.find(do(item) item.value == value))
 
 	def rendered
+		markFieldHelp($help, $labelRow)
 		# Named by the label and then what it shows, Spectrum's way: "Theme, Light". Set and taken
 		# off here: a dashed attribute given null is written out as the word "null".
 		# Only its own is taken off: a page that names an unlabelled picker by a label of its own
@@ -192,12 +194,18 @@ export tag Picker
 			# draws the label itself, above the button or beside it.
 			if store.label and !store.asButton
 				# Pressing the label goes to the button, as pressing a field's label does.
-				<label.spectrum-FieldLabel.spectrum-Picker-fieldLabel
-					id=labelId
-					.spectrum-FieldLabel--left=store.sideLabel
-					@click=($field and $field.focus!)
-					.{"spectrum-FieldLabel--size{store.size}"}
-				> store.label
+				# the name and its help: no box of its own until there is help, then a row (lib/field.ts)
+				<span$labelRow.isn-FieldLabel-row>
+					<label$fieldLabel.spectrum-FieldLabel.spectrum-Picker-fieldLabel
+						id=labelId
+						.spectrum-FieldLabel--left=store.sideLabel
+						@click=($field and $field.focus!)
+						.{"spectrum-FieldLabel--size{store.size}"}
+					> store.label
+					# a ContextualHelp the page gives the picker goes beside its name, outside the
+					# <label>, so the button's name isn't read as part of the picker's (lib/field.ts)
+					<span$help.isn-FieldLabel-help>
+						<slot name='contextualHelp'>
 			if store.asButton
 				<PickerButton$pickerButton.spectrum-Picker-pickerButton
 					size=store.size

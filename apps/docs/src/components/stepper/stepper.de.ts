@@ -61,4 +61,8 @@ export default {
 	events: {
 		change: "Die Zahl hat sich geändert — durch Druck, Taste oder Tippen.",
 	},
+	slots: {
+		contextualHelp:
+			"Eine ContextualHelp (das ⓘ) hinter der Beschriftung, außerhalb von ihr, damit ihre Schaltfläche nicht als Teil des Feldnamens vorgelesen wird.",
+	},
 };

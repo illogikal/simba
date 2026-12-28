@@ -104,4 +104,8 @@ export default {
 			"Eine Zeile wurde gewählt, mit dem Wert, allen gewählten Werten und den Worten, die die Schaltfläche nun zeigt.",
 		open: "Die Liste ging auf oder zu.",
 	},
+	slots: {
+		contextualHelp:
+			"Eine ContextualHelp (das ⓘ) hinter der Beschriftung, außerhalb von ihr, damit ihre Schaltfläche nicht als Teil des Feldnamens vorgelesen wird.",
+	},
 };

@@ -35,5 +35,7 @@ export default {
 	},
 	slots: {
 		default: "The label's content, in place of the text.",
+		contextualHelp:
+			"A ContextualHelp (the ⓘ) shown after the label, outside it, so its button isn't read as part of the field's name.",
 	},
 };

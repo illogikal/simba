@@ -4,6 +4,7 @@ import './field-label.styles'
 import { FieldLabelStore } from './field-label.store'
 import { connectStore } from '../../lib/store-tag'
 import { uiIcon, uiIconBox } from '../../lib/ui-icons.generated'
+import { markFieldHelp } from '../../lib/field'
 
 export * from './field-label.store'
 
@@ -32,8 +33,23 @@ tag RequiredMark
 #   <FieldLabel label='2 selected'>                     # standing text, a <span>
 #   <FieldLabel label='Email' side='left' size='S'>     # beside the field, not above it
 #
-# Children replace the label text, for a label that needs more than a string.
+# Children replace the label text, for a label that needs more than a string. A ContextualHelp
+# in the `contextualHelp` slot sits after the label, outside the <label> itself, so its button's
+# name doesn't become part of the field's:
+#
+#   <FieldLabel label='Email' forId='email'>
+#       <ContextualHelp slot='contextualHelp' heading='Email' body='Where the receipts go.'>
+#
+# The fields that draw their label with a FieldLabel (TextField, TextArea, Stepper, DatePicker)
+# pass their own `contextualHelp` slot on to it, and Picker, ComboBox and Search draw theirs the
+# same way, so every field takes one.
 export tag FieldLabel
+	# The help sits beside the label only when there is one: an empty slot leaves the label as it
+	# was (a custom element can't ask CSS whether its slot is filled, so it is marked here).
+	def rendered
+		# the tag itself is the row: it becomes a flex row once there is help (lib/field.ts)
+		markFieldHelp($help, self)
+
 	<self.spectrum-FieldLabel-host>
 		if store.labelsAControl
 			<label.spectrum-FieldLabel.{store.sizeClass}.{store.sideClass}
@@ -49,5 +65,7 @@ export tag FieldLabel
 			>
 				<slot> store.label
 				<RequiredMark name=store.asteriskName markClass=store.asteriskClass> if store.required
+		<span$help.isn-FieldLabel-help>
+			<slot name='contextualHelp'>
 
 connectStore(FieldLabel, FieldLabelStore)

@@ -104,4 +104,8 @@ export default {
 		change: "Se eligió una fila. El detalle lleva el valor, su etiqueta y el texto.",
 		open: "La lista se abrió o se cerró.",
 	},
+	slots: {
+		contextualHelp:
+			"Una ContextualHelp (la ⓘ) que aparece tras la etiqueta, fuera de ella, para que su botón no se lea como parte del nombre del campo.",
+	},
 };

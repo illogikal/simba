@@ -93,4 +93,5 @@ export const pickerDocs = defineDocs({
 		attribute: "@change=chose",
 	},
 	events: ["change", "open"],
+	slots: ["contextualHelp"],
 });

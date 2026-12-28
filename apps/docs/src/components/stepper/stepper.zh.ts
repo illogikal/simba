@@ -60,4 +60,7 @@ export default {
 	events: {
 		change: "数字因按下、按键或输入而改变。",
 	},
+	slots: {
+		contextualHelp: "显示在标签之后（标签之外）的 ContextualHelp（ⓘ），这样它的按钮不会被当作字段名称的一部分读出。",
+	},
 };

@@ -105,6 +105,8 @@ export tag Stepper
 		<self.spectrum-Stepper-host>
 			if store.label
 				<FieldLabel.spectrum-Stepper-label label=store.label size=store.size disabled=store.disabled>
+					# a ContextualHelp the page gives the stepper goes beside its name
+					<slot name='contextualHelp' slot='contextualHelp'>
 			<div.spectrum-Stepper.spectrum-Stepper-field.{store.sizeClass}
 				.spectrum-Stepper--quiet=store.quiet
 				.is-invalid=store.isInvalid
