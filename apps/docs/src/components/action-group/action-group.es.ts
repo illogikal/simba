@@ -44,6 +44,10 @@ export default {
 			description:
 				"Muestra el texto de los botones además de sus iconos. Un control de esta demostración, no una propiedad del grupo: cada botón lo decide con `hideLabel`.",
 		},
+		tooltips: {
+			description:
+				"Un botón solo con icono muestra su etiqueta en un tooltip al pasar el puntero y al enfocarlo. Desactívalo si la página pone los suyos.",
+		},
 	},
 	presets: {
 		default: "Predeterminado",

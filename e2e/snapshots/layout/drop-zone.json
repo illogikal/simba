@@ -175,35 +175,35 @@
 			},
 			{
 				"part": "spectrum-DropZone-taken",
-				"top": 36,
-				"height": 149
+				"top": 29,
+				"height": 162
 			},
 			{
 				"part": "spectrum-DropZone-thumb",
-				"top": 36,
-				"width": 103,
-				"height": 77
+				"top": 29,
+				"width": 120,
+				"height": 90
 			},
 			{
 				"part": "spectrum-DropZone-filled",
-				"top": 120,
+				"top": 127,
 				"height": 20
 			},
 			{
 				"part": "spectrum-DropZone-clear",
-				"top": 152,
+				"top": 159,
 				"width": 32,
 				"height": 32
 			},
 			{
 				"part": "spectrum-CloseButton",
-				"top": 152,
+				"top": 159,
 				"width": 32,
 				"height": 32
 			},
 			{
 				"part": "spectrum-CloseButton-UIIcon",
-				"top": 164,
+				"top": 171,
 				"width": 8,
 				"height": 8
 			},
@@ -215,7 +215,7 @@
 			},
 			{
 				"part": "spectrum-UIIcon--medium",
-				"top": 165,
+				"top": 171,
 				"width": 8,
 				"height": 8
 			}

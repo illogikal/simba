@@ -268,6 +268,48 @@ CORS does not disappear. An API that allows no browser origin still needs a prox
 the first thing a backend is genuinely required for. But it stops being the thing that makes
 fetched data unusable before the server exists.
 
+## Already built, and worth reaching for
+
+Things in this repo that the IDE will want, so they are not invented twice. All of them exist and
+are tested; none was written for the IDE.
+
+**`simba/dom`** — `isImbaElement`, `imbaHost`, `ancestorsOf`, `componentIdOf`, `roundByDPR`,
+`sideWithin`, `pointIn`. Built for the stage tools (STAGE-TOOLS-PLAN.md) and they answer the
+canvas's constant questions: what is under the cursor, which component owns it, how to draw a
+selection outline that lands on a device pixel, which side a label faces inside a scrolled panel.
+`ancestorsOf(node, isImbaElement)` with `componentIdOf` is a selection breadcrumb — "Card, Flex,
+Button" — which every builder has.
+
+**`simba/wait`** — `waitForCondition` answers rather than throwing on a timeout, which is exactly
+the sandbox watchdog this plan describes: a frame that may simply never reply. `waitForStable`
+waits for a reading to settle, which is what a canvas that renders in waves needs before anything
+measures it.
+
+**`flatten` / `nest` / `merge`** in `apps/docs/src/i18n/overrides.ts` — a tree to dotted paths and
+back. The document here is a tree, and addressing a node by path or diffing two documents is the
+same operation. They are i18n-shaped only by where they live.
+
+**`cssVars.resolve(element, name)`** in `simba/css-vars` — what a custom property actually computes
+to on a given element. The reason it matters here is not plumbing: an inspector that reports
+`padding 8px (--spectrum-button-padding-y)` tells a reader something only this project's inspector
+could, and raw pixels do not.
+
+**The theme studio's whole shape** — base values, a store of overrides, a lookup that prefers the
+override, an exporter that writes them back, and a hash of the source each override was written
+against so a stale one can be found. That is the document model this plan needs, already proven
+twice: once for CSS variables, once for translations.
+
+### Not built, and worth considering
+
+- **LZ compression plus base64** (`pack_store` in `imba-spectrum`'s `support.imba`) for putting a
+  small document in a URL. A Yjs update is binary, and a share link before any backend exists is
+  precisely the case. Nothing needs it yet.
+- **The `_json` suffix and the `true`/`false`/`yes`/`no` coercion** from
+  `@setPropsFromImbaDataProps`, described below.
+- **`MutationObserver`, a dozen lines of it**, if the canvas ever needs "when an element matching
+  this appears". `imba-spectrum` uses `sentinel-js` for that; a third-party package at v0.0.7 is
+  not worth it for a repo this dependency-light.
+
 ## Prior art for a page described as data
 
 `imba-spectrum`'s `src/lib/config.imba` has `@setPropsFromImbaDataProps`, a decorator that reads

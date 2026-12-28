@@ -57,16 +57,6 @@ function sourceFiles(dir: string, found: string[] = []): string[] {
 	return found;
 }
 
-/** Every leaf key of a messages tree, as the dotted path `t` takes. */
-function leaves(node: unknown, at = "", out: string[] = []): string[] {
-	for (const [key, value] of Object.entries(node as Record<string, unknown>)) {
-		const path = at ? `${at}.${key}` : key;
-		if (typeof value === "string") out.push(path);
-		else if (value && typeof value === "object") leaves(value, path, out);
-	}
-	return out;
-}
-
 /**
  * Every key a file refers to: the literal ones, and a pattern for each built one.
  *
@@ -147,7 +137,9 @@ for (const guide of GUIDES as { key: string }[]) literal.add(guide.key);
 for (const key of seenAnywhere()) literal.add(key);
 
 const en = (await import(join(srcDir, "i18n/locales/en.ts"))).default as Record<string, unknown>;
-const keys = leaves(en);
+// `flatten` lives with the overrides, since the text studio lists the same strings.
+const { flatten } = await import(join(srcDir, "i18n/overrides.ts"));
+const keys = [...flatten(en).keys()];
 
 /** Whether anything in the source can reach this key. */
 function referenced(key: string): boolean {

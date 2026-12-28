@@ -123,6 +123,47 @@ export const strings = {
 	showOptions: "Show options",
 	/** what a Search's list says when nothing it can offer matches what has been typed */
 	noResults: "No results",
+
+	// ColorEditor, and the ColorField that opens one
+	/** what a ColorEditor or ColorField is called when the page gives it no label */
+	color: "Color",
+	/** what a ColorEditor's own colors are called: "{label}: colors", or this alone */
+	colors: "Colors",
+	/** the heading over a ColorEditor's recent colors, and (with "colors") their group's name */
+	recent: "Recent",
+	recentColors: "Recent colors",
+	/** the menu that picks the space a ColorEditor works in */
+	colorSpace: "Color space",
+	/** the button that picks a color from the screen, and its tooltip, which says what it does */
+	eyedropper: "Eyedropper",
+	eyedropperHint: "Pick a color from anywhere on the screen",
+	/** what a ColorField's swatch is called; `{label}` is the field's own label, where it has one */
+	chooseColor: "Choose a color",
+	chooseColorFor: "{label}, choose a color",
+	/** a ColorField's cross for emptying it */
+	clearColor: "Clear the color",
+	/** a ColorField's picker, when the field has no label to name it by */
+	colorPicker: "Color picker",
+	/** a ColorField's list of the page's CSS variables, and what it says when none match */
+	cssVariables: "CSS variables",
+	noVariable: "No variable of that name",
+
+	// AudioPlayer
+	/** what an AudioPlayer is called when the page gives it no label */
+	audioPlayer: "Audio player",
+	play: "Play",
+	pause: "Pause",
+	mute: "Mute",
+	unmute: "Unmute",
+	/** the scrubber; its value reads "1:12 of 3:40", with `of` from Pagination's words */
+	seek: "Seek",
+	volume: "Volume",
+	/** the speed button's name, before the speed itself: "Playback speed, 1.5×" */
+	playbackSpeed: "Playback speed",
+	download: "Download",
+	soundFailed: "This sound could not be loaded.",
+	/** what a Dial is called when the page gives it no label */
+	dial: "Dial",
 };
 
 export type Strings = typeof strings;

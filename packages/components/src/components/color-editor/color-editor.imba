@@ -10,6 +10,7 @@ import { ActionButton } from '../action-button/action-button'
 import { Picker } from '../picker/picker'
 import { Tooltip } from '../tooltip/tooltip'
 import { COLOR_SPACES } from '../../lib/color'
+import { strings } from '../../lib/strings'
 
 export * from './color-editor.store'
 
@@ -100,7 +101,7 @@ export tag ColorEditor
 		const picked = store.picked
 		<self.spectrum-ColorEditor
 			role='group'
-			ariaLabel=(store.label or 'Color')
+			ariaLabel=(store.label or strings.color)
 			.is-disabled=store.disabled
 			style="--mod-color-editor-size: {store.size}"
 		>
@@ -108,17 +109,17 @@ export tag ColorEditor
 				# the page's own colors first: the ones it uses over and over are worth one press
 				<SwatchGroup.spectrum-ColorEditor-palette
 					colors=store.palette
-					label=(store.label ? "{store.label}: colors" : 'Colors')
+					label=(store.label ? "{store.label}: {strings.colors}" : strings.colors)
 					selected=store.normalised
 					size='M'
 					@change=handleSwatch
 				>
 			if store.showsRecent
 				<div.spectrum-ColorEditor-recent>
-					<span.spectrum-ColorEditor-heading ariaHidden='true'> 'Recent'
+					<span.spectrum-ColorEditor-heading ariaHidden='true'> strings.recent
 					<SwatchGroup.spectrum-ColorEditor-recentColors
 						colors=store.recentColors
-						label='Recent colors'
+						label=strings.recentColors
 						selected=store.normalised
 						size='S'
 						@change=handleSwatch
@@ -189,7 +190,7 @@ export tag ColorEditor
 				<div.spectrum-ColorEditor-tools>
 					if store.spacePicker
 						<Picker.spectrum-ColorEditor-space
-							label='Color space'
+							label=strings.colorSpace
 							value=store.colorSpace
 							options=spaceOptions
 							size='S'
@@ -200,10 +201,10 @@ export tag ColorEditor
 					if showsEyedropper
 						# The button is named for what it is; the tooltip says what it does, for
 						# the eye on hover and focus, and for a screen reader as its description.
-						<Tooltip.spectrum-ColorEditor-eyedropperTip label='Pick a color from anywhere on the screen'>
+						<Tooltip.spectrum-ColorEditor-eyedropperTip label=strings.eyedropperHint>
 							<ActionButton.spectrum-ColorEditor-eyedropper
 								icon='Eyedropper'
-								label='Eyedropper'
+								label=strings.eyedropper
 								hideLabel=yes
 								quiet=yes
 								size='S'

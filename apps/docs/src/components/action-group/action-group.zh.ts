@@ -42,6 +42,9 @@ export default {
 			description:
 				"在图标之外同时显示按钮文字。这是本演示的开关，并非组的属性——实际由每个按钮用 `hideLabel` 自行决定。",
 		},
+		tooltips: {
+			description: "仅图标的按钮在悬停和聚焦时以工具提示显示其标签。页面自行设置工具提示时请关闭。",
+		},
 	},
 	presets: {
 		default: "默认",

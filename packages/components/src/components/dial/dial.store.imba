@@ -1,6 +1,7 @@
 import { types } from 'mobx-state-tree'
 import { ariaInvalidFor, VALIDATION_STATES } from '../../lib/field'
 import { storeActions, storeFactory } from '../../lib/store-tag'
+import { strings } from '../../lib/strings'
 
 export const DIAL_SIZES = ['M', 'S']
 
@@ -81,7 +82,7 @@ export const DialStore = types.model('DialStore', {
 			"{store.picked.toFixed(store.decimals)}{store.unit}"
 
 		get accessibleLabel
-			store.label or 'Dial'
+			store.label or strings.dial
 
 		get isValid
 			store.validation == 'valid'

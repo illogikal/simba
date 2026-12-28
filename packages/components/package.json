@@ -23,7 +23,9 @@
 		"./data/*": "./src/data/*.ts",
 		"./icons/*": "./icons/*",
 		"./strings": "./src/lib/strings.ts",
-		"./*": "./src/components/*/*.imba"
+		"./*": "./src/components/*/*.imba",
+		"./dom": "./src/lib/dom.ts",
+		"./wait": "./src/lib/wait.ts"
 	},
 	"files": [
 		"src",

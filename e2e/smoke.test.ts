@@ -13,6 +13,8 @@ import { type Browser, chromium, type Page } from "playwright";
 import { GUIDES } from "../apps/docs/src/docs/guides";
 import { loadAllDocs } from "../apps/docs/src/docs/registry";
 import type { DocSpec } from "../apps/docs/src/docs/spec";
+import { componentIdOf, isImbaElement } from "../packages/components/src/lib/dom";
+import { waitForCondition } from "../packages/components/src/lib/wait";
 import { groupColors, matchFileSnapshot, snapshotIds } from "./file-snapshot";
 
 const docs = await loadAllDocs();
@@ -236,11 +238,71 @@ describe("docs site", () => {
 	test("every preset of every component is on the page at once, each with its label", async () => {
 		const { page, errors } = await open("/preview?view=presets");
 		const cells = page.locator(".docs-PresetCell");
+		// The two reads below used to happen a moment apart — the labels, then the count — and this
+		// page draws in waves: 628 cells expected against 472 labels, 571, 628, depending on what
+		// else the run was doing. Neither number was wrong; they were taken at different times.
+		// So wait until a poll finds every cell labelled, and only then compare the two.
+		const labelled = await waitForCondition(
+			async () => {
+				const total = await cells.count();
+				if (total < docs.length) return false;
+				const named = await page
+					.locator(".docs-PresetCell-label")
+					.evaluateAll((els) => els.filter((el) => (el.textContent ?? "").trim().length > 0).length);
+				return named === total;
+			},
+			{ timeout: 20000 },
+		);
+		expect(labelled).toBe(true);
 		const labels = await page.locator(".docs-PresetCell-label").allTextContents();
 		expect(await cells.count()).toBeGreaterThanOrEqual(docs.length);
 		expect(labels.filter((l) => l.trim().length > 0).length).toBe(await cells.count());
 		// nothing is left empty: every stage drew its component
 		expect(await page.locator(".docs-PresetCell-stage:empty").count()).toBe(0);
+		expect(errors).toEqual([]);
+		await page.close();
+	});
+
+	// `isImbaElement` reads `__F`, and `componentIdOf` drops the two hashed segments Imba adds to a
+	// tag name. Both are assumptions about Imba's internals, and both fail **silently**: an outline
+	// would simply stop picking components out, with nothing to say why. So the shapes are taken
+	// from a real rendered page and the real functions asked about them.
+	//
+	// If this fails after an Imba upgrade, that is what it is for. The verdict below carries the
+	// explanation rather than a bare `expected 0 to be greater than 0`, because the person reading
+	// it will not be the person who wrote this.
+	test("a rendered component is still recognisable as one", async () => {
+		const { page, errors } = await open("/components/button");
+		const nodes = await page.locator(".docs-Stage-canvas").evaluateAll((stages) => {
+			const stage = stages[0] as HTMLElement;
+			return [...stage.querySelectorAll("*")].map((el) => ({
+				tagName: el.tagName,
+				__F: (el as unknown as { __F?: unknown }).__F,
+			}));
+		});
+		const ids = docs.map((d) => d.id);
+		const imba = nodes.filter((n) => isImbaElement(n));
+		const roots = nodes.map((n) => componentIdOf(n as unknown as Element, ids)).filter(Boolean);
+		// the installed version, not the range: the root package.json says `catalog:`, and a
+		// message reading "under imba catalog:" would help nobody
+		const version = JSON.parse(
+			readFileSync(resolve(import.meta.dir, "../node_modules/imba/package.json"), "utf8"),
+		).version;
+		const under = `under imba ${version}. See "lib/dom.ts" in COMPONENT_NOTES.md.`;
+
+		const verdict =
+			nodes.length === 0
+				? `the Button preview rendered nothing, so this test proves neither assumption ${under}`
+				: imba.length === 0
+					? `Imba no longer puts __F on the elements it makes, so isImbaElement answers no for everything and nothing can be outlined or measured ${under}`
+					: imba.length === nodes.length
+						? `every element now looks like one of Imba's, so __F no longer distinguishes them ${under}`
+						: !roots.includes("button")
+							? `a tag name no longer ends in two hashed segments, so componentIdOf cannot tell a component from its parts — the tags seen were ${nodes.map((n) => n.tagName.toLowerCase()).join(", ")} ${under}`
+							: roots.length >= imba.length
+								? `a component's internal <self> roots are being counted as components ${under}`
+								: "ok";
+		expect(verdict).toBe("ok");
 		expect(errors).toEqual([]);
 		await page.close();
 	});
@@ -1634,6 +1696,56 @@ describe("docs site", () => {
 		await page.close();
 	});
 
+	test("an icon-only button in an action group shows its label as a tooltip, once", async () => {
+		const { page, errors } = await open("/components/action-group?iconOnly=true");
+		const button = page.locator(".docs-Stage-canvas .spectrum-ActionButton").first();
+		await button.hover();
+		const tip = page.locator("[role=tooltip]:visible");
+		await tip.first().waitFor({ timeout: 3000 });
+		expect(await tip.count()).toBe(1);
+		expect(await tip.first().innerText()).toBe((await button.getAttribute("aria-label")) ?? "missing");
+		// the tooltip only repeats the name, so it isn't also the button's description
+		expect(await button.getAttribute("aria-describedby")).toBeNull();
+		// and `tooltips=false` leaves them off
+		await page.goto(`${base}/components/action-group?iconOnly=true&tooltips=false`);
+		await page.locator(".docs-Stage-canvas .spectrum-ActionButton").first().hover();
+		await page.waitForTimeout(900);
+		expect(await page.locator("[role=tooltip]:visible").count()).toBe(0);
+		// a toolbar whose buttons the page already wraps in a Tooltip gets one tooltip, not two
+		await page.goto(`${base}/components/toolbar`);
+		await page.locator(".docs-Stage-canvas .spectrum-ActionButton").first().hover();
+		await page.locator("[role=tooltip]:visible").first().waitFor({ timeout: 3000 });
+		expect(await page.locator("[role=tooltip]:visible").count()).toBe(1);
+		expect(errors).toEqual([]);
+		await page.close();
+	});
+
+	test("the color field's picker takes the keyboard in and gives it back", async () => {
+		const { page, errors } = await open("/components/color-field?label=Brand+color&value=%232680eb");
+		const host = page.locator(".docs-Stage-canvas .spectrum-ColorField-host");
+		const swatch = page.locator(".docs-Stage-canvas").getByRole("button", { name: /choose a color/i });
+		const focused = () => page.evaluate(() => document.activeElement?.getAttribute("aria-label") ?? "");
+		await swatch.focus();
+		await page.keyboard.press("Enter");
+		// opened from the swatch, the focus goes into the picker: the square's first input
+		await page.waitForFunction(() => !!document.activeElement?.closest(".spectrum-ColorField-card"));
+		expect(await focused()).toBe("Saturation");
+		// Tab walks the picker's stops and stays inside it
+		await page.keyboard.press("Tab");
+		expect(await focused()).toBe("Brightness");
+		await page.keyboard.press("Tab");
+		expect(await focused()).toBe("Hue");
+		expect(await host.evaluate((el) => el.classList.contains("is-open"))).toBe(true);
+		// Shift-Tab back past the first puts the picker away and the focus on the swatch
+		await page.keyboard.press("Shift+Tab");
+		await page.keyboard.press("Shift+Tab");
+		await page.keyboard.press("Shift+Tab");
+		await page.waitForFunction(() => !document.querySelector(".docs-Stage-canvas .spectrum-ColorField-host.is-open"));
+		expect(await focused()).toMatch(/choose a color/i);
+		expect(errors).toEqual([]);
+		await page.close();
+	});
+
 	test("the color field's picker is a color editor, and takes the field's variant", async () => {
 		const { page, errors } = await open("/components/color-field?label=Brand+color&value=%232680eb&variant=wheel");
 		await page
@@ -3005,6 +3117,94 @@ describe("Audio player behaviour in the page", () => {
 		await page.close();
 	});
 
+	test("the waveform: bars worked out from the sound, played ones in the accent, and a press seeks", async () => {
+		const { page, errors } = await open("/components/audio-player?waveform=true");
+		const player = page.locator(".docs-Stage-canvas .spectrum-AudioPlayer");
+		await page.waitForFunction(
+			() => !document.querySelector(".spectrum-AudioPlayer")!.classList.contains("is-disabled"),
+		);
+		const wave = player.locator(".spectrum-AudioPlayer-waveform");
+		await wave.waitFor({ timeout: 5000 });
+		expect(await wave.getAttribute("aria-hidden")).toBe("true");
+		expect(await player.locator(".spectrum-AudioPlayer-bar").count()).toBe(96);
+		expect(await player.locator(".spectrum-AudioPlayer-bar.is-played").count()).toBe(0);
+		const box = (await wave.boundingBox())!;
+		await page.mouse.click(box.x + box.width / 2, box.y + box.height / 2);
+		await page.waitForFunction(
+			() => (document.querySelector(".spectrum-AudioPlayer audio") as HTMLAudioElement).currentTime > 1.2,
+		);
+		await page.waitForFunction(
+			() => document.querySelectorAll(".docs-Stage-canvas .spectrum-AudioPlayer-bar.is-played").length > 0,
+		);
+		const played = await player.locator(".spectrum-AudioPlayer-bar.is-played").count();
+		expect(played).toBeGreaterThan(40);
+		expect(played).toBeLessThan(56);
+		expect(errors).toEqual([]);
+		await page.close();
+	});
+
+	test("a sound dropped on the Options panel plays in the preview, and the waveform is 25px", async () => {
+		const { page, errors } = await open("/components/audio-player?waveform=true");
+		const player = page.locator(".docs-Stage-canvas .spectrum-AudioPlayer");
+		await player.locator(".spectrum-AudioPlayer-waveform").waitFor({ timeout: 5000 });
+		expect(Math.round((await player.locator(".spectrum-AudioPlayer-waveform").boundingBox())!.height)).toBe(25);
+		// the loudest bar stops short of the edges: four fifths of the height
+		const tallest = await player
+			.locator(".spectrum-AudioPlayer-bar")
+			.evaluateAll((bars) => Math.max(...bars.map((b) => Number(b.getAttribute("height")))));
+		expect(tallest).toBe(80);
+		// a one-second WAV of the browser's own making, chosen in the zone under `src`
+		const wav = await page.evaluate(() => {
+			const rate = 8000;
+			const n = rate;
+			const view = new DataView(new ArrayBuffer(44 + n * 2));
+			const text = (at: number, s: string) => {
+				for (let i = 0; i < s.length; i++) view.setUint8(at + i, s.charCodeAt(i));
+			};
+			text(0, "RIFF");
+			view.setUint32(4, 36 + n * 2, true);
+			text(8, "WAVEfmt ");
+			view.setUint32(16, 16, true);
+			view.setUint16(20, 1, true);
+			view.setUint16(22, 1, true);
+			view.setUint32(24, rate, true);
+			view.setUint32(28, rate * 2, true);
+			view.setUint16(32, 2, true);
+			view.setUint16(34, 16, true);
+			text(36, "data");
+			view.setUint32(40, n * 2, true);
+			for (let i = 0; i < n; i++) view.setInt16(44 + i * 2, Math.sin(i / 10) * 8000 * (i / n), true);
+			return Array.from(new Uint8Array(view.buffer));
+		});
+		await page.locator(".docs-FileDrop input[type=file]").setInputFiles({
+			name: "a-really-long-interview-recording-take-one-final-final-ramp.wav",
+			mimeType: "audio/wav",
+			buffer: Buffer.from(wav),
+		});
+		await page.waitForFunction(() =>
+			document
+				.querySelector(".docs-Stage-canvas .spectrum-AudioPlayer audio")
+				?.getAttribute("src")
+				?.startsWith("blob:"),
+		);
+		await page.waitForFunction(
+			() => document.querySelector(".docs-Stage-canvas .spectrum-AudioPlayer-time")?.textContent === "0:00 / 0:01",
+		);
+		// a name too long for the zone is cut short with an ellipsis, and kept whole in its title
+		const name = page.locator(".docs-FileDrop .spectrum-DropZone-filled");
+		expect(await name.getAttribute("title")).toBe("a-really-long-interview-recording-take-one-final-final-ramp.wav");
+		expect(
+			await name.evaluate((el) => getComputedStyle(el).textOverflow === "ellipsis" && el.scrollWidth > el.clientWidth),
+		).toBe(true);
+		const [zone, text] = await Promise.all([
+			page.locator(".docs-FileDrop .spectrum-DropZone").boundingBox(),
+			name.boundingBox(),
+		]);
+		expect(text!.x + text!.width).toBeLessThanOrEqual(zone!.x + zone!.width);
+		expect(errors).toEqual([]);
+		await page.close();
+	});
+
 	test("built on Well, Slider, Dial and Link: the time and the volume are said in words", async () => {
 		const { page, errors } = await open("/components/audio-player?download=true");
 		const player = page.locator(".docs-Stage-canvas .spectrum-AudioPlayer");
@@ -3021,10 +3221,14 @@ describe("Audio player behaviour in the page", () => {
 		// turning the dial down sets the sound's volume
 		await volume.focus();
 		for (let i = 0; i < 10; i++) await volume.press("ArrowLeft");
-		await page.waitForFunction(
-			() => (document.querySelector(".spectrum-AudioPlayer audio") as HTMLAudioElement).volume < 0.95,
-		);
-		expect(await volume.getAttribute("aria-valuetext")).toBe("90%");
+		// all ten presses land, then the sound and the dial agree (waited for: each press redraws)
+		await page.waitForFunction(() => {
+			const dial = document.querySelector(".docs-Stage-canvas .spectrum-AudioPlayer input[aria-label=Volume]");
+			return dial?.getAttribute("aria-valuetext") === "90%";
+		});
+		expect(
+			await page.evaluate(() => (document.querySelector(".spectrum-AudioPlayer audio") as HTMLAudioElement).volume),
+		).toBeCloseTo(0.9, 2);
 		// the download is a link to the file, saved under its own name
 		const download = player.getByRole("link", { name: "Download" });
 		expect(await download.getAttribute("download")).toMatch(/\.(mp3|wav|ogg|m4a)$/);

@@ -231,6 +231,10 @@ export default {
 	},
 	docs: {
 		aboutProp: "About %{name}",
+		dropFile: {
+			heading: "Drop a sound here",
+			description: "or choose one",
+		},
 		iconName: {
 			label: "Icon",
 		},

@@ -9,6 +9,7 @@ export const audioPlayerDocs = defineDocs({
 		{ id: "default", values: {} },
 		{ id: "labelled", values: { label: "Interview, take 1", download: true } },
 		{ id: "large", values: { size: "L", label: "Interview, take 1" } },
+		{ id: "waveform", values: { label: "Interview, take 1", waveform: true } },
 		{ id: "disabled", values: { disabled: true } },
 	],
 	props: {
@@ -16,6 +17,8 @@ export const audioPlayerDocs = defineDocs({
 			type: "string",
 			default: "",
 			example: "",
+			// a sound of the reader's own, dropped on the Options panel
+			file: "audio/*",
 			group: "content",
 		},
 		label: {
@@ -34,6 +37,11 @@ export const audioPlayerDocs = defineDocs({
 			type: "boolean",
 			default: false,
 			group: "content",
+		},
+		waveform: {
+			type: "boolean",
+			default: false,
+			group: "appearance",
 		},
 		loop: {
 			type: "boolean",

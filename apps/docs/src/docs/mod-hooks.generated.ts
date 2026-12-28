@@ -3091,6 +3091,9 @@ export const MOD_HOOKS: Record<string, ModHook[]> = {
 		{ name: "--mod-toast-text-and-icon-color", section: "own", kind: "color", base: "--mod-toast-text-and-icon-color", state: "" },
 		{ name: "--mod-overlay-animation-duration", section: "global", kind: "motion", base: "--mod-overlay-animation-duration", state: "" },
 	],
+	"audio-player": [
+		{ name: "--mod-audio-player-waveform-height", section: "own", kind: "size", base: "--mod-audio-player-waveform-height", state: "" },
+	],
 	"well": [
 		{ name: "--mod-well-background-color", section: "own", kind: "color", base: "--mod-well-background-color", state: "" },
 		{ name: "--mod-well-border-color", section: "own", kind: "color", base: "--mod-well-border-color", state: "" },

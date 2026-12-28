@@ -95,8 +95,10 @@ export tag Popover
 		if e.key == 'Escape'
 			e.preventDefault!
 			hide(yes)
-		elif e.key == 'Tab'
-			# an overlay is a trap door, not part of the tab order: tabbing away puts it away
+		elif e.key == 'Tab' and !e.defaultPrevented
+			# an overlay is a trap door, not part of the tab order: tabbing away puts it away —
+			# unless what's inside moves the focus itself and says so by preventing the default
+			# (a ColorField's picker steps through its square and sliders with Tab)
 			hide(yes)
 
 	# A press anywhere outside puts it away, the way every other overlay on a page behaves. It

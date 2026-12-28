@@ -11,6 +11,8 @@ import { Slider } from '../slider/slider'
 import { Dial } from '../dial/dial'
 import { Well } from '../well/well'
 import { Link } from '../link/link'
+import { strings } from '../../lib/strings'
+import { loadPeaks } from '../../lib/waveform'
 
 export * from './audio-player.store'
 
@@ -45,8 +47,41 @@ export tag AudioPlayer
 	duration = 0
 	failed = no
 
+	# the waveform's bars, 0 to 1, for the sound they were worked out for
+	peaks = []
+	peaksFor = ''
+
 	get audio
 		$audio
+
+	# Asks for the bars once per sound, only while `waveform` is on.
+	def wantPeaks
+		return unless store.waveform and store.src
+		return if peaksFor == store.src
+		const src = store.src
+		peaksFor = src
+		peaks = []
+		const found = await loadPeaks(src)
+		return unless peaksFor == src
+		peaks = found
+		imba.commit!
+
+	# a bar's height out of 100: at most 80, and at least 4 so a quiet stretch still shows
+	def barHeight peak
+		Math.max(4, peak * 80)
+
+	# A press on the waveform seeks there, as a press on the scrubber does. The bars are a picture
+	# for the eye; the Slider under them is what the keyboard and a screen reader use.
+	def seekWave e
+		return unless usable and $wave
+		const box = $wave.getBoundingClientRect!
+		return unless box.width > 0
+		let fraction = (e.clientX - box.left) / box.width
+		fraction = 1 - fraction if window.getComputedStyle($wave).direction == 'rtl'
+		const to = Math.min(1, Math.max(0, fraction)) * duration
+		currentTime = to
+		audio.currentTime = to
+		imba.commit!
 
 	get ready
 		!failed and store.src != '' and duration > 0
@@ -138,6 +173,7 @@ export tag AudioPlayer
 	# `currentTime` to what it already is would stutter the sound, and calling play() on every
 	# render would fight the user.
 	def rendered
+		wantPeaks!
 		return unless audio
 		# the attribute, not the property: the property gives back the absolute URL the browser
 		# worked out, which never equals the path a page wrote, and setting src again reloads
@@ -161,7 +197,7 @@ export tag AudioPlayer
 		<self.spectrum-AudioPlayer.{store.sizeClass}
 			.is-disabled=idle
 			role='group'
-			ariaLabel=(store.label or 'Audio player')
+			ariaLabel=(store.label or strings.audioPlayer)
 		>
 			<Well.spectrum-AudioPlayer-frame>
 				# `auto`, not `metadata`: a player whose scrubber can be dragged has to be able to
@@ -178,10 +214,29 @@ export tag AudioPlayer
 				>
 				if store.label
 					<div.spectrum-AudioPlayer-label> store.label
+				if store.waveform and peaks.length
+					# one bar per stretch of the sound; those before the playhead in the accent color
+					<svg$wave.spectrum-AudioPlayer-waveform
+						viewBox="0 0 {peaks.length} 100"
+						preserveAspectRatio='none'
+						aria-hidden='true'
+						focusable='false'
+						@pointerdown=seekWave
+					>
+						# The loudest bar takes four fifths of the height, not all of it, so the bars
+						# never touch the edges and a steady sound reads as a band, not a block.
+						for peak, at in peaks
+							<rect.spectrum-AudioPlayer-bar
+								.is-played=((at + 0.5) / peaks.length * 100 <= progress)
+								x=(at + 0.15)
+								width=0.7
+								y=(50 - barHeight(peak) / 2)
+								height=barHeight(peak)
+							>
 				<div.spectrum-AudioPlayer-controls>
 					<ActionButton
 						icon=store.playIcon
-						label=(store.playing ? 'Pause' : 'Play')
+						label=(store.playing ? strings.pause : strings.play)
 						hideLabel=yes
 						quiet=yes
 						size=store.buttonSize
@@ -191,14 +246,14 @@ export tag AudioPlayer
 					>
 					# the time in words for a screen reader — "1:12 of 3:40", not "33"
 					<Slider.spectrum-AudioPlayer-scrubber
-						label='Seek'
+						label=strings.seek
 						hideLabel=yes
 						showValue=no
 						min=0
 						max=100
 						step=0.1
 						value=progress
-						valueText="{elapsedLabel} of {durationLabel}"
+						valueText="{elapsedLabel} {strings.of} {durationLabel}"
 						filled=yes
 						size=store.sliderSize
 						disabled=idle
@@ -208,7 +263,7 @@ export tag AudioPlayer
 					<div.spectrum-AudioPlayer-time> timeLabel
 					<ActionButton
 						icon=store.volumeIcon
-						label=(store.muted ? 'Unmute' : 'Mute')
+						label=(store.muted ? strings.unmute : strings.mute)
 						hideLabel=yes
 						quiet=yes
 						size=store.buttonSize
@@ -217,7 +272,7 @@ export tag AudioPlayer
 						@click=toggleMute
 					>
 					<Dial.spectrum-AudioPlayer-volume
-						label='Volume'
+						label=strings.volume
 						hideLabel=yes
 						unit='%'
 						min=0
@@ -232,7 +287,7 @@ export tag AudioPlayer
 					<button.spectrum-AudioPlayer-rate.spectrum-Pressable
 						type='button'
 						disabled=idle
-						ariaLabel="Playback speed, {store.rateLabel}"
+						ariaLabel="{strings.playbackSpeed}, {store.rateLabel}"
 						@click=stepRate
 					> store.rateLabel
 					if store.download
@@ -244,8 +299,8 @@ export tag AudioPlayer
 							quiet=yes
 							disabled=!ready
 						>
-							<Icon name='Download' size='S' label='Download'>
+							<Icon name='Download' size='S' label=strings.download>
 				if failed
-					<div.spectrum-AudioPlayer-failed role='status'> 'This sound could not be loaded.'
+					<div.spectrum-AudioPlayer-failed role='status'> strings.soundFailed
 
 connectStore(AudioPlayer, AudioPlayerStore)

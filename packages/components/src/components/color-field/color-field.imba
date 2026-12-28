@@ -12,6 +12,7 @@ import { ColorEditor } from '../color-editor/color-editor'
 import { Popover } from '../popover/popover'
 import { parseColor } from '../../lib/color'
 import { declared, names, referenceChain, resolve, variableNameIn } from '../../lib/css-vars'
+import { strings } from '../../lib/strings'
 
 export * from './color-field.store'
 
@@ -149,8 +150,53 @@ export tag ColorField
 		store.setOpen(no)
 		emit('open', no)
 
+	# Pressed on the swatch (by the pointer or the keyboard): the picker opens and the focus goes
+	# into it, as into any dialog, so the keyboard can reach the square and the sliders — the card
+	# is put at the end of the page, and Tab from the swatch went on to the next field instead.
+	# Opening it because a variable is being typed leaves the focus in the text, where it is wanted.
 	def togglePicker
-		store.open ? closePicker! : openPicker!
+		if store.open
+			closePicker!
+		else
+			openPicker!
+			focusPicker!
+
+	# The things in the picker the keyboard can stop on, in order.
+	def pickerStops
+		return [] unless $card
+		const all = $card.querySelectorAll('input:not([disabled]), button:not([disabled]), select:not([disabled]), [href], [tabindex]:not([tabindex="-1"])')
+		Array.from(all).filter(do(el) el.getClientRects!.length > 0)
+
+	# after the card has drawn and been placed: a frame for the render, one for the popover
+	def focusPicker
+		await new Promise(do(done) window.requestAnimationFrame(do window.requestAnimationFrame(done)))
+		return unless store.open
+		const first = pickerStops![0]
+		first.focus! if first
+
+	# Tab moves through the picker's stops here rather than by the browser's order: the card is
+	# a popover in the top layer, and the browser's next stop after it was the field's own clear
+	# button, which shut the picker by taking the focus out of it. Tab past the last stop, or
+	# Shift-Tab before the first, puts the picker away and hands the focus back to the swatch, so
+	# the next Tab goes on through the form from where it left.
+	def handleCardTab e
+		return unless e.key == 'Tab' and store.open
+		const stops = pickerStops!
+		return unless stops.length
+		e.preventDefault!
+		const active = document.activeElement
+		# where the focus is: a stop, or inside one (a swatch group's roving swatch)
+		let at = stops.findIndex(do(el) el == active or el.contains(active))
+		if at < 0
+			# not on a stop at all: count from the first stop after it
+			at = stops.findIndex(do(el) active and active.compareDocumentPosition(el) & Node.DOCUMENT_POSITION_FOLLOWING)
+			at = (at < 0 ? stops.length : at) - (e.shiftKey ? 0 : 1)
+		const next = at + (e.shiftKey ? -1 : 1)
+		if next < 0 or next >= stops.length
+			closePicker!
+			$swatch.focus! if $swatch
+		else
+			stops[next].focus!
 
 	# The popover went up or came down by any route — its own Escape and press-outside included
 	# — so the store follows it, and a page that mirrors `open` hears about it here.
@@ -262,7 +308,7 @@ export tag ColorField
 					errorText=store.errorText
 					autoComplete='off'
 					clearable=store.clearable
-					clearLabel='Clear the color'
+					clearLabel=strings.clearColor
 					@input=handleInput
 					@change=handleChange
 				>
@@ -278,7 +324,7 @@ export tag ColorField
 							nothing=(!store.isColor and !store.placeholderShown)
 							# Not the field's own label: a reader moving through the field would
 							# hear the same words twice and learn nothing about what this one does.
-							label=(store.label ? "{store.label}, choose a color" : 'Choose a color')
+							label=(store.label ? strings.chooseColorFor.replace('{label}', store.label) : strings.chooseColor)
 							ariaExpanded=store.open
 							ariaHasPopup='dialog'
 							size=store.swatchSize
@@ -298,10 +344,11 @@ export tag ColorField
 					# The card is put at the end of the page rather than inside this tag, so a key
 					# pressed in it never reaches the host's own handler. Escape is listened for
 					# here as well, or the picker could only be closed with the mouse.
-					<div.spectrum-Popover.is-open.spectrum-ColorField-card
+					<div$card.spectrum-Popover.is-open.spectrum-ColorField-card
 						role='dialog'
-						ariaLabel=(store.label or 'Color picker')
+						ariaLabel=(store.label or strings.colorPicker)
 						@keydown=handleKeydown
+						@keydown=handleCardTab
 					>
 						# A field standing for one number offers the one slider that moves it. The palette,
 						# the area and the space picker are all about choosing a color, which is not what
@@ -323,7 +370,7 @@ export tag ColorField
 								# The page's own variables, which is where a themed page's colors actually
 								# live. Each one is shown with what it comes out as here, because a name on
 								# its own says nothing about its color.
-								<div.spectrum-ColorField-vars role='listbox' ariaLabel='CSS variables'>
+								<div.spectrum-ColorField-vars role='listbox' ariaLabel=strings.cssVariables>
 									for name in variableMatches
 										<button.spectrum-ColorField-var.spectrum-Pressable
 											type='button'
@@ -335,7 +382,7 @@ export tag ColorField
 											<span.spectrum-ColorField-varSwatch style="background: {colorOfVariable(name)}">
 											<span.spectrum-ColorField-varName> name
 									if variableMatches.length == 0
-										<span.spectrum-ColorField-varNone> 'No variable of that name'
+										<span.spectrum-ColorField-varNone> strings.noVariable
 							if store.showsChain
 								# What it goes through on the way. A theme points one name at another, and the
 								# color comes from the end of that road rather than from the name typed.
@@ -348,7 +395,7 @@ export tag ColorField
 									<code.spectrum-ColorField-chainStep> (store.resolved or 'nothing')
 							<ColorEditor.spectrum-ColorField-editor
 								value=(store.isVariable ? store.resolved : (store.isColor ? store.value : store.placeholderColor))
-								label=(store.label or 'Color')
+								label=(store.label or strings.color)
 								colorSpace=store.colorSpace
 								format=store.format
 								variant=store.variant

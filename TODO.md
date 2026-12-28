@@ -1,7 +1,7 @@
 # TODO
 
 ## Pages
-- [ ] Showcase page
+- [x] Showcase page *(at `/showcase`)*
 - [x] Layouts page
 - [ ] Icon Studio page — don't do now
 - [ ] Github link
@@ -11,7 +11,7 @@
 - [ ] **Chart** — line, bar and area charts in Spectrum's data-viz colors, with an accessible
   table behind them. The Showcase dashboard has a placeholder where one goes
   (`ChartPlaceholder` in `apps/docs/src/showcase/dashboard/dashboard.imba`); swap it in there.
-- [ ] Static data components
+- [x] Static data components *(DataPicker and the packs; the Static data page)*
 - [x] **Dialog: close button together with buttons.** Spectrum CSS hides
   `.spectrum-Dialog-buttonGroup` inside `.spectrum-Dialog--dismissable`, so a Dialog can have the
   × or `slot='buttons'`, not both. Add a way to have both (a prop such as `closeButton`, or
@@ -28,25 +28,28 @@ From a comparison with the Spectrum CSS docs site (the same package versions as 
 Each has a page there with its markup and props; build them with `bun run new <name> --spectrum
 <package>`.
 
-- [ ] **Alert banner** (`alertbanner`) — a page-wide message with an action and a close button.
-- [ ] **Alert dialog** (`alertdialog`) — Dialog has no alert variants (confirmation,
+*Checked against the code on 2026-12-27: every one of these now has a component and a docs page.*
+
+- [x] **Alert banner** (`alertbanner`) — a page-wide message with an action and a close button.
+- [x] **Alert dialog** (`alertdialog`) — Dialog has no alert variants (confirmation,
   destructive, error, warning).
-- [ ] **Contextual help** (`contextualhelp`) — the info/help icon button with a popover.
-- [ ] **Form** (`form`) — the layout for a set of fields: labels on top or at the side,
+- [x] **Contextual help** (`contextualhelp`) — the info/help icon button with a popover.
+- [x] **Form** (`form`) — the layout for a set of fields: labels on top or at the side,
   aligned left or right.
-- [ ] **Thumbnail** (`thumbnail`) — only its styles exist, inside Table. Also wanted by Table's
+- [x] **Thumbnail** (`thumbnail`) — only its styles exist, inside Table. Also wanted by Table's
   thumbnails in cells.
-- [ ] **Toast** (`toast`) — neutral, info, positive and negative, with an inline action.
-- [ ] **Tooltip** (`tooltip`) — only drawn inside Steplist today. ActionBar and ActionGroup's
+- [x] **Toast** (`toast`) — neutral, info, positive and negative, with an inline action.
+- [x] **Tooltip** (`tooltip`) — only drawn inside Steplist today. ActionBar and ActionGroup's
   icon-only buttons are waiting on it (see "Swap in components as they land").
-- [ ] **Tray** (`tray`) — the bottom sheet for small screens. Drawer with `side='bottom'` comes
+- [x] **Tray** (`tray`) — the bottom sheet for small screens. Drawer with `side='bottom'` comes
   close; Menu's `isTraySubmenu` needs it.
-- [ ] **Tree view** (`treeview`) — default, detached and thumbnail variants, quiet.
-- [ ] **Typography** (`typography`) — headings, body, detail and code, sizes XXS to XXXL.
-- [ ] **Well** (`well`) — also wanted by the AudioPlayer, below.
-- [ ] **Underlay** (`underlay`), **Opacity checkerboard** (`opacitycheckerboard`), **Page**
+- [x] **Tree view** (`treeview`) — default, detached and thumbnail variants, quiet.
+- [x] **Typography** (`typography`) — headings, body, detail and code, sizes XXS to XXXL.
+- [x] **Well** (`well`) — also wanted by the AudioPlayer, below.
+- [x] **Underlay** (`underlay`), **Opacity checkerboard** (`opacitycheckerboard`), **Page**
   (`page`) — helpers rather than components: a backdrop, the transparency pattern, the page
-  frame. Worth having only if a component wants one.
+  frame. Worth having only if a component wants one. *(Underlay and Opacity checkerboard are
+  built; Page is the docs' own frame, `app-frame`.)*
 
 ## Swap in components as they land
 
@@ -62,7 +65,8 @@ sample still matches what the component renders.
   plus WaveSurfer for the waveform. **Dial** has landed, so the volume is the first to go, and
   the scrubber follows when Slider does. *(Done: the frame is a Well, the scrubber a Slider
   (new `hideLabel`, `valueText`), the volume a Dial (new `hideLabel`, `unit`), the download a
-  Link. The speed stays a small text button. The waveform is still to do.)*
+  Link. The speed stays a small text button. The waveform is done too: `waveform`, worked out
+  from the sound in the browser, no WaveSurfer.)*
 - [x] **AssetCard**, **GalleryCard**, **AssetList** — the selection tick is a hand-drawn mark
   (`asset-card.imba`, `gallery-card.imba`) and a bare `<input type='checkbox'>` on a list row
   (`asset-list.imba`, around the `ticked` handler), because Spectrum's checkbox lives in a
@@ -72,10 +76,11 @@ sample still matches what the component renders.
   `role='checkbox'` on the card — its badge is hidden until hover, so a checkbox inside could
   never be reached by Tab — and the Checkbox in the badge only shows the state. GalleryCard
   keeps its round mark, simba's own design, already drawn from the UI icon set.*
-- [ ] **ActionMenu** (`action-menu.imba`) — owns its popup: `ensurePopover`, `showPopover`,
+- [x] **ActionMenu** (`action-menu.imba`) — owns its popup: `ensurePopover`, `showPopover`,
   the roving focus and the outside-click close, ~90 lines. Wants **Popover** (the surface and
   its placement) and **Menu** / **MenuItem** (the list, the roles and the keyboard); keep
-  ActionMenu as the button plus the open state.
+  ActionMenu as the button plus the open state. *(Done: it opens a `<Popover>` holding a
+  `<Menu>`.)*
 - [ ] **CoachMark** (`coach-mark.imba`) — the `.isn-CoachMark-popover` wrapper fades a `dialog`
   in and out itself. Wants **Popover** / **Overlay** for placement against the thing it points
   at, and **CoachIndicator** (built) as that anchor.
@@ -93,23 +98,31 @@ sample still matches what the component renders.
   landed, and ColorField already was the picker. Its popover's contents are now
   **ColorEditor**, which a page can also put on the page itself, always open; ColorField and
   ColorEditor gained `variant='wheel'`, an eyedropper and recent colors. No separate
-  ColorPicker. `/colors` could move onto ColorEditor.)*
+  ColorPicker. `/colors`, the color studio, stays as it is: it is for experimenting with colors,
+  not picking one, so it doesn't move onto ColorEditor (decided 2026-12-27).)*
 - [ ] **ActionBar**, **ActionGroup** — the overflow and the tooltips on icon-only buttons wait
   on **Tooltip**; today an icon-only ActionButton carries `aria-label` and nothing visible.
-- [ ] **ComboBox** (`combo-box.imba`) and **DatePicker** (`date-picker.imba`) — each hangs its
+  *(Tooltips done: an icon-only item of an ActionGroup — and so of an ActionBar — shows its
+  label as a tooltip; `tooltips=false` on the group turns it off. The overflow is still open.)*
+- [x] **ComboBox** (`combo-box.imba`) and **DatePicker** (`date-picker.imba`) — each hangs its
   own popover off the field: `ensurePopover`, `place!`, the outside-press close, ~60 lines
   apiece, the same ones ActionMenu has. Wants **Popover** (the surface and its placement).
+  *(Done: both use `<Popover>`.)*
 - [ ] **ComboBox**, **DatePicker** — both carry the CSS of `@spectrum-css/textfield` and
   `@spectrum-css/pickerbutton` (and the menu and popover) in their own `.styles.imba`, because
   simba has no **TextField** or **PickerButton** component to put it in. Two components that
   pull the same package each ship a copy of its rules. When those components land, move the
   packages to them and take them out of the `with` lists in `tools/spectrum-to-imba.ts`.
-- [ ] **DatePicker**'s calendar — the month grid, the weekday headings and the arrow-key walk
+  *(Still open, reworded: TextField and PickerButton now exist, but ComboBox's styles file is its
+  own — `bun run styles` no longer rewrites it — and still holds its copy of the textfield and
+  pickerbutton rules. Taking them out means checking every ComboBox and DatePicker state by eye.)*
+- [x] **DatePicker**'s calendar — the month grid, the weekday headings and the arrow-key walk
   live inside the date picker. Wants a **Calendar** component of its own (the CSS is already
   pulled in from `@spectrum-css/calendar`), which a page could also show on its own.
+  *(Done: DatePicker uses `<Calendar>`, which has its own page.)*
 - [ ] **Dial**, **ColorSlider**, **ColorArea**, **ColorWheel** — four components now place a
   handle from a value and drag it with `@touch`. Worth a shared helper (a `lib/track.ts`) once
-  **Slider** lands and makes it five.
+  **Slider** lands and makes it five. *(Slider has landed, so it is five; no helper yet.)*
 
 ## Form components that bind their data
 
@@ -134,22 +147,26 @@ add the example to its page at the same time.
 
 - [x] **Checkbox** — `checked` in, `change` out with `{ checked, value }`. Indeterminate settles
   to checked on the next press, and the event says so.
-- [ ] **Radio / radio group** — one value for the set.
-- [ ] **A form row** — label, field, help text and the validation message in one piece, so the
+- [x] **Radio / radio group** — one value for the set. *(Built: `radio`.)*
+- [x] **A form row** — label, field, help text and the validation message in one piece, so the
   `validation` prop has somewhere to put its words. Today a field says it is wrong but cannot
-  say why; `HelpText` is the missing part.
-- [ ] **Switch** — the same shape as the checkbox, with no indeterminate.
-- [ ] **Text field** / **Text area** — `value` in, `input` as it is typed and `change` when it
-  is left.
-- [ ] **Number field** / **Stepper**
-- [ ] **Slider** and **Range slider** — also wanted by the AudioPlayer, above.
+  say why; `HelpText` is the missing part. *(Done another way: HelpText is built, and the fields
+  take `helpText` and `errorText` themselves, showing the error in place of the help while
+  invalid. FieldGroup and Form lay the rows out.)*
+- [x] **Switch** — the same shape as the checkbox, with no indeterminate. *(Built: `switch`.)*
+- [x] **Text field** / **Text area** — `value` in, `input` as it is typed and `change` when it
+  is left. *(Built: `text-field`, `text-area`.)*
+- [x] **Number field** / **Stepper** *(Built: `stepper`.)*
+- [x] **Slider** and **Range slider** — also wanted by the AudioPlayer, above. *(Built:
+  `slider`, with `range`; the AudioPlayer's scrubber uses it.)*
 - [x] **Dial** — `value` in, `input` as it is turned and `change` when it is let go, each with
   `{ value, fraction, min, max }`. The AudioPlayer's volume can move onto it.
 - [x] **Combo box** — `value` and `text` in, `input` as it is typed and `change` when a row is
   picked, with `{ value, label, text, values, multiple }`. With `multiple`, rows tick instead
   of closing the list and `values` holds them all. **Picker** (select) is still to come, and the docs
   icon picker wants the combo box.
-- [ ] **Search field** — `value`, `change`, and a `clear` of its own (the ClearButton is built).
+- [x] **Search field** — `value`, `change`, and a `clear` of its own (the ClearButton is built).
+  *(Built: `search`.)*
 - [x] **Date picker** — `value` (and `end` for a range) in as plain `YYYY-MM-DD` days,
   `change` out with the same. **Calendar** on its own is still to come.
 - [x] **Color slider** — `input` as the handle moves and `change` when it is let go, each with
@@ -159,9 +176,9 @@ add the example to its page at the same time.
   takes `colors` + `position` for a ramp of its own.
 - [x] **Color picker**, **Swatch group** — the field and the swatches around the three above;
   also listed under "Swap in components as they land". *(ColorField and ColorEditor; see above.)*
-- [ ] **Rating**
-- [ ] **Tags** (removable set)
-- [ ] **File drop zone** — the value is the files.
+- [x] **Rating** *(Built: `rating`.)*
+- [x] **Tags** (removable set) *(Built: `tag-group`.)*
+- [x] **File drop zone** — the value is the files. *(Built: `drop-zone`.)*
 
 ## Bugs
 - [ ] **A pending Button still shows its label.** Spectrum hides the label while a button is
@@ -173,18 +190,20 @@ add the example to its page at the same time.
   "Save pending"). If the label goes, the button must keep its width so a row of them doesn't
   jump. Check it on `/components/button` and `/components/action-button` in both sizes, and
   update the pending snapshot in `e2e/smoke.test.ts`.
-- [ ] **`bun run new` only writes English.** `tools/new-component.ts` adds the scaffolded
+- [x] **`bun run new` only writes English.** `tools/new-component.ts` adds the scaffolded
   component's keys to `apps/docs/src/i18n/locales/en.ts` and leaves de, es, ja and zh without
   them, so `bun run test:scaffold` fails typecheck (the locale files are typed against en).
   Write the same keys to all five, with the English text as the placeholder translation, and
   mark them so a later pass can find them. `bun run test:scaffold` passing is the check.
+  *(Done: `tools/new-component.ts` now writes the same keys, in English, to all five locales.)*
 
 ## Performance
-- [ ] **Drop i18n-js** from the docs site: ~30 kB gzip, and it pulls in lodash and
+- [x] **Drop i18n-js** from the docs site: ~30 kB gzip, and it pulls in lodash and
   bignumber.js. The site uses placeholders and one/other plurals and nothing else, so a `t()`
   of our own in `apps/docs/src/i18n/index.ts` covers it — keep the call sites and the five
   locale files exactly as they are, so the only diff is that file and `package.json`.
   `bun run check` plus `apps/docs/test/i18n.test.ts` guard the behaviour.
+  *(Decided 2026-12-27: keep i18n-js. Not doing this.)*
 - [ ] **Service worker for the docs site.** Pre-cache the monaco bundle (3.4 MB, its own folder
   per build) and the page chunks after the first paint, so opening the Code tab or another page
   is instant and works offline. The build already writes a hash per asset
@@ -228,7 +247,7 @@ add the example to its page at the same time.
   `/icon-sets`, with `registerIconSets({ baseUrl: '/icon-sets' })` in the page. (b) is still
   open if a site without a server wants it. The docs server keeps serving the sets straight
   from node_modules.)*
-expandable button icon doesn't look right 
+- [x] expandable button icon doesn't look right *(Dropped: you said "nevermind".)*
 - [x] line height in mods panel should not become a color field
 - [x] table expandable detail row only spans the first column — the table is divs with display: table-*, and a CSS table cell cannot span columns (aria-colspan only tells screen readers); draw the open detail another way so it runs across the whole table
 - [x] card has no href, so the home page's cards stay hand-built links — give Card an `href` (the whole card a link, as Spectrum's quiet cards are) and move the home cards onto it

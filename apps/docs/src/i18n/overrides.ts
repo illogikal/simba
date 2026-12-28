@@ -48,6 +48,22 @@ export interface Override {
 	updatedAt: number;
 }
 
+/**
+ * Every string in a messages tree, by the dotted key `t` takes.
+ *
+ * The inverse of `nest` plus `merge`, and the shape anything listing the strings wants: 3,986 rows
+ * to filter and edit, rather than a tree to walk. `locale-check` had its own copy of this as
+ * `leaves`, which returned the keys and threw the values away.
+ */
+export function flatten(node: unknown, at = "", into = new Map<string, string>()): Map<string, string> {
+	for (const [key, value] of Object.entries(node as Record<string, unknown>)) {
+		const path = at ? `${at}.${key}` : key;
+		if (typeof value === "string") into.set(path, value);
+		else if (value && typeof value === "object") flatten(value, path, into);
+	}
+	return into;
+}
+
 /** A dotted key (`app.home.description`) as the nested object a locale file is. */
 export function nest(key: string, value: string): Record<string, unknown> {
 	const parts = key.split(".");

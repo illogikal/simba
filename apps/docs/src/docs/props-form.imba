@@ -8,6 +8,7 @@ import { Checkbox } from 'simba/checkbox'
 import { TextField } from 'simba/text-field'
 import { Stepper } from 'simba/stepper'
 import { Picker } from 'simba/picker'
+import { DropZone } from 'simba/drop-zone'
 import { t } from '../i18n/index'
 
 # One control for one prop, by the prop's type, and every one of them a simba component: a
@@ -114,6 +115,21 @@ tag PropControl
 	def setFrom e, field
 		const detail = detailOf(e)
 		playground.set(name, detail[field]) if detail and Object.hasOwn(detail, field)
+
+	# A file dropped on a `file` prop's zone: played from a `blob:` address made for it here, which
+	# lasts as long as the page. The one it replaces is let go, so a reader trying several files
+	# doesn't keep them all in memory.
+	#blob = ''
+	def takeFile e
+		# the zone's own `change` carries its files; the file input's native one bubbles up too,
+		# with none, and is passed over
+		const files = e.detail and e.detail.files
+		return unless files and typeof files.length == 'number'
+		const file = files[files.length - 1]
+		window.URL.revokeObjectURL(#blob) if #blob
+		# taken back out with the zone's cross: back to the prop's own value
+		#blob = file ? window.URL.createObjectURL(file) : ''
+		playground.set(name, #blob)
 
 	# An enum's choices as a Picker reads them: one `value=label` a line, so a label with a comma
 	# in it ("Labels beside, at the end") stays one choice.
@@ -334,6 +350,14 @@ tag PropControl
 						fullWidth=yes
 						@input=setFrom(e, 'value')
 					>
+					if p.file
+						<DropZone.docs-FileDrop
+							illustration='none'
+							accept=p.file
+							heading=t('docs.dropFile.heading')
+							description=t('docs.dropFile.description')
+							@change=takeFile
+						>
 
 # The Options tab: one control per prop of the doc spec, grouped by `group` (a key of docs.groups).
 # Writes go through the playground store, so the preview, code and URL follow.

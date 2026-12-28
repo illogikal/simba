@@ -46,6 +46,10 @@ export default {
 			description:
 				"Shows the buttons' text as well as their icons. A control for this demo, not a prop of the group — each button decides for itself with `hideLabel`.",
 		},
+		tooltips: {
+			description:
+				"An icon-only button shows its label in a tooltip on hover and focus. Off for a page that sets its own.",
+		},
 	},
 	presets: {
 		default: "Default",

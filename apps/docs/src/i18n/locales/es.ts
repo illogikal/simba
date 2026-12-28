@@ -232,6 +232,10 @@ const es: Messages = {
 	},
 	docs: {
 		aboutProp: "Acerca de %{name}",
+		dropFile: {
+			heading: "Suelta un sonido aquí",
+			description: "o elige uno",
+		},
 		iconName: {
 			label: "Icono",
 		},

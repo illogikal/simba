@@ -109,6 +109,18 @@ body {
 	color: var(--spectrum-gray-700);
 }
 
+/* a file prop's drop zone, under its text field: a small target, not a page-wide one */
+.docs-FileDrop {
+	display: block;
+	margin-block-start: 8px;
+	--mod-drop-zone-padding: 12px;
+	--mod-drop-zone-min-height: 0;
+	--mod-drop-zone-width: 100%;
+	--mod-drop-zone-content-max-width: 100%;
+	--mod-drop-zone-heading-font-size: var(--spectrum-font-size-100);
+	--mod-drop-zone-heading-to-body: 2px;
+}
+
 /* a field's label with its help button beside it, over the control */
 .docs-Field-head,
 .docs-CheckRow {

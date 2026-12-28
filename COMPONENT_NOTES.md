@@ -4907,3 +4907,142 @@ which draw their own label. The ⓘ sits right after the label's words.
   `<slot name='contextualHelp' slot='contextualHelp'>` inside the `<FieldLabel>`.
 - **The docs list the slot** on each of those pages (`slots: [..., "contextualHelp"]` in
   `<c>.docs.ts`, its words in the five locale files).
+
+## TODO tidy, 2026-12-27
+
+- Most of "Spectrum components not built yet" and "Form components that bind their data" had
+  landed without being ticked; each is now ticked with where it lives. Still open: Chart, the
+  Github link, CoachMark on Popover, Breadcrumbs/Avatar/Button links on Link, ActionBar/Group
+  overflow, ComboBox's copy of the textfield rules, a shared track helper, the pending Button,
+  the docs service worker, Imba's runtime size, IconStore's `loading`, and the
+  `@spectrum-css/*` dependencies.
+- Decided: the colour studio (`/colors`) stays separate from ColorEditor (it's for
+  experimenting), and i18n-js stays.
+
+## ColorField's picker and the keyboard
+
+- Pressing the swatch (pointer or keyboard) opens the picker and moves the focus into it, to
+  its first stop. Opening it because a variable name is being typed leaves the focus in the text.
+- **Tab moves through the picker's stops itself** (`handleCardTab`): the card is a popover in
+  the top layer, and the browser's next stop after its last control was the field's clear
+  button, which took the focus out and shut it. Past either end, the picker shuts and the focus
+  goes back to the swatch.
+- **Popover's "Tab puts it away" now skips a Tab whose default was prevented**: that's how
+  something inside a popover says it moves the focus itself.
+- Waiting a frame inside a tag: `window.requestAnimationFrame`, not the bare name — Imba reads
+  a bare `requestAnimationFrame` as a method of the tag ("e.requestAnimationFrame is not a
+  function"). Same for `window.getComputedStyle`.
+
+## Tooltips on icon-only buttons in groups
+
+- An ActionButton that is an item of an ActionGroup (and so of an ActionBar) and shows only its
+  icon draws a Tooltip with its label, anchored to its own `<button>` (`groupTooltip`). The
+  group's `tooltips` (default on) turns them off.
+- **No doubling**: a button the page has already wrapped in a Tooltip (the Toolbar demo) skips
+  its own (`inTooltip`).
+- **Tooltip doesn't describe what it only repeats**: when its label equals the trigger's
+  `aria-label` and it has no shortcut, it isn't added to `aria-describedby`, so a screen reader
+  doesn't say "Bold, button, Bold".
+
+## The components' own words in five languages
+
+- The new words (ColorEditor, ColorField, AudioPlayer, Dial's default name) are in
+  `lib/strings.ts` with German, Spanish, Japanese and Chinese in `strings-translations.ts`, and
+  the components read them as they draw, so the docs' language switch reaches them.
+  `chooseColorFor` keeps `{label}` for the field's own label. The scrubber's "1:12 of 3:40"
+  uses Pagination's existing `of` (Spanish "de"; Japanese and Chinese "/").
+
+## AudioPlayer waveform
+
+- `waveform`: the sound is fetched and decoded with an `OfflineAudioContext` (no autoplay rule
+  applies), boiled down to 96 bars (`lib/waveform.ts`, `peaksOf`: the loudest sample per
+  stretch across channels, scaled to the loudest), and kept per address. Drawn as an SVG of
+  rects above the controls, those before the playhead in the accent colour; a press seeks.
+- It's `aria-hidden`: the Slider underneath is what the keyboard and a screen reader use.
+- A sound the page can't fetch (CORS) or decode simply gets no waveform.
+- `tag-source.test.ts` forbids hand-drawn shapes in components; the bars are data, so the
+  audio player is listed with the other components whose shapes are the component.
+
+## Audio player: a sound of your own on the docs page, and a shorter waveform
+
+- **Spec props can take a file**: `file: "audio/*"` on a string prop draws a small DropZone
+  under its text field in the Options panel. A dropped or chosen file becomes a `blob:` address
+  (made with `URL.createObjectURL`, the previous one revoked) and is the prop's value; the cross
+  on the zone puts the prop back. The file never leaves the page. AudioPlayer's `src` uses it.
+- **A DropZone's `change` arrives twice**: its own, with `{ files }`, and the hidden file
+  input's native one bubbling up with no detail. A handler that treats "no files" as "cleared"
+  has to pass over the native one, or the dropped file is unset straight away.
+- **Waveform**: 25px high (`--mod-audio-player-waveform-height`), and the loudest bar takes four
+  fifths of it, so the bars never touch the edges and a steady sound reads as a band.
+- **DropZone file names**: the single file's name (`-filled`) is cut short with an ellipsis, with
+  the full name as its `title`; its column (`-taken`) is now as wide as the zone, which also
+  let the preview thumbnail reach its 120px (it had been shrink-wrapped to 103px).
+- A press on the waveform now commits the redraw itself: the played bars lagged a frame behind
+  the seek, which made the e2e test flaky.
+
+## `lib/dom.ts` — the questions a tool drawing over the page asks
+
+`isImbaElement`, `imbaHost`, `ancestorsOf`, `componentIdOf`, `roundByDPR`, `sideWithin`, `pointIn`.
+In the library rather than the docs app because the second caller is a different app: the stage
+tools need all of them, and so does an inspector in any builder — what is under the cursor, which
+component owns it, how to draw a line on a pixel, which side a label goes.
+
+Two of them encode a decision rather than a calculation, and the reasons are worth keeping:
+
+- **`imbaHost` considers the element it is given**, where `imba-spectrum`'s `getFirstImbaAncestor`
+  starts at `parentElement`. A tool following the cursor is handed the element under it, and that
+  is usually the one it wants.
+- **`sideWithin` takes a rect, not the window.** The original compared against `window.innerHeight`,
+  which is right for a popover (see `lib/popover.ts`, which clamps against the viewport on purpose)
+  and wrong for anything drawn inside a panel: a stage scrolled halfway off screen has not moved
+  anything relative to anything else inside it, and must not flip every label at once.
+
+### `el.store` does not tell a component from its parts — measured
+
+`toolbar.imba` uses `el.store` to pick out simba's controls, which looked like it might replace
+`componentIdOf`'s tag-name parsing altogether. It does not. On a Button preview, `store` is an
+object on the host **and** on `button-content-…` **and** on the docs' own `button-preview-…`:
+Imba's multiple `<self>` roots are separate custom elements of the same class, so they share the
+prototype's accessor. `__F` behaves the same way.
+
+So dropping the two hashed segments and matching the remainder against known component ids stays
+the only way to tell a root from a part.
+
+### Both assumptions rest on Imba internals, so an upgrade is the thing to watch
+
+`isImbaElement` reads `__F`; `componentIdOf` reads the two hashed segments at the end of a tag name.
+Neither is documented, neither is API, and **both fail silently**: an outline would simply stop
+picking components out, and a measure overlay would start reporting an inner span where a component
+was meant. Nothing throws.
+
+Verified against **imba 2.0.0-alpha.254**. `e2e/smoke.test.ts` → "a rendered component is still
+recognisable as one" is the guard: it takes the tag shapes from a real rendered Button page and asks
+the real functions about them, checking that Imba marks some elements and not all, that the Button
+is found by name, and that fewer roots than Imba elements are reported — which is what proves a
+component's own parts are not being counted.
+
+Its failure message carries the diagnosis rather than a bare `expected 0 to be greater than 0`,
+naming which of the two assumptions broke, listing the tag names it actually saw, and the installed
+Imba version. **If that test fails after an Imba upgrade, this is why**, and the fix is in
+`lib/dom.ts` — not in whatever drew the outline.
+
+## One `flatten`, not three
+
+The text studio needs 3,986 strings as flat rows. `locale-check` had its own `leaves()` returning
+the keys and discarding the values, and `i18n/overrides.ts` had `nest`/`merge` going the other way.
+`flatten` now lives beside them in `overrides.ts` and `locale-check` imports it.
+
+`imba-spectrum`'s `flatten_obj`/`unflatten_obj` were not brought in: they wrap an imported library,
+so taking them means taking a dependency for three lines that were already two-thirds written here.
+
+## A test that reads two things a moment apart is a race, not a slow page
+
+`every preset of every component is on the page at once` read the labels, then counted the cells,
+and compared them. The page draws in waves, so under load the two numbers came from different
+moments — 628 cells against 472 labels, or 571, or 628, depending on what else the run was doing.
+Neither reading was wrong.
+
+`waitForCondition` in `lib/wait.ts` is the fix: poll until a single pass finds every cell labelled,
+then compare. It resolves rather than throwing on a timeout and answers whether the condition held,
+so a caller watching something that may never happen can carry on. `waitForStable` beside it waits
+for a reading to come out the same several polls running, which is the other shape of this bug.
