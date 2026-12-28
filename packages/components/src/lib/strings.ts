@@ -166,6 +166,8 @@ export const strings = {
 	dial: "Dial",
 	/** what folds away what does not fit: an ActionGroup's `overflow` menu, FontField's extra facets */
 	more: "More",
+	/** the list inside that FontField menu, of the typography properties it does not show by name */
+	moreTypography: "More typography",
 };
 
 export type Strings = typeof strings;
