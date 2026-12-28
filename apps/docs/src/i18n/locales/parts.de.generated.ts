@@ -92,6 +92,7 @@ import scroll_area_de from "../../components/scroll-area/scroll-area.de";
 import scroll_menu_de from "../../components/scroll-menu/scroll-menu.de";
 import search_de from "../../components/search/search.de";
 import side_nav_de from "../../components/side-nav/side-nav.de";
+import skeleton_de from "../../components/skeleton/skeleton.de";
 import slider_de from "../../components/slider/slider.de";
 import spacer_de from "../../components/spacer/spacer.de";
 import spacing_field_de from "../../components/spacing-field/spacing-field.de";
@@ -228,6 +229,7 @@ export const components = {
 		"scroll-menu": scroll_menu_de,
 		search: search_de,
 		"side-nav": side_nav_de,
+		skeleton: skeleton_de,
 		slider: slider_de,
 		spacer: spacer_de,
 		"spacing-field": spacing_field_de,

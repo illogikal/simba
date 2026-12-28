@@ -28,7 +28,7 @@
 			"Small": "light ×3, express ×3"
 		},
 		"spectrum-Steplist-segment: rgba(0, 0, 0, 0) | rgb(41, 41, 41) | rgb(41, 41, 41) | rgb(0, 0, 0)": {
-			"every preset": "light ×3, express ×3"
+			"every preset": "light ×4, express ×4"
 		},
 		"spectrum-Steplist-label: rgba(0, 0, 0, 0) | rgb(41, 41, 41) | rgb(41, 41, 41) | rgb(0, 0, 0)": {
 			"Default": "light, express",
@@ -68,7 +68,7 @@
 			"Small": "dark ×3"
 		},
 		"spectrum-Steplist-segment: rgba(0, 0, 0, 0) | rgb(219, 219, 219) | rgb(219, 219, 219) | rgb(0, 0, 0)": {
-			"every preset": "dark ×3"
+			"every preset": "dark ×4"
 		},
 		"spectrum-Steplist-label: rgba(0, 0, 0, 0) | rgb(219, 219, 219) | rgb(219, 219, 219) | rgb(0, 0, 0)": {
 			"Default": "dark",

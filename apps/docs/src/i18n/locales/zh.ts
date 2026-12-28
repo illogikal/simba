@@ -272,6 +272,8 @@ const zh: Messages = {
 			progress: "进度",
 		},
 		values: {
+			table: "表格",
+			cards: "卡片",
 			auto: "自动",
 			elevated: "浮起",
 			"2": "第 2 层",

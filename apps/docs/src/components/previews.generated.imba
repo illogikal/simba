@@ -95,6 +95,7 @@ export const previewLoaders = {
 	'scroll-menu': do import('./scroll-menu/scroll-menu.preview').then(do $1.ScrollMenuPreview)
 	'search': do import('./search/search.preview').then(do $1.SearchPreview)
 	'side-nav': do import('./side-nav/side-nav.preview').then(do $1.SideNavPreview)
+	'skeleton': do import('./skeleton/skeleton.preview').then(do $1.SkeletonPreview)
 	'slider': do import('./slider/slider.preview').then(do $1.SliderPreview)
 	'spacer': do import('./spacer/spacer.preview').then(do $1.SpacerPreview)
 	'spacing-field': do import('./spacing-field/spacing-field.preview').then(do $1.SpacingFieldPreview)
