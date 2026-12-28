@@ -447,6 +447,10 @@ export const MOD_HOOKS: Record<string, ModHook[]> = {
 		{ name: "--mod-floating-action-button-padding", section: "own", kind: "spacing", base: "--mod-floating-action-button-padding", state: "" },
 		{ name: "--mod-floating-action-button-size", section: "own", kind: "size", base: "--mod-floating-action-button-size", state: "" },
 	],
+	"skeleton": [
+		{ name: "--mod-skeleton-bar-height", section: "own", kind: "size", base: "--mod-skeleton-bar-height", state: "" },
+		{ name: "--mod-skeleton-color", section: "own", kind: "color", base: "--mod-skeleton-color", state: "" },
+	],
 	"illustrated-message": [
 		{ name: "--mod-illustrated-message-content-maximum-width", section: "own", kind: "size", base: "--mod-illustrated-message-content-maximum-width", state: "" },
 		{ name: "--mod-illustrated-message-description-color", section: "own", kind: "color", base: "--mod-illustrated-message-description-color", state: "" },

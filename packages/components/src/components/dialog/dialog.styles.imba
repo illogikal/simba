@@ -225,14 +225,27 @@ global css .spectrum-Dialog-element--takeover .spectrum-Dialog-panel
 # The dialog element itself: the browser draws it with a border, a background and a width of
 # its own, all of which Spectrum's box inside it already has. What is left to say is where it
 # sits and what is behind it.
+#
+# It keeps inside the window, with a margin all round, as Spectrum's Modal does: a dialog taller
+# than the window stops at its edge and its content scrolls (the panel's `max-block-size:
+# inherit` takes the limit from here, and the content row is the one that gives). A dialog
+# wider than a phone narrows to fit. A takeover fills the window instead (below).
 global css .spectrum-Dialog-element
 	padding: 0
 	border: 0
 	background: none
-	max-inline-size: none
-	max-block-size: none
+	max-inline-size: calc(100vw - 2 * var(--spectrum-spacing-200))
+	max-block-size: calc(100vh - 2 * var(--spectrum-spacing-400))
+	max-block-size: calc(100dvh - 2 * var(--spectrum-spacing-400))
 	overflow: visible
 	color: inherit
+
+# The content is the part that gives: it scrolls down rather than growing the dialog past the
+# window, and something wide inside it (a long unbroken line, a steplist) can't push the
+# dialog wider than its panel either.
+global css .spectrum-Dialog-element .spectrum-Dialog-content
+	min-block-size: 0
+	min-inline-size: 0
 
 # The dimmed page behind a modal dialog, which only a real dialog element is given.
 global css .spectrum-Dialog-element@backdrop

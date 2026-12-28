@@ -108,6 +108,12 @@
 				"top": 34,
 				"width": 8,
 				"height": 8
+			},
+			{
+				"part": "spectrum-Steplist-segment",
+				"top": 37,
+				"width": 104,
+				"height": 2
 			}
 		]
 	},
@@ -220,6 +226,12 @@
 				"top": 34,
 				"width": 8,
 				"height": 8
+			},
+			{
+				"part": "spectrum-Steplist-segment",
+				"top": 37,
+				"width": 104,
+				"height": 2
 			}
 		]
 	},
@@ -372,6 +384,12 @@
 				"top": 34,
 				"width": 8,
 				"height": 8
+			},
+			{
+				"part": "spectrum-Steplist-segment",
+				"top": 37,
+				"width": 104,
+				"height": 2
 			}
 		]
 	},
@@ -469,6 +487,12 @@
 				"top": 23,
 				"width": 8,
 				"height": 8
+			},
+			{
+				"part": "spectrum-Steplist-segment",
+				"top": 26,
+				"width": 104,
+				"height": 2
 			}
 		]
 	}

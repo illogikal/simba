@@ -9,6 +9,7 @@ import { CodeEditor } from '../editor/code-editor'
 import { Button } from 'simba/button'
 import { Picker } from 'simba/picker'
 import { t } from '../i18n/index'
+import { inPageLanguage } from './page-words'
 
 # labels: t("docPage.tabs.<id>"), t("docPage.backgrounds.<value>")
 const TABS = [
@@ -206,7 +207,7 @@ export tag DocPage
 					style=(vision == 'none' ? '' : "filter: url(#docs-vision-{vision})")
 				>
 					if Preview
-						<{Preview} values=playground.valueMap styleText=styleText change=(do(key, value) changeValue(key, value))>
+						<{Preview} values=inPageLanguage(spec, playground.valueMap) styleText=styleText change=(do(key, value) changeValue(key, value))>
 					else
 						<p.docs-Help> t("docPage.noPreview", id: spec.id)
 					# A second copy of the preview with everything open, off to the side where
@@ -222,7 +223,7 @@ export tag DocPage
 					# component, and no other tab asks anything of it.
 					if Preview and tab == 'mods'
 						<div.docs-Stage-measure aria-hidden='true' inert=yes>
-							<{Preview} values=openedValues styleText=styleText change=(do(key, value) yes)>
+							<{Preview} values=inPageLanguage(spec, openedValues) styleText=styleText change=(do(key, value) yes)>
 
 			<div.docs-DocTabs role='tablist' aria-label=t('docPage.sections') @keydown=tabKeydown>
 				for item in TABS

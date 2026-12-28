@@ -273,6 +273,8 @@ const de: Messages = {
 			progress: "Fortschritt",
 		},
 		values: {
+			table: "Tabelle",
+			cards: "Karten",
 			auto: "Automatisch",
 			elevated: "Erhöht",
 			"2": "Ebene 2",

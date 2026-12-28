@@ -8,6 +8,7 @@ import { Link } from 'simba/link'
 import { ActionGroup } from 'simba/action-group'
 import { ActionButton } from 'simba/action-button'
 import { t } from '../../i18n/index'
+import { inPageLanguage } from '../page-words'
 
 # One component, every preset at once: a labelled stage each, so a whole component's range is
 # on screen together. No interaction, by design — this view is for comparing, and the card
@@ -73,7 +74,7 @@ tag PreviewCard
 			<p.docs-Help> spec.description
 			<div.docs-Stage-canvas.docs-Stage-canvas--{playground.stage}.docs-PreviewCard-stage>
 				if Preview
-					<{Preview} values=playground.valueMap styleText=''>
+					<{Preview} values=inPageLanguage(spec, playground.valueMap) styleText=''>
 			if spec.presets and spec.presets.length > 1
 				# one of them is on at a time: a group of buttons, the pressed one selected
 				<ActionGroup.docs-PreviewCard-presets role='group' size='S' label=t("preview.presets", name: spec.name)>

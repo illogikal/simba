@@ -271,6 +271,8 @@ export default {
 			progress: "Progress",
 		},
 		values: {
+			table: "Table",
+			cards: "Cards",
 			auto: "Auto",
 			elevated: "Elevated",
 			"2": "Layer 2",

@@ -24,7 +24,76 @@ export * from './steplist.store'
 # It is a `list` of `listitem`s, each saying which of how many it is, so a reader hears
 # "step 2 of 4" rather than a row of dots. With `interactive` the markers are buttons: the
 # arrow keys walk them, Enter and Space go, and a step that cannot be jumped to is skipped.
+#
+# **Where it doesn't fit** (a phone, a narrow dialog), it draws its steps closer together and
+# shows only the current step's name, under the markers, instead of running past the edge with
+# its last label cut off. Every step's name stays there for a screen reader. It watches the space
+# it has, so it goes back to the full form once there is room again.
 export tag Steplist
+	# drawn small for want of room, and how wide the full form was when that was decided
+	#compact = no
+	#fullWidth = 0
+	#room = 0
+	#observer = null
+
+	def mount
+		const parent = self.parentElement
+		return unless parent and globalThis.ResizeObserver
+		#observer = new globalThis.ResizeObserver(do fit!)
+		#observer.observe(parent)
+		fit!
+
+	def unmount
+		#observer.disconnect() if #observer
+		#observer = null
+
+	# Full form when it fits; when it doesn't, steps drawn closer together with only the current
+	# step's name. The full form's width is measured while it is drawn, so going back waits for
+	# that much room.
+	# The width the steps need, whatever the list is stretched or squeezed to (in a flex column
+	# it is as wide as the column, its steps running past the edge).
+	get naturalWidth
+		const was = self.style.inlineSize
+		self.style.inlineSize = 'max-content'
+		const width = self.offsetWidth
+		self.style.inlineSize = was
+		width
+
+	def fit
+		const parent = self.parentElement
+		return unless parent and store.showLabels and !store.small
+		const room = parent.clientWidth
+		return unless room and room != #room
+		#room = room
+		if !#compact and naturalWidth > room
+			#fullWidth = naturalWidth
+			#compact = yes
+			render!
+			squeeze(room)
+		elif #compact and room >= #fullWidth
+			#compact = no
+			self.style.removeProperty('--mod-steplist-step-width')
+			self.style.removeProperty('--mod-steplist-side-spacing')
+			render!
+		elif #compact
+			squeeze(room)
+
+	# The steps' spacing that fits `room`: the list's width grows with it in a straight line, so
+	# two measurements say where it fits (never closer than the markers can be told apart).
+	def squeeze room
+		const side = 12
+		self.style.setProperty('--mod-steplist-side-spacing', "{side}px")
+		const at = do(width)
+			self.style.setProperty('--mod-steplist-step-width', "{width}px")
+			naturalWidth
+		const wide = at(80)
+		const narrow = at(40)
+		const perPx = (wide - narrow) / 40
+		const width = perPx > 0 ? Math.floor(40 + (room - narrow) / perPx) : 80
+		at(Math.max(28, Math.min(80, width)))
+
+	get compact
+		#compact and store.showLabels and !store.small
 	get markers
 		return [] unless self.querySelectorAll
 		Array.from(self.querySelectorAll('.spectrum-Steplist-markerTarget'))
@@ -51,6 +120,7 @@ export tag Steplist
 	def render
 		<self.spectrum-Steplist
 			.spectrum-Steplist--small=store.small
+			.isn-Steplist--compact=compact
 			.spectrum-Steplist--interactive=store.interactive
 			role='list'
 			ariaLabel=(store.label or null)
@@ -96,8 +166,13 @@ export tag Steplist
 									<span.spectrum-Tooltip-label> item.label
 									<span.spectrum-Tooltip-tip>
 							<span.spectrum-Steplist-marker>
-					# the line to the next step; the last one has nothing to join
-					if item.at < store.count - 1
-						<span.spectrum-Steplist-segment>
+					# the line from the step before: Spectrum draws it in every step and hides the
+					# first one's (there is nothing before it). Leaving it out of the last step lost
+					# the line into the last marker.
+					<span.spectrum-Steplist-segment>
+			# too narrow for every name: the current one, under the markers (each step keeps its own
+			# name for a screen reader, so this one is for the eye only)
+			if compact
+				<span.isn-Steplist-caption aria-hidden='true'> store.currentLabel
 
 connectStore(Steplist, SteplistStore)

@@ -1,0 +1,52 @@
+{
+	"presets": [
+		"Default",
+		"Table rows",
+		"Cards",
+		"Still"
+	],
+	"rows": {
+		"spectrum-Skeleton: rgba(0, 0, 0, 0) | rgb(41, 41, 41) | rgb(41, 41, 41) | rgb(0, 0, 0)": {
+			"every preset": "light, express"
+		},
+		"spectrum-Skeleton-label: rgba(0, 0, 0, 0) | rgb(41, 41, 41) | rgb(41, 41, 41) | rgb(0, 0, 0)": {
+			"every preset": "light, express"
+		},
+		"spectrum-Skeleton-bar: rgb(225, 225, 225) | rgb(41, 41, 41) | rgb(41, 41, 41) | rgb(0, 0, 0)": {
+			"Default": "light ×3, express ×3",
+			"Table rows": "light ×18, express ×18",
+			"Cards": "light ×9, express ×9",
+			"Still": "light ×3, express ×3"
+		},
+		"spectrum-Skeleton: rgba(0, 0, 0, 0) | rgb(219, 219, 219) | rgb(219, 219, 219) | rgb(0, 0, 0)": {
+			"every preset": "dark"
+		},
+		"spectrum-Skeleton-label: rgba(0, 0, 0, 0) | rgb(219, 219, 219) | rgb(219, 219, 219) | rgb(0, 0, 0)": {
+			"every preset": "dark"
+		},
+		"spectrum-Skeleton-bar: rgb(50, 50, 50) | rgb(219, 219, 219) | rgb(219, 219, 219) | rgb(0, 0, 0)": {
+			"Default": "dark ×3",
+			"Table rows": "dark ×18",
+			"Cards": "dark ×9",
+			"Still": "dark ×3"
+		},
+		"spectrum-Skeleton-row: rgba(0, 0, 0, 0) | rgb(41, 41, 41) | rgb(41, 41, 41) | rgb(0, 0, 0)": {
+			"Table rows": "light ×6, express ×6"
+		},
+		"spectrum-Skeleton-row: rgba(0, 0, 0, 0) | rgb(219, 219, 219) | rgb(219, 219, 219) | rgb(0, 0, 0)": {
+			"Table rows": "dark ×6"
+		},
+		"spectrum-Skeleton-cards: rgba(0, 0, 0, 0) | rgb(41, 41, 41) | rgb(41, 41, 41) | rgb(0, 0, 0)": {
+			"Cards": "light, express"
+		},
+		"spectrum-Skeleton-card: rgba(0, 0, 0, 0) | rgb(225, 225, 225) | rgb(41, 41, 41) | rgb(0, 0, 0)": {
+			"Cards": "light ×3, express ×3"
+		},
+		"spectrum-Skeleton-cards: rgba(0, 0, 0, 0) | rgb(219, 219, 219) | rgb(219, 219, 219) | rgb(0, 0, 0)": {
+			"Cards": "dark"
+		},
+		"spectrum-Skeleton-card: rgba(0, 0, 0, 0) | rgb(50, 50, 50) | rgb(219, 219, 219) | rgb(0, 0, 0)": {
+			"Cards": "dark ×3"
+		}
+	}
+}

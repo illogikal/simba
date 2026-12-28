@@ -272,6 +272,8 @@ const ja: Messages = {
 			progress: "進行状況",
 		},
 		values: {
+			table: "表",
+			cards: "カード",
 			auto: "自動",
 			elevated: "浮き上がり",
 			"2": "レイヤー 2",

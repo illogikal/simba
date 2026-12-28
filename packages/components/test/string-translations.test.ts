@@ -13,8 +13,13 @@ describe("simba's words in other languages", () => {
 		}
 	});
 
-	test("German has every word", () => {
-		expect(Object.keys(stringTranslations.de ?? {}).sort()).toEqual(Object.keys(englishStrings).sort());
+	test("every language has every word", () => {
+		for (const lang of ["de", "es", "ja", "zh"]) {
+			expect([lang, Object.keys(stringTranslations[lang] ?? {}).sort()]).toEqual([
+				lang,
+				Object.keys(englishStrings).sort(),
+			]);
+		}
 	});
 
 	test("the languages are English first, then the translations", () => {
@@ -26,7 +31,7 @@ describe("simba's words in other languages", () => {
 		expect(stringsIn("de").loading).toBe("Wird geladen …");
 		expect(stringsIn("de-AT").today).toBe("Heute");
 		expect(stringsIn("es").today).toBe("Hoy");
-		expect(stringsIn("es").noResults).toBe(englishStrings.noResults); // not translated yet
+		expect(stringsIn("fr").noResults).toBe(englishStrings.noResults); // a language simba hasn't
 		expect(stringsIn("fr")).toEqual({ ...englishStrings });
 	});
 

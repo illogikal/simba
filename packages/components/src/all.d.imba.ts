@@ -92,6 +92,7 @@ export * from "./components/scroll-area/scroll-area.imba";
 export * from "./components/scroll-menu/scroll-menu.imba";
 export * from "./components/search/search.imba";
 export * from "./components/side-nav/side-nav.imba";
+export * from "./components/skeleton/skeleton.imba";
 export * from "./components/slider/slider.imba";
 export * from "./components/spacer/spacer.imba";
 export * from "./components/spacing-field/spacing-field.imba";

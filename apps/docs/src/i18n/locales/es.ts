@@ -272,6 +272,8 @@ const es: Messages = {
 			progress: "Progreso",
 		},
 		values: {
+			table: "Tabla",
+			cards: "Tarjetas",
 			auto: "Automático",
 			elevated: "Elevada",
 			"2": "Capa 2",

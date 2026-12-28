@@ -5046,3 +5046,60 @@ Neither reading was wrong.
 then compare. It resolves rather than throwing on a timeout and answers whether the condition held,
 so a caller watching something that may never happen can carry on. `waitForStable` beside it waits
 for a reading to come out the same several polls running, which is the other shape of this bug.
+
+## Dialog keeps inside the window
+
+A Dialog stops at the window's edges, with a margin, as Spectrum's Modal does: a dialog taller
+than the window stops there and its content scrolls; one wider than a phone narrows to fit.
+
+- **The limit goes on the `<dialog>`.** The panel already says `max-block-size: inherit`
+  (Spectrum expects a Modal around it to set one); simba has no Modal there, so the `<dialog>`
+  element says `max-block-size: calc(100dvh - …)` and `max-inline-size: calc(100vw - …)`.
+  A takeover keeps filling the window.
+- **The content row is the one that gives.** `.spectrum-Dialog-content` already scrolls
+  (`overflow-y: auto`), but as a grid item its minimum size is its content's, so it grew the
+  grid instead. `min-block-size: 0` and `min-inline-size: 0` on it let it shrink, and keep
+  something wide inside (a steplist, a long word) from pushing the dialog wider than its panel.
+- Pages that capped a tall dialog themselves (the framework's `.fw-TallDialog`) can drop it.
+
+## Steplist: where it doesn't fit, and the line into the last step
+
+- **Too narrow:** the steps move closer together and only the current step's name shows, under
+  the markers (`.isn-Steplist-caption`, hidden from screen readers; every step keeps its own
+  name for them, visually hidden). It watches its parent with a ResizeObserver and goes back to
+  the full form once the parent is as wide as the full form was.
+- **Measure the natural width, not `offsetWidth`.** In a flex column the list is stretched to
+  the column's width, its steps running past the edge, so `offsetWidth` always "fits". Setting
+  `inline-size: max-content` for one read gives the width the steps need. The list's width grows
+  in a straight line with the step width, so two reads (at 80px and 40px) say which step width
+  fits; it never goes below 28px.
+- **The last step had no line into it.** Spectrum draws a segment in every step, joining it to
+  the one before, and hides the first one's. simba drew one in every step but the last, which
+  lost the last line (Pay → Done). Every step draws one now.
+
+## Skeleton (`simba/skeleton`)
+
+Grey shapes where content will be while it loads: lines of text, rows of a table, or cards side
+by side (`variant`, `count`). Spectrum has none, so the styles are simba's own, from its tokens
+(`--mod-skeleton-color`, `--mod-skeleton-bar-height`).
+
+- It is one `role=status` with `aria-busy`, and a visually hidden label (`strings.loading` by
+  default, so it follows the app's language): a screen reader hears "Loading…" once, not a run
+  of empty shapes.
+- The shapes pulse with opacity, never for a reader who asked for less motion (a
+  `prefers-reduced-motion` rule wins over `animated`). The e2e colour run turns animations off,
+  so the pulse doesn't make the snapshots flaky.
+- Line lengths come from the line's place in the list (`widthOf(at)`), not chance, so a list
+  doesn't shimmer between renders.
+- In a store view, write `Array.from({ length: n }, …)`, not `[0 ... n]`: Imba compiles the range
+  to a `range` helper that isn't in scope there, and `bun run types` fails reading the view.
+
+## Built-in words in every language, and in the docs
+
+- es, ja and zh now have every one of simba's words, like German; the test checks each language
+  has exactly English's keys.
+- **The docs played the English default back.** The playground hands the preview every prop, its
+  default included, and a doc's defaults are English: a German page drew Pagination with
+  "Previous" and "Next". `inPageLanguage` (apps/docs/src/docs/page-words.ts) swaps a string prop
+  still at its English default, when that default is one of simba's words, for the page's
+  language. The code shown is unchanged: the value is still the default, so it isn't written out.
