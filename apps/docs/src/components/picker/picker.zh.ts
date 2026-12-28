@@ -95,4 +95,7 @@ export default {
 		change: "选择了某一行，并带有该值、所有已选值，以及按钮当前显示的文字。",
 		open: "列表打开或关闭。",
 	},
+	slots: {
+		contextualHelp: "显示在标签之后（标签之外）的 ContextualHelp（ⓘ），这样它的按钮不会被当作字段名称的一部分读出。",
+	},
 };

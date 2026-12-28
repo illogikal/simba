@@ -107,6 +107,8 @@ export tag TextField
 							disabled=store.disabled
 							forId=inputId
 						>
+							# a ContextualHelp the page gives the field goes beside its name
+							<slot name='contextualHelp' slot='contextualHelp'>
 					if store.countsDown
 						# Spectrum draws what is left of the limit at the end of the label row.
 						# It is not read out: the field already carries `maxlength`, which a

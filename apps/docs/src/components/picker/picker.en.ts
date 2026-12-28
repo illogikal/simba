@@ -104,4 +104,8 @@ export default {
 		change: "A row was picked, with the value, every picked value, and the words the button now shows.",
 		open: "The list opened or shut.",
 	},
+	slots: {
+		contextualHelp:
+			"A ContextualHelp (the ⓘ) shown after the label, outside it, so its button isn't read as part of the field's name.",
+	},
 };

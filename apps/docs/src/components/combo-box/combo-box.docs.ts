@@ -61,4 +61,5 @@ export const comboBoxDocs = defineDocs({
 		code: ["def pickCountry value", "\tform.country = value"],
 		attribute: "@change=(do pickCountry($1.detail.value))",
 	},
+	slots: ["contextualHelp"],
 });

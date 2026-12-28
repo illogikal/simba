@@ -113,4 +113,8 @@ export default {
 		tags: "A chip was added, taken off or moved, with the whole row as it now stands.",
 		open: "The list opened or shut.",
 	},
+	slots: {
+		contextualHelp:
+			"A ContextualHelp (the ⓘ) shown after the label, outside it, so its button isn't read as part of the field's name.",
+	},
 };

@@ -90,4 +90,8 @@ export default {
 		input: "Every keystroke, with what the field now holds.",
 		change: "When writing stops, with what the field holds.",
 	},
+	slots: {
+		contextualHelp:
+			"A ContextualHelp (the ⓘ) shown after the label, outside it, so its button isn't read as part of the field's name.",
+	},
 };

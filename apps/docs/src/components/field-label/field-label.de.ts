@@ -34,5 +34,7 @@ export default {
 	},
 	slots: {
 		default: "Der Inhalt der Beschriftung anstelle des Textes.",
+		contextualHelp:
+			"Eine ContextualHelp (das ⓘ) hinter der Beschriftung, außerhalb von ihr, damit ihre Schaltfläche nicht als Teil des Feldnamens vorgelesen wird.",
 	},
 };

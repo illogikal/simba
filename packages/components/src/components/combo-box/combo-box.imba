@@ -7,6 +7,7 @@ import '../../lib/validation.styles'
 import '../../lib/popover.styles'
 import { ComboBoxStore } from './combo-box.store'
 import { connectStore } from '../../lib/store-tag'
+import { markFieldHelp } from '../../lib/field'
 import { HelpText } from '../help-text/help-text'
 import { Menu, MenuItem, MenuSection } from '../menu/menu'
 import { Popover } from '../popover/popover'
@@ -156,6 +157,7 @@ export tag ComboBox
 		store.setText(store.selectedLabel) if store.value and !store.text and !store.multiple
 
 	def rendered
+		markFieldHelp($help, $labelRow)
 		# `aria-activedescendant` has no DOM property to write it through, so it goes on as an
 		# attribute — and comes off again, rather than being written as the text "null".
 		if activeId
@@ -172,11 +174,16 @@ export tag ComboBox
 		.is-side-label=(store.sideLabel and !!store.label)
 	>
 		if store.label
-			<label$fieldLabel.spectrum-FieldLabel.spectrum-ComboBox-label
-				.spectrum-FieldLabel--left=store.sideLabel
-				.{"spectrum-FieldLabel--size{store.size}"}
-				for=inputId
-			> store.label
+			# the name and its help: no box of its own until there is help, then a row (lib/field.ts)
+			<span$labelRow.isn-FieldLabel-row>
+				<label$fieldLabel.spectrum-FieldLabel.spectrum-ComboBox-label
+					.spectrum-FieldLabel--left=store.sideLabel
+					.{"spectrum-FieldLabel--size{store.size}"}
+					for=inputId
+				> store.label
+				# a ContextualHelp the page gives the combo box goes beside its name (lib/field.ts)
+				<span$help.isn-FieldLabel-help>
+					<slot name='contextualHelp'>
 		<div$field.spectrum-Combobox.{store.sizeClass}
 			.spectrum-Combobox--quiet=store.quiet
 			.is-open=store.open

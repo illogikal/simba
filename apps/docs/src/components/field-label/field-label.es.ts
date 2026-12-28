@@ -32,5 +32,7 @@ export default {
 	},
 	slots: {
 		default: "El contenido de la etiqueta, en lugar del texto.",
+		contextualHelp:
+			"Una ContextualHelp (la ⓘ) que aparece tras la etiqueta, fuera de ella, para que su botón no se lea como parte del nombre del campo.",
 	},
 };

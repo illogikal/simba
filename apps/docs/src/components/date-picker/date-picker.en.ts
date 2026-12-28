@@ -118,4 +118,8 @@ export default {
 			"A day was picked. The detail carries the day and, on a range, its far end. With a time, the detail carries the times too, and the time fields send it as well.",
 		open: "The calendar opened or shut.",
 	},
+	slots: {
+		contextualHelp:
+			"A ContextualHelp (the ⓘ) shown after the label, outside it, so its button isn't read as part of the field's name.",
+	},
 };

@@ -268,6 +268,17 @@ CORS does not disappear. An API that allows no browser origin still needs a prox
 the first thing a backend is genuinely required for. But it stops being the thing that makes
 fetched data unusable before the server exists.
 
+## Prior art for a page described as data
+
+`imba-spectrum`'s `src/lib/config.imba` has `@setPropsFromImbaDataProps`, a decorator that reads
+`data-imbaProps_*` off an element's dataset and applies them as props, coercing `true`/`false`/
+`yes`/`no` and parsing a `_json` suffix. That is this plan's stage 2 problem in miniature — a tag
+taking its props from data rather than from markup — solved once already, for server-rendered HTML.
+
+Worth reading before writing the renderer. Not worth porting as it stands: it rewrites `mount` for
+every element through a decorator, and this plan's renderer reads from a document rather than from
+the DOM. The useful parts are the coercion rules and the `_json` convention.
+
 ## The runtime manifest
 
 `tools/docs-registry.ts` writes generated *modules*, which a build consumes. The IDE needs the same

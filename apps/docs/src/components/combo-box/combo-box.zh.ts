@@ -101,4 +101,7 @@ export default {
 		change: "选中了一行。detail 带着值、名称和文字。",
 		open: "列表打开或收起。",
 	},
+	slots: {
+		contextualHelp: "显示在标签之后（标签之外）的 ContextualHelp（ⓘ），这样它的按钮不会被当作字段名称的一部分读出。",
+	},
 };

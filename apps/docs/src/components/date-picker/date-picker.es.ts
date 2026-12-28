@@ -117,4 +117,8 @@ export default {
 			"Se eligió un día. El detalle lleva el día y, en un intervalo, su otro extremo. Con hora, el detalle también lleva las horas, y los campos de hora también lo envían.",
 		open: "El calendario se abrió o se cerró.",
 	},
+	slots: {
+		contextualHelp:
+			"Una ContextualHelp (la ⓘ) que aparece tras la etiqueta, fuera de ella, para que su botón no se lea como parte del nombre del campo.",
+	},
 };

@@ -61,4 +61,8 @@ export default {
 	events: {
 		change: "押下・キー・入力のいずれかで数値が動いた。",
 	},
+	slots: {
+		contextualHelp:
+			"ラベルの後ろ（ラベルの外）に表示される ContextualHelp（ⓘ）。そのボタンがフィールド名の一部として読み上げられないようにします。",
+	},
 };

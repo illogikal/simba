@@ -6,6 +6,7 @@ import '../../lib/validation.styles'
 import '../../lib/popover.styles'
 import { SearchStore } from './search.store'
 import { connectStore } from '../../lib/store-tag'
+import { markFieldHelp } from '../../lib/field'
 import { strings } from '../../lib/strings'
 import { ClearButton } from '../clear-button/clear-button'
 import { Icon } from '../icon/icon'
@@ -188,6 +189,7 @@ export tag Search
 		store.isOpen and store.hasMatches ? "{self.id or 'search'}-row-{store.boundedHighlighted}" : null
 
 	def rendered
+		markFieldHelp($help, $labelRow)
 		return unless $input
 		# `aria-activedescendant` and `aria-controls` have no DOM properties to write them
 		# through, so they go on as attributes — and come off again, rather than being left on
@@ -206,7 +208,12 @@ export tag Search
 			.is-full-width=store.fullWidth
 		>
 			if store.label
-				<label.spectrum-FieldLabel.spectrum-Search-label for=inputId> store.label
+				# the name and its help: no box of its own until there is help, then a row (lib/field.ts)
+				<span$labelRow.isn-FieldLabel-row>
+					<label$fieldLabel.spectrum-FieldLabel.spectrum-Search-label for=inputId> store.label
+					# a ContextualHelp the page gives the search goes beside its name (lib/field.ts)
+					<span$help.isn-FieldLabel-help>
+						<slot name='contextualHelp'>
 			<div$field.spectrum-Search.spectrum-Search-field.{store.sizeClass}
 				.spectrum-Search--quiet=store.quiet
 				.spectrum-Search-host--fullHeight=store.fullHeight

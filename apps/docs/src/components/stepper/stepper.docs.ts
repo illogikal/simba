@@ -40,4 +40,5 @@ export const stepperDocs = defineDocs({
 		attribute: "@change=changed",
 	},
 	events: ["change"],
+	slots: ["contextualHelp"],
 });

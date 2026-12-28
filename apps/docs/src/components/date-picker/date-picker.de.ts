@@ -118,4 +118,8 @@ export default {
 			"Ein Tag wurde gewählt. Das Detail trägt den Tag und bei einem Zeitraum sein Ende. Mit Uhrzeit enthält das Detail auch die Uhrzeiten, und die Zeitfelder lösen es ebenfalls aus.",
 		open: "Der Kalender hat sich geöffnet oder geschlossen.",
 	},
+	slots: {
+		contextualHelp:
+			"Eine ContextualHelp (das ⓘ) hinter der Beschriftung, außerhalb von ihr, damit ihre Schaltfläche nicht als Teil des Feldnamens vorgelesen wird.",
+	},
 };

@@ -107,4 +107,7 @@ export default {
 		tags: "新增、移除或移动了标签，并带有当前的整排标签。",
 		open: "列表打开或关闭。",
 	},
+	slots: {
+		contextualHelp: "显示在标签之后（标签之外）的 ContextualHelp（ⓘ），这样它的按钮不会被当作字段名称的一部分读出。",
+	},
 };

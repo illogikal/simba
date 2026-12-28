@@ -80,4 +80,8 @@ export default {
 		input: "En cada pulsación, con lo que el área contiene ahora.",
 		change: "Cuando se deja de escribir, con lo que contiene el área.",
 	},
+	slots: {
+		contextualHelp:
+			"Una ContextualHelp (la ⓘ) que aparece tras la etiqueta, fuera de ella, para que su botón no se lea como parte del nombre del campo.",
+	},
 };

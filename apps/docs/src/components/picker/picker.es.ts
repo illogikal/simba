@@ -103,4 +103,8 @@ export default {
 		change: "Se eligió una fila, con el valor, todos los valores elegidos y las palabras que ahora muestra el botón.",
 		open: "La lista se abrió o se cerró.",
 	},
+	slots: {
+		contextualHelp:
+			"Una ContextualHelp (la ⓘ) que aparece tras la etiqueta, fuera de ella, para que su botón no se lea como parte del nombre del campo.",
+	},
 };

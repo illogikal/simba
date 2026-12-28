@@ -113,4 +113,7 @@ export default {
 			"选中了一天。detail 带着这一天，若是一段则还带另一头。带时间时，detail 里也有时间，时间字段改动时同样会触发。",
 		open: "日历打开或收起。",
 	},
+	slots: {
+		contextualHelp: "显示在标签之后（标签之外）的 ContextualHelp（ⓘ），这样它的按钮不会被当作字段名称的一部分读出。",
+	},
 };

@@ -4812,3 +4812,98 @@ white ground vanished into the white field.
   squeezed to its minimum.
 - Disabled text in the player is gray-700, not gray-600: on the Well's background gray-600 is
   4.4:1, which axe flagged on the Disabled preset.
+
+## `__F` says an element is an Imba tag; its value says nothing
+
+Imba puts a numeric `__F` on every tag instance as an own property, and on nothing else — not on a
+plain `<div>`, not on the real `<button>` inside a simba Button, not on its labels. It is the
+cheapest reliable "is this an Imba element", and `imba-spectrum`'s `getFirstImbaAncestor`
+(`src/lib/config.imba`) has relied on it across Imba versions.
+
+**Test presence, never equality.** `__F` is a bitfield: `commit` does `__F |= $EL_RENDERING$`, then
+`__F = (__F | $EL_RENDERED$) & ~$EL_RENDERING$ & ~$EL_UNRENDERED$`. A Button's three elements all
+read `555` at rest, so `=== 555` looks right and breaks the moment something is mid-render. Use
+`typeof el.__F === "number"`, or `Object.hasOwn(el, "__F")`.
+
+It does **not** tell a component from its own parts: `button-content-…` carries `__F` as surely as
+`button-…` does, and so does a docs preview tag. See STAGE-TOOLS-PLAN.md for the second half.
+
+## `fn.debounce(ms)` is not Imba; `@event.debounce(ms)` is
+
+Imba's runtime defines `debounce(t=250)`, `cooldown(t=250)` and `throttle(t=250)` as **event handler
+modifiers** — `@input.debounce(140ms)=handler`, `@resize.cooldown(200ms)=handler`. They are not
+methods on Function: `commit.debounce(50)` is `undefined`. The old repo had that form because
+`src/lib/sugar.js` patches prototypes (`require('./sugar.js').extend!`), which simba-next does not.
+
+Worth knowing before reaching for either. None of the timers in this repo is the right shape for
+the modifiers, which is why they are all still hand-rolled:
+
+- `theme-panel`, `code-block` and `doc-page` hold a **delayed reset** — show "Copied", clear after
+  1.5s. That is a timeout, not a debounce.
+- `code-editor` debounces Monaco's `onDidChangeModelContent`, which is not an Imba event, so there
+  is no handler to modify.
+- `theme.imba`'s `liveTyped` needs **two timings at once**: record the keystroke now, write through
+  after an idle. One modifier cannot express that, and debouncing the whole handler would lose the
+  keystrokes it is recording.
+
+A new handler that genuinely wants one timing should use the modifier rather than a field and a
+`clearTimeout`.
+
+## `t()` returning an element: measured, and half of it works
+
+The old repo's `t()` had a `with_elem` option, commented out, which would have returned
+`<span.i18n data-i18n_key=key>` instead of a string — the obvious route to clicking text on a page
+to edit it. Built and run against current Imba:
+
+| where the call lands | what happens |
+| --- | --- |
+| text — `<div> t(…)` | works: `<span class="i18n" data-i18n_key="docPage.copyLink">Copy link</span>` |
+| interpolated — `"Press {t(…)} now"` | works; Imba splits the template and inserts the element |
+| `placeholder=t(…)` | `placeholder="[object HTMLSpanElement]"` |
+| `aria-label=t(…)` | `aria-label="[object HTMLSpanElement]"`, read aloud by a screen reader |
+
+The interpolation case is the surprise — that one was expected to stringify and does not.
+
+But about half of this repo's ~470 `t()` calls land in an attribute: 154 `label=`, 35 `text=` (fed
+to `Rich`, which parses the string), and 28 across `title=`, `placeholder=`, `heading=` and
+`ariaLabel=`. Every one of those would print or announce `[object HTMLSpanElement]`.
+
+A `tEl()` used only at text call sites would work, at the cost of annotating 241 of them — and the
+extra span would change the DOM of every component's text, which breaks `:first-child`, flex
+layout and `white-space` in exactly the previews someone is trying to inspect. So: a reverse index
+plus an on-demand DOM walk, not markup injection. The commented-out option is evidence the same
+wall was hit before.
+
+## Fields: a `contextualHelp` slot beside every label
+
+Every field that draws a label takes a `ContextualHelp` in its `contextualHelp` slot: FieldLabel,
+and through it TextField, TextArea, Stepper and DatePicker, plus Picker, ComboBox and Search,
+which draw their own label. The ⓘ sits right after the label's words.
+
+- **The help goes outside the `<label>`.** A button inside a label becomes part of the field's
+  accessible name ("Email More information"), and pressing it would also focus the field. So
+  label and help are siblings in a row. In FieldLabel the tag itself is that row; Picker,
+  ComboBox, Search and DatePicker wrap their own label in `<span.isn-FieldLabel-row>`. The help
+  is `<span.isn-FieldLabel-help>` holding the slot.
+- **One `$ref` per element, never the same one in both branches of an if/else.** FieldLabel's
+  `<label>` and `<span>` branches were both `$label` for a moment: when a FormItem's label
+  switched from the span (no id yet) to the label, Imba reused the one cached element and drew
+  the words and the required mark twice ("NameName"). The Form's layout snapshot caught it.
+- **No help, no change.** A wrapping row is `display: contents` until there is help, and
+  FieldLabel's own box only changes then, so a field
+  without one is laid out exactly as before: the label keeps its place in the field's grid or
+  column (side labels too), and the layout snapshots don't move. With help, the row becomes a
+  flex row (`isn-FieldLabel--withHelp`), and the label takes its own width rather than the
+  column's.
+- **"Is the slot filled?" is answered in JS, not CSS.** Imba's CSS has no `:has()`, and a `>`
+  inside one breaks the parser. A custom element can't ask CSS about its slot anyway. So
+  `markFieldHelp(help, row)` (`lib/field.ts`) runs in `rendered` and sets `is-filled` on the
+  help and `isn-FieldLabel--withHelp` on the row.
+- **Imba's server DOM is different**, and `markFieldHelp` allows for it:
+  - its nodes have no `nodeType`, and a slot's fragment has attributes but no `nodeName`, so an
+    element is "`nodeType === 1`, or attributes and a nodeName"
+  - `classList.toggle(name, force)` ignores `force`, so it uses `add`/`remove`
+- **Named slots pass through.** A field forwards its slot to its FieldLabel with
+  `<slot name='contextualHelp' slot='contextualHelp'>` inside the `<FieldLabel>`.
+- **The docs list the slot** on each of those pages (`slots: [..., "contextualHelp"]` in
+  `<c>.docs.ts`, its words in the five locale files).

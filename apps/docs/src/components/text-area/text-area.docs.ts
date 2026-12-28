@@ -48,7 +48,7 @@ export const textAreaDocs = defineDocs({
 		{ id: "readOnly", values: { label: "Terms", value: "This copy cannot be edited.", rows: 3, readOnly: true } },
 		{ id: "disabled", values: { label: "Notes", rows: 3, disabled: true } },
 	],
-	slots: [],
+	slots: ["contextualHelp"],
 	binding: {
 		code: ["def save text", "\tdraft.notes = text"],
 		attribute: "@input=(do save($1.detail.value))",

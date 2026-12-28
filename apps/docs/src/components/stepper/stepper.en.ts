@@ -63,4 +63,8 @@ export default {
 	events: {
 		change: "The number moved, by a press, a key, or typing.",
 	},
+	slots: {
+		contextualHelp:
+			"A ContextualHelp (the ⓘ) shown after the label, outside it, so its button isn't read as part of the field's name.",
+	},
 };

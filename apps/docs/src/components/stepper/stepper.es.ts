@@ -62,4 +62,8 @@ export default {
 	events: {
 		change: "El número se movió, por pulsación, tecla o escritura.",
 	},
+	slots: {
+		contextualHelp:
+			"Una ContextualHelp (la ⓘ) que aparece tras la etiqueta, fuera de ella, para que su botón no se lea como parte del nombre del campo.",
+	},
 };

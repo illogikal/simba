@@ -19,3 +19,24 @@ export function ariaInvalidFor(state: string): "true" | "false" | null {
 	if (state === "valid") return "false";
 	return null;
 }
+
+/**
+ * A field's contextual help (the ⓘ in its `contextualHelp` slot): the wrapper shows, and the label
+ * makes room for it on its line, only when the slot holds something. A custom element can't ask
+ * CSS whether a slot is filled (and Imba's CSS has no `:has`), so the field marks both after it
+ * renders.
+ */
+export function markFieldHelp(help: Element | null | undefined, label: Element | null | undefined): void {
+	// rendered on a server there is no DOM to mark: the wrapper stays hidden until the browser's render
+	if (!help || typeof help.classList?.add !== "function") return;
+	// an element in it, not the comments Imba leaves where an empty slot is
+	// (Imba's server DOM gives its nodes no nodeType: an element there is what has attributes and
+	// a name; an empty slot's fragment has attributes but no name)
+	const filled = Array.from(help.childNodes ?? []).some(
+		(node: any) =>
+			node.nodeType === 1 || (node.nodeType === undefined && node.attributes !== undefined && !!node.nodeName),
+	);
+	// add and remove rather than toggle(name, force): Imba's server DOM ignores the force
+	help.classList[filled ? "add" : "remove"]("is-filled");
+	label?.classList[filled ? "add" : "remove"]("isn-FieldLabel--withHelp");
+}

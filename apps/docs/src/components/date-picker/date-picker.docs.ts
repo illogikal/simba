@@ -72,4 +72,5 @@ export const datePickerDocs = defineDocs({
 		code: ["def setStart day", "\tbooking.start = day"],
 		attribute: "@change=(do setStart($1.detail.value))",
 	},
+	slots: ["contextualHelp"],
 });
