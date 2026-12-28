@@ -9,6 +9,8 @@
  *   it creates) and one property per field of the model that reads and writes that store, so
  *   `<Button variant='danger'>` and `<Button store=s>` both work. It also re-renders the
  *   tag whenever its store changes, from anywhere, while it is mounted.
+ * - `field(Model, defaults, values)`: a component store as a field of a page's own model, with
+ *   only what the person entered persisted.
  * - `watchStore(el)` / `unwatchStore(el)`: that re-rendering, for tags that wire it themselves.
  * - `storeWarnings`: in development a value a store can't take (a typo, a removed option)
  *   is reported in the console instead of being dropped silently.
@@ -21,6 +23,7 @@ import {
 	type IAnyModelType,
 	type IAnyStateTreeNode,
 	onSnapshot,
+	types,
 } from "mobx-state-tree";
 import { reflectAria } from "./server-dom";
 
@@ -398,6 +401,61 @@ function connectFields(
  */
 export function connectStore(Tag: { prototype: any; name?: string }, model: IAnyModelType, values: string[] = []) {
 	connectFields(Tag, model, { own: true, values });
+}
+
+/**
+ * A component store as a field of a page's own model, persisting only what the person entered.
+ *
+ *     const CheckoutFields = types.model('CheckoutFields', {
+ *         iban: field(TextFieldStore, { label: 'IBAN', required: yes }, ['value'])
+ *     })
+ *
+ *     <TextField store=fields.iban validation=fields.ibanValidation>
+ *
+ * `store=` carries the whole field because a component store already holds `value`, `disabled`,
+ * `validation`, `errorText`, `helpText`, `required`, `readOnly`, `label` and `name` — and because
+ * **Imba has no spread attributes**: `<TextField ...props>` is a parse error, so one attribute
+ * holding many values is the only way to hand a field over whole.
+ *
+ * `values` names what is worth keeping between visits — the same list `connectStore` takes, so the
+ * two cannot drift apart. Everything else is dropped on the way to storage, for three reasons:
+ *
+ * - derived state is recomputed on the first render anyway, so persisting it buys a flash of stale
+ *   error text and nothing else;
+ * - a persisted `disabled: true`, left over from a request that finished days ago, comes back as a
+ *   permanently dead control — a bug, not noise;
+ * - it is around twelve times smaller: 29 bytes a field rather than 346.
+ *
+ * **The trap this exists to carry.** `types.optional(Model, { label: 'IBAN' })` applies that object
+ * only when the field is *absent*. After a reload the field is present — it has a `value` — so the
+ * declared defaults are skipped and `label` comes back empty. The `preProcessor` below merges them
+ * in on the way through, which is the whole reason this is a helper rather than three lines written
+ * out per field.
+ */
+export function field<M extends IAnyModelType>(
+	model: M,
+	defaults: Record<string, unknown> = {},
+	values: string[] = ["value"],
+) {
+	return types.optional(
+		types.snapshotProcessor(model, {
+			/** What goes to storage: only what the person entered. */
+			postProcessor(snapshot: Record<string, unknown>): Record<string, unknown> {
+				const kept: Record<string, unknown> = {};
+				for (const key of values) {
+					if (key in snapshot) kept[key] = snapshot[key];
+				}
+				return kept;
+			},
+			/** And what comes back, with the declared defaults merged in under it. */
+			preProcessor(snapshot: unknown): Record<string, unknown> {
+				return { ...defaults, ...((snapshot as Record<string, unknown>) ?? {}) };
+			},
+		}),
+		// `{}` rather than `defaults`: the preProcessor supplies them either way, and passing them
+		// here as well would be the one place they could fall out of step.
+		{},
+	);
 }
 
 /**

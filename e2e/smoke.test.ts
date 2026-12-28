@@ -5351,3 +5351,187 @@ describe("Batch 13 behaviour in the page", () => {
 		await page.close();
 	});
 });
+
+describe("the stage tools", () => {
+	// Both toggles are on the app store rather than the page, so they outlive navigation. That is
+	// the one behaviour here no unit test can show: it needs a real router and two real pages.
+	test("outline survives a page change and a reload clears it", async () => {
+		const { page, errors } = await open("/components/button");
+		const outline = page.locator(".docs-Stage-tool").first();
+		const outlined = page.locator(".docs-Stage-canvas--outlined");
+		await outline.click();
+		// waits rather than a bare count: the click returns before Imba has committed, and a count
+		// read in that gap reports the state the page was in a moment ago
+		await outlined.waitFor({ state: "attached" });
+
+		// Away to another component, through the router rather than a reload.
+		//
+		// Waiting for the new page's own heading first, and only then for its stage: during the
+		// change both pages are briefly in the document, so a bare wait for the outlined canvas
+		// matches the one being replaced and the assertion after it runs against an empty page.
+		await page.locator('.docs-Site-nav a[href="/components/checkbox"]').first().click();
+		await page.waitForURL(`${base}/components/checkbox`);
+		await page.locator("h1", { hasText: "Checkbox" }).waitFor();
+		await page.locator(".docs-Stage-canvas").waitFor();
+		await outlined.waitFor({ state: "attached" });
+
+		// a reload is deliberately a clean slate: the slice is not in STORAGE_KEYS
+		await page.reload();
+		await page.locator(".docs-Stage-canvas").waitFor();
+		await outlined.waitFor({ state: "detached" });
+		expect(errors).toEqual([]);
+		await page.close();
+	});
+
+	// The walk that marks components cannot be a stylesheet — the build hash in a tag name changes
+	// every build — so this asserts the walk ran and picked the right elements out: a Button's own
+	// root marked, its internal `<self>` roots and the docs' preview wrapper not.
+	test("outline picks out simba's components and not their parts", async () => {
+		const { page, errors } = await open("/components/button");
+		await page.locator(".docs-Stage-tool").first().click();
+		// the walk runs after the render the click causes, so wait for its result rather than
+		// reading a count in the gap between the two
+		await page.locator(".docs-Stage-canvas .is-component").first().waitFor();
+		const marked = await page
+			.locator(".docs-Stage-canvas .is-component")
+			.evaluateAll((els) => els.map((el) => el.tagName.toLowerCase()));
+		expect(marked.length).toBeGreaterThan(0);
+		// every marked element is a component root, never a part or the preview wrapper
+		const stems = marked.map((tag) => tag.split("-").slice(0, -2).join("-"));
+		expect(stems.every((stem) => docs.some((d: DocSpec) => d.id === stem))).toBe(true);
+		expect(stems.some((stem) => stem.endsWith("-preview"))).toBe(false);
+		expect(errors).toEqual([]);
+		await page.close();
+	});
+
+	// The overlay has to be a sibling of the canvas: the canvas can carry `filter: url(…)` for the
+	// vision simulator, and a filter both recolours its descendants and becomes their containing
+	// block. Putting the overlay inside is the obvious thing to do and only fails once a filter is
+	// on, which is exactly the kind of bug a test should hold down.
+	test("measure draws a box model outside the filtered canvas", async () => {
+		const { page, errors } = await open("/components/button");
+		await page.locator(".docs-Stage-tool").nth(1).click();
+		await page.locator(".docs-Stage-canvas .spectrum-Button").first().hover();
+		await page.waitForSelector(".docs-Stage-overlay");
+
+		const where = await page.locator(".docs-Stage-overlay").evaluate((el) => ({
+			insideCanvas: !!el.closest(".docs-Stage-canvas"),
+			insideStage: !!el.closest(".docs-Stage"),
+		}));
+		expect(where).toEqual({ insideCanvas: false, insideStage: true });
+
+		// the four rings, and a chip that names what is under the cursor
+		expect(await page.locator(".docs-Measure--border").count()).toBe(1);
+		expect(await page.locator(".docs-Measure--content").count()).toBe(1);
+		expect((await page.locator(".docs-Measure-size").textContent())?.trim()).toMatch(/^\d+ × \d+$/);
+		expect(errors).toEqual([]);
+		await page.close();
+	});
+
+	// A live preview under a `pointer-events: none` overlay: the reader must still be able to use
+	// the component they are measuring, which is Storybook's behaviour too.
+	test("the overlay does not swallow the pointer", async () => {
+		const { page, errors } = await open("/components/button");
+		await page.locator(".docs-Stage-tool").nth(1).click();
+		const button = page.locator(".docs-Stage-canvas .spectrum-Button").first();
+		await button.hover();
+		await page.waitForSelector(".docs-Stage-overlay");
+		// the click lands on the button, not on the overlay above it
+		await button.click();
+		expect(errors).toEqual([]);
+		await page.close();
+	});
+
+	// `o` and `m` share a page with Monaco, the options form and the mods filter, so the guard is
+	// the part worth testing: a letter typed into a field must not reach the stage.
+	test("the keys work, and not while something is being typed in", async () => {
+		const { page, errors } = await open("/components/button");
+		const outlined = page.locator(".docs-Stage-canvas--outlined");
+		await page.keyboard.press("o");
+		// waits rather than a bare count: the keystroke returns before Imba has committed, and a
+		// count read in that gap reports the state the page was in a moment ago
+		await outlined.waitFor({ state: "attached" });
+		await page.keyboard.press("o");
+		await outlined.waitFor({ state: "detached" });
+
+		// into the mods filter, which is a plain input on the page
+		await page.locator('.docs-DocTab:has-text("Mods")').click();
+		const filter = page.locator(".docs-ModsPanel input").first();
+		await filter.click();
+		// real keystrokes, not `fill`: `fill` sets the value without a keydown, which is exactly
+		// the event the guard exists to ignore, so it would pass whether the guard worked or not
+		await filter.pressSequentially("model");
+		expect(await filter.inputValue()).toBe("model");
+		expect(await outlined.count()).toBe(0);
+		expect(errors).toEqual([]);
+		await page.close();
+	});
+
+	// Measure is hover-only and nothing persists, so leaving the stage leaves nothing drawn.
+	test("the overlay goes when the cursor leaves the stage", async () => {
+		const { page, errors } = await open("/components/button");
+		await page.locator(".docs-Stage-tool").nth(1).click();
+		await page.locator(".docs-Stage-canvas .spectrum-Button").first().hover();
+		await page.waitForSelector(".docs-Stage-overlay");
+		await page.locator(".docs-DocPage-header h1").hover();
+		await page.waitForSelector(".docs-Stage-overlay", { state: "detached" });
+		expect(errors).toEqual([]);
+		await page.close();
+	});
+});
+
+describe("the text studio", () => {
+	// The one thing no unit test shows: that the tab exists, the table renders against the real
+	// English file, and an edit made in it reaches both the store and what the page displays.
+	test("an edit is made, exported, and taken back", async () => {
+		const { page, errors } = await open("/theme");
+		await page.locator('[role="tab"]', { hasText: "Text" }).click();
+		await page.waitForSelector(".docs-TextRow");
+
+		// narrow to one row so the assertions are about a known key. Waiting for the count to
+		// settle rather than reading it straight after the fill: the filter is a re-render, and a
+		// count read in that gap is the unfiltered table.
+		await page.locator(".docs-TextStudio-search input").fill("colorListType");
+		const narrowed = await waitForCondition(async () => (await page.locator(".docs-TextRow").count()) === 1);
+		expect({ narrowed, rows: await page.locator(".docs-TextRow").count() }).toEqual({ narrowed: true, rows: 1 });
+
+		await page.locator(".docs-TextRow-field input").first().fill("Comma-separated CSS colours");
+		await page.waitForSelector(".docs-TextRow.is-edited");
+
+		// the export is the fragment, with the edit nested under its own key
+		const out = await page.locator(".docs-TextStudio-out").textContent();
+		expect(out).toContain('// 1 edit for "en"');
+		expect(out).toContain('colorListType: "Comma-separated CSS colours",');
+		// an edit to English is not stale against itself
+		expect(out).not.toContain("since changed");
+
+		// and it is kept, under the language slice's own key
+		const saved = await page.evaluate(() => localStorage.getItem("docs-app-i18n"));
+		expect(saved).toContain("Comma-separated CSS colours");
+
+		// taking it back removes the record and puts the shipped word back on the page
+		await page.locator(".docs-TextRow-revert").first().click();
+		await page.waitForSelector(".docs-TextRow.is-edited", { state: "detached" });
+		expect(await page.locator(".docs-TextStudio-out").textContent()).toContain('// 0 edits for "en"');
+		expect(await page.locator(".docs-TextRow-field input").first().inputValue()).not.toBe(
+			"Comma-separated CSS colours",
+		);
+		expect(errors).toEqual([]);
+		await page.close();
+	});
+
+	// A production build does not record which keys a page used — that is a write on every `t()` —
+	// so the studio has to say so and list everything, rather than showing an empty table.
+	test("it lists every key when nothing was recorded", async () => {
+		const { page, errors } = await open("/theme");
+		await page.locator('[role="tab"]', { hasText: "Text" }).click();
+		await page.waitForSelector(".docs-TextRow");
+		expect(await page.locator(".docs-TextRow").count()).toBeGreaterThan(0);
+		const help = await page.locator(".docs-TextStudio .docs-Help").allTextContents();
+		expect(help.some((line) => line.includes("development build"))).toBe(true);
+		// and with no recording there is no scope to choose between
+		expect(await page.locator(".docs-TextStudio-scope").count()).toBe(0);
+		expect(errors).toEqual([]);
+		await page.close();
+	});
+});

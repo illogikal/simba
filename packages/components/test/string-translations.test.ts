@@ -33,6 +33,21 @@ describe("simba's words in other languages", () => {
 		expect(stringsIn("es").today).toBe("Hoy");
 		expect(stringsIn("fr").noResults).toBe(englishStrings.noResults); // a language simba hasn't
 		expect(stringsIn("fr")).toEqual({ ...englishStrings });
+		// a language that has some of them still answers for every key
+		expect(Object.keys(stringsIn("es")).sort()).toEqual(Object.keys(englishStrings).sort());
+	});
+
+	// The test above checks the keys; this checks what is under them. A gap filled with `undefined`
+	// or an empty string would satisfy a key comparison and still render a component with a blank
+	// where its label should be.
+	test("no language leaves a word undefined or empty", () => {
+		for (const code of stringLocales) {
+			const words = stringsIn(code) as Record<string, string>;
+			for (const key of Object.keys(englishStrings)) {
+				expect([code, key, typeof words[key]]).toEqual([code, key, "string"]);
+				expect([code, key, words[key]]).not.toEqual([code, key, ""]);
+			}
+		}
 	});
 
 	test("setStrings leaves the English as shipped alone", () => {

@@ -2,7 +2,7 @@ import { types } from 'mobx-state-tree'
 import tinycolor from 'tinycolor2'
 import { storeActions } from 'simba/store-tag'
 import { FORMATS, formatColor, harmonies as colorHarmonies, toHex8 } from '../color-tools'
-import { pageStorage } from '../storage'
+import { app } from '../../app.store'
 
 export const PALETTE_STORAGE_KEY = 'simba:palette'
 
@@ -18,12 +18,21 @@ export const ColorStudioStore = types.model('ColorStudioStore', {
 	analogousResults: types.optional(types.number, 6)
 	analogousSlices: types.optional(types.number, 30)
 	monochromeResults: types.optional(types.number, 6)
-	palette: types.array(types.string)
 }).volatile(do
 	{
 		draft: null
 		imageUrl: null
 		imageColors: []
+		# The palette slice this studio reads and writes, set by `createColorStudio`.
+		#
+		# Volatile and injected rather than a field of this model, because the palette is app state
+		# that outlives the page: it lives on the app store (`app.colors`), which persists it and
+		# which other pages can read. The studio keeps its own API — `palette`, `add`, `remove` —
+		# and delegates, so nothing that uses it had to change.
+		#
+		# Injected rather than imported so a test can pass its own slice and not share one palette
+		# with every other test in the file.
+		colors: null
 	}
 ).views(do(store)
 	{
@@ -58,6 +67,11 @@ export const ColorStudioStore = types.model('ColorStudioStore', {
 				slices: store.analogousSlices
 				monochrome: store.monochromeResults
 			})
+
+		# The colors themselves, from the slice. An empty list when no slice was given, so a page
+		# that renders before one is attached draws nothing rather than throwing.
+		get palette
+			store.colors ? store.colors.palette : []
 
 		inPalette: do(color) store.palette.includes(toHex8(color))
 		# how many of these colors the palette doesn't hold yet, each counted once
@@ -100,17 +114,21 @@ export const ColorStudioStore = types.model('ColorStudioStore', {
 		setAlpha: do(a)
 			store.color = tinycolor(store.color).setAlpha(clamp(a, 0, 1)).toHex8String!
 			store.draft = null
+		# Attaches the palette slice. Separate from `create` because a volatile field can only be
+		# written inside an action.
+		useColors: do(colors) store.colors = colors or null
+
 		setFormat: do(format) store.set('format', format)
 		setCount: do(key, n) store.set(key, clamp(Math.round(n), 1, 60))
 		add: do(value)
 			const hex = toHex8(String(value or ''))
-			store.palette.push(hex) if hex and !store.palette.includes(hex)
+			store.colors.add(hex) if hex and store.colors
 		# every color in the list, in its order, skipping those the palette already holds
 		addAll: do(values)
 			for value in values
 				store.add(value)
-		remove: do(value) store.palette.remove(value)
-		clearPalette: do store.palette.clear!
+		remove: do(value) store.colors..remove(value)
+		clearPalette: do store.colors..empty!
 		setImage: do(url, colors)
 			store.imageUrl = url
 			store.imageColors = colors
@@ -122,11 +140,15 @@ export const ColorStudioStore = types.model('ColorStudioStore', {
 
 # The page's localStorage, or null where reading it throws (sandboxed frames, blocked storage).
 
-# Creates the store with the palette saved in localStorage (when there is one).
-export def createColorStudio storage = pageStorage!
-	let palette = []
-	try
-		palette = JSON.parse(storage..getItem(PALETTE_STORAGE_KEY) or '[]').filter(do toHex8(String($1)))
-	catch
-		palette = []
-	ColorStudioStore.create(palette: palette.map(do toHex8($1)))
+# Creates the store, reading and writing the palette through `colors`.
+#
+# The palette is no longer loaded or saved here: it is a slice of the app store, which persists it
+# under the key this page used to write to. `PALETTE_STORAGE_KEY` is kept as the name of that key
+# and is still where it is read from — see `STORAGE_KEYS.colors` in app.store.
+#
+# `colors` defaults to the app store's slice; a test passes its own so it does not share a palette
+# with every other test in the file.
+export def createColorStudio colors = app.colors
+	const store = ColorStudioStore.create()
+	store.useColors(colors)
+	store

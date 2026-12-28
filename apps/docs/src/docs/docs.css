@@ -229,6 +229,11 @@ body {
 	border-radius: var(--spectrum-corner-radius-200, 8px);
 	overflow: hidden;
 	margin-block-end: 24px;
+	/* The measurement overlay is positioned against this, not against the canvas: the canvas can
+	 * carry `filter: url(#docs-vision-…)`, and a filter makes an element the containing block for
+	 * its fixed descendants and would recolour the labels along with everything else. See
+	 * STAGE-TOOLS-PLAN.md. */
+	position: relative;
 }
 
 .docs-Stage-toolbar {
@@ -304,6 +309,115 @@ body {
 		0 8px,
 		8px -8px,
 		-8px 0;
+}
+
+/* ---------- stage tools: outline and measure ---------- */
+
+/* `outline` rather than `border`, so nothing reflows when it goes on: the point is to see the
+ * layout you already have, not a slightly different one. Colours come from the Spectrum palette
+ * rather than being invented, so both themes work without a second set. */
+.docs-Stage-canvas--outlined * {
+	outline: 1px solid var(--spectrum-gray-400);
+	outline-offset: -1px;
+}
+
+/* A component's own root, told apart from its internal parts by lib/dom.ts's id rule and marked
+ * by a walk over the canvas — no CSS selector can name them, since the build hash in the tag
+ * name changes with every build. */
+.docs-Stage-canvas--outlined .is-component {
+	outline: 1px solid var(--spectrum-blue-700);
+	outline-offset: -1px;
+}
+
+/* The pressed look is Spectrum's own filled treatment, asked for by the prop rather than drawn
+ * here — see the comment beside the buttons in doc-page.imba. Nothing to style. */
+
+/* The measurement overlay. A sibling of the canvas and positioned against the stage, so a vision
+ * filter on the canvas cannot recolour these numbers or reparent what is inside them.
+ * `pointer-events: none` throughout: the preview underneath is live, and measure must not stop a
+ * reader from using the component they are measuring. */
+.docs-Stage-overlay {
+	position: absolute;
+	inset: 0;
+	pointer-events: none;
+	z-index: 2;
+	font-family: var(--spectrum-sans-font-family-stack);
+}
+
+.docs-Measure {
+	position: absolute;
+	pointer-events: none;
+}
+
+/* Devtools' own colours, which is what anyone reaching for this already reads: orange for margin,
+ * yellow for border, green for padding, blue for content. Kept at low alpha so the component is
+ * still visible through them, and hard-coded rather than themed — a box model that changed colour
+ * between light and dark would stop being the convention it is borrowing. */
+.docs-Measure--margin {
+	background: rgb(246 178 107 / 45%);
+}
+
+.docs-Measure--border {
+	background: rgb(255 229 153 / 45%);
+}
+
+.docs-Measure--padding {
+	background: rgb(147 196 125 / 45%);
+}
+
+.docs-Measure--content {
+	background: rgb(111 168 220 / 45%);
+	outline: 1px solid rgb(111 168 220 / 90%);
+	outline-offset: -1px;
+}
+
+/* A margin or padding value, centred in the band it measures. */
+.docs-Measure-edge {
+	position: absolute;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	font-size: 10px;
+	line-height: 1;
+	color: var(--spectrum-gray-900);
+	pointer-events: none;
+	overflow: hidden;
+}
+
+/* The name and size chip. Positioned from whichever edge it faces so it grows away from the
+ * element rather than over it. */
+.docs-Measure-chip {
+	position: absolute;
+	display: inline-flex;
+	gap: 6px;
+	align-items: baseline;
+	padding: 2px 6px;
+	border-radius: var(--spectrum-corner-radius-100, 4px);
+	background: var(--spectrum-gray-800);
+	color: var(--spectrum-gray-50);
+	font-size: 11px;
+	line-height: 1.4;
+	white-space: nowrap;
+	pointer-events: none;
+	max-inline-size: 100%;
+	overflow: hidden;
+	text-overflow: ellipsis;
+}
+
+/* One of simba's own components rather than a part or a plain element: the same blue the outline
+ * uses, so the two tools agree about what counts as a component. */
+.docs-Measure-chip.is-component {
+	background: var(--spectrum-blue-700);
+	color: var(--spectrum-white);
+}
+
+.docs-Measure-name {
+	font-weight: 700;
+}
+
+.docs-Measure-size {
+	opacity: 0.85;
+	font-variant-numeric: tabular-nums;
 }
 
 .docs-VisionFilters {
@@ -2383,10 +2497,15 @@ button.docs-VarRow-name:hover {
 	color: var(--spectrum-gray-700);
 }
 
-/* The Mods panel's measuring copy: laid out so its values can be read, but out of sight and out
+/* The Mods panel's probing copy: laid out so its values can be read, but out of sight and out
  * of the way. Not `display: none` — an element that is not laid out resolves nothing, which is
- * the whole problem this copy exists to solve. */
-.docs-Stage-measure {
+ * the whole problem this copy exists to solve.
+ *
+ * Called "probe" rather than "measure" because the measure tool means something else entirely —
+ * it draws a box model over what the reader is pointing at — and this copy is the one thing on
+ * the page that tool must never pick up. Two things called measure, one of which must never be
+ * measured, is a trap worth not laying. */
+.docs-Stage-probe {
 	position: absolute;
 	inset-inline-start: -10000px;
 	inset-block-start: 0;
@@ -2479,4 +2598,170 @@ button.docs-VarRow-name:hover {
 	font-family: var(--spectrum-code-font-family);
 	font-size: var(--spectrum-font-size-50);
 	color: var(--spectrum-gray-700);
+}
+
+/* ---------- text studio ---------- */
+
+.docs-TextStudio {
+	display: flex;
+	flex-direction: column;
+	gap: 16px;
+}
+
+.docs-TextStudio-filters {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: end;
+	gap: 12px 16px;
+}
+
+.docs-TextStudio-search {
+	flex: 280px;
+}
+
+.docs-TextStudio-toggles {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 12px;
+	padding-block-end: 4px;
+}
+
+.docs-TextStudio-table {
+	table-layout: fixed;
+}
+
+/* The key is read, not scanned, so it gets the narrower column and the text gets the room. */
+.docs-TextStudio-table th:nth-child(1),
+.docs-TextStudio-table td:nth-child(1) {
+	inline-size: 26%;
+}
+
+.docs-TextStudio-table th:nth-child(2),
+.docs-TextStudio-table td:nth-child(2) {
+	inline-size: 30%;
+}
+
+.docs-TextStudio-table th:nth-child(4),
+.docs-TextStudio-table td:nth-child(4) {
+	inline-size: 64px;
+}
+
+.docs-TextRow-key code {
+	font-size: var(--spectrum-font-size-50);
+	overflow-wrap: anywhere;
+}
+
+.docs-TextRow-source {
+	color: var(--spectrum-gray-700);
+}
+
+.docs-TextRow-field {
+	--mod-textfield-width: 100%;
+
+	inline-size: 100%;
+}
+
+/* Edited, and edited against English that has since moved. The stale colour is the notice one
+ * rather than an error: a stale translation is not wrong, it is unverified. */
+.docs-TextRow.is-edited .docs-TextRow-key code {
+	color: var(--spectrum-accent-content-color-default, var(--spectrum-accent-color-900));
+	font-weight: var(--spectrum-bold-font-weight);
+}
+
+.docs-TextRow.is-stale {
+	background: var(--spectrum-notice-background-color-default, var(--spectrum-orange-100));
+}
+
+.docs-TextRow-actions {
+	display: flex;
+	align-items: center;
+	gap: 2px;
+	white-space: nowrap;
+}
+
+.docs-TextRow-flag {
+	display: inline-flex;
+	color: var(--spectrum-notice-content-color-default, var(--spectrum-orange-900));
+}
+
+.docs-TextRow-revert {
+	display: inline-flex;
+	align-items: center;
+	border: 0;
+	border-radius: var(--spectrum-corner-radius-100, 4px);
+	background: none;
+	color: var(--spectrum-gray-700);
+	cursor: pointer;
+	padding: 4px;
+}
+
+.docs-TextRow-revert:hover {
+	background: var(--spectrum-gray-200);
+	color: var(--spectrum-gray-900);
+}
+
+.docs-TextRow-revert:focus-visible {
+	outline: 2px solid var(--spectrum-focus-indicator-color);
+	outline-offset: 1px;
+}
+
+.docs-TextStudio-export {
+	display: flex;
+	flex-direction: column;
+	gap: 8px;
+	border-block-start: 1px solid var(--spectrum-gray-300);
+	padding-block-start: 16px;
+}
+
+.docs-TextStudio-exportHead {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: end;
+	gap: 8px 12px;
+}
+
+.docs-TextStudio-exportHead .docs-H4 {
+	margin-inline-end: auto;
+}
+
+.docs-TextStudio-out {
+	max-block-size: 320px;
+	overflow: auto;
+	white-space: pre;
+	font-size: var(--spectrum-font-size-50);
+	margin: 0;
+}
+
+@media (max-width: 700px) {
+	/* A four-column table of editable fields does not fit a phone, so each row becomes a block:
+	 * the key, the English under it, the field under that. */
+	.docs-TextStudio-table,
+	.docs-TextStudio-table tbody,
+	.docs-TextStudio-table tr,
+	.docs-TextStudio-table td {
+		display: block;
+		inline-size: auto;
+	}
+
+	.docs-TextStudio-table thead {
+		display: none;
+	}
+
+	.docs-TextRow {
+		border-block-end: 1px solid var(--spectrum-gray-200);
+		padding-block: 8px;
+		position: relative;
+	}
+
+	.docs-TextStudio-table td {
+		border: 0;
+		padding: 2px 0;
+	}
+
+	.docs-TextRow-actions {
+		position: absolute;
+		inset-block-start: 8px;
+		inset-inline-end: 0;
+	}
 }

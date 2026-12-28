@@ -2,6 +2,8 @@ import { describe, expect, test } from "bun:test";
 // @ts-expect-error Imba module
 import { createAppStore, STORAGE_KEYS } from "../src/app.store.imba";
 import { GUIDES, guideAt } from "../src/docs/guides";
+import { createPlayground } from "../src/docs/playground";
+import { loadAllDocs } from "../src/docs/registry";
 
 describe("the site's route", () => {
 	test("a component's page", () => {
@@ -275,5 +277,209 @@ describe("what persists, and what does not", () => {
 			app.i18n.wentTo("de");
 			app.i18n.edit("de", "a", "eins", "one");
 		}).not.toThrow();
+	});
+});
+
+describe("the stage's inspection aids", () => {
+	test("both start off and toggle", () => {
+		const app = createAppStore(null);
+		expect(app.tools.outline).toBe(false);
+		expect(app.tools.measure).toBe(false);
+		expect(app.tools.any).toBe(false);
+		app.tools.toggleOutline();
+		expect(app.tools.outline).toBe(true);
+		expect(app.tools.any).toBe(true);
+		app.tools.toggleOutline();
+		expect(app.tools.outline).toBe(false);
+	});
+
+	test("the depth walks up and stops at the innermost going down", () => {
+		const app = createAppStore(null);
+		app.tools.upOne();
+		app.tools.upOne();
+		expect(app.tools.up).toBe(2);
+		app.tools.downOne();
+		expect(app.tools.up).toBe(1);
+		app.tools.downOne();
+		app.tools.downOne();
+		expect(app.tools.up).toBe(0);
+	});
+
+	test("turning measure off forgets the depth", () => {
+		const app = createAppStore(null);
+		app.tools.toggleMeasure();
+		app.tools.upOne();
+		app.tools.toggleMeasure();
+		expect(app.tools.up).toBe(0);
+	});
+
+	// A habit, not a document: it survives a page change because the store is a singleton, and
+	// starts clean on a reload because the slice is not in STORAGE_KEYS.
+	test("nothing about the tools is saved", () => {
+		const held: Record<string, string> = {};
+		const storage = {
+			getItem: (key: string) => held[key] ?? null,
+			setItem: (key: string, value: string) => {
+				held[key] = value;
+			},
+		};
+		const app = createAppStore(storage);
+		app.tools.toggleOutline();
+		app.tools.toggleMeasure();
+		expect(Object.keys(held).some((key) => key.includes("tool"))).toBe(false);
+		expect(createAppStore(storage).tools.outline).toBe(false);
+	});
+});
+
+describe("the palette", () => {
+	function memory(seed: Record<string, string> = {}) {
+		const items = { ...seed };
+		return {
+			items,
+			getItem: (key: string) => items[key] ?? null,
+			setItem: (key: string, value: string) => {
+				items[key] = value;
+			},
+		};
+	}
+
+	test("a color is added once however many times it is offered", () => {
+		const app = createAppStore(null);
+		app.colors.add("#ff0000ff");
+		app.colors.add("#ff0000ff");
+		expect(app.colors.palette.slice()).toEqual(["#ff0000ff"]);
+		expect(app.colors.count).toBe(1);
+		expect(app.colors.has("#ff0000ff")).toBe(true);
+	});
+
+	test("it comes back, and in the shape the color studio already wrote", () => {
+		const held = memory();
+		const app = createAppStore(held);
+		app.colors.add("#ff0000ff");
+		// a bare array under the studio's own key, not { palette: [...] }, so a reader moving
+		// between a build with this slice and one without keeps their colors either way
+		expect(JSON.parse(held.items[STORAGE_KEYS.colors] ?? "null")).toEqual(["#ff0000ff"]);
+		expect(createAppStore(held).colors.palette.slice()).toEqual(["#ff0000ff"]);
+	});
+
+	// The key held a bare array before the palette was a slice of this store.
+	test("a palette saved by the old color studio is read", () => {
+		const held = memory({ [STORAGE_KEYS.colors]: JSON.stringify(["#ff0000ff", "#0000ffff"]) });
+		expect(createAppStore(held).colors.palette.slice()).toEqual(["#ff0000ff", "#0000ffff"]);
+	});
+
+	test("rubbish in that key is passed over rather than thrown", () => {
+		expect(createAppStore(memory({ [STORAGE_KEYS.colors]: "{" })).colors.palette.length).toBe(0);
+		// an array with something in it that is not a color
+		const mixed = memory({ [STORAGE_KEYS.colors]: JSON.stringify(["#ff0000ff", 7, null]) });
+		expect(createAppStore(mixed).colors.palette.slice()).toEqual(["#ff0000ff"]);
+	});
+
+	test("reading storage that throws outright leaves an empty palette", () => {
+		const blocked = {
+			getItem: () => {
+				throw new DOMException("denied", "SecurityError");
+			},
+			setItem: () => {},
+		};
+		expect(() => createAppStore(blocked)).not.toThrow();
+		expect(createAppStore(blocked).colors.palette.length).toBe(0);
+	});
+});
+
+describe("what the playground was last set to", () => {
+	test("a snapshot is remembered per component and read back", () => {
+		const app = createAppStore(null);
+		app.specs.remember("button", { variant: "accent", size: "L" });
+		expect(app.specs.at("button")).toEqual({ variant: "accent", size: "L" });
+		expect(app.specs.at("checkbox")).toBe(null);
+	});
+
+	// A reset should leave no trace to hydrate from, rather than an empty object that looks like
+	// remembered state and is not.
+	test("an empty snapshot forgets rather than remembering nothing", () => {
+		const app = createAppStore(null);
+		app.specs.remember("button", { variant: "accent" });
+		app.specs.remember("button", {});
+		expect(app.specs.at("button")).toBe(null);
+	});
+
+	test("forgetting one and forgetting all", () => {
+		const app = createAppStore(null);
+		app.specs.remember("button", { size: "L" });
+		app.specs.remember("checkbox", { size: "S" });
+		app.specs.forget("button");
+		expect(app.specs.at("button")).toBe(null);
+		expect(app.specs.at("checkbox")).toEqual({ size: "S" });
+		app.specs.forgetAll();
+		expect(app.specs.at("checkbox")).toBe(null);
+	});
+
+	test("they come back after a reload", () => {
+		const items: Record<string, string> = {};
+		const storage = {
+			getItem: (key: string) => items[key] ?? null,
+			setItem: (key: string, value: string) => {
+				items[key] = value;
+			},
+		};
+		const app = createAppStore(storage);
+		app.specs.remember("button", { variant: "accent" });
+		expect(createAppStore(storage).specs.at("button")).toEqual({ variant: "accent" });
+	});
+});
+
+describe("hydrating a playground", () => {
+	// The order is the thing worth holding down: a shared link has to beat remembered state, or a
+	// link to this site stops meaning what it says.
+	test("the URL wins over what was remembered, which wins over the defaults", async () => {
+		const spec = (await loadAllDocs()).find((d) => d.id === "button");
+		if (!spec) throw new Error("no button spec");
+		const defaults = createPlayground(spec);
+		const remembered = createPlayground(spec, "", { size: "L" });
+		expect(remembered.value("size")).toBe("L");
+		expect(defaults.value("size")).not.toBe("L");
+		// the same remembered state, with the query asking for something else
+		const linked = createPlayground(spec, "size=S", { size: "L" });
+		expect(linked.value("size")).toBe("S");
+	});
+
+	test("only what differs from the defaults is remembered", async () => {
+		const spec = (await loadAllDocs()).find((d) => d.id === "button");
+		if (!spec) throw new Error("no button spec");
+		const playground = createPlayground(spec);
+		// nothing touched: nothing to remember, which app.specs.remember reads as "forget this"
+		expect(playground.remembered).toEqual({});
+		playground.set("size", "L");
+		expect(playground.remembered).toEqual({ size: "L" });
+		playground.setMod("--mod-button-min-width", "200px");
+		expect(playground.remembered["--mods"]).toEqual({ "--mod-button-min-width": "200px" });
+	});
+
+	// A snapshot saved months ago may name a prop that has since been renamed or removed, or hold
+	// a value that is no longer allowed. It should cost those props, not the page.
+	test("a stale snapshot does not throw", async () => {
+		const spec = (await loadAllDocs()).find((d) => d.id === "button");
+		if (!spec) throw new Error("no button spec");
+		let playground: ReturnType<typeof createPlayground> | undefined;
+		expect(() => {
+			playground = createPlayground(spec, "", {
+				noSuchPropAnyMore: "whatever",
+				size: "XXXL",
+				"--mods": { "--mod-button-min-width": "200px" },
+			});
+		}).not.toThrow();
+		// the prop that no longer exists and the value that no longer fits are both passed over
+		expect(playground?.value("size")).not.toBe("XXXL");
+		// and what still fits is kept
+		expect(playground?.modMap["--mod-button-min-width"]).toBe("200px");
+	});
+
+	test("a reset leaves nothing to hydrate from next time", async () => {
+		const spec = (await loadAllDocs()).find((d) => d.id === "button");
+		if (!spec) throw new Error("no button spec");
+		const playground = createPlayground(spec, "", { size: "L" });
+		playground.reset();
+		expect(playground.remembered).toEqual({});
 	});
 });

@@ -215,17 +215,154 @@ const I18nModel = types.model('DocsI18n', {
 	}
 )
 
+# The stage's inspection aids: outline every element in the preview, and measure the one under
+# the cursor. Both off by default.
+#
+# These live on the app store rather than on the doc page because they are a habit rather than a
+# state of the component: turn outline on and it stays on while you click through twenty
+# components. The stage's other controls — background, vision — are the opposite, and are tag
+# fields that die with the page.
+#
+# Not in `STORAGE_KEYS`, deliberately: a reload starts clean. Per-slice persistence makes that a
+# one-line distinction rather than a special case.
+export const ToolsModel = types.model('DocsTools', {
+	outline: types.optional(types.boolean, false)
+	measure: types.optional(types.boolean, false)
+
+	# How many steps up the tree from the element under the cursor measure should report. Zero is
+	# the innermost element, which is Storybook's behaviour; the up key raises it. Reset on every
+	# move, so it never sticks to a stale depth after the cursor has gone somewhere else.
+	up: types.optional(types.number, 0)
+}).views(do(tools)
+	{
+		# Whether anything is drawn over the stage at all — what the overlay renders on.
+		get any
+			tools.outline or tools.measure
+	}
+).actions(do(tools)
+	{
+		...storeActions(tools)
+
+		toggleOutline: do
+			tools.outline = !tools.outline
+
+		# Turning measure off resets the depth: the next time it comes on, it starts innermost
+		# rather than wherever the last session's up key had walked to.
+		toggleMeasure: do
+			tools.measure = !tools.measure
+			tools.up = 0 unless tools.measure
+
+		# One step up the tree, with no ceiling here — the page clamps to how many Imba ancestors
+		# the element actually has, which only it knows.
+		upOne: do
+			tools.up = tools.up + 1
+
+		downOne: do
+			tools.up = Math.max(0, tools.up - 1)
+
+		atInnermost: do
+			tools.up = 0
+	}
+)
+
+# The colors the reader has collected in the color studio.
+#
+# Only the palette: the studio's own picker state — the hue being dragged, the draft in the text
+# field, the harmony settings — belongs to that page and dies with it. What survives is the list
+# the reader built on purpose, which is the one thing they would be annoyed to lose.
+export const ColorsModel = types.model('DocsColors', {
+	palette: types.optional(types.array(types.string), [])
+}).views(do(colors)
+	{
+		get count
+			colors.palette.length
+
+		has: do(color) colors.palette.includes(color)
+	}
+).actions(do(colors)
+	{
+		...storeActions(colors)
+
+		# Adding is idempotent: the studio offers the same color from several places, and a
+		# palette that collected it twice would be a bug nobody would report.
+		add: do(color)
+			colors.palette.push(color) if color and !colors.palette.includes(color)
+
+		remove: do(color)
+			colors.palette.remove(color)
+
+		replace: do(list)
+			colors.palette.replace(list)
+
+		empty: do
+			colors.palette.clear!
+	}
+)
+
+# What the playground was last set to, per component.
+#
+# `types.frozen()` rather than a typed model, and the reason is worth keeping: `playgroundModel`
+# builds *a different model type per component*, since the fields come from that spec's props. An
+# MST map holds one type, so a typed map of playgrounds cannot exist. The page keeps building its
+# own typed store and hydrates it from the snapshot here.
+#
+# On load the order is fixed, and written down so nobody has to guess at it:
+#
+# 1. the URL's query, when there is one — a shared link has to win, or a link does not mean what
+#    it says
+# 2. the snapshot remembered here
+# 3. the spec's own defaults
+export const SpecsModel = types.model('DocsSpecs', {
+	values: types.optional(types.map(types.frozen()), {})
+}).views(do(specs)
+	{
+		# What was remembered for a component, or null. Named `at` rather than `get` because
+		# `get` is already the map's own.
+		at: do(id) specs.values.get(id) or null
+	}
+).actions(do(specs)
+	{
+		...storeActions(specs)
+
+		remember: do(id, snapshot)
+			return unless id
+			# An empty snapshot is a page that was reset: forget it rather than remembering
+			# nothing, so a reset leaves no trace to hydrate from next time.
+			if snapshot and Object.keys(snapshot).length
+				specs.values.set(id, snapshot)
+			else
+				specs.values.delete(id)
+
+		forget: do(id)
+			specs.values.delete(id)
+
+		forgetAll: do
+			specs.values.clear!
+	}
+)
+
 # The site's state, by slice. Deliberately without `storeActions`: a `reset` on the root would
 # clear every slice at once, which nothing needs and something would eventually call by mistake.
 export const AppStore = types.model('AppStore', {
 	route: types.optional(RouteModel, {})
 	nav: types.optional(NavModel, {})
 	i18n: types.optional(I18nModel, {})
+	tools: types.optional(ToolsModel, {})
+	colors: types.optional(ColorsModel, {})
+	specs: types.optional(SpecsModel, {})
 })
 
 # Where each slice that persists is kept. A slice not named here is not saved: `route` is the
-# address, which the browser already holds, and `nav` is a filter nobody wants back a day later.
-export const STORAGE_KEYS = { i18n: 'docs-app-i18n' }
+# address, which the browser already holds, `nav` is a filter nobody wants back a day later, and
+# `tools` is a habit that should start clean on a reload.
+#
+# `colors` keeps the key the color studio already wrote to, so a palette collected before this
+# slice existed is still there afterwards.
+export const STORAGE_KEYS = {
+	i18n: 'docs-app-i18n'
+	colors: 'simba:palette'
+	specs: 'docs-app-specs'
+}
 
 # Creates the store, starting at whatever address the page was opened on, and keeps the slices
 # that persist saved.
@@ -237,14 +374,39 @@ export const STORAGE_KEYS = { i18n: 'docs-app-i18n' }
 # Pass `null` to keep everything in memory, as `createThemeOverrides` does, for tests and for a
 # server render.
 export def createAppStore storage = pageStorage!
-	const saved = { i18n: read(storage, STORAGE_KEYS.i18n) }
-	const store = AppStore.create({ i18n: saved.i18n or {} })
+	const saved =
+		i18n: read(storage, STORAGE_KEYS.i18n)
+		colors: read(storage, STORAGE_KEYS.colors)
+		specs: read(storage, STORAGE_KEYS.specs)
+	const store = AppStore.create(
+		i18n: saved.i18n or {}
+		colors: savedColors(saved.colors)
+		specs: saved.specs or {}
+	)
 	# Set before the first render, not in `mount`: a tag renders before it mounts, and a store
 	# that still held '' would draw the not-found page for one frame on every reload.
 	const where = globalThis.location
 	store.route.went(where ? where.pathname : '')
-	keep(store.i18n, storage, STORAGE_KEYS.i18n) if storage
+	if storage
+		keep(store.i18n, storage, STORAGE_KEYS.i18n)
+		keep(store.colors, storage, STORAGE_KEYS.colors, null, savePalette)
+		keep(store.specs, storage, STORAGE_KEYS.specs)
 	store
+
+# The palette, from either shape it may be found in.
+#
+# The color studio wrote a bare array of colors under this key before the slice existed, and a
+# palette someone collected then should still be there now — so a stored array is read as the
+# palette itself, and a stored object as the slice's own snapshot.
+def savedColors found
+	return {} unless found
+	return { palette: found.filter(do typeof $1 == 'string') } if Array.isArray(found)
+	found
+
+# And written back in that same shape, so a reader who moves between a build with this slice and
+# one without it keeps their colors either way.
+def savePalette snapshot
+	snapshot.palette
 
 # One store for the whole site, as `themeOverrides` is one set of themes for the whole site.
 # A module-level const, so it survives navigation: a tag field initializer would not, because
