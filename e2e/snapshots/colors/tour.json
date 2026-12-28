@@ -15,6 +15,9 @@
 		"spectrum-CoachMark-host: rgba(0, 0, 0, 0) | rgb(41, 41, 41) | rgb(41, 41, 41) | rgb(0, 0, 0)": {
 			"every preset": "light, express"
 		},
+		"spectrum-CoachMark-popup: rgba(0, 0, 0, 0) | rgb(41, 41, 41) | rgb(41, 41, 41) | rgb(0, 0, 0)": {
+			"every preset": "light, express"
+		},
 		"spectrum-CoachMark-popover: rgb(255, 255, 255) | rgb(218, 218, 218) | rgb(41, 41, 41) | rgb(0, 0, 0)": {
 			"every preset": "light, express"
 		},
@@ -97,6 +100,9 @@
 			"every preset": "dark"
 		},
 		"spectrum-CoachMark-host: rgba(0, 0, 0, 0) | rgb(219, 219, 219) | rgb(219, 219, 219) | rgb(0, 0, 0)": {
+			"every preset": "dark"
+		},
+		"spectrum-CoachMark-popup: rgba(0, 0, 0, 0) | rgb(219, 219, 219) | rgb(219, 219, 219) | rgb(0, 0, 0)": {
 			"every preset": "dark"
 		},
 		"spectrum-CoachMark-popover: rgb(34, 34, 34) | rgb(57, 57, 57) | rgb(219, 219, 219) | rgb(0, 0, 0)": {

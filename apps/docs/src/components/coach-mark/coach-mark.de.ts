@@ -27,6 +27,14 @@ export default {
 			description:
 				"Ob die Karte oben ist. Eine Tour-Station erscheint, wenn die Tour sie erreicht, und verschwindet wieder.",
 		},
+		placement: {
+			description:
+				"Mit einem Anker (dem Element, um das es geht): auf welcher Seite davon die Karte steht. Ohne Platz wechselt sie auf die andere Seite.",
+		},
+		anchored: {
+			description:
+				"Die Markierung auf einen Coach-Indikator zeigen lassen, wie bei einer Tour: Die Karte erscheint daneben in der obersten Ebene. Keine Eigenschaft der Markierung: Im Code das Element als anchor übergeben.",
+		},
 	},
 	presets: {
 		default: "Standard",
@@ -34,6 +42,7 @@ export default {
 		alone: "Für sich allein",
 		mobile: "Schmal",
 		shut: "Zu",
+		pointing: "Auf etwas zeigend",
 	},
 	slots: {
 		menu: "Ein Menü neben der Überschrift, um die Tour zu verlassen oder zu überspringen.",

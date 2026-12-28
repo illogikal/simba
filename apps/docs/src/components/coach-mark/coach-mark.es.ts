@@ -27,6 +27,14 @@ export default {
 			description:
 				"Si la tarjeta está visible. Una parada del recorrido aparece cuando el recorrido llega y luego se va.",
 		},
+		placement: {
+			description:
+				"Con un ancla (el elemento del que trata), de qué lado se pone la tarjeta. Cambia al otro lado si no hay espacio.",
+		},
+		anchored: {
+			description:
+				"Apuntar la marca a un indicador, como hace un recorrido: la tarjeta aparece a su lado en la capa superior. No es una propiedad de la marca: en código, pasa el elemento como anchor.",
+		},
 	},
 	presets: {
 		default: "Predeterminado",
@@ -34,6 +42,7 @@ export default {
 		alone: "Por sí sola",
 		mobile: "Estrecha",
 		shut: "Cerrada",
+		pointing: "Apuntando a algo",
 	},
 	slots: {
 		menu: "Un menú junto al título, para salir del recorrido o saltárselo.",

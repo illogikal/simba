@@ -920,6 +920,8 @@ describe("ActionGroupStore", () => {
 			disabled: false,
 			iconOnly: false,
 			tooltips: true,
+			overflow: false,
+			moreLabel: "",
 			justified: false,
 			label: "",
 		});

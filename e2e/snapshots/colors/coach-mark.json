@@ -4,7 +4,8 @@
 		"Shut",
 		"With a picture",
 		"On its own",
-		"Narrow"
+		"Narrow",
+		"Pointing at something"
 	],
 	"rows": {
 		"spectrum-CoachMark: rgba(0, 0, 0, 0) | rgb(41, 41, 41) | rgb(41, 41, 41) | rgb(0, 0, 0)": {
@@ -35,7 +36,8 @@
 			"Default": "light, express",
 			"Shut": "light, express",
 			"With a picture": "light, express",
-			"Narrow": "light, express"
+			"Narrow": "light, express",
+			"Pointing at something": "light, express"
 		},
 		"spectrum-CoachMark-buttongroup: rgba(0, 0, 0, 0) | rgb(41, 41, 41) | rgb(41, 41, 41) | rgb(0, 0, 0)": {
 			"every preset": "light, express"
@@ -92,7 +94,8 @@
 			"Default": "dark",
 			"Shut": "dark",
 			"With a picture": "dark",
-			"Narrow": "dark"
+			"Narrow": "dark",
+			"Pointing at something": "dark"
 		},
 		"spectrum-CoachMark-buttongroup: rgba(0, 0, 0, 0) | rgb(219, 219, 219) | rgb(219, 219, 219) | rgb(0, 0, 0)": {
 			"every preset": "dark"

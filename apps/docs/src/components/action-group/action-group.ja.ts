@@ -47,6 +47,13 @@ export default {
 			description:
 				"アイコンだけのボタンは、ホバーやフォーカスでラベルをツールチップに表示します。ページが独自のツールチップを付ける場合はオフにします。",
 		},
+		overflow: {
+			description:
+				"ボタンが入りきらない行は、折り返さずに末尾のボタンから「その他」メニューにまとめます。オンの間、デモは幅 200px に制限されます。",
+		},
+		moreLabel: {
+			description: "「その他」メニューの名前。空の場合は simba の既定の語（ページの言語）。",
+		},
 	},
 	presets: {
 		default: "既定",
@@ -56,6 +63,7 @@ export default {
 		justified: "均等割り",
 		withText: "文字あり",
 		withTextCompact: "文字あり・コンパクト",
+		overflow: "「その他」にまとめる",
 	},
 	demo: {
 		bold: "太字",

@@ -14,6 +14,11 @@
 				"height": 0
 			},
 			{
+				"part": "spectrum-CoachMark-popup",
+				"top": 0,
+				"height": 0
+			},
+			{
 				"part": "spectrum-CoachMark-popover",
 				"top": 0,
 				"height": 0
@@ -155,6 +160,11 @@
 			},
 			{
 				"part": "spectrum-CoachMark-host",
+				"top": 0,
+				"height": 0
+			},
+			{
+				"part": "spectrum-CoachMark-popup",
 				"top": 0,
 				"height": 0
 			},
@@ -304,6 +314,11 @@
 				"height": 0
 			},
 			{
+				"part": "spectrum-CoachMark-popup",
+				"top": 0,
+				"height": 0
+			},
+			{
 				"part": "spectrum-CoachMark-popover",
 				"top": 0,
 				"height": 0
@@ -445,6 +460,11 @@
 			},
 			{
 				"part": "spectrum-CoachMark-host",
+				"top": 0,
+				"height": 0
+			},
+			{
+				"part": "spectrum-CoachMark-popup",
 				"top": 0,
 				"height": 0
 			},

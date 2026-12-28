@@ -2,6 +2,7 @@ import { types } from 'mobx-state-tree'
 import { ariaInvalidFor, VALIDATION_STATES } from '../../lib/field'
 import { storeActions, storeFactory } from '../../lib/store-tag'
 import { strings } from '../../lib/strings'
+import { clamp, fractionOf, toStep } from '../../lib/track'
 
 export const DIAL_SIZES = ['M', 'S']
 
@@ -11,7 +12,6 @@ export const DIAL_SIZES = ['M', 'S']
 export const DIAL_SWEEP = 270
 export const DIAL_START = -45
 
-const clamp = do(value, low, high) Math.min(high, Math.max(low, value))
 
 # Everything a Dial shows.
 export const DialStore = types.model('DialStore', {
@@ -52,7 +52,7 @@ export const DialStore = types.model('DialStore', {
 
 		# where the value sits between the ends, 0 to 1
 		get fraction
-			store.span ? (store.picked - store.low) / store.span : 0
+			fractionOf(store.picked, store.low, store.high)
 
 		# the handle's own turn, which the marker on it points along
 		get angle
@@ -68,9 +68,7 @@ export const DialStore = types.model('DialStore', {
 		# Snap a value to the dial's own steps, and keep it between the ends. The steps are
 		# counted from the low end, as a range input counts them.
 		snap: do(value)
-			const held = clamp(value, store.low, store.high)
-			return held unless store.step > 0
-			clamp(store.low + Math.round((held - store.low) / store.step) * store.step, store.low, store.high)
+			toStep(value, store.low, store.high, store.step)
 
 		# how many digits a step needs, so 0.1 doesn't read as 0.30000000000000004
 		get decimals

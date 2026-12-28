@@ -18,7 +18,8 @@ export tag ActionBarPreview
 	prop change = null
 
 	store = ActionBarStore.create!
-	group = createActionGroupStore({ quiet: yes })
+	# the bar's actions fold into a More menu when the bar is too narrow for them
+	group = createActionGroupStore({ quiet: yes, overflow: yes })
 	stores = ICONS.map do createActionButtonStore({ item: yes, hideLabel: yes })
 
 	get labels

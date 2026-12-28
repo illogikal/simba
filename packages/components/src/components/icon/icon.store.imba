@@ -45,7 +45,6 @@ export const IconStore = types.model('IconStore', {
 		# render can't loop on a missing icon (icon-loader drops its own cache entry, so the
 		# next attempt is a fresh request)
 		failedName: null # type: string | null
-		loading: no
 	}
 ).views(do(store)
 	{
@@ -90,15 +89,12 @@ export const IconStore = types.model('IconStore', {
 			store.loadedName = name
 			store.failedName = null
 			store.svg = null
-			store.loading = no
 			return Promise.resolve(null) unless name
-			store.loading = yes
 			loadIcon(name, store.pixels).then(do(icon) store.loaded(name, icon))
 		loaded: do(name, icon) # type: (name: string, icon: import("./icon-loader").IconData | null) => import("./icon-loader").IconData | null
 			# a newer name may have been set while this one loaded
 			return null unless store.name == name and store.loadedName == name
 			store.svg = icon
-			store.loading = no
 			# nothing came back: let a later name change ask again
 			unless icon
 				store.loadedName = null

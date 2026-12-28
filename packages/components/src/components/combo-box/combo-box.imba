@@ -1,6 +1,9 @@
 # All of the ComboBox's styles: Spectrum's combobox CSS — with the text field, the picker
 # button, the menu and the popover it is built out of — copied into Imba by `bun run styles`,
 # and the tag's own rules in the file's "Local styles" section.
+# the text field's and the picker button's rules first: this component's own build on them
+import '../text-field/text-field.styles'
+import '../picker-button/picker-button.styles'
 import './combo-box.styles'
 import '../../lib/press.styles'
 import '../../lib/validation.styles'

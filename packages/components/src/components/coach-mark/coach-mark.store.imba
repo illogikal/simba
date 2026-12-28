@@ -1,6 +1,8 @@
 import { types } from 'mobx-state-tree'
 import { storeActions, storeFactory } from '../../lib/store-tag'
 
+export const COACH_MARK_PLACEMENTS = ['bottom', 'top', 'start', 'end']
+
 # Everything a CoachMark shows. Add a field per attribute; `<CoachMark title='Filters'>`.
 export const CoachMarkStore = types.model('CoachMarkStore', {
 	# Whether the card is up. A tour stop is something that appears when the tour reaches it
@@ -20,6 +22,9 @@ export const CoachMarkStore = types.model('CoachMarkStore', {
 	# phone. Set it from a media query in the page, since the mark does not know how wide its
 	# own column is.
 	mobile: types.optional(types.boolean, no)
+	# With an `anchor` (a prop, since it is an element), which side of it the card goes. It
+	# flips to the other side when there is no room on this one, as every popover here does.
+	placement: types.optional(types.enumeration('CoachMarkPlacement', COACH_MARK_PLACEMENTS), 'bottom')
 }).views(do(store)
 	{
 		# "2 of 5", and nothing at all unless both halves are there.

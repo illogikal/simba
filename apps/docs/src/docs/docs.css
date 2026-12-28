@@ -109,6 +109,12 @@ body {
 	color: var(--spectrum-gray-700);
 }
 
+/* the action group's demo with overflow on: held narrow, so a button folds into More */
+.docs-ActionGroupDemo.docs-ActionGroupDemo--narrow {
+	inline-size: 200px;
+	max-inline-size: 100%;
+}
+
 /* a file prop's drop zone, under its text field: a small target, not a page-wide one */
 .docs-FileDrop {
 	display: block;

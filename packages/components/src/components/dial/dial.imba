@@ -5,6 +5,7 @@ import '../../lib/validation.styles'
 import { DIAL_START, DIAL_SWEEP, DialStore } from './dial.store'
 import { connectStore } from '../../lib/store-tag'
 import { HelpText } from '../help-text/help-text'
+import { angleFrom } from '../../lib/track'
 
 export * from './dial.store'
 
@@ -44,8 +45,7 @@ export tag Dial
 	def sweepAt x, y
 		return null unless $controls
 		const box = $controls.getBoundingClientRect!
-		const middle = { x: box.left + box.width / 2, y: box.top + box.height / 2 }
-		const screen = Math.atan2(y - middle.y, x - middle.x) * 180 / Math.PI
+		const screen = angleFrom(x, y, box.left + box.width / 2, box.top + box.height / 2)
 		# the marker points along the handle's turn, which starts a quarter turn before the
 		# rotation does: a handle at -45° has its marker pointing down and to the left
 		const turned = (screen - 180 - DIAL_START + 720) % 360

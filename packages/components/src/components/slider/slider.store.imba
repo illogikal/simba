@@ -1,21 +1,12 @@
 import { types } from 'mobx-state-tree'
 import { storeActions, storeFactory } from '../../lib/store-tag'
+import { fractionOf, toStep, valueAt as trackValueAt } from '../../lib/track'
 
 export const SLIDER_SIZES = ['S', 'M', 'L', 'XL']
 
-# Rounds to the nearest step from `min` and takes the float noise off, so a slider counting in
-# tenths reads 0.3 rather than 0.30000000000000004.
-const toStep = do(value, min, max, step)
-	return Math.min(Math.max(value, min), max) unless step > 0
-	const steps = Math.round((value - min) / step)
-	const places = String(step).includes('.') ? String(step).split('.')[1].length : 0
-	const landed = Number((min + steps * step).toFixed(Math.min(places + 2, 12)))
-	Math.min(Math.max(landed, min), max)
-
-# How far along the track a value sits, as a percentage.
-const percentOf = do(value, min, max)
-	return 0 if max == min
-	Math.min(Math.max((value - min) / (max - min) * 100, 0), 100)
+# Steps and positions along the track: lib/track.ts, shared with the other controls that have a
+# handle. `percentOf` is the track's fraction as a percentage, which is what the styles take.
+const percentOf = do(value, min, max) fractionOf(value, min, max) * 100
 
 # Everything a Slider shows. One store covers all three forms — a single value, a range with two
 # handles, and the wedge-shaped ramp — because they are the same control with the same numbers.
@@ -182,7 +173,7 @@ export const SliderStore = types.model('SliderStore', {
 		# The value at a fraction of the way along the track, on a step: what a press or a drag
 		# at that point means.
 		valueAt: do(fraction)
-			toStep(store.min + (store.max - store.min) * Math.min(Math.max(fraction, 0), 1), store.min, store.max, store.step)
+			trackValueAt(fraction, store.min, store.max, store.step)
 		# type: (fraction: number) => number
 	}
 )

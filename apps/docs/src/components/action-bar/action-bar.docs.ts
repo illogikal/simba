@@ -72,7 +72,7 @@ export const actionBarDocs = defineDocs({
 			const label = typeof values.label === "string" && values.label ? values.label : "Bulk actions";
 			const statik = values.emphasized ? " static='white'" : "";
 			return [
-				`<ActionGroup label='${label}' quiet=yes>`,
+				`<ActionGroup label='${label}' quiet=yes overflow=yes>`,
 				...[
 					["Edit", "Edit"],
 					["Copy", "Duplicate"],

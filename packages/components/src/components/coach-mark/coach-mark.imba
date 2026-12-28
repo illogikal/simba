@@ -1,8 +1,10 @@
 # All of the CoachMark's styles: Spectrum's coach mark CSS, copied into Imba by
 # `bun run styles`, and the tag's own rules in the file's "Local styles" section.
 import './coach-mark.styles'
+import '../../lib/popover.styles'
 import { CoachMarkStore } from './coach-mark.store'
 import { connectStore } from '../../lib/store-tag'
+import { asPopover, closePopover, isPopoverOpen, openPopover, placePopover } from '../../lib/popover'
 
 export * from './coach-mark.store'
 
@@ -29,36 +31,99 @@ export * from './coach-mark.store'
 #   <Checkbox label='Show the tip' @change=(mark.toggle!)>
 #
 # The card sits in a popover, which is the shape Spectrum draws it in — it sets the popover's
-# own border and radius for it. Place it with Overlay once that is here; on its own it is a
-# card that sits where you put it.
+# own border and radius for it. On its own it is a card that sits where you put it.
+#
+# **Pointing at something.** Given an `anchor` — the element it is about, `{ el }` from a ref,
+# or a CSS selector — it goes into the top layer beside that element, the side `placement`
+# says, placed by lib/popover.ts like every other popover here: flipping when there is no room,
+# and following the element as the page scrolls or the window changes size.
+#
+#   <CoachIndicator$dot>
+#   <CoachMark title='Filters' anchor=$dot placement='end' open>
 #
 # The mark itself is a `dialog` to a screen reader, named by its own heading, because a tour
 # stop is something that has just appeared and asks to be read.
 export tag CoachMark
-	<self.spectrum-CoachMark-host .is-open=store.open>
-		<div.spectrum-CoachMark-popover
-			.is-open=store.open
-			role='dialog'
-			ariaLabel=(store.title or 'Tour step')
-			ariaHidden=store.accessibleHidden
+	prop anchor = null
+
+	# What it points at: an element, a ref's `{ el }`, or a selector; null when it points at nothing.
+	get anchorElement
+		const given = anchor
+		return null unless given
+		if typeof given == 'string'
+			return globalThis.document..querySelector(given) or null
+		given.nodeType ? given : (given.el or null)
+
+	get anchored
+		!!anchor
+
+	def place
+		const target = anchorElement
+		return unless target and $popup
+		placePopover({ anchor: target, popup: $popup, side: store.placement, align: 'center', centered: yes })
+
+	# The top layer is kept in step with the store: up when `open`, down otherwise. A mark with no
+	# anchor never uses it.
+	def reconcile
+		return unless self.isConnected and $popup
+		if store.open and !isPopoverOpen($popup)
+			openPopover($popup, do place!)
+		elif !store.open and isPopoverOpen($popup)
+			closePopover($popup)
+		elif store.open
+			place!
+
+	def mount
+		#reposition = do place! if store.open and anchored
+		window.addEventListener('resize', #reposition)
+		window.addEventListener('scroll', #reposition, { capture: yes, passive: yes })
+
+	def unmount
+		window.removeEventListener('resize', #reposition)
+		window.removeEventListener('scroll', #reposition, { capture: yes })
+		closePopover($popup) if $popup
+
+	def rendered
+		return unless $popup
+		if anchored
+			asPopover($popup)
+			reconcile!
+		elif $popup.hasAttribute('popover')
+			# it stopped pointing at anything: back into the page where it was put
+			$popup.hidePopover! if isPopoverOpen($popup)
+			$popup.removeAttribute('popover')
+			$popup.classList.remove('is-open')
+
+	<self.spectrum-CoachMark-host .is-open=store.open .is-anchored=anchored>
+		# The wrapper is the popover only while the mark points at something: then it is in the top
+		# layer, and its own coming and going shows and hides the card, which is drawn open inside.
+		<div$popup.spectrum-CoachMark-popup
+			.spectrum-Popup=anchored
+			.spectrum-Popup--bare=anchored
 		>
-			<div.spectrum-CoachMark>
-				if store.image
-					<div.spectrum-CoachMark-image-wrapper>
-						<img.spectrum-CoachMark-image src=store.image alt=store.imageAlt>
-				if store.hasHeader
-					<div.spectrum-CoachMark-header>
-						<div.spectrum-CoachMark-title> store.title
-						<div.spectrum-CoachMark-action-menu
-							.spectrum-CoachMark-menu
-							.spectrum-CoachMark-menu--mobile=store.mobile
-						> <slot name='menu'>
-				<div.spectrum-CoachMark-content> <slot>
-				<div.spectrum-CoachMark-footer>
-					if store.hasFooter
-						<div.spectrum-CoachMark-step> store.stepLabel
-					<div.spectrum-CoachMark-buttongroup
-						.spectrum-CoachMark-buttongroup--mobile=store.mobile
-					> <slot name='footer'>
+			<div.spectrum-CoachMark-popover
+				.is-open=(anchored or store.open)
+				role='dialog'
+				ariaLabel=(store.title or 'Tour step')
+				ariaHidden=(anchored ? 'false' : store.accessibleHidden)
+			>
+				<div.spectrum-CoachMark>
+					if store.image
+						<div.spectrum-CoachMark-image-wrapper>
+							<img.spectrum-CoachMark-image src=store.image alt=store.imageAlt>
+					if store.hasHeader
+						<div.spectrum-CoachMark-header>
+							<div.spectrum-CoachMark-title> store.title
+							<div.spectrum-CoachMark-action-menu
+								.spectrum-CoachMark-menu
+								.spectrum-CoachMark-menu--mobile=store.mobile
+							> <slot name='menu'>
+					<div.spectrum-CoachMark-content> <slot>
+					<div.spectrum-CoachMark-footer>
+						if store.hasFooter
+							<div.spectrum-CoachMark-step> store.stepLabel
+						<div.spectrum-CoachMark-buttongroup
+							.spectrum-CoachMark-buttongroup--mobile=store.mobile
+						> <slot name='footer'>
 
 connectStore(CoachMark, CoachMarkStore)

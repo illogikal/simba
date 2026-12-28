@@ -37,6 +37,7 @@ import {
 	parse,
 	useMode,
 } from "culori/fn";
+import { clamp } from "./track";
 
 useMode(modeRgb);
 // hsl as well as hsv: a page can hand a picker `hsl(…)`, and `format: 'hsl'` writes it back
@@ -81,9 +82,8 @@ export interface PickedColor {
  */
 export const MAX_CHROMA = 0.37;
 
-export function clamp(value: number, low: number, high: number): number {
-	return Math.min(high, Math.max(low, Number.isFinite(value) ? value : low));
-}
+/** Held between two ends: lib/track.ts's, which every control with a handle shares. */
+export { clamp } from "./track";
 
 /** Degrees go round rather than stopping: 370 is 10, −10 is 350. */
 export function wrapDegrees(degrees: number): number {

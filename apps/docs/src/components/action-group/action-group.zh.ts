@@ -45,6 +45,12 @@ export default {
 		tooltips: {
 			description: "仅图标的按钮在悬停和聚焦时以工具提示显示其标签。页面自行设置工具提示时请关闭。",
 		},
+		overflow: {
+			description: "行太窄放不下按钮时，从末尾开始把按钮收进“更多”菜单，而不是换行。开启时演示宽度限制为 200px。",
+		},
+		moreLabel: {
+			description: "“更多”菜单的名称。留空则使用 simba 自带的词（页面语言）。",
+		},
 	},
 	presets: {
 		default: "默认",
@@ -54,6 +60,7 @@ export default {
 		justified: "两端对齐",
 		withText: "带文字",
 		withTextCompact: "带文字，紧凑",
+		overflow: "收进“更多”",
 	},
 	demo: {
 		bold: "加粗",

@@ -21,7 +21,6 @@ export interface IconInstance extends IconProps, StoreActions<IconProps>, IState
 	readonly svg: import("./icon-loader").IconData | null;
 	readonly loadedName: string | null;
 	readonly failedName: string | null;
-	readonly loading: boolean;
 	readonly decorative: boolean;
 	readonly needsLoad: boolean;
 	readonly isUi: boolean;

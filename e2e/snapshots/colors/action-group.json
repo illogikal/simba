@@ -6,14 +6,22 @@
 		"Vertical",
 		"Justified",
 		"With text",
-		"With text, compact"
+		"With text, compact",
+		"Folding into More"
 	],
 	"rows": {
 		"spectrum-ActionGroup: rgba(0, 0, 0, 0) | rgb(41, 41, 41) | rgb(41, 41, 41) | rgb(0, 0, 0)": {
 			"every preset": "light, express"
 		},
 		"spectrum-ActionButton-host: rgba(0, 0, 0, 0) | rgb(41, 41, 41) | rgb(41, 41, 41) | rgb(0, 0, 0)": {
-			"every preset": "light ×3, express ×3"
+			"Default": "light ×3, express ×3",
+			"Compact": "light ×3, express ×3",
+			"Quiet": "light ×3, express ×3",
+			"Vertical": "light ×3, express ×3",
+			"Justified": "light ×3, express ×3",
+			"With text": "light ×3, express ×3",
+			"With text, compact": "light ×3, express ×3",
+			"Folding into More": "light ×4, express ×4"
 		},
 		"spectrum-ActionButton: rgb(41, 41, 41) | rgba(0, 0, 0, 0) | rgb(248, 248, 248) | rgb(0, 0, 0)": {
 			"every preset": "light, express"
@@ -57,7 +65,14 @@
 			"Justified": "light ×3, express ×3"
 		},
 		"spectrum-ActionButton-status: rgba(0, 0, 0, 0) | rgb(41, 41, 41) | rgb(41, 41, 41) | rgb(0, 0, 0)": {
-			"every preset": "light ×3, express ×3"
+			"Default": "light ×3, express ×3",
+			"Compact": "light ×3, express ×3",
+			"Quiet": "light ×3, express ×3",
+			"Vertical": "light ×3, express ×3",
+			"Justified": "light ×3, express ×3",
+			"With text": "light ×3, express ×3",
+			"With text, compact": "light ×3, express ×3",
+			"Folding into More": "light ×4, express ×4"
 		},
 		"spectrum-ActionButton: rgb(233, 233, 233) | rgba(0, 0, 0, 0) | rgb(41, 41, 41) | rgb(0, 0, 0)": {
 			"Default": "light ×2, express ×2",
@@ -65,16 +80,31 @@
 			"Vertical": "light ×2, express ×2",
 			"Justified": "light ×2, express ×2",
 			"With text": "light ×2, express ×2",
-			"With text, compact": "light ×2, express ×2"
+			"With text, compact": "light ×2, express ×2",
+			"Folding into More": "light ×3, express ×3"
 		},
 		"spectrum-ActionButton-icon: rgba(0, 0, 0, 0) | rgb(41, 41, 41) | rgb(41, 41, 41) | rgb(41, 41, 41)": {
-			"every preset": "light ×2, express ×2"
+			"Default": "light ×2, express ×2",
+			"Compact": "light ×2, express ×2",
+			"Quiet": "light ×2, express ×2",
+			"Vertical": "light ×2, express ×2",
+			"Justified": "light ×2, express ×2",
+			"With text": "light ×2, express ×2",
+			"With text, compact": "light ×2, express ×2",
+			"Folding into More": "light ×3, express ×3"
 		},
 		"spectrum-ActionGroup: rgba(0, 0, 0, 0) | rgb(219, 219, 219) | rgb(219, 219, 219) | rgb(0, 0, 0)": {
 			"every preset": "dark"
 		},
 		"spectrum-ActionButton-host: rgba(0, 0, 0, 0) | rgb(219, 219, 219) | rgb(219, 219, 219) | rgb(0, 0, 0)": {
-			"every preset": "dark ×3"
+			"Default": "dark ×3",
+			"Compact": "dark ×3",
+			"Quiet": "dark ×3",
+			"Vertical": "dark ×3",
+			"Justified": "dark ×3",
+			"With text": "dark ×3",
+			"With text, compact": "dark ×3",
+			"Folding into More": "dark ×4"
 		},
 		"spectrum-ActionButton: rgb(219, 219, 219) | rgba(0, 0, 0, 0) | rgb(27, 27, 27) | rgb(0, 0, 0)": {
 			"every preset": "dark"
@@ -111,7 +141,14 @@
 			"Justified": "dark ×3"
 		},
 		"spectrum-ActionButton-status: rgba(0, 0, 0, 0) | rgb(219, 219, 219) | rgb(219, 219, 219) | rgb(0, 0, 0)": {
-			"every preset": "dark ×3"
+			"Default": "dark ×3",
+			"Compact": "dark ×3",
+			"Quiet": "dark ×3",
+			"Vertical": "dark ×3",
+			"Justified": "dark ×3",
+			"With text": "dark ×3",
+			"With text, compact": "dark ×3",
+			"Folding into More": "dark ×4"
 		},
 		"spectrum-ActionButton: rgb(44, 44, 44) | rgba(0, 0, 0, 0) | rgb(219, 219, 219) | rgb(0, 0, 0)": {
 			"Default": "dark ×2",
@@ -119,10 +156,18 @@
 			"Vertical": "dark ×2",
 			"Justified": "dark ×2",
 			"With text": "dark ×2",
-			"With text, compact": "dark ×2"
+			"With text, compact": "dark ×2",
+			"Folding into More": "dark ×3"
 		},
 		"spectrum-ActionButton-icon: rgba(0, 0, 0, 0) | rgb(219, 219, 219) | rgb(219, 219, 219) | rgb(219, 219, 219)": {
-			"every preset": "dark ×2"
+			"Default": "dark ×2",
+			"Compact": "dark ×2",
+			"Quiet": "dark ×2",
+			"Vertical": "dark ×2",
+			"Justified": "dark ×2",
+			"With text": "dark ×2",
+			"With text, compact": "dark ×2",
+			"Folding into More": "dark ×3"
 		},
 		"spectrum-ActionButton: rgba(0, 0, 0, 0) | rgba(0, 0, 0, 0) | rgb(41, 41, 41) | rgb(0, 0, 0)": {
 			"Quiet": "light ×2, express ×2"
@@ -132,19 +177,119 @@
 		},
 		"spectrum-ActionButton-label: rgba(0, 0, 0, 0) | rgb(248, 248, 248) | rgb(248, 248, 248) | rgb(0, 0, 0)": {
 			"With text": "light, express",
-			"With text, compact": "light, express"
+			"With text, compact": "light, express",
+			"Folding into More": "light, express"
 		},
 		"spectrum-ActionButton-label: rgba(0, 0, 0, 0) | rgb(41, 41, 41) | rgb(41, 41, 41) | rgb(0, 0, 0)": {
 			"With text": "light ×2, express ×2",
-			"With text, compact": "light ×2, express ×2"
+			"With text, compact": "light ×2, express ×2",
+			"Folding into More": "light ×2, express ×2"
 		},
 		"spectrum-ActionButton-label: rgba(0, 0, 0, 0) | rgb(27, 27, 27) | rgb(27, 27, 27) | rgb(0, 0, 0)": {
 			"With text": "dark",
-			"With text, compact": "dark"
+			"With text, compact": "dark",
+			"Folding into More": "dark"
 		},
 		"spectrum-ActionButton-label: rgba(0, 0, 0, 0) | rgb(219, 219, 219) | rgb(219, 219, 219) | rgb(0, 0, 0)": {
 			"With text": "dark ×2",
-			"With text, compact": "dark ×2"
+			"With text, compact": "dark ×2",
+			"Folding into More": "dark ×2"
+		},
+		"spectrum-ActionGroup-more: rgba(0, 0, 0, 0) | rgb(41, 41, 41) | rgb(41, 41, 41) | rgb(0, 0, 0)": {
+			"Folding into More": "light, express"
+		},
+		"spectrum-ActionMenu-trigger: rgba(0, 0, 0, 0) | rgb(41, 41, 41) | rgb(41, 41, 41) | rgb(0, 0, 0)": {
+			"Folding into More": "light, express"
+		},
+		"spectrum-ActionButton-hold: rgba(0, 0, 0, 0) | rgb(41, 41, 41) | rgb(41, 41, 41) | rgb(41, 41, 41)": {
+			"Folding into More": "light, express"
+		},
+		"spectrum-UIIcon--large: rgba(0, 0, 0, 0) | rgb(41, 41, 41) | rgb(41, 41, 41) | rgb(41, 41, 41)": {
+			"Folding into More": "light, express"
+		},
+		"spectrum-UIIcon--medium: rgba(0, 0, 0, 0) | rgb(41, 41, 41) | rgb(41, 41, 41) | rgb(41, 41, 41)": {
+			"Folding into More": "light, express"
+		},
+		"spectrum-Popover-host: rgba(0, 0, 0, 0) | rgb(41, 41, 41) | rgb(41, 41, 41) | rgb(0, 0, 0)": {
+			"Folding into More": "light, express"
+		},
+		"spectrum-Popover-popup: rgba(0, 0, 0, 0) | rgb(41, 41, 41) | rgb(41, 41, 41) | rgb(0, 0, 0)": {
+			"Folding into More": "light, express"
+		},
+		"spectrum-Popover: rgb(255, 255, 255) | rgb(198, 198, 198) | rgb(41, 41, 41) | rgb(0, 0, 0)": {
+			"Folding into More": "light, express"
+		},
+		"spectrum-Menu: rgba(0, 0, 0, 0) | rgb(41, 41, 41) | rgb(41, 41, 41) | rgb(0, 0, 0)": {
+			"Folding into More": "light, express"
+		},
+		"spectrum-Menu-item: rgba(0, 0, 0, 0) | rgb(41, 41, 41) | rgb(41, 41, 41) | rgb(0, 0, 0)": {
+			"Folding into More": "light ×2, express ×2"
+		},
+		"spectrum-Menu-itemCheckbox: rgba(0, 0, 0, 0) | rgb(41, 41, 41) | rgb(41, 41, 41) | rgb(0, 0, 0)": {
+			"Folding into More": "light ×2, express ×2"
+		},
+		"spectrum-Checkbox-box: rgba(0, 0, 0, 0) | rgb(41, 41, 41) | rgb(41, 41, 41) | rgb(0, 0, 0)": {
+			"Folding into More": "light ×2, express ×2"
+		},
+		"spectrum-Checkbox-checkmark: rgba(0, 0, 0, 0) | rgb(248, 248, 248) | rgb(248, 248, 248) | rgb(248, 248, 248)": {
+			"Folding into More": "light ×2, express ×2"
+		},
+		"spectrum-UIIcon--large: rgba(0, 0, 0, 0) | rgb(248, 248, 248) | rgb(248, 248, 248) | rgb(248, 248, 248)": {
+			"Folding into More": "light ×2, express ×2"
+		},
+		"spectrum-UIIcon--medium: rgba(0, 0, 0, 0) | rgb(248, 248, 248) | rgb(248, 248, 248) | rgb(248, 248, 248)": {
+			"Folding into More": "light ×2, express ×2"
+		},
+		"spectrum-Menu-itemLabel: rgba(0, 0, 0, 0) | rgb(41, 41, 41) | rgb(41, 41, 41) | rgb(0, 0, 0)": {
+			"Folding into More": "light ×2, express ×2"
+		},
+		"spectrum-ActionGroup-more: rgba(0, 0, 0, 0) | rgb(219, 219, 219) | rgb(219, 219, 219) | rgb(0, 0, 0)": {
+			"Folding into More": "dark"
+		},
+		"spectrum-ActionMenu-trigger: rgba(0, 0, 0, 0) | rgb(219, 219, 219) | rgb(219, 219, 219) | rgb(0, 0, 0)": {
+			"Folding into More": "dark"
+		},
+		"spectrum-ActionButton-hold: rgba(0, 0, 0, 0) | rgb(219, 219, 219) | rgb(219, 219, 219) | rgb(219, 219, 219)": {
+			"Folding into More": "dark"
+		},
+		"spectrum-UIIcon--large: rgba(0, 0, 0, 0) | rgb(219, 219, 219) | rgb(219, 219, 219) | rgb(219, 219, 219)": {
+			"Folding into More": "dark"
+		},
+		"spectrum-UIIcon--medium: rgba(0, 0, 0, 0) | rgb(219, 219, 219) | rgb(219, 219, 219) | rgb(219, 219, 219)": {
+			"Folding into More": "dark"
+		},
+		"spectrum-Popover-host: rgba(0, 0, 0, 0) | rgb(219, 219, 219) | rgb(219, 219, 219) | rgb(0, 0, 0)": {
+			"Folding into More": "dark"
+		},
+		"spectrum-Popover-popup: rgba(0, 0, 0, 0) | rgb(219, 219, 219) | rgb(219, 219, 219) | rgb(0, 0, 0)": {
+			"Folding into More": "dark"
+		},
+		"spectrum-Popover: rgb(34, 34, 34) | rgb(68, 68, 68) | rgb(219, 219, 219) | rgb(0, 0, 0)": {
+			"Folding into More": "dark"
+		},
+		"spectrum-Menu: rgba(0, 0, 0, 0) | rgb(219, 219, 219) | rgb(219, 219, 219) | rgb(0, 0, 0)": {
+			"Folding into More": "dark"
+		},
+		"spectrum-Menu-item: rgba(0, 0, 0, 0) | rgb(219, 219, 219) | rgb(219, 219, 219) | rgb(0, 0, 0)": {
+			"Folding into More": "dark ×2"
+		},
+		"spectrum-Menu-itemCheckbox: rgba(0, 0, 0, 0) | rgb(219, 219, 219) | rgb(219, 219, 219) | rgb(0, 0, 0)": {
+			"Folding into More": "dark ×2"
+		},
+		"spectrum-Checkbox-box: rgba(0, 0, 0, 0) | rgb(219, 219, 219) | rgb(219, 219, 219) | rgb(0, 0, 0)": {
+			"Folding into More": "dark ×2"
+		},
+		"spectrum-Checkbox-checkmark: rgba(0, 0, 0, 0) | rgb(27, 27, 27) | rgb(27, 27, 27) | rgb(27, 27, 27)": {
+			"Folding into More": "dark ×2"
+		},
+		"spectrum-UIIcon--large: rgba(0, 0, 0, 0) | rgb(27, 27, 27) | rgb(27, 27, 27) | rgb(27, 27, 27)": {
+			"Folding into More": "dark ×2"
+		},
+		"spectrum-UIIcon--medium: rgba(0, 0, 0, 0) | rgb(27, 27, 27) | rgb(27, 27, 27) | rgb(27, 27, 27)": {
+			"Folding into More": "dark ×2"
+		},
+		"spectrum-Menu-itemLabel: rgba(0, 0, 0, 0) | rgb(219, 219, 219) | rgb(219, 219, 219) | rgb(0, 0, 0)": {
+			"Folding into More": "dark ×2"
 		}
 	}
 }

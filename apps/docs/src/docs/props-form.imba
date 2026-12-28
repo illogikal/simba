@@ -116,6 +116,15 @@ tag PropControl
 		const detail = detailOf(e)
 		playground.set(name, detail[field]) if detail and Object.hasOwn(detail, field)
 
+	# The prop moved off the dropped file — Reset, a preset, or something typed in the field — so
+	# the zone lets go of it too, rather than still naming a file nothing is playing.
+	def letGoOfFile
+		return unless #blob and String(playground.value(name) ?? '') != #blob
+		window.URL.revokeObjectURL(#blob)
+		#blob = ''
+		$drop.store.clear! if $drop and $drop.store
+		imba.commit!
+
 	# A file dropped on a `file` prop's zone: played from a `blob:` address made for it here, which
 	# lasts as long as the page. The one it replaces is let go, so a reader trying several files
 	# doesn't keep them all in memory.
@@ -149,6 +158,7 @@ tag PropControl
 		specProp.step ?? 0
 
 	def rendered
+		letGoOfFile!
 		# Every label, whether or not it already has a `for`: a TextField's or a Stepper's input
 		# calls itself "Text field" or "Stepper" through `aria-label`, which outranks a <label
 		# for>, so each control is named through `aria-labelledby` as well, which outranks that.
@@ -351,7 +361,7 @@ tag PropControl
 						@input=setFrom(e, 'value')
 					>
 					if p.file
-						<DropZone.docs-FileDrop
+						<DropZone$drop.docs-FileDrop
 							illustration='none'
 							accept=p.file
 							heading=t('docs.dropFile.heading')

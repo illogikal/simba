@@ -6,6 +6,7 @@ import { connectStore } from '../../lib/store-tag'
 import { uiIcon, uiIconBox } from '../../lib/ui-icons.generated'
 import { unwatchWidth, watchWidth } from '../../lib/layout'
 import { ActionMenu, ActionMenuItem } from '../action-menu/action-menu'
+import { internalPath } from '../../lib/links'
 
 export * from './breadcrumbs.store'
 
@@ -31,9 +32,18 @@ export tag BreadcrumbItem
 	get isLink
 		href and !current and !disabled
 
+	# A crumb into this app is given to the router (route-to), as Link does, so it opens without
+	# the page reloading; one to anywhere else is a plain anchor the browser follows (`.external`
+	# keeps the router's hands off it). A bare <a href> was caught by the router either way.
+	get routePath
+		isLink ? internalPath(href) : null
+
 	<self.spectrum-Breadcrumbs-item>
-		if isLink
-			<a.spectrum-Breadcrumbs-itemLink href=href>
+		if isLink and routePath
+			<a.spectrum-Breadcrumbs-itemLink href=href route-to=routePath>
+				<slot>
+		elif isLink
+			<a.spectrum-Breadcrumbs-itemLink.external href=href>
 				<slot>
 		else
 			# the current page is not a link to itself, and neither is a step out of reach
