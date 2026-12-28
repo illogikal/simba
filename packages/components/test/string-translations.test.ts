@@ -39,3 +39,43 @@ describe("simba's words in other languages", () => {
 		setStrings(before);
 	});
 });
+
+describe("the colour picker's and the audio player's words", () => {
+	const NEW = [
+		"color",
+		"colors",
+		"recent",
+		"recentColors",
+		"colorSpace",
+		"eyedropper",
+		"eyedropperHint",
+		"chooseColor",
+		"chooseColorFor",
+		"clearColor",
+		"colorPicker",
+		"cssVariables",
+		"noVariable",
+		"audioPlayer",
+		"play",
+		"pause",
+		"mute",
+		"unmute",
+		"seek",
+		"volume",
+		"playbackSpeed",
+		"download",
+		"soundFailed",
+		"dial",
+	] as const;
+
+	test("every language simba has gives all of them", () => {
+		for (const lang of ["de", "es", "ja", "zh"]) {
+			const missing = NEW.filter((k) => !(k in (stringTranslations[lang] ?? {})));
+			expect({ lang, missing }).toEqual({ lang, missing: [] });
+		}
+	});
+
+	test("the swatch's name keeps the field's label in every language", () => {
+		for (const lang of ["en", "de", "es", "ja", "zh"]) expect(stringsIn(lang).chooseColorFor).toContain("{label}");
+	});
+});

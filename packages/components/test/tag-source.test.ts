@@ -56,6 +56,8 @@ describe("things Imba will compile but not the way they read", () => {
 			"src/components/popover/popover.imba": "the tip, which Spectrum paints with CSS",
 			"src/components/slider/slider.imba": "the ramp, which is the track at its widest",
 			"src/components/illustrated-message/illustrated-message.imba": "Adobe's drawings, as data",
+			"src/components/audio-player/audio-player.imba":
+				"the waveform's bars, which are the sound's own loudness, as data",
 		};
 		const drawn: string[] = [];
 		for (const { file, text } of tags) {

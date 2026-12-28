@@ -232,6 +232,10 @@ const ja: Messages = {
 	},
 	docs: {
 		aboutProp: "%{name} について",
+		dropFile: {
+			heading: "ここに音声をドロップ",
+			description: "またはファイルを選択",
+		},
 		iconName: {
 			label: "アイコン",
 		},

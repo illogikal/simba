@@ -7,7 +7,8 @@ export default {
 		"Plays a sound, with the controls to work it: play and pause, a scrubber, a clock, how loud and how fast.",
 	props: {
 		src: {
-			description: "The sound to play. Anything an audio element can load: a file, a stream, a data URI.",
+			description:
+				"The sound to play. Anything an audio element can load: a file, a stream, a data URI. Or drop a sound of your own on the box under the field: it plays on this page only, and isn't uploaded or kept.",
 		},
 		label: {
 			description: "What is playing, shown above the controls. Left out when there is nothing to say.",
@@ -39,11 +40,16 @@ export default {
 		rate: {
 			description: "How fast it plays. 1 is as recorded.",
 		},
+		waveform: {
+			description:
+				"Draw the sound's waveform over the scrubber, with the part already played in the accent color. A press on it seeks. The sound must be one the page may fetch (its own site, or one that allows it).",
+		},
 	},
 	presets: {
 		default: "Default",
 		labelled: "Labelled",
 		large: "Large",
 		disabled: "Disabled",
+		waveform: "With its waveform",
 	},
 };

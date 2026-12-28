@@ -64,6 +64,11 @@ export const actionGroupDocs = defineDocs({
 			default: false,
 			group: "content",
 		},
+		tooltips: {
+			type: "boolean",
+			default: true,
+			group: "behaviour",
+		},
 		disabled: {
 			type: "boolean",
 			default: false,

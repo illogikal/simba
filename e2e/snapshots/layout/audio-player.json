@@ -470,6 +470,739 @@
 			}
 		]
 	},
+	"With its waveform": {
+		"top": 0,
+		"height": 100,
+		"parts": [
+			{
+				"part": "spectrum-AudioPlayer-frame",
+				"top": 0,
+				"height": 100
+			},
+			{
+				"part": "spectrum-AudioPlayer-audio",
+				"top": -314,
+				"width": 0,
+				"height": 0
+			},
+			{
+				"part": "spectrum-AudioPlayer-label",
+				"top": 9,
+				"height": 17
+			},
+			{
+				"part": "spectrum-AudioPlayer-waveform",
+				"top": 30,
+				"width": 348,
+				"height": 25
+			},
+			{
+				"part": "spectrum-AudioPlayer-bar",
+				"top": 41,
+				"width": 3,
+				"height": 2
+			},
+			{
+				"part": "spectrum-AudioPlayer-bar",
+				"top": 40,
+				"width": 3,
+				"height": 5
+			},
+			{
+				"part": "spectrum-AudioPlayer-bar",
+				"top": 39,
+				"width": 3,
+				"height": 7
+			},
+			{
+				"part": "spectrum-AudioPlayer-bar",
+				"top": 38,
+				"width": 3,
+				"height": 10
+			},
+			{
+				"part": "spectrum-AudioPlayer-bar",
+				"top": 36,
+				"width": 3,
+				"height": 12
+			},
+			{
+				"part": "spectrum-AudioPlayer-bar",
+				"top": 35,
+				"width": 3,
+				"height": 15
+			},
+			{
+				"part": "spectrum-AudioPlayer-bar",
+				"top": 34,
+				"width": 3,
+				"height": 17
+			},
+			{
+				"part": "spectrum-AudioPlayer-bar",
+				"top": 33,
+				"width": 3,
+				"height": 20
+			},
+			{
+				"part": "spectrum-AudioPlayer-bar",
+				"top": 33,
+				"width": 3,
+				"height": 20
+			},
+			{
+				"part": "spectrum-AudioPlayer-bar",
+				"top": 33,
+				"width": 3,
+				"height": 20
+			},
+			{
+				"part": "spectrum-AudioPlayer-bar",
+				"top": 33,
+				"width": 3,
+				"height": 20
+			},
+			{
+				"part": "spectrum-AudioPlayer-bar",
+				"top": 33,
+				"width": 3,
+				"height": 20
+			},
+			{
+				"part": "spectrum-AudioPlayer-bar",
+				"top": 33,
+				"width": 3,
+				"height": 20
+			},
+			{
+				"part": "spectrum-AudioPlayer-bar",
+				"top": 33,
+				"width": 3,
+				"height": 20
+			},
+			{
+				"part": "spectrum-AudioPlayer-bar",
+				"top": 33,
+				"width": 3,
+				"height": 20
+			},
+			{
+				"part": "spectrum-AudioPlayer-bar",
+				"top": 33,
+				"width": 3,
+				"height": 20
+			},
+			{
+				"part": "spectrum-AudioPlayer-bar",
+				"top": 33,
+				"width": 3,
+				"height": 20
+			},
+			{
+				"part": "spectrum-AudioPlayer-bar",
+				"top": 33,
+				"width": 3,
+				"height": 20
+			},
+			{
+				"part": "spectrum-AudioPlayer-bar",
+				"top": 33,
+				"width": 3,
+				"height": 20
+			},
+			{
+				"part": "spectrum-AudioPlayer-bar",
+				"top": 33,
+				"width": 3,
+				"height": 20
+			},
+			{
+				"part": "spectrum-AudioPlayer-bar",
+				"top": 33,
+				"width": 3,
+				"height": 20
+			},
+			{
+				"part": "spectrum-AudioPlayer-bar",
+				"top": 33,
+				"width": 3,
+				"height": 20
+			},
+			{
+				"part": "spectrum-AudioPlayer-bar",
+				"top": 33,
+				"width": 3,
+				"height": 20
+			},
+			{
+				"part": "spectrum-AudioPlayer-bar",
+				"top": 33,
+				"width": 3,
+				"height": 20
+			},
+			{
+				"part": "spectrum-AudioPlayer-bar",
+				"top": 33,
+				"width": 3,
+				"height": 20
+			},
+			{
+				"part": "spectrum-AudioPlayer-bar",
+				"top": 33,
+				"width": 3,
+				"height": 20
+			},
+			{
+				"part": "spectrum-AudioPlayer-bar",
+				"top": 33,
+				"width": 3,
+				"height": 20
+			},
+			{
+				"part": "spectrum-AudioPlayer-bar",
+				"top": 33,
+				"width": 3,
+				"height": 20
+			},
+			{
+				"part": "spectrum-AudioPlayer-bar",
+				"top": 33,
+				"width": 3,
+				"height": 20
+			},
+			{
+				"part": "spectrum-AudioPlayer-bar",
+				"top": 33,
+				"width": 3,
+				"height": 20
+			},
+			{
+				"part": "spectrum-AudioPlayer-bar",
+				"top": 33,
+				"width": 3,
+				"height": 20
+			},
+			{
+				"part": "spectrum-AudioPlayer-bar",
+				"top": 33,
+				"width": 3,
+				"height": 20
+			},
+			{
+				"part": "spectrum-AudioPlayer-bar",
+				"top": 33,
+				"width": 3,
+				"height": 20
+			},
+			{
+				"part": "spectrum-AudioPlayer-bar",
+				"top": 33,
+				"width": 3,
+				"height": 20
+			},
+			{
+				"part": "spectrum-AudioPlayer-bar",
+				"top": 33,
+				"width": 3,
+				"height": 20
+			},
+			{
+				"part": "spectrum-AudioPlayer-bar",
+				"top": 33,
+				"width": 3,
+				"height": 20
+			},
+			{
+				"part": "spectrum-AudioPlayer-bar",
+				"top": 33,
+				"width": 3,
+				"height": 20
+			},
+			{
+				"part": "spectrum-AudioPlayer-bar",
+				"top": 33,
+				"width": 3,
+				"height": 20
+			},
+			{
+				"part": "spectrum-AudioPlayer-bar",
+				"top": 33,
+				"width": 3,
+				"height": 20
+			},
+			{
+				"part": "spectrum-AudioPlayer-bar",
+				"top": 33,
+				"width": 3,
+				"height": 20
+			},
+			{
+				"part": "spectrum-AudioPlayer-bar",
+				"top": 33,
+				"width": 3,
+				"height": 20
+			},
+			{
+				"part": "spectrum-AudioPlayer-bar",
+				"top": 33,
+				"width": 3,
+				"height": 20
+			},
+			{
+				"part": "spectrum-AudioPlayer-bar",
+				"top": 33,
+				"width": 3,
+				"height": 20
+			},
+			{
+				"part": "spectrum-AudioPlayer-bar",
+				"top": 33,
+				"width": 3,
+				"height": 20
+			},
+			{
+				"part": "spectrum-AudioPlayer-bar",
+				"top": 33,
+				"width": 3,
+				"height": 20
+			},
+			{
+				"part": "spectrum-AudioPlayer-bar",
+				"top": 33,
+				"width": 3,
+				"height": 20
+			},
+			{
+				"part": "spectrum-AudioPlayer-bar",
+				"top": 33,
+				"width": 3,
+				"height": 20
+			},
+			{
+				"part": "spectrum-AudioPlayer-bar",
+				"top": 33,
+				"width": 3,
+				"height": 20
+			},
+			{
+				"part": "spectrum-AudioPlayer-bar",
+				"top": 33,
+				"width": 3,
+				"height": 20
+			},
+			{
+				"part": "spectrum-AudioPlayer-bar",
+				"top": 33,
+				"width": 3,
+				"height": 20
+			},
+			{
+				"part": "spectrum-AudioPlayer-bar",
+				"top": 33,
+				"width": 3,
+				"height": 20
+			},
+			{
+				"part": "spectrum-AudioPlayer-bar",
+				"top": 33,
+				"width": 3,
+				"height": 20
+			},
+			{
+				"part": "spectrum-AudioPlayer-bar",
+				"top": 33,
+				"width": 3,
+				"height": 20
+			},
+			{
+				"part": "spectrum-AudioPlayer-bar",
+				"top": 33,
+				"width": 3,
+				"height": 20
+			},
+			{
+				"part": "spectrum-AudioPlayer-bar",
+				"top": 33,
+				"width": 3,
+				"height": 20
+			},
+			{
+				"part": "spectrum-AudioPlayer-bar",
+				"top": 33,
+				"width": 3,
+				"height": 20
+			},
+			{
+				"part": "spectrum-AudioPlayer-bar",
+				"top": 33,
+				"width": 3,
+				"height": 20
+			},
+			{
+				"part": "spectrum-AudioPlayer-bar",
+				"top": 33,
+				"width": 3,
+				"height": 20
+			},
+			{
+				"part": "spectrum-AudioPlayer-bar",
+				"top": 33,
+				"width": 3,
+				"height": 20
+			},
+			{
+				"part": "spectrum-AudioPlayer-bar",
+				"top": 33,
+				"width": 3,
+				"height": 20
+			},
+			{
+				"part": "spectrum-AudioPlayer-bar",
+				"top": 33,
+				"width": 3,
+				"height": 20
+			},
+			{
+				"part": "spectrum-AudioPlayer-bar",
+				"top": 33,
+				"width": 3,
+				"height": 20
+			},
+			{
+				"part": "spectrum-AudioPlayer-bar",
+				"top": 33,
+				"width": 3,
+				"height": 20
+			},
+			{
+				"part": "spectrum-AudioPlayer-bar",
+				"top": 33,
+				"width": 3,
+				"height": 20
+			},
+			{
+				"part": "spectrum-AudioPlayer-bar",
+				"top": 33,
+				"width": 3,
+				"height": 20
+			},
+			{
+				"part": "spectrum-AudioPlayer-bar",
+				"top": 33,
+				"width": 3,
+				"height": 20
+			},
+			{
+				"part": "spectrum-AudioPlayer-bar",
+				"top": 33,
+				"width": 3,
+				"height": 20
+			},
+			{
+				"part": "spectrum-AudioPlayer-bar",
+				"top": 33,
+				"width": 3,
+				"height": 20
+			},
+			{
+				"part": "spectrum-AudioPlayer-bar",
+				"top": 33,
+				"width": 3,
+				"height": 20
+			},
+			{
+				"part": "spectrum-AudioPlayer-bar",
+				"top": 33,
+				"width": 3,
+				"height": 20
+			},
+			{
+				"part": "spectrum-AudioPlayer-bar",
+				"top": 33,
+				"width": 3,
+				"height": 20
+			},
+			{
+				"part": "spectrum-AudioPlayer-bar",
+				"top": 33,
+				"width": 3,
+				"height": 20
+			},
+			{
+				"part": "spectrum-AudioPlayer-bar",
+				"top": 33,
+				"width": 3,
+				"height": 20
+			},
+			{
+				"part": "spectrum-AudioPlayer-bar",
+				"top": 33,
+				"width": 3,
+				"height": 20
+			},
+			{
+				"part": "spectrum-AudioPlayer-bar",
+				"top": 33,
+				"width": 3,
+				"height": 20
+			},
+			{
+				"part": "spectrum-AudioPlayer-bar",
+				"top": 33,
+				"width": 3,
+				"height": 20
+			},
+			{
+				"part": "spectrum-AudioPlayer-bar",
+				"top": 33,
+				"width": 3,
+				"height": 20
+			},
+			{
+				"part": "spectrum-AudioPlayer-bar",
+				"top": 33,
+				"width": 3,
+				"height": 20
+			},
+			{
+				"part": "spectrum-AudioPlayer-bar",
+				"top": 33,
+				"width": 3,
+				"height": 20
+			},
+			{
+				"part": "spectrum-AudioPlayer-bar",
+				"top": 33,
+				"width": 3,
+				"height": 20
+			},
+			{
+				"part": "spectrum-AudioPlayer-bar",
+				"top": 33,
+				"width": 3,
+				"height": 20
+			},
+			{
+				"part": "spectrum-AudioPlayer-bar",
+				"top": 33,
+				"width": 3,
+				"height": 18
+			},
+			{
+				"part": "spectrum-AudioPlayer-bar",
+				"top": 34,
+				"width": 3,
+				"height": 17
+			},
+			{
+				"part": "spectrum-AudioPlayer-bar",
+				"top": 35,
+				"width": 3,
+				"height": 16
+			},
+			{
+				"part": "spectrum-AudioPlayer-bar",
+				"top": 36,
+				"width": 3,
+				"height": 13
+			},
+			{
+				"part": "spectrum-AudioPlayer-bar",
+				"top": 37,
+				"width": 3,
+				"height": 10
+			},
+			{
+				"part": "spectrum-AudioPlayer-bar",
+				"top": 36,
+				"width": 3,
+				"height": 12
+			},
+			{
+				"part": "spectrum-AudioPlayer-bar",
+				"top": 37,
+				"width": 3,
+				"height": 11
+			},
+			{
+				"part": "spectrum-AudioPlayer-bar",
+				"top": 38,
+				"width": 3,
+				"height": 10
+			},
+			{
+				"part": "spectrum-AudioPlayer-bar",
+				"top": 38,
+				"width": 3,
+				"height": 8
+			},
+			{
+				"part": "spectrum-AudioPlayer-bar",
+				"top": 39,
+				"width": 3,
+				"height": 7
+			},
+			{
+				"part": "spectrum-AudioPlayer-bar",
+				"top": 39,
+				"width": 3,
+				"height": 6
+			},
+			{
+				"part": "spectrum-AudioPlayer-bar",
+				"top": 40,
+				"width": 3,
+				"height": 5
+			},
+			{
+				"part": "spectrum-AudioPlayer-bar",
+				"top": 41,
+				"width": 3,
+				"height": 4
+			},
+			{
+				"part": "spectrum-AudioPlayer-bar",
+				"top": 41,
+				"width": 3,
+				"height": 2
+			},
+			{
+				"part": "spectrum-AudioPlayer-bar",
+				"top": 42,
+				"width": 3,
+				"height": 1
+			},
+			{
+				"part": "spectrum-AudioPlayer-controls",
+				"top": 59,
+				"height": 32
+			},
+			{
+				"part": "spectrum-ActionButton-host",
+				"top": 59,
+				"width": 32,
+				"height": 32
+			},
+			{
+				"part": "spectrum-ActionButton",
+				"top": 59,
+				"width": 32,
+				"height": 32
+			},
+			{
+				"part": "spectrum-ActionButton-icon",
+				"top": 65,
+				"width": 20,
+				"height": 20
+			},
+			{
+				"part": "spectrum-ActionButton-status",
+				"top": 58,
+				"width": 1,
+				"height": 1
+			},
+			{
+				"part": "spectrum-AudioPlayer-scrubber",
+				"top": 59,
+				"width": 96,
+				"height": 32
+			},
+			{
+				"part": "spectrum-Slider-controls",
+				"top": 59,
+				"width": 80,
+				"height": 32
+			},
+			{
+				"part": "spectrum-Slider-track",
+				"top": 74,
+				"width": 4,
+				"height": 2
+			},
+			{
+				"part": "spectrum-Slider-track",
+				"top": 74,
+				"width": 80,
+				"height": 2
+			},
+			{
+				"part": "spectrum-Slider-handle",
+				"top": 67,
+				"width": 16,
+				"height": 16
+			},
+			{
+				"part": "spectrum-Slider-input",
+				"top": 67,
+				"width": 16,
+				"height": 16
+			},
+			{
+				"part": "spectrum-AudioPlayer-time",
+				"top": 68,
+				"height": 15
+			},
+			{
+				"part": "spectrum-ActionButton-host",
+				"top": 59,
+				"width": 32,
+				"height": 32
+			},
+			{
+				"part": "spectrum-ActionButton",
+				"top": 59,
+				"width": 32,
+				"height": 32
+			},
+			{
+				"part": "spectrum-ActionButton-icon",
+				"top": 65,
+				"width": 20,
+				"height": 20
+			},
+			{
+				"part": "spectrum-ActionButton-status",
+				"top": 58,
+				"width": 1,
+				"height": 1
+			},
+			{
+				"part": "spectrum-AudioPlayer-volume",
+				"top": 63,
+				"width": 48,
+				"height": 24
+			},
+			{
+				"part": "spectrum-Dial",
+				"top": 63,
+				"width": 48,
+				"height": 24
+			},
+			{
+				"part": "spectrum-Dial-controls",
+				"top": 63,
+				"width": 24,
+				"height": 24
+			},
+			{
+				"part": "spectrum-Dial-handle",
+				"top": 58,
+				"width": 34,
+				"height": 34
+			},
+			{
+				"part": "spectrum-Dial-input",
+				"top": 61,
+				"width": 28,
+				"height": 28
+			},
+			{
+				"part": "spectrum-AudioPlayer-rate",
+				"top": 66,
+				"height": 19
+			}
+		]
+	},
 	"Disabled": {
 		"top": 0,
 		"height": 71,

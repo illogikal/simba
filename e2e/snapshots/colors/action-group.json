@@ -21,6 +21,41 @@
 		"spectrum-ActionButton-icon: rgba(0, 0, 0, 0) | rgb(248, 248, 248) | rgb(248, 248, 248) | rgb(248, 248, 248)": {
 			"every preset": "light, express"
 		},
+		"spectrum-ActionButton-tooltip: rgba(0, 0, 0, 0) | rgb(41, 41, 41) | rgb(41, 41, 41) | rgb(0, 0, 0)": {
+			"Default": "light ×3, express ×3",
+			"Compact": "light ×3, express ×3",
+			"Quiet": "light ×3, express ×3",
+			"Vertical": "light ×3, express ×3",
+			"Justified": "light ×3, express ×3"
+		},
+		"spectrum-Tooltip-popup: rgba(0, 0, 0, 0) | rgb(41, 41, 41) | rgb(41, 41, 41) | rgb(0, 0, 0)": {
+			"Default": "light ×3, express ×3",
+			"Compact": "light ×3, express ×3",
+			"Quiet": "light ×3, express ×3",
+			"Vertical": "light ×3, express ×3",
+			"Justified": "light ×3, express ×3"
+		},
+		"spectrum-Tooltip: rgb(80, 80, 80) | rgb(255, 255, 255) | rgb(255, 255, 255) | rgb(0, 0, 0)": {
+			"Default": "light ×3, express ×3",
+			"Compact": "light ×3, express ×3",
+			"Quiet": "light ×3, express ×3",
+			"Vertical": "light ×3, express ×3",
+			"Justified": "light ×3, express ×3"
+		},
+		"spectrum-Tooltip-label: rgba(0, 0, 0, 0) | rgb(255, 255, 255) | rgb(255, 255, 255) | rgb(0, 0, 0)": {
+			"Default": "light ×3, dark ×3, express ×3",
+			"Compact": "light ×3, dark ×3, express ×3",
+			"Quiet": "light ×3, dark ×3, express ×3",
+			"Vertical": "light ×3, dark ×3, express ×3",
+			"Justified": "light ×3, dark ×3, express ×3"
+		},
+		"spectrum-Tooltip-tip: rgb(80, 80, 80) | rgb(255, 255, 255) | rgb(255, 255, 255) | rgb(0, 0, 0)": {
+			"Default": "light ×3, express ×3",
+			"Compact": "light ×3, express ×3",
+			"Quiet": "light ×3, express ×3",
+			"Vertical": "light ×3, express ×3",
+			"Justified": "light ×3, express ×3"
+		},
 		"spectrum-ActionButton-status: rgba(0, 0, 0, 0) | rgb(41, 41, 41) | rgb(41, 41, 41) | rgb(0, 0, 0)": {
 			"every preset": "light ×3, express ×3"
 		},
@@ -46,6 +81,34 @@
 		},
 		"spectrum-ActionButton-icon: rgba(0, 0, 0, 0) | rgb(27, 27, 27) | rgb(27, 27, 27) | rgb(27, 27, 27)": {
 			"every preset": "dark"
+		},
+		"spectrum-ActionButton-tooltip: rgba(0, 0, 0, 0) | rgb(219, 219, 219) | rgb(219, 219, 219) | rgb(0, 0, 0)": {
+			"Default": "dark ×3",
+			"Compact": "dark ×3",
+			"Quiet": "dark ×3",
+			"Vertical": "dark ×3",
+			"Justified": "dark ×3"
+		},
+		"spectrum-Tooltip-popup: rgba(0, 0, 0, 0) | rgb(219, 219, 219) | rgb(219, 219, 219) | rgb(0, 0, 0)": {
+			"Default": "dark ×3",
+			"Compact": "dark ×3",
+			"Quiet": "dark ×3",
+			"Vertical": "dark ×3",
+			"Justified": "dark ×3"
+		},
+		"spectrum-Tooltip: rgb(109, 109, 109) | rgb(255, 255, 255) | rgb(255, 255, 255) | rgb(0, 0, 0)": {
+			"Default": "dark ×3",
+			"Compact": "dark ×3",
+			"Quiet": "dark ×3",
+			"Vertical": "dark ×3",
+			"Justified": "dark ×3"
+		},
+		"spectrum-Tooltip-tip: rgb(109, 109, 109) | rgb(255, 255, 255) | rgb(255, 255, 255) | rgb(0, 0, 0)": {
+			"Default": "dark ×3",
+			"Compact": "dark ×3",
+			"Quiet": "dark ×3",
+			"Vertical": "dark ×3",
+			"Justified": "dark ×3"
 		},
 		"spectrum-ActionButton-status: rgba(0, 0, 0, 0) | rgb(219, 219, 219) | rgb(219, 219, 219) | rgb(0, 0, 0)": {
 			"every preset": "dark ×3"

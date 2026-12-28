@@ -232,6 +232,10 @@ const zh: Messages = {
 	},
 	docs: {
 		aboutProp: "关于 %{name}",
+		dropFile: {
+			heading: "将音频拖放到这里",
+			description: "或选择一个文件",
+		},
 		iconName: {
 			label: "图标",
 		},

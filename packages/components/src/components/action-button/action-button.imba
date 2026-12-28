@@ -6,6 +6,7 @@ import { ActionButtonStore, isExplainedError, isQuietError } from './action-butt
 import { connectStore } from '../../lib/store-tag'
 import { Icon } from '../icon/icon'
 import { ProgressCircle } from '../progress-circle/progress-circle'
+import { Tooltip } from '../tooltip/tooltip'
 import { uiIcon, uiIconBox } from '../../lib/ui-icons.generated'
 
 export * from './action-button.store'
@@ -87,6 +88,10 @@ export tag ActionButton
 			elif button.hasAttribute('aria-controls')
 				button.removeAttribute('aria-controls')
 
+	# whether a Tooltip of the page's wraps this button already
+	get inTooltip
+		!!(self.parentElement and self.parentElement.closest('.spectrum-Tooltip-host'))
+
 	<self.spectrum-ActionButton-host.{store.itemClass} @click.capture=guard @click=runAction>
 		<button$button.spectrum-ActionButton.spectrum-Pressable.{store.sizeClass}.{store.staticClass}
 			.{store.variantClass}
@@ -128,6 +133,10 @@ export tag ActionButton
 			if store.showLabel
 				<span.spectrum-ActionButton-label>
 					if store.buttonLabel then store.buttonLabel else <slot>
+		# an icon-only button in a group says its label on hover and focus (`groupTooltip`), unless
+		# the page has already put a Tooltip round it
+		if store.groupTooltip and !inTooltip
+			<Tooltip.spectrum-ActionButton-tooltip label=store.groupTooltip anchor=$button>
 		# what a focused button's change of state sounds like: a reader is not told about text
 		# that changes under it, so the outcome is announced here instead
 		<span.spectrum-ActionButton-status role='status'> store.announcement

@@ -11,6 +11,7 @@ export interface AudioPlayerProps {
 	autoplay: boolean;
 	loop: boolean;
 	download: boolean;
+	waveform: boolean;
 	disabled: boolean;
 	playing: boolean;
 	muted: boolean;

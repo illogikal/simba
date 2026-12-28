@@ -45,6 +45,10 @@ export default {
 			description:
 				"Zeigt neben den Symbolen auch den Text der Schaltflächen. Ein Regler für diese Vorschau, keine Eigenschaft der Gruppe — jede Schaltfläche entscheidet das mit `hideLabel` selbst.",
 		},
+		tooltips: {
+			description:
+				"Eine Schaltfläche nur mit Symbol zeigt ihre Beschriftung als Tooltip bei Hover und Fokus. Aus für eine Seite mit eigenen Tooltips.",
+		},
 	},
 	presets: {
 		default: "Standard",

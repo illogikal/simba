@@ -133,6 +133,12 @@ export const ActionButtonStore = types.compose('ActionButtonStore', ActionRunner
 		get showLabel
 			not store.iconOnly
 
+		# An icon-only item of a group with `tooltips` on (the default) shows its label as a
+		# tooltip. A button on its own doesn't: a page wraps it in a Tooltip where it wants one.
+		get groupTooltip
+			return '' unless store.inGroup and store.inGroup.tooltips and store.iconOnly
+			store.label
+
 		# An icon-only button has no text, so its name comes from the label — and while it is
 		# pending or showing an outcome, from that state, since the icon has changed under it.
 		get accessibleLabel

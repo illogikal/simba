@@ -232,6 +232,11 @@ const de: Messages = {
 	},
 	docs: {
 		aboutProp: "Über %{name}",
+		dropFile: {
+			heading: "Einen Ton hierher ziehen",
+			description:
+				"oder einen auswählen. Er wird nur auf dieser Seite abgespielt, nicht hochgeladen und nicht gespeichert.",
+		},
 		iconName: {
 			label: "Icon",
 		},

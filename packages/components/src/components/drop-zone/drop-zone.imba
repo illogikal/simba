@@ -264,7 +264,7 @@ export tag DropZone
 								ariaHidden=(store.previewLabel ? null : 'true')
 							>
 						if store.filled and !store.showsGallery
-							<p.spectrum-DropZone-filled>
+							<p.spectrum-DropZone-filled title=store.fileName>
 								store.fileCount > 1 ? "{store.fileName} +{store.fileCount - 1}" : store.fileName
 						if store.showsGallery
 							if store.images.length
@@ -288,7 +288,7 @@ export tag DropZone
 								<ul.spectrum-DropZone-files>
 									for file of store.others
 										<li.spectrum-DropZone-file>
-											<span.spectrum-DropZone-fileName> file.name
+											<span.spectrum-DropZone-fileName title=(file.name or '')> file.name
 											<CloseButton.spectrum-DropZone-drop
 												size='S'
 												label="{store.clearLabel} {file.name}"

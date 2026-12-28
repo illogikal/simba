@@ -162,9 +162,18 @@ global css .spectrum-DropZone-taken
 	flex-direction: column
 	align-items: center
 	gap: var(--spectrum-spacing-100)
+	# as wide as the zone and no wider, so a long name below can be cut short rather than
+	# pushing past the edge
+	inline-size: 100%
+	min-inline-size: 0
 
+# A name too long for the zone ends in an ellipsis; the whole name is its title, for a hover.
 global css .spectrum-DropZone-filled
 	margin: 0
+	max-inline-size: 100%
+	overflow: hidden
+	text-overflow: ellipsis
+	white-space: nowrap
 	font-weight: var(--spectrum-bold-font-weight)
 	color: var(--spectrum-neutral-content-color-default)
 

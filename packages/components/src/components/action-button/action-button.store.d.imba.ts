@@ -80,6 +80,7 @@ export interface ActionButtonInstance extends ActionButtonProps, StoreActions<Ac
 	readonly lookClass: string;
 	readonly iconOnly: boolean;
 	readonly showLabel: boolean;
+	readonly groupTooltip: string;
 	readonly accessibleLabel: unknown;
 	readonly buttonLabel: string;
 	readonly pressed: string;

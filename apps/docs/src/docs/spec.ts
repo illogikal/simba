@@ -54,6 +54,11 @@ export interface PropSource {
 	default: PropValue;
 	/** Where the playground starts when it differs from `default`: sample text, an icon, a value. */
 	example?: PropValue;
+	/**
+	 * string only: the Options panel also takes a file dropped on it (or chosen), of this type
+	 * (`audio/*`), and sets the prop to a `blob:` address for it. The file never leaves the page.
+	 */
+	file?: string;
 	/** enum, or a string with `multiple` */
 	options?: EnumOption[];
 	/**

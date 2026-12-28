@@ -919,6 +919,7 @@ describe("ActionGroupStore", () => {
 			static: "none",
 			disabled: false,
 			iconOnly: false,
+			tooltips: true,
 			justified: false,
 			label: "",
 		});
@@ -1202,6 +1203,7 @@ describe("AudioPlayerStore", () => {
 			autoplay: false,
 			loop: false,
 			download: false,
+			waveform: false,
 			disabled: false,
 			playing: false,
 			muted: false,
@@ -3777,5 +3779,22 @@ describe("ColorEditorStore", () => {
 		const store = createColorEditorStore({});
 		expect(store.picked.hue).toBe(210);
 		expect(store.isColor).toBe(false);
+	});
+});
+
+describe("the audio player's waveform", () => {
+	test("peaksOf: the loudest sample of each stretch, across channels, scaled to the loudest", async () => {
+		const { peaksOf } = await import("../src/lib/waveform");
+		const left = new Float32Array([0, 0.1, -0.5, 0.2, 0, 0, 0.25, -0.1]);
+		const right = new Float32Array([0.05, 0, 0, 0, -0.8, 0, 0, 0]);
+		const got = peaksOf([left, right], 4);
+		for (const [i, want] of [0.125, 0.625, 1, 0.3125].entries()) expect(got[i]).toBeCloseTo(want, 5);
+	});
+
+	test("peaksOf: silence is all zeros, and more bars than samples still gives that many", async () => {
+		const { peaksOf } = await import("../src/lib/waveform");
+		expect(peaksOf([new Float32Array(10)], 3)).toEqual([0, 0, 0]);
+		expect(peaksOf([new Float32Array([0.5, 1])], 4)).toHaveLength(4);
+		expect(peaksOf([], 2)).toEqual([0, 0]);
 	});
 });

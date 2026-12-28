@@ -30,6 +30,9 @@ export const ActionGroupStore = types.model('ActionGroupStore', {
 	disabled: types.optional(types.boolean, no)
 	# Every button shows its icon alone; its label stays as its accessible name.
 	iconOnly: types.optional(types.boolean, no)
+	# An icon-only button in the group shows its label in a Tooltip on hover and focus, so the
+	# words a screen reader hears can be seen too. Off for a page that sets its own tooltips.
+	tooltips: types.optional(types.boolean, yes)
 	# The group's accessible name. A toolbar of icon buttons says nothing about itself without
 	# one, so it is worth a few words: "Text formatting", "View".
 	label: types.optional(types.string, '')

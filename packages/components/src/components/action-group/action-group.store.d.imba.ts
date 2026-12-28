@@ -19,6 +19,7 @@ export interface ActionGroupProps {
 	static: "none" | "white" | "black";
 	disabled: boolean;
 	iconOnly: boolean;
+	tooltips: boolean;
 	label: string;
 }
 

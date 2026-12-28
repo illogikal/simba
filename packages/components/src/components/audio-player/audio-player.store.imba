@@ -23,6 +23,10 @@ export const AudioPlayerStore = types.model('AudioPlayerStore', {
 	loop: types.optional(types.boolean, no)
 	# Offer the sound as a download, beside the other controls.
 	download: types.optional(types.boolean, no)
+	# Draw the sound's waveform over the scrubber, the part already played in the accent color.
+	# Worked out from the sound itself in the browser (lib/waveform.ts), so the sound has to be
+	# one the page may fetch: from its own site, or another that allows it (CORS).
+	waveform: types.optional(types.boolean, no)
 	disabled: types.optional(types.boolean, no)
 
 	# Below: what a page can ask the sound to do. The tag keeps these in step with the audio

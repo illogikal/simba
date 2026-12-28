@@ -117,7 +117,11 @@ export tag Tooltip
 		const target = focusTarget
 		return unless target
 		const ids = (target.getAttribute('aria-describedby') or '').split(/\s+/).filter(do $1 and $1 != #id)
-		ids.push(#id) if store.label and !store.disabled
+		# A tooltip that only says the trigger's own name (an icon-only button's label, shown for
+		# the eye) adds nothing to hear: a screen reader would say the name twice.
+		const name = (target.getAttribute('aria-label') or '').trim!.toLowerCase!
+		const repeats = name != '' and name == store.label.trim!.toLowerCase! and !store.shortcut
+		ids.push(#id) if store.label and !store.disabled and !repeats
 		if ids.length
 			target.setAttribute('aria-describedby', ids.join(' '))
 		else

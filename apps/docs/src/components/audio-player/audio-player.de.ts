@@ -9,7 +9,8 @@ export default {
 				"Der abzuspielende Ton. Alles, was ein Audio-Element laden kann: eine Datei, ein Stream, eine Daten-URI.",
 		},
 		label: {
-			description: "Was gerade läuft, über den Bedienelementen. Entfällt, wenn es nichts zu sagen gibt.",
+			description:
+				"Was gerade läuft, über den Bedienelementen. Entfällt, wenn es nichts zu sagen gibt. Oder einen eigenen Ton auf das Feld darunter ziehen: Er wird nur auf dieser Seite abgespielt, nicht hochgeladen und nicht gespeichert.",
 		},
 		size: {
 			description: "Größe des Players und seiner Schrift.",
@@ -38,11 +39,16 @@ export default {
 		rate: {
 			description: "Wie schnell abgespielt wird. 1 ist wie aufgenommen.",
 		},
+		waveform: {
+			description:
+				"Die Wellenform des Tons über dem Suchregler zeichnen, den schon gespielten Teil in der Akzentfarbe. Ein Klick darauf springt dorthin. Der Ton muss von der Seite geladen werden dürfen (eigene Website oder eine, die es erlaubt).",
+		},
 	},
 	presets: {
 		default: "Standard",
 		labelled: "Mit Beschriftung",
 		large: "Groß",
 		disabled: "Deaktiviert",
+		waveform: "Mit Wellenform",
 	},
 };
