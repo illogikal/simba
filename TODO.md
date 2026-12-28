@@ -21,6 +21,16 @@
   `dismissable` to keep its Cancel / Set password buttons. Check it on `/components/dialog`.
 - [x] Icon field autocomplete — the docs icon picker is a text field with a list under it;
   **ComboBox** is now built, so move it onto that (`apps/docs/src/docs/icon-picker.imba`).
+- [ ] **CommandPalette** — a ⌘K dialog: a Search over grouped results (pages, records, actions),
+  arrow keys and Enter, recent items first. Wanted by the framework's command palette (its
+  todo.md, "Ideas (28 Dec review)").
+- [ ] **Notifications popover** — a bell ActionButton with an unread Badge, opening a Popover list
+  of notifications (read/unread, time, a link each, "Mark all read"). Wanted by the framework's
+  notifications panel.
+- [ ] **Presence on Avatar** — an online dot on Avatar, and a stack of avatars with "+3" for who
+  is here. Wanted by the framework's presence work and the page builder.
+- [ ] **Saved views for Table** — a pattern (and maybe a small ViewPicker) for naming and picking
+  a saved set of sort, filters and columns. Wanted by the framework's admin tables.
 
 ## Spectrum components not built yet
 
