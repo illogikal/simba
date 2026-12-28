@@ -16,6 +16,8 @@ export interface SliderProps {
 	fillFrom: number;
 	fillColor: string;
 	label: string;
+	hideLabel: boolean;
+	valueText: string;
 	showValue: boolean;
 	sideLabel: boolean;
 	ticks: number;
@@ -36,6 +38,7 @@ export interface SliderInstance extends SliderProps, StoreActions<SliderProps>, 
 	readonly lowPercent: number;
 	readonly highPercent: number;
 	readonly valueLabel: string;
+	readonly showsLabelRow: boolean;
 	readonly tickItems: { percent: number, label: string }[];
 	readonly hasTickLabels: boolean;
 	readonly fillColorStyle: string;

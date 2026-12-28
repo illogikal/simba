@@ -34,6 +34,7 @@ export const previewLoaders = {
 	'coach-mark': do import('./coach-mark/coach-mark.preview').then(do $1.CoachMarkPreview)
 	'code': do import('./code/code.preview').then(do $1.CodePreview)
 	'color-area': do import('./color-area/color-area.preview').then(do $1.ColorAreaPreview)
+	'color-editor': do import('./color-editor/color-editor.preview').then(do $1.ColorEditorPreview)
 	'color-field': do import('./color-field/color-field.preview').then(do $1.ColorFieldPreview)
 	'color-field-group': do import('./color-field-group/color-field-group.preview').then(do $1.ColorFieldGroupPreview)
 	'color-handle': do import('./color-handle/color-handle.preview').then(do $1.ColorHandlePreview)

@@ -38,6 +38,13 @@ export default {
 		errorText: {
 			description: "Was dort stattdessen steht, solange der Wert ungültig ist.",
 		},
+		hideLabel: {
+			description:
+				"Die Beschriftung benennt den Drehregler für Screenreader, wird aber nicht gezeigt, wie bei der Lautstärke eines Players.",
+		},
+		unit: {
+			description: "Hinter der Zahl geschrieben, gezeigt und vorgelesen: % lässt eine Lautstärke 80 % sagen statt 80.",
+		},
 	},
 	presets: {
 		default: "Standard",

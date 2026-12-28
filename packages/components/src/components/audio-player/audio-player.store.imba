@@ -44,6 +44,10 @@ export const AudioPlayerStore = types.model('AudioPlayerStore', {
 		get buttonSize
 			store.size == 'S' ? 'S' : store.size == 'L' ? 'L' : 'M'
 
+		# the scrubber's size, the same step as the buttons
+		get sliderSize
+			store.size == 'S' ? 'S' : store.size == 'L' ? 'L' : 'M'
+
 		# The speaker wears as many waves as there is sound to hear. Spectrum draws three of
 		# these — off, one wave, two — and no more, so two waves is as loud as the icon gets.
 		get volumeIcon

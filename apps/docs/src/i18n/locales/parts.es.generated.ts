@@ -31,6 +31,7 @@ import coach_indicator_es from "../../components/coach-indicator/coach-indicator
 import coach_mark_es from "../../components/coach-mark/coach-mark.es";
 import code_es from "../../components/code/code.es";
 import color_area_es from "../../components/color-area/color-area.es";
+import color_editor_es from "../../components/color-editor/color-editor.es";
 import color_field_es from "../../components/color-field/color-field.es";
 import color_field_group_es from "../../components/color-field-group/color-field-group.es";
 import color_handle_es from "../../components/color-handle/color-handle.es";
@@ -166,6 +167,7 @@ export const components = {
 		"coach-mark": coach_mark_es,
 		code: code_es,
 		"color-area": color_area_es,
+		"color-editor": color_editor_es,
 		"color-field": color_field_es,
 		"color-field-group": color_field_group_es,
 		"color-handle": color_handle_es,

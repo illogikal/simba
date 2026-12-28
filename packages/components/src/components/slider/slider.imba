@@ -92,6 +92,12 @@ export tag Slider
 		# the inputs follow the store, which the drag moves without going through them
 		$first.value = String(store.steppedValue) if $first
 		$second.value = String(store.steppedSecondValue) if $second
+		# set or taken off here: a dashed attribute written as null reaches the page as the word
+		if $first
+			if store.valueText and !store.range
+				$first.setAttribute('aria-valuetext', store.valueText)
+			else
+				$first.removeAttribute('aria-valuetext')
 
 	def render
 		<self.spectrum-Slider.{store.sizeClass}
@@ -102,7 +108,7 @@ export tag Slider
 			.spectrum-Slider--sideLabel=store.sideLabel
 			.is-disabled=store.disabled
 		>
-			if store.label or store.showValue
+			if store.showsLabelRow
 				# The number is drawn for the eye only: the handle's own input already says it,
 				# and a `textbox` with no name of its own is a fault to a checker (axe:
 				# aria-input-field-name). The dimmed color of a disabled slider is Spectrum's
@@ -112,7 +118,7 @@ export tag Slider
 					ariaHidden='true'
 					ariaDisabled=(store.disabled ? 'true' : null)
 				>
-					<span.spectrum-Slider-label> store.label
+					<span.spectrum-Slider-label> (store.hideLabel ? '' : store.label)
 					if store.showValue
 						<div.spectrum-Slider-value> store.valueLabel
 			# The fill color is Spectrum's own hook, set on the controls so every piece of track

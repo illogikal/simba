@@ -26,6 +26,10 @@ export default {
 			description:
 				"Das eigene Icon des Pakets in jeder Zeile und im Feld zeigen, wo es eines hat: die Flagge des Landes bei Ländern und Vorwahlen, die des ausgebenden Landes bei Währungen. Die Flaggen brauchen registerIconSets() aus simba/icon-sets.",
 		},
+		names: {
+			description:
+				"Wie Sprachen benannt werden: in der Sprache der Seite (page), jede in ihrer eigenen (own: Deutsch, 日本語) oder beides (both: Español — Spanisch). Immer in der Reihenfolge der Seite. Andere Listen ignorieren es.",
+		},
 	},
 	presets: {
 		default: "Alle Länder",
@@ -37,6 +41,7 @@ export default {
 		dialing: "Ländervorwahl",
 		plain: "Ohne Flaggen",
 		money: "Währung",
+		languages: "Sprachen in ihren eigenen Namen",
 	},
 	events: {
 		input: "Während im Feld getippt wird.",

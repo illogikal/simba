@@ -7,6 +7,10 @@ import { AudioPlayerStore, formatTime } from './audio-player.store'
 import { connectStore } from '../../lib/store-tag'
 import { ActionButton } from '../action-button/action-button'
 import { Icon } from '../icon/icon'
+import { Slider } from '../slider/slider'
+import { Dial } from '../dial/dial'
+import { Well } from '../well/well'
+import { Link } from '../link/link'
 
 export * from './audio-player.store'
 
@@ -21,10 +25,9 @@ const RATES = [1, 1.5, 2, 0.5]
 #   <AudioPlayer store=myStore>
 #
 # Spectrum has no audio player of its own, so this one is built from the parts that are here:
-# action buttons for play, mute, speed and download, and a range input of ours for the
-# scrubber and the volume. The scrubber is a native `<input type='range'>` rather than a
-# Spectrum slider, because there is no Slider component yet — when there is one, the two range
-# inputs are what to replace.
+# a Well for the frame, action buttons for play and mute, a Slider for the scrubber, a Dial for
+# the volume, and a Link for the download. The speed is a small text button, because no icon
+# says 1.5×.
 #
 # The sound itself is a plain `<audio>` element, hidden: it is the thing that plays, and the
 # store follows what it reports rather than guessing. A page can set `playing`, `muted`,
@@ -80,15 +83,28 @@ export tag AudioPlayer
 		return unless usable
 		store.setRate(RATES[(RATES.indexOf(store.rate) + 1) % RATES.length])
 
+	# The Slider and the Dial each say where they are in their event's detail.
 	def scrub e
-		return unless usable
-		const to = Number(e.target.value) / 100 * duration
+		e.stopPropagation!
+		return unless usable and e.detail
+		const to = Number(e.detail.value) / 100 * duration
+		return unless Number.isFinite(to)
 		currentTime = to
 		audio.currentTime = to
 
 	def setVolume e
-		store.setVolume(Number(e.target.value) / 100)
+		e.stopPropagation!
+		return unless e.detail
+		store.setVolume(Number(e.detail.value) / 100)
 		store.setMuted(no) if store.volume > 0
+
+	# what the download is saved as: the file's own name, from the end of its address
+	get downloadName
+		const last = String(store.src).split(/[?#]/)[0].split('/').pop() or ''
+		try
+			return decodeURIComponent(last) or 'audio'
+		catch error
+			return last or 'audio'
 
 	# What the element reports is what the store says: a sound that ends, a file that will not
 	# load, or a user pausing from the operating system's own controls all land here.
@@ -147,85 +163,89 @@ export tag AudioPlayer
 			role='group'
 			ariaLabel=(store.label or 'Audio player')
 		>
-			# `auto`, not `metadata`: a player whose scrubber can be dragged has to be able to
-			# seek, and a browser will not seek into a stretch it has not fetched
-			<audio$audio.spectrum-AudioPlayer-audio
-				preload='auto'
-				autoplay=store.autoplay
-				@play=handlePlay
-				@pause=handlePause
-				@ended=handleEnded
-				@timeupdate=handleTime
-				@loadedmetadata=handleLoaded
-				@error=handleError
-			>
-			if store.label
-				<div.spectrum-AudioPlayer-label> store.label
-			<div.spectrum-AudioPlayer-controls>
-				<ActionButton
-					icon=store.playIcon
-					label=(store.playing ? 'Pause' : 'Play')
-					hideLabel=yes
-					quiet=yes
-					size=store.buttonSize
-					toggles=no
-					disabled=idle
-					@click=playPause
+			<Well.spectrum-AudioPlayer-frame>
+				# `auto`, not `metadata`: a player whose scrubber can be dragged has to be able to
+				# seek, and a browser will not seek into a stretch it has not fetched
+				<audio$audio.spectrum-AudioPlayer-audio
+					preload='auto'
+					autoplay=store.autoplay
+					@play=handlePlay
+					@pause=handlePause
+					@ended=handleEnded
+					@timeupdate=handleTime
+					@loadedmetadata=handleLoaded
+					@error=handleError
 				>
-				<div.spectrum-AudioPlayer-scrubber>
-					# `aria-valuetext` so a screen reader says "1:12 of 3:40", not "33"
-					<input.spectrum-AudioPlayer-range
-						type='range'
+				if store.label
+					<div.spectrum-AudioPlayer-label> store.label
+				<div.spectrum-AudioPlayer-controls>
+					<ActionButton
+						icon=store.playIcon
+						label=(store.playing ? 'Pause' : 'Play')
+						hideLabel=yes
+						quiet=yes
+						size=store.buttonSize
+						toggles=no
+						disabled=idle
+						@click=playPause
+					>
+					# the time in words for a screen reader — "1:12 of 3:40", not "33"
+					<Slider.spectrum-AudioPlayer-scrubber
+						label='Seek'
+						hideLabel=yes
+						showValue=no
 						min=0
 						max=100
 						step=0.1
 						value=progress
+						valueText="{elapsedLabel} of {durationLabel}"
+						filled=yes
+						size=store.sliderSize
 						disabled=idle
-						ariaLabel='Seek'
-						aria-valuetext="{elapsedLabel} of {durationLabel}"
-						style="--spectrum-audio-player-progress: {progress}%"
 						@input=scrub
+						@change=scrub
 					>
-				<div.spectrum-AudioPlayer-time> timeLabel
-				<ActionButton
-					icon=store.volumeIcon
-					label=(store.muted ? 'Unmute' : 'Mute')
-					hideLabel=yes
-					quiet=yes
-					size=store.buttonSize
-					toggles=no
-					disabled=idle
-					@click=toggleMute
-				>
-				<input.spectrum-AudioPlayer-range.spectrum-AudioPlayer-volume
-					type='range'
-					min=0
-					max=100
-					step=1
-					value=(store.muted ? 0 : Math.round(store.volume * 100))
-					disabled=idle
-					ariaLabel='Volume'
-					aria-valuetext="{Math.round((store.muted ? 0 : store.volume) * 100)}%"
-					style="--spectrum-audio-player-progress: {(store.muted ? 0 : store.volume) * 100}%"
-					@input=setVolume
-				>
-				<button.spectrum-AudioPlayer-rate.spectrum-Pressable
-					type='button'
-					disabled=idle
-					ariaLabel="Playback speed, {store.rateLabel}"
-					@click=stepRate
-				> store.rateLabel
-				if store.download
-					# a download is a link, not a button: it is the one control here that goes
-					# somewhere, and a person may well want it in a new tab
-					<a.spectrum-AudioPlayer-download
-						href=store.src
-						download=''
-						ariaLabel='Download'
-						tabIndex=(ready ? 0 : -1)
+					<div.spectrum-AudioPlayer-time> timeLabel
+					<ActionButton
+						icon=store.volumeIcon
+						label=(store.muted ? 'Unmute' : 'Mute')
+						hideLabel=yes
+						quiet=yes
+						size=store.buttonSize
+						toggles=no
+						disabled=idle
+						@click=toggleMute
 					>
-						<Icon name='Download' size='S' decorative=yes>
-			if failed
-				<div.spectrum-AudioPlayer-failed role='status'> 'This sound could not be loaded.'
+					<Dial.spectrum-AudioPlayer-volume
+						label='Volume'
+						hideLabel=yes
+						unit='%'
+						min=0
+						max=100
+						step=1
+						value=(store.muted ? 0 : Math.round(store.volume * 100))
+						size='S'
+						disabled=idle
+						@input=setVolume
+						@change=setVolume
+					>
+					<button.spectrum-AudioPlayer-rate.spectrum-Pressable
+						type='button'
+						disabled=idle
+						ariaLabel="Playback speed, {store.rateLabel}"
+						@click=stepRate
+					> store.rateLabel
+					if store.download
+						# a download is a link, not a button: it is the one control here that goes
+						# somewhere, and a person may well want it in a new tab
+						<Link.spectrum-AudioPlayer-download
+							href=store.src
+							download=downloadName
+							quiet=yes
+							disabled=!ready
+						>
+							<Icon name='Download' size='S' label='Download'>
+				if failed
+					<div.spectrum-AudioPlayer-failed role='status'> 'This sound could not be loaded.'
 
 connectStore(AudioPlayer, AudioPlayerStore)

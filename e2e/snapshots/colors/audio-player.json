@@ -6,30 +6,25 @@
 		"Disabled"
 	],
 	"rows": {
-		"spectrum-AudioPlayer: rgb(255, 255, 255) | rgb(218, 218, 218) | rgb(41, 41, 41) | rgb(0, 0, 0)": {
+		"spectrum-AudioPlayer: rgba(0, 0, 0, 0) | rgb(41, 41, 41) | rgb(41, 41, 41) | rgb(0, 0, 0)": {
 			"Default": "light, express",
 			"Labelled": "light, express",
 			"Large": "light, express"
+		},
+		"spectrum-AudioPlayer-frame: rgba(41, 41, 41, 0.02) | rgba(0, 0, 0, 0.05) | rgb(41, 41, 41) | rgb(0, 0, 0)": {
+			"every preset": "light, express"
 		},
 		"spectrum-AudioPlayer-audio: rgba(0, 0, 0, 0) | rgb(41, 41, 41) | rgb(41, 41, 41) | rgb(0, 0, 0)": {
-			"Default": "light, express",
-			"Labelled": "light, express",
-			"Large": "light, express"
+			"every preset": "light, express"
 		},
 		"spectrum-AudioPlayer-label: rgba(0, 0, 0, 0) | rgb(41, 41, 41) | rgb(41, 41, 41) | rgb(0, 0, 0)": {
-			"Default": "light, express",
-			"Labelled": "light, express",
-			"Large": "light, express"
+			"every preset": "light, express"
 		},
 		"spectrum-AudioPlayer-controls: rgba(0, 0, 0, 0) | rgb(41, 41, 41) | rgb(41, 41, 41) | rgb(0, 0, 0)": {
-			"Default": "light, express",
-			"Labelled": "light, express",
-			"Large": "light, express"
+			"every preset": "light, express"
 		},
 		"spectrum-ActionButton-host: rgba(0, 0, 0, 0) | rgb(41, 41, 41) | rgb(41, 41, 41) | rgb(0, 0, 0)": {
-			"Default": "light ×2, express ×2",
-			"Labelled": "light ×2, express ×2",
-			"Large": "light ×2, express ×2"
+			"every preset": "light ×2, express ×2"
 		},
 		"spectrum-ActionButton: rgba(0, 0, 0, 0) | rgba(0, 0, 0, 0) | rgb(41, 41, 41) | rgb(0, 0, 0)": {
 			"Default": "light ×2, express ×2",
@@ -42,21 +37,47 @@
 			"Large": "light ×2, express ×2"
 		},
 		"spectrum-ActionButton-status: rgba(0, 0, 0, 0) | rgb(41, 41, 41) | rgb(41, 41, 41) | rgb(0, 0, 0)": {
-			"Default": "light ×2, express ×2",
-			"Labelled": "light ×2, express ×2",
-			"Large": "light ×2, express ×2"
+			"every preset": "light ×2, express ×2"
 		},
 		"spectrum-AudioPlayer-scrubber: rgba(0, 0, 0, 0) | rgb(41, 41, 41) | rgb(41, 41, 41) | rgb(0, 0, 0)": {
+			"every preset": "light, express"
+		},
+		"spectrum-Slider-controls: rgba(0, 0, 0, 0) | rgb(41, 41, 41) | rgb(41, 41, 41) | rgb(0, 0, 0)": {
+			"every preset": "light, express"
+		},
+		"spectrum-Slider-track: rgba(0, 0, 0, 0) | rgb(41, 41, 41) | rgb(41, 41, 41) | rgb(0, 0, 0)": {
+			"every preset": "light ×2, express ×2"
+		},
+		"spectrum-Slider-handle: rgba(0, 0, 0, 0) | rgb(80, 80, 80) | rgb(41, 41, 41) | rgb(0, 0, 0)": {
 			"Default": "light, express",
 			"Labelled": "light, express",
 			"Large": "light, express"
 		},
-		"spectrum-AudioPlayer-range: rgba(255, 255, 255, 0) | rgb(157, 150, 142) | rgb(157, 150, 142) | rgb(0, 0, 0)": {
-			"Default": "light ×2, dark ×2, express ×2",
-			"Labelled": "light ×2, dark ×2, express ×2",
-			"Large": "light ×2, dark ×2, express ×2"
+		"spectrum-Slider-input: rgba(0, 0, 0, 0) | rgb(157, 150, 142) | rgb(157, 150, 142) | rgb(0, 0, 0)": {
+			"Default": "light, dark, express",
+			"Labelled": "light, dark, express",
+			"Large": "light, dark, express"
 		},
 		"spectrum-AudioPlayer-time: rgba(0, 0, 0, 0) | rgb(41, 41, 41) | rgb(41, 41, 41) | rgb(0, 0, 0)": {
+			"Default": "light, express",
+			"Labelled": "light, express",
+			"Large": "light, express"
+		},
+		"spectrum-AudioPlayer-volume: rgba(0, 0, 0, 0) | rgb(41, 41, 41) | rgb(41, 41, 41) | rgb(0, 0, 0)": {
+			"every preset": "light, express"
+		},
+		"spectrum-Dial: rgba(0, 0, 0, 0) | rgb(41, 41, 41) | rgb(41, 41, 41) | rgb(0, 0, 0)": {
+			"every preset": "light, express"
+		},
+		"spectrum-Dial-controls: rgba(0, 0, 0, 0) | rgb(41, 41, 41) | rgb(41, 41, 41) | rgb(0, 0, 0)": {
+			"every preset": "light, express"
+		},
+		"spectrum-Dial-handle: rgba(0, 0, 0, 0) | rgb(80, 80, 80) | rgb(41, 41, 41) | rgb(0, 0, 0)": {
+			"Default": "light, express",
+			"Labelled": "light, express",
+			"Large": "light, express"
+		},
+		"spectrum-Dial-input: rgb(255, 255, 255) | rgb(157, 150, 142) | rgb(157, 150, 142) | rgb(0, 0, 0)": {
 			"Default": "light, express",
 			"Labelled": "light, express",
 			"Large": "light, express"
@@ -66,30 +87,25 @@
 			"Labelled": "light, express",
 			"Large": "light, express"
 		},
-		"spectrum-AudioPlayer: rgb(34, 34, 34) | rgb(57, 57, 57) | rgb(219, 219, 219) | rgb(0, 0, 0)": {
+		"spectrum-AudioPlayer: rgba(0, 0, 0, 0) | rgb(219, 219, 219) | rgb(219, 219, 219) | rgb(0, 0, 0)": {
 			"Default": "dark",
 			"Labelled": "dark",
 			"Large": "dark"
+		},
+		"spectrum-AudioPlayer-frame: rgba(219, 219, 219, 0.02) | rgba(255, 255, 255, 0.05) | rgb(219, 219, 219) | rgb(0, 0, 0)": {
+			"every preset": "dark"
 		},
 		"spectrum-AudioPlayer-audio: rgba(0, 0, 0, 0) | rgb(219, 219, 219) | rgb(219, 219, 219) | rgb(0, 0, 0)": {
-			"Default": "dark",
-			"Labelled": "dark",
-			"Large": "dark"
+			"every preset": "dark"
 		},
 		"spectrum-AudioPlayer-label: rgba(0, 0, 0, 0) | rgb(219, 219, 219) | rgb(219, 219, 219) | rgb(0, 0, 0)": {
-			"Default": "dark",
-			"Labelled": "dark",
-			"Large": "dark"
+			"every preset": "dark"
 		},
 		"spectrum-AudioPlayer-controls: rgba(0, 0, 0, 0) | rgb(219, 219, 219) | rgb(219, 219, 219) | rgb(0, 0, 0)": {
-			"Default": "dark",
-			"Labelled": "dark",
-			"Large": "dark"
+			"every preset": "dark"
 		},
 		"spectrum-ActionButton-host: rgba(0, 0, 0, 0) | rgb(219, 219, 219) | rgb(219, 219, 219) | rgb(0, 0, 0)": {
-			"Default": "dark ×2",
-			"Labelled": "dark ×2",
-			"Large": "dark ×2"
+			"every preset": "dark ×2"
 		},
 		"spectrum-ActionButton: rgba(0, 0, 0, 0) | rgba(0, 0, 0, 0) | rgb(219, 219, 219) | rgb(0, 0, 0)": {
 			"Default": "dark ×2",
@@ -102,16 +118,42 @@
 			"Large": "dark ×2"
 		},
 		"spectrum-ActionButton-status: rgba(0, 0, 0, 0) | rgb(219, 219, 219) | rgb(219, 219, 219) | rgb(0, 0, 0)": {
-			"Default": "dark ×2",
-			"Labelled": "dark ×2",
-			"Large": "dark ×2"
+			"every preset": "dark ×2"
 		},
 		"spectrum-AudioPlayer-scrubber: rgba(0, 0, 0, 0) | rgb(219, 219, 219) | rgb(219, 219, 219) | rgb(0, 0, 0)": {
+			"every preset": "dark"
+		},
+		"spectrum-Slider-controls: rgba(0, 0, 0, 0) | rgb(219, 219, 219) | rgb(219, 219, 219) | rgb(0, 0, 0)": {
+			"every preset": "dark"
+		},
+		"spectrum-Slider-track: rgba(0, 0, 0, 0) | rgb(219, 219, 219) | rgb(219, 219, 219) | rgb(0, 0, 0)": {
+			"every preset": "dark ×2"
+		},
+		"spectrum-Slider-handle: rgba(0, 0, 0, 0) | rgb(175, 175, 175) | rgb(219, 219, 219) | rgb(0, 0, 0)": {
 			"Default": "dark",
 			"Labelled": "dark",
 			"Large": "dark"
 		},
 		"spectrum-AudioPlayer-time: rgba(0, 0, 0, 0) | rgb(219, 219, 219) | rgb(219, 219, 219) | rgb(0, 0, 0)": {
+			"Default": "dark",
+			"Labelled": "dark",
+			"Large": "dark"
+		},
+		"spectrum-AudioPlayer-volume: rgba(0, 0, 0, 0) | rgb(219, 219, 219) | rgb(219, 219, 219) | rgb(0, 0, 0)": {
+			"every preset": "dark"
+		},
+		"spectrum-Dial: rgba(0, 0, 0, 0) | rgb(219, 219, 219) | rgb(219, 219, 219) | rgb(0, 0, 0)": {
+			"every preset": "dark"
+		},
+		"spectrum-Dial-controls: rgba(0, 0, 0, 0) | rgb(219, 219, 219) | rgb(219, 219, 219) | rgb(0, 0, 0)": {
+			"every preset": "dark"
+		},
+		"spectrum-Dial-handle: rgba(0, 0, 0, 0) | rgb(175, 175, 175) | rgb(219, 219, 219) | rgb(0, 0, 0)": {
+			"Default": "dark",
+			"Labelled": "dark",
+			"Large": "dark"
+		},
+		"spectrum-Dial-input: rgb(59, 59, 59) | rgb(157, 150, 142) | rgb(157, 150, 142) | rgb(0, 0, 0)": {
 			"Default": "dark",
 			"Labelled": "dark",
 			"Large": "dark"
@@ -124,29 +166,23 @@
 		"spectrum-AudioPlayer-download: rgba(0, 0, 0, 0) | rgb(41, 41, 41) | rgb(41, 41, 41) | rgb(0, 0, 0)": {
 			"Labelled": "light, express"
 		},
+		"spectrum-Link: rgba(0, 0, 0, 0) | rgb(41, 41, 41) | rgb(41, 41, 41) | rgb(0, 0, 0)": {
+			"Labelled": "light, express"
+		},
 		"spectrum-Icon: rgba(0, 0, 0, 0) | rgb(41, 41, 41) | rgb(41, 41, 41) | rgb(41, 41, 41)": {
 			"Labelled": "light, express"
 		},
 		"spectrum-AudioPlayer-download: rgba(0, 0, 0, 0) | rgb(219, 219, 219) | rgb(219, 219, 219) | rgb(0, 0, 0)": {
 			"Labelled": "dark"
 		},
+		"spectrum-Link: rgba(0, 0, 0, 0) | rgb(219, 219, 219) | rgb(219, 219, 219) | rgb(0, 0, 0)": {
+			"Labelled": "dark"
+		},
 		"spectrum-Icon: rgba(0, 0, 0, 0) | rgb(219, 219, 219) | rgb(219, 219, 219) | rgb(219, 219, 219)": {
 			"Labelled": "dark"
 		},
-		"spectrum-AudioPlayer: rgb(255, 255, 255) | rgb(218, 218, 218) | rgb(113, 113, 113) | rgb(0, 0, 0)": {
+		"spectrum-AudioPlayer: rgba(0, 0, 0, 0) | rgb(80, 80, 80) | rgb(80, 80, 80) | rgb(0, 0, 0)": {
 			"Disabled": "light, express"
-		},
-		"spectrum-AudioPlayer-audio: rgba(0, 0, 0, 0) | rgb(113, 113, 113) | rgb(113, 113, 113) | rgb(0, 0, 0)": {
-			"Disabled": "light, express"
-		},
-		"spectrum-AudioPlayer-label: rgba(0, 0, 0, 0) | rgb(113, 113, 113) | rgb(113, 113, 113) | rgb(0, 0, 0)": {
-			"Disabled": "light, express"
-		},
-		"spectrum-AudioPlayer-controls: rgba(0, 0, 0, 0) | rgb(113, 113, 113) | rgb(113, 113, 113) | rgb(0, 0, 0)": {
-			"Disabled": "light, express"
-		},
-		"spectrum-ActionButton-host: rgba(0, 0, 0, 0) | rgb(113, 113, 113) | rgb(113, 113, 113) | rgb(0, 0, 0)": {
-			"Disabled": "light ×2, express ×2"
 		},
 		"spectrum-ActionButton: rgba(0, 0, 0, 0) | rgba(0, 0, 0, 0) | rgb(198, 198, 198) | rgb(0, 0, 0)": {
 			"Disabled": "light ×2, express ×2"
@@ -154,35 +190,26 @@
 		"spectrum-ActionButton-icon: rgba(0, 0, 0, 0) | rgb(198, 198, 198) | rgb(198, 198, 198) | rgb(198, 198, 198)": {
 			"Disabled": "light ×2, express ×2"
 		},
-		"spectrum-ActionButton-status: rgba(0, 0, 0, 0) | rgb(113, 113, 113) | rgb(113, 113, 113) | rgb(0, 0, 0)": {
-			"Disabled": "light ×2, express ×2"
-		},
-		"spectrum-AudioPlayer-scrubber: rgba(0, 0, 0, 0) | rgb(113, 113, 113) | rgb(113, 113, 113) | rgb(0, 0, 0)": {
+		"spectrum-Slider-handle: rgb(243, 243, 243) | rgb(218, 218, 218) | rgb(41, 41, 41) | rgb(0, 0, 0)": {
 			"Disabled": "light, express"
 		},
-		"spectrum-AudioPlayer-range: rgba(255, 255, 255, 0) | rgba(118, 118, 118, 0.3) | rgb(197, 197, 197) | rgb(0, 0, 0)": {
-			"Disabled": "light ×2, dark ×2, express ×2"
+		"spectrum-Slider-input: rgba(0, 0, 0, 0) | rgba(118, 118, 118, 0.3) | rgb(197, 197, 197) | rgb(0, 0, 0)": {
+			"Disabled": "light, dark, express"
 		},
-		"spectrum-AudioPlayer-time: rgba(0, 0, 0, 0) | rgb(113, 113, 113) | rgb(113, 113, 113) | rgb(0, 0, 0)": {
+		"spectrum-AudioPlayer-time: rgba(0, 0, 0, 0) | rgb(80, 80, 80) | rgb(80, 80, 80) | rgb(0, 0, 0)": {
 			"Disabled": "light, express"
+		},
+		"spectrum-Dial-handle: rgb(243, 243, 243) | rgb(198, 198, 198) | rgb(41, 41, 41) | rgb(0, 0, 0)": {
+			"Disabled": "light, express"
+		},
+		"spectrum-Dial-input: rgba(0, 0, 0, 0) | rgba(118, 118, 118, 0.3) | rgb(197, 197, 197) | rgb(0, 0, 0)": {
+			"Disabled": "light, dark, express"
 		},
 		"spectrum-AudioPlayer-rate: rgba(255, 255, 255, 0) | rgba(118, 118, 118, 0.3) | rgb(113, 113, 113) | rgb(0, 0, 0)": {
 			"Disabled": "light, express"
 		},
-		"spectrum-AudioPlayer: rgb(34, 34, 34) | rgb(57, 57, 57) | rgb(138, 138, 138) | rgb(0, 0, 0)": {
+		"spectrum-AudioPlayer: rgba(0, 0, 0, 0) | rgb(175, 175, 175) | rgb(175, 175, 175) | rgb(0, 0, 0)": {
 			"Disabled": "dark"
-		},
-		"spectrum-AudioPlayer-audio: rgba(0, 0, 0, 0) | rgb(138, 138, 138) | rgb(138, 138, 138) | rgb(0, 0, 0)": {
-			"Disabled": "dark"
-		},
-		"spectrum-AudioPlayer-label: rgba(0, 0, 0, 0) | rgb(138, 138, 138) | rgb(138, 138, 138) | rgb(0, 0, 0)": {
-			"Disabled": "dark"
-		},
-		"spectrum-AudioPlayer-controls: rgba(0, 0, 0, 0) | rgb(138, 138, 138) | rgb(138, 138, 138) | rgb(0, 0, 0)": {
-			"Disabled": "dark"
-		},
-		"spectrum-ActionButton-host: rgba(0, 0, 0, 0) | rgb(138, 138, 138) | rgb(138, 138, 138) | rgb(0, 0, 0)": {
-			"Disabled": "dark ×2"
 		},
 		"spectrum-ActionButton: rgba(0, 0, 0, 0) | rgba(0, 0, 0, 0) | rgb(68, 68, 68) | rgb(0, 0, 0)": {
 			"Disabled": "dark ×2"
@@ -190,13 +217,13 @@
 		"spectrum-ActionButton-icon: rgba(0, 0, 0, 0) | rgb(68, 68, 68) | rgb(68, 68, 68) | rgb(68, 68, 68)": {
 			"Disabled": "dark ×2"
 		},
-		"spectrum-ActionButton-status: rgba(0, 0, 0, 0) | rgb(138, 138, 138) | rgb(138, 138, 138) | rgb(0, 0, 0)": {
-			"Disabled": "dark ×2"
-		},
-		"spectrum-AudioPlayer-scrubber: rgba(0, 0, 0, 0) | rgb(138, 138, 138) | rgb(138, 138, 138) | rgb(0, 0, 0)": {
+		"spectrum-Slider-handle: rgb(34, 34, 34) | rgb(57, 57, 57) | rgb(219, 219, 219) | rgb(0, 0, 0)": {
 			"Disabled": "dark"
 		},
-		"spectrum-AudioPlayer-time: rgba(0, 0, 0, 0) | rgb(138, 138, 138) | rgb(138, 138, 138) | rgb(0, 0, 0)": {
+		"spectrum-AudioPlayer-time: rgba(0, 0, 0, 0) | rgb(175, 175, 175) | rgb(175, 175, 175) | rgb(0, 0, 0)": {
+			"Disabled": "dark"
+		},
+		"spectrum-Dial-handle: rgb(34, 34, 34) | rgb(68, 68, 68) | rgb(219, 219, 219) | rgb(0, 0, 0)": {
 			"Disabled": "dark"
 		},
 		"spectrum-AudioPlayer-rate: rgba(255, 255, 255, 0) | rgba(195, 195, 195, 0.3) | rgb(138, 138, 138) | rgb(0, 0, 0)": {

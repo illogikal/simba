@@ -15,6 +15,7 @@
 		"./bun-plugin": "./bun-plugin.ts",
 		"./icon-packs": "./src/lib/icon-packs.ts",
 		"./icon-sets": "./src/lib/icon-sets.ts",
+		"./icon-cache": "./src/lib/icon-cache.ts",
 		"./spinners": "./src/lib/spinners.ts",
 		"./ui-icons": "./src/lib/ui-icons.generated.ts",
 		"./chevron-styles": "./src/lib/chevron.styles.imba",

@@ -40,6 +40,13 @@ export const SliderStore = types.model('SliderStore', {
 	# handles — as any CSS color. Empty is Spectrum's own. A ramp has no fill to color.
 	fillColor: types.optional(types.string, '')
 	label: types.optional(types.string, '')
+	# The label is the handle's name for a screen reader but isn't drawn: a scrubber in a player,
+	# where the controls round it already say what it is.
+	hideLabel: types.optional(types.boolean, no)
+	# What the value says, in words, in place of the number: shown at the end of the label row
+	# and read out by a screen reader (`aria-valuetext`) — "1:12 of 3:40" rather than "33".
+	# Empty is the number itself. Not for a range, whose two handles say a number each.
+	valueText: types.optional(types.string, '')
 	# the number itself, at the end of the label row
 	showValue: types.optional(types.boolean, yes)
 	# the label beside the track rather than above it
@@ -88,7 +95,12 @@ export const SliderStore = types.model('SliderStore', {
 
 		# what the label row shows at its end
 		get valueLabel
-			store.range ? "{store.lowValue} – {store.highValue}" : String(store.steppedValue)
+			return "{store.lowValue} – {store.highValue}" if store.range
+			store.valueText or String(store.steppedValue)
+
+		# whether the label row is drawn at all
+		get showsLabelRow
+			(store.label and !store.hideLabel) or store.showValue
 
 		# The marks, each with where it sits and the words under it. A mark with no words still
 		# gets its place, so the spacing holds.

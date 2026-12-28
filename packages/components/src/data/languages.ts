@@ -12,7 +12,7 @@
  * `nameIn("language", "fr", "fr")` is "français", and `("ja", "ja")` is 日本語. A language picker
  * showing each language in its own script is the one people can actually use, and it costs nothing.
  */
-import { type DataSource, type Entry, nameIn, type PackOptions, toOptions } from "./pack";
+import { type DataSource, type Entry, type NameStyle, nameIn, type PackOptions, toOptions } from "./pack";
 
 export const source: DataSource = {
 	authority: "ISO 639-1, as the engine's CLDR knows it",
@@ -221,11 +221,40 @@ export function entries(locale?: string): Entry[] {
 	return CODES.map((value) => ({ value, label: nameIn("language", value, locale) }));
 }
 
-/** Each language named in itself: français, 日本語, Deutsch. */
+/**
+ * A language's name in itself, as a list starts it: CLDR writes "español" and "français" in lower
+ * case because that is how they sit in a sentence, and a menu row starts with a capital
+ * ("Español"), in the language's own rules for it. Scripts without case are unchanged.
+ */
+export function ownName(code: string): string {
+	const name = nameIn("language", code, code);
+	return name.charAt(0).toLocaleUpperCase(code) + name.slice(1);
+}
+
+/** Each language named in itself: Français, 日本語, Deutsch. */
 export function endonyms(): Entry[] {
-	return CODES.map((value) => ({ value, label: nameIn("language", value, value) }));
+	return CODES.map((value) => ({ value, label: ownName(value) }));
+}
+
+/**
+ * The languages pack's default is `both`. A reader who can't read the page's language still finds
+ * their own (日本語 is 日本語 on an English page), and one who can still finds it where they
+ * expect, because every style sorts by the page's name: the list doesn't jump about between styles.
+ */
+export const DEFAULT_NAMES: NameStyle = "both";
+
+export function namedEntries(names: NameStyle = DEFAULT_NAMES, locale?: string): Entry[] {
+	return CODES.map((value) => {
+		const page = nameIn("language", value, locale);
+		if (names === "page") return { value, label: page };
+		const own = ownName(value);
+		// "English — English" says nothing twice; the same name once is enough
+		const label =
+			names === "own" || own.toLocaleLowerCase(value) === page.toLocaleLowerCase(locale) ? own : `${own} — ${page}`;
+		return { value, label, sortKey: page };
+	});
 }
 
 export function languageOptions(o: PackOptions = {}): string {
-	return toOptions(entries(o.locale), o);
+	return toOptions(namedEntries(o.names ?? DEFAULT_NAMES, o.locale), o);
 }

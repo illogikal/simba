@@ -1,4 +1,5 @@
 import { COLOR_FORMATS, COLOR_SPACES } from "simba/color-area";
+import { COLOR_EDITOR_VARIANTS } from "simba/color-editor";
 import { COLOR_FIELD_MODES, COLOR_FIELD_SIZES } from "simba/color-field";
 import { VALIDATION_STATES } from "simba/field";
 import { defineDocs, enumOptions } from "../../docs/spec";
@@ -33,6 +34,10 @@ export const colorFieldDocs = defineDocs({
 		format: { type: "enum", default: "hex", group: "behaviour", options: enumOptions(COLOR_FORMATS) },
 		alpha: { type: "boolean", default: true, group: "behaviour" },
 		spacePicker: { type: "boolean", default: true, group: "behaviour" },
+		variant: { type: "enum", default: "area", group: "appearance", options: enumOptions(COLOR_EDITOR_VARIANTS, "raw") },
+		eyedropper: { type: "boolean", default: true, group: "behaviour" },
+		recent: { type: "boolean", default: false, group: "behaviour" },
+		recentColors: { type: "colorList", default: "", group: "content" },
 		mode: {
 			type: "enum",
 			default: "color",
@@ -67,6 +72,19 @@ export const colorFieldDocs = defineDocs({
 		{
 			id: "oklch",
 			values: { label: "Ink", value: "oklch(0.5 0.1 270)", colorSpace: "oklch", format: "oklch", spacePicker: true },
+		},
+		// the picker with a ring for the hue, open so the ring shows
+		{ id: "wheel", values: { label: "Brand color", value: "#2680eb", variant: "wheel", open: true } },
+		// colors picked before, offered again first
+		{
+			id: "recent",
+			values: {
+				label: "Brand color",
+				value: "#e8833a",
+				recent: true,
+				recentColors: "#e8833a, #33ab84, #663399",
+				open: true,
+			},
 		},
 		{ id: "hue", values: { label: "Hue", value: "210", mode: "hue" } },
 		{ id: "opacity", values: { label: "Opacity", value: "0.5", mode: "opacity", placeholderColor: "#663399" } },

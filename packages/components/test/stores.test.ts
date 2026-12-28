@@ -28,6 +28,7 @@ import { CLOSE_BUTTON_SIZES, createCloseButtonStore } from "../src/components/cl
 import { createCoachMarkStore } from "../src/components/coach-mark/coach-mark.imba";
 import { createCodeStore } from "../src/components/code/code.imba";
 import { createColorAreaStore } from "../src/components/color-area/color-area.imba";
+import { createColorEditorStore } from "../src/components/color-editor/color-editor.imba";
 import { createColorHandleStore } from "../src/components/color-handle/color-handle.imba";
 import { createColorLoupeStore } from "../src/components/color-loupe/color-loupe.imba";
 import { createColorSliderStore } from "../src/components/color-slider/color-slider.imba";
@@ -3739,5 +3740,42 @@ describe("Table sorts its own rows", () => {
 	test("striped is a plain flag", () => {
 		expect(createTableStore({ striped: true }).striped).toBe(true);
 		expect(createTableStore({}).striped).toBe(false);
+	});
+});
+
+describe("ColorEditorStore", () => {
+	test("a picked color is written in the editor's format, and without alpha when it has none", () => {
+		const store = createColorEditorStore({ format: "hex" });
+		store.picks("rgb(255 0 0 / 50%)");
+		expect(store.value).toBe("#ff000080");
+		const opaque = createColorEditorStore({ alpha: false });
+		opaque.picks("rgb(255 0 0 / 50%)");
+		expect(opaque.value).toBe("#ff0000");
+	});
+
+	test("the ring turns the hue and leaves the rest of the color where it was", () => {
+		const store = createColorEditorStore({ value: "#2680eb" });
+		const before = store.picked;
+		store.turns(30);
+		expect(Math.round(store.picked.hue)).toBe(30);
+		expect(store.picked.x).toBeCloseTo(before.x, 2);
+		expect(store.picked.y).toBeCloseTo(before.y, 2);
+	});
+
+	test("recent colors: newest first, once each, no more than the limit, and only when on", () => {
+		const off = createColorEditorStore({});
+		off.remember("#ff0000");
+		expect(off.recentList).toEqual([]);
+		const store = createColorEditorStore({ recent: true, recentLimit: 3 });
+		for (const c of ["#ff0000", "#00ff00", "#0000ff", "#FF0000", "#123456"]) store.remember(c);
+		expect(store.recentList).toEqual(["#123456", "#ff0000", "#0000ff"]);
+		expect(store.showsRecent).toBe(true);
+		expect(store.detail.recent).toEqual(["#123456", "#ff0000", "#0000ff"]);
+	});
+
+	test("an empty editor opens on Spectrum's blue rather than black", () => {
+		const store = createColorEditorStore({});
+		expect(store.picked.hue).toBe(210);
+		expect(store.isColor).toBe(false);
 	});
 });

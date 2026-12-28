@@ -82,6 +82,18 @@ export default {
 		open: {
 			description: "选择器是否已打开。",
 		},
+		variant: {
+			description: "选择器选择色相的方式：方块下方的滑块（area），或围绕方块的色环（wheel）。",
+		},
+		eyedropper: {
+			description: "选择器中的一个按钮，可从屏幕任意位置取色。仅在浏览器支持时显示（Chrome 和 Edge）。",
+		},
+		recent: {
+			description: "记住在此选择的颜色并再次提供，最新的在前。仅保存在内存中。",
+		},
+		recentColors: {
+			description: "记住的颜色，最新的在前。页面可以填写它以保留这些颜色。",
+		},
 	},
 	events: {
 		change: "颜色已确定：输入完成或已选取。",
@@ -99,5 +111,7 @@ export default {
 		invalid: "不是颜色",
 		sideLabel: "标签在旁边",
 		disabled: "停用",
+		wheel: "用色环选色相",
+		recent: "最近使用的颜色",
 	},
 };

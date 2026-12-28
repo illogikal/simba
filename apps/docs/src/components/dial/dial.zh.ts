@@ -37,6 +37,12 @@ export default {
 		errorText: {
 			description: "值不合法时改为显示的文字。",
 		},
+		hideLabel: {
+			description: "标签为屏幕阅读器命名旋钮，但不显示，例如播放器的音量。",
+		},
+		unit: {
+			description: "写在数字后面，显示并朗读：% 让音量读作 80% 而不是 80。",
+		},
 	},
 	presets: {
 		default: "默认",

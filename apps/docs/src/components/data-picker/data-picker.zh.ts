@@ -25,6 +25,10 @@ export default {
 			description:
 				"在每一行和字段中显示数据包自带的图标（如有）：国家和国际区号显示国旗，货币显示发行国的国旗。国旗需要调用 simba/icon-sets 的 registerIconSets()。",
 		},
+		names: {
+			description:
+				"语言的命名方式：使用页面语言（page）、使用各语言自身（own：Deutsch、日本語），或两者兼有（both：Deutsch — 德语）。始终按页面语言排序。其他列表会忽略此设置。",
+		},
 	},
 	presets: {
 		default: "所有国家",
@@ -36,6 +40,7 @@ export default {
 		dialing: "电话国家代码",
 		plain: "不显示旗帜",
 		money: "货币",
+		languages: "以语言自身的名称显示",
 	},
 	events: {
 		input: "在字段中输入时。",

@@ -40,6 +40,12 @@ export default {
 		errorText: {
 			description: "What to say there instead while it is invalid.",
 		},
+		hideLabel: {
+			description: "The label names the dial for a screen reader but isn't drawn, as on a player's volume.",
+		},
+		unit: {
+			description: "Written after the number, shown and read out: % makes a volume say 80%, not 80.",
+		},
 	},
 	presets: {
 		default: "Default",

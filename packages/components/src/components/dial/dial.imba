@@ -27,6 +27,15 @@ export * from './dial.store'
 # events, so Spectrum's `:focus-within` ring on the handle is the keyboard's alone. `input` fires as the dial
 # turns and `change` when it is let go, each with the value, its fraction and the two ends.
 export tag Dial
+	# With a unit, the input says it too ("80%"); set or taken off here, because a dashed
+	# attribute written as null reaches the page as the word.
+	def rendered
+		return unless $input
+		if store.unit
+			$input.setAttribute('aria-valuetext', store.valueText)
+		else
+			$input.removeAttribute('aria-valuetext')
+
 	get dragging
 		!!#dragging
 
@@ -72,7 +81,7 @@ export tag Dial
 			.is-valid=store.isValid
 			.is-invalid=store.isInvalid
 		>
-			if store.label
+			if store.label and !store.hideLabel
 				<div.spectrum-Dial-labelContainer>
 					<label$label.spectrum-Dial-label> store.label
 			<div$controls.spectrum-Dial-controls

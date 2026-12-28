@@ -199,7 +199,8 @@ describe("every picker reads its own pack", () => {
 		["PrefixPicker", "Dr"],
 		["SuffixPicker", "PhD"],
 		["CurrencyPicker", "Euro"],
-		["LanguagePicker", "Japanese"],
+		// a language is named in itself, then in the page's language (`names`, default `both`)
+		["LanguagePicker", "日本語 — Japanese"],
 		["CalendarSystemPicker", "Buddhist Calendar"],
 		["NumberingSystemPicker", "arab — ٠١٢٣٤٥٦٧٨٩"],
 		["CollationPicker", "pinyin"],
@@ -1564,6 +1565,112 @@ describe("docs site", () => {
 		await page.close();
 	});
 
+	test("two copies of one drawing don't share ids: a flag in the field and in its row", async () => {
+		const { page, errors } = await open("/components/data-picker?kind=dialing-codes&label=Code&value=AF");
+		const stage = page.locator(".docs-Stage-canvas");
+		await stage.locator(".spectrum-ComboBox-icon svg [id]").first().waitFor({ state: "attached", timeout: 5000 });
+		const field = stage.getByRole("combobox", { name: "Code" });
+		await field.click();
+		await field.fill("Afghanistan");
+		const options = page.locator(".spectrum-ComboBox-popup [role=listbox]:visible").getByRole("option");
+		await options.first().locator("svg [id]").first().waitFor({ state: "attached", timeout: 5000 });
+		const repeated = await page.evaluate(() => {
+			const seen = new Map<string, number>();
+			for (const el of document.querySelectorAll("svg [id]")) seen.set(el.id, (seen.get(el.id) ?? 0) + 1);
+			return [...seen].filter(([, n]) => n > 1).map(([id]) => id);
+		});
+		expect(repeated).toEqual([]);
+		// a reference inside each copy still finds its own defs
+		const broken = await page.evaluate(
+			() =>
+				[...document.querySelectorAll("svg [fill^='url(#'], svg [clip-path^='url(#']")].filter((el) => {
+					const ref = (el.getAttribute("fill") || el.getAttribute("clip-path") || "").match(/url\(#([^)]+)\)/)?.[1];
+					return ref && !el.closest("svg")?.querySelector(`[id="${ref}"]`);
+				}).length,
+		);
+		expect(broken).toBe(0);
+		expect(errors).toEqual([]);
+		await page.close();
+	});
+
+	test("the color editor: a ring for the hue, recent colors, and the eyedropper where the browser has one", async () => {
+		const { page, errors } = await open(
+			"/components/color-editor?label=Brand+color&value=%23e8833a&variant=wheel&recent=true",
+		);
+		const editor = page.locator(".docs-Stage-canvas .spectrum-ColorEditor");
+		await editor.waitFor();
+		expect(await editor.getAttribute("role")).toBe("group");
+		// the ring, with the square in its hole, centred on the ring
+		const [ring, square] = await Promise.all([
+			editor.locator(".spectrum-ColorWheel").boundingBox(),
+			editor.locator(".spectrum-ColorWheel-inner").boundingBox(),
+		]);
+		expect(Math.abs(ring!.y + ring!.height / 2 - (square!.y + square!.height / 2))).toBeLessThan(1.5);
+		// no recent colors yet: nothing to show
+		expect(await editor.locator(".spectrum-ColorEditor-recent").count()).toBe(0);
+		// turning the ring with the keyboard picks a color, which becomes the first recent one
+		const hue = editor.getByRole("slider", { name: "Hue" });
+		await hue.focus();
+		await hue.press("ArrowRight");
+		await hue.dispatchEvent("change");
+		await editor.locator(".spectrum-ColorEditor-recent").waitFor({ timeout: 5000 });
+		expect(await editor.locator(".spectrum-ColorEditor-recent .spectrum-Swatch").count()).toBeGreaterThan(0);
+		// the eyedropper is drawn exactly when the browser can pick from the screen
+		const has = await page.evaluate(
+			() => typeof (window as unknown as { EyeDropper?: unknown }).EyeDropper === "function",
+		);
+		const dropper = editor.getByRole("button", { name: "Eyedropper" });
+		expect(await dropper.count()).toBe(has ? 1 : 0);
+		if (has) {
+			// its tooltip says what it does, on focus, and is the button's description
+			await dropper.focus();
+			const tip = page.getByRole("tooltip");
+			await tip.waitFor({ timeout: 3000 });
+			expect(await tip.innerText()).toBe("Pick a color from anywhere on the screen");
+			const described = (await dropper.getAttribute("aria-describedby")) ?? "";
+			expect(described).toBe((await tip.getAttribute("id")) ?? "missing");
+		}
+		expect(errors).toEqual([]);
+		await page.close();
+	});
+
+	test("the color field's picker is a color editor, and takes the field's variant", async () => {
+		const { page, errors } = await open("/components/color-field?label=Brand+color&value=%232680eb&variant=wheel");
+		await page
+			.locator(".docs-Stage-canvas")
+			.getByRole("button", { name: /choose a color/i })
+			.click();
+		const card = page.locator(".spectrum-ColorField-card");
+		await card.locator(".spectrum-ColorEditor .spectrum-ColorWheel").waitFor({ timeout: 5000 });
+		// the eyedropper's tooltip shows on hover, and the first Escape takes only the tooltip away
+		const has = await page.evaluate(
+			() => typeof (window as unknown as { EyeDropper?: unknown }).EyeDropper === "function",
+		);
+		if (has) {
+			await card.getByRole("button", { name: "Eyedropper", exact: true }).hover();
+			const tip = page.getByRole("tooltip");
+			await tip.waitFor({ timeout: 3000 });
+			expect(await tip.innerText()).toBe("Pick a color from anywhere on the screen");
+			await page.keyboard.press("Escape");
+			await tip
+				.waitFor({ state: "detached", timeout: 3000 })
+				.catch(() => tip.waitFor({ state: "hidden", timeout: 3000 }));
+			expect(await page.locator(".docs-Stage-canvas .spectrum-ColorField-host.is-open").count()).toBe(1);
+			await page.keyboard.press("Escape");
+			await page.waitForFunction(() => !document.querySelector(".docs-Stage-canvas .spectrum-ColorField-host.is-open"));
+		}
+		// a swatch picked in the editor reaches the field
+		await page.goto(`${base}/components/color-field?label=Brand+color&value=%232680eb&palette=%23663399,%232680eb`);
+		await page
+			.locator(".docs-Stage-canvas")
+			.getByRole("button", { name: /choose a color/i })
+			.click();
+		await page.locator(".spectrum-ColorField-card .spectrum-ColorEditor-palette .spectrum-Swatch").first().click();
+		await page.waitForFunction(() => new URL(location.href).searchParams.get("value") === "#663399");
+		expect(errors).toEqual([]);
+		await page.close();
+	});
+
 	test("typing a whole icon name sets it, and Reset empties the icon field", async () => {
 		const { page, errors } = await open("/components/button?icon=Edit");
 		const field = page.getByRole("combobox", { name: /^icon/ });
@@ -2894,6 +3001,33 @@ describe("Audio player behaviour in the page", () => {
 		expect(at).toBeGreaterThan(1.2);
 		expect(at).toBeLessThan(1.8);
 		expect(await page.locator(".spectrum-AudioPlayer-time").innerText()).toBe("0:01 / 0:03");
+		expect(errors).toEqual([]);
+		await page.close();
+	});
+
+	test("built on Well, Slider, Dial and Link: the time and the volume are said in words", async () => {
+		const { page, errors } = await open("/components/audio-player?download=true");
+		const player = page.locator(".docs-Stage-canvas .spectrum-AudioPlayer");
+		await page.waitForFunction(
+			() => !document.querySelector(".spectrum-AudioPlayer")!.classList.contains("is-disabled"),
+		);
+		expect(await player.locator(".spectrum-Well").count()).toBe(1);
+		const seek = player.getByRole("slider", { name: "Seek" });
+		expect(await seek.getAttribute("aria-valuetext")).toBe("0:00 of 0:03");
+		// the slider's own label row isn't drawn: the player says what it is
+		expect(await player.locator(".spectrum-Slider-labelContainer").count()).toBe(0);
+		const volume = player.getByRole("slider", { name: "Volume" });
+		expect(await volume.getAttribute("aria-valuetext")).toBe("100%");
+		// turning the dial down sets the sound's volume
+		await volume.focus();
+		for (let i = 0; i < 10; i++) await volume.press("ArrowLeft");
+		await page.waitForFunction(
+			() => (document.querySelector(".spectrum-AudioPlayer audio") as HTMLAudioElement).volume < 0.95,
+		);
+		expect(await volume.getAttribute("aria-valuetext")).toBe("90%");
+		// the download is a link to the file, saved under its own name
+		const download = player.getByRole("link", { name: "Download" });
+		expect(await download.getAttribute("download")).toMatch(/\.(mp3|wav|ogg|m4a)$/);
 		expect(errors).toEqual([]);
 		await page.close();
 	});

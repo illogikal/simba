@@ -59,6 +59,13 @@ export default {
 		name: {
 			description: "フォームが数値（範囲なら 2 つ）を送信するときの名前。",
 		},
+		hideLabel: {
+			description:
+				"ラベルはスクリーンリーダー向けにハンドルの名前になりますが、表示はされません（プレーヤーのシークバーなど）。",
+		},
+		valueText: {
+			description: "値を数字の代わりに言葉で表示し、読み上げます（33 ではなく 1:12 / 3:40）。範囲には使えません。",
+		},
 	},
 	presets: {
 		fillColor: "独自の塗りの色",

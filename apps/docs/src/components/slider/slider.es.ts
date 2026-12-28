@@ -62,6 +62,14 @@ export default {
 		name: {
 			description: "Con qué nombre enviaría un formulario el número, o los dos números.",
 		},
+		hideLabel: {
+			description:
+				"La etiqueta da nombre al control para un lector de pantalla, pero no se muestra, como en la barra de un reproductor.",
+		},
+		valueText: {
+			description:
+				"Lo que dice el valor en palabras, mostrado y leído en lugar del número: 1:12 de 3:40 en vez de 33. No para un intervalo.",
+		},
 	},
 	presets: {
 		fillColor: "Un color de relleno propio",

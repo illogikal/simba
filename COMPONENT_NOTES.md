@@ -4729,3 +4729,86 @@ white ground vanished into the white field.
 - **A docs prop's `example` is where the playground starts**, not a hint. `example:
   "flags:{value}"` on ComboBox's `optionIcon` put flags on every combo box page — and on
   DataPicker, which inherits ComboBox's props, it overrode `icons=false`. Use a preset instead.
+
+## Spinners and flags: each copy's ids are its own
+
+- **Icon prefixes every id in its drawing per copy** (`scopeIds`, `i<n>-…`), and every
+  reference to one: `url(#…)`, `href="#…"`, and SMIL timings such as
+  `begin="0;spinner_tKsu.end-0.5s"`. Before, two of the same spinner shared ids — invalid HTML,
+  and one copy's animations started the other's — and the field's flag and the same flag in its
+  row did the same. A reference to an id the drawing doesn't have is left alone.
+- `parseSvg`'s per-pack prefix (`ids`) stays: it keeps different drawings apart; the per-copy
+  prefix keeps copies of the same drawing apart.
+- **The sanitiser moved to `components/icon/icon-svg.ts`**, which imports nothing. It was in
+  icon-loader.ts, which registers the Spectrum pack as it loads; lib/icon-packs.ts imported
+  `parseSvg` from there, so anything that imported icon-packs *first* (a server importing
+  simba/icon-sets) crashed with "Cannot access 'packs' before initialization". The browser never
+  hit it because the Icon component imports the loader first. icon-loader re-exports both.
+
+## Languages named in themselves
+
+- The languages pack names each language in itself, then in the page's language: "Deutsch —
+  German", "日本語 — Japanese"; a language named the same both ways ("English" on an English
+  page) is named once. `names` on DataPicker: `both` (default), `own`, `page`. Other packs
+  ignore it.
+- **Every style sorts by the page's name** (`Entry.sortKey`), so the order doesn't jump between
+  styles and a reader of the page's language finds a language where they expect it.
+- CLDR writes endonyms in lower case where the language does ("español", "français"): that's
+  their form in a sentence. A menu row starts with a capital, in the language's own rules
+  (`toLocaleUpperCase(code)`), so `ownName` capitalises the first letter.
+
+## ColorEditor, and ColorField's picker on it
+
+- **ColorField already was the colour picker** (a popover with palette, area, sliders, space
+  picker), and SwatchGroup already existed; the TODO lines were stale. So no ColorPicker: the
+  popover's contents became **ColorEditor**, which a page can also put on the page, always open.
+  ColorField passes its value, space, format, alpha, palette and the new settings down, and takes
+  back the colour, the space and the recent colours from the editor's events.
+- **`variant='wheel'`**: ColorWheel with the ColorArea in its hole (ColorWheel already hands its
+  hue to a nested area). The ring is drawn at 1.25× `size`; the wheel sizes the square to fit.
+  The ring's event carries only a hue, so the editor keeps the rest of the colour (`turns`).
+- **Eyedropper**: drawn only where `window.EyeDropper` exists (Chrome, Edge). Escape rejects the
+  promise; that isn't an error. e2e checks the button is there exactly when the API is.
+- **Recent colours**: kept in the store only (`recentColors`, newest first, `recentLimit`,
+  default 8), never in the browser's storage, so a page decides what to keep. A colour counts as
+  "picked" on `change` (a release, a swatch, the eyedropper), not on every `input`.
+- **Fixed in ColorWheel**: Spectrum's rule for the hole pins all four edges with `margin: auto`;
+  our rule moves it with `top: 50%` + translate. Together they pulled the square off centre by a
+  quarter of (half the wheel − square): 2px at 240px, 8px in the editor's bigger ring. Our rule
+  now resets the far edges and the margin.
+- **The eyedropper has a Tooltip**: "Pick a color from anywhere on the screen". The button is
+  named "Eyedropper" (what it is); the tooltip says what it does and is its description
+  (`aria-describedby`), so the two don't repeat each other.
+- **Tooltip: Escape stops at the tooltip.** It used to put the tooltip away and carry on, so in a
+  ColorField's picker one Escape also shut the picker. Now the first Escape only takes away the
+  tooltip; the next shuts the picker.
+- Library strings in the editor ('Recent', 'Eyedropper', the tooltip, 'Color space') are
+  English, like ColorField's existing ones; translating component strings is a wider question.
+
+## simba/icon-cache: keeping icons on the site's own server
+
+- A handler for Bun/Node/Deno: `iconCache({ dir })` answers `/icon-sets/<set>/<path>.svg` by
+  serving a copy from `dir`, or fetching it from jsDelivr at the pinned version, keeping it
+  (written to a `.part` file and renamed, so nobody reads half a file) and serving it. One fetch
+  per file however many ask at once. Returns null outside its prefix, so it goes in front of
+  whatever the server does.
+- `<set>/index.json` (for pickers) comes from jsDelivr's flat file listing, named the way each
+  pack reads them (`iconSetNames`: Tabler's `filled/x.svg` is `x-filled`), and is kept the same way.
+- Only `[\w-]` names in folders ending `.svg`; anything else is a 404 without asking the CDN, and
+  nothing is written outside `dir`. An answer that isn't an SVG (an error page) isn't kept.
+- The docs server doesn't use it: it serves the sets straight from node_modules. The service
+  worker option (b) is still open for sites without a server.
+
+## AudioPlayer on Well, Slider, Dial and Link
+
+- The frame is a Well; the scrubber a Slider; the volume a Dial; the download a Link holding a
+  labelled Icon (saved under the file's own name). The speed stays a small text button: no icon
+  says 1.5×, and an ActionButton has no way to name itself apart from its label.
+- New on **Slider**: `hideLabel` (the label names the handle for a screen reader but isn't
+  drawn) and `valueText` (words in place of the number, shown and set as `aria-valuetext`:
+  "1:12 of 3:40"). New on **Dial**: `hideLabel` and `unit` ("80%"). Both set `aria-valuetext`
+  in `rendered`, because a dashed attribute written as null reaches the page as the word.
+- The player's minimum widths went up (S 19rem, M 22rem, L 26rem): at 18rem the scrubber was
+  squeezed to its minimum.
+- Disabled text in the player is gray-700, not gray-600: on the Well's background gray-600 is
+  4.4:1, which axe flagged on the Disabled preset.

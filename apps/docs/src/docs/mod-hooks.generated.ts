@@ -2068,6 +2068,9 @@ export const MOD_HOOKS: Record<string, ModHook[]> = {
 		{ name: "--mod-fieldlabel-side-padding-right", section: "own", kind: "spacing", base: "--mod-fieldlabel-side-padding-right", state: "" },
 		{ name: "--mod-disabled-content-color", section: "global", kind: "color", base: "--mod-disabled-content-color", state: "" },
 	],
+	"color-editor": [
+		{ name: "--mod-color-editor-size", section: "own", kind: "color", base: "--mod-color-editor-size", state: "" },
+	],
 	"alert-banner": [
 		{ name: "--mod-alert-banner-bottom-text", section: "own", kind: "spacing", base: "--mod-alert-banner-bottom-text", state: "" },
 		{ name: "--mod-alert-banner-button-border-color", section: "own", kind: "color", base: "--mod-alert-banner-button-border-color", state: "" },
@@ -3087,9 +3090,6 @@ export const MOD_HOOKS: Record<string, ModHook[]> = {
 		{ name: "--mod-toast-spacing-top-edge-to-text", section: "own", kind: "spacing", base: "--mod-toast-spacing-top-edge-to-text", state: "" },
 		{ name: "--mod-toast-text-and-icon-color", section: "own", kind: "color", base: "--mod-toast-text-and-icon-color", state: "" },
 		{ name: "--mod-overlay-animation-duration", section: "global", kind: "motion", base: "--mod-overlay-animation-duration", state: "" },
-	],
-	"audio-player": [
-		{ name: "--mod-audio-player-progress", section: "own", kind: "", base: "--mod-audio-player-progress", state: "" },
 	],
 	"well": [
 		{ name: "--mod-well-background-color", section: "own", kind: "color", base: "--mod-well-background-color", state: "" },

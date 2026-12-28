@@ -15,11 +15,9 @@
  * `urlIconPack`), so a page that uses six icons from a set of five thousand fetches six small
  * files. The names are the sets' own file names, which is what their sites search by.
  *
- * TODO (owner, undecided): keep the icons a site actually uses close to it. Two ways: the
- * site's own server fetches an icon from the CDN the first time it is asked for and keeps it
- * (a read-through cache under `/icon-sets/`), or a service worker caches each one in the
- * browser as it is drawn. Either keeps the per-icon fetching and drops the dependency on a
- * third party at run time. See TODO.md.
+ * To keep the icons a site uses on its own server rather than asking the CDN each time, mount
+ * simba/icon-cache there and register with `baseUrl`: the first request for an icon fetches it
+ * from jsDelivr and keeps a copy; every later one is served from that copy.
  */
 import { type IconPack, registerIconPack, urlIconPack } from "./icon-packs";
 
@@ -36,6 +34,18 @@ export interface IconSet {
 	file(icon: string): string;
 	/** Pictures in their own colors (flags), rather than marks in the text's. */
 	colors?: boolean;
+	/**
+	 * The names a picker offers, from the set's files (paths inside `path`), when they aren't
+	 * simply the files' names: Tabler's solid icons are `filled/rocket.svg`, named `rocket-filled`.
+	 */
+	names?(files: string[]): string[];
+}
+
+/** The names of a set's icons from its files, the way its pack reads them (`IconSet.names`). */
+export function iconSetNames(set: IconSet, files: string[]): string[] {
+	const svgs = files.filter((f) => f.endsWith(".svg"));
+	const names = set.names ? set.names(svgs) : svgs.map((f) => (f.split("/").pop() ?? "").slice(0, -4));
+	return [...new Set(names)].filter(Boolean).sort();
 }
 
 /**
@@ -71,6 +81,11 @@ export const ICON_SETS: Record<IconSetName, IconSet> = {
 		license: "MIT",
 		// `rocket` is the outline, `rocket-filled` the solid one
 		file: (icon) => (icon.endsWith("-filled") ? `filled/${icon.slice(0, -7)}.svg` : `outline/${icon}.svg`),
+		names: (files) =>
+			files.map((f) => {
+				const base = (f.split("/").pop() ?? "").slice(0, -4);
+				return f.startsWith("filled/") ? `${base}-filled` : base;
+			}),
 	},
 	phosphor: {
 		name: "phosphor",

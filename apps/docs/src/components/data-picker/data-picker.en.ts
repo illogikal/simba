@@ -28,6 +28,10 @@ export default {
 			description:
 				"Draw the pack's own icon on each row and in the field, where it has one: a country's flag for countries and dialing codes, and the issuing country's for currencies. The flags need registerIconSets() from simba/icon-sets.",
 		},
+		names: {
+			description:
+				"How languages are named: in the page's language (page), each in its own (own: Deutsch, 日本語), or both (both: Deutsch — German). Always in the page's order. Other lists ignore it.",
+		},
 	},
 	presets: {
 		default: "Every country",
@@ -39,6 +43,7 @@ export default {
 		dialing: "Phone country code",
 		plain: "Without flags",
 		money: "Currency",
+		languages: "Languages in their own names",
 	},
 	events: {
 		input: "While the field is being typed in.",

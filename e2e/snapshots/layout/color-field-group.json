@@ -123,23 +123,25 @@
 			{
 				"part": "spectrum-Popover-host",
 				"top": -326,
-				"width": 0,
 				"height": 0
 			},
 			{
 				"part": "spectrum-Popover-popup",
 				"top": -326,
-				"width": 0,
 				"height": 0
 			},
 			{
 				"part": "spectrum-Popover",
 				"top": -326,
-				"width": 0,
 				"height": 0
 			},
 			{
-				"part": "spectrum-ColorField-area",
+				"part": "spectrum-ColorField-editor",
+				"top": -326,
+				"height": 0
+			},
+			{
+				"part": "spectrum-ColorEditor-area",
 				"top": -326,
 				"width": 0,
 				"height": 0
@@ -223,7 +225,7 @@
 				"height": 0
 			},
 			{
-				"part": "spectrum-ColorField-track",
+				"part": "spectrum-ColorEditor-track",
 				"top": -326,
 				"width": 0,
 				"height": 0
@@ -307,7 +309,7 @@
 				"height": 0
 			},
 			{
-				"part": "spectrum-ColorField-track",
+				"part": "spectrum-ColorEditor-track",
 				"top": -326,
 				"width": 0,
 				"height": 0
@@ -386,6 +388,61 @@
 			},
 			{
 				"part": "spectrum-ColorSlider-slider",
+				"top": -326,
+				"width": 0,
+				"height": 0
+			},
+			{
+				"part": "spectrum-ColorEditor-tools",
+				"top": -326,
+				"height": 0
+			},
+			{
+				"part": "spectrum-ColorEditor-eyedropperTip",
+				"top": -326,
+				"height": 0
+			},
+			{
+				"part": "spectrum-ColorEditor-eyedropper",
+				"top": -326,
+				"width": 0,
+				"height": 0
+			},
+			{
+				"part": "spectrum-ActionButton",
+				"top": -326,
+				"width": 0,
+				"height": 0
+			},
+			{
+				"part": "spectrum-ActionButton-icon",
+				"top": -326,
+				"width": 0,
+				"height": 0
+			},
+			{
+				"part": "spectrum-ActionButton-status",
+				"top": -326,
+				"width": 0,
+				"height": 0
+			},
+			{
+				"part": "spectrum-Tooltip-popup",
+				"top": -326,
+				"height": 0
+			},
+			{
+				"part": "spectrum-Tooltip",
+				"top": -326,
+				"height": 0
+			},
+			{
+				"part": "spectrum-Tooltip-label",
+				"top": -326,
+				"height": 0
+			},
+			{
+				"part": "spectrum-Tooltip-tip",
 				"top": -326,
 				"width": 0,
 				"height": 0
@@ -540,23 +597,25 @@
 			{
 				"part": "spectrum-Popover-host",
 				"top": -326,
-				"width": 0,
 				"height": 0
 			},
 			{
 				"part": "spectrum-Popover-popup",
 				"top": -326,
-				"width": 0,
 				"height": 0
 			},
 			{
 				"part": "spectrum-Popover",
 				"top": -326,
-				"width": 0,
 				"height": 0
 			},
 			{
-				"part": "spectrum-ColorField-area",
+				"part": "spectrum-ColorField-editor",
+				"top": -326,
+				"height": 0
+			},
+			{
+				"part": "spectrum-ColorEditor-area",
 				"top": -326,
 				"width": 0,
 				"height": 0
@@ -640,7 +699,7 @@
 				"height": 0
 			},
 			{
-				"part": "spectrum-ColorField-track",
+				"part": "spectrum-ColorEditor-track",
 				"top": -326,
 				"width": 0,
 				"height": 0
@@ -724,7 +783,7 @@
 				"height": 0
 			},
 			{
-				"part": "spectrum-ColorField-track",
+				"part": "spectrum-ColorEditor-track",
 				"top": -326,
 				"width": 0,
 				"height": 0
@@ -803,6 +862,61 @@
 			},
 			{
 				"part": "spectrum-ColorSlider-slider",
+				"top": -326,
+				"width": 0,
+				"height": 0
+			},
+			{
+				"part": "spectrum-ColorEditor-tools",
+				"top": -326,
+				"height": 0
+			},
+			{
+				"part": "spectrum-ColorEditor-eyedropperTip",
+				"top": -326,
+				"height": 0
+			},
+			{
+				"part": "spectrum-ColorEditor-eyedropper",
+				"top": -326,
+				"width": 0,
+				"height": 0
+			},
+			{
+				"part": "spectrum-ActionButton",
+				"top": -326,
+				"width": 0,
+				"height": 0
+			},
+			{
+				"part": "spectrum-ActionButton-icon",
+				"top": -326,
+				"width": 0,
+				"height": 0
+			},
+			{
+				"part": "spectrum-ActionButton-status",
+				"top": -326,
+				"width": 0,
+				"height": 0
+			},
+			{
+				"part": "spectrum-Tooltip-popup",
+				"top": -326,
+				"height": 0
+			},
+			{
+				"part": "spectrum-Tooltip",
+				"top": -326,
+				"height": 0
+			},
+			{
+				"part": "spectrum-Tooltip-label",
+				"top": -326,
+				"height": 0
+			},
+			{
+				"part": "spectrum-Tooltip-tip",
 				"top": -326,
 				"width": 0,
 				"height": 0
@@ -957,23 +1071,25 @@
 			{
 				"part": "spectrum-Popover-host",
 				"top": -326,
-				"width": 0,
 				"height": 0
 			},
 			{
 				"part": "spectrum-Popover-popup",
 				"top": -326,
-				"width": 0,
 				"height": 0
 			},
 			{
 				"part": "spectrum-Popover",
 				"top": -326,
-				"width": 0,
 				"height": 0
 			},
 			{
-				"part": "spectrum-ColorField-area",
+				"part": "spectrum-ColorField-editor",
+				"top": -326,
+				"height": 0
+			},
+			{
+				"part": "spectrum-ColorEditor-area",
 				"top": -326,
 				"width": 0,
 				"height": 0
@@ -1057,7 +1173,7 @@
 				"height": 0
 			},
 			{
-				"part": "spectrum-ColorField-track",
+				"part": "spectrum-ColorEditor-track",
 				"top": -326,
 				"width": 0,
 				"height": 0
@@ -1141,7 +1257,7 @@
 				"height": 0
 			},
 			{
-				"part": "spectrum-ColorField-track",
+				"part": "spectrum-ColorEditor-track",
 				"top": -326,
 				"width": 0,
 				"height": 0
@@ -1220,6 +1336,61 @@
 			},
 			{
 				"part": "spectrum-ColorSlider-slider",
+				"top": -326,
+				"width": 0,
+				"height": 0
+			},
+			{
+				"part": "spectrum-ColorEditor-tools",
+				"top": -326,
+				"height": 0
+			},
+			{
+				"part": "spectrum-ColorEditor-eyedropperTip",
+				"top": -326,
+				"height": 0
+			},
+			{
+				"part": "spectrum-ColorEditor-eyedropper",
+				"top": -326,
+				"width": 0,
+				"height": 0
+			},
+			{
+				"part": "spectrum-ActionButton",
+				"top": -326,
+				"width": 0,
+				"height": 0
+			},
+			{
+				"part": "spectrum-ActionButton-icon",
+				"top": -326,
+				"width": 0,
+				"height": 0
+			},
+			{
+				"part": "spectrum-ActionButton-status",
+				"top": -326,
+				"width": 0,
+				"height": 0
+			},
+			{
+				"part": "spectrum-Tooltip-popup",
+				"top": -326,
+				"height": 0
+			},
+			{
+				"part": "spectrum-Tooltip",
+				"top": -326,
+				"height": 0
+			},
+			{
+				"part": "spectrum-Tooltip-label",
+				"top": -326,
+				"height": 0
+			},
+			{
+				"part": "spectrum-Tooltip-tip",
 				"top": -326,
 				"width": 0,
 				"height": 0
@@ -1278,7 +1449,6 @@
 			{
 				"part": "spectrum-ColorFieldGroup-field",
 				"top": 0,
-				"width": 263,
 				"height": 32
 			},
 			{
@@ -1368,23 +1538,25 @@
 			{
 				"part": "spectrum-Popover-host",
 				"top": -326,
-				"width": 0,
 				"height": 0
 			},
 			{
 				"part": "spectrum-Popover-popup",
 				"top": -326,
-				"width": 0,
 				"height": 0
 			},
 			{
 				"part": "spectrum-Popover",
 				"top": -326,
-				"width": 0,
 				"height": 0
 			},
 			{
-				"part": "spectrum-ColorField-area",
+				"part": "spectrum-ColorField-editor",
+				"top": -326,
+				"height": 0
+			},
+			{
+				"part": "spectrum-ColorEditor-area",
 				"top": -326,
 				"width": 0,
 				"height": 0
@@ -1468,7 +1640,7 @@
 				"height": 0
 			},
 			{
-				"part": "spectrum-ColorField-track",
+				"part": "spectrum-ColorEditor-track",
 				"top": -326,
 				"width": 0,
 				"height": 0
@@ -1552,7 +1724,7 @@
 				"height": 0
 			},
 			{
-				"part": "spectrum-ColorField-track",
+				"part": "spectrum-ColorEditor-track",
 				"top": -326,
 				"width": 0,
 				"height": 0
@@ -1631,6 +1803,61 @@
 			},
 			{
 				"part": "spectrum-ColorSlider-slider",
+				"top": -326,
+				"width": 0,
+				"height": 0
+			},
+			{
+				"part": "spectrum-ColorEditor-tools",
+				"top": -326,
+				"height": 0
+			},
+			{
+				"part": "spectrum-ColorEditor-eyedropperTip",
+				"top": -326,
+				"height": 0
+			},
+			{
+				"part": "spectrum-ColorEditor-eyedropper",
+				"top": -326,
+				"width": 0,
+				"height": 0
+			},
+			{
+				"part": "spectrum-ActionButton",
+				"top": -326,
+				"width": 0,
+				"height": 0
+			},
+			{
+				"part": "spectrum-ActionButton-icon",
+				"top": -326,
+				"width": 0,
+				"height": 0
+			},
+			{
+				"part": "spectrum-ActionButton-status",
+				"top": -326,
+				"width": 0,
+				"height": 0
+			},
+			{
+				"part": "spectrum-Tooltip-popup",
+				"top": -326,
+				"height": 0
+			},
+			{
+				"part": "spectrum-Tooltip",
+				"top": -326,
+				"height": 0
+			},
+			{
+				"part": "spectrum-Tooltip-label",
+				"top": -326,
+				"height": 0
+			},
+			{
+				"part": "spectrum-Tooltip-tip",
 				"top": -326,
 				"width": 0,
 				"height": 0
@@ -1683,7 +1910,6 @@
 			{
 				"part": "spectrum-ColorFieldGroup-field",
 				"top": 40,
-				"width": 263,
 				"height": 32
 			},
 			{
@@ -1773,23 +1999,25 @@
 			{
 				"part": "spectrum-Popover-host",
 				"top": -326,
-				"width": 0,
 				"height": 0
 			},
 			{
 				"part": "spectrum-Popover-popup",
 				"top": -326,
-				"width": 0,
 				"height": 0
 			},
 			{
 				"part": "spectrum-Popover",
 				"top": -326,
-				"width": 0,
 				"height": 0
 			},
 			{
-				"part": "spectrum-ColorField-area",
+				"part": "spectrum-ColorField-editor",
+				"top": -326,
+				"height": 0
+			},
+			{
+				"part": "spectrum-ColorEditor-area",
 				"top": -326,
 				"width": 0,
 				"height": 0
@@ -1873,7 +2101,7 @@
 				"height": 0
 			},
 			{
-				"part": "spectrum-ColorField-track",
+				"part": "spectrum-ColorEditor-track",
 				"top": -326,
 				"width": 0,
 				"height": 0
@@ -1957,7 +2185,7 @@
 				"height": 0
 			},
 			{
-				"part": "spectrum-ColorField-track",
+				"part": "spectrum-ColorEditor-track",
 				"top": -326,
 				"width": 0,
 				"height": 0
@@ -2036,6 +2264,61 @@
 			},
 			{
 				"part": "spectrum-ColorSlider-slider",
+				"top": -326,
+				"width": 0,
+				"height": 0
+			},
+			{
+				"part": "spectrum-ColorEditor-tools",
+				"top": -326,
+				"height": 0
+			},
+			{
+				"part": "spectrum-ColorEditor-eyedropperTip",
+				"top": -326,
+				"height": 0
+			},
+			{
+				"part": "spectrum-ColorEditor-eyedropper",
+				"top": -326,
+				"width": 0,
+				"height": 0
+			},
+			{
+				"part": "spectrum-ActionButton",
+				"top": -326,
+				"width": 0,
+				"height": 0
+			},
+			{
+				"part": "spectrum-ActionButton-icon",
+				"top": -326,
+				"width": 0,
+				"height": 0
+			},
+			{
+				"part": "spectrum-ActionButton-status",
+				"top": -326,
+				"width": 0,
+				"height": 0
+			},
+			{
+				"part": "spectrum-Tooltip-popup",
+				"top": -326,
+				"height": 0
+			},
+			{
+				"part": "spectrum-Tooltip",
+				"top": -326,
+				"height": 0
+			},
+			{
+				"part": "spectrum-Tooltip-label",
+				"top": -326,
+				"height": 0
+			},
+			{
+				"part": "spectrum-Tooltip-tip",
 				"top": -326,
 				"width": 0,
 				"height": 0
@@ -2088,7 +2371,6 @@
 			{
 				"part": "spectrum-ColorFieldGroup-field",
 				"top": 80,
-				"width": 263,
 				"height": 32
 			},
 			{
@@ -2178,23 +2460,25 @@
 			{
 				"part": "spectrum-Popover-host",
 				"top": -326,
-				"width": 0,
 				"height": 0
 			},
 			{
 				"part": "spectrum-Popover-popup",
 				"top": -326,
-				"width": 0,
 				"height": 0
 			},
 			{
 				"part": "spectrum-Popover",
 				"top": -326,
-				"width": 0,
 				"height": 0
 			},
 			{
-				"part": "spectrum-ColorField-area",
+				"part": "spectrum-ColorField-editor",
+				"top": -326,
+				"height": 0
+			},
+			{
+				"part": "spectrum-ColorEditor-area",
 				"top": -326,
 				"width": 0,
 				"height": 0
@@ -2278,7 +2562,7 @@
 				"height": 0
 			},
 			{
-				"part": "spectrum-ColorField-track",
+				"part": "spectrum-ColorEditor-track",
 				"top": -326,
 				"width": 0,
 				"height": 0
@@ -2362,7 +2646,7 @@
 				"height": 0
 			},
 			{
-				"part": "spectrum-ColorField-track",
+				"part": "spectrum-ColorEditor-track",
 				"top": -326,
 				"width": 0,
 				"height": 0
@@ -2441,6 +2725,61 @@
 			},
 			{
 				"part": "spectrum-ColorSlider-slider",
+				"top": -326,
+				"width": 0,
+				"height": 0
+			},
+			{
+				"part": "spectrum-ColorEditor-tools",
+				"top": -326,
+				"height": 0
+			},
+			{
+				"part": "spectrum-ColorEditor-eyedropperTip",
+				"top": -326,
+				"height": 0
+			},
+			{
+				"part": "spectrum-ColorEditor-eyedropper",
+				"top": -326,
+				"width": 0,
+				"height": 0
+			},
+			{
+				"part": "spectrum-ActionButton",
+				"top": -326,
+				"width": 0,
+				"height": 0
+			},
+			{
+				"part": "spectrum-ActionButton-icon",
+				"top": -326,
+				"width": 0,
+				"height": 0
+			},
+			{
+				"part": "spectrum-ActionButton-status",
+				"top": -326,
+				"width": 0,
+				"height": 0
+			},
+			{
+				"part": "spectrum-Tooltip-popup",
+				"top": -326,
+				"height": 0
+			},
+			{
+				"part": "spectrum-Tooltip",
+				"top": -326,
+				"height": 0
+			},
+			{
+				"part": "spectrum-Tooltip-label",
+				"top": -326,
+				"height": 0
+			},
+			{
+				"part": "spectrum-Tooltip-tip",
 				"top": -326,
 				"width": 0,
 				"height": 0
@@ -2493,7 +2832,6 @@
 			{
 				"part": "spectrum-ColorFieldGroup-field",
 				"top": 120,
-				"width": 263,
 				"height": 32
 			},
 			{
@@ -2583,23 +2921,25 @@
 			{
 				"part": "spectrum-Popover-host",
 				"top": -326,
-				"width": 0,
 				"height": 0
 			},
 			{
 				"part": "spectrum-Popover-popup",
 				"top": -326,
-				"width": 0,
 				"height": 0
 			},
 			{
 				"part": "spectrum-Popover",
 				"top": -326,
-				"width": 0,
 				"height": 0
 			},
 			{
-				"part": "spectrum-ColorField-area",
+				"part": "spectrum-ColorField-editor",
+				"top": -326,
+				"height": 0
+			},
+			{
+				"part": "spectrum-ColorEditor-area",
 				"top": -326,
 				"width": 0,
 				"height": 0
@@ -2683,7 +3023,7 @@
 				"height": 0
 			},
 			{
-				"part": "spectrum-ColorField-track",
+				"part": "spectrum-ColorEditor-track",
 				"top": -326,
 				"width": 0,
 				"height": 0
@@ -2767,7 +3107,7 @@
 				"height": 0
 			},
 			{
-				"part": "spectrum-ColorField-track",
+				"part": "spectrum-ColorEditor-track",
 				"top": -326,
 				"width": 0,
 				"height": 0
@@ -2846,6 +3186,61 @@
 			},
 			{
 				"part": "spectrum-ColorSlider-slider",
+				"top": -326,
+				"width": 0,
+				"height": 0
+			},
+			{
+				"part": "spectrum-ColorEditor-tools",
+				"top": -326,
+				"height": 0
+			},
+			{
+				"part": "spectrum-ColorEditor-eyedropperTip",
+				"top": -326,
+				"height": 0
+			},
+			{
+				"part": "spectrum-ColorEditor-eyedropper",
+				"top": -326,
+				"width": 0,
+				"height": 0
+			},
+			{
+				"part": "spectrum-ActionButton",
+				"top": -326,
+				"width": 0,
+				"height": 0
+			},
+			{
+				"part": "spectrum-ActionButton-icon",
+				"top": -326,
+				"width": 0,
+				"height": 0
+			},
+			{
+				"part": "spectrum-ActionButton-status",
+				"top": -326,
+				"width": 0,
+				"height": 0
+			},
+			{
+				"part": "spectrum-Tooltip-popup",
+				"top": -326,
+				"height": 0
+			},
+			{
+				"part": "spectrum-Tooltip",
+				"top": -326,
+				"height": 0
+			},
+			{
+				"part": "spectrum-Tooltip-label",
+				"top": -326,
+				"height": 0
+			},
+			{
+				"part": "spectrum-Tooltip-tip",
 				"top": -326,
 				"width": 0,
 				"height": 0
@@ -3053,23 +3448,25 @@
 			{
 				"part": "spectrum-Popover-host",
 				"top": -326,
-				"width": 0,
 				"height": 0
 			},
 			{
 				"part": "spectrum-Popover-popup",
 				"top": -326,
-				"width": 0,
 				"height": 0
 			},
 			{
 				"part": "spectrum-Popover",
 				"top": -326,
-				"width": 0,
 				"height": 0
 			},
 			{
-				"part": "spectrum-ColorField-area",
+				"part": "spectrum-ColorField-editor",
+				"top": -326,
+				"height": 0
+			},
+			{
+				"part": "spectrum-ColorEditor-area",
 				"top": -326,
 				"width": 0,
 				"height": 0
@@ -3153,7 +3550,7 @@
 				"height": 0
 			},
 			{
-				"part": "spectrum-ColorField-track",
+				"part": "spectrum-ColorEditor-track",
 				"top": -326,
 				"width": 0,
 				"height": 0
@@ -3237,7 +3634,7 @@
 				"height": 0
 			},
 			{
-				"part": "spectrum-ColorField-track",
+				"part": "spectrum-ColorEditor-track",
 				"top": -326,
 				"width": 0,
 				"height": 0
@@ -3316,6 +3713,61 @@
 			},
 			{
 				"part": "spectrum-ColorSlider-slider",
+				"top": -326,
+				"width": 0,
+				"height": 0
+			},
+			{
+				"part": "spectrum-ColorEditor-tools",
+				"top": -326,
+				"height": 0
+			},
+			{
+				"part": "spectrum-ColorEditor-eyedropperTip",
+				"top": -326,
+				"height": 0
+			},
+			{
+				"part": "spectrum-ColorEditor-eyedropper",
+				"top": -326,
+				"width": 0,
+				"height": 0
+			},
+			{
+				"part": "spectrum-ActionButton",
+				"top": -326,
+				"width": 0,
+				"height": 0
+			},
+			{
+				"part": "spectrum-ActionButton-icon",
+				"top": -326,
+				"width": 0,
+				"height": 0
+			},
+			{
+				"part": "spectrum-ActionButton-status",
+				"top": -326,
+				"width": 0,
+				"height": 0
+			},
+			{
+				"part": "spectrum-Tooltip-popup",
+				"top": -326,
+				"height": 0
+			},
+			{
+				"part": "spectrum-Tooltip",
+				"top": -326,
+				"height": 0
+			},
+			{
+				"part": "spectrum-Tooltip-label",
+				"top": -326,
+				"height": 0
+			},
+			{
+				"part": "spectrum-Tooltip-tip",
 				"top": -326,
 				"width": 0,
 				"height": 0
@@ -3470,23 +3922,25 @@
 			{
 				"part": "spectrum-Popover-host",
 				"top": -326,
-				"width": 0,
 				"height": 0
 			},
 			{
 				"part": "spectrum-Popover-popup",
 				"top": -326,
-				"width": 0,
 				"height": 0
 			},
 			{
 				"part": "spectrum-Popover",
 				"top": -326,
-				"width": 0,
 				"height": 0
 			},
 			{
-				"part": "spectrum-ColorField-area",
+				"part": "spectrum-ColorField-editor",
+				"top": -326,
+				"height": 0
+			},
+			{
+				"part": "spectrum-ColorEditor-area",
 				"top": -326,
 				"width": 0,
 				"height": 0
@@ -3570,7 +4024,7 @@
 				"height": 0
 			},
 			{
-				"part": "spectrum-ColorField-track",
+				"part": "spectrum-ColorEditor-track",
 				"top": -326,
 				"width": 0,
 				"height": 0
@@ -3654,7 +4108,7 @@
 				"height": 0
 			},
 			{
-				"part": "spectrum-ColorField-track",
+				"part": "spectrum-ColorEditor-track",
 				"top": -326,
 				"width": 0,
 				"height": 0
@@ -3733,6 +4187,61 @@
 			},
 			{
 				"part": "spectrum-ColorSlider-slider",
+				"top": -326,
+				"width": 0,
+				"height": 0
+			},
+			{
+				"part": "spectrum-ColorEditor-tools",
+				"top": -326,
+				"height": 0
+			},
+			{
+				"part": "spectrum-ColorEditor-eyedropperTip",
+				"top": -326,
+				"height": 0
+			},
+			{
+				"part": "spectrum-ColorEditor-eyedropper",
+				"top": -326,
+				"width": 0,
+				"height": 0
+			},
+			{
+				"part": "spectrum-ActionButton",
+				"top": -326,
+				"width": 0,
+				"height": 0
+			},
+			{
+				"part": "spectrum-ActionButton-icon",
+				"top": -326,
+				"width": 0,
+				"height": 0
+			},
+			{
+				"part": "spectrum-ActionButton-status",
+				"top": -326,
+				"width": 0,
+				"height": 0
+			},
+			{
+				"part": "spectrum-Tooltip-popup",
+				"top": -326,
+				"height": 0
+			},
+			{
+				"part": "spectrum-Tooltip",
+				"top": -326,
+				"height": 0
+			},
+			{
+				"part": "spectrum-Tooltip-label",
+				"top": -326,
+				"height": 0
+			},
+			{
+				"part": "spectrum-Tooltip-tip",
 				"top": -326,
 				"width": 0,
 				"height": 0
@@ -3887,23 +4396,25 @@
 			{
 				"part": "spectrum-Popover-host",
 				"top": -326,
-				"width": 0,
 				"height": 0
 			},
 			{
 				"part": "spectrum-Popover-popup",
 				"top": -326,
-				"width": 0,
 				"height": 0
 			},
 			{
 				"part": "spectrum-Popover",
 				"top": -326,
-				"width": 0,
 				"height": 0
 			},
 			{
-				"part": "spectrum-ColorField-area",
+				"part": "spectrum-ColorField-editor",
+				"top": -326,
+				"height": 0
+			},
+			{
+				"part": "spectrum-ColorEditor-area",
 				"top": -326,
 				"width": 0,
 				"height": 0
@@ -3987,7 +4498,7 @@
 				"height": 0
 			},
 			{
-				"part": "spectrum-ColorField-track",
+				"part": "spectrum-ColorEditor-track",
 				"top": -326,
 				"width": 0,
 				"height": 0
@@ -4071,7 +4582,7 @@
 				"height": 0
 			},
 			{
-				"part": "spectrum-ColorField-track",
+				"part": "spectrum-ColorEditor-track",
 				"top": -326,
 				"width": 0,
 				"height": 0
@@ -4150,6 +4661,61 @@
 			},
 			{
 				"part": "spectrum-ColorSlider-slider",
+				"top": -326,
+				"width": 0,
+				"height": 0
+			},
+			{
+				"part": "spectrum-ColorEditor-tools",
+				"top": -326,
+				"height": 0
+			},
+			{
+				"part": "spectrum-ColorEditor-eyedropperTip",
+				"top": -326,
+				"height": 0
+			},
+			{
+				"part": "spectrum-ColorEditor-eyedropper",
+				"top": -326,
+				"width": 0,
+				"height": 0
+			},
+			{
+				"part": "spectrum-ActionButton",
+				"top": -326,
+				"width": 0,
+				"height": 0
+			},
+			{
+				"part": "spectrum-ActionButton-icon",
+				"top": -326,
+				"width": 0,
+				"height": 0
+			},
+			{
+				"part": "spectrum-ActionButton-status",
+				"top": -326,
+				"width": 0,
+				"height": 0
+			},
+			{
+				"part": "spectrum-Tooltip-popup",
+				"top": -326,
+				"height": 0
+			},
+			{
+				"part": "spectrum-Tooltip",
+				"top": -326,
+				"height": 0
+			},
+			{
+				"part": "spectrum-Tooltip-label",
+				"top": -326,
+				"height": 0
+			},
+			{
+				"part": "spectrum-Tooltip-tip",
 				"top": -326,
 				"width": 0,
 				"height": 0
@@ -4208,7 +4774,6 @@
 			{
 				"part": "spectrum-ColorFieldGroup-field",
 				"top": 0,
-				"width": 263,
 				"height": 32
 			},
 			{
@@ -4298,23 +4863,25 @@
 			{
 				"part": "spectrum-Popover-host",
 				"top": -326,
-				"width": 0,
 				"height": 0
 			},
 			{
 				"part": "spectrum-Popover-popup",
 				"top": -326,
-				"width": 0,
 				"height": 0
 			},
 			{
 				"part": "spectrum-Popover",
 				"top": -326,
-				"width": 0,
 				"height": 0
 			},
 			{
-				"part": "spectrum-ColorField-area",
+				"part": "spectrum-ColorField-editor",
+				"top": -326,
+				"height": 0
+			},
+			{
+				"part": "spectrum-ColorEditor-area",
 				"top": -326,
 				"width": 0,
 				"height": 0
@@ -4398,7 +4965,7 @@
 				"height": 0
 			},
 			{
-				"part": "spectrum-ColorField-track",
+				"part": "spectrum-ColorEditor-track",
 				"top": -326,
 				"width": 0,
 				"height": 0
@@ -4482,7 +5049,7 @@
 				"height": 0
 			},
 			{
-				"part": "spectrum-ColorField-track",
+				"part": "spectrum-ColorEditor-track",
 				"top": -326,
 				"width": 0,
 				"height": 0
@@ -4561,6 +5128,61 @@
 			},
 			{
 				"part": "spectrum-ColorSlider-slider",
+				"top": -326,
+				"width": 0,
+				"height": 0
+			},
+			{
+				"part": "spectrum-ColorEditor-tools",
+				"top": -326,
+				"height": 0
+			},
+			{
+				"part": "spectrum-ColorEditor-eyedropperTip",
+				"top": -326,
+				"height": 0
+			},
+			{
+				"part": "spectrum-ColorEditor-eyedropper",
+				"top": -326,
+				"width": 0,
+				"height": 0
+			},
+			{
+				"part": "spectrum-ActionButton",
+				"top": -326,
+				"width": 0,
+				"height": 0
+			},
+			{
+				"part": "spectrum-ActionButton-icon",
+				"top": -326,
+				"width": 0,
+				"height": 0
+			},
+			{
+				"part": "spectrum-ActionButton-status",
+				"top": -326,
+				"width": 0,
+				"height": 0
+			},
+			{
+				"part": "spectrum-Tooltip-popup",
+				"top": -326,
+				"height": 0
+			},
+			{
+				"part": "spectrum-Tooltip",
+				"top": -326,
+				"height": 0
+			},
+			{
+				"part": "spectrum-Tooltip-label",
+				"top": -326,
+				"height": 0
+			},
+			{
+				"part": "spectrum-Tooltip-tip",
 				"top": -326,
 				"width": 0,
 				"height": 0
@@ -4613,7 +5235,6 @@
 			{
 				"part": "spectrum-ColorFieldGroup-field",
 				"top": 40,
-				"width": 263,
 				"height": 32
 			},
 			{
@@ -4703,23 +5324,25 @@
 			{
 				"part": "spectrum-Popover-host",
 				"top": -326,
-				"width": 0,
 				"height": 0
 			},
 			{
 				"part": "spectrum-Popover-popup",
 				"top": -326,
-				"width": 0,
 				"height": 0
 			},
 			{
 				"part": "spectrum-Popover",
 				"top": -326,
-				"width": 0,
 				"height": 0
 			},
 			{
-				"part": "spectrum-ColorField-area",
+				"part": "spectrum-ColorField-editor",
+				"top": -326,
+				"height": 0
+			},
+			{
+				"part": "spectrum-ColorEditor-area",
 				"top": -326,
 				"width": 0,
 				"height": 0
@@ -4803,7 +5426,7 @@
 				"height": 0
 			},
 			{
-				"part": "spectrum-ColorField-track",
+				"part": "spectrum-ColorEditor-track",
 				"top": -326,
 				"width": 0,
 				"height": 0
@@ -4887,7 +5510,7 @@
 				"height": 0
 			},
 			{
-				"part": "spectrum-ColorField-track",
+				"part": "spectrum-ColorEditor-track",
 				"top": -326,
 				"width": 0,
 				"height": 0
@@ -4966,6 +5589,61 @@
 			},
 			{
 				"part": "spectrum-ColorSlider-slider",
+				"top": -326,
+				"width": 0,
+				"height": 0
+			},
+			{
+				"part": "spectrum-ColorEditor-tools",
+				"top": -326,
+				"height": 0
+			},
+			{
+				"part": "spectrum-ColorEditor-eyedropperTip",
+				"top": -326,
+				"height": 0
+			},
+			{
+				"part": "spectrum-ColorEditor-eyedropper",
+				"top": -326,
+				"width": 0,
+				"height": 0
+			},
+			{
+				"part": "spectrum-ActionButton",
+				"top": -326,
+				"width": 0,
+				"height": 0
+			},
+			{
+				"part": "spectrum-ActionButton-icon",
+				"top": -326,
+				"width": 0,
+				"height": 0
+			},
+			{
+				"part": "spectrum-ActionButton-status",
+				"top": -326,
+				"width": 0,
+				"height": 0
+			},
+			{
+				"part": "spectrum-Tooltip-popup",
+				"top": -326,
+				"height": 0
+			},
+			{
+				"part": "spectrum-Tooltip",
+				"top": -326,
+				"height": 0
+			},
+			{
+				"part": "spectrum-Tooltip-label",
+				"top": -326,
+				"height": 0
+			},
+			{
+				"part": "spectrum-Tooltip-tip",
 				"top": -326,
 				"width": 0,
 				"height": 0
@@ -5126,23 +5804,25 @@
 			{
 				"part": "spectrum-Popover-host",
 				"top": -326,
-				"width": 0,
 				"height": 0
 			},
 			{
 				"part": "spectrum-Popover-popup",
 				"top": -326,
-				"width": 0,
 				"height": 0
 			},
 			{
 				"part": "spectrum-Popover",
 				"top": -326,
-				"width": 0,
 				"height": 0
 			},
 			{
-				"part": "spectrum-ColorField-area",
+				"part": "spectrum-ColorField-editor",
+				"top": -326,
+				"height": 0
+			},
+			{
+				"part": "spectrum-ColorEditor-area",
 				"top": -326,
 				"width": 0,
 				"height": 0
@@ -5226,7 +5906,7 @@
 				"height": 0
 			},
 			{
-				"part": "spectrum-ColorField-track",
+				"part": "spectrum-ColorEditor-track",
 				"top": -326,
 				"width": 0,
 				"height": 0
@@ -5310,7 +5990,7 @@
 				"height": 0
 			},
 			{
-				"part": "spectrum-ColorField-track",
+				"part": "spectrum-ColorEditor-track",
 				"top": -326,
 				"width": 0,
 				"height": 0
@@ -5389,6 +6069,61 @@
 			},
 			{
 				"part": "spectrum-ColorSlider-slider",
+				"top": -326,
+				"width": 0,
+				"height": 0
+			},
+			{
+				"part": "spectrum-ColorEditor-tools",
+				"top": -326,
+				"height": 0
+			},
+			{
+				"part": "spectrum-ColorEditor-eyedropperTip",
+				"top": -326,
+				"height": 0
+			},
+			{
+				"part": "spectrum-ColorEditor-eyedropper",
+				"top": -326,
+				"width": 0,
+				"height": 0
+			},
+			{
+				"part": "spectrum-ActionButton",
+				"top": -326,
+				"width": 0,
+				"height": 0
+			},
+			{
+				"part": "spectrum-ActionButton-icon",
+				"top": -326,
+				"width": 0,
+				"height": 0
+			},
+			{
+				"part": "spectrum-ActionButton-status",
+				"top": -326,
+				"width": 0,
+				"height": 0
+			},
+			{
+				"part": "spectrum-Tooltip-popup",
+				"top": -326,
+				"height": 0
+			},
+			{
+				"part": "spectrum-Tooltip",
+				"top": -326,
+				"height": 0
+			},
+			{
+				"part": "spectrum-Tooltip-label",
+				"top": -326,
+				"height": 0
+			},
+			{
+				"part": "spectrum-Tooltip-tip",
 				"top": -326,
 				"width": 0,
 				"height": 0
@@ -5543,23 +6278,25 @@
 			{
 				"part": "spectrum-Popover-host",
 				"top": -326,
-				"width": 0,
 				"height": 0
 			},
 			{
 				"part": "spectrum-Popover-popup",
 				"top": -326,
-				"width": 0,
 				"height": 0
 			},
 			{
 				"part": "spectrum-Popover",
 				"top": -326,
-				"width": 0,
 				"height": 0
 			},
 			{
-				"part": "spectrum-ColorField-area",
+				"part": "spectrum-ColorField-editor",
+				"top": -326,
+				"height": 0
+			},
+			{
+				"part": "spectrum-ColorEditor-area",
 				"top": -326,
 				"width": 0,
 				"height": 0
@@ -5643,7 +6380,7 @@
 				"height": 0
 			},
 			{
-				"part": "spectrum-ColorField-track",
+				"part": "spectrum-ColorEditor-track",
 				"top": -326,
 				"width": 0,
 				"height": 0
@@ -5727,7 +6464,7 @@
 				"height": 0
 			},
 			{
-				"part": "spectrum-ColorField-track",
+				"part": "spectrum-ColorEditor-track",
 				"top": -326,
 				"width": 0,
 				"height": 0
@@ -5806,6 +6543,61 @@
 			},
 			{
 				"part": "spectrum-ColorSlider-slider",
+				"top": -326,
+				"width": 0,
+				"height": 0
+			},
+			{
+				"part": "spectrum-ColorEditor-tools",
+				"top": -326,
+				"height": 0
+			},
+			{
+				"part": "spectrum-ColorEditor-eyedropperTip",
+				"top": -326,
+				"height": 0
+			},
+			{
+				"part": "spectrum-ColorEditor-eyedropper",
+				"top": -326,
+				"width": 0,
+				"height": 0
+			},
+			{
+				"part": "spectrum-ActionButton",
+				"top": -326,
+				"width": 0,
+				"height": 0
+			},
+			{
+				"part": "spectrum-ActionButton-icon",
+				"top": -326,
+				"width": 0,
+				"height": 0
+			},
+			{
+				"part": "spectrum-ActionButton-status",
+				"top": -326,
+				"width": 0,
+				"height": 0
+			},
+			{
+				"part": "spectrum-Tooltip-popup",
+				"top": -326,
+				"height": 0
+			},
+			{
+				"part": "spectrum-Tooltip",
+				"top": -326,
+				"height": 0
+			},
+			{
+				"part": "spectrum-Tooltip-label",
+				"top": -326,
+				"height": 0
+			},
+			{
+				"part": "spectrum-Tooltip-tip",
 				"top": -326,
 				"width": 0,
 				"height": 0

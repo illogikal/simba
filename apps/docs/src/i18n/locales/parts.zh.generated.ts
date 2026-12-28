@@ -31,6 +31,7 @@ import coach_indicator_zh from "../../components/coach-indicator/coach-indicator
 import coach_mark_zh from "../../components/coach-mark/coach-mark.zh";
 import code_zh from "../../components/code/code.zh";
 import color_area_zh from "../../components/color-area/color-area.zh";
+import color_editor_zh from "../../components/color-editor/color-editor.zh";
 import color_field_zh from "../../components/color-field/color-field.zh";
 import color_field_group_zh from "../../components/color-field-group/color-field-group.zh";
 import color_handle_zh from "../../components/color-handle/color-handle.zh";
@@ -166,6 +167,7 @@ export const components = {
 		"coach-mark": coach_mark_zh,
 		code: code_zh,
 		"color-area": color_area_zh,
+		"color-editor": color_editor_zh,
 		"color-field": color_field_zh,
 		"color-field-group": color_field_group_zh,
 		"color-handle": color_handle_zh,

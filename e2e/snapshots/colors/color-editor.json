@@ -1,0 +1,799 @@
+{
+	"presets": [
+		"Default",
+		"A ring for the hue",
+		"With colors to hand",
+		"Recent colors",
+		"In OKLCH",
+		"No transparency",
+		"Disabled"
+	],
+	"rows": {
+		"spectrum-ColorEditor: rgba(0, 0, 0, 0) | rgb(41, 41, 41) | rgb(41, 41, 41) | rgb(0, 0, 0)": {
+			"every preset": "light, express"
+		},
+		"spectrum-ColorEditor-area: rgba(0, 0, 0, 0) | rgb(41, 41, 41) | rgb(41, 41, 41) | rgb(0, 0, 0)": {
+			"every preset": "light, express"
+		},
+		"spectrum-ColorArea: rgba(0, 0, 0, 0) | rgba(0, 0, 0, 0.1) | rgb(41, 41, 41) | rgb(0, 0, 0)": {
+			"Default": "light, express",
+			"A ring for the hue": "light, express",
+			"With colors to hand": "light, express",
+			"Recent colors": "light, express",
+			"In OKLCH": "light, express",
+			"No transparency": "light, express"
+		},
+		"spectrum-ColorArea-gradient: rgb(0, 116, 255) | rgb(41, 41, 41) | rgb(41, 41, 41) | rgb(0, 0, 0)": {
+			"Default": "light, express",
+			"A ring for the hue": "light, express",
+			"With colors to hand": "light, express",
+			"No transparency": "light, express",
+			"Disabled": "light, express"
+		},
+		"spectrum-ColorArea-handle: rgb(255, 255, 255) | rgb(255, 255, 255) | rgb(41, 41, 41) | rgb(0, 0, 0)": {
+			"Default": "light, express",
+			"A ring for the hue": "light, express",
+			"With colors to hand": "light, express",
+			"Recent colors": "light, express",
+			"In OKLCH": "light, express",
+			"No transparency": "light, express"
+		},
+		"spectrum-ColorHandle-inner: rgb(38, 128, 235) | rgb(41, 41, 41) | rgb(41, 41, 41) | rgb(0, 0, 0)": {
+			"Default": "light ×2, express ×2",
+			"A ring for the hue": "light ×2, express ×2",
+			"With colors to hand": "light ×2, express ×2",
+			"No transparency": "light, express",
+			"Disabled": "light ×2, express ×2"
+		},
+		"spectrum-ColorLoupe: rgba(0, 0, 0, 0) | rgb(41, 41, 41) | rgb(41, 41, 41) | rgb(0, 0, 0)": {
+			"Default": "light ×3, express ×3",
+			"A ring for the hue": "light ×3, express ×3",
+			"With colors to hand": "light ×3, express ×3",
+			"Recent colors": "light ×3, express ×3",
+			"In OKLCH": "light ×3, express ×3",
+			"No transparency": "light ×2, express ×2",
+			"Disabled": "light ×3, express ×3"
+		},
+		"spectrum-ColorLoupe-shape: rgba(0, 0, 0, 0) | rgb(41, 41, 41) | rgb(41, 41, 41) | rgb(0, 0, 0)": {
+			"Default": "light ×3, express ×3",
+			"A ring for the hue": "light ×3, express ×3",
+			"With colors to hand": "light ×3, express ×3",
+			"Recent colors": "light ×3, express ×3",
+			"In OKLCH": "light ×3, express ×3",
+			"No transparency": "light ×2, express ×2",
+			"Disabled": "light ×3, express ×3"
+		},
+		"spectrum-ColorLoupe-checkerboard-background: rgba(0, 0, 0, 0) | rgb(41, 41, 41) | rgb(41, 41, 41) | rgb(255, 255, 255)": {
+			"Default": "light ×3, express ×3",
+			"A ring for the hue": "light ×3, express ×3",
+			"With colors to hand": "light ×3, express ×3",
+			"Recent colors": "light ×3, express ×3",
+			"In OKLCH": "light ×3, express ×3",
+			"No transparency": "light ×2, express ×2",
+			"Disabled": "light ×3, express ×3"
+		},
+		"spectrum-ColorLoupe-checkerboard-pattern: rgba(0, 0, 0, 0) | rgb(41, 41, 41) | rgb(41, 41, 41) | rgb(225, 225, 225)": {
+			"Default": "light ×6, express ×6",
+			"A ring for the hue": "light ×6, express ×6",
+			"With colors to hand": "light ×6, express ×6",
+			"Recent colors": "light ×6, express ×6",
+			"In OKLCH": "light ×6, express ×6",
+			"No transparency": "light ×4, express ×4",
+			"Disabled": "light ×6, express ×6"
+		},
+		"spectrum-ColorLoupe-inner-border: rgba(0, 0, 0, 0) | rgb(41, 41, 41) | rgb(41, 41, 41) | rgb(38, 128, 235)": {
+			"Default": "light ×2, express ×2",
+			"A ring for the hue": "light ×2, express ×2",
+			"With colors to hand": "light ×2, express ×2",
+			"No transparency": "light, express",
+			"Disabled": "light ×2, express ×2"
+		},
+		"spectrum-ColorLoupe-outer-border: rgba(0, 0, 0, 0) | rgb(41, 41, 41) | rgb(41, 41, 41) | none": {
+			"Default": "light ×3, express ×3",
+			"A ring for the hue": "light ×3, express ×3",
+			"With colors to hand": "light ×3, express ×3",
+			"Recent colors": "light ×3, express ×3",
+			"In OKLCH": "light ×3, express ×3",
+			"No transparency": "light ×2, express ×2",
+			"Disabled": "light ×3, express ×3"
+		},
+		"spectrum-ColorArea-slider: rgb(255, 255, 255) | rgb(157, 150, 142) | rgb(157, 150, 142) | rgb(0, 0, 0)": {
+			"Default": "light ×2, express ×2",
+			"A ring for the hue": "light ×2, express ×2",
+			"With colors to hand": "light ×2, express ×2",
+			"Recent colors": "light ×2, express ×2",
+			"In OKLCH": "light ×2, express ×2",
+			"No transparency": "light ×2, express ×2"
+		},
+		"spectrum-ColorEditor-track: rgba(0, 0, 0, 0) | rgb(41, 41, 41) | rgb(41, 41, 41) | rgb(0, 0, 0)": {
+			"Default": "light ×2, express ×2",
+			"A ring for the hue": "light, express",
+			"With colors to hand": "light ×2, express ×2",
+			"Recent colors": "light ×2, express ×2",
+			"In OKLCH": "light ×2, express ×2",
+			"No transparency": "light, express",
+			"Disabled": "light ×2, express ×2"
+		},
+		"spectrum-ColorSlider: rgba(0, 0, 0, 0) | rgb(41, 41, 41) | rgb(41, 41, 41) | rgb(0, 0, 0)": {
+			"Default": "light ×2, express ×2",
+			"A ring for the hue": "light, express",
+			"With colors to hand": "light ×2, express ×2",
+			"Recent colors": "light ×2, express ×2",
+			"In OKLCH": "light ×2, express ×2",
+			"No transparency": "light, express",
+			"Disabled": "light ×2, express ×2"
+		},
+		"spectrum-ColorSlider-checkerboard: rgb(255, 255, 255) | rgb(41, 41, 41) | rgb(41, 41, 41) | rgb(0, 0, 0)": {
+			"Default": "light ×2, express ×2",
+			"A ring for the hue": "light, express",
+			"With colors to hand": "light ×2, express ×2",
+			"Recent colors": "light ×2, express ×2",
+			"In OKLCH": "light ×2, express ×2",
+			"No transparency": "light, express"
+		},
+		"spectrum-ColorSlider-gradient: rgba(0, 0, 0, 0) | rgb(41, 41, 41) | rgb(41, 41, 41) | rgb(0, 0, 0)": {
+			"Default": "light ×2, express ×2",
+			"A ring for the hue": "light, express",
+			"With colors to hand": "light ×2, express ×2",
+			"Recent colors": "light ×2, express ×2",
+			"In OKLCH": "light ×2, express ×2",
+			"No transparency": "light, express",
+			"Disabled": "light ×2, express ×2"
+		},
+		"spectrum-ColorSlider-handle: rgb(255, 255, 255) | rgb(255, 255, 255) | rgb(41, 41, 41) | rgb(0, 0, 0)": {
+			"Default": "light ×2, express ×2",
+			"A ring for the hue": "light, express",
+			"With colors to hand": "light ×2, express ×2",
+			"Recent colors": "light ×2, express ×2",
+			"In OKLCH": "light ×2, express ×2",
+			"No transparency": "light, express"
+		},
+		"spectrum-ColorHandle-inner: rgb(0, 116, 255) | rgb(41, 41, 41) | rgb(41, 41, 41) | rgb(0, 0, 0)": {
+			"Default": "light, express",
+			"A ring for the hue": "light, express",
+			"With colors to hand": "light, express",
+			"No transparency": "light, express",
+			"Disabled": "light, express"
+		},
+		"spectrum-ColorLoupe-inner-border: rgba(0, 0, 0, 0) | rgb(41, 41, 41) | rgb(41, 41, 41) | rgb(0, 116, 255)": {
+			"Default": "light, express",
+			"A ring for the hue": "light, express",
+			"With colors to hand": "light, express",
+			"No transparency": "light, express",
+			"Disabled": "light, express"
+		},
+		"spectrum-ColorSlider-slider: rgb(255, 255, 255) | rgb(157, 150, 142) | rgb(157, 150, 142) | rgb(0, 0, 0)": {
+			"Default": "light ×2, express ×2",
+			"A ring for the hue": "light, express",
+			"With colors to hand": "light ×2, express ×2",
+			"Recent colors": "light ×2, express ×2",
+			"In OKLCH": "light ×2, express ×2",
+			"No transparency": "light, express"
+		},
+		"spectrum-ColorEditor-tools: rgba(0, 0, 0, 0) | rgb(41, 41, 41) | rgb(41, 41, 41) | rgb(0, 0, 0)": {
+			"Default": "light, express",
+			"A ring for the hue": "light, express",
+			"With colors to hand": "light, express",
+			"Recent colors": "light, express",
+			"In OKLCH": "light, express",
+			"No transparency": "light, express"
+		},
+		"spectrum-ColorEditor-eyedropperTip: rgba(0, 0, 0, 0) | rgb(41, 41, 41) | rgb(41, 41, 41) | rgb(0, 0, 0)": {
+			"Default": "light, express",
+			"A ring for the hue": "light, express",
+			"With colors to hand": "light, express",
+			"Recent colors": "light, express",
+			"In OKLCH": "light, express",
+			"No transparency": "light, express"
+		},
+		"spectrum-ColorEditor-eyedropper: rgba(0, 0, 0, 0) | rgb(41, 41, 41) | rgb(41, 41, 41) | rgb(0, 0, 0)": {
+			"Default": "light, express",
+			"A ring for the hue": "light, express",
+			"With colors to hand": "light, express",
+			"Recent colors": "light, express",
+			"In OKLCH": "light, express",
+			"No transparency": "light, express"
+		},
+		"spectrum-ActionButton: rgba(0, 0, 0, 0) | rgba(0, 0, 0, 0) | rgb(41, 41, 41) | rgb(0, 0, 0)": {
+			"Default": "light, express",
+			"A ring for the hue": "light, express",
+			"With colors to hand": "light, express",
+			"Recent colors": "light, express",
+			"In OKLCH": "light, express",
+			"No transparency": "light, express"
+		},
+		"spectrum-ActionButton-icon: rgba(0, 0, 0, 0) | rgb(41, 41, 41) | rgb(41, 41, 41) | rgb(41, 41, 41)": {
+			"Default": "light, express",
+			"A ring for the hue": "light, express",
+			"With colors to hand": "light, express",
+			"Recent colors": "light, express",
+			"In OKLCH": "light, express",
+			"No transparency": "light, express"
+		},
+		"spectrum-ActionButton-status: rgba(0, 0, 0, 0) | rgb(41, 41, 41) | rgb(41, 41, 41) | rgb(0, 0, 0)": {
+			"Default": "light, express",
+			"A ring for the hue": "light, express",
+			"With colors to hand": "light, express",
+			"Recent colors": "light, express",
+			"In OKLCH": "light, express",
+			"No transparency": "light, express"
+		},
+		"spectrum-Tooltip-popup: rgba(0, 0, 0, 0) | rgb(41, 41, 41) | rgb(41, 41, 41) | rgb(0, 0, 0)": {
+			"Default": "light, express",
+			"A ring for the hue": "light, express",
+			"With colors to hand": "light, express",
+			"Recent colors": "light, express",
+			"In OKLCH": "light, express",
+			"No transparency": "light, express"
+		},
+		"spectrum-Tooltip: rgb(80, 80, 80) | rgb(255, 255, 255) | rgb(255, 255, 255) | rgb(0, 0, 0)": {
+			"Default": "light, express",
+			"A ring for the hue": "light, express",
+			"With colors to hand": "light, express",
+			"Recent colors": "light, express",
+			"In OKLCH": "light, express",
+			"No transparency": "light, express"
+		},
+		"spectrum-Tooltip-label: rgba(0, 0, 0, 0) | rgb(255, 255, 255) | rgb(255, 255, 255) | rgb(0, 0, 0)": {
+			"Default": "light, dark, express",
+			"A ring for the hue": "light, dark, express",
+			"With colors to hand": "light, dark, express",
+			"Recent colors": "light, dark, express",
+			"In OKLCH": "light, dark, express",
+			"No transparency": "light, dark, express"
+		},
+		"spectrum-Tooltip-tip: rgb(80, 80, 80) | rgb(255, 255, 255) | rgb(255, 255, 255) | rgb(0, 0, 0)": {
+			"Default": "light, express",
+			"A ring for the hue": "light, express",
+			"With colors to hand": "light, express",
+			"Recent colors": "light, express",
+			"In OKLCH": "light, express",
+			"No transparency": "light, express"
+		},
+		"spectrum-ColorEditor: rgba(0, 0, 0, 0) | rgb(219, 219, 219) | rgb(219, 219, 219) | rgb(0, 0, 0)": {
+			"every preset": "dark"
+		},
+		"spectrum-ColorEditor-area: rgba(0, 0, 0, 0) | rgb(219, 219, 219) | rgb(219, 219, 219) | rgb(0, 0, 0)": {
+			"every preset": "dark"
+		},
+		"spectrum-ColorArea: rgba(0, 0, 0, 0) | rgba(0, 0, 0, 0.1) | rgb(219, 219, 219) | rgb(0, 0, 0)": {
+			"Default": "dark",
+			"A ring for the hue": "dark",
+			"With colors to hand": "dark",
+			"Recent colors": "dark",
+			"In OKLCH": "dark",
+			"No transparency": "dark"
+		},
+		"spectrum-ColorArea-gradient: rgb(0, 116, 255) | rgb(219, 219, 219) | rgb(219, 219, 219) | rgb(0, 0, 0)": {
+			"Default": "dark",
+			"A ring for the hue": "dark",
+			"With colors to hand": "dark",
+			"No transparency": "dark",
+			"Disabled": "dark"
+		},
+		"spectrum-ColorArea-handle: rgb(255, 255, 255) | rgb(255, 255, 255) | rgb(219, 219, 219) | rgb(0, 0, 0)": {
+			"Default": "dark",
+			"A ring for the hue": "dark",
+			"With colors to hand": "dark",
+			"Recent colors": "dark",
+			"In OKLCH": "dark",
+			"No transparency": "dark"
+		},
+		"spectrum-ColorHandle-inner: rgb(38, 128, 235) | rgb(219, 219, 219) | rgb(219, 219, 219) | rgb(0, 0, 0)": {
+			"Default": "dark ×2",
+			"A ring for the hue": "dark ×2",
+			"With colors to hand": "dark ×2",
+			"No transparency": "dark",
+			"Disabled": "dark ×2"
+		},
+		"spectrum-ColorLoupe: rgba(0, 0, 0, 0) | rgb(219, 219, 219) | rgb(219, 219, 219) | rgb(0, 0, 0)": {
+			"Default": "dark ×3",
+			"A ring for the hue": "dark ×3",
+			"With colors to hand": "dark ×3",
+			"Recent colors": "dark ×3",
+			"In OKLCH": "dark ×3",
+			"No transparency": "dark ×2",
+			"Disabled": "dark ×3"
+		},
+		"spectrum-ColorLoupe-shape: rgba(0, 0, 0, 0) | rgb(219, 219, 219) | rgb(219, 219, 219) | rgb(0, 0, 0)": {
+			"Default": "dark ×3",
+			"A ring for the hue": "dark ×3",
+			"With colors to hand": "dark ×3",
+			"Recent colors": "dark ×3",
+			"In OKLCH": "dark ×3",
+			"No transparency": "dark ×2",
+			"Disabled": "dark ×3"
+		},
+		"spectrum-ColorLoupe-checkerboard-background: rgba(0, 0, 0, 0) | rgb(219, 219, 219) | rgb(219, 219, 219) | rgb(255, 255, 255)": {
+			"Default": "dark ×3",
+			"A ring for the hue": "dark ×3",
+			"With colors to hand": "dark ×3",
+			"Recent colors": "dark ×3",
+			"In OKLCH": "dark ×3",
+			"No transparency": "dark ×2",
+			"Disabled": "dark ×3"
+		},
+		"spectrum-ColorLoupe-checkerboard-pattern: rgba(0, 0, 0, 0) | rgb(219, 219, 219) | rgb(219, 219, 219) | rgb(219, 219, 219)": {
+			"Default": "dark ×6",
+			"A ring for the hue": "dark ×6",
+			"With colors to hand": "dark ×6",
+			"Recent colors": "dark ×6",
+			"In OKLCH": "dark ×6",
+			"No transparency": "dark ×4",
+			"Disabled": "dark ×6"
+		},
+		"spectrum-ColorLoupe-inner-border: rgba(0, 0, 0, 0) | rgb(219, 219, 219) | rgb(219, 219, 219) | rgb(38, 128, 235)": {
+			"Default": "dark ×2",
+			"A ring for the hue": "dark ×2",
+			"With colors to hand": "dark ×2",
+			"No transparency": "dark",
+			"Disabled": "dark ×2"
+		},
+		"spectrum-ColorLoupe-outer-border: rgba(0, 0, 0, 0) | rgb(219, 219, 219) | rgb(219, 219, 219) | none": {
+			"Default": "dark ×3",
+			"A ring for the hue": "dark ×3",
+			"With colors to hand": "dark ×3",
+			"Recent colors": "dark ×3",
+			"In OKLCH": "dark ×3",
+			"No transparency": "dark ×2",
+			"Disabled": "dark ×3"
+		},
+		"spectrum-ColorArea-slider: rgb(59, 59, 59) | rgb(157, 150, 142) | rgb(157, 150, 142) | rgb(0, 0, 0)": {
+			"Default": "dark ×2",
+			"A ring for the hue": "dark ×2",
+			"With colors to hand": "dark ×2",
+			"Recent colors": "dark ×2",
+			"In OKLCH": "dark ×2",
+			"No transparency": "dark ×2"
+		},
+		"spectrum-ColorEditor-track: rgba(0, 0, 0, 0) | rgb(219, 219, 219) | rgb(219, 219, 219) | rgb(0, 0, 0)": {
+			"Default": "dark ×2",
+			"A ring for the hue": "dark",
+			"With colors to hand": "dark ×2",
+			"Recent colors": "dark ×2",
+			"In OKLCH": "dark ×2",
+			"No transparency": "dark",
+			"Disabled": "dark ×2"
+		},
+		"spectrum-ColorSlider: rgba(0, 0, 0, 0) | rgb(219, 219, 219) | rgb(219, 219, 219) | rgb(0, 0, 0)": {
+			"Default": "dark ×2",
+			"A ring for the hue": "dark",
+			"With colors to hand": "dark ×2",
+			"Recent colors": "dark ×2",
+			"In OKLCH": "dark ×2",
+			"No transparency": "dark",
+			"Disabled": "dark ×2"
+		},
+		"spectrum-ColorSlider-checkerboard: rgb(255, 255, 255) | rgb(219, 219, 219) | rgb(219, 219, 219) | rgb(0, 0, 0)": {
+			"Default": "dark ×2",
+			"A ring for the hue": "dark",
+			"With colors to hand": "dark ×2",
+			"Recent colors": "dark ×2",
+			"In OKLCH": "dark ×2",
+			"No transparency": "dark"
+		},
+		"spectrum-ColorSlider-gradient: rgba(0, 0, 0, 0) | rgb(219, 219, 219) | rgb(219, 219, 219) | rgb(0, 0, 0)": {
+			"Default": "dark ×2",
+			"A ring for the hue": "dark",
+			"With colors to hand": "dark ×2",
+			"Recent colors": "dark ×2",
+			"In OKLCH": "dark ×2",
+			"No transparency": "dark",
+			"Disabled": "dark ×2"
+		},
+		"spectrum-ColorSlider-handle: rgb(255, 255, 255) | rgb(255, 255, 255) | rgb(219, 219, 219) | rgb(0, 0, 0)": {
+			"Default": "dark ×2",
+			"A ring for the hue": "dark",
+			"With colors to hand": "dark ×2",
+			"Recent colors": "dark ×2",
+			"In OKLCH": "dark ×2",
+			"No transparency": "dark"
+		},
+		"spectrum-ColorHandle-inner: rgb(0, 116, 255) | rgb(219, 219, 219) | rgb(219, 219, 219) | rgb(0, 0, 0)": {
+			"Default": "dark",
+			"A ring for the hue": "dark",
+			"With colors to hand": "dark",
+			"No transparency": "dark",
+			"Disabled": "dark"
+		},
+		"spectrum-ColorLoupe-inner-border: rgba(0, 0, 0, 0) | rgb(219, 219, 219) | rgb(219, 219, 219) | rgb(0, 116, 255)": {
+			"Default": "dark",
+			"A ring for the hue": "dark",
+			"With colors to hand": "dark",
+			"No transparency": "dark",
+			"Disabled": "dark"
+		},
+		"spectrum-ColorSlider-slider: rgb(59, 59, 59) | rgb(157, 150, 142) | rgb(157, 150, 142) | rgb(0, 0, 0)": {
+			"Default": "dark ×2",
+			"A ring for the hue": "dark",
+			"With colors to hand": "dark ×2",
+			"Recent colors": "dark ×2",
+			"In OKLCH": "dark ×2",
+			"No transparency": "dark"
+		},
+		"spectrum-ColorEditor-tools: rgba(0, 0, 0, 0) | rgb(219, 219, 219) | rgb(219, 219, 219) | rgb(0, 0, 0)": {
+			"Default": "dark",
+			"A ring for the hue": "dark",
+			"With colors to hand": "dark",
+			"Recent colors": "dark",
+			"In OKLCH": "dark",
+			"No transparency": "dark"
+		},
+		"spectrum-ColorEditor-eyedropperTip: rgba(0, 0, 0, 0) | rgb(219, 219, 219) | rgb(219, 219, 219) | rgb(0, 0, 0)": {
+			"Default": "dark",
+			"A ring for the hue": "dark",
+			"With colors to hand": "dark",
+			"Recent colors": "dark",
+			"In OKLCH": "dark",
+			"No transparency": "dark"
+		},
+		"spectrum-ColorEditor-eyedropper: rgba(0, 0, 0, 0) | rgb(219, 219, 219) | rgb(219, 219, 219) | rgb(0, 0, 0)": {
+			"Default": "dark",
+			"A ring for the hue": "dark",
+			"With colors to hand": "dark",
+			"Recent colors": "dark",
+			"In OKLCH": "dark",
+			"No transparency": "dark"
+		},
+		"spectrum-ActionButton: rgba(0, 0, 0, 0) | rgba(0, 0, 0, 0) | rgb(219, 219, 219) | rgb(0, 0, 0)": {
+			"Default": "dark",
+			"A ring for the hue": "dark",
+			"With colors to hand": "dark",
+			"Recent colors": "dark",
+			"In OKLCH": "dark",
+			"No transparency": "dark"
+		},
+		"spectrum-ActionButton-icon: rgba(0, 0, 0, 0) | rgb(219, 219, 219) | rgb(219, 219, 219) | rgb(219, 219, 219)": {
+			"Default": "dark",
+			"A ring for the hue": "dark",
+			"With colors to hand": "dark",
+			"Recent colors": "dark",
+			"In OKLCH": "dark",
+			"No transparency": "dark"
+		},
+		"spectrum-ActionButton-status: rgba(0, 0, 0, 0) | rgb(219, 219, 219) | rgb(219, 219, 219) | rgb(0, 0, 0)": {
+			"Default": "dark",
+			"A ring for the hue": "dark",
+			"With colors to hand": "dark",
+			"Recent colors": "dark",
+			"In OKLCH": "dark",
+			"No transparency": "dark"
+		},
+		"spectrum-Tooltip-popup: rgba(0, 0, 0, 0) | rgb(219, 219, 219) | rgb(219, 219, 219) | rgb(0, 0, 0)": {
+			"Default": "dark",
+			"A ring for the hue": "dark",
+			"With colors to hand": "dark",
+			"Recent colors": "dark",
+			"In OKLCH": "dark",
+			"No transparency": "dark"
+		},
+		"spectrum-Tooltip: rgb(109, 109, 109) | rgb(255, 255, 255) | rgb(255, 255, 255) | rgb(0, 0, 0)": {
+			"Default": "dark",
+			"A ring for the hue": "dark",
+			"With colors to hand": "dark",
+			"Recent colors": "dark",
+			"In OKLCH": "dark",
+			"No transparency": "dark"
+		},
+		"spectrum-Tooltip-tip: rgb(109, 109, 109) | rgb(255, 255, 255) | rgb(255, 255, 255) | rgb(0, 0, 0)": {
+			"Default": "dark",
+			"A ring for the hue": "dark",
+			"With colors to hand": "dark",
+			"Recent colors": "dark",
+			"In OKLCH": "dark",
+			"No transparency": "dark"
+		},
+		"spectrum-ColorEditor-wheel: rgba(0, 0, 0, 0) | rgb(41, 41, 41) | rgb(41, 41, 41) | rgb(0, 0, 0)": {
+			"A ring for the hue": "light, express"
+		},
+		"spectrum-ColorWheel: rgba(0, 0, 0, 0) | rgb(41, 41, 41) | rgb(41, 41, 41) | rgb(0, 0, 0)": {
+			"A ring for the hue": "light, express"
+		},
+		"spectrum-ColorWheel-wheel: rgba(0, 0, 0, 0) | rgb(41, 41, 41) | rgb(41, 41, 41) | rgb(0, 0, 0)": {
+			"A ring for the hue": "light, express"
+		},
+		"spectrum-ColorWheel-border: rgba(0, 0, 0, 0.15) | rgb(41, 41, 41) | rgb(41, 41, 41) | rgb(0, 0, 0)": {
+			"A ring for the hue": "light, express"
+		},
+		"spectrum-ColorWheel-handle: rgb(255, 255, 255) | rgb(255, 255, 255) | rgb(41, 41, 41) | rgb(0, 0, 0)": {
+			"A ring for the hue": "light, express"
+		},
+		"spectrum-ColorWheel-slider: rgb(255, 255, 255) | rgb(157, 150, 142) | rgb(157, 150, 142) | rgb(0, 0, 0)": {
+			"A ring for the hue": "light, express"
+		},
+		"spectrum-ColorWheel-inner: rgba(0, 0, 0, 0) | rgb(41, 41, 41) | rgb(41, 41, 41) | rgb(0, 0, 0)": {
+			"A ring for the hue": "light, express"
+		},
+		"spectrum-ColorEditor-wheel: rgba(0, 0, 0, 0) | rgb(219, 219, 219) | rgb(219, 219, 219) | rgb(0, 0, 0)": {
+			"A ring for the hue": "dark"
+		},
+		"spectrum-ColorWheel: rgba(0, 0, 0, 0) | rgb(219, 219, 219) | rgb(219, 219, 219) | rgb(0, 0, 0)": {
+			"A ring for the hue": "dark"
+		},
+		"spectrum-ColorWheel-wheel: rgba(0, 0, 0, 0) | rgb(219, 219, 219) | rgb(219, 219, 219) | rgb(0, 0, 0)": {
+			"A ring for the hue": "dark"
+		},
+		"spectrum-ColorWheel-border: rgba(0, 0, 0, 0.15) | rgb(219, 219, 219) | rgb(219, 219, 219) | rgb(0, 0, 0)": {
+			"A ring for the hue": "dark"
+		},
+		"spectrum-ColorWheel-handle: rgb(255, 255, 255) | rgb(255, 255, 255) | rgb(219, 219, 219) | rgb(0, 0, 0)": {
+			"A ring for the hue": "dark"
+		},
+		"spectrum-ColorWheel-slider: rgb(59, 59, 59) | rgb(157, 150, 142) | rgb(157, 150, 142) | rgb(0, 0, 0)": {
+			"A ring for the hue": "dark"
+		},
+		"spectrum-ColorWheel-inner: rgba(0, 0, 0, 0) | rgb(219, 219, 219) | rgb(219, 219, 219) | rgb(0, 0, 0)": {
+			"A ring for the hue": "dark"
+		},
+		"spectrum-ColorEditor-palette: rgba(0, 0, 0, 0) | rgb(41, 41, 41) | rgb(41, 41, 41) | rgb(0, 0, 0)": {
+			"With colors to hand": "light, express"
+		},
+		"spectrum-SwatchGroup-item: rgba(0, 0, 0, 0) | rgb(41, 41, 41) | rgb(41, 41, 41) | rgb(0, 0, 0)": {
+			"With colors to hand": "light ×4, express ×4",
+			"Recent colors": "light ×2, express ×2"
+		},
+		"spectrum-Swatch-fill: rgba(0, 0, 0, 0) | rgb(41, 41, 41) | rgb(41, 41, 41) | rgb(0, 0, 0)": {
+			"With colors to hand": "light ×5, express ×5",
+			"Recent colors": "light ×3, express ×3"
+		},
+		"spectrum-SwatchGroup-item: rgb(255, 255, 255) | rgb(41, 41, 41) | rgb(41, 41, 41) | rgb(0, 0, 0)": {
+			"With colors to hand": "light, express",
+			"Recent colors": "light, express"
+		},
+		"spectrum-ColorEditor-palette: rgba(0, 0, 0, 0) | rgb(219, 219, 219) | rgb(219, 219, 219) | rgb(0, 0, 0)": {
+			"With colors to hand": "dark"
+		},
+		"spectrum-SwatchGroup-item: rgba(0, 0, 0, 0) | rgb(219, 219, 219) | rgb(219, 219, 219) | rgb(0, 0, 0)": {
+			"With colors to hand": "dark ×4",
+			"Recent colors": "dark ×2"
+		},
+		"spectrum-Swatch-fill: rgba(0, 0, 0, 0) | rgb(219, 219, 219) | rgb(219, 219, 219) | rgb(0, 0, 0)": {
+			"With colors to hand": "dark ×5",
+			"Recent colors": "dark ×3"
+		},
+		"spectrum-SwatchGroup-item: rgb(17, 17, 17) | rgb(219, 219, 219) | rgb(219, 219, 219) | rgb(0, 0, 0)": {
+			"With colors to hand": "dark",
+			"Recent colors": "dark"
+		},
+		"spectrum-ColorEditor-recent: rgba(0, 0, 0, 0) | rgb(41, 41, 41) | rgb(41, 41, 41) | rgb(0, 0, 0)": {
+			"Recent colors": "light, express"
+		},
+		"spectrum-ColorEditor-heading: rgba(0, 0, 0, 0) | rgb(80, 80, 80) | rgb(80, 80, 80) | rgb(0, 0, 0)": {
+			"Recent colors": "light, express"
+		},
+		"spectrum-ColorEditor-recentColors: rgba(0, 0, 0, 0) | rgb(41, 41, 41) | rgb(41, 41, 41) | rgb(0, 0, 0)": {
+			"Recent colors": "light, express"
+		},
+		"spectrum-ColorArea-gradient: rgb(255, 107, 0) | rgb(41, 41, 41) | rgb(41, 41, 41) | rgb(0, 0, 0)": {
+			"Recent colors": "light, express"
+		},
+		"spectrum-ColorHandle-inner: rgb(232, 131, 58) | rgb(41, 41, 41) | rgb(41, 41, 41) | rgb(0, 0, 0)": {
+			"Recent colors": "light ×2, express ×2"
+		},
+		"spectrum-ColorLoupe-inner-border: rgba(0, 0, 0, 0) | rgb(41, 41, 41) | rgb(41, 41, 41) | rgb(232, 131, 58)": {
+			"Recent colors": "light ×2, express ×2"
+		},
+		"spectrum-ColorHandle-inner: rgb(255, 107, 0) | rgb(41, 41, 41) | rgb(41, 41, 41) | rgb(0, 0, 0)": {
+			"Recent colors": "light, express"
+		},
+		"spectrum-ColorLoupe-inner-border: rgba(0, 0, 0, 0) | rgb(41, 41, 41) | rgb(41, 41, 41) | rgb(255, 107, 0)": {
+			"Recent colors": "light, express"
+		},
+		"spectrum-ColorEditor-recent: rgba(0, 0, 0, 0) | rgb(219, 219, 219) | rgb(219, 219, 219) | rgb(0, 0, 0)": {
+			"Recent colors": "dark"
+		},
+		"spectrum-ColorEditor-heading: rgba(0, 0, 0, 0) | rgb(175, 175, 175) | rgb(175, 175, 175) | rgb(0, 0, 0)": {
+			"Recent colors": "dark"
+		},
+		"spectrum-ColorEditor-recentColors: rgba(0, 0, 0, 0) | rgb(219, 219, 219) | rgb(219, 219, 219) | rgb(0, 0, 0)": {
+			"Recent colors": "dark"
+		},
+		"spectrum-ColorArea-gradient: rgb(255, 107, 0) | rgb(219, 219, 219) | rgb(219, 219, 219) | rgb(0, 0, 0)": {
+			"Recent colors": "dark"
+		},
+		"spectrum-ColorHandle-inner: rgb(232, 131, 58) | rgb(219, 219, 219) | rgb(219, 219, 219) | rgb(0, 0, 0)": {
+			"Recent colors": "dark ×2"
+		},
+		"spectrum-ColorLoupe-inner-border: rgba(0, 0, 0, 0) | rgb(219, 219, 219) | rgb(219, 219, 219) | rgb(232, 131, 58)": {
+			"Recent colors": "dark ×2"
+		},
+		"spectrum-ColorHandle-inner: rgb(255, 107, 0) | rgb(219, 219, 219) | rgb(219, 219, 219) | rgb(0, 0, 0)": {
+			"Recent colors": "dark"
+		},
+		"spectrum-ColorLoupe-inner-border: rgba(0, 0, 0, 0) | rgb(219, 219, 219) | rgb(219, 219, 219) | rgb(255, 107, 0)": {
+			"Recent colors": "dark"
+		},
+		"spectrum-ColorArea-gradient: rgba(0, 0, 0, 0) | rgb(41, 41, 41) | rgb(41, 41, 41) | rgb(0, 0, 0)": {
+			"In OKLCH": "light, express"
+		},
+		"spectrum-ColorArea-canvas: rgba(0, 0, 0, 0) | rgb(41, 41, 41) | rgb(41, 41, 41) | rgb(0, 0, 0)": {
+			"In OKLCH": "light, express"
+		},
+		"spectrum-ColorHandle-inner: rgb(77, 95, 156) | rgb(41, 41, 41) | rgb(41, 41, 41) | rgb(0, 0, 0)": {
+			"In OKLCH": "light ×2, express ×2"
+		},
+		"spectrum-ColorLoupe-inner-border: rgba(0, 0, 0, 0) | rgb(41, 41, 41) | rgb(41, 41, 41) | rgb(77, 95, 156)": {
+			"In OKLCH": "light ×2, express ×2"
+		},
+		"spectrum-ColorHandle-inner: rgb(121, 151, 255) | rgb(41, 41, 41) | rgb(41, 41, 41) | rgb(0, 0, 0)": {
+			"In OKLCH": "light, express"
+		},
+		"spectrum-ColorLoupe-inner-border: rgba(0, 0, 0, 0) | rgb(41, 41, 41) | rgb(41, 41, 41) | rgb(121, 151, 255)": {
+			"In OKLCH": "light, express"
+		},
+		"spectrum-ColorEditor-space: rgba(0, 0, 0, 0) | rgb(41, 41, 41) | rgb(41, 41, 41) | rgb(0, 0, 0)": {
+			"In OKLCH": "light, express"
+		},
+		"spectrum-FieldLabel: rgba(0, 0, 0, 0) | rgb(80, 80, 80) | rgb(80, 80, 80) | rgb(0, 0, 0)": {
+			"In OKLCH": "light, express"
+		},
+		"spectrum-Picker: rgb(233, 233, 233) | rgb(143, 143, 143) | rgb(41, 41, 41) | rgb(0, 0, 0)": {
+			"In OKLCH": "light, express"
+		},
+		"spectrum-Picker-label: rgba(0, 0, 0, 0) | rgb(41, 41, 41) | rgb(41, 41, 41) | rgb(0, 0, 0)": {
+			"In OKLCH": "light, express"
+		},
+		"spectrum-Picker-menuIcon: rgba(0, 0, 0, 0) | rgb(41, 41, 41) | rgb(41, 41, 41) | rgb(41, 41, 41)": {
+			"In OKLCH": "light, express"
+		},
+		"spectrum-UIIcon--large: rgba(0, 0, 0, 0) | rgb(41, 41, 41) | rgb(41, 41, 41) | rgb(41, 41, 41)": {
+			"In OKLCH": "light, express"
+		},
+		"spectrum-UIIcon--medium: rgba(0, 0, 0, 0) | rgb(41, 41, 41) | rgb(41, 41, 41) | rgb(41, 41, 41)": {
+			"In OKLCH": "light, express"
+		},
+		"spectrum-Popover-host: rgba(0, 0, 0, 0) | rgb(41, 41, 41) | rgb(41, 41, 41) | rgb(0, 0, 0)": {
+			"In OKLCH": "light, express"
+		},
+		"spectrum-Popover-popup: rgba(0, 0, 0, 0) | rgb(41, 41, 41) | rgb(41, 41, 41) | rgb(0, 0, 0)": {
+			"In OKLCH": "light, express"
+		},
+		"spectrum-Popover: rgb(255, 255, 255) | rgb(198, 198, 198) | rgb(41, 41, 41) | rgb(0, 0, 0)": {
+			"In OKLCH": "light, express"
+		},
+		"spectrum-Picker-menu: rgba(0, 0, 0, 0) | rgb(41, 41, 41) | rgb(41, 41, 41) | rgb(0, 0, 0)": {
+			"In OKLCH": "light, express"
+		},
+		"spectrum-Menu-item: rgba(0, 0, 0, 0) | rgb(41, 41, 41) | rgb(41, 41, 41) | rgb(0, 0, 0)": {
+			"In OKLCH": "light ×3, express ×3"
+		},
+		"spectrum-Menu-itemCheckbox: rgba(0, 0, 0, 0) | rgb(41, 41, 41) | rgb(41, 41, 41) | rgb(0, 0, 0)": {
+			"In OKLCH": "light ×3, express ×3"
+		},
+		"spectrum-Checkbox-box: rgba(0, 0, 0, 0) | rgb(41, 41, 41) | rgb(41, 41, 41) | rgb(0, 0, 0)": {
+			"In OKLCH": "light ×3, express ×3"
+		},
+		"spectrum-Checkbox-checkmark: rgba(0, 0, 0, 0) | rgb(248, 248, 248) | rgb(248, 248, 248) | rgb(248, 248, 248)": {
+			"In OKLCH": "light ×3, express ×3"
+		},
+		"spectrum-UIIcon--large: rgba(0, 0, 0, 0) | rgb(248, 248, 248) | rgb(248, 248, 248) | rgb(248, 248, 248)": {
+			"In OKLCH": "light ×3, express ×3"
+		},
+		"spectrum-UIIcon--medium: rgba(0, 0, 0, 0) | rgb(248, 248, 248) | rgb(248, 248, 248) | rgb(248, 248, 248)": {
+			"In OKLCH": "light ×3, express ×3"
+		},
+		"spectrum-Menu-itemLabel: rgba(0, 0, 0, 0) | rgb(41, 41, 41) | rgb(41, 41, 41) | rgb(0, 0, 0)": {
+			"In OKLCH": "light ×3, express ×3"
+		},
+		"spectrum-Menu-checkmark: rgba(0, 0, 0, 0) | rgb(59, 99, 251) | rgb(59, 99, 251) | rgb(59, 99, 251)": {
+			"In OKLCH": "light, express"
+		},
+		"spectrum-UIIcon--large: rgba(0, 0, 0, 0) | rgb(59, 99, 251) | rgb(59, 99, 251) | rgb(59, 99, 251)": {
+			"In OKLCH": "light, express"
+		},
+		"spectrum-UIIcon--medium: rgba(0, 0, 0, 0) | rgb(59, 99, 251) | rgb(59, 99, 251) | rgb(59, 99, 251)": {
+			"In OKLCH": "light, express"
+		},
+		"spectrum-ColorArea-gradient: rgba(0, 0, 0, 0) | rgb(219, 219, 219) | rgb(219, 219, 219) | rgb(0, 0, 0)": {
+			"In OKLCH": "dark"
+		},
+		"spectrum-ColorArea-canvas: rgba(0, 0, 0, 0) | rgb(219, 219, 219) | rgb(219, 219, 219) | rgb(0, 0, 0)": {
+			"In OKLCH": "dark"
+		},
+		"spectrum-ColorHandle-inner: rgb(77, 95, 156) | rgb(219, 219, 219) | rgb(219, 219, 219) | rgb(0, 0, 0)": {
+			"In OKLCH": "dark ×2"
+		},
+		"spectrum-ColorLoupe-inner-border: rgba(0, 0, 0, 0) | rgb(219, 219, 219) | rgb(219, 219, 219) | rgb(77, 95, 156)": {
+			"In OKLCH": "dark ×2"
+		},
+		"spectrum-ColorHandle-inner: rgb(121, 151, 255) | rgb(219, 219, 219) | rgb(219, 219, 219) | rgb(0, 0, 0)": {
+			"In OKLCH": "dark"
+		},
+		"spectrum-ColorLoupe-inner-border: rgba(0, 0, 0, 0) | rgb(219, 219, 219) | rgb(219, 219, 219) | rgb(121, 151, 255)": {
+			"In OKLCH": "dark"
+		},
+		"spectrum-ColorEditor-space: rgba(0, 0, 0, 0) | rgb(219, 219, 219) | rgb(219, 219, 219) | rgb(0, 0, 0)": {
+			"In OKLCH": "dark"
+		},
+		"spectrum-FieldLabel: rgba(0, 0, 0, 0) | rgb(175, 175, 175) | rgb(175, 175, 175) | rgb(0, 0, 0)": {
+			"In OKLCH": "dark"
+		},
+		"spectrum-Picker: rgb(44, 44, 44) | rgb(109, 109, 109) | rgb(219, 219, 219) | rgb(0, 0, 0)": {
+			"In OKLCH": "dark"
+		},
+		"spectrum-Picker-label: rgba(0, 0, 0, 0) | rgb(219, 219, 219) | rgb(219, 219, 219) | rgb(0, 0, 0)": {
+			"In OKLCH": "dark"
+		},
+		"spectrum-Picker-menuIcon: rgba(0, 0, 0, 0) | rgb(219, 219, 219) | rgb(219, 219, 219) | rgb(219, 219, 219)": {
+			"In OKLCH": "dark"
+		},
+		"spectrum-UIIcon--large: rgba(0, 0, 0, 0) | rgb(219, 219, 219) | rgb(219, 219, 219) | rgb(219, 219, 219)": {
+			"In OKLCH": "dark"
+		},
+		"spectrum-UIIcon--medium: rgba(0, 0, 0, 0) | rgb(219, 219, 219) | rgb(219, 219, 219) | rgb(219, 219, 219)": {
+			"In OKLCH": "dark"
+		},
+		"spectrum-Popover-host: rgba(0, 0, 0, 0) | rgb(219, 219, 219) | rgb(219, 219, 219) | rgb(0, 0, 0)": {
+			"In OKLCH": "dark"
+		},
+		"spectrum-Popover-popup: rgba(0, 0, 0, 0) | rgb(219, 219, 219) | rgb(219, 219, 219) | rgb(0, 0, 0)": {
+			"In OKLCH": "dark"
+		},
+		"spectrum-Popover: rgb(34, 34, 34) | rgb(68, 68, 68) | rgb(219, 219, 219) | rgb(0, 0, 0)": {
+			"In OKLCH": "dark"
+		},
+		"spectrum-Picker-menu: rgba(0, 0, 0, 0) | rgb(219, 219, 219) | rgb(219, 219, 219) | rgb(0, 0, 0)": {
+			"In OKLCH": "dark"
+		},
+		"spectrum-Menu-item: rgba(0, 0, 0, 0) | rgb(219, 219, 219) | rgb(219, 219, 219) | rgb(0, 0, 0)": {
+			"In OKLCH": "dark ×3"
+		},
+		"spectrum-Menu-itemCheckbox: rgba(0, 0, 0, 0) | rgb(219, 219, 219) | rgb(219, 219, 219) | rgb(0, 0, 0)": {
+			"In OKLCH": "dark ×3"
+		},
+		"spectrum-Checkbox-box: rgba(0, 0, 0, 0) | rgb(219, 219, 219) | rgb(219, 219, 219) | rgb(0, 0, 0)": {
+			"In OKLCH": "dark ×3"
+		},
+		"spectrum-Checkbox-checkmark: rgba(0, 0, 0, 0) | rgb(27, 27, 27) | rgb(27, 27, 27) | rgb(27, 27, 27)": {
+			"In OKLCH": "dark ×3"
+		},
+		"spectrum-UIIcon--large: rgba(0, 0, 0, 0) | rgb(27, 27, 27) | rgb(27, 27, 27) | rgb(27, 27, 27)": {
+			"In OKLCH": "dark ×3"
+		},
+		"spectrum-UIIcon--medium: rgba(0, 0, 0, 0) | rgb(27, 27, 27) | rgb(27, 27, 27) | rgb(27, 27, 27)": {
+			"In OKLCH": "dark ×3"
+		},
+		"spectrum-Menu-itemLabel: rgba(0, 0, 0, 0) | rgb(219, 219, 219) | rgb(219, 219, 219) | rgb(0, 0, 0)": {
+			"In OKLCH": "dark ×3"
+		},
+		"spectrum-Menu-checkmark: rgba(0, 0, 0, 0) | rgb(86, 129, 255) | rgb(86, 129, 255) | rgb(86, 129, 255)": {
+			"In OKLCH": "dark"
+		},
+		"spectrum-UIIcon--large: rgba(0, 0, 0, 0) | rgb(86, 129, 255) | rgb(86, 129, 255) | rgb(86, 129, 255)": {
+			"In OKLCH": "dark"
+		},
+		"spectrum-UIIcon--medium: rgba(0, 0, 0, 0) | rgb(86, 129, 255) | rgb(86, 129, 255) | rgb(86, 129, 255)": {
+			"In OKLCH": "dark"
+		},
+		"spectrum-ColorArea: rgb(233, 233, 233) | rgb(41, 41, 41) | rgb(41, 41, 41) | rgb(0, 0, 0)": {
+			"Disabled": "light, express"
+		},
+		"spectrum-ColorArea-handle: rgb(233, 233, 233) | rgb(198, 198, 198) | rgb(41, 41, 41) | rgb(0, 0, 0)": {
+			"Disabled": "light, express"
+		},
+		"spectrum-ColorArea-slider: rgba(0, 0, 0, 0) | rgba(118, 118, 118, 0.3) | rgb(197, 197, 197) | rgb(0, 0, 0)": {
+			"Disabled": "light ×2, dark ×2, express ×2"
+		},
+		"spectrum-ColorSlider-checkerboard: rgb(233, 233, 233) | rgb(41, 41, 41) | rgb(41, 41, 41) | rgb(0, 0, 0)": {
+			"Disabled": "light ×2, express ×2"
+		},
+		"spectrum-ColorSlider-handle: rgb(233, 233, 233) | rgb(198, 198, 198) | rgb(41, 41, 41) | rgb(0, 0, 0)": {
+			"Disabled": "light ×2, express ×2"
+		},
+		"spectrum-ColorSlider-slider: rgba(0, 0, 0, 0) | rgba(118, 118, 118, 0.3) | rgb(197, 197, 197) | rgb(0, 0, 0)": {
+			"Disabled": "light ×2, dark ×2, express ×2"
+		},
+		"spectrum-ColorArea: rgb(44, 44, 44) | rgb(219, 219, 219) | rgb(219, 219, 219) | rgb(0, 0, 0)": {
+			"Disabled": "dark"
+		},
+		"spectrum-ColorArea-handle: rgb(44, 44, 44) | rgb(68, 68, 68) | rgb(219, 219, 219) | rgb(0, 0, 0)": {
+			"Disabled": "dark"
+		},
+		"spectrum-ColorSlider-checkerboard: rgb(44, 44, 44) | rgb(219, 219, 219) | rgb(219, 219, 219) | rgb(0, 0, 0)": {
+			"Disabled": "dark ×2"
+		},
+		"spectrum-ColorSlider-handle: rgb(44, 44, 44) | rgb(68, 68, 68) | rgb(219, 219, 219) | rgb(0, 0, 0)": {
+			"Disabled": "dark ×2"
+		}
+	}
+}

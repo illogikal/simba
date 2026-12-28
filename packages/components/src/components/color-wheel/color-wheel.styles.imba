@@ -156,10 +156,16 @@ global css .spectrum-ColorWheel-border
 
 # What is nested inside a wheel — a color area, usually — sits in the hole, as the square that
 # fits inside the circle: the diameter less the ring, over the square root of two.
+# Spectrum's own rule above also pins the far edges (`inset… 0`) with `margin: auto`; left in
+# place, those pulled the square off the middle by a quarter of the difference between it and the
+# half-wheel — 2px at 240px, 8px when the wheel is drawn bigger than its square needs.
 global css .spectrum-ColorWheel-host .spectrum-ColorWheel-inner
 	position: absolute
 	inset-block-start: 50%
 	inset-inline-start: 50%
+	inset-block-end: auto
+	inset-inline-end: auto
+	margin: 0
 	transform: translate(-50%, -50%)
 	display: flex
 	align-items: center

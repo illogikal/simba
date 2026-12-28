@@ -8,8 +8,9 @@
  *   import { registerSpinners, SPINNER_NAMES } from 'simba/spinners'
  *
  * The drawings are cut down to drawing and SMIL elements and take the text's color
- * (tools/spinners.ts writes spinners.generated.ts). Two copies of a spinner whose parts start
- * each other (`begin="spinner_qFRN.end"`) share those ids, so they run in step.
+ * (tools/spinners.ts writes spinners.generated.ts). Each Icon gives its copy's ids a prefix of
+ * its own (`scopeIds`), timings like `begin="spinner_qFRN.end"` included, so two of the same
+ * spinner on a page neither share ids nor start each other.
  */
 import { getIconPack, type IconPack, inlineIconPack, registerIconPack } from "./icon-packs";
 import { SPINNERS } from "./spinners.generated";

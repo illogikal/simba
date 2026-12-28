@@ -8,6 +8,7 @@
 		"More than one country",
 		"Phone country code",
 		"Currency",
+		"Languages in their own names",
 		"Without flags"
 	],
 	"rows": {
@@ -68,6 +69,7 @@
 			"More than one country": "light ×250, express ×250",
 			"Phone country code": "light ×245, express ×245",
 			"Currency": "light ×156, express ×156",
+			"Languages in their own names": "light ×190, express ×190",
 			"Without flags": "light ×250, express ×250"
 		},
 		"spectrum-Menu-itemCheckbox: rgba(0, 0, 0, 0) | rgb(41, 41, 41) | rgb(41, 41, 41) | rgb(0, 0, 0)": {
@@ -79,6 +81,7 @@
 			"More than one country": "light ×250, express ×250",
 			"Phone country code": "light ×245, express ×245",
 			"Currency": "light ×156, express ×156",
+			"Languages in their own names": "light ×190, express ×190",
 			"Without flags": "light ×250, express ×250"
 		},
 		"spectrum-Checkbox-box: rgba(0, 0, 0, 0) | rgb(41, 41, 41) | rgb(41, 41, 41) | rgb(0, 0, 0)": {
@@ -90,6 +93,7 @@
 			"More than one country": "light ×250, express ×250",
 			"Phone country code": "light ×245, express ×245",
 			"Currency": "light ×156, express ×156",
+			"Languages in their own names": "light ×190, express ×190",
 			"Without flags": "light ×250, express ×250"
 		},
 		"spectrum-Checkbox-checkmark: rgba(0, 0, 0, 0) | rgb(248, 248, 248) | rgb(248, 248, 248) | rgb(248, 248, 248)": {
@@ -101,6 +105,7 @@
 			"More than one country": "light ×250, express ×250",
 			"Phone country code": "light ×245, express ×245",
 			"Currency": "light ×156, express ×156",
+			"Languages in their own names": "light ×190, express ×190",
 			"Without flags": "light ×250, express ×250"
 		},
 		"spectrum-UIIcon--large: rgba(0, 0, 0, 0) | rgb(248, 248, 248) | rgb(248, 248, 248) | rgb(248, 248, 248)": {
@@ -112,6 +117,7 @@
 			"More than one country": "light ×250, express ×250",
 			"Phone country code": "light ×245, express ×245",
 			"Currency": "light ×156, express ×156",
+			"Languages in their own names": "light ×190, express ×190",
 			"Without flags": "light ×250, express ×250"
 		},
 		"spectrum-UIIcon--medium: rgba(0, 0, 0, 0) | rgb(248, 248, 248) | rgb(248, 248, 248) | rgb(248, 248, 248)": {
@@ -123,6 +129,7 @@
 			"More than one country": "light ×250, express ×250",
 			"Phone country code": "light ×245, express ×245",
 			"Currency": "light ×156, express ×156",
+			"Languages in their own names": "light ×190, express ×190",
 			"Without flags": "light ×250, express ×250"
 		},
 		"spectrum-Menu-itemIcon: rgba(0, 0, 0, 0) | rgb(41, 41, 41) | rgb(41, 41, 41) | rgb(41, 41, 41)": {
@@ -142,6 +149,7 @@
 			"More than one country": "light ×250, express ×250",
 			"Phone country code": "light ×245, express ×245",
 			"Currency": "light ×156, express ×156",
+			"Languages in their own names": "light ×190, express ×190",
 			"Without flags": "light ×250, express ×250"
 		},
 		"spectrum-DataPicker-host: rgba(0, 0, 0, 0) | rgb(219, 219, 219) | rgb(219, 219, 219) | rgb(0, 0, 0)": {
@@ -201,6 +209,7 @@
 			"More than one country": "dark ×250",
 			"Phone country code": "dark ×245",
 			"Currency": "dark ×156",
+			"Languages in their own names": "dark ×190",
 			"Without flags": "dark ×250"
 		},
 		"spectrum-Menu-itemCheckbox: rgba(0, 0, 0, 0) | rgb(219, 219, 219) | rgb(219, 219, 219) | rgb(0, 0, 0)": {
@@ -212,6 +221,7 @@
 			"More than one country": "dark ×250",
 			"Phone country code": "dark ×245",
 			"Currency": "dark ×156",
+			"Languages in their own names": "dark ×190",
 			"Without flags": "dark ×250"
 		},
 		"spectrum-Checkbox-box: rgba(0, 0, 0, 0) | rgb(219, 219, 219) | rgb(219, 219, 219) | rgb(0, 0, 0)": {
@@ -223,6 +233,7 @@
 			"More than one country": "dark ×250",
 			"Phone country code": "dark ×245",
 			"Currency": "dark ×156",
+			"Languages in their own names": "dark ×190",
 			"Without flags": "dark ×250"
 		},
 		"spectrum-Checkbox-checkmark: rgba(0, 0, 0, 0) | rgb(27, 27, 27) | rgb(27, 27, 27) | rgb(27, 27, 27)": {
@@ -234,6 +245,7 @@
 			"More than one country": "dark ×250",
 			"Phone country code": "dark ×245",
 			"Currency": "dark ×156",
+			"Languages in their own names": "dark ×190",
 			"Without flags": "dark ×250"
 		},
 		"spectrum-UIIcon--large: rgba(0, 0, 0, 0) | rgb(27, 27, 27) | rgb(27, 27, 27) | rgb(27, 27, 27)": {
@@ -245,6 +257,7 @@
 			"More than one country": "dark ×250",
 			"Phone country code": "dark ×245",
 			"Currency": "dark ×156",
+			"Languages in their own names": "dark ×190",
 			"Without flags": "dark ×250"
 		},
 		"spectrum-UIIcon--medium: rgba(0, 0, 0, 0) | rgb(27, 27, 27) | rgb(27, 27, 27) | rgb(27, 27, 27)": {
@@ -256,6 +269,7 @@
 			"More than one country": "dark ×250",
 			"Phone country code": "dark ×245",
 			"Currency": "dark ×156",
+			"Languages in their own names": "dark ×190",
 			"Without flags": "dark ×250"
 		},
 		"spectrum-Menu-itemIcon: rgba(0, 0, 0, 0) | rgb(219, 219, 219) | rgb(219, 219, 219) | rgb(219, 219, 219)": {
@@ -275,6 +289,7 @@
 			"More than one country": "dark ×250",
 			"Phone country code": "dark ×245",
 			"Currency": "dark ×156",
+			"Languages in their own names": "dark ×190",
 			"Without flags": "dark ×250"
 		},
 		"spectrum-Menu-section: rgba(0, 0, 0, 0) | rgb(41, 41, 41) | rgb(41, 41, 41) | rgb(0, 0, 0)": {
@@ -299,15 +314,18 @@
 		},
 		"spectrum-Menu-checkmark: rgba(0, 0, 0, 0) | rgb(59, 99, 251) | rgb(59, 99, 251) | rgb(59, 99, 251)": {
 			"Phone country code": "light, express",
-			"Currency": "light, express"
+			"Currency": "light, express",
+			"Languages in their own names": "light, express"
 		},
 		"spectrum-UIIcon--large: rgba(0, 0, 0, 0) | rgb(59, 99, 251) | rgb(59, 99, 251) | rgb(59, 99, 251)": {
 			"Phone country code": "light, express",
-			"Currency": "light, express"
+			"Currency": "light, express",
+			"Languages in their own names": "light, express"
 		},
 		"spectrum-UIIcon--medium: rgba(0, 0, 0, 0) | rgb(59, 99, 251) | rgb(59, 99, 251) | rgb(59, 99, 251)": {
 			"Phone country code": "light, express",
-			"Currency": "light, express"
+			"Currency": "light, express",
+			"Languages in their own names": "light, express"
 		},
 		"spectrum-ComboBox-icon: rgba(0, 0, 0, 0) | rgb(219, 219, 219) | rgb(219, 219, 219) | rgb(219, 219, 219)": {
 			"Phone country code": "dark",
@@ -315,15 +333,18 @@
 		},
 		"spectrum-Menu-checkmark: rgba(0, 0, 0, 0) | rgb(86, 129, 255) | rgb(86, 129, 255) | rgb(86, 129, 255)": {
 			"Phone country code": "dark",
-			"Currency": "dark"
+			"Currency": "dark",
+			"Languages in their own names": "dark"
 		},
 		"spectrum-UIIcon--large: rgba(0, 0, 0, 0) | rgb(86, 129, 255) | rgb(86, 129, 255) | rgb(86, 129, 255)": {
 			"Phone country code": "dark",
-			"Currency": "dark"
+			"Currency": "dark",
+			"Languages in their own names": "dark"
 		},
 		"spectrum-UIIcon--medium: rgba(0, 0, 0, 0) | rgb(86, 129, 255) | rgb(86, 129, 255) | rgb(86, 129, 255)": {
 			"Phone country code": "dark",
-			"Currency": "dark"
+			"Currency": "dark",
+			"Languages in their own names": "dark"
 		}
 	}
 }

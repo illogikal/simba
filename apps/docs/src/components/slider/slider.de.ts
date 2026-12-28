@@ -62,6 +62,14 @@ export default {
 		name: {
 			description: "Unter welchem Namen ein Formular die Zahl bzw. die beiden Zahlen sendet.",
 		},
+		hideLabel: {
+			description:
+				"Die Beschriftung benennt den Griff für Screenreader, wird aber nicht gezeigt, wie beim Suchregler eines Players.",
+		},
+		valueText: {
+			description:
+				"Was der Wert in Worten sagt, gezeigt und vorgelesen statt der Zahl: 1:12 von 3:40 statt 33. Nicht für einen Bereich.",
+		},
 	},
 	presets: {
 		fillColor: "Eigene Füllfarbe",

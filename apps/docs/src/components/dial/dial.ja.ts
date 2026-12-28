@@ -37,6 +37,13 @@ export default {
 		errorText: {
 			description: "不正なあいだ、その代わりに出す文言。",
 		},
+		hideLabel: {
+			description:
+				"ラベルはスクリーンリーダー向けにダイヤルの名前になりますが、表示はされません（プレーヤーの音量など）。",
+		},
+		unit: {
+			description: "数字の後に付けて表示し、読み上げます：% を付けると音量が 80 ではなく 80% になります。",
+		},
 	},
 	presets: {
 		default: "既定",

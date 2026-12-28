@@ -78,7 +78,7 @@
 			},
 			{
 				"part": "spectrum-ColorWheel-inner",
-				"top": 56,
+				"top": 58,
 				"width": 124,
 				"height": 124
 			}
@@ -163,49 +163,49 @@
 			},
 			{
 				"part": "spectrum-ColorWheel-inner",
-				"top": 56,
+				"top": 58,
 				"width": 124,
 				"height": 124
 			},
 			{
 				"part": "spectrum-ColorArea-host",
-				"top": 56,
+				"top": 58,
 				"width": 124,
 				"height": 124
 			},
 			{
 				"part": "spectrum-ColorArea",
-				"top": 56,
+				"top": 58,
 				"width": 124,
 				"height": 124
 			},
 			{
 				"part": "spectrum-ColorArea-gradient",
-				"top": 57,
+				"top": 59,
 				"width": 122,
 				"height": 122
 			},
 			{
 				"part": "spectrum-ColorArea-handle",
-				"top": 49,
+				"top": 51,
 				"width": 16,
 				"height": 16
 			},
 			{
 				"part": "spectrum-ColorHandle-inner",
-				"top": 51,
+				"top": 53,
 				"width": 12,
 				"height": 12
 			},
 			{
 				"part": "spectrum-ColorLoupe",
-				"top": -10,
+				"top": -8,
 				"width": 48,
 				"height": 64
 			},
 			{
 				"part": "spectrum-ColorLoupe-shape",
-				"top": -10,
+				"top": -8,
 				"width": 48,
 				"height": 64
 			},
@@ -229,25 +229,25 @@
 			},
 			{
 				"part": "spectrum-ColorLoupe-inner-border",
-				"top": -10,
+				"top": -8,
 				"width": 48,
 				"height": 64
 			},
 			{
 				"part": "spectrum-ColorLoupe-outer-border",
-				"top": -10,
+				"top": -8,
 				"width": 48,
 				"height": 64
 			},
 			{
 				"part": "spectrum-ColorArea-slider",
-				"top": 57,
+				"top": 59,
 				"width": 122,
 				"height": 122
 			},
 			{
 				"part": "spectrum-ColorArea-slider",
-				"top": 57,
+				"top": 59,
 				"width": 122,
 				"height": 122
 			}
@@ -332,7 +332,7 @@
 			},
 			{
 				"part": "spectrum-ColorWheel-inner",
-				"top": 56,
+				"top": 58,
 				"width": 124,
 				"height": 124
 			}
@@ -417,7 +417,7 @@
 			},
 			{
 				"part": "spectrum-ColorWheel-inner",
-				"top": 56,
+				"top": 58,
 				"width": 124,
 				"height": 124
 			}
@@ -502,7 +502,7 @@
 			},
 			{
 				"part": "spectrum-ColorWheel-inner",
-				"top": 60,
+				"top": 58,
 				"width": 105,
 				"height": 105
 			}
@@ -587,7 +587,7 @@
 			},
 			{
 				"part": "spectrum-ColorWheel-inner",
-				"top": 56,
+				"top": 58,
 				"width": 124,
 				"height": 124
 			}

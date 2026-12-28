@@ -13,6 +13,8 @@ export const dialDocs = defineDocs({
 		step: { type: "number", default: 1, min: 0, max: 100, step: 0.1, group: "form" },
 		label: { type: "string", default: "", example: "Volume", group: "content" },
 		showValue: { type: "boolean", default: false, group: "appearance" },
+		hideLabel: { type: "boolean", default: false, group: "appearance" },
+		unit: { type: "string", default: "", group: "content" },
 		size: { type: "enum", default: "M", group: "appearance", options: enumOptions(DIAL_SIZES) },
 		validation: { type: "enum", default: "neutral", group: "state", options: enumOptions(VALIDATION_STATES) },
 		disabled: { type: "boolean", default: false, group: "state" },

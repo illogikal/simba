@@ -14,6 +14,8 @@ export interface DialProps {
 	max: number;
 	step: number;
 	label: string;
+	hideLabel: boolean;
+	unit: string;
 	showValue: boolean;
 	size: "M" | "S";
 	validation: "valid" | "invalid" | "neutral";
