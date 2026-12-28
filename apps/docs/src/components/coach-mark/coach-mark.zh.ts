@@ -24,6 +24,13 @@ export default {
 		open: {
 			description: "卡片是否显示。导览走到这一站时出现，离开后收起。",
 		},
+		placement: {
+			description: "有锚点（所说明的元素）时，卡片放在它的哪一侧。没有空间时会翻到另一侧。",
+		},
+		anchored: {
+			description:
+				"像导览那样让标记指向一个指示器：卡片会显示在其旁边的顶层。这不是标记的属性：在代码中把元素作为 anchor 传入。",
+		},
 	},
 	presets: {
 		default: "默认",
@@ -31,6 +38,7 @@ export default {
 		alone: "单独一张",
 		mobile: "窄版",
 		shut: "收起",
+		pointing: "指向某处",
 	},
 	slots: {
 		menu: "标题旁的菜单，用来退出或跳过导览。",

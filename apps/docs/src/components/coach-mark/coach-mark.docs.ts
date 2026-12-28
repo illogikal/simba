@@ -1,4 +1,5 @@
-import { defineDocs } from "../../docs/spec";
+import { COACH_MARK_PLACEMENTS } from "simba/coach-mark";
+import { defineDocs, enumOptions } from "../../docs/spec";
 
 export const coachMarkDocs = defineDocs({
 	id: "coach-mark",
@@ -16,6 +17,9 @@ export const coachMarkDocs = defineDocs({
 		image: { type: "string", default: "", example: "/images/coach-mark.svg", group: "content" },
 		imageAlt: { type: "string", default: "", example: "A tool and its settings", group: "accessibility" },
 		mobile: { type: "boolean", default: false, group: "appearance" },
+		placement: { type: "enum", default: "bottom", group: "appearance", options: enumOptions(COACH_MARK_PLACEMENTS) },
+		// for the demo, not a field of the store: point the mark at a coach indicator (`anchor`)
+		anchored: { type: "boolean", default: false, preview: true, group: "content" },
 	},
 	presets: [
 		{ id: "default", values: { open: true } },
@@ -23,6 +27,8 @@ export const coachMarkDocs = defineDocs({
 		{ id: "withImage", values: { image: "/images/coach-mark.svg", imageAlt: "A tool and its settings" } },
 		{ id: "alone", values: { step: 0, steps: 0 } },
 		{ id: "mobile", values: { mobile: true } },
+		// beside the thing it is about, as a tour puts it
+		{ id: "pointing", values: { open: true, anchored: true, placement: "end" } },
 	],
 	slots: ["menu", "footer", "default"],
 	// A coach mark is a card with a tour's own words and buttons in it; an empty one teaches

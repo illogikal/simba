@@ -48,6 +48,13 @@ export default {
 			description:
 				"Un botón solo con icono muestra su etiqueta en un tooltip al pasar el puntero y al enfocarlo. Desactívalo si la página pone los suyos.",
 		},
+		overflow: {
+			description:
+				"Una fila demasiado estrecha pasa los botones del final a un menú Más, en vez de saltar de línea. La demostración se limita a 200 px mientras está activado.",
+		},
+		moreLabel: {
+			description: "Cómo se llama el menú Más. Vacío es la palabra de simba, en el idioma de la página.",
+		},
 	},
 	presets: {
 		default: "Predeterminado",
@@ -57,6 +64,7 @@ export default {
 		justified: "Justificado",
 		withText: "Con texto",
 		withTextCompact: "Con texto, compacto",
+		overflow: "Plegado en Más",
 	},
 	demo: {
 		bold: "Negrita",

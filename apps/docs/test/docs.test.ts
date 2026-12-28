@@ -291,7 +291,17 @@ describe("every mod hook a spec offers is read by its styles file", () => {
 		const path = join(LIB, id, `${id}.styles.imba`);
 		if (!existsSync(path)) return null;
 		const body = readFileSync(path, "utf8").split("# ==== Mod hooks")[0]!;
-		return new Set([...body.matchAll(/var\(\s*(--mod-[a-zA-Z0-9-]+)/g)].map((m) => m[1]!));
+		const found = new Set([...body.matchAll(/var\(\s*(--mod-[a-zA-Z0-9-]+)/g)].map((m) => m[1]!));
+		// a component that draws with another's rules (`# Draws with the rules of: text-field`)
+		// reads that one's hooks too, as tools/spectrum-to-imba.ts lists them for it
+		const named = /^# Draws with the rules of: (.+)$/m.exec(body)?.[1] ?? "";
+		for (const other of named
+			.split(",")
+			.map((s) => s.trim())
+			.filter(Boolean)) {
+			for (const hook of hooksOf(other) ?? []) found.add(hook);
+		}
+		return found;
 	};
 	for (const doc of docs) {
 		const mods = doc.mods ?? [];

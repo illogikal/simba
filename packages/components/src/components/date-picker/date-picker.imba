@@ -1,6 +1,9 @@
 # All of the DatePicker's styles: Spectrum's datepicker CSS — with the calendar, the text
 # field, the picker button and the popover it is built out of — copied into Imba by
 # `bun run styles`, and the tag's own rules in the file's "Local styles" section.
+# the text field's and the picker button's rules first: this component's own build on them
+import '../text-field/text-field.styles'
+import '../picker-button/picker-button.styles'
 import './date-picker.styles'
 import '../../lib/press.styles'
 import '../../lib/validation.styles'

@@ -1696,6 +1696,89 @@ describe("docs site", () => {
 		await page.close();
 	});
 
+	test("a coach mark with an anchor sits beside it in the top layer, and comes and goes with open", async () => {
+		const { page, errors } = await open("/components/coach-mark?open=true&anchored=true&placement=end");
+		const popup = page.locator(".docs-Stage-canvas .spectrum-CoachMark-popup");
+		await page.waitForFunction(() => document.querySelector(".spectrum-CoachMark-popup")?.matches(":popover-open"));
+		const [dot, card] = await Promise.all([page.locator("#docs-CoachMarkDemo-dot").boundingBox(), popup.boundingBox()]);
+		// beside it, at its end, and level with its middle
+		expect(card!.x).toBeGreaterThanOrEqual(dot!.x + dot!.width);
+		expect(Math.abs(card!.y + card!.height / 2 - (dot!.y + dot!.height / 2))).toBeLessThan(card!.height / 2);
+		// the demo's button takes it down
+		await page.locator(".docs-CoachMarkDemo-controls").getByRole("button").click();
+		await page.waitForFunction(() => !document.querySelector(".spectrum-CoachMark-popup")?.matches(":popover-open"));
+		// without an anchor it is a card in the page, as before
+		await page.goto(`${base}/components/coach-mark?open=true`);
+		await page.locator(".docs-Stage-canvas .spectrum-CoachMark-popover.is-open").waitFor();
+		expect(await page.locator(".docs-Stage-canvas .spectrum-CoachMark-popup").getAttribute("popover")).toBeNull();
+		expect(errors).toEqual([]);
+		await page.close();
+	});
+
+	test("a crumb or an avatar into the app goes through the router; one elsewhere is left to the browser", async () => {
+		const { page, errors } = await open("/components/avatar?name=Ada+Lovelace&href=%2Fcomponents%2Fbutton&size=L");
+		const inside = page.locator(".docs-Stage-canvas a.spectrum-Avatar-link");
+		expect(await inside.evaluate((a) => a.classList.contains("external"))).toBe(false);
+		// followed without reloading: the page's own marker survives the trip
+		await page.evaluate(() => {
+			(window as unknown as { stayed: boolean }).stayed = true;
+		});
+		await inside.click();
+		await page.waitForURL(/\/components\/button/);
+		expect(await page.evaluate(() => (window as unknown as { stayed?: boolean }).stayed)).toBe(true);
+		await page.goto(`${base}/components/avatar?name=Ada+Lovelace&href=https%3A%2F%2Fexample.com%2F&size=L`);
+		const outside = page.locator(".docs-Stage-canvas a.spectrum-Avatar-link");
+		expect(await outside.evaluate((a) => a.classList.contains("external"))).toBe(true);
+		// the breadcrumbs' in-page links ("#crumb-0") are the browser's too
+		await page.goto(`${base}/components/breadcrumbs`);
+		const crumb = page.locator(".docs-Stage-canvas a.spectrum-Breadcrumbs-itemLink").first();
+		expect(await crumb.evaluate((a) => a.classList.contains("external"))).toBe(true);
+		expect(errors).toEqual([]);
+		await page.close();
+	});
+
+	test("an action group with overflow folds what doesn't fit into More, and the menu presses it", async () => {
+		const { page, errors } = await open("/components/action-group?showLabels=true&overflow=true");
+		const group = page.locator(".docs-Stage-canvas .spectrum-ActionGroup-host");
+		const shown = () =>
+			group.evaluate((el) =>
+				[...el.querySelectorAll(".spectrum-ActionGroup-item")]
+					.filter((b) => b.getClientRects().length > 0)
+					.map((b) => (b as unknown as { store: { label: string } }).store.label),
+			);
+		// the demo is held to 200px: the first button stays, the other two fold
+		await page.waitForFunction(() => !!document.querySelector(".spectrum-ActionGroup-more")?.getClientRects().length);
+		expect(await shown()).toEqual(["Bold"]);
+		// nothing sticks out of the row
+		const [row, more] = await Promise.all([
+			group.boundingBox(),
+			group.locator(".spectrum-ActionGroup-more").boundingBox(),
+		]);
+		expect(more!.x + more!.width).toBeLessThanOrEqual(row!.x + row!.width + 1);
+		const moreButton = group.getByRole("button", { name: "More" });
+		await moreButton.click();
+		const rows = page.getByRole("menuitemcheckbox");
+		await rows.first().waitFor();
+		expect(await rows.allInnerTexts()).toEqual(["Italic", "Underline"]);
+		// picking a row presses the folded button: its own click arrives
+		await page.evaluate(() => {
+			const italic = [...document.querySelectorAll(".docs-Stage-canvas .spectrum-ActionGroup-item")].find(
+				(b) => (b as unknown as { store: { label: string } }).store.label === "Italic",
+			);
+			italic?.querySelector("button")?.addEventListener("click", () => {
+				(window as unknown as { pressed: string }).pressed = "Italic";
+			});
+		});
+		await rows.first().click();
+		await page.waitForFunction(() => (window as unknown as { pressed?: string }).pressed === "Italic");
+		// wider again, everything comes back and the menu goes
+		await page.goto(`${base}/components/action-group?showLabels=true`);
+		await page.locator(".docs-Stage-canvas .spectrum-ActionGroup-item").first().waitFor();
+		expect(await page.locator(".docs-Stage-canvas .spectrum-ActionGroup-more").count()).toBe(0);
+		expect(errors).toEqual([]);
+		await page.close();
+	});
+
 	test("an icon-only button in an action group shows its label as a tooltip, once", async () => {
 		const { page, errors } = await open("/components/action-group?iconOnly=true");
 		const button = page.locator(".docs-Stage-canvas .spectrum-ActionButton").first();
@@ -3201,6 +3284,15 @@ describe("Audio player behaviour in the page", () => {
 			name.boundingBox(),
 		]);
 		expect(text!.x + text!.width).toBeLessThanOrEqual(zone!.x + zone!.width);
+		// Reset takes the player back to the example, and the zone lets go of the file too
+		await page.getByRole("button", { name: /^reset$/i }).click();
+		await page.waitForFunction(() =>
+			document
+				.querySelector(".docs-Stage-canvas .spectrum-AudioPlayer audio")
+				?.getAttribute("src")
+				?.endsWith("tone.wav"),
+		);
+		await page.locator(".docs-FileDrop .spectrum-DropZone-filled").waitFor({ state: "detached", timeout: 3000 });
 		expect(errors).toEqual([]);
 		await page.close();
 	});

@@ -1,5 +1,6 @@
 import { types } from 'mobx-state-tree'
 import { storeActions, storeFactory } from '../../lib/store-tag'
+import { strings } from '../../lib/strings'
 
 export const ACTION_GROUP_SIZES = ['XS', 'S', 'M', 'L', 'XL']
 
@@ -33,11 +34,22 @@ export const ActionGroupStore = types.model('ActionGroupStore', {
 	# An icon-only button in the group shows its label in a Tooltip on hover and focus, so the
 	# words a screen reader hears can be seen too. Off for a page that sets its own tooltips.
 	tooltips: types.optional(types.boolean, yes)
+	# A row that is too narrow folds the buttons from the end into a "More" menu, rather than
+	# wrapping onto a second line. Not for a vertical group, which has no width to run out of.
+	overflow: types.optional(types.boolean, no)
+	# What the "More" menu is called. Empty is simba's own word for it, in the page's language.
+	moreLabel: types.optional(types.string, '')
 	# The group's accessible name. A toolbar of icon buttons says nothing about itself without
 	# one, so it is worth a few words: "Text formatting", "View".
 	label: types.optional(types.string, '')
 }).views(do(store)
 	{
+		get folds
+			store.overflow and !store.vertical
+
+		get moreName
+			store.moreLabel or strings.more
+
 		get sizeClass
 			"spectrum-ActionGroup--size{store.size}"
 

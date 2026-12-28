@@ -26,14 +26,16 @@
 			"Closed": "light, express"
 		},
 		"spectrum-UIIcon--large: rgba(0, 0, 0, 0) | rgb(41, 41, 41) | rgb(41, 41, 41) | rgb(41, 41, 41)": {
-			"Default": "light, express",
-			"Flexible": "light, express",
-			"Closed": "light, express"
+			"Default": "light ×2, express ×2",
+			"Emphasized": "light, express",
+			"Flexible": "light ×2, express ×2",
+			"Closed": "light ×2, express ×2"
 		},
 		"spectrum-UIIcon--medium: rgba(0, 0, 0, 0) | rgb(41, 41, 41) | rgb(41, 41, 41) | rgb(41, 41, 41)": {
-			"Default": "light, express",
-			"Flexible": "light, express",
-			"Closed": "light, express"
+			"Default": "light ×2, express ×2",
+			"Emphasized": "light, express",
+			"Flexible": "light ×2, express ×2",
+			"Closed": "light ×2, express ×2"
 		},
 		"spectrum-FieldLabel-host: rgba(0, 0, 0, 0) | rgb(41, 41, 41) | rgb(41, 41, 41) | rgb(0, 0, 0)": {
 			"every preset": "light, express"
@@ -50,17 +52,19 @@
 			"every preset": "light, express"
 		},
 		"spectrum-ActionButton-host: rgba(0, 0, 0, 0) | rgb(41, 41, 41) | rgb(41, 41, 41) | rgb(0, 0, 0)": {
-			"every preset": "light ×3, express ×3"
+			"every preset": "light ×4, express ×4"
 		},
 		"spectrum-ActionButton: rgba(0, 0, 0, 0) | rgba(0, 0, 0, 0) | rgb(41, 41, 41) | rgb(0, 0, 0)": {
-			"Default": "light ×3, express ×3",
-			"Flexible": "light ×3, express ×3",
-			"Closed": "light ×3, express ×3"
+			"Default": "light ×4, express ×4",
+			"Emphasized": "light, express",
+			"Flexible": "light ×4, express ×4",
+			"Closed": "light ×4, express ×4"
 		},
 		"spectrum-ActionButton-icon: rgba(0, 0, 0, 0) | rgb(41, 41, 41) | rgb(41, 41, 41) | rgb(41, 41, 41)": {
-			"Default": "light ×3, express ×3",
-			"Flexible": "light ×3, express ×3",
-			"Closed": "light ×3, express ×3"
+			"Default": "light ×4, express ×4",
+			"Emphasized": "light, express",
+			"Flexible": "light ×4, express ×4",
+			"Closed": "light ×4, express ×4"
 		},
 		"spectrum-ActionButton-tooltip: rgba(0, 0, 0, 0) | rgb(41, 41, 41) | rgb(41, 41, 41) | rgb(0, 0, 0)": {
 			"every preset": "light ×3, express ×3"
@@ -78,7 +82,28 @@
 			"every preset": "light ×3, express ×3"
 		},
 		"spectrum-ActionButton-status: rgba(0, 0, 0, 0) | rgb(41, 41, 41) | rgb(41, 41, 41) | rgb(0, 0, 0)": {
-			"every preset": "light ×3, express ×3"
+			"every preset": "light ×4, express ×4"
+		},
+		"spectrum-ActionGroup-more: rgba(0, 0, 0, 0) | rgb(41, 41, 41) | rgb(41, 41, 41) | rgb(0, 0, 0)": {
+			"every preset": "light, express"
+		},
+		"spectrum-ActionMenu-trigger: rgba(0, 0, 0, 0) | rgb(41, 41, 41) | rgb(41, 41, 41) | rgb(0, 0, 0)": {
+			"every preset": "light, express"
+		},
+		"spectrum-ActionButton-hold: rgba(0, 0, 0, 0) | rgb(41, 41, 41) | rgb(41, 41, 41) | rgb(41, 41, 41)": {
+			"every preset": "light, express"
+		},
+		"spectrum-Popover-host: rgba(0, 0, 0, 0) | rgb(41, 41, 41) | rgb(41, 41, 41) | rgb(0, 0, 0)": {
+			"every preset": "light, express"
+		},
+		"spectrum-Popover-popup: rgba(0, 0, 0, 0) | rgb(41, 41, 41) | rgb(41, 41, 41) | rgb(0, 0, 0)": {
+			"every preset": "light, express"
+		},
+		"spectrum-Popover: rgb(255, 255, 255) | rgb(198, 198, 198) | rgb(41, 41, 41) | rgb(0, 0, 0)": {
+			"every preset": "light, express"
+		},
+		"spectrum-Menu: rgba(0, 0, 0, 0) | rgb(41, 41, 41) | rgb(41, 41, 41) | rgb(0, 0, 0)": {
+			"every preset": "light, express"
 		},
 		"spectrum-ActionBar: rgba(0, 0, 0, 0) | rgb(219, 219, 219) | rgb(219, 219, 219) | rgb(0, 0, 0)": {
 			"every preset": "dark"
@@ -100,14 +125,16 @@
 			"Closed": "dark"
 		},
 		"spectrum-UIIcon--large: rgba(0, 0, 0, 0) | rgb(219, 219, 219) | rgb(219, 219, 219) | rgb(219, 219, 219)": {
-			"Default": "dark",
-			"Flexible": "dark",
-			"Closed": "dark"
+			"Default": "dark ×2",
+			"Emphasized": "dark",
+			"Flexible": "dark ×2",
+			"Closed": "dark ×2"
 		},
 		"spectrum-UIIcon--medium: rgba(0, 0, 0, 0) | rgb(219, 219, 219) | rgb(219, 219, 219) | rgb(219, 219, 219)": {
-			"Default": "dark",
-			"Flexible": "dark",
-			"Closed": "dark"
+			"Default": "dark ×2",
+			"Emphasized": "dark",
+			"Flexible": "dark ×2",
+			"Closed": "dark ×2"
 		},
 		"spectrum-FieldLabel-host: rgba(0, 0, 0, 0) | rgb(219, 219, 219) | rgb(219, 219, 219) | rgb(0, 0, 0)": {
 			"every preset": "dark"
@@ -124,17 +151,19 @@
 			"every preset": "dark"
 		},
 		"spectrum-ActionButton-host: rgba(0, 0, 0, 0) | rgb(219, 219, 219) | rgb(219, 219, 219) | rgb(0, 0, 0)": {
-			"every preset": "dark ×3"
+			"every preset": "dark ×4"
 		},
 		"spectrum-ActionButton: rgba(0, 0, 0, 0) | rgba(0, 0, 0, 0) | rgb(219, 219, 219) | rgb(0, 0, 0)": {
-			"Default": "dark ×3",
-			"Flexible": "dark ×3",
-			"Closed": "dark ×3"
+			"Default": "dark ×4",
+			"Emphasized": "dark",
+			"Flexible": "dark ×4",
+			"Closed": "dark ×4"
 		},
 		"spectrum-ActionButton-icon: rgba(0, 0, 0, 0) | rgb(219, 219, 219) | rgb(219, 219, 219) | rgb(219, 219, 219)": {
-			"Default": "dark ×3",
-			"Flexible": "dark ×3",
-			"Closed": "dark ×3"
+			"Default": "dark ×4",
+			"Emphasized": "dark",
+			"Flexible": "dark ×4",
+			"Closed": "dark ×4"
 		},
 		"spectrum-ActionButton-tooltip: rgba(0, 0, 0, 0) | rgb(219, 219, 219) | rgb(219, 219, 219) | rgb(0, 0, 0)": {
 			"every preset": "dark ×3"
@@ -149,7 +178,28 @@
 			"every preset": "dark ×3"
 		},
 		"spectrum-ActionButton-status: rgba(0, 0, 0, 0) | rgb(219, 219, 219) | rgb(219, 219, 219) | rgb(0, 0, 0)": {
-			"every preset": "dark ×3"
+			"every preset": "dark ×4"
+		},
+		"spectrum-ActionGroup-more: rgba(0, 0, 0, 0) | rgb(219, 219, 219) | rgb(219, 219, 219) | rgb(0, 0, 0)": {
+			"every preset": "dark"
+		},
+		"spectrum-ActionMenu-trigger: rgba(0, 0, 0, 0) | rgb(219, 219, 219) | rgb(219, 219, 219) | rgb(0, 0, 0)": {
+			"every preset": "dark"
+		},
+		"spectrum-ActionButton-hold: rgba(0, 0, 0, 0) | rgb(219, 219, 219) | rgb(219, 219, 219) | rgb(219, 219, 219)": {
+			"every preset": "dark"
+		},
+		"spectrum-Popover-host: rgba(0, 0, 0, 0) | rgb(219, 219, 219) | rgb(219, 219, 219) | rgb(0, 0, 0)": {
+			"every preset": "dark"
+		},
+		"spectrum-Popover-popup: rgba(0, 0, 0, 0) | rgb(219, 219, 219) | rgb(219, 219, 219) | rgb(0, 0, 0)": {
+			"every preset": "dark"
+		},
+		"spectrum-Popover: rgb(34, 34, 34) | rgb(68, 68, 68) | rgb(219, 219, 219) | rgb(0, 0, 0)": {
+			"every preset": "dark"
+		},
+		"spectrum-Menu: rgba(0, 0, 0, 0) | rgb(219, 219, 219) | rgb(219, 219, 219) | rgb(0, 0, 0)": {
+			"every preset": "dark"
 		},
 		"spectrum-ActionBar-popover: rgb(59, 99, 251) | rgba(0, 0, 0, 0) | rgb(41, 41, 41) | rgb(0, 0, 0)": {
 			"Emphasized": "light, express"

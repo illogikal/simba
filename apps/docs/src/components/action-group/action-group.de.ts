@@ -49,6 +49,13 @@ export default {
 			description:
 				"Eine Schaltfläche nur mit Symbol zeigt ihre Beschriftung als Tooltip bei Hover und Fokus. Aus für eine Seite mit eigenen Tooltips.",
 		},
+		overflow: {
+			description:
+				"Eine zu schmale Zeile legt die Schaltflächen vom Ende her in ein Mehr-Menü, statt umzubrechen. Die Demo ist dabei auf 200 px begrenzt.",
+		},
+		moreLabel: {
+			description: "Wie das Mehr-Menü heißt. Leer ist simbas eigenes Wort, in der Sprache der Seite.",
+		},
 	},
 	presets: {
 		default: "Standard",
@@ -58,6 +65,7 @@ export default {
 		justified: "Gestreckt",
 		withText: "Mit Text",
 		withTextCompact: "Mit Text, kompakt",
+		overflow: "In Mehr eingeklappt",
 	},
 	demo: {
 		bold: "Fett",

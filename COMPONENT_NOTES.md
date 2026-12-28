@@ -5047,6 +5047,71 @@ then compare. It resolves rather than throwing on a timeout and answers whether 
 so a caller watching something that may never happen can carry on. `waitForStable` beside it waits
 for a reading to come out the same several polls running, which is the other shape of this bug.
 
+## Reset and the docs file drop
+
+- A `file` prop's drop zone lets go of its file when the prop moves off it (Reset, a preset,
+  something typed): the props form checks after each render whether the value is still the
+  `blob:` it made, and if not revokes it and clears the zone.
+
+## ComboBox and DatePicker draw with the TextField's and PickerButton's rules
+
+- Each carried a copy of `@spectrum-css/textfield` and `@spectrum-css/pickerbutton` (667 lines
+  apiece, the same rules as text-field.styles and picker-button.styles). They now import those
+  two files ahead of their own, and the copies are gone. Every snapshot of both and of the eight
+  components built on them came out the same.
+- **The Mods panel keeps their hooks**: a styles file can say
+  `# Draws with the rules of: text-field, picker-button`, and `bun run styles` lists those files'
+  hooks for it too (as "another component's"). `apps/docs/test/docs.test.ts`'s check that a
+  spec's mods are all read by its styles reads the same line.
+
+## IconStore's `loading`
+
+- Removed. It was volatile state set on every load and read by nothing.
+
+## Links in Breadcrumbs and Avatar
+
+- Both rendered a bare `<a href>`, which Imba's router catches whatever it points at. They now
+  split links the way Link and Button do (`lib/links.imba`'s `internalPath`): into the app, the
+  router (`route-to`); anywhere else, `.external` for the browser. They keep their own anchors —
+  Link's `.spectrum-Link` would change how a crumb or an avatar looks.
+- `route-to` isn't reflected as an attribute, so the e2e test checks behaviour (no reload) and
+  the `.external` class, not the attribute.
+
+## CoachMark pointing at something
+
+- `anchor` (an element, a ref's `{ el }` or a selector) and `placement` ('bottom', 'top', 'start',
+  'end'): the card's wrapper becomes a popover in the top layer, placed by lib/popover.ts beside
+  the anchor, flipping for room and following scroll and resize. The card inside is drawn open;
+  the popover's own coming and going shows and hides it. Without an anchor nothing changes —
+  which is how Tour uses it (Tour places its own popup).
+- The docs demo has a preview-only `anchored` switch that adds a CoachIndicator and points the
+  mark at it by selector (`#docs-CoachMarkDemo-dot`): a selector resolves when the mark places
+  itself, after the indicator is on the page, where a ref would be empty on the first render.
+
+## lib/track.ts
+
+- `clamp`, `fractionOf`, `toStep`, `valueAt`, `angleFrom`: the arithmetic Slider, Dial,
+  ColorSlider, ColorArea and ColorWheel each had. The dragging was already shared (`@touch.fit`).
+  `lib/color`'s `clamp` is this one (re-exported, and imported for its own use: a bare
+  `export { clamp } from` doesn't put the name in the file's scope).
+- Dial's `snap` is now `toStep`, which also takes the float noise off (0.3, not
+  0.30000000000000004).
+
+## ActionGroup overflow
+
+- `overflow` (horizontal groups only): the row keeps to one line at the width it is given, and
+  after each render and on resize the group puts every button back, then folds them from the end
+  (`display: none`, marked `data-simba-moved`) into an ActionMenu at the end until nothing sticks
+  out. Measured, like the Toolbar's, because a button's words depend on the language.
+- A folded row in the menu calls the hidden button's own `click()`, so whatever the page bound to
+  it runs; a toggle's row is checkable and ticked while it's on.
+- The arrow keys skip folded buttons (they have no box).
+- In an ActionBar the group is normally `display: contents`; with `overflow` it has to be a box
+  of its own to measure against, so `.spectrum-ActionBar .spectrum-ActionGroup-host.is-overflow`
+  makes it the row's remaining room with its buttons at the far end.
+- The "More" menu's name is simba's own word (`strings.more`, in five languages) unless
+  `moreLabel` says otherwise.
+
 ## Dialog keeps inside the window
 
 A Dialog stops at the window's edges, with a margin, as Spectrum's Modal does: a dialog taller

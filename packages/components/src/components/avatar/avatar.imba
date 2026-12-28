@@ -3,6 +3,7 @@
 import './avatar.styles'
 import { AvatarStore } from './avatar.store'
 import { connectStore } from '../../lib/store-tag'
+import { internalPath } from '../../lib/links'
 
 export * from './avatar.store'
 
@@ -49,10 +50,18 @@ export tag Avatar
 			# The name is a child, not an aria-label: with a label, a reader sees "AL" and
 			# hears "Ada Lovelace", which is the label/content mismatch axe reports (and a
 			# real problem for anyone using voice control, who says what they can see).
-			<a.spectrum-Avatar-link href=store.href>
-				<AvatarFace store=store>
-				if store.accessibleLabel
-					<span.spectrum-Avatar-name> store.accessibleLabel
+			# into this app: the router (route-to), as Link does; anywhere else: a plain anchor the
+			# browser follows, `.external` keeping the router off it
+			if internalPath(store.href)
+				<a.spectrum-Avatar-link href=store.href route-to=internalPath(store.href)>
+					<AvatarFace store=store>
+					if store.accessibleLabel
+						<span.spectrum-Avatar-name> store.accessibleLabel
+			else
+				<a.spectrum-Avatar-link.external href=store.href>
+					<AvatarFace store=store>
+					if store.accessibleLabel
+						<span.spectrum-Avatar-name> store.accessibleLabel
 		else
 			<AvatarFace store=store>
 		if store.showStatus

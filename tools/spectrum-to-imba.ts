@@ -1123,7 +1123,19 @@ if (import.meta.main) {
 		if (file.path === tokensPath) continue;
 		const component = /src\/components\/([^/]+)\//.exec(file.path)?.[1] ?? "";
 		if (!component) continue;
-		const groups = groupHooks(modHooks(file.text), component);
+		// A component that draws with another's rules rather than carrying a copy of them (a combo
+		// box on the text field's and the picker button's) reads those hooks too: they belong in its
+		// Mods panel as much as when the rules were in its own file. Its styles file names them on
+		// a line of its own: `# Draws with the rules of: text-field, picker-button`.
+		const named = /^# Draws with the rules of: (.+)$/m.exec(file.text)?.[1] ?? "";
+		const borrowed = named
+			.split(",")
+			.map((id) => id.trim())
+			.filter(Boolean)
+			.map((id) => styleFiles.find((other) => other.path.endsWith(`/components/${id}/${id}.styles.imba`)))
+			.filter((other): other is { path: string; text: string } => !!other);
+		const read = [...new Set([...modHooks(file.text), ...borrowed.flatMap((other) => modHooks(other.text))])];
+		const groups = groupHooks(read, component);
 		const all = [
 			...groups.own.map((name) => [name, "own"] as const),
 			...groups.other.map((name) => [name, "other"] as const),

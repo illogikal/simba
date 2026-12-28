@@ -2,6 +2,8 @@
 import type { IStateTreeNode } from "mobx-state-tree";
 import type { StoreActions, StoreModel } from "../../lib/store-tag";
 
+export declare const COACH_MARK_PLACEMENTS: readonly ["bottom", "top", "start", "end"];
+
 export interface CoachMarkProps {
 	open: boolean;
 	title: string;
@@ -10,6 +12,7 @@ export interface CoachMarkProps {
 	image: string;
 	imageAlt: string;
 	mobile: boolean;
+	placement: "bottom" | "top" | "start" | "end";
 }
 
 export interface CoachMarkInstance extends CoachMarkProps, StoreActions<CoachMarkProps>, IStateTreeNode {

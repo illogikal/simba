@@ -153,6 +153,18 @@ global css .spectrum-ActionBar .spectrum-FieldLabel
 	align-items: center
 	padding-block: 0
 
+# A group with `overflow` has to be a box of its own to measure against, so it stays one: the
+# row's remaining room, its buttons kept at the far end, and what doesn't fit folded into More.
+global css .spectrum-ActionBar .spectrum-ActionGroup-host.is-overflow
+	display: block
+	flex: 1 1 auto
+	min-inline-size: 0
+	margin-inline-start: var(--spectrum-spacing-300)
+
+global css .spectrum-ActionBar .spectrum-ActionGroup-host.is-overflow .spectrum-ActionGroup
+	justify-content: flex-end
+	margin-inline-start: 0
+
 # A closed bar is not just invisible: nothing in it can be reached.
 global css .spectrum-ActionBar@not(.is-open)
 	pointer-events: none

@@ -20,10 +20,14 @@ export interface ActionGroupProps {
 	disabled: boolean;
 	iconOnly: boolean;
 	tooltips: boolean;
+	overflow: boolean;
+	moreLabel: string;
 	label: string;
 }
 
 export interface ActionGroupInstance extends ActionGroupProps, StoreActions<ActionGroupProps>, IStateTreeNode {
+	readonly folds: boolean;
+	readonly moreName: string;
 	readonly sizeClass: string;
 	readonly orientation: string;
 	readonly takesArrowKeys: boolean;

@@ -41,7 +41,8 @@ export tag ActionGroupPreview
 				hideLabel: !showLabels
 				size: store.size
 			})
-		<self.docs-ActionGroupDemo>
+		# with overflow on, the demo is held narrow, so there is something to fold
+		<self.docs-ActionGroupDemo .docs-ActionGroupDemo--narrow=store.overflow>
 			<ActionGroup store=store style=styleText>
 				for item, index in stores
 					<ActionButton store=item key=ICONS[index]>

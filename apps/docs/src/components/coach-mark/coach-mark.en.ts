@@ -27,6 +27,14 @@ export default {
 		open: {
 			description: "Whether the card is up. A tour stop appears when the tour reaches it and goes away again.",
 		},
+		placement: {
+			description:
+				"With an anchor (the element it is about), which side of it the card goes. It flips to the other side when there is no room.",
+		},
+		anchored: {
+			description:
+				"Point the mark at a coach indicator, as a tour does: the card goes into the top layer beside it. Not a prop of the mark: in code, pass the element as anchor.",
+		},
 	},
 	presets: {
 		default: "Default",
@@ -34,6 +42,7 @@ export default {
 		alone: "On its own",
 		mobile: "Narrow",
 		shut: "Shut",
+		pointing: "Pointing at something",
 	},
 	slots: {
 		menu: "A menu beside the heading, to leave or skip the tour.",

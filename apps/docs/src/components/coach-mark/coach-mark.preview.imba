@@ -1,6 +1,7 @@
 import { CoachMark, CoachMarkStore } from 'simba/coach-mark'
 import { Button, createButtonStore } from 'simba/button'
 import { Checkbox, createCheckboxStore } from 'simba/checkbox'
+import { CoachIndicator } from 'simba/coach-indicator'
 import { changedValues } from '../../docs/preview-values'
 import { t } from '../../i18n/index'
 
@@ -32,9 +33,12 @@ export tag CoachMarkPreview
 	def render
 		# only what the playground changed, so the checkbox and the button are not undone by
 		# the next render (see docs/preview-values.ts)
-		const changed = changedValues(#applied, values)
+		# `anchored` is the demo's, not the store's: it puts a coach indicator beside the controls
+		# and points the mark at it
+		const { anchored, ...rest } = values
+		const changed = changedValues(#applied, rest)
 		if changed
-			#applied = { ...values }
+			#applied = { ...rest }
 			store.update(changed)
 		showStore.update({ checked: store.open, label: t('components.coach-mark.demo.show') })
 		toggleStore.update({ label: t(store.open ? 'components.coach-mark.demo.hide' : 'components.coach-mark.demo.show') })
@@ -43,7 +47,9 @@ export tag CoachMarkPreview
 		<self.docs-CoachMarkDemo>
 			<div.docs-CoachMarkDemo-controls>
 				<Button store=toggleStore @click=store.toggle!>
-			<CoachMark store=store style=styleText>
+				if anchored
+					<CoachIndicator#docs-CoachMarkDemo-dot>
+			<CoachMark store=store style=styleText anchor=(anchored ? '#docs-CoachMarkDemo-dot' : null)>
 				t('components.coach-mark.demo.body')
 				<div slot='footer'>
 					<Button store=previousStore>

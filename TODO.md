@@ -91,12 +91,19 @@ sample still matches what the component renders.
   its placement) and **Menu** / **MenuItem** (the list, the roles and the keyboard); keep
   ActionMenu as the button plus the open state. *(Done: it opens a `<Popover>` holding a
   `<Menu>`.)*
-- [ ] **CoachMark** (`coach-mark.imba`) — the `.isn-CoachMark-popover` wrapper fades a `dialog`
+- [x] **CoachMark** (`coach-mark.imba`) — the `.isn-CoachMark-popover` wrapper fades a `dialog`
   in and out itself. Wants **Popover** / **Overlay** for placement against the thing it points
-  at, and **CoachIndicator** (built) as that anchor.
-- [ ] **Breadcrumbs** (`breadcrumbs.imba`), **Avatar** (`avatar.imba`), **Button**'s link form
+  at, and **CoachIndicator** (built) as that anchor. *(Done: `anchor` (an element, a ref or a
+  selector) puts the card in the top layer beside it, placed by lib/popover.ts on the side
+  `placement` says, flipping and following scroll and resize. Without one it is a card in the
+  page as before, which is how Tour uses it. New preset "Pointing at something".)*
+- [x] **Breadcrumbs** (`breadcrumbs.imba`), **Avatar** (`avatar.imba`), **Button**'s link form
   (`button.imba`) — all render a bare `<a>`. Wants **Link**, so the external-link mark, the
-  focus ring and `rel`/`target` handling live in one place.
+  focus ring and `rel`/`target` handling live in one place. *(Done: all three now split links
+  the way Link does, through `lib/links.imba`'s `internalPath`: a link into the app goes to the
+  router (`route-to`), any other is `.external` for the browser. Button already did; Breadcrumbs
+  and Avatar now do. They keep their own anchors rather than Link's, whose `.spectrum-Link`
+  styling would change how a crumb or an avatar looks.)*
 - [x] **Breadcrumbs** overflow — the collapsed crumbs need **ActionMenu** (built) rather than
   being dropped; wire it once the above is done.
   *Done: `overflow` folds the crumbs that don't fit into an ActionMenu after the first (Spectrum's
@@ -110,15 +117,17 @@ sample still matches what the component renders.
   ColorEditor gained `variant='wheel'`, an eyedropper and recent colors. No separate
   ColorPicker. `/colors`, the color studio, stays as it is: it is for experimenting with colors,
   not picking one, so it doesn't move onto ColorEditor (decided 2026-12-27).)*
-- [ ] **ActionBar**, **ActionGroup** — the overflow and the tooltips on icon-only buttons wait
+- [x] **ActionBar**, **ActionGroup** — the overflow and the tooltips on icon-only buttons wait
   on **Tooltip**; today an icon-only ActionButton carries `aria-label` and nothing visible.
   *(Tooltips done: an icon-only item of an ActionGroup — and so of an ActionBar — shows its
-  label as a tooltip; `tooltips=false` on the group turns it off. The overflow is still open.)*
+  label as a tooltip; `tooltips=false` on the group turns it off. Overflow done too: `overflow`
+  on an ActionGroup folds the buttons that don't fit into a "More" menu, as a Toolbar does; the
+  ActionBar's demo turns it on for its group.)*
 - [x] **ComboBox** (`combo-box.imba`) and **DatePicker** (`date-picker.imba`) — each hangs its
   own popover off the field: `ensurePopover`, `place!`, the outside-press close, ~60 lines
   apiece, the same ones ActionMenu has. Wants **Popover** (the surface and its placement).
   *(Done: both use `<Popover>`.)*
-- [ ] **ComboBox**, **DatePicker** — both carry the CSS of `@spectrum-css/textfield` and
+- [x] **ComboBox**, **DatePicker** — both carry the CSS of `@spectrum-css/textfield` and
   `@spectrum-css/pickerbutton` (and the menu and popover) in their own `.styles.imba`, because
   simba has no **TextField** or **PickerButton** component to put it in. Two components that
   pull the same package each ship a copy of its rules. When those components land, move the
@@ -126,13 +135,20 @@ sample still matches what the component renders.
   *(Still open, reworded: TextField and PickerButton now exist, but ComboBox's styles file is its
   own — `bun run styles` no longer rewrites it — and still holds its copy of the textfield and
   pickerbutton rules. Taking them out means checking every ComboBox and DatePicker state by eye.)*
+  *(Done: both now import `text-field.styles` and `picker-button.styles` and carry no copy, 667
+  lines each gone. Every ComboBox and DatePicker snapshot, and their dependents', came out the
+  same. Their Mods panels still list those hooks: the styles files say
+  `# Draws with the rules of: text-field, picker-button`, which `bun run styles` reads.)*
 - [x] **DatePicker**'s calendar — the month grid, the weekday headings and the arrow-key walk
   live inside the date picker. Wants a **Calendar** component of its own (the CSS is already
   pulled in from `@spectrum-css/calendar`), which a page could also show on its own.
   *(Done: DatePicker uses `<Calendar>`, which has its own page.)*
-- [ ] **Dial**, **ColorSlider**, **ColorArea**, **ColorWheel** — four components now place a
+- [x] **Dial**, **ColorSlider**, **ColorArea**, **ColorWheel** — four components now place a
   handle from a value and drag it with `@touch`. Worth a shared helper (a `lib/track.ts`) once
-  **Slider** lands and makes it five. *(Slider has landed, so it is five; no helper yet.)*
+  **Slider** lands and makes it five. *(Done: `lib/track.ts` — `clamp`, `fractionOf`, `toStep`,
+  `valueAt`, `angleFrom`. The dragging itself was already shared (Imba's `@touch.fit`); what
+  was written five times was the arithmetic. Slider, Dial and ColorWheel use it, and lib/color's
+  `clamp` is track's. Every snapshot of the five and their dependents came out the same.)*
 
 ## Form components that bind their data
 
@@ -226,11 +242,12 @@ add the example to its page at the same time.
   entry itself. Saves ~30 kB per app; measure with the counter app in `tools/why/`.
 
 ## Cleanup
-- [ ] **IconStore's `loading` is set but never read**
+- [x] **IconStore's `loading` is set but never read**
   (`packages/components/src/components/icon/icon.store.imba`). Either remove it and its
   assignments, or let `icon.imba` render the placeholder box while it is true and say so in the
   component's doc comment. Removing it changes the store's shape, so check
-  `apps/docs/test/specs-match-stores.test.ts` and the icon docs spec.
+  `apps/docs/test/specs-match-stores.test.ts` and the icon docs spec. *(Removed: it was volatile
+  state, not part of the store's shape, so nothing else changed.)*
 - [ ] **Drop the `@spectrum-css/*` dependencies from what an app installs.** Their CSS is
   already converted into the `.styles.imba` files by `bun run styles`, so they are only needed
   to regenerate those and for their `metadata.json` in the docs. Move them to dev-only, or

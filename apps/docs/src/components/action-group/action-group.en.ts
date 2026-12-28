@@ -50,6 +50,13 @@ export default {
 			description:
 				"An icon-only button shows its label in a tooltip on hover and focus. Off for a page that sets its own.",
 		},
+		overflow: {
+			description:
+				"A row too narrow for its buttons folds them from the end into a More menu, rather than wrapping. The demo is held to 200px while this is on.",
+		},
+		moreLabel: {
+			description: "What the More menu is called. Empty is simba's own word, in the page's language.",
+		},
 	},
 	presets: {
 		default: "Default",
@@ -59,6 +66,7 @@ export default {
 		justified: "Justified",
 		withText: "With text",
 		withTextCompact: "With text, compact",
+		overflow: "Folding into More",
 	},
 	demo: {
 		bold: "Bold",

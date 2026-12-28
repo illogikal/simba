@@ -9,6 +9,7 @@ import { HelpText } from '../help-text/help-text'
 import { ColorHandle } from '../color-handle/color-handle'
 import { loupeRoom, loupeWouldOverflow } from '../../lib/loupe-room'
 import { ColorLoupe } from '../color-loupe/color-loupe'
+import { angleFrom } from '../../lib/track'
 
 export * from './color-wheel.store'
 
@@ -88,8 +89,7 @@ export tag ColorWheel
 	# The angle from the centre to the point the gesture gives, which is 0 to 100 across and
 	# down the wheel's own box. Three o'clock is zero, where the ring's gradient starts.
 	def angleAt x, y
-		const degrees = Math.atan2(y - 50, x - 50) * 180 / Math.PI
-		degrees < 0 ? degrees + 360 : degrees
+		angleFrom(x, y, 50, 50)
 
 	def handleTouch e
 		return if store.disabled

@@ -69,6 +69,16 @@ export const actionGroupDocs = defineDocs({
 			default: true,
 			group: "behaviour",
 		},
+		overflow: {
+			type: "boolean",
+			default: false,
+			group: "behaviour",
+		},
+		moreLabel: {
+			type: "string",
+			default: "",
+			group: "content",
+		},
 		disabled: {
 			type: "boolean",
 			default: false,
@@ -89,6 +99,8 @@ export const actionGroupDocs = defineDocs({
 		{ id: "justified", values: { justified: true } },
 		{ id: "withText", values: { showLabels: true } },
 		{ id: "withTextCompact", values: { showLabels: true, compact: true } },
+		// in a narrow space (the demo is held to 200px with overflow on): what doesn't fit folds
+		{ id: "overflow", values: { showLabels: true, overflow: true } },
 	],
 	// static white wants a dark background under it, static black a light one
 	stage: (values) => (values.static === "white" ? "dark" : values.static === "black" ? "light" : "default"),
