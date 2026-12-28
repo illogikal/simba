@@ -232,6 +232,23 @@ const zh: Messages = {
 	},
 	docs: {
 		aboutProp: "关于 %{name}",
+		iconName: {
+			label: "图标",
+		},
+		iconLibrary: {
+			label: "图标库",
+			spectrum: "Spectrum 工作流",
+			search: "搜索 %{library}",
+			packs: {
+				ui: "Spectrum 界面",
+				lucide: "Lucide",
+				tabler: "Tabler",
+				phosphor: "Phosphor",
+				flags: "旗帜（4:3）",
+				"flags-square": "旗帜（正方形）",
+				spinners: "加载图标",
+			},
+		},
 		coerce: {
 			boolean: "需要 yes 或 no",
 			number: "需要一个数字",

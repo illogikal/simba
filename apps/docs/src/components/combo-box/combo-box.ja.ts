@@ -76,6 +76,14 @@ export default {
 		errorText: {
 			description: "不正なあいだ、その代わりに出す文言。",
 		},
+		optionIcon: {
+			description:
+				"各行のラベルの前に描くアイコン。アイコン名の中の {value} が行の値に置き換わります。値がアイコン名なら {value} だけ、国コードの行なら flags:{value}。欄の中にも選んだ行のアイコンが表示されます。",
+		},
+		icon: {
+			description:
+				"アイコン名。検索欄の虫眼鏡のように、欄の中のテキストの前に描かれ、欄の内容がひと目でわかります。読み上げはされません。",
+		},
 	},
 	presets: {
 		sideLabel: "ラベルを横に",
@@ -86,6 +94,8 @@ export default {
 		invalid: "誤り",
 		valid: "検査して問題なし",
 		multiple: "複数選択",
+		withIcon: "中にアイコン",
+		rowIcons: "各行に国旗",
 	},
 	events: {
 		input: "入力されました。detail に文字が入ります。",

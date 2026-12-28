@@ -231,6 +231,23 @@ export default {
 	},
 	docs: {
 		aboutProp: "About %{name}",
+		iconName: {
+			label: "Icon",
+		},
+		iconLibrary: {
+			label: "Icon library",
+			spectrum: "Spectrum workflow",
+			search: "Search %{library}",
+			packs: {
+				ui: "Spectrum UI",
+				lucide: "Lucide",
+				tabler: "Tabler",
+				phosphor: "Phosphor",
+				flags: "Flags (4:3)",
+				"flags-square": "Flags (square)",
+				spinners: "Spinners",
+			},
+		},
 		coerce: {
 			boolean: "expected yes or no",
 			number: "expected a number",

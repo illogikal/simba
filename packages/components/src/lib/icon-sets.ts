@@ -38,6 +38,17 @@ export interface IconSet {
 	colors?: boolean;
 }
 
+/**
+ * Codes in the dialing-code list that flag-icons files under their parent: Ascension and
+ * Tristan da Cunha are parts of Saint Helena, `sh-ac` and `sh-ta`.
+ */
+const FLAG_FILES: Record<string, string> = { ac: "sh-ac", ta: "sh-ta" };
+
+function flagFile(icon: string): string {
+	const code = icon.toLowerCase();
+	return `${FLAG_FILES[code] ?? code}.svg`;
+}
+
 /** Phosphor's weights: a name ending in one of these is that weight (`rocket-bold`). */
 const PHOSPHOR_WEIGHTS = ["thin", "light", "bold", "fill", "duotone"];
 
@@ -82,7 +93,7 @@ export const ICON_SETS: Record<IconSetName, IconSet> = {
 		path: "flags/4x3",
 		license: "MIT",
 		colors: true,
-		file: (icon) => `${icon.toLowerCase()}.svg`,
+		file: flagFile,
 	},
 	flagsSquare: {
 		name: "flags-square",
@@ -91,7 +102,7 @@ export const ICON_SETS: Record<IconSetName, IconSet> = {
 		path: "flags/1x1",
 		license: "MIT",
 		colors: true,
-		file: (icon) => `${icon.toLowerCase()}.svg`,
+		file: flagFile,
 	},
 };
 

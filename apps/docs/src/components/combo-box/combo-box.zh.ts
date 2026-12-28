@@ -76,6 +76,13 @@ export default {
 		errorText: {
 			description: "值不合法时改为显示的文字。",
 		},
+		optionIcon: {
+			description:
+				"每行标签前的图标：图标名称，其中 {value} 代表该行的值。值本身就是图标名称时只写 {value}；按代码列出的国家用 flags:{value}。字段内也会显示所选行的图标。",
+		},
+		icon: {
+			description: "图标名称，画在字段内文字之前，就像搜索框里的放大镜：一眼看出字段里是什么。不会被读出。",
+		},
 	},
 	presets: {
 		sideLabel: "标签在旁边",
@@ -86,6 +93,8 @@ export default {
 		invalid: "填错了",
 		valid: "已检查，没问题",
 		multiple: "一次选多个",
+		withIcon: "内含图标",
+		rowIcons: "每行都有旗帜",
 	},
 	events: {
 		input: "框里输入了内容。detail 带着文字。",

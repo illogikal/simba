@@ -39,7 +39,20 @@ export type Pack = {
 	readonly options: (o?: PackOptions) => string;
 	/** How many rows it has, where that can be known without a browser. */
 	readonly count?: number;
+	/**
+	 * An icon for each row, `{value}` standing for its value: a country's flag
+	 * (`flags:{value}`, from simba/icon-sets' flag packs). A DataPicker draws it unless `icons` is off.
+	 */
+	readonly optionIcon?: string;
+	/**
+	 * What stands in for `{value}` in `optionIcon`, when it isn't the row's value itself: a
+	 * currency's issuing country. `""` draws no icon on that row.
+	 */
+	readonly optionIconValue?: (value: string) => string;
 };
+
+/** A country's flag, by the row's ISO code. */
+const FLAG = "flags:{value}";
 
 export const PACKS: readonly Pack[] = [
 	{
@@ -48,6 +61,7 @@ export const PACKS: readonly Pack[] = [
 		source: countries.source,
 		options: (o) => countries.countryOptions(o),
 		count: countries.CODES.length,
+		optionIcon: FLAG,
 	},
 	{
 		id: "us-states",
@@ -138,6 +152,8 @@ export const PACKS: readonly Pack[] = [
 		source: currencies.source,
 		options: (o) => currencies.currencyOptions(o),
 		count: currencies.CODES.length,
+		optionIcon: FLAG,
+		optionIconValue: currencies.flagFor,
 	},
 	{
 		id: "languages",
@@ -170,6 +186,7 @@ export const PACKS: readonly Pack[] = [
 		source: dialingCodes.source,
 		options: (o) => dialingCodes.dialingCodeOptions(o),
 		count: Object.keys(dialingCodes.CODES).length,
+		optionIcon: FLAG,
 	},
 	{
 		id: "keyboard-keys",

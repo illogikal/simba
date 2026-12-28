@@ -81,6 +81,14 @@ export default {
 		errorText: {
 			description: "What to say there instead while it is invalid.",
 		},
+		optionIcon: {
+			description:
+				"An icon for each row, drawn before its label: the icon's name, with {value} standing for the row's value. {value} alone when the values are icon names; flags:{value} for countries by code. The field then draws the chosen row's icon inside it too.",
+		},
+		icon: {
+			description:
+				"An icon's name, drawn inside the field before the text, as a search field draws its magnifier: what the field holds, at a glance. It isn't announced.",
+		},
 	},
 	presets: {
 		sideLabel: "Label beside it",
@@ -91,6 +99,8 @@ export default {
 		invalid: "Wrong",
 		valid: "Valid",
 		multiple: "Multiple",
+		withIcon: "With an icon inside",
+		rowIcons: "A flag on every row",
 	},
 	events: {
 		input: "The field was typed in. The detail carries the text.",

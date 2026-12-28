@@ -26,7 +26,9 @@ export const ICON_UI_NAMES = UI_ICON_NAMES.flatMap(do(name)
 # a load that finishes after the name changed again is discarded.
 #
 # A name may say which pack it comes from — `acme:Rocket` — and an unprefixed name goes to the
-# default pack, which is Spectrum's workflow set unless an app says otherwise.
+# default pack, which is Spectrum's workflow set unless an app says otherwise. `ui:` names one
+# of Spectrum's UI icons (`ui:ChevronDown100`), the same as `iconSet='ui'` with the bare name,
+# so a field that takes one icon name (a button's `icon`) can take a UI icon too.
 export const IconStore = types.model('IconStore', {
 	name: types.optional(types.string, '')
 	size: types.optional(types.enumeration('IconSize', ICON_SIZES), 'M')
@@ -55,7 +57,11 @@ export const IconStore = types.model('IconStore', {
 			!store.isUi and store.loadedName != store.name and store.failedName != store.name
 
 		get isUi
-			store.iconSet == 'ui'
+			store.iconSet == 'ui' or store.name.startsWith('ui:')
+
+		# a UI icon's name as the compiled-in set knows it, without its `ui:`
+		get uiName
+			store.name.startsWith('ui:') ? store.name.slice(3) : store.name
 
 		# Spectrum's class for the icon's size: the size prop for a workflow icon, the name for a
 		# UI icon (whose class sizes it and turns it, for `ChevronDown100` and the like)
@@ -66,7 +72,7 @@ export const IconStore = types.model('IconStore', {
 			store.fill ? "color: {store.fill}" : ''
 
 		get sizeClass
-			store.isUi ? "spectrum-UIIcon-{store.name}" : "spectrum-Icon--size{store.size}"
+			store.isUi ? "spectrum-UIIcon-{store.uiName}" : "spectrum-Icon--size{store.size}"
 
 		# What the icon will be drawn at, in pixels, for a pack that draws an icon differently
 		# at one size and another rather than scaling the one drawing.

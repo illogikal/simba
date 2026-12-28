@@ -232,6 +232,23 @@ const ja: Messages = {
 	},
 	docs: {
 		aboutProp: "%{name} について",
+		iconName: {
+			label: "アイコン",
+		},
+		iconLibrary: {
+			label: "アイコンライブラリ",
+			spectrum: "Spectrum ワークフロー",
+			search: "%{library} を検索",
+			packs: {
+				ui: "Spectrum UI",
+				lucide: "Lucide",
+				tabler: "Tabler",
+				phosphor: "Phosphor",
+				flags: "国旗（4:3）",
+				"flags-square": "国旗（正方形）",
+				spinners: "スピナー",
+			},
+		},
 		coerce: {
 			boolean: "yesかnoを指定してください",
 			number: "数値を指定してください",

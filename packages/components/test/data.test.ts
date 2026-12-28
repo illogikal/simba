@@ -700,3 +700,58 @@ describe("narrowing the address form", () => {
 		expect(store.fields).not.toContain("address2");
 	});
 });
+
+describe("flags on the country and dialing-code pickers", () => {
+	test("countries and dialing codes say each row's icon is its flag", () => {
+		for (const id of ["countries", "dialing-codes"])
+			expect(PACKS.find((p) => p.id === id)?.optionIcon).toBe("flags:{value}");
+	});
+
+	test("a currency shows its issuer's flag, the EU's for the euro, and none when shared", async () => {
+		const { flagFor, CODES } = await import("../src/data/currencies");
+		expect(PACKS.find((p) => p.id === "currencies")?.optionIcon).toBe("flags:{value}");
+		expect(flagFor("JPY")).toBe("JP");
+		expect(flagFor("usd")).toBe("US");
+		expect(flagFor("EUR")).toBe("EU");
+		for (const shared of ["XAF", "XOF", "XCD", "XCG", "XPF", "ANG"]) expect(flagFor(shared)).toBe("");
+		// every other code's first two letters are a real region the engine can name
+		const names = new Intl.DisplayNames("en", { type: "region", fallback: "none" });
+		for (const code of CODES) {
+			const region = flagFor(code);
+			if (region && region !== "EU") expect(names.of(region)).toBeDefined();
+		}
+	});
+
+	test("languages get no flag: a language is not a country", () => {
+		// Spanish, English, Arabic and Portuguese are each spoken in many countries, and a flag
+		// picks one of them for everybody else. A language's own name in itself says it better.
+		expect(PACKS.find((p) => p.id === "languages")?.optionIcon).toBeUndefined();
+	});
+
+	test("a picker draws the pack's flags once the flag pack is registered, and not before", async () => {
+		const { registerIconPack, urlIconPack } = await import("../src/lib/icon-packs");
+		const store = CountryPicker.prototype.createStore() as unknown as {
+			optionIconPattern: string;
+			rowIcon(v: string): string;
+		};
+		// no flags registered yet: no gaps where they would be
+		expect(store.optionIconPattern).toBe("");
+		registerIconPack(urlIconPack({ name: "flags", baseUrl: "/x/", colors: true }));
+		expect(store.rowIcon("FR")).toBe("flags:FR");
+		const { DataPickerStore } = await import("../src/components/data-picker/data-picker.store.imba");
+		const plain = DataPickerStore.create({ kind: "countries", icons: false });
+		expect(plain.rowIcon("FR")).toBe("");
+		const own = DataPickerStore.create({ kind: "countries", optionIcon: "flags-square:{value}" });
+		expect(own.rowIcon("FR")).toBe("flags-square:FR");
+		expect((DialingCodePicker.prototype.createStore() as unknown as { rowIcon(v: string): string }).rowIcon("GB")).toBe(
+			"flags:GB",
+		);
+		expect((LanguagePicker.prototype.createStore() as unknown as { rowIcon(v: string): string }).rowIcon("fr")).toBe(
+			"",
+		);
+		const money = CurrencyPicker.prototype.createStore() as unknown as { rowIcon(v: string): string };
+		expect(money.rowIcon("GBP")).toBe("flags:GB");
+		expect(money.rowIcon("EUR")).toBe("flags:EU");
+		expect(money.rowIcon("XOF")).toBe("");
+	});
+});

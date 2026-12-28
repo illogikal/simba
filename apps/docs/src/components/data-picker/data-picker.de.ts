@@ -22,6 +22,10 @@ export default {
 		locale: {
 			description: "In welcher Sprache benannt wird. Leer bedeutet die der Seite.",
 		},
+		icons: {
+			description:
+				"Das eigene Icon des Pakets in jeder Zeile und im Feld zeigen, wo es eines hat: die Flagge des Landes bei Ländern und Vorwahlen, die des ausgebenden Landes bei Währungen. Die Flaggen brauchen registerIconSets() aus simba/icon-sets.",
+		},
 	},
 	presets: {
 		default: "Alle Länder",
@@ -30,6 +34,9 @@ export default {
 		states: "Bundesstaaten, gruppiert",
 		zones: "Zeitzonen, gruppiert",
 		multiple: "Mehrere Länder",
+		dialing: "Ländervorwahl",
+		plain: "Ohne Flaggen",
+		money: "Währung",
 	},
 	events: {
 		input: "Während im Feld getippt wird.",

@@ -25,6 +25,7 @@ export interface IconInstance extends IconProps, StoreActions<IconProps>, IState
 	readonly decorative: boolean;
 	readonly needsLoad: boolean;
 	readonly isUi: boolean;
+	readonly uiName: string;
 	readonly fillStyle: string;
 	readonly sizeClass: string;
 	readonly pixels: number;

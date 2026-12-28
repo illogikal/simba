@@ -24,6 +24,8 @@ export const comboBoxDocs = defineDocs({
 		fullWidth: { type: "boolean", default: false, group: "appearance" },
 		validation: { type: "enum", default: "neutral", group: "state", options: enumOptions(VALIDATION_STATES) },
 		loading: { type: "boolean", default: false, group: "state" },
+		optionIcon: { type: "string", default: "", group: "appearance" },
+		icon: { type: "icon", default: "", group: "appearance" },
 		disabled: { type: "boolean", default: false, group: "state" },
 		readOnly: { type: "boolean", default: false, group: "state" },
 		open: { type: "boolean", default: false, group: "state" },
@@ -40,6 +42,10 @@ export const comboBoxDocs = defineDocs({
 			values: { label: "Countries", options: COUNTRIES, multiple: true, values: "fr,jp" },
 		},
 		{ id: "valid", values: { label: "Country", options: COUNTRIES, value: "fr", validation: "valid" } },
+		// the field shows the picked country's flag inside it
+		{ id: "withIcon", values: { label: "Country", options: COUNTRIES, value: "fr", icon: "flags:fr" } },
+		// every row draws its country's flag, and the field the chosen one's
+		{ id: "rowIcons", values: { label: "Country", options: COUNTRIES, value: "fr", optionIcon: "flags:{value}" } },
 		{ id: "default", values: { label: "Country", options: COUNTRIES, placeholder: "Type to search" } },
 		{ id: "starts", values: { label: "Country", options: COUNTRIES, filter: "starts" } },
 		{ id: "quiet", values: { label: "Country", options: COUNTRIES, quiet: true } },

@@ -13,8 +13,7 @@ export default {
 		},
 		name: {
 			description:
-				"工作流图标名称(`Edit`、`Delete`、`Star` 等)。图标字段会建议所有可用的名称;`iconSet` 为 UI 时是 Spectrum 的 UI 图标(`ChevronDown100`、`Cross100` 等)。",
-			placeholder: "例如 Edit",
+				"图标名称。工作流图标直接写名称（`Edit`、`Star`）；其他图标集在前面加上包名：Spectrum 的界面图标为 `ui:ChevronDown100`，以及 `lucide:rocket`、`flags:jp`。字段的图标库菜单用于选择图标集，列表中会显示每个图标。",
 		},
 		size: {
 			description: "Spectrum 图标大小。",

@@ -24,6 +24,10 @@ export default {
 		locale: {
 			description: "What language to name things in. Empty means the page's own.",
 		},
+		icons: {
+			description:
+				"Draw the pack's own icon on each row and in the field, where it has one: a country's flag for countries and dialing codes, and the issuing country's for currencies. The flags need registerIconSets() from simba/icon-sets.",
+		},
 	},
 	presets: {
 		default: "Every country",
@@ -32,6 +36,9 @@ export default {
 		states: "States, grouped",
 		zones: "Time zones, grouped",
 		multiple: "More than one country",
+		dialing: "Phone country code",
+		plain: "Without flags",
+		money: "Currency",
 	},
 	events: {
 		input: "While the field is being typed in.",

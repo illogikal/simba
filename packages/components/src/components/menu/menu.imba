@@ -7,6 +7,7 @@ import '../divider/divider.styles'
 import { MenuStore } from './menu.store'
 import { connectStore } from '../../lib/store-tag'
 import { uiIcon, uiIconBox } from '../../lib/ui-icons.generated'
+import { Icon } from '../icon/icon'
 
 export * from './menu.store'
 
@@ -16,6 +17,7 @@ export * from './menu.store'
 #   <MenuItem label='Rename'>
 #   <MenuItem label='Duplicate' value='copy' detail='⌘D'>
 #   <MenuItem label='Delete' disabled>
+#   <MenuItem label='Copy' icon='Copy'>              # an icon before the label
 #   <MenuItem label='Show rulers' selected>        # a tick, for a setting that is on
 #   <MenuItem label='Export' description='PNG, JPG or PDF'>
 #
@@ -27,6 +29,8 @@ export tag MenuItem
 	# the greyed words under the label
 	prop description = ''
 	# the greyed words at the end of the row: a shortcut, a size, a count
+	# an icon's name, drawn before the label
+	prop icon = ''
 	prop detail = ''
 	prop disabled = no
 	prop selected = no
@@ -148,6 +152,9 @@ export tag MenuItem
 						.spectrum-UIIcon--medium=(part.scale == 'medium')
 						.spectrum-UIIcon--large=(part.scale == 'large')
 					>
+		# an icon before the label, Spectrum's own place for one (any icon name an <Icon> takes)
+		if icon
+			<Icon.spectrum-Menu-itemIcon.spectrum-Menu-itemIcon--workflowIcon name=icon size='S'>
 		<span.spectrum-Menu-itemLabel>
 			<slot> label
 		if detail

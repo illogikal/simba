@@ -13,6 +13,7 @@ export { loadIcon, loadIconNames, setIconBaseUrl, isIconName, preloadIcons } fro
 #
 #   <Icon name='Delete' fill='var(--spectrum-negative-content-color-default)'>
 #   <Icon iconSet='ui' name='ChevronDown100'>    # one of Spectrum's UI icons
+#   <Icon name='ui:ChevronDown100'>               # the same
 #
 # A UI icon is drawn from the compiled-in paths every component uses (never by hand), one per
 # scale, and Spectrum's CSS shows the one the page is at.
@@ -31,12 +32,20 @@ export tag Icon
 			ariaHidden=(store.decorative ? 'true' : null)
 		>
 			if store.isUi
-				<svg viewBox=uiIconBox(store.name) focusable='false' style=store.fillStyle>
-					for part in uiIcon(store.name)
-						<path d=part.d transform=part.transform
-							.spectrum-UIIcon--medium=(part.scale == 'medium')
-							.spectrum-UIIcon--large=(part.scale == 'large')
-						>
+				<svg viewBox=uiIconBox(store.uiName) focusable='false' style=store.fillStyle>
+					for part in uiIcon(store.uiName)
+						# some UI icons' parts have no transform; an attribute set to nothing is
+						# written as the word ("undefined"), which the browser refuses
+						if part.transform
+							<path d=part.d transform=part.transform
+								.spectrum-UIIcon--medium=(part.scale == 'medium')
+								.spectrum-UIIcon--large=(part.scale == 'large')
+							>
+						else
+							<path d=part.d
+								.spectrum-UIIcon--medium=(part.scale == 'medium')
+								.spectrum-UIIcon--large=(part.scale == 'large')
+							>
 			elif store.svg
 				<svg viewBox=store.svg.viewBox focusable='false' innerHTML=store.svg.body style=store.fillStyle>
 
