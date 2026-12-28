@@ -313,7 +313,7 @@ export tag FontField
 							# The ten, as a list to pick from. Picking one swaps this card for
 							# that property's own values, which is the same control every facet
 							# of the group gets — there is no second kind of control here.
-							<div.spectrum-FontField-extras role='listbox' ariaLabel='More typography'>
+							<div.spectrum-FontField-extras role='listbox' ariaLabel=strings.moreTypography>
 								for facet in FONT_EXTRA_FACETS
 									<button.spectrum-FontField-extra.spectrum-Pressable
 										type='button'
